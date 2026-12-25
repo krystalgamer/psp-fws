@@ -4762,7 +4762,7 @@ void func_0000AEA4(void) {
 #if FW_VERSION >= 103 && FW_VERSION < 260
 void func_000098C8(void) {
     if (D_00045A58 != 0) {
-        ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00041490));
+        vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_00041490));
         D_00045A58 = 0;
         D_00045A5C = 0;
         D_00045A60 = 0;

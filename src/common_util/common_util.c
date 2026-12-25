@@ -2027,19 +2027,19 @@ void sceVshCommonUtil_0587F20C(void) {
 #if FW_VERSION >= 300
 void func_00001140(CuRegHandle *arg0) {
     s32 var_v1;
-    void *var_v0;
+    s32 *var_v0;
 
     arg0->regHandle = 0;
-    var_v0 = arg0;
+    var_v0 = &arg0->regHandle;
     var_v1 = 0x1F;
     arg0->regOrFd = 0;
     arg0->catHandle = 0;
     arg0->unk10C = 0;
     do {
         var_v1 -= 1;
-        ((CuRegHandle *)var_v0)->unkC = 0;
-        ((CuRegHandle *)var_v0)->unk8C = 0;
-        var_v0 += 4;
+        var_v0[3] = 0;
+        var_v0[0x23] = 0;
+        var_v0++;
     } while (var_v1 >= 0);
 }
 #endif
@@ -2047,19 +2047,19 @@ void func_00001140(CuRegHandle *arg0) {
 #if FW_VERSION >= 350
 void sceVshCommonUtil_E85C45FF(CuRegHandle *arg0) {
     s32 var_v1;
-    void *var_v0;
+    s32 *var_v0;
 
     arg0->regHandle = 0;
-    var_v0 = arg0;
+    var_v0 = &arg0->regHandle;
     var_v1 = 0x1F;
     arg0->regOrFd = 0;
     arg0->catHandle = 0;
     arg0->unk10C = 0;
     do {
         var_v1 -= 1;
-        ((CuRegHandle *)var_v0)->unkC = 0;
-        ((CuRegHandle *)var_v0)->unk8C = 0;
-        var_v0 += 4;
+        var_v0[3] = 0;
+        var_v0[0x23] = 0;
+        var_v0++;
     } while (var_v1 >= 0);
 }
 #endif
@@ -2067,19 +2067,19 @@ void sceVshCommonUtil_E85C45FF(CuRegHandle *arg0) {
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void sceVshCommonUtil_B9B916C5(CuRegHandle *arg0) {
     s32 var_v1;
-    void *var_v0;
+    s32 *var_v0;
 
     arg0->regHandle = 0;
-    var_v0 = arg0;
+    var_v0 = &arg0->regHandle;
     var_v1 = 0x1F;
     arg0->regOrFd = 0;
     arg0->catHandle = 0;
     arg0->unk10C = 0;
     do {
         var_v1 -= 1;
-        ((CuRegHandle *)var_v0)->unkC = 0;
-        ((CuRegHandle *)var_v0)->unk8C = 0;
-        var_v0 += 4;
+        var_v0[3] = 0;
+        var_v0[0x23] = 0;
+        var_v0++;
     } while (var_v1 >= 0);
 }
 #endif

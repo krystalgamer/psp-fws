@@ -235,14 +235,14 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000A94);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AB0);
 
-s32 func_00000ACC(s32 arg0) {
-    return func_0000183C(((VisObj *)arg0)->unk330);
+s32 func_00000ACC(VisObj *arg0) {
+    return func_0000183C(arg0->unk330);
 }
 
-s32 func_00000AE8(s32 arg0) {
+s32 func_00000AE8(VisObj *arg0) {
     VisObj *temp_v0;
 
-    temp_v0 = (VisObj *)(func_0000183C(((VisObj *)arg0)->unk330));
+    temp_v0 = (VisObj *)(func_0000183C(arg0->unk330));
     temp_v0->vtable = (VisVtable *)&D_0000E260;
     temp_v0->unk4 = 0x1000;
     temp_v0->unk8 = 0xAC44;
@@ -305,8 +305,8 @@ Class_0000CFD8::~Class_0000CFD8() {
 }
 
 #if FW_VERSION < 350
-void func_00005650(void *arg0, s32 arg1) {
-    ((VisObj *)arg0)->unk4 = arg1;
+void func_00005650(VisObj *arg0, s32 arg1) {
+    arg0->unk4 = arg1;
 }
 #endif
 
@@ -320,7 +320,7 @@ void func_00000DDC(void) {
 
 #if FW_VERSION < 350
 void func_00000DE4(struct Unk_func_00000DE4_0 *arg0, s32 arg1) {
-    ((VisObj *)arg0)->unk8 = arg1;
+    arg0->unk8 = arg1;
 }
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CE40);
@@ -733,7 +733,7 @@ void func_00006E88(struct Unk_func_00006E88_0 *arg0, s32 arg1) {
 }
 #else
 void func_00006E88(struct Unk_func_00006E88_0 *arg0, s32 arg1) {
-    ((VisObj *)arg0)->unk8 = arg1;
+    arg0->unk8 = arg1;
 }
 #endif
 

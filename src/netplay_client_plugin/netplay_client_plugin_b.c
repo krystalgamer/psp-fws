@@ -584,7 +584,7 @@ void func_00002CE8(paf::PhWidget *w) {
     D_00006CE8 = w;
     w->SetCallBack(0x10001, func_000023B0, 0);
     D_00006D90 = (w->FindChild(D_0000E300, 0) != 0
-                  && ((paf::PhWidget *) w->FindChild(D_0000E300, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                  && w->FindChild(D_0000E300, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
                      ? (paf::PhMenuList *) w->FindChild(D_0000E300, 0) : 0;
     D_00006D90->PushBackItem(D_00006CC8);
     D_00006D90->vfunc84(100, 16, vec4(-206.0f, 0.0f, 0.0f, 1.0f));
@@ -681,12 +681,12 @@ extern "C" void func_000036E8(paf::PhWidget *w) {
     s32 r;
 
     D_00006CE0 = (__builtin_expect(w->FindChild(D_0000E39C, 0) != 0, 0)
-                  && ((paf::PhWidget *) w->FindChild(D_0000E39C, 0))->vIsInherit(paf::PhProgress::WidgetType()))
+                  && w->FindChild(D_0000E39C, 0)->vIsInherit(paf::PhProgress::WidgetType()))
                      ? (paf::PhProgress *) w->FindChild(D_0000E39C, 0) : 0;
     D_00006CDC = 0;
     D_00006CE0->SetValue(0.0f);
     D_00006CE4 = (__builtin_expect(w->FindChild(D_0000E3B0, 0) != 0, 0)
-                  && ((paf::PhWidget *) w->FindChild(D_0000E3B0, 0))->vIsInherit(paf::PhText::WidgetType()))
+                  && w->FindChild(D_0000E3B0, 0)->vIsInherit(paf::PhText::WidgetType()))
                      ? (paf::PhText *) w->FindChild(D_0000E3B0, 0) : 0;
     D_00006CD8 = 0;
     x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000E3C8);

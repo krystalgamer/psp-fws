@@ -35,7 +35,7 @@ extern s32 D_0000CDC0;
 extern M2C_UNK D_0000CE34;
 extern s32 D_0000CE4C;
 extern s32 D_0000CE58;
-extern M2C_UNK D_0000CE94;
+extern LowioSync D_0000CE94;
 extern s32 D_0000CECC;
 extern s32 D_0000D4F8;
 extern s32 D_0000D4FC;

@@ -62,7 +62,7 @@ extern "C" const f32 D_00063E7C;
 #define FIND_TYPE_C5D0(field, name, typefn) do { \
     const char *_nm = name; \
     this->field = (this->m14->FindChild(_nm, 0) != 0 && \
-                   ((paf::PhWidget *)this->m14->FindChild(_nm, 0))->vIsInherit(typefn()) != 0) \
+                   this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
                   ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
 } while (0)
 
@@ -356,7 +356,7 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     WidC5D0 *w = (WidC5D0 *)parent->FindChild(D_00063D9C, 0);
     if (w == 0) return;
     WidC5D0 *btn = (w->FindChild(D_00063DB4, 0) != 0 &&
-                    ((paf::PhWidget *)w->FindChild(D_00063DB4, 0))->vIsInherit(paf::PhButton::WidgetType()) != 0)
+                    w->FindChild(D_00063DB4, 0)->vIsInherit(paf::PhButton::WidgetType()) != 0)
                    ? (WidC5D0 *)w->FindChild(D_00063DB4, 0) : 0;
     this->unk74 = btn;
     if (__builtin_expect(btn != 0, 0)) {
@@ -497,7 +497,7 @@ extern const char D_00063E60[];
 #define FIND_BTN_1D61C(field, name) do { \
     const char *_nm = name; \
     obj->field = (obj->f78->FindChild(_nm, 0) != 0 && \
-        ((paf::PhWidget *)obj->f78->FindChild(_nm, 0))->vIsInherit(paf::PhButton::WidgetType()) != 0) \
+        obj->f78->FindChild(_nm, 0)->vIsInherit(paf::PhButton::WidgetType()) != 0) \
         ? (paf::PhWidget *) obj->f78->FindChild(_nm, 0) : 0; \
 } while (0)
 

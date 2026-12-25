@@ -209,7 +209,7 @@ void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::PhWidget *root = w->unk1D0;
     paf::PhItemSpin *spin = (root->FindChild(D_000116DC, 0) != 0 &&
-                             ((paf::PhWidget *) root->FindChild(D_000116DC, 0))->vIsInherit(paf::PhItemSpin::WidgetType()))
+                             root->FindChild(D_000116DC, 0)->vIsInherit(paf::PhItemSpin::WidgetType()))
                                 ? (paf::PhItemSpin *) root->FindChild(D_000116DC, 0) : 0;
 
     if (((e->unk8 >> 8) & 0x80) == 0) {

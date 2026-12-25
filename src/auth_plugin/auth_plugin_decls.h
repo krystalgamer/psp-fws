@@ -184,7 +184,7 @@ extern s32 D_00002C7C;
 extern M2C_UNK D_00002C88;
 extern M2C_UNK D_00002C94;
 extern struct Unk_D_00002D50 *D_00002D50;
-extern void *D_000032D8;
+extern AuthState *D_000032D8;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
@@ -226,8 +226,16 @@ M2C_UNK func_0000207C(M2C_UNK, M2C_UNK);
 void func_0000218C(void);
 void func_000021AC(void);
 void func_000021FC(s32 *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_0000222C(VStr *arg0, s32 arg1);
+#else
 void func_0000222C(s32 arg0, s32 arg1);
+#endif
+#ifdef __cplusplus
+void func_0000227C(VWStr *arg0, s32 arg1);
+#else
 void func_0000227C(s32 arg0, s32 arg1);
+#endif
 void func_00002364(void);
 void func_000023A4(s32 *arg0, s32 arg1);
 void func_00002444(void);

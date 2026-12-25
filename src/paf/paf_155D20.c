@@ -446,7 +446,7 @@ void func_0015A244(s32 arg0, struct Unk_func_0015A244_1 *arg1) {
 }
 
 void func_0015A26C(s32 arg0, M2C_UNK arg1) {
-    func_0015A2D8(arg1, arg0);
+    func_0015A2D8((struct PafGmoAttach **)arg1, (struct PafGmoAttach *)arg0);
 }
 
 void func_0015A290(s32 *arg0) {
@@ -455,12 +455,12 @@ void func_0015A290(s32 *arg0) {
     }
 }
 
-void func_0015A2A0(void **arg0) {
+void func_0015A2A0(struct PafGmoAttach **arg0) {
     void *temp_v0;
     struct Unk_func_0015A2A0_var_v1 *var_v1;
 
     if (arg0 != NULL) {
-        var_v1 = *arg0;
+        var_v1 = (struct Unk_func_0015A2A0_var_v1 *)*arg0;
         if (var_v1 != NULL) {
             do {
                 temp_v0 = var_v1->unk0;

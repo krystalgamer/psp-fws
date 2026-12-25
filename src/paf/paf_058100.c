@@ -158,7 +158,7 @@ void func_0005849C(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000584B8(u8 *p);
-s32 func_000584B8(u8 *p) { return func_00058B68(p, p, p + 0x1C, 0xE) == 0xE; }
+s32 func_000584B8(u8 *p) { return func_00058B68(p, (struct PafCallback10 *)p, p + 0x1C, 0xE) == 0xE; }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
 #endif
@@ -208,7 +208,7 @@ struct Bmp_585F0 : public BmpInfo_58760 {
 };
 
 s32 Bmp_585F0::Parse() {
-    if (func_00058B68(this, this, &this->biSize, 0x28) != 0x28) {
+    if (func_00058B68(this, (struct PafCallback10 *)this, &this->biSize, 0x28) != 0x28) {
         return 0;
     }
     if (this->biPlanes != 1) {
@@ -243,12 +243,12 @@ void * Bmp_585F0::GetBuf() {
         u16 bytes = (this->palCount = this->biClrUsed ? this->biClrUsed : (1 << this->biBitCount)) * 4;
         void *p = sce_paf_private_malloc(bytes);
         this->palData = p;
-        if (func_00058B68(this, this, p, bytes) != bytes) {
+        if (func_00058B68(this, (struct PafCallback10 *)this, p, bytes) != bytes) {
             return 0;
         }
         u32 off = (this->offHi << 16) | this->offLo;
         if (off != 0) {
-            func_00058B90((s32)this, this, off + this->dataOffs, 0);
+            func_00058B90((s32)this, (struct PafCallback10 *)this, off + this->dataOffs, 0);
         }
         return &this->palCount;
     }
@@ -298,9 +298,9 @@ s32 BmpInfo_58760::Read1() {
     this->b.scale = func_00058A38((s32)this, this->b.bits);
     u32 off = (this->offHi << 16) | this->offLo;
     if (off != 0) {
-        func_00058B90((s32)this, this, off + this->dataOffs, 0);
+        func_00058B90((s32)this, (struct PafCallback10 *)this, off + this->dataOffs, 0);
     } else {
-        func_00058B90((s32)this, this, this->biSize + this->dataOffs + 0xE, 0);
+        func_00058B90((s32)this, (struct PafCallback10 *)this, this->biSize + this->dataOffs + 0xE, 0);
     }
     return 1;
 }
@@ -409,7 +409,7 @@ s32 func_00058A38(s32 arg0, u32 arg1) {
 #if FW_VERSION == 100
 s32 func_00058A64(void *a, void *b, s32 c) {
     s32 r = 0;
-    if (b) r = func_00058B68(a, a, b, c) == c;
+    if (b) r = func_00058B68(a, (struct PafCallback10 *)a, b, c) == c;
     return r;
 }
 #else
@@ -421,7 +421,7 @@ extern "C" u32 func_00058AC0(void *a);
 u32 func_00058AC0(void *a) {
     u8 buf[4];
     u32 v = 0;
-    if (func_00058B68(a, a, buf, 2) == 2) v = (buf[1] << 8) | buf[0];
+    if (func_00058B68(a, (struct PafCallback10 *)a, buf, 2) == 2) v = (buf[1] << 8) | buf[0];
     return v;
 }
 #else
@@ -433,19 +433,19 @@ extern "C" u32 func_00058B08(void *a);
 u32 func_00058B08(void *a) {
     u8 buf[4];
     u32 v = 0;
-    if (func_00058B68(a, a, buf, 4) == 4) v = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
+    if (func_00058B68(a, (struct PafCallback10 *)a, buf, 4) == 4) v = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);
     return v;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058B08);
 
 #endif
-s32 func_00058B68(void *arg0, void *arg1, void *arg2, s32 arg3) {
-    ((struct PafCallback10 *) arg1)->fn4(((struct PafCallback10 *) arg1)->ctx, (s32) arg2, arg3);
+s32 func_00058B68(void *arg0, struct PafCallback10 *arg1, void *arg2, s32 arg3) {
+    arg1->fn4(arg1->ctx, (s32) arg2, arg3);
 }
 
-void func_00058B90(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    ((struct PafCallback10 *) arg1)->fn8(((struct PafCallback10 *) arg1)->ctx, arg2, arg3);
+void func_00058B90(s32 arg0, struct PafCallback10 *arg1, s32 arg2, s32 arg3) {
+    arg1->fn8(arg1->ctx, arg2, arg3);
 }
 
 #if FW_VERSION >= 271 && FW_VERSION < 282

@@ -32,7 +32,7 @@ void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
-                              ((paf::PhWidget *) w->FindChild("ilist_status_apnet", 0))->vIsInherit(paf::PhInfoList::WidgetType()))
+                              w->FindChild("ilist_status_apnet", 0)->vIsInherit(paf::PhInfoList::WidgetType()))
                                  ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
         if (l != 0) {
             l->KillTimerCB(1);

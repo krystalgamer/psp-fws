@@ -987,7 +987,7 @@ extern const char D_0002B458[];
 extern const char D_0002B46C[];
 
 void func_00021F24(u32 n) {
-    paf::PhScene *scene = (paf::PhScene *) D_000308B8->PageRoot(D_0002AE48);
+    paf::PhScene *scene = D_000308B8->PageRoot(D_0002AE48);
     paf::PhWidget *camera;
     paf::PhWidget *target;
     char anim[0x40];

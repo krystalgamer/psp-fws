@@ -284,7 +284,7 @@ extern "C" s32 func_00003000(void) {
 
 extern "C" void func_00003068(s32 arg0) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         w->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     }
@@ -292,7 +292,7 @@ extern "C" void func_00003068(s32 arg0) {
 
 extern "C" void func_000030DC(s32 arg0) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         w->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
@@ -300,7 +300,7 @@ extern "C" void func_000030DC(s32 arg0) {
 
 extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = w->children.count - 1;
         s32 i;
@@ -308,14 +308,14 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
             arg1 = n;
         }
         for (i = 1; i <= arg1; i++) {
-            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+            w->GetChild(i)->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
         }
     }
 }
 
 extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = w->children.count - 1;
         s32 i;
@@ -323,14 +323,14 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
             arg1 = n;
         }
         for (i = 1; i <= arg1; i++) {
-            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            w->GetChild(i)->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         }
     }
 }
 
 extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
-    paf::PhWidget *w = (paf::PhWidget *) D_00061DFC->PageRoot((char const *) arg0);
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
     if (w) {
         s32 n = w->children.count - 1;
         s32 i;
@@ -338,7 +338,7 @@ extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
             arg1 = n;
         }
         for (i = 1; i <= arg1; i++) {
-            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(arg2, 0.0f, 0.0f, 1.0f));
+            w->GetChild(i)->SetAnim(0x1000003, t, 0.0f, 0, vec4(arg2, 0.0f, 0.0f, 1.0f));
         }
     }
 }
@@ -1399,7 +1399,7 @@ extern "C" void func_0000680C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         paf::PhWidget *w = (paf::PhWidget *) parent->FindChild((char const *) &D_0005BE3C, 0);
         if (w != NULL && ((w->unk10 >> 4) & 1)) {
             sceVshCommonGui_ADB52779(0);
-            ((paf::PhWidget *) parent->FindChild((char const *) &D_0005BE58, 0))->SetFocus(0, false);
+            parent->FindChild((char const *) &D_0005BE58, 0)->SetFocus(0, false);
         } else {
             func_0000B3CC();
         }
@@ -1664,7 +1664,7 @@ extern "C" void func_000072C0(paf::PhWidget *w) {
     } else {
         paf::PhWidget *parent = w->unk1D0;
         paf::PhList *ml = (parent->FindChild((const char *) &D_0005BE58, 0) != 0 &&
-                             ((PhMenuList72C0 *) parent->FindChild((const char *) &D_0005BE58, 0))->IsWidgetType((s32)paf::PhMenuList::WidgetType()))
+                             parent->FindChild((const char *) &D_0005BE58, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
                             ? (paf::PhList *)parent->FindChild((const char *) &D_0005BE58, 0) : 0;
         ml->SetShowState(0x100C8, 1);
     }
@@ -2195,7 +2195,7 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
     case -1:
     case 1: {
         arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, D_00061DFC->GetPage(D_0005BF18));
-        ((paf::PhWidget *) arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        arg1->FindChild(D_0005BF50, 0)->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
         D_00061DFC->PageActivate((void *)D_00061DFC->GetTopPage());
         vsh::OptionMenu::Show();
@@ -2464,7 +2464,7 @@ extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res)
         vsh::ShowButtonNavigation_Enter(true);
     } else {
         if (res == (s32)0x80040001) {
-            paf::PhWidget *ch = (paf::PhWidget *) ((paf::PhWidget *) parent->FindChild((const char *)&D_0005BF50, 0))->GetChild(1);
+            paf::PhWidget *ch = (paf::PhWidget *) parent->FindChild((const char *)&D_0005BF50, 0)->GetChild(1);
             Info8D10 *info = (Info8D10 *)func_00015A00(D_00061E34, func_00016850(D_00061E34, D_00061E14, D_00061E18), 1, 9, 0);
             if (info != 0) {
                 u16 buf[0x32];
@@ -2856,7 +2856,7 @@ extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
     arg0->SetCallBack(0x10001, func_0000A42C, arg2);
     arg0->SetCallBack(0x10002, func_0000A5E8, arg2);
     arg0->SetVisible(1, 0.0f);
-    ((paf::PhWidget *) arg0->FindChild((char const *) &D_00061360, 0))->SetFocus(0, false);
+    arg0->FindChild((char const *) &D_00061360, 0)->SetFocus(0, false);
 }
 
 extern "C" void func_0000A3A8(paf::PhWidget * arg0, paf::PhEvent *arg1) {
@@ -4985,8 +4985,8 @@ extern "C" s32 func_00011A74(s32 arg0) {
         b = (const char *) &D_0005C94C;
         const char *nm = (const char *) &D_0005C7BC;
         paf::PhWidget *p;
-        if ((paf::PhWidget *) D_00061E48->FindChild(nm, 0) != 0 && (w = (paf::PhWidget *) D_00061E48->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
-            p = (paf::PhWidget *) D_00061E48->FindChild(nm, 0);
+        if (D_00061E48->FindChild(nm, 0) != 0 && (w = D_00061E48->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
+            p = D_00061E48->FindChild(nm, 0);
         } else {
             p = 0;
         }

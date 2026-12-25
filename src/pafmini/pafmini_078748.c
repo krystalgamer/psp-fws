@@ -66,11 +66,11 @@ s32 func_00078800(struct Unk_func_00078800_0 *arg0) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078838);
 #else
-float func_00078838(void *arg0) {
+float func_00078838(struct PafTimerOwner *arg0) {
     float var_f0;
     struct PafTimerTarget *temp_v0;
 
-    temp_v0 = ((struct PafTimerOwner *) arg0)->unk1C;
+    temp_v0 = arg0->unk1C;
     var_f0 = 0.0f;
     if (temp_v0 != NULL) {
         var_f0 = temp_v0->unk130;
@@ -78,8 +78,8 @@ float func_00078838(void *arg0) {
     return var_f0;
 }
 
-void func_00078850(s32 arg0) {
-    s32 q = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+void func_00078850(struct PafTimerOwner *arg0) {
+    s32 q = (s32) arg0->unk1C;
     if (q != 0) {
         func_0004BF08(q);
     }
@@ -87,10 +87,10 @@ void func_00078850(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150
-M2C_UNK func_00078850(s32 arg0) {
+M2C_UNK func_00078850(struct PafTimerOwner *arg0) {
     s32 var_v0;
 
-    var_v0 = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+    var_v0 = (s32) arg0->unk1C;
     if (var_v0 == 0) {
 
     } else {
@@ -2802,7 +2802,7 @@ struct XmItemV_7E638 {
     u8 p4[0x3C];
     vec4 f40;
     u8 p50[0x23C];
-    u8 sr28C[0x14];
+    paf::PhSRender sr28C;
     u8 p2A0[0xAB0];
     PrimV_7E638 *pD50;
     PrimV_7E638 *pD54;
@@ -2966,7 +2966,7 @@ s32 XmItemV_7E638::SetStyle(s32 style, s32 val) {
         }
         break;
     case 0x39:
-        ((paf::PhSRender *)this->sr28C)->SetStyle(6, val);
+        this->sr28C.SetStyle(6, val);
         return 0;
     }
     return this->SetStyleI(style, val);
@@ -3166,21 +3166,21 @@ void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081414);
 #else
 void func_00081414(struct PafXmAppear *arg0, s32 arg1, float arg2) {
-    void *var_a0;
+    paf::PhSText *var_a0;
 
     switch (arg1) {                                 /* irregular */
     case 4:
-        var_a0 = arg0->unk280;
+        var_a0 = (paf::PhSText *) arg0->unk280;
 block_7:
         if (var_a0 != NULL) {
-            ((paf::PhSText *) var_a0)->SetColumnOffset(arg2);
+            var_a0->SetColumnOffset(arg2);
         }
         break;
     case 6:
-        var_a0 = arg0->unk288;
+        var_a0 = (paf::PhSText *) arg0->unk288;
         goto block_7;
     case 5:
-        var_a0 = arg0->unk284;
+        var_a0 = (paf::PhSText *) arg0->unk284;
         goto block_7;
     }
 }
@@ -6923,8 +6923,8 @@ void paf::Cond::Notify() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000A4750(void *arg0) {
-    sceKernelDeleteEventFlag((s32) ((struct PafCond *) arg0)->evflag);
+void func_000A4750(struct PafCond *arg0) {
+    sceKernelDeleteEventFlag((s32) arg0->evflag);
 }
 
 s32 func_000A476C(struct PafCond *arg0) {
@@ -6935,8 +6935,8 @@ s32 func_000A476C(struct PafCond *arg0) {
     return 0;
 }
 
-void func_000A47CC(void *arg0) {
-    sceKernelSetEventFlag((s32) ((struct PafCond *) arg0)->evflag, 1);
+void func_000A47CC(struct PafCond *arg0) {
+    sceKernelSetEventFlag((s32) arg0->evflag, 1);
 }
 #endif
 
@@ -7233,8 +7233,8 @@ void paf::Thread::Join() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000A4A14(void *arg0) {
-    sceKernelWaitThreadEnd(((struct PafThreadObj *) arg0)->thid, 0);
+void func_000A4A14(Class_000DAFE8 *arg0) {
+    sceKernelWaitThreadEnd(arg0->unk4, 0);
 }
 #endif
 
@@ -8019,8 +8019,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB364);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(((struct PafSemaPool *) arg0)->sema);
+void func_000AB364(struct PafSemaPool *arg0) {
+    sceKernelDeleteSema(arg0->sema);
 }
 #endif
 

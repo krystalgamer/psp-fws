@@ -481,16 +481,16 @@ void func_00092494(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000924D0);
 #else
 s32 func_000924D0(void) {
-    s32 temp_v0;
+    NfWwwSub *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_00091940(0x800, 1);
+    temp_v0 = (NfWwwSub *) func_00091940(0x800, 1);
     var_v0 = 0;
     if (temp_v0 != 0) {
-        func_0009244C(temp_v0, 1);
-        sceHVNetfront_Module_D611E938(temp_v0, 0, 0x800);
-        (s16)((NfWwwSub *)temp_v0)->u02 = 0x1FF;
-        var_v0 = temp_v0;
+        func_0009244C((s32) temp_v0, 1);
+        sceHVNetfront_Module_D611E938((s32) temp_v0, 0, 0x800);
+        temp_v0->u02 = 0x1FF;
+        var_v0 = (s32) temp_v0;
     }
     return var_v0;
 }
@@ -4612,13 +4612,13 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000CB58C);
 void func_000CB768(void ****arg0) {
     s32 temp_v0;
     void **temp_v0_2;
-    void **temp_v1;
+    NfNetObj *temp_v1;
     struct Unk_func_000CB768_temp_a0 *temp_a0;
     struct Unk_func_000CB768_temp_a3 *temp_a3;
 
-    temp_v1 = **arg0;
-    temp_a0 = (void *)((NfNetObj *)temp_v1)->unk00;
-    if ((arg0 != temp_a0->unk308) && (temp_v0 = ((NfNetObj *)temp_v1)->unk38, (arg0 != temp_v0))) {
+    temp_v1 = (NfNetObj *) **arg0;
+    temp_a0 = (void *) temp_v1->unk00;
+    if ((arg0 != temp_a0->unk308) && (temp_v0 = temp_v1->unk38, (arg0 != temp_v0))) {
         func_000C9994(temp_a0, temp_v0);
         temp_v0_2 = func_000CBED8(arg0);
         temp_a3 = ***arg0;
@@ -4636,12 +4636,12 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000CB8DC);
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000CBC8C);
 
-void func_000CBCF4(void ****arg0) {
-    ((NfNetObj *)***arg0)->unk30C = arg0;
+void func_000CBCF4(NfNetObj ****arg0) {
+    (***arg0)->unk30C = arg0;
 }
 
-void func_000CBD08(void ****arg0) {
-    ((NfNetObj *)***arg0)->unk310 = arg0;
+void func_000CBD08(NfNetObj ****arg0) {
+    (***arg0)->unk310 = arg0;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000CBD1C);

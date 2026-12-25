@@ -39,10 +39,10 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000015C);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
+void func_0000015C(paf::PhWidget *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    ((paf::PhWidget *) arg0)->UpdateCameras();
+    arg0->UpdateCameras();
 }
 #endif
 
@@ -59,10 +59,10 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000180);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00000180(struct Unk_func_00000180_0 *arg0) {
+void func_00000180(paf::PhWidget *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    ((paf::PhWidget *) arg0)->UpdateCameras();
+    arg0->UpdateCameras();
 }
 #endif
 
@@ -195,11 +195,11 @@ void func_000001A4(void) {
     w138C = (ImposeWidget *) D_000014CC->FindWidget(D_0000138C);
     w1398 = (ImposeWidget *) D_000014CC->FindWidget(D_00001398);
     w1380->vfunc58(vec4(vol * 12, 20.0f, 0.0f, 1.0f));
-    ((paf::PhHandler *) w1380)->KillTimerCB(0x1000004);
+    w1380->KillTimerCB(0x1000004);
     w1380->vfunc74(0x17, vec4(0.0f, 0.0f, vol, 1.0f));
     rest = 30 - vol;
     w138C->vfunc58(vec4(rest * 12, 20.0f, 0.0f, 1.0f));
-    ((paf::PhHandler *) w138C)->KillTimerCB(0x1000004);
+    w138C->KillTimerCB(0x1000004);
     w138C->vfunc74(0x17, vec4(0.0f, 0.0f, rest, 1.0f));
     w1378->unk1FE = 1;
     w1378->unk1FF = 1;
@@ -208,7 +208,7 @@ void func_000001A4(void) {
     w1398->unk1FE = 0;
     w1398->unk1FF = 0;
     w1398->UpdateCameras();
-    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+    w1398->KillTimerCB(100);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000001A4);
@@ -317,7 +317,7 @@ void func_000003BC(void) {
     w1398->unk1FE = 0;
     w1398->unk1FF = 0;
     w1398->UpdateCameras();
-    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+    w1398->KillTimerCB(100);
 }
 #endif
 
@@ -368,7 +368,7 @@ void func_00000770(void) {
         D_000014CC->PlayAnimSequence(w, D_00001404);
         w->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_0000073C, NULL);
     }
-    ((paf::PhWidget *) D_000014CC->FindWidget(D_00001378))->SetTimeout(100, 4000.0f, (ImposeTimerCB) func_0000015C, NULL);
+    D_000014CC->FindWidget(D_00001378)->SetTimeout(100, 4000.0f, (ImposeTimerCB) func_0000015C, NULL);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
@@ -395,7 +395,7 @@ void func_0000082C(void) {
     off->unk1FE = 0;
     off->unk1FF = 0;
     off->UpdateCameras();
-    ((paf::PhHandler *) off)->KillTimerCB(100);
+    off->KillTimerCB(100);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
@@ -464,7 +464,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_00001734)))))->paf::View::GetInterface(1)));
+    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_00001734))->GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -487,7 +487,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_000013A4)))))->paf::View::GetInterface(1)));
+    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_000013A4))->GetInterface(1)));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -560,7 +560,7 @@ void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 
     sceCtrlReadBufferPositive(pad, 1);
     if (pad[1] & 0x2000) {
-        ((paf::PhHandler *) w)->KillTimerCB(100);
+        w->KillTimerCB(100);
         if (fn != NULL) {
             fn(D_000014CC);
         }
@@ -591,7 +591,7 @@ void func_00000D14(s32 mode, void *arg) {
     case 0:
         D_000014CC->PageClose(D_00001444);
         D_000014CC->PageOpen(D_00001450, 0, 0);
-        ((paf::PhWidget *) D_000014CC->PageRoot(D_00001450))->SetInterval(100, 33.3333f, func_00000C04, arg);
+        D_000014CC->PageRoot(D_00001450)->SetInterval(100, 33.3333f, func_00000C04, arg);
         break;
     case 1:
         D_000014CC->PageClose(D_00001450);
@@ -631,7 +631,7 @@ void func_00000ED0(void) {
 
     vshImposeChanges();
     D_000014CC->PageOpen(D_0000145C, 0, 0);
-    ((paf::PhWidget *) D_000014CC->PageRoot(D_0000145C))->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000924, NULL);
+    D_000014CC->PageRoot(D_0000145C)->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000924, NULL);
     w1378 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001378);
     w1398 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001398);
     w1380 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001380);

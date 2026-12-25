@@ -1867,8 +1867,8 @@ void func_000EB014(s32 arg0, s32 arg1) {
     sceHVNetfront_Module_08549708(arg1);
 }
 
-void func_000EB05C(s32 arg0, s32 **arg1) {
-    func_000EB0B0(arg0, sceHVNetfront_Module_896E55F6(arg1) + 0xC, ((NfNetObj *)*arg1)->unk04);
+void func_000EB05C(s32 arg0, NfNetObj **arg1) {
+    func_000EB0B0(arg0, sceHVNetfront_Module_896E55F6(arg1) + 0xC, (*arg1)->unk04);
     sceHVNetfront_Module_B29BE9CE(arg1);
 }
 
@@ -1880,10 +1880,10 @@ void func_000EB10C(s32 arg0, M2C_UNK arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000EB160);
 
-s32 func_000EB1C0(s32 arg0, s32 arg1, s32 **arg2) {
+s32 func_000EB1C0(s32 arg0, s32 arg1, NfNetObj **arg2) {
     s32 temp_s0;
 
-    temp_s0 = func_000EB22C(arg0, arg1, sceHVNetfront_Module_896E55F6(arg2) + 0xC, ((NfNetObj *)*arg2)->unk04);
+    temp_s0 = func_000EB22C(arg0, arg1, sceHVNetfront_Module_896E55F6(arg2) + 0xC, (*arg2)->unk04);
     sceHVNetfront_Module_B29BE9CE(arg2);
     return temp_s0;
 }

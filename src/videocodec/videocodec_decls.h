@@ -29,6 +29,7 @@ struct Unk_func_00000EB4_0 {
     void *unk30;
     u8 pad34[0x4];
     void *unk38;
+    s32 count3C;
 };
 
 struct Unk_func_00000EB4_temp_s1 {
@@ -37,7 +38,7 @@ struct Unk_func_00000EB4_temp_s1 {
 };
 
 
-void func_00000D48(void *arg0, s32 arg1);
+void func_00000D48(VcBufCtx *arg0, s32 arg1);
 void func_00000EB4(struct Unk_func_00000EB4_0 *arg0, s32 arg1);
 s32 module_stop(void);
 s32 sceKernelDcacheInvalidateRange(void *, u32);

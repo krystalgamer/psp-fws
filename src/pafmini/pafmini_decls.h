@@ -8444,8 +8444,13 @@ float func_00074F54(s32 arg0);
 void func_00074F60(s32 *arg0, s32 arg1);
 void func_00074F80(s32 *arg0, s32 arg1);
 #if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00074FA0(paf::MiconPointee **p);
+void func_00074FC8(paf::MiconPointee **p);
+#else
 void func_00074FA0(void **p);
 void func_00074FC8(void **p);
+#endif
 #else
 #ifdef __cplusplus
 M2C_UNK func_00074FA0(...);
@@ -8580,11 +8585,11 @@ s32 func_00078760(s32);
 s32 func_00078798(s32);
 void func_000787D0(struct Unk_func_000787D0_0 *arg0);
 s32 func_00078800(struct Unk_func_00078800_0 *arg0);
-float func_00078838(void *arg0);
+float func_00078838(struct PafTimerOwner *arg0);
 #if FW_VERSION == 100
-void func_00078850(s32 arg0);
+void func_00078850(struct PafTimerOwner *arg0);
 #else
-M2C_UNK func_00078850(s32 arg0);
+M2C_UNK func_00078850(struct PafTimerOwner *arg0);
 #endif
 M2C_UNK func_00078880(s32);
 void func_00078940(struct PafWidgetLayout *arg0, s32 arg1);
@@ -9078,11 +9083,11 @@ void func_000A316C(s32 arg0);
 s32 func_000A3188(s32, s32);
 s32 func_000A45F0(s32 arg0);
 s32 func_000A4638(u8 *arg0, s32 arg1);
-void func_000A4750(void *arg0);
+void func_000A4750(struct PafCond *arg0);
 s32 func_000A476C(struct PafCond *arg0);
-void func_000A47CC(void *arg0);
+void func_000A47CC(struct PafCond *arg0);
 void func_000A4940(void *arg0);
-void func_000A4A14(void *arg0);
+void func_000A4A14(Class_000DAFE8 *arg0);
 #if FW_VERSION == 100
 #ifdef __cplusplus
 vec4 *func_000A4D30(vec4 *arg0, float fparg0);
@@ -9174,7 +9179,7 @@ s32 func_000AB14C(s32, s32);
 void func_000AB260(void);
 void func_000AB280(void);
 void func_000AB348(struct PafSemaPool *arg0);
-void func_000AB364(void *arg0);
+void func_000AB364(struct PafSemaPool *arg0);
 #ifdef __cplusplus
 M2C_UNK func_000AB3DC(...);
 #endif

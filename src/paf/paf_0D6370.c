@@ -291,9 +291,9 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007D530);
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
 
-int paf::PhWidget::GetChild(int i) const {
+paf::PhWidget *paf::PhWidget::GetChild(int i) const {
     if (i < *(s32 *) ((u8 *) this + 0x1DC)) {
-        return (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
+        return (paf::PhWidget *) (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
     }
     return 0;
 }
@@ -366,7 +366,7 @@ struct WIter_FC {
 static inline WIter_FC fc_begin(paf::PhWidgetChildren &c) { return WIter_FC(c.data); }
 static inline WIter_FC fc_end(paf::PhWidgetChildren &c) { return WIter_FC(c.data + c.count); }
 
-void *paf::PhWidget::FindChild(char const *name, int mode) {
+paf::PhWidget *paf::PhWidget::FindChild(char const *name, int mode) {
     WIter_FC it = fc_begin(this->children);
     if (mode == 2) {
         for (; it != fc_end(this->children); it++) {
@@ -381,7 +381,7 @@ void *paf::PhWidget::FindChild(char const *name, int mode) {
             if (sce_paf_private_strcmp((*it)->name, Str_FC(name).p) == 0) {
                 return *it;
             }
-            void *res = (*it)->FindChild(name, mode);
+            paf::PhWidget *res = (*it)->FindChild(name, mode);
             if (res != 0) {
                 if (mode == 0) {
                     return res;

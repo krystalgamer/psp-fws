@@ -31,17 +31,31 @@ struct Unk_func_00002C74_temp_s0 {
 };
 
 struct Unk_func_00004204_0 {
+#if FW_VERSION == 250
+    u8 pad0[0x1E0];
+    s32 unk1E0;
+    u16 unk1E4;
+    u8 unk1E6;
+#else
     u8 pad0[0x1E4];
     s32 unk1E4;
     u16 unk1E8;
     u8 unk1EA;
+#endif
 };
 
 struct Unk_func_00004254_0 {
+#if FW_VERSION == 250
+    u8 pad0[0x1E8];
+    s32 unk1E8;
+    u16 unk1EC;
+    u8 unk1EE;
+#else
     u8 pad0[0x1EC];
     s32 unk1EC;
     u16 unk1F0;
     u8 unk1F2;
+#endif
 };
 
 extern M2C_UNK D_00009F31;
