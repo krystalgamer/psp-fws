@@ -1024,7 +1024,7 @@ extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
 
 extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj) {
-    void *c;
+    paf::PhWidget *c;
     void *l;
     s32 idx;
     const char *key;
@@ -1043,7 +1043,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCt
     }
     key = (const char *) func_0000FB1C(obj->keyTable, 3);
     c = w->FindChild(key, 0);
-    if (c != 0 && ((((SuWidget *)(c))->flags10 >> 12) & 1)) return;
+    if (c != 0 && ((c->unk10 >> 12) & 1)) return;
     if (sce_paf_private_strncmp((const char *) func_0001351C((s32) obj->host), D_00020A4C, 0xE) != 0) {
         w->KillTimerCB(0xC8);
         return;

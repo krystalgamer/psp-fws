@@ -523,7 +523,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
         return;
     }
     struct { VWStr s; s32 pad[6]; } sp;
-    void *root;
+    paf::PhScene *root;
     sp.s.buf = (u16 *)&PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001F604);
@@ -548,7 +548,7 @@ cleanup:
     ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784((SuUtilDlg103 *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((SuUtilDlg103 *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else

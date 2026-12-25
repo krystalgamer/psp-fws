@@ -598,7 +598,7 @@ void func_0000A940(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
             return;
         }
     }
-    if (((SuWidget *)(w))->unk1CC == 0) {
+    if (w->parent == NULL) {
         return;
     }
     if (sel == 1) {
@@ -2472,8 +2472,8 @@ s32 func_0000D678(SuUtil38_M32 *arg0) {
 
 #if FW_VERSION == 100
 s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1) {
-    s32 x = ((SuWidget *)(arg1))->unk1CC;
-    func_00004974((paf::PhWidget *) x, arg0->ctx, 0);
+    paf::PhWidget *x = arg1->parent;
+    func_00004974(x, arg0->ctx, 0);
     arg1->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
     arg1->SetTimeout(0x6E, D_0001F920, func_0000827C, arg0);
@@ -3128,7 +3128,7 @@ s32 func_00008A68(SuStateObj *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)arg0)->flags10;
+    temp_v0 = (u32)arg0->unk10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));

@@ -464,7 +464,7 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(msg);
-    func_0000CB64((SuStateObj *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
+    func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
     func_0000CAE4(3, 1);
     ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;
@@ -534,7 +534,7 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
-        func_0000CB64((SuStateObj *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
+        func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
     }
     ((Str_00003AAC *) &sp)->~Str_00003AAC();
     return 0;

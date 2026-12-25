@@ -456,19 +456,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000DC30);
 
 void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     s32 r;
-    SuWidget *c;
+    paf::PhWidget *c;
     SuKeyTable *tb = obj->keyTable;
     r = func_0000FB1C(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
-        if (c != 0 && ((c->flags10 >> 12) & 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000FB1C(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
-        if (c != 0 && ((c->flags10 >> 12) & 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
@@ -515,7 +515,7 @@ extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     paf::PhWidget *c;
-    if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
+    if (__builtin_expect(w->parent == NULL, 0)) return;
     if (flag == 1) {
         v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = D_000211C0;
     } else {

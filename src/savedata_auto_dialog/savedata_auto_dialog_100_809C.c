@@ -191,7 +191,7 @@ run:
     }
     case 6:
     case 7: {
-        void *root = arg0->host->GetView24()->PageRoot(D_0001FD5C);
+        paf::PhScene *root = arg0->host->GetView24()->PageRoot(D_0001FD5C);
         if (root != NULL) {
             SuHost *v1c = arg0->host;
             s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001FD6C, -1);
@@ -199,7 +199,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)arg0->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
+            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
             ((Str_00003AAC *)&sp)->~Str_00003AAC();
         }
         return;
@@ -311,7 +311,7 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
         return;
     }
     struct { VWStr s; s32 pad[6]; } sp;
-    void *root;
+    paf::PhScene *root;
     sp.s.buf = (u16 *)&PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001FD84);
@@ -336,7 +336,7 @@ cleanup:
     ((Str_00003AAC *)&sp)->~Str_00003AAC();
     return;
 show_dlg:
-    func_0000CB64((SuStateObj *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 
@@ -477,7 +477,7 @@ s32 func_00008E48(SuStateObj *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)arg0)->flags10;
+    temp_v0 = (u32)arg0->unk10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));
