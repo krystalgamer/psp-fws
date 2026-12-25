@@ -251,10 +251,10 @@ void func_0000BE88(void) {
 #endif
 
 #if FW_VERSION == 100
-void func_0000A190(void *arg0, s32 arg1, s32 arg2) {
+void func_0000A190(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     Elem20 *e;
 
-    ((SuJobCtx *)arg0)->unk21 = 0;
+    arg0->unk21 = 0;
     e = &((Vec20 *) ((u8 *) arg0 + 0x24))->back();
     e->unk8 = arg1;
     e->unkC = arg2;
@@ -285,14 +285,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 #endif
 
 #if FW_VERSION == 100
-void func_00011EDC(s32 arg0, void *arg1) {
-    Elem20 *e = &((Vec20 *) ((u8 *) ((SuJobCtx *)arg1)->unk14 + 0x24))->back();
+void func_00011EDC(s32 arg0, SuJobCtx *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) arg1->unk14 + 0x24))->back();
     if (e->unkC != 0) {
         func_000142C4(2, 0);
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *)arg1)->unk14->unk21 = 0;
+    arg1->unk14->unk21 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);

@@ -444,7 +444,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                 }
                 case 7: {
                     func_0000C824((SuStateObj *)(obj->m2C));
-                    ((paf::PhXmList *)(obj->list38))->HideItems(0.0f, 0.0f);
+                    obj->list38->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                     if (root != 0) {
                         func_0000A290((paf::PhHandler *)((s32)root));

@@ -259,14 +259,14 @@ extern "C" s32 func_000030FC(Su30FC *o, s32 job) {
                 if (cur == NULL) {
                     return -1;
                 }
-                void *w50 = o->unk20->unk50;
+                SdPreviewLoader *w50 = (SdPreviewLoader *) o->unk20->unk50;
                 if (w50 == NULL) {
                     return -1;
                 }
                 func_0000E818((SuStateObj *)(ctx), 1);
                 func_00008F58((SuEntryTable *)o->unk28, item->unk10);
                 func_0000C7B0((SuC7B0Self *)o, (SuC7B0Item *)item);
-                ((SdPreviewLoader *) w50)->CalcDirSize((s32) o, cur->unk1C->unk4, cur->unk10);
+                w50->CalcDirSize((s32) o, cur->unk1C->unk4, cur->unk10);
             }
             return sret;
         }

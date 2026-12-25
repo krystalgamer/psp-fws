@@ -485,7 +485,7 @@ struct SuAskDialog {
 };
 
 struct SuPageCtx {
-    void *vptr;
+    SuVt *vptr;
     paf::View *unk04;
     s32 unk08;
     s32 unk0C;

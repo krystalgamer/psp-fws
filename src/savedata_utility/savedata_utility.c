@@ -101,7 +101,7 @@ s32 func_000001C0(void) {
     if (D_000205B0 == 0) {
 
     } else {
-        ((M2C_UNK (*)(s32))((SuVt *)(D_000205B0->vptr))->fn0C)((s32) D_000205B0);
+        ((M2C_UNK (*)(s32))D_000205B0->vptr->fn0C)((s32) D_000205B0);
         func_000003B8((s32) D_000205AC);
     }
     return 0;
@@ -1318,7 +1318,7 @@ void func_00003724(SuPageCtx *arg0) {
         temp_v0 = ((SuUtil54_271 *)arg0)->unk58;
         ((SuUtil54_271 *)arg0)->unk58 = 0;
         ((SuUtil54_271 *)arg0)->unk5C = temp_v0;
-        ((M2C_UNK (*)())((SuVt *)(arg0->vptr))->fn0C)();
+        ((M2C_UNK (*)())arg0->vptr->fn0C)();
         temp_a0 = ((SuUtil54_271 *)arg0)->unk64;
         ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0);
     }
@@ -1331,7 +1331,7 @@ void func_00003724(SuPageCtx *arg0) {
 
     if (arg0 != NULL) {
         arg0->unk58 = 0;
-        ((M2C_UNK (*)())((SuVt *)(arg0->vptr))->fn0C)();
+        ((M2C_UNK (*)())arg0->vptr->fn0C)();
         temp_a0 = ((SuUtilFlags *)arg0)->unk60;
         ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0);
     }

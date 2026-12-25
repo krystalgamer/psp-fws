@@ -839,8 +839,8 @@ void func_00000DBC(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         if (((SpPageFlags *)arg0)->unk61 == 0) {
             func_00006DCC(arg0->unk10, ((SpXmList *)arg0->unk24)->unk334);
-            func_0000D214(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
-            func_0000D1FC(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0));
+            func_0000D214(((s32 (*)(void *))arg0->vptr->fn10)(arg0));
+            func_0000D1FC(((s32 (*)(void *))arg0->vptr->fn10)(arg0));
         }
         func_00001964((s32) arg0, 0x80101001);
     }
@@ -1140,7 +1140,7 @@ s32 func_00001340(SuPageCtx *arg0, s32 arg1) {
         if (((SpPage5C_271 *)arg0)->unk5C == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(((s32 (*)(void *))((SuVt *)(arg0->vptr))->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                var_v1 = func_0000B5E4(((s32 (*)(void *))arg0->vptr->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }

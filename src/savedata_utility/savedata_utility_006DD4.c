@@ -2768,7 +2768,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000DFEC);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000DF74);
 
-s32 func_0000E0F8(void *arg0) {
+s32 func_0000E0F8(SuUtilFlags *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -2776,8 +2776,8 @@ s32 func_0000E0F8(void *arg0) {
         var_v1 = 0x80103002;
         if (arg0 != NULL) {
             var_v1 = 0;
-            if (((SuUtilFlags *)arg0)->unk64 != 0) {
-                var_v1 = func_0000DEEC((s32) (arg0 + 0x64));
+            if (arg0->unk64 != 0) {
+                var_v1 = func_0000DEEC((s32) ((u8 *)arg0 + 0x64));
             }
         }
     }
@@ -3011,7 +3011,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00010914);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void func_00010E64(void *arg0, s32 *arg1, void **arg2) {
+void func_00010E64(SdSaveParam *arg0, s32 *arg1, void **arg2) {
     if (arg1 != NULL) {
         *arg1 = 0;
     }
@@ -3019,12 +3019,12 @@ void func_00010E64(void *arg0, s32 *arg1, void **arg2) {
         *arg2 = NULL;
     }
     if (arg0 != NULL) {
-        if ((func_00010D7C() >= 2) && (((SdSaveParam *)arg0)->unk5EC != 1)) {
+        if ((func_00010D7C() >= 2) && (arg0->unk5EC != 1)) {
             if (arg1 != NULL) {
                 *arg1 |= 2;
             }
             if (arg2 != NULL) {
-                *arg2 = arg0 + 0x5DC;
+                *arg2 = (u8 *)arg0 + 0x5DC;
             }
         } else {
             if (arg1 != NULL) {
