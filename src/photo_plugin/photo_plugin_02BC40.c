@@ -709,7 +709,7 @@ void func_0001ACB0(PhotoObj *obj) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E764((void *) c);
+            func_0001E764((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
@@ -870,7 +870,7 @@ void func_0001B4C4(PhotoObj *obj_2) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E674((void *) c);
+            func_0001E674((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
@@ -907,7 +907,7 @@ void func_0001B718(PhotoObj *obj_2) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E6B4((void *) c);
+            func_0001E6B4((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
@@ -964,10 +964,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 void func_0001B8BC(void) {
     struct Unk_D_00031B84 *temp_s0;
 
-    if ((D_00031B84 == NULL) || (((PhotoObj *)D_00031B84)->unk50 == 0)) {
+    if ((D_00031B84 == NULL) || (D_00031B84->unk50 == 0)) {
         func_0001BD20((s32) D_00031B84);
         temp_s0 = D_00031B84;
-        ((PhotoObj *)temp_s0)->unk50 = Job_Start(0, func_0001C92C, NULL, -1, -1, &func_0001C96C);
+        temp_s0->unk50 = Job_Start(0, func_0001C92C, NULL, -1, -1, &func_0001C96C);
     }
 }
 
@@ -1428,25 +1428,21 @@ VStrC func_0001CA60(const PhStrHolder *h) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001E674(void *arg0) {
-    s32 temp_s0;
+void func_0001E674(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E674(temp_s0);
         operator delete((void *) (temp_s0));
     }
 }
 
-void func_0001E6B4(void *arg0) {
-    s32 temp_s0;
+void func_0001E6B4(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E6B4(temp_s0);
         operator delete((void *) (temp_s0));
     }
@@ -1480,13 +1476,11 @@ s32 func_0001E75C(void) {
     return 1;
 }
 
-void func_0001E764(void *arg0) {
-    s32 temp_s0;
+void func_0001E764(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E764(temp_s0);
         operator delete((void *) (temp_s0));
     }
@@ -2240,7 +2234,7 @@ void func_0001ACB0(PhotoObj *obj) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E764((void *) c);
+            func_0001E764((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
@@ -2409,7 +2403,7 @@ void func_0001B4C4(PhotoObj *obj_2) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E674((void *) c);
+            func_0001E674((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);
@@ -2474,7 +2468,7 @@ void func_0001B718(PhotoObj *obj_2) {
         s32 c = ((PhotoObj *)n)->unk08;
 
         if (c != 0) {
-            func_0001E6B4((void *) c);
+            func_0001E6B4((PhCbNode *) c);
             operator delete((void *) c);
         }
         operator delete((void *) n);

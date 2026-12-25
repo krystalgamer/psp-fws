@@ -156,25 +156,21 @@ VStrC func_0001CA60(const PhStrHolder *h) {
     return VStrC(h->str);
 }
 
-void func_0001E674(void *arg0) {
-    s32 temp_s0;
+void func_0001E674(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E674(temp_s0);
         operator delete((void *) (temp_s0));
     }
 }
 
-void func_0001E6B4(void *arg0) {
-    s32 temp_s0;
+void func_0001E6B4(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E6B4(temp_s0);
         operator delete((void *) (temp_s0));
     }
@@ -208,13 +204,11 @@ s32 func_0001E75C(void) {
     return 1;
 }
 
-void func_0001E764(void *arg0) {
-    s32 temp_s0;
+void func_0001E764(PhCbNode *arg0) {
+    PhCbNode *temp_s0;
 
-    temp_s0 = ((PhotoObj *)arg0)->unk08;
-    if (temp_s0 == 0) {
-
-    } else {
+    temp_s0 = arg0->next;
+    if (__builtin_expect(temp_s0 != NULL, 0)) {
         func_0001E764(temp_s0);
         operator delete((void *) (temp_s0));
     }

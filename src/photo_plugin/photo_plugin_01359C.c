@@ -28,28 +28,28 @@ extern "C" void func_0001359C(PhRbNode **root, PhRbNode *n) {
     c->parent = p;
 }
 
-void func_000135DC(M2C_UNK **arg0, PhotoObj *obj) {
-    M2C_UNK *temp_a2;
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v1;
+void func_000135DC(PhRbNode **arg0, PhRbNode *obj) {
+    PhRbNode *temp_a2;
+    PhRbNode *temp_v0;
+    PhRbNode *temp_v1;
 
-    temp_v1 = (M2C_UNK *)obj->unk04;
-    temp_a2 = (M2C_UNK *)obj->unk00;
-    temp_v0 = (M2C_UNK *)((PhotoObj *)temp_v1)->unk08;
-    obj->unk00 = (s32)(temp_v1);
-    obj->unk04 = (s32)(temp_v0);
-    ((PhotoObj *)temp_v1)->unk08 = (s32)(obj);
+    temp_v1 = obj->left;
+    temp_a2 = obj->parent;
+    temp_v0 = temp_v1->right;
+    obj->parent = temp_v1;
+    obj->left = temp_v0;
+    temp_v1->right = obj;
     if (temp_v0 != NULL) {
-        *temp_v0 = obj;
+        temp_v0->parent = obj;
     }
     if (temp_a2 == NULL) {
         *arg0 = temp_v1;
-    } else if ((M2C_UNK *)((PhotoObj *)temp_a2)->unk04 == obj) {
-        ((PhotoObj *)temp_a2)->unk04 = (s32)(temp_v1);
+    } else if (temp_a2->left == obj) {
+        temp_a2->left = temp_v1;
     } else {
-        ((PhotoObj *)temp_a2)->unk08 = (s32)(temp_v1);
+        temp_a2->right = temp_v1;
     }
-    ((PhotoObj *)temp_v1)->unk00 = (s32)(temp_a2);
+    temp_v1->parent = temp_a2;
 }
 
 Arr_0001362C::Arr_0001362C(const Arr_0001362CAlloc &a) : alloc(a) {
@@ -811,7 +811,7 @@ void func_00022734(PhListModel *s, s32 item) {
             func_00004028((M2C_UNK **) D_00031B40);
         }
         if (D_00031B40 != NULL) {
-            ((PhotoTask *) D_00031B40)->Term();
+            delete D_00031B40;
         }
         D_00031B40 = NULL;
     }
@@ -885,10 +885,10 @@ extern "C" bool func_000136B8(struct Self136B8 *obj, s32 dir, bool wrapOrAuto) {
             paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
             if (sc != 0) {
                 if (D_00031DEC != 0) {
-                    ((vsh::MessageDialog *) D_00031DEC)->HideDelete();
+                    D_00031DEC->HideDelete();
                 }
                 WStr136B8 s((dir > 0) ? scePaf_BB3CBD19(D_00031B30, D_00030E04, -1) : scePaf_BB3CBD19(D_00031B30, D_00030E1C, -1));
-                D_00031DEC = sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
+                D_00031DEC = (vsh::MessageDialog *) sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
             }
         }
         return false;
@@ -1062,9 +1062,9 @@ void Self13D8C::UpdateClock(Item13D8C *prev, Item13D8C *cur) {
             float zHour = -((float) (h * 60 + tCur.minute) * 3.141592741f) / 360.0f;
 
             wMin->SetRot_ontimer(vec4(0.0f, 0.0f, zMin, 1.0f), 0, 0);
-            ((paf::PhHandler *) wMin)->KillTimerCB(0x1000006);
+            wMin->KillTimerCB(0x1000006);
             wHour->SetRot_ontimer(vec4(0.0f, 0.0f, zHour, 1.0f), 0, 0);
-            ((paf::PhHandler *) wHour)->KillTimerCB(0x1000006);
+            wHour->KillTimerCB(0x1000006);
             func_000248FC(tCur.month, 0.0f);
             ((void (*)(void *, const DateTime13D8C *, s32)) func_00024004)(self, &tCur, 0);
         }
@@ -1395,19 +1395,19 @@ extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F6C);
     if (w4 != 0) {
         if (D_000256E8 == 1) {
-            ((PhW24298 *) w4)->f1FE = 1;
-            ((PhW24298 *) w4)->f1FF = 1;
+            w4->unk1FE = 1;
+            w4->unk1FF = 1;
             w4->UpdateCameras();
         } else {
-            ((PhW24298 *) w4)->f1FE = 0;
-            ((PhW24298 *) w4)->f1FF = 0;
+            w4->unk1FE = 0;
+            w4->unk1FF = 0;
             w4->UpdateCameras();
         }
     }
 
     paf::PhWidget *w5 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E64);
     if (w5 != 0) {
-        vec4 *p320 = &((PhW24298 *) w5)->v320;
+        vec4 *p320 = (vec4 *)&w5->unk320;
         vec4 p = *p320;
         if (D_000256E8 == 1) {
             w5->SetSize(vec4(145.0f, p.y, p.z, 1.0f));

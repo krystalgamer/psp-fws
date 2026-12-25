@@ -74,6 +74,9 @@ public:
     void SetLabelAlpha(float alpha, float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     void ItemScale(int item, const vec4 &scale, float time, float delay);
+    s32 count;
+    u8 pad334[8];
+    s32 focused;
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -1245,7 +1248,11 @@ Str_000038CC FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
 #endif
 
 struct Unk_D_00031B40 {
+#ifdef __cplusplus
+    virtual ~Unk_D_00031B40();
+#else
     s32 unk0;
+#endif
     s32 unk4;
     s32 unk8;
     s32 unkC;
@@ -2980,8 +2987,7 @@ struct PhListOwner2 {
 
 #ifdef __cplusplus
 /* an object with its list widget at +0x4 and its item list at +0x8 (real class unknown) */
-struct PhListView {
-    s32 unk0;
+struct PhListView : public PhotoListener {
     paf::PhXmList *list;
     PhItemList *items;
     void OnItemEvent(s32 x, void *ev, s32 y);
@@ -3961,8 +3967,13 @@ extern M2C_UNK D_00031750;
 extern f32 D_00031AE8;
 extern s32 D_00031AEC;
 extern paf::View *D_00031B30;
+#ifdef __cplusplus
+extern PhListView *D_00031B38;
+extern PhListView *D_00031B3C;
+#else
 extern void *D_00031B38;
 extern void *D_00031B3C;
+#endif
 extern struct Unk_D_00031B40 *D_00031B40;
 extern s32 D_00031B44;
 extern PhotoTask *D_00031B48;
@@ -3979,7 +3990,11 @@ extern void *D_00031C48;
 #endif
 extern s8 D_00031C5F;
 extern s32 D_00031DE0;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00031DEC;
+#else
 extern s32 D_00031DEC;
+#endif
 extern s32 D_00031DF0;
 extern s32 D_00031E04;
 extern s32 D_00031E08;
@@ -4542,7 +4557,7 @@ void func_00013514(M2C_UNK **arg0);
 void func_0001353C(M2C_UNK **arg0);
 void func_00013564(M2C_UNK **arg0);
 void func_00013574(M2C_UNK **arg0);
-void func_000135DC(M2C_UNK **arg0, PhotoObj *obj);
+void func_000135DC(PhRbNode **arg0, PhRbNode *obj);
 void func_0001361C(VecHeader *arg0);
 void func_0001366C(s32 arg0);
 void func_00013688(PhotoObj *obj);
@@ -4741,8 +4756,8 @@ VStrC func_0001E5D8(const PhStrHolder *h);
 #endif
 void func_0001E614(s32 **arg0);
 void func_0001E63C(s32 **arg0);
-void func_0001E674(void *arg0);
-void func_0001E6B4(void *arg0);
+void func_0001E674(PhCbNode *arg0);
+void func_0001E6B4(PhCbNode *arg0);
 s32 func_0001E6F4(void);
 s32 func_0001E6FC(PhotoVer150M12 *arg0);
 s32 func_0001E70C(PhotoVer150M12 *arg0);
@@ -4750,7 +4765,7 @@ void func_0001E714(void);
 void func_0001E71C(void **arg0);
 void func_0001E740(void);
 s32 func_0001E75C(void);
-void func_0001E764(void *arg0);
+void func_0001E764(PhCbNode *arg0);
 s32 func_0001E7A4(void);
 void func_0001E7AC(M2C_UNK **arg0);
 void func_0001E7D4(M2C_UNK **arg0);

@@ -968,7 +968,8 @@ void Unk_D_00031B40::Pan(s32 dir) {
             if (w2 == 0) {
                 return;
             }
-            vec4 scale = ((Widget17ECC *) w2)->GetScale();
+            const vec4 &sc = w2->scale;
+            vec4 scale = sc;
             float step = 20.0f / scale.x;
             switch (dir) {
                 case 0:
@@ -4462,7 +4463,7 @@ extern "C" s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3) {
     func_00010BC8(0xA);
     if (D_00031B38 == 0) {
         PhMainList *p = new PhMainList(0);
-        D_00031B38 = p;
+        D_00031B38 = (PhListView *) p;
         p->Init(D_000248E8, a1);
     }
 
@@ -4471,7 +4472,7 @@ extern "C" s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3) {
             DirC2A8 *parent = item->parent;
             if (D_00031B3C == 0) {
                 PhSubListC2A8 *p = new PhSubListC2A8((s32) D_00031B38);
-                D_00031B3C = p;
+                D_00031B3C = (PhListView *) p;
                 func_0000E2CC((PhListOwner2 *) p, (PhAsyncLoader *) parent, a1);
             }
             for (u32 i = 0; i < ((DirC2A8 *) D_000248E8)->v14(); i++) {
@@ -4516,16 +4517,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C2A8);
 
 void func_0000C548(bool f) {
     if (D_00031B3C != NULL) {
-        func_0000E904(D_00031B3C, f);
+        func_0000E904((PhListOwner2 *) D_00031B3C, f);
         if (D_00031B3C != NULL) {
-            ((PhotoTask *) D_00031B3C)->Term();
+            delete D_00031B3C;
         }
         D_00031B3C = NULL;
     }
     if (D_00031B38 != NULL) {
         func_0000F680(D_00031B38, f);
         if (D_00031B38 != NULL) {
-            ((PhotoTask *) D_00031B38)->Term();
+            delete D_00031B38;
         }
         D_00031B38 = NULL;
     }
@@ -4752,7 +4753,7 @@ void func_0000CD38(PhListPage *pg, bool anim) {
     float t = 0.0f;
     if (anim) {
         paf::PhXmList *list = pg->list;
-        s32 idx = ((PhotoObj *)list)->unk330 != 0 ? ((PhotoObj *)list)->unk33C : -1;
+        s32 idx = list->count != 0 ? list->focused : -1;
         vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
         pg->list->IconMove(idx, v, 200.0f, 0.0f, false);
         t = 200.0f;
@@ -5246,19 +5247,13 @@ struct ObjDA8C {
     virtual void vfuncC(void (*)(s32, void *), void *);
     virtual s32 vfunc10();
 };
-struct XmListDA8C {
-    u8 pad[0x330];
-    s32 count;
-    u8 pad334[8];
-    s32 focused;
-};
 struct NodeDA8C {
-    XmListDA8C *list;
-    void *dlg;
+    paf::PhXmList *list;
+    vsh::MessageDialog *dlg;
 };
 struct ArgDA8C {
     s32 pad0;
-    XmListDA8C *list;
+    paf::PhXmList *list;
 };
 
 extern "C" void func_0000DA8C(struct ArgDA8C *arg) {
@@ -5306,7 +5301,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E66C);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 struct NodeE974 {
-    XmListDA8C *list;
+    paf::PhXmList *list;
     s32 status;
 };
 
@@ -5321,7 +5316,7 @@ extern const char D_000304A4[];
 extern "C" void func_0000E974(s32 status, struct NodeDA8C *node) {
     vsh::BusyIcon_Dec();
     if (node->dlg != 0) {
-        ((vsh::MessageDialog *) node->dlg)->HideDelete();
+        node->dlg->HideDelete();
     }
 
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00022E94));
@@ -5331,7 +5326,7 @@ extern "C" void func_0000E974(s32 status, struct NodeDA8C *node) {
         case 0: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F0C, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            node->list->ItemScale(focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
             paf::PhWidget *w = D_00031B30->FindWidget(D_00023F20);
             if (w != 0) {
                 w->HideFade(200.0f, true, 0);
@@ -5341,28 +5336,28 @@ extern "C" void func_0000E974(s32 status, struct NodeDA8C *node) {
         case 1: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F34, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 2: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F54, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 3: {
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            ((paf::PhWidget *) node->list)->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (focused << 16) | 1);
-            ((paf::PhWidget *) node->list)->SetTexture(D_00031B30->GetTexture(D_000304A4), focused << 16);
+            node->list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (focused << 16) | 1);
+            node->list->SetTexture(D_00031B30->GetTexture(D_000304A4), focused << 16);
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F74, -1));
-            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         case 4:
         default: {
             msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F90, -1));
             s32 focused = (node->list->count != 0) ? node->list->focused : -1;
-            ((paf::PhXmList *)(node->list))->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             break;
         }
         }
@@ -6176,28 +6171,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000134F4);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001359C);
 
-void func_000135DC(M2C_UNK **arg0, PhotoObj *obj) {
-    PhotoObj *temp_a2;
-    M2C_UNK *temp_v0;
-    PhotoObj *temp_v1;
+void func_000135DC(PhRbNode **arg0, PhRbNode *obj) {
+    PhRbNode *temp_a2;
+    PhRbNode *temp_v0;
+    PhRbNode *temp_v1;
 
-    temp_v1 = (PhotoObj *)obj->unk04;
-    temp_a2 = (PhotoObj *)obj->unk00;
-    temp_v0 = (M2C_UNK *)temp_v1->unk08;
-    obj->unk00 = (s32)(temp_v1);
-    obj->unk04 = (s32)(temp_v0);
-    temp_v1->unk08 = (s32)(obj);
+    temp_v1 = obj->left;
+    temp_a2 = obj->parent;
+    temp_v0 = temp_v1->right;
+    obj->parent = temp_v1;
+    obj->left = temp_v0;
+    temp_v1->right = obj;
     if (temp_v0 != NULL) {
-        *temp_v0 = obj;
+        temp_v0->parent = obj;
     }
     if (temp_a2 == NULL) {
-        *arg0 = (M2C_UNK *)temp_v1;
-    } else if ((PhotoObj *)temp_a2->unk04 == obj) {
-        temp_a2->unk04 = (s32)(temp_v1);
+        *arg0 = temp_v1;
+    } else if (temp_a2->left == obj) {
+        temp_a2->left = temp_v1;
     } else {
-        temp_a2->unk08 = (s32)(temp_v1);
+        temp_a2->right = temp_v1;
     }
-    temp_v1->unk00 = (s32)(temp_a2);
+    temp_v1->parent = temp_a2;
 }
 
 void func_0001361C(VecHeader *arg0) {
@@ -7642,7 +7637,7 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
 
     if (it != NULL && it->IsBusy() == 1) {
         PhSubList *s = new PhSubList((s32) o);
-        D_00031B3C = s;
+        D_00031B3C = (PhListView *) s;
         func_0000E2CC((PhListOwner2 *) s, (PhAsyncLoader *) it, true);
     } else {
         ((void (*)(PhListOwner2 *, s32, s32, s32))func_0000CE48)(o, a, b, c);
@@ -8074,8 +8069,8 @@ void func_00010FE0(void) {
 extern const char D_00022B0C[];
 extern "C" float sce_paf_private_cosf(float);
 paf::View *D_00031B30;
-void *D_00031B38;
-void *D_00031B3C;
+PhListView *D_00031B38;
+PhListView *D_00031B3C;
 struct Unk_D_00031B40 *D_00031B40;
 s32 D_00031B44;
 PhotoTask *D_00031B48;
