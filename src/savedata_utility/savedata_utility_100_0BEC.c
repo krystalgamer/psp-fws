@@ -55,7 +55,7 @@ void func_00000D7C(void) {
     func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, job, 2);
 }
 
-s32 func_00000E3C(void *arg0, s32 arg1) {
+s32 func_00000E3C(SuPageCtx *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
@@ -64,7 +64,7 @@ s32 func_00000E3C(void *arg0, s32 arg1) {
         temp_v0 = func_00000F90((struct SdObj_0F90 *)arg0, func_000008C0(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
-            var_v1 = ((SuPageCtx *) arg0)->DispatchMode();
+            var_v1 = arg0->DispatchMode();
         }
     }
     return var_v1;
@@ -409,7 +409,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                     paf::PhXmList *list = obj->list38;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
-                    ((paf::PhWidget *)list)->UpdateCameras();
+                    list->UpdateCameras();
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                     if (__builtin_expect(root != 0, 0)) {
                         func_00004974(root, (SuPageCtx *)obj, false);
@@ -476,15 +476,15 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
 }
 
 void func_000015C0(SuListItem *arg0) {
-    func_0000FE18(arg0->entry);
+    func_0000FE18((Class_000202C8 *)arg0->entry);
     D_000205B4 = 0;
 }
 
-void func_00001438(void *arg0, u32 err) {
+void func_00001438(SuPageCtx *arg0, u32 err) {
     SuPageCtx *g = D_000205B0;
     s32 r = func_00001CA4(err, func_000008C0(arg0));
-    ((SdSaveParam *)g->unk54)->result = r;
-    func_0000ADC4((s32) ((SuPageCtx *)(arg0))->jobMgr, (s32) func_000015C0, (s32) arg0, 0);
+    g->unk54->result = r;
+    func_0000ADC4((SuJobCtx *) arg0->jobMgr, (void (*)(void *, void *)) func_000015C0, arg0, 0);
 }
 
 extern "C" s32 func_00001A98(s32 err) {
@@ -770,9 +770,9 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
 s32 SuPageCtx::SetupList() {
     s32 n;
     s32 lim;
-    void *p = this->unk54;
+    SdSaveParam *p = this->unk54;
 
-    n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -829,13 +829,13 @@ s32 func_00002738(struct Sd2738 *o) {
 s32 SuPageCtx::PopulateList() {
     s32 n;
     s32 idx;
-    void *p = this->unk54;
-    void *x;
+    SdSaveParam *p = this->unk54;
+    SuDialogFlag *x;
 
-    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])((SdSaveParam *)p)->unk60);
+    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
     x = this->unk24;
-    if (((SuDialogFlag *)x)->unk29 != 0 && ((SuDialogFlag *)x)->unk20 == 1) {
-        n = func_00008AA0(x);
+    if (x->unk29 != 0 && x->unk20 == 1) {
+        n = func_00008AA0((SuStateObj *)x);
     }
     func_00007ED4((SuPageCtx *)this->pageMgr);
     if (n > 0) {
@@ -912,7 +912,7 @@ extern const float D_0001F4AC;
 
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
     s32 n = func_00008F10((SuStateObj *)(o->unk28));
-    s32 m = ((paf::PhXmList *)o->unk38)->unk334;
+    s32 m = o->unk38->unk334;
     if (n < m) {
         void *t = o->unk20;
         func_0000F38C(t, func_00008F10((SuStateObj *)(o->unk28)));
@@ -938,15 +938,15 @@ s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
 
 extern const float D_0001F4AC = 200.0f;
 
-s32 func_00002C84(SuStateObj *arg0, s32 arg1) {
+s32 func_00002C84(SuPageCtx *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
 #if FW_VERSION == 100
-        var_v1 = ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+        var_v1 = arg0->table->Load(0, 0x800);
 #else
-        var_v1 = func_00009010((SuTable10 *)arg0->unk28, 0, 0x800);
+        var_v1 = func_00009010(arg0->table, 0, 0x800);
 #endif
     }
     return var_v1;

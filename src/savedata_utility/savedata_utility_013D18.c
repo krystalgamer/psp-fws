@@ -303,7 +303,7 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
     }
     r = func_00016C7C(l, idx);
     if (r != 0 && func_0000BA10((SuStateObj *)(r)) != 0
-        && func_0000BA10((SuStateObj *)(((SuJobCtx *)obj->pageMgr)->unk50)) != 0) {
+        && func_0000BA10((SuStateObj *)(obj->pageMgr->unk50)) != 0) {
         func_0000CC04(w, (SuCC04Obj *)obj);
         w->KillTimerCB(0xCA);
     }
@@ -608,7 +608,7 @@ struct Ctx_D338 {
     u8 pad0[0x18];
     void *f18;
     u8 pad1C[4];
-    Class_00025348 *f20;
+    Mgr_D338 *f20;
     u8 pad24[0x14];
     XmList_D338 *f38;
     u8 pad3C[0x14];
@@ -619,7 +619,7 @@ struct Ctx_D338 {
 struct Ctx_D48C;
 extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
 void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
-    Class_00025348 *mgr = ctx->f20;
+    Class_00025348 *mgr = (Class_00025348 *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
     if (e == 0) return;
@@ -628,17 +628,17 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) 
     if (func_0000ABD8((SuStateObj *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
-        s32 cur = ((Mgr_D338 *)ctx->f20)->f50->f10;
+        s32 cur = ctx->f20->f50->f10;
         if (cur != ctx->f38->getIdx()) goto kill;
     }
-    if (func_0000BA10((SuStateObj *)(((Mgr_D338 *)ctx->f20)->f50)) == 0) return;
+    if (func_0000BA10((SuStateObj *)(ctx->f20->f50)) == 0) return;
     if (func_0000BA10((SuStateObj *)(e)) == 0) return;
     if (d->f10 != 1) goto kill;
     if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
     {
-        s32 cur2 = ((Mgr_D338 *)ctx->f20)->f50->f10;
+        s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000D48C((s32)w, (Ctx_D48C *)ctx, ((Mgr_D338 *)ctx->f20)->f50->f18);
+            func_0000D48C((s32)w, (Ctx_D48C *)ctx, ctx->f20->f50->f18);
         }
     }
 kill:

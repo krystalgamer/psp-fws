@@ -2072,7 +2072,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001EA4);
 
 #if FW_VERSION == 100
 void func_00001EA4(SuListItem *arg0) {
-    func_000101F8(arg0->entry);
+    func_000101F8((Class_000201C8 *)arg0->entry);
     D_00020A24 = 0;
 }
 #endif

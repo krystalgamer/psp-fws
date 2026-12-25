@@ -124,7 +124,7 @@ typedef struct SuListItem {
     s32 id;
     s32 unk14;
     s32 unk18;
-    void *entry;
+    SdSaveEntry *entry;
 } SuListItem;
 
 typedef struct SuVec {
@@ -235,7 +235,11 @@ typedef struct SuIconSlot {
 
 typedef struct SuJobCtx {
     void *vptr;
+#ifdef __cplusplus
+    struct SuPageCtx *unk04;
+#else
     void *unk04;
+#endif
     s32 unk08;
     s32 unk0C;
     s32 unk10;
@@ -454,8 +458,8 @@ struct SuListPage {
     u8 pad14[0x24];
     SuPageCtx *ctx;
     u8 pad3C[0x14];
-    void *unk50;
-    u8 pad54[4];
+    SdPreviewLoader *unk50;
+    s32 unk54;
     SuStateObj *unk58;
     SuStateObj *unk5C;
     void AddTimerWidget(paf::PhWidget *w, s32 a3);
@@ -489,7 +493,7 @@ struct SuPageCtx {
     u8 unk51;
     bool unk52;
     u8 pad53;
-    void *unk54;
+    SdSaveParam *unk54;
     s32 unk58;
     void *unk5C;
 

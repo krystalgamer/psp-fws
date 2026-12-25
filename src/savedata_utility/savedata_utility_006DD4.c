@@ -118,14 +118,14 @@ s32 func_000082A4(s32 arg0) {
     return 0;
 }
 
-s32 func_000082C4(SuStateObj *arg0, s32 arg1) {
+s32 func_000082C4(SuUtilBitset *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk04 - 1) >= arg1) {
-        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (arg0->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
@@ -2034,22 +2034,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000C370(void *o, u8 flag) {
-    SuPageCtx *q = (SuPageCtx *)(((SuPageCtx *)o)->list);
+s32 func_0000C370(SuListPage *o, u8 flag) {
+    SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
     Class_00025348 *c = ((Class_00025348 *)q->pageMgr);
     s32 idx;
-    void *obj;
+    SuJobCtx *obj;
     s32 job;
     idx = p->itemCount != 0 ? p->curIndex : -1;
-    obj = func_00016C7C(c, idx);
+    obj = (SuJobCtx *)func_00016C7C(c, idx);
     if (obj == 0) {
         return 0;
     }
     func_0000B978((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (M2C_UNK *) func_00007B20, o, -1, -1, (M2C_UNK *) func_00007E0C) : Job_Start(0, (M2C_UNK *) func_00007A34, o, -1, -1, (M2C_UNK *) func_00007E0C);
-    func_000126C0(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr, job);
-    ((SuJobCtx *)obj)->unk0C = job;
+    func_000126C0(o->ctx->jobMgr, job);
+    obj->unk0C = job;
     return 1;
 }
 #else
@@ -2083,7 +2083,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) ((u8 *) q->unk54 + 0x584));
     func_00006064(u, (void *) ((s32)q->unk54 + 0x80));
     func_0000B978((SuStateObj *)(r), 8);
-    func_000086FC((s32)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
+    func_000086FC((s32)a0->unk50, (s32)q->unk54);
     return 0;
 }
 #endif
@@ -2103,13 +2103,13 @@ struct Su7B20Item {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad14[8];
-    void *unk1C;
+    SdSaveEntry *unk1C;
 };
 struct Su7B20Obj {
     u8 pad0[0x38];
     void *unk38;
     u8 pad3C[0x14];
-    void *unk50;
+    SdPreviewLoader *unk50;
 };
 s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
     SuPageCtx *o = (SuPageCtx *)(obj->unk38);
@@ -2144,10 +2144,10 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
             return 0;
         }
     }
-    void *p1c2 = item->unk1C;
+    SdSaveEntry *p1c2 = item->unk1C;
     s32 id = item->unk10;
-    void *w50 = obj->unk50;
-    ((SdPreviewLoader *) w50)->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)p1c2)->name, id);
+    SdPreviewLoader *w50 = obj->unk50;
+    w50->CalcDirSize((s32)obj->unk38, (s32) p1c2->name, id);
     return r;
 }
 #elif FW_VERSION < 282
@@ -2276,7 +2276,7 @@ extern "C" s32 func_00007ED4(SuPageCtx *obj) {
     q = (SuPageCtx *) obj->list;
     {
         void *u = ((SuListItem *)(obj->unk58))->entry;
-        Su7848_6 *info = (Su7848_6 *)((SdSaveParam *)q->unk54)->newData;
+        Su7848_6 *info = (Su7848_6 *)q->unk54->newData;
         func_0000E818((SuStateObj *)(u), 3);
         func_0000B978((SuStateObj *)(obj->unk58), 4);
         if (info != 0) {
@@ -2456,13 +2456,13 @@ void func_0000D5FC(void *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_0000D678(void *arg0) {
+s32 func_0000D678(SuUtil38_M32 *arg0) {
     s32 var_a2;
 
     var_a2 = 1;
-    if (((SuUtil38_M32 *)arg0)->unk40 != NULL) {
+    if (arg0->unk40 != NULL) {
         func_0000D5FC(arg0);
-        if ((func_0000BA10((SuStateObj *)(((SuUtil38_M32 *)arg0)->unk40)) != 0) || (var_a2 = 0, (((SuStateObj *)((SuUtil38_M32 *)arg0)->unk40)->unk08 == 1))) {
+        if ((func_0000BA10(arg0->unk40) != 0) || (var_a2 = 0, (arg0->unk40->unk08 == 1))) {
             var_a2 = func_000117A8((s32) arg0) != 0;
         }
     }
@@ -2471,12 +2471,12 @@ s32 func_0000D678(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000819C(void *arg0, void *arg1) {
+s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1) {
     s32 x = ((SuWidget *)(arg1))->unk1CC;
-    func_00004974((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
-    ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
+    func_00004974((paf::PhWidget *) x, arg0->ctx, 0);
+    arg1->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F920, func_0000827C, arg0);
+    arg1->SetTimeout(0x6E, D_0001F920, func_0000827C, arg0);
 }
 #endif
 

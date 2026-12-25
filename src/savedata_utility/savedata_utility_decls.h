@@ -1044,7 +1044,7 @@ typedef struct SuUtil38_M32 {
     u8 pad0[0x38 + LAYOUT_271_M32];
     s32 unk38;
     s32 unk3C;
-    void *unk40;
+    struct SuStateObj *unk40;
 } SuUtil38_M32;
 
 typedef struct SuUtilDlg103 {
@@ -1090,7 +1090,10 @@ typedef struct SuUtilFlag51_250 {
 } SuUtilFlag51_250;
 
 typedef struct SuUtilBitset {
-    u8 pad0[0x14];
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    u8 pad0C[8];
     u32 bits[1];
 } SuUtilBitset;
 
@@ -2693,7 +2696,7 @@ M2C_UNK func_00000CC8(void *);
 s32 func_00000D58(struct Unk_func_00000D58_0 *arg0);
 s32 func_00000D74(SuUtil1C_271 *arg0);
 void func_00000D7C(void);
-s32 func_00000E3C(void *arg0, s32 arg1);
+s32 func_00000E3C(SuPageCtx *arg0, s32 arg1);
 #if FW_VERSION == 100
 struct Su0EA4;
 void func_00000EA4(s32, struct Su0EA4 *, s32, s32);
@@ -2705,7 +2708,7 @@ struct SdObj_0F90;
 s32 func_00000F90(struct SdObj_0F90 *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
-void func_00001438(void *arg0, u32 err);
+void func_00001438(SuPageCtx *arg0, u32 err);
 void func_00001470(void);
 void func_00001478(SuWidget * arg0, SuEventArg *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
@@ -2760,7 +2763,7 @@ void func_00002AD8(SuPageCtx *arg0);
 void func_00002AF4(s32 arg0);
 s32 func_00002B10(SuStateObj *arg0, s32 arg1);
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b);
-s32 func_00002C84(SuStateObj *arg0, s32 arg1);
+s32 func_00002C84(SuPageCtx *arg0, s32 arg1);
 #if FW_VERSION == 100
 struct Su2CD0;
 void func_00002CD0(s32 a, struct Su2CD0 *o, s32 job, s32 result);
@@ -2929,15 +2932,15 @@ void func_00007CA0(M2C_UNK **arg0);
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag);
 extern "C" s32 func_00007ED4(SuPageCtx *o);
 void func_00008134(s32 **arg0);
-s32 func_0000819C(void *arg0, void *arg1);
+s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1);
 void func_00008210(SuListPage *o);
 void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_0000D338(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_D338 *ctx);
 extern const float D_0001F924;
 s32 func_000082A4(s32 arg0);
-s32 func_000082C4(SuStateObj *arg0, s32 arg1);
+s32 func_000082C4(SuUtilBitset *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
-s32 func_00008754(SuStateObj *arg0, s32 arg1);
+s32 func_00008754(SuUtilBitset *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
 #else
@@ -3021,7 +3024,7 @@ s32 func_0000A9AC(void);
 #endif
 void InputDevice_PspPad_Lock(void);
 void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b);
+void func_0000ADC4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
 void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);
 s32 func_0000AEF0(s32, s32);
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2);
@@ -3067,7 +3070,7 @@ M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(SdPreviewLoader *o, s32 job);
 #if FW_VERSION == 100
-void func_0000BDD0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3);
+void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
 #endif
@@ -3083,7 +3086,7 @@ s32 func_0000C0F8(struct SuC0F8Obj *, M2C_UNK, s32);
 void func_0000C258(void *arg0, s32 arg1);
 void func_0000C294(M2C_UNK **arg0);
 void func_0000C2A4(M2C_UNK **arg0);
-s32 func_0000C370(void *o, u8 flag);
+s32 func_0000C370(SuListPage *o, u8 flag);
 s32 func_0000C620(SuStateObj *arg0);
 s32 func_0000C698(void);
 void func_0000C69C(s32 arg0);
@@ -3143,7 +3146,7 @@ s32 func_0000D580(SuStateObj *arg0, s32 arg1);
 s32 func_0000D588(struct Unk_func_0000D588_0 *arg0);
 void func_0000D5FC(void *arg0);
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx);
-s32 func_0000D678(void *arg0);
+s32 func_0000D678(SuUtil38_M32 *arg0);
 s32 func_0000D828(void *);
 void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx);
 void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p);

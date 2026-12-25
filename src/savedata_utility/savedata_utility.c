@@ -474,7 +474,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 271)
 s32 func_000008C0(void *arg0) {
-    return ((SdSaveParam *)((SuPageCtx *)(arg0))->unk54)->mode;
+    return ((SuPageCtx *)(arg0))->unk54->mode;
 }
 #endif
 
@@ -873,7 +873,7 @@ s32 func_000015A4(SdPreviewLoader *arg0) {
     u8 temp_v1;
 
     var_a0 = 0x80101008;
-    temp_v1 = ((SuUtilFlags *)((SuPageCtx *)arg0->owner)->jobMgr)->unk24;
+    temp_v1 = ((SuUtilFlags *)arg0->owner->jobMgr)->unk24;
     if (((temp_v1 >> 2) & 1) == 0) {
         var_a0 = 0x80101005;
         if ((temp_v1 & 1) == 0) {
@@ -890,7 +890,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000015F0);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 s32 func_000015F0(SdPreviewLoader *arg0) {
-    u8 f = ((SuUtilFlags *)((SuPageCtx *)arg0->owner)->jobMgr)->unk24;
+    u8 f = ((SuUtilFlags *)arg0->owner->jobMgr)->unk24;
     s32 ret = 0x80101008;
 
     if (((f >> 2) & 1) == 0) {
@@ -2393,28 +2393,28 @@ void func_00003F08(s32 arg0) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_00008754(SuStateObj *arg0, s32 arg1) {
+s32 func_00008754(SuUtilBitset *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk04 - 1) >= arg1) {
-        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (arg0->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-s32 func_00008754(SuStateObj *arg0, s32 arg1) {
+s32 func_00008754(SuUtilBitset *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk08 - 1) >= arg1) {
-        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (arg0->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
