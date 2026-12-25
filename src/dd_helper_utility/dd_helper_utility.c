@@ -154,8 +154,8 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000005A8);
 
 #if FW_VERSION >= 350
 void func_000005A8(void) {
-    ((paf::View *) (D_00006F3C))->paf::View::PageOpen((char const*) (&D_00004770), 0, 0);
-    ((paf::View *) (D_00006F3C))->paf::View::PageActivate((char const*) (&D_00004770));
+    D_00006F3C->PageOpen((char const*) (&D_00004770), 0, 0);
+    D_00006F3C->PageActivate((char const*) (&D_00004770));
 }
 #endif
 
@@ -171,12 +171,12 @@ void func_00000558(void) {
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000574);
 
 #if FW_VERSION < 350
-void func_00000580(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004B08));
+void func_00000580(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00004B08));
 }
 #else
-void func_00000580(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00006ECC));
+void func_00000580(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00006ECC));
 }
 #endif
 

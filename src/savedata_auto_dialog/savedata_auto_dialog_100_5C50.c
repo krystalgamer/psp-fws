@@ -36,9 +36,9 @@ template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::oper
     return *this;
 }
 
-void func_00005CE8(VList *l, void *const *v) {
+void func_00005CE8(VList *l, Class_000200B8_2 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **slot = &n->value;
+    Class_000200B8_2 **slot = &n->value;
 
     if (slot != 0) {
         *slot = *v;
@@ -50,9 +50,9 @@ void func_00005CE8(VList *l, void *const *v) {
     l->head->next = n;
 }
 
-void func_00005D68(VList *l, void *const *v) {
+void func_00005D68(VList *l, Class_000200B8_2 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **slot = &n->value;
+    Class_000200B8_2 **slot = &n->value;
 
     if (slot != 0) {
         *slot = *v;

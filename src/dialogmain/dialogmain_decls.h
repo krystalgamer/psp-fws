@@ -634,8 +634,8 @@ extern s32 D_000080C4;
 extern u8 D_00008100[];
 extern DialogState *D_00008204;
 extern paf::View *D_00008240;
-extern s32 D_00008244;
-extern s32 D_00008248;
+extern paf::View *D_00008244;
+extern paf::View *D_00008248;
 extern s32 D_00008278;
 extern s32 D_0000827C;
 extern func_ptr D_00008488[];
@@ -866,7 +866,7 @@ extern s32 D_00009F8C;
 extern s32 D_00009F90;
 extern s32 D_00009F94;
 extern paf::View *D_0000A280;
-extern s32 D_0000A284;
+extern paf::View *D_0000A284;
 #ifdef __cplusplus
 extern paf::View *D_0000A288;
 #endif

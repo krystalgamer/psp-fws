@@ -3185,10 +3185,7 @@ s32 bpf_setif(struct bpf_d *d, struct ifreq *ifr) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00004430(struct ifnet *ifp, struct ifreq *ifr) {
-    ((PspNetIfreqName *)ifr)->w[0] = ((PspNetIfpName *)ifp)->name[0];
-    ((PspNetIfreqName *)ifr)->w[1] = ((PspNetIfpName *)ifp)->name[1];
-    ((PspNetIfreqName *)ifr)->w[2] = ((PspNetIfpName *)ifp)->name[2];
-    ((PspNetIfreqName *)ifr)->w[3] = ((PspNetIfpName *)ifp)->name[3];
+    __builtin_memcpy(ifr->ifr_name, ifp->if_xname, 16);
 }
 #endif
 

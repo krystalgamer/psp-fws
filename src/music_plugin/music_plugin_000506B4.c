@@ -38,7 +38,7 @@ s32 func_00050914(s32 arg0) {
 
     temp_s1 = arg0 + 0x14;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0xC, 4U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0xC), 4U);
     func_0002DC98(temp_s1);
     return 0;
 }
@@ -48,7 +48,7 @@ s32 func_00050964(s32 arg0) {
 
     temp_s1 = arg0 + 0x14;
     func_0002DC5C(temp_s1);
-    func_0002DA7C(arg0 + 0xC, 4U);
+    func_0002DA7C((MusicMainObj *)(arg0 + 0xC), 4U);
     func_0002DC98(temp_s1);
     return 0;
 }

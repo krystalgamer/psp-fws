@@ -3212,14 +3212,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000027F0);
 
 #if FW_VERSION == 103
 void func_0000285C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_0000286C();
     vshMeRpcLock();
     func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
     vshMeRpcUnlock();
     func_00002950();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3229,12 +3227,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000285C);
 
 #if FW_VERSION == 103
 void func_000028B0(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0001DC50);
     D_0001DC50 = 0;
     func_0000286C();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3284,31 +3280,25 @@ s32 func_00009704(void) {
 
 #if FW_VERSION >= 350
 void vsh_EBF37120(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(3);
     func_00009704();
     sceAtracReinit(2, 2);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_CA0FB42F(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(1);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_EB0F68C2(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(4);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3383,45 +3373,37 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_58925420);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void vsh_78A67F41(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_0000286C();
     vshMeRpcLock();
     func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
     vshMeRpcUnlock();
     func_00002950();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_000028EC(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00020930);
     D_00020930 = 0;
     func_0000286C();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00002AA0(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_00020934 = func_00002750("flash0:/kd/usbstor.prx", 0);
     D_00020938 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
     D_0002093C = func_00002750("flash0:/kd/usbstorms.prx", 0);
     D_00020940 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION == 103
 void func_00002AA0(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0001DC54 = func_00002750("flash0:/kd/usbstor.prx", 0);
     D_0001DC58 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
     D_0001DC5C = func_00002750("flash0:/kd/usbstorms.prx", 0);
     D_0001DC60 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3431,8 +3413,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00002AA0);
 
 #if FW_VERSION == 103
 void func_00002974(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0001DC60);
     D_0001DC60 = 0;
     func_000095F0(D_0001DC5C);
@@ -3441,7 +3422,6 @@ void func_00002974(void) {
     D_0001DC58 = 0;
     func_000095F0(D_0001DC54);
     D_0001DC54 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3451,10 +3431,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00002974);
 
 #if FW_VERSION == 103
 void func_000029F8(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0001DC64 = func_00002750("flash0:/kd/lflash_fatfmt.prx", 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3464,11 +3442,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000029F8);
 
 #if FW_VERSION == 103
 void func_00002A34(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0001DC64);
     D_0001DC64 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3504,8 +3480,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019C5C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000029B8(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00020940);
     D_00020940 = 0;
     func_000095F0(D_0002093C);
@@ -3514,119 +3489,97 @@ void func_000029B8(void) {
     D_00020938 = 0;
     func_000095F0(D_00020934);
     D_00020934 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00002A40(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_00020944 = func_00002750("flash0:/kd/lflash_fatfmt.prx", 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00002A80(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00020944);
     D_00020944 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void vsh_78A67F41(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(1);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 330
 void vsh_78A67F41(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     vshMeBootStart(1);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void vsh_D4854F34(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(4);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 330
 void vsh_D4854F34(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000096A8();
     vshMeBootStart(4);
     func_00009704();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION == 201
 void vsh_78A67F41(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_0000966C();
     vshMeRpcLock();
     func_00009544((s32) "flash0:/kd/mebooter_umdvideo.prx", 0, 0, 0);
     vshMeRpcUnlock();
     func_0000973C();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00009908(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00030370);
     D_00030370 = 0;
     func_0000966C();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0000994C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0003C7C8 = func_00009544((s32) "flash0:/kd/usbstor.prx", 0, 0, 0);
     D_0003C7CC = func_00009544((s32) "flash0:/kd/usbstormgr.prx", 0, 0, 0);
     D_0003C7D0 = func_00009544((s32) "flash0:/kd/usbstorms.prx", 0, 0, 0);
     D_0003C7D4 = func_00009544((s32) "flash0:/kd/usbstorboot.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0000994C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_00030378 = func_00009544((s32) "flash0:/kd/usbstor.prx", 0, 0, 0);
     D_0003037C = func_00009544((s32) "flash0:/kd/usbstormgr.prx", 0, 0, 0);
     D_00030380 = func_00009544((s32) "flash0:/kd/usbstorms.prx", 0, 0, 0);
     D_00030384 = func_00009544((s32) "flash0:/kd/usbstorboot.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000099F4(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0003C7D4);
     D_0003C7D4 = 0;
     func_000095F0(D_0003C7D0);
@@ -3635,14 +3588,12 @@ void func_000099F4(void) {
     D_0003C7CC = 0;
     func_000095F0(D_0003C7C8);
     D_0003C7C8 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_000099F4(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00030384);
     D_00030384 = 0;
     func_000095F0(D_00030380);
@@ -3651,7 +3602,6 @@ void func_000099F4(void) {
     D_0003037C = 0;
     func_000095F0(D_00030378);
     D_00030378 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3661,75 +3611,59 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_E7C72B2B);
 
 #if FW_VERSION >= 351
 void vsh_E7C72B2B(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0003C7D8 = func_00009544((s32) "flash0:/kd/usbserial.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void vsh_16DB2437(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0003C7D8);
     D_0003C7D8 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void vsh_5F6E172F(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_00030388 = func_00009544((s32) "flash0:/kd/usbserial.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_8432F0B2(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_00030388);
     D_00030388 = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00009B04(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0003C7DC = func_00009544((s32) "flash0:/kd/lflash_fatfmt.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00009B04(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     D_0003038C = func_00009544((s32) "flash0:/kd/lflash_fatfmt.prx", 0, 0, 0);
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00009B4C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0003C7DC);
     D_0003C7DC = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00009B4C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) vsh::PowerLock(0);
+    vsh::PowerLock sp0(0);
     func_000095F0(D_0003038C);
     D_0003038C = 0;
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 

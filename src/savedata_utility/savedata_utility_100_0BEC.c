@@ -686,13 +686,12 @@ s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
         page->SetInterval(0xCA, D_00024524, func_0000A720, o);
     }
     const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) D_0001F434, -1);
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_000015CC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(msg);
-    func_0000C784((SuUtilDlg103 *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
+    func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
     func_000142C4(3, 1);
-    ((Str_000015CC *) &sp)->~Str_000015CC();
     return 0;
 }
 
@@ -761,7 +760,7 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
     }
     if (page != 0) {
         func_000142C4(3, 1);
-        func_0000C784((SuUtilDlg103 *)o->unk2C, ((SuWidget *)(page))->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
+        func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
     }
     ((Str_000015CC *) &sp)->~Str_000015CC();
     return 0;

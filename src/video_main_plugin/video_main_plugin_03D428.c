@@ -2198,16 +2198,16 @@ void func_0004A2AC(struct Unk_func_0004A2AC_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004A2B4);
 
-void func_0004A2D4(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
+void func_0004A2D4(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_0004A2F0(s32 arg0, s32 arg1, float farg0) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
+void func_0004A2F0(struct VideoMainSrHost *arg0, s32 arg1, float farg0) {
+    arg0->render.SetStyle((int) (arg1), (float) (farg0));
 }
 
-void func_0004A30C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_0004A30C(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004A328);
@@ -2246,20 +2246,20 @@ void func_0004A524(struct Unk_vt_func_0004A524_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-void func_0004A548(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_0004A548(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_0004A564(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
+void func_0004A564(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_0004A580(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
+void func_0004A580(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_0004A59C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_0004A59C(struct VideoMainSrHost *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004A5B8);

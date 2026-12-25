@@ -37,7 +37,7 @@ int paf::PhScroll::SetMaxValue(float max) {
         this->value = f;
         this->target = f;
     }
-    func_00106210(this->appear, this->value / this->maxValue);
+    func_00106210((struct PafGmoAppear *) this->appear, this->value / this->maxValue);
     func_00106230((struct PafGmoAppear *) this->appear, this->visibleAmount / this->maxValue);
     this->UpdateArrows();
     return 0;
@@ -58,7 +58,7 @@ int paf::PhScroll::SetVisibleAmount(float amount) {
         }
         this->value = f;
         this->target = f;
-        func_00106210(this->appear, f / this->maxValue);
+        func_00106210((struct PafGmoAppear *) this->appear, f / this->maxValue);
     }
     func_00106230((struct PafGmoAppear *) this->appear, this->visibleAmount / this->maxValue);
     this->UpdateArrows();
@@ -77,7 +77,7 @@ int paf::PhScroll::SetValue(float v) {
     this->KillTimerCB(0x1000009);
     this->value = v;
     this->target = v;
-    func_00106210(this->appear, v / this->maxValue);
+    func_00106210((struct PafGmoAppear *) this->appear, v / this->maxValue);
     this->UpdateArrows();
     return 0;
 }
@@ -179,7 +179,7 @@ extern "C" void func_000EFB48(paf::PhScroll *scroll, Ev_EFB48 *arg1) {
     } else {
         scroll->value = scroll->animEnd;
     }
-    func_00106210(scroll->appear, scroll->value / scroll->maxValue);
+    func_00106210((struct PafGmoAppear *) scroll->appear, scroll->value / scroll->maxValue);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFB48);

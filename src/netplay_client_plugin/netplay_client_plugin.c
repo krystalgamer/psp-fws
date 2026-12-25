@@ -247,16 +247,16 @@ void func_0000015C(void) {
     s8 *temp_s0;
 
     temp_s0 = "page_netplay_dialog";
-    ((paf::View *) (D_0000E900))->paf::View::PageOpen((char const*) ((s32) temp_s0), 0, 0);
-    ((paf::View *) ((void *) D_0000E900))->paf::View::PageActivate((char const*) (temp_s0));
+    D_0000E900->PageOpen((char const*) ((s32) temp_s0), 0, 0);
+    D_0000E900->PageActivate((char const*) (temp_s0));
 }
 #else
 void func_0000015C(void) {
     M2C_UNK *temp_s0;
 
     temp_s0 = (M2C_UNK*) "page_netplay_dialog";
-    ((paf::View *) (D_0000EAF0))->paf::View::PageOpen((char const*) (temp_s0), 0, 0);
-    ((paf::View *) (D_0000EAF0))->paf::View::PageActivate((char const*) ((char*) temp_s0));
+    D_0000EAF0->PageOpen((char const*) (temp_s0), 0, 0);
+    D_0000EAF0->PageActivate((char const*) ((char*) temp_s0));
 }
 #endif
 
@@ -275,10 +275,10 @@ u8 func_000001D4(void) {
 
 #if FW_VERSION < 260
 s32 func_000001E0(void) {
-    ((paf::View *) (D_0000E900))->paf::View::PageOpen((char const*) ((s32) &D_0000E000), 0, 0);
-    ((paf::View *) ((void *) D_0000E900))->paf::View::PageActivate((char const*) ((s8 *) &D_0000E000));
-    ((paf::View *) (D_0000E900))->paf::View::PageOpen((char const*) ((s32) &D_00006278), 0, 0);
-    ((paf::View *) ((void *) D_0000E900))->paf::View::PageActivate((char const*) (&D_00006278));
+    D_0000E900->PageOpen((char const*) ((s32) &D_0000E000), 0, 0);
+    D_0000E900->PageActivate((char const*) ((s8 *) &D_0000E000));
+    D_0000E900->PageOpen((char const*) ((s32) &D_00006278), 0, 0);
+    D_0000E900->PageActivate((char const*) (&D_00006278));
     return 0;
 }
 #endif
@@ -293,8 +293,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000025C);
 
 #if FW_VERSION >= 350
 s32 func_000001E0(void) {
-    ((paf::View *) (D_0000EAF0))->paf::View::PageOpen((char const*) (&D_0000E000), 0, 0);
-    ((paf::View *) (D_0000EAF0))->paf::View::PageActivate((char const*) ((char*) &D_0000E000));
+    D_0000EAF0->PageOpen((char const*) (&D_0000E000), 0, 0);
+    D_0000EAF0->PageActivate((char const*) ((char*) &D_0000E000));
     return 0;
 }
 #endif
@@ -405,12 +405,12 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000368);
 #endif
 
 #if FW_VERSION < 350
-void func_00000390(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000E864));
+void func_00000390(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000E864));
 }
 #else
-void func_00000390(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000EA4C));
+void func_00000390(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0000EA4C));
 }
 #endif
 
@@ -1012,18 +1012,14 @@ s32 func_00001700(void) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00002530(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00002530(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))));
     func_00005150((s32) &D_0000E8CC);
 }
 #endif
@@ -1108,10 +1104,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001950);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00001B7C(paf::PhHandler *arg0) {
-    void **temp_v0;
+    paf::PhWidget *temp_v0;
 
-    temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_000065BC)));
-    ((NcpWidget *)temp_v0)->vtable->v6C(temp_v0, 0xF, 0x20);
+    temp_v0 = D_0000E900->FindWidget((char const*) (&D_000065BC));
+    temp_v0->vfunc6C(0xF, 0x20);
     func_00002CC4((s32) &D_00006CEC);
     func_00002CC4((s32) &D_00006CFC);
     Job_Start(0, &func_000014F4, arg0, -1, -1, &func_00001540);
@@ -1163,9 +1159,7 @@ s32 func_0000260C(void) {
 
 #if FW_VERSION >= 350
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC = 1;
 }
@@ -1173,9 +1167,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 340
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v340 = 1;
 }
@@ -1183,9 +1175,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 330
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v330 = 1;
 }
@@ -1193,9 +1183,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 311
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v311 = 1;
 }
@@ -1203,9 +1191,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 310
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v310 = 1;
 }
@@ -1213,9 +1199,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 303
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v303 = 1;
 }
@@ -1223,9 +1207,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 302
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v302 = 1;
 }
@@ -1233,9 +1215,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 301
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v301 = 1;
 }
@@ -1243,9 +1223,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 300
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
     D_0000EAFC_v300 = 1;
 }
@@ -1253,9 +1231,7 @@ void func_0000262C(void) {
 
 #if FW_VERSION == 282
 void func_0000262C(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    ((Str_00003E08 *) (&sp0))->~Str_00003E08();
+    vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())));
     func_00005150((s32) &D_0000E8CC);
 }
 #endif
@@ -1390,35 +1366,35 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002480);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000024C8(s32 arg0) {
-    void **temp_v0;
-    void **temp_v0_2;
+void func_000024C8(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
+    paf::PhWidget *temp_v0_2;
 
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
-    temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_00006718)));
-    ((NcpWidget *)temp_v0)->vtable->v6C(temp_v0, 0xF, 0x20);
+    temp_v0 = D_0000E900->FindWidget((char const*) (&D_00006718));
+    temp_v0->vfunc6C(0xF, 0x20);
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006718), 0));
+    temp_v0_2 = arg0->FindChild((char const*) (&D_00006718), 0);
     if (temp_v0_2 != NULL) {
-        ((NcpWidget *)temp_v0_2)->vtable->vB0(temp_v0_2, &sp10, 0);
+        temp_v0_2->vfuncB0(&sp10, 0);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000024C8(s32 arg0) {
-    void **temp_v0;
+void func_000024C8(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
 
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006748), 0));
+    temp_v0 = arg0->FindChild((char const*) (&D_00006748), 0);
     if (temp_v0 != NULL) {
-        ((NcpWidget *)temp_v0)->vtable->vB0(temp_v0, &sp10, 0);
+        temp_v0->vfuncB0(&sp10, 0);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
 #endif
 
@@ -2045,41 +2021,41 @@ s32 func_000051DC(struct Unk_func_000051DC_0 *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
 void func_000051E4(NcpPageMgr *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    arg0->view->PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000051E4(NcpPageMgr *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00003AC0(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
 void func_00003ADC(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
+    arg0->view->PageClose((char const*) (arg1));
 }
 
 void func_00003AF8(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
+    arg0->view->PageRoot((char const*) (arg1));
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_00005208(struct Unk_func_00005208_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
 void func_00005224(struct Unk_func_00005224_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
 void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -2788,7 +2764,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006A80);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00004D78(NcpPageMgr *arg0) {
-    ((paf::View *) (arg0->view))->paf::View::PageCloseAll();
+    arg0->view->PageCloseAll();
     arg0->unk1C = 0;
     func_00006D38(((u8 *)arg0) + 0x20);
 }
@@ -2796,7 +2772,7 @@ void func_00004D78(NcpPageMgr *arg0) {
 
 #if FW_VERSION >= 282
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
     func_00006D38((u8 *)arg0 + 0x20);
 }

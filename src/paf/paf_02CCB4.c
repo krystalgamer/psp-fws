@@ -57,7 +57,7 @@ void func_0002F3E4(struct PSJSDomObj *arg0) {
     if (temp_v1 != 0) {
         ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
-    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
 }
 
 extern M2C_UNK D_001704C0;
@@ -65,9 +65,9 @@ extern M2C_UNK D_001704C0;
 extern "C" void func_0002F434(struct PSJSDomObj *arg0) {
     arg0->vtable = &D_001704C0;
     if (arg0->val14 != 0) {
-        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
+        arg0->val14->DecRef();
     }
-    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 
@@ -751,9 +751,9 @@ extern "C" void func_0003170C(struct PSJSDomObj *arg0) {
     }
     arg0->vtable = &D_001704C0;
     if (arg0->val14 != 0) {
-        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
+        arg0->val14->DecRef();
     }
-    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
 }
 
 extern M2C_UNK D_001704C0;
@@ -771,9 +771,9 @@ extern "C" void func_00031784(struct PSJSDomObj *arg0) {
     }
     arg0->vtable = &D_001704C0;
     if (arg0->val14 != 0) {
-        ((PSJSValueImpl *)(arg0->val14))->DecRef();
+        arg0->val14->DecRef();
     }
-    ((PSJSAttrMap *)((u8 *)arg0 + 8))->~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 

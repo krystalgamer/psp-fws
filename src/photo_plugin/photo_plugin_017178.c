@@ -2503,7 +2503,7 @@ void Unk_D_00031B40::ShowOverlay(float alpha) {
             iface->fn2C(1, 200.0f);
         }
     }
-    ((paf::PhSRender *)paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     *((u8 *)self + 0x1C) = 0;
 }
 #else
@@ -4225,7 +4225,7 @@ extern "C" s32 func_0000B73C(ObjB73C *obj, ItemB73C *item) {
     if (item->f10->f28 >= 4) {
         Unk_D_00031B40 *g = D_00031B40;
         if (g != NULL && g->unk1C == 0 && ((Sub4_B73C *)g->unk4)->f10 == item) {
-            if (((u32)((PhotoObj *)obj->w)->unk10 >> 4) & 1) {
+            if ((obj->w->unk10 >> 4) & 1) {
                 ((paf::PhXmList *)(obj->w))->AnimIconPlay(idx, 0.5f);
             }
         }
@@ -7682,7 +7682,7 @@ void func_00020250(void *p) {
 
 // symbol: func_000202C0
 void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    u32 type = (u32)((PhotoObj *)e)->unk08;
+    u32 type = e->unk8;
 
     if ((type >> 8) & 0x80) {
         return;

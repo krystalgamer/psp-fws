@@ -764,7 +764,7 @@ void func_000121C4(void) {
         w->ShowFade(t, 1, 0);
         w->SetInterval(100, 66.6666f, func_0001EE94, 0);
         func_0001EE94(w, 0, 0, 0);
-        ((paf::PhWidget *) D_000308BC->FindWidget(D_0002ADF4))->ShowFade(t, 1, 0);
+        D_000308BC->FindWidget(D_0002ADF4)->ShowFade(t, 1, 0);
     }
 }
 
@@ -772,9 +772,9 @@ void func_000122A4(void) {
     paf::PhWidget *icon;
 
     if (--D_0001AA04 == 0) {
-        icon = (paf::PhWidget *) D_000308BC->FindWidget(D_00018CF4);
+        icon = D_000308BC->FindWidget(D_00018CF4);
         icon->HideFade(100.0f, true, 0);
-        ((paf::PhWidget *) D_000308BC->FindWidget(D_0002ADF4))->HideFade(100.0f, true, 0);
+        D_000308BC->FindWidget(D_0002ADF4)->HideFade(100.0f, true, 0);
         icon->KillTimerCB(100);
     }
 }

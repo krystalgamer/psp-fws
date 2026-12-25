@@ -5,14 +5,14 @@
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00000294(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     CamIface *temp_v0_2;
 
     sceVshCommonUtil_622815DD(&D_00024C5C, func_000004F8);
     func_0000E048(0);
     temp_v0 = ((s32) paf::View::Find((char const*) (( const char*) &D_00021640)));
     if (temp_v0 != 0) {
-        temp_v0_2 = (CamIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (CamIface *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             D_001669CC = temp_v0_2->op2C();
         }
@@ -22,14 +22,14 @@ void func_00000294(void) {
 
 #if FW_VERSION < 350
 void func_00000294(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     CamIface *temp_v0_2;
 
     sceVshCommonUtil_622815DD(&D_000236A4, func_000004F8);
     func_0000E048(0);
     temp_v0 = ((s32) paf::View::Find((char const*) (( const char*) &D_00021640)));
     if (temp_v0 != 0) {
-        temp_v0_2 = (CamIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (CamIface *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             D_00165490 = temp_v0_2->op2C();
         }
@@ -39,14 +39,14 @@ void func_00000294(void) {
 
 #if FW_VERSION == 352
 void func_00000294(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     s32 temp_v0_2;
 
     sceVshCommonUtil_622815DD(&D_00024C5C, func_000004F8);
     func_0000E048(0);
     temp_v0 = ((s32) paf::View::Find((char const*) (( const char*) &D_00021640)));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != 0) {
             D_001669CC = ((CamIface *)temp_v0_2)->op2C();
         }

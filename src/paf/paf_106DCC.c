@@ -57,11 +57,11 @@ s32 func_00106E84(struct Unk_func_00106E84_0 *arg0) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106EBC);
 #else
-float func_00106EBC(void *arg0) {
+float func_00106EBC(struct PafTimerOwner *arg0) {
     float var_f0;
     struct PafTimerTarget *temp_v0;
 
-    temp_v0 = ((struct PafTimerOwner *) arg0)->unk1C;
+    temp_v0 = arg0->unk1C;
     var_f0 = 0.0f;
     if (temp_v0 != NULL) {
         var_f0 = temp_v0->unk130;
@@ -71,17 +71,17 @@ float func_00106EBC(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_00106ED4(s32 arg0) {
-    s32 q = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+void func_00106ED4(struct PafTimerOwner *arg0) {
+    s32 q = (s32) arg0->unk1C;
     if (q != 0) {
         func_000D0648(q);
     }
 }
 #else
-s32 func_00106ED4(s32 arg0) {
+s32 func_00106ED4(struct PafTimerOwner *arg0) {
     s32 var_v0;
 
-    var_v0 = (s32) ((struct PafTimerOwner *) arg0)->unk1C;
+    var_v0 = (s32) arg0->unk1C;
     if (var_v0 == 0) {
 
     } else {
@@ -2851,7 +2851,7 @@ struct XmItemV_10CCBC {
     u8 p4[0x3C];
     vec4 f40;
     u8 p50[0x23C];
-    u8 sr28C[0x14];
+    paf::PhSRender sr28C;
     u8 p2A0[0xAB0];
     PrimV_10CCBC *pD50;
     PrimV_10CCBC *pD54;
@@ -3015,7 +3015,7 @@ s32 XmItemV_10CCBC::SetStyle(s32 style, s32 val) {
         }
         break;
     case 0x39:
-        ((paf::PhSRender *)this->sr28C)->SetStyle(6, val);
+        this->sr28C.SetStyle(6, val);
         return 0;
     }
     return this->SetStyleI(style, val);
@@ -3216,21 +3216,21 @@ void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FA98);
 #else
 void func_0010FA98(struct PafXmAppear *arg0, s32 arg1, float arg2) {
-    void *var_a0;
+    paf::PhSText *var_a0;
 
     switch (arg1) {                                 /* irregular */
     case 4:
-        var_a0 = arg0->unk280;
+        var_a0 = (paf::PhSText *) arg0->unk280;
 block_7:
         if (var_a0 != NULL) {
-            ((paf::PhSText *) var_a0)->SetColumnOffset(arg2);
+            var_a0->SetColumnOffset(arg2);
         }
         break;
     case 6:
-        var_a0 = arg0->unk288;
+        var_a0 = (paf::PhSText *) arg0->unk288;
         goto block_7;
     case 5:
-        var_a0 = arg0->unk284;
+        var_a0 = (paf::PhSText *) arg0->unk284;
         goto block_7;
     }
 }

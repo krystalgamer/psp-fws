@@ -2653,12 +2653,12 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
         s32 kind = item->state;
         void *p = obj2;
         if (kind == 2) {
-            func_0000DA54((paf::View *)((s32) view), (void **) w, obj2->curIndex);
+            func_0000DA54(view, (paf::PhWidget *) w, obj2->curIndex);
         } else {
             u8 x;
             u8 lim = obj->unk50;
             if (lim != 0 && (x = item->unkA30) != 0 && x > lim) {
-                func_0000DC6C((paf::View *)((s32) view), (void **) w, obj2->curIndex);
+                func_0000DC6C(view, (paf::PhWidget *) w, obj2->curIndex);
             } else {
                 if (kind == 3) {
                     void *r = obj->pageMgr->unk58;
@@ -4024,9 +4024,9 @@ void func_00005C50(s32 *arg0, s32 *arg1) {
     ((paf::SurfaceRCPtr<Rc_00003B4C> *) arg0)->AddRef();
 }
 
-void func_00005CE8(VList *l, void *const *v) {
+void func_00005CE8(VList *l, Class_000200B8_2 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **slot = &n->value;
+    Class_000200B8_2 **slot = &n->value;
 
     if (slot != 0) {
         *slot = *v;
@@ -4038,9 +4038,9 @@ void func_00005CE8(VList *l, void *const *v) {
     l->head->next = n;
 }
 
-void func_00005D68(VList *l, void *const *v) {
+void func_00005D68(VList *l, Class_000200B8_2 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **slot = &n->value;
+    Class_000200B8_2 **slot = &n->value;
 
     if (slot != 0) {
         *slot = *v;
@@ -4767,7 +4767,7 @@ void func_0000A5F0(s32 arg0, SuJobCtx *arg1) {
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
+    arg1->unk14->unk21 = 0;
 }
 
 void func_0000A670(SuVec *arg0) {
@@ -5226,13 +5226,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C82C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C904);
 
 void func_0000CA7C(s32) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000CAE4);

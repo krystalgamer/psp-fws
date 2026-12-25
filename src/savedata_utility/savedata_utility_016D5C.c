@@ -11,7 +11,7 @@ void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, Class_00024FA8 *o)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8((SuStateObj *)(((SuPageCtx *)(o->owner))->jobMgr)) != 0) goto kill;
+    if (func_0000ABD8((SuStateObj *)(o->owner->jobMgr)) != 0) goto kill;
     {
         u32 cnt = 0;
         VList::iterator it = o->list.begin();

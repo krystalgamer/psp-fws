@@ -37,7 +37,7 @@ void func_00014240(paf::PhNumSpin *spin)
 void func_0000BB8C(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CC14));
+    D_0001F31C.unk8->PlaySound((char const*) (&D_0001CC14));
     func_00017A18(&D_0001F31C);
 }
 
@@ -1187,19 +1187,19 @@ s32 func_0000EDE4(ScPageMgr *arg0) {
 }
 
 void func_0000EDEC(ScPageMgr *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00017B18(ScPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
 void func_0000EE2C(ScPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
+    arg0->view->PageClose((char const*) (arg1));
 }
 
 void func_0000EE48(ScPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
+    arg0->view->PageRoot((char const*) (arg1));
 }
 
 SysconfPageMgr::~SysconfPageMgr()

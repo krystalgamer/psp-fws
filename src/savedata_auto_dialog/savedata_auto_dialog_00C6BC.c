@@ -108,13 +108,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C904);
 #endif
 
 void func_0000CA7C(s32) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
+    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
 }
 
 void func_0000CAE4(u8 mask, bool on) {
@@ -714,7 +710,7 @@ extern "C" void func_0000D86C(s32, Ctx_D86C *ctx, s32 size) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D86C);
 #endif
 
-void func_0000DA54(paf::View *arg0, void ** arg1, s32 arg2) {
+void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -727,28 +723,28 @@ void func_0000DA54(paf::View *arg0, void ** arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        arg1->SetTexture(tex, temp_s2 | 1);
     }
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
+    arg1->SetStyle(temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FEE4));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
+        arg1->SetTexture(tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
+    arg1->SetStyle(temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FEF4));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
+        arg1->SetTexture(tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
+    arg1->SetStyle(temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF08));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
+        arg1->SetTexture(tex, temp_s0_2);
     }
 }
 
-void func_0000DC6C(paf::View *arg0, void ** arg1, s32 arg2) {
+void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -761,24 +757,24 @@ void func_0000DC6C(paf::View *arg0, void ** arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        arg1->SetTexture(tex, temp_s2 | 1);
     }
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
+    arg1->SetStyle(temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF1C));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
+        arg1->SetTexture(tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
+    arg1->SetStyle(temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF30));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
+        arg1->SetTexture(tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
+    arg1->SetStyle(temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF44));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
+        arg1->SetTexture(tex, temp_s0_2);
     }
 }
 
@@ -1414,9 +1410,9 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
         idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
-        func_00005CE8(&o->list, (void *const *) &p);
+        func_00005CE8(&o->list, &p);
     } else {
-        func_00005D68(&o->list, (void *const *) &p);
+        func_00005D68(&o->list, &p);
     }
     return 1;
 }
@@ -1533,12 +1529,12 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 {
     VList *l = &o->list;
     VList::iterator it = l->begin();
-    s32 n = idx - ((SdJobView *) *it)->unk10;
+    s32 n = idx - (*it)->curIndex;
     if (n > l->count) {
         n = l->count;
     }
     it.advance(n);
-    UnkPolyObj *v = ((Class_000200B8_2 *) *it)->unk1C;
+    UnkPolyObj *v = (*it)->unk1C;
     s32 r = func_0000EB0C((SuStateObj *)(v));
     if (r < 0) {
         return r;
@@ -1556,7 +1552,7 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
-        s32 n = idx - ((SdJobView *) *it)->unk10;
+        s32 n = idx - (*it)->curIndex;
         if (!(o->list.count < n)) {
             it.advance(n);
             r = *it;
@@ -1567,9 +1563,9 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    paf::PhXmList *w = (paf::PhXmList *)((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
+    paf::PhXmList *w = o->owner->list;
     s32 idx = w->itemCount != 0 ? w->curIndex : -1;
-    s32 n = idx - ((SdJobView *) *it)->unk10;
+    s32 n = idx - (*it)->curIndex;
     it.advance(n);
     return *it;
 }
@@ -1583,8 +1579,8 @@ void func_0000FD50(Class_00020098Ex *o)
     VList::iterator it = o->list.begin();
     sce_paf_private_printf(D_00020030);
     for (; it != o->list.end(); it++) {
-        SdJobView *j = (SdJobView *) *it;
-        sce_paf_private_printf(D_00020050, j->unk10, j->unk14, j->unk8);
+        Class_000200B8_2 *j = *it;
+        sce_paf_private_printf(D_00020050, j->curIndex, j->nextIndex, j->state);
     }
     sce_paf_private_printf(D_00020068);
 }
@@ -1672,10 +1668,10 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
         idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
-    s32 first = ((SdJobView *) *it)->unk10;
+    s32 first = (*it)->curIndex;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *) (*it)->unk1C)->name, first);
     }
 }
 

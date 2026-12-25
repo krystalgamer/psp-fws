@@ -162,19 +162,19 @@ s32 func_00001A6C(NsuPageMgr *arg0) {
 }
 
 void func_00001F00(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00001A98(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
 void func_00001AB4(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
+    arg0->view->PageClose((char const*) (arg1));
 }
 
 void func_00001AD0(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
+    arg0->view->PageRoot((char const*) (arg1));
 }
 
 Class_00004490::~Class_00004490() {

@@ -79,10 +79,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_000200B8_2;
 struct VListNode {
     VListNode *prev;
     VListNode *next;
-    void *value;
+    Class_000200B8_2 *value;
 };
 /* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
    default-argument temporary a 16-byte stack slot */
@@ -128,7 +129,7 @@ public:
             node = node->prev;
             return *this;
         }
-        void *operator*() const { return node->value; }
+        Class_000200B8_2 *operator*() const { return node->value; }
 
         VListNode *node;
     };
@@ -1883,8 +1884,8 @@ s32 func_00005A50(s32, s32, s32, s32);
 #endif
 s32 func_00005B84(s32 arg0);
 void func_00005C50(s32 *arg0, s32 *arg1);
-void func_00005CE8(VList *l, void *const *v);
-void func_00005D68(VList *l, void *const *v);
+void func_00005CE8(VList *l, Class_000200B8_2 *const *v);
+void func_00005D68(VList *l, Class_000200B8_2 *const *v);
 void func_00005DE8(s32 arg0);
 void func_00005E74(s32 arg0, SuEventArg *arg1);
 void func_00005EB4(void);
@@ -2173,8 +2174,8 @@ void func_0000D534(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 void func_0000D534(s32 page, void *arg0, s32 a2);
 #endif
 void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out);
-void func_0000DA54(paf::View *arg0, void ** arg1, s32 arg2);
-void func_0000DC6C(paf::View *arg0, void ** arg1, s32 arg2);
+void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
+void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E254(SuVec *arg0);
 M2C_UNK func_0000E264(SuArrS *arg0);
 M2C_UNK func_0000E2CC(void *);

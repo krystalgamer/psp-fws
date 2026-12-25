@@ -9,7 +9,12 @@ typedef struct LicenseListNode {
     M2C_UNK *prev;
 } LicenseListNode;
 
-typedef struct LicPageMgr { s32 unk0; s32 view; } LicPageMgr;
+#ifdef __cplusplus
+namespace paf { class View; }
+typedef struct LicPageMgr { s32 unk0; paf::View *view; } LicPageMgr;
+#else
+typedef struct LicPageMgr { s32 unk0; void *view; } LicPageMgr;
+#endif
 
 
 #ifdef __cplusplus
@@ -145,17 +150,17 @@ struct Unk_func_00007728_0 {
 
 struct Unk_func_00007754_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00007770_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_0000778C_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 #ifndef __cplusplus
@@ -205,7 +210,7 @@ void func_000004A0(s32 arg0);
 s32 func_000004C4(void);
 void func_000005D4(void);
 void func_00000608(void);
-void func_00000644(s32 arg0);
+void func_00000644(paf::Module *arg0);
 M2C_UNK func_00000668(M2C_UNK, M2C_UNK);
 void func_000008DC(void);
 void func_000008FC(void);
@@ -247,7 +252,7 @@ s32 func_00007710(struct Unk_func_00007710_0 *arg0);
 s32 func_00007718(struct Unk_func_00007718_0 *arg0);
 s32 func_00007720(struct Unk_func_00007720_0 *arg0);
 s32 func_00007728(struct Unk_func_00007728_0 *arg0);
-void func_00007730(void *arg0, s32 arg1);
+void func_00007730(LicPageMgr *arg0, s32 arg1);
 void func_00007754(struct Unk_func_00007754_0 *arg0, s32 arg1);
 void func_00007770(struct Unk_func_00007770_0 *arg0, s32 arg1);
 void func_0000778C(struct Unk_func_0000778C_0 *arg0, s32 arg1);

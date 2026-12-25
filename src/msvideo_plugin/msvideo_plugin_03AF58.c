@@ -77,7 +77,7 @@ s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2) {
         if (temp_a0->unk00 != 0) {
             var_a2 = 0x200B;
             if ((u32) temp_a0->unk08 >= temp_v1) {
-                temp_v0 = func_00042278((s32) temp_a0, temp_v1 - 1);
+                temp_v0 = (s32)func_00042278((s32) temp_a0, temp_v1 - 1);
                 var_a2 = 0x2003;
                 if (temp_v0 != 0) {
                     *arg2 = temp_v0;
@@ -111,7 +111,7 @@ s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2) {
         if (temp_a0->unk00 != 0) {
             var_a2 = 0x200B;
             if ((u32) temp_a0->unk08 >= temp_v1) {
-                temp_v0 = func_00042278((s32) temp_a0, temp_v1 - 1);
+                temp_v0 = (s32)func_00042278((s32) temp_a0, temp_v1 - 1);
                 var_a2 = 0x2003;
                 if (temp_v0 != 0) {
                     *arg2 = temp_v0;

@@ -882,10 +882,11 @@ public:
 
 #ifdef __cplusplus
 /* list node: prev at +0, next at +4 (insert func_0000F19C) */
+struct VmBarItem;
 struct VListNode {
     VListNode *prev;
     VListNode *next;
-    void *value;
+    VmBarItem *value;
 };
 /* the list's iterator: a node pointer kept in memory (stack slots in the callers) */
 class VListIter {
@@ -903,7 +904,7 @@ public:
         node = node->next;
         return t;
     }
-    void *&operator*() const { return node->value; }
+    VmBarItem *&operator*() const { return node->value; }
 };
 #endif
 
@@ -920,7 +921,7 @@ public:
     VList();
 #endif
     ~VList();
-    VListIter Insert(VListIter pos, void *const &value);
+    VListIter Insert(VListIter pos, VmBarItem *const &value);
     VListIter begin() const { return VListIter(head->next); }
     VListIter end() const { return VListIter(head); }
 };
@@ -1133,7 +1134,9 @@ typedef struct VmIface1A814 {
 
 /* a 0x20-byte label (resource name) entry of the bar item tables */
 typedef struct VmItemLabel {
-    char name[0x20];
+    char name[0x18];
+    s32 unk18;
+    s32 unk1C;
 } VmItemLabel;
 
 /* a value of the main object's item lists (real type unknown) */
@@ -1146,6 +1149,11 @@ typedef struct VmBarItem {
     s32 unk14;
     u8 unk18;
     u8 unk19;
+    char tex1A[0x18];
+    char tex32[0x18];
+    char tex4A[0x18];
+    char label62[0x18];
+    u8 pad7A[0x0E];
 } VmBarItem;
 
 typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, s32 err);
@@ -1198,6 +1206,13 @@ typedef struct VmMainIfaceBC {
     void (*unk4)(void);
     void *unk8[4];
     void (*unk18)(s32 a);
+    void *unk1C[3];
+#ifdef __cplusplus
+    Str_0000F020 (*unk28)(void);
+#else
+    void *unk28;
+#endif
+    s32 (*unk2C)(s32 a);
 } VmMainIfaceBC;
 
 typedef struct VmMusicIface {
@@ -1417,9 +1432,13 @@ namespace vsh {
 namespace vsh {
 class ContentInfo {
 public:
-    u8 pad0[0x1C];
+    u8 pad0[0x18];
+    paf::PhMicon *micon;
     void (*onplayFunc)(void *);
     void *onplayArg;
+    s32 unk24;
+    s32 unk28;
+    u8 unk2C[0x60 - 0x2C];
     void InitPos();
     void DeleteMotion(float, float);
     void SetOnplayFunc(void (*)(void *), void *);
@@ -1514,12 +1533,7 @@ typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 /* the main object's unk70 (0x60 bytes, set up by sceVshCommonGui_35D57A35; real type unknown) */
 struct VmMainContent;
 void sceVshCommonGui_57F57F40(VmMainContent *c);
-struct VmMainContent {
-    u8 unk0[0x18];
-    paf::PhMicon *micon;
-    u8 unk1C[0x28 - 0x1C];
-    s32 unk28;
-    u8 unk2C[0x60 - 0x2C];
+struct VmMainContent : public vsh::ContentInfo {
     ~VmMainContent() {
         sceVshCommonGui_57F57F40(this);
     }
@@ -2710,7 +2724,7 @@ s32 func_0000BB08(void *arg0);
 void func_0000BCA8(Unk_D_0003089C *m);
 #if FW_VERSION == 100
 struct BarItemC128;
-void func_0000C128(Unk_D_0003089C *, s32, s32, struct BarItemC128 *);
+void func_0000C128(Unk_D_0003089C *, s32, s32, VmBarItem *);
 #else
 M2C_UNK func_0000C128(Unk_D_0003089C *, s32, s32, M2C_UNK);
 #endif
@@ -3025,7 +3039,7 @@ s32 func_00016B4C(void);
 s32 func_00016E18(void);
 void func_00016E84(void);
 void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b);
-void func_000174C0(Unk_D_0003089C *m, s32 col, s32 pos, void *items);
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 pos, VmBarItem *items);
 s32 func_0001766C(void);
 s32 func_000176C8(void);
 void func_0001795C(s32 arg0);

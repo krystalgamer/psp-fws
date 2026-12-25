@@ -146,7 +146,7 @@ void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
     D_000630F4 = D_00061C5C;
     D_00061C60 = arg1;
     D_00061C64 = arg2;
-    func_0002DA7C(&D_000630EC, D_00061C7C);
+    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C7C);
     func_0002DC98((s32) &D_000630E4);
 }
 
@@ -689,7 +689,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00053A38);
 Class_0005FA90::~Class_0005FA90() {
     func_0002DC5C((volatile s32 *) &sema);
     m18 = 1;
-    func_0002DA7C(&evf, -1);
+    func_0002DA7C((MusicMainObj *)(&evf), -1);
     func_0002DC98((s32) &sema);
     func_0002DDA8((s32) thid, &evf2, &sema2, &m34);
 }

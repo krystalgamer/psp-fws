@@ -1948,13 +1948,8 @@ struct Obj312EC {
     u32 w0;
     Widget312EC *widget4;
     u8 pad8[0x28];
-    u8 prim30[8];
-    paf::PhSRender *render38;
-    u8 pad3C[0x44];
-    vec4 uv80;
-    u8 pad90[4];
-    Surf312EC *surf94;
-    u8 pad98[0x36C];
+    paf::PhSPrim prim30;
+    u8 padF0[0x404 - 0xF0];
     s32 h404;
     u8 pad408[8];
     u8 b410;
@@ -1966,9 +1961,10 @@ struct Obj312EC {
     s32 count530;
 
     inline void SetUV(f32 x, f32 y, s32 w, f32 h) {
-        vec4 *uv = &uv80;
-        f32 invW = D_000446A8 / (f32)surf94->w18;
-        f32 invH = D_000446A8 / (f32)surf94->h1C;
+        vec4 *uv = &prim30.uv;
+        Surf312EC *s94 = (Surf312EC *)prim30.tex;
+        f32 invW = D_000446A8 / (f32)s94->w18;
+        f32 invH = D_000446A8 / (f32)s94->h1C;
         uv->x = x * invW;
         uv->y = y * invH;
         uv->z = invW * (f32)w;
@@ -1980,12 +1976,12 @@ struct Obj312EC {
             Widget312EC *w = widget4;
             vec4 col = w->col210;
             col.w *= w->alpha208;
-            ((paf::PhSPrim *)(prim30))->Sprite((const paf::PhWidget *)(w), 480, 272, *(const vec4 *)(&col));
+            prim30.Sprite((const paf::PhWidget *)(w), 480, 272, *(const vec4 *)(&col));
         } else {
             Widget312EC *w = widget4;
             vec4 col = w->col210;
             col.w *= w->alpha208;
-            ((paf::PhSPrim *)(prim30))->Render((const paf::PhWidget *)(w), *(const vec4 *)(&col));
+            prim30.Render((const paf::PhWidget *)(w), *(const vec4 *)(&col));
         }
     }
     void Method_312EC(s32 idx, s32 flag1_i, s32 odd_i);
@@ -2002,7 +1998,7 @@ void Obj312EC::Method_312EC(s32 idx, s32 flag1_i, s32 odd_i) {
     if (self->b410 != 0) {
         h >>= 1;
     }
-    self->render38->SetStyle(7, 0x11);
+    self->prim30.render->SetStyle(7, 0x11);
 
     s32 x;
     if (self->count530 == 2) {
@@ -2014,21 +2010,21 @@ void Obj312EC::Method_312EC(s32 idx, s32 flag1_i, s32 odd_i) {
 
     if (flag1 != 0) {
         self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
-        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2]));
+        self->prim30.SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2]));
         self->Draw();
 
         f32 fx2 = (f32)(x + 0x58);
         self->SetUV(fx2, (f32)y, 0x58, (f32)h);
-        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2 + 1]));
+        self->prim30.SetStyle(0x10, *(const vec4 *)(&self->vec4B0[idx * 2 + 1]));
         self->Draw();
     } else {
         self->SetUV((f32)x, (f32)y, 0x58, (f32)h);
-        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2]));
+        self->prim30.SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2]));
         self->Draw();
 
         f32 fx2 = (f32)(x + 0x58);
         self->SetUV(fx2, (f32)y, 0x58, (f32)h);
-        ((paf::PhSPrim *)(self->prim30))->SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2 + 1]));
+        self->prim30.SetStyle(0x10, *(const vec4 *)(&self->vec430[idx * 2 + 1]));
         self->Draw();
     }
 }
@@ -2133,10 +2129,7 @@ struct Render31828 {
     u8 pad0[0x4];
     void *widget4;
     u8 pad8[0x1B8];
-    u8 prim1C0[8];
-    paf::PhSRender *render1C8;
-    u8 pad1CC[0x58];
-    void *surf224;
+    paf::PhSPrim prim1C0;
     void Method_31828(SubWrap31828 *wrap);
 };
 
@@ -2218,35 +2211,35 @@ void Render31828::Method_31828(SubWrap31828 *wrap) {
         }
     }
 
-    self->render1C8->SetStyle(7, 0);
+    self->prim1C0.render->SetStyle(7, 0);
     size.x = (f32)w1 * D_000446AC / D_000446B0;
     size.y = (f32)img->h * D_000446B4 / D_000446AC;
     size.z = 0.0f;
-    ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x12, *(const vec4 *)(&size));
+    self->prim1C0.SetStyle(0x12, *(const vec4 *)(&size));
 
     pos.x = (f32)(((pPos->x + w1 / 2) * 480 - 172800) / 720);
     pos.y = (f32)(((-pPos->y - (s32)img->h / 2) * 270 + 64800) / 480);
     pos.z = 0.0f;
-    ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x10, *(const vec4 *)(&pos));
+    self->prim1C0.SetStyle(0x10, *(const vec4 *)(&pos));
 
-    func_00004FD4((s32)&self->surf224, (s32)surf1.ptr);
+    func_00004FD4((s32)&self->prim1C0.tex, (s32)surf1.ptr);
     {
         vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
-        ((paf::PhSPrim *)(self->prim1C0))->Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
+        self->prim1C0.Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
     }
 
     if (split != 0) {
         func_00031804((s32)self);
         size.x = (f32)w2 * D_000446AC / D_000446B0;
-        ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x12, *(const vec4 *)(&size));
+        self->prim1C0.SetStyle(0x12, *(const vec4 *)(&size));
 
         pos.x = (f32)(((pPos->x + w2 / 2) * 480 + 59520) / 720);
-        ((paf::PhSPrim *)(self->prim1C0))->SetStyle(0x10, *(const vec4 *)(&pos));
+        self->prim1C0.SetStyle(0x10, *(const vec4 *)(&pos));
 
-        func_00004FD4((s32)&self->surf224, (s32)surf2.ptr);
+        func_00004FD4((s32)&self->prim1C0.tex, (s32)surf2.ptr);
         {
             vec4 col(D_000446B8, D_000446B8, D_000446B8, D_000446B8);
-            ((paf::PhSPrim *)(self->prim1C0))->Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
+            self->prim1C0.Sprite((const paf::PhWidget *)(self->widget4), 480, 272, *(const vec4 *)(&col));
         }
     }
 }

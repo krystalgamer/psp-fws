@@ -532,8 +532,8 @@ extern M2C_UNK D_0000E260;
 extern s32 D_0000F268;
 
 M2C_UNK func_00000000(...);
-void func_0000015C(s32 arg0);
-void func_00000180(s32 arg0);
+void func_0000015C(paf::Module *arg0);
+void func_00000180(paf::View *arg0);
 s32 func_0000026C(void);
 s32 func_00000274(M2C_UNK (*arg0)(M2C_UNK));
 void func_000003A0(void);
@@ -585,19 +585,24 @@ void func_000019B8(M2C_UNK **arg0);
 void func_000019C8(s32 **arg0);
 void func_000019F0(struct Unk_func_000019F0_0 *arg0);
 void func_00001A40(struct Unk_func_00001A40_0 *arg0, s32 arg1);
-void func_00001A68(s32 arg0, s32 arg1, s32 arg2);
-void func_00001A84(s32 arg0, s32 arg1, float farg0);
-void func_00001AA0(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+struct VisSrHost { u8 pad0[8]; paf::PhSRender render; };
+#else
+struct VisSrHost;
+#endif
+void func_00001A68(struct VisSrHost *arg0, s32 arg1, s32 arg2);
+void func_00001A84(struct VisSrHost *arg0, s32 arg1, float farg0);
+void func_00001AA0(struct VisSrHost *arg0, s32 arg1, s32 arg2);
 void func_00001BE0(struct Unk_vt_func_00001BE0_arg0 **arg0);
 void func_00001C04(struct Unk_vt_func_00001C04_arg0 **arg0);
 void func_00001C28(struct Unk_vt_func_00001C28_arg0 **arg0);
 void func_00001C70(struct Unk_vt_func_00001C70_arg0 **arg0);
 void func_00001C94(struct Unk_vt_func_00001C94_arg0 **arg0);
 void func_00001CB8(struct Unk_vt_func_00001CB8_arg0 **arg0);
-void func_00001CDC(s32 arg0, s32 arg1, s32 arg2);
-void func_00001CF8(s32 arg0, s32 arg1, s32 arg2);
-void func_00001D14(s32 arg0, s32 arg1, s32 arg2);
-void func_00001D30(s32 arg0, s32 arg1, s32 arg2);
+void func_00001CDC(struct VisSrHost *arg0, s32 arg1, s32 arg2);
+void func_00001CF8(struct VisSrHost *arg0, s32 arg1, s32 arg2);
+void func_00001D14(struct VisSrHost *arg0, s32 arg1, s32 arg2);
+void func_00001D30(struct VisSrHost *arg0, s32 arg1, s32 arg2);
 void func_00001E4C(void);
 s32 func_00001E54(void);
 s32 func_00001E5C(void);

@@ -8,11 +8,6 @@
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
 
-struct XmL2738 : paf::PhWidget {
-    void FocusIn(float t) { ((paf::PhXmList *)(this))->FocusIn(t); }
-    void BlinkStart(float t) { ((paf::PhXmList *)(this))->BlinkStart(t); }
-};
-
 namespace vsh {
 int Infobar_Close();
 }
@@ -144,7 +139,7 @@ void Obj82F8::Method_82F8(s32 mode) {
     float t = 200.0f;
     this->unk2C->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
-    ((paf::PhXmList *)(this->unk38))->BlinkEnd(10.0f);
+    this->unk38->BlinkEnd(10.0f);
     if (root != NULL) {
         root->KillTimerCB(0xCA);
         root->SetInterval(0xCA, 16.0f, func_0000372C, this);
@@ -1278,7 +1273,7 @@ void func_0000A5F0(s32 arg0, SuJobCtx *arg1) {
         ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
     }
     e->unk8 = 0;
-    ((SuJobCtx *) arg1->unk14)->unk21 = 0;
+    arg1->unk14->unk21 = 0;
 }
 
 Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {
@@ -1655,8 +1650,8 @@ void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     if (func_0000AFB8((SuStateObj *)(o)) != 0) {
         return;
     }
-    if (((SuPageCtx *)(o->unk04))->unk51 == 0) {
-        ((SuPageCtx *)(o->unk04))->unk51 = 1;
+    if (o->unk04->unk51 == 0) {
+        o->unk04->unk51 = 1;
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {

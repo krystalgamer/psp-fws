@@ -935,7 +935,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_000025B8);
 void func_00002650(void) {
     void **temp_a0;
     void **temp_a1;
-    void *temp_v0;
+    paf::View *temp_v0;
     VideoMainVt *temp_v0_2;
     VideoMainObj *temp_v0_3;
 
@@ -944,9 +944,9 @@ void func_00002650(void) {
     } else {
         func_00001DE0(D_00057204, 1);
     }
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051A44)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051A44));
     if (temp_v0 != NULL) {
-        temp_v0_2 = (VideoMainVt *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (VideoMainVt *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->fn04(1);
         }
@@ -1021,13 +1021,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_0000267C);
 
 #if FW_VERSION < 300
 void func_000027A0(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_000027A0_temp_v0_2 *temp_v0_2;
 
     D_00057220 = 0;
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051904)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051904));
     if (temp_v0 != NULL) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != NULL) {
             D_00057220 = temp_v0_2->unk2C();
         }
@@ -1060,12 +1060,12 @@ void func_00002ADC(void) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00002ADC(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     VideoMainVt *temp_v0_2;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051A1C)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051A1C));
     if (temp_v0 != NULL) {
-        temp_v0_2 = (VideoMainVt *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (VideoMainVt *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->fn08(1);
         }
@@ -1075,12 +1075,12 @@ void func_00002ADC(void) {
 
 #if FW_VERSION < 300
 void func_00002ADC(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_00002ADC_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051A1C)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051A1C));
     if (temp_v0 != NULL) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk4(1);
         }
@@ -1105,12 +1105,12 @@ void func_00002B24(void) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00002B24(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     VideoMainVt *temp_v0_2;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051A1C)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051A1C));
     if (temp_v0 != NULL) {
-        temp_v0_2 = (VideoMainVt *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (VideoMainVt *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             temp_v0_2->fn08(0);
         }
@@ -1120,12 +1120,12 @@ void func_00002B24(void) {
 
 #if FW_VERSION < 300
 void func_00002B24(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_00002B24_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051A1C)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051A1C));
     if (temp_v0 != NULL) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk4(0);
         }
@@ -1175,13 +1175,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_000040CC);
 #if FW_VERSION < 350
 s32 func_0000442C(void) {
     s32 var_s0;
-    void *temp_v0;
+    paf::View *temp_v0;
     VideoMainVt *temp_v0_2;
 
     var_s0 = 0;
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_000519DC)));
+    temp_v0 = paf::View::Find((char const*) (&D_000519DC));
     if (temp_v0 != NULL) {
-        temp_v0_2 = (VideoMainVt *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (VideoMainVt *)(((void *) temp_v0->GetInterface(1)));
         if (temp_v0_2 != NULL) {
             var_s0 = temp_v0_2->fn78() != 0;
         }
@@ -1191,7 +1191,7 @@ s32 func_0000442C(void) {
 #else
 s32 func_0000442C(void) {
     s32 var_s0;
-    void *temp_v0;
+    paf::View *temp_v0;
     VideoMainVt *temp_v0_2;
 
     var_s0 = 0;
@@ -1234,14 +1234,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00004BF8);
 
 #if FW_VERSION == 282
 void func_00004C14(void) {
-    void *temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_00004C14_temp_v0_2 *temp_v0_2;
 
     func_00002B24();
     func_00029404();
-    temp_v0 = ((void *) paf::View::Find((char const*) (&D_00051904)));
+    temp_v0 = paf::View::Find((char const*) (&D_00051904));
     if (temp_v0 != NULL) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = ((void *) temp_v0->GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk8(0);
         }

@@ -278,17 +278,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023340);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00023408(u8 *);
-s32 func_00023408(u8 *a) {
-    ((CMutex *)(a + 0x44))->Lock();
-    volatile s32 *q = (volatile s32 *)(a + 0x108);
-    *(s32 *)(a + 0x64) = (s32)(a + 0x60);
-    *(u8 *)(a + 0x5C) = 1;
-    *(s32 *)(a + 0x54) = 0;
-    *(s32 *)(a + 0x60) = 0;
-    *(s32 *)(a + 0x50) = 0;
+extern "C" s32 func_00023408(MsvQueOwner_18700 *);
+s32 func_00023408(MsvQueOwner_18700 *a) {
+    a->mutex.Lock();
+    volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
+    a->unk64 = (s32)((u8 *)a + 0x60);
+    *((u8 *)a + 0x5C) = 1;
+    *(s32 *)((u8 *)a + 0x54) = 0;
+    *(s32 *)((u8 *)a + 0x60) = 0;
+    *(s32 *)((u8 *)a + 0x50) = 0;
     q[2] = 0;
-    ((CMutex *)(a + 0x44))->Unlock();
+    a->mutex.Unlock();
     return 0;
 }
 #else

@@ -156,10 +156,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_00025160;
 struct VListNode {
     VListNode *prev;
     VListNode *next;
-    void *value;
+    Class_00025160 *value;
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
 struct VListSpliceIter;
@@ -199,7 +200,7 @@ public:
             node = node->prev;
             return *this;
         }
-        void *operator*() const { return node->value; }
+        Class_00025160 *operator*() const { return node->value; }
 
         VListNode *node;
     };
@@ -3161,8 +3162,8 @@ s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0);
 void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000D154(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 void func_0000D1C8(s32 *arg0, s32 *arg1);
-void func_0000D1E8(VList *l, void *const *v);
-void func_0000D268(VList *l, void *const *v);
+void func_0000D1E8(VList *l, Class_00025160 *const *v);
+void func_0000D268(VList *l, Class_00025160 *const *v);
 void func_0000D414(void *arg0);
 M2C_UNK func_0000D570(M2C_UNK);
 s32 func_0000D57C(void);
@@ -3476,7 +3477,11 @@ void *func_00016C7C(Class_00025348 *o, s32 idx);
 void *func_00016CE0(Class_00024FA8 *o);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, Class_00024FA8 *o);
+#ifdef __cplusplus
+void func_00016E94(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg);
+#else
 void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg);
+#endif
 void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o);
 s32 func_00016F4C(s32);
 void func_00017010(void **arg0);

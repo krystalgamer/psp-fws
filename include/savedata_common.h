@@ -243,7 +243,7 @@ typedef struct SuJobCtx {
     s32 unk08;
     s32 unk0C;
     s32 unk10;
-    void *unk14;
+    struct SuJobCtx *unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;

@@ -5999,14 +5999,14 @@ void func_0002D950(s32 **arg0);
 void func_0002D98C(void *arg0, void *arg1);
 void func_0002D9A4(void *arg0, void *arg1);
 s32 func_0002D9BC(s32 arg0);
-s32 func_0002D9C4(void *arg0);
-s32 func_0002DA7C(void *arg0, u32 arg1);
+s32 func_0002D9C4(MusicMainObj *arg0);
+s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1);
 s32 func_0002DAB0(s32 *arg0);
 void func_0002DBBC(void *arg0);
 void func_0002DBE4(void *arg0);
 void func_0002DC0C(s32 **arg0);
 s32 func_0002DC48(s32 arg0);
-s32 func_0002DC50(void *arg0);
+s32 func_0002DC50(MusicMainObj *arg0);
 s32 func_0002DC5C(volatile s32 *arg0);
 s32 func_0002DC98(s32);
 void func_0002DD6C(s32, s32, s32);
@@ -6268,9 +6268,9 @@ s32 func_0003E1A8(s32, s32);
 s32 func_0003E3C0(s32, s32);
 s32 func_0003E61C(void);
 #if FW_VERSION == 100
-s32 func_0003E844(void *arg0, s32 arg1, s32 arg2);
+s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
 #else
-void func_0003E844(void *arg0, s32 arg1, s32 arg2);
+void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
 #endif
 void func_0003E954(void *arg0);
 void func_0003E980(void *arg0);

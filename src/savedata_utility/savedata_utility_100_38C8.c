@@ -18,12 +18,6 @@ struct Su0EA4 {
     s32 unk58;
 };
 
-struct XmL2738 : paf::PhWidget {
-    void FocusIn(float t) { ((paf::PhXmList *)(this))->FocusIn(t); }
-    void BlinkStart(float t) { ((paf::PhXmList *)(this))->BlinkStart(t); }
-};
-
-
 #if FW_VERSION < 250
 #if FW_VERSION == 100
 void func_000038C8(s32 a0, SuPageCtx *arg1) {
@@ -266,16 +260,15 @@ run:
     }
     case 6:
     case 7: {
-        void *root = arg0->host->GetView24()->PageRoot(D_0001F5DC);
+        paf::PhScene *root = arg0->host->GetView24()->PageRoot(D_0001F5DC);
         if (root != NULL) {
             SuHost *v1c = arg0->host;
             s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001F5EC, -1);
-            struct { VWStr s; s32 pad[6]; } sp;
+            struct { Str_000015CC s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
-            ((Str_000015CC *)&sp)->~Str_000015CC();
+            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
         }
         return;
     }

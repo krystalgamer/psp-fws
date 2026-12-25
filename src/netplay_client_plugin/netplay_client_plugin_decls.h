@@ -26,9 +26,16 @@ typedef struct NcpWidget {
     NcpWidgetVtable *vtable;
 } NcpWidget;
 
+#ifdef __cplusplus
+namespace paf { class View; }
+#endif
 typedef struct NcpPageMgr {
     s32 unk0;
-    s32 view;
+#ifdef __cplusplus
+    paf::View *view;
+#else
+    void *view;
+#endif
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -361,22 +368,22 @@ struct Unk_func_000051DC_0 {
 
 struct Unk_func_00005208_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00005224_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00005240_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00006AA0_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
 };
@@ -646,11 +653,7 @@ namespace paf {
     Str_00003E08 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
 namespace vsh {
-#if FW_VERSION < 201
     Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
-#else
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-#endif
     Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
 #if FW_VERSION == 100
     int GetString_Enter(Locale locale);
@@ -910,7 +913,7 @@ extern s32 D_0000EAD0;
 extern s32 D_0000EAD4;
 extern s32 D_0000EAE0;
 extern M2C_UNK D_0000EAE4;
-extern s32 D_0000EAF0;
+extern paf::View *D_0000EAF0;
 extern s8 D_0000EAFC;
 extern s8 D_0000EAFC_v300;
 extern s8 D_0000EAFC_v301;
@@ -946,7 +949,7 @@ s32 func_000001E0(void);
 void func_0000025C(paf::View *view);
 void func_000002C0(paf::View *view);
 void func_00000368(void);
-void func_00000390(s32 arg0);
+void func_00000390(paf::Module *arg0);
 M2C_UNK func_000003B4(M2C_UNK, M2C_UNK);
 void func_00000440(void);
 void func_00000460(void);
@@ -1011,7 +1014,7 @@ void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000023F8(void);
 void func_00002478(void);
 void func_00002480(s32 arg0, NcpEvent *arg1);
-void func_000024C8(s32 arg0);
+void func_000024C8(paf::PhWidget *arg0);
 s32 func_00002528(void);
 void func_00002530(void);
 void func_000025AC(void);

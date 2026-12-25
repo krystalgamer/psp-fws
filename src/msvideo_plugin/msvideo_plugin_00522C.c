@@ -416,16 +416,10 @@ struct Str5A70 {
         s.Assign(p);
     }
 };
-struct DateTime5A70 {
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 min;
-    u16 sec;
-    u32 usec;
-    DateTime5A70(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s_, u32 us)
-        : year(y), month(mo), day(d), hour(h), min(mi), sec(s_), usec(us) {}
+struct DateTime5A70 : paf::DateTime {
+    DateTime5A70(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s_, u32 us) {
+        year = y; month = mo; day = d; hour = h; min = mi; sec = s_; usec = us;
+    }
 };
 struct Info5A70 {
     u32 flags;
@@ -508,7 +502,7 @@ extern "C" void func_00005A70(Obj5A70 *obj) {
     if (obj->f24 != NULL) {
         if (info.flags & 2) {
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061944);
+            dt.Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061944);
             obj->f24->SetText(Str5A70(buf), 0);
         } else {
             obj->f24->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_0006194C, -1)), 0);
@@ -1522,7 +1516,7 @@ extern "C" void func_000070BC(Obj5A70 *obj) {
     }
     if (info.flags & 2) {
         DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-        ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061B08);
+        dt.Format((wchar_t *)buf, 0x100, (const wchar_t *)D_00061B08);
         obj->f20->SetText(Str5A70(buf), 0x100C9);
     } else {
         obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x100C9);
@@ -2313,7 +2307,7 @@ void Obj8238::Method_8238() {
             Info8238 info;
             func_00018EF0(list, idx, &info);
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
-            ((paf::DateTime *)&dt)->Format((wchar_t *)wbuf, 0x100, (const wchar_t *)D_00061C94);
+            dt.Format((wchar_t *)wbuf, 0x100, (const wchar_t *)D_00061C94);
             const u16 *title = (idx >= 0 && idx < list->count) ? list->GetAt(idx) : 0;
             paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("title_icon");
             const u16 *msg = title ? title : (const u16 *)scePaf_BB3CBD19((s32)this->view, (s32)"msgshare_info_none", -1);

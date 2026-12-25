@@ -832,19 +832,19 @@ extern "C" s32 func_0002F67C(Moof2F67C *moof, u32 base) {
             moof->trafs[i]->f18 = 0;
             moof->trafs[i]->f1C = base;
             for (u32 j = 0; j < moof->trafs[i]->count; j++) {
-                if (((Trun2F67C *) func_00040020(moof->trafs[i], j))->f24 >= base) {
-                    s32 diff = ((Trun2F67C *) func_00040020(moof->trafs[i], j))->f24 - base;
+                if (func_00040020(moof->trafs[i], j)->baseOffset >= base) {
+                    s32 diff = func_00040020(moof->trafs[i], j)->baseOffset - base;
                     if (diff < 0) {
                         ok = 0;
                     } else {
-                        ((Trun2F67C *) func_00040020(moof->trafs[i], j))->f10 = diff;
+                        func_00040020(moof->trafs[i], j)->dataOffset = diff;
                     }
                 } else {
-                    u32 diff = base - ((Trun2F67C *) func_00040020(moof->trafs[i], j))->f24;
+                    u32 diff = base - func_00040020(moof->trafs[i], j)->baseOffset;
                     if (diff > 0x80000000U) {
                         ok = 0;
                     } else {
-                        ((Trun2F67C *) func_00040020(moof->trafs[i], j))->f10 = -(s32) diff;
+                        func_00040020(moof->trafs[i], j)->dataOffset = -(s32) diff;
                     }
                 }
             }
@@ -1078,7 +1078,7 @@ extern "C" s32 func_0003D150(Mp4MoovBox *arg0, u32 arg1, u32 arg2, u32 arg3, u32
     arg6->type = 0x74666864;
     arg6->version = 0;
     flags = 0;
-    arg6->trackId = ((Mp4TrackInfo *)func_00042278(arg0, arg5))->trackId;
+    arg6->trackId = func_00042278(arg0, arg5)->trackId;
     u32 min_off = arg7[0].off;
     for (i = 1; i <= arg4 - arg2; i++) {
         if (arg7[i].off < min_off) {
@@ -1465,7 +1465,7 @@ extern "C" s32 func_0003DAF0(Moof3DAF0 *moof, u32 *outMin, u32 *outMax) {
     u32 maxJ = 0;
     for (u32 i = 0; i < moof->trafCount; i++) {
         for (u32 j = 0; j < moof->trafs[i]->trunCount; j++) {
-            u32 v = ((Trun3DAF0 *) func_00040020(moof->trafs[i], j))->f24;
+            u32 v = func_00040020(moof->trafs[i], j)->baseOffset;
             if (v < minVal) {
                 minVal = v;
             }
@@ -2363,9 +2363,9 @@ s32 Obj32474::Method_32474() {
             Sub32474 *a = (Sub32474 *) func_00042278((s32) this, i);
             Sub32474 *b = (Sub32474 *) func_00042278((s32) this, i);
             if (a->f284 != (void *) b->f178) {
-                func_0005D964((O5D964 *) ((Sub32474 *) func_00042278((s32) this, i))->f284);
+                func_0005D964((O5D964 *) func_00042278((s32) this, i)->f284);
             }
-            ((Sub32474 *) func_00042278((s32) this, i))->f284 = 0;
+            func_00042278((s32) this, i)->f284 = 0;
         }
     }
     return 0;
@@ -2432,7 +2432,7 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
         do {
             if (func_00040020(arg0, var_s1) != NULL) {
                 func_0003FDAC((Ob3FDAC *)func_00040020(arg0, var_s1));
-                arg0->unk0 += *func_00040020(arg0, var_s1);
+                arg0->unk0 += func_00040020(arg0, var_s1)->size;
             }
             var_s1 += 1;
         } while (var_s1 < (u32) arg0->unk34);
@@ -2467,7 +2467,7 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
         do {
             if (func_00040020(arg0, var_s1) != NULL) {
                 func_0003FDAC((Ob3FDAC *)func_00040020(arg0, var_s1));
-                arg0->unk0 = (s32) (arg0->unk0 + *func_00040020(arg0, var_s1));
+                arg0->unk0 = (s32) (arg0->unk0 + func_00040020(arg0, var_s1)->size);
             }
             var_s1 += 1;
         } while (var_s1 < (u32) arg0->unk34);
@@ -2525,7 +2525,7 @@ s32 func_000328C4(VideoStateObj *arg0, s32 arg1) {
         if (var_v0 == 0) {
             arg0->unk38 = arg1;
         } else {
-            ((VideoStateObj *)func_00040020(arg0, var_v0 - 1))->unk20 = arg1;
+            func_00040020(arg0, var_v0 - 1)->next = (Mp4TrunBox *)arg1;
             var_v0 = arg0->unk34;
         }
         arg0->unk34 = (s32) (var_v0 + 1);
@@ -2546,7 +2546,7 @@ s32 func_0003FE84(struct Unk_func_0003FE84_0 *arg0, s32 arg1) {
         if (var_v0 == 0) {
             arg0->unk38 = arg1;
         } else {
-            ((VideoStateObj *)func_00040020(arg0, var_v0 - 1))->unk20 = arg1;
+            func_00040020(arg0, var_v0 - 1)->next = (Mp4TrunBox *)arg1;
             var_v0 = arg0->unk34;
         }
         arg0->unk34 = (s32) (var_v0 + 1);
@@ -2938,16 +2938,6 @@ s32 func_00044230(u32 *, s32);
 s32 func_000441A0(u32 *, u32 *, u32);
 }
 
-typedef struct Mp4TrunBox {
-    u8 pad0[0xB];
-    u8 flags;
-    u32 sampleCount;
-    u32 dataOffset;
-    u8 pad14[0xC];
-    struct Mp4TrunBox *next;
-    u32 baseOffset;
-} Mp4TrunBox;
-
 typedef struct Mp4TrafBox {
     u8 pad0[0x13];
     u8 tfhdFlags;
@@ -3236,7 +3226,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040898);
 #if FW_VERSION == 100
 extern "C" s32 func_00040B3C(void *a, u32 b, s32 *out) {
     s32 *n;
-    if (a == 0 || (n = func_00040020(a, b)) == 0) return 0x2002;
+    if (a == 0 || (n = (s32 *)func_00040020(a, b)) == 0) return 0x2002;
     *out = n[3];
     return 0;
 }
@@ -3508,9 +3498,9 @@ extern "C" s32 func_00033AEC(Moof3DAF0 *moof, s32 trackId, u32 trunIdx, s32 delt
         }
         for (u32 i = 0; i < moof->trafCount; i++) {
             for (u32 j = 0; j < moof->trafs[i]->trunCount; j++) {
-                tmp = ((Trun3DAF0 *) func_00040020(moof->trafs[i], j))->f24;
+                tmp = func_00040020(moof->trafs[i], j)->baseOffset;
                 func_00044230(&tmp, delta);
-                ((Trun3DAF0 *) func_00040020(moof->trafs[i], j))->f24 = tmp;
+                func_00040020(moof->trafs[i], j)->baseOffset = tmp;
             }
         }
     } else {
@@ -3521,11 +3511,11 @@ extern "C" s32 func_00033AEC(Moof3DAF0 *moof, s32 trackId, u32 trunIdx, s32 delt
         if (traf->trunCount == 0) {
             return 0x100D;
         }
-        Trun3DAF0 *trun = (Trun3DAF0 *) func_00040020(traf, trunIdx);
+        Mp4TrunBox *trun = func_00040020(traf, trunIdx);
         if (trun == 0) {
             return 0x100D;
         }
-        minVal = trun->f24;
+        minVal = trun->baseOffset;
         u32 dur;
         func_0003DC3C(moof->parent->mvex, traf, trunIdx, &dur);
         maxVal = minVal + dur - 1;
@@ -3535,9 +3525,9 @@ extern "C" s32 func_00033AEC(Moof3DAF0 *moof, s32 trackId, u32 trunIdx, s32 delt
         if (func_00044230(&minVal, delta) != 0) {
             return 6;
         }
-        tmp = trun->f24;
+        tmp = trun->baseOffset;
         func_00044230(&tmp, delta);
-        trun->f24 = tmp;
+        trun->baseOffset = tmp;
     }
     return 0;
 }

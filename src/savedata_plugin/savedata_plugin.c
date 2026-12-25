@@ -1314,12 +1314,12 @@ void Obj1258::Method_1258(s32 err) {
     l->vfunc54(1, 0.0f);
     l->KillTimerCB(0x1000003);
     this->list38->SetItemNum(1);
-    ((XmListVt1258 *)this->list38)->SetStyleV(0x30, 4);
+    this->list38->vfunc6C(0x30, 4);
     l = this->list38;
     vec4 pos(-58.0f, 0.0f, 0.0f, 1.0f);
     l->SetPos_ontimer(pos, 0);
     l->KillTimerCB(0x1000001);
-    ((paf::PhXmList *)(this->list38))->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
+    this->list38->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
     for (s32 i = this->list38->curIndex - this->list38->unk338; i < this->list38->itemCount; i++) {
         sce_paf_private_printf(D_00021A2C, i);
         s32 hi = i << 16;
@@ -1353,7 +1353,7 @@ void Obj1258::Method_1258(s32 err) {
         str.s.Assign((const u16 *)scePaf_BB3CBD19((s32)this->host1C->GetView(), (M2C_UNK *)D_00020800, -1));
     }
     if (str.s.len != 0) {
-        ((XmListVt1258 *)this->list38)->SetTextV(str, 4);
+        this->list38->vfuncB0(&str.s, 4);
     }
     this->list38->ShowFade(kFade_1258, true, 0);
 }
@@ -3653,14 +3653,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007984);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00007984(void * arg0, SuPageCtx *arg1) {
+void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
     void **temp_a0;
 
     func_00010104(3, 1);
     func_000065FC(3);
     SuHost *host = arg1->host;
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0((s32)arg1->unk2C, ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 #endif
 
@@ -3985,7 +3985,7 @@ void func_00009BA0(SuPageCtx *arg0) {
     if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
-        func_00007984((void *)temp_v0, arg0);
+        func_00007984((paf::PhScene *) temp_v0, arg0);
     }
 }
 #endif
