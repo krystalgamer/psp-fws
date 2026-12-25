@@ -422,7 +422,7 @@ struct Unk_func_0000DD00_0 {
 
 struct Unk_func_0000EB1C_0 {
     u8 pad0[0x4];
-    void * unk4;
+    MmFlashStream *unk4;
     u8 pad8[0x4];
     s32 unkC;
 };
@@ -2674,7 +2674,7 @@ struct Unk_func_000B0E44_0 {
 
 struct Unk_ret_sceHVWWW_Library_6E00402C {
     u8 pad0[0x29C];
-    void *unk29C;
+    MmFlashObj *unk29C;
 };
 
 struct Unk_ret_sceHVWWW_Library_B6D816EE {
@@ -3196,7 +3196,7 @@ void func_00063CA8(struct Unk_func_00063CA8_0 *arg0);
 void *func_00063D90(s32);
 void func_00063E34(struct Unk_func_00063E34_0 *arg0, s32 arg1);
 void func_00063E40(struct Unk_func_00063E40_0 *arg0, s32 arg1);
-void func_00063FD8(void *arg0, struct Unk_func_00063FD8_1 *arg1);
+void func_00063FD8(MmFlashObj *arg0, struct Unk_func_00063FD8_1 *arg1);
 void func_00064338(s32 arg0);
 s32 func_000643B4(struct Unk_func_000643B4_0 *arg0);
 s32 func_000647A0(struct Unk_func_000647A0_0 *arg0, struct Unk_func_000647A0_1 *arg1);
@@ -3458,9 +3458,9 @@ void func_0009048C(void);
 M2C_UNK func_000905C0();
 s32 func_00090648(s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00090730(s32, s32, M2C_UNK);
-void func_000907C8(void *arg0);
+void func_000907C8(MmFlashObj *arg0);
 void func_000907D8(struct Unk_func_000907D8_0 *arg0);
-void func_0009080C(void *arg0);
+void func_0009080C(MmFlashObj *arg0);
 void func_0009081C(struct Unk_func_0009081C_0 *arg0);
 M2C_UNK func_000908A8();
 M2C_UNK func_00090A30();
