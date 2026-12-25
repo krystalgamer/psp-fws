@@ -427,11 +427,18 @@ typedef struct {
 } __attribute__((packed)) SceNetDhcpIpHdr;
 
 /* option settings for outgoing DHCP messages (1.00: dc+0xE6C) */
+typedef struct SceNetDhcpCid {
+    u8 htype;
+    u8 len;
+    u8 pad[2];
+    void *data;
+} SceNetDhcpCid;
+
 typedef struct {
     u8 unk0[0xC];
     u8 paramReq[6];             /* 0x00C option 55: count + codes */
     u8 unk12[0xFA];
-    u8 *clientId;               /* 0x10C option 61: {htype, len, pad[2], u8 *data} */
+    SceNetDhcpCid *clientId;    /* 0x10C option 61: {htype, len, pad[2], u8 *data} */
     u8 unk110[8];
 } SceNetDhcpOptCfg;
 
