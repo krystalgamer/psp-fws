@@ -488,7 +488,7 @@ void func_00000320(paf::PhWidget *arg0) {
     ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_00001DE0, (void*) (0));
+    arg0->SetCallBack(0x10001, func_00001DE0, (void*) (0));
     temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     ((UpdWidget *)temp_v0)->vtable->v70(temp_v0, 0xF, 0x20);
 }
@@ -533,7 +533,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000074CC);
 #endif
 
 #if FW_VERSION >= 350
-void func_0000086C(s32 arg0) {
+void func_0000086C(paf::PhWidget *arg0) {
     void *sp0;
     void **temp_v0;
 
@@ -545,14 +545,14 @@ void func_0000086C(s32 arg0) {
     ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
+    temp_v0 = (void **) arg0->FindChild("update_network_check_version_text", 0);
     ((UpdWidget *)temp_v0)->vtable->v70(temp_v0, 0xF, 0x20);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000086C(s32 arg0) {
+void func_0000086C(paf::PhWidget *arg0) {
     void *sp0;
     struct Unk_vt_func_0000086C_temp_v0 **temp_v0;
 
@@ -564,8 +564,8 @@ void func_0000086C(s32 arg0) {
     ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
+    temp_v0 = (struct Unk_vt_func_0000086C_temp_v0 **) arg0->FindChild("update_network_check_version_text", 0);
     (*temp_v0)->unk70(temp_v0, 0xF, 0x20);
 }
 #endif
@@ -3474,7 +3474,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000541C);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000054B4);
 
 void func_0000553C(struct Unk_func_0000553C_0 *arg0) {
-    ((vsh::MessageDialog *) (arg0->unk58))->vsh::MessageDialog::HideDelete();
+    arg0->unk58->HideDelete();
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005558);
@@ -3718,7 +3718,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
+    temp_v0 = (UpdIface *) paf::View::Find("system_plugin")->GetInterface(1);
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op7C();
@@ -3732,7 +3732,7 @@ s32 func_00004010(void) {
     s32 var_v1;
     UpdIface *temp_v0;
 
-    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) (D_000073BC))->GetInterface(1)));
+    temp_v0 = (UpdIface *) paf::View::Find((const char *) D_000073BC)->GetInterface(1);
     var_v1 = 0;
     if (temp_v0 != NULL) {
         var_v1 = temp_v0->op78();
