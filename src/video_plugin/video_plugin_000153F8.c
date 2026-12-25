@@ -1908,7 +1908,7 @@ struct Obj19200 {
     void *p2C;
     s32 v30, v34, v38, v3C, v40, v44;
     s32 GetProp(const s32 *name, void *out);
-    void SetProp(const s32 *name, void *const *val);
+    void SetProp(const s32 *name, const PSJSValue *val);
     void DelProp(const s32 *name);
 };
 
@@ -2005,54 +2005,54 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
 extern "C" s32 func_0001939C(s32, void *, void *);
 extern "C" s32 func_00019494(s32, void *);
 
-void Obj19200::SetProp(const s32 *name, void *const *val) {
+void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
     Obj19200 *self = this;
     Names19200 *n = self->names;
     s32 id = *name;
     if (id == n->w6C) {
-        ((PSJSValue *)(&self->v30))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v30))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, (void *)func_0001939C, self);
         } else {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
         }
     } else if (id == n->w70) {
-        ((PSJSValue *)(&self->v34))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v34))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, (void *)func_0001939C, self);
         } else {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
         }
     } else if (id == n->w74) {
-        ((PSJSValue *)(&self->v38))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v38))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, (void *)func_0001939C, self);
         } else {
             ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
         }
     } else if (id == n->w84) {
-        ((PSJSValue *)(&self->v3C))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v3C))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 4, (s32)func_00019494, (s32)self);
         } else {
             func_0001830C(self->p28, 4, 0, 0);
         }
     } else if (id == n->w88) {
-        ((PSJSValue *)(&self->v40))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v40))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 5, (s32)func_00019494, (s32)self);
         } else {
             func_0001830C(self->p28, 5, 0, 0);
         }
     } else if (id == n->w8C) {
-        ((PSJSValue *)(&self->v44))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), (PSJSValueImpl *)(*val));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        ((PSJSValue *)(&self->v44))->Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C(self->p28, 6, (s32)func_00019494, (s32)self);
         } else {
             func_0001830C(self->p28, 6, 0, 0);
@@ -2688,48 +2688,49 @@ extern const float D_0004308C;
 extern const float D_00043090;
 
 struct StopSub1B4E8 { u8 pad[0xAC]; u8 bAC; };
-struct StopObj1B4E8 { u8 pad[0x1C]; u8 *p1C; void *p20; StopSub1B4E8 *p24; s32 *p28; DevInfoDev *p2C; u8 pad30[0x18]; s32 w48; };
+struct VidPsjsView { u8 pad0[0xF0]; PSJSExec exec; };
+struct StopObj1B4E8 { u8 pad[0x1C]; VidPsjsView *p1C; void *p20; StopSub1B4E8 *p24; s32 *p28; DevInfoDev *p2C; u8 pad30[0x18]; s32 w48; };
 struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
 struct StopVal1B4E8 { StopImpl1B4E8 *impl; };
 struct StopArg1B4E8 { s32 w0; bool b4; };
 struct PlayArg1AFE8 { s32 w0, w4, w8, wC; S28 s; };
 
-extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.play()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     if (obj->p24->bAC) {
         return 1;
     }
     s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1, p5 = -1, p6 = -1, p7 = -1, p8 = -1;
     if (argc >= 1) {
-        p0 = ((const PSJSValue *)(&argv[0]))->ToInt32();
+        p0 = argv[0].ToInt32();
         if (p0 < -1 || p0 > 1) p0 = -1;
         if (argc >= 2) {
-            p1 = ((const PSJSValue *)(&argv[1]))->ToInt32();
+            p1 = argv[1].ToInt32();
             if (p1 < -1 || p1 > 1) p1 = -1;
             if (argc >= 3) {
-                p2 = ((const PSJSValue *)(&argv[2]))->ToInt32();
+                p2 = argv[2].ToInt32();
                 if (p2 < -1) p2 = -1;
                 if (argc >= 4) {
-                    p3 = ((const PSJSValue *)(&argv[3]))->ToInt32();
+                    p3 = argv[3].ToInt32();
                     if (p3 < -1) p3 = -1;
                     if (argc >= 5) {
-                        p4 = ((const PSJSValue *)(&argv[4]))->ToInt32();
+                        p4 = argv[4].ToInt32();
                         if (p4 < -2) p4 = -1;
                         if (argc >= 6) {
-                            p5 = ((const PSJSValue *)(&argv[5]))->ToInt32();
+                            p5 = argv[5].ToInt32();
                             if (p5 < -2) p5 = -1;
                             if (argc >= 7) {
-                                p6 = ((const PSJSValue *)(&argv[6]))->ToInt32();
+                                p6 = argv[6].ToInt32();
                                 if (p6 < -1 || p6 > 3) p6 = -1;
                                 if (argc >= 8) {
-                                    p7 = ((const PSJSValue *)(&argv[7]))->ToInt32();
+                                    p7 = argv[7].ToInt32();
                                     if (p7 < -2) p7 = -1;
                                     if (argc >= 9) {
-                                        p8 = ((const PSJSValue *)(&argv[8]))->ToInt32();
+                                        p8 = argv[8].ToInt32();
                                         if (p8 < -2 || p8 > 1) p8 = -1;
                                     }
                                 }
@@ -2749,7 +2750,7 @@ extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal
             if (func_00017C0C(obj->p28, p1) == 8) {
                 s32 *arg = (s32 *)func_0001CB78(4);
                 *arg = p1;
-                ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019CC4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
+                obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019CC4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
             }
             return 1;
         }
@@ -2767,7 +2768,7 @@ extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal
         arg->w8 = p1;
         arg->wC = mode;
         arg->s = s;
-        ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019C3C), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
+        obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019C3C), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
     }
     return 1;
 }
@@ -2777,12 +2778,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001AFE8);
 
 #if FW_VERSION == 100
 
-extern "C" s32 func_0001B410(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001B410(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.resume()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     if (obj->p24->bAC) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, -1)));
         return 1;
@@ -2800,69 +2801,69 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001B410);
 
 #if FW_VERSION == 100
 
-extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.stop()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     if (obj->p24->bAC) {
         return 1;
     }
     s32 mode = -1;
     bool flag = false;
     if (argc > 0) {
-        mode = ((const PSJSValue *)(&argv[0]))->ToInt32();
+        mode = argv[0].ToInt32();
         if (argc >= 2) {
-            flag = ((const PSJSValue *)(&argv[1]))->ToBool();
+            flag = argv[1].ToBool();
         }
     }
     if (func_00017C44(obj->p28, mode, flag) == 8) {
         StopArg1B4E8 *arg = (StopArg1B4E8 *)((void *(*)(s32))func_0001CBB0)(sizeof(StopArg1B4E8));
         arg->w0 = mode;
         arg->b4 = flag;
-        ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019D4C), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
+        obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019D4C), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
     }
     return 1;
 }
 
-extern "C" s32 func_0001B634(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001B634(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.playStep()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     if (obj->p24->bAC) {
         return 1;
     }
     if (func_00017BD0(obj->p28, 1) == 8) {
         void *arg = ((void *(*)(s32))func_0001CC20)(1);
-        ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019DD4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
+        obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019DD4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
     }
     return 1;
 }
 
-extern "C" s32 func_0001B72C(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001B72C(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeStream()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     if (obj->p24->bAC) {
         return 1;
     }
     s32 a0 = -1, a1 = -1, a2v = -1, a3 = -1, a4 = -1, a5 = -1;
     if (argc > 0) {
-        a0 = ((const PSJSValue *)(&argv[0]))->ToInt32();
+        a0 = argv[0].ToInt32();
         if (argc >= 2) {
-            a1 = ((const PSJSValue *)(&argv[1]))->ToInt32();
+            a1 = argv[1].ToInt32();
             if (argc >= 3) {
-                a2v = ((const PSJSValue *)(&argv[2]))->ToInt32();
+                a2v = argv[2].ToInt32();
                 if (argc >= 4) {
-                    a3 = ((const PSJSValue *)(&argv[3]))->ToInt32();
+                    a3 = argv[3].ToInt32();
                     if (argc >= 5) {
-                        a4 = ((const PSJSValue *)(&argv[4]))->ToInt32();
-                        if (argc >= 6 && ((const PSJSValue *)(&argv[5]))->ToInt32() == 1) {
+                        a4 = argv[4].ToInt32();
+                        if (argc >= 6 && argv[5].ToInt32() == 1) {
                             a5 = obj->w48;
                         }
                     }
@@ -2875,7 +2876,7 @@ extern "C" s32 func_0001B72C(const PSJSContext &ctx, const StopVal1B4E8 &selfVal
     if (((s32 (*)(s32 *, ResumeInfo1C268 *))func_00017C80)(obj->p28, &info) == 8) {
         ResumeInfo1C268 *arg = (ResumeInfo1C268 *)((void *(*)(s32))func_0001CC58)(sizeof(ResumeInfo1C268));
         *arg = info;
-        ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019EE4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
+        obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019EE4), (void *)(obj), (void *)(arg), (void *)(0), (bool)(false));
     }
     return 1;
 }
@@ -2893,12 +2894,12 @@ static inline void SetBoolPSJS(PSJSValue *obj, psjsname const &name, PSJSContext
     obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, val)));
 }
 
-extern "C" s32 func_0001B970(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, PSJSValue *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001B970(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getPlayerStatus()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     s32 p50, p54;
     s32 a[4];
     DevInfoB b;
@@ -2965,12 +2966,12 @@ struct ResumeInfo1BEA8 {
     s32 w2C;
     u8 b30; u8 p31[3];
 };
-extern "C" s32 func_0001BEA8(const PSJSContext &ctx, const StopVal1B4E8 &selfVal, s32 a2, s32 argc, const StopVal1B4E8 *argv, PSJSValue *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001BEA8(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getResumeInfo()")));
         return 0;
     }
-    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    StopObj1B4E8 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (StopObj1B4E8 *)selfVal.impl->obj : 0;
     ResumeInfo1BEA8 info;
     NamesPSJS *n = (NamesPSJS *)obj->p24;
     if (func_00017A58(obj->p28, (s32 *)&info) != 0 || !info.b30) {
@@ -3004,27 +3005,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001BEA8);
 #endif
 
 #if FW_VERSION == 100
-struct Obj1C268 { u8 pad[0x1C]; u8 *p1C; void *w20; u8 pad24[4]; s32 *w28; };
+struct Obj1C268 { u8 pad[0x1C]; VidPsjsView *p1C; void *w20; u8 pad24[4]; s32 *w28; };
 struct Impl1C268 { s32 w0; s32 type; Obj1C268 *obj; };
 struct Val1C268 { Impl1C268 *impl; };
 
-extern "C" s32 func_0001C268(const PSJSContext &ctx, const Val1C268 &selfVal, s32 a2, s32 argc, Val1C268 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001C268(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeResumeInfo()")));
         return 0;
     }
-    Obj1C268 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj1C268 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj1C268 *)selfVal.impl->obj : 0;
     s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1;
     if (argc > 0) {
-        p0 = ((const PSJSValue *)(&argv[0]))->ToInt32();
+        p0 = argv[0].ToInt32();
         if (argc >= 2) {
-            p1 = ((const PSJSValue *)(&argv[1]))->ToInt32();
+            p1 = argv[1].ToInt32();
             if (argc >= 3) {
-                p2 = ((const PSJSValue *)(&argv[2]))->ToInt32();
+                p2 = argv[2].ToInt32();
                 if (argc >= 4) {
-                    p3 = ((const PSJSValue *)(&argv[3]))->ToInt32();
+                    p3 = argv[3].ToInt32();
                     if (argc >= 5) {
-                        p4 = ((const PSJSValue *)(&argv[4]))->ToInt32();
+                        p4 = argv[4].ToInt32();
                     }
                 }
             }
@@ -3035,7 +3036,7 @@ extern "C" s32 func_0001C268(const PSJSContext &ctx, const Val1C268 &selfVal, s3
     if (func_00017CFC(obj->w28, (s32)&info) == 8) {
         ResumeInfo1C268 *copy = ((ResumeInfo1C268 *(*)(s32))func_0001CC90)(sizeof(ResumeInfo1C268));
         *copy = info;
-        ((PSJSExec *)(obj->p1C + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019F6C), (void *)(obj), (void *)(copy), (void *)(0), (bool)(false));
+        obj->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool))func_00019F6C), (void *)(obj), (void *)(copy), (void *)(0), (bool)(false));
     }
     return 1;
 }
@@ -3050,20 +3051,20 @@ struct Obj1C468 { u8 pad[0x20]; void *w20; };
 struct Impl1C468 { s32 w0; s32 type; Obj1C468 *obj; };
 struct Val1C468 { Impl1C468 *impl; };
 
-extern "C" s32 func_0001C468(const PSJSContext &ctx, const Val1C468 &selfVal, s32 a2, s32 argc, Val1C468 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001C468(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.setPos()")));
         return 0;
     }
     float x = 0.0f;
     float y = 0.0f;
     if (argc > 0) {
-        x = (((const PSJSValue *)(&argv[0]))->ToFloat() * D_00043088) / D_0004308C;
+        x = (argv[0].ToFloat() * D_00043088) / D_0004308C;
         if (argc >= 2) {
-            y = (((const PSJSValue *)(&argv[1]))->ToFloat() * D_00043090) / D_00043088;
+            y = (argv[1].ToFloat() * D_00043090) / D_00043088;
         }
     }
-    Obj1C468 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj1C468 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj1C468 *)selfVal.impl->obj : 0;
     DispatchLock1C468 lock;
     func_0000A254(obj->w20, x, y, 0.0f);
     return 1;
@@ -3097,12 +3098,12 @@ struct Obj1C5A4 { u8 pad[0x20]; paf::PhWidget *w20; };
 struct Impl1C5A4 { s32 w0; s32 type; Obj1C5A4 *obj; };
 struct Val1C5A4 { Impl1C5A4 *impl; };
 
-extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getPos()")));
         return 0;
     }
-    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj1C5A4 *)selfVal.impl->obj : 0;
     vec4 pos;
     {
         DispatchLock1C468 lock;
@@ -3116,20 +3117,20 @@ extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const Val1C5A4 &selfVal, s3
     return 1;
 }
 
-extern "C" s32 func_0001C760(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001C760(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.setSize()")));
         return 0;
     }
     float x = 0.0f;
     float y = 0.0f;
     if (argc > 0) {
-        x = (((const PSJSValue *)(&argv[0]))->ToFloat() * D_000430A4) / D_000430A8;
+        x = (argv[0].ToFloat() * D_000430A4) / D_000430A8;
         if (argc >= 2) {
-            y = (((const PSJSValue *)(&argv[1]))->ToFloat() * D_000430AC) / D_000430A4;
+            y = (argv[1].ToFloat() * D_000430AC) / D_000430A4;
         }
     }
-    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj1C5A4 *)selfVal.impl->obj : 0;
     DispatchLock1C468 lock;
     paf::PhWidget *w = obj->w20;
     vec4 v;
@@ -3141,12 +3142,12 @@ extern "C" s32 func_0001C760(const PSJSContext &ctx, const Val1C5A4 &selfVal, s3
     return 1;
 }
 
-extern "C" s32 func_0001C8C8(const PSJSContext &ctx, const Val1C5A4 &selfVal, s32 a2, s32 argc, Val1C5A4 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+extern "C" s32 func_0001C8C8(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getSize()")));
         return 0;
     }
-    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj1C5A4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj1C5A4 *)selfVal.impl->obj : 0;
     vec4 sz;
     {
         DispatchLock1C468 lock;

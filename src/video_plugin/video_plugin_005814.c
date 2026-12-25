@@ -732,49 +732,49 @@ struct Obj85D0 {
     PSJSVal85D0 m34;
     PSJSVal85D0 m38;
     PSJSVal85D0 m3C;
-    void Method_85D0(const s32 *name, const PSJSVal85D0 *val);
+    void Method_85D0(const s32 *name, const PSJSValue *val);
 };
 extern "C" s32 func_0000896C(s32, char *);
 
-void Obj85D0::Method_85D0(const s32 *name, const PSJSVal85D0 *val) {
+void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
     Names85D0 *n = this->m20;
     s32 k = *name;
     if (k == n->n78) {
         ((PSJSValue *)(&this->m2C))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 3, (s32)func_0000896C, (s32)this);
         } else {
             func_0001830C((s32)this->m24, 3, 0, 0);
         }
     } else if (k == n->n7C) {
         ((PSJSValue *)(&this->m30))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 1, (s32)func_0000896C, (s32)this);
         } else {
             func_0001830C((s32)this->m24, 1, 0, 0);
         }
     } else if (k == n->n80) {
         ((PSJSValue *)(&this->m34))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 2, (s32)func_0000896C, (s32)this);
         } else {
             func_0001830C((s32)this->m24, 2, 0, 0);
         }
     } else if (k == n->n90) {
         ((PSJSValue *)(&this->m38))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 0, (s32)func_0000896C, (s32)this);
         } else {
             func_0001830C((s32)this->m24, 0, 0, 0);
         }
     } else if (__builtin_expect(k == n->n94, 1)) {
         ((PSJSValue *)(&this->m3C))->Assign(*(const PSJSContext *)(&this->m1C->ctx), (PSJSValueImpl *)(val->impl));
-        if (((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
-            ((const PSJSValue *)(val))->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
+        if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
+            val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
             func_0001830C((s32)this->m24, 7, (s32)func_0000896C, (s32)this);
         } else {
             func_0001830C((s32)this->m24, 7, 0, 0);
@@ -907,14 +907,14 @@ struct Obj8EC4 { u8 pad[0x20]; u8 *p20; void *p24; Sub8EC4 *p28; };
 struct Impl8EC4 { s32 w0; s32 type; Obj8EC4 *obj; };
 struct Val8EC4 { Impl8EC4 *impl; };
 
-extern "C" s32 func_00008EC4(const PSJSContext &ctx, const Val8EC4 &selfVal, s32 a2, s32 argc, const Val8EC4 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
+extern "C" s32 func_00008EC4(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.setUserData()")));
         return 0;
     }
     s32 res = 0;
-    if (argc > 0 && ((const PSJSValue *)(&argv[0]))->IsClass((const unsigned short *)(PSJS_ClassType_Array()))) {
-        Obj8EC4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    if (argc > 0 && argv[0].IsClass((const unsigned short *)(PSJS_ClassType_Array()))) {
+        Obj8EC4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj8EC4 *)selfVal.impl->obj : 0;
         ArrObj8EC4 *arr = (argv[0].impl && argv[0].impl->type == 9) ? (ArrObj8EC4 *)argv[0].impl->obj : 0;
         PSJSValInit8EC4 lenVal;
         arr->v18(obj->p20 + 0x5C, &lenVal);
@@ -976,12 +976,12 @@ struct Obj90C0 {
 struct Impl90C0 { s32 w0; s32 type; Obj90C0 *obj; };
 struct Val90C0 { Impl90C0 *impl; };
 
-extern "C" s32 func_000090C0(const PSJSContext &ctx, const Val90C0 &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
+extern "C" s32 func_000090C0(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.getUserData()")));
         return 0;
     }
-    Obj90C0 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj90C0 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj90C0 *)selfVal.impl->obj : 0;
     s32 buf[64];
     u32 len;
     if (obj->p28->vC0(buf, &len) != 0) {
@@ -1009,12 +1009,12 @@ struct Obj9290 { u8 pad[0x20]; Sub9290 *p20; s32 w24; };
 struct Impl9290 { s32 w0; s32 type; Obj9290 *obj; };
 struct Val9290 { Impl9290 *impl; };
 
-extern "C" s32 func_00009290(const PSJSContext &ctx, const Val9290 &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
+extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.end()")));
         return 0;
     }
-    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj9290 *)selfVal.impl->obj : 0;
     if (obj->p20->bAC) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (bool)(false))));
         return 1;
@@ -1027,19 +1027,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00009360(const PSJSContext &ctx, const Val9290 &selfVal, s32 a2, s32 argc, Val9290 *argv, void *retVal) {
-    if (!((const PSJSValue *)(&selfVal))->IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
+extern "C" s32 func_00009360(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.changeResource()")));
         return 0;
     }
-    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? selfVal.impl->obj : 0;
+    Obj9290 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj9290 *)selfVal.impl->obj : 0;
     if (obj->p20->bAC) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (bool)(false))));
         return 1;
     }
     bool res = false;
     if (argc > 0) {
-        psjsstring s = ((const PSJSValue *)(&argv[0]))->ToString();
+        psjsstring s = argv[0].ToString();
         if (s.length() == 8) {
             char buf[9];
             const u16 *src = s.c_str();
