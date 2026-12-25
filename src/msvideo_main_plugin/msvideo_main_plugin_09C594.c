@@ -401,34 +401,34 @@ s32 func_0009F804(s32 *arg0) {
 }
 
 s32 func_0009F83C(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 temp_v0;
+    MsVideoMainObj *temp_v0;
     s32 var_v1;
 
     var_v1 = 6;
     if (((arg0 == 0) | (arg1 == 0)) == 0) {
-        temp_v0 = sce_paf_private_malloc(0x1C);
+        temp_v0 = (MsVideoMainObj *)sce_paf_private_malloc(0x1C);
         var_v1 = 1;
-        if (temp_v0 != 0) {
-            ((MsVideoMainObj *)temp_v0)->unk00 = arg0;
+        if (temp_v0 != NULL) {
+            temp_v0->unk00 = arg0;
             var_v1 = 0;
-            ((MsVideoMainObj *)temp_v0)->unk0C = arg1;
-            ((MsVideoMainObj *)temp_v0)->unk04 = 0;
-            ((MsVideoMainObj *)temp_v0)->unk08 = 0;
-            ((MsVideoMainObj *)temp_v0)->unk10 = 0;
-            ((MsVideoMainObj *)temp_v0)->unk14 = 0;
-            ((MsVideoMainObj *)temp_v0)->unk18 = 0;
-            *arg2 = temp_v0;
+            temp_v0->unk0C = arg1;
+            temp_v0->unk04 = 0;
+            temp_v0->unk08 = 0;
+            temp_v0->unk10 = 0;
+            temp_v0->unk14 = 0;
+            temp_v0->unk18 = 0;
+            *arg2 = (s32)temp_v0;
         }
     }
     return var_v1;
 }
 
 #if FW_VERSION < 350
-void func_0009F8C4(s32 *arg0) {
+void func_0009F8C4(MsVideoMainObj *arg0) {
     s32 temp_s0;
     s32 var_s1;
 
-    var_s1 = ((MsVideoMainObj *)arg0)->unk14;
+    var_s1 = arg0->unk14;
     if (var_s1 != 0) {
         do {
             temp_s0 = func_000A0020(var_s1);
@@ -441,11 +441,11 @@ void func_0009F8C4(s32 *arg0) {
     }
 }
 #else
-void func_0009F8C4(s32 *arg0) {
+void func_0009F8C4(MsVideoMainObj *arg0) {
     s32 temp_s0;
     s32 var_s1;
 
-    var_s1 = ((MsVideoMainObj *)arg0)->unk14;
+    var_s1 = arg0->unk14;
     if (var_s1 != 0) {
         do {
             temp_s0 = func_000A0020(var_s1);
@@ -454,7 +454,7 @@ void func_0009F8C4(s32 *arg0) {
         } while (temp_s0 != 0);
     }
     if (arg0 != NULL) {
-        scePaf_4729E549(arg0);
+        scePaf_4729E549((s32 *)arg0);
     }
 }
 #endif
