@@ -8432,10 +8432,10 @@ s32 func_00076214(s32, s32);
 void func_0007677C(s32 **arg0);
 void func_000767A4(s32 **arg0);
 #if FW_VERSION == 100
-s32 func_000767DC(void *arg0);
+s32 func_000767DC(struct PafWidgetLayout *arg0);
 void func_000767EC(void *arg0, s32 idx, s32 a);
-float func_0007682C(void *arg0);
-void func_0007686C(void *arg0, s32 arg1);
+float func_0007682C(struct PafWidgetLayout *arg0);
+void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1);
 #else
 s32 func_000767DC(struct PafWidgetLayout *arg0);
 void func_000767EC(struct PafWidgetLayout *arg0);

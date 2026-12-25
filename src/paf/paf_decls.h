@@ -10013,14 +10013,14 @@ s32 func_0008A588(s32);
 M2C_UNK func_0008A69C(s32);
 void func_0008A838(s32 **arg0);
 void func_0008A860(s32 **arg0);
-s32 func_0008A898(void *arg0);
+s32 func_0008A898(struct PafWidgetLayout *arg0);
 #if FW_VERSION == 100
 void func_0008A8A8(void *arg0, s32 idx, s32 a);
 #else
-void func_0008A8A8(void *arg0);
+void func_0008A8A8(struct PafWidgetLayout *arg0);
 #endif
 #if FW_VERSION == 100
-float func_0008A8E8(void *arg0);
+float func_0008A8E8(struct PafWidgetLayout *arg0);
 #endif
 #ifndef PAF_OWN_func_0008A928
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);

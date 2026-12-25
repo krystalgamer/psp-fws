@@ -147,8 +147,8 @@ Class_0012EA98::~Class_0012EA98() {
 #endif
 
 #if FW_VERSION < 280
-s32 func_0008A898(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
+s32 func_0008A898(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk144;
 }
 #endif
 
@@ -159,8 +159,8 @@ void func_0008A8A8(void *arg0, s32 idx, s32 a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
-void func_0008A8A8(void *arg0) {
-    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
+void func_0008A8A8(struct PafWidgetLayout *arg0) {
+    func_000CEE18((s32) ((struct PafTextAppear280 *) arg0->appear)->stext);
 }
 #endif
 
@@ -183,8 +183,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
 #endif
 
 #if FW_VERSION == 100
-float func_0008A8E8(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk154;
+float func_0008A8E8(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk154;
 }
 #endif
 
@@ -240,8 +240,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E408C);
 
-void func_0008A8A8(void *arg0) {
-    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
+void func_0008A8A8(struct PafWidgetLayout *arg0) {
+    func_000CEE18((s32) ((struct PafTextAppear280 *) arg0->appear)->stext);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
