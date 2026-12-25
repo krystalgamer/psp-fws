@@ -180,7 +180,7 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, co
 
 extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
     paf::View *v = o->host->GetView24();
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_000015CC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001F304);
@@ -198,11 +198,9 @@ extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
         sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_0001F34C, -1));
         break;
     default:
-        goto done;
+        return;
     }
     sceVshCommonGui_D4353F96(v->GetTexture(D_0001F320), sp.s.buf, D_0001F304);
-done:
-    ((Str_000015CC *) &sp)->~Str_000015CC();
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_00024438);
@@ -304,8 +302,8 @@ go:
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;
         }
-        j = func_00016C7C(l, idx);
-        if (j != 0 && ((SdSaveEntry *)((SuListItem *)(j))->entry)->state == 2) {
+        SuListItem *j = func_00016C7C(l, idx);
+        if (j != 0 && j->entry->state == 2) {
             return;
         }
     }
@@ -749,7 +747,7 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
         page->KillTimerCB(0xCA);
         page->SetInterval(0xCA, D_0002456C, func_0000A720, o);
     }
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { Str_000015CC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_000244F0);
@@ -762,7 +760,6 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
         func_000142C4(3, 1);
         func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
     }
-    ((Str_000015CC *) &sp)->~Str_000015CC();
     return 0;
 }
 
@@ -836,7 +833,7 @@ s32 SuPageCtx::PopulateList() {
     if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008AA0((SuStateObj *)x);
     }
-    func_00007ED4((SuPageCtx *)this->pageMgr);
+    func_00007ED4(this->pageMgr);
     if (n > 0) {
         idx = this->list->unk334;
         if (n < idx) {

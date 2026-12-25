@@ -1248,7 +1248,7 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
     SdNewData *p = (SdNewData *)(x->newData);
     if (p != 0 && p->title != 0 && *p->title != 0) {
         s32 n = sce_paf_private_strlen(p->title);
-        s32 r = func_0000EB74(((SdNewData *)(x->newData))->title, n, o->title, 0x80);
+        s32 r = func_0000EB74(x->newData->title, n, o->title, 0x80);
         o->titleLen = r;
         if (r <= 0) {
             o->title[0] = 0;
