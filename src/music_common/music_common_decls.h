@@ -944,7 +944,25 @@ void func_00006000(struct Unk_func_00006000_0 *arg0, s32 arg1);
 void func_00006008(struct Unk_func_00006008_0 *arg0);
 void func_00006040(struct Unk_func_00006040_0 *arg0);
 s32 func_000060B0(MusicCommonObj *arg0);
-void func_000060E0(Class_0001F2C8 *arg0);
+#ifdef __cplusplus
+struct MusicMetaObj {
+    Class_0001F2C8 f00;
+    u8 pad04[0xC];
+    Class_0001F2C8 f10;
+    u8 pad14[0xC];
+    Class_0001F2C8 f20;
+    u8 pad24[0xC];
+    Class_0001F2C8 f30;
+    u8 pad34[0xC];
+    Class_0001F2C8 f40;
+    u8 pad44[0xC];
+    Class_0001F2A8 f50;
+    Class_00022470 f80;
+};
+#else
+struct MusicMetaObj;
+#endif
+void func_000060E0(struct MusicMetaObj *arg0);
 s32 func_00006188(s32 arg0);
 s32 func_000061A0(s32 arg0);
 void func_000061B8(struct Unk_func_000061B8_0 *arg0, s32 arg1);
@@ -1217,7 +1235,7 @@ s32 music_common_291D0F22(s32 arg0);
 s32 music_common_2C03147D(struct Unk_music_common_2C03147D_0 *arg0);
 s32 music_common_2CCA44F9(s32 arg0);
 s32 music_common_309C70F5(struct Unk_music_common_309C70F5_0 *arg0);
-void music_common_3339B3EC(Class_0001F2C8 *arg0);
+void music_common_3339B3EC(struct MusicMetaObj *arg0);
 s32 music_common_379B3B96(s32 arg0);
 s32 music_common_3B03E04A(struct Unk_music_common_3B03E04A_0 *arg0);
 s32 music_common_3C362698(MusicCommonObj *arg0, s8 arg1);
@@ -1264,7 +1282,7 @@ s32 music_common_A05B4714(void);
 s32 music_common_AAFECBCA(s32 arg0);
 void music_common_AD4A8D7D(MusicCommonObj *arg0, MusicCommonObj *arg1);
 void music_common_B58BD58B(s32 arg0);
-void music_common_C2365D1B(Class_0001F2C8 *arg0);
+void music_common_C2365D1B(struct MusicMetaObj *arg0);
 s32 music_common_C3E80AAC(s32 arg0);
 s32 music_common_C8F8301C(s32 arg0);
 s32 music_common_CC127E5B(s32 arg0);
