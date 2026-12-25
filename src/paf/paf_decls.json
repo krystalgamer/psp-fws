@@ -1204,7 +1204,7 @@
     "func_00078110": "s32 func_00078110(s32 arg0);",
     "func_00078130": "void func_00078130(void *arg0);",
     "func_00078140": "void func_00078140(s32 arg0);",
-    "func_000786B8": "s32 func_000786B8(u32 arg0);",
+    "func_000786B8": "struct Obj_78764;\nvoid func_000786B8(struct Obj_78764 *arg0);",
     "func_0007949C": "s32 func_0007949C(s32, s32);",
     "func_00079954": "s32 func_00079954(s32, s32, s32, s32, s32, s32);",
     "func_00079E14": "void func_00079E14(void);",

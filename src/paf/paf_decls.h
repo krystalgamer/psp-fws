@@ -9987,7 +9987,8 @@ s32 func_000779E0(s32);
 s32 func_00078110(s32 arg0);
 void func_00078130(VecHeader *arg0);
 void func_00078140(VecHeader *arg0);
-s32 func_000786B8(u32 arg0);
+struct Obj_78764;
+void func_000786B8(struct Obj_78764 *arg0);
 s32 func_0007949C(s32, s32);
 #if FW_VERSION != 100
 s32 func_00079954(s32, s32, s32, s32, s32, s32);
@@ -10726,8 +10727,9 @@ s16 func_000D1B90(void);
 void func_000D1D28(s32 arg0);
 #ifdef __cplusplus
 struct PafVec;
+struct Obj_78764;
 #if FW_VERSION == 100
-s32 func_000D1D44(struct PafVec *);
+void func_000D1D44(struct Obj_78764 *);
 #else
 s32 func_000D1D44(s32);
 #endif
