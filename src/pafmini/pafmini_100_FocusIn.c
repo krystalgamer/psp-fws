@@ -117,33 +117,33 @@ extern "C" void func_00071DF4(H_00071DF4 *t, s32 *s) {
 }
 
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00071E74_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
 
 void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00071EDC_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
@@ -1423,32 +1423,32 @@ void func_0008B25C(void *arg0, s32 arg1, bool arg2) {
     func_000551B8((int *)(arg0 + 0x20), arg1, arg2);
 }
 
-void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
-    func_000550F4(arg0 + 0x20, arg1, arg2);
+extern "C" void func_0008B27C(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    func_000550F4((s32)&arg0->prim20, arg1, arg2);
 }
 
-void func_0008B298(s32 arg0, s32 arg1, float arg2) {
-    func_00055204((int *)(arg0 + 0x20), arg1, arg2);
+extern "C" void func_0008B298(struct PafAppearPrim20 *arg0, s32 arg1, float arg2) {
+    func_00055204((int *)((s32)&arg0->prim20), arg1, arg2);
 }
 
-void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_0008B2B4(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
-    func_000553F0((int *)(arg0 + 0x20), arg1, arg2);
+extern "C" void func_0008B2D0(struct PafAppearPrim20 *arg0, s32 arg1, bool*arg2) {
+    func_000553F0((int *)((s32)&arg0->prim20), arg1, arg2);
 }
 
-void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0005537C((char *)(arg0 + 0x20), arg1, (s32 *)arg2);
+extern "C" void func_0008B2EC(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    func_0005537C((char *)((s32)&arg0->prim20), arg1, (s32 *)arg2);
 }
 
-void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
-    func_00055438((int *)(arg0 + 0x20), arg1, arg2);
+extern "C" void func_0008B308(struct PafAppearPrim20 *arg0, s32 arg1, float*arg2) {
+    func_00055438((int *)((s32)&arg0->prim20), arg1, arg2);
 }
 
-void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
-    func_00055480(arg0 + 0x20, arg1, (s32) arg2);
+extern "C" void func_0008B324(struct PafAppearPrim20 *arg0, s32 arg1, void *arg2) {
+    func_00055480((s32)&arg0->prim20, arg1, (s32) arg2);
 }
 
 extern "C" int func_0008B340(char *t, int *p);
@@ -1467,8 +1467,8 @@ s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0008B39C(s32 arg0, s32 arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_0008B39C(struct PafAppearPrim20 *arg0, s32 arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 struct V4_0008B3C0 { float x, y, z, w; };
@@ -1536,12 +1536,12 @@ void func_0008B590(s32 arg0) {
 
 extern "C" void func_0008B5AC(s32 p_, s32 a1, float a2) { char *p = (char *) p_; func_00055204((int *)((p + 0x20)), a1, a2); }
 
-void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_0008B5C8(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
-    func_000553F0((int *)(arg0 + 0x20), arg1, (bool *) arg2);
+extern "C" void func_0008B5E4(struct PafAppearPrim20 *arg0, s32 arg1, void *arg2) {
+    func_000553F0((int *)((s32)&arg0->prim20), arg1, (bool *) arg2);
 }
 
 void func_0008B600(s32 arg0, int arg1, int *arg2) {
@@ -1572,8 +1572,8 @@ s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0008B6B0(s32 arg0, s32 arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_0008B6B0(struct PafAppearPrim20 *arg0, s32 arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 struct W_8B6D4 {
@@ -1987,8 +1987,8 @@ extern "C" void func_00075238(O_75238 *t) {
     ::operator delete((void *)(t));
 }
 
-void func_000752DC(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_000752DC(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 extern "C" void func_00075300(char *o, int s, bool b);
@@ -2091,8 +2091,8 @@ extern "C" void func_000755C0(O_755C0 *t) {
     ::operator delete((void *)(t));
 }
 
-void func_00075664(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_00075664(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 extern "C" void func_00075688(char *o, int s, bool b);

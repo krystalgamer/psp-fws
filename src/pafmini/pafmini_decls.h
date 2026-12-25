@@ -3105,6 +3105,13 @@ struct PafDListNode {
     struct PafDListNode *prev;
 };
 
+#ifdef __cplusplus
+struct PafAppearPrim20 {
+    u8 pad0[0x20];
+    paf::PhSPrim prim20;
+};
+#endif
+
 struct PafTimerTarget {
     u8 pad0[0x130];
     float unk130;
@@ -8334,10 +8341,10 @@ s32 func_00075128(void);
 void func_000751C0(M2C_UNK **arg0);
 void func_000751FC(M2C_UNK **arg0);
 void func_00075238_v100(M2C_UNK **arg0);
-void func_000752DC(s32 arg0, M2C_UNK arg1);
+void func_000752DC(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_00075350(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1);
-void func_00075664(s32 arg0, M2C_UNK arg1);
+void func_00075664(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_0007610C(VecHeader *arg0);
 #if FW_VERSION == 100
 struct V_00076214;
@@ -8562,29 +8569,29 @@ void func_00088F94(u8 *, u8);
 #else
 void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1);
 #endif
-void func_000892C8(s32 arg0, s32 arg1, s32 arg2);
-void func_000892E4(s32 arg0, s32 arg1, float arg2);
-void func_00089300(s32 arg0, s32 arg1, void* arg2);
+void func_000892C8(struct PafAppearPrim20 * arg0, s32 arg1, s32 arg2);
+void func_000892E4(struct PafAppearPrim20 * arg0, s32 arg1, float arg2);
+void func_00089300(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus
-void func_0008931C(s32 arg0, s32 arg1, bool* arg2);
+void func_0008931C(struct PafAppearPrim20 * arg0, s32 arg1, bool* arg2);
 #endif
-void func_00089338(s32 arg0, s32 arg1, s32 arg2);
-void func_00089354(s32 arg0, s32 arg1, float* arg2);
-void func_00089370(s32 arg0, s32 arg1, void* arg2);
+void func_00089338(struct PafAppearPrim20 * arg0, s32 arg1, s32 arg2);
+void func_00089354(struct PafAppearPrim20 * arg0, s32 arg1, float* arg2);
+void func_00089370(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 s32 func_000893C0(struct Unk_func_000893C0_0 *arg0, s32 arg1);
-void func_000893E8(s32 arg0, M2C_UNK arg1);
+void func_000893E8(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 s32 func_00089714(void);
 void func_00089734(s32 arg0);
-void func_00089750(s32 arg0, s32 arg1, float arg2);
-void func_0008976C(s32 arg0, s32 arg1, void* arg2);
+void func_00089750(struct PafAppearPrim20 * arg0, s32 arg1, float arg2);
+void func_0008976C(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus
-void func_00089788(s32 arg0, s32 arg1, bool* arg2);
+void func_00089788(struct PafAppearPrim20 * arg0, s32 arg1, bool* arg2);
 #endif
 void func_000897A4(s32 arg0);
-void func_000897C0(s32 arg0, s32 arg1, float* arg2);
-void func_000897DC(s32 arg0, s32 arg1, void* arg2);
+void func_000897C0(struct PafAppearPrim20 * arg0, s32 arg1, float* arg2);
+void func_000897DC(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 s32 func_0008982C(struct Unk_func_0008982C_0 *arg0, s32 arg1);
-void func_00089854(s32 arg0, M2C_UNK arg1);
+void func_00089854(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_000898F0(struct Unk_func_000898F0_0 *arg0);
 void func_000899A8(struct Unk_func_000899A8_0 *arg0);
 void func_000899CC(struct Unk_func_000899CC_0 *arg0);
@@ -8639,17 +8646,17 @@ s32 func_0008AFB0(s32 arg0);
 #ifdef __cplusplus
 void func_0008B25C(void *arg0, s32 arg1, bool arg2);
 #endif
-void func_0008B27C(s32 arg0, s32 arg1, s32 arg2);
-void func_0008B298(s32 arg0, s32 arg1, float arg2);
-void func_0008B2B4(s32 arg0, s32 arg1, void* arg2);
+void func_0008B27C(struct PafAppearPrim20 * arg0, s32 arg1, s32 arg2);
+void func_0008B298(struct PafAppearPrim20 * arg0, s32 arg1, float arg2);
+void func_0008B2B4(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus
-void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2);
+void func_0008B2D0(struct PafAppearPrim20 * arg0, s32 arg1, bool*arg2);
 #endif
-void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2);
-void func_0008B308(s32 arg0, s32 arg1, float*arg2);
-void func_0008B324(s32 arg0, s32 arg1, void *arg2);
+void func_0008B2EC(struct PafAppearPrim20 * arg0, s32 arg1, s32 arg2);
+void func_0008B308(struct PafAppearPrim20 * arg0, s32 arg1, float*arg2);
+void func_0008B324(struct PafAppearPrim20 * arg0, s32 arg1, void *arg2);
 s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1);
-void func_0008B39C(s32 arg0, s32 arg1);
+void func_0008B39C(struct PafAppearPrim20 * arg0, s32 arg1);
 #ifdef __cplusplus
 void func_0008B570(void *arg0, s32 arg1, bool arg2);
 #endif
@@ -8663,8 +8670,8 @@ void func_0008B5AC(s32 arg0, s32 arg1, float arg2);
 #else
 void func_0008B5AC(s32 arg0);
 #endif
-void func_0008B5C8(s32 arg0, s32 arg1, void* arg2);
-void func_0008B5E4(s32 arg0, s32 arg1, void *arg2);
+void func_0008B5C8(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
+void func_0008B5E4(struct PafAppearPrim20 * arg0, s32 arg1, void *arg2);
 #if FW_VERSION == 100
 void func_0008B600(s32 arg0, int arg1, int *arg2);
 void func_0008B61C(s32 arg0, s32 arg1, float *arg2);
@@ -8681,7 +8688,7 @@ void func_0008B638(s32 arg0, s32 arg1, void *arg2);
 void func_0008B638(s32 arg0, s32 arg1);
 #endif
 s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1);
-void func_0008B6B0(s32 arg0, s32 arg1);
+void func_0008B6B0(struct PafAppearPrim20 * arg0, s32 arg1);
 #if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0008B720(...);
 #endif
@@ -8722,10 +8729,10 @@ void func_0008DD88(struct Unk_func_0008DD88_0 *arg0);
 void func_0008E024(void *arg0, void *arg1);
 void func_0008E040(s32 arg0, s32 arg1);
 s32 func_0008E7A4(s32);
-void func_0008EBB8(s32 arg0, s32 arg1, float arg2);
-void func_0008EBD4(s32 arg0, s32 arg1, void* arg2);
+void func_0008EBB8(struct PafAppearPrim20 * arg0, s32 arg1, float arg2);
+void func_0008EBD4(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus
-void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2);
+void func_0008EBF0(struct PafAppearPrim20 * arg0, s32 arg1, bool* arg2);
 #endif
 s32 func_0008ED14(void);
 void func_0008EE64(s32 arg0);
