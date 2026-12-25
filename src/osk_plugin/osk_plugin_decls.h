@@ -986,6 +986,9 @@ void func_00001244(void);
 void func_000012F4(void);
 void func_000013F4(s32 arg);
 void func_000015B0(void);
+#ifdef __cplusplus
+void func_00001CF8(paf::PhWidget *root);
+#endif
 #if FW_VERSION == 100
 void func_000017EC(void);
 #endif

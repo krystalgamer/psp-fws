@@ -391,7 +391,66 @@ s32 func_0000A580(void *ctx)
     return 4;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000CBA4);
+/* the bus status register, read with interrupts off */
+static inline u32 wlan_read_status(SceWlanBus *bus)
+{
+    u32 intr = sceKernelCpuSuspendIntr();
+    u32 st = *bus->statusReg;
+
+    sceKernelCpuResumeIntrWithSync(intr);
+    return st;
+}
+
+/* waits up to `ms` for the card's interrupt */
+static inline s32 wlan_wait_intr(SceWlanBus *bus, s32 ms)
+{
+    u32 intr;
+    u32 st;
+    u32 bits;
+    s32 ret;
+    u32 timeout = ms * 1000;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if (!(st & 0x2000)) {
+        ret = sceKernelWaitEventFlag(bus->evf, 0x11, 1, &bits, (timeout != 0) ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~1);
+        if (bits & 0x10)
+            return -3;
+        if (ret == 0x800201A8)
+            return -1;
+    }
+    return ((st & 0x100) == 0) ? 0 : -1;
+}
+
+/* next state of the MAC state machine; `ret` first holds the flag bit */
+static inline s32 wlan_next_state(SceWlanMac *mac, SceWlanBus *bus)
+{
+    u32 st;
+    s32 ret;
+
+    if (wlan_wait_intr(bus, 1) < 0)
+        return 6;
+    ret = mac->flags & 1;
+    if (!ret)
+        return 1;
+    st = wlan_read_status(bus);
+    if (st & 1)
+        return 6;
+    if (st & 2)
+        return (st & 8) ? 1 : 2;
+    if (st & 8) {
+        ret = 5;
+        return ret;
+    }
+    return 1;
+}
+
+s32 func_0000CBA4(SceWlanMac *mac)
+{
+    return wlan_next_state(mac, &mac->bus);
+}
 
 #if FW_VERSION == 100
 s32 func_0000A6E0(u8 *dev, u8 *dst, u32 len)

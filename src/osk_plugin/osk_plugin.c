@@ -2988,7 +2988,98 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001E04);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001CF8);
+void func_00001CF8(paf::PhWidget *root)
+{
+    OskWidget *key;
+    paf::PhWidget *w;
+    OskRepeat *rep;
+    bool v;     /* reused: multi-line flag, then "an editor exists" */
+
+    D_0000F174 = root;
+    if (D_0000F0A0 == 0) {
+        sce_paf_private_qsort(D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34);
+        D_0000F0A0 = 1;
+    }
+    root->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00003F24, 0);
+    D_0000F17C = paf::Framework::Instance()->unk90;
+    D_0000F20C = (paf::PhWidget *) D_0000F140->FindWidget(D_0000C2F0);
+    D_0000F230 = D_0000F20C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F210 = (OskWidget *) D_0000F140->FindWidget(D_00011788);
+    D_0000F240 = D_0000F210->GetUnk320();
+    key = (OskWidget *) D_0000F140->FindWidget(D_00011778);
+    D_0000F214 = key;
+    D_0000F250 = key->GetUnk320();
+    D_0000F218 = (OskWidget *) D_0000F140->FindWidget(D_0000C008);
+    D_0000F260 = D_0000F218->GetUnk320();
+    D_0000F21C = (OskWidget *) D_0000F140->FindWidget(D_00011814);
+    D_0000F270 = D_0000F21C->GetUnk320();
+    D_0000F220 = (OskWidget *) D_0000F140->FindWidget(D_0001181C);
+    D_0000F280 = D_0000F220->GetUnk320();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011854);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_0001185C);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011868);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011870);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_0001187C);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011888);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011894);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    w = (paf::PhWidget *) D_0000F140->FindWidget(D_000118A0);
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+    func_00000A98(0);
+    if (D_0000F168->data[D_0000F16C].lines >= 2) {
+        v = true;
+        D_0000F291 = v;
+    } else {
+        D_0000F291 = 0;
+    }
+    D_0000F2A8 = 0;
+    D_0000F2A9 = 0;
+    v = D_0000F144 != NULL;
+    if (v) {
+        delete D_0000F144;
+    }
+    if (D_0000F140->FindWidget(D_000118AC) != NULL) {
+        D_0000F144 = new OskEdit(D_0000F140, root, D_0000F168->data[D_0000F16C].inputType, (OskEditCb) func_000040E8, (OskModeCb) func_00004118,
+                                 (OskEditCb) func_00004C04, (OskEditCb) func_00004C24, (OskEditCb) func_00004C70, (OskEditCb) func_00004DE0);
+        func_00001988(D_0000F168, D_0000F16C);
+    } else {
+        D_0000F144 = NULL;
+    }
+    rep = new OskRepeat;
+    D_0000F148 = rep;
+
+    rep->w = root;
+    rep->delay0 = 66.4f;
+    rep->delay1 = 282.2f;
+    rep->id0 = 1000;
+    rep->repeating = 0;
+    rep->active1 = 0;
+    rep->id1 = 1001;
+    rep->active0 = 0;
+    rep->count = 0;
+}
 
 void func_000021E4(paf::PhWidget *w)
 {
