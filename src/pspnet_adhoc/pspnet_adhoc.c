@@ -4919,7 +4919,7 @@ s32 ptpListenSetup(SceNetAdhocPtpPcb *pcb, s32 a1) {
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void ptpCloseChildren(AdhocQueueCtx *obj) {
     s32 temp_s2;
-    void *temp_a1;
+    AdhocQueueNode *temp_a1;
     AdhocQueueNode *var_s0;
     var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
@@ -4927,7 +4927,7 @@ void ptpCloseChildren(AdhocQueueCtx *obj) {
             temp_a1 = var_s0->next;
             temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
+                temp_a1->prev = (void **) var_s0->prev;
             } else {
                 obj->tail = (void **) var_s0->prev;
             }
@@ -4950,7 +4950,7 @@ void ptpCloseChildren(AdhocQueueCtx *obj) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void ptpCloseChildren(AdhocQueueCtx *obj) {
     s32 temp_s2;
-    void *temp_a1;
+    AdhocQueueNode *temp_a1;
     AdhocQueueNode *var_s0;
     var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
@@ -4958,7 +4958,7 @@ void ptpCloseChildren(AdhocQueueCtx *obj) {
             temp_a1 = var_s0->next;
             temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
+                temp_a1->prev = (void **) var_s0->prev;
             } else {
                 obj->tail = (void **) var_s0->prev;
             }
@@ -4984,7 +4984,7 @@ void ptpCloseChildren(AdhocQueueCtx *obj) {
 #if FW_VERSION < 150
 void ptpCloseChildren(AdhocQueueCtx *obj) {
     s32 temp_s2;
-    void *temp_a1;
+    AdhocQueueNode *temp_a1;
     AdhocQueueNode *var_s0;
     var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
@@ -4992,7 +4992,7 @@ void ptpCloseChildren(AdhocQueueCtx *obj) {
             temp_a1 = var_s0->next;
             temp_s2 = var_s0->unk5C;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
+                temp_a1->prev = (void **) var_s0->prev;
             } else {
                 obj->tail = (void **) var_s0->prev;
             }
@@ -5081,7 +5081,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00005708);
 #if FW_VERSION == 282
 void func_00005708(AdhocQueueCtx *obj) {
     s32 temp_s2;
-    void *temp_a1;
+    AdhocQueueNode *temp_a1;
     AdhocQueueNode *var_s0;
     var_s0 = (AdhocQueueNode *)(obj->head);
     if (var_s0 != NULL) {
@@ -5089,7 +5089,7 @@ void func_00005708(AdhocQueueCtx *obj) {
             temp_a1 = var_s0->next;
             temp_s2 = var_s0->unk58;
             if (temp_a1 != NULL) {
-                ((AdhocQueueNode *)temp_a1)->prev = (void **) var_s0->prev;
+                temp_a1->prev = (void **) var_s0->prev;
             } else {
                 obj->tail = (void **) var_s0->prev;
             }
