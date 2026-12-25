@@ -1626,24 +1626,24 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00051410);
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00051478);
 
-void func_000514D8(void *arg0) {
+void func_000514D8(MsVideoMainVer990 *arg0) {
     void **temp_a0;
 
-    temp_a0 = (void **)((MsVideoMainVer990 *)arg0)->unkAF0;
+    temp_a0 = (void **)arg0->unkAF0;
     (*(MsVideoMainVt **)temp_a0)->fn10(temp_a0);
 }
 
-void func_00051500(void *arg0) {
+void func_00051500(MsVideoMainVer990 *arg0) {
     void **temp_a0;
 
-    temp_a0 = (void **)((MsVideoMainVer990 *)arg0)->unkAF0;
+    temp_a0 = (void **)arg0->unkAF0;
     (*(MsVideoMainVt **)temp_a0)->fn14(temp_a0);
 }
 
-void func_00051528(void *arg0) {
+void func_00051528(MsVideoMainVer990 *arg0) {
     void **temp_a0;
 
-    temp_a0 = (void **)((MsVideoMainVer990 *)arg0)->unkAF0;
+    temp_a0 = (void **)arg0->unkAF0;
     (*(MsVideoMainVt **)temp_a0)->fn18(temp_a0);
 }
 
@@ -1654,10 +1654,10 @@ void func_00051550(MsVideoMainVer990 *arg0, s32 arg1) {
     (*(MsVideoMainVt **)temp_a0)->fn1C(temp_a0, arg1 & 0xFF);
 }
 
-void func_00051578(void *arg0) {
+void func_00051578(MsVideoMainVer990 *arg0) {
     void **temp_a0;
 
-    temp_a0 = (void **)((MsVideoMainVer990 *)arg0)->unkAF0;
+    temp_a0 = (void **)arg0->unkAF0;
     (*(MsVideoMainVt **)temp_a0)->fn08(temp_a0);
 }
 #endif
@@ -1665,10 +1665,10 @@ void func_00051578(void *arg0) {
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_000515A0);
 
-s32 func_00051628(void *arg0) {
+s32 func_00051628(MsVideoMainVer8E4 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsVideoMainVer8E4 *)arg0)->unk8E4;
+    temp_v0 = arg0->unk8E4;
     if (temp_v0 == 0) {
 
     } else {
@@ -1677,13 +1677,13 @@ s32 func_00051628(void *arg0) {
     return 0;
 }
 
-s32 func_0005165C(void *arg0, s32 arg1) {
+s32 func_0005165C(MsVideoMainVer8E4 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
     if (arg1 != 0) {
         var_v1 = 0;
-        ((MsVideoMainVer450 *)(void *)((MsVideoMainVer8E4 *)arg0)->unk8E4)->unk450 = arg1;
+        ((MsVideoMainVer450 *)(void *)arg0->unk8E4)->unk450 = arg1;
     }
     return var_v1;
 }

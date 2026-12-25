@@ -1553,7 +1553,9 @@ struct Unk_func_000161A8_0 {
 };
 
 struct Unk_func_000161B8_0 {
-    u8 pad0[0x8C];
+    u8 pad0[0x84];
+    s32 unk84;
+    s32 unk88;
     s32 unk8C;
     s32 unk90;
 };
@@ -5866,13 +5868,13 @@ s32 func_000513F0(void);
 s32 func_000513F8(void);
 s32 func_00051400(void);
 s32 func_00051408(void);
-void func_000514D8(void *arg0);
-void func_00051500(void *arg0);
-void func_00051528(void *arg0);
+void func_000514D8(MsVideoMainVer990 *arg0);
+void func_00051500(MsVideoMainVer990 *arg0);
+void func_00051528(MsVideoMainVer990 *arg0);
 void func_00051550(MsVideoMainVer990 *arg0, s32 arg1);
-void func_00051578(void *arg0);
-s32 func_00051628(void *arg0);
-s32 func_0005165C(void *arg0, s32 arg1);
+void func_00051578(MsVideoMainVer990 *arg0);
+s32 func_00051628(MsVideoMainVer8E4 *arg0);
+s32 func_0005165C(MsVideoMainVer8E4 *arg0, s32 arg1);
 void func_00051678(s32 arg0);
 void func_00051694(s32 arg0);
 void func_000516B0(s32 arg0);
