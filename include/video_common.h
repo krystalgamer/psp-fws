@@ -370,7 +370,8 @@ typedef struct VideoMainObj {
     s32 unk04;
     s32 unk08;
     s32 unk0C;
-    u8 pad10[0x8];
+    u8 unk10;
+    u8 pad11[0x7];
     void *unk18;
     s32 unk1C;
     s32 unk20;

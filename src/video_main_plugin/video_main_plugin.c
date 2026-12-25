@@ -448,18 +448,18 @@ void func_00001A04(s32 arg0, VideoMainFlags *arg1) {
         temp_a1 = arg1->unk08;
         switch (temp_a1) {                          /* irregular */
         case 4:
-            ((VideoMainObj *)D_0005721C)->unk34 = (s32) (((VideoMainObj *)D_0005721C)->unk34 | 2);
+            D_0005721C->unk34 = (s32) (D_0005721C->unk34 | 2);
             return;
         case 3:
-            ((VideoMainObj *)D_0005721C)->unk34 = (s32) (((VideoMainObj *)D_0005721C)->unk34 | 8);
+            D_0005721C->unk34 = (s32) (D_0005721C->unk34 | 8);
             return;
         }
     }
 }
 
 void func_00001A4C(void) {
-    ((VideoMainObj *)D_0005721C)->unk34 = 0;
-    func_00029334((paf::PhHandler *)((VideoMainObj *)D_0005721C)->unk24);
+    D_0005721C->unk34 = 0;
+    func_00029334((paf::PhHandler *)D_0005721C->unk24);
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001A74);
@@ -851,8 +851,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001ED0);
 void func_00001FD8(void) {
     s32 temp_v0;
 
-    if (D_00057424 != 0) {
-        temp_v0 = ((VideoMainObj *)D_00057424)->unk20;
+    if (D_00057424 != NULL) {
+        temp_v0 = D_00057424->unk20;
         if (temp_v0 == 0) {
 
         } else {
@@ -866,8 +866,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00002018);
 void func_00002070(void) {
     s32 temp_v0;
 
-    if (D_00057424 != 0) {
-        temp_v0 = ((VideoMainObj *)D_00057424)->unk20;
+    if (D_00057424 != NULL) {
+        temp_v0 = D_00057424->unk20;
         if (temp_v0 == 0) {
 
         } else {
@@ -951,7 +951,7 @@ void func_00002650(void) {
             temp_v0_2->fn04(1);
         }
     }
-    temp_a1 = (void **)((VideoMainObj *)D_00057200)->unk08;
+    temp_a1 = (void **)D_00057200->unk08;
     D_000571E0 = 1;
     (*(VideoMainVt **)temp_a1)->fn100(temp_a1, temp_a1);
     func_0000291C();
@@ -963,7 +963,7 @@ void func_00002650(void) {
             temp_v0_3->unk1C0 = (u8) D_000571E8;
         }
     }
-    temp_a0 = (void **)((VideoMainObj *)D_00057200)->unk08;
+    temp_a0 = (void **)D_00057200->unk08;
     (*(VideoMainVt **)temp_a0)->fnFC(temp_a0);
     func_00029404();
     D_000571F1 = 0;
@@ -994,7 +994,7 @@ void func_00002650(void) {
             temp_v0_2->fn04(1);
         }
     }
-    temp_a1 = (void **)((VideoMainObj *)D_00057200)->unk08;
+    temp_a1 = (void **)D_00057200->unk08;
     D_000571E0 = 1;
     (*(VideoMainVt **)temp_a1)->fn94(temp_a1, temp_a1);
     func_0000291C();
@@ -1006,7 +1006,7 @@ void func_00002650(void) {
             temp_v0_3->unk1C0 = (u8) D_000573E8;
         }
     }
-    temp_a0 = (void **)((VideoMainObj *)D_00057200)->unk08;
+    temp_a0 = (void **)D_00057200->unk08;
     (*(VideoMainVt **)temp_a0)->fn90(temp_a0);
     func_00029404();
     D_000573F1 = 0;
