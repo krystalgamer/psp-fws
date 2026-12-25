@@ -621,29 +621,27 @@ INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019E44);
 
 extern "C" char *func_0001B66C(void *, s32);
 struct DirBuf34 {
-    u8 path[0x410];
+    Class_0005CFA0 path;
+    u32 pad40C;
     u8 dirent[0x158];
     s32 priv;
+    DirBuf34(s32 a) : path(a) {}
 };
 extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
-    DirBuf34 b;
+    DirBuf34 b((s32)(arg0 + 0xC));
     s32 fd;
-    func_0001B518((MusicMainObj *)(&b), (s32)(arg0 + 0xC));
     char *p = func_0001B66C(&b, arg1);
     if (p == 0) {
-        (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
         return 0x8000FFFF;
     }
     fd = sceIoDopen(p);
     if (fd < 0) {
-        (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
         return 0x80070005;
     }
     b.priv = 0;
     while (sceIoDread(fd, b.dirent) > 0) {
     }
     sceIoDclose(fd);
-    (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
     return 0;
 }
 

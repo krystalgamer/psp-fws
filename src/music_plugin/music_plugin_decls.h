@@ -189,6 +189,8 @@ class VStr;
 /* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */
 class MuBuf_00001290 {
 public:
+    MuBuf_00001290() {}
+    MuBuf_00001290(char *p) : buf(p) {}
     ~MuBuf_00001290();
     char *buf;
 };
@@ -1870,34 +1872,43 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060EB8 is data (vptr = label - 8 + 8) */
 #if FW_VERSION == 100
+extern "C" {
+void func_00052408(MusicMainObj *arg0, s32 arg1, s32 arg2);
+void func_00052428(s32 arg0);
+}
+struct MuSub52408 {
+    u8 data[0x14];
+    MuSub52408(s32 buf, s32 n) { func_00052408((MusicMainObj *) data, buf, n); }
+    ~MuSub52408() { func_00052428((s32) data); }
+};
 struct VObj52868;
 class Class_00060EB8 : public Class_00061208, public Class_00061220 {
 public:
     s32 unk8;
     s32 unkC;
     s32 unk10;
-    s32 unk14;
+    VObj52868 *unk14;
     s32 unk18;
     s32 unk1C;
     s32 unk20;
     s32 unk24;
-    u8 sema28[8];
-    u8 evf30[8];
+    Class_0005E098 sema28;
+    Class_0005E088 evf30;
     u16 unk38;
     u16 pad3A;
     s32 unk3C;
-    char *str40_buf;
+    MuBuf_00001290 str40;
     s32 str40_len;
     u8 pad48[0x14];
-    char *str5C_buf;
+    MuBuf_00001290 str5C;
     s32 str5C_len;
     s32 unk64;
     u16 unk68;
     u16 pad6A;
     u8 buf6C[0xC0];
-    u8 obj12C[0x14];
-    u8 evf140[8];
-    u8 sema148[8];
+    MuSub52408 obj12C;
+    Class_0005E088 evf140;
+    Class_0005E098 sema148;
     volatile u8 unk150;
     u8 pad151[3];
     s32 unk154;

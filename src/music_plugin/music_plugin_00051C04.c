@@ -345,29 +345,15 @@ extern char D_00060DD4[];
 extern char D_00060DF8[];
 extern char D_00060E20[];
 
-Class_00060EB8::Class_00060EB8() {
+Class_00060EB8::Class_00060EB8()
+    : unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(1),
+      sema28(D_00060DB0), evf30(D_00060DD4),
+      unk38(0), unk3C(0x10000),
+      str40(&PRX_ZERO), str40_len(0), str5C(&PRX_ZERO), str5C_len(0), unk68(0),
+      obj12C((s32) buf6C, 0x10),
+      evf140(D_00060DF8), sema148(D_00060E20),
+      unk150(0), unk154(-1) {
     s32 unused[2];
-    this->unk8 = 0;
-    this->unkC = 0;
-    this->unk10 = 0;
-    this->unk14 = 0;
-    this->unk18 = 0;
-    this->unk1C = 0;
-    this->unk20 = 1;
-    new (this->sema28) Class_0005E098(D_00060DB0);
-    new (this->evf30) Class_0005E088(D_00060DD4);
-    this->unk38 = 0;
-    this->unk3C = 0x10000;
-    this->str40_buf = &PRX_ZERO;
-    this->str40_len = 0;
-    this->str5C_buf = &PRX_ZERO;
-    this->str5C_len = 0;
-    this->unk68 = 0;
-    func_00052408((MusicMainObj *)(this->obj12C), (s32)this->buf6C, 0x10);
-    new (this->evf140) Class_0005E088(D_00060DF8);
-    new (this->sema148) Class_0005E098(D_00060E20);
-    this->unk150 = 0;
-    this->unk154 = -1;
 }
 
 extern char D_00060E48[];
@@ -384,31 +370,17 @@ struct VObj52868 {
     virtual void v6(Class_00061220 *);
 };
 
-Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5) {
+Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
+    : unk8(a2), unkC(a3), unk10(a4), unk14(a5), unk18((s32) a5), unk1C(0), unk20(1),
+      sema28(D_00060DB0), evf30(D_00060DD4),
+      unk38(0), unk3C(0x10000),
+      str40(&PRX_ZERO), str40_len(0), str5C(&PRX_ZERO), str5C_len(0), unk68(0),
+      obj12C((s32) buf6C, 0x10),
+      evf140(D_00060DF8), sema148(D_00060E20),
+      unk150(0), unk154(-1) {
     s32 unused[2];
-    this->unk8 = a2;
-    this->unkC = a3;
-    this->unk10 = a4;
-    this->unk14 = (s32) a5;
-    this->unk18 = (s32) a5;
-    this->unk1C = 0;
-    this->unk20 = 1;
-    new (this->sema28) Class_0005E098(D_00060DB0);
-    new (this->evf30) Class_0005E088(D_00060DD4);
-    this->unk38 = 0;
-    this->unk3C = 0x10000;
-    this->str40_buf = &PRX_ZERO;
-    this->str40_len = 0;
-    this->str5C_buf = &PRX_ZERO;
-    this->str5C_len = 0;
-    this->unk68 = 0;
-    func_00052408((MusicMainObj *)(this->obj12C), (s32)this->buf6C, 0x10);
-    new (this->evf140) Class_0005E088(D_00060DF8);
-    new (this->sema148) Class_0005E098(D_00060E20);
-    this->unk150 = 0;
-    this->unk154 = -1;
     if (this->unk14 != 0) {
-        ((VObj52868 *) this->unk14)->v6(this);
+        this->unk14->v6(this);
     }
     if (this->unk10 == 0) {
         D_00061CC8 &= ~D_00061CBE;
