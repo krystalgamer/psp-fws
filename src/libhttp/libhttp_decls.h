@@ -570,7 +570,8 @@ typedef struct SceHttpReq {
     _SceHttpRequestStatus status; /* 0x2C */
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
-    u8 unk38[0x44 - 0x38];
+    u8 unk38[0x40 - 0x38];
+    SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
     u8 unk4C[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x4C];
@@ -584,7 +585,7 @@ typedef struct SceHttpReq {
     unsigned char *res_header_buf; /* 0x74 (1.02: 0x78, 1.03: 0x7C) */
     u8 unk78[HTTP_REQ_V(0x7C, 0x80, 0x84) - HTTP_REQ_V(0x78, 0x7C, 0x80)];
     unsigned char *header_clone_buf; /* 0x7C (1.02: 0x80, 1.03: 0x84) */
-    u8 unk80[HTTP_REQ_V(0x84, 0x88, 0x8C) - HTTP_REQ_V(0x80, 0x84, 0x88)];
+    void *send_data;        /* 0x80 (1.02: 0x84, 1.03: 0x88) */
     SceHttpTmpl tmpl;       /* 0x84 (1.02: 0x88, 1.03: 0x8C) */
     u8 unk108[HTTP_REQ_V(0x110, 0x118, 0x118) - HTTP_REQ_V(0x108, 0x10C, 0x110)];
     SceULong64 content_length; /* 0x110 (1.02/1.03: 0x118) */
@@ -858,9 +859,13 @@ int func_00003830(SceHttpCacheEntry *entry);
 void func_000038CC(SceHttpReq *req);
 int func_00003A24(SceHttpCacheEntry *entry);
 int func_00003AA8(SceHttpReq *req);
-void func_00003C04(SceHttpConnObj *arg0);
-s32 func_00003C90(SceHttpConnObj *arg0);
-void func_00003CEC(SceHttpConnObj *arg0);
+#if FW_VERSION == 100
+void func_00003FB0(SceHttpReq *req);
+s32 func_00006F94(SceHttpReq *req);
+#endif
+void func_00003C04(SceHttpMd5Entry *entry);
+s32 func_00003C90(SceHttpMd5Entry *entry);
+void func_00003CEC(SceHttpMd5Entry *entry);
 void func_00003D08(SceHttpConnObj *arg0);
 void func_00003D28(const char *key, SceHttpMd5Entry **out);
 void func_00003E34(const char *key, SceHttpMd5Entry **out);

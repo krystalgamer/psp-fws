@@ -30,7 +30,7 @@ typedef struct Interrupt {
 
 /* interrupt manager state, memset by module_bootstart: 0x107C bytes (1.00-2.71), 0x1088 (2.82+); same layout up to 0x107C in every version */
 typedef struct InterruptInfo {
-    u64 levelMasks[12];         /* 0x000: intrs enabled at each level (4 used by SetIntrLevel) */
+    u64 levelMasks[12] __attribute__((packed)); /* 0x000: intrs enabled at each level (4 used by SetIntrLevel); accessed by words, high word stored first */
     Interrupt *intrPtrs[67];    /* 0x060 */
     s32 isIntrContext;          /* 0x16C */
     s32 unk170[4];              /* 0x170 */
@@ -120,7 +120,7 @@ void IntrEnableLevels(s32 intrNum);
 s32 IntrIsEnabled(s32 intrNum);
 void IntrUpdateMask(void);
 void *QueryInterruptManCB(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct PspIntrHandlerOptionParam {
     s32 size;       /* 0x00 */
     void *entry;    /* 0x04 */
