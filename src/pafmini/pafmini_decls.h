@@ -9036,7 +9036,7 @@ void func_000AA89C(void);
 M2C_UNK func_000AA8D0(...);
 #endif
 void func_000AA924(void);
-void func_000AA924_v100(void *arg0, s32 arg1);
+void func_000AA924_v100(struct PafSurfaceObj *arg0, s32 arg1);
 #ifdef __cplusplus
 M2C_UNK func_000AA948(...);
 #endif

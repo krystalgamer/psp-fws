@@ -153,11 +153,11 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-void func_00009FF4(void * arg0, paf::PhWidget *arg1) {
+void func_00009FF4(SuJobCtx *arg0, paf::PhWidget *arg1) {
     Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
     arg1->KillTimerCB(v->back().unk4);
     func_0000A428((SuStateObj *)(v));
-    ((SuJobCtx *)arg0)->unk20 = 0;
+    arg0->unk20 = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00009FF4);
@@ -536,12 +536,12 @@ Class_00025138::~Class_00025138() {
 }
 
 #if FW_VERSION < 250
-void func_0000A8E8(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    ((SuJobCtx *)arg0)->unk0C = 0;
-    ((SuJobCtx *)arg0)->unk10 = 0;
+void func_0000A8E8(SuJobCtx *arg0) {
+    arg0->vptr = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 #endif
 

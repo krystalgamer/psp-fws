@@ -1802,12 +1802,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D0Ev);
 #endif
 
 #if FW_VERSION < 250
-void func_0000B914(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    ((SuJobCtx *)arg0)->unk0C = 0;
-    ((SuJobCtx *)arg0)->unk10 = 0;
+void func_0000B914(SuJobCtx *arg0) {
+    arg0->vptr = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 #endif
 

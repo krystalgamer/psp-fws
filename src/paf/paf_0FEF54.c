@@ -420,11 +420,11 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA54);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_000FFA7C(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) {
-    ((struct PafMiconPlayer *) arg0)->unk50 = (s32) arg1->unk0;
-    ((struct PafMiconPlayer *) arg0)->unk54 = (s32) arg1->unk4;
-    ((struct PafMiconPlayer *) arg0)->unk58 = (s32) arg1->unk8;
-    ((struct PafMiconPlayer *) arg0)->unk5C = (s32) arg1->unkC;
+extern "C" void func_000FFA7C(struct PafMiconPlayer *arg0, struct Unk_func_00050144_1 *arg1) {
+    arg0->unk50 = (s32) arg1->unk0;
+    arg0->unk54 = (s32) arg1->unk4;
+    arg0->unk58 = (s32) arg1->unk8;
+    arg0->unk5C = (s32) arg1->unkC;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA7C);
@@ -493,8 +493,8 @@ extern "C" void func_000FFB80(s32 *p, s32 v) { p[10] = v; }
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB80);
 #endif
 
-s32 func_000FFB88(s32 arg0) {
-    return ((struct PafMiconPlayer *) arg0)->unk28;
+s32 func_000FFB88(struct PafMiconPlayer *arg0) {
+    return arg0->unk28;
 }
 
 #if FW_VERSION == 100
@@ -519,8 +519,8 @@ void Mov_FFB90::Method(s32 v) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB90);
 #endif
 
-s32 func_000FFBEC(s32 arg0) {
-    return ((struct PafMiconPlayer *) arg0)->unk2C;
+s32 func_000FFBEC(struct PafMiconPlayer *arg0) {
+    return arg0->unk2C;
 }
 
 #if FW_VERSION == 100
@@ -927,8 +927,8 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
     if (arg0 != NULL) {
         if (arg0->unk0 != 0) {
             arg0->unk0 = 0;
-            func_00101C84(((struct PafMiconPlayer *) arg0)->unk64);
-            func_00102168(((struct PafMiconPlayer *) arg0)->unk68);
+            func_00101C84(arg0->unk64);
+            func_00102168(arg0->unk68);
         }
         if (arg0->unk4 != 0) {
 
@@ -1041,7 +1041,7 @@ u8 func_00100C44(struct Unk_func_00100C44_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg1 == 0) {
             var_v1 = arg0->unk0;
-        } else if ((((arg1 & 0xF) == 0) || (var_v1 = 1, (((struct PafMiconPlayer *) arg0)->unk70 == 0))) && ((var_v1 = 1, ((arg1 & 0xF0) == 0)) || (((struct PafMiconPlayer *) arg0)->unk60 != 0))) {
+        } else if ((((arg1 & 0xF) == 0) || (var_v1 = 1, (arg0->unk70 == 0))) && ((var_v1 = 1, ((arg1 & 0xF0) == 0)) || (arg0->unk60 != 0))) {
             var_v1 = 0;
         }
     }
@@ -1066,7 +1066,7 @@ u8 func_00100C44(struct Unk_func_00100C44_0 *arg0, s32 arg1) {
 #if FW_VERSION < 282
 void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ((struct PafMiconPlayer *) arg0)->unkA4 = arg1;
+        arg0->unkA4 = arg1;
     }
 }
 #else
@@ -1080,13 +1080,13 @@ void func_00100C90(struct Unk_func_00100C90_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0, float f) {
     if (arg0 != NULL) {
-        func_00102278((char *) ((struct PafMiconPlayer *) arg0)->unk68, f);
+        func_00102278((char *) arg0->unk68, f);
     }
 }
 #elif FW_VERSION < 282
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
     if (arg0 != NULL) {
-        func_00102278(((struct PafMiconPlayer *) arg0)->unk68);
+        func_00102278(arg0->unk68);
     }
 }
 #else

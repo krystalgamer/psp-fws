@@ -492,11 +492,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
 
 #if FW_VERSION == 250
 void func_00000B14(SuPageCtx *arg0) {
-    if (((SuStateObj *)((SuStateObj *)arg0)->unk0C)->unk38 != 0) {
+    if (((SuStateObj *)arg0->unk0C)->unk38 != 0) {
         func_000124E0((s32) arg0, 2);
     } else {
         func_000124E0((s32) arg0, 0);
-        func_00012E04(((SuStateObj *)arg0)->unk0C, (s32) &func_00001DE0, (s32) arg0, 0x8010300B);
+        func_00012E04(arg0->unk0C, (s32) &func_00001DE0, (s32) arg0, 0x8010300B);
     }
 }
 #endif
@@ -1330,7 +1330,7 @@ void func_00003724(SuPageCtx *arg0) {
     void **temp_a0;
 
     if (arg0 != NULL) {
-        ((SuStateObj *)arg0)->unk58 = 0;
+        arg0->unk58 = 0;
         ((M2C_UNK (*)())((SuVt *)(arg0->vptr))->fn0C)();
         temp_a0 = ((SuUtilFlags *)arg0)->unk60;
         ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0);

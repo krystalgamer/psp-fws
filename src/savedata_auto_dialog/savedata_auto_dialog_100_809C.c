@@ -1446,12 +1446,12 @@ Class_0001FE50::~Class_0001FE50() {
     unk8.Clear();
 }
 
-void func_0000ACC8(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    ((SuJobCtx *)arg0)->unk0C = 0;
-    ((SuJobCtx *)arg0)->unk10 = 0;
+void func_0000ACC8(SuJobCtx *arg0) {
+    arg0->vptr = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {

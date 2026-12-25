@@ -117,22 +117,22 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), t
 #endif
 
 #if FW_VERSION == 201
-void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
-    func_0000F1A0(arg0, arg1);
-    ((SuStateObj *)arg0)->unk00 = (s32) &D_000212C0;
-    new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
-    ((SuStateObj *)arg0)->unk28 = arg2;
-    ((SuStateObj *)arg0)->unk1C = 0;
-    func_00011ED4(arg0);
+void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2) {
+    func_0000F1A0((s32) arg0, arg1);
+    arg0->unk00 = (s32) &D_000212C0;
+    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    arg0->unk28 = arg2;
+    arg0->unk1C = 0;
+    func_00011ED4((s32) arg0);
 }
 
-void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
-    func_0000F1A0(arg0, arg1);
-    ((SuStateObj *)arg0)->unk00 = (s32) &D_000212C0;
-    new ((void *)(arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
-    ((SuStateObj *)arg0)->unk28 = arg2;
-    ((SuStateObj *)arg0)->unk1C = 0;
-    func_00011ED4(arg0);
+void func_0000F8C4(SuStateObj *arg0, s32 arg1, s32 arg2) {
+    func_0000F1A0((s32) arg0, arg1);
+    arg0->unk00 = (s32) &D_000212C0;
+    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    arg0->unk28 = arg2;
+    arg0->unk1C = 0;
+    func_00011ED4((s32) arg0);
 }
 #endif
 
@@ -270,7 +270,7 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) obj->unk1C)->vC();
+    r = obj->unk1C->vC();
     if (r != 0) {
         return r;
     }
@@ -278,7 +278,7 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
         func_00005A64(&obj->tex, 0);
         return 0;
     }
-    if (func_0000D894(obj->owner, &obj->tex, ((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+    if (func_0000D894(obj->owner, &obj->tex, obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
         func_00005A64(&obj->tex, 0);
     }
     func_0000F644((SdSaveParam *)(obj->unk1C));

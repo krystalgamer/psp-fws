@@ -375,15 +375,15 @@ void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
 
 void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk8 & 0x19) {
-        ((SuStateObj *)arg0)->unk10 = arg1;
-        ((SuStateObj *)arg0)->unk14 = -1;
+        arg0->unk10 = arg1;
+        arg0->unk14 = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
             func_0000F280(arg0);
         }
     } else {
-        ((SuStateObj *)arg0)->unk14 = arg1;
+        arg0->unk14 = arg1;
         func_0000F3D4((SuStateObj *)((s32) arg0));
     }
 }
@@ -439,7 +439,7 @@ Class_00022560::~Class_00022560() {
 }
 
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
-    ((SuStateObj *)arg0)->unk18 = 0;
-    ((SuStateObj *)arg0)->unk1C = 0;
+    arg0->unk18 = 0;
+    arg0->unk1C = 0;
 }
 #endif

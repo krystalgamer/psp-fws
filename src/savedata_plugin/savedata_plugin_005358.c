@@ -15,20 +15,20 @@ struct SdPage5358 { const char *name; s32 len; s32 cap; };
 struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
 
 /* show the free space text, but only while the page on top is the list page */
-extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 size) {
+extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
     u16 text[0x100];
     struct { VWStr s; s32 pad[6]; } sp;
     if (o == 0) {
         return;
     }
-    SdStack5358 *st = (SdStack5358 *)((SuPageCtx *)o)->host;
+    SdStack5358 *st = (SdStack5358 *)o->host;
     s32 last = st->count - 1;
     s32 off = last * sizeof(SdPage5358);
     const char *top = ((SdPage5358 *) ((u8 *) st->items + off))->name;
     if (top != 0 && sce_paf_private_strcmp(top, D_00020AB0) != 0) {
         return;
     }
-    if (((SuPageCtx *)o)->unk51 != 0) {
+    if (o->unk51 != 0) {
         w->KillTimerCB(0xCB);
         return;
     }
@@ -42,14 +42,14 @@ extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 size) {
 }
 
 extern char D_00020A64[];
-extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag);
-extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
+extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag);
+extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
     void *c;
     if (o == 0) {
         w->KillTimerCB(0xD2);
         return;
     }
-    if (((SuPageCtx *)o)->unk51 != 0) {
+    if (o->unk51 != 0) {
         w->KillTimerCB(0xD2);
         return;
     }
@@ -63,10 +63,10 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
     w->KillTimerCB(0xD2);
 }
 
-extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag) {
+extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag) {
     paf::PhWidget *c;
     if (o == 0) return;
-    if (((SuPageCtx *)o)->unk51 != 0) {
+    if (o->unk51 != 0) {
         w->KillTimerCB(0xD2);
         return;
     }

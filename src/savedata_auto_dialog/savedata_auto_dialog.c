@@ -1984,7 +1984,7 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
                     paf::PhXmList *list = obj->list38;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
-                    ((paf::PhWidget *)list)->UpdateCameras();
+                    list->UpdateCameras();
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot("page_listdata");
                     if (__builtin_expect(root != 0, 0)) {
                         func_00002EE4(root, (SuPageCtx *) obj, false);
@@ -2823,7 +2823,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SdCtx2A98 *o) {
     if (info->type == 3) {
         SdItem2A98 *def = o->mgr->defItem;
         if (def == 0) return 1;
-        ((paf::PhWidget *)o->list)->vfunc6C((item->id << 16) | 0x30, 1);
+        o->list->vfunc6C((item->id << 16) | 0x30, 1);
         const u16 *txt = ((SdInfo2A98 *)def->info)->title;
         if (txt != 0) {
             paf::PhWidget *list = (paf::PhWidget *)o->list;
@@ -4844,12 +4844,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D0Ev);
 
-void func_0000ACC8(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    ((SuJobCtx *)arg0)->unk0C = 0;
-    ((SuJobCtx *)arg0)->unk10 = 0;
+void func_0000ACC8(SuJobCtx *arg0) {
+    arg0->vptr = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {
