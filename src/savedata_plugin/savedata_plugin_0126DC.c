@@ -43,7 +43,7 @@ void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
 
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
 {
-    Class_00022578 *p = new Class_000212C0(o->owner, c);
+    Class_000212C0 *p = new Class_000212C0(o->owner, c);
 
     if (p == 0) {
         return 0;
@@ -56,9 +56,9 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
         idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
-        func_000130FC(&o->list, (void *const *) &p);
+        func_000130FC(&o->list, &p);
     } else {
-        func_0001317C(&o->list, (void *const *) &p);
+        func_0001317C(&o->list, &p);
     }
     return 1;
 }
@@ -175,12 +175,12 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
 {
     VList *l = &o->list;
     VList::iterator it = l->begin();
-    s32 n = idx - ((Class_00022578 *) *it)->unk10;
+    s32 n = idx - (*it)->unk10;
     if (n > l->count) {
         n = l->count;
     }
     it.advance(n);
-    UnkPolyObj *v = ((Class_000212C0 *) *it)->unk1C;
+    UnkPolyObj *v = (*it)->unk1C;
     s32 r = func_0000F758((SuStateObj *)(v));
     if (r < 0) {
         return r;
@@ -198,7 +198,7 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
-        s32 n = idx - ((Class_00022578 *) *it)->unk10;
+        s32 n = idx - (*it)->unk10;
         if (!(o->list.count < n)) {
             it.advance(n);
             r = *it;
@@ -209,9 +209,9 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 
 extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
-    s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
-    s32 n = idx - ((Class_00022578 *) *it)->unk10;
+    paf::PhXmList *w = o->owner->list;
+    s32 idx = w->itemCount != 0 ? w->curIndex : -1;
+    s32 n = idx - (*it)->unk10;
     it.advance(n);
     return *it;
 }
@@ -299,8 +299,8 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D94);
 #endif
 
-void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg) {
-    ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00012D94, (void *) arg);
+void func_00012ECC(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg) {
+    w->SetInterval(0x70, 16.0f, func_00012D94, (void *) arg);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021298);
@@ -312,10 +312,10 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
         idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
-    s32 first = ((Class_00022578 *) *it)->unk10;
+    s32 first = (*it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000212C0 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *) (*it)->unk1C)->name, first);
     }
 }
 

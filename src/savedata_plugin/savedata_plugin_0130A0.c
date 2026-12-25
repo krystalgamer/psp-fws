@@ -29,9 +29,9 @@ void func_000130A0(VList *list) {
 }
 #endif
 
-extern "C" void func_000130FC(VList *a0, void *const *a1) {
+extern "C" void func_000130FC(VList *a0, Class_000212C0 *const *a1) {
     VListNode *n = (VListNode *)sce_paf_private_malloc2(0xC);
-    void **q = &n->value;
+    Class_000212C0 **q = &n->value;
     if (q) {
         *q = *a1;
     }
@@ -43,9 +43,9 @@ extern "C" void func_000130FC(VList *a0, void *const *a1) {
 }
 
 #if FW_VERSION != 103
-void func_0001317C(VList *l, void *const *v) {
+void func_0001317C(VList *l, Class_000212C0 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **slot = &n->value;
+    Class_000212C0 **slot = &n->value;
 
     if (slot != 0) {
         *slot = *v;
