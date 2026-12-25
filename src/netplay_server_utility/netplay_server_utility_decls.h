@@ -762,7 +762,7 @@ s32 func_00002468(void);
 s32 func_00002534(s32 a, s32 b, s32 c);
 s32 func_000025AC(u8 **out);
 #if FW_VERSION != 100
-void func_000025E4(void *arg0);
+void func_000025E4(NsuPageMgr *arg0);
 #endif
 s32 func_00002638(void);
 s32 func_000026F8(void);

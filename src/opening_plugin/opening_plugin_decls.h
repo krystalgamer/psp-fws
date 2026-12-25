@@ -274,7 +274,7 @@ M2C_UNK func_0000107C(...);
 s32 func_000010EC(s32, s32);
 void func_00001194(void);
 void func_000011B4(void);
-void func_000012EC(void **arg0);
+void func_000012EC(OpSysIface **arg0);
 void func_000013E8(void **arg0, void *arg1);
 void func_00001AB8(s32 *arg0);
 void func_00001B58(s32 *arg0);

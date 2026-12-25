@@ -513,11 +513,11 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001BBC);
 #endif
 
 #if FW_VERSION == 282
-void func_00001BBC(s32 arg0, void *arg1) {
-    if (((DhuCtx *)arg1)->unk54 != 0) {
-        ((DhuCtx *)arg1)->unk54 = 0;
+void func_00001BBC(s32 arg0, DhuCtx *arg1) {
+    if (arg1->unk54 != 0) {
+        arg1->unk54 = 0;
     }
-    sceHtmlViewerHelper_C92C71B7(((DhuCtx *)arg1)->connOrHelper);
+    sceHtmlViewerHelper_C92C71B7(arg1->connOrHelper);
 }
 #endif
 
