@@ -969,6 +969,7 @@ struct route_cb {
 #define RTAX_BRD 7
 #define RTAX_GENMASK 3
 #define NET_RT_FLAGS 2
+#define NET_RT_IFLIST 4
 #define IFF_POINTOPOINT 0x10
 #define RTM_GET 4
 #define rt_mask(r) ((struct sockaddr *)((r)->rt_nodes[0].rn_mask))
