@@ -1046,7 +1046,93 @@ void func_00007AA4(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION < 150
+s32 sceNetInetPoll(struct pollfd *fds, s32 nfds, s32 timeout) {
+    struct pollfd stack_fds[32];
+    struct pollfd *pfds;
+    s32 retval;
+    struct SceNetInetWaiter *w;
+    u32 sz;
+    s32 on_stack;
+    s32 error;
+    s32 s;
+    u32 timo;
+    u32 rem;
+    u64 start = 0;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL)
+        return -1;
+    sz = nfds * sizeof(struct pollfd);
+    on_stack = sz <= sizeof(stack_fds);
+    if (on_stack) {
+        pfds = stack_fds;
+    } else {
+        pfds = (struct pollfd *)sceNetMallocInternal(sz);
+        if (pfds == NULL) {
+            error = 12;
+            goto done2;
+        }
+    }
+    func_0002C9B8(fds, pfds, sz);
+    if (timeout != -1) {
+        if (timeout > 0x418937) {
+            error = 22;
+            goto done;
+        }
+        timo = timeout * 1000;
+    } else {
+        timo = 0;
+    }
+
+    rem = timo;
+retry:
+    func_00007E00(w, pfds, nfds);
+    s = _sce_pspnet_spllock();
+    error = pollscan(w, pfds, nfds, &retval);
+    if (error || retval) {
+        _sce_pspnet_splunlock(s);
+        goto done;
+    }
+    if (timeout != -1) {
+        u64 now;
+        if (start == 0) {
+            start = sceNetGetSystemClockUsec();
+        }
+        now = sceNetGetSystemClockUsec();
+        if (now - start >= (u64)timo) {
+            _sce_pspnet_splunlock(s);
+            goto done;
+        }
+        rem = timo - (u32)(now - start);
+    }
+    error = _sce_pspnet_tsleep_usec(_sce_pspnet_get_selwait_addr(), rem);
+    _sce_pspnet_splunlock(s);
+    if (error != 0) {
+        goto done;
+    }
+    func_00007E78(w, pfds, nfds);
+    goto retry;
+done:
+    func_00007E78(w, pfds, nfds);
+    if (error == 11) {
+        error = 0;
+    }
+    if (error == 0) {
+        func_0002C9B8(pfds, fds, sz);
+    }
+    if (!on_stack) {
+        sceNetFreeInternal(pfds);
+    }
+done2:
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return retval;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetPoll);
+#endif
 
 s32 pollscan(void *p, struct pollfd *fds, s32 nfd, s32 *retval) {
     s32 i;
@@ -1068,11 +1154,11 @@ s32 pollscan(void *p, struct pollfd *fds, s32 nfd, s32 *retval) {
     return 0;
 }
 
-void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n) {
+void func_00007E00(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n) {
     poll_waiter(w, fds, n, 0);
 }
 
-void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n)
+void func_00007E78(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n)
 {
     poll_waiter(w, fds, n, 1);
 }

@@ -817,11 +817,11 @@ struct timeval {
     u32 tv_usec;
 };
 
-/* SCE: sceNetInetPoll entry */
-struct SceNetInetPollfd {
-    s32 fd;
-    s16 events;
-    s16 revents;
+/* sceNetInetPoll entry */
+struct pollfd {
+    s32 fd;                             /* 0x00 */
+    s16 events;                         /* 0x04 */
+    s16 revents;                        /* 0x06 */
 };
 
 /* sceNetConfigGetRouteInfo entry (0x24) */
@@ -1208,7 +1208,7 @@ typedef char chk_tcpstat[(sizeof(struct tcpstat) == 0x220) ? 1 : -1];
 } while (0)
 /* sceNetInetPoll waiter attach (mode 0) / detach (mode 1); SCE built it inline into func_00007E00/func_00007E78 */
 struct socket *getsock(s32 s);
-static __inline__ __attribute__((always_inline)) void poll_waiter(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n, s32 mode)
+static __inline__ __attribute__((always_inline)) void poll_waiter(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n, s32 mode)
 {
     struct socket *so;
     struct socket *p;
@@ -1651,11 +1651,6 @@ static __inline void arp_unlock(void) {
     _sce_pspnet_splunlock(s);
 }
 
-struct pollfd {
-    s32 fd;                             /* 0x00 */
-    s16 events;                         /* 0x04 */
-    s16 revents;                        /* 0x06 */
-};
 #define POLLERR 0x0008
 #define POLLHUP 0x0010
 #define POLLNVAL 0x0020
@@ -2908,7 +2903,8 @@ s32 _sce_pspnet_tsleep_usec(void *ident, u32 usec);
 s32 func_00007914(void *p, u32 *ibitp, u32 *obitp, s32 nfd, s32 *retval);
 void func_00007A88(s32 arg0, s32 arg1, s32 arg2);
 void func_00007AA4(s32 arg0, s32 arg1, s32 arg2);
-void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n);
+void func_00007E00(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n);
+void func_00007E78(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n);
 s32 func_00008704(struct SceNetInetWaiter *w, u32 *ibitp, s32 a2, s32 a3);
 void func_000093F0(s32 arg0);
 void func_0000940C(s32 arg0);
