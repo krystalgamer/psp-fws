@@ -109,11 +109,11 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
 #endif
 
 #if FW_VERSION < 260
-extern "C" void func_0002EB0C(void *arg0);
+extern "C" void func_0002EB0C(struct PafIvec4 *arg0);
 
-void func_0002EB0C(void *arg0) {
-    ((struct PafIvec4 *) arg0)->x = 0;
-    ((struct PafIvec4 *) arg0)->y = 0;
+void func_0002EB0C(struct PafIvec4 *arg0) {
+    arg0->x = 0;
+    arg0->y = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
@@ -125,15 +125,15 @@ static inline bool lt2BDD8(const s32 &a, const s32 &b) {
 }
 
 extern "C" s32 func_0002EB64(s32 arg0, s32 arg1) {
-    void *n = *(void **) arg0;
+    struct PafRbNode *n = *(struct PafRbNode **) arg0;
     s32 pad[2];
 
     if (n != 0) {
         do {
-            if (lt2BDD8(*(s32 *) arg1, ((struct PafRbNode *) n)->key)) {
-                n = (void *) ((struct PafRbNode *) n)->left;
-            } else if (lt2BDD8(((struct PafRbNode *) n)->key, *(s32 *) arg1)) {
-                n = (void *) ((struct PafRbNode *) n)->right;
+            if (lt2BDD8(*(s32 *) arg1, n->key)) {
+                n = (struct PafRbNode *) n->left;
+            } else if (lt2BDD8(n->key, *(s32 *) arg1)) {
+                n = (struct PafRbNode *) n->right;
             } else {
                 return (s32) n;
             }
@@ -1009,38 +1009,38 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {
     s32 *arg0 = (s32 *) &cxxp1;
     s32 arg1 = (s32) cxxp2;
     s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+    struct PSJSVec *temp_v0_2;
+    struct PSJSVec *var_v1;
 
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + 0x10);
+        temp_v0_2 = (struct PSJSVec *)func_000331AC(temp_v0 + 0x10);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            ((struct PSJSVec *) temp_v0_2)->count = arg1;
+            temp_v0_2->count = arg1;
         }
     }
-    return var_v1;
+    return (s32)var_v1;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_00030334(s32 *arg0, s32 arg1) {
     s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+    struct PSJSVec *temp_v0_2;
+    struct PSJSVec *var_v1;
 
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + 8);
+        temp_v0_2 = (struct PSJSVec *)func_000331AC(temp_v0 + 8);
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            ((struct PSJSVec *) temp_v0_2)->count = arg1;
+            temp_v0_2->count = arg1;
         }
     }
-    return var_v1;
+    return (s32)var_v1;
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
@@ -1071,20 +1071,20 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
     s32 *arg0 = (s32 *) &cxxp1;
     s32 arg1 = (s32) cxxp2;
     s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+    struct PSJSVec *temp_v0_2;
+    struct PSJSVec *var_v1;
 
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
+        temp_v0_2 = (struct PSJSVec *)func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            ((struct PSJSVec *) var_v1)->count = 3;
-            ((struct PSJSVec *) var_v1)->cap = arg1;
+            var_v1->count = 3;
+            var_v1->cap = arg1;
         }
     }
-    return var_v1;
+    return (s32)var_v1;
 }
 #endif
 
