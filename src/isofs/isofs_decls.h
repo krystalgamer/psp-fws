@@ -242,6 +242,9 @@ typedef struct {
     u32 midSize; /* 0x14 */
     u32 headSize; /* 0x18 */
     u32 tailSize; /* 0x1C */
+#if FW_VERSION >= 150
+    u32 unk20;
+#endif
 } IsofsReadPlan;
 
 /* global manager (1.00: 0x30) */
@@ -361,7 +364,6 @@ extern char D_0000845C[]; /* "sceIsofsCacheDeleteData" */
 extern char D_000084D8[];
 extern const char D_000086B0[]; /* ".." */
 extern char D_000086E4[];
-extern char D_00008700[];
 extern char D_0000873C[];
 extern char D_00008750[];
 extern char D_00008770[];
@@ -525,7 +527,7 @@ void sceIsofsLbTerm(IsofsUnit *unit);
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet);
 IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *outRet);
 extern u8 D_00008AC0[];
-s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, u32 *args);
+s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, IsofsReadPlan *plan);
 void sceIsofsSbTerm(IsofsFd *fd);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 void sceKernelAssert(s32 ok, s32 lvl);

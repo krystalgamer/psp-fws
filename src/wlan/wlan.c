@@ -635,7 +635,86 @@ s32 func_00000E7C(SceWlanSoftc *sc) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00000F1C(SceWlanSoftc *sc) {
+    struct {
+        u32 id;
+        u32 len;
+        void *ptr;
+    } mib;
+    u32 p10[2];
+    u16 val20;
+    u8 idByte;
+    SceWlanU32x3 tbl;
+    u8 buf40[0x10];
+    u32 val50;
+    u32 val54;
+    u32 val58;
+    s32 val; /* reused: rate setting, then the value length */
+    s32 cur;
+
+    if (sceIdStorageLookup(0x45, 2, &idByte, 1) < 0) {
+        idByte = 0;
+    }
+    p10[0] = 0;
+    p10[1] = 0;
+    if (func_0000A98C(sc->mac, 0x107, p10) < 0) {
+        return -1;
+    }
+    p10[0] = 1;
+    p10[1] = 0;
+    if (func_0000A98C(sc->mac, 0x107, p10) < 0) {
+        return -1;
+    }
+    tbl = D_00018CC8;
+    val50 = tbl.r[sc->unk98];
+    if (func_0000A98C(sc->mac, 0x10B, &val50) < 0) {
+        return -1;
+    }
+    val = 0xA;
+    sc->unkA4 = val;
+    sc->unkA2 = 7;
+    sc->unkA3 = -32;
+    buf40[1] = 7;
+    if (func_0000A98C(sc->mac, 0x105, buf40) < 0) {
+        return -1;
+    }
+    val54 = sc->unk9C;
+    if (func_0000A98C(sc->mac, 0x103, &val54) < 0) {
+        return -1;
+    }
+    cur = sc->unk182;
+    val20 = cur;
+    mib.id = 0x02010101;
+    val = 2;
+    mib.len = val;
+    mib.ptr = &val20;
+    if (func_0000A98C(sc->mac, 0x101, &mib) < 0) {
+        return -1;
+    }
+    cur = sc->unk180;
+    val20 = cur;
+    mib.id = 0x02010104;
+    mib.len = val;
+    mib.ptr = &val20;
+    if (func_0000A98C(sc->mac, 0x101, &mib) < 0) {
+        return -1;
+    }
+    cur = sc->unk184;
+    val20 = cur;
+    mib.id = 0x02010102;
+    mib.len = val;
+    mib.ptr = &val20;
+    if (func_0000A98C(sc->mac, 0x101, &mib) < 0) {
+        return -1;
+    }
+    val58 = sc->unk178 & 0x1FF;
+    func_0000A98C(sc->mac, 9, &val58);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00000F1C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
