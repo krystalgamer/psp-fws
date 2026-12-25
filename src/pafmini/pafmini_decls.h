@@ -442,13 +442,6 @@ struct D_000E164C_s {
     s32 unk4;
 };
 
-struct D_000E2000_s {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-};
-
 struct D_000E202C_s {
     s32 unk0;
     s32 unk4;
@@ -4131,7 +4124,18 @@ public:
 
 #ifdef __cplusplus
 enum Locale {};
-enum PSJSValueType {};
+enum PSJSValueType {   /* names guessed */
+    PSJS_TYPE_UNDEFINED,
+    PSJS_TYPE_NULL,
+    PSJS_TYPE_BOOL,
+    PSJS_TYPE_INT,
+    PSJS_TYPE_FLOAT,
+    PSJS_TYPE_NAN,
+    PSJS_TYPE_INFINITY,
+    PSJS_TYPE_NEG_INFINITY,
+    PSJS_TYPE_STRING,
+    PSJS_TYPE_OBJECT
+};
 /* paf's array container (data, count); its inline operator[] puts the base first in the address add */
 s32 sceKernelWaitSema(s32, s32, void *);
 s32 sceKernelSignalSema(s32, s32);
@@ -4388,9 +4392,10 @@ enum ToPrimitiveHint {};
 class PSJSFile;
 class PSJSContext;
 class PSJSAPIEntry;
+struct ScriptContext;
 class PSJSContext {
 public:
-    s32 *impl;
+    ScriptContext *impl;
     PSJSContext();
     PSJSContext(PSJSContext const &);
     ~PSJSContext();
@@ -4466,7 +4471,11 @@ public:
 #endif
     void Assign(PSJSContext const&, PSJSValueImpl*);
     void SetPrototype(PSJSValue const&);
+#if FW_VERSION == 100
+    int IsSubClass(unsigned short const*) const;
+#else
     void IsSubClass(unsigned short const*) const;
+#endif
     void ToNumber(PSJSContext const&) const;
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
@@ -4625,7 +4634,11 @@ public:
     int DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
+#if FW_VERSION == 100
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSValueType);
+#else
     void NewFromPool(PSJSContext const&, PSJSValueType);
+#endif
 };
 void func_0000E794(void *arg0, void *arg1);
 inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00013CF4(this, tmp); }
@@ -5114,7 +5127,11 @@ extern unsigned short D_000FF198[];
 class psjsstring {
 public:
     psjsstring() {}
+#if FW_VERSION == 100
+    psjsstring(int i);
+#else
     psjsstring(int i) { func_00031524(this, i); }
+#endif
     psjsstring(unsigned short const *s);
     psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
@@ -5128,6 +5145,7 @@ public:
     psjsname() {}
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
     psjsname(PSJSContext const &, unsigned short const *, int);
+    psjsname(PSJSContext const &, unsigned short const *);
     ~psjsname() { if (impl) impl->DecRef(); }
     bool operator==(psjsname const &o) const { return impl == o.impl; }
     psjsname_impl *impl;
@@ -6181,7 +6199,9 @@ extern s32 D_000E1F08;
 extern s32 D_000E1F28;
 extern s32 D_000E1F2C;
 extern s32 D_000E1F30;
-extern struct D_000E2000_s D_000E2000;
+#ifdef __cplusplus
+extern vec4 D_000E2000;
+#endif
 extern struct D_000E202C_s D_000E202C;
 extern M2C_UNK D_000E2050;
 extern u8 D_000E20A0;
@@ -7373,7 +7393,9 @@ s32 func_0003DE84(s32, s32, s32);
 M2C_UNK func_0003DE84(s32);
 #endif
 #if FW_VERSION == 100
+#ifndef PAFMINI_OWN_func_0003DEDC
 int func_0003DEDC(int *, int, int *);
+#endif
 void func_0003E584(u32, u32);
 void func_0003EA60(void *);
 void func_000408E0(void *);
@@ -7595,7 +7617,9 @@ void func_00049968(void *);
 int func_00049D40(void *, int, int);
 int func_00049DA4(void *, int, int);
 int func_00049E08(void *, int, int);
+#ifndef PAFMINI_OWN_func_00049EAC
 int func_00049EAC(void *, int, int);
+#endif
 s32 func_00049FE8(s32, s32, s32);
 s32 func_0004A0A4(s32, s32, s32);
 s32 func_0004A184(s32, s32, float);

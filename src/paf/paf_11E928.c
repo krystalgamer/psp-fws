@@ -347,6 +347,7 @@ struct Surf_C55CC {
     s32 size;
     s32 pitch;
     s32 Blit(u8 *dst, u8 *src, s32 srcOrder, s32 srcPitch);
+    s32 ExtendEdge(u8 *buf);
 };
 
 extern "C" void func_000C5B34(void *, void *, void *, int);
@@ -419,7 +420,102 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E5A4);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+/* repeats the last column and the last row of a swizzled image whose size is not a power of two */
+s32 Surf_C55CC::ExtendEdge(u8 *buf) {
+    s32 y;
+    s32 i;
+    s32 w;
+    s32 h;
+    if (this->order != 2) {
+        return 0;
+    }
+    w = this->width;
+    if ((w & (w - 1)) != 0) {
+        s32 bppShift = this->bppShift;
+        s32 dstOff = (w << bppShift) >> 3;
+        s32 srcOff = ((w - 1) << bppShift) >> 3;
+        s32 tileStep = (dstOff & ~0xF) << 3;
+        u8 *d = buf + ((dstOff & 0xF) + tileStep);
+        u8 *s = buf + ((srcOff & 0xF) + ((srcOff & ~0xF) << 3));
+        switch (bppShift) {
+        case 2:
+            if (w & 1) {
+                for (y = 0; y < this->height; y += 8) {
+                    for (i = 0; i < 8; i++) {
+                        *d = (*d & 0xF) | (*d << 4);
+                        d += 0x10;
+                    }
+                    d += tileStep;
+                }
+            } else {
+                for (y = 0; y < this->height; y += 8) {
+                    for (i = 0; i < 8; i++) {
+                        *d = *s >> 4;
+                        s += 0x10;
+                        d += 0x10;
+                    }
+                    s += tileStep;
+                    d += tileStep;
+                }
+            }
+            break;
+        case 3:
+            for (y = 0; y < this->height; y += 8) {
+                for (i = 0; i < 8; i++) {
+                    *d = *s;
+                    s += 0x10;
+                    d += 0x10;
+                }
+                s += tileStep;
+                d += tileStep;
+            }
+            break;
+        case 4:
+            for (y = 0; y < this->height; y += 8) {
+                for (i = 0; i < 8; i++) {
+                    *(u16 *) d = *(u16 *) s;
+                    s += 0x10;
+                    d += 0x10;
+                }
+                s += tileStep;
+                d += tileStep;
+            }
+            break;
+        case 5:
+            for (y = 0; y < this->height; y += 8) {
+                for (i = 0; i < 8; i++) {
+                    *(u32 *) d = *(u32 *) s;
+                    s += 0x10;
+                    d += 0x10;
+                }
+                s += tileStep;
+                d += tileStep;
+            }
+            break;
+        }
+    }
+    h = this->height;
+    if ((h & (h - 1)) != 0) {
+        s32 pitch = this->pitch;
+        u8 *s = buf;
+        u8 *d = buf;
+        d += ((h & 7) << 4) + ((h & ~7) * pitch);
+        s += (((h - 1) & 7) << 4) + (((h - 1) & ~7) * pitch);
+        for (s32 x = 0; x < this->pitch; x += 16) {
+            ((u32 *) d)[0] = ((u32 *) s)[0];
+            ((u32 *) d)[1] = ((u32 *) s)[1];
+            ((u32 *) d)[2] = ((u32 *) s)[2];
+            ((u32 *) d)[3] = ((u32 *) s)[3];
+            s += 0x80;
+            d += 0x80;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5890);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void sceKernelDcacheWritebackAll(void);
