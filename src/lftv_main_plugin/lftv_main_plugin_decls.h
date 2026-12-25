@@ -1181,6 +1181,8 @@ public:
 struct D_0005EEA0_s {
     u8 pad0[0x160];
     s32 unk160;
+    u8 pad164[0x528];
+    u8 unk68C;
 };
 
 struct Unk_D_0005F10C {
@@ -1230,7 +1232,39 @@ struct Unk_D_0005F82C {
 struct Unk_D_0005F858 {
     u8 pad0[0xC];
     u8 unkC;
+    u8 padD[3];
+    paf::PhWidget *unk10;
+    u8 pad14[8];
+    paf::PhWidget *unk1C;
 };
+
+typedef struct LftvSlotC {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+} LftvSlotC;
+
+typedef struct LftvCtx482D0 {
+    u8 pad0[0xC];
+    LftvMainObj *unk0C;
+} LftvCtx482D0;
+
+typedef struct LftvJobCtx {
+    u8 pad0[0x1C];
+    u8 unk1C;
+    u8 pad1D[7];
+    s32 unk24;
+    u8 unk28;
+    u8 pad29[3];
+    s32 unk2C;
+} LftvJobCtx;
+
+typedef struct LftvJobCtx24 {
+    u8 pad0[0x24];
+    u8 unk24;
+    u8 pad25[3];
+    s32 unk28;
+} LftvJobCtx24;
 
 struct Unk_D_0005F85C {
     u8 pad0[0xC];
@@ -3337,15 +3371,15 @@ extern M2C_UNK D_000481D4;
 extern void *D_000482A4;
 extern LftvMainFlags *D_000482AC;
 extern s8 D_000482B3;
-extern void *D_000482D0;
+extern LftvCtx482D0 *D_000482D0;
 extern s8 D_00048450;
 extern s32 D_0004853C;
-extern void *D_00048960;
-extern void *D_00049024;
+extern LftvJobCtx *D_00048960;
+extern LftvMainObj *D_00049024;
 extern s32 D_00049030;
-extern void *D_00049090;
+extern LftvMainObj *D_00049090;
 extern s32 D_000490B8;
-extern void *D_000490C8;
+extern LftvMainObj *D_000490C8;
 extern s32 D_00049100;
 extern s32 D_0004919C;
 extern s32 D_000491B8;
@@ -3450,7 +3484,7 @@ extern s32 D_0005F01C;
 extern M2C_UNK D_0005F028;
 extern s32 D_0005F104;
 extern struct Unk_D_0005F10C *D_0005F10C;
-extern s32 D_0005F110;
+extern LftvMainFlags *D_0005F110;
 extern struct Unk_D_0005F114 *D_0005F114;
 extern struct Unk_D_0005F118 *D_0005F118;
 extern struct Unk_D_0005F11C *D_0005F11C;
@@ -3460,12 +3494,12 @@ extern struct Unk_D_0005F7B4 *D_0005F7B4;
 extern struct Unk_D_0005F7B8 *D_0005F7B8;
 extern struct Unk_D_0005F7C8 *D_0005F7C8;
 extern void *D_0005F7D4;
-extern s32 D_0005F7D8;
+extern LftvJobCtx *D_0005F7D8;
 extern struct Unk_D_0005F82C *D_0005F82C;
 extern s32 D_0005F834;
 extern s32 D_0005F838;
 extern s32 D_0005F83C;
-extern s32 D_0005F840;
+extern LftvJobCtx24 *D_0005F840;
 extern void *D_0005F848;
 extern s32 D_0005F850;
 extern s32 D_0005F854;
@@ -4167,8 +4201,8 @@ void func_00032D3C(s32 arg0, s32 arg1);
 void func_00032D58(VecHeader *arg0);
 void func_00032DA4(VecHeader *arg0);
 M2C_UNK func_00032EB8(s32, void *);
-s32 func_00033010(void *arg0);
-s32 func_00033034(void *arg0);
+s32 func_00033010(LftvSlotC *arg0);
+s32 func_00033034(LftvSlotC *arg0);
 void func_00033430(void);
 void func_0003351C(void);
 s32 func_00033524(void);
@@ -4275,7 +4309,7 @@ void func_00039D14(void);
 void func_00039D34(s32 arg0, s32 arg1);
 void func_00039D54(void);
 s32 func_00039D74(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00039DCC(void *arg0);
+void func_00039DCC(s32 *arg0);
 s32 func_0003A340(s32, s32, s32, s32);
 s32 func_0003A594(s32, s32, s32, s32);
 s32 func_0003B110(s32 arg0, s32 arg1);
@@ -4416,8 +4450,8 @@ s32 func_00048B48(void);
 void func_00048B50(void);
 void func_00048C7C(struct Unk_func_00048C7C_0 *arg0);
 void func_00048D40(void);
-s32 func_00048F50(void *arg0);
-s32 func_00048F74(void *arg0);
+s32 func_00048F50(LftvSlotC *arg0);
+s32 func_00048F74(LftvSlotC *arg0);
 void func_00049290(void);
 s32 func_000493F0(s32 arg0, s32 arg1, s32 arg2, u32 arg3);
 s32 func_000494AC(s32 arg0, s32 arg1, s32 arg2);

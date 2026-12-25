@@ -6920,10 +6920,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhCamera16SetVirtualScreenEfff);
 
-void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
-    *arg1 = ((struct PafCameraLayout *) arg0)->unk330;
-    *arg2 = ((struct PafCameraLayout *) arg0)->unk334;
-    *arg3 = ((struct PafCameraLayout *) arg0)->unk338;
+void func_00056D1C(struct PafCameraLayout *arg0, float *arg1, float *arg2, float *arg3) {
+    *arg1 = arg0->unk330;
+    *arg2 = arg0->unk334;
+    *arg3 = arg0->unk338;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D38);
@@ -7092,10 +7092,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000F2A48);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock15SetShadowRenderEPNS_9PhSRenderE);
 
-void func_00070054(void *arg0) {
+void func_00070054(struct PafClockLayout *arg0) {
     struct PafFocusVt **temp_v0;
 
-    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
+    temp_v0 = arg0->unk3C8;
     if (temp_v0 != NULL) {
         (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
@@ -7105,10 +7105,10 @@ void func_00070054(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00070054(void *arg0) {
+void func_00070054(struct PafClockLayout *arg0) {
     struct PafFocusVt **temp_v0;
 
-    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
+    temp_v0 = arg0->unk3C8;
     if (temp_v0 != NULL) {
         (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
@@ -7187,12 +7187,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000724E4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000705E0(void *arg0) {
+s32 func_000705E0(struct PafClockLayout *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((struct PafClockLayout *) arg0)->unk330 != 0) {
-        var_v1 = ((struct PafClockLayout *) arg0)->unk35C;
+    if (arg0->unk330 != 0) {
+        var_v1 = arg0->unk35C;
     }
     return var_v1;
 }
@@ -7726,22 +7726,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C33C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C368);
 
-void func_0005C394(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
+void func_0005C394(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20005, arg1);
 }
 
-void func_0005C3C0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
+void func_0005C3C0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20006, arg1);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0005C3EC(s32 arg0, void *arg1, s32 arg2) {
-    if (func_000747C0(arg2, 0) == 0) {
+void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2) {
+    if (func_000747C0((s32) arg2, 0) == 0) {
 
     } else {
-        ((paf::PhEvent *) arg1)->unkC = ((struct PafSpin334 *) arg2)->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent *) arg1);
+        arg1->unkC = arg2->unk334;
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, arg1);
     }
 }
 #endif
@@ -7751,12 +7751,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C3EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0005C460(s32 arg0, void *arg1, s32 arg2) {
-    if (func_000747C0(arg2, 1) == 0) {
+void func_0005C460(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2) {
+    if (func_000747C0((s32) arg2, 1) == 0) {
 
     } else {
-        ((paf::PhEvent *) arg1)->unkC = ((struct PafSpin334 *) arg2)->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent *) arg1);
+        arg1->unkC = arg2->unk334;
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, arg1);
     }
 }
 #endif
@@ -7766,19 +7766,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C460);
 #endif
 
 #if FW_VERSION >= 150
-void func_0005C4D4(s32 arg0, void *arg1, s32 arg2) {
-    if ((((paf::PhEvent *) arg1)->unk8 >> 8) & 0x80) {
+void func_0005C4D4(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    if ((arg1->unk8 >> 8) & 0x80) {
 
-    } else if (func_0005BF80(arg2, 2) != -1) {
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent *) arg1);
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80001, (paf::PhEvent *) arg1);
+    } else if (func_0005BF80((s32) arg2, 2) != -1) {
+        arg2->paf::PhHandler::DoCallBack(0x80006, arg1);
+        arg2->paf::PhHandler::DoCallBack(0x80001, arg1);
     }
 }
 
-void func_0005C55C(s32 arg0, s32 arg1, s32 arg2) {
-    if (func_0005BF80(arg2, 1) != -1) {
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80002, (paf::PhEvent*) (arg1));
+void func_0005C55C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    if (func_0005BF80((s32) arg2, 1) != -1) {
+        arg2->paf::PhHandler::DoCallBack(0x80005, arg1);
+        arg2->paf::PhHandler::DoCallBack(0x80002, arg1);
     }
 }
 
@@ -8059,12 +8059,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00078828);
 Class_001057D8::~Class_001057D8() {
 }
 
-s32 func_000767DC(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
+s32 func_000767DC(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk144;
 }
 
-void func_000767EC(void *arg0) {
-    func_0004A6D8((s32) ((struct PafWidgetLayout *) arg0)->appear->stext);
+void func_000767EC(struct PafWidgetLayout *arg0) {
+    func_0004A6D8((s32) arg0->appear->stext);
 }
 
 void paf::PhLabelText::ReleaseSurface() {
@@ -8100,8 +8100,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D368);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0007686C(void *arg0, s32 arg1) {
-    func_0008B798((struct PafTextAppear *) ((struct PafWidgetLayout *) arg0)->appear, arg1);
+void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1) {
+    func_0008B798((struct PafTextAppear *) arg0->appear, arg1);
 }
 
 s32 func_00076888(s32 arg0, s32 arg1) {

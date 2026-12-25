@@ -497,13 +497,13 @@ s32 func_0003EAF0(struct Unk_func_0003EAF0_0 *arg0) {
 
 #if FW_VERSION >= 350
 s32 func_0003EB0C(struct Unk_func_0003EB0C_0 *arg0) {
-    s32 temp_v0;
+    VideoMainObj *temp_v0;
 
     temp_v0 = arg0->unkB0;
-    if (temp_v0 != 0) {
-        return ((VideoMainObj *)temp_v0)->unk08;
+    if (temp_v0 != NULL) {
+        return temp_v0->unk08;
     }
-    return ((VideoMainObj *)arg0)->unkC0;
+    return arg0->unkC0;
 }
 #endif
 
@@ -1609,7 +1609,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004599C);
 
 #if FW_VERSION >= 300
 s32 func_00045A14(struct Unk_func_00045A14_0 *arg0, s32 arg1) {
-    ((VideoMainObj *)arg0)->unk180 = arg1;
+    arg0->unk180 = arg1;
     return 0;
 }
 #endif
@@ -2404,7 +2404,7 @@ void func_0004C260(struct Unk_func_0004C260_0 *arg0, u32 arg1) {
     if (arg1 >= 3U) {
 
     } else {
-        ((VideoMainObj *)arg0)->unk520 = arg1;
+        arg0->unk520 = arg1;
         func_0004C484();
     }
 }

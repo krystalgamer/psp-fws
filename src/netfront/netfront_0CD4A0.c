@@ -131,16 +131,16 @@ INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D0EE8);
 
 INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D1030);
 
-s32 func_000D1070(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk20 * 0xC) + ((u8 *)arg0))))->unkA8))->unk08;
+s32 func_000D1070(NfViewObj *arg0) {
+    return arg0->slots[*arg0->unk4D0->unk20].data->unk08;
 }
 
 s32 func_000D1098(struct Unk_func_000D1098_0 *arg0) {
     return arg0->unk4D0->unk20 + 0x1C;
 }
 
-s32 func_000D10A8(NfWwwObj *arg0) {
-    return ((NfWwwObj *)((void *)((NfWwwObj *)(((*(s32 *)((NfWwwObj *)(arg0->unk4D0))->unk20 * 0xC) + ((u8 *)arg0))))->unkA8))->unk0C;
+s32 func_000D10A8(NfViewObj *arg0) {
+    return arg0->slots[*arg0->unk4D0->unk20].data->unk0C;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D10D0);
@@ -343,11 +343,11 @@ struct Unk_ret_func_000D45B0 *func_000D45B0(s32 arg0, struct Unk_func_000D45B0_1
     return var_a2;
 }
 
-s32 func_000D45F4(s32 arg0, s32 arg1, M2C_UNK arg2) {
+s32 func_000D45F4(NfViewObj *arg0, s32 arg1, M2C_UNK arg2) {
     s32 (*temp_v1)(M2C_UNK, M2C_UNK);
     s32 var_v0;
 
-    temp_v1 = ((NfFrameSlotData *)((NfViewObj *)((arg1 * 0xC) + arg0))->unkA8)->fn14;
+    temp_v1 = arg0->slots[arg1].data->fn14;
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = temp_v1(0, arg2);

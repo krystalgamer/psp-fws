@@ -3103,6 +3103,8 @@ struct Unk_func_0000EAD0_var_v0 {
 struct Unk_func_00011734_0 {
     u8 pad0[0x8];
     struct Unk_func_00011734_temp_a0 *unk8;
+    u8 padC[0x1C];
+    s32 unk28;
 };
 
 struct Unk_func_00011734_temp_a0 {
@@ -3136,7 +3138,11 @@ struct Unk_func_00015928_temp_v0 {
 };
 
 struct Unk_func_00016580_0 {
-    u8 pad0[0x10];
+    u8 pad0[2];
+    u8 unk02;
+    u8 pad3;
+    s32 unk04;
+    u8 pad8[8];
     s32 unk10;
 };
 
@@ -3355,6 +3361,8 @@ struct Unk_func_0001E95C_0 {
 struct Unk_func_0001EAD8_0 {
     u8 pad0[0x8];
     struct Unk_Unk_func_0001EAD8_0_8 *unk8;
+    u8 padC[0x8];
+    u8 unk14;
 };
 
 struct Unk_func_0001F690_0 {
@@ -4715,6 +4723,12 @@ struct Unk_func_00087A18_0 {
     s32 *unk0;
     u8 pad4[0x14];
     s32 unk18;
+    u8 pad1C[4];
+    s32 unk20;
+    s16 unk24;
+    u8 unk26;
+    u8 pad27;
+    s32 unk28;
 };
 
 struct Unk_func_00087A50_0 {
@@ -7552,8 +7566,8 @@ extern s32 D_000A4234;
 extern struct Unk_D_000A4238 *D_000A4238;
 extern struct Unk_D_000A423C *D_000A423C;
 extern s32 D_000A424C;
-extern void *D_000A4250;
-extern void *D_000A4274;
+extern struct Unk_func_0001EAD8_0 *D_000A4250;
+extern struct Unk_func_00011734_0 *D_000A4274;
 extern s32 D_000A4280;
 extern s32 D_000A4284;
 extern s32 D_000A43A4;
@@ -7595,7 +7609,7 @@ extern M2C_UNK D_000A5074;
 extern u8 D_000A5078;
 extern s32 D_000A5190;
 extern u8 D_000A51A0;
-extern M2C_UNK D_000A51D4;
+extern MusicAsyncCb D_000A51D4;
 extern s32 D_000A51F0;
 extern M2C_UNK D_000A5220;
 extern struct Unk_D_000A5248 *D_000A5248;
@@ -7788,8 +7802,8 @@ s32 func_0000A494(s32, s32);
 void func_0000A4EC(s32 arg0);
 void func_0000A60C(struct Unk_func_0000A60C_0 *arg0);
 s32 func_0000A630(s32, s32);
-s32 func_0000A8DC(s32 arg0);
-s32 func_0000A904(s32 arg0);
+s32 func_0000A8DC(MusicMainObj *arg0);
+s32 func_0000A904(MusicMainObj *arg0);
 s32 func_0000A92C(s32, s32, s32);
 s32 func_0000AA60(s32, s32, s32);
 s32 func_0000AA78(void);
@@ -7832,7 +7846,7 @@ M2C_UNK func_0000E818(M2C_UNK, M2C_UNK);
 void func_0000E898(void);
 void func_0000E8B8(void);
 void func_0000E8D8(void **arg0, void **arg1);
-void func_0000EA30(struct Unk_func_0000EA30_0 *arg0);
+void func_0000EA30(MusicMainList *arg0);
 s32 func_0000EA8C(void);
 void func_0000EAD0(void **arg0);
 s32 func_00010CCC(void);
@@ -7892,9 +7906,9 @@ M2C_UNK func_00015CF4(s32, void *);
 s32 func_00015DCC(void);
 void func_00016520(M2C_UNK **arg0);
 void func_00016580(struct Unk_func_00016580_0 *arg0);
-void func_000165CC(struct Unk_func_000165CC_0 *arg0);
+void func_000165CC(struct Unk_func_00016580_0 *arg0);
 M2C_UNK func_00016ADC(void *);
-s32 func_00016B20(void *arg0);
+s32 func_00016B20(struct Unk_func_00016580_0 *arg0);
 s32 func_00017100(struct Unk_func_00017100_0 *arg0);
 s32 func_00017138(struct Unk_func_00017138_0 *arg0);
 s32 func_00017140(struct Unk_func_00017140_0 *arg0);
@@ -7983,8 +7997,8 @@ void func_0001D4C4(void);
 void func_0001D4E0(void);
 s32 func_0001D9F8(s32, s32, s32, s32);
 s32 func_0001DE20(struct Unk_func_0001DE20_0 *arg0);
-s32 func_0001DEC0(s32 arg0);
-s32 func_0001DEFC(s32 arg0);
+s32 func_0001DEC0(MusicMainObj *arg0);
+s32 func_0001DEFC(MusicMainObj *arg0);
 s32 func_0001DFBC(struct Unk_func_0001DFBC_0 *arg0);
 s32 func_0001DFF0(s32);
 s32 func_0001E024(struct Unk_func_0001E024_0 *arg0);
@@ -8020,7 +8034,7 @@ void func_00021F8C(M2C_UNK **arg0);
 void func_00021FC4(M2C_UNK **arg0);
 void func_00021FFC(M2C_UNK **arg0);
 s32 func_0002203C(Class_0009C078 *arg0, s32 arg1);
-s32 func_00022120(s32 arg0);
+s32 func_00022120(MusicFileHandle *arg0);
 s32 func_0002216C(s32, s32);
 s32 func_00022280(s32, s32, s32);
 s32 func_000222BC(struct Unk_func_000222BC_0 *arg0, s32 arg1);
@@ -8361,8 +8375,8 @@ void func_00041444(void);
 void func_00041464(struct Unk_func_00041464_0 *arg0);
 void ***func_00041530(void ***arg0, struct Unk_func_00041530_1 *arg1, void **arg2);
 void ***func_00041598(void ***arg0, struct Unk_func_00041598_1 *arg1, void **arg2);
-void func_000417D8(struct Unk_func_000417D8_0 *arg0);
-void func_00041834(struct Unk_func_00041834_0 *arg0);
+void func_000417D8(MusicMainList *arg0);
+void func_00041834(MusicMainList *arg0);
 s32 func_00041954(void);
 void func_000419D4(void **arg0);
 void func_00041A2C(void **arg0);

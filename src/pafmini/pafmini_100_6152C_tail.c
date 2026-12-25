@@ -602,9 +602,9 @@ void PhNumSpin_6443C::Update() {
             if (prevD != curD || i >= prevDigits || this->f348 == -1) {
                 u8 oldSlot = this->f6D4[i];
                 u8 newSlot = this->f6D4[i] ^ 1;
-                func_0007686C(this->f6E4[newSlot][i], (s32)this->f68C[curD]);
+                func_0007686C((struct PafWidgetLayout *)this->f6E4[newSlot][i], (s32)this->f68C[curD]);
                 if (this->f333 != 0) {
-                    vec4 pos = ((paf::PhWidget *)this->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_6443C(0.0f, 0.0f, 0.0f, 1.0f));
+                    vec4 pos = this->f6E4[oldSlot][i]->GetPos((paf::PhWidget *)0, mkv_6443C(0.0f, 0.0f, 0.0f, 1.0f));
                     pos.y = 0.0f;
                     this->f6E4[oldSlot][i]->SetPos(pos, 0);
                     pos.y = 10.0f * (float)this->f34C;

@@ -431,7 +431,7 @@ void func_00016580(struct Unk_func_00016580_0 *arg0) {
     func_00016B20(arg0);
 }
 
-void func_000165CC(struct Unk_func_000165CC_0 *arg0) {
+void func_000165CC(struct Unk_func_00016580_0 *arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk10;
@@ -456,14 +456,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_000166D0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00016ADC);
 
-s32 func_00016B20(void *arg0) {
+s32 func_00016B20(struct Unk_func_00016580_0 *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    if (((MusicFlags *)arg0)->unk02 != 0) {
-        temp_v0 = func_00025048(((MusicMainObj *)arg0)->unk04);
-        ((MusicFlags *)arg0)->unk02 = 0U;
+    if (arg0->unk02 != 0) {
+        temp_v0 = func_00025048(arg0->unk04);
+        arg0->unk02 = 0U;
         var_v1 = temp_v0;
     }
     return var_v1;
