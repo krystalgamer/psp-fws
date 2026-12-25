@@ -980,6 +980,7 @@ struct route_cb {
 #define RTAX_IFA 5
 #define RTAX_BRD 7
 #define RTAX_GENMASK 3
+#define NET_RT_DUMP 1
 #define NET_RT_FLAGS 2
 #define NET_RT_IFLIST 4
 #define IFF_POINTOPOINT 0x10
@@ -1910,6 +1911,10 @@ struct ipoption {
 #define ntohl(x) __builtin_allegrex_wsbw(x)
 #define EINVAL 0x16
 #define ENOBUFS 0x69
+#define EPERM 1
+#define ENOMEM 0xC
+#define ENOSPC 0x1C
+#define AF_MAX 31
 #define EAFNOSUPPORT 0x6A
 #define EHOSTUNREACH 0x76
 typedef u32 tcp_seq;

@@ -786,7 +786,74 @@ struct mbuf *func_0000E5A4(s32 type, struct rt_addrinfo *rtinfo, char *data, s32
 	return (m);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000E704);
+s32 func_0000EACC(s32 af, struct walkarg *w, s32 type);
+
+s32 func_0000E704(s32 *name, s32 namelen, void *where, SceSize *given, void *new, SceSize newlen)
+{
+	struct radix_node_head *rnh;
+	int i, s, error = EINVAL;
+	u8 af;
+	struct walkarg w;
+
+	if (new)
+		return (EPERM);
+	if (namelen != 3)
+		return (EINVAL);
+	af = name[0];
+	w.w_tmemneeded = 0;
+	w.w_tmemsize = 0;
+	w.w_tmem = NULL;
+
+again:
+	/* we may return here if a later [re]alloc of the t_mem buffer fails */
+	if (w.w_tmemneeded) {
+		w.w_tmem = sceNetMallocInternal(w.w_tmemneeded);
+		if (w.w_tmem == NULL)
+			return (ENOMEM);
+		w.w_tmemsize = w.w_tmemneeded;
+		w.w_tmemneeded = 0;
+	}
+	w.w_op = name[1];
+	w.w_arg = name[2];
+	w.w_given = *given;
+	w.w_needed = 0 - w.w_given;
+	w.w_where = where;
+
+	s = _sce_pspnet_spllock();
+	switch (w.w_op) {
+
+	case NET_RT_DUMP:
+	case NET_RT_FLAGS:
+		for (i = 1;;) {
+			if ((rnh = rt_tables[i]) && (af == 0 || af == i) &&
+			    (error = (*rnh->rnh_walktree)(rnh, func_0000E928, &w)))
+				goto done;
+			if (++i > AF_MAX)
+				goto done;
+		}
+
+	case NET_RT_IFLIST:
+		error = func_0000EACC(af, &w, w.w_op);
+	}
+done:
+	_sce_pspnet_splunlock(s);
+
+	/* check to see if we couldn't allocate memory with NOWAIT */
+	if (error == ENOBUFS && w.w_tmem == 0 && w.w_tmemneeded)
+		goto again;
+
+	if (w.w_tmem)
+		sceNetFreeInternal(w.w_tmem);
+	w.w_needed += w.w_given;
+	if (where) {
+		*given = w.w_where - (char *)where;
+		if (*given < w.w_needed)
+			return (ENOSPC);
+	} else {
+		*given = (11 * w.w_needed) / 10;
+	}
+	return (error);
+}
 
 #if FW_VERSION < 201
 s32 func_0000E928(struct rtentry *rt, void *v){
