@@ -507,19 +507,9 @@ public:
     s32 unk00;
     s32 state;              /* +0x04 */
     s32 job;                /* +0x08 */
-    s32 unk0C;
+    s32 unk0C;              /* icon job: 1 icon only, 2 movie only, 3 both */
     void Cancel();
     bool IsDone() const { return state == 2; }
-};
-/* the entries of D_000115B0's list */
-class GameListEntry : public VListItem {
-public:
-    s32 type;               /* +0x08 */
-    GameJob jobA;           /* +0x0C */
-    GameJob jobB;           /* +0x1C */
-    u8 unk2C[0x3C - 0x2C];
-    const char *path;       /* +0x3C */
-    s32 pathLen;            /* +0x40 */
 };
 #endif
 
@@ -672,8 +662,29 @@ public:
 }
 /* MiconPointee-derived resources held by the module's MiconRCPtr instances (real classes unknown; named after their AddRef) */
 class Mp_00000A78 : public paf::MiconPointee {
+public:
+    s32 unk08;              /* +0x08 */
 };
 class Mp_00000AA8 : public paf::MiconPointee {
+public:
+    s32 unk08;              /* +0x08 */
+};
+/* the job that loads an entry's icon and pictures (same layout as Class_00011870, whose destructor releases them) */
+class GameIconJob : public GameJob {
+public:
+    paf::MiconRCPtr<Mp_00000A78> icon0;         /* +0x10 */
+    paf::MiconRCPtr<Mp_00000AA8> icon1;         /* +0x14 */
+    paf::SurfaceRCPtr<paf::Surface> tex0;       /* +0x18 */
+    paf::SurfaceRCPtr<paf::Surface> tex1;       /* +0x1C */
+};
+/* the entries of D_000115B0's list */
+class GameListEntry : public VListItem {
+public:
+    s32 type;               /* +0x08 */
+    GameJob jobA;           /* +0x0C */
+    GameIconJob jobB;       /* +0x1C */
+    const char *path;       /* +0x3C */
+    s32 pathLen;            /* +0x40 */
 };
 }
 #endif
@@ -1248,7 +1259,9 @@ void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
 s32 func_00001CC8(void *arg);
-void func_00002104(s32 err, void *arg, s32 a2, s32 cancelled);
+#ifdef __cplusplus
+void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err);
+#endif
 #ifdef __cplusplus
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
@@ -1630,6 +1643,11 @@ void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
 #endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
+#ifdef __cplusplus
+void sceVshCommonGui_566AA22F(s32 gui, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx);
+void sceVshCommonGui_72C75A14(s32 gui, const paf::MiconRCPtr<Mp_00000AA8> &icon);
+void sceVshCommonGui_C4D809CB(s32 gui, const paf::MiconRCPtr<Mp_00000A78> &icon, s32 flag);
+#endif
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
 #ifdef __cplusplus

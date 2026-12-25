@@ -95,7 +95,84 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A3C);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A4C);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00002104);
+/* completion of an entry's icon job: hand the loaded icon and pictures to the GUI.
+   `v` is reused for the entry's type and for what the job loaded */
+void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
+{
+    s32 v;
+
+    if (canceled == 0) {
+        e->jobB.state = 2;
+        if (err == 0 && (v = e->type, v == 1 || v == 2)) {
+            paf::SurfaceRCPtr<paf::Surface> &tex0 = e->jobB.tex0;
+            if (tex0.ptr != 0) {
+                sceVshCommonGui_566AA22F(D_00011678, tex0, 0);
+                tex0 = 0;
+            } else {
+                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+            }
+            paf::SurfaceRCPtr<paf::Surface> &tex1 = e->jobB.tex1;
+            if (tex1.ptr != 0) {
+                sceVshCommonGui_566AA22F(D_00011678, tex1, 1);
+                tex1 = 0;
+            } else {
+                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+            }
+            v = e->jobB.unk0C;
+            if (v == 3) {
+                paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
+                if (icon0.ptr != 0 && icon0.ptr->unk08 != 0) {
+                    sceVshCommonGui_C4D809CB(D_00011678, icon0, 0);
+                } else {
+                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                }
+                paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
+                if (icon1.ptr != 0 && icon1.ptr->unk08 != 0) {
+                    sceVshCommonGui_72C75A14(D_00011678, icon1);
+                } else {
+                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                }
+            } else if (v == 1) {
+                paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
+                if (icon0.ptr != 0 && icon0.ptr->unk08 != 0) {
+                    sceVshCommonGui_C4D809CB(D_00011678, icon0, 1);
+                } else {
+                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                }
+                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+            } else if (v == 2) {
+                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
+                if (icon1.ptr != 0 && icon1.ptr->unk08 != 0) {
+                    sceVshCommonGui_72C75A14(D_00011678, icon1);
+                } else {
+                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                }
+            } else {
+                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+            }
+            e->jobB.icon0 = 0;
+            e->jobB.icon1 = 0;
+        } else {
+            e->jobB.tex0 = 0;
+            sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+            e->jobB.tex1 = 0;
+            sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+            e->jobB.icon0 = 0;
+            sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 1);
+            e->jobB.icon1 = 0;
+            sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+        }
+        if (D_0001153C != 0) {
+            sceVshCommonGui_1BCCB74A(D_00011678, 200.0f, 0.0f);
+        }
+    } else {
+        e->jobB.state = 4;
+    }
+    D_0001167C--;
+    vsh::BusyIcon_Dec();
+}
 
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     paf::View *temp_s1;
@@ -137,7 +214,7 @@ void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     if (item != 0) {
         GameListEntry *e = (GameListEntry *) item;
         e->jobB.state = 1;
-        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, func_00002104);
+        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00002104);
         D_0001167C++;
         vsh::BusyIcon_Inc();
     }
