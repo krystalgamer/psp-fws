@@ -2981,6 +2981,7 @@ struct PhListOwner2 {
     s32 unk0;
     paf::PhXmList *list;
     PhItemList *items;
+    u8 unk0C;
     s32 Method_D0F8(PhItem *item);
 };
 #endif
@@ -4144,7 +4145,7 @@ void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
 #if FW_VERSION < 150
-void func_00003F04(void *v, PhItem *it, s32 dir);
+void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
 #else
 s32 func_00003F04(s32, s32, s32);
 #endif
@@ -4590,7 +4591,7 @@ void func_00017660(PhotoObj *arg0);
 #endif
 M2C_UNK func_00017678(...);
 #if FW_VERSION == 100
-s32 func_000176C0(void *arg0);
+s32 func_000176C0(PhotoObj *arg0);
 #endif
 void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
