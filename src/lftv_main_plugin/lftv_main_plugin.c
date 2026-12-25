@@ -1155,7 +1155,7 @@ void func_000028AC(LftvMainObj *arg0, s32 arg1) {
     if ((temp_v0 == NULL) || (temp_v0_2 = (void *)((LftvMainObj *)temp_v0)->unk1C, (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
 
     } else {
-        func_0002CDC0(temp_v0_2, arg1);
+        func_0002CDC0((LftvMainObj *)temp_v0_2, arg1);
         arg0->unk9C = arg1;
         func_00005D5C((LftvMainObj *)(((u8 *)arg0) + 0xB4), arg1);
     }
@@ -1199,8 +1199,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002828);
 #endif
 
 #if FW_VERSION == 250
-s32 func_00002D78(void *arg0) {
-    return ((LftvMainObj *)arg0)->unkA4;
+s32 func_00002D78(LftvMainObj *arg0) {
+    return arg0->unkA4;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002D80);
