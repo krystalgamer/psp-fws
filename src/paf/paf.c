@@ -7738,8 +7738,8 @@ INCLUDE_ASM("nonmatchings/paf", func_00015538);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) ((struct PafTimerOwner *) arg0)->unk1C), (void*) (0), (bool) 0);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #endif
 

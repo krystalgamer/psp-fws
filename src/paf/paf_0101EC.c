@@ -2163,8 +2163,8 @@ extern "C" void func_00015538(char *p, int *n) {
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00015538);
 #endif
 
-void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
 extern "C" void func_00015644(void *arg0, void *arg1, void *arg2, bool arg3) {

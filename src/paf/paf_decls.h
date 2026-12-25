@@ -9058,7 +9058,7 @@ s32 func_00014DE0(s32, s32, s32);
 s32 func_00014EF0(s32 arg0, s32 arg1);
 s32 func_00014F04(s32 arg0, s32 arg1);
 M2C_UNK *func_00014F38(void);
-void func_00015614(void *arg0, s32 arg1, s32 arg2);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 s32 func_00015854(s32 arg0, s32 arg1);
 s32 func_00015868(s32 arg0, s32 arg1);
 M2C_UNK *func_0001589C(void);
@@ -9301,8 +9301,8 @@ s32 func_000331AC(s32 *);
 M2C_UNK func_000331AC(...);
 #endif
 s32 func_000334DC(s32 arg0, s32 arg1);
-s32 func_000339F0(void *arg0);
-s32 func_00033B6C(void *arg0);
+s32 func_000339F0(struct PafResBytes *arg0);
+s32 func_00033B6C(struct PafResBytes *arg0);
 #if FW_VERSION == 100
 u8 *func_00033B9C(s32);
 #else
@@ -9990,7 +9990,7 @@ s32 func_0008C34C(s32, s32, s32, s32);
 void func_0008C380(struct Unk_func_0008C380_0 *arg0);
 void func_0008CBA4(struct PafWidgetLayout *arg0, s32 arg1);
 void func_0008F660(struct Unk_func_0008F660_0 *arg0);
-void func_00090A3C(void *arg0);
+void func_00090A3C(struct PSJSVec *arg0);
 void func_00091208(struct Unk_func_00091208_0 *arg0);
 void func_00091394(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0009139C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);

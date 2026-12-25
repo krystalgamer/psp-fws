@@ -7049,8 +7049,8 @@ void func_0002159C(s32, s32);
 void func_000216B4(s32, s32);
 struct V_000217CC;
 void func_000217CC(struct V_000217CC *, s32);
-void func_00021804(void *arg0, s32 arg1);
-void func_000218C4(void *arg0, s32 arg1);
+void func_00021804(struct PSJSVec *arg0, s32 arg1);
+void func_000218C4(struct PSJSVec *arg0, s32 arg1);
 void func_000218DC(s32, s32);
 #if FW_VERSION == 100
 struct VArr219F4;
