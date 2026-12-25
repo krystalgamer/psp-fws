@@ -343,11 +343,11 @@ void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
 
-extern "C" s32 func_00024184(s32 a0);
-s32 func_00024184(s32 a0) {
-    ((CMutex *)(a0 + 0x44))->Lock();
-    *(u8 *)(a0 + 0x4C) = 1;
-    ((CMutex *)(a0 + 0x44))->Unlock();
+extern "C" s32 func_00024184(MsvQueOwner_18700 *a0);
+s32 func_00024184(MsvQueOwner_18700 *a0) {
+    a0->mutex.Lock();
+    *((u8 *)a0 + 0x4C) = 1;
+    a0->mutex.Unlock();
     return 0;
 }
 

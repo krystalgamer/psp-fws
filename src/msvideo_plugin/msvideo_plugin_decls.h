@@ -7574,7 +7574,11 @@ void func_000209EC(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
 void func_000209EC(s32 arg0, s32 arg1, s32 arg2);
 #endif
 s32 func_00020A4C(s32 a, s32 f, s32 b, s32 c);
+#if FW_VERSION == 100
+s32 func_00020A6C(struct MsvPlayerThread *);
+#else
 s32 func_00020A6C(s32);
+#endif
 s32 func_00020A8C(s32 a, s32 f, s32 c);
 s32 func_00020AC8(s32 a, s32 f, s32 b, s32 c);
 s32 func_00020AC8_v100(s32 arg0, s32 arg1);
@@ -7659,8 +7663,8 @@ void func_00022174(s32 arg0, s32 arg1);
 void func_00022174(s32 arg0);
 #endif
 #if FW_VERSION == 100
-s32 func_00022190(char *a0, s32);
-s32 func_00022218(u8 *);
+s32 func_00022190(MsvQueOwner_18700 *a0, s32);
+s32 func_00022218(Class_00064B30 *);
 #else
 s32 func_00022190(s32);
 s32 func_00022218(s32);

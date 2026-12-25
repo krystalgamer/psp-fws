@@ -1175,7 +1175,7 @@
     "func_000209D0": "#ifdef __cplusplus\nvoid func_000209D0(PhSRenderWrap *arg0, s32 arg1, float farg0);\n#else\nvoid func_000209D0(s32 arg0, s32 arg1, float farg0);\n#endif",
     "func_000209EC": "#ifdef __cplusplus\nvoid func_000209EC(PhSRenderWrap *arg0, s32 arg1, s32 arg2);\n#else\nvoid func_000209EC(s32 arg0, s32 arg1, s32 arg2);\n#endif",
     "func_00020A4C": "s32 func_00020A4C(s32 a, s32 f, s32 b, s32 c);",
-    "func_00020A6C": "s32 func_00020A6C(s32);",
+    "func_00020A6C": "#if FW_VERSION == 100\ns32 func_00020A6C(struct MsvPlayerThread *);\n#else\ns32 func_00020A6C(s32);\n#endif",
     "func_00020A8C": "s32 func_00020A8C(s32 a, s32 f, s32 c);",
     "func_00020AC8": "s32 func_00020AC8(s32 a, s32 f, s32 b, s32 c);",
     "func_00020AC8_v100": "s32 func_00020AC8_v100(s32 arg0, s32 arg1);",
