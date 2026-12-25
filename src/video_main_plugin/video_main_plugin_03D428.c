@@ -3076,16 +3076,16 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00048DB4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049084);
 
-s32 func_00049108(VideoMainObj *obj, void *arg1) {
+s32 func_00049108(VideoMainObj *obj, VideoMainObj *arg1) {
     s32 temp_s2;
     void **temp_v1;
 
-    temp_s2 = ((u8 *)obj + 0x54);
+    temp_s2 = (s32)((u8 *)obj + 0x54);
     func_000250D0(temp_s2);
     temp_v1 = obj->unk74;
-    obj->unk74 = (void **) (arg1 + 0x24);
+    obj->unk74 = (void **) ((u8 *)arg1 + 0x24);
     *temp_v1 = arg1;
-    ((VideoMainObj *)arg1)->unk24 = 0;
+    arg1->unk24 = 0;
     func_000250EC(temp_s2);
     return 0;
 }

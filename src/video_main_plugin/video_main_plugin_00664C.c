@@ -2984,7 +2984,7 @@ s32 func_00010230(struct Unk_func_00010230_0 *arg0, s32 *arg1) {
         var_v1 = func_00045E00((s32) &arg0->pad0[0x44], (s32) arg1);
         if (var_v1 == 6) {
             var_v1 = 0;
-            *arg1 = ((VideoMainObj *)arg0)->unkA38;
+            *arg1 = arg0->unkA38;
         }
     }
     return var_v1;
@@ -3024,7 +3024,7 @@ s32 func_0001050C(struct Unk_func_0001050C_0 *arg0, s32 *arg1) {
     void **temp_a0;
 
     if (arg1 != NULL) {
-        temp_a0 = ((VideoMainObj *)arg0)->unkA08;
+        temp_a0 = arg0->unkA08;
         *arg1 = ((s32 (*)(void **))(*(VideoMainVt **)temp_a0)->fn0C)(temp_a0);
     }
     return 0;

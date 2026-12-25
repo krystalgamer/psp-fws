@@ -746,12 +746,16 @@ struct Unk_func_000100D0_0 {
 };
 
 struct Unk_func_00010230_0 {
-    u8 pad0[0xA7C];
+    u8 pad0[0xA38];
+    s32 unkA38;
+    u8 padA3C[0x40];
     s32 unkA7C;
 };
 
 struct Unk_func_0001050C_0 {
-    u8 pad0[0xA4C];
+    u8 pad0[0xA08];
+    void ** unkA08;
+    u8 padA0C[0x40];
     void ** unkA4C;
 };
 
@@ -3820,7 +3824,7 @@ void func_00048EB8(VideoMainObj *arg0, s32 arg1);
 void func_00048EC8(struct Unk_func_00048EC8_0 *arg0);
 s32 func_00048F24(s32, s32);
 s32 func_00049084(s32);
-s32 func_00049108(VideoMainObj *obj, void *arg1);
+s32 func_00049108(VideoMainObj *obj, VideoMainObj *arg1);
 s32 func_00049168(s32);
 void func_000492A0(VideoMainObj *arg0, s32 arg1);
 void func_000492F8(s32 arg0);
