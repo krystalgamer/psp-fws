@@ -581,6 +581,15 @@ s32 func_00009138(u32 a0, SceUmdSpkParam *param);
 s32 func_000091F8(SceUmdSpkParam *param);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
+#if FW_VERSION < 150
+/* argument of command 0xBB (SET CD SPEED) */
+typedef struct {
+    u8 rotation; /* bit 0 */
+    u8 control; /* 2 bits */
+    u16 readSpeed;
+    u16 writeSpeed;
+} SceUmdSetSpeedParam;
+#endif
 #if FW_VERSION == 100
 s32 func_00008F0C(s32 *p);
 s32 func_000092A4(void *a0, void *a1, void *a2);

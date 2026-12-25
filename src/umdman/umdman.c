@@ -3277,7 +3277,105 @@ s32 func_00002D00(s32 op, SceUmdDrive *drive) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000057A0);
+s32 func_000057A0(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret = 0x80010016;
+    u32 lba;
+    u8 *bytes;
+    SceUmdSetSpeedParam *speed;
+
+    switch (cmd) {
+    case 0x00:
+    case 0x25:
+        ret = func_00002D00(cmd, drive);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0x2B:
+        lba = *(u32 *)param;
+        if (drive == NULL || drive->cmd == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = lba >> 24;
+        drive->cmd->buf[3] = lba >> 16;
+        drive->cmd->buf[4] = lba >> 8;
+        drive->cmd->buf[5] = lba;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x1B:
+        bytes = param;
+        if (drive == NULL || drive->unk20 == 0 || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = bytes[0];
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = bytes[1];
+        drive->cmd->buf[5] = bytes[2];
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x1E:
+        bytes = param;
+        if (drive == NULL || drive->cmd == NULL || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = bytes[0];
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x34:
+        ret = func_000054FC(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xBB:
+        speed = param;
+        if (drive == NULL || drive->cmd == NULL || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = 0xBB;
+        drive->cmd->buf[1] = speed->rotation & 1;
+        drive->cmd->buf[2] = speed->readSpeed >> 8;
+        drive->cmd->buf[3] = speed->readSpeed;
+        drive->cmd->buf[4] = speed->writeSpeed >> 8;
+        drive->cmd->buf[5] = speed->writeSpeed;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = speed->control << 6;
+        break;
+    case 0xF3:
+    case 0xF6:
+    case 0xF7:
+    case 0xF8:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
