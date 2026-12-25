@@ -3393,14 +3393,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006B70);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006C38);
 
 s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0) {
-    s32 temp_v0;
+    paf::PhWidget *temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg0 != NULL) {
         temp_v0 = arg0->unk1D0;
         if (temp_v0 != 0) {
-            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
+            var_v1 = (s32) temp_v0->GetChild(1);
         }
     }
     return var_v1;
@@ -5603,14 +5603,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D380);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D500);
 
 s32 func_0000D604(struct Unk_func_0000D604_0 *arg0) {
-    s32 temp_v0;
+    paf::PhWidget *temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg0 != NULL) {
         temp_v0 = arg0->unk1D0;
         if (temp_v0 != 0) {
-            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
+            var_v1 = (s32) temp_v0->GetChild(1);
         }
     }
     return var_v1;
@@ -5688,14 +5688,9 @@ s32 func_00009458(void) {
 
 #if FW_VERSION >= 282
 s32 func_0000DAEC(void) {
-    void *sp0;
-    s32 temp_s0;
-
-    new ((void *) (&sp0)) vsh::PowerLock(1);
+    vsh::PowerLock sp0(1);
     paf::Sleep(0x1F4);
-    temp_s0 = func_000008E0();
-    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
-    return temp_s0;
+    return func_000008E0();
 }
 #endif
 

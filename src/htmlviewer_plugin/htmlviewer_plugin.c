@@ -1495,13 +1495,13 @@ void func_00000948(void) {
     func_00003B90(0, 0);
 }
 
-void func_00000968(void *arg0) {
+void func_00000968(paf::PhHandler *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AF8), (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008CC), (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008F8), (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000924), (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000948), (void*) (0));
+    arg0->SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AF8), (void*) (0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008CC), (void*) (0));
+    arg0->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008F8), (void*) (0));
+    arg0->SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000924), (void*) (0));
+    arg0->SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000948), (void*) (0));
     ((HvThreadObj *)arg0)->flags14 = (s32) (((HvThreadObj *)arg0)->flags14 | 0x20);
 }
 

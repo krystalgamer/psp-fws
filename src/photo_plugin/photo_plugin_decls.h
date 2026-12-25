@@ -141,6 +141,8 @@ public:
 namespace vsh {
 class FixedAlloc {
 public:
+    u8 pad0[0x4];
+    s32 unk4;
     int Lock(char const*);
 };
 }
@@ -2833,6 +2835,7 @@ public:
 class PhOwned {
 public:
     virtual ~PhOwned();
+    virtual Str_0000389C GetName(); /* +0x08 */
 };
 class Class_00024F70 : public Class_00024FA8 {
 public:
@@ -5110,7 +5113,11 @@ s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);
 s32 sce_paf_private_wcslen(s32);
+#ifdef __cplusplus
+vsh::FixedAlloc *vsh_34DA1B67(...);
+#else
 struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
+#endif
 
 #ifdef __cplusplus
 }

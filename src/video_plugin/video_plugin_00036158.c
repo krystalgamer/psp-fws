@@ -213,20 +213,25 @@ void func_00036994(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
+struct VidAudioCh {
+    u8 pad0[0x44];
+    CMutex mutex;
+    u8 pad4C[0x10];
+    u8 active;
+};
 extern "C" s32 vshVaudioChReserve(s32, s32, s32);
-extern "C" s32 func_000369B0(char *a0, s32);
-extern "C" s32 func_000369B0(char *a0, s32 b1) {
+extern "C" s32 func_000369B0(VidAudioCh *a0, s32 b1) {
     s32 r = 0;
-    ((CMutex *)(a0 + 0x44))->Lock();
-    if (*(u8 *)(a0 + 0x5C) == 0) {
+    a0->mutex.Lock();
+    if (a0->active == 0) {
         r = vshVaudioChReserve(b1, 0xBB80, 2);
         if (r == 0) {
-            *(u8 *)(a0 + 0x5C) = 1;
+            a0->active = 1;
         } else {
             r = 1;
         }
     }
-    ((CMutex *)(a0 + 0x44))->Unlock();
+    a0->mutex.Unlock();
     return r;
 }
 #else
@@ -236,14 +241,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000369B0);
 #if FW_VERSION == 100
 extern "C" s32 vshVaudioChRelease(void);
 
-s32 func_00036A38(u8 *a) {
+extern "C" s32 func_00036A38(VidAudioCh *a) {
     s32 r = 0;
-    ((CMutex *)(a + 0x44))->Lock();
-    if (a[0x5C] != 0) {
+    a->mutex.Lock();
+    if (a->active != 0) {
         r = vshVaudioChRelease();
-        if (r == 0) { *(volatile u8 *)(a + 0x5C) = 0; }
+        if (r == 0) { *(volatile u8 *)&a->active = 0; }
     }
-    ((CMutex *)(a + 0x44))->Unlock();
+    a->mutex.Unlock();
     return r;
 }
 #else

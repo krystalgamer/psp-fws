@@ -152,46 +152,37 @@ s32 Self4D020::Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *ou
     return n;
 }
 
-extern "C" char D_00060968[];
-extern "C" void func_0004CE58(void *, s32);
-extern "C" void func_0004CD9C(void *);
-#define I(o) ((s32)((char *)this + (o)))
-#define S(o) ((s32 *)((char *)this + (o)))
-#define V(o) ((void *)((char *)this + (o)))
+Class_00060968::Class_00060968()
+    : m14(),
+      m4078((s32) &m14),
+      m4084((s32) &m14),
+      m40B0((s32) &m14),
+      m40B4((s32) &m14, (s32) &m4084, (s32) &m40B0),
+      m40D4((s32) &m40B0),
+      m40DC((s32) &m40B4, (s32) &m40B0),
+      m40E8((s32) &m14, (s32) &m40B4),
+      m4120((s32) &m40B4, (s32) &m40E8, (s32) &m40B0),
+      m4130((s32) &m14, (s32) &m40B4),
+      m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
+      m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
+      m4184((s32) &m14),
+      m418C(-1) {}
 
-Class_00060968::Class_00060968() {
-    func_0004CD9C(V(0x14));
-    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
-    func_0004BF4C(S(0x40B0), I(0x14));
-    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
-    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
-    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
-    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *S(0x418C) = -1;
-}
-
-Class_00060968::Class_00060968(s32 arg1) {
-    func_0004CE58(V(0x14), arg1);
-    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
-    new ((void *) (V(0x4084))) Class_00060540_2((s32) (I(0x14)));
-    func_0004BF4C(S(0x40B0), I(0x14));
-    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
-    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
-    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
-    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
-    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
-    func_00056BCC((MusicMainObj *)(V(0x4178)), I(0x40DC), I(0x4120), I(0x4168));
-    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
-    *S(0x418C) = -1;
-}
+Class_00060968::Class_00060968(s32 arg1)
+    : m14(*(const VStr *) arg1),
+      m4078((s32) &m14),
+      m4084((s32) &m14),
+      m40B0((s32) &m14),
+      m40B4((s32) &m14, (s32) &m4084, (s32) &m40B0),
+      m40D4((s32) &m40B0),
+      m40DC((s32) &m40B4, (s32) &m40B0),
+      m40E8((s32) &m14, (s32) &m40B4),
+      m4120((s32) &m40B4, (s32) &m40E8, (s32) &m40B0),
+      m4130((s32) &m14, (s32) &m40B4),
+      m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
+      m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
+      m4184((s32) &m14),
+      m418C(-1) {}
 #endif
 
 /* linkonce: after music_plugin_04DA94 */
@@ -200,20 +191,6 @@ Class_00060968::Class_00060968(s32 arg1) {
 
 #if FW_VERSION == 100
 
-Class_00060968::~Class_00060968() {
-    ((Class_00061158 *) ((char *) this + 0x4184))->Class_00061158::~Class_00061158();
-    func_00056BE4((s32) ((char *) this + 0x4178));
-    ((Class_00061128 *) ((char *) this + 0x4168))->Class_00061128::~Class_00061128();
-    ((Class_00060928 *) ((char *) this + 0x4130))->Class_00060928::~Class_00060928();
-    ((Class_00061148 *) ((char *) this + 0x4120))->Class_00061148::~Class_00061148();
-    ((Class_00060938 *) ((char *) this + 0x40E8))->Class_00060938::~Class_00060938();
-    ((Class_00061108 *) ((char *) this + 0x40DC))->Class_00061108::~Class_00061108();
-    ((Class_00061188 *) ((char *) this + 0x40D4))->Class_00061188::~Class_00061188();
-    ((Class_000608F0 *) ((char *) this + 0x40B4))->Class_000608F0::~Class_000608F0();
-    func_0004BF5C((s32) ((char *) this + 0x40B0));
-    ((Class_00060540_2 *) ((char *) this + 0x4084))->Class_00060540_2::~Class_00060540_2();
-    ((Class_0005FDF0 *) ((char *) this + 0x4078))->Class_0005FDF0::~Class_0005FDF0();
-    ((Class_00060948 *) ((char *) this + 0x14))->Class_00060948::~Class_00060948();
-}
+Class_00060968::~Class_00060968() {}
 
 #endif

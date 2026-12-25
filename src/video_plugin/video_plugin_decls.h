@@ -305,7 +305,7 @@ typedef struct CMsg {
 class CMsgQue {
 public:
     s32 Push(CMsg *msg);
-    u8 unk0[0x30];
+    u8 unk0[0x28];
 };
 
 class CMutex {
@@ -345,6 +345,7 @@ public:
     s32 Post_000366F0();
     u8 unk0[0x14];
     CMsgQue que;
+    u8 pad3C[0x8];
     CMutex mutex;
     u8 pad4C[0x18];
     s32 unk64;
@@ -5224,7 +5225,8 @@ s32 func_000302D4(VideoTagBuf *arg0, s8 *arg1);
 s32 func_00030310(VideoTagBuf *arg0, s8 *arg1);
 s32 func_0003037C(VideoTagBuf *arg0, s8 *arg1);
 void func_00030B7C(struct VideoDispState100 *arg0);
-void func_00030BD8(u8 *obj, s32);
+struct VidPrimObj;
+void func_00030BD8(struct VidPrimObj *obj, s32);
 s32 func_00030DE8(VideoTagBuf *arg0, s8 *arg1);
 s32 func_00030E24(VideoTagBuf *arg0, s8 *arg1);
 s32 func_00030E90(VideoTagBuf *arg0, s8 *arg1);
@@ -5383,8 +5385,9 @@ s32 func_000365E0(char *, u32);
 void func_00036790(s32, s32);
 void func_0003696C(s32 arg0, s32 arg1);
 void func_00036994(s32 arg0, s32 arg1);
-s32 func_000369B0(char *a0, s32);
-s32 func_00036A38(u8 *);
+struct VidAudioCh;
+s32 func_000369B0(struct VidAudioCh *a0, s32);
+s32 func_00036A38(struct VidAudioCh *a0);
 void func_00036AAC(s32 arg0);
 void func_00036AC8(s32 arg0);
 void func_00036AE4(s32 arg0, s32 arg1, s32 arg2);
@@ -5406,7 +5409,8 @@ s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1);
 s32 func_00037A4C(u8 *a);
 s32 func_00037A98(s32, s32);
 void func_000381FC(s32 **arg0);
-s32 func_00038384(s32 *a0);
+struct VidPlayerThread;
+s32 func_00038384(struct VidPlayerThread *a0);
 s32 func_000383E0(s32 arg0, s32 arg1);
 s32 func_0003840C(VideoStateObj *arg0, s32 arg1);
 s32 func_00038418(s32 arg0, s32 arg1);

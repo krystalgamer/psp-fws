@@ -96,7 +96,11 @@ struct Unk_func_00003358_temp_v0 {
 
 struct Unk_func_0000553C_0 {
     u8 pad0[0x58];
+#ifdef __cplusplus
+    vsh::MessageDialog *unk58;
+#else
     s32 unk58;
+#endif
 };
 
 struct Unk_func_00005B74_0 {
@@ -806,7 +810,11 @@ void func_00000290(paf::PhWidget *w);
 void func_000002A4(void);
 void func_00000314(void);
 void func_00000320(paf::PhWidget *w);
+#ifdef __cplusplus
+void func_0000086C(paf::PhWidget *arg0);
+#else
 void func_0000086C(s32 arg0);
+#endif
 void func_000008A4(void);
 void func_000008C4(void);
 #if FW_VERSION == 100

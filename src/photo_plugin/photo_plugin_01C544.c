@@ -474,11 +474,11 @@ u16 PhOrientItem2::GetOrient2() {
 // symbol: func_0001D9C8
 
 s32 func_0001D9C8(PhEntryUser *u) {
-    s32 total = u->GetFileSize((const char **) &((PhNamed *) u->entry->child)->GetName());
+    s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
     Arr_0001F8C4 list(u->entry->items);
 
     for (u32 i = 0; i < list.Size(); i++) {
-        total += u->GetFileSize((const char **) &((PhNamed *) list.At(i))->GetName());
+        total += u->GetFileSize((const char **) &list.At(i)->GetName());
     }
     return total;
 }
@@ -488,11 +488,11 @@ s32 Class_00025040::GetCount() {
     s32 r;
 
     if (self->child != NULL) {
-        r = sceIoRemove(((PhNamed *) ((Class_000250E8 *) self->child)->child)->GetName().buf);
+        r = sceIoRemove(((Class_000250E8 *) self->child)->child->GetName().buf);
         if (r == 0) {
             Arr_0001F8C4 items(((Class_000250E8 *) self->child)->items);
             for (u32 i = 0; r == 0 && i < items.Size(); i++) {
-                PhNamed *p = (PhNamed *) items.At(i);
+                PhOwned *p = items.At(i);
                 r = sceIoRemove(p->GetName().buf);
             }
         }
@@ -540,13 +540,13 @@ s32 func_0001DBF8(void *arg0) {
 // symbol: func_0001DC34
 bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
-        if (func_0001DBF8(((PhNamed *) u->entry->child)->GetName().buf) != 0) {
+        if (func_0001DBF8(u->entry->child->GetName().buf) != 0) {
             return true;
         }
         Arr_0001F8C4 list(u->entry->items);
 
         for (u32 i = 0; i < list.Size(); i++) {
-            if (func_0001DBF8(((PhNamed *) list.At(i))->GetName().buf) != 0) {
+            if (func_0001DBF8(list.At(i)->GetName().buf) != 0) {
                 return true;
             }
         }

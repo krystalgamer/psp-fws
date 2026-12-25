@@ -940,7 +940,7 @@
     "func_0002A634": "void func_0002A634(struct Unk_func_0002A634_0 *arg0, s32 arg1);",
     "func_0002A6AC": "s32 func_0002A6AC();",
     "func_0002A864": "M2C_UNK func_0002A864();",
-    "func_0002AEE0": "void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 *arg1);",
+    "func_0002AEE0": "#ifdef __cplusplus\nvoid func_0002AEE0(paf::PhWidget *arg0, struct Unk_func_0002AEE0_1 *arg1);\n#else\nvoid func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 *arg1);\n#endif",
     "func_0002AF30": "M2C_UNK func_0002AF30(s32);",
     "func_0002B4A0": "void func_0002B4A0(struct Unk_func_0002B4A0_0 *arg0);",
     "func_0002B4E0": "void func_0002B4E0(struct Unk_func_0002B4A0_0 *arg0);",

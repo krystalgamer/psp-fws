@@ -133,8 +133,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00030314);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000303D4);
 
 Class_000B2040::~Class_000B2040() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003058C);

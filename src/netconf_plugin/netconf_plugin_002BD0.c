@@ -89,8 +89,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         D_0002065C = (paf::Surface *) 0;
-        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
-        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
+        D_00020660.Assign((const u16 *) (s32) &D_0001CF8C);
+        D_0002066C.Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 
@@ -281,7 +281,7 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
     s32 node;
     s32 child;
     s32 len;
-    s32 res = ((paf::View *)(func_0000D204()))->resource;
+    s32 res = func_0000D204()->resource;
 
     PAF_Resource_GetPageNodeByID(res, (w->unk1D0)->pageId, &page);
     PAF_Resource_DOMGetNodeChildByID(res, page, w->name, &node);

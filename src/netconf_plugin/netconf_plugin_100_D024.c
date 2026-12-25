@@ -61,7 +61,7 @@ s32 func_0000D180(void)
     return ((s32 (*)(void))func_0000CB30)();
 }
 
-s32 func_0000D204(void) {
+paf::View *func_0000D204(void) {
     return D_000131C0;
 }
 

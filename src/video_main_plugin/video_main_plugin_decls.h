@@ -3509,7 +3509,11 @@ void func_0002A348(s32 arg0);
 void func_0002A634(struct Unk_func_0002A634_0 *arg0, s32 arg1);
 s32 func_0002A6AC(...);
 M2C_UNK func_0002A864(...);
+#ifdef __cplusplus
+void func_0002AEE0(paf::PhWidget *arg0, struct Unk_func_0002AEE0_1 *arg1);
+#else
 void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 *arg1);
+#endif
 M2C_UNK func_0002AF30(s32);
 void func_0002B4A0(struct Unk_func_0002B4A0_0 *arg0);
 void func_0002B4E0(struct Unk_func_0002B4A0_0 *arg0);
