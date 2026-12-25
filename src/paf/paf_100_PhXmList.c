@@ -467,7 +467,80 @@ void paf::PhXmList::DeleteItemTimerCB(paf::PhXmList *w) {
     w->DeleteItem_timer(id);
 }
 
+#if FW_VERSION == 100
+void paf::PhXmList::DeleteItem_timer(int idx) {
+    deletingIdx = -2;
+    if (idx < 0 || idx >= unk330) {
+        return;
+    }
+    {
+        PafListIter<int> dit;
+        dit.node = delItems->next;
+        for (int i = 0; i < delItemsCount; i++, dit++) {
+        }
+    }
+    if (idx < unk33C - focusIndex) {
+        unk33C--;
+        unk330--;
+        func_000F9F74(this, 200.0f);
+    } else if (idx > unk33C + (itemCount - focusIndex) - 1) {
+        unk330--;
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        PafListAdvance(itemIt.node, ItemIndex(idx));
+        scePaf_F577BC82((s32)itemIt.node->value);
+        if (idx < unk33C) {
+            MoveItemToFront(ItemIndex(idx));
+            unk330--;
+            unk33C--;
+            if (unk33C - focusIndex >= 0) {
+                func_000FBE1C(this, 0x80004, unk33C - focusIndex, 0);
+            }
+        } else if (idx == unk33C) {
+            paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+            int cur; /* one variable for both event fields */
+            ev.unk10 = cur = unk33C;
+            if (idx == unk330 - 1) {
+                MoveItemToFront(ItemIndex(idx));
+                unk330--;
+                unk33C--;
+                if (unk33C - focusIndex >= 0) {
+                    func_000FBE1C(this, 0x80004, unk33C - focusIndex, 0);
+                    cur = unk33C;
+                } else {
+                    cur = unk33C;
+                }
+            } else {
+                MoveItemToBack(ItemIndex(idx));
+                unk330--;
+                cur = unk33C;
+                int lastVis = cur + (itemCount - focusIndex) - 1;
+                if (lastVis < unk330) {
+                    func_000FBE1C(this, 0x80004, lastVis, 0);
+                    cur = unk33C;
+                }
+            }
+            ev.unkC = cur;
+            DoCallBack(0x80003, &ev);
+        } else {
+            MoveItemToBack(ItemIndex(idx));
+            unk330--;
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis < unk330) {
+                func_000FBE1C(this, 0x80004, lastVis, 0);
+            }
+        }
+        func_000F9F74(this, 200.0f);
+    }
+    if (unk330 == 0) {
+        focusIndex = 0;
+        unk33C = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_PhXmList", func_0009ABBC);
+#endif
 
 #if FW_VERSION == 100
 struct DelList_InsertItem {

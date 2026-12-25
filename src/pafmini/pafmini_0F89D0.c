@@ -868,42 +868,4 @@ static void func_000FA11C(int ch, short *out, short *src)
 		out[i * 2 + 1] = x;
 	}
 }
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegExit);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegOpenRegistry);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegCloseRegistry);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegRemoveRegistry);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegOpenCategory);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegCloseCategory);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegFlushRegistry);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegFlushCategory);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegCreateKey);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegSetKeyValue);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegGetKeyInfo);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegGetKeyValue);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegGetKeysNum);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegGetKeys);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegRemoveCategory);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", sceRegRemoveKey);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCB10);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCB88);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCCF0);
 #endif

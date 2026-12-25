@@ -6,6 +6,21 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+/* bits per pixel */
+extern "C" s32 func_00049E60(ImageMode arg0) {
+    s32 r = 0;
+    switch (arg0) {
+    case -1: r = 0; break;
+    case 0: case 1: case 2: r = 0x10; break;
+    case 3: r = 0x20; break;
+    case 4: r = 4; break;
+    case 5: r = 8; break;
+    case 6: r = 0x10; break;
+    case 7: r = 0x20; break;
+    }
+    return r;
+}
+
 struct Dim2_4A074 {
     s32 w;
     s32 h;
@@ -22,12 +37,19 @@ struct Obj_49EB8 {
     Dim2_4A074 ext;
     u8 pad08[8];
     Rect_49F68 rect;
-    u8 pad20[0x20];
+    u8 pad20[0x18];
+    ImageMode fmt;
+    u8 pad3C[4];
     s32 mode;
+    u8 pad44[4];
+    u16 alignW;
+    u16 alignH;
 
     Dim2_4A074 GetDim(s32 level);
     Rect_49F68 GetRect(s32 level);
-    s32 GetStride(s32 a1);
+    s32 GetStride(s32 level);
+    s32 GetHeight(s32 level);
+    s32 GetSize(s32 level);
 };
 Dim2_4A074 Obj_49EB8::GetDim(s32 level) {
     if (this->mode == 1) {
@@ -59,13 +81,24 @@ Rect_49F68 Obj_49EB8::GetRect(s32 level) {
     return this->rect;
 }
 
-extern "C" s32 func_00049E60(s32);
+static inline s32 alignUp(s32 v, s32 a) {
+    return ((v + a - 1) / a) * a;
+}
 
-s32 Obj_49EB8::GetStride(s32 a1) {
-    s32 bpp = func_00049E60(*(s32 *)((u8 *)this + 0x38));
-    Dim2_4A074 d = this->GetDim(a1);
-    s32 bytes = (bpp * d.w + 7) / 8;
-    s32 align = *(u16 *)((u8 *)this + 0x48);
-    return ((bytes + align - 1) / align) * align;
+s32 Obj_49EB8::GetStride(s32 level) {
+    s32 bpp = func_00049E60(fmt);
+    Dim2_4A074 d = GetDim(level);
+    return alignUp((bpp * d.w + 7) / 8, alignW);
+}
+
+s32 Obj_49EB8::GetHeight(s32 level) {
+    Dim2_4A074 d = GetDim(level);
+    return alignUp(d.h, alignH);
+}
+
+s32 Obj_49EB8::GetSize(s32 level) {
+    Dim2_4A074 d = GetDim(level);
+    s32 bpp = func_00049E60(fmt);
+    return alignUp((bpp * d.w + 7) / 8, alignW) * alignUp(d.h, alignH);
 }
 #endif

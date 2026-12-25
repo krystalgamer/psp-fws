@@ -7655,8 +7655,9 @@ void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1);
 void func_0004D5E8(void *);
 #ifdef __cplusplus
 struct PafVec;
+struct Obj_646A8;
 #if FW_VERSION == 100
-void func_0004D604(struct PafVec *);
+void func_0004D604(struct Obj_646A8 *);
 #else
 void func_0004D604(void *);
 #endif

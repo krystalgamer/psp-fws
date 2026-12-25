@@ -917,34 +917,4 @@ static void func_001201F0(int ch, short *out, short *src)
 		out[i * 2 + 1] = x;
 	}
 }
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegExit);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegOpenRegistry);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegCloseRegistry);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegRemoveRegistry);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegOpenCategory);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegCloseCategory);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegFlushRegistry);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegFlushCategory);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegCreateKey);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegSetKeyValue);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeyInfo);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeyValue);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeysNum);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeys);
-
-INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegRemoveCategory);
 #endif
