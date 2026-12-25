@@ -5131,10 +5131,17 @@ struct PafWidgetLayout {
     struct PafTextAppear *appear;
 };
 
+#ifdef __cplusplus
+struct PafWidget360 : public paf::PhWidget {
+    u8 pad330[0x30 + LAYOUT_150_P4];
+    s32 unk360;
+};
+#else
 struct PafWidget360 {
     u8 pad0[0x360 + LAYOUT_150_P4];
     s32 unk360;
 };
+#endif
 
 struct PafFile {
     s32 mode;
@@ -5717,7 +5724,11 @@ struct PafWidgetFlags10 {
 
 struct PafWidget80 {
     u8 pad0[0x80];
+#ifdef __cplusplus
+    paf::PhWidget *unk80;
+#else
     s32 unk80;
+#endif
     u8 pad84[0xC];
     s32 unk90;
     u8 pad94[0x54];
@@ -10072,7 +10083,11 @@ float func_0008A8E8(struct PafWidgetLayout *arg0);
 #ifndef PAF_OWN_func_0008A928
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);
 #endif
+#ifdef __cplusplus
+s32 func_0008A944(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_0008A944(s32 arg0, s32 arg1);
+#endif
 s32 func_0008A970(void);
 s32 func_0008A97C(void);
 s32 func_0008AA20(s32, M2C_UNK, M2C_UNK);
@@ -10513,22 +10528,14 @@ void func_000CA2D4(s32 arg0, u8 *arg1, u8 *arg2);
 void func_000CA3D0(void *arg0, void *arg1);
 s32 func_000CA40C(u8 *arg0, u8 *arg1);
 s32 func_000CA4D0(u8 *arg0, u8 *arg1, s16 arg2);
-#if FW_VERSION == 100
 void func_000CA53C(s32 arg0, s32 arg1, struct PafWidget80 *arg2);
-#else
-void func_000CA53C(s32 arg0, s32 arg1, void *arg2);
-#endif
 s32 func_000CA64C(u8 *arg0, u8 *arg1, s16 arg2);
 s16 func_000CA734(u8 *arg0, u8 *arg1);
 void func_000CA804(s16, s16, s16, s32, s32);
 void func_000CAAD4(void);
 void func_000CAADC(void);
 void func_000CABF4(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
 void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3);
-#else
-void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-#endif
 s16 func_000CAE34(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 u16 func_000CAE90(u16 arg0);
 s32 func_000CAFE4(u8 arg0, u8 arg1);
@@ -11067,7 +11074,11 @@ void func_000E4368(struct Unk_func_000E4368_0 *arg0);
 void func_000E43A8(struct Unk_func_000E43A8_0 *arg0);
 void func_000E4408(struct Unk_func_000E4408_0 *arg0);
 void func_000E4438(struct Unk_func_000E4438_0 *arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_000E445C(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000E445C(s32 arg0, s32 arg1);
+#endif
 s32 func_000E4488(void);
 s32 func_000E4494(void);
 s32 func_000E4514(s32);
@@ -11137,7 +11148,11 @@ void func_000E9248(M2C_UNK **arg0);
 void func_000E9414(void);
 void func_000E9498(void);
 void func_000E960C(M2C_UNK **arg0);
+#ifdef __cplusplus
+s32 func_000E9634(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_000E9634(s32 arg0, s32 arg1);
+#endif
 s32 func_000E9660(void);
 s16 func_000E985C(s32 arg0);
 void func_000E991C(void);

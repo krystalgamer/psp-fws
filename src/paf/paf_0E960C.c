@@ -10,7 +10,7 @@ void func_000E960C(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 250
-s32 func_000E9634(s32 arg0, s32 arg1) {
+s32 func_000E9634(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
@@ -22,7 +22,7 @@ s32 func_000E9634(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 282
-s32 func_000E9634(s32 arg0, s32 arg1) {
+s32 func_000E9634(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;

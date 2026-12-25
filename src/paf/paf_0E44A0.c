@@ -331,7 +331,7 @@ s32 func_0008BABC(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0xE) {
-        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
+        var_a5 = ((M2C_UNK) arg0->PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
         *arg2 = arg0->unk360;
     }
