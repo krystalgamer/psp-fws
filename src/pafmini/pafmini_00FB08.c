@@ -206,8 +206,8 @@ struct L10B74;
 extern "C" void func_00010AE0(H_00010AE0 *t, void *alloc);
 extern "C" void func_00010B1C(L10B1C *l);
 extern "C" void func_00010B74(L10B74 *l, void *val);
-extern "C" void func_000A47CC(void *);
-extern "C" void func_000A4A14(void *);
+extern "C" void func_000A47CC(struct PafCond *);
+extern "C" void func_000A4A14(Class_000DAFE8 *);
 extern "C" SceUID sceKernelCreateSema(const char *, u32, s32, s32, void *);
 extern const char D_000FDAF0[];
 extern const char D_000FDAFC[];
@@ -241,8 +241,7 @@ struct Mutex_00FF24 {
     void Unlock() { sceKernelSignalSema(id, 1); }
 };
 
-struct Cond_00FF24 {
-    s32 a, b;
+struct Cond_00FF24 : public PafCond {
     Cond_00FF24(Mutex_00FF24 *m, const char *name) { func_000A46F8(this, m, (void *) name); }
     ~Cond_00FF24() { func_000A4750(this); }
     void Signal() { func_000A47CC(this); }
@@ -301,7 +300,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000102B4);
 #if FW_VERSION == 100
 struct L10C00;
 extern "C" void func_00010C00(L10C00 *, void *);
-extern "C" void func_000A47CC(void *);
+extern "C" void func_000A47CC(struct PafCond *);
 struct Item_103DC {
     void (*fn)(void*, void*, void*, bool);
     void *a2, *a3, *a4;
@@ -360,7 +359,7 @@ int Obj_103DC::Post2(void (*a1)(void*, void*, void*, bool), void *a2, void *a3, 
         }
         ret = ++cnt14;
         if (list08.size() == 1) {
-            func_000A47CC(&cond30);
+            func_000A47CC((struct PafCond *)&cond30);
         }
     }
     sceKernelSignalSema(sema2C, 1);
@@ -375,7 +374,7 @@ int Obj_103DC::Post1(void (*a1)(void*, void*, void*, bool), void *a2, void *a3, 
     b18 = true;
     if (f1C != 0) {
         f1C = 0;
-        func_000A47CC(&cond38);
+        func_000A47CC((struct PafCond *)&cond38);
     }
     if (wasOff) {
         if (b1) {
@@ -392,7 +391,7 @@ int Obj_103DC::Post1(void (*a1)(void*, void*, void*, bool), void *a2, void *a3, 
         Item_103DC item(0, 0, 0, 0, true, true);
         list08.push_back(item);
         ret = cnt14;
-        func_000A47CC(&cond30);
+        func_000A47CC((struct PafCond *)&cond30);
     }
     sceKernelSignalSema(sema2C, 1);
     return ret;
@@ -423,7 +422,7 @@ struct Obj_10838 {
 extern "C" void func_000108FC(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
 struct L10C00;
 extern "C" void func_00010C00(L10C00 *, void *);
-extern "C" void func_000A47CC(void *);
+extern "C" void func_000A47CC(struct PafCond *);
 struct Item_10664 {
     void *fn;
     void *obj;
@@ -465,7 +464,7 @@ int Obj_10664::PostHead(void (*a1)(void *, void *, void *, bool), void *a2, void
         Q_10664 *q = &self->q08;
         func_00010C00((L10C00 *) q, &item);
         if (q->size == 1) {
-            func_000A47CC(self->ev30);
+            func_000A47CC((struct PafCond *)self->ev30);
         }
         ret = 1;
     }
@@ -489,7 +488,7 @@ int Obj_10664::PostTail(void (*a1)(void *, void *, void *, bool), void *a2, void
         item.b10 = 1;
         item.b11 = 1;
         func_00010C00((L10C00 *) &self->q08, &item);
-        func_000A47CC(self->ev38);
+        func_000A47CC((struct PafCond *)self->ev38);
         ret = 1;
     }
     sceKernelSignalSema(self->sem2C, 1);
