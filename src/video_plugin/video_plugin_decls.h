@@ -247,10 +247,28 @@ unsigned short const *PSJS_ClassType_NativeFunc();
 unsigned short const *PSJS_ClassType_ScriptFunc();
 }
 namespace paf {
+class ImageExtent { public: s32 w; s32 h; };
+struct ImageAttr {
+    ImageExtent extent;
+    u8 unk8[0x30];
+    ImageMode mode;         /* +0x38 */
+    ImageOrder order;       /* +0x3C */
+    u8 unk40[0x10];
+    ImageMode clutMode;     /* +0x50 */
+    ImageExtent GetExtent() const { return extent; }
+};
 class Image {
 public:
     struct ImageBuffer { void *ptr; u32 size; };
+    ~Image();
+    static Image *OpenGIM(void *, unsigned int);
+    int Load(bool);
+    ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetExtent() const { return attr.GetExtent(); }
+
+    u8 unk0[0x2C];
+    ImageAttr attr;         /* +0x2C */
 };
 }
 extern "C++" {
@@ -296,17 +314,11 @@ public:
 #ifdef __cplusplus
 /* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
 typedef struct CMsg {
-    s32 type;
-    s32 arg0;
-    s32 arg1;
-    s32 arg2;
+    long type;
+    long arg0;
+    long arg1;
+    long arg2;
 } CMsg;
-
-class CMsgQue {
-public:
-    s32 Push(CMsg *msg);
-    u8 unk0[0x28];
-};
 
 class CMutex {
 public:
@@ -316,6 +328,27 @@ public:
     s32 Method_2C0E8(s32 a, s32 v);
     s32 Method_2C144(s32 key);
     u8 unk0[8];
+};
+
+class CEvent {
+public:
+    void Clear(s32 pattern);
+    void Wait(s32 pattern, s32 mode, u32 *out);
+    s32 vptr_pad;
+    s32 id;
+};
+
+class CMsgQue {
+public:
+    s32 Push(CMsg *msg);
+    s32 Pop(CMsg *msg);
+    s32 unk0;
+    s32 head;
+    CEvent ev;          /* set by Push, waited on by Pop */
+    CMsg *buf;
+    s32 tail;
+    s32 cap;
+    CMutex mtx;
 };
 
 class CThread {
@@ -345,7 +378,7 @@ public:
     s32 Post_000366F0();
     u8 unk0[0x14];
     CMsgQue que;
-    u8 pad3C[0x8];
+    u8 unk38[0xC];
     CMutex mutex;
     u8 pad4C[0x18];
     s32 unk64;
@@ -902,12 +935,16 @@ public:
 class Class_00043FD0 : public Class_00044140 {
 public:
 #if FW_VERSION == 100
-    u8 pad_[0x38 - sizeof(Class_00044140)];
+    u8 pad8[0xC];
+    CMsgQue que;
 #endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+    virtual void v0();
+#endif
     virtual ~Class_00043FD0();
 #if FW_VERSION == 100
-    virtual void v4() {}
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 #endif
 };
 #endif
@@ -977,7 +1014,7 @@ public:
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
     virtual ~Class_00043B98();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 
@@ -1162,7 +1199,7 @@ public:
     u8 pad94[0x9C - 0x88 - sizeof(Cx_00043A98)];
     Class_00044F70();
     virtual ~Class_00044F70();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
@@ -1200,7 +1237,7 @@ public:
     u8 pad130[0x138 - 0x124 - sizeof(Cx_00043A98)];
     Class_00044FE8();
     virtual ~Class_00044FE8();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 #endif
@@ -1394,10 +1431,11 @@ public:
     inline Class_00043250_Sub *sub40() { return (Class_00043250_Sub *)&m40; }
     Class_00043250();
     Class_00043250(const char *path);
+    s32 Method_1FD4C(struct Out1FD4C *out);
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v5();
     virtual s32 v6(s32, s32, s32, s32, S40);
     virtual s32 v7(s32, s32, s32, s32, S40);
@@ -3934,7 +3972,7 @@ s32 func_0000B58C(VideoStateObj *obj, s32);
 void func_0000B73C(void);
 void func_0000B744(struct VideoStateObj *a0);
 void func_0000B7E0(s32 arg0);
-void func_0000B7FC(s32 arg0);
+void func_0000B7FC(void *arg0);
 void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1);
 void func_0000BD50(paf::PhWidget * arg0, VideoStateObj *arg1);
 s32 func_0000BDA0(char *a0);
@@ -5036,7 +5074,7 @@ void func_0002B42C(void);
 s32 func_0002B454(s32);
 s32 func_0002B548(VideoDemuxObj *arg0);
 void func_0002B718(void *arg0);
-void func_0002B754(s32, s32);
+void func_0002B754(...);
 void func_0002B75C(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002B7BC(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002B81C(M2C_UNK **arg0);
@@ -5142,10 +5180,10 @@ s32 func_0002DEBC(s32 arg0, s32 arg1);
 void func_0002DF04(void *arg0);
 void func_0002DF1C(s32 **arg0);
 void func_0002DF2C(s32 **arg0);
-s32 func_0002DFC8(s32 *arg0);
-void func_0002E020(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
-void func_0002E03C(s32 *arg0);
-void func_0002E058(s32 *arg0);
+s32 func_0002DFC8(void **file);
+s32 func_0002E020(void *buf, u32 size, u32 count, void **file);
+s32 func_0002E03C(void **file, s32 offset, s32 whence);
+s32 func_0002E058(void **file);
 void func_0002E0A8(VideoStateObj *arg0, s32 arg1);
 void func_0002E0F4(s32 *arg0, const u8 *arg1);
 s32 func_0002E110(VideoStateObj *obj);
@@ -5577,12 +5615,12 @@ s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(s32, M2C_UNK *);
 M2C_UNK sceVshCommonUtil_8584376D(s32, s32);
 M2C_UNK sceVshCommonUtil_B9B916C5(s32);
-s32 sce_paf_private_fclose(s32);
-s32 sce_paf_private_fread(s32, s32, s32, s32);
+s32 sce_paf_private_fclose(void *);
+s32 sce_paf_private_fread(void *, u32, u32, void *);
 void sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
-M2C_UNK sce_paf_private_fseek(s32);
-M2C_UNK sce_paf_private_ftell(s32);
+s32 sce_paf_private_fseek(void *, s32, s32);
+s32 sce_paf_private_ftell(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memalign(unsigned int align, unsigned int size);

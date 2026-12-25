@@ -630,7 +630,7 @@ s32 func_0002C830(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0002C85C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_0002C85C(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
     s32 var_v1;
 
     var_v1 = 4;
@@ -862,7 +862,7 @@ s32 func_00039998(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_000399C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_000399C4(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
     s32 var_v1;
 
     var_v1 = 4;

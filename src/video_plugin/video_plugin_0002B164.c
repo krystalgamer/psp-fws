@@ -9,7 +9,25 @@
 #include "video_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B164);
+extern const char D_00043F78[0x20] = "CMsgQue : Queue Full\n";
+
+s32 CMsgQue::Push(CMsg *msg) {
+    s32 ret = 0;
+    this->mtx.Lock();
+    s32 pos = this->tail;
+    s32 next = pos + 1;
+    if (!(next == this->head || (next == this->cap && this->head == 0))) {
+        this->tail = next;
+        this->buf[pos] = *msg;
+        if (next >= this->cap) this->tail = 0;
+        ret = 1;
+        func_0002CA10(this->ev.id, 1);
+    } else {
+        func_0002B754(D_00043F78);
+    }
+    this->mtx.Unlock();
+    return ret;
+}
 
 struct Item2B240 { long a, b, c, d; };
 struct Q2B240 { u8 p0[4]; s32 head; u8 p8[8]; Item2B240 *buf; s32 tail; s32 cap; CMutex mtx; };

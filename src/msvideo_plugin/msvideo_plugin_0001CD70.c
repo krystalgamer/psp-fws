@@ -29,38 +29,24 @@ Class_000643C8::~Class_000643C8() {
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-struct Msg_242B0 { void *w[4]; };
-struct Ev_242B0 {
-    u32 f0;
-    s32 id;
-    void Clear(s32 pat) { func_00025324(id, pat); }
-    void Wait(s32 pat, s32 mode, u32 *out) { func_0002534C(id, pat, mode, out); }
-};
-struct Q_242B0 {
-    u32 f0;
-    s32 head;
-    Ev_242B0 ev;
-    Msg_242B0 *buf;
-    s32 tail;
-    s32 cap;
-    u8 mtx[4];
-    s32 Method_242B0(Msg_242B0 *out);
-};
-s32 Q_242B0::Method_242B0(Msg_242B0 *out) {
+inline void CEvent::Clear(s32 pattern) { func_00025324(id, pattern); }
+inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002534C(id, pattern, mode, out); }
+
+s32 CMsgQue::Pop(CMsg *msg) {
     s32 got = 0;
-    Ev_242B0 *ev = &this->ev;
+    CEvent *ev = &this->ev;
     while (!got) {
-        func_000250D4((VideoStateObj *)((s32)this->mtx));
+        this->mtx.Lock();
         ev->Clear(-4);
         s32 h = this->head;
         if (h != this->tail) {
             s32 next = h + 1;
             this->head = next;
-            *out = this->buf[h];
+            *msg = this->buf[h];
             got = 1;
             if (next >= this->cap) this->head = 0;
         }
-        func_000250F0((VideoStateObj *)((s32)this->mtx));
+        this->mtx.Unlock();
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);
@@ -93,8 +79,8 @@ Class_000643D8::~Class_000643D8() {
     func_000252D4(this->unk4);
 }
 
-void func_0001D0D4(s32 arg0) {
-
+/* debug printf, compiled out */
+void func_0001D0D4(...) {
 }
 
 Class_00064400::Class_00064400(s32 arg1, s32 arg2) {
@@ -120,10 +106,24 @@ Class_00064400::~Class_00064400() {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024670);
+extern const char D_000643E0[];
 
-void func_000246F0(void) {
+/* thread entry: handle messages until one of type 0 arrives */
+void Class_00064400::vf0() {
+    CMsg msg;
 
+    for (;;) {
+        this->que.Pop(&msg);
+        if (msg.type == 0) {
+            func_0001D0D4(D_000643E0, func_000263B0(this->unk4));
+            break;
+        }
+        this->vf4(msg.type, msg.arg0, msg.arg1, msg.arg2);
+    }
+}
+
+
+void Class_00064400::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
@@ -391,7 +391,7 @@ Class_000644C0::~Class_000644C0() {
 extern const char D_00048630[0x20] = "Thread ID = %x : \n";
 
 extern "C" void func_0001DA14(s32 arg0) {
-    ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
+    func_0001D0D4(D_00048630, *(s32 *)(arg0 + 4));
 }
 
 void func_000250D4(VideoStateObj *arg0) {

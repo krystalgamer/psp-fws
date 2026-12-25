@@ -1904,7 +1904,25 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000641B0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064080);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023ED0);
+extern const char D_00048538[0x20] = "CMsgQue : Queue Full\n";
+
+s32 CMsgQue::Push(CMsg *msg) {
+    s32 ret = 0;
+    this->mtx.Lock();
+    s32 pos = this->tail;
+    s32 next = pos + 1;
+    if (!(next == this->head || (next == this->cap && this->head == 0))) {
+        this->tail = next;
+        this->buf[pos] = *msg;
+        if (next >= this->cap) this->tail = 0;
+        ret = 1;
+        func_000252FC(this->ev.id, 1);
+    } else {
+        func_0001D0D4(D_00048538);
+    }
+    this->mtx.Unlock();
+    return ret;
+}
 
 #if FW_VERSION == 100
 struct Item23FAC { long a, b, c, d; };

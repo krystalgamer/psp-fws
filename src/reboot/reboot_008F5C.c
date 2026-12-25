@@ -1310,9 +1310,9 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
     if (outParentCluster != NULL) {
         *outParentCluster = parentClus;
     }
-    *(s32 *)&node->pad44[0] = parentClus;
-    *(s32 *)&node->pad44[4] = dirOff;
-    *(s32 *)&node->pad44[8] = lfnOff;
+    node->entCluster = parentClus;
+    node->entOffset = dirOff;
+    node->lfnCluster = lfnOff;
     if (!isRoot) {
         bcopy(ent, &node->dirent, 0x20);
         if (ent[0xB] & 0x10) {
@@ -1340,9 +1340,153 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D98);
 #endif
 
+#if FW_VERSION == 100
+static inline u16 tm_to_fat_date(const u8 *tm) {
+    return (u16)((((tm[6] | (tm[7] << 8)) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
+}
+
+static inline u16 tm_to_fat_time(const u8 *tm) {
+    return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
+}
+
+static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
+    UFatNode *node = D_0001734C;
+    if (node == NULL) {
+        return NULL;
+    }
+    D_0001734C = node->next;
+    bzero(node, sizeof(UFatNode));
+    node->unit = unit;
+    unit->nodeCount++;
+    node->prev = D_00017348;
+    node->curCluster = dirCluster;
+    node->startCluster = dirCluster;
+    if (D_00017348 != NULL) {
+        D_00017348->next = node;
+    } else {
+        D_00017344 = node;
+    }
+    D_00017348 = node;
+    node->next = NULL;
+    return node;
+}
+
+static inline void fat_store_le16(u8 *p, u32 v) {
+    p[0] = v;
+    p[1] = v >> 8;
+}
+
+static inline void node_set_entry_pos(UFatNode *node, const s32 *cluster, const s32 *offset) {
+    node->entCluster = *cluster;
+    node->entOffset = *offset;
+}
+
+extern u8 D_00016E80[8];
+extern s32 D_00017360;
+
+/* the lfatfs clock helper without its RTC read: always 1980-01-01 00:00:00 */
+static inline u8 *get_fat_time(void) {
+    ScePspDateTime dt;
+    u8 *tm = D_00016E80;
+    u16 year = 1980;
+
+    tm[0] = 0;
+    tm[1] = 0;
+    tm[2] = 0;
+    tm[3] = 0;
+    tm[4] = 1;
+    tm[5] = 1;
+    tm[6] = year;
+    tm[7] = year >> 8;
+    D_00017360 = 0;
+    return D_00016E80;
+}
+
+s32 func_0000A0E0(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster) {
+    u8 ent[0x20];
+    s32 cluster;
+    s32 offset;
+    const char *name;
+    const char *p;
+    UFatNode *node;
+    u8 *tm;
+    s32 ret;
+
+    bzero(ent, 0x20);
+    p = strrchr(path, '/');
+    if (unlikely(p != NULL)) {
+        name = p + 1;
+    } else {
+        name = path;
+    }
+    ent[0xB] = 0x20;
+    if (!(mode & 0x80)) {
+        ent[0xB] = 0x21;
+    }
+    tm = get_fat_time();
+    fat_store_le16(ent + 0x10, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0xE, tm_to_fat_time(tm));
+    ent[0xD] = tm[0];
+    fat_store_le16(ent + 0x12, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0x18, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0x16, tm_to_fat_time(tm));
+    ret = func_0000C7EC(unit, dirCluster, ent, &cluster, &offset, name);
+    if (ret < 0) {
+        return ret;
+    }
+    node = node_alloc_inline(unit, 0);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Cannot allocate node.\n", "create_file");
+        return 0x80010018;
+    }
+    bcopy(ent, &node->dirent, 0x20);
+    iob->i_private = node;
+    node_set_entry_pos(node, &cluster, &offset);
+    node->size = 0;
+    return 0;
+}
+
+s32 func_0000A2AC(UFatNode *node, s32 cluster) {
+    u8 buf[0x20];
+    UFatUnit *unit = node->unit;
+    u8 *tm;
+    u32 size;
+    u16 date;
+    u16 time;
+    s32 ret;
+
+    ret = func_0000983C(unit, node->entCluster, node->entOffset, buf, 0x20);
+    if (ret < 0) {
+        return ret;
+    }
+    size = node->size;
+    buf[0x1C] = size;
+    buf[0x1D] = size >> 8;
+    buf[0x1E] = size >> 16;
+    buf[0x1F] = size >> 24;
+    tm = get_fat_time();
+    date = tm_to_fat_date(tm);
+    buf[0x18] = date;
+    buf[0x19] = date >> 8;
+    time = tm_to_fat_time(tm);
+    buf[0x16] = time;
+    buf[0x17] = time >> 8;
+    if (cluster >= 0) {
+        u16 lo = cluster & 0xFFFF;
+        u16 hi = (u32)cluster >> 16;
+        buf[0x1A] = lo;
+        buf[0x1B] = lo >> 8;
+        buf[0x14] = hi;
+        buf[0x15] = hi >> 8;
+    }
+    ret = func_0000BDB0(unit, node->entCluster, node->entOffset, buf, 0x20);
+    return (ret < 0) ? ret : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A0E0);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A2AC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000BFFC(UFatUnit *unit);
@@ -1704,14 +1848,6 @@ static inline void dt_to_tm(const ScePspDateTime *dt, u8 *tm) {
     tm[6] = ((u16)(dt->year - 1980) < 128) ? (u8)dt->year : (u8)1980;
 }
 
-static inline u16 tm_to_fat_date(const u8 *tm) {
-    return (u16)((((tm[6] | (tm[7] << 8)) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
-}
-
-static inline u16 tm_to_fat_time(const u8 *tm) {
-    return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
-}
-
 s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
     u8 ent[0x20];
     u8 tm[0x10];
@@ -1734,7 +1870,7 @@ s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
         ret = 0;
         goto detach;
     }
-    ret = func_0000983C(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    ret = func_0000983C(unit, node->entCluster, node->entOffset, ent, 0x20);
     if (ret < 0) {
         goto detach;
     }
@@ -1778,7 +1914,7 @@ s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
         ent[0x17] = t >> 8;
         ent[0x16] = t;
     }
-    ret = func_0000BDB0(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    ret = func_0000BDB0(unit, node->entCluster, node->entOffset, ent, 0x20);
     if (ret < 0) {
         goto detach;
     }
@@ -2232,28 +2368,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C678);
 s32 func_00007350(UFatUnit *unit, s32 cluster);
 s32 func_0000CFBC(UFatNode *node, s32 dirCluster, const void *name, s32 attr);
 
-static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
-    UFatNode *node = D_0001734C;
-    if (node == NULL) {
-        return NULL;
-    }
-    D_0001734C = node->next;
-    bzero(node, sizeof(UFatNode));
-    node->unit = unit;
-    unit->nodeCount++;
-    node->prev = D_00017348;
-    node->curCluster = dirCluster;
-    node->startCluster = dirCluster;
-    if (D_00017348 != NULL) {
-        D_00017348->next = node;
-    } else {
-        D_00017344 = node;
-    }
-    D_00017348 = node;
-    node->next = NULL;
-    return node;
-}
-
 s32 func_0000C7EC(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outCluster, s32 *outOff, s32 attr) {
     UFatNode *node;
     s32 ret;
@@ -2308,8 +2422,8 @@ s32 func_0000CA14(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
     UFatUnit *unit = node->unit;
-    s32 dirOff = *(s32 *)&node->pad44[4];
-    s32 dirClus = *(s32 *)&node->pad44[0];
+    s32 dirOff = node->entOffset;
+    s32 dirClus = node->entCluster;
     u8 *p = ent;
     s32 ret;
     u8 chk;
@@ -2330,10 +2444,10 @@ loop:
         if (dirClus == 0) {
             return 0;
         }
-        if (dirClus == *(s32 *)&node->pad44[8]) {
+        if (dirClus == node->lfnCluster) {
             return 0x80010005;
         }
-        dirClus = *(s32 *)&node->pad44[8];
+        dirClus = node->lfnCluster;
         dirOff = unit->clusterSize - 0x20;
     }
     if (dirClus == 0 && dirOff < 0x40) {
@@ -3108,11 +3222,11 @@ s32 func_0000E0B8(void) {
 }
 
 void func_0000E0E8(void) {
-    func_0000E2F0((s32) &D_0001D890);
+    func_0000E2F0(&D_0001D890);
 }
 
 void func_0000E108(void) {
-    func_0000F3D8((s32) &D_0001D890);
+    func_0000F3D8(&D_0001D890);
 }
 
 s32 func_0000E128(void) {
@@ -3165,7 +3279,148 @@ s32 func_0000E2E4(const void *buf, s32 size) {
     return 0x8001B000;
 }
 
+#if FW_VERSION == 100
+extern const char D_00015E7C[];
+extern const char D_00015EC0[];
+extern const char D_00015EC4[];
+extern const char D_00015EF4[];
+extern const char D_00015F30[];
+extern const char D_00015F60[];
+extern const char D_00015F88[];
+extern const char D_00015F8C[];
+extern const char D_00015FA4[];
+extern const char D_00015FB8[];
+
+s32 func_0000E668(LFlashDev *dev, u32 pbn);
+s32 func_00011A80(s32 mode);
+s32 func_00011AB0(void);
+s32 func_00011788(u32 ppn);
+s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare);
+s32 sceNandIsBadBlock(u32 ppn);
+s32 sceNandDoMarkAsBadBlock(u32 ppn);
+
+static inline s32 ErasePhysicalBlock(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(1);
+    ret = func_00011788(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
+    s32 ret;
+
+    func_00011A80(1);
+    ret = sceNandWriteBlockWithVerify(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->unk1BC);
+    func_00011AB0();
+    if (ret < 0) {
+        return ret;
+    }
+    return 0;
+}
+
+static inline s32 IsBadBlock(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(0);
+    ret = sceNandIsBadBlock(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+static inline void DoMarkAsBadBlock(LFlashDev *dev, u16 pbn) {
+    Kprintf(D_00015FB8, D_00015FA4, pbn);
+    func_00011A80(1);
+    sceNandDoMarkAsBadBlock(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+}
+
+s32 func_0000E2F0(LFlashDev *dev) {
+    u8 dummy[0x10];
+    u16 totalBlocks = dev->totalBlocks;
+    u16 pbn;
+    u16 lbn = 0;
+    u32 written = 0;
+    s32 badInSeg = 0;
+    s32 ret;
+    
+
+    Kprintf("Physical Formatting (0.8.0 - version): pbn 0x%04x .. 0x%04x\n", 0, totalBlocks);
+    func_0000DBB8(dummy);
+    func_0000DA70(dev);
+    func_0000E7B0();
+
+    for (pbn = 0; pbn < totalBlocks; pbn++) {
+        u16 seg = pbn / 0x1F0;
+        u16 off = pbn % 0x1F0;
+        u8 *spare;
+        u32 ppn;
+
+        if (off == 0) {
+            lbn = seg * 0x1E0;
+            badInSeg = 0;
+            if (written != lbn) {
+                Kprintf(D_00015E7C, "LFlashFormat", seg, pbn, lbn, written);
+            }
+        } else {
+            if ((u32)(off - badInSeg) >= 0x1E0) {
+                lbn = 0xFFFF;
+            }
+        }
+        if ((pbn & 0xFF) == 0) {
+            Kprintf(D_00015EC0);
+        }
+        ret = func_0000E668(dev, pbn);
+        switch (ret) {
+        case 0:
+        case 0x80230009:
+        case 0x80230003:
+            break;
+        default:
+            Kprintf(D_00015EC4, "LFlashFormat", ret);
+            break;
+        }
+        ((u8 *)dev->unk1BC)[1] = 0xFF;
+        ret = ErasePhysicalBlock(dev, pbn);
+        if (ret < 0) {
+            Kprintf(D_00015EF4, "LFlashFormat", pbn, ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ppn = pbn * dev->pagesPerBlock;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+        ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+        spare = dev->unk1BC;
+        spare[2] = lbn >> 8;
+        spare[3] = lbn;
+        ret = WritePhysicalBlock(dev, ppn);
+        if (ret < 0) {
+            Kprintf(D_00015F30, "LFlashFormat", ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ret = IsBadBlock(dev, pbn);
+        if (ret != 0) {
+            Kprintf(D_00015F60, "LFlashFormat", ret);
+            Kprintf(D_00015F8C, "LFlashFormat", ((u8 *)dev->unk1BC)[1]);
+        }
+        if (lbn != 0xFFFF) {
+            written++;
+        }
+        lbn++;
+    }
+    func_0000DAC0();
+    Kprintf(D_00015F88);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E2F0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015E7C);
 
@@ -3475,11 +3730,11 @@ s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
         var_v0 = 0;
         break;
     case 0x3D802:
-        func_0000E2F0((s32) &D_0001D890);
+        func_0000E2F0(&D_0001D890);
         var_v0 = 0;
         break;
     case 0x3D806:
-        func_0000F3D8((s32) &D_0001D890);
+        func_0000F3D8(&D_0001D890);
         var_v0 = 0;
         break;
     case 0x3D805:

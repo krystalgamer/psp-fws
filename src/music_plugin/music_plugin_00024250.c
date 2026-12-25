@@ -869,7 +869,22 @@ extern "C" s32 func_000249E4(const char *arg0, const char *arg1) {
     return a - b;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024A5C);
+/* playing time in milliseconds of `size` bytes: 0x4000-byte blocks at 44100 Hz */
+extern "C" s32 func_00024A5C(s32 size, s32 mode) {
+    s64 n = (mode > 0);
+    n = -n & 0x400;
+    n += 0x400;
+    if (size < 0) {
+        return 0;
+    }
+    s64 x = size;
+    x /= 0x4000;
+    s16 a, b;
+    func_000277EC((s32)&a, (s32)&b, (u8)mode);
+    s64 r = (x * b * n * 1000) / 44100;
+    x = (s32)(r / 1000);
+    return x;
+}
 
 void func_00024BA8(s32 arg0) {
     func_00024BE0(arg0, 1);

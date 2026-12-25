@@ -1167,7 +1167,60 @@ s32 func_0001FD1C(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FD4C);
+struct Out1FD4C {
+    u32 mode;
+    s32 status;
+    s32 title;
+    s32 time;
+};
+
+extern s32 D_00045910[];
+
+s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
+    s32 ret = 0;
+    if (out != 0) {
+        Class_00043250_Sub *sub = this->sub40();
+        switch (sub->m60) {
+        case 0:
+            out->mode = 0;
+            ret = func_0003797C(sub, &out->title);
+            if (ret != 0) {
+                func_0003790C(sub, &out->time);
+            } else {
+                out->time = 0;
+            }
+            out->status = D_00045910[func_000378D4(sub)];
+            break;
+        case 2:
+            out->mode = 1;
+            out->status = 0;
+            ret = func_0003797C(sub, &out->title);
+            if (ret != 0) {
+                func_0003790C(sub, &out->time);
+            } else {
+                out->time = 0;
+            }
+            break;
+        case 3:
+            out->mode = 2;
+            out->status = 0;
+            out->title = 0;
+            out->time = 0;
+            break;
+        case 1:
+            out->status = 1;
+            out->mode = 0;
+            ret = func_0003797C(sub, &out->title);
+            if (ret != 0) {
+                func_0003790C(sub, &out->time);
+            } else {
+                out->time = 0;
+            }
+            break;
+        }
+    }
+    return ret;
+}
 
 s32 func_0001FE68(s32 a0, s32 *a1) {
     s32 r = 1;

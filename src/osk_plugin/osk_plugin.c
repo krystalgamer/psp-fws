@@ -2692,7 +2692,53 @@ void func_000013F4(s32 arg)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000013F4);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_0000C03C[];
+extern const char D_0000C050[];
+extern const char D_0000C0B8[];
+extern const char D_0000C064[];
+extern const char D_0000C0CC[];
+extern const char D_0000C0D8[];
+extern const char D_0000C070[];
+extern const char D_0000C0AC[];
+extern const char D_0000C07C[];
+extern const char D_0000C0E4[];
+extern const char D_0000C0F4[];
+extern const char D_0000C100[];
+extern const char D_0000C110[];
+extern const char D_0000C118[];
+extern const char D_0000C128[];
+
+/* show or hide a named widget of the keyboard view */
+static inline void ShowWidget(const char *name, bool show) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != NULL) {
+        w->unk1FE = show ? 1 : 0;
+        w->unk1FF = show ? 1 : 0;
+        w->UpdateCameras();
+    }
+}
+
+extern "C" void func_000015B0(void) {
+    ShowWidget(D_0000C03C, false);
+    ShowWidget(D_0000C050, false);
+    ShowWidget(D_0000C0B8, false);
+    ShowWidget(D_0000C064, false);
+    ShowWidget(D_0000C0CC, false);
+    ShowWidget(D_0000C0D8, false);
+    ShowWidget(D_0000C070, false);
+    ShowWidget(D_0000C0AC, false);
+    ShowWidget(D_0000C07C, false);
+    ShowWidget(D_0000C0E4, false);
+    ShowWidget(D_0000C0F4, false);
+    ShowWidget(D_0000C100, false);
+    ShowWidget(D_0000C110, false);
+    ShowWidget(D_0000C118, false);
+    ShowWidget(D_0000C128, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000015B0);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

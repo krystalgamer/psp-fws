@@ -2911,8 +2911,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000244A4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001D0D4(s32 arg0) {
-
+/* debug printf, compiled out */
+void func_0001D0D4(...) {
 }
 #endif
 
@@ -3152,7 +3152,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002009C);
 extern const char D_00048630[0x20] = "Thread ID = %x : \n";
 
 extern "C" void func_0001DA14(s32 arg0) {
-    ((void (*)(const char *, s32)) func_0001D0D4)(D_00048630, *(s32 *)(arg0 + 4));
+    func_0001D0D4(D_00048630, *(s32 *)(arg0 + 4));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F59C);

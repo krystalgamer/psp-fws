@@ -21,3 +21,5 @@ func_000030B4  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned
 func_00003580  # cache loop + .word hw-register stores, pinned regs
 func_00002004  # word memcpy, unrolled x4 with unfilled branch delay slots (`bne; nop`), twin of sysclib func_00001DC0
 func_00002080  # word memset (wmemset), unfilled delay slots; same as sysclib wmemset
+func_00002B60  # 3-insn head of func_00002B6C: saves $ra in $t9, points $ra at the eret trampoline func_000030E8 and falls through into the cache routine; no return, not expressible in C
+func_00002F30  # 3-insn head of func_00002F3C: same `move t9,ra; la ra,func_000030E8` fall-through entry; not expressible in C

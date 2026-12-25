@@ -206,7 +206,9 @@ struct UFatNode {
     s32 curCluster; /* 0x1C */
     u8 pad20[0x4];
     FatDirEntry dirent; /* 0x24 */
-    u8 pad44[0xC];
+    s32 entCluster; /* 0x44: directory cluster holding the entry */
+    s32 entOffset; /* 0x48 */
+    s32 lfnCluster; /* 0x4C */
     s32 dirty; /* 0x50 */
 };
 
@@ -721,9 +723,9 @@ s32 func_0000CFD8(void *arg);
 s64 func_0000D02C(SceOff off, s32 whence);
 s32 func_0000D090(s32 a0, s32 a1);
 s32 func_0000D0E0(const void *buf, s32 size);
-s32 func_0000D0EC(s32);
+s32 func_0000D0EC(LFlashDev *dev);
 s32 func_0000D5B4(void);
-s32 func_0000E190(s32);
+s32 func_0000E190(LFlashDev *dev);
 s64 func_0000E880(void *iob, SceOff off, s32 whence);
 M2C_UNK func_0000EA00();
 void func_0000F0FC(s32 arg0);

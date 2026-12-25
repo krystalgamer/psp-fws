@@ -506,7 +506,23 @@ load:
 INCLUDE_ASM("nonmatchings/rebooti", func_00000D40);
 #endif
 
+#if FW_VERSION == 100
+void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
+    sp -= 0x40;
+    /* switch to the new stack and jump to the module entry */
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "move $2, %0\n\t"
+        "move $4, %1\n\t"
+        "move $5, %2\n\t"
+        "jr $2\n\t"
+        "move $29, %3\n\t"
+        ".set reorder"
+        : : "r"(entry), "r"(argSize), "r"(argp), "r"(sp) : "$2");
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti", func_00000E4C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/rebooti", D_00012A14);
 
