@@ -3263,40 +3263,40 @@ void func_000895D0(struct Unk_func_000895D0_0 *arg0, s32 *arg1) {
     func_0008952C(arg0, arg0->unk18, arg1);
 }
 
-s32 sceHVNetfront_Module_25AEB6E8(void *arg0, s32 *arg1) {
+s32 sceHVNetfront_Module_25AEB6E8(void *arg0, NfRef8 *arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk04;
+    temp_v0 = arg1->unk08->unk04;
     if (temp_v0 != 0) {
-        var_v1 = func_0008952C(arg0, temp_v0, arg1);
+        var_v1 = func_0008952C(arg0, temp_v0, (s32 *)arg1);
     }
     return var_v1;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_05FFF8", func_0008962C);
 
-s32 func_000896A8(void *arg0, s32 *arg1) {
+s32 func_000896A8(void *arg0, NfRef8 *arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk08;
+    temp_v0 = arg1->unk08->unk08;
     if (temp_v0 != 0) {
-        var_v1 = func_0008952C(arg0, temp_v0, arg1);
+        var_v1 = func_0008952C(arg0, temp_v0, (s32 *)arg1);
     }
     return var_v1;
 }
 
-s32 sceHVNetfront_Module_882E0127(void *arg0, s32 *arg1) {
+s32 sceHVNetfront_Module_882E0127(void *arg0, NfRef8 *arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0;
-    temp_v0 = ((NfWwwObj *)((void *)((NfWwwObj *)(arg1))->unk08))->unk0C;
+    temp_v0 = arg1->unk08->unk0C;
     if (temp_v0 != 0) {
-        var_v1 = func_0008952C(arg0, temp_v0, arg1);
+        var_v1 = func_0008952C(arg0, temp_v0, (s32 *)arg1);
     }
     return var_v1;
 }

@@ -1589,8 +1589,7 @@ void *func_000E4B08(void *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a1;
     s32 var_a3;
-    void *var_a0;
-    void *var_a2;
+    struct { u8 pad0[0x18]; s32 unk18; s32 unk1C; } *var_a0, *var_a2;
 
     var_a0 = arg0;
     var_a1 = arg1;
@@ -1598,13 +1597,13 @@ void *func_000E4B08(void *arg0, s32 arg1) {
     var_a2 = NULL;
     if (var_a1 > 0) {
         do {
-            temp_v1 = ((NfNetObj *)var_a0)->unk1C;
+            temp_v1 = var_a0->unk1C;
             var_a1 -= 1;
-            if ((var_a3 < temp_v1) && (((NfNetObj *)var_a0)->unk18 > 0)) {
+            if ((var_a3 < temp_v1) && (var_a0->unk18 > 0)) {
                 var_a3 = temp_v1;
                 var_a2 = var_a0;
             }
-            var_a0 += 0x20;
+            var_a0 += 1;
         } while (var_a1 != 0);
     }
     return var_a2;

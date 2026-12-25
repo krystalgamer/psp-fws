@@ -1091,7 +1091,7 @@ s32 func_0009A1BC(struct Unk_func_0009A1BC_0 *arg0) {
 
 void func_0009A1F0(struct Unk_func_00099878_0 *arg0) {
     func_00099878(arg0);
-    ((NfNetObj *)arg0)->unk10 = (s32)func_0009A1BC;
+    arg0->unk10 = (M2C_UNK *)func_0009A1BC;
 }
 
 void func_0009A220(void) {
