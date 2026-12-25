@@ -55,7 +55,204 @@ static inline void node_detach(UFatNode *node) {
     }
 }
 
+#if FW_VERSION == 100
+/* long name of the directory entry being read */
+extern u8 D_00014F18[0x100];
+s32 func_00007350(UFatUnit *unit, s32 cluster);
+s32 func_00006204(u8 *name, u8 *sfn, s32 num, s32 clearAttr);
+s32 func_00007978(const u8 *a, const char *b);
+void func_00007C3C(UFatUnit *u, u8 *buf);
+s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk);
+
+static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
+    UFatNode *node = D_0001734C;
+    if (node == NULL) {
+        return NULL;
+    }
+    D_0001734C = node->next;
+    bzero(node, sizeof(UFatNode));
+    node->unit = unit;
+    unit->nodeCount++;
+    node->prev = D_00017348;
+    node->curCluster = dirCluster;
+    node->startCluster = dirCluster;
+    if (D_00017348 != NULL) {
+        D_00017348->next = node;
+    } else {
+        D_00017344 = node;
+    }
+    D_00017348 = node;
+    node->next = NULL;
+    return node;
+}
+
+static inline u32 dir_size_inline(UFatUnit *unit, u32 startClus) {
+    if (startClus != 0) {
+        u32 clus = startClus;
+        s32 count = 0;
+        while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+            clus = func_00007350(unit, clus);
+            count++;
+        }
+        return count * unit->clusterSize;
+    } else {
+        return unit->rootEntries << 5;
+    }
+}
+
+static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
+    s32 clus = (((ent[0x15] << 8) | ent[0x14]) << 16) | ((ent[0x1B] << 8) | ent[0x1A]);
+    if (clus == 0) {
+        return unit->rootCluster;
+    }
+    return clus;
+}
+
+static inline s32 ufat_lfn_checksum(const u8 *p) {
+    u32 chk = 0;
+    s32 i = 0;
+    while (i++ < 11) {
+        chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+    }
+    return chk;
+}
+
+/* compares the first component of a path with a long name; returns the rest of the path or NULL */
+static inline const char *lfn_match(const char *path, const char *lfn) {
+    const char *q = lfn;
+    const char *p = path;
+
+    while (*q != '\0' && *p != '\0' && *p != '/') {
+        if (*q++ != *p++) {
+            return NULL;
+        }
+    }
+    if (*q == '\0' && (*p == '\0' || *p == '/')) {
+        return p;
+    }
+    return NULL;
+}
+
+s32 func_00006538(u8 *entOut, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff) {
+    u8 ent[0x20];
+    char shortName[0x10];
+    UFatNode *node;
+    s32 lfnChk = -1;
+    s32 ret;
+
+    node = node_alloc_inline(unit, startClus);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Can't allocate node for path[%s].\n", "dir_lookup", path);
+        return 0x80010018;
+    }
+    node->size = dir_size_inline(unit, node->startCluster);
+
+    if (unit->nameMode != 1) {
+        /* long names first */
+        for (;;) {
+            const char *next;
+            u8 *lfn;
+
+            ret = func_000079E4(node, ent, 0x20, 1);
+            if (ret < 0) {
+                goto out;
+            }
+            if ((u32)ret < 0x20 || ent[0] == 0) {
+                break;
+            }
+            if (ent[0] == 0xE5) {
+                goto reset;
+            }
+            if (ent[0xB] == 0xF) {
+                if (lfnChk == -1) {
+                    bzero(D_00014F18, 0x100);
+                }
+                lfnChk = func_00006AB4(unit, D_00014F18, ent, lfnChk);
+                continue;
+            }
+            if (ent[0xB] & 8) {
+                goto reset;
+            }
+            if (lfnChk != ufat_lfn_checksum(ent)) {
+                goto reset;
+            }
+            lfn = D_00014F18;
+            func_00007C3C(unit, lfn);
+            next = lfn_match(path, (const char *)lfn);
+            if (next == NULL) {
+                goto reset;
+            }
+            path = next;
+            goto found;
+reset:
+            lfnChk = -1;
+        }
+        node->clusterOff = 0;
+        node->curCluster = node->startCluster;
+        node->pos = 0;
+    }
+
+    ret = func_00006204(path, shortName, 0, 1);
+    while (*path != '\0' && *path != '/') {
+        path++;
+    }
+    if (ret == 0) {
+        Kprintf("lfatfs.c:%s:SCE_LFATFS_ERROR_INVAL [%s][%s]\n", "dir_lookup", path, shortName);
+        ret = 0x80010016;
+        goto out;
+    }
+    if (ret == 3) {
+        ret = 0x80010002;
+        if (parentClus != NULL) {
+            *parentClus = (*path == '\0') ? startClus : -1;
+        }
+        goto out;
+    }
+again:
+    ret = func_000079E4(node, ent, 0x20, 1);
+    if (ret < 0) {
+        goto out;
+    }
+    if ((u32)ret < 0x20 || ent[0] == 0) {
+        ret = 0x80010002;
+        if (parentClus != NULL) {
+            *parentClus = (*path == '\0') ? startClus : -1;
+        }
+        goto out;
+    }
+    if (ent[0] == 0xE5 || (ent[0xB] & 8) || !func_00007978(ent, shortName)) {
+        goto again;
+    }
+
+found:
+    if (*path == '\0' || (*path == '/' && path[1] == '\0')) {
+        bcopy(ent, entOut, 0x20);
+        ret = 0;
+        if (parentClus != NULL) {
+            *parentClus = (startClus == 0) ? 0 : node->curCluster;
+        }
+        if (dirOff != NULL) {
+            *dirOff = ((startClus == 0) ? node->pos : node->clusterOff) - 0x20;
+        }
+        if (lfnOff != NULL) {
+            *lfnOff = node->prevCluster;
+        }
+    } else if (ent[0xB] & 0x10) {
+        s32 nextClus;
+
+        node_detach(node);
+        node = NULL;
+        nextClus = get_start_cluster_inline(unit, ent);
+        ret = func_00006538(entOut, unit, path + 1, nextClus, parentClus, dirOff, lfnOff);
+    }
+
+out:
+    node_detach(node);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006538);
+#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152C4);
 
@@ -1254,50 +1451,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D10);
 s32 func_00006538(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
 s32 func_00007350(UFatUnit *unit, s32 cluster);
 
-static inline UFatNode *node_alloc_na(UFatUnit *unit, s32 dirCluster) {
-    UFatNode *node = D_0001734C;
-    if (node == NULL) {
-        return NULL;
-    }
-    D_0001734C = node->next;
-    bzero(node, sizeof(UFatNode));
-    node->unit = unit;
-    unit->nodeCount++;
-    node->prev = D_00017348;
-    node->curCluster = dirCluster;
-    node->startCluster = dirCluster;
-    if (D_00017348 != NULL) {
-        D_00017348->next = node;
-    } else {
-        D_00017344 = node;
-    }
-    D_00017348 = node;
-    node->next = NULL;
-    return node;
-}
-
-static inline u32 dir_size_na(UFatUnit *unit, u32 startClus) {
-    if (startClus != 0) {
-        u32 clus = startClus;
-        s32 count = 0;
-        while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
-            clus = func_00007350(unit, clus);
-            count++;
-        }
-        return count * unit->clusterSize;
-    } else {
-        return unit->rootEntries << 5;
-    }
-}
-
-static inline s32 get_start_cluster_na(UFatUnit *unit, const u8 *ent) {
-    s32 clus = (((ent[0x15] << 8) | ent[0x14]) << 16) | ((ent[0x1B] << 8) | ent[0x1A]);
-    if (clus == 0) {
-        return unit->rootCluster;
-    }
-    return clus;
-}
-
 s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster){
     u8 ent[0x20];
     s32 parentClus = 0;
@@ -1325,12 +1478,12 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
             }
             return ret;
         }
-        startClus = get_start_cluster_na(unit, ent);
+        startClus = get_start_cluster_inline(unit, ent);
     } else {
         startClus = unit->rootCluster;
         isRoot = 1;
     }
-    node = node_alloc_na(unit, startClus);
+    node = node_alloc_inline(unit, startClus);
     if (node == NULL) {
         Kprintf("lfatfs.c:%s:Can't allocate node.\n", "node_attach");
         return 0x80010018;
@@ -1344,7 +1497,7 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
     if (!isRoot) {
         bcopy(ent, &node->dirent, 0x20);
         if (ent[0xB] & 0x10) {
-            node->size = dir_size_na(unit, node->startCluster);
+            node->size = dir_size_inline(unit, node->startCluster);
         } else {
             node->size = (ent[0x1F] << 24) | (ent[0x1E] << 16) | (ent[0x1D] << 8) | ent[0x1C];
         }
@@ -1354,7 +1507,7 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
         memset(&node->dirent, 0x20, 11);
         node->dirent.attr = 0x10;
         p = (u8 *)&node->dirent.fileSize;
-        sz = dir_size_na(unit, node->startCluster);
+        sz = dir_size_inline(unit, node->startCluster);
         node->size = sz;
         p[0] = sz;
         p[1] = sz >> 8;
@@ -1375,28 +1528,6 @@ static inline u16 tm_to_fat_date(const u8 *tm) {
 
 static inline u16 tm_to_fat_time(const u8 *tm) {
     return (u16)((tm[3] << 11) | ((tm[2] << 5) & 0x7F0) | ((tm[1] >> 1) & 0x1F));
-}
-
-static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
-    UFatNode *node = D_0001734C;
-    if (node == NULL) {
-        return NULL;
-    }
-    D_0001734C = node->next;
-    bzero(node, sizeof(UFatNode));
-    node->unit = unit;
-    unit->nodeCount++;
-    node->prev = D_00017348;
-    node->curCluster = dirCluster;
-    node->startCluster = dirCluster;
-    if (D_00017348 != NULL) {
-        D_00017348->next = node;
-    } else {
-        D_00017344 = node;
-    }
-    D_00017348 = node;
-    node->next = NULL;
-    return node;
 }
 
 static inline void fat_store_le16(u8 *p, u32 v) {
@@ -2535,15 +2666,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C7EC);
 #endif
 
 #if FW_VERSION == 100
-static inline s32 ufat_lfn_checksum(const u8 *p) {
-    u32 chk = 0;
-    s32 i = 0;
-    while (i++ < 11) {
-        chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
-    }
-    return chk;
-}
-
 s32 func_0000CA14(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
