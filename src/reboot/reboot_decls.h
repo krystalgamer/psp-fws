@@ -587,7 +587,7 @@ s32 df_dopen(void *iob, char *name);
 s32 df_dread(RebootPart *arg0);
 s32 df_getstat(void *iob, char *name, void *stat);
 s32 df_mkdir(void *iob, char *name);
-s32 df_open_locked(s32, s32, s32, s32, s32);
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf);
 s32 df_remove(void *iob, char *name);
 s32 df_rename(void *iob, const char *oldname);
 s32 df_rmdir(void *iob, char *name);

@@ -8403,13 +8403,87 @@ INCLUDE_ASM("nonmatchings/lfatfs", LFlashUmount);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A314);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
+#if FW_VERSION == 100 || FW_VERSION == 151
+/* 0 if the partition exists */
+static inline s32 check_part(LFlashDev *dev, s32 part) {
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    return 0;
+}
+
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+    LFlashDev *dev = &D_0000EED0;
+    LFlashPart *p;
+    s32 unit;
+    s32 part;
+    s32 single;
+    s32 ret;
+
+    ret = BootSequence(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:BootSequence failed, res=0x%x\n", "df_open_locked", ret);
+        return ret;
+    }
+    if (file == NULL) {
+        return 0x80010016;
+    }
+    if (func_0000A7B4(file, &unit, &part, &single) < 0) {
+        return 0x80010016;
+    }
+    if (part >= 16) {
+        return 0x80010013;
+    }
+    if (dev->state & 1) {
+        if ((flags & 0x800) || (dev->state & 0x10)) {
+            return 0x80010010;
+        }
+        if (part >= 0) {
+            if (dev->state & 8) {
+                return 0x80010016;
+            }
+        } else {
+            if (!(dev->state & 8)) {
+                return 0x80010016;
+            }
+            part = 0;
+        }
+        ret = check_part(dev, part);
+        if (ret != 0) {
+            return ret;
+        }
+        dev->refCount++;
+        iob->i_private = &dev->parts[part];
+        return 0;
+    }
+    if (part < 0) {
+        p = &dev->parts[0];
+        dev->state |= 8;
+        part = 0;
+        p->type = 0;
+        p->dev = dev;
+        p->start = 0;
+        p->size = dev->totalLogicalPages;
+    } else {
+        func_0000A39C(dev, buf, single);
+    }
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    dev->state |= 1;
+    if (flags & 0x800) {
+        dev->state |= 0x10;
+    }
+    dev->refCount++;
+    iob->i_private = &dev->parts[part];
+    return 0;
+}
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
 #endif
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-extern char D_0000CB54[];
 extern char D_0000D798[];
 typedef struct {
     void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
@@ -8436,7 +8510,7 @@ s32 func_000097A8(void) {
 
     bzero(drv, sizeof(FatIoDrv));
     bzero(D_0000D798, 0x20);
-    __builtin_memcpy(D_0000D798, D_0000CB54, 7);
+    __builtin_memcpy(D_0000D798, "lflash", sizeof("lflash"));
     drv->name = D_0000D798;
     drv->dev_type = 4;
     drv->unk2 = 0x200;
@@ -8470,7 +8544,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
 #endif
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB54);
 #endif
 
