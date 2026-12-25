@@ -1746,7 +1746,17 @@ s32 Self28484::Method_28484(void *buf) {
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028484);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000285F8(s32 *a, s32 *b, s32 c) {
+    s32 ret = func_0002A5E4((s32)a, c + 0x40, (s32)D_0005D9C8, 0x429);
+    if (ret == 0) {
+        s32 v = *a; v = (v + 0x3F) & ~0x3F; *b = v;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000285F8);
+#endif
 
 #if FW_VERSION == 100
 union Msg28654 {

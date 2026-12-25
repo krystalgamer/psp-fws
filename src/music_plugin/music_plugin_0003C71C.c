@@ -295,7 +295,43 @@ extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
     return res;
 }
 
+#if FW_VERSION == 100
+/* a list item that owns either a path pointer or a short path stored in place */
+struct PathItem_3DB2C {
+    u8 pad0[0x10];
+    char *longPath;  /* 0x10 */
+    char path[1];    /* 0x14 */
+    inline char *GetPath() {
+        return longPath != 0 ? longPath : path;
+    }
+};
+extern "C" {
+s32 func_0003E870(const char *);
+s32 func_00033D30(const char *);
+}
+extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
+    char *path = item->GetPath();
+    s32 ret;
+
+    if (path == 0) {
+        return 0x8000FFFF;
+    }
+    ret = func_0003E870(path);
+    if (ret == 0) {
+        return 0;
+    }
+    if (func_00033D30(path) < 0) {
+        return 0x80070005;
+    }
+    ret = sceIoRemove(path);
+    if (ret < 0) {
+        return 0x80004005;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003DB2C);
+#endif
 
 #if FW_VERSION == 100
 struct S_3DDC0;
