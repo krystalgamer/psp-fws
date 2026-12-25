@@ -2650,60 +2650,94 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AF110);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000AF268(u8 *arg0, s32 sel, s32 v, s32 *w) {
+struct XmAppearPrims_AF268 {
+    u8 *vt;
+    u8 pad04[0x1C];
+    paf::PhSPrim p20;
+    s32 fE0;
+    u8 padE4[0xC];
+    paf::PhSPrim pF0;
+    s32 f1B0;
+    u8 pad1B4[0xC];
+    paf::PhSPrim p1C0;
+    s32 f280;
+    s32 f284;
+    s32 f288;
+    u8 pad28C[0x34];
+    paf::PhSPrim p2C0;
+    u8 pad380[0x300];
+    paf::PhSPrim p680;
+    s32 f740;
+    u8 pad744[0xC];
+    paf::PhSPrim p750;
+    paf::PhSPrim p810;
+    paf::PhSPrim p8D0;
+    u8 pad990[0x300];
+    paf::PhSPrim pC90;
+    s32 fD50;
+    s32 fD54;
+    s32 fD58;
+    s32 fD5C;
+    s32 fD60;
+    s32 fD64;
+    s32 fD68;
+    s32 fD6C;
+};
+
+extern "C" s32 func_000AF268(XmAppearPrims_AF268 *arg0, s32 sel, s32 v, s32 *w) {
     switch (sel) {
-    case 0: ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 0: arg0->p20.SetStyle(v, *(vec4 const *)(w)); break;
     case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xE0) + 0x18))(*(s32 *) (arg0 + 0xE0), v, w);
+        if (arg0->fE0 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fE0 + 0x18))(arg0->fE0, v, w);
         break;
-    case 2: ((paf::PhSPrim *)(arg0 + 0xF0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 2: arg0->pF0.SetStyle(v, *(vec4 const *)(w)); break;
     case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0x1B0) + 0x18))(*(s32 *) (arg0 + 0x1B0), v, w);
+        if (arg0->f1B0 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->f1B0 + 0x18))(arg0->f1B0, v, w);
         break;
     case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_000CE9D0(*(s32 *) (arg0 + 0x280), v, (s32) w);
+        if (arg0->f280 != 0) func_000CE9D0(arg0->f280, v, (s32) w);
         break;
     case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_000CE9D0(*(s32 *) (arg0 + 0x284), v, (s32) w);
+        if (arg0->f284 != 0) func_000CE9D0(arg0->f284, v, (s32) w);
         break;
     case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_000CE9D0(*(s32 *) (arg0 + 0x288), v, (s32) w);
+        if (arg0->f288 != 0) func_000CE9D0(arg0->f288, v, (s32) w);
         break;
-    case 7: ((paf::PhSPrim *)(arg0 + 0x8D0))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 8: ((paf::PhSPrim *)(arg0 + 0x1C0))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 9: ((paf::PhSPrim *)(arg0 + 0x750))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 10: ((paf::PhSPrim *)(arg0 + 0xC90))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 11: ((paf::PhSPrim *)(arg0 + 0x810))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 7: arg0->p8D0.SetStyle(v, *(vec4 const *)(w)); break;
+    case 8: arg0->p1C0.SetStyle(v, *(vec4 const *)(w)); break;
+    case 9: arg0->p750.SetStyle(v, *(vec4 const *)(w)); break;
+    case 10: arg0->pC90.SetStyle(v, *(vec4 const *)(w)); break;
+    case 11: arg0->p810.SetStyle(v, *(vec4 const *)(w)); break;
     case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD50) + 0x18))(*(s32 *) (arg0 + 0xD50), v, w);
+        if (arg0->fD50 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD50 + 0x18))(arg0->fD50, v, w);
         break;
     case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD54) + 0x18))(*(s32 *) (arg0 + 0xD54), v, w);
+        if (arg0->fD54 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD54 + 0x18))(arg0->fD54, v, w);
         break;
-    case 14: ((paf::PhSPrim *)(arg0 + 0x2C0))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 15: ((paf::PhSPrim *)(arg0 + 0x680))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 14: arg0->p2C0.SetStyle(v, *(vec4 const *)(w)); break;
+    case 15: arg0->p680.SetStyle(v, *(vec4 const *)(w)); break;
     case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0x740) + 0x18))(*(s32 *) (arg0 + 0x740), v, w);
+        if (arg0->f740 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->f740 + 0x18))(arg0->f740, v, w);
         break;
     case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD58) + 0x18))(*(s32 *) (arg0 + 0xD58), v, w);
+        if (arg0->fD58 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD58 + 0x18))(arg0->fD58, v, w);
         break;
     case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD5C) + 0x18))(*(s32 *) (arg0 + 0xD5C), v, w);
+        if (arg0->fD5C != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD5C + 0x18))(arg0->fD5C, v, w);
         break;
     case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD60) + 0x18))(*(s32 *) (arg0 + 0xD60), v, w);
+        if (arg0->fD60 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD60 + 0x18))(arg0->fD60, v, w);
         break;
     case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD64) + 0x18))(*(s32 *) (arg0 + 0xD64), v, w);
+        if (arg0->fD64 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD64 + 0x18))(arg0->fD64, v, w);
         break;
     case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD68) + 0x18))(*(s32 *) (arg0 + 0xD68), v, w);
+        if (arg0->fD68 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD68 + 0x18))(arg0->fD68, v, w);
         break;
     case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD6C) + 0x18))(*(s32 *) (arg0 + 0xD6C), v, w);
+        if (arg0->fD6C != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD6C + 0x18))(arg0->fD6C, v, w);
         break;
-    default: return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
+    default: return (*(s32 (**)(XmAppearPrims_AF268 *, s32, s32, s32 *)) (arg0->vt + 0x28))(arg0, sel, v, w);
     }
     return 0;
 }
@@ -4067,25 +4101,25 @@ struct Appear_B4B34 {
     void *vptr;
     Widget_B4B34 *widget;
     u8 pad08[0x18];
-    u8 f20[0xC0];
+    paf::PhSPrim f20;
     Drawable_B4B34 *fE0;
     u8 padE4[0xC];
-    u8 fF0[0xC0];
+    paf::PhSPrim fF0;
     Drawable_B4B34 *f1B0;
     u8 pad1B4[0xC];
-    u8 f1C0[0xC0];
+    paf::PhSPrim f1C0;
     Drawable_B4B34 *f280;
     Drawable_B4B34 *f284;
     Drawable_B4B34 *f288;
     u8 pad28C[0x34];
     u8 f2C0[0x3C0];
-    u8 f680[0xC0];
+    paf::PhSPrim f680;
     Drawable_B4B34 *f740;
     u8 pad744[0xC];
-    u8 f750[0xC0];
-    u8 f810[0xC0];
+    paf::PhSPrim f750;
+    paf::PhSPrim f810;
     u8 f8D0[0x3C0];
-    u8 fC90[0xC0];
+    paf::PhSPrim fC90;
     Drawable_B4B34 *fD50;
     Drawable_B4B34 *fD54;
     Drawable_B4B34 *fD58;
@@ -4124,7 +4158,7 @@ void Appear_B4B34::Update() {
     if (__builtin_expect(this->fE0 != 0, 0)) {
         this->fE0->v08(this->widget, col);
     }
-    ((paf::PhSPrim *)this->f20)->Render(this->widget, col);
+    this->f20.Render(this->widget, col);
     if (__builtin_expect(this->f1B0 != 0, 0)) {
         this->f1B0->v08(this->widget, col);
     }
@@ -4146,13 +4180,13 @@ void Appear_B4B34::Update() {
     if (__builtin_expect(this->fD60 != 0, 0)) {
         this->fD60->v08(this->widget, col);
     }
-    ((paf::PhSPrim *)this->f750)->Render(this->widget, col);
-    ((paf::PhSPrim *)this->f1C0)->Render(this->widget, col);
+    this->f750.Render(this->widget, col);
+    this->f1C0.Render(this->widget, col);
     func_00118C7C(col, this->f15A0);
     func_00118C7C(col, this->f1534 == 1 ? this->f1580 : this->f1590);
-    ((paf::PhSPrim *)this->f680)->Render(this->widget, col);
-    ((paf::PhSPrim *)this->f810)->Render(this->widget, col);
-    ((paf::PhSPrim *)this->fF0)->Render(this->widget, col);
+    this->f680.Render(this->widget, col);
+    this->f810.Render(this->widget, col);
+    this->fF0.Render(this->widget, col);
     if (__builtin_expect(this->f280 != 0, 0)) {
         this->f280->v08(this->widget, col);
     }
@@ -4174,7 +4208,7 @@ void Appear_B4B34::Update() {
             sub->KillTimerCB(0x1000003);
         }
     }
-    ((paf::PhSPrim *)this->fC90)->Render(this->widget, col);
+    this->fC90.Render(this->widget, col);
     if (__builtin_expect(this->fD54 != 0, 0)) {
         this->fD54->v08(this->widget, col);
     }
@@ -4697,11 +4731,12 @@ extern const float D_0019CC8C;
 struct Appear_114158 {
     void **vtbl;
     u8 pad04[0x1C];
-    u8 prim20[0xC0];
+    paf::PhSPrim prim20;
     void *fE0;
     u8 padE4[0xEC];
-    u8 prim1D0[0xC0];
-    u8 prim290[0x190];
+    paf::PhSPrim prim1D0;
+    paf::PhSPrim prim290;
+    u8 pad350[0xD0];
     vec4 v420;
     u8 pad430[0x70];
     vec4 v4A0;
@@ -4728,7 +4763,7 @@ s32 Appear_114158::SetPartStyle(s32 part, s32 prop, const vec4 &val) {
             this->v420 = val * f;
             this->v560 = (val * D_0019CC8C) * f;
         }
-        ((paf::PhSPrim *)this->prim20)->SetStyle(prop, val);
+        this->prim20.SetStyle(prop, val);
         return 0;
     case 0x1A:
         if (prop == 0x12) {
@@ -4747,7 +4782,7 @@ s32 Appear_114158::SetPartStyle(s32 part, s32 prop, const vec4 &val) {
             this->v5E0 = (val * D_0019CC8C) * f;
             this->v4E0 = val * f;
         }
-        ((paf::PhSPrim *)this->prim1D0)->SetStyle(prop, val);
+        this->prim1D0.SetStyle(prop, val);
         return 0;
     case 0x1F:
         if (prop == 0x12) {
@@ -4756,7 +4791,7 @@ s32 Appear_114158::SetPartStyle(s32 part, s32 prop, const vec4 &val) {
             this->v620 = val * f;
             this->v5E0 = val * f;
         }
-        ((paf::PhSPrim *)this->prim290)->SetStyle(prop, val);
+        this->prim290.SetStyle(prop, val);
         return 0;
     default:
         return ((s32 (*)(Appear_114158 *, s32, s32, const vec4 &))this->vtbl[0x28 / 4])(this, part, prop, val);
@@ -4825,17 +4860,30 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001145E8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0011468C(u8 *arg0, s32 sel, s32 v, s32 w) {
+struct XmItemPrims_11468C {
+    u8 *vt;
+    u8 pad04[0x1C];
+    paf::PhSPrim p20;
+    s32 fE0;
+    u8 padE4[0xC];
+    paf::PhSPrim pF0;
+    u8 pad1B0[0x20];
+    paf::PhSPrim p1D0;
+    paf::PhSPrim p290;
+    paf::PhSPrim p350;
+};
+
+extern "C" s32 func_0011468C(XmItemPrims_11468C *arg0, s32 sel, s32 v, s32 w) {
     switch (sel) {
-    case 0x19: ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x19: arg0->p20.SetStyle(v, *(vec4 const *)(w)); break;
     case 0x1A:
-        if (*(s32 *) (arg0 + 0xE0) != 0) func_000CE9D0(*(s32 *) (arg0 + 0xE0), v, w);
+        if (arg0->fE0 != 0) func_000CE9D0(arg0->fE0, v, w);
         break;
-    case 0x1C: ((paf::PhSPrim *)(arg0 + 0xF0))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 0x1D: ((paf::PhSPrim *)(arg0 + 0x350))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 0x1E: ((paf::PhSPrim *)(arg0 + 0x1D0))->SetStyle(v, *(vec4 const *)(w)); break;
-    case 0x1F: ((paf::PhSPrim *)(arg0 + 0x290))->SetStyle(v, *(vec4 const *)(w)); break;
-    default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
+    case 0x1C: arg0->pF0.SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1D: arg0->p350.SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1E: arg0->p1D0.SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1F: arg0->p290.SetStyle(v, *(vec4 const *)(w)); break;
+    default: return (*(s32 (**)(XmItemPrims_11468C *, s32, s32, s32)) (arg0->vt + 0x28))(arg0, sel, v, w);
     }
     return 0;
 }
