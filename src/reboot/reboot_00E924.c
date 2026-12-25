@@ -399,8 +399,7 @@ static inline void DoMarkAsBadBlock(LFlashDev *dev, u16 pbn) {
     func_00011AB0();
 }
 
-s32 func_0000F3D8(s32 arg0) {
-    LFlashDev *dev = (LFlashDev *)arg0;
+s32 func_0000F3D8(LFlashDev *dev) {
     u8 dummy[0x10];
     u16 pbn;
     u16 lbn = 0;
@@ -1080,11 +1079,11 @@ s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
         var_v0 = 0;
         break;
     case 0x3D802:
-        func_0000E2F0((s32) &D_0001D890);
+        func_0000E2F0(&D_0001D890);
         var_v0 = 0;
         break;
     case 0x3D806:
-        func_0000F3D8((s32) &D_0001D890);
+        func_0000F3D8(&D_0001D890);
         var_v0 = 0;
         break;
     case 0x3D805:

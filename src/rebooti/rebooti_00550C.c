@@ -2917,11 +2917,11 @@ s32 func_0000CEB4(void) {
 }
 
 void func_0000CEE4(void) {
-    func_0000D0EC((s32) &D_0001B9B8);
+    func_0000D0EC(&D_0001B9B8);
 }
 
 void func_0000CF04(void) {
-    func_0000E190((s32) &D_0001B9B8);
+    func_0000E190(&D_0001B9B8);
 }
 
 s32 func_0000CF24(void) {
@@ -3031,8 +3031,7 @@ static inline void DoMarkAsBadBlock(LFlashDev *dev, u16 pbn) {
     func_000107E4();
 }
 
-s32 func_0000D0EC(s32 arg0) {
-    LFlashDev *dev = (LFlashDev *)arg0;
+s32 func_0000D0EC(LFlashDev *dev) {
     u8 dummy[0x10];
     u16 totalBlocks = dev->totalBlocks;
     u16 pbn;

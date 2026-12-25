@@ -708,11 +708,11 @@ void func_0000E0E8(void);
 void func_0000E108(void);
 s64 func_0000E230(SceOff off, s32 whence);
 s32 func_0000E2E4(const void *buf, s32 size);
-s32 func_0000E2F0(s32);
+s32 func_0000E2F0(LFlashDev *dev);
 #if FW_VERSION == 100
 s32 func_0000E7B0(void);
 #endif
-s32 func_0000F3D8(s32);
+s32 func_0000F3D8(LFlashDev *dev);
 s64 func_0000FAE0(void *iob, SceOff off, s32 whence);
 M2C_UNK func_0000FC60();
 const char *func_0000FC60_v100(const char *s, s32 *out);
