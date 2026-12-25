@@ -1042,7 +1042,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043A14);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+/* 32 x 32 -> 64 bit unsigned multiply out of 16-bit halves */
+extern "C" s32 func_00043D74(s32 a, s32 b, s32 *hi, s32 *lo) {
+    u32 unused[6];
+    u32 bl = (u32)b & 0xFFFF;
+    u32 ah = (u32)a >> 16;
+    u32 bh = (u32)b >> 16;
+    u32 al = (u32)a & 0xFFFF;
+    u32 p0 = al * bl;
+    u32 p1 = ah * bl;
+    u32 p2 = al * bh;
+    u32 p3 = ah * bh;
+    u32 m = (p0 >> 16) + (p1 & 0xFFFF) + (p2 & 0xFFFF);
+    u32 h = (p1 >> 16) + (p2 >> 16) + (p3 & 0xFFFF) + (m >> 16);
+    *hi = (((p3 >> 16) + (h >> 16)) << 16) + (h & 0xFFFF);
+    *lo = (m << 16) + (p0 & 0xFFFF);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043D74);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
