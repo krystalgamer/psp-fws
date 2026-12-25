@@ -2653,7 +2653,7 @@ s32 func_000100AC(s32);
 s32 func_000103F4(void);
 s32 func_00010414(s32 arg0);
 s32 func_00010424(void);
-s32 func_00010430(...);
+paf::View *func_00010430(void);
 void func_00010494(s32 arg0);
 void func_000104E4(void);
 void func_000106E8(s8 arg0);

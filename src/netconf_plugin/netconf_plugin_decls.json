@@ -738,7 +738,7 @@
     "func_000103F4": "s32 func_000103F4(void);",
     "func_00010414": "s32 func_00010414(s32 arg0);",
     "func_00010424": "s32 func_00010424(void);",
-    "func_00010430": "s32 func_00010430();",
+    "func_00010430": "paf::View *func_00010430(void);",
     "func_00010494": "void func_00010494(s32 arg0);",
     "func_000104E4": "void func_000104E4(void);",
     "func_000106E8": "void func_000106E8(s8 arg0);",

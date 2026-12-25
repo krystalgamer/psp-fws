@@ -1983,7 +1983,7 @@ struct Unk_func_0004C2D8_0 {
 
 struct Unk_func_0004CFA8_0 {
     u8 pad0[0x14];
-    s32 unk14;
+    paf::PhWidget *unk14;
     u8 pad18[0x8];
     void * unk20;
 };

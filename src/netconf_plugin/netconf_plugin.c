@@ -9877,14 +9877,14 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00010430);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00010450);
 
 void func_00010494(s32 arg0) {
-    s32 temp_v0;
+    paf::View *temp_v0;
 
     if (func_00002674() != 0) {
 
     } else {
         temp_v0 = func_00010430();
-        if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (arg0));
+        if (temp_v0 != NULL) {
+            temp_v0->PlaySound((char const*) (arg0));
         }
     }
 }

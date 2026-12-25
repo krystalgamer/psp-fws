@@ -4784,14 +4784,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CED4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000CE48(PhotoObj *arg0) {
-    s32 temp_v0;
     void **temp_a0;
 
     temp_a0 = (void **)arg0->unk08;
     if (((s32 (*)(void **))((PhotoVt *)(*temp_a0))->fn10)(temp_a0) != 0) {
-        temp_v0 = ((s32) paf::View::Find((char const*) (&D_000301E8)));
-        if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00030680));
+        paf::View *temp_v0 = paf::View::Find((char const*) (&D_000301E8));
+        if (temp_v0 != NULL) {
+            temp_v0->PlaySound((char const*) (&D_00030680));
         }
     }
     func_0000DBD0((s32) arg0);
