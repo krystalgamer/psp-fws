@@ -3118,6 +3118,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 struct VidIoWorker {
     u8 pad0[0x14];
     CMsgQue que;
+    u8 pad38[0x4];
     CMutex mutex;
     u8 pad44[0x2C];
     s32 state70;

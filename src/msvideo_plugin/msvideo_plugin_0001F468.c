@@ -158,7 +158,7 @@ struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
 struct MsvPlayerThread {
     u8 pad0[0x14];
     CMsgQue que;
-    u8 pad44[0x14];
+    u8 pad38[0x20];
     CMutex mutex;
 };
 

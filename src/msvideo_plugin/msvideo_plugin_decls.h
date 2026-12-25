@@ -176,17 +176,11 @@ namespace vsh {
 #ifdef __cplusplus
 /* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
 typedef struct CMsg {
-    s32 type;
-    s32 arg0;
-    s32 arg1;
-    s32 arg2;
+    long type;
+    long arg0;
+    long arg1;
+    long arg2;
 } CMsg;
-
-class CMsgQue {
-public:
-    s32 Push(CMsg *msg);
-    u8 unk0[0x30];
-};
 
 class CMutex {
 public:
@@ -196,6 +190,27 @@ public:
     s32 Method_24940(s32 a, s32 v);
     s32 Method_2499C(s32 key);
     u8 unk0[8];
+};
+
+class CEvent {
+public:
+    void Clear(s32 pattern);
+    void Wait(s32 pattern, s32 mode, u32 *out);
+    s32 vptr_pad;
+    s32 id;
+};
+
+class CMsgQue {
+public:
+    s32 Push(CMsg *msg);
+    s32 Pop(CMsg *msg);
+    s32 unk0;
+    s32 head;
+    CEvent ev;          /* set by Push, waited on by Pop */
+    CMsg *buf;
+    s32 tail;
+    s32 cap;
+    CMutex mtx;
 };
 
 class CThread {
@@ -225,6 +240,7 @@ public:
     s32 Post_00021ED0();
     u8 unk0[0x14];
     CMsgQue que;
+    u8 unk38[0xC];
     CMutex mutex;
     u8 pad4C[0x18];
     s32 unk64;
@@ -250,7 +266,7 @@ public:
     s32 Post_00033A10(s32 a1);
     u8 unk0[0x68];
     CMsgQue que;
-    u8 unk98[0x36C - 0x98];
+    u8 unk8C[0x36C - 0x8C];
     s32 enabled;
 };
 #endif
@@ -1039,18 +1055,23 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00064400 is data (vptr = label - 8 + 8) */
+/* CMsgThread: a worker thread that waits on its message queue ("CMsgThread[%s] : ...");
+   vtable _ZTV14Class_00064400 is data (vptr = label - 8 + 8) */
 class Class_00064400 : public Class_000644C0 {
 public:
 #if FW_VERSION == 100
-    u8 pad_[0x38 - sizeof(Class_000644C0)];
+    u8 padC[8];
+    CMsgQue que;
 #else
     u8 pad_[0x3C - sizeof(Class_000644C0)];
 #endif
     Class_00064400();
     Class_00064400(s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+    virtual void vf0();
+#endif
     virtual ~Class_00064400();
-    virtual void vf4();
+    virtual void vf4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 };
 #endif
 
@@ -7494,7 +7515,7 @@ s32 func_0001CD74(VideoStateObj *arg0);
 struct Obj1CDA0;
 s32 func_0001CDA0(struct Obj1CDA0 *, s32);
 void func_0001CE70(s32 arg0);
-void func_0001D0D4(s32 arg0);
+void func_0001D0D4(...);
 void func_0001D144(struct Unk_func_0001D144_0 *arg0, s32 arg1);
 void func_0001D17C(s32 arg0, VideoStateObj *arg1);
 #if FW_VERSION == 100

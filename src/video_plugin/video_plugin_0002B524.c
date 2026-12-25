@@ -13,38 +13,24 @@ extern PsLL D_00045BA8;
 
 
 #if FW_VERSION == 100
-struct Msg_2B524 { void *w[4]; };
-struct Ev_2B524 {
-    u32 f0;
-    s32 id;
-    void Clear(s32 pat) { func_0002CA3C(id, pat); }
-    void Wait(s32 pat, s32 mode, u32 *out) { func_0002CA68(id, pat, mode, out); }
-};
-struct Q_2B524 {
-    u32 f0;
-    s32 head;
-    Ev_2B524 ev;
-    Msg_2B524 *buf;
-    s32 tail;
-    s32 cap;
-    u8 mtx[4];
-    s32 Method_2B524(Msg_2B524 *out);
-};
-s32 Q_2B524::Method_2B524(Msg_2B524 *out) {
+inline void CEvent::Clear(s32 pattern) { func_0002CA3C(this->id, pattern); }
+inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002CA68(this->id, pattern, mode, out); }
+
+s32 CMsgQue::Pop(CMsg *msg) {
     s32 got = 0;
-    Ev_2B524 *ev = &this->ev;
+    CEvent *ev = &this->ev;
     while (!got) {
-        func_0002C600((VideoStateObj *)((s32)this->mtx));
+        this->mtx.Lock();
         ev->Clear(-4);
         s32 h = this->head;
         if (h != this->tail) {
             s32 next = h + 1;
             this->head = next;
-            *out = this->buf[h];
+            *msg = this->buf[h];
             got = 1;
             if (next >= this->cap) this->head = 0;
         }
-        func_0002C61C((VideoStateObj *)((s32)this->mtx));
+        this->mtx.Unlock();
         if (!got) {
             u32 dummy = 0;
             ev->Wait(3, 0x11, &dummy);
@@ -78,8 +64,8 @@ Class_00043FA8::~Class_00043FA8() {
     func_0002C9E4(this->unk4);
 }
 
-void func_0002B754(s32 arg0, s32 arg1) {
-
+/* debug printf, compiled out */
+void func_0002B754(...) {
 }
 
 Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
@@ -92,10 +78,24 @@ Class_00043FD0::~Class_00043FD0() {
     ((Class_00043F98 *) ((s32) ((u8 *) this + 0x14)))->Class_00043F98::~Class_00043F98();
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B8E4);
+extern const char D_00043FB0[];
 
-void func_0002B964(void) {
+/* thread entry: handle messages until one of type 0 arrives */
+void Class_00043FD0::v0() {
+    CMsg msg;
 
+    for (;;) {
+        this->que.Pop(&msg);
+        if (msg.type == 0) {
+            func_0002B754(D_00043FB0, func_0002DB20(this->threadId));
+            break;
+        }
+        this->v4(msg.type, msg.arg0, msg.arg1, msg.arg2);
+    }
+}
+
+
+void Class_00043FD0::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610((Q2B610 *)(arg0 + 0x14), (Item2B610 *)v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }

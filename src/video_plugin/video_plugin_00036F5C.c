@@ -143,7 +143,7 @@ struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
 struct VidPlayerThread {
     u8 pad0[0x14];
     CMsgQue que;
-    u8 pad3C[0x4];
+    u8 pad38[0x8];
     s32 *p40;
     u8 pad44[0x14];
     CMutex mutex;

@@ -6985,8 +6985,8 @@ Class_00043FA8_2::~Class_00043FA8_2() {
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_0002B754(s32 arg0, s32 arg1) {
-
+/* debug printf, compiled out */
+void func_0002B754(...) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002B75C);

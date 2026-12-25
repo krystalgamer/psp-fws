@@ -296,17 +296,11 @@ public:
 #ifdef __cplusplus
 /* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
 typedef struct CMsg {
-    s32 type;
-    s32 arg0;
-    s32 arg1;
-    s32 arg2;
+    long type;
+    long arg0;
+    long arg1;
+    long arg2;
 } CMsg;
-
-class CMsgQue {
-public:
-    s32 Push(CMsg *msg);
-    u8 unk0[0x28];
-};
 
 class CMutex {
 public:
@@ -316,6 +310,27 @@ public:
     s32 Method_2C0E8(s32 a, s32 v);
     s32 Method_2C144(s32 key);
     u8 unk0[8];
+};
+
+class CEvent {
+public:
+    void Clear(s32 pattern);
+    void Wait(s32 pattern, s32 mode, u32 *out);
+    s32 vptr_pad;
+    s32 id;
+};
+
+class CMsgQue {
+public:
+    s32 Push(CMsg *msg);
+    s32 Pop(CMsg *msg);
+    s32 unk0;
+    s32 head;
+    CEvent ev;          /* set by Push, waited on by Pop */
+    CMsg *buf;
+    s32 tail;
+    s32 cap;
+    CMutex mtx;
 };
 
 class CThread {
@@ -345,7 +360,7 @@ public:
     s32 Post_000366F0();
     u8 unk0[0x14];
     CMsgQue que;
-    u8 pad3C[0x8];
+    u8 unk38[0xC];
     CMutex mutex;
     u8 pad4C[0x18];
     s32 unk64;
@@ -902,12 +917,16 @@ public:
 class Class_00043FD0 : public Class_00044140 {
 public:
 #if FW_VERSION == 100
-    u8 pad_[0x38 - sizeof(Class_00044140)];
+    u8 pad8[0xC];
+    CMsgQue que;
 #endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+    virtual void v0();
+#endif
     virtual ~Class_00043FD0();
 #if FW_VERSION == 100
-    virtual void v4() {}
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 #endif
 };
 #endif
@@ -977,7 +996,7 @@ public:
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
     virtual ~Class_00043B98();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 
@@ -1162,7 +1181,7 @@ public:
     u8 pad94[0x9C - 0x88 - sizeof(Cx_00043A98)];
     Class_00044F70();
     virtual ~Class_00044F70();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
@@ -1200,7 +1219,7 @@ public:
     u8 pad130[0x138 - 0x124 - sizeof(Cx_00043A98)];
     Class_00044FE8();
     virtual ~Class_00044FE8();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
 };
 #endif
@@ -1394,10 +1413,11 @@ public:
     inline Class_00043250_Sub *sub40() { return (Class_00043250_Sub *)&m40; }
     Class_00043250();
     Class_00043250(const char *path);
+    s32 Method_1FD4C(struct Out1FD4C *out);
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
-    virtual void v4();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v5();
     virtual s32 v6(s32, s32, s32, s32, S40);
     virtual s32 v7(s32, s32, s32, s32, S40);
@@ -5036,7 +5056,7 @@ void func_0002B42C(void);
 s32 func_0002B454(s32);
 s32 func_0002B548(VideoDemuxObj *arg0);
 void func_0002B718(void *arg0);
-void func_0002B754(s32, s32);
+void func_0002B754(...);
 void func_0002B75C(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002B7BC(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002B81C(M2C_UNK **arg0);
