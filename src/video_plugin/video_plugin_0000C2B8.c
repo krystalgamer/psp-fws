@@ -183,7 +183,7 @@ s32 ObjC40C::Method_C40C() {
                 }
                 if (self->f14->f10 && self->f14->f70 == 6) {
                     if ((u32)(type - 0x10) >= 3 && (u32)(type - 0x20) >= 3) {
-                        func_0000AF6C((char *)self->f14);
+                        func_0000AF6C((PageCtl *)self->f14);
                     }
                 }
                 if (edge) {

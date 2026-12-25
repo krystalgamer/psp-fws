@@ -3339,38 +3339,38 @@ void func_00029E00(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002A0C0(arg0, temp_s0 + 0x64, arg2, func_0002F038(arg2));
+    func_0002A0C0(arg0, temp_s0 + 0x64, (const u16 *)arg2, func_0002F038(arg2));
 }
 
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002A0C0(arg0, temp_s0 + 0x64, arg2, func_0002F038(arg2));
+    func_0002A0C0(arg0, temp_s0 + 0x64, (const u16 *)arg2, func_0002F038(arg2));
 }
 
 void func_00029EB0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002A0C0(arg0, arg1, arg2, func_0002F038(arg2));
+    func_0002A0C0(arg0, arg1, (const u16 *)arg2, func_0002F038(arg2));
 }
 
 void func_00029F04(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002A0C0(arg0, arg1, arg2, func_0002F038(arg2));
+    func_0002A0C0(arg0, arg1, (const u16 *)arg2, func_0002F038(arg2));
 }
 
 void func_00029F58(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    func_0002A0C0(arg0, *arg1 + 0x64, arg2, arg3);
+    func_0002A0C0(arg0, *arg1 + 0x64, (const u16 *)arg2, arg3);
 }
 
 psjsname::psjsname(PSJSContext const &ctx, unsigned short const *s, int n) {
-    func_0002A0C0((s32) this, *(s32 *) &ctx + 0x64, (s32) s, n);
+    func_0002A0C0((s32) this, *(s32 *) &ctx + 0x64, s, n);
 }
 
 void func_00029F98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0002A0C0(arg0, arg1, arg2, arg3);
+    func_0002A0C0(arg0, arg1, (const u16 *)arg2, arg3);
 }
 
 void func_00029FB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0002A0C0(arg0, arg1, arg2, arg3);
+    func_0002A0C0(arg0, arg1, (const u16 *)arg2, arg3);
 }
 
 void func_00029FD0(s32 arg0) {
@@ -3431,9 +3431,8 @@ struct Iter_2A0C0 {
 };
 extern "C" void func_00029C60(psjsname_impl_2A0C0 *, s32, const u16 *, s32);
 extern "C" char *func_0002A224(void *, int *);
-void func_0002A0C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0002A0C0(s32 arg0, s32 arg1, const u16 *str, s32 arg3) {
     psjsname_impl_2A0C0 **self = (psjsname_impl_2A0C0 **)arg0;
-    const u16 *str = (const u16 *)arg2;
     if (str == 0 || *str == 0) {
         *self = 0;
         return;

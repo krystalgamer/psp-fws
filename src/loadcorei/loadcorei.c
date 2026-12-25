@@ -235,9 +235,8 @@ static inline void write_u32_unaligned(void *p, u32 val) {
     __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
 }
 
-void func_000006AC(u32 a0, u32 exportAddr, s32 unlink) {
-    u32 *relocs = (u32 *)a0;
-    u32 base = a0 & 0xF0000000U;
+void func_000006AC(u32 *relocs, u32 exportAddr, s32 unlink) {
+    u32 base = (u32)relocs & 0xF0000000U;
     s32 i;
     s32 step;
     void *addr;
@@ -310,7 +309,7 @@ s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *s
     s32 nLib = lib->vStubCount;
     u32 *nids;
     u32 *addrs;
-    struct { u32 addr; u32 nid; } *vtab;
+    struct { u32 *addr; u32 nid; } *vtab;
     s32 pass, i, j;
 
     if (nStub == 0)

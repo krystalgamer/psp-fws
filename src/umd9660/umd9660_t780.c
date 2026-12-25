@@ -1353,22 +1353,14 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 }
 
 #if FW_VERSION == 100
-typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-} SceUmdMechaStat;
-
-s32 func_00003C8C(SceUmd9660Drive *drive, void *buf) {
+s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
     u8 sense[0x12];
     SceUmdDrive *umd;
     u32 dipsw;
-    SceUmdMechaStat *out = (SceUmdMechaStat *)buf;
     s32 ret;
     s32 kind;
 
-    if (drive == NULL || buf == NULL) {
+    if (drive == NULL || out == NULL) {
         return 0x80010016;
     }
     umd = drive->umdDrive;

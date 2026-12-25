@@ -1751,19 +1751,35 @@ void func_00104C54(void *arg0, float fparg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void func_000A7A94(void *s) {
-    char *self = (char *) s;
-    char *p = *(char **) (self + 4);
+struct Appear_A7A94 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0x20 - 8];
+    paf::PhSPrim prim20;
+    u8 padE0[0x7A0 - 0xE0];
+    paf::PhSPrim prim7A0;
+    u8 pad860[0xB60 - 0x860];
+    float fB60;
+    u32 flagsB64;
+    u8 padB68[8];
+    float txB70;
+    float tyB74;
+    float tzB78;
+    void UpdatePos();
+    s32 UpdateBar();
+};
+void Appear_A7A94::UpdatePos() {
+    paf::PhWidget *p = widget;
     if (p == 0) return;
-    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 *szp = (vec4 *)&p->unk320;
     vec4 sz = *szp;
-    u32 fl = *(u32 *) (self + 0xB64);
-    if (fl & 1) *(float *) (self + 0xB70) = sz.x * 0.5f;
-    else if (fl & 2) *(float *) (self + 0xB70) = -sz.x * 0.5f;
-    if (fl & 0x20) *(float *) (self + 0xB74) = sz.y * 0.5f;
-    else if (fl & 0x10) *(float *) (self + 0xB74) = -sz.y * 0.5f;
-    if (fl & 0x200) *(float *) (self + 0xB78) = sz.z * 0.5f;
-    else if (fl & 0x100) *(float *) (self + 0xB78) = -sz.z * 0.5f;
+    u32 fl = flagsB64;
+    if (fl & 1) txB70 = sz.x * 0.5f;
+    else if (fl & 2) txB70 = -sz.x * 0.5f;
+    if (fl & 0x20) tyB74 = sz.y * 0.5f;
+    else if (fl & 0x10) tyB74 = -sz.y * 0.5f;
+    if (fl & 0x200) tzB78 = sz.z * 0.5f;
+    else if (fl & 0x100) tzB78 = -sz.z * 0.5f;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
@@ -1777,17 +1793,16 @@ struct K4D9C { float v; };
 struct K4D9Cb { float v, pad[3]; };
 extern "C" const K4D9C D_001305FC = {0.5f};
 extern "C" const K4D9Cb D_00130600 = {1.0f, {0.0f, 0.0f, 0.0f}};
-extern "C" s32 func_00104D9C(s32 s) {
-    char *self = (char *) s;
+s32 Appear_A7A94::UpdateBar() {
     vec4 v;
-    ((int (*)(void *, int, void *)) func_000694FC)(self + 0x20, 0x12, &v);
-    vec4 a(v.x * (*(float *) (self + 0xB60) * D_001305FC.v - D_001305FC.v), 0.0f, 0.0f, D_00130600.v);
-    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x10, *(const vec4 *)(&a));
-    a.x = v.x * *(float *) (self + 0xB60);
+    ((int (*)(void *, int, void *)) func_000694FC)(&prim20, 0x12, &v);
+    vec4 a(v.x * (fB60 * D_001305FC.v - D_001305FC.v), 0.0f, 0.0f, D_00130600.v);
+    prim7A0.SetStyle(0x10, *(const vec4 *)(&a));
+    a.x = v.x * fB60;
     a.y = v.y;
     a.z = v.z;
     a.w = D_00130600.v;
-    ((paf::PhSPrim *)(self + 0x7A0))->SetStyle(0x12, *(const vec4 *)(&a));
+    prim7A0.SetStyle(0x12, *(const vec4 *)(&a));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104D9C);

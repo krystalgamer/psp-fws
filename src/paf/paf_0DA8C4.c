@@ -421,16 +421,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhCamera16SetVirtualScreenEfff);
 #else
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
-    void *arg0 = (void *) this;
-    float fparg0 = (float) cxxp1;
-    float fparg1 = (float) cxxp2;
-    float fparg2 = (float) cxxp3;
-    ((struct PafCameraObj *) arg0)->f330 = fparg0;
-    ((struct PafCameraObj *) arg0)->f334 = fparg1;
-    if (fparg2 > 0.0f) {
-        ((struct PafCameraObj *) arg0)->f338 = fparg2;
+    f330 = cxxp1;
+    f334 = cxxp2;
+    if (cxxp3 > 0.0f) {
+        f338 = cxxp3;
     }
-    func_000DB628((s32) arg0);
+    func_000DB628((s32) this);
 }
 #endif
 

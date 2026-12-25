@@ -3893,7 +3893,7 @@ void func_0002A4E4(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), (const u16 *)arg2, func_00031DB0(arg2));
 }
 #endif
 
@@ -3902,30 +3902,30 @@ void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), (const u16 *)arg2, func_00031DB0(arg2));
 }
 #else
 void func_0002CB34(s32 arg0, s32 *arg1, M2C_UNK arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002CD9C(arg0, temp_s0 + 0x6C, arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, temp_s0 + 0x6C, (const u16 *)arg2, func_00031DB0(arg2));
 }
 #endif
 
 void func_0002CB8C(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002CD9C(arg0, arg1, arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, arg1, (const u16 *)arg2, func_00031DB0(arg2));
 }
 
 void func_0002CBE0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002CD9C(arg0, arg1, arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, arg1, (const u16 *)arg2, func_00031DB0(arg2));
 }
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CC34);
 #else
 void func_0002CC34(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    func_0002CD9C(arg0, *arg1 + (0x64 + LAYOUT_282_P8), arg2, arg3);
+    func_0002CD9C(arg0, *arg1 + (0x64 + LAYOUT_282_P8), (const u16 *)arg2, arg3);
 }
 #endif
 
@@ -3933,16 +3933,16 @@ void func_0002CC34(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8psjsnameC1ERK11PSJSContextPKti);
 #else
 psjsname::psjsname(PSJSContext const &ctx, unsigned short const *s, int len) {
-    func_0002CD9C((s32) this, (s32) ctx.impl + (0x64 + LAYOUT_282_P8), (s32) s, len);
+    func_0002CD9C((s32) this, (s32) ctx.impl + (0x64 + LAYOUT_282_P8), s, len);
 }
 #endif
 
 void func_0002CC74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0002CD9C(arg0, arg1, arg2, arg3);
+    func_0002CD9C(arg0, arg1, (const u16 *)arg2, arg3);
 }
 
 void func_0002CC90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0002CD9C(arg0, arg1, arg2, arg3);
+    func_0002CD9C(arg0, arg1, (const u16 *)arg2, arg3);
 }
 
 void func_0002CCAC(u32 arg0) {
@@ -4003,9 +4003,8 @@ struct Iter_2CD9C {
 };
 extern "C" void func_0002C93C(psjsname_impl_2CD9C *, s32, const u16 *, s32);
 extern "C" s32 func_0002CF00(s32, s32 *);
-void func_0002CD9C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
+void func_0002CD9C(s32 arg0, s32 arg1, const u16 *str, s32 arg3) {
     psjsname_impl_2CD9C **self = (psjsname_impl_2CD9C **)arg0;
-    const u16 *str = (const u16 *)arg2;
     if (str == 0 || *str == 0) {
         *self = 0;
         return;

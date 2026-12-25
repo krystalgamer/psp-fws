@@ -863,6 +863,7 @@ typedef struct Mp4PlaylistMgr {
     s32 Method_2957C(const void *key, s32 *out);
     s32 Method_29694();
     void Method_29768(const char *path);
+    void Method_29910(const char *path);
     void Method_29EAC(void **a1);
 #endif
 } Mp4PlaylistMgr;

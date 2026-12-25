@@ -1846,8 +1846,8 @@ extern void *D_00139804;
 extern "C" void func_0007B134();
 
 void func_0007B134() {
-    FreeArr_78150 *s = (FreeArr_78150 *)D_00139804;
-    if (__builtin_expect(s != 0, 0)) { func_000781BC(s); ::operator delete(s); }
+    void *s = D_00139804;
+    if (__builtin_expect(s != 0, 0)) { func_000781BC((FreeArr_78150 *)s); ::operator delete(s); }
     D_00139804 = 0;
 }
 

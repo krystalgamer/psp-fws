@@ -284,8 +284,8 @@ public:
     bool unk330;
     u8 pad331[3];
     float unk334;
-    paf::PhWidget *unk338;
-    paf::PhWidget *unk33C;
+    paf::PhLabelText *unk338;
+    paf::PhLabelText *unk33C;
     void Method_14D7C();
 };
 #endif

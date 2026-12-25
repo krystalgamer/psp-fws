@@ -4294,7 +4294,7 @@ struct View_A614 {
     ImageMode mode = attr->mode38; \
     ImgBufExt_A614 bext = (img)->GetBufExt(); \
     new (mem) paf::Surface( \
-        (self)->pool1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
+        (self)->unk1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000C8BC)(&(tex), (paf::Surface *)mem); \
     paf::Surface *s = (tex).ptr; \
     s32 order = attr->order3C; \
@@ -4309,10 +4309,10 @@ struct View_A614 {
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
                 break; \
             } \
             if (clut.ptr != 0) { \
@@ -4336,7 +4336,7 @@ struct View_A614 {
     ImageMode mode = attr->mode38; \
     ImgBufExt_A614 bext = (img)->GetBufExt(); \
     new (mem) paf::Surface( \
-        (self)->pool1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
+        (self)->unk1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000C8BC)(&(tex), (paf::Surface *)mem); \
     paf::Surface *s = (tex).ptr; \
     s32 order = attr->order3C; \
@@ -4351,11 +4351,11 @@ struct View_A614 {
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
                 if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->pool1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
                 if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
                 break; \
             } \
@@ -4371,7 +4371,7 @@ struct View_A614 {
 
 
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v, s32 node) {
-    const View_A614 *self = (const View_A614 *)self_v;
+    const paf::View *self = self_v;
     if (PAF_Resource_DOMGetNodeType((Unk_scePaf_D6CD39AF_0 *)node) != 0x401) {
         return paf::SurfaceRCPtr<paf::Surface>(0);
     }
@@ -4389,12 +4389,12 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
     void *buf;
     u32 size;
     if (self->f1E0 != 0) {
-        func_0003FBFC(self->res50, node, &buf, &size);
+        func_0003FBFC((void *)self->resource, node, &buf, &size);
     } else if (self->res54 != 0) {
-        func_00034F6C(self->res50, self->res54, node, &tag[0], &buf, &size);
+        func_00034F6C((void *)self->resource, (void *)self->res54, node, &tag[0], &buf, &size);
     } else {
         void *handle;
-        func_00041A04((s32 *)self->res50, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
+        func_00041A04((s32 *)self->resource, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
         rel.fn = (void (*)(void *))func_0000ADB8;
         rel.arg = handle;
     }

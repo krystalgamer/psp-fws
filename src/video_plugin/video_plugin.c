@@ -2630,60 +2630,6 @@ struct Fw2CFC {
     bool b8C;
 };
 
-struct Wid2CFC : public paf::PhWidget {
-    void Show() {
-        unk1FE = 1;
-        unk1FF = 1;
-        UpdateCameras();
-    }
-};
-
-struct PageCtl2CFC {
-    void **vt;
-    paf::View *view;
-    s32 f08;
-    void *page;
-    bool opened;
-    u8 pad11[3];
-    Wid2CFC *w14;
-    bool b18;
-
-    s32 IsOpen();
-    void Activate() {
-        if (IsOpen() == 0) {
-            ((void (*)(PageCtl2CFC *))vt[5])(this);
-            if (view != 0 && page != 0) {
-                view->PageActivate(page);
-            }
-        }
-    }
-
-    void Open() {
-        if (!opened) {
-            if (view != 0 && page != 0) {
-                view->PageOpen(page, 0, 0);
-            }
-            opened = true;
-            ((void (*)(PageCtl2CFC *))vt[3])(this);
-        }
-        if (b18) {
-            Activate();
-        }
-    }
-
-    void Show() {
-        if (opened) {
-            Wid2CFC *w = w14;
-            if (__builtin_expect(w != 0, 0)) {
-                w->Show();
-                if (b18) {
-                    Activate();
-                }
-            }
-        }
-    }
-};
-
 extern s32 D_00045A1C;
 extern u8 D_00045A20;
 extern s32 D_00045A24;
@@ -2721,7 +2667,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                 func_0000C780((VideoStateObj *)(D_00045A38), 1);
             }
         }
-        PageCtl2CFC *p74 = (PageCtl2CFC *)D_00045A74;
+        PageCtl *p74 = D_00045A74;
         Fw2CFC *fw = (Fw2CFC *)paf::Framework::Instance();
         bool old8C = fw->b8C;
         fw->b8C = false;
@@ -2744,7 +2690,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                     func_0000D8C0((VideoPlayerCtrl *) D_00045A38);
                 }
                 if (D_00045A3C != 0) {
-                    ((PageCtl2CFC *)D_00045A3C)->Activate();
+                    D_00045A3C->Activate();
                     func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
                 }
                 if (p74 != 0) {
@@ -2766,8 +2712,8 @@ extern "C" s32 func_00002CFC(s32 mode) {
                         func_0000D8C0((VideoPlayerCtrl *) D_00045A38);
                     }
                     if (D_00045A3C != 0) {
-                        ((PageCtl2CFC *)D_00045A3C)->Open();
-                        ((PageCtl2CFC *)D_00045A3C)->Show();
+                        D_00045A3C->Open();
+                        D_00045A3C->Show();
                         func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
                     }
                     if (p74 != 0) {
@@ -2793,8 +2739,8 @@ extern "C" s32 func_00002CFC(s32 mode) {
                 func_0000D8C0((VideoPlayerCtrl *) D_00045A38);
             }
             if (D_00045A3C != 0) {
-                ((PageCtl2CFC *)D_00045A3C)->Open();
-                ((PageCtl2CFC *)D_00045A3C)->Show();
+                D_00045A3C->Open();
+                D_00045A3C->Show();
                 func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
             }
             if (p74 != 0) {
@@ -2811,7 +2757,7 @@ extern "C" s32 func_00002CFC(s32 mode) {
                 func_0000D8C0((VideoPlayerCtrl *) D_00045A38);
             }
             if (D_00045A3C != 0) {
-                ((PageCtl2CFC *)D_00045A3C)->Activate();
+                D_00045A3C->Activate();
                 func_00001D88((struct Obj1D88 *)D_00045A3C, 0);
             }
             if (p74 != 0) {

@@ -67,6 +67,7 @@ struct Appear_104 : public PhAppear_Base_A6 {
     virtual void key_anchor();
     Appear_104(void *a1);
     void SetSize(const vec4 &v);
+    void UpdatePos();
 };
 
 Appear_104::Appear_104(void *a1)
@@ -356,19 +357,18 @@ void func_00077B8C(struct PafAppearE60 *arg0, float fparg0) {
 extern "C" void func_00077BAC(char *p, float x);
 extern "C" void func_00077BAC(char *p, float x) { *(float *)(p + 0xE64) = x; func_00077CFC((s32) p); }
 
-extern "C" void func_0008E568(void *s) {
-    char *self = (char *) s;
-    char *p = *(char **) (self + 4);
+void Appear_104::UpdatePos() {
+    paf::PhWidget *p = (paf::PhWidget *) this->id;
     if (p == 0) return;
-    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 *szp = (vec4 *) &p->unk320;
     vec4 sz = *szp;
-    u32 fl = *(u32 *) (self + 0xE68);
-    if (fl & 1) *(float *) (self + 0xE70) = sz.x * 0.5f;
-    else if (fl & 2) *(float *) (self + 0xE70) = -sz.x * 0.5f;
-    if (fl & 0x20) *(float *) (self + 0xE74) = sz.y * 0.5f;
-    else if (fl & 0x10) *(float *) (self + 0xE74) = -sz.y * 0.5f;
-    if (fl & 0x200) *(float *) (self + 0xE78) = sz.z * 0.5f;
-    else if (fl & 0x100) *(float *) (self + 0xE78) = -sz.z * 0.5f;
+    u32 fl = (u32) this->fE68;
+    if (fl & 1) this->fE70.x = sz.x * 0.5f;
+    else if (fl & 2) this->fE70.x = -sz.x * 0.5f;
+    if (fl & 0x20) this->fE70.y = sz.y * 0.5f;
+    else if (fl & 0x10) this->fE70.y = -sz.y * 0.5f;
+    if (fl & 0x200) this->fE70.z = sz.z * 0.5f;
+    else if (fl & 0x100) this->fE70.z = -sz.z * 0.5f;
 }
 
 struct Obj_77CFC {

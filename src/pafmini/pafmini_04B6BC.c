@@ -664,28 +664,27 @@ PafDeque_4C7B0::~PafDeque_4C7B0() {
 }
 
 extern "C" void func_0004C958(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {
-    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) d;
     u32 newCount = (u32) newCount_s;
-    if (newCount > self->numBlocks * 8) {
+    if (newCount > d->unk4 * 8) {
         u32 newBlocks = (newCount + 7) >> 3;
         PafDequeElem_4C7B0 **nb = new PafDequeElem_4C7B0 *[newBlocks];
-        if (self->numBlocks != 0) {
-            sce_paf_private_memcpy(nb, self->blocks, self->numBlocks * 4);
+        if (d->unk4 != 0) {
+            sce_paf_private_memcpy(nb, d->blocks, d->unk4 * 4);
         }
-        for (u32 i = self->numBlocks; i < newBlocks; i++) {
+        for (u32 i = d->unk4; i < newBlocks; i++) {
             nb[i] = new PafDequeElem_4C7B0[8](owner);
         }
-        PafDequeElem_4C7B0 **old = self->blocks;
-        self->blocks = nb;
+        char **old = d->blocks;
+        d->blocks = (char **) nb;
         delete[] old;
-        self->numBlocks = newBlocks;
+        d->unk4 = newBlocks;
     }
-    for (u32 i = newCount; i < self->count; i++) {
-        PafDequeElem_4C7B0 *e = &self->blocks[i >> 3][i & 7];
+    for (u32 i = newCount; i < d->count; i++) {
+        PafDequeElem_4C7B0 *e = &((PafDequeElem_4C7B0 **) d->blocks)[i >> 3][i & 7];
         func_00066F64((char *) e, 0);
         func_00050290((Unk_func_0004F5D4_0 *) e, 0);
     }
-    self->count = newCount;
+    d->count = newCount;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C7B0);

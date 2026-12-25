@@ -7124,7 +7124,7 @@ void func_0002A094(s32 arg0);
 s32 func_0002A0B0(s32 arg0, s32 arg1);
 s32 func_0002A0B8(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_0002A0C0(s32, s32, s32, s32);
+void func_0002A0C0(s32, s32, const u16 *, s32);
 #else
 s32 func_0002A0C0(s32, s32, s32, s32);
 #endif
@@ -7194,7 +7194,11 @@ u16 *func_0002F084(u16 *d, u16 *s);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
+#if FW_VERSION == 100
+s32 func_0003032C(s32 *);
+#else
 s32 func_0003032C(s32);
+#endif
 void func_000303B0(s32, PSJSValueImpl *);
 s32 func_00031854(void);
 s32 func_00031884(void);

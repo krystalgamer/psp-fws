@@ -1581,7 +1581,7 @@ void func_0000DCC0(Unk_D_0003089C *m) {
     }
     if (m->unkC0 == 0) {
         VmMainC0 *c = (VmMainC0 *) operator new(sizeof(VmMainC0));
-        func_0001C6D8((VshMainObj *)c, m->view->unk1B4);
+        func_0001C6D8((VshMainObj *)c, (s32)m->view->unk1B4);
         c->unk0 = id;
         m->unkC0 = c;
     } else if (m->unkC0->unk0 != id) {

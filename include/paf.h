@@ -691,6 +691,9 @@ public:
 class PhCamera : public PhWidget {
 public:
     void SetVirtualScreen(float, float, float);
+    float f330;
+    float f334;
+    float f338;
 };
 
 class PhXmBar : public PhWidget {
@@ -788,6 +791,8 @@ public:
     void SetVScroll(paf::PhScroll *);
 };
 
+class SurfacePool;
+
 class View {
 public:
     /* an argument of a page event handler */
@@ -846,7 +851,8 @@ public:
 #endif
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
-    u8 unk54[0x90 - 0x54];
+    s32 res54;                      /* 0x54 (1.00) */
+    u8 unk58[0x90 - 0x58];
     s32 unk90;                      /* 0x90 (1.00; osk_plugin: cleared on setup) */
     s32 unk94;                      /* 0x94 (1.00) */
     s32 sound98;                    /* 0x98 (1.00; osk_plugin: a GetSound() handle) */
@@ -862,9 +868,10 @@ public:
     u8 unkD4[0xEC - 0xD4];
     void *psjsNode;                 /* 0xEC (1.00) */
     u8 unkF0[0x1B4 - 0xF0];
-    s32 unk1B4;                     /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
+    SurfacePool *unk1B4;            /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
     u8 unk1B8;                      /* 0x1B8 (1.00), 0x1C0 (2.82) */
-    u8 unk1B9[0x1C8 - 0x1B9];
+    u8 unk1B9[0x1C4 - 0x1B9];
+    u32 flags1C4;                   /* 0x1C4 (1.00) */
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     u8 unk1D0;
@@ -872,6 +879,7 @@ public:
     void *unk1D4;                   /* 0x1D4 */
     void (*pageActivated)(View *, void *);  /* 0x1D8 (1.00): called after PageActivate */
     void (*pageClosed)(View *, void *);     /* 0x1DC (1.00): called after PageClose */
+    s32 f1E0;                               /* 0x1E0 (1.00) */
     static void Unload(paf::View*, void (*)(char const*));
     static void Unload(char const*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);

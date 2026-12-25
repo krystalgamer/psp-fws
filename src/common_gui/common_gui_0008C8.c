@@ -392,8 +392,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 
 #if FW_VERSION < 350
 int vsh::MessageDialog::HideDelete() {
-    s32 *arg0 = (s32 *) this;
-    return ((paf::MessageBox *) (*arg0))->paf::MessageBox::HideDelete();
+    return box->paf::MessageBox::HideDelete();
 }
 #endif
 
@@ -445,9 +444,8 @@ void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 ar
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
 void vsh::MessageDialog::SetDeleteHandler(void (*fn)(void *), void *arg) {
-    struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0 = (struct Unk_sceVshCommonGui_88F5E3A8_0 *) this;
-    arg0->unk14 = (s32) arg;
-    arg0->unkC = (s32) fn;
+    deleteArg = arg;
+    deleteHandler = fn;
 }
 #endif
 
