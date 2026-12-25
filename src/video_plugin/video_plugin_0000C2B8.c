@@ -4348,12 +4348,12 @@ void func_00012CA0(s32 a0, void *a1) {
     if (a1 != 0) func_00012B54((s32)a1, (s32 *)a0);
 }
 
-void func_00012CCC(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn6C)(arg0, 6, 9);
+void func_00012CCC(VideoPluginVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 9);
 }
 
-void func_00012CF4(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn6C)(arg0, 6, 3);
+void func_00012CF4(VideoPluginVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 3);
 }
 
 void func_00012D1C(s32 view) {
