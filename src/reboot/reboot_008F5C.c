@@ -5,6 +5,56 @@
 #include "k1.h"
 #include "reboot_decls.h"
 
+/* finds the mounted unit of an iob */
+static inline s32 iob2unit(SceIoIob *iob, UFatUnit **out) {
+    s32 unitNum = iob->i_unit;
+    UFatUnit *unit;
+
+    if (unitNum < 0 || unitNum >= D_0001733C) {
+        Kprintf(D_000155A8, D_000155D4, unitNum);
+        return 0x80010018;
+    }
+    unit = &D_00017340[unitNum];
+    if (!(unit->flags & 1)) {
+        return 0x80020321;
+    }
+    *out = unit;
+    return 0;
+}
+
+/* writes the free cluster count and the search start to the FSInfo sector */
+static inline void sync_fsinfo(UFatUnit *unit) {
+    s32 info[2];
+
+    if (unit->fsInfoSector != 0) {
+        info[0] = unit->freeCount;
+        info[1] = unit->nextFree;
+        func_00009638(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, info, sizeof(info));
+    }
+}
+
+/* takes a node off the list of open nodes */
+static inline void node_detach(UFatNode *node) {
+    if (node != NULL) {
+        UFatNode *next = node->next;
+        UFatNode *prev = node->prev;
+
+        node->unit->nodeCount--;
+        if (next != NULL) {
+            next->prev = prev;
+        } else {
+            D_00017348 = prev;
+        }
+        if (node->prev != NULL) {
+            node->prev->next = next;
+        } else {
+            D_00017344 = next;
+        }
+        node->next = D_0001734C;
+        D_0001734C = node;
+    }
+}
+
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006538);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152C4);
@@ -547,51 +597,87 @@ s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007D24);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00007E50(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
+    UFatUnit *unit;
+    UFatNode *node;
+    s32 dirCluster;
+    s32 ret;
+
+    ret = iob2unit(iob, &unit);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00009D98(&node, unit, path, &dirCluster);
+    if (ret < 0) {
+        if (ret == 0x80010002 && (flags & 0x200) && dirCluster >= 0) {
+            return func_0000A0E0(iob, path, flags, mode, unit, dirCluster);
+        }
+        return ret;
+    }
+    if (node->dirent.attr & 0x10) {
+        node_detach(node);
+        return 0x80010015;
+    }
+    if (flags & 2) {
+        if (node->dirent.attr & 1) {
+            node_detach(node);
+            return 0x80020142;
+        }
+        if (unit->flags & 2) {
+            node_detach(node);
+            return 0x8001001E;
+        }
+        if (flags & 0x400) {
+            func_00009BC8(unit, node->startCluster);
+            node->curCluster = 0;
+            node->startCluster = 0;
+            node->size = 0;
+            ret = func_0000A2AC(node, 0);
+            if (ret < 0) {
+                return ret;
+            }
+        }
+        if (flags & 0x100) {
+            node->pos = node->size;
+            node->curCluster = -1;
+        }
+        ret = func_000099D0(unit);
+        if (ret < 0) {
+            node_detach(node);
+            return ret;
+        }
+        sync_fsinfo(unit);
+    }
+    if (flags & 0x800) {
+        node_detach(node);
+        return 0x80010011;
+    }
+    iob->i_private = node;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007E50);
+#endif
 
 s32 func_00008268(SceIoIob *iob) {
-    RebootFatNode *node = (RebootFatNode *)(iob->i_private);
-    void **prev;
-    void **prev2;
-    void *next;
-    RebootFatUnit *owner;
-    UFatUnit *u;
-    u32 buf[2];
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit;
     s32 ret;
 
     if (node->dirty != 0) {
-        u = (UFatUnit *)node->owner;
-        ret = func_000099D0(u);
-        if (ret < 0)
+        unit = node->unit;
+        ret = func_000099D0(unit);
+        if (ret < 0) {
             return ret;
-        if (((RebootFatUnit *)u)->fsInfoSec != 0) {
-            buf[0] = ((RebootFatUnit *)u)->freeClusters;
-            buf[1] = ((RebootFatUnit *)u)->nextFree;
-            func_00009638(u, (((RebootFatUnit *)u)->fsInfoSec << ((RebootFatUnit *)u)->shift) + 0x1E8, buf, 8);
         }
+        sync_fsinfo(unit);
         ret = func_0000A2AC(node, -1);
-        if (ret < 0)
+        if (ret < 0) {
             return ret;
-    }
-    if (node != NULL) {
-        owner = (RebootFatUnit *)(node->owner);
-        next = node->next;
-        prev = node->prev;
-        owner->refCount = (s32) (owner->refCount - 1);
-        if (next != NULL) {
-            ((RebootFatNode *)next)->prev = prev;
-        } else {
-            D_00017348 = prev;
         }
-        prev2 = node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        node->next = (void *) D_0001734C;
-        D_0001734C = node;
     }
+    node_detach(node);
     return 0;
 }
 
@@ -650,8 +736,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008368);
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008444);
 
 #if FW_VERSION == 100
-extern s32 D_0001733C;
-extern UFatUnit *D_00017340;
 extern UFatBuf *D_00017350;
 s32 func_0000E178(void);
 
@@ -705,7 +789,7 @@ s32 func_00008E70(void) {
     return 0;
 }
 
-void func_00008E78(s32 *iob, const char *path, s32 flags, s32 mode) {
+void func_00008E78(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
     func_0000E028();
     func_00007E50(iob, path, flags, mode);
 }
@@ -785,34 +869,9 @@ s32 func_0000917C(s32 arg0, s32 arg1) {
     return temp_s1;
 }
 
-s32 func_000091C4(struct Unk_func_000091C4_0 *arg0) {
-    void **temp_a2;
-    void **temp_v0;
-    struct Unk_func_000091C4_temp_a0 *temp_a0;
-    struct Unk_func_000091C4_temp_a1 *temp_a1;
-    struct Unk_func_000091C4_temp_a3 *temp_a3;
-
+s32 func_000091C4(SceIoIob *iob) {
     func_0000E028();
-    temp_a0 = arg0->unk10;
-    if (temp_a0 != NULL) {
-        temp_a3 = temp_a0->unk8;
-        temp_a1 = temp_a0->unk0;
-        temp_a2 = temp_a0->unk4;
-        temp_a3->unk8 = (s32) (temp_a3->unk8 - 1);
-        if (temp_a1 != NULL) {
-            temp_a1->unk4 = temp_a2;
-        } else {
-            D_00017348 = temp_a2;
-        }
-        temp_v0 = temp_a0->unk4;
-        if (temp_v0 != NULL) {
-            *temp_v0 = temp_a1;
-        } else {
-            D_00017344 = temp_a1;
-        }
-        temp_a0->unk0 = (void *) D_0001734C;
-        D_0001734C = temp_a0;
-    }
+    node_detach(iob->i_private);
     func_0000E028();
     return 0;
 }
@@ -1130,9 +1189,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D10);
 #endif
 
 #if FW_VERSION == 100
-extern void *D_00017344;
-extern void **D_00017348;
-extern void *D_0001734C;
 s32 func_00006538(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
 s32 func_00007350(UFatUnit *unit, s32 cluster);
 
@@ -1145,16 +1201,16 @@ static inline UFatNode *node_alloc_na(UFatUnit *unit, s32 dirCluster) {
     bzero(node, sizeof(UFatNode));
     node->unit = unit;
     unit->nodeCount++;
-    node->prev = (UFatNode *)D_00017348;
+    node->prev = D_00017348;
     node->curCluster = dirCluster;
     node->startCluster = dirCluster;
     if (D_00017348 != NULL) {
-        ((UFatNode *)D_00017348)->next = node;
+        D_00017348->next = node;
     } else {
         D_00017344 = node;
     }
-    D_00017348 = (void **)node;
-    ((void ***)node)[0] = NULL;
+    D_00017348 = node;
+    node->next = NULL;
     return node;
 }
 
@@ -1345,38 +1401,18 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A52C);
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_0001733C;
-extern UFatUnit *D_00017340;
-extern char D_000155A8[];
-extern char D_000155D4[];
 s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 s32 func_0000CA14(UFatNode *node);
 s32 func_00009BC8(UFatUnit *unit, u32 cluster);
 s32 func_000099D0(UFatUnit *unit);
 s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size);
 
-static inline s32 iob2unit_v100(SceIoIob *iob, UFatUnit **out) {
-    s32 unitNum = iob->i_unit;
-    UFatUnit *unit;
-
-    if (unitNum < 0 || unitNum >= D_0001733C) {
-        Kprintf(D_000155A8, D_000155D4, unitNum);
-        return 0x80010018;
-    }
-    unit = &D_00017340[unitNum];
-    if (!(unit->flags & 1)) {
-        return 0x80020321;
-    }
-    *out = unit;
-    return 0;
-}
-
 s32 func_0000A654(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
 
-    ret = iob2unit_v100(iob, &unit);
+    ret = iob2unit(iob, &unit);
     if (ret < 0) {
         return ret;
     }
@@ -1408,26 +1444,7 @@ s32 func_0000A654(SceIoIob *iob, const char *path){
     }
     ret = 0;
 detach:
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = node->next;
-        void **prev = (void **)node->prev;
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = (void **)node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     return ret;
 }
 #else
@@ -1445,7 +1462,7 @@ s32 func_0000ABCC(SceIoIob *iob, const char *path){
     const char *p;
     s32 ret;
 
-    ret = iob2unit_v100(iob, &unit);
+    ret = iob2unit(iob, &unit);
     if (ret < 0) {
         return ret;
     }
@@ -1508,26 +1525,7 @@ next:
     }
     ret = 0;
 detach:
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = node->next;
-        void **prev = (void **)node->prev;
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = (void **)node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     {
         s32 r = func_000099D0(unit);
         if (r < 0) {
@@ -1546,34 +1544,14 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ABCC);
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_0001733C;
-extern UFatUnit *D_00017340;
-extern char D_000155A8[];
-extern char D_000155D4[];
 s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
-
-static inline s32 iob2unit_dopen(SceIoIob *iob, UFatUnit **out) {
-    s32 unitNum = iob->i_unit;
-    UFatUnit *unit;
-
-    if (unitNum < 0 || unitNum >= D_0001733C) {
-        Kprintf(D_000155A8, D_000155D4, unitNum);
-        return 0x80010018;
-    }
-    unit = &D_00017340[unitNum];
-    if (!(unit->flags & 1)) {
-        return 0x80020321;
-    }
-    *out = unit;
-    return 0;
-}
 
 s32 func_0000AE8C(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
     s32 ret;
 
-    ret = iob2unit_dopen(iob, &unit);
+    ret = iob2unit(iob, &unit);
     if (ret < 0) {
         Kprintf("lfatfs.c:%s:iob2unit failed\n", "ufat_dopen");
         return ret;
@@ -1586,26 +1564,7 @@ s32 func_0000AE8C(SceIoIob *iob, const char *path){
         iob->i_private = node;
         return 0;
     }
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = node->next;
-        void **prev = (void **)node->prev;
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = (void **)node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     return 0x80010014;
 }
 #else
@@ -1684,7 +1643,7 @@ s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat){
     if (stat == NULL) {
         return 0x80010016;
     }
-    ret = iob2unit_dopen(iob, &unit);
+    ret = iob2unit(iob, &unit);
     if (ret < 0) {
         return ret;
     }
@@ -1693,26 +1652,7 @@ s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat){
         return ret;
     }
     func_0000C244(unit, (const u8 *)&node->dirent, stat);
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = node->next;
-        void **prev = (void **)node->prev;
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = (void **)node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     return 0;
 }
 #else
@@ -1748,7 +1688,7 @@ s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
     if (stat == NULL) {
         return 0x80010016;
     }
-    ret = iob2unit_dopen(iob, &unit);
+    ret = iob2unit(iob, &unit);
     if (ret < 0) {
         return ret;
     }
@@ -1810,26 +1750,7 @@ s32 func_0000B284(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
     }
     ret = 0;
 detach:
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = node->next;
-        void **prev = (void **)node->prev;
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = (void **)node->prev;
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     return ret;
 }
 #else
@@ -2286,16 +2207,16 @@ static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
     bzero(node, sizeof(UFatNode));
     node->unit = unit;
     unit->nodeCount++;
-    node->prev = (UFatNode *)D_00017348;
+    node->prev = D_00017348;
     node->curCluster = dirCluster;
     node->startCluster = dirCluster;
     if (D_00017348 != NULL) {
-        ((UFatNode *)D_00017348)->next = node;
+        D_00017348->next = node;
     } else {
         D_00017344 = node;
     }
-    D_00017348 = (void **)node;
-    ((void ***)node)[0] = NULL;
+    D_00017348 = node;
+    node->next = NULL;
     return node;
 }
 
@@ -2332,26 +2253,7 @@ s32 func_0000C7EC(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outClus
             *outOff = (dirCluster == 0) ? node->pos : node->clusterOff;
         }
     }
-    if (node != NULL) {
-        void *owner = node->unit;
-        void *next = *(void **)node;
-        void **prev = ((void ***)node)[1];
-        void **prev2;
-        ((UFatUnit *)owner)->nodeCount--;
-        if (next != NULL) {
-            ((void ***)next)[1] = prev;
-        } else {
-            D_00017348 = prev;
-        }
-        prev2 = ((void ***)node)[1];
-        if (prev2 != NULL) {
-            *prev2 = next;
-        } else {
-            D_00017344 = next;
-        }
-        *(void **)node = D_0001734C;
-        D_0001734C = node;
-    }
+    node_detach(node);
     return ret;
 }
 #else

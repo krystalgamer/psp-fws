@@ -15,25 +15,6 @@ typedef struct {
 } SceElf32PspRel;
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
-typedef struct RebootFatNode {
-    void *next;
-    void **prev;
-    void *owner;
-    u8 padC[0x44];
-    s32 dirty;
-} RebootFatNode;
-
-typedef struct RebootFatUnit {
-    u8 pad0[8];
-    s32 refCount;
-    u8 padC[0x18];
-    s32 shift;
-    u8 pad28[0x30];
-    s32 fsInfoSec;
-    u32 freeClusters;
-    u32 nextFree;
-} RebootFatUnit;
-
 typedef struct RebootPart {
     u8 pad0[8];
     s32 **iob;
@@ -560,9 +541,18 @@ extern s32 D_00015274;
 extern s32 D_00015278;
 extern void *D_00015280;
 extern s32 (*D_00015464)(s32, u32);
-extern void *D_00015474;
-extern void **D_00015478;
-extern void *D_0001547C;
+extern s32 D_0001546C; /* unit count */
+extern UFatUnit *D_00015470; /* unit array */
+extern UFatNode *D_00015474; /* open nodes: first */
+extern UFatNode *D_00015478; /* open nodes: last */
+extern UFatNode *D_0001547C; /* free nodes */
+extern char D_0001390C[];
+extern char D_00013938[];
+s32 func_00008C68(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
+s32 func_00008FB0(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster);
+s32 func_000084F8(UFatUnit *unit, s32 offset, const void *buf, s32 size);
+s32 func_000088A0(UFatUnit *unit);
+s32 func_0000917C(UFatNode *node, s32 newClus);
 extern u32 D_00015494;
 extern char D_00013628[];
 extern u16 D_0002CD1C[];
@@ -675,13 +665,13 @@ s32 func_00006230(void);
 s32 func_00006290(s32 a0, s32 a1);
 s32 func_00006968(const u8 *a, const char *b);
 M2C_UNK func_000069D4(UFatNode *node, u8 *buf, s32 len, s32 isDir);
-s32 func_00006E34(s32 *iob, const char *path, s32 flags, s32 mode);
+s32 func_00006E34(SceIoIob *iob, const char *path, s32 flags, s32 mode);
 s32 func_0000724C(SceIoIob *arg0);
 s32 func_00007428();
 s32 func_00007D00();
 s32 func_00007E4C(void);
 s32 func_00007E54(void);
-void func_00007E5C(s32 *iob, const char *path, s32 flags, s32 mode);
+void func_00007E5C(SceIoIob *iob, const char *path, s32 flags, s32 mode);
 s32 func_00007EB8(s32 arg0);
 void func_00007EF0(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00007F40(s32 arg0, s32 arg1, s32 arg2);
@@ -691,7 +681,7 @@ s32 func_00008078(s32 arg0, s32 arg1);
 s32 func_000080C0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00008118(s32 arg0, s32 arg1);
 s32 func_00008160(s32 arg0, s32 arg1);
-s32 func_000081A8(struct Unk_func_000091C4_0 *arg0);
+s32 func_000081A8(SceIoIob *iob);
 void func_00008238(s32 arg0, M2C_UNK arg1);
 void func_00008274(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_000082C0(s32 a0, s32 a1, s32 a2, s32 a3);
