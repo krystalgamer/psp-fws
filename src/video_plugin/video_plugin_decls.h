@@ -307,7 +307,6 @@ public:
     u8 unk0[8];
 };
 
-#if FW_VERSION == 100
 class CThread {
 public:
     bool Start(const char *name, int stack);
@@ -316,7 +315,6 @@ public:
     s32 unk8;
     CMutex mutex;
 };
-#endif
 
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
@@ -872,6 +870,7 @@ public:
     Class_00044140();
     Class_00044140(const char *);
 #if FW_VERSION == 100
+    bool Start(const char *name, int stack);
     virtual void v0() {}
     virtual ~Class_00044140();
     virtual void v3() {}
@@ -1310,7 +1309,8 @@ public:
     virtual void v22(); virtual void v23(); virtual void v24();
     virtual void v64(char *);
     u8 pad04[0x50];
-    u8 th54[0x3C];
+    CThread th54;
+    u8 pad68[0x3C - sizeof(CThread)];
     s32 err90;
     s32 GetErr() const { return err90; }
 };

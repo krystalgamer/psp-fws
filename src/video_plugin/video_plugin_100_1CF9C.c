@@ -115,13 +115,13 @@ Class_00043250::Class_00043250(const char *path)
     func_0002B9C0((s32) GetB3C(), (s32) &m40.m110, 0);
     func_0002B9C0((s32) GetB3C(), (s32) &m40.m124, 1);
 
-    ((CThread *) &m178)->Start(D_00043174, 0x8000);
-    ((CThread *) &m200)->Start(D_00043184, 0x8000);
-    ((CThread *) &m29C)->Start(D_00043194, 0x8000);
-    ((CThread *) &m410)->Start(D_000431A4, 0x8000);
-    ((CThread *) &m550)->Start(D_000431B4, 0x8000);
-    ((CThread *) &m40)->Start(D_000431C4, 0x8000);
-    ((CThread *) m764->th54)->Start(D_000431D4, 0x8000);
+    m178.Start(D_00043174, 0x8000);
+    m200.Start(D_00043184, 0x8000);
+    m29C.Start(D_00043194, 0x8000);
+    m410.Start(D_000431A4, 0x8000);
+    m550.Start(D_000431B4, 0x8000);
+    m40.Start(D_000431C4, 0x8000);
+    m764->th54.Start(D_000431D4, 0x8000);
 
     func_0002C3C8((VideoStateObj *)(&m178), 0x19);
     func_0002C3C8((VideoStateObj *)(&m200), 0x8);
@@ -129,7 +129,7 @@ Class_00043250::Class_00043250(const char *path)
     func_0002C3C8((VideoStateObj *)(&m410), 0x14);
     func_0002C3C8((VideoStateObj *)(&m550), 0x19);
     func_0002C3C8((VideoStateObj *)(&m40), 0x16);
-    func_0002C3C8((VideoStateObj *)(m764->th54), 0x12);
+    func_0002C3C8((VideoStateObj *)(&m764->th54), 0x12);
 done:;
 }
 #else

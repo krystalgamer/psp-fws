@@ -9137,7 +9137,7 @@ Class_00047548::Class_00047548()
     func_0002F27C(&m29C);
     func_00025874(&m418);
     func_00024B90(&m558);
-    new (m770) Class_00065060();
+    new (&m770) Class_00065060();
     new (m7B0) Class_000644E8();
 }
 #else
@@ -9156,7 +9156,7 @@ Class_00047548::~Class_00047548() {
     if (f76C != 0) delete f76C;
     if (f7AC != 0) delete f7AC;
     ((Class_000644E8 *)m7B0)->Class_000644E8::~Class_000644E8();
-    ((Class_00065060 *)m770)->Class_00065060::~Class_00065060();
+    ((Class_00065060 *)&m770)->Class_00065060::~Class_00065060();
     ((Class_00064D88 *)&m558)->Class_00064D88::~Class_00064D88();
     ((Class_00048EB0 *)&m418)->Class_00048EB0::~Class_00048EB0();
     ((Class_00048EF0 *)&m29C)->Class_00048EF0::~Class_00048EF0();
@@ -9203,7 +9203,7 @@ Class_00047548::Class_00047548(const char *path)
     func_0002F27C(&m29C);
     func_00025874(&m418);
     func_00024B90(&m558);
-    new (m770) Class_00065060();
+    new (&m770) Class_00065060();
     new (m7B0) Class_000644E8(D_00062F08);
 
     f95C = 0;
@@ -9242,8 +9242,8 @@ Class_00047548::Class_00047548(const char *path)
     if ((f95C = m200.GetErr()) != 0) goto done;
     if ((f95C = m418.GetErr()) != 0) goto done;
 
-    f76C->v6C(m770);
-    func_000266EC(m770, f76C);
+    f76C->v6C(&m770);
+    func_000266EC(&m770, f76C);
     f76C->v64(f9A0);
     func_00024324((MsvWorkerC *) &m29C, (s32) f76C);
     func_00025218((VideoStateObj *)(&m558), (s32) f76C);
@@ -9259,14 +9259,14 @@ Class_00047548::Class_00047548(const char *path)
     func_0001D340((s32) GetB3C(), (s32) m40.m150, 0);
     func_0001D340((s32) GetB3C(), (s32) m40.m164, 1);
 
-    ((CThread *) &m178)->Start(D_00062F34, 0x8000);
-    ((CThread *) &m200)->Start(D_00062F44, 0x8000);
-    ((CThread *) &m29C)->Start(D_00062F54, 0x8000);
-    ((CThread *) &m418)->Start(D_00062F64, 0x8000);
-    ((CThread *) &m558)->Start(D_00062F74, 0x8000);
-    ((CThread *) &m40)->Start(D_00062F84, 0x8000);
-    ((CThread *) m770)->Start(D_00062F94, 0x8000);
-    ((CThread *) f76C->th54)->Start(D_00062FA8, 0x8000);
+    m178.Start(D_00062F34, 0x8000);
+    m200.Start(D_00062F44, 0x8000);
+    m29C.Start(D_00062F54, 0x8000);
+    m418.Start(D_00062F64, 0x8000);
+    m558.Start(D_00062F74, 0x8000);
+    m40.Start(D_00062F84, 0x8000);
+    m770.Start(D_00062F94, 0x8000);
+    f76C->th54.Start(D_00062FA8, 0x8000);
 
     func_0001D800((VideoStateObj *)(&m178), 0x19);
     func_0001D800((VideoStateObj *)(&m200), 0x8);
@@ -9274,8 +9274,8 @@ Class_00047548::Class_00047548(const char *path)
     func_0001D800((VideoStateObj *)(&m418), 0x14);
     func_0001D800((VideoStateObj *)(&m558), 0x19);
     func_0001D800((VideoStateObj *)(&m40), 0x16);
-    func_0001D800((VideoStateObj *)(f76C->th54), 0x12);
-    func_0001D800((VideoStateObj *)(m770), 0x23);
+    func_0001D800((VideoStateObj *)(&f76C->th54), 0x12);
+    func_0001D800((VideoStateObj *)(&m770), 0x23);
 done:;
 }
 #endif

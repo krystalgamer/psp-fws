@@ -187,6 +187,15 @@ public:
     u8 unk0[8];
 };
 
+class CThread {
+public:
+    bool Start(const char *name, int stack);
+    s32 vptr_pad;
+    s32 task;
+    s32 unk8;
+    CMutex mutex;
+};
+
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class MsvQueOwner_18700 {
 public:
@@ -1078,16 +1087,16 @@ struct V76C_F7D4 {
     virtual void v68();
     virtual void v6C(void *);
     u8 pad04[0x50];
-    u8 th54[1];
-    u8 pad55[0x3A8 - 0x55];
+    CThread th54;
+    u8 pad68[0x3A8 - 0x54 - sizeof(CThread)];
     u8 f3A8[0x14];
 };
-struct SubTh40 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x110 - 0x40]; u8 m150[0x14]; u8 m164[0x14]; };
-struct SubTh178 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x88 - 0x40]; };
-struct SubTh200 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x9C - 0x40]; };
-struct SubTh29C { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x17C - 0x40]; };
-struct SubTh418 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x140 - 0x40]; };
-struct SubTh558 { u8 pad0[0x3C]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x214 - 0x40]; };
+struct SubTh40 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x110 - 0x40]; u8 m150[0x14]; u8 m164[0x14]; };
+struct SubTh178 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x88 - 0x40]; };
+struct SubTh200 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x9C - 0x40]; };
+struct SubTh29C : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x17C - 0x40]; };
+struct SubTh418 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x140 - 0x40]; };
+struct SubTh558 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x214 - 0x40]; };
 class Class_00047548 : public Class_00064400, public Base38_47548, public Class_00064420_Base {
 public:
     SubTh40 m40;
@@ -1097,7 +1106,8 @@ public:
     SubTh418 m418;
     SubTh558 m558;
     V76C_F7D4 *f76C;
-    u8 m770[0x3C];
+    CThread m770;
+    u8 pad784[0x3C - sizeof(CThread)];
     VirtDel47548 *f7AC;
     u8 m7B0[0x8];
     volatile s32 f7B8;
@@ -7650,14 +7660,9 @@ void func_00024A10(s32 arg0);
 void func_00024A2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00024A84(void);
 #if FW_VERSION == 100
-class CThread {
-public:
-    bool Start(const char *name, int stack);
-    s32 vptr_pad;
-    s32 task;
-    s32 unk8;
-    CMutex mutex;
-};
+#ifndef __cplusplus
+s32 func_00024A8C(s32, s32, s32);
+#endif
 #else
 s32 func_00024A8C(s32, s32, s32);
 #endif
