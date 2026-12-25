@@ -151,19 +151,19 @@ s32 func_00003A94(NcpPageMgr *arg0) {
 }
 
 void func_000051E4(NcpPageMgr *arg0, s32 * arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
+    arg0->view->PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 
 void func_00003AC0(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
 void func_00003ADC(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
+    arg0->view->PageClose((char const*) (arg1));
 }
 
 void func_00003AF8(NcpPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
+    arg0->view->PageRoot((char const*) (arg1));
 }
 
 Class_0000E6C0::~Class_0000E6C0() {

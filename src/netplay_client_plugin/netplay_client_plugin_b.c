@@ -716,17 +716,17 @@ void func_00002480(s32 arg0, NcpEvent *arg1) {
     }
 }
 
-void func_000024C8(s32 arg0) {
-    void **temp_v0;
+void func_000024C8(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_v0;
 
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) (-1)));
     vsh::ShowButtonNavigation_Enter((bool) 1);
     Str_00003E08 sp10 = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000E900, (const char *) &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_00006748), 0));
+    temp_v0 = arg0->FindChild((char const*) (&D_00006748), 0);
     if (temp_v0 != NULL) {
-        ((NcpWidget *)temp_v0)->vtable->vB0(temp_v0, &sp10, 0);
+        temp_v0->vfuncB0(&sp10, 0);
     }
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
 }
 
 void func_000025AC(void) {
