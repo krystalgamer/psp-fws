@@ -21,6 +21,7 @@ struct RcObj_16744 {
 struct RcPtr_16744 {
     RcObj_16744 *p;
     RcPtr_16744() { ((void (*)(s32 *, s32))func_0000C344)((s32 *)this, 0); }
+    RcPtr_16744(void *obj) { ((void (*)(RcPtr_16744 *, void *))func_0000C344)(this, obj); }
     ~RcPtr_16744() {
         if (p != 0 && --p->refCount <= 0) {
             delete p;
@@ -59,6 +60,7 @@ struct DomNode_14F44 : public PSJSObject {
     Ctx_16744 *ctx20;
     PSJSValue v24;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
     void DelAttr1(const psjsname &name);
 };
 
@@ -66,7 +68,9 @@ struct Node_16744 : public DomNode_14F44 {
     PSJSValue callbacks[7];     /* 0x28 */
     PSJSValue v44;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
     void DelAttr1(const psjsname &name);
+    void BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val);
     void ResetCallback(s32 i, s32 id);
 };
 
@@ -135,7 +139,66 @@ s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_00016744);
 #endif
 
+#if FW_VERSION == 100
+struct SurfaceObj_16744 : public PSJSObject {      /* script object that owns a surface */
+    void *surface;
+};
+
+inline void Node_16744::BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val) {
+    this->callbacks[i].Assign(*this->context, val.impl);
+    DispatchLock_16744 lock;
+    Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
+    if (w != 0) {
+        if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+            w->SetCallBack(id, handler, this->ctx20);
+        } else {
+            w->SetCallBack(id, 0, 0);
+        }
+    }
+}
+
+void Node_16744::SetAttr1(const psjsname &name, const PSJSValue &val) {
+    Ctx_16744 *ctx = this->ctx20;
+    if (name == ctx->n148) {
+        DispatchLock_16744 lock;
+        Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
+        if (w != 0) {
+            PSJSObject *obj = val.GetObject();
+            if (obj != 0 && obj->IsClass((const u16 *) &D_0016F010)) {
+                {
+                    RcPtr_16744 surf(((SurfaceObj_16744 *) obj)->surface);
+                    w->SetTex(surf, 0);
+                }
+                this->v44.Assign(*this->context, val.impl);
+            } else {
+                {
+                    RcPtr_16744 surf;
+                    w->SetTex(surf, 0);
+                }
+                this->v44 = PSJSValueImpl::NewFromPool(*this->context);
+            }
+        }
+    } else if (name == ctx->n14C) {
+        this->BindCallback(0, 0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00017270, val);
+    } else if (name == ctx->n150) {
+        this->BindCallback(1, 0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000172BC, val);
+    } else if (name == ctx->n154) {
+        this->BindCallback(2, 0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000172EC, val);
+    } else if (name == ctx->n158) {
+        this->BindCallback(3, 0x20005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001731C, val);
+    } else if (name == ctx->n15C) {
+        this->BindCallback(4, 0x20006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001734C, val);
+    } else if (name == ctx->n160) {
+        this->BindCallback(5, 0x20003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001737C, val);
+    } else if (name == ctx->n164) {
+        this->BindCallback(6, 0x20004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000173AC, val);
+    } else {
+        DomNode_14F44::SetAttr1(name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001697C);
+#endif
 
 #if FW_VERSION == 100
 inline void Node_16744::ResetCallback(s32 i, s32 id) {

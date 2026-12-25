@@ -1069,3 +1069,5 @@ _ZN9Vec_65F6CIlE8PushBackERKl = func_0006751C;
 func_000160BC = _ZN10Node_158B48DelAttr1ERK8psjsname;
 _ZN13DomNode_141048DelAttr1ERK8psjsname = func_00014700;
 _ZN13DomNode_141048GetAttr1ERK8psjsnameP9PSJSValue = func_00014104;
+func_00015AE8 = _ZN10Node_158B48SetAttr1ERK8psjsnameRK9PSJSValue;
+_ZN13DomNode_141048SetAttr1ERK8psjsnameRK9PSJSValue = func_00014560;

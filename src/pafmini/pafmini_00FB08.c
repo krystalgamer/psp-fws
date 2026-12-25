@@ -2615,6 +2615,7 @@ struct RcObj_158B4 {
 struct RcPtr_158B4 {
     RcObj_158B4 *p;
     RcPtr_158B4() { ((void (*)(s32 *, s32))func_0000A7CC)((s32 *)this, 0); }
+    RcPtr_158B4(void *obj) { ((void (*)(RcPtr_158B4 *, void *))func_0000A7CC)(this, obj); }
     ~RcPtr_158B4() {
         if (p != 0 && --p->refCount <= 0) {
             delete p;
@@ -2653,6 +2654,7 @@ struct DomNode_14104 : public PSJSObject {
     Ctx_158B4 *ctx20;
     PSJSValue v24;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
     void DelAttr1(const psjsname &name);
 };
 
@@ -2660,7 +2662,9 @@ struct Node_158B4 : public DomNode_14104 {
     PSJSValue callbacks[7];     /* 0x28 */
     PSJSValue v44;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
     void DelAttr1(const psjsname &name);
+    void BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val);
     void ResetCallback(s32 i, s32 id);
 };
 
@@ -2723,7 +2727,68 @@ s32 Node_158B4::GetAttr1(const psjsname &name, PSJSValue *out) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000158B4);
 #endif
 
+extern "C" void func_000163A4(int *a, int *b, char *c);
+
+#if FW_VERSION == 100
+struct SurfaceObj_158B4 : public PSJSObject {      /* script object that owns a surface */
+    void *surface;
+};
+
+inline void Node_158B4::BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val) {
+    this->callbacks[i].Assign(*this->context, val.impl);
+    DispatchLock_158B4 lock;
+    Widget_158B4 *w = *(Widget_158B4 **)func_0000ED54(this->dom1C);
+    if (w != 0) {
+        if (val.IsClass(PSJS_ClassType_ScriptFunc()) || val.IsClass(PSJS_ClassType_NativeFunc())) {
+            w->SetCallBack(id, handler, this->ctx20);
+        } else {
+            w->SetCallBack(id, 0, 0);
+        }
+    }
+}
+
+void Node_158B4::SetAttr1(const psjsname &name, const PSJSValue &val) {
+    Ctx_158B4 *ctx = this->ctx20;
+    if (name == ctx->n148) {
+        DispatchLock_158B4 lock;
+        Widget_158B4 *w = *(Widget_158B4 **)func_0000ED54(this->dom1C);
+        if (w != 0) {
+            PSJSObject *obj = val.GetObject();
+            if (obj != 0 && obj->IsClass((const u16 *) &D_000FDB68)) {
+                {
+                    RcPtr_158B4 surf(((SurfaceObj_158B4 *) obj)->surface);
+                    w->SetTex(surf, 0);
+                }
+                this->v44.Assign(*this->context, val.impl);
+            } else {
+                {
+                    RcPtr_158B4 surf;
+                    w->SetTex(surf, 0);
+                }
+                this->v44 = PSJSValueImpl::NewFromPool(*this->context);
+            }
+        }
+    } else if (name == ctx->n14C) {
+        this->BindCallback(0, 0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000163A4, val);
+    } else if (name == ctx->n150) {
+        this->BindCallback(1, 0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000163F0, val);
+    } else if (name == ctx->n154) {
+        this->BindCallback(2, 0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00016420, val);
+    } else if (name == ctx->n158) {
+        this->BindCallback(3, 0x20005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00016450, val);
+    } else if (name == ctx->n15C) {
+        this->BindCallback(4, 0x20006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00016480, val);
+    } else if (name == ctx->n160) {
+        this->BindCallback(5, 0x20003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000164B0, val);
+    } else if (name == ctx->n164) {
+        this->BindCallback(6, 0x20004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000164E0, val);
+    } else {
+        DomNode_14104::SetAttr1(name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00015AE8);
+#endif
 
 #if FW_VERSION == 100
 inline void Node_158B4::ResetCallback(s32 i, s32 id) {
@@ -2769,7 +2834,6 @@ void Node_158B4::DelAttr1(const psjsname &name) {
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000160BC);
 #endif
 
-extern "C" void func_000163A4(int *a, int *b, char *c);
 
 extern "C" void func_000163A4(int *a, int *b, char *c) {
     if (!(((unsigned)b[2] >> 8) & 0x80)) ((PSJSExec *)(c + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))((void *)func_00016510), c, (void *)a[7], 0, 0);
