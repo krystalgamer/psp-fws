@@ -87,10 +87,33 @@ s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2) {
     return func_00025348(buf, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025404);
-
 extern const char D_0005D7E0[];
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
+
+/* reads the magic and version from the file header; `ret` also takes the read size */
+extern "C" s32 func_00025404(const char *path, u32 *id, u16 *ver)
+{
+    u8 *buf;
+    s32 ret = func_0002A5E4(&buf, 0x400, D_0005D7E0, 0x1C0);
+
+    if (ret == 0) {
+        ret = 0x96A7;
+        s32 fd = sceIoOpen(path, 1, 0);
+        if (fd >= 0) {
+            ret = sceIoRead(fd, buf, 0x400);
+            if (ret < 0x400) {
+                ret = 0x96A7;
+            } else {
+                ret = 0;
+                *id = (buf[0x324] << 24) | (buf[0x325] << 16) | (buf[0x326] << 8) | buf[0x327];
+                *ver = (buf[0x34E] << 8) | buf[0x34F];
+            }
+            sceIoClose(fd);
+        }
+        func_0002A6A8(buf, (M2C_UNK *) D_0005D7E0, 0x1CF);
+    }
+    return ret;
+}
 
 extern "C" s32 func_00025518(char *a0, s32 mode1, s32 mode2, s32 val, u8 *outFlag, u32 *outCount) {
     u8 *buf;
@@ -483,11 +506,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
 #if FW_VERSION == 100
 extern "C" {
 s32 func_0002525C(s32 *);
-s32 func_00025404(void *, s32 *, u16 *);
 s32 func_00025864(s32);
 }
 
-extern "C" s32 func_00026084(void **list) {
+extern "C" s32 func_00026084(char **list) {
     u16 idx[8];
     struct { u8 *p; s32 len; } info;
     s32 isLocked;
@@ -495,7 +517,7 @@ extern "C" s32 func_00026084(void **list) {
     u32 id;
     s32 size = 0x4000;
     s32 *tbl;
-    s32 handle;
+    u32 handle;
     s32 err = func_0002525C(&isLocked);
     if (err != 0) {
         err = 0x96A7;
@@ -613,7 +635,7 @@ extern "C" s32 func_000263EC(s32 arg0) {
     if (func_0002525C(&val) == 0) {
         if (val == 0) {
             if (likely(func_00024710() == 0)) {
-                r = (arg0 != 0) ? func_00026084((void **)arg0) : func_00025EE0();
+                r = (arg0 != 0) ? func_00026084((char **)arg0) : func_00025EE0();
             } else {
                 r = 0x96A7;
             }
