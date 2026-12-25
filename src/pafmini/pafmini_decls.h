@@ -4267,8 +4267,18 @@ public:
     virtual void vf0C();
 #ifdef PAF_PHTIMER_FIELDS
     float unk4, unk8, unkC, unk10, unk14, unk18;
-    s32 unk1C;
-    s32 unk20;
+    s32 unk1C;                  /* state; 2: at its end */
+    s32 unk20;                  /* bits 8..15: repeat count left? */
+    float Update(float frames);     /* name guessed */
+    int State() const { return unk1C; }
+    bool IsStopped() const { return unk1C == 2; }
+    bool IsExpired() const {
+        int expired = 0;
+        if (IsStopped() && (unk20 & 0xFF00) == 0) {
+            expired = 1;
+        }
+        return expired;
+    }
 #else
     u8 unk4[0x1C - 4];
     s32 unk1C;
