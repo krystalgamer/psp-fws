@@ -231,15 +231,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00022188);
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00022280);
 
 s32 func_000222D4(s32 arg0) {
-    if (((MusicMainObj *)&D_000620D4)->unk00 == 0) {
-        ((MusicMainObj *)&D_000620D4)->unk00 = 1;
-        ((MusicMainObj *)&D_000620D4)->unk04 = arg0;
+    if (D_000620D4.active == 0) {
+        D_000620D4.active = 1;
+        D_000620D4.val = arg0;
     }
     return 0;
 }
 
 s32 func_000222F8(void) {
-    D_000620D4 = 0;
+    D_000620D4.active = 0;
     return 0;
 }
 

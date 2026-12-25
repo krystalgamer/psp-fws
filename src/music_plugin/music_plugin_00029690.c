@@ -13,30 +13,31 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 0x960E;
-    if (((MusicMainObj *)&D_00062D54)->unk00 == 0) {
-        ((MusicMainObj *)&D_00062D54)->unk00 = 1;
+    if (D_00062D54.state == 0) {
+        D_00062D54.state = 1;
         var_a4 = 0;
-        ((MusicMainObj *)&D_00062D54)->unk18 = arg2;
-        ((MusicMainObj *)&D_00062D54)->unk04 = 0x961C;
-        ((MusicMainObj *)&D_00062D54)->unk10 = arg0;
-        ((MusicMainObj *)&D_00062D54)->unk14 = arg1;
-        ((MusicMainObj *)&D_00062D54)->unk08 = 0;
+        D_00062D54.cb18 = (void (*)(void))arg2;
+        D_00062D54.code = 0x961C;
+        D_00062D54.unk10 = arg0;
+        D_00062D54.cb14 = (s32 (*)(s32, s32))arg1;
+        D_00062D54.cur = 0;
     }
     return var_a4;
 }
 
 void func_00029C78(void) {
-    M2C_VFIELD(&D_00062D54, s32, 0) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x18) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 4) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 8) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x10) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x14) = 0;
+    volatile MusicPendingMsg *p = &D_00062D54;
+    p->state = 0;
+    p->cb18 = 0;
+    p->code = 0;
+    p->cur = 0;
+    p->unk10 = 0;
+    p->cb14 = 0;
 }
 
 s32 func_00029C9C(u8 arg0) {
     s32 u = ((arg0 ^ 1) != 0);
-    s32 t = (((s32) D_00062D54 ^ u) != 0);
+    s32 t = ((D_00062D54.state ^ u) != 0);
     return -t & 0x960E;
 }
 

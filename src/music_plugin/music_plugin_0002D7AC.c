@@ -1232,11 +1232,6 @@ s32 func_0002FBC4(void) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E2F8);
 
 #if FW_VERSION == 100
-struct Ctx2FBCC {
-    u8 pad[0x100];
-    u8 eof;
-};
-
 extern M2C_UNK D_0005E328;
 extern "C" {
 extern const char D_0005E340[];
@@ -1249,11 +1244,11 @@ s32 func_00026B20(s32, s32 *, s32 *);
 extern "C" s32 func_0002FBCC(s32 arg0) {
     s32 msg0;
     s32 msg1;
-    ((Ctx2FBCC *)&D_00062F20)->eof = 0;
+    D_00062F20.eof = 0;
     s32 r = func_0002FCE0((MusicMainObj *) arg0);
     if (r == 0) {
         do {
-            if (func_00026B20((((Ctx2FBCC *)&D_00062F20)->eof == 0) ? 0x104 : 4, &msg0, &msg1) == 0) {
+            if (func_00026B20((D_00062F20.eof == 0) ? 0x104 : 4, &msg0, &msg1) == 0) {
                 r = func_0002488C(msg1, D_0005E380);
                 if (func_0002A6A8((void *)(msg1), &D_0005E328, 0x70) != 0) {
                     func_00024D58(&D_0005E328, 0x72, "ms_au_read_main", D_0005E340);
@@ -1283,11 +1278,11 @@ extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
     if (obj->unk2C > 0) {
         sce_paf_private_strncpy((s32)&D_00062F20, obj->unk24, 0x100);
         r = 0;
-        M2C_VFIELD(&D_00062F20, u8, 0xFF) = 0;
-        M2C_VFIELD(&D_00062F20, s32, 0x104) = obj->unk28;
-        M2C_VFIELD(&D_00062F20, s32, 0x108) = obj->unk2C;
-        M2C_VFIELD(&D_00062F20, s32, 0x10C) = obj->unk30;
-        M2C_VFIELD(&D_00062F20, s32, 0x110) = obj->unk34;
+        D_00062F20.path[0xFF] = 0;
+        D_00062F20.dir = obj->unk28;
+        D_00062F20.rem = obj->unk2C;
+        D_00062F20.cur = obj->unk30;
+        D_00062F20.unk110 = obj->unk34;
     }
     func_00026A6C((struct Obj26A6C *)((s32) obj), 0);
     if (r != 0) {
@@ -1301,15 +1296,6 @@ extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
 }
 
 #if FW_VERSION == 100
-struct ReadCtx2F20 {
-    char path[0x100];
-    u8 eof;
-    s32 dir;
-    s32 rem;
-    s32 cur;
-    s32 unk110;
-};
-
 extern "C" {
 s32 func_00021F3C(s32, u8 *);
 s32 func_0002310C(void *, s32, s32, s32 *);
@@ -1327,17 +1313,17 @@ extern "C" s32 func_0002FDE8(void) {
     if (func_00021F3C(0, &idx) != 2) {
         func_00029CDC();
         s32 buf = func_00022050(idx);
-        s32 err = func_0002310C(&D_00062F20, ((ReadCtx2F20 *) &D_00062F20)->cur, buf, &readLen);
+        s32 err = func_0002310C(&D_00062F20, D_00062F20.cur, buf, &readLen);
         if (err == 0 && readLen >= 0x4000) {
             func_00021E7C(1, idx);
-            if (((ReadCtx2F20 *) &D_00062F20)->dir == 0) {
-                ((ReadCtx2F20 *) &D_00062F20)->cur++;
+            if (D_00062F20.dir == 0) {
+                D_00062F20.cur++;
             } else {
-                ((ReadCtx2F20 *) &D_00062F20)->cur--;
+                D_00062F20.cur--;
             }
-            ((ReadCtx2F20 *) &D_00062F20)->rem--;
-            if (((ReadCtx2F20 *) &D_00062F20)->rem <= 0) {
-                ((ReadCtx2F20 *) &D_00062F20)->eof = 1;
+            D_00062F20.rem--;
+            if (D_00062F20.rem <= 0) {
+                D_00062F20.eof = 1;
             }
         } else {
             if (err == 0) {
@@ -1363,13 +1349,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FDE8);
 #endif
 
 s32 func_0002FF3C(MusicMainObj *arg0) {
-    M2C_VFIELD(&D_00062F20, s32, 0x104) = (s32) arg0->unk24;
-    M2C_VFIELD(&D_00062F20, s32, 0x108) = (s32) arg0->unk28;
-    M2C_VFIELD(&D_00062F20, s32, 0x10C) = (s32) arg0->unk2C;
-    M2C_VFIELD(&D_00062F20, s32, 0x110) = (s32) arg0->unk30;
+    D_00062F20.dir = (s32) arg0->unk24;
+    D_00062F20.rem = (s32) arg0->unk28;
+    D_00062F20.cur = (s32) arg0->unk2C;
+    D_00062F20.unk110 = (s32) arg0->unk30;
     func_00021E34(1);
-    if (M2C_VFIELD(&D_00062F20, u8, 0x100) != 0) {
-        M2C_VFIELD(&D_00062F20, u8, 0x100) = 0U;
+    if (D_00062F20.eof != 0) {
+        D_00062F20.eof = 0U;
     }
     func_00026A6C((struct Obj26A6C *)((s32) arg0), 0);
     return 0;
