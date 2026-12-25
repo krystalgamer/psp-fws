@@ -4475,8 +4475,8 @@ extern "C" s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3) {
                 D_00031B3C = (PhListView *) p;
                 func_0000E2CC((PhListOwner2 *) p, (PhAsyncLoader *) parent, a1);
             }
-            for (u32 i = 0; i < ((DirC2A8 *) D_000248E8)->v14(); i++) {
-                if (((DirC2A8 *) D_000248E8)->v1C(i) == parent) {
+            for (u32 i = 0; i < D_000248E8->v14(); i++) {
+                if (D_000248E8->v1C(i) == parent) {
                     func_0000CFF4((PhListView *) D_00031B38, i, false);
                     break;
                 }

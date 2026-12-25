@@ -162,7 +162,7 @@ void func_0001202C(s32 arg0, u8 notify) {
 }
 
 s32 func_000120D0(s32 arg0) {
-    return ((s32) ((paf::PhHandler *) (((void **) D_00031B30->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
+    return ((s32) ((paf::PhHandler *) D_00031B30->FindWidget((char const*) (&D_00030C74)))->IsTimerCB(0)) & 0xFF;
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_00030C94);
@@ -663,11 +663,11 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
     this->unk19 = 0;
     this->unk1C = 0;
     this->unk20 = 0;
-    if (((PhEntryNode *)D_000248E8)->state != 4) {
-        if (((PhEntryNode *)D_000248E8)->state != 2) {
-            ((PhEntryNode *)D_000248E8)->v24();
+    if (D_000248E8->state != 4) {
+        if (D_000248E8->state != 2) {
+            D_000248E8->v24();
         }
-        ((PhEntryNode *)D_000248E8)->v28();
+        D_000248E8->v28();
     }
     s32 rootAdded = -1;
     for (u32 i = 0; i < this->root->GetCount(); i++) {
@@ -676,12 +676,12 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
             ensure_loaded_node(child);
             if (child->GetSubCount() != 0) {
                 s32 v = (s32)child;
-                ((PArr_00018B30 *)&this->arr)->PushBack(v);
+                this->arr.PushBack(v);
                 s32 added = 0;
                 for (u32 j = 0; j < child->GetSubCount(); j++) {
                     if (func_0001A984((PhFmtItem *)func_00007000(child, j)) > 0) {
                         s32 sub = func_00007000(child, j);
-                        ((PArr_00018B30 *)&this->arr)->PushBack(sub);
+                        this->arr.PushBack(sub);
                         added++;
                     }
                 }
@@ -694,13 +694,13 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
                 PhEntryNode *p = child->parent;
                 if (p->GetType() == 2) {
                     s32 pv = (s32)p;
-                    ((PArr_00018B30 *)&this->arr)->PushBack(pv);
+                    this->arr.PushBack(pv);
                     rootAdded = 0;
                 }
             }
             if (func_0001A984((PhFmtItem *)child) > 0) {
                 s32 cv = (s32)child;
-                ((PArr_00018B30 *)&this->arr)->PushBack(cv);
+                this->arr.PushBack(cv);
                 if (rootAdded >= 0) {
                     rootAdded++;
                 }

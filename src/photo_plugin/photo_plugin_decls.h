@@ -905,6 +905,17 @@ class PhotoTask {
 public:
     virtual void vfunc00();
     virtual void Term(); /* +0x4 */
+    virtual void vfunc08();
+    virtual void vfunc0C();
+    virtual s32 vfunc10();
+    virtual u32 v14();
+    virtual void vfunc18();
+    virtual void *v1C(u32);
+    virtual void vfunc20();
+    virtual void v24();
+    virtual void v28();
+    u8 pad04[0x24];
+    s32 state;
 };
 #endif
 
@@ -4043,7 +4054,11 @@ s32 Job_isCanceled(...);
 s32 _ZN14Class_000250D0D2Ev(s32);
 void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
 M2C_UNK func_00000000(...);
+#ifdef __cplusplus
+void func_0000015C(paf::Module *arg0);
+#else
 void func_0000015C(s32 arg0);
+#endif
 void func_000004EC(paf::PhHandler *arg0);
 void func_00000678(s32 widget, PhotoObj *event, void * arg);
 void func_000006D4(s32 a, s32 b, s32 c);
