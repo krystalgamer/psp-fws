@@ -898,7 +898,8 @@ func_00096C4C = _ZN9Obj_96C4C10GetConvStrEiPcPiiS0_S1_S1_S1_;
 func_000AEFEC = _ZN9Obj_AEFEC7InitDicEv;
 /* w-neon320: Batch 4 1.00 struct methods */
 func_0004A5A4 = _ZN9Obj_4A5A47SetTextEP10WStr_4A5A4;
-func_00019580 = _ZN7O_195806UpdateEv;
+func_00019580 = _ZN9Obj_193309GetHeightEi;
+func_000195D0 = _ZN9Obj_193307GetSizeEi;
 func_0001301C = _ZN9Vec_1301C6ResizeEi;
 func_000381E0 = _ZN9Obj_381E06SetSrcEi;
 func_00019128 = _ZN9Obj_191286AttachEP9Img_19128;
