@@ -179,15 +179,6 @@ typedef struct GameSfoKey {
 
 typedef s32 (*GameSortCmp)(void *a, void *b);
 
-#ifdef __cplusplus
-/* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
-class Rc_00008020 {
-public:
-    virtual ~Rc_00008020();
-    s32 refCount;
-};
-#endif
-
 typedef struct SceIoStatTime {
     u16 year;
     u16 month;
@@ -724,6 +715,30 @@ public:
     s32 unk33C;             /* +0x33C focused item */
 };
 enum ImageFormat {};
+struct ImageExtent {
+    s32 w;
+    s32 h;
+};
+/* size of the pixel buffer (its height is the surface's buffer height argument) */
+struct ImageBufferSize {
+    long w;
+    long h;
+};
+struct ImageBufferRect {
+    s32 x;
+    s32 y;
+    ImageBufferSize size;
+    ImageBufferSize GetSize() const { return size; }
+};
+struct ImageAttr {
+    ImageExtent size;       /* +0x00 */
+    u8 unk08[0x30];
+    ImageMode mode;         /* +0x38 */
+    ImageOrder order;       /* +0x3C */
+    u8 unk40[8];
+    u16 align;              /* +0x48 */
+    ImageExtent GetSize() const { return size; }
+};
 class Image {
 public:
     struct ImageBuffer { void *ptr; u32 size; };
@@ -733,6 +748,15 @@ public:
     ~Image();
     ImageBuffer ToBuffer(bool);
     ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetExtent() const { return attr.GetSize(); }
+    ImageBufferSize GetBufferSize() const { return rect.GetSize(); }
+
+    s32 unk00;
+    ImageBufferRect rect;   /* +0x04 */
+    u8 unk14[0x18];
+    ImageAttr attr;         /* +0x2C */
+    u8 unk78[4];
+    ImageMode clutMode;     /* +0x7C */
 };
 }
 }
@@ -842,7 +866,6 @@ typedef struct PhEvent PhEvent;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
-typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000E88Local Str_00000E88Local;
 typedef struct Str_00000EA0 Str_00000EA0;
@@ -926,9 +949,6 @@ struct PhXmList {
     s32 unk338;
     s32 unk33C;
 };
-struct Rc_00008020 {
-    void *vptr;
-};
 struct Str_00000E88 {
     void *vptr;
 };
@@ -993,7 +1013,7 @@ extern Class_00011F38 D_000115B0;
 extern s32 D_000115B8;
 extern s32 D_000115C8[];
 extern s32 D_000115D4;
-extern s32 D_000115D8;
+extern char D_000115D8[0x81]; /* path to boot */
 extern s32 D_00011620;
 extern s32 D_00011658;
 extern u8 *D_0001165C;
@@ -1074,7 +1094,7 @@ extern const char D_00011BA0[];
 extern const char D_00011BBC[];
 extern const char D_00011BD8[];
 extern s32 D_00011CA0;
-extern s32 D_00011CF8;
+extern char D_00011CF8[0x81]; /* path to boot */
 extern const char D_00011CFC[];
 extern const char D_00011D08[];
 extern const char D_00011D18[];
@@ -1113,7 +1133,7 @@ extern s32 D_0001266C;
 extern s32 D_00012674;
 extern s32 D_00012678;
 extern s32 D_00012984;
-extern s32 D_000129D8;
+extern char D_000129D8[0x81]; /* path to boot */
 extern s32 D_00012A58;
 extern s32 D_00012A5C;
 extern s32 D_00012A60;
@@ -1193,7 +1213,7 @@ void func_0000055C(void);
 void func_00000578(void);
 s32 func_00000588(s32 arg0);
 void func_0000058C(void);
-void func_000005C0(s32 arg0, s32 arg1, s32 arg2);
+void func_000005C0(const char *arg0, s32 arg1, s32 arg2);
 void func_000005CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000005D4(s32 arg0, s32 result);
 void func_000005E4(void);
@@ -1471,6 +1491,9 @@ s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
 s32 func_0000799C(void *sfo, GameSfoInfo *out);
 #ifdef __cplusplus
+s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path);
+#endif
+#ifdef __cplusplus
 s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *icon, void *data, u32 size);
 #else
 s32 func_00007AF4(void *icon, void *data, u32 size);
@@ -1661,20 +1684,20 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
-M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
+s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_strlen(s32);
-M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
+char *sce_paf_private_strncpy(char *dst, const char *src, u32 n);
 s32 sce_paf_private_wcslen(const u16 *s);
 s32 vsh_7DA81064(s32 a, s32 b);
 s32 vsh_80FB409B(void);
 s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
-s32 vsh_B55C095C(s32 *p);
+s32 vsh_B55C095C(const char *path);
 s32 vsh_C0CCA5B1(const char *path);
 s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);
-s32 vsh_F1A72B42(s32 *p);
+s32 vsh_F1A72B42(const char *path);
 s32 vsh_FDEE4109(void);
 
 #ifdef __cplusplus

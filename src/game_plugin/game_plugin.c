@@ -494,7 +494,7 @@ INCLUDE_ASM("nonmatchings/game_plugin", func_000006B8);
 
 #if FW_VERSION == 100
 void func_000006B8(void) {
-    vsh_B55C095C(&D_000115D8);
+    vsh_B55C095C(D_000115D8);
 }
 #endif
 

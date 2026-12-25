@@ -1452,7 +1452,47 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E08);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E0C);
 #endif
 
+#if FW_VERSION == 100
+static inline void SetBootPath(GameListEntry *e)
+{
+    sce_paf_private_memset(D_000115D8, 0, sizeof(D_000115D8));
+    s32 len = e->pathLen;
+    const char *path = e->path;
+
+    sce_paf_private_memcpy(D_000115D8, path, len);
+    D_000115D8[len] = 0;
+    sce_paf_private_printf("_path=[%s]\n", D_000115D8);
+}
+
+/* boots the selected entry */
+void func_0000577C(paf::PhWidget *w)
+{
+    GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_000115B0.unk0C);
+
+    if (e != 0) {
+        vsh::OptionMenu::Hide();
+        func_00006BE4();
+        func_00002C88(D_00010EA8);
+        if (e->type == 1 || e->type == 4) {
+            func_00006B84(0.0f);
+            SetBootPath(e);
+            func_00005E1C(2);
+        } else if (e->type == 2) {
+            func_00006B84(0.0f);
+            SetBootPath(e);
+            func_00005E1C(3);
+        } else {
+            vsh::OptionMenu::Show();
+            func_00006790(w, 0x80108508, func_00005A78, 0, 0);
+        }
+    } else {
+        vsh::OptionMenu::Show();
+        func_00006790(w, 0x80108501, func_00005A78, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2083,7 +2123,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011518);
 
 #if FW_VERSION == 100
 void func_00005D88(void) {
-    sce_paf_private_snprintf(&D_000115D8, 0x80, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN");
+    sce_paf_private_snprintf(D_000115D8, 0x80, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN");
     func_00005E1C(0);
 }
 
@@ -2236,9 +2276,9 @@ void func_00005F40(s32 ev)
         } else if (D_000116C4 == 1) {
             vsh_80FB409B();
         } else if (D_000116C4 == 2) {
-            vsh_F1A72B42(&D_000115D8);
+            vsh_F1A72B42(D_000115D8);
         } else if (D_000116C4 == 3) {
-            vsh_B55C095C(&D_000115D8);
+            vsh_B55C095C(D_000115D8);
         } else if (D_000116C4 == 5) {
             vsh_A3C7DF11(D_00011668, D_0001166C, D_00011660, D_00011664_v100);
         } else if (D_000116C4 == 4) {

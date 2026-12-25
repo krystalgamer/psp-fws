@@ -91,7 +91,7 @@ void func_000006D8(paf::PhWidget *arg0) {
     switch (((s32 (*)(const void *, s32 *))vsh_EF3DAF7D)(D_0001165C + hdr[2], D_000115C8)) {
     case 0:
     default:
-        sce_paf_private_snprintf((M2C_UNK *)&D_000115D8, 0x80, "usb:");
+        sce_paf_private_snprintf(D_000115D8, 0x80, "usb:");
         func_00005E1C(4);
         break;
     case 1:
@@ -124,7 +124,7 @@ void func_00000810(paf::PhWidget *arg0) {
     switch (((s32 (*)(const void *, s32 *))vsh_EF3DAF7D)(D_0001165C + hdr[2], D_000115C8)) {
     case 0:
     default:
-        sce_paf_private_snprintf((M2C_UNK *)&D_000115D8, 0x80, "wlan:");
+        sce_paf_private_snprintf(D_000115D8, 0x80, "wlan:");
         func_00005E1C(5);
         break;
     case 1:
@@ -417,21 +417,21 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011730);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000005B0);
 
 void func_000005E4(void) {
-    sce_paf_private_snprintf(&D_00011CF8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
+    sce_paf_private_snprintf(D_00011CF8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
     func_00006BA0(1);
 }
 #endif
 
 #if FW_VERSION == 102
 void func_00000618(s32 arg0, s32 arg1, s32 arg2) {
-    sce_paf_private_snprintf(&D_00011CF8, 0x80, (const char*) (s32 *) arg0);
+    sce_paf_private_snprintf(D_00011CF8, 0x80, (const char*) (s32 *) arg0);
     D_00011D90 = arg1;
     D_00011D94 = arg2;
     func_000075F4(&D_0001157C);
 }
 
 void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    sce_paf_private_snprintf(&D_00011CF8, 0x80, "usb:");
+    sce_paf_private_snprintf(D_00011CF8, 0x80, "usb:");
     D_00011D78 = arg0;
     D_00011D7C = arg1;
     D_00011D90 = arg2;
@@ -444,7 +444,7 @@ void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000678);
 
 void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    sce_paf_private_snprintf(&D_00011CF8, 0x80, "usb:");
+    sce_paf_private_snprintf(D_00011CF8, 0x80, "usb:");
     D_00011D78 = arg0;
     D_00011D7C = arg1;
     D_00011D90 = arg2;
@@ -491,12 +491,12 @@ void func_00000558(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00000558(void) {
-    sce_paf_private_snprintf(&D_000129D8, 0x80, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN");
+    sce_paf_private_snprintf(D_000129D8, 0x80, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN");
     func_000071AC(0);
 }
 
 void func_0000058C(void) {
-    sce_paf_private_snprintf(&D_000129D8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
+    sce_paf_private_snprintf(D_000129D8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
     func_000071AC(1);
 }
 #endif
@@ -508,8 +508,8 @@ void func_0000058C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000005C0(s32 arg0, s32 arg1, s32 arg2) {
-    sce_paf_private_snprintf(&D_000129D8, 0x80, (const char*) (s32 *) arg0);
+void func_000005C0(const char *arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_snprintf(D_000129D8, 0x80, arg0);
     D_00012A70 = arg1;
     D_00012A74 = arg2;
     func_000075F4(&D_0001157C);
@@ -517,8 +517,8 @@ void func_000005C0(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 201
-void func_000005C0(s32 arg0, s32 arg1, s32 arg2) {
-    sce_paf_private_strncpy(&D_000129D8, arg0, 0x80);
+void func_000005C0(const char *arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_strncpy(D_000129D8, arg0, 0x80);
     D_00011710 = arg1;
     D_00011714 = arg2;
     func_000075F4(&D_0001157C);
@@ -545,7 +545,7 @@ void func_00000638(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    sce_paf_private_snprintf(&D_000129D8, 0x80, "usb:");
+    sce_paf_private_snprintf(D_000129D8, 0x80, "usb:");
     D_00012A58 = arg0;
     D_00012A5C = arg1;
     D_00012A70 = arg2;
@@ -584,7 +584,7 @@ extern "C" void func_00000A14(paf::View *view)
     Str_00000EA0 path = getArgStr(view, "path");
 
     if (path.len != 0) {
-        sce_paf_private_snprintf(&D_000115D8, 0x80, path.CStr());
+        sce_paf_private_snprintf(D_000115D8, 0x80, path.CStr());
     }
     {
         paf::View::Argument arg = view->GetArg("pbp_size");

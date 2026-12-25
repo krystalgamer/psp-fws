@@ -93,7 +93,7 @@ static inline void lookupAssert(s32 ok, const char *file, const char *func, s32 
 
 static inline void readAssert(s32 ok, const char *file, const char *func, s32 line) {
     if (!ok) {
-        Kprintf(D_00008700, file, func, line);
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
         sceKernelAssert(ok, 0);
     }
 }
@@ -2629,7 +2629,62 @@ s32 isofs_set_topend_dirsize(IsofsUnit *unit, void *arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, IsofsReadPlan *plan) {
+    IsofsMgr *mgr = isofsGetMgr();
+    u32 readSize;
+    u64 fpos;
+    s32 ret;
+    s32 tmp;
+
+    readAssert(file != NULL, "read.c", "sceIsofsReadFile", 0x1A7);
+    readAssert(size != 0, "read.c", "sceIsofsReadFile", 0x1A8);
+    readAssert(blockDev != NULL, "read.c", "sceIsofsReadFile", 0x1A9);
+    if (blockDev == NULL || file == NULL || size == 0 || buf == NULL || plan == NULL) {
+        return 0x80010016;
+    }
+
+    plan->midSize = 0;
+    plan->tailSize = 0;
+    plan->lbn = 0;
+    plan->numSectors = plan->totalSize = 0;
+    plan->headSize = 0;
+
+    fpos = (u64)file->fpos;
+    if (fpos + size > (u64)file->size) {
+        readSize = (u32)file->size - (u32)file->fpos;
+    } else {
+        readSize = size;
+    }
+    if (readSize == 0) {
+        return 0;
+    }
+
+    if (file->fpos == 0) {
+        tmp = (s32)file; /* pointer held in int: reproduces the original source */
+        ret = readSize;
+        ret = func_000027C0((IsofsFile *)tmp, ret, plan);
+    } else if (fpos >= 1 && fpos < 0x800) {
+        ret = func_000028B4(file, readSize, plan);
+    } else if ((u64)file->fpos >= 0x800) {
+        ret = func_00004538(file, readSize, plan);
+    } else {
+        return 0x80010016;
+    }
+
+    if (ret == 0) {
+        if (mgr->driveType == 2) {
+            tmp = plan->lbn;
+            plan->lbn = func_0000506C(tmp);
+        }
+        ret = sceIoDevctl(blockDev, 0x01E380C0, plan, 0x20, buf, readSize);
+        if (ret == 0) {
+            ret = readSize;
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadFile);
 #else
 INCLUDE_ASM("nonmatchings/isofs", func_000023A4);
@@ -2647,16 +2702,16 @@ INCLUDE_ASM("nonmatchings/isofs", func_00002528);
 
 #if FW_VERSION < 150
 s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
-    u32 args[8];
+    IsofsReadPlan plan;
     IsofsFile *file;
     s32 ret;
 
     if (iob == NULL || unit == NULL || buf == NULL)
         return 0x80010016;
     file = iob->i_private;
-    args[1] = 1;
-    args[0] = 0;
-    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, args);
+    plan.unk4 = 1;
+    plan.unk0 = 0;
+    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, &plan);
     if (ret < 0)
         return ret;
     file->fpos += ret;
@@ -2668,17 +2723,17 @@ s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
-    u32 args[9];
+    IsofsReadPlan plan;
     IsofsFile *file;
     s32 ret;
 
-    args[8] = 0;
+    plan.unk20 = 0;
     if (iob == NULL || unit == NULL || buf == NULL)
         return 0x80010016;
     file = iob->i_private;
-    args[1] = 1;
-    args[0] = 0;
-    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, args);
+    plan.unk4 = 1;
+    plan.unk0 = 0;
+    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, &plan);
     if (ret < 0)
         return ret;
     file->fpos += ret;
