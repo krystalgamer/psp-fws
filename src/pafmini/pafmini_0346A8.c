@@ -3438,68 +3438,136 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7
 #endif
 
 #if FW_VERSION == 100
-struct FocusObj_403DC {
+/* a widget that hands events to one of its children (the layout of paf::PhWidget from 0x1B0 on is not merged yet) */
+struct DispWidget {
+    struct Iter {
+        DispWidget **p;
+        Iter() {}
+        Iter(DispWidget **p_) : p(p_) {}
+        ~Iter() {}
+        Iter operator++(int) { Iter t(*this); p++; return t; }
+        Iter operator--(int) { Iter t(*this); p--; return t; }
+        Iter operator-(int n) const { Iter t(p - n); return Iter(t.p); }
+        bool operator!=(const Iter &o) const { return p != o.p; }
+        bool operator==(const Iter &o) const { return p == o.p; }
+        DispWidget *operator*() const { return *p; }
+    };
+    struct List {
+        DispWidget **data;
+        s32 count;
+        s32 capacity;
+        s32 size() const { return count; }
+        Iter begin() const { return Iter(data); }
+        Iter end() const { return Iter(data + count); }
+    };
+
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual s32 v5(void *);
+    virtual s32 HandleEvent(void *);
+    u8 pad04[0x10];
+    u32 flags;              /* 0x14; 0x80: can have the focus */
+    u8 pad18[0x1B0 - 0x18];
+    DispWidget *focus;      /* 0x1B0 */
+    List children;          /* 0x1B4 */
+    u8 pad1C0[0x1FC - 0x1C0];
+    bool destroyed;         /* 0x1FC */
+
+    s32 SetFocusChild(DispWidget *w);
+    DispWidget *FindFocusable(DispWidget *from, s32 unused, s32 dir);
 };
-struct It_403DC {
-    void **p;
-    It_403DC() {}
-    It_403DC(void **p_) : p(p_) {}
-    It_403DC(const It_403DC &o) : p(o.p) {}
-    ~It_403DC() {}
-    It_403DC operator++(int) { It_403DC t(*this); p++; return t; }
-    bool operator!=(const It_403DC &o) const { return p != o.p; }
-    bool operator==(const It_403DC &o) const { return p == o.p; }
-    void *operator*() const { return *p; }
-};
-struct Vec_403DC {
-    void **data;
-    s32 size;
-    s32 cap;
-    It_403DC begin() { return It_403DC(data); }
-    It_403DC end() { return It_403DC(data + size); }
-};
-struct Disp_403DC {
-    u8 pad[0x1B0];
-    FocusObj_403DC *focus;
-    Vec_403DC list;
-};
-struct W_403DC : Disp_403DC { s32 Method(FocusObj_403DC *w); };
-s32 W_403DC::Method(FocusObj_403DC *w) {
+
+s32 DispWidget::SetFocusChild(DispWidget *w) {
     if (w == 0) {
         return 0;
     }
     if (this->focus == w) {
         return 1;
     }
-    It_403DC it = this->list.begin();
-    for (; it != this->list.end(); it++) {
+    Iter it = this->children.begin();
+    for (; it != this->children.end(); it++) {
         if (*it == w) {
             break;
         }
     }
-    if (it == this->list.end()) {
+    if (it == this->children.end()) {
         return 0;
     }
     paf::PhEvent ev(0x102, 0x100000, 0, 0, 0, 0, 0);
     if (this->focus != 0) {
-        this->focus->v5(&ev);
+        this->focus->HandleEvent(&ev);
     }
     ev.type = 0x110101;
     this->focus = w;
-    w->v5(&ev);
+    w->HandleEvent(&ev);
     return 1;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 #endif
 
+#if FW_VERSION == 100
+/* first focusable widget below this one; with `from`, the next one after it (dir 2 or 4) or before it */
+DispWidget *DispWidget::FindFocusable(DispWidget *from, s32 unused, s32 dir) {
+    DispWidget *none = 0;
+    if (this->children.size() == 0) {
+        return none;
+    }
+    Iter it = this->children.begin();
+    Iter end = this->children.end();
+    if (from == 0) {
+        for (; it != end; it++) {
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, 0) != 0) {
+                return *it;
+            }
+        }
+        return 0;
+    }
+    while (*it != from) {
+        if (it == end) {
+            return 0;
+        }
+        it++;
+    }
+    end = it;
+    if (dir == 2 || dir == 4) {
+        do {
+            it++;
+            if (it == this->children.end()) {
+                it = this->children.begin();
+            }
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, dir) != 0) {
+                return *it;
+            }
+        } while (it != end);
+    } else {
+        do {
+            if (it == this->children.begin()) {
+                it = this->children.end() - 1;
+            } else {
+                it--;
+            }
+            if ((*it)->destroyed) {
+                continue;
+            }
+            if (((*it)->flags & 0x80) || (*it)->FindFocusable(0, 0, dir) != 0) {
+                return *it;
+            }
+        } while (it != end);
+    }
+    return *it;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
+#endif
 
 #if FW_VERSION == 100
 struct W_58918 {
