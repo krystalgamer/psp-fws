@@ -5333,7 +5333,11 @@ s32 _ZN17Class_00060EF0_b2D0Ev(s32);
 s32 _ZN17Class_00060FB8_b2D0Ev(s32);
 s32 _ZN17Class_00061028_b2D0Ev(s32);
 M2C_UNK func_00000000(...);
+#ifdef __cplusplus
+void func_0000015C(paf::Module *arg0);
+#else
 void func_0000015C(s32 arg0);
+#endif
 void func_00000318(void);
 M2C_UNK func_0000046C(...);
 s32 func_000009D4(void);
