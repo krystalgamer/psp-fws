@@ -22,12 +22,12 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000233CC));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000233CC));
 }
 #else
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0002498C));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0002498C));
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin", D_00020B5C);
