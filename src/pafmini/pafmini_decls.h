@@ -16,8 +16,21 @@ struct PafRbTree {
     s32 count;
 };
 
+#ifdef __cplusplus
+namespace paf { class PhWidget; }
+#endif
 struct PafAnimTimer {
-    u8 pad0[0x14];
+    void *view;
+#ifdef __cplusplus
+    paf::PhWidget *root;
+#else
+    void *root;
+#endif
+    u32 unk8;
+    s32 node;
+    u8 done;
+    u8 running;
+    u8 pad12[0x2];
     s32 count;
     s32 saved;
     u8 paused;
@@ -6598,7 +6611,7 @@ void func_0000CAB0(M2C_UNK **arg0);
 void func_0000CAD8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000CB00(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000CB28(struct Unk_func_0000CB28_0 *arg0);
-s32 func_0000CB68(void *arg0);
+s32 func_0000CB68(struct PafAnimTimer *arg0);
 void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0);
 void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0);
 #if FW_VERSION == 100
@@ -8515,7 +8528,7 @@ M2C_UNK func_000814CC(s32);
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
 #if FW_VERSION == 100
-void func_00082D88(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
+void func_00082D88(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 #ifdef __cplusplus
 void func_00082E04(paf::PhWidget *);
@@ -8524,7 +8537,7 @@ void func_00082E04(void *);
 #endif
 void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
-void func_00083510(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
+void func_00083510(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);

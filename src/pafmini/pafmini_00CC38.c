@@ -104,15 +104,7 @@ struct __attribute__((packed)) DelayData_CDBC {
     float delay;
 };
 
-struct Action_CDBC {
-    void *view;
-    paf::PhWidget *root;
-    u32 pad08;
-    s32 node;
-    bool done;
-    bool running;
-    u8 pad12[2];
-    s32 lockCount;
+struct Action_CDBC : public PafAnimTimer {
     void Run();
 };
 
@@ -195,12 +187,12 @@ void Action_CDBC::Run() {
         }
         case 0x909:
             InputDevice_PspPad_Lock();
-            this->lockCount++;
+            this->count++;
             break;
         case 0x90A:
-            if (this->lockCount > 0) {
+            if (this->count > 0) {
                 InputDevice_PspPad_Unlock();
-                this->lockCount--;
+                this->count--;
             }
             break;
         case 0x90B: {
