@@ -541,8 +541,8 @@ void func_000569C0(s32 init, s32 prio) {
         new ((void *) &D_00063144) Class_0005E098(kLock);
     }
     if ((prio == 0xFFFF) & (init == 0)) {
-        ((Class_0005E098 *) &D_00063144)->Class_0005E098::~Class_0005E098();
-        ((Class_0005E088 *) &D_0006313C)->Class_0005E088::~Class_0005E088();
+        D_00063144.Class_0005E098::~Class_0005E098();
+        D_0006313C.Class_0005E088::~Class_0005E088();
     }
 }
 

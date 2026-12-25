@@ -96,7 +96,7 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     } else if (D_00031B40 != NULL) {
         func_00004028((M2C_UNK **) D_00031B40);
         if (D_00031B40 != NULL) {
-            ((PhotoTask *) D_00031B40)->Term();
+            delete D_00031B40;
         }
         D_00031B40 = NULL;
     }
@@ -106,16 +106,16 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
         D_00031B44 = 0;
     }
     if (__builtin_expect(D_00031B3C != NULL, 0)) {
-        func_0000E904(D_00031B3C, 1);
+        func_0000E904((PhListOwner2 *) D_00031B3C, 1);
         if (D_00031B3C != NULL) {
-            ((PhotoTask *) D_00031B3C)->Term();
+            delete D_00031B3C;
         }
         D_00031B3C = NULL;
     }
     if (__builtin_expect(D_00031B38 != NULL, 0)) {
         func_0000F680(D_00031B38, 1);
         if (D_00031B38 != NULL) {
-            ((PhotoTask *) D_00031B38)->Term();
+            delete D_00031B38;
         }
         D_00031B38 = NULL;
     }
@@ -321,7 +321,7 @@ void func_00000678(s32 widget, PhotoObj *event, void * arg) {
     if ((((u32) (u32)event->unk08 >> 8) & 0x80) || (D_00031B38 == NULL)) {
         return;
     }
-    ((PhotoListener *)D_00031B38)->OnEvent(widget, event, arg);
+    D_00031B38->OnEvent(widget, event, arg);
 }
 #endif
 
@@ -329,14 +329,14 @@ void func_000006D4(s32 a, s32 b, s32 c) {
     if (D_00031B38 == NULL) {
         return;
     }
-    ((PhotoListener *)D_00031B38)->OnEvent2(a, b, c);
+    D_00031B38->OnEvent2(a, b, c);
 }
 
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B38 == NULL) {
 
     } else {
-        ((PhListView *)D_00031B38)->OnItemEvent(arg0, arg1, arg2);
+        D_00031B38->OnItemEvent(arg0, (void *)arg1, arg2);
     }
 }
 
@@ -625,7 +625,7 @@ void func_000007B0(s32 widget, PhotoObj *event) {
     if (D_00031B38 != NULL) {
         func_0000F680(D_00031B38, 1);
         if (D_00031B38 != NULL) {
-            ((PhotoTask *) D_00031B38)->Term();
+            delete D_00031B38;
         }
         D_00031B38 = NULL;
     }
@@ -661,7 +661,7 @@ void func_00000890(s32 widget, PhotoObj *event, void * arg) {
     if ((((u32) (u32)event->unk08 >> 8) & 0x80) || (D_00031B3C == NULL)) {
         return;
     }
-    ((PhotoListener *)D_00031B3C)->OnEvent(widget, event, arg);
+    D_00031B3C->OnEvent(widget, event, arg);
 }
 #endif
 
@@ -669,14 +669,14 @@ void func_000008EC(s32 a, s32 b, s32 c) {
     if (D_00031B3C == NULL) {
         return;
     }
-    ((PhotoListener *)D_00031B3C)->OnEvent2(a, b, c);
+    D_00031B3C->OnEvent2(a, b, c);
 }
 
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B3C == NULL) {
 
     } else {
-        ((PhListView *)D_00031B3C)->OnItemEvent(arg0, arg1, arg2);
+        D_00031B3C->OnItemEvent(arg0, (void *)arg1, arg2);
     }
 }
 
@@ -697,8 +697,8 @@ void func_000009C8(s32 widget, PhotoObj *event) {
     if (D_00031B3C == NULL) {
         return;
     }
-    func_0000E904(D_00031B3C, 1);
-    delete (PhOwned *) D_00031B3C;
+    func_0000E904((PhListOwner2 *) D_00031B3C, 1);
+    delete D_00031B3C;
     D_00031B3C = NULL;
     v = (paf::View *) paf::View::Find(D_0002E540);
     if (v != NULL) {
@@ -1132,16 +1132,16 @@ extern "C" void func_000015A4(paf::PhWidget *cur) {
     if (D_00024318 == 480.0f) {
         D_00024318 = curPos.x;
     }
-    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
+    paf::PhWidget *parent = cur->parent;
     paf::PhWidget *best = 0;
     paf::PhWidget *wrap = 0;
     float wrapDx = 480.0f;
     float bestDy = 272.0f;
     float bestDx = 480.0f;
     float wrapDy = 0.0f;
-    for (s32 i = 0; i < parent->Children().Size(); i++) {
+    for (s32 i = 0; i < parent->children.size(); i++) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
-        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+        if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
             float dx = (D_00024318 > pos.x) ? (D_00024318 - pos.x) : (pos.x - D_00024318);
             if (curPos.y < pos.y) {
@@ -1173,16 +1173,16 @@ extern "C" void func_00001840(paf::PhWidget *cur) {
     if (D_00024318 == 480.0f) {
         D_00024318 = curPos.x;
     }
-    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
+    paf::PhWidget *parent = cur->parent;
     paf::PhWidget *best = 0;
     paf::PhWidget *wrap = 0;
     float wrapDx = 480.0f;
     float bestDy = 272.0f;
     float bestDx = 480.0f;
     float wrapDy = 0.0f;
-    for (s32 i = 0; i < parent->Children().Size(); i++) {
+    for (s32 i = 0; i < parent->children.size(); i++) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
-        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+        if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
             float dx = (D_00024318 > pos.x) ? (D_00024318 - pos.x) : (pos.x - D_00024318);
             if (pos.y < curPos.y) {
@@ -1215,10 +1215,10 @@ extern "C" void func_00001ADC(paf::PhWidget *cur) {
     paf::PhWidget *wrap = 0;
     float bestDist = 480.0f;
     float wrapDist = 0.0f;
-    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
-    for (s32 i = 0; i < parent->Children().Size(); i++) {
+    paf::PhWidget *parent = cur->parent;
+    for (s32 i = 0; i < parent->children.size(); i++) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
-        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+        if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
             if (pos.y == curPos.y) {
                 if (pos.x < curPos.x) {
@@ -1251,10 +1251,10 @@ extern "C" void func_00001CF4(paf::PhWidget *cur) {
     paf::PhWidget *wrap = 0;
     float bestDist = 480.0f;
     float wrapDist = 0.0f;
-    PhWidget1ADC *parent = (PhWidget1ADC *)((PhWidget1ADC *)cur)->GetParent();
-    for (s32 i = 0; i < parent->Children().Size(); i++) {
+    paf::PhWidget *parent = cur->parent;
+    for (s32 i = 0; i < parent->children.size(); i++) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
-        if (c != cur && ((VSlot0_1ADC *)c)->IsKindOf(paf::PhButton::WidgetType())) {
+        if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
             if (pos.y == curPos.y) {
                 if (curPos.x < pos.x) {
@@ -1946,7 +1946,7 @@ void func_00003264(void) {
             }
         }
         if (D_00031B40 != NULL) {
-            ((PhotoTask *) D_00031B40)->Term();
+            delete D_00031B40;
         }
         D_00031B40 = NULL;
     }

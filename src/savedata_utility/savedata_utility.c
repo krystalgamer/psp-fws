@@ -313,8 +313,8 @@ void func_00000440(s32 arg0) {
 #endif
 
 SuMem_00000464::~SuMem_00000464() {
-    if (this->unk0 != &PRX_ZERO) {
-        sce_paf_private_free2(this->unk0);
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
     }
 }
 
@@ -492,11 +492,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
 
 #if FW_VERSION == 250
 void func_00000B14(SuPageCtx *arg0) {
-    if (((SuStateObj *)((SuStateObj *)arg0)->unk0C)->unk38 != 0) {
+    if (((SuStateObj *)arg0->unk0C)->unk38 != 0) {
         func_000124E0((s32) arg0, 2);
     } else {
         func_000124E0((s32) arg0, 0);
-        func_00012E04(((SuStateObj *)arg0)->unk0C, (s32) &func_00001DE0, (s32) arg0, 0x8010300B);
+        func_00012E04(arg0->unk0C, (s32) &func_00001DE0, (s32) arg0, 0x8010300B);
     }
 }
 #endif
@@ -596,13 +596,13 @@ s32 func_000008EC(SdSaveParam *o, u8 *out) {
         SuMem_00000464 s;
         s32 r = ((SuEntryTable *)((u8 *)o + 0x3C))->ReadEntryName((s32) ((u8 *)o + 0x4C), (VStr *) &s);
         if (r < 0) return r;
-        if (func_0000998C((s32) s.unk0) == 0) return 0x80102101;
-        r = func_00013970(s.unk0, (const char *) ((u8 *)o + 0x64));
+        if (func_0000998C((s32) s.buf) == 0) return 0x80102101;
+        r = func_00013970(s.buf, (const char *) ((u8 *)o + 0x64));
         if (r <= 0) {
             if (r == -1) return 0x80103008;
             return 0x80102005;
         }
-        if (func_00013A48((s32) s.unk0) <= 0) return 0x80102006;
+        if (func_00013A48((s32) s.buf) <= 0) return 0x80102006;
     }
     if ((o->mode & 1) && o->mode < 6) goto get_flag;
 check:
@@ -1330,7 +1330,7 @@ void func_00003724(SuPageCtx *arg0) {
     void **temp_a0;
 
     if (arg0 != NULL) {
-        ((SuStateObj *)arg0)->unk58 = 0;
+        arg0->unk58 = 0;
         ((M2C_UNK (*)())((SuVt *)(arg0->vptr))->fn0C)();
         temp_a0 = ((SuUtilFlags *)arg0)->unk60;
         ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0);

@@ -28,20 +28,20 @@ PhPArrIt func_00012A88(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &
 }
 
 void *func_00012B74(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PhRbNode *temp_v0;
+    PhRbNode *temp_v0_2;
+    PhRbNode *var_a0;
+    PhRbNode *var_v0;
+    PhRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PhRbNode *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *)((PhotoObj *)var_a0)->unk04;
+        temp_v0 = var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *)((PhotoObj *)var_v1)->unk04;
+                temp_v0_2 = var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -296,7 +296,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
                 if (wr == 0 || wr->color == 0) {
                     if (wl != 0) wl->color = 0;
                     w->color = 1;
-                    func_000135DC((M2C_UNK **) tree, (PhotoObj *) w);
+                    func_000135DC((PhRbNode **) tree, (PhRbNode *) w);
                     w = wl;
                     wr = w->right;
                 }
@@ -312,7 +312,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
             if (w->color != 0) {
                 w->color = 0;
                 p->color = 1;
-                func_000135DC((M2C_UNK **) tree, (PhotoObj *) p);
+                func_000135DC((PhRbNode **) tree, (PhRbNode *) p);
                 continue;
             }
             RbNode_12F24 *wr2;
@@ -332,7 +332,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
                 w->color = p->color;
                 p->color = 0;
                 if (w->left != 0) w->left->color = 0;
-                func_000135DC((M2C_UNK **) tree, (PhotoObj *) p);
+                func_000135DC((PhRbNode **) tree, (PhRbNode *) p);
                 x = tree->root;
                 p = 0;
             }

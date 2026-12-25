@@ -85,13 +85,13 @@ extern const float D_0001FD58 = 1.0f;
 
 void func_00008274(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
     if (arg0 != NULL) {
         func_0000CC40((SuStateObj *)(arg0->unk2C));
         func_0000CAE4(3, 1);
-        temp_a0 = (void **)arg0->host;
-        temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
+        temp_a0 = arg0->host;
+        temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
         if (temp_v0 != 0) {
             func_00003924((paf::PhWidget *) temp_v0, (SuPageCtx *) arg0, 0);
         }
@@ -1071,7 +1071,7 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
         return r;
     }
     Str_0000053C tmp;
-    ((VStr *) &tmp)->Assign(buf);
+    tmp.Assign(buf);
     *out = *(VStr *) &tmp;
     return 0;
 }
@@ -1446,12 +1446,12 @@ Class_0001FE50::~Class_0001FE50() {
     unk8.Clear();
 }
 
-void func_0000ACC8(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    ((SuJobCtx *)arg0)->unk0C = 0;
-    ((SuJobCtx *)arg0)->unk10 = 0;
+void func_0000ACC8(SuJobCtx *arg0) {
+    arg0->vptr = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
 }
 
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {

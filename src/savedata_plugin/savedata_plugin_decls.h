@@ -79,6 +79,12 @@ public:
 class UnkPolyObj {
 public:
     virtual ~UnkPolyObj();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad4[0xA1C];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
 };
 #endif
 
@@ -970,13 +976,19 @@ public:
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00011150 {
+class VStr {
 public:
-    Str_00011150(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~Str_00011150();
     char *buf;
     s32 len;
     s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s);
+    VStr &Assign(const char *s, s32 n);
+};
+class Str_00011150 : public VStr {
+public:
+    Str_00011150(const VAlloc &a = VAlloc()) { buf = &PRX_ZERO; len = 0; }
+    ~Str_00011150();
 };
 #endif
 
@@ -1775,15 +1787,7 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s);
-    VStr &Assign(const char *s, s32 n);
-};
+
 #endif
 
 #ifdef __cplusplus
@@ -2841,7 +2845,7 @@ s32 func_0000B58C(SpSaveA40 *arg0, s32 arg1);
 s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(SpSaveA40 *arg0);
 s32 func_0000B75C(s32, s32);
-void func_0000B914(SuVec *arg0);
+void func_0000B914(SuJobCtx *arg0);
 void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000B95C(void);
 void func_0000B964(void);
@@ -3019,8 +3023,8 @@ s32 func_0000F758(SuStateObj *arg0);
 s32 func_0000F7A0(SdPreviewLoader *arg0, s32 arg1);
 s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max);
 void func_0000F844(SuStateObj *arg0, s32 arg1);
-void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
-void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2);
+void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2);
+void func_0000F8C4(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0000F9A8(M2C_UNK **arg0);
 void func_0000F9E4(M2C_UNK **arg0);
 void func_0000FA20(M2C_UNK **arg0);

@@ -6404,15 +6404,15 @@ void func_0000EA94(struct Unk_func_0000EA94_0 *arg0) {
     }
 }
 
-s32 func_0000EAD4(void *arg0) {
+s32 func_0000EAD4(struct PafAnimTimer *arg0) {
     s32 var_v0;
 
-    var_v0 = ((struct PafAnimTimer *) arg0)->count;
+    var_v0 = arg0->count;
     if (var_v0 > 0) {
         do {
             InputDevice_PspPad_Unlock();
-            var_v0 = ((struct PafAnimTimer *) arg0)->count - 1;
-            ((struct PafAnimTimer *) arg0)->count = var_v0;
+            var_v0 = arg0->count - 1;
+            arg0->count = var_v0;
         } while (var_v0 > 0);
     }
     return var_v0;
@@ -6428,7 +6428,7 @@ void func_0000EB48(struct Unk_func_0000EB48_0 *arg0) {
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
-        func_0000EAD4(arg0);
+        func_0000EAD4((struct PafAnimTimer *)arg0);
         operator delete((void *) (arg0));
     }
 }
@@ -7738,8 +7738,8 @@ INCLUDE_ASM("nonmatchings/paf", func_00015538);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) ((struct PafTimerOwner *) arg0)->unk1C), (void*) (0), (bool) 0);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 #endif
 

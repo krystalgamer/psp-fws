@@ -3237,12 +3237,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008F18);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_00008F18(void *arg0, s32 arg1) {
+s32 func_00008F18(SuEntryTable *arg0, s32 arg1) {
     s32 temp_a0;
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+    if ((arg1 >= 0) && (arg0->count >= arg1)) {
         temp_a0 = ((SuUtilEntry150 *)arg0)->unk0C;
         if (temp_a0 != 0) {
             var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
@@ -3357,13 +3357,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AE40);
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009288);
 
-s32 func_0000936C(void *arg0, s32 arg1) {
+s32 func_0000936C(SuEntryTable *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
 
     temp_v1 = ((SuUtilEntry150 *)arg0)->unk0C;
     var_a2 = 0;
-    if ((temp_v1 != 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+    if ((temp_v1 != 0) && (arg0->count >= arg1)) {
         var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
     }
     return var_a2;
@@ -3464,7 +3464,7 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
         return r;
     }
     SuMem_00000464 tmp;
-    ((VStr *) &tmp)->Assign(buf);
+    tmp.Assign(buf);
     *out = *(VStr *) &tmp;
     return 0;
 }

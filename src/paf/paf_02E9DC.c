@@ -2670,7 +2670,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033634);
 #endif
 
 #if FW_VERSION == 150
-s32 func_000339F0(void *arg0) {
+s32 func_000339F0(struct PafResBytes *arg0) {
     return (((u8 *) arg0)[0x13] << 0x18) | ((((u8 *) arg0)[0x12] << 0x10) | ((((u8 *) arg0)[0x11] << 8) | ((u8 *) arg0)[0x10]));
 }
 #endif
@@ -2740,7 +2740,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000337EC);
 #endif
 
 #if FW_VERSION == 150
-s32 func_00033B6C(void *arg0) {
+s32 func_00033B6C(struct PafResBytes *arg0) {
     return ((((u8 *) arg0)[0xF] << 0x18) | ((((u8 *) arg0)[0xE] << 0x10) | ((((u8 *) arg0)[0xD] << 8) | ((u8 *) arg0)[0xC]))) != 0;
 }
 

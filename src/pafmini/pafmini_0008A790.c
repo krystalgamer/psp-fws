@@ -1119,7 +1119,7 @@ void Surf_A8A98::SetStride(s32 stride) {
     if (this->bppShift == 0) {
         stride = 0;
     }
-    func_000AA924_v100(this, stride);
+    func_000AA924_v100((struct PafSurfaceObj *)this, stride);
     func_000AA988((s32 *) this, this->h + padY);
     this->texW = func_0008DF90(this->w);
     this->texH = func_0008DF90(this->h);
@@ -2086,18 +2086,18 @@ s32 Surf_AA8A8::Method() {
     return 0;
 }
 
-void func_000AA924_v100(void *arg0, s32 arg1) {
+void func_000AA924_v100(struct PafSurfaceObj *arg0, s32 arg1) {
     s32 temp_a0;
 
-    if (((struct PafSurfaceObj *) arg0)->swizzle != 0) {
-        ((struct PafSurfaceObj *) arg0)->alignShift = 0xD;
-        temp_a0 = ((struct PafSurfaceObj *) arg0)->bppShift + 3;
-        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
+    if (arg0->swizzle != 0) {
+        arg0->alignShift = 0xD;
+        temp_a0 = arg0->bppShift + 3;
+        arg0->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
     } else {
-        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
-        ((struct PafSurfaceObj *) arg0)->alignShift = 6;
+        arg0->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
+        arg0->alignShift = 6;
     }
-    ((struct PafSurfaceObj *) arg0)->unk5C = 6;
+    arg0->unk5C = 6;
 }
 
 extern "C" void func_000AA988(s32 *arg0, s32 arg1) {

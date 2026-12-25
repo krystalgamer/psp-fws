@@ -956,30 +956,30 @@ s32 func_00121CB8(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    ((struct PafJpegDecObj *) temp_a0)->fnD88(temp_a0);
+    temp_a0->fnD88(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
-    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
-    ((struct PafJpegDecObj *) temp_a0)->fnD84(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->fnD84(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
-    struct Unk_func_00121CC0_temp_a0 *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    temp_a0->unkD88(temp_a0);
+    temp_a0->fnD88(temp_a0);
     return 0;
 }
 #endif
@@ -997,60 +997,60 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121CEC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    ((struct PafJpegDecObj *) temp_a0)->fnD90(temp_a0);
+    temp_a0->fnD90(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
-    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
-    ((struct PafJpegDecObj *) temp_a0)->fnD88(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->fnD88(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
-    struct Unk_func_00121D20_temp_a0 *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    temp_a0->unkD90(temp_a0);
+    temp_a0->fnD90(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    ((struct PafJpegDecObj *) temp_a0)->fnD98(temp_a0);
+    temp_a0->fnD98(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
-    void *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
-    temp_a0 = *((struct PafJpegDecObj *) arg0)->holder78;
-    ((struct PafJpegDecObj *) temp_a0)->fnD90(temp_a0);
+    temp_a0 = *arg0->unk78;
+    temp_a0->fnD90(temp_a0);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 282
 s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
-    struct Unk_func_00121D4C_temp_a0 *temp_a0;
+    struct PafJpegDecObj *temp_a0;
 
     temp_a0 = *arg0->unk7C;
-    temp_a0->unkD98(temp_a0);
+    temp_a0->fnD98(temp_a0);
     return 0;
 }
 #endif

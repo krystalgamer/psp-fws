@@ -1805,8 +1805,8 @@ void func_00020F30(void) {
     func_00021580();
 }
 
-void func_00021804(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_00021804(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_0002159C((s32) arg0, arg1);
@@ -1815,8 +1815,8 @@ void func_00021804(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020F80);
 
-void func_000218C4(void *arg0, s32 arg1) {
-    if (((struct PSJSVec *) arg0)->cap >= arg1) {
+void func_000218C4(struct PSJSVec *arg0, s32 arg1) {
+    if (arg0->cap >= arg1) {
 
     } else {
         func_000216B4((s32) arg0, arg1);

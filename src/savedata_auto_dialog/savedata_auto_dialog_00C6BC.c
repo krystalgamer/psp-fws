@@ -245,7 +245,7 @@ extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v,
     *out = (Rc_00003B4C *)surf;
     paf::Surface *s = (paf::Surface *)out->ptr;
     ImageOrder order = info->order;
-    s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+    s32 rowBytes = ((s->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
     s->Copy(0, ibuf.ptr, order, rowBytes);
     ImageMode mode = info->mode;
     if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
@@ -522,7 +522,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
 extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
-    void *c;
+    paf::PhWidget *c;
     if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
@@ -530,16 +530,16 @@ extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
     }
     r = (void *) func_0000C5D0(obj->keyTable, 5);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000C5D0(obj->keyTable, 7);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000C5D0(obj->keyTable, 6);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
 }
 extern const u32 D_0001FFC0[2] = {0, 0};
@@ -1250,7 +1250,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) obj->unk1C)->vC();
+    r = obj->unk1C->vC();
     if (r != 0) {
         return r;
     }
@@ -1258,7 +1258,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
     func_0000E9F8((SdSaveEntry *)(obj->unk1C));
@@ -1567,8 +1567,8 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
-    s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
+    paf::PhXmList *w = (paf::PhXmList *)((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
+    s32 idx = w->itemCount != 0 ? w->curIndex : -1;
     s32 n = idx - ((SdJobView *) *it)->unk10;
     it.advance(n);
     return *it;

@@ -883,7 +883,7 @@ Class_0005D138_2::~Class_0005D138_2() {
 }
 
 s32 *func_0001E318(void) {
-    return &D_00062058;
+    return (s32 *)&D_00062058;
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
@@ -971,7 +971,7 @@ extern "C" s32 func_0001E554(s32 arg0, s32 arg1) {
         new (&D_00062058) Class_0005D138_2();
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
-        ((Class_0005D138_2 *)&D_00062058)->Class_0005D138_2::~Class_0005D138_2();
+        D_00062058.Class_0005D138_2::~Class_0005D138_2();
     }
 }
 

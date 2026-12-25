@@ -149,13 +149,13 @@ Class_0005FC88::~Class_0005FC88() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 s32 *func_00045C34(void) {
-    return &D_0006312C;
+    return (s32 *)&D_0006312C;
 }
 #endif
 
 #if FW_VERSION == 152
 M2C_UNK *func_00045C34(void) {
-    return &D_0006312C;
+    return (M2C_UNK *)&D_0006312C;
 }
 #endif
 

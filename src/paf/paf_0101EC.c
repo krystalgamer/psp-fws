@@ -1444,11 +1444,11 @@ extern "C" void func_00013698(struct PSJSDomObj *arg0);
 
 void func_00013698(struct PSJSDomObj *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = (void *) arg0->ref1C;
+    temp_v1 = (struct PSJSRefObj *) arg0->ref1C;
     arg0->vtable = &D_0016F250;
-    if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
+    if ((temp_v1 == NULL) || (temp_v0 = temp_v1->refCount - 1, temp_v1->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
@@ -1467,11 +1467,11 @@ extern "C" void func_00013728(struct PSJSDomObj *arg0);
 
 void func_00013728(struct PSJSDomObj *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = (void *) arg0->ref1C;
+    temp_v1 = (struct PSJSRefObj *) arg0->ref1C;
     arg0->vtable = &D_0016F250;
-    if ((temp_v1 == NULL) || (temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1, ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0, (temp_v0 > 0))) {
+    if ((temp_v1 == NULL) || (temp_v0 = temp_v1->refCount - 1, temp_v1->refCount = temp_v0, (temp_v0 > 0))) {
 
     } else {
         { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
@@ -2163,8 +2163,8 @@ extern "C" void func_00015538(char *p, int *n) {
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00015538);
 #endif
 
-void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) ((struct PSJSDomObj *) arg0)->ref1C), (void*) (0), (bool) 0);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) ((s32) arg0->ref1C), (void*) (0), (bool) 0);
 }
 
 extern "C" void func_00015644(void *arg0, void *arg1, void *arg2, bool arg3) {

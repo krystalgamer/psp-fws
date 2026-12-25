@@ -1416,14 +1416,14 @@ extern "C" s32 func_00027924(Msg27924 *arg0) {
     s32 ret;
     func_00027134(0x961C);
     D_00062BF4.flags.h = 0;
-    ((State27924 *) &D_00062BF4)->unk15E = 0;
+    D_00062BF4.unk15E = 0;
     err = func_00029C38(arg0->unk38, arg0->unk3C, arg0->unk40);
     if (err == 0) {
         ret = func_00027BB4(arg0, &err);
         if (ret == 0) {
             func_00029ED4((s32) &D_00062BF4);
             if (func_0002F210() == 0) {
-                func_0002F47C(((State27924 *) &D_00062BF4)->unk12C, 3);
+                func_0002F47C(D_00062BF4.unk12C, 3);
             }
             s32 r = func_0002E5D8();
             if (r != 0) {
@@ -1432,7 +1432,7 @@ extern "C" s32 func_00027924(Msg27924 *arg0) {
                 ret = 3;
             }
         }
-        if (((s32 (*)(u8, s32)) func_0002F3AC)(((State27924 *) &D_00062BF4)->unk12C, 0) < 0) {
+        if (((s32 (*)(u8, s32)) func_0002F3AC)(D_00062BF4.unk12C, 0) < 0) {
             func_00024D58(D_0005D9C8, 0x161, "ms_au_play_main", D_0005D9F8);
         }
         func_00026A6C((struct Obj26A6C *)((s32) arg0), err);

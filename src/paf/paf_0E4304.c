@@ -796,13 +796,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000909C8);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-void func_00090A3C(void *arg0) {
+void func_00090A3C(struct PSJSVec *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSVec *) arg0)->cap;
-    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
-    ((struct PSJSVec *) arg0)->count = temp_v0;
+    temp_v1 = arg0->cap;
+    temp_v0 = arg0->count - 1;
+    arg0->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
@@ -812,13 +812,13 @@ void func_00090A3C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_00090A3C(void *arg0) {
+void func_00090A3C(struct PSJSVec *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_v1 = ((struct PSJSVec *) arg0)->cap;
-    temp_v0 = ((struct PSJSVec *) arg0)->count - 1;
-    ((struct PSJSVec *) arg0)->count = temp_v0;
+    temp_v1 = arg0->cap;
+    temp_v0 = arg0->count - 1;
+    arg0->count = temp_v0;
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {

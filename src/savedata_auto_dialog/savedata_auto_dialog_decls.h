@@ -69,6 +69,12 @@ public:
 class UnkPolyObj {
 public:
     virtual ~UnkPolyObj();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad4[0xA1C];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
 };
 #endif
 
@@ -582,13 +588,19 @@ struct SdJobView {
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_0000053C {
+class VStr {
 public:
-    Str_0000053C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~Str_0000053C();
     char *buf;
     s32 len;
     s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+class Str_0000053C : public VStr {
+public:
+    Str_0000053C(const VAlloc &a = VAlloc()) { buf = &PRX_ZERO; len = 0; }
+    ~Str_0000053C();
 };
 #endif
 
@@ -919,15 +931,7 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
+
 #endif
 
 #ifdef __cplusplus
@@ -1857,7 +1861,7 @@ void func_000056E8(s32 arg0);
 void func_00005704(s32 arg0);
 s32 func_00005720(struct Unk_func_00005720_0 *arg0);
 s32 func_00005958(struct Unk_func_00005958_0 *arg0);
-s32 func_00005970(void *arg0, void *arg1);
+s32 func_00005970(void *arg0, paf::PhWidget *arg1);
 void func_000059E4(void *arg0);
 void func_00005A0C(s32 arg0);
 #if FW_VERSION == 100
@@ -1894,7 +1898,7 @@ s32 func_000072E4(SuStateObj *arg0);
 s32 func_00007308(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(SuStateObj *arg0, s32 arg1);
-void func_0000757C(s32 arg0);
+void func_0000757C(SuPageCtx *arg0);
 void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj7C6C *obj);
 #if FW_VERSION < 282
 void func_00007824(SuStateObj *arg0, s32 arg1);
@@ -2041,7 +2045,7 @@ void func_0000AC34(s32 *arg0, s32 arg1);
 void func_0000AC50(u8 *flags, u8 bits);
 s32 func_0000AC60(s8 *flags, u8 bits);
 void func_0000AC74(u8 *flags, u8 bits);
-void func_0000ACC8(SuVec *arg0);
+void func_0000ACC8(SuJobCtx *arg0);
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
@@ -2742,7 +2746,7 @@ extern "C" s32 func_000052F4(struct Sd52F4Obj *obj, s32 arg1);
 #else
 extern "C" void func_000052F4(void);
 #endif
-extern "C" s32 func_00005148(void *o, u8 flag);
+extern "C" s32 func_00005148(SuPageCtx *o, u8 flag);
 
 extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 

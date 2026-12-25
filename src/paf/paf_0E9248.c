@@ -48,7 +48,7 @@ void paf::PhMicon::SetChannels(int cxxp1) {
 }
 
 void paf::PhMicon::GetChannels() const {
-    func_000FFB88(((s32) this->appear));
+    func_000FFB88((struct PafMiconPlayer *) this->appear);
 }
 
 void paf::PhMicon::SetRepeat(int cxxp1) {
@@ -56,7 +56,7 @@ void paf::PhMicon::SetRepeat(int cxxp1) {
 }
 
 void paf::PhMicon::GetRepeat() const {
-    func_000FFBEC(((s32) this->appear));
+    func_000FFBEC((struct PafMiconPlayer *) this->appear);
 }
 
 void paf::PhMicon::SetVolume(float cxxp1) {

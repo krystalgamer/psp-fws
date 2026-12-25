@@ -23,14 +23,17 @@ static inline void setPrimTex_78544(char *prim, void **tex) {
     ((void (*)(void *, void *)) func_0000AC60)(prim + 0x64, *tex);
 }
 
+struct PhSPrimC0 : public paf::PhSPrim {
+    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
+};
 struct PhListStyle_100 : public paf::PhWidget {
     u8 pad330[0xC];
     s32 numVis33C;
     u8 pad340[0x70];
-    u8 prim0[0xC0];
-    u8 prim1[0xC0];
-    u8 prim2[0xC0];
-    u8 prim3[0xC0];
+    PhSPrimC0 prim0;
+    PhSPrimC0 prim1;
+    PhSPrimC0 prim2;
+    PhSPrimC0 prim3;
     u8 pad6B0[8];
     PafArray<PhListGroup> groups;
     s32 SetStyleBool(s32 id, s32 a, bool b);
@@ -75,15 +78,15 @@ s32 PhListStyle_100::SetStyleBool(s32 id, s32 a, bool b) {
         }
         return ret;
     case 4:
-        ret = func_000551B8((int *)(this->prim0), a, b);
-        return ret | func_000551B8((int *)(this->prim2), a, b);
+        ret = func_000551B8((int *)(&this->prim0), a, b);
+        return ret | func_000551B8((int *)(&this->prim2), a, b);
     case 5:
-        ret = func_000551B8((int *)(this->prim1), a, b);
-        return ret | func_000551B8((int *)(this->prim3), a, b);
-    case 6: return func_000551B8((int *)(this->prim0), a, b);
-    case 7: return func_000551B8((int *)(this->prim1), a, b);
-    case 8: return func_000551B8((int *)(this->prim2), a, b);
-    case 9: return func_000551B8((int *)(this->prim3), a, b);
+        ret = func_000551B8((int *)(&this->prim1), a, b);
+        return ret | func_000551B8((int *)(&this->prim3), a, b);
+    case 6: return func_000551B8((int *)(&this->prim0), a, b);
+    case 7: return func_000551B8((int *)(&this->prim1), a, b);
+    case 8: return func_000551B8((int *)(&this->prim2), a, b);
+    case 9: return func_000551B8((int *)(&this->prim3), a, b);
     default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
@@ -120,15 +123,15 @@ s32 PhListStyle_100::SetStyleInt(s32 id, s32 a, s32 b) {
         }
         return ret;
     case 4:
-        ret = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim0, a, b);
-        return ret | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim2, a, b);
+        ret = ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim0, a, b);
+        return ret | ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim2, a, b);
     case 5:
-        ret = ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim1, a, b);
-        return ret | ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim3, a, b);
-    case 6: return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim0, a, b);
-    case 7: return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim1, a, b);
-    case 8: return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim2, a, b);
-    case 9: return ((s32 (*)(u8 *, s32, s32)) func_000550F4)(this->prim3, a, b);
+        ret = ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim1, a, b);
+        return ret | ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim3, a, b);
+    case 6: return ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim0, a, b);
+    case 7: return ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim1, a, b);
+    case 8: return ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim2, a, b);
+    case 9: return ((s32 (*)(void *, s32, s32)) func_000550F4)(&this->prim3, a, b);
     default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
@@ -165,15 +168,15 @@ s32 PhListStyle_100::SetStyleFloat(s32 id, s32 a, float b) {
         }
         return ret;
     case 4:
-        ret = ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim0, a, b);
-        return ret | ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim2, a, b);
+        ret = ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim0, a, b);
+        return ret | ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim2, a, b);
     case 5:
-        ret = ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim1, a, b);
-        return ret | ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim3, a, b);
-    case 6: return ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim0, a, b);
-    case 7: return ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim1, a, b);
-    case 8: return ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim2, a, b);
-    case 9: return ((s32 (*)(u8 *, s32, float)) func_00055204)(this->prim3, a, b);
+        ret = ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim1, a, b);
+        return ret | ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim3, a, b);
+    case 6: return ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim0, a, b);
+    case 7: return ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim1, a, b);
+    case 8: return ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim2, a, b);
+    case 9: return ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim3, a, b);
     default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
@@ -210,15 +213,15 @@ s32 PhListStyle_100::SetStyleVec4(s32 id, s32 a, const vec4 &b) {
         }
         return ret;
     case 4:
-        ret = ((paf::PhSPrim *) this->prim0)->SetStyle(a, b);
-        return ret | ((paf::PhSPrim *) this->prim2)->SetStyle(a, b);
+        ret = this->prim0.SetStyle(a, b);
+        return ret | this->prim2.SetStyle(a, b);
     case 5:
-        ret = ((paf::PhSPrim *) this->prim1)->SetStyle(a, b);
-        return ret | ((paf::PhSPrim *) this->prim3)->SetStyle(a, b);
-    case 6: return ((paf::PhSPrim *) this->prim0)->SetStyle(a, b);
-    case 7: return ((paf::PhSPrim *) this->prim1)->SetStyle(a, b);
-    case 8: return ((paf::PhSPrim *) this->prim2)->SetStyle(a, b);
-    case 9: return ((paf::PhSPrim *) this->prim3)->SetStyle(a, b);
+        ret = this->prim1.SetStyle(a, b);
+        return ret | this->prim3.SetStyle(a, b);
+    case 6: return this->prim0.SetStyle(a, b);
+    case 7: return this->prim1.SetStyle(a, b);
+    case 8: return this->prim2.SetStyle(a, b);
+    case 9: return this->prim3.SetStyle(a, b);
     default: return paf::PhWidget::SetStyle(id, a, b);
     }
 }
@@ -255,17 +258,17 @@ s32 PhListStyle_100::SetTexture(paf::SurfaceRCPtr<paf::Surface> &tex, s32 id) {
         }
         return ret;
     case 4:
-        setPrimTex_78544((char *) this->prim0, (void **) &tex);
-        setPrimTex_78544((char *) this->prim2, (void **) &tex);
+        setPrimTex_78544((char *) &this->prim0, (void **) &tex);
+        setPrimTex_78544((char *) &this->prim2, (void **) &tex);
         return 0;
     case 5:
-        setPrimTex_78544((char *) this->prim1, (void **) &tex);
-        setPrimTex_78544((char *) this->prim3, (void **) &tex);
+        setPrimTex_78544((char *) &this->prim1, (void **) &tex);
+        setPrimTex_78544((char *) &this->prim3, (void **) &tex);
         return 0;
-    case 6: setPrimTex_78544((char *) this->prim0, (void **) &tex); return 0;
-    case 7: setPrimTex_78544((char *) this->prim1, (void **) &tex); return 0;
-    case 8: setPrimTex_78544((char *) this->prim2, (void **) &tex); return 0;
-    case 9: setPrimTex_78544((char *) this->prim3, (void **) &tex); return 0;
+    case 6: setPrimTex_78544((char *) &this->prim0, (void **) &tex); return 0;
+    case 7: setPrimTex_78544((char *) &this->prim1, (void **) &tex); return 0;
+    case 8: setPrimTex_78544((char *) &this->prim2, (void **) &tex); return 0;
+    case 9: setPrimTex_78544((char *) &this->prim3, (void **) &tex); return 0;
     default: return paf::PhWidget::SetTexture(tex, id);
     }
 }

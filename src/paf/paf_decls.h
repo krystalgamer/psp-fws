@@ -21,13 +21,20 @@ struct PafDListNode {
     struct PafDListNode *prev;
 };
 
+#ifdef __cplusplus
+namespace paf { class PhWidget; }
+#endif
 struct PafAnimTimer {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s8 unk10;
-    s8 unk11;
+    void *view;
+#ifdef __cplusplus
+    paf::PhWidget *root;
+#else
+    void *root;
+#endif
+    u32 unk8;
+    s32 node;
+    u8 done;
+    u8 running;
     u8 pad12[0x2];
     s32 count;
     s32 saved;
@@ -4119,8 +4126,13 @@ struct Unk_func_000DBB08_0 {
 };
 
 struct Unk_func_000DD9C8_0 {
-    u8 pad0[0x3CC];
-    void ** unk3CC;
+    u8 pad0[0x3C8];
+    struct PafClockVtB8 **unk3C8;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000DD9C8_temp_v0 **unk3CC;
+#else
+    struct PafClockVtB8_200 **unk3CC;
+#endif
 };
 
 struct Unk_func_000E1510_0 {
@@ -4222,18 +4234,33 @@ struct Unk_func_000EA2D8_0 {
 };
 
 struct Unk_func_000EA4DC_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA4DC_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EA528_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA528_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EA570_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA570_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EBBB8_0 {
@@ -4477,27 +4504,50 @@ struct Unk_func_00100A88_0 {
     u8 unk0;
     u8 pad1[0x3];
     s32 unk4;
+#if FW_VERSION < 282
+    u8 pad8[0x5C + LAYOUT_270_P80];
+    s32 unk64;
+    s32 unk68;
+#else
     u8 pad8[0xAC];
     s32 unkB4;
     s32 unkB8;
+#endif
 };
 
 struct Unk_func_00100C44_0 {
     u8 unk0;
+#if FW_VERSION < 282
+    u8 pad1[0x5F + LAYOUT_270_P80];
+    s32 unk60;
+    u8 pad64[0xC];
+    s32 unk70;
+#else
     u8 pad1[0xAF];
     s32 unkB0;
     u8 padB4[0xC];
     s32 unkC0;
+#endif
 };
 
 struct Unk_func_00100C90_0 {
+#if FW_VERSION < 282
+    u8 pad0[0xA4 + LAYOUT_270_P80];
+    s32 unkA4;
+#else
     u8 pad0[0xF4];
     s32 unkF4;
+#endif
 };
 
 struct Unk_func_00100CA0_0 {
+#if FW_VERSION < 282
+    u8 pad0[0x68 + LAYOUT_270_P80];
+    s32 unk68;
+#else
     u8 pad0[0xB8];
     s32 unkB8;
+#endif
 };
 
 struct Unk_func_00100D2C_0 {
@@ -4905,8 +4955,9 @@ struct Unk_func_00121C68_0 {
 };
 
 struct Unk_func_00121CC0_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafJpegDecObj **unk78;
+    struct PafJpegDecObj **unk7C;
 };
 
 struct Unk_func_00121CC0_temp_a0 {
@@ -4915,8 +4966,9 @@ struct Unk_func_00121CC0_temp_a0 {
 };
 
 struct Unk_func_00121D20_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafJpegDecObj **unk78;
+    struct PafJpegDecObj **unk7C;
 };
 
 struct Unk_func_00121D20_temp_a0 {
@@ -4925,8 +4977,9 @@ struct Unk_func_00121D20_temp_a0 {
 };
 
 struct Unk_func_00121D4C_0 {
-    u8 pad0[0x7C];
-    void ** unk7C;
+    u8 pad0[0x78];
+    struct PafJpegDecObj **unk78;
+    struct PafJpegDecObj **unk7C;
 };
 
 struct Unk_func_00121D4C_temp_a0 {
@@ -8702,7 +8755,7 @@ void emit_jfif_app0(struct Unk_emit_jfif_app0_0 *arg0);
 s32 emit_marker(s32, s32);
 s32 expand_right_edge(s32, s32, s32, s32);
 s32 fill_a_scan(struct Unk_fill_a_scan_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void *fill_scans(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void *fill_scans(struct PafAnimEntry *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void finish_pass_1_quant(void);
 float floorf(float);
 void free(void *);
@@ -8889,7 +8942,7 @@ void func_0000EA0C(M2C_UNK **arg0);
 void func_0000EA1C(M2C_UNK **arg0);
 void func_0000EA20(struct PafAnimTimer *arg0);
 void func_0000EA94(struct Unk_func_0000EA94_0 *arg0);
-s32 func_0000EAD4(void *arg0);
+s32 func_0000EAD4(struct PafAnimTimer *arg0);
 void func_0000EB14(struct Unk_func_0000EB14_0 *arg0);
 void func_0000EB48(struct Unk_func_0000EB48_0 *arg0);
 void func_0000EBA4(struct Unk_func_0000EBA4_0 *arg0);
@@ -9058,7 +9111,7 @@ s32 func_00014DE0(s32, s32, s32);
 s32 func_00014EF0(s32 arg0, s32 arg1);
 s32 func_00014F04(s32 arg0, s32 arg1);
 M2C_UNK *func_00014F38(void);
-void func_00015614(void *arg0, s32 arg1, s32 arg2);
+void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 s32 func_00015854(s32 arg0, s32 arg1);
 s32 func_00015868(s32 arg0, s32 arg1);
 M2C_UNK *func_0001589C(void);
@@ -9301,8 +9354,8 @@ s32 func_000331AC(s32 *);
 M2C_UNK func_000331AC(...);
 #endif
 s32 func_000334DC(s32 arg0, s32 arg1);
-s32 func_000339F0(void *arg0);
-s32 func_00033B6C(void *arg0);
+s32 func_000339F0(struct PafResBytes *arg0);
+s32 func_00033B6C(struct PafResBytes *arg0);
 #if FW_VERSION == 100
 u8 *func_00033B9C(s32);
 #else
@@ -9360,7 +9413,7 @@ void func_0003C504(s32 **arg0);
 void func_0003C52C(s32 **arg0);
 void func_0003C554(s32 **arg0);
 void func_0003D040(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0003D0AC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0003D0AC(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0003D24C(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003D8D4(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0003DB04(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -9990,7 +10043,7 @@ s32 func_0008C34C(s32, s32, s32, s32);
 void func_0008C380(struct Unk_func_0008C380_0 *arg0);
 void func_0008CBA4(struct PafWidgetLayout *arg0, s32 arg1);
 void func_0008F660(struct Unk_func_0008F660_0 *arg0);
-void func_00090A3C(void *arg0);
+void func_00090A3C(struct PSJSVec *arg0);
 void func_00091208(struct Unk_func_00091208_0 *arg0);
 void func_00091394(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0009139C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
@@ -10007,8 +10060,8 @@ s32 func_000935D8(s32, float);
 #endif
 s32 func_00093BBC(s32, s32, s32);
 s32 func_00093D0C(s32);
-void *func_000941F8(void *arg0, s32 arg1);
-void *func_00094238(void *arg0, s32 arg1);
+void *func_000941F8(struct PafAnimEntry *arg0, s32 arg1);
+void *func_00094238(struct PafAnimEntry *arg0, s32 arg1);
 void func_00095320(void);
 void func_0009568C(void);
 void func_0009584C(struct Unk_func_0009584C_0 *arg0);
@@ -10299,7 +10352,7 @@ s32 func_000C517C(s32, s32);
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);
 void func_000C53CC(s32 arg0, s32 arg1);
-void func_000C53D8(void *arg0, s32 arg1);
+void func_000C53D8(struct PafSurfaceObj *arg0, s32 arg1);
 void func_000C5434(s32 arg0);
 void func_000C5508(void);
 s32 func_000C5524(void *arg0);
@@ -10788,7 +10841,7 @@ void func_000DE2B0(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE2D0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000DE2E0(void);
 void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2);
-void func_000DE328(void **arg0, s32 arg1, void **arg2);
+void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 void func_000DE3D8(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -11547,11 +11600,11 @@ M2C_UNK func_000FFB44(s32);
 #ifndef PAF_0FEF54_OWN
 M2C_UNK func_000FFB80(s32);
 #endif
-s32 func_000FFB88(s32 arg0);
+s32 func_000FFB88(struct PafMiconPlayer *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFB90(s32);
 #endif
-s32 func_000FFBEC(s32 arg0);
+s32 func_000FFBEC(struct PafMiconPlayer *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFBF4(s32);
 #endif
@@ -11888,10 +11941,10 @@ M2C_UNK func_0010FB50(s32);
 #endif
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
-void func_0011140C(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
+void func_0011140C(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 #if FW_VERSION == 100
-void func_00111B94(struct PafXmAppear *arg0, void *arg1, s32 arg2, struct PafAnimState *st);
+void func_00111B94(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00112AE8(M2C_UNK, M2C_UNK);
 void func_00112B40(void);
@@ -12065,7 +12118,11 @@ int func_0011DE74(struct Surf11DE74 *, int);
 #else
 int func_0011DE74(void *, int);
 #endif
+#if FW_VERSION < 270
+s32 func_0011DEA8(struct PafSurfaceObj *arg0);
+#else
 s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0);
+#endif
 void func_0011E2A8(void *arg0, void *arg1);
 s32 func_0011E438(s32);
 M2C_UNK func_0011E784(M2C_UNK, M2C_UNK);
@@ -12111,8 +12168,8 @@ s32 func_001217FC(void);
 u8 func_0012190C(struct PafPsmf *arg0);
 u8 func_00121918(struct PafPsmf *arg0);
 u8 func_00121A34(struct PafPsmf *arg0);
-s32 func_00121A40_v100(s32 *arg0);
-s32 func_00121AD8(s32 *arg0, s32 arg1);
+s32 func_00121A40_v100(struct PafPsmf *arg0);
+s32 func_00121AD8(struct PafPsmf *arg0, struct PafPairS32 *arg1);
 s32 func_00121C68(struct Unk_func_00121C68_0 *arg0);
 s32 func_00121CB0(void);
 s32 func_00121CB8(void);

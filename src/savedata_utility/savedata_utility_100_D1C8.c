@@ -338,21 +338,21 @@ void Class_000250E0::Init() {
     this->unk14 = 0;
 }
 
-void func_00008E40(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
+void func_00008E40(SuEntryTable *arg0) {
+    u8 *temp_v0;
+    void *var_v0;
 
-    temp_v0 = (s32)((SuEntryTable *)arg0)->entries;
-    if (temp_v0 != 0) {
+    temp_v0 = arg0->entries;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
         operator delete[]((void *) (temp_v0));
-        ((SuEntryTable *)arg0)->entries = 0;
+        arg0->entries = NULL;
     }
-    var_v0 = (s32)((SuEntryTable *)arg0)->unk14;
-    if (var_v0 != 0) {
-        ::operator delete[]((void *)var_v0);
-        ((SuEntryTable *)arg0)->unk14 = 0;
+    var_v0 = arg0->unk14;
+    if (__builtin_expect(var_v0 != NULL, 0)) {
+        ::operator delete[](var_v0);
+        arg0->unk14 = NULL;
     }
-    ((SuEntryTable *)arg0)->loaded = 0;
+    arg0->loaded = 0;
 }
 
 s32 func_00008E9C(SuEntryTable *arg0, s32 arg1) {
@@ -376,15 +376,15 @@ s32 func_00008F10(SuStateObj *arg0) {
     return arg0->unk08;
 }
 
-s32 func_00008F18(void *arg0, s32 arg1) {
-    s32 temp_a0;
+s32 func_00008F18(SuEntryTable *arg0, s32 arg1) {
+    u8 *temp_a0;
     s32 var_v1;
 
     var_v1 = 0;
-    if ((arg1 >= 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
-        temp_a0 = ((SuUtilEntry150 *)arg0)->unk0C;
-        if (temp_a0 != 0) {
-            var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
+    if ((arg1 >= 0) && (arg0->count >= arg1)) {
+        temp_a0 = arg0->entries;
+        if (temp_a0 != NULL) {
+            var_v1 = (s32)temp_a0 + (arg1 * 0x34) + 0x20;
         }
     }
     return var_v1;
@@ -539,13 +539,13 @@ s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-s32 func_0000936C(void *arg0, s32 arg1) {
-    s32 temp_v1;
+s32 func_0000936C(SuEntryTable *arg0, s32 arg1) {
+    u8 *temp_v1;
     s32 var_a2;
 
-    temp_v1 = ((SuUtilEntry150 *)arg0)->unk0C;
+    temp_v1 = arg0->entries;
     var_a2 = 0;
-    if ((temp_v1 != 0) && (((SuEntryTable *)arg0)->count >= arg1)) {
+    if ((temp_v1 != NULL) && (arg0->count >= arg1)) {
         var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
     }
     return var_a2;
@@ -766,7 +766,7 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
         return r;
     }
     SuMem_00000464 tmp;
-    ((VStr *) &tmp)->Assign(buf);
+    tmp.Assign(buf);
     *out = *(VStr *) &tmp;
     return 0;
 }

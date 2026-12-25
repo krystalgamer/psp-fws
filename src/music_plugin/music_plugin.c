@@ -1512,17 +1512,17 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00001824);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00009B40(paf::PhWidget *arg0) {
-    void **temp_v0;
-    void **temp_v0_2;
+    paf::PhWidget *temp_v0;
+    paf::PhWidget *temp_v0_2;
 
-    temp_v0 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
-    ((MusicMainObj *)temp_v0)->unk1FE = 1;
-    ((MusicMainObj *)temp_v0)->unk1FF = 1;
-    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
-    temp_v0_2 = ((void **) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
-    ((MusicMainObj *)temp_v0_2)->unk1FE = 0;
-    ((MusicMainObj *)temp_v0_2)->unk1FF = 0;
-    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+    temp_v0 = ((paf::PhWidget *) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
+    temp_v0->unk1FE = 1;
+    temp_v0->unk1FF = 1;
+    temp_v0->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = ((paf::PhWidget *) arg0->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
+    temp_v0_2->unk1FE = 0;
+    temp_v0_2->unk1FF = 0;
+    temp_v0_2->paf::PhWidget::UpdateCameras();
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00009BA8);

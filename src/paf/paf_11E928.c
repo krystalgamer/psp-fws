@@ -249,18 +249,18 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C535C);
 #endif
 
 #if FW_VERSION < 270
-void func_000C53D8(void *arg0, s32 arg1) {
+void func_000C53D8(struct PafSurfaceObj *arg0, s32 arg1) {
     s32 temp_a0;
 
-    if (((struct PafSurfaceObj *) arg0)->flag24 != 0) {
-        ((struct PafSurfaceObj *) arg0)->unk64 = 0xD;
-        temp_a0 = ((struct PafSurfaceObj *) arg0)->unkC + 3;
-        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
+    if (arg0->flag24 != 0) {
+        arg0->unk64 = 0xD;
+        temp_a0 = arg0->unkC + 3;
+        arg0->unk44 = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
     } else {
-        ((struct PafSurfaceObj *) arg0)->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
-        ((struct PafSurfaceObj *) arg0)->unk64 = 6;
+        arg0->unk44 = (s32) ((arg1 + 0xF) & ~0xF);
+        arg0->unk64 = 6;
     }
-    ((struct PafSurfaceObj *) arg0)->unk5C = 6;
+    arg0->unk5C = 6;
 }
 #endif
 
