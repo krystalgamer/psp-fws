@@ -11,7 +11,7 @@
     "func_000002E8": "void func_000002E8(paf::View *view);",
     "func_00000384": "void func_00000384(void);",
     "func_000003C8": "void func_000003C8(void);",
-    "func_000003F0": "void func_000003F0(s32 arg0);",
+    "func_000003F0": "void func_000003F0(paf::Module *arg0);",
     "func_00000444": "s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);",
     "func_000004C4": "s32 func_000004C4(s32 a, s32 b);",
     "func_000005F4": "s32 func_000005F4(s32 code, s32 out);",
@@ -73,7 +73,7 @@
     "D_00001A44": "extern char D_00001A44[]; /* crtstuff frame_dummy object */",
     "D_00001A5C": "#ifdef __cplusplus\nextern paf::View *D_00001A5C;\n#else\nextern s32 D_00001A5C;\n#endif",
     "D_00001A68": "extern s8 D_00001A68;",
-    "D_00001A6C": "extern s32 D_00001A6C;",
+    "D_00001A6C": "extern paf::View *D_00001A6C;",
     "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
     "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
     "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"

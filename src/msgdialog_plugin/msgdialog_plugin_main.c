@@ -38,8 +38,8 @@ void func_0000015C(void) {
 
 #if FW_VERSION >= 350
 void func_0000015C(void) {
-    ((paf::View *) (D_00001A6C))->paf::View::PageOpen((char const*) (&D_000012F0), 0, 0);
-    ((paf::View *) (D_00001A6C))->paf::View::PageActivate((char const*) (&D_000012F0));
+    D_00001A6C->PageOpen((char const*) (&D_000012F0), 0, 0);
+    D_00001A6C->PageActivate((char const*) (&D_000012F0));
 }
 #endif
 
@@ -166,7 +166,7 @@ void func_00000384(void) {
 
 #if FW_VERSION >= 350
 void func_000003C8(void) {
-    ((paf::View *) (D_00001A6C))->paf::View::PageCloseAll();
+    D_00001A6C->PageCloseAll();
     D_00001A68 = 0;
 }
 #endif
@@ -181,8 +181,8 @@ void func_000003C8(void) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000003F0);
 #else
-void func_000003F0(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001A2C));
+void func_000003F0(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00001A2C));
 }
 #endif
 
