@@ -139,11 +139,11 @@ void Class_00004490_2::Init(paf::View *view) {
     unk4 = view;
     unk8 = paf::View::Find("system_plugin");
     if (unk8 != 0) {
-        unk10 = ((paf::View *) unk8)->GetInterface(1);
+        unk10 = unk8->GetInterface(1);
     }
     unkC = paf::View::Find("topmenu_plugin");
     if (unkC != 0) {
-        unk14 = (NsuHandler *) ((paf::View *) unkC)->GetInterface(1);
+        unk14 = (NsuHandler *) unkC->GetInterface(1);
     }
     unk1C = 0;
     unk18 = unk4->resource;

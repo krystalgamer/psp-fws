@@ -185,10 +185,10 @@ u8 func_000001E4(void) {
 }
 
 s32 func_000001F0(void) {
-    ((paf::View *) (D_00003D10))->paf::View::PageOpen((char const*) ((s32) &D_0000375C), 0, 0);
-    ((paf::View *) ((void *) D_00003D10))->paf::View::PageActivate((char const*) (&D_0000375C));
-    ((paf::View *) (D_00003D10))->paf::View::PageOpen((char const*) ((s32) &D_00003770), 0, 0);
-    ((paf::View *) ((void *) D_00003D10))->paf::View::PageActivate((char const*) (&D_00003770));
+    D_00003D10->PageOpen((char const*) ((s32) &D_0000375C), 0, 0);
+    D_00003D10->PageActivate((char const*) (&D_0000375C));
+    D_00003D10->PageOpen((char const*) ((s32) &D_00003770), 0, 0);
+    D_00003D10->PageActivate((char const*) (&D_00003770));
     return 0;
 }
 
@@ -284,12 +284,12 @@ void func_000004D0(void) {
 #endif
 
 #if FW_VERSION < 350
-void func_000004DC(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004570));
+void func_000004DC(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00004570));
 }
 #else
-void func_000004DC(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004588));
+void func_000004DC(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00004588));
 }
 #endif
 
@@ -356,9 +356,9 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000834);
 
 #if FW_VERSION >= 350
 void func_00000678(s32 arg0, s32 arg1) {
-    ((paf::View *) (D_000045F0))->paf::View::PageClose((char const*) (arg0));
-    ((paf::View *) (D_000045F0))->paf::View::PageOpen((char const*) (arg1), 0, 0);
-    ((paf::View *) (D_000045F0))->paf::View::PageActivate((char const*) (arg1));
+    D_000045F0->PageClose((char const*) (arg0));
+    D_000045F0->PageOpen((char const*) (arg1), 0, 0);
+    D_000045F0->PageActivate((char const*) (arg1));
 }
 #endif
 
@@ -765,7 +765,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F58);
 #if FW_VERSION >= 350
 s32 func_00001048(void) {
     paf::Sleep(0xC8);
-    ((paf::View *) (D_000045F0))->paf::View::PageCloseAll();
+    D_000045F0->PageCloseAll();
     func_00002A38();
     return 0;
 }
@@ -774,7 +774,7 @@ s32 func_00001048(void) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_00001048(void) {
     paf::Sleep(0xC8);
-    ((paf::View *) (D_000045D0))->paf::View::PageCloseAll();
+    D_000045D0->PageCloseAll();
     func_00002A38();
     return 0;
 }
@@ -1028,35 +1028,35 @@ s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0) {
 
 #if FW_VERSION >= 102
 void func_00001F00(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    arg0->view->PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001A98(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageActivate((char const*) (arg1));
+    arg0->view->PageActivate((char const*) (arg1));
 }
 
 void func_00001AB4(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageClose((char const*) (arg1));
+    arg0->view->PageClose((char const*) (arg1));
 }
 
 void func_00001AD0(NsuPageMgr *arg0, s32 arg1) {
-    ((paf::View *) (arg0->view))->paf::View::PageRoot((char const*) (arg1));
+    arg0->view->PageRoot((char const*) (arg1));
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_00001F24(struct Unk_func_00001F24_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
+    arg0->unk4->PageActivate((char const*) (arg1));
 }
 
 void func_00001F40(struct Unk_func_00001F40_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
+    arg0->unk4->PageClose((char const*) (arg1));
 }
 
 void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
+    arg0->unk4->PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -1291,7 +1291,7 @@ void func_000032A0(Class_00004490_2 *p) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000025E4(NsuPageMgr *arg0) {
-    ((paf::View *) (arg0->view))->paf::View::PageCloseAll();
+    arg0->view->PageCloseAll();
     arg0->unk1C = 0;
     func_00003558((u8 *)arg0 + 0x20);
 }
@@ -1299,7 +1299,7 @@ void func_000025E4(NsuPageMgr *arg0) {
 
 #if FW_VERSION >= 282
 void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
-    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
+    arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
     func_00003558((u8 *)arg0 + 0x20);
 }
