@@ -395,8 +395,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B90);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00001C10(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001F69C));
+void func_00001C10(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0001F69C));
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C34);
@@ -966,8 +966,8 @@ void func_0000222C(void) {
             func_000022B4();
         }
         func_00003680((s32) &D_00025DC0, 0);
-        ((VWStr *) (s32) &D_00025DC4)->Assign((const u16 *) (s32) &D_0001EE70);
-        ((VWStr *) (s32) &D_00025DD0)->Assign((const u16 *) (s32) &D_0001EE70);
+        D_00025DC4.Assign((const u16 *) (s32) &D_0001EE70);
+        D_00025DD0.Assign((const u16 *) (s32) &D_0001EE70);
     }
 }
 #endif
@@ -981,8 +981,8 @@ void func_0000222C(void) {
             func_000022B4();
         }
         func_00003680((s32) &D_00024850, 0);
-        ((VWStr *) (s32) &D_00024854)->Assign((const u16 *) (s32) &D_0001EE70);
-        ((VWStr *) (s32) &D_00024860)->Assign((const u16 *) (s32) &D_0001EE70);
+        D_00024854.Assign((const u16 *) (s32) &D_0001EE70);
+        D_00024860.Assign((const u16 *) (s32) &D_0001EE70);
     }
 }
 #endif
@@ -1661,14 +1661,14 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000065F4);
 #endif
 
 #if FW_VERSION < 260 || (FW_VERSION >= 282 && FW_VERSION < 350)
-void func_00001C10(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001FFCC));
+void func_00001C10(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0001FFCC));
 }
 #endif
 
 #if FW_VERSION >= 350
-void func_00001C10(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025848));
+void func_00001C10(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00025848));
 }
 #endif
 
@@ -5654,8 +5654,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         D_0002065C = (paf::Surface *) 0;
-        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
-        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
+        D_00020660.Assign((const u16 *) (s32) &D_0001CF8C);
+        D_0002066C.Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -5673,8 +5673,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         D_0002065C = (paf::Surface *) 0;
-        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
-        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
+        D_00020660.Assign((const u16 *) (s32) &D_0001CF8C);
+        D_0002066C.Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -5688,8 +5688,8 @@ void func_00005A14(void) {
             func_00005A9C();
         }
         D_0002065C = (paf::Surface *) 0;
-        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
-        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
+        D_00020660.Assign((const u16 *) (s32) &D_0001CF8C);
+        D_0002066C.Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
