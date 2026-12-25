@@ -4229,18 +4229,33 @@ struct Unk_func_000EA2D8_0 {
 };
 
 struct Unk_func_000EA4DC_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA4DC_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EA528_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA528_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EA570_0 {
-    u8 pad0[0x700];
-    void **unk700;
+    u8 pad0[0x6FC];
+    struct PafMenuListVt **unk6FC;
+#if FW_VERSION == 282
+    struct Unk_vt_func_000EA570_temp_v0 **unk700;
+#else
+    struct PafMenuListVt **unk700;
+#endif
 };
 
 struct Unk_func_000EBBB8_0 {
@@ -10821,7 +10836,7 @@ void func_000DE2B0(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE2D0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000DE2E0(void);
 void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2);
-void func_000DE328(void **arg0, s32 arg1, void **arg2);
+void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 void func_000DE3D8(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100 && defined(__cplusplus)

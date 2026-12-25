@@ -195,12 +195,12 @@ void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION < 200
-void func_000DE328(void **arg0, s32 arg1, void **arg2) {
+void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2) {
     if (func_0008469C((struct PafCameraObj *) arg2) != 0) {
 
     } else {
-        ((struct PafMenuListVt *) *arg0)->vBC(arg0, 1);
-        ((struct PafMenuListVt *) *arg2)->vB8(arg2, 0, 0);
+        (*arg0)->vBC(arg0, 1);
+        (*arg2)->vB8(arg2, 0, 0);
     }
 }
 #else
