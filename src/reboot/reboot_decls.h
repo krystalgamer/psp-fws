@@ -15,25 +15,6 @@ typedef struct {
 } SceElf32PspRel;
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
-typedef struct RebootFatNode {
-    void *next;
-    void **prev;
-    void *owner;
-    u8 padC[0x44];
-    s32 dirty;
-} RebootFatNode;
-
-typedef struct RebootFatUnit {
-    u8 pad0[8];
-    s32 refCount;
-    u8 padC[0x18];
-    s32 shift;
-    u8 pad28[0x30];
-    s32 fsInfoSec;
-    u32 freeClusters;
-    u32 nextFree;
-} RebootFatUnit;
-
 typedef struct RebootPart {
     u8 pad0[8];
     s32 **iob;
@@ -392,27 +373,6 @@ struct Unk_func_00008F0C_0 {
     s32 unk10;
 };
 
-struct Unk_func_000091C4_0 {
-    u8 pad0[0x10];
-    struct Unk_func_000091C4_temp_a0 *unk10;
-};
-
-struct Unk_func_000091C4_temp_a0 {
-    void *unk0;
-    void **unk4;
-    struct Unk_func_000091C4_temp_a3 *unk8;
-};
-
-struct Unk_func_000091C4_temp_a1 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_000091C4_temp_a3 {
-    u8 pad0[0x8];
-    s32 unk8;
-};
-
 struct Unk_func_0000D694_0 {
     u8 pad0[0x2];
     u8 unk2;
@@ -545,9 +505,18 @@ extern s32 D_00017148;
 #if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00017334;
 #endif
-extern void *D_00017344;
-extern void **D_00017348;
-extern void *D_0001734C;
+extern s32 D_0001733C; /* unit count */
+extern UFatUnit *D_00017340; /* unit array */
+extern UFatNode *D_00017344; /* open nodes: first */
+extern UFatNode *D_00017348; /* open nodes: last */
+extern UFatNode *D_0001734C; /* free nodes */
+extern char D_000155A8[];
+extern char D_000155D4[];
+s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
+s32 func_0000A0E0(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster);
+s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size);
+s32 func_000099D0(UFatUnit *unit);
+s32 func_0000A2AC(UFatNode *node, s32 newClus);
 extern u32 D_00017364;
 extern char D_000152C4[];
 extern u8 D_00018468[];
@@ -618,7 +587,7 @@ s32 df_dopen(void *iob, char *name);
 s32 df_dread(RebootPart *arg0);
 s32 df_getstat(void *iob, char *name, void *stat);
 s32 df_mkdir(void *iob, char *name);
-s32 df_open_locked(s32, s32, s32, s32, s32);
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf);
 s32 df_remove(void *iob, char *name);
 s32 df_rename(void *iob, const char *oldname);
 s32 df_rmdir(void *iob, char *name);
@@ -692,20 +661,20 @@ s32 func_000071F8(void);
 s32 func_0000725C(void);
 s32 func_00007978(const u8 *a, const char *b);
 M2C_UNK func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir);
-s32 func_00007E50(s32 *iob, const char *path, s32 flags, s32 mode);
+s32 func_00007E50(SceIoIob *iob, const char *path, s32 flags, s32 mode);
 s32 func_00008268(SceIoIob *arg0);
 s32 func_00008444();
 s32 func_00008D1C();
 s32 func_00008E68(void);
 s32 func_00008E70(void);
-void func_00008E78(s32 *iob, const char *path, s32 flags, s32 mode);
+void func_00008E78(SceIoIob *iob, const char *path, s32 flags, s32 mode);
 s32 func_00008ED4(s32 arg0);
 void func_00008F0C(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00008F5C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000090DC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00009134(s32 arg0, s32 arg1);
 s32 func_0000917C(s32 arg0, s32 arg1);
-s32 func_000091C4(struct Unk_func_000091C4_0 *arg0);
+s32 func_000091C4(SceIoIob *iob);
 void func_00009254(s32 arg0, M2C_UNK arg1);
 void func_00009290(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_000093BC(void);

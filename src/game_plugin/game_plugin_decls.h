@@ -250,6 +250,7 @@ public:
     s32 len;
     VStr &Assign(const char *s, s32 n);
     VStr &Assign(const char *s);
+    const char *CStr() const { return buf; }
 };
 class Str_00000EA0 : public VStr {
 public:
@@ -972,6 +973,7 @@ extern s32 D_000115C8[];
 extern s32 D_000115D4;
 extern s32 D_000115D8;
 extern s32 D_00011620;
+extern s32 D_00011658;
 extern u8 *D_0001165C;
 extern s32 D_00011660;
 extern s32 D_00011664_v100;
