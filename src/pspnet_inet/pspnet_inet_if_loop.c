@@ -7,34 +7,17 @@
 #include "pspnet_inet_decls.h"
 
 #if FW_VERSION == 100
-struct pkthdr_lo_copy {
-    struct ifnet *rcvif;
-    s32 len;
-    void *aux;
-    u32 pad[4];
-};
-union mbuf_pkthdr_lo_u {
-    struct {
-        struct ifnet *rcvif;
-        s32 len;
-        void *aux;
-        u32 pad[4];
-    } pkthdr;
-    char databuf[28];
-};
-#define MPKTHDR_CP(m) (*(struct pkthdr_lo_copy *)&(m)->m_pkthdr)
-#define MPKTHDR_U(m) (((union mbuf_pkthdr_lo_u *)&(m)->m_pkthdr)->pkthdr)
 
 s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
     s32 s;
     struct ifqueue *ifq;
 
-    MPKTHDR_U(m).rcvif = ifp;
+    m->m_pkthdr.rcvif = ifp;
     if (rt != NULL && (rt->rt_flags & (0x8 | 0x1000))) {
         sceNetMFreem(m);
         return (rt->rt_flags & 0x1000) ? 0 : ((rt->rt_flags & 0x4) ? 0x76 : 0x72);
     }
-    if (m->m_len != MPKTHDR_U(m).len) {
+    if (m->m_len != m->m_pkthdr.len) {
         struct mbuf *n;
         s32 maxlen;
 
@@ -45,15 +28,15 @@ s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rte
             n->m_flags = M_PKTHDR;
             n->m_next = NULL;
             n->m_nextpkt = NULL;
-            MPKTHDR_U(n).aux = NULL;
+            n->m_pkthdr.aux = NULL;
         }
         maxlen = 0xD0;
         if (n != NULL) {
-            MPKTHDR_CP(n) = MPKTHDR_CP(m);
+            n->m_pkthdr = m->m_pkthdr;
             n->m_flags = m->m_flags & ~0x9;
             n->m_data = (u8 *)n + 0x30;
-            MPKTHDR_U(m).aux = NULL;
-            if (MPKTHDR_U(m).len > maxlen) {
+            m->m_pkthdr.aux = NULL;
+            if (m->m_pkthdr.len > maxlen) {
                 MCLGET(n, 0);
                 maxlen = 0x800;
                 if ((n->m_flags & 1) == 0) {
@@ -66,9 +49,9 @@ s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rte
             sceNetMFreem(m);
             return 0x69;
         }
-        if (MPKTHDR_U(m).len <= maxlen) {
-            sceNetMCopydata(m, 0, MPKTHDR_U(m).len, mtod(n, u8 *));
-            n->m_len = MPKTHDR_U(m).len;
+        if (m->m_pkthdr.len <= maxlen) {
+            sceNetMCopydata(m, 0, m->m_pkthdr.len, mtod(n, u8 *));
+            n->m_len = m->m_pkthdr.len;
             n->m_next = NULL;
             sceNetMFreem(m);
         } else {
@@ -81,7 +64,7 @@ s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rte
         m = n;
     }
     ifp->if_data.ifi_opackets++;
-    ifp->if_data.ifi_obytes += MPKTHDR_U(m).len;
+    ifp->if_data.ifi_obytes += m->m_pkthdr.len;
     if (dst->sa_family != 2) {
         sceNetMFreem(m);
         return 0x6A;
@@ -104,12 +87,10 @@ s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rte
     ifq->ifq_len++;
     _sce_pspnet_schednetintr_with_evf(2);
     ifp->if_data.ifi_ipackets++;
-    ifp->if_data.ifi_ibytes += MPKTHDR_U(m).len;
+    ifp->if_data.ifi_ibytes += m->m_pkthdr.len;
     _sce_pspnet_splunlock(s);
     return 0;
 }
-#undef MPKTHDR_CP
-#undef MPKTHDR_U
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", looutput);
 #endif
@@ -435,7 +416,126 @@ void func_0000FDC0(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FDC0);
 #endif
 
+#if FW_VERSION < 201
+#define ar_sha(ap) (((u8 *)((ap) + 1)) + 0)
+#define ar_spa(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln)
+#define ar_tha(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln + (ap)->ar_pln)
+#define ar_tpa(ap) (((u8 *)((ap) + 1)) + 2 * (ap)->ar_hln + (ap)->ar_pln)
+
+#define RTF_REJECT 0x8
+extern s32 D_0002E544;
+
+void func_0000FED8(struct mbuf *m) {
+    struct arphdr *ah;
+    struct ifnet *ifp = m->m_pkthdr.rcvif;
+    struct llinfo_arp *la = NULL;
+    struct rtentry *rt;
+    struct in_ifaddr *ia;
+    struct sockaddr_dl *sdl;
+    struct sockaddr sa;
+    struct in_addr isaddr, itaddr, myaddr;
+    s32 op;
+
+    ah = mtod(m, struct arphdr *);
+    op = ntohs(ah->ar_op);
+    func_0002C9B8(ar_spa(ah), &isaddr, sizeof(isaddr));
+    func_0002C9B8(ar_tpa(ah), &itaddr, sizeof(itaddr));
+
+    if (itaddr.s_addr == htonl(0)) goto out;
+    if (isaddr.s_addr == htonl(0)) goto out;
+
+    INADDR_TO_IA(itaddr, ia);
+    while (ia != NULL && ia->ia_ifp != m->m_pkthdr.rcvif) {
+        NEXT_IA_WITH_SAME_ADDR(ia);
+    }
+    if (ia == NULL) {
+        INADDR_TO_IA(isaddr, ia);
+        while (ia != NULL && ia->ia_ifp != m->m_pkthdr.rcvif) {
+            NEXT_IA_WITH_SAME_ADDR(ia);
+        }
+        if (ia == NULL) {
+            IFP_TO_IA(ifp, ia);
+            if (ia == NULL) {
+                goto out;
+            }
+        }
+    }
+    myaddr = ia->ia_addr.sin_addr;
+
+    if (!func_0002C978(ar_sha(ah), LLADDR(ifp->if_sadl), ifp->if_addrlen)) {
+        goto out;
+    }
+    if (!func_0002C978(ar_sha(ah), ifp->if_broadcastaddr, ifp->if_addrlen)) {
+        goto out;
+    }
+    if (isaddr.s_addr == myaddr.s_addr) {
+        itaddr = myaddr;
+        goto reply;
+    }
+
+    la = func_0001044C(&isaddr, itaddr.s_addr == myaddr.s_addr, 0);
+    if (la != NULL && (rt = la->la_rt) != NULL && (sdl = (struct sockaddr_dl *)rt->rt_gateway) != NULL) {
+        if (sdl->sdl_alen && func_0002C978(ar_sha(ah), LLADDR(sdl), sdl->sdl_alen)) {
+            if (rt->rt_flags & RTF_STATIC) {
+                goto out;
+            }
+            if (rt->rt_ifp != ifp) {
+                goto out;
+            }
+        }
+        if (ifp->if_addrlen == ah->ar_hln) {
+            sdl->sdl_alen = ah->ar_hln;
+            func_0002C9B8(ar_sha(ah), LLADDR(sdl), sdl->sdl_alen);
+            if (rt->rt_rmx.rmx_expire) {
+                rt->rt_rmx.rmx_expire = sceNetGetSystemClockSec() + D_0002E544;
+            }
+            rt->rt_flags &= ~RTF_REJECT;
+            la->la_asked = 0;
+            {
+                s32 s = _sce_pspnet_spllock();
+                struct mbuf *hold = la->la_hold;
+                la->la_hold = NULL;
+                _sce_pspnet_splunlock(s);
+                if (hold != NULL) {
+                    (*ifp->if_output)(ifp, hold, rt_key(rt), rt);
+                }
+            }
+        }
+    }
+
+reply:
+    if (op != 1) {
+    out:
+        sceNetMFreem(m);
+        return;
+    }
+    if (itaddr.s_addr == myaddr.s_addr) {
+        func_0002C9B8(ar_sha(ah), ar_tha(ah), ah->ar_hln);
+        func_0002C9B8(LLADDR(ifp->if_sadl), ar_sha(ah), ah->ar_hln);
+    } else {
+        la = func_0001044C(&itaddr, 0, 1);
+        if (la == NULL) {
+            goto out;
+        }
+        rt = la->la_rt;
+        func_0002C9B8(ar_sha(ah), ar_tha(ah), ah->ar_hln);
+        sdl = (struct sockaddr_dl *)rt->rt_gateway;
+        func_0002C9B8(LLADDR(sdl), ar_sha(ah), ah->ar_hln);
+    }
+    func_0002C9B8(ar_spa(ah), ar_tpa(ah), ah->ar_pln);
+    func_0002C9B8(&itaddr, ar_spa(ah), ah->ar_pln);
+    ah->ar_op = htons(2);
+    ah->ar_pro = htons(ETHERTYPE_IP);
+    m->m_flags &= ~(M_BCAST | M_MCAST);
+    m->m_len = sizeof(*ah) + (2 * ah->ar_pln) + (2 * ah->ar_hln);
+    m->m_pkthdr.len = m->m_len;
+    sa.sa_family = 28; /* AF_ARP */
+    sa.sa_len = 2;
+    (*ifp->if_output)(ifp, m, &sa, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FED8);
+#endif
 
 #if FW_VERSION < 151
 void *func_0001044C(struct in_addr *addr, s32 create, s32 proxy) {

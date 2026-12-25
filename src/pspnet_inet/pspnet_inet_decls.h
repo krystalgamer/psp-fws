@@ -249,6 +249,15 @@ struct m_ext {
     struct mbuf *ext_nextref;   /* 0x44 */
     struct mbuf *ext_prevref;   /* 0x48 */
 };
+#define MSIZE       0x100
+#define MLEN        (MSIZE - 0x14)
+#define MHLEN       (MSIZE - 0x30)
+struct pkthdr {
+    struct ifnet *rcvif;        /* 0x00 */
+    s32 len;                    /* 0x04 */
+    struct mbuf *aux;           /* 0x08 */
+    u8 unkC[0x10];
+};
 struct mbuf {
     struct mbuf *m_next;        /* 0x00 */
     struct mbuf *m_nextpkt;     /* 0x04 */
@@ -256,16 +265,20 @@ struct mbuf {
     s32 m_len;                  /* 0x0C */
     s16 m_type;                 /* 0x10 MT_* */
     s16 m_flags;                /* 0x12 M_* */
-    struct {
-        struct ifnet *rcvif;    /* 0x14 */
-        s32 len;                /* 0x18 */
-        struct mbuf *aux;       /* 0x1C */
-        u8 unk20[0x10];
-    } m_pkthdr;
-    struct m_ext m_ext;         /* 0x30 (M_EXT) */
+    union {
+        struct {
+            struct pkthdr MH_pkthdr;    /* 0x14 (M_PKTHDR) */
+            union {
+                struct m_ext MH_ext;    /* 0x30 (M_EXT) */
+                char MH_databuf[MHLEN];
+            } MH_dat;
+        } MH;
+        char M_databuf[MLEN];           /* 0x14 */
+    } M_dat;
 };
+#define m_pkthdr M_dat.MH.MH_pkthdr
+#define m_ext M_dat.MH.MH_dat.MH_ext
 #define M_CLUSTER   0x0008
-#define MLEN        (MSIZE - 0x14)
 #define MCLISREFERENCED(m) ((m)->m_ext.ext_nextref != (m))
 #define _MCLDEREFERENCE(m) do { \
         (m)->m_ext.ext_nextref->m_ext.ext_prevref = (m)->m_ext.ext_prevref; \
@@ -365,7 +378,6 @@ struct cmsghdr {
 #define M_PKTHDR    0x0002
 #define M_EOR       0x0004
 
-#define MSIZE       0x100
 #define mtod(m, t)  ((t)((m)->m_data))
 
 /* struct domain (4.4BSD) */
@@ -667,7 +679,7 @@ struct sppp {
     u8 unkE8[0x128 - 0xE8];
     struct ifqueue pp_cpq;          /* 0x128 */
     s32 pp_flags;                   /* 0x13C PP_* */
-    s32 pp_framebytes;              /* 0x140 */
+    u32 pp_framebytes;              /* 0x140 */
     u16 pp_alivecnt;                /* 0x144 */
     s16 unk146;
     u32 pp_seq[IDX_COUNT];          /* 0x148 local sequence numbers */
@@ -1883,7 +1895,6 @@ struct ipoption {
         LIST_REMOVE(tp, t_delack); \
     } \
 } while (0)
-#define MHLEN (MSIZE - 0x30)
 #define MGETHDR(m, how, type) do { \
     (m) = sceNetMallocInternal(MSIZE); \
     if (m) { \
@@ -2468,13 +2479,6 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard);
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
-
-struct sce_pkthdr {
-    struct ifnet *rcvif;
-    s32 len;
-    struct mbuf *aux;
-    u8 unk20[0x10];
-};
 
 struct ifreq_int {
     char ifr_name[16];
