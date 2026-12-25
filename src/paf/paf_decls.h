@@ -1437,6 +1437,7 @@ public:
     psjsname(PSJSContext const&, unsigned short const*, int);
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_0002CB34((s32) this, (s32 *) ctx, (s32) s); }
     ~psjsname() { if (impl) impl->DecRef(); }
+    bool operator==(psjsname const &o) const { return impl == o.impl; }
     psjsname_impl *impl;
 };
 namespace paf {
@@ -1535,7 +1536,7 @@ public:
 #endif
     float ToFloat() const;
     psjsstring ToString() const;
-    PSJSValue() {}
+    PSJSValue() : impl(0) {}
     PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
     PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     PSJSObject *GetObject() const {

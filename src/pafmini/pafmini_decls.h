@@ -4461,7 +4461,7 @@ public:
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
-    PSJSValue() {}
+    PSJSValue() : impl(0) {}
     inline PSJSValue(PSJSValueImpl *p);
     inline PSJSValue(PSJSValue const &o);
     inline PSJSObject *GetObject() const;
@@ -5119,6 +5119,7 @@ public:
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
     psjsname(PSJSContext const &, unsigned short const *, int);
     ~psjsname() { if (impl) impl->DecRef(); }
+    bool operator==(psjsname const &o) const { return impl == o.impl; }
     psjsname_impl *impl;
 };
 class vec4;

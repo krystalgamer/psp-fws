@@ -287,9 +287,7 @@ int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, in
     }
     PSJSObject *o = self.GetObject();
     PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_000FEFE0)) ? o : 0;
-    PSJSValue r;
-    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002CF08)(&r, p, 1);
-    out = r;
+    out = ((PSJSValue (*)(PSJSObject *, int)) func_0002CF08)(p, 1);
     return 1;
 }
 
@@ -300,9 +298,7 @@ int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, in
     }
     PSJSObject *o = self.GetObject();
     PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_000FEFE0)) ? o : 0;
-    PSJSValue r;
-    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002CF08)(&r, p, 0);
-    out = r;
+    out = ((PSJSValue (*)(PSJSObject *, int)) func_0002CF08)(p, 0);
     return 1;
 }
 

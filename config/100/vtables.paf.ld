@@ -1153,3 +1153,6 @@ func_00079CAC = _ZN9Obj_7A0285BreakEjiPi;
 _ZN9Vec_7A028IlE5ClearEv = func_0007B48C;
 _ZN9Vec_7A028IlE6ResizeEi = func_0007B4E0;
 _ZN9Vec_7A028IlE8PushBackERKl = func_0007B5D8;
+func_00016F5C = _ZN10Node_167448DelAttr1ERK8psjsname;
+_ZN13DomNode_14F448DelAttr1ERK8psjsname = func_00015538;
+_ZN13DomNode_14F448GetAttr1ERK8psjsnameP9PSJSValue = func_00014F44;

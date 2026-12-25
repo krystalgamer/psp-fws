@@ -38,50 +38,47 @@ struct Ctx_16744 {
     u8 pad00[0x50];
     void *res50;
     u8 pad54[0x148 - 0x54];
-    s32 n148;
-    s32 n14C;
-    s32 n150;
-    s32 n154;
-    s32 n158;
-    s32 n15C;
-    s32 n160;
-    s32 n164;
+    psjsname n148;
+    psjsname n14C;
+    psjsname n150;
+    psjsname n154;
+    psjsname n158;
+    psjsname n15C;
+    psjsname n160;
+    psjsname n164;
 };
 
-struct Widget_16744 {
-    void **vtbl;
-    inline void GetTex(RcPtr_16744 *out, s32 a) {
-        ((void (*)(Widget_16744 *, RcPtr_16744 *, s32))vtbl[0xAC / 4])(this, out, a);
-    }
+struct Widget_16744 : public paf::PhWidget {
+    void GetTex(RcPtr_16744 *out, s32 id) { vfuncAC((paf::SurfaceRCPtr<paf::Surface> *)out, id); }
+    void SetTex(RcPtr_16744 &tex, s32 id) { SetTexture((paf::SurfaceRCPtr<paf::Surface> &)tex, id); }
 };
 
-struct Node_16744 {
-    u8 pad00[0x1C];
+/* DOM node of a widget: attributes common to all widget types (base class of the per-type nodes; name guessed) */
+struct DomNode_14F44 : public PSJSObject {
     void *dom1C;
     Ctx_16744 *ctx20;
-    u32 pad24;
-    PSJSValue v28;
-    PSJSValue v2C;
-    PSJSValue v30;
-    PSJSValue v34;
-    PSJSValue v38;
-    PSJSValue v3C;
-    PSJSValue v40;
+    PSJSValue v24;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void DelAttr1(const psjsname &name);
+};
+
+struct Node_16744 : public DomNode_14F44 {
+    PSJSValue callbacks[7];     /* 0x28 */
     PSJSValue v44;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void DelAttr1(const psjsname &name);
+    void ResetCallback(s32 i, s32 id);
 };
 
 extern "C" {
 PSJSValue func_000097F8(Ctx_16744 *, void *);
 u8 *PAF_Resource_DOMGetNodeData(void *);
 void func_00034880(void *, u8 *, void **);
-s32 func_00014F44(Node_16744 *, const psjsname &, PSJSValue *);
 }
 
 s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
     Ctx_16744 *ctx = ctx20;
-    s32 n = *(const s32 *)&name;
-    if (__builtin_expect(n == ctx->n148, 1)) {
+    if (name == ctx->n148) {
         if (out != 0) {
             if (v44.impl != 0 && ((ValImpl_16744 *)v44.impl)->type != 0) {
                 *out = v44;
@@ -110,29 +107,29 @@ s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
         }
         return 1;
     }
-    if (__builtin_expect(n == ctx->n14C, 1)) {
-        if (out != 0) *out = v28;
+    if (name == ctx->n14C) {
+        if (out != 0) *out = callbacks[0];
         return 1;
-    } else if (__builtin_expect(n == ctx->n150, 1)) {
-        if (out != 0) *out = v2C;
+    } else if (name == ctx->n150) {
+        if (out != 0) *out = callbacks[1];
         return 1;
-    } else if (__builtin_expect(n == ctx->n154, 1)) {
-        if (out != 0) *out = v30;
+    } else if (name == ctx->n154) {
+        if (out != 0) *out = callbacks[2];
         return 1;
-    } else if (__builtin_expect(n == ctx->n158, 1)) {
-        if (out != 0) *out = v34;
+    } else if (name == ctx->n158) {
+        if (out != 0) *out = callbacks[3];
         return 1;
-    } else if (__builtin_expect(n == ctx->n15C, 1)) {
-        if (out != 0) *out = v38;
+    } else if (name == ctx->n15C) {
+        if (out != 0) *out = callbacks[4];
         return 1;
-    } else if (__builtin_expect(n == ctx->n160, 1)) {
-        if (out != 0) *out = v3C;
+    } else if (name == ctx->n160) {
+        if (out != 0) *out = callbacks[5];
         return 1;
-    } else if (__builtin_expect(n == ctx->n164, 1)) {
-        if (out != 0) *out = v40;
+    } else if (name == ctx->n164) {
+        if (out != 0) *out = callbacks[6];
         return 1;
     }
-    return ((s32 (*)(Node_16744 *, const psjsname &, PSJSValue *))func_00014F44)(this, name, out);
+    return DomNode_14F44::GetAttr1(name, out);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00016744);
@@ -140,7 +137,49 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00016744);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001697C);
 
+#if FW_VERSION == 100
+inline void Node_16744::ResetCallback(s32 i, s32 id) {
+    this->callbacks[i] = PSJSValueImpl::NewFromPool(*this->context);
+    DispatchLock_16744 lock;
+    Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
+    if (w != 0) {
+        w->SetCallBack(id, 0, 0);
+    }
+}
+
+void Node_16744::DelAttr1(const psjsname &name) {
+    Ctx_16744 *ctx = this->ctx20;
+    if (name == ctx->n148) {
+        DispatchLock_16744 lock;
+        Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
+        if (w != 0) {
+            {
+                RcPtr_16744 surf;
+                w->SetTex(surf, 0);
+            }
+            this->v44 = PSJSValueImpl::NewFromPool(*this->context);
+        }
+    } else if (name == ctx->n14C) {
+        this->ResetCallback(0, 0x80001);
+    } else if (name == ctx->n150) {
+        this->ResetCallback(1, 0x20001);
+    } else if (name == ctx->n154) {
+        this->ResetCallback(2, 0x20002);
+    } else if (name == ctx->n158) {
+        this->ResetCallback(3, 0x20005);
+    } else if (name == ctx->n15C) {
+        this->ResetCallback(4, 0x20006);
+    } else if (name == ctx->n160) {
+        this->ResetCallback(5, 0x20003);
+    } else if (name == ctx->n164) {
+        this->ResetCallback(6, 0x20004);
+    } else {
+        DomNode_14F44::DelAttr1(name);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00016F5C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_016744", func_00017270);

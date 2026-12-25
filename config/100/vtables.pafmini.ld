@@ -1066,3 +1066,6 @@ func_00065BF0 = _ZN9Obj_65F6C5BreakEjiPi;
 _ZN9Vec_65F6CIlE5ClearEv = func_000673D0;
 _ZN9Vec_65F6CIlE6ResizeEi = func_00067424;
 _ZN9Vec_65F6CIlE8PushBackERKl = func_0006751C;
+func_000160BC = _ZN10Node_158B48DelAttr1ERK8psjsname;
+_ZN13DomNode_141048DelAttr1ERK8psjsname = func_00014700;
+_ZN13DomNode_141048GetAttr1ERK8psjsnameP9PSJSValue = func_00014104;
