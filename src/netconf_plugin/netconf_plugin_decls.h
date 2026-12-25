@@ -65,11 +65,18 @@ typedef struct NcCtx {
     s32 unkCC;
 } NcCtx;
 
+#ifdef __cplusplus
+namespace paf { class PhWidget; }
+#endif
 typedef struct NcWidget {
     u8 pad0[0x10];
     u32 flags10;
     u8 pad14[0x1BC];
+#ifdef __cplusplus
+    paf::PhWidget *sub1D0;
+#else
     void *sub1D0;
+#endif
     u8 pad1D4[0x29];
     s8 unk1FD;
     s8 unk1FE;
@@ -2506,7 +2513,11 @@ s32 func_0000D180(void);
 #ifdef __cplusplus
 void func_0000D1E4(paf::PhWidget *w);
 #endif
+#ifdef __cplusplus
+paf::View *func_0000D204(void);
+#else
 s32 func_0000D204(void);
+#endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
 paf::View *func_0000D210(void);

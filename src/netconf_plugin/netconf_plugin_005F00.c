@@ -28,9 +28,9 @@ void func_00005F7C(void) {
     if (D_000206E4 == 0) {
         char buf[0x80];
         VWStrLocal s;
-        s32 n = func_00006014((VWStr *) &s);
+        s32 n = func_00006014(&s.str);
         sce_paf_private_memset(buf, 0, 0x40);
-        sceCccUTF16toUTF8(buf, n * 4, ((VWStr *) &s)->buf);
+        sceCccUTF16toUTF8(buf, n * 4, s.str.buf);
         func_00001088(0, buf);
     }
     func_0000BD9C();
@@ -269,7 +269,7 @@ void func_000068D0(paf::PhHandler *obj, s32 arg1, s32 arg2) {
 void func_00006964(NcWidget *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
+    temp_v0 = (void **) arg0->sub1D0->FindChild((char const*) (&D_0001DAF0), 0);
     if (temp_v0 != NULL) {
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
@@ -278,7 +278,7 @@ void func_00006964(NcWidget *arg0) {
 void func_000069AC(NcWidget *arg0) {
     void **temp_v0;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
+    temp_v0 = (void **) arg0->sub1D0->FindChild((char const*) (&D_00011730), 0);
     if (temp_v0 != NULL) {
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK))((NcVt *)(*temp_v0))->fnB8)(temp_v0, 0, 0);
     }
@@ -767,7 +767,7 @@ void func_0000CBE8(s32 arg0) {
 }
 
 void func_00007BA4(NcWidget *arg0) {
-    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
+    func_0000CC20(arg0->sub1D0->FindChild((char const*) (&D_0001DD94), 0));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -892,7 +892,7 @@ void func_0000D1E4(paf::PhWidget *w)
 }
 
 void func_0000D240(NcWidget *arg0) {
-    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) ((s32)arg0->sub1D0))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+    func_0000D1E4(arg0->sub1D0->FindChild((char const*) (&D_0001DDF8), 0));
     func_00005C24(3);
     func_00002C90(5);
 }
