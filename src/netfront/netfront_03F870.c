@@ -3847,25 +3847,25 @@ s32 func_0005C204(struct Unk_func_0005C204_0 *arg0, s32 arg1) {
 void func_0005C218(struct Unk_func_0005C218_0 *arg0) {
     s32 temp_a1;
     s32 temp_s0;
-    s32 temp_s3;
+    NfNetObj *temp_s3;
     s32 temp_v0;
     s32 var_s1;
 
     temp_a1 = arg0->unk4;
-    temp_s3 = arg0->unk0;
+    temp_s3 = (NfNetObj *)arg0->unk0;
     if (temp_a1 != 0) {
         var_s1 = temp_a1;
         do {
             temp_s0 = func_0005C2A0((s32) arg0, var_s1);
-            func_00087430(temp_s3, var_s1);
+            func_00087430((s32)temp_s3, var_s1);
             var_s1 = temp_s0;
-            temp_v0 = ((NfNetObj *)temp_s3)->unk20 - 1;
-            ((NfNetObj *)temp_s3)->unk20 = temp_v0;
+            temp_v0 = temp_s3->unk20 - 1;
+            temp_s3->unk20 = temp_v0;
         } while (temp_s0 != 0);
         arg0->unk8 = 0;
         arg0->unk4 = 0;
         if (temp_v0 == 0) {
-            ((NfNetObj *)temp_s3)->unk1C = 0;
+            temp_s3->unk1C = 0;
         }
     }
 }
