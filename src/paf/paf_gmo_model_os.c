@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* compiler[100]: 1.6.1 */
 /* cflags[100]: -Os -fno-merge-constants */
 /* SDK gmo_model.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */

@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -Os -freorder-blocks */
 /* lang: c++ */
 #include "common.h"

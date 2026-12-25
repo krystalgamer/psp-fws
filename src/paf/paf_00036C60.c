@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -Os */
 /* cflags[100]: -O2 */
 /* lang: c++ */

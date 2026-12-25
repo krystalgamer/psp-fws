@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* lang: c++ */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"

@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O0 */
 #include "common.h"
 #include "pafmini_decls.h"

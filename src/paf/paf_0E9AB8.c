@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"

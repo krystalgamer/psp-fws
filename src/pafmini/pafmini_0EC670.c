@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* text-align: 8 */
 /* cflags: -O2 */
 #include "common.h"
