@@ -6,11 +6,11 @@
 INCLUDE_ASM("nonmatchings/lftv_middleware_027D08", func_00027D08);
 
 #if FW_VERSION < 271
-void func_00027DA4(void *arg0) {
-    ((LftvMwSmall *)arg0)->unk00 = 0;
-    ((LftvMwSmall *)arg0)->unk04 = 0;
-    ((LftvMwSmall *)arg0)->unk08 = 0;
-    ((LftvMwFlags *)arg0)->unk0C = 0;
+void func_00027DA4(LftvMwFlags *arg0) {
+    arg0->unk00 = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/lftv_middleware_027D08", func_00027DA4);

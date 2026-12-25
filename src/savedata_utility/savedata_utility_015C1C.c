@@ -148,7 +148,7 @@ public:
 
 void Class_0001FC80::LoadTexture() {
     unk18 = 0;
-    tex = ((SuPageCtx *)owner)->host->GetView24()->GetTexture("icon_loading");
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);

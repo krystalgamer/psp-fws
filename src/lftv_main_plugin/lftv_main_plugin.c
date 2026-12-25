@@ -1072,7 +1072,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00001CE8);
 #if FW_VERSION == 250
 void func_00001CE8(s32 arg0) {
     if ((sce_paf_private_strcmp(&D_00057130, arg0) == 0) && (&D_0005EEA0 != NULL)) {
-        ((LftvMainObj *)&D_0005EEA0)->unk68C = 0;
+        D_0005EEA0.unk68C = 0;
     }
 }
 #endif

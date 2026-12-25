@@ -71,36 +71,36 @@ s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
 }
 
 #if FW_VERSION == 100
-void func_0000BDD0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
+void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
     func_00012714((struct SdMgr12714 *)arg1->owner->jobMgr, arg2, 3);
     if (arg1->owner->unk51 != 0) {
-        ((Class_00025160 *)arg1)->Reset();
-        arg1->nextIndex = -1;
+        arg1->Reset();
+        arg1->unk14 = -1;
         return;
     }
     if (arg0 == 0) {
         paf::PhXmList *w = arg1->owner->list;
-        s32 cur = arg1->curIndex;
+        s32 cur = arg1->unk10;
         s32 sel = w->itemCount != 0 ? w->curIndex : -1;
         if (cur == sel) {
-            if (arg1->nextIndex == -1) {
+            if (arg1->unk14 == -1) {
                 if (arg3 == 0) {
                     func_0000B978((SuStateObj *)(arg1), 8);
                     return;
                 }
                 if (arg3 == -1) {
-                    ((Class_00025160 *)arg1)->Reset();
+                    arg1->Reset();
                 }
             }
             func_0000B978((SuStateObj *)(arg1), 0x10);
             return;
         }
     }
-    if (arg1->nextIndex == -1) {
-        ((Class_00025160 *)arg1)->Reset();
+    if (arg1->unk14 == -1) {
+        arg1->Reset();
         return;
     }
     func_0000B978((SuStateObj *)(arg1), 0x10);

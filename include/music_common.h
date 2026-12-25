@@ -118,14 +118,31 @@ typedef struct MusicCommonObj310 {
 } MusicCommonObj310;
 
 typedef struct MusicMainListNode {
-    M2C_UNK *prev;
-    M2C_UNK *next;
+    struct MusicMainListNode *prev;
+    struct MusicMainListNode *next;
 } MusicMainListNode;
 
 typedef struct MusicMainList {
-    M2C_UNK *head;
+    MusicMainListNode *head;
     s32 count;
 } MusicMainList;
+
+typedef struct MusicAsyncCb {
+    s32 state;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 (*fn)(s32, s32);
+    s32 unk18;
+} MusicAsyncCb;
+
+typedef struct MusicFileHandle {
+    u8 pad0[4];
+    u8 open;
+    u8 pad5[3];
+    s32 fd;
+} MusicFileHandle;
 
 typedef struct MusicPluginVt {
     void *fn00;

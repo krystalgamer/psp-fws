@@ -141,8 +141,8 @@ s32 func_00000204(void *arg)
     u8 id[16];
     s32 ret;
 
-    if (((UsbstormgrState *)&D_00004B00)->ms >= 0) {
-        ret = sceMgrMSGetMediaID(((UsbstormgrState *)&D_00004B00)->ms, id);
+    if (D_00004B00.ms >= 0) {
+        ret = sceMgrMSGetMediaID(D_00004B00.ms, id);
         if (ret < 0) {
             if (ret != 0x80505002)
                 goto fail;
@@ -188,20 +188,20 @@ s32 func_000002F8(void *buf, s32 n)
 
     s32 ret = 0;
 
-    if (((UsbstormgrState *)&D_00004B00)->ms >= 0) {
-        if (((UsbstormgrState *)&D_00004B00)->keyreg >= 0) {
-            ret = sceMgrFreeKeyReg(((UsbstormgrState *)&D_00004B00)->keyreg);
+    if (D_00004B00.ms >= 0) {
+        if (D_00004B00.keyreg >= 0) {
+            ret = sceMgrFreeKeyReg(D_00004B00.keyreg);
             if (ret < 0)
                 ret = func_00000000(ret, (s32)buf);
         }
         if (n != 0) {
-            ret = sceMgrMSDeauth(((UsbstormgrState *)&D_00004B00)->ms);
+            ret = sceMgrMSDeauth(D_00004B00.ms);
             if (ret < 0)
                 ret = func_00000000(ret, (s32)buf);
         }
     }
     func_00003610();
-    ((UsbstormgrState *)&D_00004B00)->flags &= ~7;
+    D_00004B00.flags &= ~7;
     return ret;
 }
 #else
@@ -214,14 +214,14 @@ s32 func_000003C8(s32 arg)
     s32 retry = 0;
     s32 ret;
 
-    if ((((UsbstormgrState *)&D_00004B00)->mode & 3) && (((UsbstormgrState *)&D_00004B00)->flags & 4))
+    if ((D_00004B00.mode & 3) && (D_00004B00.flags & 4))
         retry = 1;
-    ret = sceMgrMSReadPoolPage(((UsbstormgrState *)&D_00004B00)->ms, ((UsbstormgrState *)&D_00004B00)->pool, retry);
+    ret = sceMgrMSReadPoolPage(D_00004B00.ms, D_00004B00.pool, retry);
     if (ret < 0) {
         if (retry) {
             ret = func_00000000(ret, arg);
         } else {
-            ret = sceMgrMSReadPoolPage(((UsbstormgrState *)&D_00004B00)->ms, ((UsbstormgrState *)&D_00004B00)->pool, 1);
+            ret = sceMgrMSReadPoolPage(D_00004B00.ms, D_00004B00.pool, 1);
             if (ret < 0)
                 ret = func_00000000(ret, arg);
         }
@@ -376,7 +376,7 @@ s32 func_000005A0(s32 arg0, u8 *cmd, u8 *sense){
         }
     }
     sceKernelPowerUnlock(0);
-    ((UsbStorState *)&D_00004B00)->unk64 = tmp;
+    D_00004B00.unk64 = tmp;
     D_00005130[2] &= ~1;
     return ret;
 }
@@ -570,7 +570,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000968);
 s32 func_00000A78(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     u8 id[0x10];
     s32 ret;
 
@@ -595,7 +595,7 @@ err:
         sense[3] = 0;
         goto out;
     }
-    if (*(s32 *)&s->unk50[0] != 0 || s->keyreg < 0) {
+    if (s->unk50 != 0 || s->keyreg < 0) {
         sense[1] = 5;
         ret = -1;
         sense[2] = 0x6F;
@@ -620,7 +620,7 @@ typedef struct { u8 b[4]; } UsSeq4;
 s32 func_00000C30(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     u8 id[0x10];
     UsSeq4 v;
     u32 seq;
@@ -651,7 +651,7 @@ checks:
         sense[3] = 0;
         return -1;
     }
-    if (*(s32 *)&s->unk50[0] != 0 || s->keyreg < 0) {
+    if (s->unk50 != 0 || s->keyreg < 0) {
         sense[1] = 5;
         sense[2] = 0x6F;
         sense[3] = 2;
@@ -690,7 +690,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000C30);
 s32 func_00000E74(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
 
     ret = func_00000170(arg0, (void *)sense, 0xBF);
@@ -783,12 +783,12 @@ typedef struct {
 } UsbstormgrCtx100;
 
 s32 func_0000105C(void *arg0, u8 *sense) {
-    u8 *buf = ((UsbstormgrCtx100 *)&D_00004B00)->buf;
+    u8 *buf = D_00004B00.buf;
     u8 *ekb = buf + 0x420;
     s32 retry = 0;
     s32 ret;
 
-    ret = func_0000019C(arg0, (void *)sense, ((UsbstormgrCtx100 *)&D_00004B00)->unk5C);
+    ret = func_0000019C(arg0, (void *)sense, D_00004B00.unk5C);
     if (ret < 0) {
         goto done;
     }
@@ -804,32 +804,32 @@ s32 func_0000105C(void *arg0, u8 *sense) {
     if (ret < 0) {
         goto done;
     }
-    if (((UsbstormgrCtx100 *)&D_00004B00)->keyreg < 0) {
+    if (D_00004B00.keyreg < 0) {
         ret = sceMgrAllocKeyReg(0);
         if (ret < 0) {
             ret = func_00000000(ret, (s32)sense);
             goto done;
         }
-        ((UsbstormgrCtx100 *)&D_00004B00)->keyreg = ret;
+        D_00004B00.keyreg = ret;
     }
     __builtin_memcpy(ekb, buf + 4, 0x418);
-    ret = sceMgrDecryptLocalEKB(((UsbstormgrCtx100 *)&D_00004B00)->keyreg, ekb);
+    ret = sceMgrDecryptLocalEKB(D_00004B00.keyreg, ekb);
     if (ret < 0) {
         ret = func_00000000(ret, (s32)sense);
         goto done;
     }
-    ((UsbstormgrCtx100 *)&D_00004B00)->unk60 = *(u32 *)(ekb + 8);
-    if (((UsbstormgrCtx100 *)&D_00004B00)->keyreg < 0) {
+    D_00004B00.unk60 = *(u32 *)(ekb + 8);
+    if (D_00004B00.keyreg < 0) {
         sense[1] = 5;
         sense[2] = 0x6F;
         sense[3] = 2;
         ret = -1;
         goto done;
     }
-    if (((UsbstormgrCtx100 *)&D_00004B00)->unk50 != 0) {
+    if (D_00004B00.unk50 != 0) {
         return 0;
     }
-    if (((UsbstormgrCtx100 *)&D_00004B00)->ms < 0) {
+    if (D_00004B00.ms < 0) {
         sense[1] = 2;
         sense[2] = 0x30;
         sense[3] = 0;
@@ -838,12 +838,12 @@ s32 func_0000105C(void *arg0, u8 *sense) {
     while (1) {
         s32 canRetry;
         u32 *p;
-        ret = func_00004A1C(((UsbstormgrCtx100 *)&D_00004B00)->ms, ((UsbstormgrCtx100 *)&D_00004B00)->page, ((UsbstormgrCtx100 *)&D_00004B00)->pool, (s32)&D_00004B00, ((UsbstormgrCtx100 *)&D_00004B00)->keyreg, ((UsbstormgrCtx100 *)&D_00004B00)->unk60);
+        ret = func_00004A1C(D_00004B00.ms, D_00004B00.page, D_00004B00.pool, (s32)&D_00004B00, D_00004B00.keyreg, D_00004B00.unk60);
         canRetry = (retry++ < 2);
         if (ret >= 0) {
-            ((UsbstormgrCtx100 *)&D_00004B00)->flags |= 2;
+            D_00004B00.flags |= 2;
             if (ret == 1) {
-                ((UsbstormgrCtx100 *)&D_00004B00)->flags |= 4;
+                D_00004B00.flags |= 4;
             }
             ret = 0;
             goto done;
@@ -852,11 +852,11 @@ s32 func_0000105C(void *arg0, u8 *sense) {
             break;
         }
         ret = func_000003C8((s32)sense);
-        p = &((UsbstormgrCtx100 *)&D_00004B00)->unk60;
+        p = &D_00004B00.unk60;
         if (ret < 0) {
             goto done;
         }
-        if (memcmp(p, (void *)((UsbstormgrCtx100 *)&D_00004B00)->pool, 4) != 0) {
+        if (memcmp(p, (void *)D_00004B00.pool, 4) != 0) {
             break;
         }
     }
@@ -867,7 +867,7 @@ done:
 s32 func_000012E8(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
     s32 n;
 
@@ -885,7 +885,7 @@ s32 func_000012E8(void *arg0, u8 *sense)
         goto out;
     __builtin_memcpy(&s->unk0[0x8], buf + 6, 8);
     n = buf[4];
-    *(s32 *)&s->unk50[0] = n;
+    s->unk50 = n;
     if (n >= 0x10) {
         sense[1] = 5;
         ret = -1;
@@ -1172,7 +1172,7 @@ typedef struct { u8 b[8]; } UsB8;
 s32 func_00001D04(u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
     u8 *pool;
 
@@ -1183,16 +1183,16 @@ s32 func_00001D04(u8 *sense)
     if (ret < 0)
         return ret;
     __builtin_memcpy(buf + 4, (u8 *)s->page + 0x10, 0x10);
-    pool = (u8 *)((UsbstormgrState *)&D_00004B00)->pool;
-    ret = *(s32 *)&((UsbstormgrState *)&D_00004B00)->unk50[0] * 32;
+    pool = (u8 *)D_00004B00.pool;
+    ret = D_00004B00.unk50 * 32;
     *(UsB4 *)(buf + 0x14) = *(UsB4 *)(pool + ret + 4);
-    __builtin_memcpy(buf + 0x18, (u8 *)((UsbstormgrState *)&D_00004B00)->pool + ret + 8, 0x10);
-    *(UsB8 *)(buf + 0x28) = *(UsB8 *)((u8 *)((UsbstormgrState *)&D_00004B00)->pool + ret + 0x18);
+    __builtin_memcpy(buf + 0x18, (u8 *)D_00004B00.pool + ret + 8, 0x10);
+    *(UsB8 *)(buf + 0x28) = *(UsB8 *)((u8 *)D_00004B00.pool + ret + 0x18);
     memset(buf + 0x30, 0, 0xC);
-    ret = sceMgrRandom(&((UsbstormgrState *)&D_00004B00)->unk0[0x10], (s32)&D_00004B00);
+    ret = sceMgrRandom(&D_00004B00.unk0[0x10], (s32)&D_00004B00);
     if (ret < 0)
         return func_00000000(ret, (s32)sense);
-    *(UsB8 *)(buf + 0x44) = *(UsB8 *)&((UsbstormgrState *)&D_00004B00)->unk0[0x10];
+    *(UsB8 *)(buf + 0x44) = *(UsB8 *)&D_00004B00.unk0[0x10];
     memset(buf + 0x3C, 0, 8);
     return func_000004E0((s32)buf, 0x4C);
 }
@@ -1414,7 +1414,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001E58);
 s32 func_00002370(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
 
     ret = func_0000019C(arg0, (void *)sense, s->unk5C);
@@ -1452,7 +1452,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002700);
 s32 func_00002644(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
     s32 keyreg;
     s32 kr;
@@ -1534,7 +1534,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002464);
 s32 func_00002638(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
 
     ret = func_0000019C(arg0, (void *)sense, s->unk5C);
@@ -1661,7 +1661,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_0000272C);
 s32 func_000028E8(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     s32 ret;
 
     ret = func_00000170(arg0, (void *)sense, 0xBE);
@@ -1750,7 +1750,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000029D8);
 s32 func_00002BF0(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     u8 rd[8];
     s32 ret;
 
@@ -1854,7 +1854,7 @@ typedef struct { u8 b[8]; } UsMac8;
 s32 func_00002E74(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     UsMac8 mac;
     s32 ret;
 
@@ -1900,7 +1900,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002E74);
 s32 func_00002FA0(u8 *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     u32 n;
     s32 ret;
 
@@ -1953,7 +1953,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FA0);
 s32 func_0000318C(u8 *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
-    u8 *buf = *(u8 **)&s->unk3C[8];
+    u8 *buf = s->buf;
     u32 n;
     s32 ret;
 
@@ -1989,7 +1989,7 @@ s32 func_0000318C(u8 *arg0, u8 *sense)
     if (ret < 0)
         goto out;
     __builtin_memcpy((void *)s->page, buf + 4, 0x400);
-    ret = sceMgrMSWriteIBD(((UsbstormgrState *)&D_00004B00)->ms, n, ((UsbstormgrState *)&D_00004B00)->page, 0x400);
+    ret = sceMgrMSWriteIBD(D_00004B00.ms, n, D_00004B00.page, 0x400);
     if (ret < 0) {
         if (ret == (s32)0x80504000 || ret == (s32)0x80504001) {
             sense[1] = 3;

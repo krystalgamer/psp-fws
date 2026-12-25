@@ -5,6 +5,13 @@
 #include "m2c_macros.h"
 #include "lftv_common.h"
 
+typedef struct LftvMwSlot20 {
+    u8 pad0[0x18];
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+} LftvMwSlot20;
+
 #ifdef __cplusplus
 #if FW_VERSION == 352
 void operator delete(void *) throw();
@@ -2077,8 +2084,8 @@ extern s32 D_000584B0;
 extern s32 D_0005B394;
 extern s32 D_0005B6BC;
 extern s32 D_0005B7E8;
-extern void **D_0005B7F4;
-extern void **D_0005B7F8;
+extern LftvMwIf *D_0005B7F4;
+extern LftvMwIf *D_0005B7F8;
 extern s32 D_0005B874;
 extern M2C_UNK D_0005B878;
 extern s16 D_0005B978;
@@ -2099,9 +2106,9 @@ extern s32 D_0005BBC4;
 extern s32 D_0005BBC8;
 extern s32 D_0005BBD4;
 extern s32 D_0005BBFC;
-extern void **D_0005BC00;
+extern LftvMwIf *D_0005BC00;
 extern LftvMwIf *D_0005BC40;
-extern void **D_0005BC48;
+extern LftvMwIf *D_0005BC48;
 extern s32 D_0005BD44;
 extern M2C_UNK D_0005BD50;
 extern u32 D_0005BF30;
@@ -2176,7 +2183,7 @@ extern s32 D_00080518;
 extern s32 D_00083FB8;
 extern s32 D_00083FD4;
 extern M2C_UNK D_000841E8;
-extern void **D_00084218;
+extern LftvMwIf *D_00084218;
 extern M2C_UNK D_00084220;
 extern M2C_UNK D_0008422C;
 extern M2C_UNK D_00084254;
@@ -2216,7 +2223,7 @@ extern s32 D_000844CC;
 extern s32 D_000844D0;
 extern M2C_UNK D_000844D4;
 extern M2C_UNK D_000844E4;
-extern void **D_0008453C;
+extern LftvMwIf *D_0008453C;
 extern s32 D_000852E4;
 extern s32 D_000852FC;
 extern s32 D_00085650;
@@ -2476,7 +2483,7 @@ s32 func_00024DBC(struct Unk_func_00024DBC_0 *arg0);
 void func_00024F4C(M2C_UNK **arg0);
 void func_00024F74(M2C_UNK **arg0);
 s32 func_00025788(s32);
-void func_00025A2C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00025A2C(LftvMwSlot20 *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_00025A4C(struct Unk_func_00025A4C_0 *arg0);
 void func_00025A54(struct Unk_func_00025A54_0 *arg0);
 u8 func_00025B48(struct Unk_func_00025B48_0 *arg0);
@@ -2506,7 +2513,7 @@ void func_00027CA8(s32 **arg0);
 void func_00027CD0(s32 **arg0);
 void func_00027CF8(M2C_UNK **arg0);
 s32 func_00027D08(s32, s32);
-void func_00027DA4(void *arg0);
+void func_00027DA4(LftvMwFlags *arg0);
 void func_00027FD8(s32 arg0);
 void func_00027FFC(void);
 void func_0002801C(void);
@@ -2568,8 +2575,8 @@ void func_00030904(M2C_UNK **arg0);
 s32 func_00030978(void);
 s32 func_000309C8(void);
 s32 func_00030A38(void);
-s32 func_00030BB8(s32, s32);
-s32 func_00030C50(s32, s32);
+LftvMwSmall *func_00030BB8(s32, s32);
+LftvMwSmall *func_00030C50(s32, s32);
 s32 func_00030CF8(struct Unk_func_00030CF8_0 *arg0);
 void func_000311D4(void);
 s32 func_000311F0(s32 arg0);

@@ -10,12 +10,12 @@ extern "C" s32 func_000DD220(void *, s32, s32);
 extern const u32 k_vthdr_12E520[2] = { 0, 0 };
 
 #if FW_VERSION < 200
-s32 func_0008469C(struct PafCameraObj *arg0) {
+s32 func_0008469C(struct PafMenuListObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (((struct PafMenuListObj *) arg0)->unk330 != 0) {
-        var_v1 = ((struct PafMenuListObj *) arg0)->unk35C;
+    if (arg0->unk330 != 0) {
+        var_v1 = arg0->unk35C;
     }
     return var_v1;
 }
@@ -196,7 +196,7 @@ void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION < 200
 void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2) {
-    if (func_0008469C((struct PafCameraObj *) arg2) != 0) {
+    if (func_0008469C((struct PafMenuListObj *) arg2) != 0) {
 
     } else {
         (*arg0)->vBC(arg0, 1);
@@ -208,15 +208,15 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE328);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000DE398(s32 a, s32 b, s32 c);
-void func_000DE398(s32 a, s32 b, s32 c) { ((Info_DDEDC *)c)->Method(0); }
+extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
+void func_000DE398(s32 a, s32 b, Info_DDEDC *c) { c->Method(0); }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE398);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000DE3B8(s32 a, s32 b, s32 c);
-void func_000DE3B8(s32 a, s32 b, s32 c) { ((Info_DDEDC *)c)->Method(1); }
+extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
+void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c) { c->Method(1); }
 #else
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000DE3B8);
 #endif
@@ -2338,16 +2338,11 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_00088710);
 #endif
 
 void func_00088810(void *arg0) {
-    s32 var_a1;
-    void *var_a0;
+    s32 i;
 
-    var_a0 = arg0;
-    var_a1 = 3;
-    do {
-        var_a1 -= 1;
-        ((struct PafMenuListObj *) var_a0)->unk338 = (s32) ((struct PafMenuListObj *) var_a0)->sub390->unk344;
-        var_a0 += 4;
-    } while (var_a1 >= 0);
+    for (i = 0; i < 4; i++) {
+        ((paf::PhIPAddr *)arg0)->octets[i] = ((paf::PhIPAddr *)arg0)->spins[i]->value;
+    }
 }
 #endif
 
@@ -2360,21 +2355,12 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2838);
 #endif
 
 #if FW_VERSION < 270
-void func_000E2878(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 var_s1;
-    void *var_s0;
+void func_000E2878(paf::PhIPAddr *arg0) {
+    s32 i;
 
-    var_s1 = 3;
-    var_s0 = arg0;
-    do {
-        temp_a0 = (s32) ((struct PafMenuListObj *) var_s0)->sub390;
-        temp_a1 = ((struct PafMenuListObj *) var_s0)->unk338;
-        var_s1 -= 1;
-        var_s0 += 4;
-        ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
-    } while (var_s1 >= 0);
+    for (i = 0; i < 4; i++) {
+        arg0->spins[i]->SetSelected(arg0->octets[i]);
+    }
 }
 #endif
 
@@ -2492,7 +2478,7 @@ s32 Info_E2B1C::Method(s32 mode) {
     switch (mode) {
     case 1:
         if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
-        func_000E2878(self);
+        func_000E2878((paf::PhIPAddr *)self);
     case 2:
         if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
         self->mode330 = mode;
@@ -2503,7 +2489,7 @@ s32 Info_E2B1C::Method(s32 mode) {
         return self->cur334;
     case 0:
         if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
-        func_00088810(self);
+        func_00088810((paf::PhIPAddr *)self);
         self->mode330 = 0;
         self->cur334 = 0;
         pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00139890;
@@ -2519,22 +2505,22 @@ s32 Info_E2B1C::Method(s32 mode) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2B1C);
 #endif
 
-extern "C" void func_000E2D44(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
+extern "C" void func_000E2D44(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
-    } else if (func_000E2B1C(arg2, 0) != -1) {
-        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
+    } else if (func_000E2B1C((s32) arg2, 0) != -1) {
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80006, arg1);
+        arg2->DoCallBack(0x80003, arg1);
     }
 }
 
-void func_000E2DD0(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
+void func_000E2DD0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80005, arg1);
 }
 
-void func_000E2DFC(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
+void func_000E2DFC(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x80007, arg1);
 }
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -2597,29 +2583,29 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2E28);
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2E80);
 #endif
 
-void func_000E2ED8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20003, (paf::PhEvent*) (arg1));
+void func_000E2ED8(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20003, arg1);
 }
 
-void func_000E2F04(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20004, (paf::PhEvent*) (arg1));
+void func_000E2F04(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20004, arg1);
 }
 
-void func_000E2F30(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
+void func_000E2F30(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20005, arg1);
 }
 
-void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
+void func_000E2F5C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
+    arg2->paf::PhHandler::DoCallBack(0x20006, arg1);
 }
 
 #if FW_VERSION < 270
-extern "C" void func_000E2F88(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
-    if (func_0008887C(arg2, 0) == 0) {
+extern "C" void func_000E2F88(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
+    if (func_0008887C((s32) arg2, 0) == 0) {
 
     } else {
-        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 #else
@@ -2627,12 +2613,12 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2F88);
 #endif
 
 #if FW_VERSION < 270
-extern "C" void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
-    if (func_0008887C(arg2, 1) == 0) {
+extern "C" void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
+    if (func_0008887C((s32) arg2, 1) == 0) {
 
     } else {
-        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 #else

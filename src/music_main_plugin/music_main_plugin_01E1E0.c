@@ -283,15 +283,15 @@ s32 func_0002203C(Class_0009C078 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01E1E0", func_000220B0);
 
-s32 func_00022120(s32 arg0) {
+s32 func_00022120(MusicFileHandle *arg0) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if (((MusicFlags *)arg0)->unk04 != 0) {
-        sceIoClose(((MusicMainObj *)arg0)->unk08);
+    if (arg0->open != 0) {
+        sceIoClose(arg0->fd);
         var_v1 = 0;
-        ((MusicFlags *)arg0)->unk04 = 0U;
-        ((MusicMainObj *)arg0)->unk08 = 0;
+        arg0->open = 0U;
+        arg0->fd = 0;
     }
     return var_v1;
 }

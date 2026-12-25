@@ -1949,7 +1949,7 @@ struct Obj312EC {
     Widget312EC *widget4;
     u8 pad8[0x28];
     u8 prim30[8];
-    void *render38;
+    paf::PhSRender *render38;
     u8 pad3C[0x44];
     vec4 uv80;
     u8 pad90[4];
@@ -2002,7 +2002,7 @@ void Obj312EC::Method_312EC(s32 idx, s32 flag1_i, s32 odd_i) {
     if (self->b410 != 0) {
         h >>= 1;
     }
-    ((paf::PhSRender *)self->render38)->SetStyle(7, 0x11);
+    self->render38->SetStyle(7, 0x11);
 
     s32 x;
     if (self->count530 == 2) {
@@ -2041,8 +2041,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000312EC);
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 void VideoStateObj::Method_31740() {
-    void *scene = *(void **)(*(u8 **)((u8 *) this + 4) + 0x1D0);
-    u8 *cam = (u8 *)((paf::PhScene *)scene)->GetCamera(0);
+    paf::PhScene *scene = *(paf::PhScene **)(*(u8 **)((u8 *) this + 4) + 0x1D0);
+    u8 *cam = (u8 *)scene->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
         paf::Surface *dst = (paf::Surface *) this->unk424;
@@ -2134,7 +2134,7 @@ struct Render31828 {
     void *widget4;
     u8 pad8[0x1B8];
     u8 prim1C0[8];
-    void *render1C8;
+    paf::PhSRender *render1C8;
     u8 pad1CC[0x58];
     void *surf224;
     void Method_31828(SubWrap31828 *wrap);
@@ -2218,7 +2218,7 @@ void Render31828::Method_31828(SubWrap31828 *wrap) {
         }
     }
 
-    ((paf::PhSRender *)self->render1C8)->SetStyle(7, 0);
+    self->render1C8->SetStyle(7, 0);
     size.x = (f32)w1 * D_000446AC / D_000446B0;
     size.y = (f32)img->h * D_000446B4 / D_000446AC;
     size.z = 0.0f;
@@ -3414,9 +3414,9 @@ extern "C" void func_00034280(u8 *o) {
     }
     func_000116B4();
     if (D_00045A48 != 0) {
-        s32 w = *(s32 *)((u8 *)D_00045A48 + 0x24);
-        if (w != 0) {
-            ((paf::PhWidget *)w)->HideFade(0.0f, true, 0);
+        paf::PhWidget *w = *(paf::PhWidget **)((u8 *)D_00045A48 + 0x24);
+        if (__builtin_expect(w != NULL, 0)) {
+            w->HideFade(0.0f, true, 0);
         }
     }
     s32 p74 = D_00045A74;
@@ -3462,9 +3462,9 @@ extern "C" s32 func_00034424(void) {
     vsh::ShowButtonNavigation_Back(false);
     vsh::Infobar_Close();
     if (D_00045A48 != 0) {
-        s32 w = *(s32 *)((u8 *)D_00045A48 + 0x24);
-        if (w != 0) {
-            ((paf::PhWidget *)w)->ShowFade(0.0f, true, 0);
+        paf::PhWidget *w = *(paf::PhWidget **)((u8 *)D_00045A48 + 0x24);
+        if (__builtin_expect(w != NULL, 0)) {
+            w->ShowFade(0.0f, true, 0);
         }
     }
     paf::View *v2 = (paf::View *)paf::View::Find(D_00044D54);

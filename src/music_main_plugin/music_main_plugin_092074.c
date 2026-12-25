@@ -429,10 +429,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_000856A8);
 void func_0008672C(Unk_func_00087A18_0 *arg0) {
     func_00086AFC(&arg0->unk0);
     arg0->unk0 = &D_00097CB8;
-    ((MusicMainObj *)arg0)->unk20 = 0;
-    ((MusicHalfObj *)arg0)->unk24 = 0;
-    ((MusicFlags *)arg0)->unk26 = 0;
-    ((MusicMainObj *)arg0)->unk28 = 0;
+    arg0->unk20 = 0;
+    arg0->unk24 = 0;
+    arg0->unk26 = 0;
+    arg0->unk28 = 0;
 }
 
 Class_00097CB8_2::~Class_00097CB8_2() {

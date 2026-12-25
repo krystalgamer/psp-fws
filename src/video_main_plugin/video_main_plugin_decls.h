@@ -608,6 +608,9 @@ struct Unk_D_000571FC {
 struct Unk_D_0005721C {
     u8 pad0[0x20];
     s32 unk20;
+    s32 unk24;
+    u8 pad28[0xC];
+    s32 unk34;
 };
 
 struct Unk_D_00081D70 {
@@ -1763,7 +1766,9 @@ struct Unk_func_0003EB0C_0 {
     u8 pad0[0xA0];
     struct Unk_func_0003EB0C_temp_v0 *unkA0;
     u8 padA4[0xC];
-    s32 unkB0;
+    VideoMainObj *unkB0;
+    u8 padB4[0xC];
+    s32 unkC0;
 };
 
 struct Unk_func_0003EB0C_temp_v0 {
@@ -1871,6 +1876,8 @@ struct Unk_func_000458F0_0 {
 struct Unk_func_00045A14_0 {
     u8 pad0[0x178];
     s32 unk178;
+    u8 pad17C[4];
+    s32 unk180;
 };
 
 struct Unk_func_00045A20_0 {
@@ -1944,7 +1951,9 @@ struct Unk_func_0004A2AC_0 {
 };
 
 struct Unk_func_0004C260_0 {
-    u8 pad0[0x530];
+    u8 pad0[0x520];
+    u32 unk520;
+    u8 pad524[0xC];
     u32 unk530;
 };
 
@@ -2550,11 +2559,11 @@ extern M2C_UNK D_000551F8;
 extern M2C_UNK D_00055220;
 extern s32 D_00055298;
 extern M2C_UNK D_0005534C;
-extern void *D_00055394;
+extern VideoMainObj *D_00055394;
 extern s32 D_000553A0;
 extern s32 D_000553A8;
-extern s32 D_00055470;
-extern s32 D_000554A4;
+extern VideoMainObj *D_00055470;
+extern VideoMainObj *D_000554A4;
 extern s32 D_000554C0;
 extern M2C_UNK D_00055890;
 extern M2C_UNK D_00055F88;
@@ -2586,7 +2595,7 @@ extern u8 D_000571F0;
 extern s8 D_000571F1;
 extern u8 D_000571F4;
 extern struct Unk_D_000571FC *D_000571FC;
-extern void *D_00057200;
+extern VideoMainObj *D_00057200;
 extern s32 D_00057204;
 extern s32 D_00057208;
 extern s8 D_00057211;
@@ -2604,7 +2613,7 @@ extern u8 D_000573E8;
 extern s8 D_000573F1;
 extern s32 D_00057418;
 extern s32 D_00057420;
-extern s32 D_00057424;
+extern VideoMainObj *D_00057424;
 extern s32 D_00080050;
 extern s32 D_0008005C;
 extern s32 D_00080060;
@@ -2615,7 +2624,7 @@ extern s32 D_00081D60;
 extern struct Unk_D_00081D70 *D_00081D70;
 extern s32 D_00081D7C;
 extern s32 D_00081D84;
-extern s32 D_00081DF0;
+extern VideoMainObj *D_00081DF0;
 extern struct Unk_D_00081E50 *D_00081E50;
 extern s32 D_00081E84;
 extern s32 D_00081EA0;
@@ -3035,7 +3044,7 @@ s32 func_00015338(VideoMainObj *arg0);
 M2C_UNK func_0001562C(s32);
 M2C_UNK func_0001576C(s32);
 void func_000158DC(s32 arg0, s32 arg1);
-void func_0001591C(s32 arg0, VideoMainObj *arg1, void * arg2);
+void func_0001591C(s32 arg0, VideoMainObj *arg1, VideoMainObj *arg2);
 s32 func_00015C78(s32 arg0);
 s32 func_00015C9C(struct Unk_func_00015C9C_0 *arg0);
 s32 func_00015ED8(struct Unk_func_00015ED8_0 *arg0, s32 arg1, s32 arg2);
@@ -3065,7 +3074,7 @@ s32 func_00016890(void);
 void func_00016A98(M2C_UNK **arg0);
 void func_00016AC4(M2C_UNK **arg0);
 void func_00016AF0(M2C_UNK **arg0);
-s32 func_00016B30(s32);
+VideoMainObj *func_00016B30(s32);
 s32 func_00016BE4(struct Unk_func_00016BE4_0 *arg0, s32 arg1);
 s32 func_00016BF0(struct Unk_func_00016BF0_0 *arg0, s32 arg1);
 s32 func_00016BFC(struct Unk_func_00016BFC_0 *arg0, s32 arg1);

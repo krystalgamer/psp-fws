@@ -3,6 +3,10 @@
 
 #include "common.h"
 
+#ifdef __cplusplus
+namespace paf { class PhSpin; }
+#endif
+
 typedef struct Mp4TrefTypeBox {
     s32 size;
     u8 pad04[4];
@@ -179,7 +183,7 @@ typedef struct VideoStateObj {
     void *unk424;
     u8 unk428;
 #ifdef __cplusplus
-    void SetTimeSpins(u32 secs, s32 hSpin, s32 mSpin, s32 sSpin);
+    void SetTimeSpins(u32 secs, paf::PhSpin *hSpin, paf::PhSpin *mSpin, paf::PhSpin *sSpin);
     void ShowTrickSpeed(s32 code);
     void PromptDelete();
     s32 GetPlayMode(s32 *outA, s32 *outB);
@@ -370,7 +374,8 @@ typedef struct VideoMainObj {
     s32 unk04;
     s32 unk08;
     s32 unk0C;
-    u8 pad10[0x8];
+    u8 unk10;
+    u8 pad11[0x7];
     void *unk18;
     s32 unk1C;
     s32 unk20;

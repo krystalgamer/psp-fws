@@ -177,11 +177,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", _ZN14Class_00055728D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025988);
 
-void func_00025A2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (((LftvMwFlags *)arg0)->unk20 == 0) {
-        ((LftvMwSmall *)arg0)->unk18 = arg2;
-        ((LftvMwSmall *)arg0)->unk1C = arg3;
-        ((LftvMwFlags *)arg0)->unk20 = 1U;
+void func_00025A2C(LftvMwSlot20 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0->unk20 == 0) {
+        arg0->unk18 = arg2;
+        arg0->unk1C = arg3;
+        arg0->unk20 = 1U;
     }
 }
 

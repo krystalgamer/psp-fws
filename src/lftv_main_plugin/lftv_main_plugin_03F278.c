@@ -237,34 +237,34 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_00045EBC);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00032F5C);
 
-s32 func_00033010(void *arg0) {
+s32 func_00033010(LftvSlotC *arg0) {
     s32 var_v0;
-    void *var_a0;
+    LftvSlotC *var_a0;
 
     var_a0 = arg0;
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00 = 0;
-        ((LftvMainObj *)var_a0)->unk04 = 0;
-        ((LftvMainObj *)var_a0)->unk08 = 0;
-        var_a0 += 0xC;
+        var_a0->unk00 = 0;
+        var_a0->unk04 = 0;
+        var_a0->unk08 = 0;
+        var_a0++;
     } while (var_v0 >= 0);
     return 0;
 }
 
-s32 func_00033034(void *arg0) {
+s32 func_00033034(LftvSlotC *arg0) {
     s32 var_v0;
-    void *var_a0;
+    LftvSlotC *var_a0;
 
     var_a0 = arg0;
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00 = 0;
-        ((LftvMainObj *)var_a0)->unk04 = 0;
-        ((LftvMainObj *)var_a0)->unk08 = 0;
-        var_a0 += 0xC;
+        var_a0->unk00 = 0;
+        var_a0->unk04 = 0;
+        var_a0->unk08 = 0;
+        var_a0++;
     } while (var_v0 >= 0);
     return 0;
 }
@@ -1989,34 +1989,34 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00048E44);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00048EF0);
 
-s32 func_00048F50(void *arg0) {
+s32 func_00048F50(LftvSlotC *arg0) {
     s32 var_v0;
-    void *var_a0;
+    LftvSlotC *var_a0;
 
     var_a0 = arg0;
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00 = 0;
-        ((LftvMainObj *)var_a0)->unk04 = 0;
-        ((LftvMainObj *)var_a0)->unk08 = 0;
-        var_a0 += 0xC;
+        var_a0->unk00 = 0;
+        var_a0->unk04 = 0;
+        var_a0->unk08 = 0;
+        var_a0++;
     } while (var_v0 >= 0);
     return 0;
 }
 
-s32 func_00048F74(void *arg0) {
+s32 func_00048F74(LftvSlotC *arg0) {
     s32 var_v0;
-    void *var_a0;
+    LftvSlotC *var_a0;
 
     var_a0 = arg0;
     var_v0 = 0xF;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00 = 0;
-        ((LftvMainObj *)var_a0)->unk04 = 0;
-        ((LftvMainObj *)var_a0)->unk08 = 0;
-        var_a0 += 0xC;
+        var_a0->unk00 = 0;
+        var_a0->unk04 = 0;
+        var_a0->unk08 = 0;
+        var_a0++;
     } while (var_v0 >= 0);
     return 0;
 }

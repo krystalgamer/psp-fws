@@ -291,7 +291,7 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
     }
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0((SuStateObj *)(r)) != 0
-        && func_0000BDF0((SuStateObj *)(((SuJobCtx *)o->pageMgr)->unk50)) != 0) {
+        && func_0000BDF0((SuStateObj *)(o->pageMgr->unk50)) != 0) {
         func_0000CFE4(w, (SdCFE4Obj *)o);
         w->KillTimerCB(0xCA);
     }
@@ -591,7 +591,7 @@ struct Ctx_D718 {
     u8 pad0[0x18];
     void *f18;
     u8 pad1C[4];
-    Class_00020098Ex *f20;
+    Mgr_D718 *f20;
     u8 pad24[0x14];
     XmList_D718 *f38;
     u8 pad3C[0x14];
@@ -602,7 +602,7 @@ struct Ctx_D718 {
 struct Ctx_D86C;
 extern "C" void func_0000D86C(s32, Ctx_D86C *, s32);
 void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) {
-    Class_00020098Ex *mgr = ctx->f20;
+    Class_00020098Ex *mgr = (Class_00020098Ex *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
     Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
     if (e == 0) return;
@@ -611,17 +611,17 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) 
     if (func_0000AFB8((SuStateObj *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
-        s32 cur = ((Mgr_D718 *)ctx->f20)->f50->f10;
+        s32 cur = ctx->f20->f50->f10;
         if (cur != ctx->f38->getIdx()) goto kill;
     }
-    if (func_0000BDF0((SuStateObj *)(((Mgr_D718 *)ctx->f20)->f50)) == 0) return;
+    if (func_0000BDF0((SuStateObj *)(ctx->f20->f50)) == 0) return;
     if (func_0000BDF0((SuStateObj *)(e)) == 0) return;
     if (d->f10 != 1) goto kill;
     if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
     {
-        s32 cur2 = ((Mgr_D718 *)ctx->f20)->f50->f10;
+        s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000D86C((s32)w, (Ctx_D86C *)ctx, ((Mgr_D718 *)ctx->f20)->f50->f18);
+            func_0000D86C((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
         }
     }
 kill:

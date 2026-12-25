@@ -7774,7 +7774,7 @@ void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
 #if FW_VERSION == 100
-void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3);
+void func_00056D1C(struct PafCameraLayout *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION == 100
 void func_00056EE8(s32);
@@ -7840,7 +7840,11 @@ s32 func_0005AF6C(paf::PhWidget *arg0, s32 arg1);
 s32 func_0005AF6C(s32 arg0, s32 arg1);
 #endif
 s32 func_0005AF98(void);
+#ifdef __cplusplus
+void func_0005BCDC(paf::PhIPAddr *arg0);
+#else
 void func_0005BCDC(void *arg0);
+#endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 s32 func_0005BD9C(paf::PhHandler *arg0);
 #else
@@ -7855,41 +7859,69 @@ s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
 #if FW_VERSION == 100 && defined(__cplusplus)
-void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C1A8(s32 arg0, void *arg1, s32 arg2);
 #endif
 #endif
 #if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0005C234(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C234(s32 arg0, s32 arg1, s32 arg2);
 #endif
+#endif
 #if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0005C260(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C260(s32 arg0, s32 arg1, s32 arg2);
 #endif
+#endif
 #if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0005C33C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C33C(s32 arg0, s32 arg1, s32 arg2);
 #endif
+#endif
 #if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0005C368(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C368(s32 arg0, s32 arg1, s32 arg2);
 #endif
+#endif
+#ifdef __cplusplus
+void func_0005C394(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C394(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0005C3C0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C3C0(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C3EC(s32 arg0, void *arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_0005C460(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#ifdef __cplusplus
+void func_0005C460(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C460(s32 arg0, void *arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_0005C4D4(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#ifdef __cplusplus
+void func_0005C4D4(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C4D4(s32 arg0, void *arg1, s32 arg2);
 #endif
+#ifdef __cplusplus
+void func_0005C55C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_0005C55C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 #ifdef __cplusplus
 void func_0005C5C8(s32 arg0, s32 arg1, paf::PhHandler *arg2);
 #else
@@ -8184,13 +8216,17 @@ s32 func_0006BEFC(void);
 void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
 s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
-void func_00070054(void *arg0);
+void func_00070054(struct PafClockLayout *arg0);
 void func_00070260(s32 arg0);
 s32 func_0007028C(s32);
 #ifdef __cplusplus
 s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 #endif
-s32 func_000705E0(void *arg0);
+#if FW_VERSION == 100
+s32 func_000705E0(struct PafMenuListObj *arg0);
+#else
+s32 func_000705E0(struct PafClockLayout *arg0);
+#endif
 #if FW_VERSION == 100
 s32 func_000705F8(s32 arg0, s32 arg1);
 #else
@@ -8215,7 +8251,7 @@ void func_000709EC(s32 arg0, s32 arg1, s32 arg2);
 void func_00070A18(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
-void func_00070A44(void **arg0, s32 arg1, void **arg2);
+void func_00070A44(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 #endif
 void func_00070AB4(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
@@ -8286,7 +8322,11 @@ void func_00073A14(struct ADE34 *, vec4 *);
 #else
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
+#if defined(__cplusplus) && FW_VERSION != 100
+void func_00074754(paf::PhIPAddr *);
+#else
 void func_00074754(void *);
+#endif
 s32 func_000747C0(s32, s32);
 #if FW_VERSION == 100
 void func_00074830(struct PafTextAppear *arg0);
@@ -8391,16 +8431,16 @@ s32 func_00076214(s32, s32);
 #endif
 void func_0007677C(s32 **arg0);
 void func_000767A4(s32 **arg0);
+#if FW_VERSION == 100
 s32 func_000767DC(void *arg0);
-#if FW_VERSION == 100
 void func_000767EC(void *arg0, s32 idx, s32 a);
-#else
-void func_000767EC(void *arg0);
-#endif
-#if FW_VERSION == 100
 float func_0007682C(void *arg0);
-#endif
 void func_0007686C(void *arg0, s32 arg1);
+#else
+s32 func_000767DC(struct PafWidgetLayout *arg0);
+void func_000767EC(struct PafWidgetLayout *arg0);
+void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1);
+#endif
 s32 func_00076888(s32 arg0, s32 arg1);
 s32 func_000768B4(void);
 s32 func_000768C0(void);

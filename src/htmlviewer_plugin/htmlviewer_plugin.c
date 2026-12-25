@@ -877,18 +877,18 @@ void func_00000770(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 330
 void func_00000C74(s32 arg0, s32 arg1) {
-    ((HvPair *)&D_0000BAB4)->first = arg0;
-    ((HvPair *)&D_0000BAB4)->second = arg1;
+    D_0000BAB4.first = arg0;
+    D_0000BAB4.second = arg1;
 }
 
 void func_00000C88(s32 arg0, s32 arg1) {
-    ((HvPair *)&D_0000BAC4)->first = arg0;
-    ((HvPair *)&D_0000BAC4)->second = arg1;
+    D_0000BAC4.first = arg0;
+    D_0000BAC4.second = arg1;
 }
 
 void func_00000C9C(s32 arg0, s32 arg1) {
-    ((HvPair *)&D_0000BACC)->first = arg0;
-    ((HvPair *)&D_0000BACC)->second = arg1;
+    D_0000BACC.first = arg0;
+    D_0000BACC.second = arg1;
 }
 #endif
 
@@ -1022,8 +1022,8 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (NULL));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (NULL));
     ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
-    ((HvPair *)&D_0000CC24)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
-    ((HvPair *)&D_0000CC24)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
+    D_0000CC24.first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
+    D_0000CC24.second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
@@ -1037,8 +1037,8 @@ void func_00000940(paf::PhHandler *obj) {
     obj->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     obj->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     ((struct Unk_func_00000940_0 *)obj)->unk14 |= 0x20;
-    ((HvPair *)&D_0000ABD0)->first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
-    ((HvPair *)&D_0000ABD0)->second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
+    D_0000ABD0.first = (s32) ((HvFramework *)paf::Framework::Instance())->unk9C;
+    D_0000ABD0.second = (s32) ((HvFramework *)paf::Framework::Instance())->unkA0;
 }
 #endif
 
@@ -1467,8 +1467,8 @@ s32 func_000006F4(void) {
 }
 
 void func_00000788(s32 arg0, s32 arg1) {
-    ((HvPair *)&D_00006708)->first = arg0;
-    ((HvPair *)&D_00006708)->second = arg1;
+    D_00006708.first = arg0;
+    D_00006708.second = arg1;
 }
 
 s32 func_0000079C(s32 arg0) {
@@ -1757,9 +1757,9 @@ void func_0000582C(s32 arg0) {
     s32 temp_a1;
     s32 temp_s0;
 
-    temp_s1 = ((HvCbSlot *)&D_0000CC70)->fn;
+    temp_s1 = D_0000CC70.fn;
     if (temp_s1 != NULL) {
-        temp_s0 = ((HvCbSlot *)&D_0000CC70)->arg;
+        temp_s0 = D_0000CC70.arg;
         temp_a0 = func_000058DC(arg0);
         temp_a1 = D_0000CC3C + 1;
         D_0000CC3C = temp_a1;
@@ -1773,9 +1773,9 @@ void func_00005884(s32 arg0) {
     s32 temp_a1;
     s32 temp_s0;
 
-    temp_s1 = ((HvCbSlot *)&D_0000CC70)->fn;
+    temp_s1 = D_0000CC70.fn;
     if (temp_s1 != NULL) {
-        temp_s0 = ((HvCbSlot *)&D_0000CC70)->arg;
+        temp_s0 = D_0000CC70.arg;
         temp_a0 = func_000058DC(arg0);
         temp_a1 = D_0000CC3C - 1;
         D_0000CC3C = temp_a1;
@@ -1786,8 +1786,8 @@ void func_00005884(s32 arg0) {
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000058DC);
 
 void func_0000593C(s32 arg0, s32 arg1) {
-    ((HvPair *)&D_0000CC70)->first = arg0;
-    ((HvPair *)&D_0000CC70)->second = arg1;
+    D_0000CC70.fn = (M2C_UNK (*)(s32, s32, s32)) arg0;
+    D_0000CC70.arg = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00005950);

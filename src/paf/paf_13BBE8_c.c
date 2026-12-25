@@ -173,26 +173,26 @@ struct Ring_1F5C {
     s32 tail;
 };
 
-s32 func_00101F5C(s32 arg0, s32 arg1) {
+s32 func_00101F5C(Ring_1F5C *arg0, s32 arg1) {
     s32 c;
 
-    if (arg0 == 0) {
+    if (arg0 == NULL) {
         return 0;
     }
     if (arg1 == 0) {
-        if (((Ring_1F5C *) arg0)->tail == 0) {
+        if (arg0->tail == 0) {
             return 0;
         }
-        arg1 = arg0 + ((Ring_1F5C *) arg0)->tail;
-    } else if (arg1 == arg0 + ((Ring_1F5C *) arg0)->head) {
+        arg1 = (s32)arg0 + arg0->tail;
+    } else if (arg1 == (s32)arg0 + arg0->head) {
         return 0;
     }
     c = *(u8 *) arg1;
     if (c <= 0) {
         return 0;
     }
-    if (arg1 == arg0 + 0xC) {
-        arg1 = arg0 + ((Ring_1F5C *) arg0)->size;
+    if (arg1 == (s32)arg0 + 0xC) {
+        arg1 = (s32)arg0 + arg0->size;
     }
     arg1 -= c;
     return arg1;
@@ -707,7 +707,7 @@ struct Ctx3160 {
     void *fC;
 };
 
-s32 func_00103160(s32 a0, u16 idx) {
+s32 func_00103160(Ctx3160 *a0, u16 idx) {
     s32 ret;
     Sub3160 *sub;
     Slot3160 *slot;
@@ -717,14 +717,14 @@ s32 func_00103160(s32 a0, u16 idx) {
     void *cur;
     void *next;
 
-    if (a0 == 0) return 0;
-    sub = ((Ctx3160 *)a0)->f4;
+    if (a0 == NULL) return 0;
+    sub = a0->f4;
     if (sub->count <= idx) return 0;
     k = sub->s3B70.tbl[idx];
     if (k >= 0x32) return 0;
     slot = &sub->slots[k];
     if (slot == 0) return 0;
-    list = ((Ctx3160 *)a0)->fC;
+    list = a0->fC;
     if (list == 0) return 0;
     ret = 0;
     cur = (void *)func_00102058((s32)list, 0);
@@ -926,17 +926,17 @@ struct Hdr_3A6C {
     u16 fE;
 };
 
-s32 func_00103A6C(void *arg0) {
-    void *sp4;
+s32 func_00103A6C(Dict_3A6C *arg0) {
+    Hdr_3A6C *sp4;
     s32 sp8;
-    if (((Dict_3A6C *) arg0)->f4 != -1) {
-        sp8 = (s32) ((Dict_3A6C *) arg0)->f1CB8;
+    if (arg0->f4 != -1) {
+        sp8 = (s32) arg0->f1CB8;
     } else {
-        sp4 = ((Dict_3A6C *) arg0)->f0;
+        sp4 = (Hdr_3A6C *) arg0->f0;
         if (sp4 == NULL) {
             sp8 = 0;
         } else {
-            sp8 = (s32) ((Hdr_3A6C *) sp4)->fE;
+            sp8 = (s32) sp4->fE;
         }
     }
     return sp8;
@@ -1642,23 +1642,23 @@ struct Sub_597C {
     u16 f3BDC;
 };
 
-u16 func_0010597C(void *arg0) {
+u16 func_0010597C(Sub_597C *arg0) {
     u16 sp4;
     u16 sp6;
     u16 sp8;
     u16 spA;
-    u8 *spC;
-    spC = (u8 *) arg0 + 0x3BE0;
+    Slot_597C *spC;
+    spC = (Slot_597C *)((u8 *) arg0 + 0x3BE0);
     sp6 = 0;
     sp8 = 0;
-    spA = ((Sub_597C *) arg0)->f3BDC;
+    spA = arg0->f3BDC;
     sp4 = 0;
     while (sp4 < spA) {
-        if (sp6 < ((Slot_597C *) spC)->f82) {
-            sp6 = ((Slot_597C *) spC)->f82;
+        if (sp6 < spC->f82) {
+            sp6 = spC->f82;
             sp8 = sp4;
         }
-        spC += 0x84;
+        spC++;
         sp4 += 1;
     }
     return sp8;

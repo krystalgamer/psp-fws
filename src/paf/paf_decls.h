@@ -9969,7 +9969,7 @@ void func_00084554(s32 arg0);
 void func_00084570(s32 arg0);
 M2C_UNK func_0008458C(s32, M2C_UNK);
 M2C_UNK func_000845E4(s32);
-s32 func_0008469C(struct PafCameraObj *arg0);
+s32 func_0008469C(struct PafMenuListObj *arg0);
 M2C_UNK func_00084910(s32);
 M2C_UNK func_000849A8(s32, M2C_UNK);
 M2C_UNK func_00084A70(void *, void *, M2C_UNK);
@@ -9990,7 +9990,11 @@ void func_00087510(s32 *);
 s32 func_00087510(s32);
 #endif
 void func_00087550(VecHeader *arg0);
+#if defined(__cplusplus) && FW_VERSION != 100
+void func_00088810(paf::PhIPAddr *);
+#else
 void func_00088810(void *);
+#endif
 s32 func_0008887C(s32, s32);
 #if FW_VERSION == 100
 void func_000890E8(s32, s32);
@@ -10928,29 +10932,57 @@ void func_000E2354(void);
 s32 func_000E2730(void);
 s32 func_000E27E0(void);
 s32 func_000E283C(void);
+#ifdef __cplusplus
+void func_000E2878(paf::PhIPAddr *arg0);
+#else
 void func_000E2878(void *arg0);
+#endif
 s32 func_000E2B10(struct Unk_func_000E2B10_0 *arg0);
 s32 func_000E2B1C(s32, s32);
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2D44(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#ifdef __cplusplus
+void func_000E2D44(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2D44(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
 void func_000E2DB8(s16 arg0);
+#ifdef __cplusplus
+void func_000E2DD0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2DD0(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_000E2DDC(s32);
+#ifdef __cplusplus
+void func_000E2DFC(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2DFC(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000E2ED8(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2ED8(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000E2F04(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2F04(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000E2F30(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2F30(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000E2F5C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
+#else
 void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2F88(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000E2F88(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2F88(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#ifdef __cplusplus
+void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
@@ -11677,7 +11709,8 @@ void func_00101C84(s32 arg0);
 u8 func_00101CB8(u8 *arg0);
 s32 func_00101CCC(struct Unk_func_00101CCC_0 *arg0);
 void func_00101D50(struct Unk_func_00101D50_0 *arg0);
-s32 func_00101F5C(s32 arg0, s32 arg1);
+struct Ring_1F5C;
+s32 func_00101F5C(struct Ring_1F5C *arg0, s32 arg1);
 s32 func_00102058(s32 arg0, s32 arg1);
 void func_00102094(struct Unk_func_00102094_0 *arg0);
 void func_001020E4(struct Unk_func_00102094_0 *arg0);
@@ -11770,7 +11803,8 @@ s32 func_00103120(struct PafGmoAppear *arg0);
 s32 func_00103130(s32 arg0);
 s32 func_0010313C(struct PafGmoAppear *arg0);
 s32 func_00103158(struct PafGmoAppear *arg0);
-s32 func_00103160(s32, u16);
+struct Ctx3160;
+s32 func_00103160(struct Ctx3160 *, u16);
 s32 func_00103174(struct PafGmoAppear *arg0);
 s32 func_00103190(struct PafGmoAppear *arg0);
 s32 func_001031AC(struct PafGmoAppear *arg0);
@@ -11795,7 +11829,8 @@ void func_00103828(void);
 void func_00103960(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_001039D4(s32 arg0, s32 arg1, s32 arg2);
 void func_00103A08(void *arg0);
-s32 func_00103A6C(void *arg0);
+struct Dict_3A6C;
+s32 func_00103A6C(struct Dict_3A6C *arg0);
 s32 func_00103AE0(void *arg0, u16 arg1);
 s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1);
 s32 func_00103C6C(void **arg0, u16 arg1, u8 **arg2);
@@ -11836,7 +11871,8 @@ s32 func_00105748(const s8 *arg0, const s8 *arg1, s32 arg2);
 u8 *func_001057F0(u8 *arg0, u8 *arg1);
 void *func_00105860(void *arg0, s32 arg1, s32 arg2);
 s32 func_001058D4(const u8 *arg0, const u8 *arg1);
-u16 func_0010597C(void *arg0);
+struct Sub_597C;
+u16 func_0010597C(struct Sub_597C *arg0);
 s32 func_00105A28(u8 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00105B10_v100(u8 *, s32, u8, u8, s32);

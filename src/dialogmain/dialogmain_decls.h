@@ -18,11 +18,11 @@ typedef struct DialogState {
 
 typedef struct DialogWidgetVtable {
     u8 pad0[0x6C];
-    M2C_UNK (*v6C)(void **, M2C_UNK, s32);
-    M2C_UNK (*v70)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*v6C)(void *, M2C_UNK, s32);
+    M2C_UNK (*v70)(void *, M2C_UNK, M2C_UNK);
     u8 pad74[0x38];
-    M2C_UNK (*vAC)(void **, s32 *, M2C_UNK);
-    M2C_UNK (*vB0)(void **, s32 *, M2C_UNK);
+    M2C_UNK (*vAC)(void *, s32 *, M2C_UNK);
+    M2C_UNK (*vB0)(void *, s32 *, M2C_UNK);
 } DialogWidgetVtable;
 
 typedef struct DialogWidget {
@@ -617,7 +617,7 @@ extern char D_000077F4[];
 extern char D_000078C4[];
 extern char D_000078E8[];
 extern M2C_UNK D_00007D28;
-extern void *D_00007EC4;
+extern DialogState *D_00007EC4;
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_00007F8C[];
 #endif
@@ -632,7 +632,7 @@ extern paf::Framework *D_000080C0;
 #endif
 extern s32 D_000080C4;
 extern u8 D_00008100[];
-extern void *D_00008204;
+extern DialogState *D_00008204;
 extern paf::View *D_00008240;
 extern s32 D_00008244;
 extern s32 D_00008248;
@@ -803,13 +803,13 @@ extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
 extern char D_00009690[];
-extern void **D_0000978C;
-extern void **D_00009798;
-extern void **D_000097A0;
-extern void **D_000097A8;
-extern void **D_000097AC;
-extern void **D_000097B0;
-extern void **D_000097B4;
+extern DialogWidget *D_0000978C;
+extern DialogWidget *D_00009798;
+extern DialogWidget *D_000097A0;
+extern DialogWidget *D_000097A8;
+extern DialogWidget *D_000097AC;
+extern DialogWidget *D_000097B0;
+extern DialogWidget *D_000097B4;
 extern s32 D_000097F0;
 extern s32 D_00009818;
 extern s32 D_0000981C;
@@ -836,14 +836,14 @@ extern s32 D_00009AE8;
 extern s32 D_00009AEC;
 extern paf::View *D_00009B80;
 extern u8 D_00009BA0;
-extern void **D_00009BD8;
-extern void **D_00009BE4;
-extern void **D_00009BEC;
-extern void **D_00009BF4;
-extern void **D_00009BF8;
-extern void **D_00009BFC;
+extern DialogWidget *D_00009BD8;
+extern DialogWidget *D_00009BE4;
+extern DialogWidget *D_00009BEC;
+extern DialogWidget *D_00009BF4;
+extern DialogWidget *D_00009BF8;
+extern DialogWidget *D_00009BFC;
 extern s32 D_00009BFC_v152;
-extern void **D_00009C00;
+extern DialogWidget *D_00009C00;
 extern s32 D_00009C24;
 extern s32 D_00009C28;
 extern s32 D_00009C2C_v152;

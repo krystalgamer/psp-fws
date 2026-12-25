@@ -1106,7 +1106,7 @@ void func_00013174(VideoMainObj *arg0) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000131A0);
 
 void func_00013204(void) {
-    if ((D_00055394 == NULL) || (((VideoMainObj *)D_00055394)->unk94 == 0)) {
+    if ((D_00055394 == NULL) || (D_00055394->unk94 == 0)) {
         func_00002180();
     }
 }
@@ -1525,8 +1525,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000156F8);
 void func_000158DC(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
-    if (D_00081DF0 != 0) {
-        temp_v0 = ((VideoMainObj *)D_00081DF0)->unk2C;
+    if (D_00081DF0 != NULL) {
+        temp_v0 = D_00081DF0->unk2C;
         if (temp_v0 == 0) {
 
         } else {
@@ -1535,17 +1535,17 @@ void func_000158DC(s32 arg0, s32 arg1) {
     }
 }
 
-void func_0001591C(s32 arg0, VideoMainObj *arg1, void * arg2) {
+void func_0001591C(s32 arg0, VideoMainObj *arg1, VideoMainObj *arg2) {
     s32 temp_a1;
 
-    if ((arg2 != NULL) && (((VideoMainFlags *)arg2)->unk10 != 0) && (((VideoMainObj *)arg2)->unk24 != 0)) {
+    if ((arg2 != NULL) && (arg2->unk10 != 0) && (arg2->unk24 != 0)) {
         temp_a1 = arg1->unk08;
         switch (temp_a1) {                          /* irregular */
         case 12:
-            ((VideoMainObj *)arg2)->unk34 = (s32) (((VideoMainObj *)arg2)->unk34 | 2);
+            arg2->unk34 = (s32) (arg2->unk34 | 2);
             return;
         case 11:
-            ((VideoMainObj *)arg2)->unk34 = (s32) (((VideoMainObj *)arg2)->unk34 | 8);
+            arg2->unk34 = (s32) (arg2->unk34 | 8);
             return;
         }
     }
@@ -1774,7 +1774,7 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051C78_v271);
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051C88);
 
 void func_000180A0(VideoMainObj *arg0) {
-    arg0->unk94 = (u8) ((VideoMainFlags *)arg0)->unk10;
+    arg0->unk94 = arg0->unk10;
     func_000377F4((s32) arg0, 1);
     func_0003737C((s32) arg0, 0, 0);
 }
@@ -1862,8 +1862,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000198AC);
 void func_00019A20(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
-    if (D_000554A4 != 0) {
-        temp_v0 = ((VideoMainObj *)D_000554A4)->unkB4;
+    if (D_000554A4 != NULL) {
+        temp_v0 = D_000554A4->unkB4;
         if (temp_v0 == 0) {
 
         } else {
@@ -1915,21 +1915,21 @@ void func_00019FB4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00019FD8);
 
 void func_0001A01C(void) {
-    if (D_00055470 != 0) {
-        if (((VideoMainFlags *)D_00055470)->unk10 != 0) {
-            func_000180E0((VideoMainObj *) D_00055470);
+    if (D_00055470 != NULL) {
+        if (D_00055470->unk10 != 0) {
+            func_000180E0(D_00055470);
         } else {
-            func_000180A0((VideoMainObj *) D_00055470);
+            func_000180A0(D_00055470);
         }
     }
 }
 
 void func_00036850(void) {
-    if (D_00055470 != 0) {
-        if (((VideoMainFlags *)D_00055470)->unk10 != 0) {
-            func_00017AB4((VideoMainObj *) D_00055470);
+    if (D_00055470 != NULL) {
+        if (D_00055470->unk10 != 0) {
+            func_00017AB4(D_00055470);
         } else {
-            func_00017A70((VideoMainObj *) D_00055470);
+            func_00017A70(D_00055470);
         }
     }
 }
@@ -1937,8 +1937,8 @@ void func_00036850(void) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00036898);
 
 void func_000368CC(void) {
-    if ((D_00055470 != 0) && (((VideoMainFlags *)D_00055470)->unk10 != 0)) {
-        func_00017AB4((VideoMainObj *) D_00055470);
+    if ((D_00055470 != NULL) && (D_00055470->unk10 != 0)) {
+        func_00017AB4(D_00055470);
     }
 }
 

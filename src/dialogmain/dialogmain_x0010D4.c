@@ -773,12 +773,12 @@ u8 func_00003850(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 *func_0000385C(s32 *arg0) {
-    void **temp_v0;
+    DialogWidget *temp_v0;
 
     func_00004DD4(arg0, 0);
-    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8)));
+    temp_v0 = (DialogWidget *) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->vAC(temp_v0, arg0, 0);
+        temp_v0->vtable->vAC(temp_v0, arg0, 0);
     }
     return arg0;
 }
@@ -1059,25 +1059,25 @@ void func_00004CE0(s32 arg0) {
     if (D_0000978C == NULL) {
 
     } else {
-        ((DialogWidget *)D_0000978C)->vtable->v6C(D_0000978C, 6, arg0);
+        D_0000978C->vtable->v6C(D_0000978C, 6, arg0);
     }
     if (D_00009798 != NULL) {
-        ((DialogWidget *)D_00009798)->vtable->v6C(D_00009798, 6, arg0);
+        D_00009798->vtable->v6C(D_00009798, 6, arg0);
     }
     if (D_000097A0 != NULL) {
-        ((DialogWidget *)D_000097A0)->vtable->v6C(D_000097A0, 6, arg0);
+        D_000097A0->vtable->v6C(D_000097A0, 6, arg0);
     }
     if (D_000097A8 != NULL) {
-        ((DialogWidget *)D_000097A8)->vtable->v6C(D_000097A8, 6, arg0);
+        D_000097A8->vtable->v6C(D_000097A8, 6, arg0);
     }
     if (D_000097AC != NULL) {
-        ((DialogWidget *)D_000097AC)->vtable->v6C(D_000097AC, 6, arg0);
+        D_000097AC->vtable->v6C(D_000097AC, 6, arg0);
     }
     if (D_000097B0 != NULL) {
-        ((DialogWidget *)D_000097B0)->vtable->v6C(D_000097B0, 6, arg0);
+        D_000097B0->vtable->v6C(D_000097B0, 6, arg0);
     }
     if (D_000097B4 != NULL) {
-        ((DialogWidget *)D_000097B4)->vtable->v6C(D_000097B4, 6, arg0);
+        D_000097B4->vtable->v6C(D_000097B4, 6, arg0);
     }
 }
 #endif
@@ -1089,25 +1089,25 @@ void func_00004F38(s32 arg0) {
     if (D_00009BD8 == NULL) {
 
     } else {
-        ((DialogWidget *)D_00009BD8)->vtable->v6C(D_00009BD8, 6, arg0);
+        D_00009BD8->vtable->v6C(D_00009BD8, 6, arg0);
     }
     if (D_00009BE4 != NULL) {
-        ((DialogWidget *)D_00009BE4)->vtable->v6C(D_00009BE4, 6, arg0);
+        D_00009BE4->vtable->v6C(D_00009BE4, 6, arg0);
     }
     if (D_00009BEC != NULL) {
-        ((DialogWidget *)D_00009BEC)->vtable->v6C(D_00009BEC, 6, arg0);
+        D_00009BEC->vtable->v6C(D_00009BEC, 6, arg0);
     }
     if (D_00009BF4 != NULL) {
-        ((DialogWidget *)D_00009BF4)->vtable->v6C(D_00009BF4, 6, arg0);
+        D_00009BF4->vtable->v6C(D_00009BF4, 6, arg0);
     }
     if (D_00009BF8 != NULL) {
-        ((DialogWidget *)D_00009BF8)->vtable->v6C(D_00009BF8, 6, arg0);
+        D_00009BF8->vtable->v6C(D_00009BF8, 6, arg0);
     }
     if (D_00009BFC != NULL) {
-        ((DialogWidget *)D_00009BFC)->vtable->v6C(D_00009BFC, 6, arg0);
+        D_00009BFC->vtable->v6C(D_00009BFC, 6, arg0);
     }
     if (D_00009C00 != NULL) {
-        ((DialogWidget *)D_00009C00)->vtable->v6C(D_00009C00, 6, arg0);
+        D_00009C00->vtable->v6C(D_00009C00, 6, arg0);
     }
 }
 #endif

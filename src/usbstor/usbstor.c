@@ -51,19 +51,19 @@ void func_00000134(s32 speed)
     s32 i;
 
     if (speed == 2) {
-        ((UsbstorCtx *)&D_000029F0)->maxPacket = 0x200;
-        ((UsbstorCtx *)&D_000029F0)->cbarg = speed;
+        D_000029F0.maxPacket = 0x200;
+        D_000029F0.unk8 = speed;
     } else {
-        ((UsbstorCtx *)&D_000029F0)->maxPacket = 0x40;
-        ((UsbstorCtx *)&D_000029F0)->cbarg = 1;
+        D_000029F0.maxPacket = 0x40;
+        D_000029F0.unk8 = 1;
     }
-    for (i = 0; i < ((UsbstorCtx *)&D_000029F0)->nluns; i++) {
-        UsbstorLun *l = ((UsbstorCtx *)&D_000029F0)->luns[i];
+    for (i = 0; i < D_000029F0.numHandlers; i++) {
+        UsbStorHandler *l = D_000029F0.handlers[i];
         if (l->cb != NULL)
-            l->cb(1, ((UsbstorCtx *)&D_000029F0)->cbarg);
+            l->cb(1, D_000029F0.unk8);
     }
-    ((UsbstorCtx *)&D_000029F0)->flags |= 1;
-    sceKernelSetEventFlag(((UsbstorCtx *)&D_000029F0)->evf, 1);
+    D_000029F0.flags |= 1;
+    sceKernelSetEventFlag(D_000029F0.evf, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/usbstor", func_00000134);
@@ -130,7 +130,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000025C8);
 #if FW_VERSION == 100
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 {
-    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->sendReq;
+    UsbStorReq *req = &D_000029F0.sendReq;
     UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
     u8 *cbw = (u8 *)ctx->cbw;
     u32 xferred = ctx->unk68;
@@ -180,7 +180,7 @@ INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
 #if FW_VERSION == 100
 s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout)
 {
-    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->recvReq;
+    UsbStorReq *req = &D_000029F0.recvReq;
     UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
     u8 *cbw = (u8 *)ctx->cbw;
     u32 xferred = ctx->unk68;
@@ -652,14 +652,6 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00000EDC);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u8 pad0[0x10];
-    void *hiDev;        /* 0x10 */
-    void *hiConf;       /* 0x14 */
-    void *fsDev;        /* 0x18 */
-    void *fsConf;       /* 0x1C */
-} UsbStorDriverDesc;
-
 struct UsbDescSet;
 extern u8 D_00002978[];
 void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
@@ -712,14 +704,14 @@ s32 func_00000FE0(void)
         Kprintf("%serror - cannot allocate memory\n", &D_00002724);
         return 0x8024310A;
     }
-    ((UsbStorDriverDesc *)&D_000029A8)->hiDev = buf;
-    ((UsbStorDriverDesc *)&D_000029A8)->hiConf = (u8 *)buf + 0x14;
+    D_000029A8.hiDev = buf;
+    D_000029A8.hiConf = (u8 *)buf + 0x14;
     buf = (u8 *)buf + 0x24;
-    buf = func_00001E5C(2, ((UsbStorDriverDesc *)&D_000029A8)->hiDev, ((UsbStorDriverDesc *)&D_000029A8)->hiConf, buf);
-    ((UsbStorDriverDesc *)&D_000029A8)->fsDev = buf;
-    ((UsbStorDriverDesc *)&D_000029A8)->fsConf = (u8 *)buf + 0x14;
+    buf = func_00001E5C(2, D_000029A8.hiDev, D_000029A8.hiConf, buf);
+    D_000029A8.fsDev = buf;
+    D_000029A8.fsConf = (u8 *)buf + 0x14;
     buf = (u8 *)buf + 0x24;
-    buf = func_00001E5C(1, ((UsbStorDriverDesc *)&D_000029A8)->fsDev, ((UsbStorDriverDesc *)&D_000029A8)->fsConf, buf);
+    buf = func_00001E5C(1, D_000029A8.fsDev, D_000029A8.fsConf, buf);
 
     p = (u8 *)((((u32)buf - 1) | 0x3F) + 1);
     ST->cbw = (UsbStorCbw *)p;
@@ -998,7 +990,7 @@ s32 module_stop(void) {
 #if FW_VERSION == 100
 s32 func_00001758(u32 timeout)
 {
-    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->sendReq;
+    UsbStorReq *req = &D_000029F0.sendReq;
     UsbStorCtx *ctx;
     u32 bits;
     s32 ret;
@@ -1035,7 +1027,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001758);
 #if FW_VERSION == 100
 s32 func_00001908(u32 timeout)
 {
-    UsbStorReq *req = &((UsbStorCtx *)&D_000029F0)->recvReq;
+    UsbStorReq *req = &D_000029F0.recvReq;
     UsbStorCtx *ctx;
     u32 bits;
     s32 ret;
@@ -1077,13 +1069,13 @@ void func_00001B0C(void)
 {
     s32 i;
 
-    for (i = 0; i < ((UsbstorCtx *)&D_000029F0)->nluns; i++) {
-        UsbstorLun *l = ((UsbstorCtx *)&D_000029F0)->luns[i];
+    for (i = 0; i < D_000029F0.numHandlers; i++) {
+        UsbStorHandler *l = D_000029F0.handlers[i];
         if (l->cb != NULL)
-            l->cb(2, ((UsbstorCtx *)&D_000029F0)->cbarg);
+            l->cb(2, D_000029F0.unk8);
     }
-    ((UsbstorCtx *)&D_000029F0)->flags &= ~1;
-    sceKernelSetEventFlag(((UsbstorCtx *)&D_000029F0)->evf, 2);
+    D_000029F0.flags &= ~1;
+    sceKernelSetEventFlag(D_000029F0.evf, 2);
 }
 #else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001B0C);
@@ -1093,8 +1085,8 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);
 
 #if FW_VERSION < 201
 void func_00001BB0(void) {
-    ((UsbstorState *)&D_000029F0)->flags = (s32) (((UsbstorState *)&D_000029F0)->flags | 4);
-    sceKernelSetEventFlag(((UsbstorState *)&D_000029F0)->evFlagId, 4U);
+    D_000029F0.flags = (s32) (D_000029F0.flags | 4);
+    sceKernelSetEventFlag(D_000029F0.evf, 4U);
 }
 #endif
 

@@ -261,10 +261,10 @@ s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-void func_00070054(void *arg0) {
+void func_00070054(struct PafClockLayout *arg0) {
     struct PafFocusVt **temp_v0;
 
-    temp_v0 = ((struct PafClockLayout *) arg0)->unk3C8;
+    temp_v0 = arg0->unk3C8;
     if (temp_v0 != NULL) {
         (*temp_v0)->SetFocus(temp_v0, 0, 0);
     } else {
