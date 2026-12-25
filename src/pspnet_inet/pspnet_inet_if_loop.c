@@ -742,7 +742,7 @@ s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
     case 0x80206919:
     case 0xC040691B:
         if (ifra->ifra_addr.sin_family == AF_INET) {
-            for (ia = in_ifaddrhashtbl[(u32)ifra->ifra_addr.sin_addr.s_addr % 509];
+            for (ia = in_ifaddrhashtbl[(u32)ifra->ifra_addr.sin_addr.s_addr % 509].lh_first;
                  ia != NULL;
                  ia = ia->ia_hash.le_next) {
                 if (ia->ia_ifp == ifp &&
@@ -1143,7 +1143,134 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000119FC);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011DC8);
+/* expanded in place like in in_purgeaddr(); separate from the global in_socktrim()/in_setmaxmtu() below */
+static __inline void in_socktrim_i(struct sockaddr_in *ap) {
+    char *cplim = (char *)&ap->sin_addr;
+    char *cp = (char *)(&ap->sin_addr + 1);
+
+    ap->sin_len = 0;
+    while (--cp >= cplim)
+        if (*cp) {
+            (ap)->sin_len = cp - (char *)(ap) + 1;
+            break;
+        }
+}
+static __inline void in_setmaxmtu_i(void) {
+    struct in_ifaddr *ia;
+    struct ifnet *ifp;
+    u32 maxmtu = 0;
+
+    for (ia = in_ifaddrhead.tqh_first; ia != NULL; ia = ia->ia_list.tqe_next) {
+        if ((ifp = ia->ia_ifp) == NULL)
+            continue;
+        if ((ifp->if_flags & (IFF_UP | IFF_LOOPBACK)) != IFF_UP)
+            continue;
+        if (ifp->if_mtu > maxmtu)
+            maxmtu = ifp->if_mtu;
+    }
+    if (maxmtu)
+        in_maxmtu = maxmtu;
+}
+
+s32 func_00011DC8(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *sin, s32 scrub)
+{
+	u32 i = sin->sin_addr.s_addr;
+	struct sockaddr_in oldaddr;
+	int s = _sce_pspnet_spllock(), flags = RTF_UP, error;
+
+	/*
+	 * Set up new addresses.
+	 */
+	oldaddr = ia->ia_addr;
+	if (ia->ia_addr.sin_family == AF_INET)
+		LIST_REMOVE(ia, ia_hash);
+	ia->ia_addr = *sin;
+	LIST_INSERT_HEAD(&IN_IFADDR_HASH(ia->ia_addr.sin_addr.s_addr), ia, ia_hash);
+
+	/*
+	 * Give the interface a chance to initialize
+	 * if this is its first address,
+	 * and to validate the address if necessary.
+	 */
+	if (ifp->if_ioctl &&
+	    (error = (*ifp->if_ioctl)(ifp, SIOCSIFADDR, ia)))
+		goto bad;
+	_sce_pspnet_splunlock(s);
+	if (scrub) {
+		ia->ia_ifa.ifa_addr = (struct sockaddr *)&oldaddr;
+		func_00011D04((u8 *)ifp, (u8 *)ia);
+		ia->ia_ifa.ifa_addr = (struct sockaddr *)&ia->ia_addr;
+	}
+
+	if (IN_CLASSA(i))
+		ia->ia_netmask = IN_CLASSA_NET;
+	else if (IN_CLASSB(i))
+		ia->ia_netmask = IN_CLASSB_NET;
+	else
+		ia->ia_netmask = IN_CLASSC_NET;
+	/*
+	 * The subnet mask usually includes at least the standard network part,
+	 * but may may be smaller in the case of supernetting.
+	 * If it is set, we believe it.
+	 */
+	if (ia->ia_subnetmask == 0) {
+		ia->ia_subnetmask = ia->ia_netmask;
+		ia->ia_sockmask.sin_addr.s_addr = ia->ia_subnetmask;
+	} else
+		ia->ia_netmask &= ia->ia_subnetmask;
+
+	ia->ia_net = i & ia->ia_netmask;
+	ia->ia_subnet = i & ia->ia_subnetmask;
+	in_socktrim_i(&ia->ia_sockmask);
+	/* re-calculate the "in_maxmtu" value */
+	in_setmaxmtu_i();
+	/*
+	 * Add route for the network.
+	 */
+	ia->ia_ifa.ifa_metric = ifp->if_data.ifi_metric;
+	if (ifp->if_flags & IFF_BROADCAST) {
+		ia->ia_dstaddr.sin_addr.s_addr =
+			ia->ia_subnet | ~ia->ia_subnetmask;
+		ia->ia_netbroadcast.s_addr =
+			ia->ia_net | ~ia->ia_netmask;
+	} else if (ifp->if_flags & IFF_LOOPBACK) {
+		ia->ia_ifa.ifa_dstaddr = ia->ia_ifa.ifa_addr;
+		flags |= RTF_HOST;
+	} else if (ifp->if_flags & IFF_POINTOPOINT) {
+		if (ia->ia_dstaddr.sin_family != AF_INET)
+			return (0);
+		flags |= RTF_HOST;
+	}
+	error = rtinit(&ia->ia_ifa, RTM_ADD, flags);
+	if (!error)
+		ia->ia_ifa.ifa_flags |= RTF_UP;
+	/* XXX check if the subnet route points to the same interface */
+	if (error == EEXIST)
+		error = 0;
+
+	/* recover multicast kludge entry, if there is. */
+	if (ifp->if_flags & IFF_MULTICAST)
+		func_00012354(ia, ifp);
+
+	/*
+	 * If the interface supports multicast, join the "all hosts"
+	 * multicast group on that interface.
+	 */
+	if ((ifp->if_flags & IFF_MULTICAST) != 0 && ia->ia_allhosts == NULL) {
+		struct in_addr addr;
+
+		addr.s_addr = INADDR_ALLHOSTS_GROUP;
+		ia->ia_allhosts = in_addmulti(&addr, ifp);
+	}
+	return (error);
+bad:
+	_sce_pspnet_splunlock(s);
+	LIST_REMOVE(ia, ia_hash);
+	ia->ia_addr = oldaddr;
+	if (ia->ia_addr.sin_family == AF_INET)
+		LIST_INSERT_HEAD(&IN_IFADDR_HASH(ia->ia_addr.sin_addr.s_addr), ia, ia_hash);
+	return (error);
+}
 #endif
 
 #if FW_VERSION >= 282

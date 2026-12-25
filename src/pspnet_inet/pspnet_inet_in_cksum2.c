@@ -848,7 +848,7 @@ void ip_init(void) {
     ip_id_seq = sceNetGetSystemClockSec();
     ipintrq.ifq_maxlen = D_0002E7C4;
     TAILQ_INIT(&in_ifaddrhead);
-    in_ifaddrhashtbl = (struct in_ifaddr **)_sce_pspnet_hashinit(0x1FD, &D_0002F540);
+    in_ifaddrhashtbl = (struct in_ifaddrhashhead *)_sce_pspnet_hashinit(0x1FD, &D_0002F540);
     if (ip_mtudisc != 0) {
         ip_mtudisc_timeout_q = (struct rttimer_queue *)func_0000D188(ip_mtudisc_timeout);
     }
@@ -938,7 +938,7 @@ void ip_input(struct mbuf *m) {
         return;
 
     downmatch = 0;
-    for (ia = in_ifaddrhashtbl[ip->ip_dst.s_addr % 509]; ia != NULL; ia = ia->ia_hash.le_next) {
+    for (ia = in_ifaddrhashtbl[ip->ip_dst.s_addr % 509].lh_first; ia != NULL; ia = ia->ia_hash.le_next) {
         if (ia->ia_addr.sin_addr.s_addr == ip->ip_dst.s_addr) {
             if ((ia->ia_ifp->if_flags & 1) != 0)
                 break;

@@ -1824,7 +1824,7 @@ struct ip_mreq {
 };
 /* SCE INADDR_TO_IA: in_ifaddrhashtbl[addr % 509], skipping interfaces that are down */
 #define INADDR_TO_IA(addr, ia) { \
-    for (ia = in_ifaddrhashtbl[(u32)(addr).s_addr % 509]; ia != NULL; ia = ia->ia_hash.le_next) \
+    for (ia = in_ifaddrhashtbl[(u32)(addr).s_addr % 509].lh_first; ia != NULL; ia = ia->ia_hash.le_next) \
         if (ia->ia_addr.sin_addr.s_addr == (addr).s_addr && (ia->ia_ifp->if_flags & IFF_UP)) \
             break; \
 }
@@ -2022,6 +2022,15 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 #define NTOHS(x) (x) = htons((u16)(x))
 #define IN_CLASSA_NET __builtin_allegrex_wsbw(0xff000000)
 #define IN_CLASSA_NSHIFT 24
+#define IN_CLASSA(i) (((u32)(i) & htonl(0x80000000)) == htonl(0x00000000))
+#define IN_CLASSB(i) (((u32)(i) & htonl(0xc0000000)) == htonl(0x80000000))
+#define IN_CLASSB_NET htonl(0xffff0000)
+#define IN_CLASSC_NET htonl(0xffffff00)
+#define INADDR_ALLHOSTS_GROUP htonl(0xe0000001)
+#define SIOCSIFADDR 0x8020690C
+#define EEXIST 0x11
+/* SCE: 509 hash chains, indexed by addr % 509 */
+#define IN_IFADDR_HASH(x) in_ifaddrhashtbl[(u32)(x) % 509]
 #define IN_LOOPBACKNET 127
 #define MAXTTL 255
 #define IPOPT_OPTVAL 0
@@ -2730,7 +2739,8 @@ extern u8 ether_ipmulticast_max[6]; /* ether_ipmulticast_max */
 extern u8 ether_ipmulticast_min[6]; /* ether_ipmulticast_min */
 extern struct igmpstat igmp_stat; /* igmpstat */
 extern s32 igmp_timers_are_running; /* igmp_timers_are_running */
-extern struct in_ifaddr **in_ifaddrhashtbl; /* in_ifaddrhashtbl */
+struct in_ifaddrhashhead { struct in_ifaddr *lh_first; };
+extern struct in_ifaddrhashhead *in_ifaddrhashtbl; /* in_ifaddrhashtbl */
 extern TAILQ_HEAD(, in_ifaddr) in_ifaddrhead; /* in_ifaddr */
 extern u32 in_maxmtu;
 extern TAILQ_HEAD(, in_ifaddr) in_mk; /* in_mk */
