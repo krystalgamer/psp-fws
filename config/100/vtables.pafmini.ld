@@ -1071,3 +1071,6 @@ _ZN13DomNode_141048DelAttr1ERK8psjsname = func_00014700;
 _ZN13DomNode_141048GetAttr1ERK8psjsnameP9PSJSValue = func_00014104;
 func_00015AE8 = _ZN10Node_158B48SetAttr1ERK8psjsnameRK9PSJSValue;
 _ZN13DomNode_141048SetAttr1ERK8psjsnameRK9PSJSValue = func_00014560;
+func_0005BC24 = _ZN18TimerHandler_5BC249RunTimersEv;
+_ZN15TimerList_5BC245eraseE11PafListIterI15TimerSlot_5BC24E = func_00044880;
+_ZN3paf7PhTimer6UpdateEf = func_00051894;
