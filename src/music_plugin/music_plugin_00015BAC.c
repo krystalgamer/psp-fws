@@ -317,7 +317,7 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         if (ok) {
             paf::Surface *s = sp.ptr;
             ImageOrder ord = sub2c->order;
-            s32 stride = ((const paf::SurfaceBase *) s)->PixelsToBytes(sz1.w);
+            s32 stride = s->PixelsToBytes(sz1.w);
             s->Copy(0, v8.data, ord, stride);
         } else {
             status = -6;

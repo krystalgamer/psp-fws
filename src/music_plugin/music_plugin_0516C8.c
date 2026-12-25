@@ -225,20 +225,20 @@ void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00052EF8);
 
-s32 func_00052F7C(MusicMainObj *arg0) {
-    return arg0->unk08;
+MusicPluginVt **func_00052F7C(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk08;
 }
 
-s32 func_00052F84(MusicMainObj *arg0) {
-    return arg0->unk10;
+MusicPluginVt **func_00052F84(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk10;
 }
 
-s32 func_00052F8C(MusicMainObj *arg0) {
-    return arg0->unk18;
+MusicPluginVt **func_00052F8C(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk18;
 }
 
-s32 func_00052F94(MusicMainObj *arg0) {
-    return arg0->unk0C;
+MusicPluginVt **func_00052F94(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk0C;
 }
 
 s32 func_00052F9C(void) {
