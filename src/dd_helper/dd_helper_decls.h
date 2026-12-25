@@ -568,11 +568,21 @@ struct Unk_func_00000964_1 {
 struct Unk_func_00001138_0 {
     u8 pad0[0xC0];
     s32 unkC0;
+    u8 padC4[0x8];
+    s32 unkCC;
+    u8 padD0[0x34];
+    s32 unk104;
+    u8 pad108[0x14];
+    s32 unk11C;
+    u8 pad120[0x34];
+    s32 unk154;
 };
 
 struct Unk_func_000014E0_0 {
     u8 pad0[0x6C];
     s32 unk6C;
+    u8 pad70[0x24];
+    s32 unk94;
 };
 
 struct Unk_func_00003100_temp_a0 {
@@ -635,6 +645,8 @@ struct Unk_func_000060F0_1 {
 struct Unk_func_0000694C_0 {
     u8 pad0[0x24];
     s32 unk24;
+    u8 pad28[0x18];
+    s32 unk40;
 };
 
 struct Unk_func_00007DE8_0 {
@@ -938,7 +950,8 @@ extern s32 D_0002D980;
 extern s32 D_0002D984;
 extern s32 D_0002D988;
 extern s32 D_0002D98C;
-extern s32 D_0002D990;
+typedef struct DdGlobal2D990 { s32 unk00; s8 unk04; u8 pad05[3]; s32 unk08; } DdGlobal2D990;
+extern DdGlobal2D990 D_0002D990;
 extern s32 D_0002D99C;
 extern M2C_UNK D_0002D9A4;
 extern s32 D_0002D9B4;
@@ -1172,7 +1185,7 @@ void func_000163A0(void);
 s32 func_00016440(s32, s32, s32, s32, s32);
 s32 func_000164FC(s32, s32, s32, s32);
 s32 func_000165B0(void);
-s32 func_00016610(void);
+DdObj *func_00016610(void);
 s32 func_0001661C(s32);
 void func_00016870(DdTaskObj *arg0);
 s32 func_00016890(s32);
