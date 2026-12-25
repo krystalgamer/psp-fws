@@ -8,6 +8,11 @@
 
 #ifdef __cplusplus
 #pragma interface
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+struct PafRef;              /* paf_widget_data.h */
+struct PafWidgetData;
+#endif
+
 namespace paf { enum PhTextAttrType {}; }
 enum ImageMode {};
 enum ImageOrder {};
@@ -1056,6 +1061,17 @@ public:
     void SetVirtualScreenSize(void*, int, int);
     void SetVirtualScreenSize(char const*, int, int);
     int GetBottomPage() const;
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    /* these build the widgets of a page from its resource nodes; names guessed */
+    void CreateWidget(s32 node, PhWidget *parent);
+    void SetWidgetData(s32 node, PhWidget *w, const PafWidgetData *data, const char *name);
+    void SetWidgetTex(PhWidget *w, s32 id, const PafRef *ref, const SurfaceRCPtr<Surface> &deflt);
+    void SetWidgetText(PhWidget *w, s32 id, const PafRef *ref);
+    void SetWidgetModel(class PhModel *w, const PafRef *ref);
+    void SetWidgetEvent(s32 node, PhHandler *w, const char *name, void *jsName, s32 event, const PafRef *ref);
+    void SetWidgetSound(PhHandler *w, const char *name, s32 event, void *sound);
+    s32 FindSound(const char *name);
+#endif
 };
 
 class SurfacePool {

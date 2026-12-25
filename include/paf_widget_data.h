@@ -287,16 +287,4 @@ struct PafWStr {
     void Release();
 };
 
-/* the part of paf::View that builds the widgets of a page (1.00); method names guessed */
-struct View100_Ops : public paf::View {
-    void CreateWidget(s32 node, paf::PhWidget *parent);
-    void SetWidgetData(s32 node, paf::PhWidget *w, const PafWidgetData *data, const char *name);
-    void SetWidgetTex(paf::PhWidget *w, s32 id, const PafRef *ref, const paf::SurfaceRCPtr<paf::Surface> &deflt);
-    void SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref);
-    void SetWidgetModel(paf::PhModel *w, const PafRef *ref);
-    void SetWidgetEvent(s32 node, paf::PhHandler *w, const char *name, void *jsName, s32 event, const PafRef *ref);
-    void SetWidgetSound(paf::PhHandler *w, const char *name, s32 event, void *sound);
-    s32 FindSound(const char *name);
-};
-
 #endif
