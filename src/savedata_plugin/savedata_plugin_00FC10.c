@@ -99,13 +99,9 @@ extern "C" s32 func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1) {
 }
 
 void func_0000D6C8(void) {
-    void *sp0;
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    ((Str_000020C4 *) (&sp0))->~Str_000020C4();
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
+    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
 }
 
 void func_00010104(u8 mask, bool on) {
@@ -715,7 +711,7 @@ extern "C" void func_0000E4B8(s32, Ctx_E4B8 *ctx, s32 size) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E4B8);
 #endif
 
-void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2) {
+void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -728,28 +724,28 @@ void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        arg1->SetTexture(tex, temp_s2 | 1);
     }
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
+    arg1->SetStyle(temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210EC));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
+        arg1->SetTexture(tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
+    arg1->SetStyle(temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210FC));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
+        arg1->SetTexture(tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
+    arg1->SetStyle(temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021110));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
+        arg1->SetTexture(tex, temp_s0_2);
     }
 }
 
-void func_0000E8B8(paf::View *arg0, void ** arg1, s32 arg2) {
+void func_0000E8B8(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -762,24 +758,24 @@ void func_0000E8B8(paf::View *arg0, void ** arg1, s32 arg2) {
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
         temp_s2 = arg2 << 0x10;
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2 | 1);
+        arg1->SetTexture(tex, temp_s2 | 1);
     }
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s2, 0x19, 3);
+    arg1->SetStyle(temp_s2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021124));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s2);
+        arg1->SetTexture(tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0, 0x19, 3);
+    arg1->SetStyle(temp_s0, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021138));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0);
+        arg1->SetTexture(tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
-    ((M2C_UNK (*)(void **, s32, M2C_UNK, M2C_UNK))((SuVt *)(*arg1))->fn7C)(arg1, temp_s0_2, 0x19, 3);
+    arg1->SetStyle(temp_s0_2, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_0002114C));
-        ((M2C_UNK (*)(void **, s32 *, s32))((SuVt *)(*arg1))->fnA8)(arg1, (s32*) &tex, temp_s0_2);
+        arg1->SetTexture(tex, temp_s0_2);
     }
 }
 

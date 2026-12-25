@@ -1687,15 +1687,15 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002E2AC);
 
 void func_0002D230(Class_0005B860 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
-    temp_v1 = arg0->unk4;
+    temp_v1 = (paf::View *) arg0->unk4;
     if (temp_v1 != 0) {
         temp_v0 = arg0->unk8;
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageOpen((void*) (temp_v0), 0, 0);
+            temp_v1->PageOpen((void*) (temp_v0), 0, 0);
         }
     }
 }
@@ -1708,15 +1708,15 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002D2FC);
 
 void func_0002D330(Class_0005B860 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
-    temp_v1 = arg0->unk4;
+    temp_v1 = (paf::View *) arg0->unk4;
     if (temp_v1 != 0) {
         temp_v0 = arg0->unk8;
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageActivate((void*) (temp_v0));
+            temp_v1->PageActivate((void*) (temp_v0));
         }
     }
 }
@@ -1875,15 +1875,15 @@ s32 func_0002D21C(struct Unk_func_0002D21C_0 *arg0, s32 arg1) {
 
 void func_0002D230(Class_0005B860 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
-    temp_v1 = arg0->unk4;
+    temp_v1 = (paf::View *) arg0->unk4;
     if (temp_v1 != 0) {
         temp_v0 = arg0->unk8;
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageOpen((void*) (temp_v0), 0, 0);
+            temp_v1->PageOpen((void*) (temp_v0), 0, 0);
         }
     }
 }
@@ -1895,17 +1895,17 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002D278);
 
 #if FW_VERSION == 250
 void func_0002D278(LftvMainObj *arg0) {
-    s32 temp_a0;
+    paf::View *temp_a0;
     s32 temp_v0;
 
-    temp_a0 = arg0->unk04;
+    temp_a0 = (paf::View *) arg0->unk04;
     if (temp_a0 != 0) {
         temp_v0 = arg0->unk08;
         if (temp_v0 == 0) {
 
         } else {
             arg0->unk10 = 0;
-            ((paf::View *) (temp_a0))->paf::View::PageClose((void*) (temp_v0));
+            temp_a0->PageClose((void*) (temp_v0));
         }
     }
 }
@@ -1918,15 +1918,15 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002D2FC);
 
 void func_0002D330(Class_0005B860 *arg0) {
     s32 temp_v0;
-    s32 temp_v1;
+    paf::View *temp_v1;
 
-    temp_v1 = arg0->unk4;
+    temp_v1 = (paf::View *) arg0->unk4;
     if (temp_v1 != 0) {
         temp_v0 = arg0->unk8;
         if (temp_v0 == 0) {
 
         } else {
-            ((paf::View *) (temp_v1))->paf::View::PageActivate((void*) (temp_v0));
+            temp_v1->PageActivate((void*) (temp_v0));
         }
     }
 }

@@ -872,19 +872,24 @@ s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003AA88(s32 a0, s32 *a1, s32 *a2);
+struct VidMtx9C {
+    u8 pad0[0x9C];
+    CMutex mutex;
+};
 
-s32 func_0003AA88(s32 a0, s32 *a1, s32 *a2) {
-    ((CMutex *)(a0 + 0x9C))->Lock();
-    if (*(u8 *)(a0 + 0x420) != 0) {
-        s32 y = *(s32 *)(a0 + 0xE8);
-        *a2 = *(s32 *)(a0 + 0xEC);
+extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
+
+s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
+    a0->mutex.Lock();
+    if (*((u8 *)a0 + 0x420) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + 0xE8);
+        *a2 = *(s32 *)((u8 *)a0 + 0xEC);
         *a1 = y;
     } else {
         *a2 = 1;
         *a1 = 0;
     }
-    ((CMutex *)(a0 + 0x9C))->Unlock();
+    a0->mutex.Unlock();
     return 0;
 }
 #else
@@ -1300,7 +1305,8 @@ struct Param3D714;
 extern "C" s32 func_0003D364(struct Obj3D364 *, struct Req3D364 *, struct Out3D364 *);
 extern "C" s32 func_0003D714(Obj3D714 *, Param3D714 *);
 extern "C" s32 sceIoOpen(const char *, s32, s32);
-extern "C" s32 func_0003ED1C(u8 *, s32, s32, s32);
+struct VidIoWorker;
+extern "C" s32 func_0003ED1C(VidIoWorker *, s32, s32, s32);
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
 
 s32 Obj3B394::Method_3B394(s32 seq) {
@@ -1359,7 +1365,7 @@ s32 Obj3B394::Method_3B394(s32 seq) {
     if (self->m770 <= 0) return -1;
     self->m784 = false;
     func_0003ECCC((VideoStateObj *)(&self->mA1C), self->m770);
-    func_0003ED1C(self->mA1C, (s32)self->m398, (s32)(self->m3B4 - self->m398), -1);
+    func_0003ED1C((VidIoWorker *) self->mA1C, (s32)self->m398, (s32)(self->m3B4 - self->m398), -1);
     self->m774 = 2;
     return 0;
 }
@@ -1956,9 +1962,9 @@ extern "C" s32 func_0003C73C(struct Obj3CB64 *obj, s32 a1, s32 a2) {
             obj->b38E = 1;
             obj->b784 = 0;
             if (atStart != 0) {
-                func_0003ED1C(obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
+                func_0003ED1C((VidIoWorker *) obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
             } else {
-                func_0003ED1C(obj->subA1C, obj->wFC, obj->w104, -1);
+                func_0003ED1C((VidIoWorker *) obj->subA1C, obj->wFC, obj->w104, -1);
             }
         }
         obj->p94->v60();
@@ -2029,7 +2035,7 @@ extern "C" s32 func_0003CB64(struct Obj3CB64 *obj, s32 a1, s32 a2) {
             obj->b38D = 1;
             obj->b38E = 1;
             obj->b784 = 0;
-            func_0003ED1C(obj->subA1C, obj->wFC, obj->w104, -1);
+            func_0003ED1C((VidIoWorker *) obj->subA1C, obj->wFC, obj->w104, -1);
         }
         obj->p94->v60();
         break;
@@ -2067,7 +2073,7 @@ extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj) {
     obj->b38E = 1;
     obj->wE8 = 0;
     obj->b784 = 0;
-    func_0003ED1C(obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
+    func_0003ED1C((VidIoWorker *) obj->subA1C, obj->wFC, obj->w3B4 - obj->wFC, -1);
     return 0;
 }
 #else
@@ -3108,18 +3114,23 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 #endif
 
 #if FW_VERSION == 100
+struct VidIoWorker {
+    u8 pad0[0x3C];
+    CMutex mutex;
+};
+
 extern "C" s32 sceIoRead(s32, void *, s32);
-extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, u8 *s) {
+extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s) {
     s32 n = blocks << 11;
-    ((CMutex *)(s + 0x3C))->Lock();
+    s->mutex.Lock();
     while (n > 0) {
-        s32 r = sceIoRead(*(s32 *)(s + 0x78), buf, n);
+        s32 r = sceIoRead(*(s32 *)((u8 *)s + 0x78), buf, n);
         if (r <= 0) break;
         buf += r;
         n -= r;
     }
     s32 res = blocks - n / 2048;
-    ((CMutex *)(s + 0x3C))->Unlock();
+    s->mutex.Unlock();
     return res;
 }
 #else
@@ -3137,20 +3148,20 @@ s32 func_0003ECCC(VideoStateObj *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003ED1C(u8 *th, s32 a1, s32 a2, s32 a3) {
+extern "C" s32 func_0003ED1C(VidIoWorker *th, s32 a1, s32 a2, s32 a3) {
     CMsg m;
     s32 r = 0;
-    ((CMutex *)(th + 0x3C))->Lock();
-    if (*(s32 *)(th + 0x70) == 0) {
+    th->mutex.Lock();
+    if (*(s32 *)((u8 *)th + 0x70) == 0) {
         m.type = 1;
         m.arg0 = a1;
         m.arg1 = a2;
         m.arg2 = a3;
-        ((CMsgQue *)(th + 0x14))->Push(&m);
+        ((CMsgQue *)((u8 *)th + 0x14))->Push(&m);
     } else {
         r = -1;
     }
-    ((CMutex *)(th + 0x3C))->Unlock();
+    th->mutex.Unlock();
     return r;
 }
 #else

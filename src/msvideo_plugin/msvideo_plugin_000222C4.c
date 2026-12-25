@@ -100,17 +100,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022760);
 #endif
 
 #if FW_VERSION == 100
+struct MsvDemuxWorker {
+    u8 pad0[0x48];
+    CMutex mutex;
+};
+
 extern "C" s32 func_00024184(s32);
 extern "C" s32 func_000250DC(s32);
-extern "C" s32 func_000227AC(char *a0) {
+extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     s32 r;
-    ((CMutex *)(a0 + 0x48))->Lock();
-    *(u8 *)(a0 + 0x50) = 1;
-    r = func_00024184(*(s32 *)(a0 + 0x40));
+    a0->mutex.Lock();
+    *((u8 *)a0 + 0x50) = 1;
+    r = func_00024184(*(s32 *)((u8 *)a0 + 0x40));
     if (r == 0) {
-        r = func_000250DC(*(s32 *)(a0 + 0x44));
+        r = func_000250DC(*(s32 *)((u8 *)a0 + 0x44));
     }
-    ((CMutex *)(a0 + 0x48))->Unlock();
+    a0->mutex.Unlock();
     return r;
 }
 #else
@@ -131,11 +136,11 @@ s32 MsvQueOwner_18700::Post_0002281C() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00022854(s32 a0);
-s32 func_00022854(s32 a0) {
-    ((CMutex *)(a0 + 0x48))->Lock();
-    *(s32 *)(a0 + 0x54) = 1;
-    ((CMutex *)(a0 + 0x48))->Unlock();
+extern "C" s32 func_00022854(MsvDemuxWorker *a0);
+s32 func_00022854(MsvDemuxWorker *a0) {
+    a0->mutex.Lock();
+    *(s32 *)((u8 *)a0 + 0x54) = 1;
+    a0->mutex.Unlock();
     return 0;
 }
 #else
@@ -282,15 +287,15 @@ s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00022B60(s32 a0);
-s32 func_00022B60(s32 a0) {
-    ((CMutex *)(a0 + 0x48))->Lock();
-    s32 t = *(s32 *)(a0 + 0x6C);
+extern "C" s32 func_00022B60(MsvDemuxWorker *a0);
+s32 func_00022B60(MsvDemuxWorker *a0) {
+    a0->mutex.Lock();
+    s32 t = *(s32 *)((u8 *)a0 + 0x6C);
     if (t != 0) {
-        ((MsvQueOwner_18700 *)*(s32 *)(a0 + 0x40))->Post_000242E8(t);
-        *(s32 *)(a0 + 0x6C) = 0;
+        ((MsvQueOwner_18700 *)*(s32 *)((u8 *)a0 + 0x40))->Post_000242E8(t);
+        *(s32 *)((u8 *)a0 + 0x6C) = 0;
     }
-    ((CMutex *)(a0 + 0x48))->Unlock();
+    a0->mutex.Unlock();
     return 0;
 }
 #else

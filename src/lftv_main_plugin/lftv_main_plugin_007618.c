@@ -1942,15 +1942,15 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000FA48);
 
 #if FW_VERSION < 270
 void func_0000FA48(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
 
     if (D_0005F11C != NULL) {
         if (D_0005F11C->unk1C == 0) {
 
         } else {
-            temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
+            temp_v0 = paf::View::Find((char const*) (&D_00041B2C));
             if (temp_v0 != 0) {
-                ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B48));
+                temp_v0->PlaySound((char const*) (&D_00041B48));
             }
         }
     }
@@ -1979,12 +1979,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000FA88);
 
 #if FW_VERSION < 270
 void func_0000FA88(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
 
     if ((D_0005F11C != NULL) && (D_0005F11C->unk1C != 0)) {
-        temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
+        temp_v0 = paf::View::Find((char const*) (&D_00041B2C));
         if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B3C));
+            temp_v0->PlaySound((char const*) (&D_00041B3C));
         }
     }
     vsh::BusyIcon_Inc();
@@ -2019,15 +2019,15 @@ void func_0000FB1C(void) {
 
 #if FW_VERSION < 270
 void func_0000FB54(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
 
     if (D_0005F11C != NULL) {
         if (D_0005F11C->unk1C == 0) {
 
         } else {
-            temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
+            temp_v0 = paf::View::Find((char const*) (&D_00041B2C));
             if (temp_v0 != 0) {
-                ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B48));
+                temp_v0->PlaySound((char const*) (&D_00041B48));
             }
         }
     }

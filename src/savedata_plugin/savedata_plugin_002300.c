@@ -96,12 +96,11 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
     PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, item, &child);
     PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
     {
-        struct { VWStr s; s32 pad[6]; } sp;
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
         sp.s.buf = (u16 *) &PRX_ZERO;
         sp.s.len = 0;
         sp.s.Assign(str);
         list->vfuncB0(&sp, (item << 16) | 0xC8);
-        ((Str_000020C4 *) &sp)->~Str_000020C4();
     }
     if (item != 0) return;
     Class_000227B8Ex *tbl = (Class_000227B8Ex *) D_00022EE0->pageMgr;
@@ -760,7 +759,7 @@ struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; 
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
 extern "C" s32 func_00003F78(SuPageCtx *obj, SdItem3F78 *item) {
     if (obj->unk51 != 0) return 0;
-    void **list = (void **) obj->list;
+    paf::PhWidget *list = (paf::PhWidget *) obj->list;
     paf::View *view = obj->host->GetView24();
     SdSaveParam *sub = (SdSaveParam *)(item->sub);
     if (sub->unk10 == 2) {
@@ -776,7 +775,7 @@ extern "C" s32 func_00003F78(SuPageCtx *obj, SdItem3F78 *item) {
             func_00005A64(&item->tex, (M2C_UNK) t.ptr);
         }
     } else {
-        func_0000EAD0(view, (paf::PhWidget *) list, item->id, item->tex);
+        func_0000EAD0(view, list, item->id, item->tex);
         {
             paf::SurfaceRCPtr<paf::Surface> t(0);
             func_00005A64(&item->tex, (M2C_UNK) t.ptr);

@@ -81,12 +81,12 @@ void func_00101C14(struct Unk_func_00101BC4_0 *arg0) {
     }
 }
 
-void func_00101C84(s32 arg0) {
+void func_00101C84(struct PafGmoAppear *arg0) {
     void *sp0;
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = ((struct PafGmoAppear *) arg0)->unk4;
+        temp_v0 = arg0->unk4;
         if (temp_v0 > 0) {
             sceKernelCancelSema(temp_v0, -1, &sp0);
         }
@@ -320,12 +320,12 @@ void func_001020E4(struct Unk_func_00102094_0 *arg0) {
     }
 }
 
-void func_00102168(s32 arg0) {
+void func_00102168(struct PafGmoAppear *arg0) {
     void *sp0;
     s32 temp_v0;
 
     if (arg0 != 0) {
-        temp_v0 = ((struct PafGmoAppear *) arg0)->unkC;
+        temp_v0 = arg0->unkC;
         if (temp_v0 > 0) {
             sceKernelCancelSema(temp_v0, -1, &sp0);
         }
@@ -1583,20 +1583,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104560);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00104680(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void func_00104680(Cls104560 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *p;
     switch (arg1) {
     case 1:
-        p = arg0 + 0x20;
+        p = (char *)arg0 + 0x20;
         break;
     case 2:
-        p = arg0 + 0x3E0;
+        p = (char *)arg0 + 0x3E0;
         break;
     case 3:
-        p = arg0 + 0x7A0;
+        p = (char *)arg0 + 0x7A0;
         break;
     default:
-        ((Cls104560 *)arg0)->v20(arg1, arg2, arg3);
+        arg0->v20(arg1, arg2, arg3);
         return;
     }
     func_000C2580((s32) p, arg2, arg3);
@@ -1632,22 +1632,22 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001047A0);
 
 #if FW_VERSION == 100
 extern "C" void func_001048B8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    char *p;
+    paf::PhSPrim *p;
     switch (arg1) {
     case 1:
-        p = arg0 + 0x20;
+        p = (paf::PhSPrim *)(arg0 + 0x20);
         break;
     case 2:
-        p = arg0 + 0x3E0;
+        p = (paf::PhSPrim *)(arg0 + 0x3E0);
         break;
     case 3:
-        p = arg0 + 0x7A0;
+        p = (paf::PhSPrim *)(arg0 + 0x7A0);
         break;
     default:
         (*(void (**)(char *))(*(char **)arg0 + 0x28))(arg0);
         return;
     }
-    ((paf::PhSPrim *) p)->paf::PhSPrim::SetStyle(arg2, *(vec4 const *) arg3);
+    p->paf::PhSPrim::SetStyle(arg2, *(vec4 const *) arg3);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001048B8);
@@ -1743,8 +1743,8 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104B98);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C54);
 #else
-void func_00104C54(void *arg0, float fparg0) {
-    ((struct PafGmoAppear *) arg0)->unkB60 = fparg0;
+void func_00104C54(struct PafGmoAppear *arg0, float fparg0) {
+    arg0->unkB60 = fparg0;
     func_00104D9C((s32) arg0);
 }
 #endif
@@ -1878,8 +1878,8 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106140);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106210);
 #else
-void func_00106210(void *arg0, float fparg0) {
-    ((struct PafGmoAppear *) arg0)->unkE60 = fparg0;
+extern "C" void func_00106210(struct PafGmoAppear *arg0, float fparg0) {
+    arg0->unkE60 = fparg0;
     func_00106380((s32) arg0);
 }
 #endif

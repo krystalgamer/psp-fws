@@ -1533,12 +1533,12 @@ struct Unk_func_000132BC_temp_v1 {
 
 struct Unk_func_0001346C_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_000134AC_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
 };
@@ -1605,17 +1605,17 @@ struct Unk_func_00013738_0 {
 
 struct Unk_func_00013764_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00013780_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_0001379C_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00013C24_0 {
@@ -1652,7 +1652,7 @@ struct Unk_func_00016ED4_0 {
 
 struct Unk_func_00018D40_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
 };
@@ -2738,8 +2738,13 @@ void func_00008804(void);
 #endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
+#if FW_VERSION == 100
+s32 func_00008DC4(SuWidget *, SuPageCtx *);
+s32 func_00008E98(SuWidget *, SuPageCtx *);
+#else
 s32 func_00008DC4(s32, s32);
 s32 func_00008E98(s32, s32);
+#endif
 void func_00009438(void * arg0, SuPageCtx *arg1);
 void func_00009478(M2C_UNK **arg0);
 M2C_UNK func_0000947C(void *, M2C_UNK);
@@ -2976,12 +2981,12 @@ void func_0000E274(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0000E28C(void *o, s32 x);
 void func_0000E2DC(s32 arg0);
 void func_0000E500(void *arg0, s32 arg1);
-void func_0000E6A0(paf::View *arg0, void ** arg1, s32 arg2);
+void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E768(struct Unk_func_0000E768_0 *arg0);
 void func_0000E83C(SuVec *obj);
 void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_0000E84C(s32);
-void func_0000E8B8(paf::View *arg0, void ** arg1, s32 arg2);
+void func_0000E8B8(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000E9B8(SuList *l);
 void func_0000E9F4(void **arg0);

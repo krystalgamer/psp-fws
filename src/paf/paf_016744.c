@@ -719,13 +719,13 @@ s32 PSJSBuiltins::Widget_Fn3(PSJSContext const *ctx, PSJSValue *self, int ct, in
     v[2] = 1.0f;
     v[3] = 1.0f;
     if (argc > 0) {
-        v[0] = ((PSJSValue const *) (argv))->ToFloat();
+        v[0] = argv[0].ToFloat();
         if (argc >= 2) {
-            v[1] = ((PSJSValue const *) (argv + 1))->ToFloat();
+            v[1] = argv[1].ToFloat();
             if (argc >= 3) {
-                v[2] = ((PSJSValue const *) (argv + 2))->ToFloat();
+                v[2] = argv[2].ToFloat();
                 if (argc >= 4) {
-                    v[3] = ((PSJSValue const *) (argv + 3))->ToFloat();
+                    v[3] = argv[3].ToFloat();
                 }
             }
         }
@@ -952,13 +952,13 @@ struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernel
 s32 PSJSBuiltins::Widget_Fn7(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = (float)(((PSJSValue const *)(argv))->ToFloat());
+        c = (float)(argv[0].ToFloat());
         if (argc >= 2) {
-            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
+            a = (float)(argv[1].ToFloat());
             if (argc >= 3) {
-                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
+                d = (float)(argv[2].ToFloat());
                 if (argc >= 4) {
-                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
+                    b = (float)(argv[3].ToFloat());
                 }
             }
         }
@@ -995,13 +995,13 @@ struct Lk18FDC { s32 state; Lk18FDC(s32 s) { state = s; } ~Lk18FDC() { sceKernel
 s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = (float)(((PSJSValue const *)(argv))->ToFloat());
+        c = (float)(argv[0].ToFloat());
         if (argc >= 2) {
-            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
+            a = (float)(argv[1].ToFloat());
             if (argc >= 3) {
-                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
+                d = (float)(argv[2].ToFloat());
                 if (argc >= 4) {
-                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
+                    b = (float)(argv[3].ToFloat());
                 }
             }
         }
@@ -1073,13 +1073,13 @@ struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernel
 s32 PSJSBuiltins::Widget_Fn9(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = (float)(((PSJSValue const *)(argv))->ToFloat());
+        c = (float)(argv[0].ToFloat());
         if (argc >= 2) {
-            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
+            a = (float)(argv[1].ToFloat());
             if (argc >= 3) {
-                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
+                d = (float)(argv[2].ToFloat());
                 if (argc >= 4) {
-                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
+                    b = (float)(argv[3].ToFloat());
                 }
             }
         }
@@ -1170,7 +1170,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00019564);
 void func_00019564(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = arg0->val24;
+    temp_v1 = arg0->arr20.count;
     arg0->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
@@ -1179,9 +1179,9 @@ void func_00019564(struct PSJSDomObj *arg0) {
     }
     arg0->vtable = &D_001704C0;
     if (arg0->val14 != 0) {
-        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
+        arg0->val14->DecRef();
     }
-    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
 }
 #endif
 
@@ -1191,7 +1191,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000195DC);
 void func_000195DC(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = arg0->val24;
+    temp_v1 = arg0->arr20.count;
     arg0->vtable = &D_0016F6B8;
     if (temp_v1 == 0) {
 
@@ -1200,9 +1200,9 @@ void func_000195DC(struct PSJSDomObj *arg0) {
     }
     arg0->vtable = &D_001704C0;
     if (arg0->val14 != 0) {
-        ((PSJSValueImpl *) (arg0->val14))->PSJSValueImpl::DecRef();
+        arg0->val14->DecRef();
     }
-    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    arg0->attrMap.~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 #endif
