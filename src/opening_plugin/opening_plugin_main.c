@@ -259,12 +259,12 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000076C);
 
 #if FW_VERSION == 260
 void func_0000076C(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     OpSysIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
+    temp_v0 = paf::View::Find("topmenu_plugin");
     if (temp_v0 != 0) {
-        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
+        temp_v0_2 = (OpSysIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->op10(0xD);
         }
@@ -274,12 +274,12 @@ void func_0000076C(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000076C(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     OpSysIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
+    temp_v0 = paf::View::Find("topmenu_plugin");
     if (temp_v0 != 0) {
-        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
+        temp_v0_2 = (OpSysIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->op14(0xD);
         }
@@ -289,12 +289,12 @@ void func_0000076C(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000076C(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     OpSysIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
+    temp_v0 = paf::View::Find("topmenu_plugin");
     if (temp_v0 != 0) {
-        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
+        temp_v0_2 = (OpSysIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->op1C(0xC);
         }
@@ -323,12 +323,12 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000790);
 
 #if FW_VERSION == 282
 void func_00000790(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_00000790_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
+    temp_v0 = paf::View::Find("topmenu_plugin");
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (struct Unk_func_00000790_temp_v0_2 *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk10(0xD);
         }
@@ -754,8 +754,8 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000E28);
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000E84);
 #else
-void func_00000E84(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000017A8));
+void func_00000E84(paf::Module *arg0) {
+    arg0->SetInterface(1, (void *) &D_000017A8);
 }
 #endif
 

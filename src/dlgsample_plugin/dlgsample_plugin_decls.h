@@ -41,7 +41,11 @@ extern s32 D_00000500[]; /* interface */
 extern s32 D_0000050C;
 extern u8 D_00000520; /* crtstuff completed */
 extern char D_00000524[]; /* crtstuff frame_dummy object */
+#ifdef __cplusplus
+extern paf::View *D_0000053C;
+#else
 extern s32 D_0000053C;
+#endif
 extern u8 D_00000540;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 #ifdef __cplusplus
@@ -73,7 +77,11 @@ u8 func_00000230(void);
 void func_0000023C(paf::View *view);
 void func_00000290(void);
 void func_00000298(void);
+#ifdef __cplusplus
+void func_000002A0(paf::Module *arg0);
+#else
 void func_000002A0(s32 arg0);
+#endif
 void func_000002C4(void **p);
 void func_000002F4(void);
 M2C_UNK func_0000034C(...);
