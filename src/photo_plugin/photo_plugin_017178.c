@@ -2503,7 +2503,7 @@ void Unk_D_00031B40::ShowOverlay(float alpha) {
             iface->fn2C(1, 200.0f);
         }
     }
-    ((paf::PhSRender *)paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     *((u8 *)self + 0x1C) = 0;
 }
 #else
