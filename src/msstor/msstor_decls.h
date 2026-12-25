@@ -279,7 +279,7 @@ struct SceIoIob {
     s32 i_unit; /* 0x4 */
     SceIoDeviceEntry *i_de; /* 0x8 */
     s32 d_type; /* 0xC */
-    void *i_private; /* 0x10 */
+    SceMSstorIoCtx *i_private; /* 0x10 */
     void *i_cwd; /* 0x14 */
     SceOff i_fpos; /* 0x18 */
     SceUID i_thread; /* 0x20 */
@@ -415,7 +415,7 @@ s32 func_00000340(s32, s32, s32);
 #if FW_VERSION < 201
 s32 func_00000518(SceMSstorDev *dev, s32 arg1);
 #else
-void func_00000518(s32 *arg0);
+void func_00000518(MsstorDev *arg0);
 #endif
 s32 func_00000548(SceMSstorDev *dev);
 s32 func_00000654(SceMSstorDev *dev, s32 on);

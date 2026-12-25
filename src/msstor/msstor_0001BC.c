@@ -55,11 +55,11 @@ INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000340);
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_000004B0);
 
-void func_00000518(s32 *arg0) {
-    ((MsstorDev *)arg0)->unk4E90 = -1;
-    ((MsstorDev *)arg0)->unk18 = 1;
-    ((MsstorDev *)arg0)->unk10 = 0;
-    func_00001884(arg0);
+void func_00000518(MsstorDev *arg0) {
+    arg0->unk4E90 = -1;
+    arg0->unk18 = 1;
+    arg0->unk10 = 0;
+    func_00001884((s32 *)arg0);
 }
 #endif
 
