@@ -1055,8 +1055,8 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* CMsgThread: a worker thread that waits on its message queue ("CMsgThread[%s] : ...");
-   vtable _ZTV14Class_00064400 is data (vptr = label - 8 + 8) */
+/* CMsgThread: a worker thread that waits on its message queue ("CMsgThread[%s] : ...") */
+/* vtable _ZTV14Class_00064400 is data (vptr = label - 8 + 8) */
 class Class_00064400 : public Class_000644C0 {
 public:
 #if FW_VERSION == 100

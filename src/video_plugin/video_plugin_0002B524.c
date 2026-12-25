@@ -13,8 +13,8 @@ extern PsLL D_00045BA8;
 
 
 #if FW_VERSION == 100
-inline void CEvent::Clear(s32 pattern) { func_0002CA3C(this->id, pattern); }
-inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002CA68(this->id, pattern, mode, out); }
+inline void CEvent::Clear(s32 pattern) { func_0002CA3C(id, pattern); }
+inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002CA68(id, pattern, mode, out); }
 
 s32 CMsgQue::Pop(CMsg *msg) {
     s32 got = 0;

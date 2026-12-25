@@ -29,8 +29,8 @@ Class_000643C8::~Class_000643C8() {
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-inline void CEvent::Clear(s32 pattern) { func_00025324(this->id, pattern); }
-inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002534C(this->id, pattern, mode, out); }
+inline void CEvent::Clear(s32 pattern) { func_00025324(id, pattern); }
+inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002534C(id, pattern, mode, out); }
 
 s32 CMsgQue::Pop(CMsg *msg) {
     s32 got = 0;
