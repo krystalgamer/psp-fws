@@ -963,7 +963,7 @@ struct Label1519C {
 extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
     Str1519C cur;
     if (a2 == 1) {
-        ((Label1519C *) obj->unk338)->GetLabel(cur, 0);
+        obj->unk338->vfuncB4(&cur, 0);
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
@@ -974,15 +974,15 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
             } else {
                 paf::PhLabelText *lbl = obj->unk338;
                 obj->unk330 = false;
-                ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
                 obj->unk338->ReleaseSurface();
             }
-            ((Label1519C *) obj->unk338)->SetLabel(*str, 0);
+            obj->unk338->vfuncB0(str, 0);
         }
         return 0;
     } else if (a2 == 2) {
-        ((Label1519C *) obj->unk33C)->GetLabel(cur, 0);
+        obj->unk33C->vfuncB4(&cur, 0);
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
@@ -993,11 +993,11 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
             } else {
                 paf::PhLabelText *lbl = obj->unk33C;
                 obj->unk330 = false;
-                ((Label1519C *) lbl)->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
                 lbl->KillTimerCB(0x1000002);
                 obj->unk33C->ReleaseSurface();
             }
-            ((Label1519C *) obj->unk33C)->SetLabel(*str, 0);
+            obj->unk33C->vfuncB0(str, 0);
         }
         return 0;
     }
