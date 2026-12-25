@@ -81,7 +81,7 @@ void VStrArray::Reserve(s32 n) {
         SuMem_00000464 *src = (SuMem_00000464 *) &this->data[i];
         SuMem_00000464 *p = &nd[i];
         if (p != 0) {
-            p->unk0 = &PRX_ZERO;
+            p->buf = &PRX_ZERO;
             p->len = 0;
             *(VStr *) p = *(VStr *) src;
         }

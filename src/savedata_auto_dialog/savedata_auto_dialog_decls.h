@@ -582,13 +582,19 @@ struct SdJobView {
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_0000053C {
+class VStr {
 public:
-    Str_0000053C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
-    ~Str_0000053C();
     char *buf;
     s32 len;
     s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+class Str_0000053C : public VStr {
+public:
+    Str_0000053C(const VAlloc &a = VAlloc()) { buf = &PRX_ZERO; len = 0; }
+    ~Str_0000053C();
 };
 #endif
 
@@ -919,15 +925,7 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
+
 #endif
 
 #ifdef __cplusplus

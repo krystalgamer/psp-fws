@@ -766,7 +766,7 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
         return r;
     }
     SuMem_00000464 tmp;
-    ((VStr *) &tmp)->Assign(buf);
+    tmp.Assign(buf);
     *out = *(VStr *) &tmp;
     return 0;
 }

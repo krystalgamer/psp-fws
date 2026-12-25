@@ -916,13 +916,13 @@ s32 func_00015BC8(Class_000202C8 *obj, const char *page) {
 
     if (a->count == 0) {
         SuMem_00000464 s;
-        ((VStr *) &s)->Assign(page);
+        s.Assign(page);
         a->PushBack(*(VStr *) &s);
     } else {
         VStr *top = obj->unk20.data + a->count;
         if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
             SuMem_00000464 s;
-            ((VStr *) &s)->Assign(page);
+            s.Assign(page);
             a->PushBack(*(VStr *) &s);
         }
     }

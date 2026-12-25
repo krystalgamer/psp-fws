@@ -863,7 +863,7 @@ void func_00015404(Arr_00015310 *a, SuNamedStr *s) {
     if (d != 0) {
         m = &d->str;
         d->unk0 = s->id;
-        m->unk0 = &PRX_ZERO;
+        m->buf = &PRX_ZERO;
         m->len = 0;
         *(VStr *) m = *(VStr *) &s->name;
     }

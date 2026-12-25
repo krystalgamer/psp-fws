@@ -25,9 +25,9 @@ extern "C" void func_0000882C(paf::PhWidget *w, s32 a1, u8 *ctx) {
     const u16 *msg = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)"msgshare_del_data_ask", -1);
     Str_000020C4 str;
     s32 pad[4];
-    ((VWStr *)&str)->buf = (u16 *)&PRX_ZERO;
-    ((VWStr *)&str)->len = 0;
-    ((VWStr *)&str)->Assign(msg);
+    str.buf = (u16 *)&PRX_ZERO;
+    str.len = 0;
+    str.Assign(msg);
     func_0000D7B0(*(s32 *)(ctx + 0x2C), *(s32 *)((u8 *)w + 0x1D0), (s32)&str, 0, (s32)func_00009FA8, 5, 1, (s32)ctx);
     (*(paf::PhXmList **)(ctx + 0x38))->BlinkEnd(D_00020F9C);
 }
@@ -129,9 +129,9 @@ extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
         const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000223E8, -1);
         Str_000020C4 str;
         s32 pad[4];
-        ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
-        ((VWStr *) &str)->len = 0;
-        ((VWStr *) &str)->Assign(msg);
+        str.buf = (u16 *) &PRX_ZERO;
+        str.len = 0;
+        str.Assign(msg);
         func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 3, 0, 2, 0, (s32) ctx);
         void *w = *(void **) (ctx + 0x18);
         s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
@@ -279,9 +279,9 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_00022420, -1);
         Str_000020C4 str;
         s32 pad[4];
-        ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
-        ((VWStr *) &str)->len = 0;
-        ((VWStr *) &str)->Assign(msg);
+        str.buf = (u16 *) &PRX_ZERO;
+        str.len = 0;
+        str.Assign(msg);
         func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 2, (s32) func_000091A4, 5, 0, (s32) ctx);
         return;
     }
@@ -304,9 +304,9 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         {
             paf::PhWidget *w = *(paf::PhWidget **) (ctx + 0x38);
             Str_000020C4 str;
-            ((VWStr *) &str)->buf = (u16 *) &PRX_ZERO;
-            ((VWStr *) &str)->len = 0;
-            ((VWStr *) &str)->Assign((const u16 *) 0);
+            str.buf = (u16 *) &PRX_ZERO;
+            str.len = 0;
+            str.Assign((const u16 *) 0);
             w->vfuncB0(&str, (item->id << 16) | 5);
         }
         func_00010C74(ctx, item->sub, item->id);

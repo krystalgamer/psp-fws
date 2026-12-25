@@ -130,13 +130,19 @@ public:
     void Clear();
 };
 extern char PRX_ZERO;
-class SuMem_00000464 {
+class VStr {
 public:
-    SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}
-    ~SuMem_00000464();
-    char *unk0;
+    char *buf;
     long len;
     s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    VStr &Assign(const char *s);
+};
+class SuMem_00000464 : public VStr {
+public:
+    SuMem_00000464(const VAlloc &a = VAlloc()) { buf = &PRX_ZERO; len = 0; }
+    ~SuMem_00000464();
 };
 #endif
 
@@ -1917,15 +1923,7 @@ struct Unk_vt_func_0000671C_arg0 {
 
 #ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    VStr &Assign(const char *s);
-};
+
 #endif
 
 #ifdef __cplusplus

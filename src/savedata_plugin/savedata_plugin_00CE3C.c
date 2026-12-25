@@ -1231,7 +1231,7 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
         return r;
     }
     Str_00011150 tmp;
-    ((VStr *) &tmp)->Assign(buf);
+    tmp.Assign(buf);
     *out = *(VStr *) &tmp;
     return 0;
 }
