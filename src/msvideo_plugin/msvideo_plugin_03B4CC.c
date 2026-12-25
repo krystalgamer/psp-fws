@@ -3729,7 +3729,7 @@ s32 func_00041C08(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_00033FFC(s32 arg0, VideoStateObj *arg1) {
+s32 func_00033FFC(s32 arg0, VideoStateObj *arg1, s32 mode) {
     s32 temp_v0;
 
     arg1->unk10 = 0;

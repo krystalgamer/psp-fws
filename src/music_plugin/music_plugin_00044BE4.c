@@ -1148,11 +1148,11 @@ s32 Self46C64::Method_46C64(Out46C64 *out) {
     return 0;
 }
 
-s32 func_000472B4(MusicMainObj *arg0, s32 arg1) {
-    s32 temp_s1;
+u8 *func_000472B4(MusicMainObj *arg0, s32 *arg1) {
+    u8 *temp_s1;
 
     func_000475A0(arg0->unk68);
-    temp_s1 = func_00047B98(arg0->unk68, arg1);
+    temp_s1 = func_00047B98((struct Oma47C28 *) arg0->unk68, arg1);
     func_000475BC(arg0->unk68);
     return temp_s1;
 }

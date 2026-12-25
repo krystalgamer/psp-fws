@@ -87,7 +87,27 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
     return 1;
 }
 
+#if FW_VERSION == 100
+/* codec information (2 bytes) of an ATRAC3+ / 0x10028B9 stream, NULL for the others */
+extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
+    if (func_00047C28(obj) < 0) {
+        *outLen = 0;
+        return NULL;
+    }
+    switch (obj->unk8040) {
+    case 0x100282E:
+    case 0x10028B9:
+        *outLen = 2;
+        return obj->unk805C;
+    case 0x2030:
+    default:
+        *outLen = 0;
+        return NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
