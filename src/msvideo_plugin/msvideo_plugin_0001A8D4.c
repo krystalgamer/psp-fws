@@ -8,13 +8,13 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-void VideoStateObj::SetTimeSpins(u32 secs, s32 hSpin, s32 mSpin, s32 sSpin) {
+void VideoStateObj::SetTimeSpins(u32 secs, paf::PhSpin *hSpin, paf::PhSpin *mSpin, paf::PhSpin *sSpin) {
     u32 h = secs / 3600;
     secs -= h * 3600;
     u32 m = secs / 60;
     secs -= m * 60;
-    if (hSpin != 0) ((paf::PhSpin *) hSpin)->SetSelected(h);
-    if (mSpin != 0) ((paf::PhSpin *) mSpin)->SetSelected(m);
-    if (sSpin != 0) ((paf::PhSpin *) sSpin)->SetSelected(secs);
+    if (hSpin != NULL) hSpin->SetSelected(h);
+    if (mSpin != NULL) mSpin->SetSelected(m);
+    if (sSpin != NULL) sSpin->SetSelected(secs);
 }
 #endif

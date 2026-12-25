@@ -11,11 +11,11 @@ typedef struct CamIface {
 
 typedef struct CamWidgetVtable {
     u8 pad0[0x18];
-    s32 (*v18)(void **);
+    s32 (*v18)(void *);
     u8 pad1C[0x60];
-    M2C_UNK (*v7C)(void **, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK (*v7C)(void *, M2C_UNK, M2C_UNK, M2C_UNK);
     u8 pad80[0x3C];
-    M2C_UNK (*vBC)(void **, M2C_UNK, M2C_UNK);
+    M2C_UNK (*vBC)(void *, M2C_UNK, M2C_UNK);
 } CamWidgetVtable;
 
 typedef struct CamWidget {
@@ -960,8 +960,8 @@ extern u8 D_00024D84;
 extern u8 D_00165444;
 extern s8 D_00165480;
 extern s32 D_00165490;
-extern void **D_0016558C;
-extern void **D_00165590;
+extern CamWidget *D_0016558C;
+extern CamWidget *D_00165590;
 extern u8 D_00165594;
 extern s32 D_00165598;
 extern u8 D_001656E4;
@@ -980,15 +980,15 @@ extern s8 D_001669C8;
 extern s32 D_001669CC;
 extern s8 D_001669D0;
 extern s8 D_001669D2;
-extern struct Unk_vt_D_00166ACC **D_00166ACC;
+extern CamWidget *D_00166ACC;
 extern struct Unk_vt_D_00166AD0 **D_00166AD0;
 extern u8 D_00166AD4;
 extern s32 D_00166AD8;
 extern s8 D_00166ADD;
 extern s8 D_00166ADE;
 extern void **D_00166B5C;
-extern void **D_00166BB0_v330;
-extern void **D_00166BB0_v340;
+extern CamWidget *D_00166BB0_v330;
+extern CamWidget *D_00166BB0_v340;
 extern s8 D_00166BB8;
 extern s8 D_00166BD0;
 extern s32 D_00166BE0;

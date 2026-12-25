@@ -401,8 +401,8 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00007CD8);
 
 #if FW_VERSION >= 350
 void func_000005A8(s32 arg0) {
-    if (((DialogState *)D_00008204)->unk0 == 0x64) {
-        if (((DialogState *)D_00008204)->unk54 == 2) {
+    if (D_00008204->unk0 == 0x64) {
+        if (D_00008204->unk54 == 2) {
             func_000011EC(arg0 + 0x50, (s32) "netplay_server_plus_utility");
         }
     }
@@ -411,8 +411,8 @@ void func_000005A8(s32 arg0) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void func_000005A8(s32 arg0) {
-    if (((DialogState *)D_00007EC4)->unk0 == 0x64) {
-        if (((DialogState *)D_00007EC4)->unk54 == 2) {
+    if (D_00007EC4->unk0 == 0x64) {
+        if (D_00007EC4->unk54 == 2) {
             func_000011EC(arg0 + 0x50, (s32) "netplay_server_plus_utility");
         }
     }
@@ -1036,19 +1036,19 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000018F0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00001888(void) {
-    void **temp_v0;
-    void **temp_v0_2;
+    DialogWidget *temp_v0;
+    DialogWidget *temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_000088A8)));
+    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_000088A8));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 0x19, 3);
-        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 7, 0x10);
+        temp_v0->vtable->v70(temp_v0, 0x19, 3);
+        temp_v0->vtable->v70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = ((void **) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_00008034)));
+    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_00008944))->paf::View::FindWidget((char const*) (&D_00008034));
     if (temp_v0_2 != NULL) {
-        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
-        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
-        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
+        temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
+        temp_v0_2->unk1FD = 0;
+        temp_v0_2->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1056,19 +1056,19 @@ void func_00001888(void) {
 
 #if FW_VERSION >= 350
 void func_00001950(void) {
-    void **temp_v0;
-    void **temp_v0_2;
+    DialogWidget *temp_v0;
+    DialogWidget *temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008858)));
+    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008858));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 0x19, 3);
-        ((DialogWidget *)temp_v0)->vtable->v70(temp_v0, 7, 0x10);
+        temp_v0->vtable->v70(temp_v0, 0x19, 3);
+        temp_v0->vtable->v70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = ((void **) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008870)));
+    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_00008244))->paf::View::FindWidget((char const*) (&D_00008870));
     if (temp_v0_2 != NULL) {
-        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
-        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
-        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
+        temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
+        temp_v0_2->unk1FD = 0;
+        temp_v0_2->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1077,18 +1077,18 @@ void func_00001950(void) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00001950(void) {
     struct Unk_vt_func_00001950_temp_v0 **temp_v0;
-    void **temp_v0_2;
+    DialogWidget *temp_v0_2;
 
     temp_v0 = ((void **) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008858)));
     if (temp_v0 != NULL) {
         (*temp_v0)->unk70(temp_v0, 0x19, 3);
         (*temp_v0)->unk70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = ((void **) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008870)));
+    temp_v0_2 = (DialogWidget *) ((paf::View *) (D_0000A284))->paf::View::FindWidget((char const*) (&D_00008870));
     if (temp_v0_2 != NULL) {
-        ((DialogWidget *)temp_v0_2)->vtable->v70(temp_v0_2, 0x19, 9);
-        ((DialogWidget *)temp_v0_2)->unk1FD = 0;
-        ((DialogWidget *)temp_v0_2)->unk1FE = 0;
+        temp_v0_2->vtable->v70(temp_v0_2, 0x19, 9);
+        temp_v0_2->unk1FD = 0;
+        temp_v0_2->unk1FE = 0;
         ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
@@ -1964,12 +1964,12 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000385C);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 s32 *func_0000385C(s32 *arg0) {
-    void **temp_v0;
+    DialogWidget *temp_v0;
 
     func_0000585C(arg0, 0);
-    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8)));
+    temp_v0 = (DialogWidget *) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->vB0(temp_v0, arg0, 0);
+        temp_v0->vtable->vB0(temp_v0, arg0, 0);
     }
     return arg0;
 }
@@ -1985,12 +1985,12 @@ u8 func_00003FC8(void) {
 
 #if FW_VERSION >= 350
 s32 *func_00003FD4(s32 *arg0) {
-    void **temp_v0;
+    DialogWidget *temp_v0;
 
     func_000059A0(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_00008248))->paf::View::FindWidget((char const*) (&D_00008DC8)));
+    temp_v0 = (DialogWidget *) ((paf::View *) (D_00008248))->paf::View::FindWidget((char const*) (&D_00008DC8));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->vB0(temp_v0, arg0, 0);
+        temp_v0->vtable->vB0(temp_v0, arg0, 0);
     }
     return arg0;
 }

@@ -85,7 +85,7 @@ struct Sd39A8 {
     void *unk28;
     u8 *unk2C;
     u8 pad30[8];
-    XmL2738 *unk38;
+    paf::PhXmList *unk38;
     u8 pad3C[0x1C];
     s32 unk58;
 };
@@ -102,14 +102,14 @@ void func_000039A8(struct Sd39A8 *o) {
     float f = D_0001F5D4;
     float g = D_0001F5D8;
     o->unk38->ShowFade(f, 1, 0);
-    ((paf::PhXmList *) o->unk38)->SetOtherItemAlpha(g, f, 0.0f);
+    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
-    u8 *w5 = o->unk20;
+    SuListPage *w5 = (SuListPage *)o->unk20;
     o->unk2C[0x10] = 1;
-    ((SuJobCtx *)w5)->unk54 = -1;
-    func_00008210((SuListPage *)(w5));
+    w5->unk54 = -1;
+    func_00008210(w5);
     o->unk58 = 4;
 }
 
@@ -207,7 +207,7 @@ void SuPageCtx::ShowList(u32 mode) {
     }
     paf::PhXmList *l = list;
     float t = 200.0f;
-    ((Sub2C_3B24 *) unk2C)->unk10 = false;
+    unk2C->unk10 = false;
     l->SetOtherItemAlpha(0.0f, t, 0.0f);
     list->BlinkEnd(10.0f);
     if (root != NULL) {
@@ -344,21 +344,21 @@ void func_00001D3C(s32 arg0) {
 extern const float D_0001F650;
 extern "C" void func_00003DF0(SuPageCtx *obj) {
     void **v;
-    void *r;
-    u8 *x;
+    SuListItem *r;
+    SdSaveEntry *x;
     s32 idx;
     paf::PhWidget *pg;
     if (obj == 0) return;
     idx = obj->list->itemCount != 0 ? obj->list->curIndex : -1;
     if (idx < 0) return;
-    r = func_00016C7C(((Class_00025348 *)obj->pageMgr), idx);
+    r = (SuListItem *)func_00016C7C(((Class_00025348 *)obj->pageMgr), idx);
     if (r == 0) return;
-    x = (u8 *)((SuListItem *)r)->entry;
+    x = r->entry;
     if (x == 0) return;
-    func_00004418(obj, (((SdSaveEntry *)x)->state ^ 3) != 0);
+    func_00004418(obj, (x->state ^ 3) != 0);
         pg = obj->host->GetView24()->PageRoot(D_0001F5DC);
     if (pg != 0) {
-        if (((SdSaveEntry *)x)->state == 3) {
+        if (x->state == 3) {
             func_00004E20(pg, (Obj4E20 *)obj);
         } else {
             pg->KillTimerCB(0xCA);
@@ -408,28 +408,28 @@ void func_00003F08(s32 arg0) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_00008754(SuStateObj *arg0, s32 arg1) {
+s32 func_00008754(SuUtilBitset *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk04 - 1) >= arg1) {
-        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (arg0->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-s32 func_00008754(SuStateObj *arg0, s32 arg1) {
+s32 func_00008754(SuUtilBitset *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     temp_v0 = arg1 >> 5;
     var_v0 = 0;
     if ((arg0->unk08 - 1) >= arg1) {
-        var_v0 = (((SuUtilBitset *)arg0)->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
+        var_v0 = (arg0->bits[temp_v0] >> (arg1 - (temp_v0 << 5))) & 1;
     }
     return var_v0;
 }
@@ -934,15 +934,15 @@ s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
         SuHost *o = this->host;
         paf::PhWidget *w = (paf::PhWidget *)this->list;
         paf::View *view = o->GetView24();
-        void *item = (void *)obj2->item;
-        s32 kind = ((SuListItem *)item)->id;
+        SdSaveEntry *item = (SdSaveEntry *)obj2->item;
+        s32 kind = item->state;
         void *p = obj2;
         if (kind == 2) {
             func_0000D674(view, w, obj2->curIndex);
         } else {
             u8 x;
             u8 lim = this->unk50;
-            if (lim != 0 && (x = ((SdSaveParam *)item)->unkA30) != 0 && x > lim) {
+            if (lim != 0 && (x = item->unkA30) != 0 && x > lim) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
@@ -1166,7 +1166,7 @@ extern "C" s32 func_00004528(paf::PhWidget *w, SuPageCtx *o) {
     if (info->type == 3) {
         SdItem4528 *def = ((SdMgr4528 *)o->pageMgr)->defItem;
         if (def == 0) return 1;
-        ((paf::PhWidget *)o->list)->vfunc6C((item->id << 16) | 0x30, 1);
+        o->list->vfunc6C((item->id << 16) | 0x30, 1);
         const u16 *txt = ((SdInfo4528 *)def->info)->title;
         if (txt != 0) {
             paf::PhWidget *list = (paf::PhWidget *)o->list;

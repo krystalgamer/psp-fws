@@ -715,12 +715,12 @@ u8 func_00003850(void) {
 }
 
 s32 *func_0000385C(s32 *arg0) {
-    void **temp_v0;
+    DialogWidget *temp_v0;
 
     func_00004DD4(arg0, 0);
-    temp_v0 = ((void **) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8)));
+    temp_v0 = (DialogWidget *) D_0000A288->paf::View::FindWidget((char const*) (&D_000076E8));
     if (temp_v0 != NULL) {
-        ((DialogWidget *)temp_v0)->vtable->vAC(temp_v0, arg0, 0);
+        temp_v0->vtable->vAC(temp_v0, arg0, 0);
     }
     return arg0;
 }

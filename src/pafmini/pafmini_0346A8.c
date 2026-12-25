@@ -7614,17 +7614,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr15SetShadowRenderEPNS
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00074654);
 
-void func_00074754(void *arg0) {
-    s32 var_a1;
-    struct PafIPAddrLayout *var_a0;
+void func_00074754(paf::PhIPAddr *arg0) {
+    s32 i;
 
-    var_a0 = (struct PafIPAddrLayout *) arg0;
-    var_a1 = 3;
-    do {
-        var_a1 -= 1;
-        var_a0->unk338[0] = var_a0->unk390[0]->value;
-        var_a0 = (struct PafIPAddrLayout *) ((u8 *) var_a0 + 4);
-    } while (var_a1 >= 0);
+    for (i = 0; i < 4; i++) {
+        arg0->octets[i] = arg0->spins[i]->value;
+    }
 }
 #endif
 
@@ -7639,21 +7634,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005BCDC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0005BCDC(void *arg0) {
-    paf::PhNumSpin *temp_a0;
-    s32 temp_a1;
-    s32 var_s1;
-    struct PafIPAddrLayout *var_s0;
+void func_0005BCDC(paf::PhIPAddr *arg0) {
+    s32 i;
 
-    var_s1 = 3;
-    var_s0 = (struct PafIPAddrLayout *) arg0;
-    do {
-        temp_a0 = var_s0->unk390[0];
-        temp_a1 = var_s0->unk338[0];
-        var_s1 -= 1;
-        var_s0 = (struct PafIPAddrLayout *) ((u8 *) var_s0 + 4);
-        temp_a0->SetSelected(temp_a1);
-    } while (var_s1 >= 0);
+    for (i = 0; i < 4; i++) {
+        arg0->spins[i]->SetSelected(arg0->octets[i]);
+    }
 }
 #endif
 
@@ -7736,12 +7722,12 @@ void func_0005C3C0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2) {
+void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (func_000747C0((s32) arg2, 0) == 0) {
 
     } else {
         arg1->unkC = arg2->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, arg1);
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 #endif
@@ -7751,12 +7737,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C3EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0005C460(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2) {
+void func_0005C460(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (func_000747C0((s32) arg2, 1) == 0) {
 
     } else {
         arg1->unkC = arg2->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, arg1);
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 #endif

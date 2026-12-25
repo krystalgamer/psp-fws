@@ -7840,7 +7840,11 @@ s32 func_0005AF6C(paf::PhWidget *arg0, s32 arg1);
 s32 func_0005AF6C(s32 arg0, s32 arg1);
 #endif
 s32 func_0005AF98(void);
+#ifdef __cplusplus
+void func_0005BCDC(paf::PhIPAddr *arg0);
+#else
 void func_0005BCDC(void *arg0);
+#endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 s32 func_0005BD9C(paf::PhHandler *arg0);
 #else
@@ -7855,7 +7859,7 @@ s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
 #if FW_VERSION == 100 && defined(__cplusplus)
-void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
+void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C1A8(s32 arg0, void *arg1, s32 arg2);
 #endif
@@ -7899,20 +7903,12 @@ void func_0005C3C0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 void func_0005C3C0(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #ifdef __cplusplus
-#if FW_VERSION == 100
-void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
-#else
-void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2);
-#endif
+void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C3EC(s32 arg0, void *arg1, s32 arg2);
 #endif
 #ifdef __cplusplus
-#if FW_VERSION == 100
-void func_0005C460(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
-#else
-void func_0005C460(s32 arg0, paf::PhEvent *arg1, struct PafSpin334 *arg2);
-#endif
+void func_0005C460(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_0005C460(s32 arg0, void *arg1, s32 arg2);
 #endif
@@ -8326,7 +8322,11 @@ void func_00073A14(struct ADE34 *, vec4 *);
 #else
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
+#if defined(__cplusplus) && FW_VERSION != 100
+void func_00074754(paf::PhIPAddr *);
+#else
 void func_00074754(void *);
+#endif
 s32 func_000747C0(s32, s32);
 #if FW_VERSION == 100
 void func_00074830(struct PafTextAppear *arg0);

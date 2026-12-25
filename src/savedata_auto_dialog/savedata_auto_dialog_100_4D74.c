@@ -150,17 +150,17 @@ s32 func_00005148(SuPageCtx *o, u8 flag) {
     paf::PhXmList *p = q->list;
     Class_00020098Ex *c = (Class_00020098Ex *)q->pageMgr;
     s32 idx;
-    void *obj;
+    SuJobCtx *obj;
     s32 job;
     idx = p->itemCount != 0 ? p->curIndex : -1;
-    obj = func_0000FC80(c, idx);
+    obj = (SuJobCtx *)func_0000FC80(c, idx);
     if (obj == 0) {
         return 0;
     }
     func_0000BD58((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
-    func_0000AFC4(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr, job);
-    ((SuJobCtx *)obj)->unk0C = job;
+    func_0000AFC4(((SuListPage *)(o))->ctx->jobMgr, job);
+    obj->unk0C = job;
     return 1;
 }
 
@@ -187,7 +187,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
     func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *)q->unk54 + 0x80));
     func_0000BD58((SuStateObj *)(r), 8);
-    func_00008ADC((struct Sd8ADC *)((SuJobCtx *)a0)->unk50, (s32)q->unk54);
+    func_00008ADC((struct Sd8ADC *)a0->unk50, (s32)q->unk54);
     return 0;
 }
 
@@ -202,22 +202,22 @@ struct Sd52F4Item {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad14[8];
-    void *unk1C;
+    SdSaveEntry *unk1C;
 };
 struct Sd52F4Obj {
     u8 pad0[0x38];
     void *unk38;
     u8 pad3C[0x14];
-    void *unk50;
+    SdPreviewLoader *unk50;
 };
 
 extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     SuPageCtx *o = (SuPageCtx *)(obj->unk38);
-    void *xm = o->list;
+    paf::PhXmList *xm = o->list;
     void *w20 = o->pageMgr;
     s32 idx = -1;
-    if (((paf::PhXmList *)xm)->itemCount != 0) {
-        idx = ((paf::PhXmList *)xm)->curIndex;
+    if (xm->itemCount != 0) {
+        idx = xm->curIndex;
     }
     Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
     if (item == NULL) {
@@ -244,10 +244,10 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
             return 0;
         }
     }
-    void *p1c2 = item->unk1C;
+    SdSaveEntry *p1c2 = item->unk1C;
     s32 id = item->unk10;
-    void *w50 = obj->unk50;
-    ((SdPreviewLoader *) w50)->CalcDirSize((s32)obj->unk38, (s32)((SdSaveEntry *)p1c2)->name, id);
+    SdPreviewLoader *w50 = obj->unk50;
+    w50->CalcDirSize((s32)obj->unk38, (s32)p1c2->name, id);
     return r;
 }
 
@@ -336,7 +336,7 @@ s32 SuListPage::InitNewEntry() {
     q = this->ctx;
     {
         void *u = ((SuListItem *)(this->unk58))->entry;
-        SdAuto501C_6 *info = (SdAuto501C_6 *)((SdSaveParam *)q->unk54)->newData;
+        SdAuto501C_6 *info = (SdAuto501C_6 *)q->unk54->newData;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk58, 4);
         if (info != 0) {

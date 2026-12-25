@@ -1272,13 +1272,13 @@ extern "C" void func_00001814(s32 arg0, struct Ev1814 *ev) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001814);
 #endif
 
-void func_00001984(s32 arg0, void *arg1) {
+void func_00001984(s32 arg0, paf::PhEvent *arg1) {
     s32 temp_s1;
     s32 temp_v0;
     u8 temp_s0;
 
     if ((D_00045A48 != 0) && (temp_s1 = D_00045A48->unk20, (temp_s1 != 0))) {
-        temp_s0 = (u8)((paf::PhEvent *)arg1)->unk8;
+        temp_s0 = (u8)arg1->unk8;
         switch (temp_s0) {                          /* irregular */
         case 4:
             if (func_0000D48C(temp_s1) == 0) {
@@ -1349,10 +1349,10 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001AE8);
 #endif
 
 #if FW_VERSION < 201
-void func_00001AE8(void *arg0, s32 arg1) {
+void func_00001AE8(VideoCtrlHost *arg0, s32 arg1) {
     VideoCtrlSub *temp_v0;
 
-    temp_v0 = ((VideoCtrlHost *)arg0)->unk24;
+    temp_v0 = arg0->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk33C = arg1;
     }
@@ -3376,10 +3376,10 @@ struct RCPtr46D0 {
 struct Obj46D0 {
     u8 pad0[0x1B4];
     void *pool;
-    void Method_46D0(void **surfPtr, Img46D0 *img);
+    void Method_46D0(paf::Surface **surfPtr, Img46D0 *img);
 };
 
-void Obj46D0::Method_46D0(void **surfPtr, Img46D0 *img) {
+void Obj46D0::Method_46D0(paf::Surface **surfPtr, Img46D0 *img) {
     paf::Image::ImageBuffer buf = ((paf::Image *)img)->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
     RCPtr46D0 clut(0);
@@ -3402,7 +3402,7 @@ void Obj46D0::Method_46D0(void **surfPtr, Img46D0 *img) {
     if (clut.p != 0) {
         ((paf::SurfaceCLUT *)clut.p)->Copy(buf.ptr);
     }
-    ((paf::Surface *)*surfPtr)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+    (*surfPtr)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
 }
 #elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);

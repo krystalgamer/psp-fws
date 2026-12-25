@@ -727,9 +727,9 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000586C);
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00005918(void) {
     if (func_0000241C() == 0) {
-        (*D_00166ACC)->unk7C((void **) D_00166ACC, 7, 0xD, 1);
-        (*D_00166ACC)->unk7C((void **) D_00166ACC, 1, 0xD, 1);
-        (*D_00166ACC)->unk7C((void **) D_00166ACC, 2, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 7, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 1, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 2, 0xD, 1);
     }
     InputDevice_PspPad_Unlock();
 }
@@ -738,9 +738,9 @@ void func_00005918(void) {
 #if FW_VERSION < 350
 void func_00005918(void) {
     if (func_0000241C() == 0) {
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 7, 0xD, 1);
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 1, 0xD, 1);
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 2, 0xD, 1);
+        D_0016558C->vtable->v7C(D_0016558C, 7, 0xD, 1);
+        D_0016558C->vtable->v7C(D_0016558C, 1, 0xD, 1);
+        D_0016558C->vtable->v7C(D_0016558C, 2, 0xD, 1);
     }
     InputDevice_PspPad_Unlock();
 }
@@ -749,9 +749,9 @@ void func_00005918(void) {
 #if FW_VERSION == 352
 void func_00005918(void) {
     if (func_0000241C() == 0) {
-        (*D_00166ACC)->unk7C(D_00166ACC, 7, 0xD, 1);
-        (*D_00166ACC)->unk7C(D_00166ACC, 1, 0xD, 1);
-        (*D_00166ACC)->unk7C(D_00166ACC, 2, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 7, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 1, 0xD, 1);
+        D_00166ACC->vtable->v7C(D_00166ACC, 2, 0xD, 1);
     }
     InputDevice_PspPad_Unlock();
 }
@@ -763,9 +763,9 @@ void func_000059AC(void) {
 
     } else {
         InputDevice_PspPad_Lock();
-        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 7, 0xD, 0);
-        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 1, 0xD, 0);
-        ((CamWidget *)D_00166ACC)->vtable->v7C(D_00166ACC, 2, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 7, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 1, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 2, 0xD, 0);
         Job_Start(0, &func_0000586C, D_00166AD8, -1, -1, func_00005918);
     }
 }
@@ -777,9 +777,9 @@ void func_000059AC(void) {
 
     } else {
         InputDevice_PspPad_Lock();
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 7, 0xD, 0);
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 1, 0xD, 0);
-        ((CamWidget *)D_0016558C)->vtable->v7C(D_0016558C, 2, 0xD, 0);
+        D_0016558C->vtable->v7C(D_0016558C, 7, 0xD, 0);
+        D_0016558C->vtable->v7C(D_0016558C, 1, 0xD, 0);
+        D_0016558C->vtable->v7C(D_0016558C, 2, 0xD, 0);
         Job_Start(0, &func_0000586C, D_00165598, -1, -1, func_00005918);
     }
 }
@@ -791,9 +791,9 @@ void func_000059AC(void) {
 
     } else {
         InputDevice_PspPad_Lock();
-        (*D_00166ACC)->unk7C(D_00166ACC, 7, 0xD, 0);
-        (*D_00166ACC)->unk7C(D_00166ACC, 1, 0xD, 0);
-        (*D_00166ACC)->unk7C(D_00166ACC, 2, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 7, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 1, 0xD, 0);
+        D_00166ACC->vtable->v7C(D_00166ACC, 2, 0xD, 0);
         Job_Start(0, &func_0000586C, D_00166AD8, -1, -1, func_00005918);
     }
 }
@@ -821,7 +821,7 @@ void func_00005D48(paf::PhSpin *arg0) {
 #if FW_VERSION < 350
 void func_00005D48(paf::PhSpin *arg0) {
     arg0->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
-    ((CamWidget *)D_00165590)->vtable->vBC(D_00165590, 0, 0);
+    D_00165590->vtable->vBC(D_00165590, 0, 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
     D_00165594 = 0;
 }
@@ -1616,7 +1616,7 @@ s32 func_0000ACFC(void) {
 
 #if FW_VERSION == 340
 s32 func_0000ACFC(void) {
-    return ((CamWidget *)D_00166BB0_v340)->vtable->v18(D_00166BB0_v340);
+    return D_00166BB0_v340->vtable->v18(D_00166BB0_v340);
 }
 #endif
 
@@ -1628,7 +1628,7 @@ void func_0000ACEC(void) {
 
 #if FW_VERSION == 330
 s32 func_0000ACFC(void) {
-    return ((CamWidget *)D_00166BB0_v330)->vtable->v18(D_00166BB0_v330);
+    return D_00166BB0_v330->vtable->v18(D_00166BB0_v330);
 }
 #endif
 

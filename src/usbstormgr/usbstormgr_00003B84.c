@@ -17,18 +17,18 @@ s32 func_00003B84(void)
     void *p;
 
     func_00003610();
-    s = (UsbstormgrState *)&D_00004B00;
+    s = &D_00004B00;
     s->flags = 0;
-    *(s32 *)&s->unk3C[4] = sceKernelCreateFpl("SceUsbstorMgr", 1, 0, 0x223F, 1, NULL);
-    if (*(s32 *)&s->unk3C[4] < 0)
+    s->fpl = sceKernelCreateFpl("SceUsbstorMgr", 1, 0, 0x223F, 1, NULL);
+    if (s->fpl < 0)
         return 0x8024310A;
-    if (sceKernelTryAllocateFpl(*(s32 *)&s->unk3C[4], &p) < 0) {
-        sceKernelDeleteFpl(*(s32 *)&s->unk3C[4]);
+    if (sceKernelTryAllocateFpl(s->fpl, &p) < 0) {
+        sceKernelDeleteFpl(s->fpl);
         return 0x8024310A;
     }
     memset(p, 0, 0x223F);
     p = (void *)((((u32)p - 1) | 0x3F) + 1);
-    *(void **)&s->unk3C[8] = p;
+    s->buf = (u8 *)p;
     s->page = (s32)p + 0x1000;
     s->pool = (s32)p + 0x2000;
     if (sceMgrInit() < 0 || sceMgrMSInit() < 0 || sceMgrInitSeed(s) < 0)
