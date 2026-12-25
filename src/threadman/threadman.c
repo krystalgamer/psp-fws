@@ -5645,7 +5645,133 @@ s32 func_00006D30(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelTrySendMsgPipe(SceUID mppid, void *message, SceSize size, s32 waitMode, void *result) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceMsgPipe *mpp;
+    SceWaitQ *wq;
+    SceThread *waiter;
+    SceThread *next;
+    SceThread *cur;
+    s32 *resultSize = result;
+    u8 *buf;
+    s32 intr;
+    s32 isIntr;
+    s32 resched = 0;
+    SceSize total = size;
+    SceSize freeSize;
+    SceSize len;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1DynBufOk(message, size) || !k1StaBufOk(result, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (waitMode & ~1) {
+        setK1(oldK1);
+        return 0x80020195;
+    }
+    isIntr = sceKernelIsIntrContext();
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(mppid, g_threadmanInfo.uidMsgPipeType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019E;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    mpp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (mpp->bufSize != 0 && size > mpp->bufSize) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BC;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x53, ra, 4, mppid, message, size, waitMode);
+    }
+    /* other senders are waiting: only a thread of higher priority may go first */
+    if (mpp->unk4 == 1) {
+        if (wq->attr & 0x100) {
+            cur = g_threadmanInfo.currentThread;
+            waiter = wq->waitQueue.next;
+            if (wq->unk4 == 0 && waiter->currentPriority > cur->currentPriority)
+                goto send;
+        }
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B3;
+    }
+send:
+    if (waitMode == 0) {
+        freeSize = mpp->bufSize - mpp->usedSize;
+        if (unlikely(mpp->unk4 == 2)) {
+            for (next = wq->waitQueue.next; next != (SceThread *)&wq->waitQueue; next = next->next)
+                freeSize += next->wait.mpp.size;
+        }
+        if (freeSize < size) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x800201B3;
+        }
+    }
+    buf = message;
+    next = wq->waitQueue.next;
+    while (mpp->unk4 == 2 && wq->numWaitThreads > 0) {
+        waiter = next;
+        next = waiter->next;
+        freeSize = waiter->wait.mpp.size < size ? waiter->wait.mpp.size : size;
+        memcpy(waiter->wait.mpp.buf, buf, freeSize);
+        buf += freeSize;
+        size -= freeSize;
+        waiter->wait.mpp.buf += freeSize;
+        waiter->wait.mpp.size -= freeSize;
+        if (waiter->wait.mpp.resultSize != NULL)
+            *waiter->wait.mpp.resultSize = waiter->wait.mpp.total - waiter->wait.mpp.size;
+        if (waiter->wait.mpp.mode == 1 || waiter->wait.mpp.size == 0) {
+            wq->unk4 = 0;
+            resched += func_00000268(waiter);
+        } else {
+            wq->unk4 = 1;
+        }
+        if (size == 0)
+            break;
+    }
+    if (size != 0) {
+        freeSize = mpp->bufSize - mpp->usedSize;
+        len = freeSize < size ? freeSize : size;
+        if ((waitMode == 1 && len > 0) || (waitMode == 0 && len == size)) {
+            func_0000860C(mpp, buf, len);
+            buf += len;
+            size -= len;
+        }
+    }
+    if (resultSize != NULL)
+        *resultSize = total - size;
+    if ((waitMode == 1 && total == size) || (waitMode == 0 && size != 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201B3;
+    }
+    if (resched != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        if (!isIntr) {
+            func_000007F4(0, intr);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelTrySendMsgPipe);
+#endif
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipe);
 
