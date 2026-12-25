@@ -313,10 +313,10 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 
 
 // symbol: func_0000F19C
-VListIter VList::Insert(VListIter pos, void *const &value) {
+VListIter VList::Insert(VListIter pos, VmBarItem *const &value) {
     VListNode *at = pos.node;
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-    void **vp = &n->value;
+    VmBarItem **vp = &n->value;
     if (vp != 0) {
         *vp = value;
     }
@@ -594,16 +594,12 @@ Str_0000F020 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, con
 extern "C" {
 extern const char D_0002AC54[];
 }
-struct VObjBC {
-    void *pad[10];
-    Str_0000F020 (*unk28)(void);
-};
 static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
 static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
 
 extern "C" void func_0000FB94(paf::PhWidget *list) {
     {
-        Str_0000F020 s(((VObjBC *)D_0003089C->unkBC)->unk28());
+        Str_0000F020 s(D_0003089C->unkBC->unk28());
         list->vfuncB0(&s, 0xC9);
     }
     Str_0000F020 text;

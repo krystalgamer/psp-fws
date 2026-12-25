@@ -196,7 +196,7 @@ void func_00002BC4(paf::View *view) {
 void func_00002C28(void) {
     s32 intr;
     s32 req;
-    s32 impose;
+    paf::View *impose;
     VmIface2BC4 *iface;
 
     intr = sceKernelSuspendDispatchThread();
@@ -210,14 +210,14 @@ void func_00002C28(void) {
         impose = paf::View::Find("impose_plugin");
         if ((u32) (req - 0x80080000) < 0x10000) {
             if (impose != 0) {
-                iface = (VmIface2BC4 *) ((paf::View *) impose)->GetInterface(1);
+                iface = (VmIface2BC4 *) impose->GetInterface(1);
                 if (iface != 0) {
                     iface->unk0(0, func_00002BC4);
                 }
             }
         } else {
             if (impose != 0) {
-                iface = (VmIface2BC4 *) ((paf::View *) impose)->GetInterface(1);
+                iface = (VmIface2BC4 *) impose->GetInterface(1);
                 if (iface != 0) {
                     iface->unk0(1, 0);
                 }
