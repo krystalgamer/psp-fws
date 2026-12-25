@@ -92,11 +92,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000210DC);
 
 #if FW_VERSION < 270
 void func_0001D590(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 temp_v0;
+    paf::View *temp_v0;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00043A80)));
+    temp_v0 = paf::View::Find((char const*) (&D_00043A80));
     if (temp_v0 != 0) {
-        ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (arg2));
+        temp_v0->PlaySound((char const*) (arg2));
     }
 }
 #endif
