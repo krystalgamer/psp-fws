@@ -448,6 +448,10 @@ struct Unk_func_00001F80_temp_v0 {
     u8 pad0[0x64];
     s32 unk64;
     s32 unk68;
+    s32 unk6C;
+    u8 pad70[0x10];
+    s32 unk80;
+    s32 unk84;
 };
 
 struct Unk_func_00001F90_0 {
@@ -1259,12 +1263,12 @@ s32 func_0000E95C(struct Unk_func_0000E95C_0 *arg0);
 M2C_UNK func_0000E964(s32, s32);
 s32 func_0000E98C(struct Unk_func_0000E98C_0 *arg0);
 M2C_UNK func_0000E994(s32, s32);
-s32 func_0000E9BC(s32 arg0);
+s32 func_0000E9BC(CamObj *arg0);
 M2C_UNK func_0000EA90(s32, s32);
 s32 func_0000EAB8(struct Unk_func_0000EAB8_0 *arg0);
 M2C_UNK func_0000EB8C(s32, M2C_UNK);
 s32 func_0000EB94(struct Unk_func_0000EB94_0 *arg0);
-s32 func_0000EBC4(s32 arg0);
+s32 func_0000EBC4(CamObj *arg0);
 s32 func_0000EBCC(s32, s32);
 s32 func_0000EBF4(struct Unk_func_0000EBF4_0 *arg0);
 s32 func_0000EBFC(s32, s32);
