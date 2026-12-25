@@ -281,21 +281,13 @@ INCLUDE_ASM("nonmatchings/wlan_00011788", func_00011F5C);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u8 pad0[8];
-    s32 type;
-    u8 padC[8];
-    void *unk14;
-    void *unk18;
-} SceWlanMbxMsg;
-
-s32 func_00012630(SceWlanMac *mac, void *msg, void *data);
+s32 func_00012630(SceWlanMac *mac, SceWlanMlmeMsg *msg, void *data);
 s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg);
 
 s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
     void *rawMsg;
     u32 timeout;
-    SceWlanMbxMsg *msg;
+    SceWlanMlmeMsg *msg;
     s32 cont;
     s32 ret = 0;
 
@@ -316,19 +308,19 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
         sceKernelReceiveMbx(mac->mbx, &rawMsg, &timeout);
         if (timeout != 0) {
             msg = rawMsg;
-            if (type == msg->type) {
+            if (type == msg->cmd) {
                 ret = func_00012630(mac, msg, data);
                 cont = 0;
-            } else if ((type == 8 || type == 0xB) && msg->type == 0x202) {
-                msg->type = type;
+            } else if ((type == 8 || type == 0xB) && msg->cmd == 0x202) {
+                msg->cmd = type;
                 ret = func_00012630(mac, msg, data);
                 cont = 0;
             } else {
-                if (msg->type == 2 && msg->unk14 != NULL) {
-                    func_000067B8(mac->sc, msg->unk14);
+                if (msg->cmd == 2 && msg->buf != NULL) {
+                    func_000067B8(mac->sc, msg->buf);
                 }
-                if (msg->type == 0x101 || msg->type == 0x102) {
-                    func_000067B8(mac->sc, msg->unk18);
+                if (msg->cmd == 0x101 || msg->cmd == 0x102) {
+                    func_000067B8(mac->sc, msg->buf18);
                 }
                 cont = 1;
             }
@@ -775,7 +767,211 @@ INCLUDE_RODATA("nonmatchings/wlan_00011788", D_000190F8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+/* results of the commands, written to the caller's buffer */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    void *buf;
+} SceWlanRxResult;
+
+typedef struct {
+    u8 unk0[0x3C];
+    u32 unk3C;
+    u32 unk40;
+} SceWlanScanResult;
+
+typedef struct {
+    u32 unk0;
+    u16 unk4;
+} SceWlanJoinResult;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 unk2;
+} SceWlanFwResult;
+
+typedef struct {
+    u16 reg;
+    u32 val;
+} SceWlanMacReg;
+
+/* turns the device's reply into a result for the caller (0, or -1 / -2) */
+s32 func_00012630(SceWlanMac *mac, SceWlanMlmeMsg *msg, void *data) {
+    SceWlanMacReg req;
+    SceWlanScanResult *scan;
+    SceWlanRxResult *rx;
+    SceWlanJoinResult *join;
+    SceWlanFwResult *fw;
+    SceWlanMacReg *reg;
+    s32 ret = 0;
+    u32 ver;
+    u32 id;
+    u32 value;
+    u32 size;
+    u16 reg16;
+
+    switch (msg->cmd) {
+    case 2:
+        scan = data;
+        req.reg = 0xA62C;
+        req.val = 0;
+        scan->unk3C = msg->arg;
+        scan->unk40 = msg->arg2;
+        func_00010364(mac, 0x20B, &req);
+        break;
+    case 3:
+        switch (msg->status) {
+        case 0:
+            break;
+        case 1:
+            ret = -1;
+            break;
+        case 2:
+            ret = -2;
+            break;
+        case 3:
+            ret = -1;
+            break;
+        }
+        break;
+    case 7:
+        if (msg->status != 0) {
+            ret = -1;
+            sceKernelDelayThread(1000000);
+        } else {
+            join = data;
+            join->unk0 = msg->arg;
+            join->unk4 = msg->arg2;
+        }
+        break;
+    case 6:
+        if (msg->status != 0) {
+            ret = -1;
+            sceKernelDelayThread(500000);
+        }
+        break;
+    case 8:
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        sceKernelDelayThread(100000);
+        break;
+    case 0x105:
+    case 0x106:
+        fw = data;
+        ver = (msg->arg >> 8) & 0xFF;
+        id = msg->arg >> 16;
+        fw->unk0 = 8;
+        fw->unk1 = ver;
+        fw->unk2 = id;
+        break;
+    case 0x107:
+        ret = msg->status == 0 ? 0 : -1;
+        break;
+    case 0x108:
+        if (msg->status == 0) {
+            rx = data;
+            rx->unk4 = msg->arg2;
+        } else {
+            ret = -1;
+        }
+        break;
+    case 0x104:
+    case 0x10A:
+        if (msg->status == 0) {
+            rx = data;
+            rx->unk0 = msg->arg;
+        } else {
+            ret = -1;
+        }
+        break;
+    case 0x102:
+        if (msg->status == 0) {
+            rx = data;
+            value = msg->arg;
+            rx->unk4 = msg->arg2;
+            size = msg->arg2;
+            rx->unk0 = value;
+            memcpy(rx->buf, msg->buf18, size);
+        } else {
+            ret = -1;
+        }
+        func_000067B8(mac->sc, msg->buf18);
+        break;
+    case 0x20A:
+    case 0x20C:
+    case 0x20E:
+        if (msg->status == 0) {
+            reg = data;
+            reg16 = msg->arg16;
+            reg->val = msg->arg2;
+            reg->reg = reg16;
+            ret = 0;
+        } else {
+            ret = -1;
+        }
+        break;
+    case 0x206:
+    case 0x207:
+        rx = data;
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        rx->unk0 = msg->arg;
+        rx->unk4 = msg->arg2;
+        break;
+    case 4:
+    case 9:
+    case 0xC:
+    case 0xE:
+    case 0x103:
+    case 0x109:
+    case 0x204:
+    case 0x301:
+    case 0x302:
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        break;
+    case 0x101:
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        func_000067B8(mac->sc, msg->buf18);
+        break;
+    case 0xB:
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        break;
+    case 0x208:
+    case 0x209:
+        rx = data;
+        if (msg->status != 0) {
+            ret = -1;
+        }
+        rx->unk0 = msg->arg;
+        rx->unk4 = msg->arg2;
+        break;
+    case 0x10B:
+    case 0x10C:
+        rx = data;
+        rx->unk0 = msg->arg;
+        ret = 0;
+        break;
+    case 0x303:
+    case 0xA:
+    case 0x10:
+    case 0x202:
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_00012630);
+#endif
 #endif
 
 #if FW_VERSION >= 282

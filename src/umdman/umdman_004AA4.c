@@ -357,7 +357,7 @@ s32 func_000054FC(s32 cmd, SceUmdDrive *drive, SceUmdRead10Param *param) {
         drive->cmd->buf[6] = 0;
         drive->cmd->buf[7] = param->sectors >> 8;
         drive->cmd->buf[8] = param->sectors;
-        if (*(s32 *)&drive->pad4[4] == 0xB0) {
+        if (drive->unk8 == 0xB0) {
             drive->cmd->buf[9] = param->unkB | 0x80;
         } else {
             drive->cmd->buf[9] = 0;
@@ -400,7 +400,105 @@ s32 func_00002D00(s32 op, SceUmdDrive *drive) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000057A0);
+s32 func_000057A0(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret = 0x80010016;
+    u32 lba;
+    u8 *bytes;
+    SceUmdSetSpeedParam *speed;
+
+    switch (cmd) {
+    case 0x00:
+    case 0x25:
+        ret = func_00002D00(cmd, drive);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0x2B:
+        lba = *(u32 *)param;
+        if (drive == NULL || drive->cmd == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = lba >> 24;
+        drive->cmd->buf[3] = lba >> 16;
+        drive->cmd->buf[4] = lba >> 8;
+        drive->cmd->buf[5] = lba;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x1B:
+        bytes = param;
+        if (drive == NULL || drive->unk20 == 0 || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = bytes[0];
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = bytes[1];
+        drive->cmd->buf[5] = bytes[2];
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x1E:
+        bytes = param;
+        if (drive == NULL || drive->cmd == NULL || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = cmd;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = bytes[0];
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+        break;
+    case 0x34:
+        ret = func_000054FC(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xBB:
+        speed = param;
+        if (drive == NULL || drive->cmd == NULL || param == NULL)
+            return ret;
+        drive->cmd->buf[0] = 0xBB;
+        drive->cmd->buf[1] = speed->rotation & 1;
+        drive->cmd->buf[2] = speed->readSpeed >> 8;
+        drive->cmd->buf[3] = speed->readSpeed;
+        drive->cmd->buf[4] = speed->writeSpeed >> 8;
+        drive->cmd->buf[5] = speed->writeSpeed;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = speed->control << 6;
+        break;
+    case 0xF3:
+    case 0xF6:
+    case 0xF7:
+    case 0xF8:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
 
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
     volatile SceAtaCmdState state;
@@ -2265,8 +2363,8 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
             break;
         }
         if ((sense[2] & 0xF) == 2 && sense[12] == 0x3A) {
-            *(u32 *)&drive->pad4[0xC] = 0x20;
-            *(u32 *)&drive->pad4[0x8] = 0x10;
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
             ret = 0x802110A0;
             break;
         }
@@ -3248,16 +3346,16 @@ s32 sceUmdManGetPowerStat(s32 id) {
     if (sceKernelDipswAll() & 0x10000) {
         switch (stat) {
         case 1:
-            *(u32 *)&drive->pad4[0] = 1;
+            drive->unk4 = 1;
             break;
         case 2:
-            *(u32 *)&drive->pad4[0] = 8;
+            drive->unk4 = 8;
             break;
         case 3:
-            *(u32 *)&drive->pad4[0] = 0x40;
+            drive->unk4 = 0x40;
             break;
         case 4:
-            *(u32 *)&drive->pad4[0] = 0x100;
+            drive->unk4 = 0x100;
             break;
         default:
             return 0x80010016;
@@ -3265,28 +3363,28 @@ s32 sceUmdManGetPowerStat(s32 id) {
     } else {
         switch (stat) {
         case 1:
-            *(u32 *)&drive->pad4[0] = 1;
+            drive->unk4 = 1;
             break;
         case 2:
         case 6:
-            *(u32 *)&drive->pad4[0] = 8;
+            drive->unk4 = 8;
             break;
         case 3:
         case 9:
         case 10:
-            *(u32 *)&drive->pad4[0] = 0x40;
+            drive->unk4 = 0x40;
             break;
         case 4:
-            *(u32 *)&drive->pad4[0] = 0x100;
+            drive->unk4 = 0x100;
             break;
         case 5:
-            *(u32 *)&drive->pad4[0] = 2;
+            drive->unk4 = 2;
             break;
         case 7:
-            *(u32 *)&drive->pad4[0] = 0x10;
+            drive->unk4 = 0x10;
             break;
         case 8:
-            *(u32 *)&drive->pad4[0] = 0x20;
+            drive->unk4 = 0x20;
             break;
         default:
             return 0x80010016;
@@ -3306,7 +3404,7 @@ s32 sceUmdManChangePowerMode(SceUmdDrive *drive, s32 mode) {
     if (ret != 0) {
         return ret;
     }
-    if (*(s32 *)&drive->pad4[0] == mode) {
+    if (drive->unk4 == mode) {
         return 0;
     }
     param[0] = 1;
@@ -3329,7 +3427,7 @@ s32 sceUmdManChangePowerMode(SceUmdDrive *drive, s32 mode) {
             sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
             sceKernelDelayThread(1000);
         }
-        *(s32 *)&drive->pad4[0] = mode;
+        drive->unk4 = mode;
         return 0;
     } else {
         if (mode != 0x100 && sceAtaGetIntrFlag() != 0x10) {
@@ -3359,7 +3457,7 @@ s32 sceUmdManChangePowerMode(SceUmdDrive *drive, s32 mode) {
             return 0x80010016;
         }
         if (ret == 0) {
-            *(s32 *)&drive->pad4[0] = mode;
+            drive->unk4 = mode;
         }
         return ret;
     }

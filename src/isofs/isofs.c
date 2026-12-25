@@ -1584,7 +1584,100 @@ s32 isofs_get_direc_count(s8 *table, s32 size, s32 *outRet) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+IsofsPath *isofs_create_ptbl(IsofsUnit *unit, void *table, u32 size, s32 count, s32 *outRet) {
+    u8 skip[2];
+    IsofsPath *paths;
+    u8 *buf = table;
+    s32 num = 1;
+    s32 level = 1;
+    s32 parent = 1;
+    s32 i = 0;
+    s32 off = 0;
+    s32 len;
+    s32 n;
+    s8 c;
+
+    __builtin_memcpy(skip, D_000060F8, 2);
+
+    lookupAssert(unit != NULL, D_000060FC, "isofs_create_ptbl", 0x2E0);
+    lookupAssert(count > 0, D_000060FC, "isofs_create_ptbl", 0x2E1);
+    lookupAssert(outRet != NULL, D_000060FC, "isofs_create_ptbl", 0x2E2);
+    lookupAssert((s32)size >= 10, D_000060FC, "isofs_create_ptbl", 0x2E3);
+    lookupAssert(table != NULL, D_000060FC, "isofs_create_ptbl", 0x2E4);
+
+    if (outRet == NULL) {
+        return NULL;
+    }
+    if (table == NULL || count <= 0 || (s32)size < 10) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+    paths = sceKernelAllocHeapMemory(unit->heapId, count * sizeof(IsofsPath));
+    if (paths == NULL) {
+        *outRet = 0x8001000C;
+        return NULL;
+    }
+    memset(paths, 0, count * sizeof(IsofsPath));
+    do {
+        c = buf[off];
+        n = c & 0xFF;
+        if (n >= 2 && !(c & 1)) {
+            len = n + 8;
+        } else if (n != 0 && (n & 1)) {
+            len = n + 9;
+        } else {
+            do {
+                if (buf[off] != skip[0]) {
+                    break;
+                }
+                off++;
+            } while (off < (s32)size);
+            c = buf[off];
+            n = c & 0xFF;
+            if (n >= 2 && !(c & 1)) {
+                len = n + 8;
+            } else if (n != 0 && (n & 1)) {
+                len = n + 9;
+            } else {
+                len = 0;
+            }
+        }
+        memcpy(paths[i].raw, &buf[off], len);
+        paths[i].raw[len] = 0;
+        if (i != 0) {
+            paths[i - 1].lbnSize = paths[i].lbn - paths[i - 1].lbn;
+            paths[i].lbnSize = 1;
+            if (paths[i - 1].lbnSize == 0) {
+                paths[i - 1].lbnSize = 1;
+            }
+        } else {
+            paths->lbnSize = 1;
+        }
+        if (paths[i].parentNum == parent && memcmp(paths[i].name, skip, paths[i].nameLen) == 0) {
+            paths[i].dirLevel = level;
+            paths[i].dirNum = num;
+            level++;
+        } else if (paths[i].parentNum == parent && memcmp(paths[i].name, skip, paths[i].nameLen) != 0) {
+            num++;
+            paths[i].dirNum = num;
+            paths[i].dirLevel = level;
+        } else if (parent > 0) {
+            if (paths[paths[i].parentNum - 1].dirLevel != paths[parent - 1].dirLevel) {
+                paths[i].dirNum = ++num;
+                paths[i].dirLevel = ++level;
+            } else {
+                paths[i].dirNum = ++num;
+                paths[i].dirLevel = level;
+            }
+        }
+        off += len;
+        parent = paths[i].parentNum;
+        i++;
+    } while (off < (s32)size);
+    return paths;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_create_ptbl);
 #endif
 
