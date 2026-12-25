@@ -2071,7 +2071,7 @@ void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006220(paf::PhWidget *w, NetconfListItem *item);
 void func_0000629C(paf::PhWidget *w, NetconfListItem *item);
-void func_00006318(void **arg0);
+void func_00006318(NcVt **arg0);
 #if FW_VERSION == 100
 void func_00006434(paf::PhWidget *arg0, s32 arg1);
 #else
