@@ -595,12 +595,12 @@ extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
 }
 
 s32 func_0001BA0C(struct Unk_func_0001BA0C_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk2C;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk2C = 0;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->HideDelete();
+        arg0->unk2C = NULL;
     }
     arg0->unk20 = 0;
     return 1;

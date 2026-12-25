@@ -3272,7 +3272,7 @@ struct Unk_func_0001BA0C_0 {
     u8 pad0[0x20];
     s32 unk20;
     u8 pad24[0x8];
-    s32 unk2C;
+    vsh::MessageDialog *unk2C;
 };
 
 struct Unk_func_0001BED0_0 {
@@ -6391,8 +6391,8 @@ s32 func_00001AD0(s32, s32);
 #if FW_VERSION == 100
 void func_00001B80(u8 show, s32 mode);
 #endif
-void func_00001C08(void **arg0);
-void func_00001C30(void **arg0);
+void func_00001C08(VideoPluginVt **arg0);
+void func_00001C30(VideoPluginVt **arg0);
 s32 func_00001E3C(s32, s32, s32);
 #if FW_VERSION == 100
 void func_00001ED0(u8 show);
@@ -7301,7 +7301,7 @@ s32 func_00018534(void);
 s32 func_0001853C(void);
 s32 func_00018544(void);
 s32 func_0001854C(void);
-void func_00018554(void **arg0, s32 arg1);
+void func_00018554(VideoPluginVt **arg0, s32 arg1);
 s32 func_00018578(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00018590(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_000185A0(s32 arg0, s32 arg1, s32 *arg2);
@@ -7313,8 +7313,8 @@ s32 func_000185E8(s32 arg0, s32 arg1, M2C_UNK **arg2);
 s32 func_00018604(void);
 s32 func_0001860C(void);
 s32 func_00018614(void);
-void func_0001861C(void **arg0);
-void func_00018640(void **arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
+void func_0001861C(VideoPluginVt **arg0);
+void func_00018640(VideoPluginVt **arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
 void func_00018668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00018690(void);
 s32 func_00018698(void);
