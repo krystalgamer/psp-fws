@@ -778,9 +778,11 @@ struct Img_4426C {
     Dim_4426C origExt;
     Rect_4426C rect;
     Rect_4426C subRect;
-    u32 pad30[2];
+    s32 unk30;
+    u32 unk34;
     s32 fmt;
     u32 pad3C[6];
+    Img_4426C();
     Rect_4426C GetRect() const { return rect; }
 };
 extern "C" s32 func_0004426C(void *, const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst) {
@@ -2255,7 +2257,99 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000473F0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct ImgCodec_3D2A0 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 GetDecodedSize(const Dim_4426C &origExt, const Rect_4426C &subRect, const Dim_4426C &ext, Dim_4426C *out);
+    virtual s32 DecodeStream(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, void *stream, s32, s32, s32, s32);
+    virtual s32 DecodeMem(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, void *data, s32 size, s32, s32);
+};
+
+extern "C" s32 func_0003D2A0(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, ImgCodec_3D2A0 *codec, void *stream, s32 a5, s32 a6, void *data, s32 size, s32 a9, s32 a10) {
+    s32 ok;
+    clut->SetCLUTSizes(info);
+    Dim_4426C decoded;
+    Dim_4426C ext = info->origExt;
+    Rect_4426C rect = info->subRect;
+    Dim_4426C full = info->ext;
+    if (codec->GetDecodedSize(ext, rect, full, &decoded) == 0) {
+        return 0;
+    }
+    full = info->ext;
+    if (decoded != full) {
+        /* decode at the codec's size, then convert to the wanted one */
+        ext = info->ext;
+        rect = info->rect;
+        info->ext = decoded;
+        Rect_4426C r;
+        r.pos.w = 0;
+        r.pos.h = 0;
+        r.size = decoded;
+        info->rect = r;
+        paf::ImgMember14 tmp(image->heap);
+        paf::ImageBufExtent n = image->GetExt();
+        tmp.Init(n.w, n.h);
+        tmp.SetSizes(info);
+        if (tmp.Alloc() == 0) {
+            return 0;
+        }
+        if (clut->Alloc() == 0) {
+            return 0;
+        }
+        if (data != 0) {
+            ok = codec->DecodeMem(&tmp, clut, info, data, size, a9, a10);
+        } else {
+            ok = codec->DecodeStream(&tmp, clut, info, stream, a5, a6, a9, a10);
+        }
+        if (!ok) {
+            clut->Clear();
+            return 0;
+        }
+        Class_001716C0 conv(ext, info->unk30);
+        r.pos.w = 0;
+        r.pos.h = 0;
+        r.size = decoded;
+        info->rect = r;
+        Img_4426C dst;
+        paf::ImgMember14 dstClut;
+        image->Free();
+        if (func_0003AA18((Op3AA18 *) &conv, (Obj4A2E0 *) info, (Rect_4A2E0 *) &tmp, (Rect_4A2E0 *) clut, (Out3AA18 *) &dst, image, &dstClut) == 0
+            || func_0003A690((ImageDecoder_443C4 *) &conv, info, (Grid_3A690 *) &tmp, clut, (s32) &dst, (s32) image, (s32) &dstClut) == 0) {
+            clut->Clear();
+            return 0;
+        }
+        info->ext = ext;
+        info->rect = rect;
+    } else {
+        image->SetSizes(info);
+        while (1) { /* a loop that runs once: reproduces the original code (scheduling barrier) */
+            if (image->Alloc() == 0) {
+                return 0;
+            }
+            if (clut->Alloc() == 0) {
+                return 0;
+            }
+            if (data != 0) {
+                ok = codec->DecodeMem(image, clut, info, data, size, a9, a10);
+            } else {
+                ok = codec->DecodeStream(image, clut, info, stream, a5, a6, a9, a10);
+            }
+            if (!ok) {
+                image->Clear();
+                clut->Clear();
+                return 0;
+            }
+            break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D2A0);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2278,7 +2372,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00048150);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" s32 func_0003D2A0(s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32);
 struct Str_3D6B8 {
     void *a; void *b; u8 pad[8];
     Str_3D6B8(const void *src) : a(&D_001ABCF0), b(0) { ((void (*)(void *, const void *))func_00002AE4)(this, src); }
@@ -2289,12 +2382,12 @@ struct Obj_3D6B8 {
     u8 str4[0xC];
     s32 unk10;
     s32 unk14;
-    s32 unk18;
-    s32 Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    ImgCodec_3D2A0 *unk18;
+    s32 Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6);
 };
-s32 Obj_3D6B8::Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 Obj_3D6B8::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D6B8 s(this->str4);
-    return func_0003D2A0(a1, a2, a3, this->unk18, &s, this->unk10, this->unk14, 0, 0, a5, a6);
+    return func_0003D2A0(image, clut, info, this->unk18, &s, this->unk10, this->unk14, 0, 0, a5, a6);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D6B8);
@@ -2380,12 +2473,12 @@ struct Obj_3D928 {
     s32 unk0;
     char *unk4;
     s32 unk8;
-    char *unkC;
-    s32 Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    ImgCodec_3D2A0 *unkC;
+    s32 Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6);
 };
-s32 Obj_3D928::Proc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 Obj_3D928::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D928 tmp;
-    return func_0003D2A0(a1, a2, a3, (s32)this->unkC, &tmp, 0, 0, (s32)this->unk4, this->unk8, a5, a6);
+    return func_0003D2A0(image, clut, info, this->unkC, &tmp, 0, 0, this->unk4, this->unk8, a5, a6);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D928);

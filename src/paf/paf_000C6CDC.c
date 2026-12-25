@@ -388,7 +388,52 @@ extern "C" void func_000C743C(u8 **dstp, u32 code) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C743C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern s32 D_001A7DF8;
+extern u32 D_001A7E04;
+extern const CccEntry *D_001A7DFC;
+extern const u16 *D_001A7E00;
+}
+
+/* the code is returned and also stored in *res */
+static inline u16 ccc_table_code(const u16 *table, u32 code, u32 *res) {
+    *res = table[code];
+    return *res;
+}
+
+extern "C" u32 func_000C7550(u32 ucs, u16 errChar) {
+    u32 res;
+    s32 ret;
+    if (D_001A7DF8 != 0) {
+        if (ucs > 0xFFFF) {
+            goto err;
+        }
+        res = ret = func_001212D0(D_001A7E04, D_001A7DFC, D_001A7E00, ucs);
+        goto check;
+    } else {
+        if (D_001A7DE0 == 0) {
+            return 0;
+        }
+        if (ucs > 0xFFFF) {
+            goto err;
+        }
+        ret = ccc_table_code((const u16 *) D_001A7DE0, ucs, &res);
+        goto check;
+    }
+check:
+    if (res == 0) {
+        ret = errChar;
+    }
+    goto out;
+err:
+    ret = errChar;
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7550);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -430,7 +475,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C75F8);
 
 #if FW_VERSION == 100
 extern "C" {
-u32 func_000C7550(u32, u32);
+u32 func_000C7550(u32, u16);
 void func_000C743C(u8 **, u32);
 void func_000C6F80(u8 **, u32);
 void sceCccEncodeUTF16(u16 **, u32);

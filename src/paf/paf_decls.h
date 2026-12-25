@@ -163,8 +163,17 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_001716C0 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+struct Dim_4426C;
+#endif
 class Class_001716C0 : public Class_00126EC8 {
 public:
+#if FW_VERSION == 100
+    Class_001716C0(const Dim_4426C &size, long n);
+    s32 w;
+    s32 h;
+    long n;
+#endif
     virtual ~Class_001716C0();
 };
 #endif
@@ -1014,6 +1023,10 @@ public:
     void SetLocale(Locale);
 };
 }
+#if FW_VERSION == 100
+struct Dim_4426C;
+struct Img_4426C;
+#endif
 namespace paf {
 #if FW_VERSION == 100
 struct ImgStreamObj {
@@ -1025,10 +1038,19 @@ struct ImgStreamObj {
 };
 struct ImgMember14 {
     u32 unk00;
-    u32 unk04;
+    void *heap;
     paf::ImageBufExtent ext08;
     u32 unk10;
+    ImgMember14();
+    ImgMember14(void *heap);
     ~ImgMember14();
+    /* the planes (one {data, size} per level) */
+    s32 Init(s32 w, s32 h);
+    s32 SetSizes(const struct Img_4426C *info);        /* image planes */
+    s32 SetCLUTSizes(const struct Img_4426C *info);    /* palette planes */
+    s32 Alloc();
+    s32 Free();
+    s32 Clear();
     paf::ImageBufExtent GetExt() const { return ext08; }
 };
 struct ImgOpVector {

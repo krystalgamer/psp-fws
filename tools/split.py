@@ -12,6 +12,7 @@
   bss output section at VMA 0 to reproduce them.
 """
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -285,6 +286,46 @@ def cst4_asm_floats(asm_dir: Path, src_dir: Path):
             new = re.sub(r"\.pushsection \.rodata(\n.*?)\.popsection", blk, text, flags=re.S)
             if new != text:
                 f.write_text(new)
+        if m and cc_of.cst4_first(c.read_text(), m[1]):
+            _adopt_asm_floats(Path(asm_dir), Path(asm_dir) / "nonmatchings" / c.stem, _version_text(c))
+
+
+def _adopt_asm_floats(asm_dir: Path, unit_dir: Path, source: str):
+    """In a unit whose float pool comes before its jump tables (`/* cst4: first */`) splat migrates only the jump table of
+    an asm function, not its floats (they aren't adjacent), and nothing defines them. Emit the floats that only this
+    function uses into its .rodata.cst4, with their values from the PRX."""
+    claimed = set(re.findall(r'INCLUDE_RODATA\("[^"]*", (\w+)\)', source))
+    funcs = [unit_dir / f"{n}.s" for n in re.findall(r'INCLUDE_ASM\("[^"]*", (\w+)\)', source)]
+    texts = {f: f.read_text() for f in funcs if f.exists()}
+    if not texts:
+        return
+    users = {}
+    for f, text in texts.items():
+        for s in set(re.findall(r"%lo\((D_[0-9A-F]{8})\)", text)):
+            users.setdefault(s, []).append(f)
+    addrs = {}
+    for sp in options.opts.symbol_addrs_paths:
+        for s, a in re.findall(r"^(D_[0-9A-F]{8})\s*=\s*(0x[0-9A-Fa-f]+)", Path(sp).read_text(), re.M):
+            addrs[s] = int(a, 16)
+    defined = set()
+    for s in asm_dir.rglob("*.s"):
+        defined.update(re.findall(r"^dlabel (\w+)", s.read_text(), re.M))
+    rom = Path(options.opts.target_path).read_bytes()
+    phoff, phsize, phnum = struct.unpack("<I", rom[28:32])[0], *struct.unpack("<HH", rom[42:46])
+    segs = [struct.unpack("<8I", rom[o:o + 32]) for o in range(phoff, phoff + phsize * phnum, phsize)]
+    pools = {}
+    for s, fs in users.items():
+        va = addrs.get(s, int(s[2:], 16))
+        seg = next((h for h in segs if h[0] == 1 and h[2] <= va < h[2] + h[4]), None)
+        if len(fs) == 1 and s not in claimed and s not in defined and seg:
+            off = va - seg[2] + seg[1]
+            pools.setdefault(fs[0], []).append((va, off, s, struct.unpack("<I", rom[off:off + 4])[0]))
+    for f, pool in pools.items():
+        if not all(re.search(rf"\blwc1\s.*%lo\({s}\)", texts[f]) for _, _, s, _ in pool):
+            continue
+        body = "".join(f"nonmatching {s}\n\ndlabel {s}\n    /* {off:X} {va:08X} */ .word 0x{w:08X}\nenddlabel {s}\n\n"
+                       for va, off, s, w in sorted(pool))
+        f.write_text(f'.pushsection .rodata.cst4,"aM",@progbits,4\n{body}.popsection\n\n' + texts[f])
 
 
 def prune_undefined_syms(asm_dir: Path, undef_path: Path):
