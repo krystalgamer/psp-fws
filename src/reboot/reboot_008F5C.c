@@ -220,7 +220,148 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007350);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006204);
+/*
+ * Makes the 8.3 name of a path component. `num` is the number for the "~num" tail (0: only classify the name).
+ * Returns 0: not a valid name (or the number does not fit), 1: the name is its own 8.3 name,
+ * 2: 8.3 apart from the case of its letters, 3: needs a long name entry.
+ */
+/* upper-case 8.3 character; 0: not allowed in a name, 1: needs a long name ('_'), 2: dropped */
+extern const u8 D_00014A38[256];
+s32 func_00006204(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
+    s32 kind;
+    s32 len;
+    s32 i;
+    s32 j;
+    s32 extLen;
+    u8 *p;
+    u8 *dot;
+    u8 *ext;
+    u8 *end;
+    u8 digits[6];
+    u8 c;
+    u8 u;
+
+    kind = 1;
+    memset(sfn, ' ', 11);
+    if (clearAttr != 0) {
+        sfn[11] = 0;
+    }
+    for (p = name, len = 0; *p != '\0' && *p != '/'; p++) {
+        len++;
+    }
+    if (len == 1 && name[0] == '.') {
+        sfn[0] = '.';
+        return num < 2;
+    }
+    if (len == 2 && name[0] == '.' && name[1] == '.') {
+        sfn[0] = sfn[1] = '.';
+        return num < 2;
+    }
+    for (p = name, i = 0; i < len; i++, p++) {
+        if (*p != ' ' && *p != '.') {
+            break;
+        }
+    }
+    if (i >= len) {
+        return 0;
+    }
+    for (p = name, i = 0; i < len; i++, p++) {
+        if (D_00014A38[*p] == 0) {
+            return 0;
+        }
+    }
+    dot = NULL;
+    ext = NULL;
+    for (i = 1, p = name + 1; i < len; i++, p++) {
+        if (*p == '.') {
+            if (dot == NULL) {
+                dot = p + 1;
+            }
+        } else if (*p != ' ') {
+            if (dot != NULL) {
+                ext = dot;
+            }
+            dot = NULL;
+        }
+    }
+    if (ext != NULL) {
+        if (dot != NULL) {
+            extLen = dot - ext;
+        } else {
+            extLen = len - (ext - name);
+        }
+        for (i = 0, j = 8; i < extLen && j < 11; i++, j++) {
+            c = ext[i];
+            sfn[j] = u = D_00014A38[c];
+            if (u != c && kind != 3) {
+                kind = 2;
+            }
+            if (u == 1) {
+                kind = 3;
+                sfn[j] = '_';
+            } else if (u == 2) {
+                kind = 3;
+                sfn[j--] = ' ';
+            }
+        }
+        if (i < extLen) {
+            kind = 3;
+        }
+        ext--;
+    } else {
+        for (ext = p - 1; *ext == ' ' || *ext == '.'; ext--) {
+        }
+        ext++;
+    }
+    for (j = 0, p = name; p < ext && j < 8; j++, p++) {
+        c = *p;
+        sfn[j] = u = D_00014A38[c];
+        if (u != c && kind != 3) {
+            kind = 2;
+        }
+        if (u == 1) {
+            kind = 3;
+            sfn[j] = '_';
+        } else if (u == 2) {
+            kind = 3;
+            sfn[j--] = ' ';
+        }
+    }
+    if (p < ext) {
+        kind = 3;
+    }
+    if (j == 0) {
+        sfn[0] = '_';
+    }
+    if (sfn[0] == 0xE5) {
+        sfn[0] = 5;
+    }
+    if (kind != 3) {
+        return num < 2 ? kind : 0;
+    }
+    if (num == 0) {
+        return kind;
+    }
+    end = digits + 6;
+    p = end;
+    while (digits < p && num != 0) {
+        *--p = num % 10 + '0';
+        num /= 10;
+    }
+    if (num != 0) {
+        return 0;
+    }
+    for (i = 7; sfn[i] == ' '; i--) {
+    }
+    if (7 - i < digits - p + 7) {
+        i = p - digits + 1;
+    }
+    sfn[i++] = '~';
+    while (p < end) {
+        sfn[i++] = *p++;
+    }
+    return 3;
+}
 #else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000748C);
 #endif

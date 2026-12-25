@@ -512,6 +512,8 @@ extern char D_0000D264[];
 #endif
 extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
+/* upper-case 8.3 character; 0: not allowed in a name, 1: needs a long name ('_'), 2: dropped */
+extern const u8 D_0000D364[256];
 extern u8 D_0000D464[256];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0000D604; /* unit count */
