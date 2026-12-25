@@ -349,7 +349,80 @@ s32 func_0000E0CC(LFlashDev *dev) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000E190);
 
-INCLUDE_ASM("nonmatchings/rebooti_00D728", df_open_locked);
+/* 0 if the partition exists */
+static inline s32 check_part(LFlashDev *dev, s32 part) {
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    return 0;
+}
+
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+    LFlashDev *dev = &D_0001B9B8;
+    LFlashPart *p;
+    s32 unit;
+    s32 part;
+    s32 single;
+    s32 ret;
+
+    ret = func_0000F120(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:BootSequence failed, res=0x%x\n", "df_open_locked", ret);
+        return ret;
+    }
+    if (file == NULL) {
+        return 0x80010016;
+    }
+    if (func_0000F73C(file, &unit, &part, &single) < 0) {
+        return 0x80010016;
+    }
+    if (part >= 16) {
+        return 0x80010013;
+    }
+    if (dev->state & 1) {
+        if ((flags & 0x800) || (dev->state & 0x10)) {
+            return 0x80010010;
+        }
+        if (part >= 0) {
+            if (dev->state & 8) {
+                return 0x80010016;
+            }
+        } else {
+            if (!(dev->state & 8)) {
+                return 0x80010016;
+            }
+            part = 0;
+        }
+        ret = check_part(dev, part);
+        if (ret != 0) {
+            return ret;
+        }
+        dev->refCount++;
+        iob->i_private = &dev->parts[part];
+        return 0;
+    }
+    if (part < 0) {
+        p = &dev->parts[0];
+        dev->state |= 8;
+        part = 0;
+        p->type = 0;
+        p->dev = dev;
+        p->start = 0;
+        p->size = dev->totalLogicalPages;
+    } else {
+        func_0000F324(dev, buf, single);
+    }
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    dev->state |= 1;
+    if (flags & 0x800) {
+        dev->state |= 0x10;
+    }
+    dev->refCount++;
+    iob->i_private = &dev->parts[part];
+    return 0;
+}
 
 s32 func_0000E748(SceIoIob *iob, u8 *buf, u32 len) {
     LFlashDev *dev = &D_0001B9B8;
