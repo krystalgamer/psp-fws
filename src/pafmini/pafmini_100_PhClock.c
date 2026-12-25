@@ -349,9 +349,9 @@ call:
 INCLUDE_ASM("nonmatchings/pafmini_100_PhClock", func_000701D8);
 #endif
 
-void func_00070260(s32 arg0) {
-    func_0007028C(arg0);
-    ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
+void func_00070260(paf::PhWidget *arg0) {
+    func_0007028C((s32) arg0);
+    arg0->PhWidget::UpdateState();
 }
 
 #if FW_VERSION == 100

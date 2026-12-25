@@ -10,12 +10,12 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-s32 func_0005C8E8(s32 arg0, s32 arg1) {
+s32 func_0005C8E8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1238 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -108,12 +108,12 @@ void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1) {
     func_0008B798((struct PafTextAppear *) arg0->appear, arg1);
 }
 
-s32 func_00076888(s32 arg0, s32 arg1) {
+s32 func_00076888(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_0010EF24 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
