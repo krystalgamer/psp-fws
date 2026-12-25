@@ -3738,19 +3738,19 @@ void func_00006380(SceHttpConn *con) {
 #endif
 
 #if FW_VERSION < 150
-void func_0000646C(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
-    if (arg0->state != 1) {
-        sceNetInetSend((s32)arg0->data, arg1, arg2, arg3);
+s32 func_0000646C(SceHttpConn *con, const void *buf, u32 len, s32 flags) {
+    if (con->protocol != 1) {
+        return sceNetInetSend(con->sock_id, buf, len, flags);
     } else {
-        func_0000B598(arg0);
+        return func_0000B598(con);
     }
 }
 
-s32 func_000064A8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
-    if (arg0->state != 1) {
-        return sceNetInetRecv((s32)arg0->data, arg1, arg2, arg3);
+s32 func_000064A8(SceHttpConn *con, void *buf, u32 len, s32 flags) {
+    if (con->protocol != 1) {
+        return sceNetInetRecv(con->sock_id, buf, len, flags);
     } else {
-        return func_0000B484((s32) arg0, (s32) arg1, (s32) arg2);
+        return func_0000B484((s32) con, (s32) buf, (s32) len);
     }
 }
 #endif
@@ -4044,7 +4044,7 @@ int CreateRequest(int connection_id, int method, const unsigned char *path,
         req->tmpl.password = pass_copy;
     }
 
-    *(SceULong64 *)req->unk00 = content_length;
+    req->body_remaining = content_length;
     req->res_header_buf = _sceHttpMallocInternal(req->tmpl.unk24);
     if (req->res_header_buf == NULL) {
         ret = 0x80431022;

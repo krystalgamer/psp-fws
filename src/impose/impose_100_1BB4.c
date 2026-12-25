@@ -545,9 +545,323 @@ void func_000036A8(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000036E8);
+void func_000036E8(u32 arg0, u32 arg1) {
+    if (G_IMPOSE->unk84 != 0 && (arg0 & 0xB1FFFF)) {
+        func_00000028(0);
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+    if (G_IMPOSE->unk64 & 0x10) {
+        arg1 |= 0x100000;
+    }
+    if (G_IMPOSE->unk64 & 0x20) {
+        arg1 |= 0x200000;
+    }
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003C58);
+    if (G_IMPOSE->unk74 & 0x200000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x200000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x200000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x200000;
+            } else {
+                G_IMPOSE->unk1C--;
+                if (G_IMPOSE->unk1C < 0) {
+                    G_IMPOSE->unk1C = 0;
+                }
+                G_IMPOSE->unk74 &= ~0x200000;
+                if (G_IMPOSE->unk58 & 2) {
+                    G_IMPOSE->unk58 |= 0x2000;
+                    G_IMPOSE->unkA4 = 0;
+                }
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C--;
+            if (G_IMPOSE->unk1C < 0) {
+                G_IMPOSE->unk1C = 0;
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x100000) {
+        s32 maxVol = (G_IMPOSE->unk28 != 0) ? 20 : 30;
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x100000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x100000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x100000;
+            } else {
+                G_IMPOSE->unk1C++;
+                if (G_IMPOSE->unk1C > maxVol) {
+                    G_IMPOSE->unk1C = maxVol;
+                    if (G_IMPOSE->unk7C == 0) {
+                        G_IMPOSE->unk7C = 1;
+                    }
+                    if (G_IMPOSE->unk28 != 0) {
+                        G_IMPOSE->unk70 |= 0x80000000;
+                        G_IMPOSE->unk6C &= ~0x40;
+                    }
+                }
+                G_IMPOSE->unk74 &= ~0x100000;
+                if (G_IMPOSE->unk58 & 2) {
+                    G_IMPOSE->unk58 |= 0x2000;
+                    G_IMPOSE->unkA4 = 0;
+                }
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C++;
+            if (G_IMPOSE->unk1C > maxVol) {
+                G_IMPOSE->unk1C = maxVol;
+                if (G_IMPOSE->unk7C == 0) {
+                    G_IMPOSE->unk7C = 1;
+                }
+                if (G_IMPOSE->unk28 != 0) {
+                    G_IMPOSE->unk70 |= 0x80000000;
+                    G_IMPOSE->unk6C &= ~0x40;
+                }
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x800000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk70 |= 8;
+            if (G_IMPOSE->unk58 & 2) {
+                G_IMPOSE->unk58 |= 0x2000;
+                G_IMPOSE->unkA4 = 0;
+            }
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        } else if (!(arg1 & 0x800000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x800000;
+            } else {
+                if ((G_IMPOSE->unk58 & 4) && G_IMPOSE->unk40 != 0) {
+                    G_IMPOSE->unk2C++;
+                    if (G_IMPOSE->unk2C >= 5) {
+                        G_IMPOSE->unk2C = 0;
+                    }
+                    if (G_IMPOSE->unk58 & 2) {
+                        G_IMPOSE->unk58 |= 0x4000;
+                        G_IMPOSE->unkA4 = 0;
+                    }
+                    G_IMPOSE->unk6C &= ~1;
+                    func_00000000(0x40);
+                }
+                G_IMPOSE->unk74 &= ~0x800000;
+            }
+        } else if (G_IMPOSE->unkBC >= 61) {
+            G_IMPOSE->unk20 = 1;
+            G_IMPOSE->unk70 |= 8;
+            if (G_IMPOSE->unk58 & 2) {
+                G_IMPOSE->unk58 |= 0x2000;
+                G_IMPOSE->unkA4 = 0;
+            }
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x400000) {
+        if (G_IMPOSE->unk84 != 0) {
+            func_00000028(0);
+            G_IMPOSE->unk74 &= ~0x400000;
+            G_IMPOSE->unk70 |= 0x40000000;
+        } else if (!(arg1 & 0x400000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x400000;
+            } else {
+                func_00000028(0);
+                G_IMPOSE->unk74 &= ~0x400000;
+            }
+        } else if (G_IMPOSE->unkB8 >= 61) {
+            func_00000028(2);
+            G_IMPOSE->unk74 &= ~0x400000;
+            G_IMPOSE->unk70 |= 0x40000000;
+        }
+    }
+}
+
+extern u64 D_000086C8[][60];
+extern u64 D_00009988[][60];
+extern u64 D_0000AC48[];
+extern u64 D_0000ADB0[];
+extern u64 D_0000AF18[];
+extern u64 D_0000B080[];
+extern u64 D_0000B1E8[];
+extern u64 D_0000B5E8[];
+extern u64 D_0000B9E8[];
+extern u64 D_0000BDE8[];
+
+static inline void impBlit12(s32 x, s32 y, u64 *src) {
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    s32 j;
+    for (j = 0; j < 15; j++) {
+        for (i = 0; i < 3; i++) {
+            *dst++ = *src++;
+        }
+        dst += (G_IMPOSE->stride - 12) / 4;
+    }
+}
+
+void func_00003C58(void) {
+    s32 glyphs[16];
+    s32 n = 0;
+    s32 x;
+    s32 i;
+
+    if (G_IMPOSE->unk3C == 2) {
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+    } else {
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+    }
+    glyphs[n++] = ' ';
+
+    if (G_IMPOSE->unk38 == 1) {
+        s32 pm = 0;
+        if (G_IMPOSE->clock.hour >= 12) {
+            G_IMPOSE->clock.hour -= 12;
+            pm = 1;
+        }
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+        glyphs[n++] = '!';
+        glyphs[n++] = pm + 'A';
+    } else {
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+    }
+
+    glyphs[n++] = ' ';
+    glyphs[n++] = 0xFF;
+
+    x = 0;
+    for (i = 0; i < 16; i++) {
+        s32 g = glyphs[i];
+        if (g == 0 || (g >= 3 && g <= 9)) {
+            x += 12;
+        } else if (g == 1) {
+            x += 7;
+        } else if (g == 2) {
+            x += 11;
+        } else if (g == '/') {
+            x += 7;
+        } else if (g == ':') {
+            x += 6;
+        } else if (g == 'A' || g == 'B') {
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            break;
+        }
+    }
+
+    if (G_IMPOSE->unk4C != 0) {
+        x = 0x1C2 - x;
+    } else {
+        x = 0x1E0 - x;
+    }
+    G_IMPOSE->unk80 = x;
+    for (i = 0; i < n; i++) {
+        s32 g = glyphs[i];
+        if (g >= 0 && g <= 9) {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 16, 15, D_00009988[g]);
+            } else {
+                func_00003A90(x, 5, 16, 15, D_000086C8[g]);
+            }
+            if (glyphs[i] == 1) {
+                x += 7;
+            } else if (glyphs[i] == 2) {
+                x += 11;
+            } else {
+                x += 12;
+            }
+        } else if (g == '/') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000AF18);
+            } else {
+                impBlit12(x, 5, D_0000AC48);
+            }
+            x += 7;
+        } else if (g == ':') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000B080);
+            } else {
+                impBlit12(x, 5, D_0000ADB0);
+            }
+            x += 6;
+        } else if (g == 'A') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000B9E8);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000B1E8);
+            }
+            x += 29;
+        } else if (g == 'B') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000BDE8);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000B5E8);
+            }
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            return;
+        }
+    }
+}
 
 extern u8 D_00004EA0[];
 extern const s32 D_00004D00[4];
