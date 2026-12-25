@@ -652,7 +652,41 @@ void func_0000EDB8(void *dst, s32 c, s32 n)
     }
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A310);
+/* move to the entry after the current one in the key's alternative lists */
+extern "C" void func_0000A310(s32 key)
+{
+    const char *s;
+    s32 found = 0;
+
+    if (D_0000F388 == 0) {
+        return;
+    }
+    if (D_0000F3B8[key].unk08 == 0) {
+        return;
+    }
+    for (s32 i = 0; !found && i < D_0000F3B8[key].altCount; i++) {
+        const char **alt = &D_0000F3B8[key].alt[i];
+
+        s = *alt;
+        if (s == NULL) {
+            return;
+        }
+        while (*(const u8 *)s != 0 && !found) {
+            if (sce_paf_private_strcmp(D_0000F388, s) == 0) {
+                s = func_0000E0B8(s);
+                if (*(const u8 *)s == 0) {
+                    s = *alt;
+                }
+                found = 1;
+            } else {
+                s = func_0000E0B8(s);
+            }
+        }
+    }
+    if (found) {
+        D_0000F388 = s;
+    }
+}
 
 s32 func_0000A478(s32 key, s32 prev)
 {
