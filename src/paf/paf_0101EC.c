@@ -92,20 +92,20 @@ extern "C" void func_000102CC(s32 *a0) {
 }
 
 s32 func_00010364(s32 *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    PafRbNode *temp_v0;
+    PafRbNode *temp_v0_2;
+    PafRbNode *var_a0;
+    PafRbNode *var_v0;
+    PafRbNode *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (PafRbNode *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *) ((PafRbNode *) var_a0)->left;
+        temp_v0 = (PafRbNode *) var_a0->left;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *) ((PafRbNode *) var_v1)->left;
+                temp_v0_2 = (PafRbNode *) var_v1->left;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1993,17 +1993,17 @@ extern "C" void func_00014B70(L13D30 *l, V13D30 **val) {
 }
 
 void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg2) {
-    s32 temp_v1;
+    PSJSValueImpl *temp_v1;
     void **temp_s1;
     struct Unk_func_00014C08_temp_s0 *temp_s0;
 
-    temp_s0 = *arg2;
+    temp_s0 = (struct Unk_func_00014C08_temp_s0 *)*arg2;
     temp_s1 = temp_s0->unk4;
     temp_v1 = temp_s0->unk8;
     *temp_s1 = temp_s0->unk0;
     ((struct PafDListNode *) temp_s0->unk0)->prev = (struct PafDListNode *) temp_s1;
-    if (temp_v1 != 0) {
-        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
+    if (__builtin_expect(temp_v1 != 0, 0)) {
+        temp_v1->DecRef();
     }
     PSJSHeap::private_free((void *)(temp_s0));
     *arg0 = temp_s1;
@@ -2044,12 +2044,12 @@ s32 func_00014EF0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F3E8;
 }
 
-s32 func_00014F04(s32 arg0, s32 arg1) {
+s32 func_00014F04(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F3E8) {
-        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2193,7 +2193,7 @@ s32 func_00015854(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F3F8;
 }
 
-s32 func_00015868(s32 arg0, s32 arg1) {
+s32 func_00015868(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
@@ -2366,7 +2366,7 @@ s32 func_00015EC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F404;
 }
 
-s32 func_00015ED4(s32 arg0, s32 arg1) {
+s32 func_00015ED4(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;

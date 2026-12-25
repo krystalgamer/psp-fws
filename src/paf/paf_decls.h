@@ -679,6 +679,11 @@ public:
     s32 w;
     s32 h;
 };
+class ImageBufExtent {
+public:
+    s32 w;
+    s32 h;
+};
 class ImageRect {
 public:
     ImageRect() {}
@@ -1019,8 +1024,12 @@ struct ImgStreamObj {
     virtual void v10();
 };
 struct ImgMember14 {
-    u8 data[0x14];
+    u32 unk00;
+    u32 unk04;
+    paf::ImageBufExtent ext08;
+    u32 unk10;
     ~ImgMember14();
+    paf::ImageBufExtent GetExt() const { return ext08; }
 };
 struct ImgOpVector {
     void **data;
@@ -1082,9 +1091,19 @@ public:
     paf::OpResizeType resizeType;
     s32 format;
 #if FW_VERSION == 100
-    u8 unk64[0x90 - 0x64];
+    ImageMode mode64;
+    s32 order68;
+    u8 unk6C[0x74 - 0x6C];
+    u16 align74;
+    u16 pad76;
+    u8 unk78[0x7C - 0x78];
+    ImageMode clutMode7C;
+    u8 unk80[0x90 - 0x80];
     ImgOpVector ops;
     u8 unk9C[4];
+    ImageMode GetCLUTMode() const { return clutMode7C; }
+    const paf::ImageExtent &GetExtent() const { return extent; }
+    paf::ImageBufExtent GetBufExt() const { return unk4.GetExt(); }
 #else
     u8 unk64[0xA0 - 0x64];
 #endif
@@ -2388,7 +2407,11 @@ struct Unk_func_0000EB14_0 {
 
 struct Unk_func_0000EB48_0 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::PhHandler *unk4;
+#else
     s32 unk4;
+#endif
     u8 pad8[0x8];
     s8 unk10;
     u8 unk11;
@@ -2431,7 +2454,11 @@ struct Unk_func_00014C08_1 {
 struct Unk_func_00014C08_temp_s0 {
     void *unk0;
     void **unk4;
+#ifdef __cplusplus
+    PSJSValueImpl *unk8;
+#else
     s32 unk8;
+#endif
 };
 
 struct Unk_func_00014D64_var_a0 {
@@ -9109,24 +9136,44 @@ M2C_UNK *func_00014A6C(void);
 void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg2);
 s32 func_00014DE0(s32, s32, s32);
 s32 func_00014EF0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00014F04(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00014F04(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_00014F38(void);
 void func_00015614(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 s32 func_00015854(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00015868(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00015868(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_0001589C(void);
 void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 *arg1, s32 arg2);
 void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 *arg1, s32 arg2);
 s32 func_00015EC0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00015ED4(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00015ED4(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_00015F08(void);
 void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2);
 void func_00015F64(struct Unk_func_00015F64_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00015FB4(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00015FC8(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00015FC8(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_00015FFC(void);
 s32 func_000166F0(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00016704(PSJSObject *arg0, s32 arg1);
+#else
 s32 func_00016704(s32 arg0, s32 arg1);
+#endif
 M2C_UNK *func_00016738(void);
 void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 *arg1, s32 arg2);
 void func_000172BC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
@@ -11431,10 +11478,10 @@ void func_000F5FF4(void *, float, float);
 void func_000F6018(void *arg0, s16 arg1, s16 arg2, void *arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_000F6050(void *, float, float);
 #if FW_VERSION == 100
-void *func_000F60AC(struct PafIvec4 *arg0, void *arg1);
+void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
 #if FW_VERSION == 100
-void *func_000F60FC(struct PafIvec4 *arg0, void *arg1);
+void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
 M2C_UNK func_000F6114(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000F614C(struct Unk_func_000F614C_0 *arg0);

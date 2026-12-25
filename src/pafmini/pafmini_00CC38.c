@@ -462,12 +462,12 @@ extern s32 D_000E15B8;
 extern "C" void func_0000EEF4(void **arg0) {
     s32 temp_v0;
     void *temp_s0;
-    void *temp_v1;
+    struct PafRefCountObj *temp_v1;
 
     sceKernelWaitSema(D_000E15B8, 1, 0);
-    temp_v1 = *arg0;
-    temp_v0 = ((struct PafRefCountObj *) temp_v1)->unk1C - 1;
-    ((struct PafRefCountObj *) temp_v1)->unk1C = temp_v0;
+    temp_v1 = (struct PafRefCountObj *)*arg0;
+    temp_v0 = temp_v1->unk1C - 1;
+    temp_v1->unk1C = temp_v0;
     if (temp_v0 == 0) {
         func_0000DDF4(&D_000E15AC, temp_v1);
         sceKernelSignalSema(D_000E15B8, 1);

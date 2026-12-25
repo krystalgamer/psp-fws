@@ -483,13 +483,13 @@ void Obj_7101C::Update() {
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0007101C);
 #endif
 
-s32 func_0007136C(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0007136C(struct PafClockLayout *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     if (arg1 != 0xE) {
-        var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
+        var_v0 = ((M2C_UNK) arg0->PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
-        ((struct PafMenuListObj *) arg0)->unk354 = arg2;
+        arg0->unk354 = arg2;
         func_00072EFC((Layout_72EFC *) arg0);
         var_v0 = 0;
     }

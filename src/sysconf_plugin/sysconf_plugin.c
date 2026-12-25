@@ -1116,7 +1116,7 @@ void func_000004C0(paf::View *view)
         break;
     case 0:
     default:
-        func_0000E6A4(&D_0001F31C);
+        func_0000E6A4((ScPageMgr *)&D_0001F31C);
         break;
     }
 }
@@ -7251,8 +7251,8 @@ void func_0000E680(SysconfPageMgr *mgr)
     mgr->PageManager::Exit();
 }
 
-void func_0000E6A4(void *arg0) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
+void func_0000E6A4(ScPageMgr *arg0) {
+    arg0->view->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 #endif
 
@@ -7271,7 +7271,7 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 #if FW_VERSION >= 102
 void func_00017694(ScPageMgr *obj, s32 arg1) {
     obj->unk30 = arg1;
-    ((paf::View *)obj->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
+    obj->view->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 #endif
 

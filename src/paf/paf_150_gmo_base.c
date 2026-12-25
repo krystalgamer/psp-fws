@@ -47,15 +47,15 @@ void func_0015A290(s32 *arg0) {
 }
 
 void func_0015A2A0(void **arg0) {
-    void *temp_v0;
-    void *var_v1;
+    struct PafGmoAttach *temp_v0;
+    struct PafGmoAttach *var_v1;
 
     if (arg0 != NULL) {
-        var_v1 = *arg0;
+        var_v1 = (struct PafGmoAttach *)*arg0;
         if (var_v1 != NULL) {
             do {
-                temp_v0 = ((struct PafGmoAttach *) var_v1)->next;
-                ((struct PafGmoAttach *) var_v1)->owner = NULL;
+                temp_v0 = (struct PafGmoAttach *)var_v1->next;
+                var_v1->owner = NULL;
                 var_v1 = temp_v0;
             } while (temp_v0 != NULL);
         }

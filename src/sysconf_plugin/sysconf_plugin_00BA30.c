@@ -963,13 +963,13 @@ void func_0000E680(SysconfPageMgr *mgr)
     mgr->PageManager::Exit();
 }
 
-void func_0000E6A4(void *arg0) {
-    ((paf::View *) (((ScPageMgr *)arg0)->view))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
+void func_0000E6A4(ScPageMgr *arg0) {
+    arg0->view->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 
 void func_00017694(ScPageMgr *obj, s32 arg1) {
     obj->unk30 = arg1;
-    ((paf::View *)obj->view)->PageOpen((const char *)&D_0001EE04, 0, 0);
+    obj->view->PageOpen((const char *)&D_0001EE04, 0, 0);
 }
 
 void func_0000E700(SysconfPageMgr *mgr)

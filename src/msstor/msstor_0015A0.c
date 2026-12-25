@@ -2577,7 +2577,7 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005684);
 s32 func_00005708(SceIoIob *iob, SceOff end) {
     u32 n;
 
-    n = func_00000288() - ((SceMSstorIoCtx *)iob->i_private)->dev->partStart;
+    n = func_00000288() - iob->i_private->dev->partStart;
     if ((end & 0x1FF) != 0) {
         return 0;
     }
@@ -2990,7 +2990,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         return 0x80220188;
     }
     sceKernelSetEventFlag(ctx->evf, 1);
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     sceKernelPowerLockForUser(0);
     switch (cmd) {
     case 0x02125801:
@@ -3055,7 +3055,7 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 
 #if FW_VERSION == 100
 s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
-    SceMSstorDev *dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    SceMSstorDev *dev = iob->i_private->dev;
 
     if (dev->mediaType2 & 0x40) {
         return 0x80220183;
@@ -3081,7 +3081,7 @@ s32 func_00006AC8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (*(s32 *)in != 1) {
         return 0x80220183;
     }
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     if (dev->mediaType2 & 0x40) {
         return 0x80220183;
     }
@@ -3100,7 +3100,7 @@ s32 func_00006BE8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (out == NULL || outlen < 4) {
         goto end;
     }
-    ret = sceMScmGetSlotPower(((SceMSstorIoCtx *)iob->i_private)->dev->hc, &pw);
+    ret = sceMScmGetSlotPower(iob->i_private->dev->hc, &pw);
     if (ret < 0) {
         goto end;
     }
@@ -3130,7 +3130,7 @@ s32 func_00006C70(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (v < 0) {
         return 0x80220183;
     }
-    return func_00007850(func_00006CD8(((SceMSstorIoCtx *)iob->i_private)->dev, v, flag));
+    return func_00007850(func_00006CD8(iob->i_private->dev, v, flag));
 }
 
 #if FW_VERSION < 201
@@ -3180,7 +3180,7 @@ s32 func_00006DFC(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (out == NULL || outlen < 4 || (k1IsUserMode() && (s32)((u32)out | ((u32)out + 4)) < 0)) {
         return 0x80220183;
     }
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     if (dev->writable == 0 || dev->wpSwitch == 1) {
         *(s32 *)out = 0;
     } else {
@@ -3195,7 +3195,7 @@ s32 func_00006E60(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (out == NULL || outlen < 4 || (k1IsUserMode() && (s32)((u32)out | ((u32)out + 4)) < 0)) {
         return 0x80220183;
     }
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     if (dev->wpSwitch == 1) {
         *(s32 *)out = 1;
     } else {
@@ -3211,7 +3211,7 @@ s32 func_00006EBC(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
         ret = 0x80220183;
     } else {
         ret = 0;
-        *(SceMScmHC **)out = ((SceMSstorIoCtx *)iob->i_private)->dev->hc;
+        *(SceMScmHC **)out = iob->i_private->dev->hc;
     }
     return ret;
 }
@@ -3225,7 +3225,7 @@ s32 func_00006F10(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     s32 writable;
     s32 blk;
 
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     p = out;
     r = 0;
     if (dev->mediaType2 & 0x40) {
@@ -3263,7 +3263,7 @@ s32 func_0000700C(s32 mode, SceIoIob *iob, s32 cmd, void *in, SceSize inlen, voi
     s32 ret;
 
     r = 0x80220183;
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     p = in;
     if (dev->mediaType2 & 0x40) {
         return r;
@@ -3296,7 +3296,7 @@ s32 func_00007108(s32 mode, SceIoIob *iob, s32 cmd, void *in, SceSize inlen, voi
     s32 r;
     s32 ret;
 
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     p = in;
     if (dev->mediaType2 & 0x40) {
         return 0x80220183;
@@ -3336,7 +3336,7 @@ s32 func_00007234(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     u8 *o;
     s32 ret;
 
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     if (out == NULL || outlen < 5 || (k1IsUserMode() && (s32)((u32)out | ((u32)out + 5)) < 0)) {
         ret = 0x80220183;
     } else {
@@ -3354,7 +3354,7 @@ s32 func_00007234(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
 s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev;
 
-    dev = ((SceMSstorIoCtx *)iob->i_private)->dev;
+    dev = iob->i_private->dev;
     if (out == NULL || outlen < 4 || (k1IsUserMode() && (s32)((u32)out | ((u32)out + 4)) < 0)) {
         return 0x80220183;
     }

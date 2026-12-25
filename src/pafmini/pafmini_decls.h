@@ -795,7 +795,11 @@ struct Unk_func_0000CBA8_0 {
 
 struct Unk_func_0000CBDC_0 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::PhHandler *unk4;
+#else
     s32 unk4;
+#endif
     u8 pad8[0x8];
     s8 unk10;
     u8 unk11;
@@ -2547,8 +2551,7 @@ struct PafFocusVt {
     u8 pad0[0xB8 + LAYOUT_201_P4];
     s32 (*SetFocus)(void *, void *, s32);
 };
-struct PafClockLayout {
-    u8 pad0[0x330];
+struct PafClockLayout : public paf::PhWidget {
     s32 unk330;
     u8 pad334[0x20];
     s32 unk354;
@@ -2579,10 +2582,17 @@ struct PafSlot8 {
     u8 pad0[0x8];
     s32 unk8;
 };
+#ifdef __cplusplus
+struct PafWidget360 : public paf::PhWidget {
+    u8 pad330[0x30 + LAYOUT_150_P4];
+    s32 unk360;
+};
+#else
 struct PafWidget360 {
     u8 pad0[0x360 + LAYOUT_150_P4];
     s32 unk360;
 };
+#endif
 struct PafFile {
     s32 mode;
     s32 fd;
@@ -4177,6 +4187,11 @@ public:
     s32 w;
     s32 h;
 };
+class ImageBufExtent {
+public:
+    s32 w;
+    s32 h;
+};
 }
 namespace paf { enum OpResizeType {}; enum ImageFormat {}; }
 namespace paf {
@@ -4695,8 +4710,12 @@ struct ImgStreamObj {
     virtual void v10();
 };
 struct ImgMember14 {
-    u8 data[0x14];
+    u32 unk00;
+    u32 unk04;
+    paf::ImageBufExtent ext08;
+    u32 unk10;
     ~ImgMember14();
+    paf::ImageBufExtent GetExt() const { return ext08; }
 };
 struct ImgOpVector {
     void **data;
@@ -4759,9 +4778,19 @@ public:
     paf::OpResizeType resizeType;
     s32 format;
 #if FW_VERSION == 100
-    u8 unk64[0x90 - 0x64];
+    ImageMode mode64;
+    s32 order68;
+    u8 unk6C[0x74 - 0x6C];
+    u16 align74;
+    u16 pad76;
+    u8 unk78[0x7C - 0x78];
+    ImageMode clutMode7C;
+    u8 unk80[0x90 - 0x80];
     ImgOpVector ops;
     u8 unk9C[4];
+    ImageMode GetCLUTMode() const { return clutMode7C; }
+    const paf::ImageExtent &GetExtent() const { return extent; }
+    paf::ImageBufExtent GetBufExt() const { return unk4.GetExt(); }
 #else
     u8 unk64[0xA0 - 0x64];
 #endif
@@ -7323,17 +7352,19 @@ M2C_UNK func_0003E584(M2C_UNK, M2C_UNK);
 void func_0003E5F0(void);
 void func_0003E610(void);
 #if defined(__cplusplus)
-void func_0003E7F0(s32 arg0, s32 arg1, bool arg2);
+void func_0003E7F0(paf::PhSPrim *arg0, s32 arg1, bool arg2);
+void func_0003E80C(paf::PhSPrim *arg0, s32 arg1, float arg2);
+void func_0003E828(paf::PhSPrim *arg0, s32 arg1, void *arg2);
+void func_0003E844(paf::PhSPrim *arg0, s32 arg1, bool *arg2);
+void func_0003E860(paf::PhSPrim *arg0, s32 arg1, float *arg2);
+void func_0003E87C(paf::PhSPrim *arg0, s32 arg1, void *arg2);
 #else
 void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2);
-#endif
 void func_0003E80C(void*arg0, s32 arg1, float arg2);
 void func_0003E828(void* arg0, s32 arg1, void* arg2);
-#ifdef __cplusplus
-void func_0003E844(void*arg0, s32 arg1, bool*arg2);
-#endif
 void func_0003E860(void*arg0, s32 arg1, float*arg2);
 void func_0003E87C(void *arg0, s32 arg1, void *arg2);
+#endif
 void func_0003E898(M2C_UNK **arg0);
 void func_0003E8A8(M2C_UNK **arg0);
 void func_0003E9F0(struct Unk_func_0001E1C8_0 *arg0);
@@ -7774,7 +7805,7 @@ void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
 #if FW_VERSION == 100
-void func_00056D1C(struct PafCameraLayout *arg0, float *arg1, float *arg2, float *arg3);
+void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION == 100
 void func_00056EE8(s32);
@@ -7942,7 +7973,11 @@ void func_0005C7F4(struct Unk_func_0005C7F4_0 *arg0);
 void func_0005C834(struct Unk_func_0005C834_0 *arg0);
 void func_0005C894(struct Unk_func_0005C894_0 *arg0);
 void func_0005C8C4(struct Unk_func_0005C8C4_0 *arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_0005C8E8(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_0005C8E8(s32 arg0, s32 arg1);
+#endif
 s32 func_0005C914(void);
 s32 func_0005C920(void);
 s32 func_0005CE3C(s32);
@@ -7999,7 +8034,11 @@ void func_000616AC(M2C_UNK **arg0);
 void func_000616D4(M2C_UNK **arg0);
 void func_00061A60(void *arg0);
 void func_00061A98(M2C_UNK **arg0);
+#ifdef __cplusplus
+s32 func_00061AC0(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_00061AC0(s32 arg0, s32 arg1);
+#endif
 s32 func_00061AEC(void);
 void func_00061EF4(M2C_UNK **arg0);
 void func_00061F1C(M2C_UNK **arg0);
@@ -8217,7 +8256,11 @@ void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
 s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 void func_00070054(struct PafClockLayout *arg0);
+#ifdef __cplusplus
+void func_00070260(paf::PhWidget *arg0);
+#else
 void func_00070260(s32 arg0);
+#endif
 s32 func_0007028C(s32);
 #ifdef __cplusplus
 s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
@@ -8282,7 +8325,11 @@ s32 func_00070C30(paf::PhWidget *arg0, s32 arg1);
 s32 func_00070C30(s32 arg0, s32 arg1);
 #endif
 s32 func_00070C5C(void);
+#ifdef __cplusplus
+s32 func_0007136C(struct PafClockLayout *arg0, s32 arg1, s32 arg2);
+#else
 s32 func_0007136C(void *arg0, s32 arg1, s32 arg2);
+#endif
 #if FW_VERSION == 100
 s32 func_000719FC(void *, int, int, void *);
 #else
@@ -8441,7 +8488,11 @@ s32 func_000767DC(struct PafWidgetLayout *arg0);
 void func_000767EC(struct PafWidgetLayout *arg0);
 void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1);
 #endif
+#ifdef __cplusplus
+s32 func_00076888(paf::PhWidget *arg0, s32 arg1);
+#else
 s32 func_00076888(s32 arg0, s32 arg1);
+#endif
 s32 func_000768B4(void);
 s32 func_000768C0(void);
 void func_000775C0(void *arg0, s32 arg1);

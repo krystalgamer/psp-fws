@@ -98,7 +98,9 @@ struct ViewNode {
 };
 
 struct ViewNodeHolder {
-    u8 pad0[0xEC];
+    u8 pad0[0x50];
+    s32 resource;
+    u8 pad54[0xEC - 0x54];
     ViewNode *node;
 };
 #endif
@@ -3403,12 +3405,14 @@ struct CamSub_PO {
     s32 h;
 };
 
-struct PhCamera_PO {
-    u8 pad0[0x420];
+struct PhCamera_PO : public paf::PhCamera {
+    u8 pad33C[0x420 - sizeof(paf::PhCamera)];
     CamSub_PO sub;
     u8 pad454[0x490 - 0x420 - sizeof(CamSub_PO)];
-    inline PhCamera_PO(void *p, void *a) {
-        func_00056A48(this, p, a);
+    static inline PhCamera_PO *Create(void *p, void *a) {
+        void *m = operator new(0x490);
+        func_00056A48(m, p, a);
+        return (PhCamera_PO *)m;
     }
 };
 
@@ -3438,13 +3442,13 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
     if (id != 0) {
         func_00002464((s32)((u8 *)scene + 4), (const char *)id);
     }
-    PhCamera_PO *cam = new PhCamera_PO(scene, 0);
+    PhCamera_PO *cam = PhCamera_PO::Create(scene, 0);
     s32 w = 480;
     s32 h = 272;
-    ((paf::PhWidget *)cam)->SetPos_ontimer(vec4(0.0f, 0.0f, D_000D1918, D_000D191C), 0);
-    ((paf::PhHandler *)cam)->KillTimerCB(0x1000001);
-    ((paf::PhWidget *)cam)->LookAt((paf::PhWidget *)scene, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
-    ((paf::PhCamera *)cam)->SetVirtualScreen((float)w, (float)h, D_000D1918);
+    cam->SetPos_ontimer(vec4(0.0f, 0.0f, D_000D1918, D_000D191C), 0);
+    cam->KillTimerCB(0x1000001);
+    cam->LookAt((paf::PhWidget *)scene, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    cam->SetVirtualScreen((float)w, (float)h, D_000D1918);
     CamSub_PO *sub = &cam->sub;
     sub->v10 = vec4(0.0f, 0.0f, 0.0f, D_000D191C);
     sub->w = w;
@@ -4074,7 +4078,7 @@ struct View_86DC {
     void *f50;
     u8 pad54[0x94];
     u8 fE8[4];
-    void ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6);
+    void ParseNode(void *a1, paf::PhHandler *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6);
 };
 
 struct Str_8918;
@@ -4086,7 +4090,7 @@ PSJSValue func_00008E78(void *, void *);
 PSJSValue func_0001ADF8(void *, void *);
 }
 
-void View_86DC::ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6) {
+void View_86DC::ParseNode(void *a1, paf::PhHandler *a2, s32 a3, void *a4, s32 a5, Node_86DC *a6) {
     switch (a6->type) {
     case 0x400: {
         void *str;
@@ -4096,11 +4100,11 @@ void View_86DC::ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86D
             s32 kind = func_00008918(this, (const char *)str, (Str_8918 *)&s0, (Str_8918 *)&s1);
             if (kind == 1) {
                 s32 cb = func_00009178((paf::View *)this, s1.data);
-                ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)a1);
+                a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)a1);
             } else if (kind == 2) {
                 PSJSValue v0 = func_00008E78(this, a1);
                 PSJSValue v1 = func_0001ADF8(&this->fE8, (void *)s1.data);
-                ((PSJSValue *)(&v0))->SetAttr(*(const psjsname *)(a4), *(const PSJSValue *)(&v1));
+                v0.SetAttr(*(const psjsname *)(a4), *(const PSJSValue *)(&v1));
             }
         }
         break;
@@ -4109,7 +4113,7 @@ void View_86DC::ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86D
         s32 val;
         func_0003419C((u8 *)this->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
-            ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005518, (void *)val);
+            a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005518, (void *)val);
         }
         break;
     }
@@ -4117,7 +4121,7 @@ void View_86DC::ParseNode(void *a1, void *a2, s32 a3, void *a4, s32 a5, Node_86D
         s32 val;
         func_0003419C((u8 *)this->f50, (u8 *)a6, (u32 *)&val);
         if (val != 0) {
-            ((paf::PhHandler *)a2)->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000055A4, (void *)val);
+            a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000055A4, (void *)val);
         }
         break;
     }
@@ -4205,7 +4209,7 @@ void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag
         PafDispatchLock lk;
         s32 table;
         s32 node;
-        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+        if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
             PAF_Resource_DOMGetNodeFirstChild(table, &node);
             while (node != 0) {
                 paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
@@ -4231,7 +4235,7 @@ void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag)
         PafDispatchLock lk;
         s32 table;
         s32 node;
-        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+        if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
             PAF_Resource_DOMGetNodeFirstChild(table, &node);
             while (node != 0) {
                 paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
@@ -5053,17 +5057,17 @@ s32 func_00011C40(void *, u32, void *, u32);
 }
 
 struct ClutRC_A614 {
-    Clut_A614 *ptr;
-    ClutRC_A614(Clut_A614 *p) {
-        ((void (*)(ClutRC_A614 *, Clut_A614 *))func_0000AC40)(this, p);
+    paf::SurfaceCLUT *ptr;
+    ClutRC_A614(paf::SurfaceCLUT *p) {
+        ((void (*)(ClutRC_A614 *, paf::SurfaceCLUT *))func_0000AC40)(this, p);
     }
     ~ClutRC_A614() {
         if (ptr != 0 && --ptr->refCount <= 0) {
-            ptr->v04();
+            delete ptr;
         }
     }
-    ClutRC_A614 &operator=(Clut_A614 *p) {
-        ((void (*)(ClutRC_A614 *, Clut_A614 *))func_0000ACD8)(this, p);
+    ClutRC_A614 &operator=(paf::SurfaceCLUT *p) {
+        ((void (*)(ClutRC_A614 *, paf::SurfaceCLUT *))func_0000ACD8)(this, p);
         return *this;
     }
 };
@@ -5081,13 +5085,13 @@ struct View_A614 {
 };
 
 #define LOAD_IMG_BODY(self, img, tex) do { \
-    ImgExt_A614 ext; ImgExt_A614 ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
-    ImgAttr_A614 *attr = &(img)->attr; \
-    paf::Image::ImageBuffer ib = ((paf::Image *)(img))->ToBuffer(true); \
+    paf::ImageExtent ext; paf::ImageExtent ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
+    ImgAttr_A614 *attr = (ImgAttr_A614 *)&(img)->extent; \
+    paf::Image::ImageBuffer ib = (img)->ToBuffer(true); \
     u16 align = attr->align48; \
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
-    ImgBufExt_A614 bext = (img)->GetBufExt(); \
+    paf::ImageBufExtent bext = (img)->GetBufExt(); \
     new (mem) paf::Surface( \
         (self)->unk1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000AC60)(&(tex), (paf::Surface *)mem); \
@@ -5097,39 +5101,39 @@ struct View_A614 {
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
     s->Copy(0, ib.a, (ImageOrder)order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
-        paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
+        paf::Image::ImageBuffer cb = (img)->ToCLUTBuffer(true); \
         if (cb.a != 0) { \
             ClutRC_A614 clut(0); \
             switch ((img)->GetCLUTMode()) { \
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (paf::SurfaceCLUT *)cmem; } \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (paf::SurfaceCLUT *)cmem; } \
                 break; \
             } \
             if (clut.ptr != 0) { \
-                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
+                clut.ptr->Copy(cb.a); \
             } \
             (tex).ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut); \
         } \
     } \
     if ((img) != 0) { \
-        ((paf::Image *)(img))->~Image(); \
+        (img)->~Image(); \
         operator delete((img)); \
     } \
 } while (0)
 
 #define LOAD_IMG_BODY5(self, img, tex) do { \
-    ImgExt_A614 ext; ImgExt_A614 ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
-    ImgAttr_A614 *attr = &(img)->attr; \
-    paf::Image::ImageBuffer ib = ((paf::Image *)(img))->ToBuffer(true); \
+    paf::ImageExtent ext; paf::ImageExtent ext_tmp = (img)->GetExtent(); ext = ext_tmp; \
+    ImgAttr_A614 *attr = (ImgAttr_A614 *)&(img)->extent; \
+    paf::Image::ImageBuffer ib = (img)->ToBuffer(true); \
     u16 align = attr->align48; \
     void *mem = operator new(0x78); \
     ImageMode mode = attr->mode38; \
-    ImgBufExt_A614 bext = (img)->GetBufExt(); \
+    paf::ImageBufExtent bext = (img)->GetBufExt(); \
     new (mem) paf::Surface( \
         (self)->unk1B4, ext.w, ext.h, mode, (ImageOrder)2, false, bext.h); \
     ((void (*)(void *, paf::Surface *))func_0000AC60)(&(tex), (paf::Surface *)mem); \
@@ -5139,19 +5143,19 @@ struct View_A614 {
     s32 pitch = ((rowBytes + align - 1) / align) * align; \
     s->Copy(0, ib.a, (ImageOrder)order, pitch); \
     if ((u32)(attr->mode38 - 4) < 4) { \
-        paf::Image::ImageBuffer cb = ((paf::Image *)(img))->ToCLUTBuffer(true); \
+        paf::Image::ImageBuffer cb = (img)->ToCLUTBuffer(true); \
         if (cb.a != 0) { \
             ClutRC_A614 clut(0); \
             switch ((img)->GetCLUTMode()) { \
             case 0: \
             case 1: \
             case 2: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 1); clut = (paf::SurfaceCLUT *)cmem; } \
+                if (clut.ptr != 0) clut.ptr->Copy(cb.a); \
                 break; \
             case 3: \
-                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (Clut_A614 *)cmem; } \
-                if (clut.ptr != 0) ((paf::SurfaceCLUT *)clut.ptr)->Copy(cb.a); \
+                { void *cmem = operator new(0x28); new (cmem) paf::SurfaceCLUT((self)->unk1B4, (ImageMode)(img)->GetCLUTMode(), (u32)cb.b >> 2); clut = (paf::SurfaceCLUT *)cmem; } \
+                if (clut.ptr != 0) clut.ptr->Copy(cb.a); \
                 break; \
             } \
  \
@@ -5159,7 +5163,7 @@ struct View_A614 {
         } \
     } \
     if ((img) != 0) { \
-        ((paf::Image *)(img))->~Image(); \
+        (img)->~Image(); \
         operator delete((img)); \
     } \
 } while (0)
@@ -5200,7 +5204,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v
     case 0:
     case 1:
     case 4: {
-        Img_A614 *img = (Img_A614 *)paf::Image::Open(buf, size, 0, (paf::ImageFormat)func_0000A590(data->fmt));
+        paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat)func_0000A590(data->fmt));
         LOAD_IMG_BODY(self, img, tex);
         break;
     }
@@ -5226,7 +5230,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v
             gimBuf = buf;
             gimSize = size;
         }
-        Img_A614 *img = (Img_A614 *)paf::Image::OpenGIM(gimBuf, gimSize);
+        paf::Image *img = paf::Image::OpenGIM(gimBuf, gimSize);
         LOAD_IMG_BODY5(self, img, tex);
         break;
     }
@@ -6972,7 +6976,7 @@ void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
 }
 
 void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
-    ((paf::PhHandler *) (arg0->unk4))->paf::PhHandler::KillTimerCB(0x3039);
+    arg0->unk4->KillTimerCB(0x3039);
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
