@@ -94,8 +94,9 @@ typedef struct UsbbdEpRec {
     SceUsbdDeviceReq *tail;
 } UsbbdEpRec;
 
+struct UsbbdConfig;
 typedef struct UsbbdDescRef {
-    u8 *desc;
+    struct UsbbdConfig *desc;
 } UsbbdDescRef;
 
 /* bus driver state (.data) */
@@ -325,7 +326,7 @@ s32 func_000026E8(s32 n);
 void func_00002808(UsbbdEpRec *rec, s32 status);
 s32 func_0000293C(s32 size, void *args);
 s32 func_00002A48(s32 size, void *args);
-s32 func_00002DC8(u8 *desc);
+s32 func_00002DC8(UsbbdConfig *desc);
 s32 func_00002E4C(s32, s32, s32, s32);
 s32 func_00002E80(s32 n);
 s32 func_00002F64(s32, s32, s32, s32);

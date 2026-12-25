@@ -747,10 +747,10 @@ s32 func_00001790(void) {
     u32 size;
     u8 *buf;
 
-    size = USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength) + 12;
+    size = USBBD_ALIGN64(g_usbbd.unk108->desc->wTotalLength) + 12;
     if (g_usbbd.unk100 != NULL) {
-        size = USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength) + 12
-             + USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk100->desc)->wTotalLength) + 12;
+        size = USBBD_ALIGN64(g_usbbd.unk108->desc->wTotalLength) + 12
+             + USBBD_ALIGN64(g_usbbd.unk100->desc->wTotalLength) + 12;
     }
     g_usbbd.unk180 = sceKernelCreateFpl("SceUsbGetDescData", 1, 0x100, size, 1, NULL);
     if (g_usbbd.unk180 < 0) {
@@ -765,10 +765,10 @@ s32 func_00001790(void) {
         return -1;
     }
     g_usbbd.unk11C = buf;
-    buf += usbbdAlign64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength);
+    buf += usbbdAlign64(g_usbbd.unk108->desc->wTotalLength);
     if (g_usbbd.unk100 != NULL) {
         g_usbbd.unk118 = buf;
-        buf += usbbdAlign64(((UsbbdConfig *)g_usbbd.unk100->desc)->wTotalLength);
+        buf += usbbdAlign64(g_usbbd.unk100->desc->wTotalLength);
     }
     g_usbbd.unk114 = buf;
     buf += 12;
@@ -1649,10 +1649,10 @@ s32 sceUsbWaitCancel(void) {
 INCLUDE_ASM("nonmatchings/usb", sceUsbWaitCancel);
 #endif
 
-s32 func_00002DC8(u8 *desc) {
+s32 func_00002DC8(UsbbdConfig *desc) {
     s32 i;
 
-    for (i = 0; i < desc[4]; i++) {
+    for (i = 0; i < desc->bNumInterfaces; i++) {
         if (func_00001E20(i, -1, desc) < 0) {
             return -1;
         }
@@ -3781,9 +3781,9 @@ s32 func_00006B4C(void) {
             u32 alt = (*(volatile u32 *)0xBD800408 & 0xF00) >> 8;
             SceUsbdDriver *drv;
             if (g_usbbd.speed == 2) {
-                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk100->desc);
+                func_00001E20(iface, alt, g_usbbd.unk100->desc);
             } else {
-                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk108->desc);
+                func_00001E20(iface, alt, g_usbbd.unk108->desc);
             }
             for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
                 SceUsbdInterface *intf = drv->interface;
