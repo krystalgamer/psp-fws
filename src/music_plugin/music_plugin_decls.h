@@ -1135,31 +1135,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0005F880 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
-class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
-public:
-    Class_0005F880();
-    Class_0005F880(const void *arg1);
-    virtual ~Class_0005F880();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-#else
-class Class_0005F880 : public Class_00060928 {
-public:
-    virtual ~Class_0005F880();
-};
-#endif
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00060938 is data (vptr = label - 8 + 8) */
 class Class_00060938 {
 public:
@@ -1622,6 +1597,57 @@ public:
 #endif
 
 #if FW_VERSION == 100
+extern "C" {
+void func_0004BF4C(s32 *arg0, s32 arg1);
+void func_0004BF5C(s32 arg0);
+void func_00056BCC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00056BE4(s32 arg0);
+}
+struct MuSub4BF4C {
+    s32 v;
+    MuSub4BF4C(s32 a) { func_0004BF4C(&v, a); }
+    ~MuSub4BF4C() { func_0004BF5C((s32) &v); }
+};
+struct MuSub56BCC {
+    s32 v[3];
+    MuSub56BCC(s32 a, s32 b, s32 c) { func_00056BCC((MusicMainObj *) v, a, b, c); }
+    ~MuSub56BCC() { func_00056BE4((s32) v); }
+};
+/* vtable _ZTV14Class_0005F880 is data (vptr = label - 8 + 8) */
+class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
+public:
+    Class_00060948 m08;
+    Class_0005FDF0 m406C;
+    Class_0005FE00 m4078;
+    Class_00060540_2 m4084;
+    Class_00060530 m40B0;
+    Class_00060588 m40CC;
+    Class_00060578 m40DC;
+    MuSub4BF4C m40EC;
+    Class_000608F0 m40F0;
+    Class_00060938 m4110;
+    Class_00060928 m4148;
+    s32 m4180;
+    Class_0005F880();
+    Class_0005F880(const void *arg1);
+    virtual ~Class_0005F880();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+#else
+class Class_0005F880 : public Class_00060928 {
+public:
+    virtual ~Class_0005F880();
+};
+#endif
+
+#if FW_VERSION == 100
 /* vtable _ZTV14Class_0005FD60 is data */
 class Class_0005FD60 {
 public:
@@ -1732,26 +1758,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
-class Class_00060968 : public Class_00061168, public Class_000610F0 {
-#else
-class Class_00060968 : public Class_00061158 {
-#endif
-public:
-    virtual ~Class_00060968();
-#if FW_VERSION == 100
-    Class_00060968();
-    Class_00060968(s32 arg1);
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-#endif
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00061188 is data (vptr = label - 8 + 8) */
 class Class_00061188 {
 public:
@@ -1760,6 +1766,42 @@ public:
     Class_00061188();
     virtual ~Class_00061188();
 };
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_00060968 : public Class_00061168, public Class_000610F0 {
+public:
+    u8 pad0C[0x8];
+    Class_00060948 m14;
+    Class_0005FDF0 m4078;
+    Class_00060540_2 m4084;
+    MuSub4BF4C m40B0;
+    Class_000608F0 m40B4;
+    Class_00061188 m40D4;
+    Class_00061108 m40DC;
+    Class_00060938 m40E8;
+    Class_00061148 m4120;
+    Class_00060928 m4130;
+    Class_00061128 m4168;
+    MuSub56BCC m4178;
+    Class_00061158 m4184;
+    s32 m418C;
+    virtual ~Class_00060968();
+    Class_00060968();
+    Class_00060968(s32 arg1);
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+#else
+class Class_00060968 : public Class_00061158 {
+public:
+    virtual ~Class_00060968();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
