@@ -2358,7 +2358,7 @@ typedef struct {
 } WlanDev10A58;
 
 extern u8 D_0002A0C2;
-void func_00010FE8(void *dev);
+void func_00010FE8(SceWlanMac *mac);
 
 void func_00010A58(void *arg0)
 {
@@ -2387,7 +2387,7 @@ void func_00010A58(void *arg0)
                 }
             }
             sceKernelWaitSema(*(s32 *)(priv + 0x3C), 1, NULL);
-            func_00010FE8(dev);
+            func_00010FE8((SceWlanMac *)dev);
             if ((u8)(D_0002A0C2 % 6) == 0) {
                 msg = (u8 *)func_0000840C(dev->unkC0, 0x1C);
                 if (msg != NULL) {
@@ -2419,7 +2419,46 @@ void func_00010F6C(SceWlanMac *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00010FE8);
+/* big-endian word at 0x24 of the transmit packet; the group mask is the upper half */
+typedef union {
+    u32 word;
+    struct {
+        u16 flags;
+        u16 groupMask;
+    } h;
+} SceWlanTxGroupWord;
+
+void func_00010FE8(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync = mac->sync;
+    SceWlanRateTbl rates = D_000190F8;
+    u8 *f = sync->unk54;
+    s32 idx;
+    u32 ctl;
+    SceWlanTxGroupWord group;
+
+    if (mac->unk14A != 0 || mac->unk15C == 1) {
+        idx = mac->unk154 - 1;
+    } else {
+        idx = mac->unk14C;
+    }
+    if (mac->unkF0 != 0) {
+        __builtin_memcpy(&ctl, f + 4, 4);
+        ctl = __builtin_allegrex_wsbw(ctl);
+        ctl = (ctl & ~0xFF) | (u8)rates.r[mac->unk164[idx]];
+        ctl = __builtin_allegrex_wsbw(ctl);
+        __builtin_memcpy(f + 4, &ctl, 4);
+    }
+    if (mac->unkF0 != 0) {
+        __builtin_memcpy(&group, f + 0x24, 4);
+        group.word = __builtin_allegrex_wsbw(group.word);
+        group.h.groupMask = mac->unk14A;
+        if (mac->unk15C == 1) {
+            group.h.groupMask |= 1 << mac->unkD2;
+        }
+        group.word = __builtin_allegrex_wsbw(group.word);
+        __builtin_memcpy(f + 0x24, &group, 4);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_00013604);
 

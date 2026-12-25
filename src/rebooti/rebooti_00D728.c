@@ -22,10 +22,10 @@ static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     func_000107AC(1);
     ret = func_00011034(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->unk1BC);
     func_000107E4();
-    if (ret > 0) {
-        ret = 0;
+    if (ret < 0) {
+        return ret;
     }
-    return ret;
+    return 0;
 }
 
 s32 func_0000D728(LFlashDev *dev) {
@@ -190,7 +190,56 @@ INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_00014590);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00D728", D_000145A4);
 
-INCLUDE_ASM("nonmatchings/rebooti_00D728", func_0000DC64);
+u16 func_0000EC78(LFlashSegment *seg);
+s32 func_0000D46C(LFlashDev *dev, u32 pbn);
+
+s32 func_0000DC64(LFlashDev *dev, LFlashSegment *seg) {
+    u16 lbn;
+    u32 newPbn;
+    s32 ret;
+
+    if (seg->nFree == 0) {
+        Kprintf(D_00013E68, D_00013E88, "SegmentLbnConfirm", 0x7B4);
+        for (;;) {
+        }
+    }
+    for (lbn = seg->firstLbn; lbn < seg->maxLbn; lbn++) {
+        if (SegmentGetPbn(seg, lbn) == 0xFFFF) {
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = func_0000EC78(seg);
+            if (newPbn == 0xFFFF) {
+                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm", 0x7BF);
+                return 0x8001001C;
+            }
+            Kprintf("lflash.c:%s:Set LBN 0x%04x to PBN 0x%04x\n", "SegmentLbnConfirm", lbn, newPbn);
+            func_0000D46C(dev, newPbn);
+            func_000107AC(1);
+            func_00010488(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            func_000107E4();
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+            ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+            sp = dev->unk1BC;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            ret = WritePhysicalBlock(dev, ppn);
+            if (ret != 0) {
+                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm", 0x7CA);
+                return ret;
+            }
+            func_0000EBC8(seg, lbn, newPbn);
+            if (seg->nFree == 0) {
+                Kprintf("lflash.c:%s:There is no alternate block\n", "SegmentLbnConfirm");
+                return 0x80270001;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_0001064C(void);
 

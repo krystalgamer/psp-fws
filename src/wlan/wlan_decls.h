@@ -27,6 +27,15 @@ struct m_ext {
     struct mbuf *ext_prevref;   /* 0x48 */
 };
 
+struct pkthdr {
+    void *rcvif;                /* 0x00 */
+    s32 len;                    /* 0x04 */
+    struct mbuf *aux;           /* 0x08 */
+    s16 unkC;                   /* 0x0C rx info from the MAC */
+    s16 unkE;
+    u32 unk10;
+    u32 unk14[2];
+};
 struct mbuf {
     struct mbuf *m_next;        /* 0x00 */
     struct mbuf *m_nextpkt;     /* 0x04 */
@@ -34,25 +43,23 @@ struct mbuf {
     s32 m_len;                  /* 0x0C */
     s16 m_type;                 /* 0x10 */
     s16 m_flags;                /* 0x12 */
-    struct {
-        void *rcvif;            /* 0x14 */
-        s32 len;                /* 0x18 */
-        struct mbuf *aux;       /* 0x1C */
-        s16 unk20;              /* 0x20 rx info from the MAC */
-        s16 unk22;
-        u32 unk24;
-        u32 unk28[2];
-    } m_pkthdr;
     union {
-        struct m_ext MH_ext;    /* 0x30 (M_EXT) */
-        u8 MH_databuf[0x100 - 0x30];
+        struct {
+            struct pkthdr MH_pkthdr;    /* 0x14 (M_PKTHDR) */
+            union {
+                struct m_ext MH_ext;    /* 0x30 (M_EXT) */
+                u8 MH_databuf[0x100 - 0x30];
+            } MH_dat;
+        } MH;
+        u8 M_databuf[0x100 - 0x14];
     } M_dat;
 };
 typedef struct mbuf SceWlanMbuf;
 #define MT_DATA 1
 #define M_PKTHDR 0x0002
-#define m_ext M_dat.MH_ext
-#define m_dat M_dat.MH_databuf
+#define m_pkthdr M_dat.MH.MH_pkthdr
+#define m_ext M_dat.MH.MH_dat.MH_ext
+#define m_dat M_dat.MH.MH_dat.MH_databuf
 #define M_EXT 0x0001
 #define M_CLUSTER 0x0008
 #define MSIZE 0x100

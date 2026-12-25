@@ -786,7 +786,74 @@ struct mbuf *func_0000E5A4(s32 type, struct rt_addrinfo *rtinfo, char *data, s32
 	return (m);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000E704);
+s32 func_0000EACC(s32 af, struct walkarg *w, s32 type);
+
+s32 func_0000E704(s32 *name, s32 namelen, void *where, SceSize *given, void *new, SceSize newlen)
+{
+	struct radix_node_head *rnh;
+	int i, s, error = EINVAL;
+	u8 af;
+	struct walkarg w;
+
+	if (new)
+		return (EPERM);
+	if (namelen != 3)
+		return (EINVAL);
+	af = name[0];
+	w.w_tmemneeded = 0;
+	w.w_tmemsize = 0;
+	w.w_tmem = NULL;
+
+again:
+	/* we may return here if a later [re]alloc of the t_mem buffer fails */
+	if (w.w_tmemneeded) {
+		w.w_tmem = sceNetMallocInternal(w.w_tmemneeded);
+		if (w.w_tmem == NULL)
+			return (ENOMEM);
+		w.w_tmemsize = w.w_tmemneeded;
+		w.w_tmemneeded = 0;
+	}
+	w.w_op = name[1];
+	w.w_arg = name[2];
+	w.w_given = *given;
+	w.w_needed = 0 - w.w_given;
+	w.w_where = where;
+
+	s = _sce_pspnet_spllock();
+	switch (w.w_op) {
+
+	case NET_RT_DUMP:
+	case NET_RT_FLAGS:
+		for (i = 1;;) {
+			if ((rnh = rt_tables[i]) && (af == 0 || af == i) &&
+			    (error = (*rnh->rnh_walktree)(rnh, func_0000E928, &w)))
+				goto done;
+			if (++i > AF_MAX)
+				goto done;
+		}
+
+	case NET_RT_IFLIST:
+		error = func_0000EACC(af, &w, w.w_op);
+	}
+done:
+	_sce_pspnet_splunlock(s);
+
+	/* check to see if we couldn't allocate memory with NOWAIT */
+	if (error == ENOBUFS && w.w_tmem == 0 && w.w_tmemneeded)
+		goto again;
+
+	if (w.w_tmem)
+		sceNetFreeInternal(w.w_tmem);
+	w.w_needed += w.w_given;
+	if (where) {
+		*given = w.w_where - (char *)where;
+		if (*given < w.w_needed)
+			return (ENOSPC);
+	} else {
+		*given = (11 * w.w_needed) / 10;
+	}
+	return (error);
+}
 
 #if FW_VERSION < 201
 s32 func_0000E928(struct rtentry *rt, void *v){
@@ -860,7 +927,73 @@ s32 func_0000E928(struct rtentry *rt, void *v){
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000EACC);
+s32 func_0000EACC(s32 af, struct walkarg *w, s32 type)
+{
+	struct ifnet *ifp;
+	struct ifaddr *ifa;
+	struct rt_addrinfo info;
+	int error = 0;
+	TAILQ_HEAD(, ifnet) ifnet;
+	int len;
+
+	_sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+	bzero_i(&info, sizeof(info));
+	for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+		if (w->w_arg && w->w_arg != ifp->if_index)
+			continue;
+		ifa = ifp->if_addrlist.tqh_first;
+		info.rti_info[RTAX_IFP] = ifa->ifa_addr;
+		switch (type) {
+		case NET_RT_IFLIST:
+			error = func_0000DF08(RTM_IFINFO, &info, 0, w, &len);
+			break;
+		}
+		if (error)
+			return (error);
+		info.rti_info[RTAX_IFP] = 0;
+		if (w->w_where && w->w_tmem && w->w_needed <= 0) {
+			switch (type) {
+			case NET_RT_IFLIST: {
+				struct if_msghdr *ifm;
+
+				ifm = (struct if_msghdr *)w->w_tmem;
+				ifm->ifm_index = ifp->if_index;
+				ifm->ifm_flags = ifp->if_flags;
+				ifm->ifm_data = ifp->if_data;
+				ifm->ifm_addrs = info.rti_addrs;
+				bcopy(ifm, w->w_where, len);
+				w->w_where += len;
+				break;
+			}
+			}
+		}
+		goto next;
+		while (ifa != 0) {
+			if (af && af != ifa->ifa_addr->sa_family)
+				goto next;
+			info.rti_info[RTAX_IFA] = ifa->ifa_addr;
+			info.rti_info[RTAX_NETMASK] = ifa->ifa_netmask;
+			info.rti_info[RTAX_BRD] = ifa->ifa_dstaddr;
+			if ((error = func_0000DF08(RTM_NEWADDR, &info, 0, w, &len)))
+				return (error);
+			if (w->w_where && w->w_tmem && w->w_needed <= 0) {
+				struct ifa_msghdr *ifam;
+
+				ifam = (struct ifa_msghdr *)w->w_tmem;
+				ifam->ifam_index = ifa->ifa_ifp->if_index;
+				ifam->ifam_flags = ifa->ifa_flags;
+				ifam->ifam_metric = ifa->ifa_metric;
+				ifam->ifam_addrs = info.rti_addrs;
+				bcopy(w->w_tmem, w->w_where, len);
+				w->w_where += len;
+			}
+next:
+			ifa = ifa->ifa_list.tqe_next;
+		}
+		info.rti_info[RTAX_IFA] = info.rti_info[RTAX_NETMASK] = info.rti_info[RTAX_BRD] = 0;
+	}
+	return (0);
+}
 
 s32 raw_attach(struct socket *so, s32 proto) {
     struct rawcb *rp = (struct rawcb *)so->so_pcb;

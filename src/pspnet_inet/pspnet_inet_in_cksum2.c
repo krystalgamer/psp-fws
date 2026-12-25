@@ -848,7 +848,7 @@ void ip_init(void) {
     ip_id_seq = sceNetGetSystemClockSec();
     ipintrq.ifq_maxlen = D_0002E7C4;
     TAILQ_INIT(&in_ifaddrhead);
-    in_ifaddrhashtbl = (struct in_ifaddr **)_sce_pspnet_hashinit(0x1FD, &D_0002F540);
+    in_ifaddrhashtbl = (struct in_ifaddrhashhead *)_sce_pspnet_hashinit(0x1FD, &D_0002F540);
     if (ip_mtudisc != 0) {
         ip_mtudisc_timeout_q = (struct rttimer_queue *)func_0000D188(ip_mtudisc_timeout);
     }
@@ -938,7 +938,7 @@ void ip_input(struct mbuf *m) {
         return;
 
     downmatch = 0;
-    for (ia = in_ifaddrhashtbl[ip->ip_dst.s_addr % 509]; ia != NULL; ia = ia->ia_hash.le_next) {
+    for (ia = in_ifaddrhashtbl[ip->ip_dst.s_addr % 509].lh_first; ia != NULL; ia = ia->ia_hash.le_next) {
         if (ia->ia_addr.sin_addr.s_addr == ip->ip_dst.s_addr) {
             if ((ia->ia_ifp->if_flags & 1) != 0)
                 break;
@@ -1284,13 +1284,6 @@ struct ip_timestamp_15adc {
         ipt_oflw:4;
 } __attribute__((packed));
 
-union mbuf_dat_15adc {
-    struct {
-        struct ifnet *rcvif;
-    } pkthdr;
-    char databuf[16];
-};
-
 s32 func_00015ADC(struct mbuf *m) {
     struct ip *ip = mtod(m, struct ip *);
     u8 *cp, *cp0;
@@ -1421,7 +1414,7 @@ s32 func_00015ADC(struct mbuf *m) {
                     goto bad;
                 }
                 D_0002E7CC.sin_addr = dst;
-                ia = ifatoia(ifaof_ifpforaddr((struct sockaddr *)&D_0002E7CC, ((union mbuf_dat_15adc *)&m->m_pkthdr)->pkthdr.rcvif));
+                ia = ifatoia(ifaof_ifpforaddr((struct sockaddr *)&D_0002E7CC, m->m_pkthdr.rcvif));
                 if (ia == 0)
                     continue;
                 bcopy(&ia->ia_addr.sin_addr, cp0, sizeof(struct in_addr));
@@ -1902,26 +1895,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_stripoptions);
 #endif
 
 #if FW_VERSION == 100
-union mbuf_pkthdr_ipo {
-    struct {
-        struct ifnet *rcvif;
-        s32 len;
-        void *aux;
-    } pkthdr;
-    char databuf[16];
-};
-#define MPKTHDR_IPO(m) (((union mbuf_pkthdr_ipo *)&(m)->m_pkthdr)->pkthdr)
-#define MGETHDR_IPO(m, how, type) do { \
-    (m) = sceNetMallocInternal(MSIZE); \
-    if (m) { \
-        (m)->m_type = (type); \
-        (m)->m_data = (u8 *)&(m)->m_ext; \
-        (m)->m_next = NULL; \
-        (m)->m_nextpkt = NULL; \
-        (m)->m_flags = M_PKTHDR; \
-        MPKTHDR_IPO(m).aux = NULL; \
-    } \
-} while (0)
 
 struct ip_bf {
     u8 ip_hl:4, ip_v:4;
@@ -2141,7 +2114,7 @@ sendit:
         mhlen = sizeof(struct ip);
         for (off = hlen + len; off < (u16)ip->ip_len; off += len) {
             s32 max_linkhdr;
-            MGETHDR_IPO(m, M_DONTWAIT, MT_HEADER);
+            MGETHDR(m, M_DONTWAIT, MT_HEADER);
             if (m == 0) {
                 D_0002D960.ips_odropped++;
                 error = 0x69;
@@ -2173,8 +2146,8 @@ sendit:
                 error = 0x69;
                 goto sendorfree;
             }
-            MPKTHDR_IPO(m).rcvif = (struct ifnet *)0;
-            MPKTHDR_IPO(m).len = mhlen + len;
+            m->m_pkthdr.rcvif = (struct ifnet *)0;
+            m->m_pkthdr.len = mhlen + len;
             mhip->ip_off = htons((u16)mhip->ip_off);
             mhip->ip_sum = 0;
             mhip->ip_sum = in_cksum(m, mhlen);
@@ -2184,8 +2157,8 @@ sendit:
 
         m = m0;
         sceNetMAdj(m, hlen + firstlen - (u16)ip->ip_len);
-        MPKTHDR_IPO(m).len = hlen + firstlen;
-        ip->ip_len = htons((u16)MPKTHDR_IPO(m).len);
+        m->m_pkthdr.len = hlen + firstlen;
+        ip->ip_len = htons((u16)m->m_pkthdr.len);
         ip->ip_off = htons((u16)(ip->ip_off | 0x2000));
         ip->ip_sum = 0;
         ip->ip_sum = in_cksum(m, hlen);
@@ -4190,13 +4163,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #define INADDR_ALLHOSTS_100 __builtin_allegrex_wsbw(0xe0000001)
 #define IN_CLASSA_NET_100 __builtin_allegrex_wsbw(0xff000000)
 
-union mbuf_dat_1a5a4 {
-    struct {
-        struct ifnet *rcvif;
-    } pkthdr;
-    char databuf[16];
-};
-
 static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
     struct router_info *rti;
     for (rti = rti_head; rti != NULL; rti = rti->rti_next) {
@@ -4216,7 +4182,7 @@ static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
 void func_0001A5A4(struct mbuf *m, ...) {
     s32 proto;
     s32 iphlen;
-    struct ifnet *ifp = ((union mbuf_dat_1a5a4 *)&m->m_pkthdr)->pkthdr.rcvif;
+    struct ifnet *ifp = m->m_pkthdr.rcvif;
     struct ip *ip = mtod(m, struct ip *);
     struct igmp *igmp;
     s32 minlen;

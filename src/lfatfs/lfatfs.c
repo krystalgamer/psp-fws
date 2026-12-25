@@ -6,6 +6,7 @@
 /* cflags: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
+#include "likely.h"
 #include "lfatfs_decls.h"
 
 /* SCE assert helper (lflash.c): the inlined __FILE__/__FUNCTION__ arguments end up in
@@ -4696,8 +4697,12 @@ static inline void dt_to_tm(const ScePspDateTime *dt, u8 *tm) {
     tm[6] = ((u16)(dt->year - 1980) < 128) ? (u8)dt->year : (u8)1980;
 }
 
+static inline u16 fat_get_le16(const u8 *p) {
+    return (p[1] << 8) | p[0];
+}
+
 static inline u16 tm_to_fat_date(const u8 *tm) {
-    return (u16)((((tm[6] | (tm[7] << 8)) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
+    return (u16)(((fat_get_le16(tm + 6) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
 }
 
 static inline u16 tm_to_fat_time(const u8 *tm) {
@@ -4726,7 +4731,7 @@ s32 func_0000464C(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
         ret = 0;
         goto detach;
     }
-    ret = func_000033EC(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    ret = func_000033EC(unit, node->entCluster, node->entOffset, ent, 0x20);
     if (ret < 0) {
         goto detach;
     }
@@ -4770,7 +4775,7 @@ s32 func_0000464C(SceIoIob *iob, const char *path, SceIoStat *stat, s32 bits) {
         ent[0x17] = t >> 8;
         ent[0x16] = t;
     }
-    ret = func_00005BE4(unit, *(u32 *)&node->pad44[0], *(u32 *)&node->pad44[4], ent, 0x20);
+    ret = func_00005BE4(unit, node->entCluster, node->entOffset, ent, 0x20);
     if (ret < 0) {
         goto detach;
     }
@@ -5437,7 +5442,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 func_00000FF8(UFatUnit *unit, s32 cluster);
-s32 func_00007884(UFatNode *node, s32 dirCluster, const void *name, s32 attr);
+s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name);
 
 static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
     UFatNode *node = D_0000D614;
@@ -5523,9 +5528,9 @@ s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParent
     if (outParentCluster != NULL) {
         *outParentCluster = parentClus;
     }
-    *(s32 *)&node->pad44[0] = parentClus;
-    *(s32 *)&node->pad44[4] = dirOff;
-    *(s32 *)&node->pad44[8] = lfnOff;
+    node->entCluster = parentClus;
+    node->entOffset = dirOff;
+    node->lfnCluster = lfnOff;
     if (!isRoot) {
         bcopy(ent, &node->dirent, 0x20);
         if (ent[0xB] & 0x10) {
@@ -5555,7 +5560,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", node_attach);
 
 #if FW_VERSION == 100
 
-s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outCluster, s32 *outOff, s32 attr) {
+s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *ent, s32 *outCluster, s32 *outOff, const char *name) {
     UFatNode *node;
     s32 ret;
 
@@ -5575,7 +5580,7 @@ s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *name, s32 *outClust
     } else {
         node->size = unit->rootEntries << 5;
     }
-    ret = func_00007884(node, dirCluster, name, attr);
+    ret = func_00007884(node, dirCluster, ent, name);
     if (ret >= 0) {
         node->pos -= 0x20;
         if (dirCluster != 0) {
@@ -5635,8 +5640,8 @@ s32 func_00006DFC(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
     UFatUnit *unit = node->unit;
-    s32 dirOff = *(s32 *)&node->pad44[4];
-    s32 dirClus = *(s32 *)&node->pad44[0];
+    s32 dirOff = node->entOffset;
+    s32 dirClus = node->entCluster;
     u8 *p = ent;
     s32 ret;
     u8 chk;
@@ -5657,10 +5662,10 @@ loop:
         if (dirClus == 0) {
             return 0;
         }
-        if (dirClus == *(s32 *)&node->pad44[8]) {
+        if (dirClus == node->lfnCluster) {
             return 0x80010005;
         }
-        dirClus = *(s32 *)&node->pad44[8];
+        dirClus = node->lfnCluster;
         dirOff = unit->clusterSize - 0x20;
     }
     if (dirClus == 0 && dirOff < 0x40) {
@@ -5692,7 +5697,61 @@ loop:
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+static inline void fat_store_le16(u8 *p, u32 v) {
+    p[0] = v;
+    p[1] = v >> 8;
+}
+
+static inline void node_set_entry_pos(UFatNode *node, const s32 *cluster, const s32 *offset) {
+    node->entCluster = *cluster;
+    node->entOffset = *offset;
+}
+
+s32 create_file(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster) {
+    u8 ent[0x20];
+    s32 cluster;
+    s32 offset;
+    const char *name;
+    const char *p;
+    UFatNode *node;
+    u8 *tm;
+    s32 ret;
+
+    bzero(ent, 0x20);
+    p = strrchr(path, '/');
+    if (unlikely(p != NULL)) {
+        name = p + 1;
+    } else {
+        name = path;
+    }
+    ent[0xB] = 0x20;
+    if (!(mode & 0x80)) {
+        ent[0xB] = 0x21;
+    }
+    tm = func_000065DC();
+    fat_store_le16(ent + 0x10, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0xE, tm_to_fat_time(tm));
+    ent[0xD] = tm[0];
+    fat_store_le16(ent + 0x12, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0x18, tm_to_fat_date(tm));
+    fat_store_le16(ent + 0x16, tm_to_fat_time(tm));
+    ret = add_direntry(unit, dirCluster, ent, &cluster, &offset, name);
+    if (ret < 0) {
+        return ret;
+    }
+    node = node_alloc_inline(unit, 0);
+    if (node == NULL) {
+        Kprintf("lfatfs.c:%s:Cannot allocate node.\n", "create_file");
+        return 0x80010018;
+    }
+    bcopy(ent, &node->dirent, 0x20);
+    iob->i_private = node;
+    node_set_entry_pos(node, &cluster, &offset);
+    node->size = 0;
+    return 0;
+}
+#elif FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/lfatfs", create_file);
 #endif
 
@@ -5710,7 +5769,7 @@ s32 func_00007274(UFatNode *node, s32 cluster) {
     u16 time;
     s32 ret;
 
-    ret = func_000033EC(unit, *(s32 *)&node->pad44[0], *(s32 *)&node->pad44[4], buf, 0x20);
+    ret = func_000033EC(unit, node->entCluster, node->entOffset, buf, 0x20);
     if (ret < 0) {
         return ret;
     }
@@ -5734,7 +5793,7 @@ s32 func_00007274(UFatNode *node, s32 cluster) {
         buf[0x14] = hi;
         buf[0x15] = hi >> 8;
     }
-    ret = func_00005BE4(unit, *(s32 *)&node->pad44[0], *(s32 *)&node->pad44[4], buf, 0x20);
+    ret = func_00005BE4(unit, node->entCluster, node->entOffset, buf, 0x20);
     return (ret < 0) ? ret : 0;
 }
 #elif FW_VERSION < 282
@@ -7762,10 +7821,10 @@ static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     sceNandLock(1);
     ret = sceNandWriteBlockWithVerify(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->spareBuf);
     sceNandUnlock();
-    if (ret > 0) {
-        ret = 0;
+    if (ret < 0) {
+        return ret;
     }
-    return ret;
+    return 0;
 }
 
 s32 func_00008C9C(LFlashDev *dev){
@@ -8178,7 +8237,56 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5D8);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5F8);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION == 100
+s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn);
+
+s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
+    u16 lbn;
+    u32 newPbn;
+    s32 ret;
+
+    if (seg->nFree == 0) {
+        lflashAssert(0, D_0000C56C, "SegmentLbnConfirm", 0x7B4);
+        return 0x8001001C;
+    }
+    for (lbn = seg->firstLbn; lbn < seg->maxLbn; lbn++) {
+        if (SegmentGetPbn(seg, lbn) == 0xFFFF) {
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = SegmentGetFreeBlock(seg);
+            if (newPbn == 0xFFFF) {
+                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm", 0x7BF);
+                return 0x8001001C;
+            }
+            Kprintf("lflash.c:%s:Set LBN 0x%04x to PBN 0x%04x\n", "SegmentLbnConfirm", lbn, newPbn);
+            ReadPhysicalBlock(dev, newPbn);
+            sceNandLock(1);
+            sceNandEraseBlock(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            sceNandUnlock();
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x80;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x60;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x10;
+            ((u8 *)dev->spareBuf)[0xB] = 0xFF;
+            sp = dev->spareBuf;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            ret = WritePhysicalBlock(dev, ppn);
+            if (ret != 0) {
+                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm", 0x7CA);
+                return ret;
+            }
+            SegmentSetLPEntry(seg, lbn, newPbn);
+            if (seg->nFree == 0) {
+                Kprintf("lflash.c:%s:There is no alternate block\n", "SegmentLbnConfirm");
+                return 0x80270001;
+            }
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentLbnConfirm);
 #endif
 

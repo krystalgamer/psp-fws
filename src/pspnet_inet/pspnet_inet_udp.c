@@ -2557,7 +2557,137 @@ s32 syn_cache_add(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th,
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", syn_cache_add);
 #endif
 
+#if FW_VERSION < 201
+s32 syn_cache_respond(struct syn_cache *sc, struct mbuf *m)
+{
+	u8 *optp;
+	int optlen, error;
+	u16 tlen;
+	struct ip *ip = NULL;
+	struct tcphdr *th;
+	u32 hlen;
+	s32 max_linkhdr;
+	struct route *ro;
+
+	switch (sc->sc_src.sin_family) {
+	case AF_INET:
+		hlen = sizeof(struct ip);
+		ro = &sc->sc_route4;
+		break;
+	default:
+		if (m)
+			sceNetMFreem(m);
+		return EAFNOSUPPORT;
+	}
+
+	/* Compute the size of the TCP options. */
+	optlen = 4 + (sc->sc_request_r_scale != 15 ? 4 : 0) +
+	    ((sc->sc_flags & SCF_TIMESTAMP) ? TCPOLEN_TSTAMP_APPA : 0);
+
+	tlen = hlen + sizeof(struct tcphdr) + optlen;
+
+	/*
+	 * Create the IP+TCP header from scratch.
+	 */
+	if (m)
+		sceNetMFreem(m);
+	MGETHDR(m, M_DONTWAIT, MT_DATA);
+	if (m && tlen > MHLEN) {
+		MCLGET(m, M_DONTWAIT);
+		if ((m->m_flags & M_EXT) == 0) {
+			sceNetMFreem(m);
+			m = NULL;
+		}
+	}
+	if (m == NULL)
+		return (ENOBUFS);
+
+	/* Fixup the mbuf. */
+	sceNetIfhandle_lib_5FB31C72(&max_linkhdr, NULL, NULL, NULL);
+	m->m_data += max_linkhdr;
+	m->m_len = m->m_pkthdr.len = tlen;
+	m->m_pkthdr.rcvif = NULL;
+	memset(mtod(m, u8 *), 0, tlen);
+
+	switch (sc->sc_src.sin_family) {
+	case AF_INET:
+		ip = mtod(m, struct ip *);
+		ip->ip_dst = sc->sc_src.sin_addr;
+		ip->ip_src = sc->sc_dst.sin_addr;
+		ip->ip_p = 6;
+		th = (struct tcphdr *)(ip + 1);
+		th->th_dport = sc->sc_src.sin_port;
+		th->th_sport = sc->sc_dst.sin_port;
+		break;
+	default:
+		th = NULL;
+	}
+
+	th->th_seq = htonl(sc->sc_iss);
+	th->th_ack = htonl(sc->sc_irs + 1);
+	th->th_x2_off = (th->th_x2_off & 0xF) | (((sizeof(struct tcphdr) + optlen) >> 2) << 4);
+	th->th_flags = TH_SYN|TH_ACK;
+	th->th_win = htons(sc->sc_win);
+	/* th_sum already 0 */
+	/* th_urp already 0 */
+
+	/* Tack on the TCP options. */
+	optp = (u8 *)(th + 1);
+	*optp++ = TCPOPT_MAXSEG;
+	*optp++ = 4;
+	*optp++ = (sc->sc_ourmaxseg >> 8) & 0xff;
+	*optp++ = sc->sc_ourmaxseg & 0xff;
+
+	if (sc->sc_request_r_scale != 15) {
+		*((u32 *)optp) = htonl(TCPOPT_NOP << 24 |
+		    TCPOPT_WINDOW << 16 | TCPOLEN_WINDOW << 8 |
+		    sc->sc_request_r_scale);
+		optp += 4;
+	}
+
+	if (sc->sc_flags & SCF_TIMESTAMP) {
+		u32 *lp = (u32 *)(optp);
+		/* Form timestamp option as shown in appendix A of RFC 1323. */
+		*lp++ = htonl(TCPOPT_TSTAMP_HDR);
+		*lp++ = htonl(tcp_now);
+		*lp   = htonl(sc->sc_timestamp);
+		optp += TCPOLEN_TSTAMP_APPA;
+	}
+
+	/* Compute the packet's checksum. */
+	switch (sc->sc_src.sin_family) {
+	case AF_INET:
+		ip->ip_len = htons(tlen - hlen);
+		th->th_sum = 0;
+		th->th_sum = in_cksum(m, tlen);
+		break;
+	}
+
+	/*
+	 * Fill in some straggling IP bits.  Note the stack expects
+	 * ip_len to be in host order, for convenience.
+	 */
+	switch (sc->sc_src.sin_family) {
+	case AF_INET:
+		ip->ip_len = tlen;
+		ip->ip_ttl = D_0002E7B0;
+		/* XXX tos? */
+		break;
+	}
+
+	switch (sc->sc_src.sin_family) {
+	case AF_INET:
+		error = ip_output(m, sc->sc_ipopts, ro,
+		    (ip_mtudisc ? IP_MTUDISC : 0), NULL);
+		break;
+	default:
+		error = EAFNOSUPPORT;
+	}
+	return (error);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", syn_cache_respond);
+#endif
 
 void syn_cache_init(void) {
     s32 i;
