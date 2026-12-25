@@ -366,13 +366,13 @@ s32 func_0001BEB4(Class_0009BCC8 *arg0) {
 #endif
 
 #if FW_VERSION == 260
-s32 func_0000A8DC(s32 arg0) {
-    func_0000A92C(arg0, 0, ((MusicMainObj *)arg0)->unk30 - 1);
+s32 func_0000A8DC(MusicMainObj *arg0) {
+    func_0000A92C((s32) arg0, 0, arg0->unk30 - 1);
     return 0;
 }
 
-s32 func_0000A904(s32 arg0) {
-    func_0000AA60(arg0, 0, ((MusicMainObj *)arg0)->unk40 - 1);
+s32 func_0000A904(MusicMainObj *arg0) {
+    func_0000AA60((s32) arg0, 0, arg0->unk40 - 1);
     return 0;
 }
 

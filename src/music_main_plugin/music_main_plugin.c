@@ -542,7 +542,7 @@ void func_00000A28(void) {
     s32 temp_s1;
 
     temp_s1 = func_0003B2F8((s32) &D_00098FA0);
-    if (((MusicMainObj *)D_000A4274)->unk28 != 5) {
+    if (D_000A4274->unk28 != 5) {
 
     } else {
         func_000359A4((s32) &D_00099100, (s32) D_000A4274);
@@ -598,7 +598,7 @@ s32 func_00000AC0(void) {
     s32 var_a0;
 
     var_a0 = 0;
-    if ((D_000A4250 != NULL) && (((MusicFlags *)D_000A4250)->unk14 != 0) && (D_000BD79C == 0)) {
+    if ((D_000A4250 != NULL) && (D_000A4250->unk14 != 0) && (D_000BD79C == 0)) {
         var_a0 = D_000BE580 == 0;
     }
     return var_a0;
@@ -636,7 +636,7 @@ s32 func_00000AC0(void) {
     s32 var_a0;
 
     var_a0 = 0;
-    if ((D_000A4250 != NULL) && (((MusicFlags *)D_000A4250)->unk14 != 0) && (D_000BE588 == 0)) {
+    if ((D_000A4250 != NULL) && (D_000A4250->unk14 != 0) && (D_000BE588 == 0)) {
         var_a0 = D_000BE580 == 0;
     }
     return var_a0;
@@ -1014,7 +1014,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_0000225C);
 #if FW_VERSION == 260
 void func_0000190C(s32 arg0) {
     if (arg0 == 0) {
-        if (((MusicFlags *)D_0009A130)->unk14 == 0) {
+        if (D_0009A130->unk14 == 0) {
 
         } else {
             func_00000AB8();
@@ -1732,7 +1732,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004550);
 s32 func_00004740(void) {
     if (scePowerIsPowerOnline() != 1) {
 
-    } else if ((D_000A4250 != NULL) && (((MusicFlags *)D_000A4250)->unk14 != 0)) {
+    } else if ((D_000A4250 != NULL) && (D_000A4250->unk14 != 0)) {
         sceKernelPowerTick(0);
     }
     return 0xF4240;
