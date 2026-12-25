@@ -145,10 +145,10 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
     return 0;
 }
 
-s32 func_00005148(void *o, u8 flag) {
-    void *q = ((SuPageCtx *)o)->list;
-    paf::PhXmList *p = (paf::PhXmList *)(((SuPageCtx *)q)->list);
-    Class_00020098Ex *c = (Class_00020098Ex *)((SuPageCtx *)q)->pageMgr;
+s32 func_00005148(SuPageCtx *o, u8 flag) {
+    SuPageCtx *q = (SuPageCtx *)o->list;
+    paf::PhXmList *p = q->list;
+    Class_00020098Ex *c = (Class_00020098Ex *)q->pageMgr;
     s32 idx;
     void *obj;
     s32 job;
@@ -401,12 +401,12 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 extern const float D_0001F9A8;
 
-s32 func_00005970(void *arg0, void *arg1) {
-    s32 x = ((SuWidget *)(arg1))->unk1CC;
-    func_00002EE4((paf::PhWidget *) x, ((SuListPage *)(arg0))->ctx, 0);
-    ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
+s32 func_00005970(void *arg0, paf::PhWidget *arg1) {
+    paf::PhWidget *x = arg1->parent;
+    func_00002EE4(x, ((SuListPage *)(arg0))->ctx, 0);
+    arg1->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);
+    arg1->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);
 }
 
 void func_000059E4(void *arg0) {

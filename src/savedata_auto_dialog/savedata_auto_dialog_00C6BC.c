@@ -245,7 +245,7 @@ extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v,
     *out = (Rc_00003B4C *)surf;
     paf::Surface *s = (paf::Surface *)out->ptr;
     ImageOrder order = info->order;
-    s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+    s32 rowBytes = ((s->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
     s->Copy(0, ibuf.ptr, order, rowBytes);
     ImageMode mode = info->mode;
     if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
@@ -1250,7 +1250,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) obj->unk1C)->vC();
+    r = obj->unk1C->vC();
     if (r != 0) {
         return r;
     }
@@ -1258,7 +1258,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
     func_0000E9F8((SdSaveEntry *)(obj->unk1C));
@@ -1567,8 +1567,8 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    void *w = ((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
-    s32 idx = ((paf::PhXmList *)w)->itemCount != 0 ? ((paf::PhXmList *)w)->curIndex : -1;
+    paf::PhXmList *w = (paf::PhXmList *)((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
+    s32 idx = w->itemCount != 0 ? w->curIndex : -1;
     s32 n = idx - ((SdJobView *) *it)->unk10;
     it.advance(n);
     return *it;
