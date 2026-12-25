@@ -198,10 +198,12 @@ static inline void impFill(s32 x, s32 y, s32 width, s32 height)
     s32 i;
     s32 j;
     u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
-    for (j = 0; j < height; j++) {
+    for (j = 0;;) {
         for (i = 0; i < width / 4; i++)
             *dst++ = fill;
         dst += (G_IMPOSE->stride - width) / 4;
+        if (++j >= height)
+            return;
     }
 }
 
@@ -211,10 +213,12 @@ static inline void impBlit(s32 x, s32 y, s32 width, s32 height, const void *buf)
     const u64 *src = (const u64 *)buf;
     s32 i;
     s32 j;
-    for (j = 0; j < height; j++) {
+    for (j = 0;;) {
         for (i = 0; i < width / 4; i++)
             *dst++ = *src++;
         dst += (G_IMPOSE->stride - width) / 4;
+        if (++j >= height)
+            return;
     }
 }
 #endif

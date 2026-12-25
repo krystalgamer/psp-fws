@@ -2237,7 +2237,141 @@ INCLUDE_ASM("nonmatchings/impose", func_0000255C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern u8 D_000062F8[];
+extern u8 D_000064F8[];
+extern u8 D_0000CFE8[];
+extern u8 D_0000F4B8[];
+extern u8 D_0000F918[];
+extern u8 D_0000FD78[];
+extern u8 D_00010A78[];
+extern u8 D_00010EF8[];
+extern u8 D_00011378[];
+extern u8 D_000117F8[];
+extern u8 D_00011BE8[];
+extern u8 D_00011FD8[];
+extern u8 D_000123C8[];
+extern u8 D_000139B8[];
+extern u8 D_00013CB8[];
+extern u8 D_00013FB8[];
+extern u8 D_000158B8[];
+extern u8 D_00015D78[];
+extern u8 D_00016238[];
+extern u8 D_000166F8[];
+extern u8 D_00016D28[];
+extern u8 D_00017358[];
+
+void func_00001650(void) {
+    s32 ret;
+    s32 frame;
+    const void *imgs[2];
+
+    if (G_IMPOSE->unk58 & 0x80000000) {
+        if (G_IMPOSE->unk6C & 0x80000000) {
+            return;
+        }
+        func_00000298(0xFF);
+        if (G_IMPOSE->unk18 == 0) {
+            func_00003A90(0xA0, 0x7E, 0xA0, 0x14, D_00013FB8);
+        } else {
+            func_00003A90(0xBC, 0x80, 0x68, 0x10, D_0000FD78);
+        }
+        G_IMPOSE->unk6C |= 0x80000000;
+        return;
+    }
+
+    ret = func_000040DC();
+    if (!(G_IMPOSE->unk6C & 8)) {
+        if (func_000042F0() == 0) {
+            return;
+        }
+    }
+    if (ret != 0) {
+        return;
+    }
+    if (G_IMPOSE->unk58 & 0x2000) {
+        ret = func_00003BE8();
+    }
+    if (ret != 0) {
+        return;
+    }
+
+    frame = G_IMPOSE->unkA8 % 60;
+    if (G_IMPOSE->unk18 == 0) {
+        if (!(G_IMPOSE->unk6C & 8)) {
+            impBlit(0xA6, 0x6F, 0x9C, 0x12, D_000123C8);
+            func_00003A90(0xB8, 0xFE, 0x10, 0x10, D_000064F8);
+            func_00003A90(0xC8, 0xFE, 0x18, 0x10, D_00013CB8);
+            func_00003A90(0x104, 0xFE, 0x10, 0x10, D_000062F8);
+            func_00003A90(0x114, 0xFE, 0x18, 0x10, D_000139B8);
+            G_IMPOSE->unk6C |= 8;
+        } else {
+            if (G_IMPOSE->unk5C != 0) {
+                if (frame < 32) {
+                    imgs[0] = D_00015D78;
+                } else if (frame < 36) {
+                    imgs[0] = D_00016238;
+                } else if (frame < 56) {
+                    imgs[0] = D_000158B8;
+                } else {
+                    imgs[0] = D_00016238;
+                }
+                imgs[1] = D_000166F8;
+            } else {
+                if (frame < 32) {
+                    imgs[1] = D_00016D28;
+                } else if (frame < 36) {
+                    imgs[1] = D_00017358;
+                } else if (frame < 56) {
+                    imgs[1] = D_000166F8;
+                } else {
+                    imgs[1] = D_00017358;
+                }
+                imgs[0] = D_000158B8;
+            }
+            func_00003A90(0xC0, 0x92, 0x20, 0x12, imgs[0]);
+            impBlit(0x102, 0x92, 0x2C, 0x12, imgs[1]);
+        }
+    } else {
+        if (!(G_IMPOSE->unk6C & 8)) {
+            func_00003A90(0x76, 0x70, 0xF8, 0x13, D_0000CFE8);
+            func_00003A90(0xBC, 0xFE, 0x10, 0x10, D_000064F8);
+            func_00003A90(0xCC, 0xFE, 0x28, 0xE, D_0000F918);
+            func_00003A90(0x10A, 0xFE, 0x10, 0x10, D_000062F8);
+            func_00003A90(0x11A, 0xFE, 0x28, 0xE, D_0000F4B8);
+            G_IMPOSE->unk6C |= 8;
+        } else {
+            if (G_IMPOSE->unk5C != 0) {
+                if (frame < 32) {
+                    imgs[0] = D_00010EF8;
+                } else if (frame < 36) {
+                    imgs[0] = D_00011378;
+                } else if (frame < 56) {
+                    imgs[0] = D_00010A78;
+                } else {
+                    imgs[0] = D_00011378;
+                }
+                imgs[1] = D_000117F8;
+            } else {
+                if (frame < 32) {
+                    imgs[1] = D_00011BE8;
+                } else if (frame < 36) {
+                    imgs[1] = D_00011FD8;
+                } else if (frame < 56) {
+                    imgs[1] = D_000117F8;
+                } else {
+                    imgs[1] = D_00011FD8;
+                }
+                imgs[0] = D_00010A78;
+            }
+            func_00003A90(0xBE, 0x92, 0x20, 0x12, imgs[0]);
+            impBlit(0x102, 0x92, 0x1C, 0x12, imgs[1]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_00001650);
+#endif
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
