@@ -2025,7 +2025,7 @@ void func_0000B248(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 350
 void func_0000B26C(struct Unk_func_0000B26C_0 *arg0, s32 arg1, s32 arg2) {
-    func_0000B2C8((s32) arg0, arg1, ((s32) ((paf::View *) (arg0->unk4))->paf::View::GetString((char const*) ((M2C_UNK*) ("msg_error_data_updated")))), arg2);
+    func_0000B2C8((s32) arg0, arg1, ((s32) arg0->unk4->GetString((char const*) ((M2C_UNK*) ("msg_error_data_updated")))), arg2);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B26C);
@@ -2035,35 +2035,23 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B2C8);
 
 #if FW_VERSION >= 350
 void func_0000B36C(struct Unk_func_0000B36C_0 *arg0, s32 id, float t, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *ud) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((paf::PhWidget *) temp_v0)->SetTimeout(id, t, cb, ud);
+    paf::PhWidget *temp_v0 = arg0->unk14;
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->SetTimeout(id, t, cb, ud);
     }
 }
 
 void func_0000B39C(struct Unk_func_0000B39C_0 *arg0, s32 id, float t, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *ud) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((paf::PhWidget *) temp_v0)->SetInterval(id, t, cb, ud);
+    paf::PhWidget *temp_v0 = arg0->unk14;
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->SetInterval(id, t, cb, ud);
     }
 }
 
 void func_0000B3CC(struct Unk_func_0000B3CC_0 *arg0, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB((int) (arg1));
+    paf::PhWidget *temp_v0 = arg0->unk14;
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->KillTimerCB((int) (arg1));
     }
 }
 #else

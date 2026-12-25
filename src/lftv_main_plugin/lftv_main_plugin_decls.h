@@ -1368,6 +1368,19 @@ struct Unk_func_00003388_0 {
 };
 
 struct Unk_func_00003388_temp_s0 {
+#ifdef __cplusplus
+    PSJSValueImpl *unk0;
+    PSJSValueImpl *unk4;
+    psjsname_impl *unk8;
+    psjsname_impl *unkC;
+    psjsname_impl *unk10;
+    psjsname_impl *unk14;
+    psjsname_impl *unk18;
+    psjsname_impl *unk1C;
+    psjsname_impl *unk20;
+    psjsname_impl *unk24;
+    psjsname_impl *unk28;
+#else
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -1379,6 +1392,7 @@ struct Unk_func_00003388_temp_s0 {
     s32 unk20;
     s32 unk24;
     s32 unk28;
+#endif
 };
 
 struct Unk_func_00003714_0 {
@@ -1633,12 +1647,20 @@ struct Unk_func_0000D7E4_0 {
 
 struct Unk_func_0000F02C_0 {
     u8 pad0[0x10];
+#ifdef __cplusplus
+    paf::PhHandler *unk10;
+#else
     s32 unk10;
+#endif
 };
 
 struct Unk_func_00010528_0 {
     u8 pad0[0x10];
+#ifdef __cplusplus
+    paf::PhHandler *unk10;
+#else
     s32 unk10;
+#endif
 };
 
 struct Unk_func_00011EA8_0 {
@@ -1649,7 +1671,11 @@ struct Unk_func_00011EA8_0 {
 
 struct Unk_func_000184AC_0 {
     u8 pad0[0x10];
+#ifdef __cplusplus
+    paf::PhHandler *unk10;
+#else
     s32 unk10;
+#endif
 };
 
 struct Unk_func_0001879C_temp_s0 {
@@ -1667,12 +1693,20 @@ struct Unk_func_0001BC84_0 {
 
 struct Unk_func_0001CAD0_0 {
     u8 pad0[0x10];
+#ifdef __cplusplus
+    paf::PhHandler *unk10;
+#else
     s32 unk10;
+#endif
 };
 
 struct Unk_func_0001ED54_0 {
     u8 pad0[0x10];
+#ifdef __cplusplus
+    paf::PhHandler *unk10;
+#else
     s32 unk10;
+#endif
 };
 
 struct Unk_func_00023318_temp_s0 {
@@ -3597,7 +3631,11 @@ s32 _ZN14Class_0005D9C0D2Ev(s32);
 void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
 s32 _ZN14Class_0005DAA0D2Ev(s32 arg0);
 M2C_UNK func_00000000(...);
+#ifdef __cplusplus
+void func_00000168(paf::Module *arg0);
+#else
 void func_00000168(s32 arg0);
+#endif
 void func_0000035C(void);
 s32 func_000003C0(s32);
 s32 func_00000A88(void);
@@ -3687,7 +3725,7 @@ void func_00005D3C(LftvMainObj *arg0, s32 arg1);
 void func_00005D44(LftvMainObj *arg0, s32 arg1);
 void func_00005D4C(LftvMainObj *arg0, s32 arg1);
 void func_00005D54(LftvMainObj *arg0, s32 arg1);
-void func_00005D5C(void *arg0, s32 arg1);
+void func_00005D5C(LftvMainObj *arg0, s32 arg1);
 void func_00005D64(LftvMainObj *arg0, s32 * arg1);
 void func_00005DE8(LftvMainObj *arg0);
 void func_00005DFC(LftvMainObj *arg0);

@@ -2727,7 +2727,11 @@ void func_00004C14(void);
 s32 func_00005030(void);
 s32 func_00005050(void);
 void func_000053B0(void);
+#ifdef __cplusplus
+void func_00005824(paf::Module *arg0);
+#else
 void func_00005824(s32 arg0);
+#endif
 s32 func_00005878(s32);
 void func_00005964(struct Unk_func_00005964_0 *arg0);
 void func_00005B1C(s32 *arg0, s32 arg1);
@@ -2800,7 +2804,11 @@ void func_0000DE8C(s32 arg0, VideoMainObj *arg1);
 s32 func_0000DECC(s32, s32);
 M2C_UNK func_0000DF94(s32);
 s32 func_0000E084(s32);
+#ifdef __cplusplus
+void func_0000E700(paf::PhWidget *arg0, VideoMainObj *arg1);
+#else
 void func_0000E700(VideoMainObj *arg0, VideoMainObj *arg1);
+#endif
 s32 func_0000E750(s32);
 M2C_UNK func_0000EA6C(s32);
 void func_0000ECC0(VideoMainObj *arg0);
@@ -3522,7 +3530,7 @@ M2C_UNK func_0002CD38(s32);
 void func_0002CF60(struct Unk_func_0002CF60_0 *arg0);
 void func_0002CF6C(struct Unk_func_0002CF6C_0 *arg0);
 M2C_UNK func_0002D2D8(s32, M2C_UNK);
-s32 func_0002D754(s32 arg0);
+s32 func_0002D754(VideoMainObj *arg0);
 M2C_UNK func_0002D790(s32, M2C_UNK);
 M2C_UNK func_0002D8E8(s32, M2C_UNK);
 M2C_UNK func_0002DA40(...);

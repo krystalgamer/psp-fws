@@ -2503,7 +2503,7 @@ void func_00019544(s32 arg0, s32 arg1) {
 }
 
 Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
-    ((PArr_00018B30 *) &items)->PushBack((s32) new Class_00025068(name2, (s32) this));
+    items.PushBack((s32) new Class_00025068(name2, (s32) this));
     ScanDir();
     SortItems();
 }

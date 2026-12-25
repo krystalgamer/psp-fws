@@ -3080,26 +3080,21 @@ void *func_00010D44(s32 arg0, s32 arg1) {
     s32 var_v0;
     void *temp_v0;
 
-    var_v0 = D_00045A98;
+    var_v0 = (s32) D_00045A98;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         new ((void *) (temp_v0)) Class_00041F30((int) (arg0), (int) (arg1));
-        D_00045A98 = (s32) temp_v0;
+        D_00045A98 = (VpObj10DC4 *) temp_v0;
         var_v0 = (s32) temp_v0;
     }
     return (void *) var_v0;
 }
 
 s32 func_00010DB8(s32 arg0) {
-    return D_00045A98;
+    return (s32) D_00045A98;
 }
 
 #if FW_VERSION == 100
-struct VpObj10DC4 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    u32 flags;
-};
 struct VpEv10DC4 {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -3108,11 +3103,11 @@ extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *timer, int id, void
     if (((VpEv10DC4 *) timer)->unk1C != 2) return;
     if (D_00045A98 == 0) return;
     if (id == 0x3000008) {
-        ((VpObj10DC4 *) D_00045A98)->flags |= 2;
-        ((VpObj10DC4 *) D_00045A98)->v6();
+        D_00045A98->flags |= 2;
+        D_00045A98->v6();
     } else if (id == 0x3000009) {
-        ((VpObj10DC4 *) D_00045A98)->flags |= 8;
-        ((VpObj10DC4 *) D_00045A98)->v7();
+        D_00045A98->flags |= 8;
+        D_00045A98->v7();
     }
 }
 #else

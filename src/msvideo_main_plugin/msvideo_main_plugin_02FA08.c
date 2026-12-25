@@ -874,7 +874,7 @@ s32 func_00036254(struct Unk_func_00036254_0 *arg0) {
 s32 func_00036254(struct Unk_func_00036254_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((MsVideoMainObj *)arg0)->unk7E4;
+    temp_v0 = arg0->unk7E4;
     if (temp_v0 >= 0) {
         sceIoClose(temp_v0);
     }

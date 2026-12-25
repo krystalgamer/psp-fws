@@ -906,6 +906,12 @@ typedef struct __attribute__((packed)) SfTable {
     u32 dataTable;          /* 0xC */
     u32 count;
 } SfTable;
+typedef struct __attribute__((packed)) SfEntry {
+    SfIndexEntry *unk0;
+    u32 name;
+    u32 value;              /* 0x8 */
+    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
+} SfEntry;
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
     SfTable *table;
@@ -916,15 +922,9 @@ typedef struct __attribute__((packed)) SfFile {
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
     u8 unk20[0x14];
-    u32 entries;            /* 0x34 */
+    SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
-typedef struct __attribute__((packed)) SfEntry {
-    SfIndexEntry *unk0;
-    u32 name;
-    u32 value;              /* 0x8 */
-    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
-} SfEntry;
 /* the key-lookup context of func_0001AB90 */
 typedef struct SfKeyCtx {
     const char *key;
@@ -2546,7 +2546,11 @@ void func_000001D0(paf::View *view);
 #endif
 void func_000002A0(void);
 void func_0000030C(void);
+#ifdef __cplusplus
+void func_00000348(paf::Module *arg0);
+#else
 void func_00000348(s32 arg0);
+#endif
 void func_0000036C(M2C_UNK **arg0);
 void func_000003A8(M2C_UNK **arg0);
 #if FW_VERSION == 100

@@ -70,7 +70,7 @@ s32 module_stop(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0000015C(void) {
-    func_0000FDD4((s32) D_000205B0->host, D_000205AC, "page_listdata");
+    func_0000FDD4((s32) D_000205B0->host, (s32) D_000205AC, "page_listdata");
 }
 #endif
 
@@ -78,7 +78,7 @@ void func_0000015C(void) {
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F190);
 
 void func_0000015C(void) {
-    func_0000FDD4((s32) D_000205B0->host, D_000205AC, D_0001F190);
+    func_0000FDD4((s32) D_000205B0->host, (s32) D_000205AC, D_0001F190);
 }
 #endif
 
@@ -102,7 +102,7 @@ s32 func_000001C0(void) {
 
     } else {
         ((M2C_UNK (*)(s32))((SuVt *)(D_000205B0->vptr))->fn0C)((s32) D_000205B0);
-        func_000003B8(D_000205AC);
+        func_000003B8((s32) D_000205AC);
     }
     return 0;
 }
@@ -232,7 +232,7 @@ extern "C" const char D_0001F240[20] = "common_dialog_param";
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 
 void func_000001E4(paf::View *view) {
-    D_000205AC = (s32) view;
+    D_000205AC = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find(D_0001F230);
     if (sys != 0) {
         SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
@@ -243,7 +243,7 @@ void func_000001E4(paf::View *view) {
     }
     SuDlgParam *param;
     {
-        paf::View::Argument arg = ((paf::View *) D_000205AC)->GetArg(D_0001F240);
+        paf::View::Argument arg = D_000205AC->GetArg(D_0001F240);
         param = (SuDlgParam *) (s32) arg;
         SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
         s.~SuMem_00000464();
@@ -303,12 +303,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000404);
 #endif
 
 #if FW_VERSION < 350
-void func_00000440(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025774));
+void func_00000440(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00025774));
 }
 #else
-void func_00000440(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025CE8));
+void func_00000440(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00025CE8));
 }
 #endif
 
@@ -1888,7 +1888,7 @@ void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1) {
     if (arg0->unk9 == 0) {
 
     } else {
-        ((paf::View *) (((void *) paf::View::Find((char const*) ("system_plugin")))))->paf::View::PlaySound((char const*) ("snd_cancel"));
+        ((paf::View *) paf::View::Find("system_plugin"))->PlaySound("snd_cancel");
     }
     func_00012848(arg0->unk4->unkC, (s32) func_0000181C, (s32) arg0->unk4, 0, 0);
 }
@@ -2504,29 +2504,29 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001EB4);
 
 #if FW_VERSION >= 350
 void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
-    void **temp_a0;
+    struct Unk_Unk_func_000020F4_0_4 *temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_000245CC))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
-    func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
+    func_000082A4(((s32 (*)(struct Unk_Unk_func_000020F4_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
-    struct Unk_vt_func_00002084_temp_a0 **temp_a0;
+    struct Unk_Unk_func_000020F4_0_4 *temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_000245CC))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
-    func_000082A4((*temp_a0)->unk10(temp_a0));
+    func_000082A4(((s32 (*)(struct Unk_Unk_func_000020F4_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_000020F4(struct Unk_func_000020F4_0 * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000245E4))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000245E4))));
 }
 
 void func_00002134(struct Unk_func_00001DF0_0 *arg0, s32 arg1) {
@@ -2595,29 +2595,29 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002E28);
 
 #if FW_VERSION >= 350
 void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
-    void **temp_a0;
+    struct Unk_Unk_func_00003144_0_4 *temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_00024734))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
-    func_000082A4(((s32 (*)(void **))((SuVt *)(*temp_a0))->fn10)(temp_a0));
+    func_000082A4(((s32 (*)(struct Unk_Unk_func_00003144_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
-    struct Unk_vt_func_000030D4_temp_a0 **temp_a0;
+    struct Unk_Unk_func_00003144_0_4 *temp_a0;
 
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (((SuStateObj *)arg0->unk4)->unk04))->paf::View::GetString((char const*) (&D_00024734))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
-    func_000082A4((*temp_a0)->unk10(temp_a0));
+    func_000082A4(((s32 (*)(struct Unk_Unk_func_00003144_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_00003144(struct Unk_func_00003144_0 * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_0002474C))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_0002474C))));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003184);
@@ -2740,7 +2740,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000517C);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005474);
 
 void func_00005510(struct Unk_func_00005510_0 * arg0, VWStr *arg1) {
-    arg1->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000248A0))));
+    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000248A0))));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005550);
@@ -2756,7 +2756,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000058D0);
 void func_00005A4C(struct Unk_func_00005A4C_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::PageRoot((char const*) (&D_00024494)));
+    temp_v0 = ((s32) arg0->unk4->unk4->PageRoot((char const*) (&D_00024494)));
     if (temp_v0 != 0) {
         func_0000AAC8(temp_v0, (s32) arg0->unk4, 0);
     }

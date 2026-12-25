@@ -399,12 +399,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000030C);
 #endif
 
 #if FW_VERSION < 350
-void func_00000348(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00022E0C));
+void func_00000348(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00022E0C));
 }
 #else
-void func_00000348(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00023634));
+void func_00000348(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00023634));
 }
 #endif
 

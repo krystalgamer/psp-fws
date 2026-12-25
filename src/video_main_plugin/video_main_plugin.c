@@ -1295,12 +1295,12 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00005404);
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00005488);
 
 #if FW_VERSION < 350
-void func_00005824(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000569BC));
+void func_00005824(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000569BC));
 }
 #else
-void func_00005824(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00056BE8));
+void func_00005824(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00056BE8));
 }
 #endif
 

@@ -1211,7 +1211,7 @@ struct Unk_func_00015414_0 {
     u8 pad0[0x4];
     s32 unk4;
     u8 pad8[0x4];
-    void ****unkC;
+    NfWwwObj ****unkC;
     u8 pad10[0xB3C];
     NfPeerHost *peerHost;
     u8 padB50[4];
@@ -1255,6 +1255,7 @@ struct Unk_func_00018C78_1 {
     s32 unk0;
     M2C_UNK * unk4;
     M2C_UNK * unk8;
+    void *unkC;
 };
 
 struct Unk_func_00019784_0 {
@@ -1547,7 +1548,8 @@ struct Unk_func_00039AA8_1 {
 };
 
 struct Unk_func_00039C34_0 {
-    u8 pad0[0x8];
+    u8 pad0[0x4];
+    void *unk4;
     M2C_UNK * unk8;
     M2C_UNK * unkC;
 };
@@ -3761,7 +3763,7 @@ M2C_UNK func_000359CC(s32, s32);
 M2C_UNK func_00035A60(s32, s32);
 s32 func_00035AF4(struct Unk_func_00035AF4_0 *arg0, M2C_UNK arg1);
 void *func_00035BB8(s32, M2C_UNK, M2C_UNK);
-s32 func_00035CD4(NfWwwObj *obj);
+s32 func_00035CD4(struct Unk_func_00035AF4_0 *obj);
 void func_00035DFC(struct Unk_func_00035DFC_0 *arg0, s32 arg1);
 s32 func_000361AC(s32, s32, s32);
 s32 func_000362D0(struct Unk_func_000362D0_0 *arg0);

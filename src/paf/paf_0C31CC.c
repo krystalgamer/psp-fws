@@ -237,27 +237,38 @@ struct Ev_C33A0 {
     s32 Fn_000C33A0();
 };
 
-struct It_C33A0 {
-    Target_C33A0 **p;
-    It_C33A0(Target_C33A0 **p_) : p(p_) {}
-    ~It_C33A0() {}
-    It_C33A0 operator++(int) {
-        It_C33A0 tmp = *this;
-        p++;
-        return tmp;
-    }
-    bool operator==(const It_C33A0 &o) const { return p == o.p; }
+struct Scene_C3778 : public Target_C33A0 {
+    u8 pad4[0x330 - 4];
+    u32 f330;
+    u32 f334;
 };
 
-struct Vec_C33A0 {
-    Target_C33A0 **data;
-    u32 count;
-    It_C33A0 begin() { return It_C33A0(data); }
-    It_C33A0 end() { return It_C33A0(data + count); }
+struct SceneIter_C3778 {
+    Scene_C3778 **p;
+    inline SceneIter_C3778() {}
+    inline SceneIter_C3778(Scene_C3778 **q) : p(q) {}
+    inline ~SceneIter_C3778() {}
+    inline SceneIter_C3778 operator++(int) { SceneIter_C3778 t = *this; p++; return t; }
+    inline SceneIter_C3778 operator--(int) { SceneIter_C3778 t = *this; p--; return t; }
+    inline SceneIter_C3778 &operator+=(s32 n) { p += n; return *this; }
+    inline SceneIter_C3778 operator+(s32 n) const { SceneIter_C3778 t(*this); return t += n; }
+    inline Scene_C3778 *operator*() const { return *p; }
 };
 
-struct SceneVec_C3778;
+static inline SceneIter_C3778 operator-(const SceneIter_C3778 &a, s32 n) { return SceneIter_C3778(a.p - n); }
+static inline bool operator!=(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p != b.p; }
+static inline bool operator==(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p == b.p; }
+
+struct SceneVec_C3778 {
+    Scene_C3778 **data;
+    s32 size;
+    inline SceneIter_C3778 begin() { return SceneIter_C3778(data); }
+    inline SceneIter_C3778 end() { return SceneIter_C3778(data + size); }
+    inline SceneIter_C3778 erase(SceneIter_C3778 pos);
+};
+
 extern "C" {
+extern SceneVec_C3778 D_001A53DC;
 extern SceneVec_C3778 D_001A53EC;
 }
 
@@ -269,7 +280,7 @@ s32 Ev_C33A0::Fn_000C33A0() {
     if (((this->flags >> 20) & 1) && D_001A5400 != 0) {
         ret = ((Target_C33A0 *)D_001A53FC)->v10(this);
     } else if ((this->flags >> 21) & 1) {
-        for (It_C33A0 it = ((Vec_C33A0 *)&D_001A53EC)->begin(); !(it == ((Vec_C33A0 *)&D_001A53EC)->end()); it++) {
+        for (SceneIter_C3778 it = D_001A53EC.begin(); !(it == D_001A53EC.end()); it++) {
             Ev_C33A0 copy(*this);
             (*it.p)->v14(&copy);
             ret++;
@@ -346,48 +357,25 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C5BC);
 #endif
 
 #if FW_VERSION == 100
-struct Iter_6B2E4 {
-    void **p;
-    Iter_6B2E4() {}
-    Iter_6B2E4(void **q) : p(q) {}
-    Iter_6B2E4(const Iter_6B2E4 &o) : p(o.p) {}
-    ~Iter_6B2E4() {}
-    Iter_6B2E4 operator++(int) { Iter_6B2E4 t(*this); p++; return t; }
-    Iter_6B2E4 &operator+=(s32 n) { p += n; return *this; }
-    Iter_6B2E4 operator+(s32 n) const { Iter_6B2E4 t(*this); return t += n; }
-    bool operator==(const Iter_6B2E4 &o) const { return p == o.p; }
-    void *operator*() const { return *p; }
-};
-struct Vec_6B2E4 {
-    void **data;
-    s32 size;
-    Iter_6B2E4 begin() { return Iter_6B2E4(data); }
-    Iter_6B2E4 end() { return Iter_6B2E4(data + size); }
-    Iter_6B2E4 erase(Iter_6B2E4 pos);
-};
-
-struct SceneVec_C3778;
 struct RInsVec_C4094;
 struct RInsIt_C4094;
-extern Vec_6B2E4 D_001A53DC;
 extern "C" {
-extern SceneVec_C3778 D_001A53EC;
 void func_000C4040(s32 *);
 void func_000C4094(RInsVec_C4094 *, const RInsIt_C4094 &, RInsIt_C4094, RInsIt_C4094);
 void func_000D78D4(void *);
 }
 
 extern "C" void func_0006B2E4(void) {
-    ((void (*)(Vec_6B2E4 *))func_000C4040)((Vec_6B2E4 *)&D_001A53EC);
-    ((void (*)(Vec_6B2E4 *, Iter_6B2E4, Iter_6B2E4, Iter_6B2E4))func_000C4094)(
-        (Vec_6B2E4 *)&D_001A53EC,
-        ((Vec_6B2E4 *)&D_001A53EC)->begin(),
+    ((void (*)(SceneVec_C3778 *))func_000C4040)(&D_001A53EC);
+    ((void (*)(SceneVec_C3778 *, SceneIter_C3778, SceneIter_C3778, SceneIter_C3778))func_000C4094)(
+        &D_001A53EC,
+        D_001A53EC.begin(),
         D_001A53DC.begin(),
         D_001A53DC.end());
-    for (Iter_6B2E4 it = ((Vec_6B2E4 *)&D_001A53EC)->begin(); !(it == ((Vec_6B2E4 *)&D_001A53EC)->end()); it++) {
+    for (SceneIter_C3778 it = D_001A53EC.begin(); !(it == D_001A53EC.end()); it++) {
         func_000D78D4(*it);
     }
-    for (Iter_6B2E4 it = ((Vec_6B2E4 *)&D_001A53EC)->begin(); !(it == ((Vec_6B2E4 *)&D_001A53EC)->end()); it++) {
+    for (SceneIter_C3778 it = D_001A53EC.begin(); !(it == D_001A53EC.end()); it++) {
         ((void (*)(s32))func_0011E438)(2);
         ((void (*)(void))func_0011D80C)();
         func_000EEDD0((Unk_vt_func_000EEDD0_arg0 **)(*it));
@@ -423,34 +411,6 @@ struct Hook_C3778 {
     inline void v10() { ((void (*)(Hook_C3778 *))vtbl[0x10 / 4])(this); }
     inline void v14() { ((void (*)(Hook_C3778 *))vtbl[0x14 / 4])(this); }
 };
-
-struct Scene_C3778 {
-    u8 pad0[0x330];
-    u32 f330;
-    u32 f334;
-};
-
-struct SceneIter_C3778 {
-    Scene_C3778 **p;
-    inline SceneIter_C3778() {}
-    inline SceneIter_C3778(Scene_C3778 **q) : p(q) {}
-    inline ~SceneIter_C3778() {}
-    inline SceneIter_C3778 operator++(int) { SceneIter_C3778 t = *this; p++; return t; }
-    inline SceneIter_C3778 operator--(int) { SceneIter_C3778 t = *this; p--; return t; }
-    inline Scene_C3778 *operator*() const { return *p; }
-};
-
-static inline SceneIter_C3778 operator-(const SceneIter_C3778 &a, s32 n) { return SceneIter_C3778(a.p - n); }
-static inline bool operator!=(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p != b.p; }
-static inline bool operator==(const SceneIter_C3778 &a, const SceneIter_C3778 &b) { return a.p == b.p; }
-
-struct SceneVec_C3778 {
-    Scene_C3778 **data;
-    s32 size;
-    inline SceneIter_C3778 begin() { return SceneIter_C3778(data); }
-    inline SceneIter_C3778 end() { return SceneIter_C3778(data + size); }
-};
-extern "C" SceneVec_C3778 D_001A53EC;
 
 extern "C" void func_000C3778(void) {
     if (D_0013907C == 0) {
@@ -593,20 +553,20 @@ struct VecC3B90 {
         return ((IterC3B90<int> (*)(VecC3B90 *, IterC3B90<int>, IterC3B90<int>))func_000C4258)(this, pos, pos + 1);
     }
 };
-inline Iter_6B2E4 Vec_6B2E4::erase(Iter_6B2E4 pos) {
-    return ((Iter_6B2E4 (*)(Vec_6B2E4 *, Iter_6B2E4, Iter_6B2E4))func_000C4258)(this, pos, pos + 1);
+inline SceneIter_C3778 SceneVec_C3778::erase(SceneIter_C3778 pos) {
+    return ((SceneIter_C3778 (*)(SceneVec_C3778 *, SceneIter_C3778, SceneIter_C3778))func_000C4258)(this, pos, pos + 1);
 }
 extern "C" s32 func_000C3B90(s32 a0);
 extern "C" s32 func_000C3B90(s32 a0) {
     if (a0 >= D_001A53DC.size) return 0;
-    Iter_6B2E4 it = D_001A53DC.begin() + a0;
+    SceneIter_C3778 it = D_001A53DC.begin() + a0;
     D_001A53DC.erase(it);
     return 1;
 }
 
 extern "C" s32 func_000C3C00(void *a0) {
-    for (Iter_6B2E4 it = D_001A53DC.begin(); !(it == D_001A53DC.end()); it++) {
-        if (*it == a0) {
+    for (SceneIter_C3778 it = D_001A53DC.begin(); !(it == D_001A53DC.end()); it++) {
+        if ((void *)*it == a0) {
             D_001A53DC.erase(it);
             return 1;
         }

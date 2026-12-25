@@ -819,15 +819,15 @@ INCLUDE_ASM("nonmatchings/sircs", func_00001830);
 #endif
 
 #if FW_VERSION == 271
-s32 func_000011F8(void *arg0) {
+s32 func_000011F8(SircsCtx *arg0) {
     s32 temp_v0;
 
-    if (((SircsCtx *)arg0)->unk4C == 0) {
+    if (arg0->unk4C == 0) {
         func_000019C0();
         temp_v0 = sceKernelSetAlarm(0x64U, (s32) &func_00002044, arg0);
-        ((SircsCtx *)arg0)->unk4C = temp_v0;
+        arg0->unk4C = temp_v0;
         if (temp_v0 < 0) {
-            ((SircsCtx *)arg0)->unk4C = 0;
+            arg0->unk4C = 0;
         }
     }
     return 0;
@@ -835,15 +835,15 @@ s32 func_000011F8(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
-s32 func_000011F8(void *arg0) {
+s32 func_000011F8(SircsCtx *arg0) {
     s32 temp_v0;
 
-    if (((SircsCtx *)arg0)->unk48 == 0) {
+    if (arg0->unk48 == 0) {
         func_000019C0();
         temp_v0 = sceKernelSetAlarm(0x64U, (s32) &func_00002044, arg0);
-        ((SircsCtx *)arg0)->unk48 = temp_v0;
+        arg0->unk48 = temp_v0;
         if (temp_v0 < 0) {
-            ((SircsCtx *)arg0)->unk48 = 0;
+            arg0->unk48 = 0;
         }
     }
     return 0;

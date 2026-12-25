@@ -27,16 +27,6 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    s32 unk0;
-    s32 (*txStart)(s32 addr, u8 *buf, s32 size);
-    s32 (*txEnd)(u32 status);
-    s32 (*rxStart)(s32 addr, s32 size);
-    s32 (*rxEnd)(u32 status, u8 *buf, s32 size);
-    s32 (*txRxStart)(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, s32 rxSize);
-    s32 (*txRxEnd)(u32 status, u8 *rxBuf, s32 rxSize);
-} SceI2cDebugHandlers;
-
 s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     u32 outBits;
     s32 ret;
@@ -50,7 +40,7 @@ s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
         return ret;
     }
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txStart(addr, buf, size);
+        D_000015B0.unk8->txStart(addr, buf, size);
     }
     func_000012BC();
     while (*(volatile u32 *)0xBE200008 & 0x8000) {
@@ -76,7 +66,7 @@ s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     sceKernelDisableIntr(12);
     ret = (*(u16 *)&D_000015B0.unk14 & 0x20) ? (s32)0x803F4900 : 0;
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txEnd(*(u16 *)&D_000015B0.unk14);
+        D_000015B0.unk8->txEnd(*(u16 *)&D_000015B0.unk14);
     }
     *(volatile u32 *)0xBE20001C = 0;
     while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -100,7 +90,7 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
         return ret;
     }
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->rxStart(addr, size);
+        D_000015B0.unk8->rxStart(addr, size);
     }
     func_000012BC();
     while (*(volatile u32 *)0xBE200008 & 0x8000) {
@@ -123,7 +113,7 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     sceKernelDisableIntr(12);
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
-            ((SceI2cDebugHandlers *)D_000015B0.unk8)->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
+            D_000015B0.unk8->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
         }
         *(volatile u32 *)0xBE20001C = 0;
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -151,7 +141,7 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     sceKernelDisableIntr(12);
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
-            ((SceI2cDebugHandlers *)D_000015B0.unk8)->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
+            D_000015B0.unk8->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
         }
         *(volatile u32 *)0xBE20001C = 0;
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -164,7 +154,7 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
         buf[i] = *(volatile u32 *)0xBE20000C;
     }
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->rxEnd(*(u16 *)&D_000015B0.unk14, buf, size);
+        D_000015B0.unk8->rxEnd(*(u16 *)&D_000015B0.unk14, buf, size);
     }
     *(volatile u32 *)0xBE20001C = 0;
     while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -189,7 +179,7 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
         return ret;
     }
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxStart(txAddr, txBuf, txSize, rxAddr, rxSize);
+        D_000015B0.unk8->txRxStart(txAddr, txBuf, txSize, rxAddr, rxSize);
     }
     func_000012BC();
     while (*(volatile u32 *)0xBE200008 & 0x8000) {
@@ -215,7 +205,7 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     sceKernelDisableIntr(12);
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
-            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
+            D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
         }
         *(volatile u32 *)0xBE20001C = 0;
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -244,7 +234,7 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     sceKernelDisableIntr(12);
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
-            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
+            D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
         }
         *(volatile u32 *)0xBE20001C = 0;
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -275,7 +265,7 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     sceKernelDisableIntr(12);
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
-            ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 2);
+            D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 2);
         }
         *(volatile u32 *)0xBE20001C = 0;
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
@@ -288,7 +278,7 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
         rxBuf[i] = *(volatile u32 *)0xBE20000C;
     }
     if (D_000015B0.unk8 != 0) {
-        ((SceI2cDebugHandlers *)D_000015B0.unk8)->txRxEnd(*(u16 *)&D_000015B0.unk14, rxBuf, rxSize);
+        D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, rxBuf, rxSize);
     }
     *(volatile u32 *)0xBE20001C = 0;
     while (*(volatile u32 *)0xBE20001C & 0x8000) {

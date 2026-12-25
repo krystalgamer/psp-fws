@@ -771,10 +771,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEve
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8140);
 
 void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
+    this->PhHandler::SetCallBack(0x100000, cxxp1, cxxp2);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C83C0);
@@ -1092,8 +1089,8 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA494);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA50C);
 
-void func_000CA53C(s32 arg0, s32 arg1, void *arg2) {
-    ((struct PafWidget80 *) arg2)->unk90 = 0;
+void func_000CA53C(s32 arg0, s32 arg1, struct PafWidget80 *arg2) {
+    arg2->unk90 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA544);
@@ -1126,14 +1123,12 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAB8C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 temp_v0;
+void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3) {
+    paf::PhWidget *temp_v0;
 
-    temp_v0 = ((struct PafWidget80 *) arg3)->unk80;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::DestroyWidget();
+    temp_v0 = arg3->unk80;
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->PhWidget::DestroyWidget();
     }
 }
 #endif

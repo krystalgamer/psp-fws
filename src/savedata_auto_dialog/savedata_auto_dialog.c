@@ -433,7 +433,7 @@ void func_000002E0(void) {
 
 #if FW_VERSION == 100
 s32 func_000002FC(void) {
-    func_000004DC(D_000209FC);
+    func_000004DC((s32) D_000209FC);
     return 0;
 }
 #endif
@@ -444,7 +444,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002FC);
 
 #if FW_VERSION == 100
 void func_0000037C(paf::View *view) {
-    D_000209FC = (s32) view;
+    D_000209FC = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
     if (sys != 0) {
         SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
@@ -454,7 +454,7 @@ void func_0000037C(paf::View *view) {
         }
     }
     {
-        paf::View::Argument arg = ((paf::View *) D_000209FC)->GetArg("common_dialog_param");
+        paf::View::Argument arg = D_000209FC->GetArg("common_dialog_param");
         D_00020A04 = (SuDlgParam *) (int) arg;
         Str_0000053C &s = *(Str_0000053C *) arg.str;
         s.~Str_0000053C();
@@ -601,8 +601,8 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000225C);
 #endif
 
 #if FW_VERSION < 201
-void func_00000518(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000208A8));
+void func_00000518(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000208A8));
 }
 
 Str_0000053C::~Str_0000053C() {
@@ -2210,7 +2210,7 @@ extern "C" s32 func_00002140(u32 err, s32 mode) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F658);
 
 void func_00002490(void) {
-    func_000101B4(D_00020A20->host, D_00020A1C, (s32) D_0001F658);
+    func_000101B4(D_00020A20->host, (s32) D_00020A1C, (s32) D_0001F658);
 }
 #endif
 
@@ -2296,7 +2296,7 @@ s32 func_000024F4(void) {
 
     } else {
         ((M2C_UNK (*)(void *))((SuVt *)(D_00020A20->vptr))->fn0C)(D_00020A20);
-        func_000026EC(D_00020A1C);
+        func_000026EC((s32) D_00020A1C);
     }
     return 0;
 }
@@ -2546,7 +2546,7 @@ extern char D_000208B4[];
 
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {
-    D_00020A1C = (s32) view;
+    D_00020A1C = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find(D_0001F6F8);
     if (sys != 0) {
         SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
@@ -2557,7 +2557,7 @@ extern "C" void func_00002540(paf::View *view) {
     }
     SuDlgParam *param;
     {
-        paf::View::Argument arg = ((paf::View *) D_00020A1C)->GetArg(D_0001F708);
+        paf::View::Argument arg = D_00020A1C->GetArg(D_0001F708);
         param = (SuDlgParam *) (s32) arg;
         Str_0000053C &s = *(Str_0000053C *) arg.str;
         s.~Str_0000053C();

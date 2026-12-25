@@ -291,14 +291,14 @@ INCLUDE_ASM("nonmatchings/mm_flash_08F058", func_000907C8);
 #endif
 
 #if FW_VERSION == 303
-void func_000907C8(void *arg0) {
+void func_000907C8(MmFlashObj *arg0) {
     s32 temp_v1;
 
-    temp_v1 = ((MmFlashObj *)arg0)->unk100;
-    ((MmFlashObj *)arg0)->unk104 = 1;
+    temp_v1 = arg0->unk100;
+    arg0->unk104 = 1;
     if (temp_v1 != 0) {
         sceHVWWW_Library_2E58A543(temp_v1);
-        ((MmFlashObj *)arg0)->unk100 = 0;
+        arg0->unk100 = 0;
     }
 }
 #endif
@@ -308,9 +308,9 @@ INCLUDE_ASM("nonmatchings/mm_flash_08F058", func_0009080C);
 #endif
 
 #if FW_VERSION == 303
-void func_0009080C(void *arg0) {
-    ((MmFlashObj *)arg0)->unk104 = 0;
-    ((MmFlashObj *)arg0)->unk100 = sceHVWWW_Library_27C4AC1F(0x4000);
+void func_0009080C(MmFlashObj *arg0) {
+    arg0->unk104 = 0;
+    arg0->unk100 = sceHVWWW_Library_27C4AC1F(0x4000);
 }
 #endif
 

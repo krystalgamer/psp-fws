@@ -2195,7 +2195,7 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
     case -1:
     case 1: {
         arg1->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B2E0, D_00061DFC->GetPage(D_0005BF18));
-        ((paf::PhWidget *)arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        ((paf::PhWidget *) arg1->FindChild(D_0005BF50, 0))->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
         D_00061DFC->PageActivate((void *)D_00061DFC->GetTopPage());
         vsh::OptionMenu::Show();
@@ -2250,7 +2250,7 @@ extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
             paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
             s32 count = func_000166C4(D_00061E34, D_00061E14);
             if (count > 0) {
-                if (count < ((PhXmList8698 *) list)->itemCount) {
+                if (count < list->itemCount) {
                     list->DeleteItem(D_00061E18, 0.0f);
                     list->UpdateItems();
                     if (D_00061E18 >= count) {
@@ -2456,7 +2456,7 @@ extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res)
     }
     if (res == 0) {
         SetAlpha8D10((paf::PhWidget *)parent->FindChild((const char *)&D_0005BF50, 0), 0.0f, 200.0f, 0.0f);
-        ((paf::PhXmList *)(WCAST_8D10(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1))))->ItemScale(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        WCAST_8D10(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1))->ItemScale(D_00061E18, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
         sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 2, (s32)func_00008698, 5, 0, (s32)parent);
     } else if (res == (s32)0x80040002) {
         D_00061E33 = 1;
@@ -2464,7 +2464,7 @@ extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res)
         vsh::ShowButtonNavigation_Enter(true);
     } else {
         if (res == (s32)0x80040001) {
-            paf::PhWidget *ch = ((paf::PhWidget *)parent->FindChild((const char *)&D_0005BF50, 0))->GetChild(1);
+            paf::PhWidget *ch = (paf::PhWidget *) ((paf::PhWidget *) parent->FindChild((const char *)&D_0005BF50, 0))->GetChild(1);
             Info8D10 *info = (Info8D10 *)func_00015A00(D_00061E34, func_00016850(D_00061E34, D_00061E14, D_00061E18), 1, 9, 0);
             if (info != 0) {
                 u16 buf[0x32];
@@ -3482,16 +3482,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B7E8);
 extern "C" void func_0000BB6C(void) {
     const float t = 200.0f;
     D_00061E40->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
-    ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
 }
 
 extern "C" void func_0000BBE4(void) {
     const float t = 200.0f;
     D_00061E40->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     if (!D_00061E04->f18(D_00061E04)) {
-        ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 9);
+        paf::PhAppear::ShadowRender()->SetStyle(6, 9);
     } else {
-        ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     }
 }
 

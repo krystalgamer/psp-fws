@@ -71,12 +71,12 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00031750));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00031750));
 }
 #else
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00032B78));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00032B78));
 }
 #endif
 
@@ -827,7 +827,7 @@ void func_00000EBC(paf::PhHandler *arg0) {
 // symbol: func_00000EE8
 void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
-    s32 res = ((PhViewRes *) D_00031B30)->res;
+    s32 res = D_00031B30->resource;
     s32 item = ip->item;
     s32 child;
     const u16 *str;

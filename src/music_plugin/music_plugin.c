@@ -30,12 +30,12 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002238));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00002238));
 }
 #else
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000029B0));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000029B0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0000253C);
