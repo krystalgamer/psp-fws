@@ -216,7 +216,7 @@ s32 func_00024F10(struct Unk_func_00024F10_0 *arg0, s32 arg1) {
 }
 #else
 s32 func_00024F10(struct Unk_func_00024F10_0 *arg0, s32 arg1) {
-    ((PremoObj *)arg0)->unk20 = arg1;
+    arg0->unk20 = arg1;
     return 0;
 }
 #endif
@@ -229,7 +229,7 @@ void func_00025030(struct Unk_func_00025030_0 *arg0, s32 arg1) {
 }
 #else
 void func_00025030(struct Unk_func_00025030_0 *arg0, s32 arg1) {
-    ((PremoObj *)arg0)->unkF8 = arg1;
+    arg0->unkF8 = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_0001CF18);

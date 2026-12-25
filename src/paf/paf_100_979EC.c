@@ -612,16 +612,16 @@ void paf::PhXmItem::InfoExit(float a, float b) {
     ((void (*)(paf::PhXmItem *, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(this, 0x1000025, a, b, 4, &v);
 }
 
-void *func_000F60AC(struct PafIvec4 *arg0, void *arg1) {
+void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
     struct PafBox20 *temp_a1;
-    void *temp_v0;
+    struct PafXmAppear *temp_v0;
 
-    temp_v0 = (void *) ((struct PafXmAppear *) arg1)->unk1E8;
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
     if (temp_v0 == NULL) {
         arg0->x = 0;
         goto block_8;
     }
-    temp_a1 = (struct PafBox20 *) ((struct PafXmAppear *) temp_v0)->unk280;
+    temp_a1 = (struct PafBox20 *) temp_v0->unk280;
     if (temp_a1 == NULL) {
         arg0->x = 0;
 block_8:
@@ -637,16 +637,16 @@ block_8:
     return arg0;
 }
 
-void *func_000F60FC(struct PafIvec4 *arg0, void *arg1) {
+void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
     struct PafBox20 *temp_a1;
-    void *temp_v0;
+    struct PafXmAppear *temp_v0;
 
-    temp_v0 = (void *) ((struct PafXmAppear *) arg1)->unk1E8;
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
     if (temp_v0 == NULL) {
         arg0->x = 0;
         goto block_8;
     }
-    temp_a1 = (struct PafBox20 *) ((struct PafXmAppear *) temp_v0)->unk284;
+    temp_a1 = (struct PafBox20 *) temp_v0->unk284;
     if (temp_a1 == NULL) {
         arg0->x = 0;
 block_8:

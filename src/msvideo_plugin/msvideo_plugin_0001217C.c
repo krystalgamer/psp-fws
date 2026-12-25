@@ -13,11 +13,11 @@ s32 func_0001217C(s32 arg0) {
     return 0;
 }
 
-s32 func_00012184(void *arg0, s32 *arg1) {
+s32 func_00012184(MsvCoreEngine *arg0, s32 *arg1) {
     void **temp_a0;
 
     if (arg1 != NULL) {
-        temp_a0 = ((MsvCoreEngine *)arg0)->unk7AC;
+        temp_a0 = arg0->unk7AC;
         *arg1 = ((s32 (*)(void **))((VideoPluginVt *)(*temp_a0))->fn08)(temp_a0);
     }
     return 0;

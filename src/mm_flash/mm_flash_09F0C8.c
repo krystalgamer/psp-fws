@@ -15,7 +15,7 @@ INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_0009F1C0);
 INCLUDE_ASM("nonmatchings/mm_flash_09F0C8", func_0009F1CC);
 #else
 s32 func_0009F1CC(void) {
-    return ((MmFlashObj *)sceHVWWW_Library_6E00402C()->unk29C)->unk28;
+    return sceHVWWW_Library_6E00402C()->unk29C->unk28;
 }
 #endif
 

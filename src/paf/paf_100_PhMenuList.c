@@ -5,7 +5,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-s32 func_000E9634(s32 arg0, s32 arg1) {
+s32 func_000E9634(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;

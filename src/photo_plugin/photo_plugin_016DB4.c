@@ -193,8 +193,8 @@ void func_0002CA60(PhotoObj *arg0) {
     }
 }
 
-s32 func_000176C0(void *arg0) {
-    return *(s32 *)((PhotoObj *)arg0)->unk04;
+s32 func_000176C0(PhotoObj *arg0) {
+    return *(s32 *)arg0->unk04;
 }
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {

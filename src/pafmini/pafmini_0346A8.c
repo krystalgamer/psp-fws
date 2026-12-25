@@ -1546,29 +1546,7 @@ struct SurfPtr_557A4 {
     }
 };
 
-struct Vec4_557A4 {
-    float x, y, z, w;
-    inline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-};
-
-struct PhSPrim_557A4 {
-    void *vt;
-    s32 f04;
-    void *render;
-    bool f0C;
-    u8 pad0D[3];
-    float f10;
-    u8 pad14[0xC];
-    Vec4_557A4 f20;
-    Vec4_557A4 f30;
-    Vec4_557A4 f40;
-    Vec4_557A4 f50;
-    s32 f60;
-    SurfPtr_557A4 f64;
-    s32 f68;
-    u8 pad6C[0x44];
-    s32 fB0;
-};
+static inline void set_vec4(vec4 &v, float a, float b, float c, float d) { v.x = a; v.y = b; v.z = c; v.w = d; }
 
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
     this->flags = -1;
@@ -1576,10 +1554,10 @@ paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
     this->unk0 = (u32)&D_000D7548;
     *(bool *)&this->visible = true;
     this->alpha = 1.0f;
-    ((Vec4_557A4 *)&this->pos)->set(0.0f, 0.0f, 0.0f, 1.0f);
-    ((Vec4_557A4 *)&this->size)->set(1.0f, 1.0f, 1.0f, 1.0f);
-    ((Vec4_557A4 *)&this->color)->set(1.0f, 1.0f, 1.0f, 1.0f);
-    ((Vec4_557A4 *)&this->uv)->set(0.0f, 0.0f, 1.0f, 1.0f);
+    set_vec4(this->pos, 0.0f, 0.0f, 0.0f, 1.0f);
+    set_vec4(this->size, 1.0f, 1.0f, 1.0f, 1.0f);
+    set_vec4(this->color, 1.0f, 1.0f, 1.0f, 1.0f);
+    set_vec4(this->uv, 0.0f, 0.0f, 1.0f, 1.0f);
     func_0000A7CC(&this->tex, 0);
     this->unk68 = 0;
     this->unkB0 = 0;
@@ -2182,56 +2160,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E77C);
 #endif
 
 #if FW_VERSION == 100
-void func_0003E7F0(s32 arg0, s32 arg1, bool arg2) {
+void func_0003E7F0(paf::PhSPrim *arg0, s32 arg1, bool arg2) {
     func_000551B8((int *)(arg0), arg1, arg2);
 }
 #else
-void func_0003E7F0(s32 arg0, s32 arg1, bool arg2) {
-    ((paf::PhSPrim *)(arg0))->SetStyle(arg1, arg2);
+void func_0003E7F0(paf::PhSPrim *arg0, s32 arg1, bool arg2) {
+    arg0->SetStyle(arg1, arg2);
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0003E80C(void*arg0, s32 arg1, float arg2) {
+void func_0003E80C(paf::PhSPrim *arg0, s32 arg1, float arg2) {
     func_00055204((int *)(arg0), arg1, arg2);
 }
 #else
-void func_0003E80C(void*arg0, s32 arg1, float arg2) {
-    ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
+void func_0003E80C(paf::PhSPrim *arg0, s32 arg1, float arg2) {
+    arg0->PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #endif
 
-void func_0003E828(void* arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_0003E828(paf::PhSPrim *arg0, s32 arg1, void *arg2) {
+    arg0->PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 #if FW_VERSION == 100
-void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
+void func_0003E844(paf::PhSPrim *arg0, s32 arg1, bool *arg2) {
     func_000553F0((int *)(arg0), arg1, arg2);
 }
 #else
-void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
-    ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_0003E844(paf::PhSPrim *arg0, s32 arg1, bool *arg2) {
+    arg0->PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0003E860(void*arg0, s32 arg1, float*arg2) {
+void func_0003E860(paf::PhSPrim *arg0, s32 arg1, float *arg2) {
     func_00055438((int *)(arg0), arg1, arg2);
 }
 #else
-void func_0003E860(void*arg0, s32 arg1, float*arg2) {
-    ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
+void func_0003E860(paf::PhSPrim *arg0, s32 arg1, float *arg2) {
+    arg0->PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
+void func_0003E87C(paf::PhSPrim *arg0, s32 arg1, void *arg2) {
     func_00055480((s32) arg0, arg1, (s32) arg2);
 }
 #else
-void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
-    ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_0003E87C(paf::PhSPrim *arg0, s32 arg1, void *arg2) {
+    arg0->PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
 
@@ -2472,27 +2450,43 @@ struct Ev_3ECA4 {
     s32 Fn_0003ECA4();
 };
 
-struct It_3ECA4 {
-    Target_3ECA4 **p;
-    It_3ECA4(Target_3ECA4 **p_) : p(p_) {}
-    ~It_3ECA4() {}
-    It_3ECA4 operator++(int) {
-        It_3ECA4 tmp = *this;
-        p++;
-        return tmp;
+struct Scene_3F07C : public Target_3ECA4 {
+    u8 pad4[0x330 - 4];
+    u32 f330;
+    u32 f334;
+};
+
+struct SceneIter_3F07C {
+    Scene_3F07C **p;
+    inline SceneIter_3F07C() {}
+    inline SceneIter_3F07C(Scene_3F07C **q) : p(q) {}
+    inline ~SceneIter_3F07C() {}
+    inline SceneIter_3F07C operator++(int) { SceneIter_3F07C t = *this; p++; return t; }
+    inline SceneIter_3F07C operator--(int) { SceneIter_3F07C t = *this; p--; return t; }
+    inline SceneIter_3F07C &operator+=(s32 n) { p += n; return *this; }
+    inline SceneIter_3F07C operator+(s32 n) const { SceneIter_3F07C t(*this); return t += n; }
+    inline Scene_3F07C *operator*() const { return *p; }
+};
+
+static inline SceneIter_3F07C operator-(const SceneIter_3F07C &a, s32 n) { return SceneIter_3F07C(a.p - n); }
+static inline bool operator!=(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p != b.p; }
+static inline bool operator==(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p == b.p; }
+
+struct V_FB5C;
+struct It_FB5C;
+extern "C" It_FB5C func_0003FB5C(V_FB5C *, const It_FB5C &, const It_FB5C &);
+
+struct SceneVec_3F07C {
+    Scene_3F07C **data;
+    s32 size;
+    inline SceneIter_3F07C begin() { return SceneIter_3F07C(data); }
+    inline SceneIter_3F07C end() { return SceneIter_3F07C(data + size); }
+    inline SceneIter_3F07C erase(SceneIter_3F07C pos) {
+        return ((SceneIter_3F07C (*)(SceneVec_3F07C *, SceneIter_3F07C, SceneIter_3F07C))func_0003FB5C)(this, pos, pos + 1);
     }
-    bool operator==(const It_3ECA4 &o) const { return p == o.p; }
 };
-
-struct Vec_3ECA4 {
-    Target_3ECA4 **data;
-    u32 count;
-    It_3ECA4 begin() { return It_3ECA4(data); }
-    It_3ECA4 end() { return It_3ECA4(data + count); }
-};
-
-struct SceneVec_3F07C;
 extern "C" {
+extern SceneVec_3F07C D_000E1764;
 extern SceneVec_3F07C D_000E1774;
 }
 
@@ -2504,7 +2498,7 @@ s32 Ev_3ECA4::Fn_0003ECA4() {
     if (((this->flags >> 20) & 1) && D_000E1788 != 0) {
         ret = ((Target_3ECA4 *)D_000E1784)->v10(this);
     } else if ((this->flags >> 21) & 1) {
-        for (It_3ECA4 it = ((Vec_3ECA4 *)&D_000E1774)->begin(); !(it == ((Vec_3ECA4 *)&D_000E1774)->end()); it++) {
+        for (SceneIter_3F07C it = D_000E1774.begin(); !(it == D_000E1774.end()); it++) {
             Ev_3ECA4 copy(*this);
             (*it.p)->v14(&copy);
             ret++;
@@ -2582,47 +2576,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005839C);
 #endif
 
 #if FW_VERSION == 100
-struct Iter_57268 {
-    void **p;
-    Iter_57268() {}
-    Iter_57268(void **q) : p(q) {}
-    Iter_57268(const Iter_57268 &o) : p(o.p) {}
-    ~Iter_57268() {}
-    Iter_57268 operator++(int) { Iter_57268 t(*this); p++; return t; }
-    bool operator==(const Iter_57268 &o) const { return p == o.p; }
-    void *operator*() const { return *p; }
-};
-struct Vec_57268 {
-    void **data;
-    s32 size;
-    Iter_57268 begin() { return Iter_57268(data); }
-    Iter_57268 end() { return Iter_57268(data + size); }
-};
-
-struct SceneVec_3F07C;
-struct T_0003F458;
 struct S_0003F944;
 struct RInsVec_3F998;
 struct RInsIt_3F998;
-extern T_0003F458 D_000E1764;
 extern "C" {
-extern SceneVec_3F07C D_000E1774;
 void func_0003F944(S_0003F944 *);
 void func_0003F998(RInsVec_3F998 *, const RInsIt_3F998 &, RInsIt_3F998, RInsIt_3F998);
 void func_00053194(void *);
 }
 
 extern "C" void func_00057268(s32) {
-    ((void (*)(Vec_57268 *))func_0003F944)((Vec_57268 *)&D_000E1774);
-    ((void (*)(Vec_57268 *, Iter_57268, Iter_57268, Iter_57268))func_0003F998)(
-        (Vec_57268 *)&D_000E1774,
-        ((Vec_57268 *)&D_000E1774)->begin(),
-        ((Vec_57268 *)&D_000E1764)->begin(),
-        ((Vec_57268 *)&D_000E1764)->end());
-    for (Iter_57268 it = ((Vec_57268 *)&D_000E1774)->begin(); !(it == ((Vec_57268 *)&D_000E1774)->end()); it++) {
+    ((void (*)(SceneVec_3F07C *))func_0003F944)(&D_000E1774);
+    ((void (*)(SceneVec_3F07C *, SceneIter_3F07C, SceneIter_3F07C, SceneIter_3F07C))func_0003F998)(
+        &D_000E1774,
+        D_000E1774.begin(),
+        D_000E1764.begin(),
+        D_000E1764.end());
+    for (SceneIter_3F07C it = D_000E1774.begin(); !(it == D_000E1774.end()); it++) {
         func_00053194(*it);
     }
-    for (Iter_57268 it = ((Vec_57268 *)&D_000E1774)->begin(); !(it == ((Vec_57268 *)&D_000E1774)->end()); it++) {
+    for (SceneIter_3F07C it = D_000E1774.begin(); !(it == D_000E1774.end()); it++) {
         func_000F865C(2);
         func_000F7A30();
         func_00066E74((Unk_vt_func_00066E74_arg0 **)(*it));
@@ -2657,34 +2630,6 @@ struct Hook_3F07C {
     inline void v10() { ((void (*)(Hook_3F07C *))vtbl[0x10 / 4])(this); }
     inline void v14() { ((void (*)(Hook_3F07C *))vtbl[0x14 / 4])(this); }
 };
-
-struct Scene_3F07C {
-    u8 pad0[0x330];
-    u32 f330;
-    u32 f334;
-};
-
-struct SceneIter_3F07C {
-    Scene_3F07C **p;
-    inline SceneIter_3F07C() {}
-    inline SceneIter_3F07C(Scene_3F07C **q) : p(q) {}
-    inline ~SceneIter_3F07C() {}
-    inline SceneIter_3F07C operator++(int) { SceneIter_3F07C t = *this; p++; return t; }
-    inline SceneIter_3F07C operator--(int) { SceneIter_3F07C t = *this; p--; return t; }
-    inline Scene_3F07C *operator*() const { return *p; }
-};
-
-static inline SceneIter_3F07C operator-(const SceneIter_3F07C &a, s32 n) { return SceneIter_3F07C(a.p - n); }
-static inline bool operator!=(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p != b.p; }
-static inline bool operator==(const SceneIter_3F07C &a, const SceneIter_3F07C &b) { return a.p == b.p; }
-
-struct SceneVec_3F07C {
-    Scene_3F07C **data;
-    s32 size;
-    inline SceneIter_3F07C begin() { return SceneIter_3F07C(data); }
-    inline SceneIter_3F07C end() { return SceneIter_3F07C(data + size); }
-};
-extern "C" SceneVec_3F07C D_000E1774;
 
 extern "C" void func_0003F07C(s32) {
     if (D_0010F2E8 == 0) {
@@ -2791,12 +2736,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F408);
 #endif
 
 #if FW_VERSION == 100
-struct T_0003F458 { int *a; int n; };
-extern T_0003F458 D_000E1764;
 extern "C" int func_0003F458(int i);
 
 extern "C" int func_0003F458(int i) {
-    if (i < D_000E1764.n) return *(int *)((char *)D_000E1764.a + (i << 2));
+    if (i < D_000E1764.size) return *(int *)((char *)D_000E1764.data + (i << 2));
     return 0;
 }
 #else
@@ -2808,43 +2751,19 @@ s32 func_0003F488(void) {
 }
 
 #if FW_VERSION == 100
-template<class T> struct Iter3F494 {
-    T *p;
-    Iter3F494() {}
-    Iter3F494(T *x) : p(x) {}
-    Iter3F494(const Iter3F494 &o) : p(o.p) {}
-    ~Iter3F494() {}
-    Iter3F494 operator++(int) { Iter3F494 t(*this); p++; return t; }
-    Iter3F494 &operator+=(s32 n) { p += n; return *this; }
-    Iter3F494 operator+(s32 n) const { Iter3F494 t(*this); return t += n; }
-    bool operator==(const Iter3F494 &o) const { return p == o.p; }
-    T operator*() const { return *p; }
-};
-struct V_FB5C;
-struct It_FB5C;
-extern "C" It_FB5C func_0003FB5C(V_FB5C *, const It_FB5C &, const It_FB5C &);
-struct Vec3F494 {
-    int *data;
-    s32 size;
-    Iter3F494<int> begin() { return Iter3F494<int>(data); }
-    Iter3F494<int> end() { return Iter3F494<int>(data + size); }
-    Iter3F494<int> erase(Iter3F494<int> pos) {
-        return ((Iter3F494<int> (*)(Vec3F494 *, Iter3F494<int>, Iter3F494<int>))func_0003FB5C)(this, pos, pos + 1);
-    }
-};
 extern "C" s32 func_0003F494(s32 a0);
 extern "C" s32 func_0003F494(s32 a0) {
-    Vec3F494 *v = (Vec3F494 *)&D_000E1764;
+    SceneVec_3F07C *v = &D_000E1764;
     if (a0 >= v->size) return 0;
-    Iter3F494<int> it = v->begin() + a0;
+    SceneIter_3F07C it = v->begin() + a0;
     v->erase(it);
     return 1;
 }
 
 extern "C" s32 func_0003F504(void *a0) {
-    for (Iter3F494<int> it = ((Vec3F494 *)&D_000E1764)->begin(); !(it == ((Vec3F494 *)&D_000E1764)->end()); it++) {
-        if (*it == (s32)a0) {
-            ((Vec3F494 *)&D_000E1764)->erase(it);
+    for (SceneIter_3F07C it = D_000E1764.begin(); !(it == D_000E1764.end()); it++) {
+        if ((void *)*it == a0) {
+            D_000E1764.erase(it);
             return 1;
         }
     }
@@ -2885,18 +2804,18 @@ struct Vec_3FCBC {
 };
 
 
-extern "C" void func_0003FCBC(void *, T_0003F458 *, void *, s32 *);
+extern "C" void func_0003FCBC(void *, SceneVec_3F07C *, void *, s32 *);
 extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
     void *ret[4];
     void *pos[4];
     void *beg[4];
     void *cpy[4];
     s32 v = val;
-    if (idx < 0 || idx > D_000E1764.n + 1) return 0;
-    int *p = D_000E1764.a + idx;
+    if (idx < 0 || idx > D_000E1764.size + 1) return 0;
+    int *p = (int *)D_000E1764.data + idx;
     cpy[0] = p;
     pos[0] = p;
-    beg[0] = D_000E1764.a;
+    beg[0] = (int *)D_000E1764.data;
     func_0003FCBC(ret, &D_000E1764, pos, &v);
     return 1;
 }
@@ -3566,6 +3485,18 @@ s32 func_00040774(struct Unk_func_00040774_0 *arg0) {
 struct V_0920;
 struct It_0920;
 extern "C" It_0920 func_00040920(V_0920 *, const It_0920 &, const It_0920 &);
+template<class T> struct Iter3F494 {
+    T *p;
+    Iter3F494() {}
+    Iter3F494(T *x) : p(x) {}
+    Iter3F494(const Iter3F494 &o) : p(o.p) {}
+    ~Iter3F494() {}
+    Iter3F494 operator++(int) { Iter3F494 t(*this); p++; return t; }
+    Iter3F494 &operator+=(s32 n) { p += n; return *this; }
+    Iter3F494 operator+(s32 n) const { Iter3F494 t(*this); return t += n; }
+    bool operator==(const Iter3F494 &o) const { return p == o.p; }
+    T operator*() const { return *p; }
+};
 struct Vec4077C {
     void **data;
     s32 sz;
@@ -4475,10 +4406,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler10DoCallBackEiPNS_7P
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043A40);
 
 void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
+    this->PhHandler::SetCallBack(0x100000, cxxp1, cxxp2);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043CC0);
@@ -6779,13 +6707,11 @@ void func_00055F90(void) {
 }
 
 s32 paf::PhButton::IsInherit(char const* cxxp1) const {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
     s32 var_v0;
 
     var_v0 = 1;
-    if (D_000E1224 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+    if (D_000E1224 != (s32) cxxp1) {
+        var_v0 = ((s32) this->PhWidget::IsInherit(cxxp1));
     }
     return var_v0;
 }
@@ -7140,9 +7066,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000F2A7C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000701D8);
 
-void func_00070260(s32 arg0) {
-    func_0007028C(arg0);
-    ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
+void func_00070260(paf::PhWidget *arg0) {
+    func_0007028C((s32) arg0);
+    arg0->PhWidget::UpdateState();
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007028C);
@@ -7297,13 +7223,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057780);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0007136C(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0007136C(struct PafClockLayout *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     if (arg1 != 0xE) {
-        var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
+        var_v0 = ((M2C_UNK) arg0->PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
-        ((struct PafClockLayout *) arg0)->unk354 = arg2;
+        arg0->unk354 = arg2;
         func_00072EFC((s32) arg0);
         var_v0 = 0;
     }
@@ -8016,12 +7942,12 @@ void func_0005C8C4(struct Unk_func_0005C8C4_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_0005C8E8(s32 arg0, s32 arg1) {
+s32 func_0005C8E8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_000E1238 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -8090,12 +8016,12 @@ void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1) {
     func_0008B798((struct PafTextAppear *) arg0->appear, arg1);
 }
 
-s32 func_00076888(s32 arg0, s32 arg1) {
+s32 func_00076888(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_0010EF24 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -8269,7 +8195,7 @@ s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0xE) {
-        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
+        var_a5 = ((M2C_UNK) arg0->PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
         *arg2 = arg0->unk360;
     }
@@ -8744,7 +8670,7 @@ void func_00061A98(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_00061AC0(s32 arg0, s32 arg1) {
+s32 func_00061AC0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
@@ -8756,7 +8682,7 @@ s32 func_00061AC0(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 282
-s32 func_00061AC0(s32 arg0, s32 arg1) {
+s32 func_00061AC0(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;

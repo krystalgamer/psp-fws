@@ -6646,8 +6646,8 @@ void func_0001C7F4(s32 arg0) {
     sceHVSlim_Library_B29BE9CE(arg0);
 }
 
-s32 func_0001C834(void **arg0) {
-    return ((HvUiWidget *)*arg0)->unkCC;
+s32 func_0001C834(HvUiWidget **arg0) {
+    return (*arg0)->unkCC;
 }
 #endif
 
@@ -7457,8 +7457,8 @@ void func_00020648(s32 arg0) {
     sceHVSlim_Library_B29BE9CE(arg0);
 }
 
-s32 func_00020688(void **arg0) {
-    return ((HvUiWidget *)*arg0)->unk120;
+s32 func_00020688(HvUiWidget **arg0) {
+    return (*arg0)->unk120;
 }
 #endif
 
@@ -15981,21 +15981,21 @@ s32 func_00049C70(void) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 void func_00046634(void) {
-    ((HvUiWidget *)&D_00069914)->unk0 = ((HvUiWidget *)&D_00069914)->unk4 = -1;
+    D_00069914.unk0 = D_00069914.unk4 = -1;
 }
 
 void func_000409CC(u32 arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if ((((HvUiWidget *)&D_00069914)->unk0 < 0) && (temp_v0 = sceKernelGetThreadId(), (temp_v0 > 0))) {
+    if ((D_00069914.unk0 < 0) && (temp_v0 = sceKernelGetThreadId(), (temp_v0 > 0))) {
         temp_v0_2 = sceKernelSetAlarm(arg0, (s32) func_00049C70, (void *) temp_v0);
         if (temp_v0_2 > 0) {
-            ((HvUiWidget *)&D_00069914)->unk0 = temp_v0_2;
-            ((HvUiWidget *)&D_00069914)->unk4 = temp_v0;
+            D_00069914.unk0 = temp_v0_2;
+            D_00069914.unk4 = temp_v0;
             sceKernelSleepThread();
-            ((HvUiWidget *)&D_00069914)->unk0 = -1;
-            ((HvUiWidget *)&D_00069914)->unk4 = -1;
+            D_00069914.unk0 = -1;
+            D_00069914.unk4 = -1;
         }
     }
 }
@@ -16006,11 +16006,11 @@ void func_000409CC(u32 arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    if ((((HvUiWidget *)&D_00054DE8)->unk0 < 0) && (temp_v0 = sceKernelGetThreadId(), (temp_v0 > 0))) {
+    if ((D_00054DE8.unk0 < 0) && (temp_v0 = sceKernelGetThreadId(), (temp_v0 > 0))) {
         temp_v0_2 = sceKernelSetAlarm(arg0, (s32) func_00049C70, &D_00054DE8);
         if (temp_v0_2 > 0) {
-            ((HvUiWidget *)&D_00054DE8)->unk0 = temp_v0_2;
-            ((HvUiWidget *)&D_00054DE8)->unk4 = temp_v0;
+            D_00054DE8.unk0 = temp_v0_2;
+            D_00054DE8.unk4 = temp_v0;
             sceKernelSleepThread();
         }
     }

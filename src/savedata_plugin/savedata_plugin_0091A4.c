@@ -16,7 +16,7 @@ extern "C" {
 void sceVshCommonGui_01B60A5C(void *, float, float);
 void sceVshCommonGui_4016357A(vsh::ContentInfo *, float, float);
 s32 func_00009FAC(SuStateObj *);
-void func_00006048(void *);
+void func_00006048(SuListPage *);
 }
 
 struct Sd91A4Host {
@@ -86,7 +86,7 @@ L_no_ci:
         if (__builtin_expect(root != 0, 0)) {
             o->f20->f54 = -1;
             o->f20->v10(root);
-            func_00006048(o->f20);
+            func_00006048((SuListPage *)o->f20);
         }
     }
 L_done:

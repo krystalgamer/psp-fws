@@ -117,7 +117,7 @@ s32 func_000018BC(void);
 void func_000018F0(void);
 s32 func_000034C0(void **arg0);
 s32 func_00003514(AuthAlarmArg *arg0);
-s32 func_0000356C(void *arg0);
+s32 func_0000356C(AuthAlarmArg *arg0);
 s32 func_000035C4(AuthAlarmArg *arg0);
 s32 func_0000361C(AuthAlarmArg *arg0);
 void func_000039D4(s32 *arg0, s32 arg1);

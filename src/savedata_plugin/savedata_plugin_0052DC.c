@@ -7,14 +7,14 @@
 #if FW_VERSION == 100
 extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 a);
 extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *obj) {
-    void *l = obj->pageMgr;
-    void *x = ((SuJobCtx *)l)->unk50;
+    SuListPage *l = obj->pageMgr;
+    SdPreviewLoader *x = l->unk50;
     if (obj->unk51 != 0) {
         w->KillTimerCB(0xCB);
         return;
     }
     if (func_0000CA3C((SuStateObj *)(x)) != 0) {
-        func_00005358(w, obj, ((SuStateObj *)x)->unk18);
+        func_00005358(w, obj, x->unk18);
         w->KillTimerCB(0xCB);
     }
 }

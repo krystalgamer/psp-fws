@@ -1056,12 +1056,12 @@ s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
     off = 7;
 
     if (opt->clientId != NULL) {
-        if (off + opt->clientId[1] + 3 < 0x138) {
+        if (off + opt->clientId->len + 3 < 0x138) {
             tx->bootp->options[off++] = 61;
-            tx->bootp->options[off++] = opt->clientId[1] + 1;
-            tx->bootp->options[off++] = opt->clientId[0];
-            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
-            off += opt->clientId[1];
+            tx->bootp->options[off++] = opt->clientId->len + 1;
+            tx->bootp->options[off++] = opt->clientId->htype;
+            memcpy(&tx->bootp->options[off], opt->clientId->data, opt->clientId->len);
+            off += opt->clientId->len;
         }
     }
     if (type == 3) {
@@ -1185,12 +1185,12 @@ s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arpans) {
     }
     opt = &dc->opt;
     if (opt->clientId != NULL) {
-        if (off + opt->clientId[1] + 3 < 0x138) {
+        if (off + opt->clientId->len + 3 < 0x138) {
             tx->bootp->options[off++] = 61;
-            tx->bootp->options[off++] = opt->clientId[1] + 1;
-            tx->bootp->options[off++] = opt->clientId[0];
-            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
-            off += opt->clientId[1];
+            tx->bootp->options[off++] = opt->clientId->len + 1;
+            tx->bootp->options[off++] = opt->clientId->htype;
+            memcpy(&tx->bootp->options[off], opt->clientId->data, opt->clientId->len);
+            off += opt->clientId->len;
         }
     }
     if (dc->lease->unk3E8 != 0 && off + 6 < 0x138) {
@@ -1216,13 +1216,6 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u8 htype;
-    u8 len;
-    u8 pad[2];
-    u8 *data;
-} SceNetDhcpCid;
-
 static inline u32 dhcp_make_xid(const u16 *hwaddr) {
     u16 hw[8];
     u32 now;
@@ -1270,13 +1263,12 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
 
     opt = &dc->opt;
     if (opt->clientId != NULL) {
-        if (idx + ((SceNetDhcpCid *)opt->clientId)->len + 3 < 0x138) {
+        if (idx + opt->clientId->len + 3 < 0x138) {
             tx->bootp->options[idx++] = 0x3D;
-            tx->bootp->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->len + 1;
-            tx->bootp->options[idx++] = ((SceNetDhcpCid *)opt->clientId)->htype;
-            memcpy(&tx->bootp->options[idx], ((SceNetDhcpCid *)opt->clientId)->data,
-                   ((SceNetDhcpCid *)opt->clientId)->len);
-            idx += ((SceNetDhcpCid *)opt->clientId)->len;
+            tx->bootp->options[idx++] = opt->clientId->len + 1;
+            tx->bootp->options[idx++] = opt->clientId->htype;
+            memcpy(&tx->bootp->options[idx], opt->clientId->data, opt->clientId->len);
+            idx += opt->clientId->len;
         }
     }
 
@@ -1339,12 +1331,12 @@ s32 func_0000643C(SceNetDhcpCtx *dc) {
     off = 7;
 
     if (opt->clientId != NULL) {
-        if (off + opt->clientId[1] + 3 < 0x138) {
+        if (off + opt->clientId->len + 3 < 0x138) {
             tx->bootp->options[off++] = 61;
-            tx->bootp->options[off++] = opt->clientId[1] + 1;
-            tx->bootp->options[off++] = opt->clientId[0];
-            memcpy(&tx->bootp->options[off], *(void **)(opt->clientId + 4), opt->clientId[1]);
-            off += opt->clientId[1];
+            tx->bootp->options[off++] = opt->clientId->len + 1;
+            tx->bootp->options[off++] = opt->clientId->htype;
+            memcpy(&tx->bootp->options[off], opt->clientId->data, opt->clientId->len);
+            off += opt->clientId->len;
         }
     }
     if (off + 4 < 0x138) {

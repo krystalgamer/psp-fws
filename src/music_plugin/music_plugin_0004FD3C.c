@@ -70,8 +70,8 @@ void Obj_4FD94::Method_4FD94() {
     }
 }
 
-s32 func_0004FED0(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk1C == 1;
+s32 func_0004FED0(MusicMainObj *arg0) {
+    return arg0->unk1C == 1;
 }
 
 Class_00060B30::Class_00060B30() {
@@ -202,7 +202,7 @@ struct Self5031C {
 };
 
 extern "C" {
-s32 func_0004FED0(void *);
+s32 func_0004FED0(MusicMainObj *);
 }
 
 extern "C" s32 func_0005031C(struct Self5031C *obj) {
@@ -216,7 +216,7 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
         if (obj->cb != 0) {
             obj->cb->v8(-1, obj->unk8, ret);
         }
-        if (func_0004FED0(obj->unk8) != 0) {
+        if (func_0004FED0((MusicMainObj *)obj->unk8) != 0) {
             func_0002D9D0(obj->cond, &obj->lock, 1, 0);
         }
         func_0002DC98((s32) &obj->lock);
@@ -228,7 +228,7 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     outBuf = 0;
     for (;;) {
         func_0002DC5C((volatile s32 *) &obj->lock);
-        if (func_0004FED0(obj->unk8) == 0) {
+        if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
             func_0002DC98((s32) &obj->lock);
             break;
         }
@@ -259,7 +259,7 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
-            if (func_0004FED0(obj->unk8) == 0) {
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
                 func_0002DC98((s32) &obj->lock);
                 break;
             }
@@ -273,7 +273,7 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
-            if (func_0004FED0(obj->unk8) == 0) {
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
                 func_0002DC98((s32) &obj->lock);
                 break;
             }
@@ -287,7 +287,7 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
-            if (func_0004FED0(obj->unk8) == 0) {
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
                 func_0002DC98((s32) &obj->lock);
                 break;
             }

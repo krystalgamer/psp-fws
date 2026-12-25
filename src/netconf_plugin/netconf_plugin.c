@@ -1685,7 +1685,7 @@ void func_00000348(void)
         func_00001C4C(0x80110400);
         return;
     }
-    func_0000CA18(D_000203E4, 3, D_00012B08);
+    func_0000CA18((paf::View *) D_000203E4, 3, D_00012B08);
     func_0000D2DC(D_00012C18->action);
     r = func_0000CCF0();
     if (r != 0) {
@@ -2821,7 +2821,7 @@ s32 func_000024FC(s32 a)
         func_00001C4C(0x80110400);
         return -1;
     }
-    func_0000CA18(D_000203E4, 4, D_00012AF8);
+    func_0000CA18((paf::View *) D_000203E4, 4, D_00012AF8);
     func_0000D2DC(a);
     r = func_0000CCF0();
     if (r != 0) {
@@ -2948,7 +2948,7 @@ void func_00000A20(void)
         func_00001C4C(0x80110400);
         return;
     }
-    func_0000CA18(D_000203E4, 4, D_00012AF8);
+    func_0000CA18((paf::View *) D_000203E4, 4, D_00012AF8);
     r = func_0000CCF0();
     if (r != 0) {
         func_00001C4C(r);
@@ -7035,7 +7035,7 @@ void func_00005CB8(s32 arg0, NcEvent *arg1) {
     if ((u32) (arg1->key - 5) >= 2U) {
 
     } else {
-        func_00005D08(arg0, (s32) arg1);
+        func_00005D08(arg0, (NcEvent *) arg1);
     }
 }
 #endif
@@ -7095,7 +7095,7 @@ void func_000096C4(s32 arg0, NcEvent *arg1) {
         func_00002C90(0);
         func_00000490();
         vsh::BusyIcon_Inc();
-        func_0000E5F0(&D_000130EC, (s32) &func_00009730);
+        func_0000E5F0((NcVec *) &D_000130EC, (s32) &func_00009730);
     }
 }
 #endif
@@ -7131,8 +7131,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009730);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00005D08(s32 arg0, void *arg1) {
-    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00005D08(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_00011588, 0);
@@ -12390,9 +12390,9 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
 #if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E580);
 
-void func_0000E5F0(void *arg0, s32 arg1) {
+void func_0000E5F0(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ((NcVec *)arg0)->unk4 = 0;
+        arg0->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
@@ -12695,9 +12695,9 @@ s32 func_0000EBCC(s32 arg0) {
     return var_v1;
 }
 
-void func_0000EBFC(void *arg0, s32 arg1) {
+void func_0000EBFC(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ((NcVec *)arg0)->unk8 = 0;
+        arg0->unk8 = 0;
         Job_Start(0, func_0000EC3C, arg0, -1, -1, arg1);
     }
 }

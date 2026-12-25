@@ -158,8 +158,8 @@ s32 func_000493E8(s32 arg0) {
     return arg0 + 4;
 }
 
-s32 func_000493F0(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+s32 func_000493F0(MusicMainObj *arg0) {
+    return arg0->unk10;
 }
 
 struct Obj493F8 {
@@ -177,7 +177,7 @@ s32 Obj493F8::ParseHeader(s32 *err) {
         *err = -1;
         return 0;
     }
-    if (func_000499B4(self->f18) != 0) {
+    if (func_000499B4((MusicMainObj *)self->f18) != 0) {
         *err = 0x1000;
         return 1;
     }
@@ -218,7 +218,7 @@ s32 S_49504::Method_49504(s32 a1, s32 *err) {
         *err = -1;
         return 0;
     }
-    if (func_000499B4(this->p18) == 0) {
+    if (func_000499B4((MusicMainObj *)this->p18) == 0) {
         if (func_000493F8((Obj493F8 *)this, err) == 0) {
             return 0;
         }
@@ -252,7 +252,7 @@ s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
         *outErr = -1;
         return 0;
     }
-    if (func_000499B4((void *) self->unk18) == 0) {
+    if (func_000499B4((MusicMainObj *) self->unk18) == 0) {
         if (func_000493F8((Obj493F8 *)self, outErr) == 0) {
             return 0;
         }
@@ -292,7 +292,7 @@ s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
 }
 
 Class_00060540_2::Class_00060540_2() {
-    func_0004B918((u8 *) this + 4);
+    func_0004B918((MusicFlags *)((u8 *) this + 4));
     this->unk1C = -1;
     this->unk10 = 0xFF;
     this->unk14 = 0;
@@ -303,7 +303,7 @@ Class_00060540_2::Class_00060540_2() {
 }
 
 Class_00060540_2::Class_00060540_2(s32 arg1) {
-    func_0004B918((u8 *) this + 4);
+    func_0004B918((MusicFlags *)((u8 *) this + 4));
     this->unk1C = -1;
     this->unk10 = 0xFF;
     this->unk14 = 0;
@@ -317,8 +317,8 @@ Class_00060540_2::~Class_00060540_2() {
     func_0004B928((s32) ((u8 *) (u8 *) this + 4));
 }
 
-s32 func_000499B4(void *arg0) {
-    return (u32) (((MusicMainObj *)arg0)->unk10 - 1) < 2U;
+s32 func_000499B4(MusicMainObj *arg0) {
+    return (u32) (arg0->unk10 - 1) < 2U;
 }
 
 s32 func_000499C4(s32 arg0) {
@@ -439,7 +439,7 @@ extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *out) {
     if (h == 0) {
         goto err;
     }
-    if (!func_000499B4(obj)) {
+    if (!func_000499B4((MusicMainObj *)obj)) {
 err:
         *out = -1;
         return 0;

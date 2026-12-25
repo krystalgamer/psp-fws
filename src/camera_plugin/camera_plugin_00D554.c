@@ -143,8 +143,8 @@ s32 func_0000E98C(struct Unk_func_0000E98C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000E994);
 
-s32 func_0000E9BC(s32 arg0) {
-    return ((CamObj *)arg0)->unk18;
+s32 func_0000E9BC(CamObj *arg0) {
+    return arg0->unk18;
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023800);
@@ -191,8 +191,8 @@ s32 func_0000EB94(struct Unk_func_0000EB94_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EB9C);
 
-s32 func_0000EBC4(s32 arg0) {
-    return ((CamObj *)arg0)->unk2C;
+s32 func_0000EBC4(CamObj *arg0) {
+    return arg0->unk2C;
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EBCC);

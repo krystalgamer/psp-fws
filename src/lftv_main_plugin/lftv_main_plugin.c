@@ -24,12 +24,12 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_00000168(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0005EAF8));
+void func_00000168(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_0005EAF8));
 }
 #else
-void func_00000168(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00061F14));
+void func_00000168(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00061F14));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin", D_00057C1C);
@@ -1157,7 +1157,7 @@ void func_000028AC(LftvMainObj *arg0, s32 arg1) {
     } else {
         func_0002CDC0(temp_v0_2, arg1);
         arg0->unk9C = arg1;
-        func_00005D5C(((u8 *)arg0) + 0xB4, arg1);
+        func_00005D5C((LftvMainObj *)(((u8 *)arg0) + 0xB4), arg1);
     }
 }
 
@@ -1399,64 +1399,22 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00003230);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000032F4);
 #else
 s32 func_00003388(LftvMainObj *obj) {
-    s32 temp_a0;
-    LftvMainObj *temp_s0;
-    temp_s0 = (LftvMainObj *)((void *)obj->unk48);
+    psjsname_impl *temp_a0;
+    struct Unk_func_00003388_temp_s0 *temp_s0;
+    temp_s0 = (struct Unk_func_00003388_temp_s0 *)((void *)obj->unk48);
     if (temp_s0 != NULL) {
         temp_a0 = temp_s0->unk28;
-        if (temp_a0 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk24 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk24))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk20 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk20))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk1C == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk1C))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk18 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk18))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk14 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk14))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk10 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk10))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk0C == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk0C))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk08 == 0) {
-
-        } else {
-            ((psjsname_impl *) (temp_s0->unk08))->psjsname_impl::DecRef();
-        }
-        if (temp_s0->unk04 == 0) {
-
-        } else {
-            ((PSJSValueImpl *) (temp_s0->unk04))->PSJSValueImpl::DecRef();
-        }
-        if (temp_s0->unk00 != 0) {
-            ((PSJSValueImpl *) (temp_s0->unk00))->PSJSValueImpl::DecRef();
-        }
+        if (__builtin_expect(temp_a0 != 0, 0)) { temp_a0->DecRef(); }
+        if (__builtin_expect(temp_s0->unk24 != 0, 0)) { temp_s0->unk24->DecRef(); }
+        if (__builtin_expect(temp_s0->unk20 != 0, 0)) { temp_s0->unk20->DecRef(); }
+        if (__builtin_expect(temp_s0->unk1C != 0, 0)) { temp_s0->unk1C->DecRef(); }
+        if (__builtin_expect(temp_s0->unk18 != 0, 0)) { temp_s0->unk18->DecRef(); }
+        if (__builtin_expect(temp_s0->unk14 != 0, 0)) { temp_s0->unk14->DecRef(); }
+        if (__builtin_expect(temp_s0->unk10 != 0, 0)) { temp_s0->unk10->DecRef(); }
+        if (__builtin_expect(temp_s0->unkC != 0, 0)) { temp_s0->unkC->DecRef(); }
+        if (__builtin_expect(temp_s0->unk8 != 0, 0)) { temp_s0->unk8->DecRef(); }
+        if (__builtin_expect(temp_s0->unk4 != 0, 0)) { temp_s0->unk4->DecRef(); }
+        if (temp_s0->unk0 != 0) { temp_s0->unk0->DecRef(); }
         operator delete((void *) (temp_s0));
         obj->unk48 = 0;
     }
@@ -1466,66 +1424,24 @@ s32 func_00003388(LftvMainObj *obj) {
 
 #if FW_VERSION >= 282
 s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
-    s32 temp_a0;
+    psjsname_impl *temp_a0;
     struct Unk_func_00003388_temp_s0 *temp_s0;
 
     if (arg0->unk6D == 0) {
         temp_s0 = arg0->unk80;
         if (temp_s0 != NULL) {
             temp_a0 = temp_s0->unk28;
-            if (temp_a0 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk24 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk24))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk20 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk20))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk1C == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk1C))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk18 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk18))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk14 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk14))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk10 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk10))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unkC == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unkC))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk8 == 0) {
-
-            } else {
-                ((psjsname_impl *) (temp_s0->unk8))->psjsname_impl::DecRef();
-            }
-            if (temp_s0->unk4 == 0) {
-
-            } else {
-                ((PSJSValueImpl *) (temp_s0->unk4))->PSJSValueImpl::DecRef();
-            }
-            if (temp_s0->unk0 != 0) {
-                ((PSJSValueImpl *) (temp_s0->unk0))->PSJSValueImpl::DecRef();
-            }
+            if (__builtin_expect(temp_a0 != 0, 0)) { temp_a0->DecRef(); }
+            if (__builtin_expect(temp_s0->unk24 != 0, 0)) { temp_s0->unk24->DecRef(); }
+            if (__builtin_expect(temp_s0->unk20 != 0, 0)) { temp_s0->unk20->DecRef(); }
+            if (__builtin_expect(temp_s0->unk1C != 0, 0)) { temp_s0->unk1C->DecRef(); }
+            if (__builtin_expect(temp_s0->unk18 != 0, 0)) { temp_s0->unk18->DecRef(); }
+            if (__builtin_expect(temp_s0->unk14 != 0, 0)) { temp_s0->unk14->DecRef(); }
+            if (__builtin_expect(temp_s0->unk10 != 0, 0)) { temp_s0->unk10->DecRef(); }
+            if (__builtin_expect(temp_s0->unkC != 0, 0)) { temp_s0->unkC->DecRef(); }
+            if (__builtin_expect(temp_s0->unk8 != 0, 0)) { temp_s0->unk8->DecRef(); }
+            if (__builtin_expect(temp_s0->unk4 != 0, 0)) { temp_s0->unk4->DecRef(); }
+            if (temp_s0->unk0 != 0) { temp_s0->unk0->DecRef(); }
             operator delete((void *) (temp_s0));
             arg0->unk80 = NULL;
         }
@@ -1550,12 +1466,12 @@ s32 func_00003628(LftvMainObj *arg0) {
 
 s32 func_00003714(struct Unk_func_00003714_0 *arg0) {
     s32 var_v0;
-    void *temp_v1;
+    LftvMainObj *temp_v1;
 
-    temp_v1 = ((LftvMainObj *)arg0)->unk8C;
+    temp_v1 = (LftvMainObj *)((LftvMainObj *)arg0)->unk8C;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)temp_v1)->unk04;
+        var_v0 = temp_v1->unk04;
     }
     return var_v0;
 }

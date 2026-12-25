@@ -714,7 +714,7 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00050B60);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000E3BC);
 
-void func_0000E700(VideoMainObj *arg0, VideoMainObj *arg1) {
+void func_0000E700(paf::PhWidget *arg0, VideoMainObj *arg1) {
     if (arg1->unk1C != 2) {
 
     } else {
@@ -725,7 +725,7 @@ void func_0000E700(VideoMainObj *arg0, VideoMainObj *arg1) {
             arg0->unk1FD = 1U;
             arg0->unk1FE = 1;
         }
-        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+        arg0->UpdateCameras();
     }
 }
 
@@ -919,13 +919,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00010AF8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00010D60);
 
-s32 func_0002D754(s32 arg0) {
+s32 func_0002D754(VideoMainObj *arg0) {
     s32 var_v0;
 
-    if (((VideoMainObj *)arg0)->unk24 != 2) {
-        var_v0 = func_0002CBA0(arg0);
+    if (arg0->unk24 != 2) {
+        var_v0 = func_0002CBA0((s32) arg0);
     } else {
-        var_v0 = func_0002CD38(arg0);
+        var_v0 = func_0002CD38((s32) arg0);
     }
     return var_v0;
 }
@@ -2984,7 +2984,7 @@ s32 func_00010230(struct Unk_func_00010230_0 *arg0, s32 *arg1) {
         var_v1 = func_00045E00((s32) &arg0->pad0[0x44], (s32) arg1);
         if (var_v1 == 6) {
             var_v1 = 0;
-            *arg1 = ((VideoMainObj *)arg0)->unkA38;
+            *arg1 = arg0->unkA38;
         }
     }
     return var_v1;
@@ -3024,7 +3024,7 @@ s32 func_0001050C(struct Unk_func_0001050C_0 *arg0, s32 *arg1) {
     void **temp_a0;
 
     if (arg1 != NULL) {
-        temp_a0 = ((VideoMainObj *)arg0)->unkA08;
+        temp_a0 = arg0->unkA08;
         *arg1 = ((s32 (*)(void **))(*(VideoMainVt **)temp_a0)->fn0C)(temp_a0);
     }
     return 0;

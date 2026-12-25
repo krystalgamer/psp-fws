@@ -30,12 +30,12 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION < 350
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002238));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00002238));
 }
 #else
-void func_0000015C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000029B0));
+void func_0000015C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000029B0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0000253C);
@@ -2323,13 +2323,13 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000153DC);
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00014020(void *arg0) {
     s32 var_v0;
-    void *temp_a0;
+    MusicMainObj *temp_a0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        temp_a0 = (void *)((MusicMainObj *)arg0)->unk08;
+        temp_a0 = (MusicMainObj *)((MusicMainObj *)arg0)->unk08;
         if (temp_a0 != NULL) {
-            var_v0 = ((MusicMainObj *)temp_a0)->unk04;
+            var_v0 = temp_a0->unk04;
         }
     }
     return var_v0;

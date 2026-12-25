@@ -566,7 +566,7 @@ extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
     ObjD43138 *d = new ObjD43138(0x1200, 6, b, arg1);
 
     if (a != NULL) {
-        func_0005090C(a, (s32)c);
+        func_0005090C((MusicMainObj *) a, (s32)c);
     }
     if (b != NULL) {
         func_000501CC((MusicMainObj *) b, (s32)c);

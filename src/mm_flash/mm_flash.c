@@ -829,9 +829,9 @@ s32 func_0000EB1C(struct Unk_func_0000EB1C_0 *arg0) {
 
     var_v0 = arg0->unkC;
     if (var_v0 == 0) {
-        temp_s1 = ((MmFlashStream *)arg0->unk4)->unk20;
+        temp_s1 = arg0->unk4->unk20;
         temp_v0 = func_00090648(*func_0009F1C0(), 0x68, 0);
-        func_0007B534(temp_v0, *temp_s1, arg0->unk4 + 0x30);
+        func_0007B534(temp_v0, *temp_s1, (u8 *)arg0->unk4 + 0x30);
         arg0->unkC = temp_v0;
         var_v0 = temp_v0;
     }

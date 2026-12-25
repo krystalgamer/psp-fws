@@ -2040,7 +2040,7 @@ void func_00005C24(u32 mode);
 M2C_UNK func_00005C24(s32 mode);
 #endif
 void func_00005CB8(s32 arg0, NcEvent *arg1);
-void func_00005D08(s32 arg0, void *arg1);
+void func_00005D08(s32 arg0, NcEvent *arg1);
 s32 func_00005E30(s32, s32);
 s32 func_00005E40(s32 v);
 s32 func_00005E58(void);
@@ -2459,7 +2459,11 @@ void func_0000C978(paf::PhHandler *arg0, s32 arg1, s32 arg2);
 void func_0000C97C(NetconfPage *page);
 void func_0000C9E4(s32 arg0);
 void func_0000CA14(paf::PhHandler *arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_0000CA18(paf::View *a, s32 b, void *c);
+#else
 s32 func_0000CA18(s32 a, s32 b, void *c);
+#endif
 void func_0000CA80(s32 arg0);
 void func_0000CAB0(paf::PhHandler *arg0, s32 arg1, s32 arg2);
 s32 func_0000CAFC(void);
@@ -2594,7 +2598,7 @@ s32 func_0000E2A8_v201(void);
 s32 func_0000E378(void);
 void func_0000E3B8(NetconfPage *page);
 s32 func_0000E580(void);
-void func_0000E5F0(void *arg0, s32 arg1);
+void func_0000E5F0(NcVec *arg0, s32 arg1);
 void func_0000E628(void);
 s32 func_0000E630(NcVec *arg0);
 void func_0000E644(void);
@@ -2614,7 +2618,7 @@ s32 func_0000EB2C(s32 arg0);
 s32 func_0000EB5C(s32 conn, const char *url);
 s32 func_0000EB9C(s32 arg0);
 s32 func_0000EBCC(s32 arg0);
-void func_0000EBFC(void *arg0, s32 arg1);
+void func_0000EBFC(NcVec *arg0, s32 arg1);
 s32 func_0000EC3C(NcVec *arg0);
 s32 func_0000EC74(s32);
 s32 func_0000ED7C(s32 arg0);

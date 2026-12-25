@@ -878,20 +878,20 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002F3E8);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002FF40);
 
 void *func_00030008(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    LftvMainObj *temp_v0;
+    LftvMainObj *temp_v0_2;
+    LftvMainObj *var_a0;
+    LftvMainObj *var_v0;
+    LftvMainObj *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (LftvMainObj *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *)((LftvMainObj *)var_a0)->unk04;
+        temp_v0 = (LftvMainObj *)var_a0->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *)((LftvMainObj *)var_v1)->unk04;
+                temp_v0_2 = (LftvMainObj *)var_v1->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -1147,12 +1147,12 @@ s32 func_00030888(void *arg0) {
 
 s32 func_000308D0(LftvMainObj *arg0) {
     s32 var_v0;
-    void *temp_v1;
+    LftvMainObj *temp_v1;
 
-    temp_v1 = (void *)arg0->unk08;
+    temp_v1 = (LftvMainObj *)arg0->unk08;
     var_v0 = 0x8000FFFF;
     if (temp_v1 != NULL) {
-        var_v0 = ((LftvMainObj *)temp_v1)->unk08;
+        var_v0 = temp_v1->unk08;
     }
     return var_v0;
 }

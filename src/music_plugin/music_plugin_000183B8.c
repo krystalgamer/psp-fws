@@ -11,20 +11,20 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 void *func_000183B8(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    MusicMainObj *temp_v0;
+    MusicMainObj *temp_v0_2;
+    MusicMainObj *var_a0;
+    MusicMainObj *var_v0;
+    MusicMainObj *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (MusicMainObj *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *)((MusicMainObj *)var_a0)->unk04;
+        temp_v0 = (MusicMainObj *)var_a0->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *)((MusicMainObj *)var_v1)->unk04;
+                temp_v0_2 = (MusicMainObj *)var_v1->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);

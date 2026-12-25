@@ -37,9 +37,16 @@ typedef struct ScViewHolder {
     ScPageInfo *pageInfo;
 } ScViewHolder;
 
+#ifdef __cplusplus
+namespace paf { class View; }
+#endif
 typedef struct ScPageMgr {
     s32 unk0;
-    s32 view;
+#ifdef __cplusplus
+    paf::View *view;
+#else
+    void *view;
+#endif
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -1713,7 +1720,7 @@ void func_0000E228(paf::PhMenuList *list, s32 key);
 #ifdef __cplusplus
 void func_0000E680(SysconfPageMgr *mgr);
 #endif
-void func_0000E6A4(void *arg0);
+void func_0000E6A4(ScPageMgr *arg0);
 #ifdef __cplusplus
 void func_0000E700(SysconfPageMgr *mgr);
 #endif

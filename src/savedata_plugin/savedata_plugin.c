@@ -399,12 +399,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000030C);
 #endif
 
 #if FW_VERSION < 350
-void func_00000348(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00022E0C));
+void func_00000348(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00022E0C));
 }
 #else
-void func_00000348(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00023634));
+void func_00000348(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00023634));
 }
 #endif
 
@@ -1761,20 +1761,20 @@ extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
         if (func_0001125C((SuOptionMenu *)(obj->f1C)) == 0) {
             goto L_0b18;
         }
-        func_0000283C(obj, err);
+        func_0000283C((SuPageCtx *)obj, err);
     L_0b18:
         func_00000B18((SuPageCtx *)obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
-        func_0000283C(obj, err);
+        func_0000283C((SuPageCtx *)obj, err);
         func_00000B18((SuPageCtx *)obj, (s32)err);
     } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
         if (func_00003C08(obj, err) != 0) {
-            func_0000283C(obj, err);
+            func_0000283C((SuPageCtx *)obj, err);
             func_00000B18((SuPageCtx *)obj, (s32)err);
         }
     } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
         func_00002EB0(obj, err);
-        func_0000283C(obj, err);
+        func_0000283C((SuPageCtx *)obj, err);
         func_00000B18((SuPageCtx *)obj, (s32)err);
     }
 }
@@ -3653,14 +3653,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007984);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00007984(void * arg0, SuStateObj *arg1) {
+void func_00007984(void * arg0, SuPageCtx *arg1) {
     void **temp_a0;
 
     func_00010104(3, 1);
     func_000065FC(3);
-    SuHost *host = ((SuPageCtx *)arg1)->host;
+    SuHost *host = arg1->host;
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0(arg1->unk2C, ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    func_0000D7B0((s32)arg1->unk2C, ((SuWidget *)(arg0))->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 #endif
 
@@ -3811,7 +3811,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009888);
 void func_00008448(void *arg0) {
     if (arg0 != NULL) {
         func_00006504(arg0);
-        func_0000283C(arg0, 0x80101003);
+        func_0000283C((SuPageCtx *)arg0, 0x80101003);
         func_00000B18(arg0, 0x80101003);
     }
 }
@@ -3823,7 +3823,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008494);
 void func_0000992C(struct Unk_func_0000763C_0 *arg0) {
     if (arg0 != NULL) {
         func_0000763C(arg0);
-        func_0000283C(arg0, 0x80101003);
+        func_0000283C((SuPageCtx *)arg0, 0x80101003);
         func_00000D10(arg0, 0x80101003);
     }
 }
@@ -3978,14 +3978,14 @@ void func_00009B84(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00009BA0(SuStateObj *arg0) {
+void func_00009BA0(SuPageCtx *arg0) {
     s32 temp_v0;
     void **temp_a0;
 
-    if ((arg0 == NULL) || (func_00010260(arg0->unk2C), temp_v0 = ((M2C_UNK) ((SuPageCtx *)arg0)->host->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->unk2C), temp_v0 = ((M2C_UNK) arg0->host->GetView24()->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
 
     } else {
-        func_00007984(temp_v0, (SuStateObj *)((s32) arg0));
+        func_00007984((void *)temp_v0, arg0);
     }
 }
 #endif
@@ -3996,11 +3996,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009BA0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00008770(void *arg0) {
-    func_00009BA0(arg0);
+    func_00009BA0((SuPageCtx *)arg0);
 }
 
 void func_0000878C(void *arg0) {
-    func_00009BA0(arg0);
+    func_00009BA0((SuPageCtx *)arg0);
 }
 #endif
 
@@ -4010,11 +4010,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009C94);
 
 #if FW_VERSION >= 282
 void func_00009BF8(void *arg0) {
-    func_00009BA0(arg0);
+    func_00009BA0((SuPageCtx *)arg0);
 }
 
 void func_00009C14(void *arg0) {
-    func_00009BA0(arg0);
+    func_00009BA0((SuPageCtx *)arg0);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009C30);

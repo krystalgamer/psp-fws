@@ -126,7 +126,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000019C);
 #if FW_VERSION == 100
 void func_000001DC(s32 arg0) {
     if ((u32) arg0 < 7U) {
-        func_0001159C(scePaf_BB3CBD19(D_00045A30, *(s32 *)((arg0 * 4) + (char *)&D_000452E8), -1), 1, 0);
+        func_0001159C(scePaf_BB3CBD19((s32) D_00045A30, *(s32 *)((arg0 * 4) + (char *)&D_000452E8), -1), 1, 0);
     }
 }
 #elif FW_VERSION < 260
@@ -137,7 +137,7 @@ s32 func_000001DC(s32 arg0) {
     if ((u32) arg0 >= 7U) {
 
     } else {
-        var_v0 = func_0001159C(scePaf_BB3CBD19(D_00045A30, *(s32 *)((arg0 * 4) + (char *)&D_000452E8), -1), 1, 0);
+        var_v0 = func_0001159C(scePaf_BB3CBD19((s32) D_00045A30, *(s32 *)((arg0 * 4) + (char *)&D_000452E8), -1), 1, 0);
     }
     return (s32) var_v0;
 }
@@ -564,7 +564,7 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32,
 
 extern "C" void func_0000063C(s32 *arg0) {
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00045A30)->GetTexture("title_icon");
+        paf::SurfaceRCPtr<paf::Surface> tex = D_00045A30->GetTexture("title_icon");
         sceVshCommonGui_D4353F96(&tex, arg0[9], 0);
     }
     if (__builtin_expect(D_00045A74 != 0, 1)) {
@@ -1619,7 +1619,7 @@ extern "C" s32 func_00001F68(s32 arg0, s32 arg1, s32 arg2) {
     D_00045A20 = 0;
     D_00045A28 = 0;
     D_00045A2C = 0;
-    s32 p = func_0000BF00(D_00045A30);
+    s32 p = func_0000BF00((s32) D_00045A30);
     D_00045A38 = (void **)p;
     if (p != 0) {
         ret = func_0000C2B8((void *)p, arg1, arg2);
@@ -1644,7 +1644,7 @@ void func_00002084(paf::PhAppear *arg0) {
     s32 temp_s0;
 
     if (D_00045A24 >= 0) {
-        ((paf::PhSRender *) (((s32) arg0->paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_00045A24));
+        arg0->paf::PhAppear::ShadowRender()->SetStyle(6, (int) (D_00045A24));
         D_00045A24 = -1;
     }
     func_00016C04();
@@ -2168,8 +2168,8 @@ void func_00002A18(void) {
 #endif
 
 #if FW_VERSION == 271
-void func_0000147C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002300));
+void func_0000147C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00002300));
 }
 
 void func_000011A4(paf::View *arg0) {
@@ -2396,7 +2396,7 @@ s32 func_00002690(void) {
             i->unk18(12);
         }
     }
-    func_00011774(scePaf_BB3CBD19(D_00045A30, (s32) &D_00040AA8, -1), 1, (s32) func_00002674);
+    func_00011774(scePaf_BB3CBD19((s32) D_00045A30, (s32) &D_00040AA8, -1), 1, (s32) func_00002674);
     func_0000260C();
     return 0;
 }
@@ -3094,7 +3094,7 @@ void func_00003FA4(paf::View *view) {
     D_00045A21 = 0;
     D_00045A38 = 0;
     D_00045A34 = 0;
-    D_00045A30 = (s32) view;
+    D_00045A30 = (paf::View *) view;
     D_00045A3C = 0;
     D_00045A40 = 0;
     vsh_78A67F41();
@@ -3102,12 +3102,12 @@ void func_00003FA4(paf::View *view) {
     if (sys != 0) {
         ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
         if (hooks != 0) {
-            hooks->unk1C((paf::View *) D_00045A30);
-            hooks->unk20((paf::View *) D_00045A30);
+            hooks->unk1C(D_00045A30);
+            hooks->unk20(D_00045A30);
         }
     }
-    ((paf::View *) D_00045A30)->SetEventHandler(D_00040E20);
-    ((paf::View *) D_00045A30)->SetInterface(1, D_00045304);
+    D_00045A30->SetEventHandler(D_00040E20);
+    D_00045A30->SetInterface(1, D_00045304);
 }
 #endif
 
@@ -3657,14 +3657,14 @@ s32 func_00001BD0(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 271 || (FW_VERSION >= 282 && FW_VERSION < 350)
-void func_0000147C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000027F0));
+void func_0000147C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_000027F0));
 }
 #endif
 
 #if FW_VERSION >= 350
-void func_0000147C(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002E68));
+void func_0000147C(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00002E68));
 }
 #endif
 
@@ -6454,11 +6454,11 @@ void *func_00010D44(s32 arg0, s32 arg1) {
     s32 var_v0;
     void *temp_v0;
 
-    var_v0 = D_00045A98;
+    var_v0 = (s32) D_00045A98;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         new ((void *) (temp_v0)) Class_00041F30((int) (arg0), (int) (arg1));
-        D_00045A98 = (s32) temp_v0;
+        D_00045A98 = (VpObj10DC4 *) temp_v0;
         var_v0 = (s32) temp_v0;
     }
     return (void *) var_v0;
@@ -6471,7 +6471,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00010D44);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00010DB8(s32 arg0) {
-    return D_00045A98;
+    return (s32) D_00045A98;
 }
 #endif
 
@@ -7747,11 +7747,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001629C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016348);
 
-void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2) {
+void func_00016384(VideoPlayerApp * arg0, s32 arg1, paf::PhEvent *arg2) {
     VideoStateObj *temp_a0;
 
     if (!(((u32) arg2->unk8 >> 8) & 0x80)) {
-        temp_a0 = ((VideoPlayerApp *)arg0)->unkB4;
+        temp_a0 = arg0->unkB4;
         if ((temp_a0 == NULL) || !(temp_a0->unk04 & 5)) {
             func_00011CA8();
             func_0001698C();

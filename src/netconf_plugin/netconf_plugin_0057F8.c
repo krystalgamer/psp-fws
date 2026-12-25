@@ -119,7 +119,7 @@ void func_000096C4(s32 arg0, NcEvent *arg1) {
         func_00002C90(0);
         func_00000490();
         vsh::BusyIcon_Inc();
-        func_0000E5F0(&D_000130EC, (s32) &func_00009730);
+        func_0000E5F0((NcVec *) &D_000130EC, (s32) &func_00009730);
     }
 }
 
@@ -145,8 +145,8 @@ void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     }
 }
 
-void func_00005D08(s32 arg0, void *arg1) {
-    if (((u32) ((NcEvent *)arg1)->flags >> 8) & 0x80) {
+void func_00005D08(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
 
     } else {
         func_0000D024((const char *) &D_00011588, 0);

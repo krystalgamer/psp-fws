@@ -162,20 +162,20 @@ extern "C" void func_000CDFD8(char *t) {
 }
 
 
-extern "C" void func_000CE03C(void *arg0);
+extern "C" void func_000CE03C(struct PafSTextObj *arg0);
 
-void func_000CE03C(void *arg0) {
+void func_000CE03C(struct PafSTextObj *arg0) {
     extern M2C_UNK D_00199128;
     extern M2C_UNK D_001997D8;
-    ((struct PafSTextObj *) arg0)->vptr = &D_001997D8;
+    arg0->vptr = &D_001997D8;
     func_000D0C18((PhText_D0C18 *)arg0);
-    sceKernelDeleteSema(((struct PafSTextObj *) arg0)->unk18C);
-    func_000D14EC(arg0 + 0x178);
-    func_000D0FC4(arg0 + 0x16C);
-    func_000C5A2C((s32 *)(arg0 + 0x40));
-    ((s32(*)(...))func_0000C450)(arg0 + 0x34);
+    sceKernelDeleteSema(arg0->unk18C);
+    func_000D14EC((u8 *)arg0 + 0x178);
+    func_000D0FC4((u8 *)arg0 + 0x16C);
+    func_000C5A2C((s32 *)((u8 *)arg0 + 0x40));
+    ((s32(*)(...))func_0000C450)((u8 *)arg0 + 0x34);
     register void *a __asm__("$2") = &D_00199128; /* stand-in */
-    ((struct PafSTextObj *) arg0)->vptr = a;
+    arg0->vptr = a;
     ::operator delete((void *)(arg0));
 }
 

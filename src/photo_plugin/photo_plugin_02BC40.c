@@ -131,8 +131,8 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00032C50);
 #if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CA60);
 
-s32 func_000176C0(void *arg0) {
-    return *(s32 *)((PhotoObj *)arg0)->unk04;
+s32 func_000176C0(PhotoObj *arg0) {
+    return *(s32 *)arg0->unk04;
 }
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {
@@ -2503,7 +2503,7 @@ void func_00019544(s32 arg0, s32 arg1) {
 }
 
 Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
-    ((PArr_00018B30 *) &items)->PushBack((s32) new Class_00025068(name2, (s32) this));
+    items.PushBack((s32) new Class_00025068(name2, (s32) this));
     ScanDir();
     SortItems();
 }

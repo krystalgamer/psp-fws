@@ -481,13 +481,13 @@ extern "C" s32 func_00013EA0(s32 arg0) {
 
 s32 func_00014020(void *arg0) {
     s32 var_v0;
-    void *temp_a0;
+    MusicMainObj *temp_a0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        temp_a0 = (void *)((MusicMainObj *)arg0)->unk08;
+        temp_a0 = (MusicMainObj *)((MusicMainObj *)arg0)->unk08;
         if (temp_a0 != NULL) {
-            var_v0 = ((MusicMainObj *)temp_a0)->unk04;
+            var_v0 = temp_a0->unk04;
         }
     }
     return var_v0;
@@ -497,8 +497,8 @@ s32 func_00014020(void *arg0) {
 extern "C" void *func_0001403C(s32 arg0) {
     s32 i;
     for (i = 0; i < func_00019800((MusicMainObj *)(D_00061FB0)); i++) {
-        void *p = func_000197C8(D_00061FB0, i);
-        if (p != NULL && arg0 == ((MusicMainObj *)p)->unk04) return p;
+        MusicMainObj *p = (MusicMainObj *)func_000197C8(D_00061FB0, i);
+        if (p != NULL && arg0 == p->unk04) return p;
     }
     return NULL;
 }

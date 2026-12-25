@@ -1295,19 +1295,19 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
 
 s32 func_00030334(s32 *arg0, s32 arg1) {
     s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+    struct PSJSVec *temp_v0_2;
+    struct PSJSVec *var_v1;
 
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC((s32 *)(temp_v0 + 8));
+        temp_v0_2 = (struct PSJSVec *)func_000331AC((s32 *)(temp_v0 + 8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            ((struct PSJSVec *) temp_v0_2)->count = arg1;
+            temp_v0_2->count = arg1;
         }
     }
-    return var_v1;
+    return (s32)var_v1;
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
@@ -1328,20 +1328,20 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
     s32 *arg0 = (s32 *) &cxxp1;
     s32 arg1 = (s32) cxxp2;
     s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+    struct PSJSVec *temp_v0_2;
+    struct PSJSVec *var_v1;
 
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC((s32 *)(temp_v0 + (8 + LAYOUT_282_P8)));
+        temp_v0_2 = (struct PSJSVec *)func_000331AC((s32 *)(temp_v0 + (8 + LAYOUT_282_P8)));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            ((struct PSJSVec *) var_v1)->count = 3;
-            ((struct PSJSVec *) var_v1)->cap = arg1;
+            var_v1->count = 3;
+            var_v1->cap = arg1;
         }
     }
-    return var_v1;
+    return (s32)var_v1;
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {

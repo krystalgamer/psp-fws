@@ -1786,13 +1786,9 @@ Class_00058488::~Class_00058488() {
 
 #if FW_VERSION >= 282
 void func_0000F02C(struct Unk_func_0000F02C_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (temp_v0 == 0) {
-
-    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
-        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
+    paf::PhHandler *temp_v0 = arg0->unk10;
+    if (__builtin_expect(temp_v0 != 0, 0) && ((s32) temp_v0->IsTimerCB(0x3E8)) != 0) {
+        arg0->unk10->KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -2112,13 +2108,9 @@ Class_000586B8::~Class_000586B8() {
 
 #if FW_VERSION >= 282
 void func_00010528(struct Unk_func_00010528_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (temp_v0 == 0) {
-
-    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
-        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
+    paf::PhHandler *temp_v0 = arg0->unk10;
+    if (__builtin_expect(temp_v0 != 0, 0) && ((s32) temp_v0->IsTimerCB(0x3E8)) != 0) {
+        arg0->unk10->KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -3692,13 +3684,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00018300);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001834C);
 
 void func_000184AC(struct Unk_func_000184AC_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (temp_v0 == 0) {
-
-    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
-        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
+    paf::PhHandler *temp_v0 = arg0->unk10;
+    if (__builtin_expect(temp_v0 != 0, 0) && ((s32) temp_v0->IsTimerCB(0x3E8)) != 0) {
+        arg0->unk10->KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -4813,13 +4801,9 @@ Class_00059E48::~Class_00059E48() {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001CA48);
 
 void func_0001CAD0(struct Unk_func_0001CAD0_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (temp_v0 == 0) {
-
-    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
-        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
+    paf::PhHandler *temp_v0 = arg0->unk10;
+    if (__builtin_expect(temp_v0 != 0, 0) && ((s32) temp_v0->IsTimerCB(0x3E8)) != 0) {
+        arg0->unk10->KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -5272,13 +5256,9 @@ Class_0005A190::~Class_0005A190() {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001EBEC);
 
 void func_0001ED54(struct Unk_func_0001ED54_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (temp_v0 == 0) {
-
-    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
-        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
+    paf::PhHandler *temp_v0 = arg0->unk10;
+    if (__builtin_expect(temp_v0 != 0, 0) && ((s32) temp_v0->IsTimerCB(0x3E8)) != 0) {
+        arg0->unk10->KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }

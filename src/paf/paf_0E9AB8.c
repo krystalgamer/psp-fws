@@ -383,13 +383,9 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList10SetItemNumEi);
 
 #if FW_VERSION == 282
 s32 paf::PhMenuList::SetItemNum(int cxxp1) {
-    s32 arg0 = (s32) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 temp_v0;
-
-    temp_v0 = ((s32) ((paf::PhList *) (arg0))->paf::PhList::SetItemNum((int) (arg1)));
+    s32 temp_v0 = this->PhList::SetItemNum(cxxp1);
     if (temp_v0 >= 0) {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100000C);
+        this->PhHandler::KillTimerCB(0x0100000C);
     }
     return temp_v0;
 }

@@ -263,7 +263,7 @@ extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
 extern "C" void func_00005534(struct Unk_D_00031B40 *v);
-void func_00003F04(void *v, PhItem *it, s32 dir) {
+void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir) {
     PhItem *cur;
     PhItem *old;
     s32 kind;
@@ -272,21 +272,21 @@ void func_00003F04(void *v, PhItem *it, s32 dir) {
     if (it == NULL) {
         return;
     }
-    if (((PhotoFlags *)v)->unk1C == 0) {
+    if (v->unk1C == 0) {
         ((s32 (*)())func_0001B7B4)();
     }
-    cur = (PhItem *)(void *)((PhotoObj *)v)->unk04;
+    cur = (PhItem *)(void *)v->unk4;
     if (it == cur) {
         return;
     }
     if (__builtin_expect(cur != NULL, 0)) {
         if (cur->IsBusy() == 0) {
-            old = (PhItem *)(void *)((PhotoObj *)v)->unk04;
+            old = (PhItem *)(void *)v->unk4;
             func_000182F8_v100((PhotoObj *)old);
             func_00004460((PhJobOwner *) old);
         }
     }
-    (PhItem *)((PhotoObj *)v)->unk04 = (s32)(it);
+    v->unk4 = (s32)(it);
     func_0001C81C((struct Unk_func_0001BDB4_0 *) v);
     kind = it->IsBusy();
     func_00007FE0(v, kind, d);

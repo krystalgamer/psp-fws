@@ -1161,27 +1161,27 @@ s32 func_00003514(AuthAlarmArg *arg0) {
     s32 temp_a3;
     Peer *var_v1;
 
-    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    var_v1 = (Peer *) arg0->peer;
     temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x10)) {
         var_v1->flags = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x284);
-        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x284);
+        var_v1 = (Peer *) arg0->peer;
     }
     var_v1->alarm[0] = 0;
     return 0;
 }
 
-s32 func_0000356C(void *arg0) {
+s32 func_0000356C(AuthAlarmArg *arg0) {
     s32 temp_a3;
     Peer *var_v1;
 
-    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    var_v1 = (Peer *) arg0->peer;
     temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x20)) {
         var_v1->flags = (s32) (temp_a3 | 0x20);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x29C);
-        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x29C);
+        var_v1 = (Peer *) arg0->peer;
     }
     var_v1->alarm[1] = 0;
     return 0;
@@ -1191,12 +1191,12 @@ s32 func_000035C4(AuthAlarmArg *arg0) {
     s32 temp_a3;
     Peer *var_v1;
 
-    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    var_v1 = (Peer *) arg0->peer;
     temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x40)) {
         var_v1->flags = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x2CC);
-        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x2CC);
+        var_v1 = (Peer *) arg0->peer;
     }
     var_v1->alarm[3] = 0;
     return 0;
@@ -1206,12 +1206,12 @@ s32 func_0000361C(AuthAlarmArg *arg0) {
     s32 temp_a3;
     Peer *var_v1;
 
-    var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+    var_v1 = (Peer *) arg0->peer;
     temp_a3 = var_v1->flags;
     if (!(temp_a3 & 0x80)) {
         var_v1->flags = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx((u32)((struct alarmarg *)arg0)->ctx->mbx, (u8 *)var_v1 + 0x2B4);
-        var_v1 = (Peer *) ((struct alarmarg *)arg0)->peer;
+        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x2B4);
+        var_v1 = (Peer *) arg0->peer;
     }
     var_v1->alarm[2] = 0;
     return 0;

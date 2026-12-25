@@ -4501,12 +4501,12 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00006AA0(PspNetIfpName *arg0) {
-    void *temp_s0;
+    PspNetSadl *temp_s0;
 
-    temp_s0 = arg0->sadl;
-    sceNetMemset(temp_s0 + ((PspNetSadl *)temp_s0)->sdl_nlen + 8, 0, 6);
-    ((PspNetSadl *)temp_s0)->sdl_alen = 0;
-    ((PspNetSadl *)temp_s0)->sdl_type = 0;
+    temp_s0 = (PspNetSadl *)arg0->sadl;
+    sceNetMemset((u8 *)temp_s0 + temp_s0->sdl_nlen + 8, 0, 6);
+    temp_s0->sdl_alen = 0;
+    temp_s0->sdl_type = 0;
 }
 #endif
 
@@ -4565,12 +4565,12 @@ u32 ether_crc32_be(const u8 *buf, u32 len) {
 
 #if FW_VERSION >= 282
 void func_00006AA8(PspNetIfpName *arg0) {
-    void *temp_s0;
+    PspNetSadl *temp_s0;
 
-    temp_s0 = arg0->sadl;
-    sceNetMemset(temp_s0 + ((PspNetSadl *)temp_s0)->sdl_nlen + 8, 0, 6);
-    ((PspNetSadl *)temp_s0)->sdl_alen = 0;
-    ((PspNetSadl *)temp_s0)->sdl_type = 0;
+    temp_s0 = (PspNetSadl *)arg0->sadl;
+    sceNetMemset((u8 *)temp_s0 + temp_s0->sdl_nlen + 8, 0, 6);
+    temp_s0->sdl_alen = 0;
+    temp_s0->sdl_type = 0;
 }
 #endif
 

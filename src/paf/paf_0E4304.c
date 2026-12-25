@@ -62,12 +62,12 @@ void func_000E4438(struct Unk_func_000E4438_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-s32 func_000E445C(s32 arg0, s32 arg1) {
+s32 func_000E445C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_001A47D0 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -147,8 +147,8 @@ Class_0012EA98::~Class_0012EA98() {
 #endif
 
 #if FW_VERSION < 280
-s32 func_0008A898(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk144;
+s32 func_0008A898(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk144;
 }
 #endif
 
@@ -159,8 +159,8 @@ void func_0008A8A8(void *arg0, s32 idx, s32 a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
-void func_0008A8A8(void *arg0) {
-    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
+void func_0008A8A8(struct PafWidgetLayout *arg0) {
+    func_000CEE18((s32) ((struct PafTextAppear280 *) arg0->appear)->stext);
 }
 #endif
 
@@ -183,8 +183,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
 #endif
 
 #if FW_VERSION == 100
-float func_0008A8E8(void *arg0) {
-    return ((struct PafWidgetLayout *) arg0)->appear->stext->unk154;
+float func_0008A8E8(struct PafWidgetLayout *arg0) {
+    return arg0->appear->stext->unk154;
 }
 #endif
 
@@ -240,8 +240,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E408C);
 
-void func_0008A8A8(void *arg0) {
-    func_000CEE18((s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext);
+void func_0008A8A8(struct PafWidgetLayout *arg0) {
+    func_000CEE18((s32) ((struct PafTextAppear280 *) arg0->appear)->stext);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
@@ -266,12 +266,12 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E416C);
 #endif
 
 #if FW_VERSION < 282
-s32 func_0008A944(s32 arg0, s32 arg1) {
+s32 func_0008A944(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 1;
     if (D_00138A54 != arg1) {
-        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
+        var_v0 = ((s32) arg0->PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -519,7 +519,7 @@ s32 func_0008BABC(struct PafWidget360 *arg0, s32 arg1, s32 *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0xE) {
-        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
+        var_a5 = ((M2C_UNK) arg0->PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
     } else {
         *arg2 = arg0->unk360;
     }

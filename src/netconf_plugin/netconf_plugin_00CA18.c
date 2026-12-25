@@ -12,18 +12,18 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 func_0000CA18(s32 a, s32 b, void *c) {
+s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     if (D_000131C0 != 0) {
         func_0000CAFC();
     }
-    D_000131C0 = (paf::View *) a;
+    D_000131C0 = a;
     if (b < 0) {
         D_000131D4 = -1;
         D_000131DC = 0;
         D_000131D8 = 0;
     } else {
         {
-            paf::View::Argument arg = ((paf::View *) a)->GetArg("action");
+            paf::View::Argument arg = a->GetArg("action");
             D_000131D4 = arg;
             Str_000032BC &s = *(Str_000032BC *) arg.str;
             s.~Str_000032BC();

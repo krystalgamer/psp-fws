@@ -412,13 +412,13 @@ extern M2C_UNK D_000D82C0;
 
 extern "C" void func_0006D418(struct PafSurfHolder34 *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    struct PSJSRefObj *temp_v1;
 
-    temp_v1 = arg0->sub34;
+    temp_v1 = (struct PSJSRefObj *)arg0->sub34;
     arg0->vtable = &D_000D82C0;
     if (temp_v1 != NULL) {
-        temp_v0 = ((struct PSJSRefObj *) temp_v1)->refCount - 1;
-        ((struct PSJSRefObj *) temp_v1)->refCount = temp_v0;
+        temp_v0 = temp_v1->refCount - 1;
+        temp_v1->refCount = temp_v0;
         if (temp_v0 <= 0) {
             register void **vt __asm__("$2") = *(void ***) temp_v1; /* stand-in */
             ((void (*)(void *)) vt[1])(temp_v1);
@@ -575,10 +575,10 @@ void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     func_00056EE8((s32) this);
 }
 
-void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
-    *arg1 = ((struct PafSpinObj *) arg0)->f330;
-    *arg2 = ((struct PafSpinObj *) arg0)->f334;
-    *arg3 = ((struct PafSpinObj *) arg0)->f338;
+void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg3) {
+    *arg1 = arg0->f330;
+    *arg2 = arg0->f334;
+    *arg3 = arg0->f338;
 }
 
 #if FW_VERSION == 100

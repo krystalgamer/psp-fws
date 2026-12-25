@@ -13,7 +13,7 @@ extern const char D_00060558[];
 extern const char D_0006055C[];
 extern const char D_00060568[];
 s32 func_000493E8(s32);
-s32 func_000493F0(void *);
+s32 func_000493F0(MusicMainObj *);
 s32 func_000493F8(void *, s32 *);
 s32 func_00049504(S_49504 *, s32, s32 *);
 s32 func_0004B244(void *, s32, s32 *);
@@ -104,7 +104,7 @@ s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((void *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
     if (off < 0) {
         *outErr = 0x1006;
         return 0;
@@ -279,7 +279,7 @@ s32 Class_00060578::Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outEr
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((void *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
     u8 *enc = (u8 *)func_0004D020(this->unk4, off, 1, 0, outErr);
     if (enc == 0) {
         return 0;
@@ -456,7 +456,7 @@ s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((void *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
     u8 *enc = (u8 *)func_0004D020(this->unk4, off, 1, 0, outErr);
     if (enc == 0) {
         return 0;

@@ -38,20 +38,20 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00004CF8);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00004DA4);
 
 void *func_00004F18(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
+    LftvMainObj *temp_v0;
+    LftvMainObj *temp_v0_2;
+    LftvMainObj *var_a0;
+    LftvMainObj *var_v0;
+    LftvMainObj *var_v1;
 
-    var_a0 = *arg0;
+    var_a0 = (LftvMainObj *)*arg0;
     var_v0 = NULL;
     if (var_a0 != NULL) {
-        temp_v0 = (void *)((LftvMainObj *)var_a0)->unk04;
+        temp_v0 = (LftvMainObj *)var_a0->unk04;
         if (temp_v0 != NULL) {
             var_v1 = temp_v0;
             do {
-                temp_v0_2 = (void *)((LftvMainObj *)var_v1)->unk04;
+                temp_v0_2 = (LftvMainObj *)var_v1->unk04;
                 var_a0 = var_v1;
                 var_v1 = temp_v0_2;
             } while (temp_v0_2 != NULL);
@@ -343,8 +343,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00005D5C);
 #endif
 
 #if FW_VERSION < 270
-void func_00005D5C(void *arg0, s32 arg1) {
-    ((LftvMainObj *)arg0)->unk518 = arg1;
+void func_00005D5C(LftvMainObj *arg0, s32 arg1) {
+    arg0->unk518 = arg1;
 }
 #endif
 

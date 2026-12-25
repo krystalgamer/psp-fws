@@ -292,8 +292,8 @@ s32 func_000493E8(s32 arg0) {
     return arg0 + 4;
 }
 
-s32 func_000493F0(void *arg0) {
-    return ((MusicMainObj *)arg0)->unk10;
+s32 func_000493F0(MusicMainObj *arg0) {
+    return arg0->unk10;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000493F8);
@@ -322,8 +322,8 @@ Class_00060540_2::~Class_00060540_2() {
     func_0004B928((s32) ((u8 *) (u8 *) this + 4));
 }
 
-s32 func_000499B4(void *arg0) {
-    return (u32) (((MusicMainObj *)arg0)->unk10 - 1) < 2U;
+s32 func_000499B4(MusicMainObj *arg0) {
+    return (u32) (arg0->unk10 - 1) < 2U;
 }
 
 s32 func_000499C4(s32 arg0) {

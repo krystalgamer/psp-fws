@@ -230,17 +230,17 @@ INCLUDE_ASM("nonmatchings/libssl", func_00003440);
 INCLUDE_ASM("nonmatchings/libssl", func_00003458);
 #else
 void *func_00003458(void) {
-    void *temp_v0;
+    SslConn *temp_v0;
     void *var_v0;
 
-    temp_v0 = CRYPTO_malloc(0x14);
+    temp_v0 = (SslConn *)CRYPTO_malloc(0x14);
     var_v0 = NULL;
     if (temp_v0 != NULL) {
-        ((SslConn *)temp_v0)->unk0 = 0;
-        ((SslConn *)temp_v0)->unk4 = 0;
-        ((SslConn *)temp_v0)->unk8 = 0;
-        ((SslConn *)temp_v0)->unkC = 0;
-        ((SslConn *)temp_v0)->unk10 = 1;
+        temp_v0->unk0 = 0;
+        temp_v0->unk4 = 0;
+        temp_v0->unk8 = 0;
+        temp_v0->unkC = 0;
+        temp_v0->unk10 = 1;
         var_v0 = temp_v0;
     }
     return var_v0;
@@ -3080,22 +3080,22 @@ s32 func_0001E27C(struct Unk_func_0001E27C_0 *arg0, struct Unk_func_0001E27C_1 *
 INCLUDE_ASM("nonmatchings/libssl", func_0001E740);
 
 void *func_0001E828(void) {
-    void *temp_v0;
+    SslConn *temp_v0;
     void *var_v1;
 
-    temp_v0 = CRYPTO_malloc(0x24);
+    temp_v0 = (SslConn *)CRYPTO_malloc(0x24);
     var_v1 = NULL;
     if (temp_v0 != NULL) {
-        ((SslConn *)temp_v0)->unk0 = 0;
+        temp_v0->unk0 = 0;
         var_v1 = temp_v0;
-        ((SslConn *)temp_v0)->unk4 = 0;
-        ((SslConn *)temp_v0)->unk8 = 0;
-        ((SslConn *)temp_v0)->unkC = 0;
-        ((SslConn *)temp_v0)->unk10 = 0;
-        ((SslConn *)temp_v0)->unk14 = 0;
-        ((SslConn *)temp_v0)->unk18 = 0;
-        ((SslConn *)temp_v0)->unk1C = 0;
-        ((SslConn *)temp_v0)->unk20 = 0;
+        temp_v0->unk4 = 0;
+        temp_v0->unk8 = 0;
+        temp_v0->unkC = 0;
+        temp_v0->unk10 = 0;
+        temp_v0->unk14 = 0;
+        temp_v0->unk18 = 0;
+        temp_v0->unk1C = 0;
+        temp_v0->unk20 = 0;
     }
     return var_v1;
 }
@@ -3974,14 +3974,14 @@ INCLUDE_ASM("nonmatchings/libssl", func_000273F0);
 
 s32 func_000274A8(SslConn *arg0) {
     s32 var_v1;
-    void *temp_a0;
+    SslState3 *temp_a0;
 
     var_v1 = 1;
     if (arg0->unk20 != 0) {
-        temp_a0 = arg0->s3;
+        temp_a0 = (SslState3 *)arg0->s3;
         var_v1 = 0;
-        if (!(((SslState3 *)temp_a0)->flags & 1)) {
-            ((SslState3 *)temp_a0)->unk110 = 1;
+        if (!(temp_a0->flags & 1)) {
+            temp_a0->unk110 = 1;
             var_v1 = 1;
         }
     }
@@ -4087,9 +4087,9 @@ INCLUDE_ASM("nonmatchings/libssl", func_00027CB4);
 #if FW_VERSION == 271
 s32 func_00027CE8(struct Unk_func_00027CE8_0 *arg0) {
     s32 var_v0;
-    void *temp_v0;
+    SslConn *temp_v0;
 
-    if (((arg0 == NULL) || (var_v0 = arg0->unk68, (var_v0 == 0))) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = ((SslConn *)temp_v0)->unk8, (var_v0 == 0)))) {
+    if (((arg0 == NULL) || (var_v0 = arg0->unk68, (var_v0 == 0))) && ((temp_v0 = (SslConn *)arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = temp_v0->unk8, (var_v0 == 0)))) {
         var_v0 = 0;
     }
     return var_v0;
@@ -4097,12 +4097,12 @@ s32 func_00027CE8(struct Unk_func_00027CE8_0 *arg0) {
 
 s32 func_00027D1C(struct Unk_func_00027D1C_0 *arg0) {
     s32 var_v0;
-    void *temp_v0;
+    SslConn *temp_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
         var_v0 = arg0->unk6C;
-        if ((var_v0 == 0) && ((temp_v0 = arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = ((SslConn *)temp_v0)->unkC, (var_v0 == 0)))) {
+        if ((var_v0 == 0) && ((temp_v0 = (SslConn *)arg0->unkE4, (temp_v0 == NULL)) || (var_v0 = temp_v0->unkC, (var_v0 == 0)))) {
             var_v0 = 0;
         }
     }

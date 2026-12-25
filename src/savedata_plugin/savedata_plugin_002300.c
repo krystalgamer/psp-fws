@@ -25,11 +25,11 @@ template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef();
 template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
 
 #if FW_VERSION == 100
-extern "C" void func_0000283C(void *arg0, s32 arg1) {
-    SuHost *temp_a0 = ((SuPageCtx *)arg0)->host;
+extern "C" void func_0000283C(SuPageCtx *arg0, s32 arg1) {
+    SuHost *temp_a0 = arg0->host;
     if (temp_a0->GetView24()->PageRoot(D_00021B5C) == 0) return;
     if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
-    func_0000273C((SuPageCtx *)arg0);
+    func_0000273C(arg0);
 }
 
 void func_000028C8(paf::PhWidget *w) {
@@ -48,8 +48,8 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     s32 item = ev->unkC;
     paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
     if (list->GetShowState((item << 16) | 0xC8) == 1) return;
-    host = (void **)D_00022EE0->host;
-    paf::PhWidget *page = (paf::PhWidget *) ((SuHost *)host)->GetView24()->PageRoot(D_00021B70);
+    SuHost *host2 = D_00022EE0->host;
+    paf::PhWidget *page = (paf::PhWidget *) host2->GetView24()->PageRoot(D_00021B70);
     if (__builtin_expect(page == 0, 1)) return;
     func_00004670(page, (Obj4670 *)D_00022EE0, 2);
     paf::PhXmList *xl = D_00022EE0->list;

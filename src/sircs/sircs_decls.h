@@ -141,7 +141,7 @@ s32 func_00000910(void);
 s32 func_000009F4(void);
 s32 func_00000EC8();
 s32 func_00001050();
-s32 func_000011F8(void *arg0);
+s32 func_000011F8(SircsCtx *arg0);
 s32 func_00001394(void);
 s32 func_000013A0(void);
 s32 func_000013F0(void);

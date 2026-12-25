@@ -395,7 +395,7 @@ extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *j
             PhMapIter11E20 tmp;
             if (__builtin_expect(cur.node != (end.node = 0, end.node), 0)) {
                 do {
-                    total += ((paf::Image *)cur.node->img)->ToBuffer(true).size;
+                    total += cur.node->img->ToBuffer(true).size;
                     tmp = cur;
                     cur.node = (PhNode11E20 *)func_00012BAC((PhIntMapNode *)tmp.node);
                 } while (cur.node != (end.node = 0, end.node));
@@ -405,7 +405,7 @@ extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *j
                 end.node = (PhNode11E20 *)func_00012B74((void **)&D_0002554C);
                 tmp = end;
                 if (end.node->img != NULL) {
-                    total -= ((paf::Image *)end.node->img)->ToBuffer(true).size;
+                    total -= end.node->img->ToBuffer(true).size;
                     delete tmp.node->img;
                 }
                 ((void (*)(VMap *, void *))func_00012D60)((VMap *)&D_0002554C, tmp.node->key);

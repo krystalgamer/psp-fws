@@ -19,7 +19,7 @@ void func_00001F80(struct Unk_func_00001F80_0 *arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = arg0->unk330;
     temp_v0->unk68 = arg2;
-    ((CamObj *)temp_v0)->unk6C = arg1;
+    temp_v0->unk6C = arg1;
 }
 #endif
 
@@ -28,8 +28,8 @@ void func_00001F80(struct Unk_func_00001F80_0 *arg0, s32 arg1, s32 arg2) {
     struct Unk_func_00001F80_temp_v0 *temp_v0;
 
     temp_v0 = arg0->unk330;
-    ((CamObj *)temp_v0)->unk80 = arg2;
-    ((CamObj *)temp_v0)->unk84 = arg1;
+    temp_v0->unk80 = arg2;
+    temp_v0->unk84 = arg1;
 }
 #endif
 

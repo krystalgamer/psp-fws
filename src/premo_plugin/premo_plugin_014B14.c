@@ -270,12 +270,12 @@ s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
 }
 #else
 s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
-    struct Unk_func_000163CC_temp_v0 *temp_v0;
+    PremoObj *temp_v0;
 
-    temp_v0 = arg0->unk0;
+    temp_v0 = (PremoObj *)arg0->unk0;
     arg0->unk44 = arg1;
     if (temp_v0 != NULL) {
-        ((PremoObj *)temp_v0)->unk54 = arg1;
+        temp_v0->unk54 = arg1;
     }
     return 0;
 }
@@ -692,7 +692,7 @@ s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
 }
 #else
 s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
-    return ((PremoObj *)arg0)->unk6C;
+    return arg0->unk6C;
 }
 #endif
 
