@@ -86,7 +86,7 @@ struct Sd4EB0Obj {
     u8 pad14[0x24];
     void *unk38;
     u8 pad3C[0x14];
-    void *unk50;
+    SdPreviewLoader *unk50;
 };
 
 s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
@@ -115,8 +115,8 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
         func_0000BD58((SuStateObj *)(it.node->value), 8);
     }
     Class_000200B8_2 *item = it.node->value;
-    void *w50 = obj->unk50;
-    ((SdPreviewLoader *) w50)->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->curIndex);
+    SdPreviewLoader *w50 = obj->unk50;
+    w50->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->curIndex);
     return r;
 }
 
