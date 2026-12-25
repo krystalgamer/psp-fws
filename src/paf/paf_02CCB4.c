@@ -1282,7 +1282,7 @@ int PSJS_Free(void *arg0) {
 }
 
 void func_00032A0C(s32 arg0) {
-    func_000331AC(arg0);
+    func_000331AC((s32 *)(arg0));
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
@@ -1290,7 +1290,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
     u8 *pool = *(u8 **) &ctx;
 
     if (pool != 0) {
-        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        r = (PSJSValueImpl *) func_000331AC((s32 *)(pool + 8));
     }
     return r;
 }
@@ -1303,7 +1303,7 @@ s32 func_00030334(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + 8);
+        temp_v0_2 = func_000331AC((s32 *)(temp_v0 + 8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
             ((struct PSJSVec *) temp_v0_2)->count = arg1;
@@ -1317,7 +1317,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
     s32 pool = *(s32 *) &ctx;
 
     if (pool != 0) {
-        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        r = (PSJSValueImpl *) func_000331AC((s32 *)(pool + 8));
         if (r != 0) {
             r->type = 2;
             r->b = b;
@@ -1336,7 +1336,7 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
+        temp_v0_2 = func_000331AC((s32 *)(temp_v0 + (8 + LAYOUT_282_P8)));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
             ((struct PSJSVec *) var_v1)->count = 3;
@@ -1351,7 +1351,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
     s32 pool = *(s32 *) &ctx;
 
     if (pool != 0) {
-        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        r = (PSJSValueImpl *) func_000331AC((s32 *)(pool + 8));
         if (r != 0) {
             r->type = 4;
             r->f = f;
@@ -1365,7 +1365,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, psjsstring con
     s32 c = *(s32 *) &ctx;
 
     if (c != 0) {
-        v = (PSJSValueImpl *) func_000331AC(c + 8);
+        v = (PSJSValueImpl *) func_000331AC((s32 *)(c + 8));
         if (v != 0) {
             v->str = new (func_00031D30(4)) psjsstring(s);
             v->type = 8;
@@ -1379,7 +1379,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
     s32 pool = *(s32 *) &ctx;
 
     if (pool != 0) {
-        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        r = (PSJSValueImpl *) func_000331AC((s32 *)(pool + 8));
         if (r != 0) {
             r->obj = obj;
             if (obj != 0) {
@@ -1397,7 +1397,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
 extern "C" PSJSValueImpl *func_00030598(PSJSContext const *ctx, PSJSValueImpl *src) {
     PSJSValueImpl *dst = 0;
     if (ctx->impl != 0) {
-        dst = (PSJSValueImpl *)func_000331AC((s32)ctx->impl + 8);
+        dst = (PSJSValueImpl *)func_000331AC((s32 *)((s32)ctx->impl + 8));
         if (dst != 0) {
         dst->type = src->type;
         switch (src->type) {
@@ -1548,8 +1548,7 @@ struct N_30474;
 struct P_30474;
 extern "C" void func_00033348(P_30474 *p, int a5, int a6, N_30474 **a7);
 
-extern "C" s32 func_000331AC(s32 pool) {
-    s32 *p = (s32 *) pool;
+extern "C" s32 func_000331AC(s32 *p) {
     s32 r = 0;
     s32 head = p[1];
     if (head == 0) {

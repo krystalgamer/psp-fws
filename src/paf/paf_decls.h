@@ -9214,7 +9214,7 @@ void func_0002CD70(void* arg0);
 s32 func_0002CD8C(s32 arg0, s32 arg1);
 s32 func_0002CD94(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
-void func_0002CD9C(s32, s32, M2C_UNK, s32);
+void func_0002CD9C(s32, s32, const u16 *, s32);
 #else
 M2C_UNK func_0002CD9C(s32, s32, M2C_UNK, s32);
 #endif
@@ -9290,7 +9290,7 @@ s32 func_00031F38(void);
 s32 func_00031F68(void);
 void func_00032A0C(s32 arg0);
 #if FW_VERSION == 100
-s32 func_000331AC(s32);
+s32 func_000331AC(s32 *);
 #elif defined(__cplusplus)
 M2C_UNK func_000331AC(...);
 #endif
