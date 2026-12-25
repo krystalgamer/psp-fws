@@ -461,12 +461,20 @@ struct Unk_func_00000824_temp_a0 {
 
 struct Unk_func_00006CFC_0 {
     u8 pad0[0x1D0];
+#ifdef __cplusplus
+    paf::PhWidget *unk1D0;
+#else
     s32 unk1D0;
+#endif
 };
 
 struct Unk_func_0000D604_0 {
     u8 pad0[0x1D0];
+#ifdef __cplusplus
+    paf::PhWidget *unk1D0;
+#else
     s32 unk1D0;
+#endif
 };
 
 struct Unk_func_00015F98_var_a0 {
