@@ -22,7 +22,7 @@ extern "C" void func_0015A118(s32 arg0);
 void func_0015A118(s32 arg0) {
     if (__builtin_expect(arg0 != 0, 1)) {
         func_0015A228(arg0 + 4);
-        func_0015A2A0(arg0);
+        func_0015A2A0((struct PafGmoAttach **)arg0);
     }
 }
 #else
@@ -93,7 +93,7 @@ void func_0015A244(s32 arg0, struct Unk_func_0015A244_1 *arg1) {
 }
 
 void func_0015A26C(s32 arg0, M2C_UNK arg1) {
-    func_0015A2D8(arg1, arg0);
+    func_0015A2D8((struct PafGmoAttach **)arg1, (struct PafGmoAttach *)arg0);
 }
 
 void func_0015A290(s32 *arg0) {
@@ -102,16 +102,16 @@ void func_0015A290(s32 *arg0) {
     }
 }
 
-void func_0015A2A0(void **arg0) {
-    void *temp_v0;
-    void *var_v1;
+void func_0015A2A0(struct PafGmoAttach **arg0) {
+    struct PafGmoAttach *temp_v0;
+    struct PafGmoAttach *var_v1;
 
     if (arg0 != NULL) {
         var_v1 = *arg0;
         if (var_v1 != NULL) {
             do {
-                temp_v0 = ((struct PafGmoAttach *) var_v1)->next;
-                ((struct PafGmoAttach *) var_v1)->owner = NULL;
+                temp_v0 = (struct PafGmoAttach *) var_v1->next;
+                var_v1->owner = NULL;
                 var_v1 = temp_v0;
             } while (temp_v0 != NULL);
         }
@@ -124,17 +124,17 @@ void func_0015A2D0(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0015A2D8(void **arg0, void *arg1);
-void func_0015A2D8(void **arg0, void *arg1) {
-    void **temp_v0;
+extern "C" void func_0015A2D8(struct PafGmoAttach **arg0, struct PafGmoAttach *arg1);
+void func_0015A2D8(struct PafGmoAttach **arg0, struct PafGmoAttach *arg1) {
+    struct PafGmoAttach **temp_v0;
 
     if (arg1 != NULL) {
-        temp_v0 = ((struct PafGmoAttach *) arg1)->owner;
+        temp_v0 = arg1->owner;
         if (temp_v0 != arg0) {
-            ((s32 (*)(void **))func_0015A330)(temp_v0);
-            ((struct PafGmoAttach *) arg1)->owner = arg0;
+            ((s32 (*)(struct PafGmoAttach **))func_0015A330)(temp_v0);
+            arg1->owner = arg0;
             if (arg0 != NULL) {
-                ((struct PafGmoAttach *) arg1)->next = *arg0;
+                arg1->next = *arg0;
                 *arg0 = arg1;
             }
         }

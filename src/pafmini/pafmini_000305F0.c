@@ -174,14 +174,8 @@ int PSJSValue::ToNumber(int *outInt, float *outFloat) const {
 }
 
 #if FW_VERSION == 100
-struct PSJSObjV_30C18 {
-    void **vtable;
-    u8 pad04[0x14];
-    const PSJSContext *ctx;
-};
-
 PSJSValue PSJSValue::ToPrimitive() const {
-    const PSJSContext *ctx = ((PSJSObjV_30C18 *)this->impl->obj)->ctx;
+    const PSJSContext *ctx = this->impl->obj->context;
     PSJSValue fn;
     fn.impl = 0;
     if (this->GetAttr(*ctx, *(const psjsname *)(*(const char **)ctx + 0xC8), &fn)) {
@@ -204,11 +198,11 @@ PSJSValue PSJSValue::ToPrimitive() const {
             }
         }
     }
-    return ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_30C18 *)this->impl->obj)->vtable[5])(this->impl->obj, 1);
+    return this->impl->obj->ToPrimitive((ToPrimitiveHint) 1);
 }
 
 PSJSValue PSJSValue::ToStringVal() const {
-    const PSJSContext *ctx = ((PSJSObjV_30C18 *)this->impl->obj)->ctx;
+    const PSJSContext *ctx = this->impl->obj->context;
     PSJSValue ret;
     ret.impl = 0;
     PSJSValue fn;
@@ -229,9 +223,9 @@ PSJSValue PSJSValue::ToStringVal() const {
             }
         }
     }
-    ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_30C18 *)this->impl->obj)->vtable[5])(this->impl->obj, 0);
+    ret = this->impl->obj->ToPrimitive((ToPrimitiveHint) 0);
     if (ret.impl->type == 9 && ret.impl->obj == this->impl->obj) {
-        ret = ((PSJSValue (*)(PSJSObject *, int))((PSJSObjV_30C18 *)ret.impl->obj)->vtable[5])(ret.impl->obj, 1);
+        ret = ret.impl->obj->ToPrimitive((ToPrimitiveHint) 1);
     }
     return ret;
 }
