@@ -777,7 +777,117 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102CFC);
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BD60);
 
+#if FW_VERSION == 100
+struct PalObj_102D38 {
+    virtual ~PalObj_102D38();
+    s32 refCount;
+    s32 mode08;
+    u8 pad0C[0x18 - 0x0C];
+    s32 w18;
+    s32 h1C;
+    void *data20;
+};
+struct PalRef_102D38 {
+    PalObj_102D38 *p;
+    PalRef_102D38() {}
+    PalRef_102D38(const PalRef_102D38 &o);
+    ~PalRef_102D38() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    PalObj_102D38 *operator->() const { return p; }
+    bool IsNull() const { return p == 0; }
+};
+struct PalSurface_102D38 {
+    u8 pad00[0x70];
+    PalRef_102D38 palette;
+};
+struct PalFade_102D38 {
+    float duration;
+    float rest;
+    void *from;
+    void *to;
+};
+struct GimPalette_102D38 {
+    u16 unk0;
+    u16 unk2;
+    u16 format;
+    u16 unk6;
+    u16 count;
+};
+/* the appearance with its palettes (same object as Appear_102B50) */
+struct Appear_102D38 : public Model102B50 {
+    void *palA8[32];
+    PalFade_102D38 *fades128[32];
+    float maxFade1A8;
+    s32 SetTexturePalette(PalSurface_102D38 **ref, u32 idx, float duration);
+};
+extern "C" {
+void func_0015B154(void *, s32, s32, s32, s32, void *);
+void *func_0015AD70(void *, s32, s32);
+}
+/* sets palette `idx`; with a duration the old colours fade to the new ones */
+s32 Appear_102D38::SetTexturePalette(PalSurface_102D38 **ref, u32 idx, float duration) {
+    if (idx >= 0x20) {
+        return 0;
+    }
+    func_0000C8BC((s32)&this->palA8[idx], (s32)*ref);
+    sce_paf_private_free(this->fades128[idx]);
+    this->fades128[idx] = 0;
+    if (this->maxFade1A8 < duration) {
+        this->maxFade1A8 = duration;
+    }
+    void *tex = func_00153134(this->gmo1C, idx);
+    PalRef_102D38 pal((*ref)->palette);
+    if (*ref != 0 && !pal.IsNull()) {
+        void *pic = (void *)func_001583CC((struct Unk_func_001583CC_0 *)tex);
+        if (pic == NULL) {
+            pic = func_0015A4BC(0);
+            if (pic == NULL) {
+                return 0;
+            }
+            func_0015836C((struct Unk_func_0015836C_0 *)tex, (s32)pic, 0);
+            func_0015A5E4((s32)pic);
+        }
+        s32 mode = pal->mode08;
+        s32 count = pal->w18;
+        tex = pal->data20;      /* reused for the pixels: reproduces the original source */
+        GimPalette_102D38 *old = (GimPalette_102D38 *)sceGimPictureGetPalette((struct Unk_func_0015ACD0_0 *)pic);
+        if (old == 0 || count != old->count || mode != old->format || mode != 3) {
+            if (duration > 0.0f) {
+                sce_paf_private_printf("PhModel::SetTexturePalette : format does not match.\n");
+            }
+            duration = 0.0f;
+        }
+        if (duration <= 0.0f) {
+            func_0015B154(pic, mode, count, 1, 1, tex);
+        } else {
+            PalFade_102D38 *fade = (PalFade_102D38 *)sce_paf_private_malloc(count * 8 + sizeof(PalFade_102D38));
+            if (fade != NULL) {
+                fade->duration = duration;
+                fade->rest = duration;
+                this->fades128[idx] = fade;
+                fade->from = fade + 1;
+                s32 size = count * 4;
+                u8 *to = (u8 *) fade->from + size;
+                fade->to = to;
+                if (tex != NULL) {
+                    sce_paf_private_memcpy(to, tex, size);
+                }
+                void *cur = func_0015AD70(pic, 0, 0);
+                if (cur != NULL) {
+                    sce_paf_private_memcpy(fade->from, cur, size);
+                }
+                func_0015B154(pic, mode, count, 1, 1, 0);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102D38);
+#endif
 
 #if FW_VERSION == 100
 struct Appear_102FCC { s32 Method(void *a1, u32 idx); };

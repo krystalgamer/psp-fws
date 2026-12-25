@@ -1161,3 +1161,5 @@ _ZN13DomNode_14F448SetAttr1ERK8psjsnameRK9PSJSValue = func_000153A8;
 func_0006FCA0 = _ZN18TimerHandler_6FCA09RunTimersEv;
 _ZN15TimerList_6FCA05eraseE11PafListIterI15TimerSlot_6FCA0E = func_000C8F80;
 _ZN3paf7PhTimer6UpdateEf = func_000D5FD4;
+func_00102D38 = _ZN13Appear_102D3817SetTexturePaletteEPP17PalSurface_102D38jf;
+_ZN13PalRef_102D38C1ERKS_ = func_00103654;
