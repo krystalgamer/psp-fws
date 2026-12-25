@@ -70,8 +70,8 @@ void func_0004B910(MusicFlags *arg0) {
     arg0->unk0A = 0;
 }
 
-void func_0004B918(void *arg0) {
-    ((MusicFlags *)arg0)->unk0A = 0;
+void func_0004B918(MusicFlags *arg0) {
+    arg0->unk0A = 0;
 }
 
 void func_0004B920(void) {
@@ -413,9 +413,9 @@ s32 func_0004BD10(s32 arg0) {
 enum Mp3SyncState { MP3_SYNC_NONE = 0, MP3_SYNC_OK = 1 };
 
 extern "C" {
-s32 func_000499B4(void *);
+s32 func_000499B4(MusicMainObj *);
 s32 func_000499F4(struct Obj499F4 *obj, s32, s32 *);
-void func_0004B918(void *);
+void func_0004B918(MusicFlags *);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
 s32 func_0004BF64(s32 *, s32, s32, s32 *, s32, s32, s32 *, void *, s32 *, s32 *);
 }
@@ -445,7 +445,7 @@ s32 Mp3Sync4BD18::Method_4BD18(s32 limit, long *outErr) {
         *outErr = 0x1000;
         return 1;
     }
-    if (func_000499B4(this->f18) == 0) {
+    if (func_000499B4((MusicMainObj *)this->f18) == 0) {
         if (func_000499F4(this->f18, 1, (s32 *)outErr) == 0) {
             if (*outErr != 0x1006) {
                 if (*outErr != 0x1008) {
@@ -462,7 +462,7 @@ s32 Mp3Sync4BD18::Method_4BD18(s32 limit, long *outErr) {
         basePos = 0;
     }
     u8 id3[0x10];
-    func_0004B918(id3);
+    func_0004B918((MusicFlags *)id3);
     for (s32 i = 0; i < 0x80; i++) {
         s32 p = basePos + i;
         if (p < 0) {

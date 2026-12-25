@@ -29,8 +29,8 @@ Class_00060BC0::Class_00060BC0() {
 Class_00060BC0::~Class_00060BC0() {
 }
 
-void func_0005090C(void *arg0, s32 arg1) {
-    ((MusicMainObj *)arg0)->unk38 = arg1;
+void func_0005090C(MusicMainObj *arg0, s32 arg1) {
+    arg0->unk38 = arg1;
 }
 
 s32 func_00050914(s32 arg0) {
@@ -87,7 +87,7 @@ struct Self509B4 {
     Sink509B4 *sink; /* 0x38 */
 };
 extern "C" {
-s32 func_0004FED0(void *);
+s32 func_0004FED0(MusicMainObj *);
 s32 func_0002D9D0(void *, void *, s32, s32);
 }
 extern "C" s32 func_000509B4(struct Self509B4 *obj) {
@@ -100,7 +100,7 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
         if (obj->cb != 0) {
             obj->cb->v8(-1, obj->unk4, err);
         }
-        if (func_0004FED0(obj->unk4) != 0) {
+        if (func_0004FED0((MusicMainObj *)obj->unk4) != 0) {
             func_0002D9D0(obj->cond, &obj->lock, 1, 0);
         }
         func_0002DC98((s32) &obj->lock);
@@ -110,7 +110,7 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
     s32 paused = 0;
     for (;;) {
         func_0002DC5C((volatile s32 *) &obj->lock);
-        if (func_0004FED0(obj->unk4) == 0) {
+        if (func_0004FED0((MusicMainObj *)obj->unk4) == 0) {
             func_0002DC98((s32) &obj->lock);
             err = obj->v18();
             if (err != 0) {

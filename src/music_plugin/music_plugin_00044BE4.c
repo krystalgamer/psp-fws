@@ -535,7 +535,7 @@ s32 Factory45C40::Create(s32 a1, s32 mode) {
         ring = new Ring45C40(0x1000, 8, reader, (Sink45C40 *)dec);
         aud = new Audio45C40(0x2000, 8, dec, a1);
         if (reader != 0) {
-            func_0005090C(reader, (s32)ring);
+            func_0005090C((MusicMainObj *)reader, (s32)ring);
         }
         if (dec != 0) {
             func_000501CC((MusicMainObj *) dec, (s32)ring);
@@ -546,7 +546,7 @@ s32 Factory45C40::Create(s32 a1, s32 mode) {
     case 3: {
         aud = new Audio45C40(0x1000, 0x10, reader, a1);
         if (reader != 0) {
-            func_0005090C(reader, (s32)(Sink45C40 *)aud);
+            func_0005090C((MusicMainObj *)reader, (s32)(Sink45C40 *)aud);
         }
         break;
     }

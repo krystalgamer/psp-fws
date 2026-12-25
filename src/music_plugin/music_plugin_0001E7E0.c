@@ -938,13 +938,13 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-void func_0001E42C(void *arg0) {
+void func_0001E42C(MusicThreadCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = arg0 + 0x14;
-    func_0002DC5C(temp_s1);
-    ((MusicThreadCtrl *)arg0)->unk04 = 0;
-    func_0002DA7C(arg0 + 0xC, 1U);
+    temp_s1 = (s32)((u8 *)arg0 + 0x14);
+    func_0002DC5C((volatile s32 *)temp_s1);
+    arg0->unk04 = 0;
+    func_0002DA7C((u8 *)arg0 + 0xC, 1U);
     func_0002DC98(temp_s1);
 }
 

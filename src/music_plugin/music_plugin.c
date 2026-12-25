@@ -2323,13 +2323,13 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000153DC);
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00014020(void *arg0) {
     s32 var_v0;
-    void *temp_a0;
+    MusicMainObj *temp_a0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        temp_a0 = (void *)((MusicMainObj *)arg0)->unk08;
+        temp_a0 = (MusicMainObj *)((MusicMainObj *)arg0)->unk08;
         if (temp_a0 != NULL) {
-            var_v0 = ((MusicMainObj *)temp_a0)->unk04;
+            var_v0 = temp_a0->unk04;
         }
     }
     return var_v0;
