@@ -152,7 +152,7 @@ void func_0000EB14(struct Unk_func_0000EB14_0 *arg0) {
 }
 
 void func_0000EB48(struct Unk_func_0000EB48_0 *arg0) {
-    ((paf::PhHandler *) (arg0->unk4))->paf::PhHandler::KillTimerCB(0x3039);
+    arg0->unk4->KillTimerCB(0x3039);
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {

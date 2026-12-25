@@ -795,7 +795,11 @@ struct Unk_func_0000CBA8_0 {
 
 struct Unk_func_0000CBDC_0 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::PhHandler *unk4;
+#else
     s32 unk4;
+#endif
     u8 pad8[0x8];
     s8 unk10;
     u8 unk11;
@@ -4177,6 +4181,11 @@ public:
     s32 w;
     s32 h;
 };
+class ImageBufExtent {
+public:
+    s32 w;
+    s32 h;
+};
 }
 namespace paf { enum OpResizeType {}; enum ImageFormat {}; }
 namespace paf {
@@ -4695,8 +4704,12 @@ struct ImgStreamObj {
     virtual void v10();
 };
 struct ImgMember14 {
-    u8 data[0x14];
+    u32 unk00;
+    u32 unk04;
+    paf::ImageBufExtent ext08;
+    u32 unk10;
     ~ImgMember14();
+    paf::ImageBufExtent GetExt() const { return ext08; }
 };
 struct ImgOpVector {
     void **data;
@@ -4759,9 +4772,19 @@ public:
     paf::OpResizeType resizeType;
     s32 format;
 #if FW_VERSION == 100
-    u8 unk64[0x90 - 0x64];
+    ImageMode mode64;
+    s32 order68;
+    u8 unk6C[0x74 - 0x6C];
+    u16 align74;
+    u16 pad76;
+    u8 unk78[0x7C - 0x78];
+    ImageMode clutMode7C;
+    u8 unk80[0x90 - 0x80];
     ImgOpVector ops;
     u8 unk9C[4];
+    ImageMode GetCLUTMode() const { return clutMode7C; }
+    const paf::ImageExtent &GetExtent() const { return extent; }
+    paf::ImageBufExtent GetBufExt() const { return unk4.GetExt(); }
 #else
     u8 unk64[0xA0 - 0x64];
 #endif

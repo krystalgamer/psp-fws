@@ -143,7 +143,7 @@ void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
 }
 
 void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
-    ((paf::PhHandler *) (arg0->unk4))->paf::PhHandler::KillTimerCB(0x3039);
+    arg0->unk4->KillTimerCB(0x3039);
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {

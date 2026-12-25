@@ -38,7 +38,7 @@ s32 func_00015FB4(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F410;
 }
 
-s32 func_00015FC8(s32 arg0, s32 arg1) {
+s32 func_00015FC8(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;
@@ -272,7 +272,7 @@ s32 func_000166F0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F41C;
 }
 
-s32 func_00016704(s32 arg0, s32 arg1) {
+s32 func_00016704(PSJSObject *arg0, s32 arg1) {
     s32 var_a2;
 
     var_a2 = 1;

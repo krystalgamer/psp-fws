@@ -3127,7 +3127,7 @@
     "Unk_func_0000B38C_temp_v0": "struct Unk_func_0000B38C_temp_v0 {\n    u8 pad0[0x15];\n    s8 unk15;\n};",
     "Unk_func_0000CB28_0": "struct Unk_func_0000CB28_0 {\n    u8 pad0[0x14];\n    s32 unk14;\n};",
     "Unk_func_0000CBA8_0": "struct Unk_func_0000CBA8_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
-    "Unk_func_0000CBDC_0": "struct Unk_func_0000CBDC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    u8 pad8[0x8];\n    s8 unk10;\n    u8 unk11;\n};",
+    "Unk_func_0000CBDC_0": "struct Unk_func_0000CBDC_0 {\n    u8 pad0[0x4];\n#ifdef __cplusplus\n    paf::PhHandler *unk4;\n#else\n    s32 unk4;\n#endif\n    u8 pad8[0x8];\n    s8 unk10;\n    u8 unk11;\n};",
     "Unk_func_0000CC38_0": "struct Unk_func_0000CC38_0 {\n    u8 pad0[0x14];\n    s32 unk14;\n    s32 unk18;\n    u8 unk1C;\n};",
     "Unk_func_0000CC8C_0": "struct Unk_func_0000CC8C_0 {\n    u8 pad0[0x14];\n    s32 unk14;\n    s32 unk18;\n    u8 unk1C;\n};",
     "Unk_func_0000DDF4_temp_v0": "struct Unk_func_0000DDF4_temp_v0 {\n    u8 pad0[0x1D];\n    s8 unk1D;\n};",
