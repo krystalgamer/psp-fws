@@ -17,12 +17,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F4DC);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F4F4);
 
-void func_00002DA8(s32 arg0) {
-    void **o = (void **)((SuPageCtx *)arg0)->host;
-    s32 page = (s32) ((SuHost *)o)->GetView24()->PageRoot((const char *) &D_0002458C);
+void func_00002DA8(SuPageCtx *arg0) {
+    SuHost *o = arg0->host;
+    paf::PhWidget *page = o->GetView24()->PageRoot((const char *) &D_0002458C);
 
-    if (page != 0) {
-        ((paf::PhWidget *) page)->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002E18, (void *) arg0);
+    if (__builtin_expect(page != NULL, 0)) {
+        page->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002E18, (void *) arg0);
     }
 }
 

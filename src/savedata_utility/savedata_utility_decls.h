@@ -599,6 +599,12 @@ public:
 class UnkPolyObj {
 public:
     virtual ~UnkPolyObj();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad4[0xA1C];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
 };
 
 /* job slot with a texture: vtable _ZTV14Class_0001FC80 (vptr D_0001FC80 before 2.82,
@@ -2763,7 +2769,7 @@ void func_00002CD0(SuPageWrap *arg0, s32 arg1);
 #endif
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
 void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2);
-void func_00002DA8(s32 arg0);
+void func_00002DA8(SuPageCtx *arg0);
 void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj3498 *obj);
 void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2);
 void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2);
@@ -2783,7 +2789,7 @@ void func_000039A8(struct Sd39A8 *o);
 void func_00003AA0(SuPageCtx *arg0);
 void func_00003B24(void *g, u32 a);
 #if FW_VERSION == 100
-void func_00003C60(s32);
+void func_00003C60(SuPageCtx *);
 #else
 s32 func_00003C60(s32);
 #endif
@@ -2944,14 +2950,14 @@ s32 func_00008AA0(SuStateObj *x);
 s32 func_00008B84(SuStateObj *arg0);
 void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00008E24(s32);
-void func_00008E40(s32 arg0);
+void func_00008E40(SuEntryTable *arg0);
 #if FW_VERSION == 100
 s32 func_00008E9C(SuEntryTable *a0, s32 arg1);
 #else
 s32 func_00008E9C(s32, s32, s32);
 #endif
 s32 func_00008F10(SuStateObj *arg0);
-s32 func_00008F18(void *arg0, s32 arg1);
+s32 func_00008F18(SuEntryTable *arg0, s32 arg1);
 void func_00008F58(SuEntryTable *t, s32 idx);
 s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n);
 s32 func_0000912C(const char *a, const char *b);
@@ -2959,7 +2965,7 @@ s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2);
 s32 func_000091D4(const u16 *p, const u16 *q);
 s32 func_00009288(s32 a, s32 b, s32 c, s32 d);
-s32 func_0000936C(void *arg0, s32 arg1);
+s32 func_0000936C(SuEntryTable *arg0, s32 arg1);
 struct Obj_93A4;
 s32 func_000093A4(struct Obj_93A4 *obj, const char *dir, const char (*names)[0x14]);
 void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1);
@@ -2982,7 +2988,7 @@ void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(SuStateObj *arg0, s32 arg1);
 void func_00009F14(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
-void func_00009FF4(void * arg0, paf::PhWidget *arg1);
+void func_00009FF4(SuJobCtx *arg0, paf::PhWidget *arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
 void func_0000A190(void *arg0, s32 arg1, s32 arg2);
@@ -2995,7 +3001,7 @@ void func_0000A2E0(SuVec *arg0);
 s32 func_0000A378(SuWidget *arg0, u32 arg1);
 void func_0000A428(SuStateObj *arg0);
 void func_0000A46C(SuVec *arr, const s32 *v);
-void func_0000A8E8(SuVec *arg0);
+void func_0000A8E8(SuJobCtx *arg0);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);

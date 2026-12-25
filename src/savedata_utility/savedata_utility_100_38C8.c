@@ -250,31 +250,31 @@ struct ViewHost {
     virtual void v20();
     virtual paf::View *GetView();
 };
-void func_00003C60(s32 arg0) {
-    if ((s32)((SuPageCtx *)arg0)->unk58 >= 3) {
+void func_00003C60(SuPageCtx *arg0) {
+    if ((s32)arg0->unk58 >= 3) {
         goto run;
     }
     return;
 run:
-    switch (func_000008C0((void *)arg0)) {
+    switch (func_000008C0((SuJobCtx *)arg0)) {
     case 5: {
-        void *w18 = ((SuPageCtx *)((void *)arg0))->jobMgr;
+        void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714((struct SdMgr12714 *)((SuPageCtx *)((void *)arg0))->jobMgr, job, 2);
+        func_00012714((struct SdMgr12714 *)arg0->jobMgr, job, 2);
         return;
     }
     case 6:
     case 7: {
-        void *root = ((SuPageCtx *)((void *)arg0))->host->GetView24()->PageRoot(D_0001F5DC);
+        void *root = arg0->host->GetView24()->PageRoot(D_0001F5DC);
         if (root != NULL) {
-            void **v1c = (void **)((SuPageCtx *)arg0)->host;
-            s32 txt = scePaf_BB3CBD19((s32)((SuHost *)v1c)->GetView24(), &D_0001F5EC, -1);
+            SuHost *v1c = arg0->host;
+            s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001F5EC, -1);
             struct { VWStr s; s32 pad[6]; } sp;
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000C784((SuUtilDlg103 *)((SuPageCtx *)arg0)->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, arg0);
+            func_0000C784((SuUtilDlg103 *)arg0->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
             ((Str_000015CC *)&sp)->~Str_000015CC();
         }
         return;

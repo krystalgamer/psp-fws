@@ -216,7 +216,7 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
     if (obj->unk1C == 0) {
         return -1;
     }
-    r = ((SuJobWnd *) obj->unk1C)->vC();
+    r = obj->unk1C->vC();
     if (r != 0) {
         return r;
     }
@@ -224,7 +224,7 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
         obj->tex = 0;
         return 0;
     }
-    if (func_0000C868((void *) obj->owner, &obj->tex, ((SuJobWnd *) obj->unk1C)->unkA20, ((SuJobWnd *) obj->unk1C)->unkA28) == 0) {
+    if (func_0000C868((void *) obj->owner, &obj->tex, obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
         obj->tex = 0;
     }
     func_0000E618((SdSaveParam *)(obj->unk1C));
