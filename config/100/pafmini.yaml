@@ -216,6 +216,8 @@ segments:
       - [0xF3B28, c, pafmini_0F3AA8]
       - [0xF7380, c, pafmini_0F7300]
       - [0xF8A50, c, pafmini_0F89D0]
+      - { start: 0xFA4D8, type: asm, name: sceReg_stub }  # import stubs of the sceReg library, linked into .text
+      - [0xFA560, c, pafmini_100_sha1]
       - [0xFAA00, c, pafmini_crtend]
       - [0xFAA58, c, pafmini_addsub_df]
       - [0xFAE7C, c, pafmini_mul_df]

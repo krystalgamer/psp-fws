@@ -8,7 +8,7 @@
 void sceRegRemoveKey(void) {
 
 }
-#else
+#elif FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_16730C", sceRegRemoveKey);
 #endif
 

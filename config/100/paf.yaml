@@ -311,7 +311,8 @@ segments:
       - [0x119904, c, paf_libgu]
       - [0x11D15C, c, paf_libgum]
       - [0x11E82C, c, paf_11E7AC]
-      - [0x120624, c, paf_16730C]
+      - { start: 0x1205AC, type: asm, name: sceReg_stub }  # import stubs of the sceReg library, linked into .text
+      - [0x120630, c, paf_16730C]
       - [0x121050, c, paf_168290]
       - [0x12129C, c, paf_1687AC]
       - [0x121368, c, paf_16888C]
