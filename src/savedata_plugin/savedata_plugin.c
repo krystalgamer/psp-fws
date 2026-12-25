@@ -1458,7 +1458,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
         temp_s0 = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
             if (((SuEntryTable *)temp_s0->table)->ready == 1) {
-                func_000040D0((SuStateObj *)((SuPageCtx *)(temp_s0->pageMgr))->unk58);
+                func_000040D0(temp_s0->pageMgr->unk58);
                 func_0000FD8C((ObjFD8C *)temp_s0->unk2C, arg0, arg1->unk0C);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
@@ -1875,7 +1875,7 @@ extern "C" void func_000026A0(void) {
     D_00022EE0->list->BlinkEnd(10.0f);
     D_00022EE0->list->ShowItems(200.0f, 0.0f);
     D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    void *g = ((SuListItem *)D_00022EE0->pageMgr->unk58)->entry;
+    void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
     if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
 }
 #else

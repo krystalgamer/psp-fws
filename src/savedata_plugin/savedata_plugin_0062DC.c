@@ -26,7 +26,7 @@ void func_00006504(SuPageCtx *obj) {
     void **v;
     void *l;
     s32 idx;
-    void *p;
+    SuListItem *p;
     void *pg;
     func_00010104(3, 0);
     v = (void **)obj->host;
@@ -38,7 +38,7 @@ void func_00006504(SuPageCtx *obj) {
         idx = obj->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
+    func_0000CE64(p->entry);
     func_000111EC((s32)obj->host);
     v = (void **)obj->host;
     ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
@@ -259,7 +259,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
 s32 SuPageCtx::HandleJob7CB4(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
-    void *r;
+    SuListItem *r;
     if (this == NULL) {
         return -1;
     }
@@ -272,7 +272,7 @@ s32 SuPageCtx::HandleJob7CB4(s32 job) {
         idx = this->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    return func_00009680((SdSaveParam *)(((SuListItem *)(r))->entry));
+    return func_00009680((SdSaveParam *)r->entry);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
@@ -440,8 +440,8 @@ s32 SuPageCtx::HandleJob6CD4(s32 job) {
     if (this->list->itemCount != 0) {
         idx = this->list->curIndex;
     }
-    r = func_00012CB4(l, idx);
-    return func_000096D8((SdSaveParam *)(((SuListItem *)(r))->entry));
+    SuListItem *r2 = func_00012CB4(l, idx);
+    return func_000096D8((SdSaveParam *)r2->entry);
 }
 
 #if FW_VERSION == 100
@@ -455,7 +455,7 @@ extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
 extern "C" void func_00007798(s32, SuStateObj *);
 extern "C" void func_000080E0(SuPageCtx *, s32);
 extern "C" void func_000081E4(SuPageCtx *, s32);
-extern "C" void func_00008494(void *);
+extern "C" void func_00008494(SuPageCtx *);
 extern "C" void func_00008AC8(s32, SuPageCtx *);
 extern "C" void func_00008C2C(void *, void *);
 extern "C" s32 func_00008DC4(SuWidget *, SuPageCtx *);
@@ -528,8 +528,8 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
         if (self->unk38->unk330 != 0) {
             idx = self->unk38->unk33C;
         }
-        void *item = func_00012CB4(l, idx);
-        void *data = ((SuListItem *)item)->entry;
+        SuListItem *item = func_00012CB4(l, idx);
+        void *data = item->entry;
         if (func_0000CE9C((SdSaveParam *)(data)) != 0) {
             func_00010104(2, 1);
             func_000065FC(0x12);
@@ -600,9 +600,9 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
     if (arg1->unk38->unk330 != 0) {
         idx = arg1->unk38->unk33C;
     }
-    void *item = func_00012CB4(l, idx);
+    SuListItem *item = func_00012CB4(l, idx);
     s32 sp20, sp24;
-    func_0000978C(((SuListItem *)item)->entry, &sp20, &sp24);
+    func_0000978C(item->entry, &sp20, &sp24);
     struct { VWStr s; s32 pad[6]; } sp;
     if (arg0 == 0) {
         if (func_00006608() != 3) {
@@ -677,8 +677,8 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
         if (arg1->unk38->unk330 != 0) {
             idx = arg1->unk38->unk33C;
         }
-        void *item = func_00012CB4(l, idx);
-        func_0000978C(((SuListItem *)item)->entry, &sp20, &sp24);
+        SuListItem *item = func_00012CB4(l, idx);
+        func_0000978C(item->entry, &sp20, &sp24);
         func_00010104(1, 0);
         vsh::BusyIcon_Inc();
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->unk1C->GetView(), &D_00022200, -1);
@@ -978,14 +978,14 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 #endif
 
-extern "C" void *func_00012D18(void *);
+extern "C" SuListItem *func_00012D18(void *);
 extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
     if (arg0 == NULL) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    void *t = func_00012D18(arg0->pageMgr);
+    SuListItem *t = func_00012D18(arg0->pageMgr);
     if (t == 0) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    s32 u = (s32)((SuPageCtx *)t)->host;
+    s32 u = (s32)t->entry;
     if (__builtin_expect(u != 0, 1)) {
         func_000098B8((SdSaveParam *)((void *) u));
     }
@@ -1058,7 +1058,7 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     void **v;
     void *l;
     s32 idx;
-    void *p;
+    SuListItem *p;
     void *pg;
     func_00010104(3, 0);
     if (obj == 0) return;
@@ -1068,7 +1068,7 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
         idx = obj->list->curIndex;
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64((SdSaveEntry *)(((SuListItem *)(p))->entry));
+    func_0000CE64(p->entry);
     v = (void **)obj->host;
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC((s32)obj->host);
@@ -1138,9 +1138,9 @@ void func_00008448(void *arg0) {
     }
 }
 
-void func_00008494(void *arg0) {
+void func_00008494(SuPageCtx *arg0) {
     if (arg0 != NULL) {
-        func_00010260(((SuPageCtx *)(arg0))->unk2C);
+        func_00010260(arg0->unk2C);
         func_00001ED0((SuStateObj *)(arg0), 0);
     }
 }

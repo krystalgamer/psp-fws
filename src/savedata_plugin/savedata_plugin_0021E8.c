@@ -25,7 +25,7 @@ extern "C" void func_0000273C(SuPageCtx *arg0) {
     arg0->list->SetOtherItemAlpha(one, t, 0.0f);
     arg0->list->BlinkStart(0.0f);
     arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
-    sceVshCommonGui_01B60A5C(((SuListItem *)arg0->pageMgr->unk58)->entry, t, 0.0f);
+    sceVshCommonGui_01B60A5C((void *)arg0->pageMgr->unk58->unk1C, t, 0.0f);
     func_000022C8(3);
 }
 

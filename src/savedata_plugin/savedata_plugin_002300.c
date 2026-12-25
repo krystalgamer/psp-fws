@@ -104,8 +104,8 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
     }
     if (item != 0) return;
     Class_000227B8Ex *tbl = (Class_000227B8Ex *) D_00022EE0->pageMgr;
-    void *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
-    SdSaveParam *sub = (SdSaveParam *) ((SuListItem *)(e))->entry;
+    SuListItem *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
+    SdSaveParam *sub = (SdSaveParam *) e->entry;
     if (sub == 0) return;
     if (sub->unk10 == 2) list->SetShowState((item << 16) | 0xC8, 1);
 }
@@ -1192,8 +1192,8 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004670);
 #endif
 
-void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(((SuPageCtx *)(arg0))->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
+void func_00004950(SuPageCtx *arg0) {
+    sceVshCommonGui_FA1DE461(arg0->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
 }
 
 void func_00004980(SuPageCtx *arg0) {

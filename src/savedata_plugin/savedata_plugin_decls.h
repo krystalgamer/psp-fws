@@ -2650,7 +2650,7 @@ s32 func_000045E8(s32, s32, s32);
 void func_0000463C(struct Unk_func_0000463C_0 *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3);
 void func_00004678(SuStateObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK func_0000468C(M2C_UNK, s32, M2C_UNK);
-void func_00004950(void *arg0);
+void func_00004950(SuPageCtx *arg0);
 void func_00004980(SuPageCtx *arg0);
 struct Ctx49E4;
 void func_000049E4(paf::PhWidget *page, struct Ctx49E4 *arg0, s32 a2);
@@ -2732,7 +2732,7 @@ void func_00007984(void *arg0, SuPageCtx *arg1);
 #endif
 void func_000081E4(SuPageCtx *arg0, s32 arg1);
 void func_00008448(void *arg0);
-void func_00008494(void *arg0);
+void func_00008494(SuPageCtx *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
@@ -3139,7 +3139,7 @@ s32 func_00012B80(void);
 s32 func_00012C54(SpPageFlags *arg0);
 s32 func_00012C80(s32 arg0, u32 arg1);
 void func_00012C88(void *arg0, s8 arg1);
-void *func_00012CB4(Class_000227B8Ex *o, s32 idx);
+SuListItem *func_00012CB4(Class_000227B8Ex *o, s32 idx);
 s32 func_00012D8C(struct Unk_func_00012D8C_0 *arg0);
 void func_00012D94(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj12D94 *a3);
 #ifdef __cplusplus
