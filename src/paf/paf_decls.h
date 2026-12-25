@@ -5518,12 +5518,22 @@ struct PSJSRefObj {
 
 struct PSJSDomObj {
     M2C_UNK *vtable;
-    u8 pad4[0x10];
+    u8 pad4[0x4];
+#ifdef __cplusplus
+    PSJSAttrMap attrMap;
+    PSJSValueImpl *val14;
+#else
+    u8 pad8[0xC];
     s32 val14;
+#endif
     s32 ctx18;
     struct PSJSRefObj *ref1C;
+#ifdef __cplusplus
+    PSJSValueArray arr20;
+#else
     s32 data20;
     s32 val24;
+#endif
 };
 
 #ifdef __cplusplus
