@@ -106,10 +106,10 @@ void func_000001C8(void) {
     D_0000E950 = 1;
     for (i = 0; i < 2; i++) {
         D_0000E9C0[i].ataDrive = NULL;
-        *(s32 *)&D_0000E9C0[i].pad4[0] = -1;
-        *(s32 *)&D_0000E9C0[i].pad4[8] = -1;
-        *(s32 *)&D_0000E9C0[i].pad4[0x10] = -1;
-        *(s32 *)&D_0000E9C0[i].pad4[0xC] = -1;
+        D_0000E9C0[i].unk4 = -1;
+        D_0000E9C0[i].unkC = -1;
+        D_0000E9C0[i].unk14 = -1;
+        D_0000E9C0[i].unk10 = -1;
         D_0000E9C0[i].semaId = -1;
         D_0000E9C0[i].cmd = (SceAtaCmd *)-1;
         D_0000E9C0[i].unk20 = 0;
@@ -1673,7 +1673,7 @@ s32 sceUmdManInsertEjectMedia(s32 mode) {
         sceAtaClearDriveStat(driveId, 0x10);
         sceAtaSetDriveStat(driveId, 0x21);
         sceKernelClearEventFlag(D_0000EB70, ~2);
-        *(u32 *)&drive->pad4[0xC] = 0x10;
+        drive->unk10 = 0x10;
         sceAtaSetIntrFlag(1);
         sceUmdMan_driver_7E2A680C(8);
         sceKernelSetEventFlag(D_0000EB60, 8);
@@ -1685,7 +1685,7 @@ s32 sceUmdManInsertEjectMedia(s32 mode) {
         sceAtaClearDriveStat(driveId, 0x10);
         sceAtaSetDriveStat(driveId, 0x21);
         sceKernelClearEventFlag(D_0000EB70, ~2);
-        *(u32 *)&drive->pad4[0xC] = 0x20;
+        drive->unk10 = 0x20;
         sceAtaSetIntrFlag(2);
         sceUmdManSPKStopCmd();
         sceUmdMan_driver_7E2A680C(4);
@@ -1704,7 +1704,7 @@ s32 sceUmdManInsertEjectMedia(s32 mode) {
         sceAtaClearDriveStat(driveId, 0x10);
         sceAtaSetDriveStat(driveId, 0x21);
         sceUmdMan_driver_7E2A680C(0x400);
-        *(unsigned long *)&drive->pad4[0xC] = 0x10;
+        drive->unk10 = 0x10;
         sceKernelClearEventFlag(D_0000EB70, ~2);
         sceKernelSetEventFlag(D_0000EB60, 0x400);
         sceKernelWaitEventFlag(D_0000EB60, 0x1000000, 1, &outBits, 0);

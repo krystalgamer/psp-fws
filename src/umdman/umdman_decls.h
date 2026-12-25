@@ -6,10 +6,16 @@
 
 /* sceUmdManGetUmdDiscInfo result */
 typedef struct {
-    u8 unk0[0x68];
+    u8 unk0[0x64];
+    u8 partVersion; /* 0x64: from the UMD structure (command 0xAD) */
+    u8 bookType; /* 0x65 */
+    u8 trackPath; /* 0x66: 0 parallel, 1 opposite */
+    u8 density; /* 0x67 */
     u8 unk68; /* disc type bits, valid with dipsw 16 */
-    u8 unk69[3];
-    s32 unk6C;
+    u8 numLayers; /* 0x69: number of layers - 1 */
+    u8 unk6A[2];
+    s32 unk6C; /* last sector of layer 0 */
+    s32 unk70; /* last sector */
 } UmdManDiscInfo;
 
 /* ata.prx command block (caller's stack), drive->cmd */
@@ -78,7 +84,11 @@ typedef struct {
 /* g_umdDrive[2], 0x40 bytes each (1.00-1.03 layout; 1.50+ have no semaphore) */
 typedef struct {
     SceAtaDrive *ataDrive;
-    u8 pad4[0x14];
+    s32 unk4;                 /* 0x04: transfer mode */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 #if FW_VERSION < 150
     SceUID semaId;            /* 0x18 */
 #endif
@@ -705,6 +715,7 @@ typedef struct SceUmdRead10Param {
     u8 unkC;
     u8 unkD;
     u8 unkE;
+    u8 unkF;
 } SceUmdRead10Param;
 
 typedef struct {
