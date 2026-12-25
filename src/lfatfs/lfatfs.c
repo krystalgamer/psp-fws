@@ -5182,7 +5182,41 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00005BE4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/lfatfs", func_00005DC0);
+/* writes the cached FAT sector back, to every copy of the FAT if they are mirrored */
+s32 func_00005DC0(UFatUnit *unit) {
+    s32 ret = 0;
+    s32 sec;
+
+    if (unit->flags & 4) {
+        if (unit->cachedSector >= 0) {
+            if (unit->flags & 8) {
+                sec = unit->cachedSector + unit->sectorsPerFat * (unit->numFats - 1);
+                if (sec < unit->fatStart) {
+                    goto clean;
+                }
+                for (;;) {
+                    ret = func_000031E8(unit, sec << unit->sectorShift, unit->sectorBuf, sizeof(unit->sectorBuf));
+                    if (ret < 0) {
+                        return ret;
+                    }
+                    sec -= unit->sectorsPerFat;
+                    if (sec < unit->fatStart) {
+                        goto clean;
+                    }
+                }
+            }
+            sec = unit->cachedSector + unit->sectorsPerFat * unit->activeFat;
+            ret = func_000031E8(unit, sec << unit->sectorShift, unit->sectorBuf, sizeof(unit->sectorBuf));
+            if (ret < 0) {
+                return ret;
+            }
+        }
+clean:
+        unit->flags &= ~4;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282

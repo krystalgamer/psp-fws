@@ -1094,7 +1094,41 @@ s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000983C);
 #endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000099D0);
+/* writes the cached FAT sector back, to every copy of the FAT if they are mirrored */
+s32 func_000099D0(UFatUnit *unit) {
+    s32 ret = 0;
+    s32 sec;
+
+    if (unit->flags & 4) {
+        if (unit->cachedSector >= 0) {
+            if (unit->flags & 8) {
+                sec = unit->cachedSector + unit->sectorsPerFat * (unit->numFats - 1);
+                if (sec < unit->fatStart) {
+                    goto clean;
+                }
+                for (;;) {
+                    ret = func_00009638(unit, sec << unit->sectorShift, unit->sectorBuf, sizeof(unit->sectorBuf));
+                    if (ret < 0) {
+                        return ret;
+                    }
+                    sec -= unit->sectorsPerFat;
+                    if (sec < unit->fatStart) {
+                        goto clean;
+                    }
+                }
+            }
+            sec = unit->cachedSector + unit->sectorsPerFat * unit->activeFat;
+            ret = func_00009638(unit, sec << unit->sectorShift, unit->sectorBuf, sizeof(unit->sectorBuf));
+            if (ret < 0) {
+                return ret;
+            }
+        }
+clean:
+        unit->flags &= ~4;
+        ret = 0;
+    }
+    return ret;
+}
 
 s32 func_00009AD4(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
     s32 n, ret;
