@@ -2002,8 +2002,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00018C14);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001939C(s32, void *, void *);
-extern "C" s32 func_00019494(s32, void *);
+struct VidPsjsHolder;
+extern "C" s32 func_0001939C(s32, VidPsjsHolder *, void *);
+extern "C" s32 func_00019494(s32, VidPsjsHolder *);
 
 void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
     Obj19200 *self = this;
@@ -2111,24 +2112,27 @@ extern "C" void func_00019584(char *, s32, s32, u8);
 extern "C" void func_000196A4(struct Obj196A4 *obj, s32, s32, u8);
 extern "C" void func_000197BC(char *, s32, s32, u8);
 
-extern "C" s32 func_0001939C(s32 a0, void *a1, void *a2) {
+struct VidPsjsView { u8 pad0[0xF0]; PSJSExec exec; };
+struct VidPsjsHolder { u8 pad0[0x1C]; VidPsjsView *p1C; u8 pad20[0xC]; DevInfoDev *p2C; };
+
+extern "C" s32 func_0001939C(s32 a0, VidPsjsHolder *a1, void *a2) {
     switch (a0) {
     case 0: {
         void *p = ((void *(*)(s32)) func_0001CAD0)(0x48);
         func_0001A690((Dst_1A5B0 *) p, (const Src_1A5B0 *) a2);
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000197BC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000197BC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     case 1: {
         void *p = ((void *(*)(s32)) func_0001CA98)(4);
         func_0001A520((s32 *) p, (s32 *) a2);
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000196A4), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000196A4), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     case 2: {
         void *p = ((void *(*)(s32)) func_0001CA60)(0x48);
         func_0001A1F4((Dst_1A100 *) p, (const Src_1A100 *) a2);
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_00019584), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_00019584), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     }
@@ -2144,24 +2148,24 @@ extern "C" void func_000198DC(char *, s32, s32, u8);
 extern "C" void func_000199FC(char *, s32, s32, u8);
 extern "C" void func_00019B1C(char *, s32, s32, u8);
 
-extern "C" s32 func_00019494(s32 a0, void *a1) {
+extern "C" s32 func_00019494(s32 a0, VidPsjsHolder *a1) {
     switch (a0) {
     case 4: {
         void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
-        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000198DC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        func_0001AAC8((DevInfoOut *) p, a1->p2C);
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000198DC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     case 5: {
         void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
-        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000199FC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        func_0001AAC8((DevInfoOut *) p, a1->p2C);
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_000199FC), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     case 6: {
         void *p = ((void *(*)(s32)) func_0001CB08)(0x1C);
-        func_0001AAC8((DevInfoOut *) p, *(DevInfoDev **)((u8 *) a1 + 0x2C));
-        ((PSJSExec *)(*(u8 **)((u8 *) a1 + 0x1C) + 0xF0))->RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_00019B1C), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
+        func_0001AAC8((DevInfoOut *) p, a1->p2C);
+        a1->p1C->exec.RegistExec((void (*)(void*, void*, void*, bool))((void (*)(void *, void *, void *, bool)) func_00019B1C), (void *)(a1), (void *)(p), (void *)(0), (bool)(false));
         break;
     }
     }
@@ -2232,60 +2236,60 @@ PS_EXEC_CB2(func_000199FC, 0x40, func_0001ABF4, func_0001CB24)
 PS_EXEC_CB2(func_00019B1C, 0x44, func_0001ABF4, func_0001CB24)
 
 extern "C" s32 func_0001AE4C(void *, void *);
-extern "C" void func_00019C3C(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019C3C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019C3C(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019C3C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
         if (func_0001AE4C(a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019C3C, a0, a1, 0, false);
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019C3C, a0, a1, 0, false);
             return;
         }
     }
     if (a1) Alloc_0001CB40::operator delete(a1);
 }
 
-extern "C" void func_00019CC4(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019CC4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019CC4(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019CC4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (func_0001AECC((s32 *)a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019CC4, a0, a1, 0, false);
+        if (func_0001AECC((s32 *)a1, (VideoStateObj *)a0) == 8) {
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019CC4, a0, a1, 0, false);
             return;
         }
     }
     if (a1) func_0001CB94((s32)a1);
 }
 
-extern "C" void func_00019D4C(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019D4C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019D4C(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019D4C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (func_0001AEF0(a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019D4C, a0, a1, 0, false);
+        if (func_0001AEF0((VideoCmdMsg *)a1, (VideoStateObj *)a0) == 8) {
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019D4C, a0, a1, 0, false);
             return;
         }
     }
     if (a1) func_0001CBCC((s32)a1);
 }
 
-extern "C" void func_00019DD4(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019DD4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019DD4(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019DD4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (func_0001AF38((s32)a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019DD4, a0, a1, 0, false);
+        if (func_0001AF38((s32)a1, (VideoStateObj *)a0) == 8) {
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019DD4, a0, a1, 0, false);
             return;
         }
     }
     if (a1) func_0001CC3C((s32 **)a1);
 }
 
-extern "C" void func_00019E5C(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019E5C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019E5C(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019E5C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (func_0001AF18(a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019E5C, a0, a1, 0, false);
+        if (func_0001AF18(a1, (VideoStateObj *)a0) == 8) {
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019E5C, a0, a1, 0, false);
             return;
         }
     }
@@ -2293,24 +2297,24 @@ void func_00019E5C(void *a0, void *a1, void *a2, u8 a3) {
 }
 
 extern "C" s32 func_0001AF58(void *, void *);
-extern "C" void func_00019EE4(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019EE4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019EE4(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019EE4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
         if (func_0001AF58(a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019EE4, a0, a1, 0, false);
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019EE4, a0, a1, 0, false);
             return;
         }
     }
     if (a1) func_0001CC74((s32 **)a1);
 }
 
-extern "C" void func_00019F6C(void *a0, void *a1, void *a2, u8 a3);
+extern "C" void func_00019F6C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
-void func_00019F6C(void *a0, void *a1, void *a2, u8 a3) {
+void func_00019F6C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
     if (a3) {
-        if (func_0001AFC4((s32)a1, a0) == 8) {
-            ((PSJSExec *)((char *)*(void **)((char *)a0 + 0x1C) + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))func_00019F6C, a0, a1, 0, false);
+        if (func_0001AFC4((s32)a1, (VideoStateObj *)a0) == 8) {
+            a0->p1C->exec.RegistExec((void (*)(void *, void *, void *, bool))func_00019F6C, a0, a1, 0, false);
             return;
         }
     }
@@ -2688,7 +2692,6 @@ extern const float D_0004308C;
 extern const float D_00043090;
 
 struct StopSub1B4E8 { u8 pad[0xAC]; u8 bAC; };
-struct VidPsjsView { u8 pad0[0xF0]; PSJSExec exec; };
 struct StopObj1B4E8 { u8 pad[0x1C]; VidPsjsView *p1C; void *p20; StopSub1B4E8 *p24; s32 *p28; DevInfoDev *p2C; u8 pad30[0x18]; s32 w48; };
 struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
 struct StopVal1B4E8 { StopImpl1B4E8 *impl; };

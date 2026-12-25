@@ -734,7 +734,8 @@ struct Obj85D0 {
     PSJSVal85D0 m3C;
     void Method_85D0(const s32 *name, const PSJSValue *val);
 };
-extern "C" s32 func_0000896C(s32, char *);
+struct VidPsjsObj896C;
+extern "C" s32 func_0000896C(s32, VidPsjsObj896C *);
 
 void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
     Names85D0 *n = this->m20;
@@ -823,13 +824,15 @@ extern "C" void func_00008C04(char *, s32, s32, u8);
 extern "C" void func_00008CEC(char *, s32, s32, u8);
 extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32, s32, u8);
 
-extern "C" s32 func_0000896C(s32 sel, char *o) {
+struct VidPsjsView896C { u8 pad0[0xF0]; PSJSExec exec; };
+struct VidPsjsObj896C { u8 pad0[0x1C]; VidPsjsView896C *view; };
+extern "C" s32 func_0000896C(s32 sel, VidPsjsObj896C *o) {
     switch (sel) {
-    case 3: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistFinalExecWithClearSync((ExecCb_896C)func_00008A34, o, 0, 0); break;
-    case 0: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008CEC, o, 0, 0, false); break;
-    case 1: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008B1C, o, 0, 0, false); break;
-    case 2: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008C04, o, 0, 0, false); break;
-    case 7: ((PSJSExec *)(*(char **)(o + 0x1C) + 0xF0))->RegistExec((ExecCb_896C)func_00008DD4, o, 0, 0, true); break;
+    case 3: o->view->exec.RegistFinalExecWithClearSync((ExecCb_896C)func_00008A34, o, 0, 0); break;
+    case 0: o->view->exec.RegistExec((ExecCb_896C)func_00008CEC, o, 0, 0, false); break;
+    case 1: o->view->exec.RegistExec((ExecCb_896C)func_00008B1C, o, 0, 0, false); break;
+    case 2: o->view->exec.RegistExec((ExecCb_896C)func_00008C04, o, 0, 0, false); break;
+    case 7: o->view->exec.RegistExec((ExecCb_896C)func_00008DD4, o, 0, 0, true); break;
     }
     return 0;
 }
