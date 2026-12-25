@@ -9990,7 +9990,11 @@ void func_00087510(s32 *);
 s32 func_00087510(s32);
 #endif
 void func_00087550(VecHeader *arg0);
+#if defined(__cplusplus) && FW_VERSION != 100
+void func_00088810(paf::PhIPAddr *);
+#else
 void func_00088810(void *);
+#endif
 s32 func_0008887C(s32, s32);
 #if FW_VERSION == 100
 void func_000890E8(s32, s32);
@@ -10928,11 +10932,15 @@ void func_000E2354(void);
 s32 func_000E2730(void);
 s32 func_000E27E0(void);
 s32 func_000E283C(void);
+#ifdef __cplusplus
+void func_000E2878(paf::PhIPAddr *arg0);
+#else
 void func_000E2878(void *arg0);
+#endif
 s32 func_000E2B10(struct Unk_func_000E2B10_0 *arg0);
 s32 func_000E2B1C(s32, s32);
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2D44(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
+#ifdef __cplusplus
+void func_000E2D44(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2D44(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
@@ -10968,13 +10976,13 @@ void func_000E2F5C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2F88(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
+#ifdef __cplusplus
+void func_000E2F88(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2F88(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
-void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2);
+#ifdef __cplusplus
+void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif

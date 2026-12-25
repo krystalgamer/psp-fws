@@ -2126,33 +2126,19 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00074654);
 #endif
 
 void func_00074754(void *arg0) {
-    s32 var_a1;
-    void *var_a0;
+    s32 i;
 
-    var_a0 = arg0;
-    var_a1 = 3;
-    do {
-        var_a1 -= 1;
-        ((struct PafMenuListObj *) var_a0)->unk338 = (s32) ((struct PafMenuListObj *) var_a0)->sub390->unk344;
-        var_a0 += 4;
-    } while (var_a1 >= 0);
+    for (i = 0; i < 4; i++) {
+        ((paf::PhIPAddr *)arg0)->octets[i] = ((paf::PhIPAddr *)arg0)->spins[i]->value;
+    }
 }
 
-void func_0005BCDC(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 var_s1;
-    void *var_s0;
+void func_0005BCDC(paf::PhIPAddr *arg0) {
+    s32 i;
 
-    var_s1 = 3;
-    var_s0 = arg0;
-    do {
-        temp_a0 = (s32) ((struct PafMenuListObj *) var_s0)->sub390;
-        temp_a1 = ((struct PafMenuListObj *) var_s0)->unk338;
-        var_s1 -= 1;
-        var_s0 += 4;
-        ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
-    } while (var_s1 >= 0);
+    for (i = 0; i < 4; i++) {
+        arg0->spins[i]->SetSelected(arg0->octets[i]);
+    }
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_000D854C);
@@ -2229,7 +2215,7 @@ s32 Info_5BF80::Method(int mode) {
     switch (mode) {
     case 1:
         if (func_0005BF74((Unk_func_0005BF74_0 *)self) == 0) return -1;
-        func_0005BCDC(self);
+        func_0005BCDC((paf::PhIPAddr *)self);
     case 2:
         if (func_0005BF74((Unk_func_0005BF74_0 *)self) == 0) return -1;
         self->mode330 = mode;
@@ -2240,7 +2226,7 @@ s32 Info_5BF80::Method(int mode) {
         return self->cur334;
     case 0:
         if (func_0005BF74((Unk_func_0005BF74_0 *)self) != 0) return -1;
-        func_00074754(self);
+        func_00074754((paf::PhIPAddr *)self);
         self->mode330 = 0;
         self->cur334 = 0;
         pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_0010FB00;
@@ -2256,13 +2242,13 @@ s32 Info_5BF80::Method(int mode) {
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005BF80);
 #endif
 
-extern "C" void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2) {
+extern "C" void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else if (func_0005BF80((s32) arg2, 0) != -1) {
-        arg1->unkC = (s32) arg2->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80006, arg1);
+        arg2->DoCallBack(0x80003, arg1);
     }
 }
 
@@ -2336,21 +2322,21 @@ void func_0005C3C0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
     arg2->paf::PhHandler::DoCallBack(0x20006, arg1);
 }
 
-extern "C" void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2) {
+extern "C" void func_0005C3EC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (func_000747C0((s32) arg2, 0) == 0) {
 
     } else {
-        arg1->unkC = (s32) arg2->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 
-extern "C" void func_0005C460(s32 arg0, paf::PhEvent *arg1, struct PafMenuListObj *arg2) {
+extern "C" void func_0005C460(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (func_000747C0((s32) arg2, 1) == 0) {
 
     } else {
-        arg1->unkC = (s32) arg2->unk334;
-        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
+        arg1->unkC = arg2->unk334;
+        arg2->DoCallBack(0x80004, arg1);
     }
 }
 

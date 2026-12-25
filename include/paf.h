@@ -732,6 +732,11 @@ public:
     static const char *WidgetType();
     int SetValue(unsigned char *addr);
     int GetValue(unsigned char *addr, int size);
+    s32 unk330;                 /* 0x330 */
+    s32 unk334;                 /* 0x334 */
+    s32 octets[4];              /* 0x338 */
+    u8 pad348[0x48];
+    PhSpin *spins[4];           /* 0x390 */
 };
 
 class PhCamera : public PhWidget {
