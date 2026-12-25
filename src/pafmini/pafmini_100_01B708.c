@@ -49,7 +49,8 @@ struct ScriptGlobal {
 
 /* what PSJSContext points to; names guessed */
 struct ScriptContext {
-    u8 unk0[0x10];
+    s32 refCount;
+    u8 unk4[0xC];
     ScriptInsn *code;                /* 0x10 */
     ScriptVec<psjsstring> strings;   /* 0x14 */
     ScriptVec<psjsname> names;       /* 0x24 */
