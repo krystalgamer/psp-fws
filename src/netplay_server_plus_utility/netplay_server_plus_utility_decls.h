@@ -4,7 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct NspuPageMgr { s32 unk0; s32 view; } NspuPageMgr;
+#ifdef __cplusplus
+namespace paf { class View; }
+typedef struct NspuPageMgr { s32 unk0; paf::View *view; } NspuPageMgr;
+#else
+typedef struct NspuPageMgr { s32 unk0; void *view; } NspuPageMgr;
+#endif
 
 
 #ifdef __cplusplus
@@ -80,22 +85,22 @@ struct Unk_func_000025B8_0 {
 
 struct Unk_func_000025E4_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00002600_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_0000261C_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00003470_0 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
 };
@@ -119,16 +124,16 @@ struct Class_00004750_2 {
 
 extern s32 D_00004750;
 extern M2C_UNK D_00004824;
-extern s32 D_00004890;
+extern paf::View *D_00004890;
 extern s8 D_00004894;
 extern M2C_UNK D_0000495C;
-extern s32 D_000049C0;
+extern paf::View *D_000049C0;
 
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
 s32 func_000001FC(void);
 void func_00000470(void);
-void func_0000047C(s32 arg0);
+void func_0000047C(paf::Module *arg0);
 M2C_UNK func_000004A0(M2C_UNK, M2C_UNK);
 void func_0000052C(void);
 void func_0000054C(void);
@@ -159,7 +164,7 @@ s32 func_000025A0(struct Unk_func_000025A0_0 *arg0);
 s32 func_000025A8(struct Unk_func_000025A8_0 *arg0);
 s32 func_000025B0(struct Unk_func_000025B0_0 *arg0);
 s32 func_000025B8(struct Unk_func_000025B8_0 *arg0);
-void func_000025C0(void *arg0, s32 arg1);
+void func_000025C0(NspuPageMgr *arg0, s32 arg1);
 void func_000025E4(struct Unk_func_000025E4_0 *arg0, s32 arg1);
 void func_00002600(struct Unk_func_00002600_0 *arg0, s32 arg1);
 void func_0000261C(struct Unk_func_0000261C_0 *arg0, s32 arg1);
