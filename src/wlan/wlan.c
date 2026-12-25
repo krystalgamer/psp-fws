@@ -2152,8 +2152,8 @@ void func_00002F60(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
     m->m_len = len;
     m->m_data += off;
     memcpy(m->m_data, data, len);
-    m->m_pkthdr.unk20 = rx0;
-    m->m_pkthdr.unk22 = rx1;
+    m->m_pkthdr.unkC = rx0;
+    m->m_pkthdr.unkE = rx1;
     sceNetIfEnqueue(ifh, m);
 }
 #endif
@@ -3425,8 +3425,8 @@ void func_00004050(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
     m->m_len = len;
     m->m_data += off;
     memcpy(m->m_data, data, len);
-    m->m_pkthdr.unk20 = rx0;
-    m->m_pkthdr.unk22 = rx1;
+    m->m_pkthdr.unkC = rx0;
+    m->m_pkthdr.unkE = rx1;
     sceNetIfEnqueue(ifh, m);
 }
 
