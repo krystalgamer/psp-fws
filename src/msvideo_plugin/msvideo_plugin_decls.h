@@ -7,6 +7,17 @@
 
 #ifdef __cplusplus
 #include "paf.h"
+#ifdef __cplusplus
+struct PhSRenderWrap {
+    u8 pad0[8];
+    paf::PhSRender render;
+};
+struct MsvObj19E38 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    u32 flags;
+};
+#endif
 #include "vsh.h"
 #if FW_VERSION >= 350
 void operator delete(void *) throw();
@@ -6013,7 +6024,11 @@ extern s32 D_0004CBC0;
 extern M2C_UNK D_0004CE9C;
 extern s32 D_0004CF24;
 extern s32 D_0004E4D8;
+#ifdef __cplusplus
+extern MsvObj19E38 *D_0004E4DC;
+#else
 extern s32 D_0004E4DC;
+#endif
 extern s32 D_0004E4F8;
 extern s32 D_0004E510;
 extern s32 D_0004E518;
@@ -7388,19 +7403,47 @@ void func_0001C428(s32 **arg0);
 void func_0001C450(void *arg0);
 void func_0001C46C(s32 **arg0);
 void func_0001C4A0(VideoStateObj *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_0001C4C8(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C4C8(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0001C4E4(PhSRenderWrap *arg0, s32 arg1, float farg0);
+#else
 void func_0001C4E4(s32 arg0, s32 arg1, float farg0);
+#endif
+#ifdef __cplusplus
+void func_0001C500(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C500(s32 arg0, s32 arg1, s32 arg2);
-void func_0001C640(void **arg0);
-void func_0001C664(void **arg0);
-void func_0001C688(void **arg0);
-void func_0001C6D0(void **arg0);
-void func_0001C6F4(void **arg0);
-void func_0001C718(void **arg0);
+#endif
+void func_0001C640(VideoPluginVt **arg0);
+void func_0001C664(VideoPluginVt **arg0);
+void func_0001C688(VideoPluginVt **arg0);
+void func_0001C6D0(VideoPluginVt **arg0);
+void func_0001C6F4(VideoPluginVt **arg0);
+void func_0001C718(VideoPluginVt **arg0);
+#ifdef __cplusplus
+void func_0001C73C(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C73C(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0001C758(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C758(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0001C774(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C774(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_0001C790(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_0001C790(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void func_0001C8AC(void);
 s32 func_0001C8B4(void);
 s32 func_0001C8BC(void);
@@ -7510,10 +7553,26 @@ void func_00020808(s32 **arg0);
 void func_00020844(s32 **arg0);
 s32 func_000208B4(void);
 void func_0002098C(struct Unk_func_0002098C_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00020994(PhSRenderWrap *arg0, s32 arg1, bool arg2);
+#else
 void func_00020994(s32 arg0, s32 arg1, bool arg2);
+#endif
+#ifdef __cplusplus
+void func_000209B4(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_000209B4(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_000209D0(PhSRenderWrap *arg0, s32 arg1, float farg0);
+#else
 void func_000209D0(s32 arg0, s32 arg1, float farg0);
+#endif
+#ifdef __cplusplus
+void func_000209EC(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_000209EC(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_00020A4C(s32 a, s32 f, s32 b, s32 c);
 s32 func_00020A6C(s32);
 s32 func_00020A8C(s32 a, s32 f, s32 c);
@@ -7521,7 +7580,7 @@ s32 func_00020AC8(s32 a, s32 f, s32 b, s32 c);
 s32 func_00020AC8_v100(s32 arg0, s32 arg1);
 s32 func_00020AF4(VideoStateObj *arg0, s32 arg1);
 s32 func_00020B00(s32 arg0, s32 arg1);
-void func_00020B08(void **arg0, s32 arg1, s32 arg2);
+void func_00020B08(VideoPluginVt **arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
 s32 func_00020B2C(s32 arg0, s32 arg1);
 #else
@@ -7532,14 +7591,30 @@ s32 func_00020B58(VideoStateObj *arg0, s32 arg1);
 s32 func_00020B64(VideoStateObj *arg0, s32 arg1);
 s32 func_00020B70(struct Obj20B70 *obj, s32, s32, s32);
 void func_00020B74(struct Unk_vt_func_00020B74_arg0 **arg0);
-void func_00020B98(void **arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00020B98(VideoPluginVt **arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00020BBC(struct Unk_vt_func_00020BBC_arg0 **arg0);
 void func_00020BE0(struct Unk_vt_func_00020BE0_arg0 **arg0);
 void func_00020C04(struct Unk_vt_func_00020C04_arg0 **arg0);
+#ifdef __cplusplus
+void func_00020C28(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_00020C28(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_00020C44(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_00020C44(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_00020C60(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_00020C60(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#ifdef __cplusplus
+void func_00020C7C(PhSRenderWrap *arg0, s32 arg1, s32 arg2);
+#else
 void func_00020C7C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_00020C98(s32 a, s32 f, s32 b, s32 c);
 s32 func_00020CD8(s32 a, s32 f, s32 b, s32 c);
 s32 func_00020D18(s32 a, s32 f, s32 b, s32 c);
