@@ -49,7 +49,7 @@
     "func_00000924": "void func_00000924();",
     "func_00000940": "void func_00000940(struct Unk_func_00000940_0 *arg0);",
     "func_00000948": "void func_00000948(void);",
-    "func_00000968": "void func_00000968(void *arg0);",
+    "func_00000968": "#ifdef __cplusplus\nvoid func_00000968(paf::PhHandler *arg0);\n#else\nvoid func_00000968(void *arg0);\n#endif",
     "func_00000AD0": "void func_00000AD0(void);",
     "func_00000AF8": "void func_00000AF8(void);",
     "func_00000C10": "void func_00000C10(s32 arg0);",
