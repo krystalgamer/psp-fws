@@ -9,8 +9,8 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION < 201
-u8 func_000125EC(void *arg0) {
-    return ((MsvCoreEngine *)arg0)->unk814;
+u8 func_000125EC(MsvCoreEngine *arg0) {
+    return arg0->unk814;
 }
 #endif
 

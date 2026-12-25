@@ -7747,11 +7747,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001629C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016348);
 
-void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2) {
+void func_00016384(VideoPlayerApp * arg0, s32 arg1, paf::PhEvent *arg2) {
     VideoStateObj *temp_a0;
 
     if (!(((u32) arg2->unk8 >> 8) & 0x80)) {
-        temp_a0 = ((VideoPlayerApp *)arg0)->unkB4;
+        temp_a0 = arg0->unkB4;
         if ((temp_a0 == NULL) || !(temp_a0->unk04 & 5)) {
             func_00011CA8();
             func_0001698C();

@@ -4134,7 +4134,7 @@ M2C_UNK func_000156E0(struct Obj155BC *obj, s32, void *, M2C_UNK);
 M2C_UNK func_00015824(struct Obj15824 *obj, s32, void *, M2C_UNK);
 #endif
 void func_00015934(s32 arg0);
-M2C_UNK func_00015950( s32,  s32, VideoStateObj *,  M2C_UNK);
+M2C_UNK func_00015950( VideoCtrlHost *,  s32, VideoStateObj *,  M2C_UNK);
 void func_00015B74(s32 arg0);
 #if FW_VERSION == 100
 struct Self15B90;
@@ -4153,7 +4153,7 @@ M2C_UNK func_00015D6C(struct Obj15D6C *obj, s32, M2C_UNK, M2C_UNK);
 void func_00015E88(struct T15 *t, s32, M2C_UNK, M2C_UNK);
 s32 func_00015F14(struct Obj15F14 *obj);
 s32 func_00015FE8(struct Obj15FE8 *obj);
-void func_00016384(void * arg0, s32 arg1, paf::PhEvent *arg2);
+void func_00016384(VideoPlayerApp * arg0, s32 arg1, paf::PhEvent *arg2);
 void func_00016418(s32 arg0, s32 arg1, s32 arg2);
 void func_000164DC(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);
 void func_00016530(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2);

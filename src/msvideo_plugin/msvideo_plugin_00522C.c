@@ -1255,8 +1255,8 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
 
 #if FW_VERSION < 201
 
-extern "C" void func_00006E68(void *a0) {
-    paf::PhWidget *t = (paf::PhWidget *)((VideoStateObj *)a0)->unk14;
+extern "C" void func_00006E68(VideoStateObj *a0) {
+    paf::PhWidget *t = (paf::PhWidget *)a0->unk14;
     if (__builtin_expect(t != 0, 0)) {
         t->unk1FE = 1;
         t->unk1FF = 1;
@@ -1283,8 +1283,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001B628);
 
 #if FW_VERSION < 201
 
-extern "C" void func_00006EA0(void *a0) {
-    paf::PhWidget *t = (paf::PhWidget *)((VideoStateObj *)a0)->unk14;
+extern "C" void func_00006EA0(VideoStateObj *a0) {
+    paf::PhWidget *t = (paf::PhWidget *)a0->unk14;
     if (__builtin_expect(t != 0, 0)) {
         t->unk1FE = 0;
         t->unk1FF = 0;
@@ -5516,13 +5516,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 extern "C" void func_0000D7B8(VideoStateObj *obj, f32 fparg0);
 
 void func_0000D7B8(VideoStateObj *obj, f32 fparg0) {
-    s32 temp_v0;
+    paf::PhXmList *temp_v0;
 
-    temp_v0 = obj->unk28;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((paf::PhXmList *)temp_v0)->SetOtherItemAlpha(0.0f, fparg0, 0.0f);
+    temp_v0 = (paf::PhXmList *)obj->unk28;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->SetOtherItemAlpha(0.0f, fparg0, 0.0f);
         ((paf::PhXmList *)obj->unk28)->SetLabelAlpha(0.0f, fparg0, 0.0f);
     }
 }
