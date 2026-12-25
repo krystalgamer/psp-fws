@@ -297,6 +297,7 @@ func_0002BF9C = _ZN6CMutex12Method_2BF9CEi;
 func_0002C0E8 = _ZN6CMutex12Method_2C0E8Eii;
 func_0002C144 = _ZN6CMutex12Method_2C144Ei;
 func_0002E408 = _ZN13VideoStateObj12Method_2E408EiP8Cur2E408;
+func_00030E7C = _ZN9Obj_3057C12Method_30E7CEv;
 func_000301A4 = _ZN13VideoStateObj12Method_301A4EP4vec4;
 func_00031740 = _ZN13VideoStateObj12Method_31740Ev;
 func_00033834 = _ZN6W33DF813SetTextureSubERKN3paf12SurfaceRCPtrINS0_7SurfaceEEEi;
