@@ -7762,10 +7762,10 @@ static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     sceNandLock(1);
     ret = sceNandWriteBlockWithVerify(ppn + (dev->pagesPerBlock << 6), dev->blockBuf, dev->spareBuf);
     sceNandUnlock();
-    if (ret > 0) {
-        ret = 0;
+    if (ret < 0) {
+        return ret;
     }
-    return ret;
+    return 0;
 }
 
 s32 func_00008C9C(LFlashDev *dev){
@@ -8178,7 +8178,56 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5D8);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5F8);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION == 100
+s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn);
+
+s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
+    u16 lbn;
+    u32 newPbn;
+    s32 ret;
+
+    if (seg->nFree == 0) {
+        lflashAssert(0, D_0000C56C, "SegmentLbnConfirm", 0x7B4);
+        return 0x8001001C;
+    }
+    for (lbn = seg->firstLbn; lbn < seg->maxLbn; lbn++) {
+        if (SegmentGetPbn(seg, lbn) == 0xFFFF) {
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = SegmentGetFreeBlock(seg);
+            if (newPbn == 0xFFFF) {
+                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm", 0x7BF);
+                return 0x8001001C;
+            }
+            Kprintf("lflash.c:%s:Set LBN 0x%04x to PBN 0x%04x\n", "SegmentLbnConfirm", lbn, newPbn);
+            ReadPhysicalBlock(dev, newPbn);
+            sceNandLock(1);
+            sceNandEraseBlock(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            sceNandUnlock();
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x80;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x60;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x10;
+            ((u8 *)dev->spareBuf)[0xB] = 0xFF;
+            sp = dev->spareBuf;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            ret = WritePhysicalBlock(dev, ppn);
+            if (ret != 0) {
+                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm", 0x7CA);
+                return ret;
+            }
+            SegmentSetLPEntry(seg, lbn, newPbn);
+            if (seg->nFree == 0) {
+                Kprintf("lflash.c:%s:There is no alternate block\n", "SegmentLbnConfirm");
+                return 0x80270001;
+            }
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentLbnConfirm);
 #endif
 
