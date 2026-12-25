@@ -136,7 +136,11 @@ extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
 extern u8 D_00001A40; /* crtstuff completed */
 extern char D_00001A44[]; /* crtstuff frame_dummy object */
+#ifdef __cplusplus
+extern paf::View *D_00001A5C;
+#else
 extern s32 D_00001A5C;
+#endif
 extern s8 D_00001A68;
 extern s32 D_00001A6C;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
@@ -161,14 +165,26 @@ s32 func_000005F4(s32 code, s32 out);
 void func_00000998(void);
 s32 func_000009E0(s32 code, s32 out);
 void func_00000ADC(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00000B68(VWStr *arg0, s32 arg1);
+#else
 s32 func_00000B68(s32 arg0, s32 arg1);
+#endif
+#ifdef __cplusplus
+s32 func_00000B98(paf::PhWidget *w);
+#else
 s32 func_00000B98(s32 w);
+#endif
 void func_00000BC8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000BE4(void);
 void func_00000C0C(void);
 M2C_UNK func_00000CC4(...);
 s32 func_00000E88(s32);
+#ifdef __cplusplus
+void func_00000EB8(VWStr *arg0, s32 arg1);
+#else
 void func_00000EB8(s32 arg0, s32 arg1);
+#endif
 M2C_UNK func_00000F08(s32, s32, s32);
 void func_00000FBC(void);
 M2C_UNK func_00001014(...);

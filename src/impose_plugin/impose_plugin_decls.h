@@ -93,8 +93,16 @@ void func_000000AC(void);
 void func_0000015C(ImposeWidget *arg0);
 void func_00000180(ImposeWidget *arg0);
 #else
+#ifdef __cplusplus
+void func_0000015C(paf::PhWidget *arg0);
+#else
 void func_0000015C(struct Unk_func_0000015C_0 *arg0);
+#endif
+#ifdef __cplusplus
+void func_00000180(paf::PhWidget *arg0);
+#else
 void func_00000180(struct Unk_func_00000180_0 *arg0);
+#endif
 #endif
 void func_000001A4(void);
 void func_000003BC(void);
