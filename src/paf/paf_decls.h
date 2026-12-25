@@ -4477,27 +4477,50 @@ struct Unk_func_00100A88_0 {
     u8 unk0;
     u8 pad1[0x3];
     s32 unk4;
+#if FW_VERSION < 282
+    u8 pad8[0x5C + LAYOUT_270_P80];
+    s32 unk64;
+    s32 unk68;
+#else
     u8 pad8[0xAC];
     s32 unkB4;
     s32 unkB8;
+#endif
 };
 
 struct Unk_func_00100C44_0 {
     u8 unk0;
+#if FW_VERSION < 282
+    u8 pad1[0x5F + LAYOUT_270_P80];
+    s32 unk60;
+    u8 pad64[0xC];
+    s32 unk70;
+#else
     u8 pad1[0xAF];
     s32 unkB0;
     u8 padB4[0xC];
     s32 unkC0;
+#endif
 };
 
 struct Unk_func_00100C90_0 {
+#if FW_VERSION < 282
+    u8 pad0[0xA4 + LAYOUT_270_P80];
+    s32 unkA4;
+#else
     u8 pad0[0xF4];
     s32 unkF4;
+#endif
 };
 
 struct Unk_func_00100CA0_0 {
+#if FW_VERSION < 282
+    u8 pad0[0x68 + LAYOUT_270_P80];
+    s32 unk68;
+#else
     u8 pad0[0xB8];
     s32 unkB8;
+#endif
 };
 
 struct Unk_func_00100D2C_0 {
@@ -10299,7 +10322,7 @@ s32 func_000C517C(s32, s32);
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);
 void func_000C53CC(s32 arg0, s32 arg1);
-void func_000C53D8(void *arg0, s32 arg1);
+void func_000C53D8(struct PafSurfaceObj *arg0, s32 arg1);
 void func_000C5434(s32 arg0);
 void func_000C5508(void);
 s32 func_000C5524(void *arg0);
@@ -11547,11 +11570,11 @@ M2C_UNK func_000FFB44(s32);
 #ifndef PAF_0FEF54_OWN
 M2C_UNK func_000FFB80(s32);
 #endif
-s32 func_000FFB88(s32 arg0);
+s32 func_000FFB88(struct PafMiconPlayer *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFB90(s32);
 #endif
-s32 func_000FFBEC(s32 arg0);
+s32 func_000FFBEC(struct PafMiconPlayer *arg0);
 #if FW_VERSION != 100 || !defined(PAF_0FEF54_OWN)
 M2C_UNK func_000FFBF4(s32);
 #endif
@@ -12065,7 +12088,11 @@ int func_0011DE74(struct Surf11DE74 *, int);
 #else
 int func_0011DE74(void *, int);
 #endif
+#if FW_VERSION < 270
+s32 func_0011DEA8(struct PafSurfaceObj *arg0);
+#else
 s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0);
+#endif
 void func_0011E2A8(void *arg0, void *arg1);
 s32 func_0011E438(s32);
 M2C_UNK func_0011E784(M2C_UNK, M2C_UNK);

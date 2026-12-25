@@ -136,6 +136,9 @@ extern "C" void func_000600A4(void *, s32);
 extern "C" void func_000798A0(void *, s32, s32);
 extern "C" void func_000607D4(void *, s32, float);
 
+struct PhSPrimC0 : public paf::PhSPrim {
+    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
+};
 struct PhListView : public paf::PhWidget {
     virtual void vfuncC8();
     virtual int vfuncCC(int item);
@@ -152,10 +155,10 @@ struct PhListView : public paf::PhWidget {
     s32 pad350;
     float scrollPos;
     u8 pad358[0x58];
-    u8 prim0[0xC0];
-    u8 prim1[0xC0];
-    u8 prim2[0xC0];
-    u8 prim3[0xC0];
+    PhSPrimC0 prim0;
+    PhSPrimC0 prim1;
+    PhSPrimC0 prim2;
+    PhSPrimC0 prim3;
     u8 pad6B0[8];
     PafArray<PhListGroup> groups;
     s32 HandleKeycode(u8 *ev);
@@ -206,10 +209,10 @@ s32 func_0005D398(Class_000D8898 *arg0, struct Unk_func_0005D398_1 *arg1) {
 }
 
 void PhListView::HandleFocusOut(paf::PhEvent *ev) {
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim0, 0x14, 0.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim1, 0x14, 0.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim2, 0x14, 0.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim3, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim0, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim1, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim2, 0x14, 0.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim3, 0x14, 0.0f);
     if (this->unk330 != 0 && this->unk331 == 0) {
         for (u32 i = 0; i < this->groups.size(); i++) {
             for (u32 j = 0; j < this->groups[i].items.size(); j++) {
@@ -222,10 +225,10 @@ void PhListView::HandleFocusOut(paf::PhEvent *ev) {
 }
 
 void PhListView::OnSetFocus(paf::PhEvent *ev, bool flag) {
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim0, 0x14, 1.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim1, 0x14, 1.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim2, 0x14, 1.0f);
-    ((s32 (*)(void *, s32, float)) func_00055204)(this->prim3, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim0, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim1, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim2, 0x14, 1.0f);
+    ((s32 (*)(void *, s32, float)) func_00055204)(&this->prim3, 0x14, 1.0f);
     if (this->unk330 != 0) {
         for (u32 i = 0; i < this->groups.size(); i++) {
             for (u32 j = 0; j < this->groups[i].items.size(); j++) {
@@ -287,10 +290,10 @@ void PhListView::UpdateVisible() {
 void PhListView::DrawThis() {
     vec4 col = this->color;
     col.w *= this->metaAlpha;
-    ((paf::PhSPrim *) this->prim1)->Render(this, col);
-    ((paf::PhSPrim *) this->prim0)->Render(this, col);
-    ((paf::PhSPrim *) this->prim3)->Render(this, col);
-    ((paf::PhSPrim *) this->prim2)->Render(this, col);
+    this->prim1.Render(this, col);
+    this->prim0.Render(this, col);
+    this->prim3.Render(this, col);
+    this->prim2.Render(this, col);
     paf::PhWidget::DrawThis();
 }
 

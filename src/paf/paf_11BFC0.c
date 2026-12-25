@@ -381,7 +381,7 @@ struct Surf_C354C {
     s32 f74;
     void SetStride(s32 stride);
 };
-extern "C" void func_000C53D8(void *, s32);
+extern "C" void func_000C53D8(struct PafSurfaceObj *, s32);
 extern "C" s32 func_0011C614(s32);
 extern "C" s32 func_000C5BE4(void *);
 
@@ -394,7 +394,7 @@ void Surf_C354C::SetStride(s32 stride) {
     if (this->bppShift == 0) {
         stride = 0;
     }
-    func_000C53D8(this, stride);
+    func_000C53D8((struct PafSurfaceObj *)this, stride);
     func_000C543C((s32 *) this, this->h + padY);
     this->texW = func_0011C614(this->w);
     this->texH = func_0011C614(this->h);
@@ -824,10 +824,10 @@ s32 Pool_11D5AC::Cleanup() {
             s->state28 = 1;
         }
         if (s->state28 == 1 && s->f60 == 0 && s->f58 != 0 && *(u8 *)&D_001A7D88 != 0) {
-            func_0011DEA8((Unk_func_0011DEA8_0 *)s);
+            func_0011DEA8((struct PafSurfaceObj *)s);
             if (s->f60 == 0 && *(u8 *)&D_001A7D88 != 0) {
                 func_000C4758(1, n->b);
-                func_0011DEA8((Unk_func_0011DEA8_0 *)s);
+                func_0011DEA8((struct PafSurfaceObj *)s);
             }
             {
                 SemaLk_C2F38 lk2((s32 *)func_000C516C((u32)s->f60));
@@ -1060,13 +1060,13 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE74);
 #endif
 
 #if FW_VERSION < 270
-s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0) {
+s32 func_0011DEA8(struct PafSurfaceObj *arg0) {
     s32 var_v0;
 
-    var_v0 = ((struct PafSurfaceObj *) arg0)->unk60;
+    var_v0 = arg0->unk60;
     if (var_v0 == 0) {
-        var_v0 = func_000C5EC0((s32) &D_001A7DA8, 1 << ((struct PafSurfaceObj *) arg0)->unk64, ((struct PafSurfaceObj *) arg0)->unk40 * ((struct PafSurfaceObj *) arg0)->unk48);
-        ((struct PafSurfaceObj *) arg0)->unk60 = var_v0;
+        var_v0 = func_000C5EC0((s32) &D_001A7DA8, 1 << arg0->unk64, arg0->unk40 * arg0->unk48);
+        arg0->unk60 = var_v0;
     }
     return var_v0 != 0;
 }
