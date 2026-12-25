@@ -18,8 +18,8 @@ s32 module_stop(void) {
 }
 
 void func_0000015C(void) {
-    ((paf::View *) (D_00001F4C))->paf::View::PageOpen((char const*) (&D_00001AB4), 0, 0);
-    ((paf::View *) (D_00001F4C))->paf::View::PageActivate((char const*) (&D_00001AB4));
+    D_00001F4C->PageOpen((char const*) (&D_00001AB4), 0, 0);
+    D_00001F4C->PageActivate((char const*) (&D_00001AB4));
 }
 
 void func_000001AC(void) {
@@ -27,8 +27,8 @@ void func_000001AC(void) {
 }
 
 s32 func_000001BC(void) {
-    ((paf::View *) (D_00001F4C))->paf::View::PageOpen((char const*) (&D_00001AB4), 0, 0);
-    ((paf::View *) (D_00001F4C))->paf::View::PageActivate((char const*) (&D_00001AB4));
+    D_00001F4C->PageOpen((char const*) (&D_00001AB4), 0, 0);
+    D_00001F4C->PageActivate((char const*) (&D_00001AB4));
     return 0;
 }
 
@@ -127,12 +127,12 @@ INCLUDE_ASM("nonmatchings/dnas_plugin", func_000003E8);
 #endif
 
 #if FW_VERSION < 350
-void func_00000448(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001E4C));
+void func_00000448(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00001E4C));
 }
 #else
-void func_00000448(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001E50));
+void func_00000448(paf::Module *arg0) {
+    arg0->SetInterface(1, (void*) ((s32) &D_00001E50));
 }
 #endif
 

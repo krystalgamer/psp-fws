@@ -18,14 +18,14 @@ struct Unk_func_000014F0_temp_a0 {
 extern s32 D_00001AB4;
 extern M2C_UNK D_00001E4C;
 extern M2C_UNK D_00001E50;
-extern s32 D_00001F4C;
+extern paf::View *D_00001F4C;
 extern s32 D_00001F50;
 
 void func_0000015C(void);
 void func_000001AC(void);
 s32 func_000001BC(void);
 s32 func_00000210(void);
-void func_00000448(s32 arg0);
+void func_00000448(paf::Module *arg0);
 void func_00000810(void);
 void func_00000C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00000C6C(s32);
