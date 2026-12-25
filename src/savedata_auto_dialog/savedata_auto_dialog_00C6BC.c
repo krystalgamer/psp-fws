@@ -1410,9 +1410,9 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
         idx = o->owner->list->curIndex;
     }
     if (pos < idx) {
-        func_00005CE8(&o->list, (void *const *) &p);
+        func_00005CE8(&o->list, &p);
     } else {
-        func_00005D68(&o->list, (void *const *) &p);
+        func_00005D68(&o->list, &p);
     }
     return 1;
 }
@@ -1529,12 +1529,12 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 {
     VList *l = &o->list;
     VList::iterator it = l->begin();
-    s32 n = idx - ((SdJobView *) *it)->unk10;
+    s32 n = idx - (*it)->curIndex;
     if (n > l->count) {
         n = l->count;
     }
     it.advance(n);
-    UnkPolyObj *v = ((Class_000200B8_2 *) *it)->unk1C;
+    UnkPolyObj *v = (*it)->unk1C;
     s32 r = func_0000EB0C((SuStateObj *)(v));
     if (r < 0) {
         return r;
@@ -1552,7 +1552,7 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
-        s32 n = idx - ((SdJobView *) *it)->unk10;
+        s32 n = idx - (*it)->curIndex;
         if (!(o->list.count < n)) {
             it.advance(n);
             r = *it;
@@ -1563,9 +1563,9 @@ void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 
 extern "C" void *func_0000FCE4(Class_00020098Ex *o) {
     VList::iterator it = o->list.begin();
-    paf::PhXmList *w = (paf::PhXmList *)((SuListPage *)(((SuListPage *)(o))->ctx))->ctx;
+    paf::PhXmList *w = o->owner->list;
     s32 idx = w->itemCount != 0 ? w->curIndex : -1;
-    s32 n = idx - ((SdJobView *) *it)->unk10;
+    s32 n = idx - (*it)->curIndex;
     it.advance(n);
     return *it;
 }
@@ -1579,8 +1579,8 @@ void func_0000FD50(Class_00020098Ex *o)
     VList::iterator it = o->list.begin();
     sce_paf_private_printf(D_00020030);
     for (; it != o->list.end(); it++) {
-        SdJobView *j = (SdJobView *) *it;
-        sce_paf_private_printf(D_00020050, j->unk10, j->unk14, j->unk8);
+        Class_000200B8_2 *j = *it;
+        sce_paf_private_printf(D_00020050, j->curIndex, j->nextIndex, j->state);
     }
     sce_paf_private_printf(D_00020068);
 }
@@ -1668,10 +1668,10 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
         idx = o->owner->list->curIndex;
     }
     VList::iterator it = o->list.begin();
-    s32 first = ((SdJobView *) *it)->unk10;
+    s32 first = (*it)->curIndex;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *)((Class_000200B8_2 *) *it)->unk1C)->name, first);
+        ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *) (*it)->unk1C)->name, first);
     }
 }
 
