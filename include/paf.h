@@ -175,6 +175,45 @@ public:
 #endif
 };
 
+struct PhCbEntry {
+    u32 id;
+    void (*fn)(void *, void *, void *);
+    void *arg;
+    bool disabled;
+    u8 padD[3];
+};
+
+struct PhCbIter {
+    PhCbEntry *p;
+    PhCbIter() {}
+    PhCbIter(PhCbEntry *p_) : p(p_) {}
+    ~PhCbIter() {}
+    bool operator==(const PhCbIter &o) const { return p == o.p; }
+    PhCbIter operator++(int) {
+        PhCbIter tmp(*this);
+        p++;
+        return tmp;
+    }
+    PhCbIter operator+(s32 n) const {
+        PhCbIter r(*this);
+        r.p += n;
+        return PhCbIter(r);
+    }
+};
+
+struct PhCbVec {
+    PhCbEntry *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    s32 size() const { return count; }
+    PhCbIter begin() { return PhCbIter(data); }
+    PhCbIter erase(PhCbIter first, PhCbIter last);
+    PhCbIter erase(PhCbIter it) {
+        return erase(it, it + 1);
+    }
+};
+
 class PhHandler {
 public:
     /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
@@ -218,6 +257,13 @@ public:
     u8 handlerData[8];
     u32 unk10;                  /* 0x10 */
     u32 flags;                  /* 0x14 */
+    bool inCb18;                /* 0x18 */
+    u8 pad19[0x150 - 0x19];
+    PhCbVec cbVec150;           /* 0x150 */
+    PhCbVec cbVec160;           /* 0x160 */
+    PhCbVec cbVec170;           /* 0x170 */
+    PhCbVec cbVec180;           /* 0x180 */
+    PhCbVec cbVec190;           /* 0x190 */
 };
 
 class PhWidget;
@@ -353,7 +399,7 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-    u8 unk18[0x1CC - 0x18];
+    u8 unk1A0[0x1CC - 0x1A0];
     PhWidget *parent;           /* 0x1CC */
     PhWidget *unk1D0;           /* 0x1D0 */
     s32 unk1D4;

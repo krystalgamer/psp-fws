@@ -868,6 +868,34 @@ typedef struct Mp4PlaylistMgr {
 #endif
 } Mp4PlaylistMgr;
 
+#ifdef __cplusplus
+class MsvDemuxDev {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30();
+    virtual s32 v34(s32, s32 *, u32 *);
+    virtual s32 v38();
+    virtual void v3C();
+    virtual s32 v40(s32, void **);
+    virtual void v44();
+    virtual s32 v48(s32);
+    virtual void v4C(); virtual void v50();
+    virtual s32 v54(s32, s32, void **);
+    virtual void v58();
+    virtual void v5C();
+    virtual s32 v60();
+};
+class MsvEventSink {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4();
+    virtual void v14(s32);
+};
+#endif
+
 typedef struct MsvPoolNode {
     struct MsvPoolNode *next;
     s32 unk04;

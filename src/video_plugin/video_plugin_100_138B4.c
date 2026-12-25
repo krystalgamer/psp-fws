@@ -145,11 +145,10 @@ extern const char D_00042A0C[];
 extern const char D_00042A1C[];
 
 struct Obj14E68;
-struct Wid15078;
 void func_000160E0(paf::PhWidget *, paf::PhEvent *, void *);
 void func_0001629C(paf::PhWidget *, paf::PhEvent *, void *);
 void func_00014E68(void *, void *, Obj14E68 *);
-void func_00015078(Wid15078 *);
+void func_00015078(paf::PhWidget *);
 void func_0000015C(s32, s32);
 void func_000144B8(struct Ui144B8 *obj);
 }
@@ -162,8 +161,8 @@ void Self13BA8::Method_13BA8() {
     if (__builtin_expect(this->f20 == 0, 0)) {
         return;
     }
-    ((paf::PhHandler *)this->f14)->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)this);
-    ((paf::PhHandler *)this->f14)->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)this);
+    this->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)this);
+    this->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)this);
 
     this->f2C = (paf::PhWidget *)this->f14->FindChild(D_000427D0, 0);
     this->f24 = (paf::PhWidget *)this->f14->FindChild(D_000427E8, 0);
@@ -173,15 +172,15 @@ void Self13BA8::Method_13BA8() {
 
     this->f40 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042840, 0));
     if (this->f40 != 0) {
-        ((paf::PhHandler *)this->f40)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+        this->f40->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
     this->f44 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_0004284C, 0));
     if (this->f44 != 0) {
-        ((paf::PhHandler *)this->f44)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+        this->f44->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
     this->f48 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042858, 0));
     if (this->f48 != 0) {
-        ((paf::PhHandler *)this->f48)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+        this->f48->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
     }
 
     this->f28 = (paf::PhWidget *)this->f14->FindChild(D_00042864, 0);
@@ -196,7 +195,7 @@ void Self13BA8::Method_13BA8() {
 
     this->f4C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000428CC, 0));
     if (this->f4C != 0) {
-        ((paf::PhHandler *)this->f4C)->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)this);
+        this->f4C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)this);
     }
 
     this->f74 = (paf::PhWidget *)this->f14->FindChild(D_000428DC, 0);
@@ -215,7 +214,7 @@ void Self13BA8::Method_13BA8() {
             s.Assign(txt);
             this->f50->vfuncB0((VWStr *)&s, 0);
         }
-        ((paf::PhHandler *)this->f50)->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)this);
+        this->f50->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)this);
     }
 
     this->f54 = (paf::PhWidget *)this->f14->FindChild(D_00042944, 0);
@@ -421,7 +420,7 @@ void Obj14A1C::Method_14A1C() {
         *(bool *)((u8 *)this->m88 + 0x1FE) = false;
         *(bool *)((u8 *)this->m88 + 0x1FF) = false;
         this->m88->UpdateCameras();
-        if ((u8)((paf::PhHandler *)this->m88)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)this->m88->IsTimerCB(0x1000003) != 0) {
             this->m88->KillTimerCB(0x1000003);
         }
     }
@@ -429,7 +428,7 @@ void Obj14A1C::Method_14A1C() {
         *(bool *)((u8 *)this->m84 + 0x1FE) = false;
         *(bool *)((u8 *)this->m84 + 0x1FF) = false;
         this->m84->UpdateCameras();
-        if ((u8)((paf::PhHandler *)this->m84)->IsTimerCB(0x1000003) != 0) {
+        if ((u8)this->m84->IsTimerCB(0x1000003) != 0) {
             this->m84->KillTimerCB(0x1000003);
         }
     }
@@ -520,9 +519,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014C78);
 
 extern "C" s32 func_00014D64(Class_00042AC0 *o) {
     if (o->unk88 != 0)
-        ((paf::PhHandler *)o->unk88)->KillTimerCB(0x01000003);
+        o->unk88->KillTimerCB(0x01000003);
     if (o->unk84 != 0)
-        ((paf::PhHandler *)o->unk84)->KillTimerCB(0x01000003);
+        o->unk84->KillTimerCB(0x01000003);
     if (o->unk94 != 0) {
         func_000159E0((s32)o);
         func_00014948((s32)o);
@@ -627,48 +626,23 @@ void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-struct Wid15078 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual s32 v58(vec4 *); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual s32 v74(s32, vec4 *); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual s32 v94(s32, vec4 *);
-    u8 pad4[0x320];
-    float unk324;
-};
-
-struct Mgr15078 {
-    u8 pad0[0x34];
-    Wid15078 *w34;
-    u8 pad38[0x4C];
-    Wid15078 *w84;
-    Wid15078 *w88;
-    u8 pad8C[0x18];
-    float fA4;
-};
-
-extern "C" void func_00015078(Wid15078 *w) {
+extern "C" void func_00015078(paf::PhWidget *w) {
     vec4 v;
     if (D_00045B60 == 0) return;
-    w->v94(0x12, &v);
-    Wid15078 *w34 = ((Mgr15078 *) D_00045B60)->w34;
+    w->vfunc94(0x12, *(float *)&v);
+    paf::PhWidget *w34 = D_00045B60->w34;
     if (w34 == 0) return;
-    v.y = ((Mgr15078 *) D_00045B60)->fA4;
+    v.y = D_00045B60->fA4;
     v.x = v.x + 3.0f + 3.0f + 21.0f + 3.0f + 0.0f;
-    w34->v58(&v);
-    ((paf::PhHandler *) w34)->KillTimerCB(0x1000004);
-    if (((Mgr15078 *) D_00045B60)->w84 != 0) {
+    w34->vfunc58(v);
+    w34->KillTimerCB(0x1000004);
+    if (D_00045B60->w84 != 0) {
         float nx = (v.x - 0.0f) + 30.0f;
-        if (((Mgr15078 *) D_00045B60)->w88 != 0) {
-            v.y = ((Mgr15078 *) D_00045B60)->w88->unk324;
+        if (D_00045B60->w88 != 0) {
+            v.y = *(float *)((u8 *)&D_00045B60->w88->unk320 + 4);
         }
         v.x = nx;
-        ((Mgr15078 *) D_00045B60)->w84->v74(0x12, &v);
+        D_00045B60->w84->vfunc74(0x12, v);
     }
 }
 #else

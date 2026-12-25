@@ -2704,17 +2704,17 @@ PafListIter<int> func_00090B04(PafList<int> *self, PafListIter<int> const &it) {
 }
 #else
 void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00090B04_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }

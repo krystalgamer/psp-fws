@@ -296,18 +296,18 @@ extern "C" ObsRec2BF9C func_0002BC78(void *list, s32 i);
 #define RemoveObs(l, i) func_0002BC78(l, i)
 #endif
 
-extern "C" s32 func_0002BF9C(u8 *a0, s32 a1) {
-    void *list = a0 + 8;
+s32 CMutex::Method_2BF9C(s32 a1) {
+    void *list = (u8 *)this + 8;
     s32 n;
     s32 i;
-    ((CMutex *)a0)->Lock();
+    Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
         ObsRec2BF9C r;
         r = GetObs(list, i);
-        r.obs->v2(a0, (u16)r.id, a1);
+        r.obs->v2((u8 *)this, (u16)r.id, a1);
     }
-    ((CMutex *)a0)->Unlock();
+    Unlock();
     return 1;
 }
 
@@ -338,12 +338,12 @@ s32 CMutex::Method_2C0E8(s32 a, s32 v) {
 }
 
 
-extern "C" s32 func_0002C144(u8 *a0, s32 key) {
-    void *list = a0 + 8;
+s32 CMutex::Method_2C144(s32 key) {
+    void *list = (u8 *)this + 8;
     s32 r = 0;
     s32 n;
     s32 i;
-    ((CMutex *)a0)->Lock();
+    Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
         ObsRec2BF9C e;
@@ -354,7 +354,7 @@ extern "C" s32 func_0002C144(u8 *a0, s32 key) {
             break;
         }
     }
-    ((CMutex *)a0)->Unlock();
+    Unlock();
     return r;
 }
 

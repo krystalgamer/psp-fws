@@ -229,8 +229,8 @@ void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2) {
     func_000DDFC8(arg2, 0);
 }
 
-void func_000DE418(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
-    func_000DE1C0(arg2, ((struct PafItemParam *) arg1)->unkC);
+extern "C" void func_000DE418(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
+    func_000DE1C0(arg2, arg1->unkC);
 }
 
 #if FW_VERSION == 100
@@ -2519,11 +2519,11 @@ s32 Info_E2B1C::Method(s32 mode) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2B1C);
 #endif
 
-void func_000E2D44(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
-    if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
+extern "C" void func_000E2D44(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
+    if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 0) != -1) {
-        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
+        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
     }
@@ -2614,11 +2614,11 @@ void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION < 270
-void func_000E2F88(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
+extern "C" void func_000E2F88(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
     if (func_0008887C(arg2, 0) == 0) {
 
     } else {
-        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
+        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -2627,11 +2627,11 @@ INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2F88);
 #endif
 
 #if FW_VERSION < 270
-void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
+extern "C" void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
     if (func_0008887C(arg2, 1) == 0) {
 
     } else {
-        ((struct PafItemParam *) arg1)->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
+        arg1->unkC = (s32) ((struct PafMenuListObj *) arg2)->unk334;
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
@@ -2639,8 +2639,8 @@ void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_100_8469C", func_000E2FFC);
 #endif
 
-void func_000E3070(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
-    if (((u32) ((struct PafItemParam *) arg1)->flags8 >> 8) & 0x80) {
+extern "C" void func_000E3070(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
+    if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 2) != -1) {
         ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));

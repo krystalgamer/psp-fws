@@ -2919,32 +2919,32 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008923C);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000892A8);
 
-void func_000892C8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
+extern "C" void func_000892C8(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_000892E4(s32 arg0, s32 arg1, float arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
+extern "C" void func_000892E4(struct PafAppearPrim20 *arg0, s32 arg1, float arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 
-void func_00089300(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_00089300(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_0008931C(s32 arg0, s32 arg1, bool* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
+extern "C" void func_0008931C(struct PafAppearPrim20 *arg0, s32 arg1, bool* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_00089338(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
+extern "C" void func_00089338(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_00089354(s32 arg0, s32 arg1, float* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
+extern "C" void func_00089354(struct PafAppearPrim20 *arg0, s32 arg1, float* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_00089370(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
+extern "C" void func_00089370(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008938C);
@@ -2954,8 +2954,8 @@ s32 func_000893C0(struct Unk_func_000893C0_0 *arg0, s32 arg1) {
     return 0;
 }
 
-void func_000893E8(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_000893E8(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_0008940C);
@@ -3033,28 +3033,28 @@ void func_00089734(s32 arg0) {
     func_0003DE84(arg0 + 0x20);
 }
 
-void func_00089750(s32 arg0, s32 arg1, float arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
+extern "C" void func_00089750(struct PafAppearPrim20 *arg0, s32 arg1, float arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 
-void func_0008976C(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_0008976C(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_00089788(s32 arg0, s32 arg1, bool* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
+extern "C" void func_00089788(struct PafAppearPrim20 *arg0, s32 arg1, bool* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
 void func_000897A4(s32 arg0) {
     func_0003DEDC(arg0 + 0x20);
 }
 
-void func_000897C0(s32 arg0, s32 arg1, float* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
+extern "C" void func_000897C0(struct PafAppearPrim20 *arg0, s32 arg1, float* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_000897DC(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
+extern "C" void func_000897DC(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000897F8);
@@ -3064,8 +3064,8 @@ s32 func_0008982C(struct Unk_func_0008982C_0 *arg0, s32 arg1) {
     return 0;
 }
 
-void func_00089854(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_00089854(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_00089878);
@@ -4291,17 +4291,17 @@ INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_000909F8);
 INCLUDE_ASM("nonmatchings/pafmini_100_9F2E4", func_00090A78);
 
 void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00090B04_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }

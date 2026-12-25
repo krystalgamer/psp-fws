@@ -1777,7 +1777,7 @@ s32 PngReader_52AF0::Read() {
 }
 
 void func_00052B98(struct PafPngCtxBase *arg0) {
-    func_000A0B78(arg0->png);
+    func_000A0B78((struct PafPngStruct *)arg0->png);
 }
 
 void func_00052BB4(struct PafPngCtxBase *arg0) {
@@ -1789,15 +1789,15 @@ void func_00052BD0(struct Unk_func_00052BD0_0 *arg0) {
 }
 
 void func_00052BEC(struct PafPngCtxBase *arg0) {
-    func_000A0B68(arg0->png);
+    func_000A0B68((struct PafPngStruct *)arg0->png);
 }
 
 void func_00052C08(struct PafPngCtxBase *arg0) {
-    func_000A15F8(arg0->png);
+    func_000A15F8((struct PafPngStruct *)arg0->png);
 }
 
 void func_00052C24(struct PafPngCtxBase *arg0) {
-    func_000A15C8(arg0->png);
+    func_000A15C8((struct PafPngStruct *)arg0->png);
 }
 
 extern "C" s32 png_get_tRNS(s32, s32, s32, s32, s32 *);

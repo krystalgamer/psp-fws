@@ -1525,33 +1525,33 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071D74);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071DF4);
 
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00071E74_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
 
 void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_00071EDC_temp_v1 *temp_v1;
+    struct PafDListNode *temp_s0;
+    struct PafDListNode *temp_a1;
+    struct PafDListNode *temp_v1;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    ((struct PafDListNode *) temp_v1->unk0)->prev = (struct PafDListNode *) temp_s0;
+    temp_v1 = (struct PafDListNode *) *arg2;
+    temp_s0 = temp_v1->prev;
+    temp_a1 = temp_v1->next;
+    temp_s0->next = temp_a1;
+    temp_v1->next->prev = temp_s0;
     sce_paf_private_free2(temp_v1, temp_a1);
-    *arg0 = temp_s0;
+    *arg0 = (void **) temp_s0;
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
@@ -1731,32 +1731,32 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B1B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B25C);
 
-void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
+extern "C" void func_0008B27C(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_0008B298(s32 arg0, s32 arg1, float arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
+extern "C" void func_0008B298(struct PafAppearPrim20 *arg0, s32 arg1, float arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 
-void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_0008B2B4(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
+extern "C" void func_0008B2D0(struct PafAppearPrim20 *arg0, s32 arg1, bool*arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
+extern "C" void func_0008B2EC(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
+extern "C" void func_0008B308(struct PafAppearPrim20 *arg0, s32 arg1, float*arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
+extern "C" void func_0008B324(struct PafAppearPrim20 *arg0, s32 arg1, void *arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B340);
@@ -1766,8 +1766,8 @@ s32 func_0008B374(struct PafTextAppear *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0008B39C(s32 arg0, s32 arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_0008B39C(struct PafAppearPrim20 *arg0, s32 arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 #endif
 
@@ -1784,28 +1784,28 @@ void func_0008B590(s32 arg0) {
     func_0003DE84(arg0 + 0x20);
 }
 
-void func_0008EBB8(s32 arg0, s32 arg1, float arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
+extern "C" void func_0008EBB8(struct PafAppearPrim20 *arg0, s32 arg1, float arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 
-void func_0008EBD4(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+extern "C" void func_0008EBD4(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
+extern "C" void func_0008EBF0(struct PafAppearPrim20 *arg0, s32 arg1, bool* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
 void func_0008B5AC(s32 arg0) {
     func_0003DEDC(arg0 + 0x20);
 }
 
-void func_0008B5C8(s32 arg0, s32 arg1, void* arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
+extern "C" void func_0008B5C8(struct PafAppearPrim20 *arg0, s32 arg1, void* arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
+extern "C" void func_0008B5E4(struct PafAppearPrim20 *arg0, s32 arg1, void *arg2) {
+    arg0->prim20.paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B654);
@@ -1815,8 +1815,8 @@ s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0008B6B0(s32 arg0, s32 arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_0008B6B0(struct PafAppearPrim20 *arg0, s32 arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B6D4);
@@ -1866,98 +1866,98 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000749E4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A04(struct Unk_func_00074A04_0 *arg0) {
-    func_0004A0A4(((struct PafTextAppear *) arg0)->stext);
+void func_00074A04(struct PafTextAppear *arg0) {
+    func_0004A0A4(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A04(struct Unk_func_00074A04_0 *arg0) {
-    func_0004A0A4(arg0->unk20);
+void func_00074A04(struct PafTextAppear *arg0) {
+    func_0004A0A4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A20(struct Unk_func_00074A20_0 *arg0) {
-    func_0004A184(((struct PafTextAppear *) arg0)->stext);
+void func_00074A20(struct PafTextAppear *arg0) {
+    func_0004A184(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A20(struct Unk_func_00074A20_0 *arg0) {
-    func_0004A184(arg0->unk20);
+void func_00074A20(struct PafTextAppear *arg0) {
+    func_0004A184((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A3C(struct Unk_func_00074A3C_0 *arg0) {
-    func_0004A290(((struct PafTextAppear *) arg0)->stext);
+void func_00074A3C(struct PafTextAppear *arg0) {
+    func_0004A290(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A3C(struct Unk_func_00074A3C_0 *arg0) {
-    func_0004A290(arg0->unk20);
+void func_00074A3C(struct PafTextAppear *arg0) {
+    func_0004A290((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A58(struct Unk_func_00074A58_0 *arg0) {
-    func_00049D40(((struct PafTextAppear *) arg0)->stext);
+void func_00074A58(struct PafTextAppear *arg0) {
+    func_00049D40(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A58(struct Unk_func_00074A58_0 *arg0) {
-    func_00049D40(arg0->unk20);
+void func_00074A58(struct PafTextAppear *arg0) {
+    func_00049D40((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A74(struct Unk_func_00074A74_0 *arg0) {
-    func_00049DA4(((struct PafTextAppear *) arg0)->stext);
+void func_00074A74(struct PafTextAppear *arg0) {
+    func_00049DA4(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A74(struct Unk_func_00074A74_0 *arg0) {
-    func_00049DA4(arg0->unk20);
+void func_00074A74(struct PafTextAppear *arg0) {
+    func_00049DA4((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074A90(struct Unk_func_00074A90_0 *arg0) {
-    func_00049E08(((struct PafTextAppear *) arg0)->stext);
+void func_00074A90(struct PafTextAppear *arg0) {
+    func_00049E08(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074A90(struct Unk_func_00074A90_0 *arg0) {
-    func_00049E08(arg0->unk20);
+void func_00074A90(struct PafTextAppear *arg0) {
+    func_00049E08((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074AAC(struct Unk_func_00074AAC_0 *arg0) {
-    func_00049EAC(((struct PafTextAppear *) arg0)->stext);
+void func_00074AAC(struct PafTextAppear *arg0) {
+    func_00049EAC(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074AAC(struct Unk_func_00074AAC_0 *arg0) {
-    func_00049EAC(arg0->unk20);
+void func_00074AAC(struct PafTextAppear *arg0) {
+    func_00049EAC((s32) arg0->stext);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074AC8(struct Unk_func_00074AC8_0 *arg0) {
-    func_0004A5A4(((struct PafTextAppear *) arg0)->stext);
+void func_00074AC8(struct PafTextAppear *arg0) {
+    func_0004A5A4(arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074AC8(struct Unk_func_00074AC8_0 *arg0) {
-    func_0004A5A4(arg0->unk20);
+void func_00074AC8(struct PafTextAppear *arg0) {
+    func_0004A5A4((s32) arg0->stext);
 }
 #endif
 
@@ -1968,14 +1968,14 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074B10);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
-    func_0004BE34((struct Unk_func_0004BE34_0 *) ((struct PafTextAppear *) arg0)->stext);
+void func_00074B34(struct PafTextAppear *arg0) {
+    func_0004BE34((struct Unk_func_0004BE34_0 *) arg0->stext);
 }
 #endif
 
 #if FW_VERSION == 282
-void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
-    func_0004BE34(arg0->unk20);
+void func_00074B34(struct PafTextAppear *arg0) {
+    func_0004BE34((s32) arg0->stext);
 }
 #endif
 
@@ -2149,8 +2149,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007519C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075238);
 
-void func_000752DC(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_000752DC(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075300);
@@ -2176,8 +2176,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075524);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000755C0);
 
-void func_00075664(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_00075664(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075688);

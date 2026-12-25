@@ -166,18 +166,18 @@ Class_00064420::~Class_00064420() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000247F4(u8 *a0, s32 a1) {
-    ObserverList *list = (ObserverList *)(a0 + 8);
+s32 CMutex::Method_247F4(s32 a1) {
+    ObserverList *list = (ObserverList *)((u8 *)this + 8);
     s32 n;
     s32 i;
-    ((CMutex *)a0)->Lock();
+    Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
         _OBSERVERREC r;
         r = list->Get(i);
-        r.obs->v2(a0, (u16)r.id, a1);
+        r.obs->v2((u8 *)this, (u16)r.id, a1);
     }
-    ((CMutex *)a0)->Unlock();
+    Unlock();
     return 1;
 }
 #else
@@ -220,12 +220,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024940);
 #endif
 
 #if FW_VERSION == 100
-extern "C" M2C_UNK func_0002499C(u8 *a0, s32 key) {
-    ObserverList *list = (ObserverList *)(a0 + 8);
+s32 CMutex::Method_2499C(s32 key) {
+    ObserverList *list = (ObserverList *)((u8 *)this + 8);
     s32 r = 0;
     s32 n;
     s32 i;
-    ((CMutex *)a0)->Lock();
+    Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
         _OBSERVERREC e;
@@ -236,7 +236,7 @@ extern "C" M2C_UNK func_0002499C(u8 *a0, s32 key) {
             break;
         }
     }
-    ((CMutex *)a0)->Unlock();
+    Unlock();
     return r;
 }
 #else

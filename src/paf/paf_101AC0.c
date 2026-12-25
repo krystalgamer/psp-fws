@@ -1181,8 +1181,8 @@ extern "C" void func_001038BC(O_75238 *t) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001038BC);
 #endif
 
-void func_00103960(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_00103960(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 #if FW_VERSION == 100
@@ -1331,8 +1331,8 @@ extern "C" void func_00103C44(O_755C0 *t) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103C44);
 #endif
 
-void func_00103CE8(s32 arg0, M2C_UNK arg1) {
-    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+extern "C" void func_00103CE8(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
+    arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 #if FW_VERSION == 100

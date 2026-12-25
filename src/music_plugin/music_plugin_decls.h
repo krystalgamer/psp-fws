@@ -4992,7 +4992,11 @@ extern s32 D_0006209C;
 extern s32 D_000620A0;
 extern s32 D_000620A4;
 extern MusicPair_000620A8 D_000620A8[];
-extern s32 D_000620D4;
+typedef struct MusicState20D4 {
+    s32 active;
+    s32 val;
+} MusicState20D4;
+extern MusicState20D4 D_000620D4;
 extern M2C_UNK D_00062130;
 extern M2C_UNK D_00062628;
 extern M2C_UNK D_00062798;
@@ -5018,7 +5022,16 @@ extern MusicStreamState D_00062BF4;
 extern u8 D_00062BF8;
 extern s32 D_00062D10;
 extern u8 D_00062D20;
-extern M2C_UNK D_00062D54;
+typedef struct MusicPendingMsg {
+    s32 state;
+    s32 code;
+    s32 cur;
+    s32 unk0C;
+    s32 unk10;
+    s32 (*cb14)(s32, s32);
+    void (*cb18)(void);
+} MusicPendingMsg;
+extern MusicPendingMsg D_00062D54;
 extern s32 D_00062D70;
 extern s32 D_00062D74;
 extern s32 D_00062D78;
@@ -5044,7 +5057,15 @@ extern M2C_UNK D_00062E20;
 extern s32 D_00062E80;
 extern s32 D_00062F1C;
 #if FW_VERSION == 100
-extern M2C_UNK D_00062F20;
+typedef struct MusicReadCtx {
+    char path[0x100];
+    u8 eof;
+    s32 dir;
+    s32 rem;
+    s32 cur;
+    s32 unk110;
+} MusicReadCtx;
+extern MusicReadCtx D_00062F20;
 #endif
 #if FW_VERSION == 100
 typedef struct MusicCodecOps {

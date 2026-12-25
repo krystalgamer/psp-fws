@@ -301,11 +301,12 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
+    s32 Method_2BF9C(s32 a1);
     s32 Method_2C0E8(s32 a, s32 v);
+    s32 Method_2C144(s32 key);
     u8 unk0[8];
 };
 
-#if FW_VERSION == 100
 class CThread {
 public:
     bool Start(const char *name, int stack);
@@ -314,7 +315,6 @@ public:
     s32 unk8;
     CMutex mutex;
 };
-#endif
 
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
@@ -655,8 +655,13 @@ public:
     s32 unk78;
     s32 unk7C;
     s32 unk80;
+#if FW_VERSION == 100 && defined(__cplusplus)
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+#else
     s32 unk84;
     s32 unk88;
+#endif
     s8 unk8C;
     s8 unk8D;
     u8 pad8E[0x6];
@@ -870,6 +875,7 @@ public:
     Class_00044140();
     Class_00044140(const char *);
 #if FW_VERSION == 100
+    bool Start(const char *name, int stack);
     virtual void v0() {}
     virtual ~Class_00044140();
     virtual void v3() {}
@@ -1232,8 +1238,8 @@ struct Class_00043250_Sub {
     u8 pad00[0x44];
     s32 m44;
     void **m48;
-    Class_00043250_SubVt *m4C;
-    void *f50;
+    MsvDemuxDev *m4C;
+    MsvEventSink *f50;
     void *f54;
     CMutex mtx58;
     volatile long m60;
@@ -1308,7 +1314,8 @@ public:
     virtual void v22(); virtual void v23(); virtual void v24();
     virtual void v64(char *);
     u8 pad04[0x50];
-    u8 th54[0x3C];
+    CThread th54;
+    u8 pad68[0x3C - sizeof(CThread)];
     s32 err90;
     s32 GetErr() const { return err90; }
 };
@@ -2512,7 +2519,14 @@ struct VideoCtrlB60 {
     s32 f20;
     paf::PhDispatcher *f24;
     paf::PhDispatcher *f28;
-    u8 pad2C[0x88];
+    u8 pad2C[0x8];
+    paf::PhWidget *w34;
+    u8 pad38[0x4C];
+    paf::PhWidget *w84;
+    paf::PhWidget *w88;
+    u8 pad8C[0x18];
+    float fA4;
+    u8 padA8[0xC];
     VideoCtrlB60Sub *fB4;
 };
 #endif

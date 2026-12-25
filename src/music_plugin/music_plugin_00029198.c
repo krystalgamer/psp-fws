@@ -1668,11 +1668,6 @@ s32 sce_paf_private_printf(const char *, ...);
 s32 func_00028654(struct State28654 *, void *);
 void func_000290B8(void *, s32, s32, s32);
 }
-struct Cb28484 {
-    s32 state;
-    u8 pad4[0x14];
-    void (*fn18)(void);
-};
 struct Self28484 {
     s32 unk0;
     u8 pad4[0x10C];
@@ -1696,9 +1691,8 @@ s32 Self28484::Method_28484(void *buf) {
     s32 err = 0;
     if (this->unk118 > 0) {
         if ((this->unk12E != 0 ? (this->unk118 < 0x2C) : (this->unk118 < 0x16)) && (this->unk15E & 1) == 0) {
-            Cb28484 *cb = (Cb28484 *) &D_00062D54;
-            if (cb->state == 1) {
-                cb->fn18();
+            if (D_00062D54.state == 1) {
+                D_00062D54.cb18();
             }
             this->unk15E |= 1;
         }
@@ -2036,12 +2030,6 @@ void Info28D8C::Method_28D8C(Self28D8C *ctx) {
     ctx->unk15C |= 0x40;
 }
 
-struct Msg28F18 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-};
 extern "C" {
 extern s32 D_000617FC;
 s32 func_00024BE0(s32, s32);
@@ -2065,11 +2053,10 @@ extern "C" void func_00028F18(S_28814 *a0) {
                 code = 0x960D;
             }
         }
-        Msg28F18 *m = (Msg28F18 *)&D_00062D54;
         s32 cur = a0->w11C;
-        m->unk4 = code;
-        m->unk8 = cur;
-        m->unkC = a0->unk12E;
+        D_00062D54.code = code;
+        D_00062D54.cur = cur;
+        D_00062D54.unk0C = a0->unk12E;
         func_000204EC(D_000617FC, 1);
     }
 }
@@ -2077,9 +2064,9 @@ extern "C" void func_00028F18(S_28814 *a0) {
 
 #if FW_VERSION == 100
 extern "C" void func_00029000(void) {
-    if (((MusicMainObj *)&D_00062D54)->unk00 == 1) {
-        s32 r = func_00024BE0(((MusicMainObj *)&D_00062D54)->unk08, ((MusicMainObj *)&D_00062D54)->unk0C);
-        ((s32 (*)(s32, s32))((MusicPluginVt *)(&D_00062D54))->fn14)(((MusicMainObj *)&D_00062D54)->unk04, r);
+    if (D_00062D54.state == 1) {
+        s32 r = func_00024BE0(D_00062D54.cur, D_00062D54.unk0C);
+        D_00062D54.cb14(D_00062D54.code, r);
     }
 }
 #endif
@@ -2168,14 +2155,14 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
     var_a4 = 0x960E;
-    if (((MusicMainObj *)&D_00062D54)->unk00 == 0) {
-        ((MusicMainObj *)&D_00062D54)->unk00 = 1;
+    if (D_00062D54.state == 0) {
+        D_00062D54.state = 1;
         var_a4 = 0;
-        ((MusicMainObj *)&D_00062D54)->unk18 = arg2;
-        ((MusicMainObj *)&D_00062D54)->unk04 = 0x961C;
-        ((MusicMainObj *)&D_00062D54)->unk10 = arg0;
-        ((MusicMainObj *)&D_00062D54)->unk14 = arg1;
-        ((MusicMainObj *)&D_00062D54)->unk08 = 0;
+        D_00062D54.cb18 = (void (*)(void))arg2;
+        D_00062D54.code = 0x961C;
+        D_00062D54.unk10 = arg0;
+        D_00062D54.cb14 = (s32 (*)(s32, s32))arg1;
+        D_00062D54.cur = 0;
     }
     return var_a4;
 }
@@ -2187,12 +2174,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029C38);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 void func_00029C78(void) {
-    M2C_VFIELD(&D_00062D54, s32, 0) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x18) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 4) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 8) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x10) = 0;
-    M2C_VFIELD(&D_00062D54, s32, 0x14) = 0;
+    volatile MusicPendingMsg *p = &D_00062D54;
+    p->state = 0;
+    p->cb18 = 0;
+    p->code = 0;
+    p->cur = 0;
+    p->unk10 = 0;
+    p->cb14 = 0;
 }
 #endif
 
@@ -2203,7 +2191,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002B0D8);
 #if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_00029C9C(u8 arg0) {
     s32 u = ((arg0 ^ 1) != 0);
-    s32 t = (((s32) D_00062D54 ^ u) != 0);
+    s32 t = ((D_00062D54.state ^ u) != 0);
     return -t & 0x960E;
 }
 #endif

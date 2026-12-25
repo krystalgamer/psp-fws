@@ -41,13 +41,12 @@ struct PhAppear_Base_A6 {
     PhAppear_Base_A6(void *a1) : id(a1), r() {}
 };
 
-struct PhSText_A6 {
-    u8 pad[0x3C0];
+struct PhSText_A6 : public paf::PhSPrim {
+    u8 pad[0x3C0 - sizeof(paf::PhSPrim)];
     PhSText_A6(void *r) { func_000C24C8(this, r); }
 };
 
-struct PhSPrim_A6 {
-    u8 pad[0xC0];
+struct PhSPrim_A6 : public paf::PhSPrim {
     PhSPrim_A6(paf::PhSRender &r);
 };
 
@@ -81,7 +80,7 @@ Appear_104::Appear_104(void *a1)
     func_000C2580((s32)&t1, 0x19, 2);
     func_000C2580((s32)&t1, 0xF, 0x10);
     Vec4_A6 off(3.0f, -3.0f, 0.0f, 1.0f);
-    ((paf::PhSPrim *)&t1)->paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
+    t1.paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
     func_000C2580((s32)&t2, 0x19, 2);
     func_000C2580((s32)&t2, 0xF, 0x10);
     func_00069170((s32)&p0, 0xF, 0x70);
@@ -221,24 +220,39 @@ extern "C" s32 func_00105C2C(u8 *arg0, s32 sel, s32 v, float f) {
     return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
 }
 
-extern "C" s32 func_00105D30(u8 *arg0, s32 sel, s32 v, s32 *w) {
+struct ScrollAppear_Prims {
+    u8 *vt;
+    u8 pad4[0x20 - 4];
+    paf::PhSPrim p20;
+    u8 padE0[0x3E0 - 0xE0];
+    paf::PhSPrim p3E0;
+    u8 pad4A0[0x7A0 - 0x4A0];
+    paf::PhSPrim p7A0;
+    u8 pad860[0xB60 - 0x860];
+    paf::PhSPrim pB60;
+    paf::PhSPrim pC20;
+    paf::PhSPrim pCE0;
+    paf::PhSPrim pDA0;
+};
+
+extern "C" s32 func_00105D30(ScrollAppear_Prims *arg0, s32 sel, s32 v, s32 *w) {
     s32 r;
     switch (sel) {
-    case 1: return ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w));
-    case 2: return ((paf::PhSPrim *)(arg0 + 0x3E0))->SetStyle(v, *(vec4 const *)(w));
-    case 3: return ((paf::PhSPrim *)(arg0 + 0x7A0))->SetStyle(v, *(vec4 const *)(w));
+    case 1: return arg0->p20.SetStyle(v, *(vec4 const *)(w));
+    case 2: return arg0->p3E0.SetStyle(v, *(vec4 const *)(w));
+    case 3: return arg0->p7A0.SetStyle(v, *(vec4 const *)(w));
     case 4:
-        r = ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
-        return r | ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
+        r = arg0->pB60.SetStyle(v, *(vec4 const *)(w));
+        return r | arg0->pCE0.SetStyle(v, *(vec4 const *)(w));
     case 5:
-        r = ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
-        return r | ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
-    case 6: return ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
-    case 7: return ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
-    case 8: return ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
-    case 9: return ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
+        r = arg0->pC20.SetStyle(v, *(vec4 const *)(w));
+        return r | arg0->pDA0.SetStyle(v, *(vec4 const *)(w));
+    case 6: return arg0->pB60.SetStyle(v, *(vec4 const *)(w));
+    case 7: return arg0->pC20.SetStyle(v, *(vec4 const *)(w));
+    case 8: return arg0->pCE0.SetStyle(v, *(vec4 const *)(w));
+    case 9: return arg0->pDA0.SetStyle(v, *(vec4 const *)(w));
     }
-    return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
+    return (*(s32 (**)(ScrollAppear_Prims *, s32, s32, s32 *)) (arg0->vt + 0x28))(arg0, sel, v, w);
 }
 
 struct Spr_105E3C {
@@ -308,14 +322,14 @@ s32 Obj_105E3C::SetTex(void **tex, s32 idx) {
 }
 
 void Appear_104::SetSize(const vec4 &v) {
-    ((paf::PhSPrim *)&t0)->paf::PhSPrim::SetStyle(0x12, v);
-    paf::PhSPrim *q = (paf::PhSPrim *)&t1;
+    t0.paf::PhSPrim::SetStyle(0x12, v);
+    paf::PhSPrim *q = &t1;
     q->paf::PhSPrim::SetStyle(0x12, v + vec4(0.0f, 9.0f, 0.0f, 1.0f));
     vec4 off(0.0f, v.y * 0.5f + 7.0f, 0.0f, 1.0f);
-    ((paf::PhSPrim *)&p0)->paf::PhSPrim::SetStyle(0x10, off);
-    ((paf::PhSPrim *)&p1)->paf::PhSPrim::SetStyle(0x10, off + vec4(3.0f, -3.0f, 0.0f, 1.0f));
-    ((paf::PhSPrim *)&p2)->paf::PhSPrim::SetStyle(0x10, func_00118A84(off));
-    ((paf::PhSPrim *)&p3)->paf::PhSPrim::SetStyle(0x10, func_00118A84(off) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    p0.paf::PhSPrim::SetStyle(0x10, off);
+    p1.paf::PhSPrim::SetStyle(0x10, off + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    p2.paf::PhSPrim::SetStyle(0x10, func_00118A84(off));
+    p3.paf::PhSPrim::SetStyle(0x10, func_00118A84(off) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
     func_000A901C(this);
     func_00106380((s32)this);
 }
@@ -333,10 +347,11 @@ struct Obj_106140 {
     u8 p20[0x3C0];
     u8 p3E0[0x3C0];
     u8 p7A0[0x3C0];
-    u8 pB60[0xC0];
-    u8 pC20[0xC0];
-    u8 pCE0[0xC0];
-    u8 pDA0[0xD0];
+    paf::PhSPrim pB60;
+    paf::PhSPrim pC20;
+    paf::PhSPrim pCE0;
+    paf::PhSPrim pDA0;
+    u8 padE60[0x10];
     u8 posE70[0x10];
     void Draw();
 };
@@ -348,10 +363,10 @@ void Obj_106140::Draw() {
     ((void (*)(void *, void *, void *))func_000C2990)(&this->p3E0, this->w, &c);
     ((void (*)(void *, void *, void *))func_000C2990)(&this->p20, this->w, &c);
     ((void (*)(void *, void *, void *))func_000C2990)(&this->p7A0, this->w, &c);
-    ((paf::PhSPrim *)&this->pC20)->Render((const paf::PhWidget *)this->w, c);
-    ((paf::PhSPrim *)&this->pB60)->Render((const paf::PhWidget *)this->w, c);
-    ((paf::PhSPrim *)&this->pDA0)->Render((const paf::PhWidget *)this->w, c);
-    ((paf::PhSPrim *)&this->pCE0)->Render((const paf::PhWidget *)this->w, c);
+    this->pC20.Render((const paf::PhWidget *)this->w, c);
+    this->pB60.Render((const paf::PhWidget *)this->w, c);
+    this->pDA0.Render((const paf::PhWidget *)this->w, c);
+    this->pCE0.Render((const paf::PhWidget *)this->w, c);
 }
 
 void func_00106210(void *arg0, float fparg0) {
