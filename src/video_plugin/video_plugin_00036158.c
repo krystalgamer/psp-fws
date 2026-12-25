@@ -141,17 +141,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000365E0);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00035950(void *);
-extern "C" s32 func_0003664C(u8 *);
-s32 func_0003664C(u8 *a) {
-    ((CMutex *)(a + 0x44))->Lock();
-    func_00035950(*(void **)(a + 0x40));
-    *(s32 *)(a + 0x84) = (s32)(a + 0x80);
-    *(s32 *)(a + 0x64) = 2;
-    *(s32 *)(a + 0x6C) = -1;
-    *(s32 *)(a + 0x80) = 0;
-    *(s32 *)(a + 0x7C) = 0;
-    *(s32 *)(a + 0x60) = 0;
-    ((CMutex *)(a + 0x44))->Unlock();
+extern "C" s32 func_0003664C(VidQueOwner_14 *);
+s32 func_0003664C(VidQueOwner_14 *a) {
+    a->mutex.Lock();
+    func_00035950(*(void **)((u8 *)a + 0x40));
+    *(s32 *)((u8 *)a + 0x84) = (s32)((u8 *)a + 0x80);
+    a->unk64 = 2;
+    *(s32 *)((u8 *)a + 0x6C) = -1;
+    *(s32 *)((u8 *)a + 0x80) = 0;
+    *(s32 *)((u8 *)a + 0x7C) = 0;
+    *(s32 *)((u8 *)a + 0x60) = 0;
+    a->mutex.Unlock();
     return 0;
 }
 #else
