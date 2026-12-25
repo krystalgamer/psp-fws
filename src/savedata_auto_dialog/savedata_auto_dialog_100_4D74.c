@@ -411,10 +411,10 @@ s32 func_00005970(void *arg0, void *arg1) {
 
 void func_000059E4(void *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->host;
-    temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
+    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
     } else {

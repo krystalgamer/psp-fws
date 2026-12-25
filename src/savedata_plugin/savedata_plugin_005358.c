@@ -366,10 +366,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 
 void func_00006048(void *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
-    temp_a0 = (void **)((SuListPage *)(arg0))->ctx->host;
-    temp_v0 = (s32) ((SuHost *)temp_a0)->GetView24()->PageRoot("page_listdata");
+    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_v0 = (s32) temp_a0->GetView24()->PageRoot("page_listdata");
     if (temp_v0 != 0) {
         func_000060B4(temp_v0, 0, 0, (s32) arg0);
     }

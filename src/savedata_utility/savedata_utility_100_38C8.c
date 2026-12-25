@@ -127,13 +127,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004070);
 #if FW_VERSION == 100
 void func_00003AA0(SuPageCtx *arg0) {
     s32 temp_v0;
-    void **temp_a0;
+    SuHost *temp_a0;
 
     if (arg0 != NULL) {
         func_0000C860(arg0->unk2C);
         func_000142C4(3, 1);
-        temp_a0 = (void **)arg0->host;
-        temp_v0 = ((s32) ((SuHost *)temp_a0)->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
+        temp_a0 = arg0->host;
+        temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
         if (temp_v0 != 0) {
             func_0000A940((paf::PhWidget *) temp_v0, (void *) arg0, 0);
         }

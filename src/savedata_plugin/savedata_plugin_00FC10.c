@@ -518,7 +518,7 @@ extern const float D_000211CC;
 extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
-    void *c;
+    paf::PhWidget *c;
     if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
     if (flag == 1) {
         v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = D_000211C0;
@@ -526,16 +526,16 @@ extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
         v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = 0.0f;
     }
     r = (void *) func_0000FB1C(obj->keyTable, 5);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000FB1C(obj->keyTable, 7);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000FB1C(obj->keyTable, 6);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = D_000211C4; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = D_000211C4; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
 }
 

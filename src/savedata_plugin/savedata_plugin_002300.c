@@ -26,8 +26,8 @@ template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
 
 #if FW_VERSION == 100
 extern "C" void func_0000283C(void *arg0, s32 arg1) {
-    void **temp_a0 = (void **)((SuPageCtx *)arg0)->host;
-    if (((SuHost *)temp_a0)->GetView24()->PageRoot(D_00021B5C) == 0) return;
+    SuHost *temp_a0 = ((SuPageCtx *)arg0)->host;
+    if (temp_a0->GetView24()->PageRoot(D_00021B5C) == 0) return;
     if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
     func_0000273C((SuPageCtx *)(arg0));
 }
@@ -172,10 +172,10 @@ extern "C" const char D_000209B0[16] = "page_listdata";
 extern const char D_000209C0[12];
 
 extern "C" void func_00002EB0(void *arg0, s32 arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
     if (arg0 == NULL) return;
-    temp_a0 = (void **)((SuPageCtx *)arg0)->host;
-    if (((SuHost *)temp_a0)->GetView24()->PageRoot(D_000209C0) == 0) return;
+    temp_a0 = ((SuPageCtx *)arg0)->host;
+    if (temp_a0->GetView24()->PageRoot(D_000209C0) == 0) return;
     if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
     if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
 }
@@ -242,11 +242,11 @@ extern const char D_000209CC[16];
 extern "C" s32 func_000063BC(void *a, void *b, s32 c);
 
 extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
-    void **temp_a0;
+    SuHost *temp_a0;
     void *page;
     if (arg0 == NULL) return 0;
-    temp_a0 = (void **) arg0->host;
-    page = ((SuHost *)temp_a0)->GetView24()->PageRoot(D_000209CC);
+    temp_a0 =  arg0->host;
+    page = temp_a0->GetView24()->PageRoot(D_000209CC);
     if (page == 0) return 0;
     switch (arg0->host->mode30) {
     case 0:

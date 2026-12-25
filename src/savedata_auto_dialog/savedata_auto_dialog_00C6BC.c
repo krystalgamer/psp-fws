@@ -522,7 +522,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
 extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
-    void *c;
+    paf::PhWidget *c;
     if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
@@ -530,16 +530,16 @@ extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
     }
     r = (void *) func_0000C5D0(obj->keyTable, 5);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000C5D0(obj->keyTable, 7);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
     r = (void *) func_0000C5D0(obj->keyTable, 6);
-    if (r != 0 && (c = w->FindChild((const char *) r, 0)) != 0) {
-        { float t = 200.0f; ((paf::PhWidget *) c)->SetAnim(0x1000002, t, 0.0f, 0, v); }
+    if (r != 0 && (c = (paf::PhWidget *) w->FindChild((const char *) r, 0)) != 0) {
+        { float t = 200.0f; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
 }
 extern const u32 D_0001FFC0[2] = {0, 0};
