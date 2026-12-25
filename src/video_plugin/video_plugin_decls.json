@@ -642,7 +642,7 @@
     "func_0001F774": "s32 func_0001F774(s32 arg0);",
     "func_0001F77C": "s32 func_0001F77C(s32 arg0);",
     "func_0001F784": "s32 func_0001F784(s32, s32);",
-    "func_0001F890": "s32 func_0001F890(s32, s32);",
+    "func_0001F890": "struct Obj1F890;\ns32 func_0001F890(struct Obj1F890 *, u32 *);",
     "func_0001FA40": "void func_0001FA40(s32 arg0);",
     "func_0001FA94": "void func_0001FA94(s32 arg0);",
     "func_0001FB38": "M2C_UNK func_0001FB38(s32);",

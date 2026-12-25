@@ -4406,7 +4406,8 @@ s32 func_0001F774(s32 arg0);
 s32 func_0001F77C(s32 arg0);
 struct Obj1F784;
 s32 func_0001F784(struct Obj1F784 *, u32 *);
-s32 func_0001F890(s32, s32);
+struct Obj1F890;
+s32 func_0001F890(struct Obj1F890 *, u32 *);
 #if FW_VERSION == 100
 s32 func_0001FA40(void **a0, s32 a1);
 #else
