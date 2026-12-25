@@ -41,7 +41,7 @@ Class_00064CE0::Class_00064CE0()
     f6C = 0;
     f70 = 0;
     f100 = 0;
-    *(s32 *) pad3C = 0;
+    f3C = 0;
     sce_paf_private_memset(m80, 0, 0x38);
     sce_paf_private_memset(mB8, 0, 0x38);
 }

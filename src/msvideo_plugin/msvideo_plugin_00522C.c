@@ -9123,14 +9123,6 @@ extern "C" void func_00024B90(void *);
 
 Class_00047548::Class_00047548()
     : Class_00064400((s32)&D_00062ED0, (s32)&D_00062EDC) {
-    func_0001F328(&m40);
-    func_00022388(&m178);
-    func_000216C0(&m200);
-    func_0002F27C(&m29C);
-    func_00025874(&m418);
-    func_00024B90(&m558);
-    new (&m770) Class_00065060();
-    new (m7B0) Class_000644E8();
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000126FC);
@@ -9147,14 +9139,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN16Class_00047548_2D2Ev);
 Class_00047548::~Class_00047548() {
     if (f76C != 0) delete f76C;
     if (f7AC != 0) delete f7AC;
-    ((Class_000644E8 *)m7B0)->Class_000644E8::~Class_000644E8();
-    ((Class_00065060 *)&m770)->Class_00065060::~Class_00065060();
-    ((Class_00064D88 *)&m558)->Class_00064D88::~Class_00064D88();
-    ((Class_00048EB0 *)&m418)->Class_00048EB0::~Class_00048EB0();
-    ((Class_00048EF0 *)&m29C)->Class_00048EF0::~Class_00048EF0();
-    ((Class_00064B30 *)&m200)->Class_00064B30::~Class_00064B30();
-    ((Class_00048C70 *)&m178)->Class_00048C70::~Class_00048C70();
-    ((Class_00064AA0 *)&m40)->Class_00064AA0::~Class_00064AA0();
 }
 #endif
 
@@ -9188,16 +9172,8 @@ extern "C" void func_00027118(void *);
 extern "C" void func_0002797C(void *);
 
 Class_00047548::Class_00047548(const char *path)
-    : Class_00064400((s32) &D_00062EF8, (s32) &D_00062EE8) {
-    func_0001F328(&m40);
-    func_00022388(&m178);
-    func_000216C0(&m200);
-    func_0002F27C(&m29C);
-    func_00025874(&m418);
-    func_00024B90(&m558);
-    new (&m770) Class_00065060();
-    new (m7B0) Class_000644E8(D_00062F08);
-
+    : Class_00064400((s32) &D_00062EF8, (s32) &D_00062EE8),
+      m7B0(D_00062F08) {
     f95C = 0;
     f7B8 = 0;
     f978 = 0;
@@ -9248,8 +9224,8 @@ Class_00047548::Class_00047548(const char *path)
     func_00020AC8_v100((s32) &m40, (s32) f76C);
     func_00020AF4((VideoStateObj *)(&m40), (s32) f7AC);
     func_00020B64((VideoStateObj *)(&m40), (s32) m97C);
-    func_0001D340((s32) GetB3C(), (s32) m40.m150, 0);
-    func_0001D340((s32) GetB3C(), (s32) m40.m164, 1);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m110, 0);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m124, 1);
 
     m178.Start(D_00062F34, 0x8000);
     m200.Start(D_00062F44, 0x8000);
