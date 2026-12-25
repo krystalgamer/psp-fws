@@ -1904,6 +1904,12 @@ union PafDoubleBits {
         u32 lo;
         u32 hi;
     } p;
+    struct {
+        u32 mantLo;
+        u32 mantHi : 20;
+        u32 exp : 11;
+        u32 sign : 1;
+    } b;
 };
 
 extern "C" double func_000BEE80(float x) {
@@ -1929,7 +1935,28 @@ extern "C" double func_000BEE80(float x) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEE80);
 #endif
 
+#if FW_VERSION < 270
+/* __truncdfsf2: results too small for a normal float become 0, too large ones infinity */
+extern "C" float func_000BEEE0(double x) {
+    PafDoubleBits in;
+    PafFloatBits out;
+    in.d = x;
+    s32 exp = in.b.exp - 1023 + 127;
+    if (exp <= 0) {
+        return 0.0f;
+    }
+    out.b.mant = (in.b.mantHi << 3) + (in.b.mantLo >> 29);
+    out.b.sign = in.b.sign;
+    if (exp >= 0x100) {
+        out.b.mant = 0;
+        exp = 0xFF;
+    }
+    out.b.exp = exp;
+    return out.f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEEE0);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fabsf);
