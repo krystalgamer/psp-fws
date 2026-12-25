@@ -9782,9 +9782,9 @@ s32 func_0000A604(void) {
 }
 
 void func_0000A64C(void) {
-    ((UmdCbSlot *)&D_00019AB0)->unk0 = 0;
-    ((UmdCbSlot *)&D_00019AB0)->unk4 = 0;
-    ((UmdCbSlot *)&D_00019AB0)->unk8 = 0;
+    D_00019AB0.unk0 = 0;
+    D_00019AB0.unk4 = 0;
+    D_00019AB0.unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
@@ -10054,9 +10054,9 @@ s32 func_0000AC10(void) {
 s32 sceUmdManRegisterInsertEjectUMDCallBack(s32 cb, s32 arg) {
     s32 intr = sceKernelCpuSuspendIntr();
 
-    ((UmdCbSlot *)&D_00019AB0)->unk0 = pspGetGp();
-    ((UmdCbSlot *)&D_00019AB0)->unk4 = arg;
-    ((UmdCbSlot *)&D_00019AB0)->unk8 = cb;
+    D_00019AB0.unk0 = pspGetGp();
+    D_00019AB0.unk4 = arg;
+    D_00019AB0.unk8 = cb;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -10064,9 +10064,9 @@ s32 sceUmdManRegisterInsertEjectUMDCallBack(s32 cb, s32 arg) {
 s32 sceUmdManUnRegisterInsertEjectUMDCallBack(void) {
     s32 intr = sceKernelCpuSuspendIntr();
 
-    ((UmdCbSlot *)&D_00019AB0)->unk8 = 0;
-    ((UmdCbSlot *)&D_00019AB0)->unk4 = 0;
-    ((UmdCbSlot *)&D_00019AB0)->unk0 = 0;
+    D_00019AB0.unk8 = 0;
+    D_00019AB0.unk4 = 0;
+    D_00019AB0.unk0 = 0;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
