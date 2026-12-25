@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O2 -frename-registers */
 #include "common.h"

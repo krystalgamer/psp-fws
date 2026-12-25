@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -573,12 +574,8 @@ struct Size_56908 {
     u32 h;
 };
 
-static inline u8 test_bit_56908(u8 b, u8 mask) {
-    u8 r = 0;
-    if (b & mask) {
-        r = 1;
-    }
-    return r;
+static inline bool test_bit_56908(u8 b, u8 mask) {
+    return (b & mask) != 0;
 }
 
 struct BmpDec_56908 { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };

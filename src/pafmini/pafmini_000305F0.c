@@ -358,7 +358,7 @@ extern const char D_000FF27C[];
 extern "C" psjsstring *func_00031524(psjsstring *out, int v) {
     unsigned char b[0x30];
     unsigned short w[0x28];
-    ((int(*)(char *,int,const char *,int))sce_paf_private_snprintf)((char *)b, 0x21, D_000FF27C, v);
+    sce_paf_private_snprintf((char *)b, 0x21, D_000FF27C, v);
     int n = sce_paf_private_strlen((char *)b) + 1;
     for (int i = 0; i < n; i++) w[i] = b[i];
     return new (out) psjsstring(w);

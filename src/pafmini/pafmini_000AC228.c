@@ -355,7 +355,44 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C4C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_000AC988(u8 **dstp, u32 code) {
+    u16 ch = code;
+    s32 ok = func_000AC274(ch);
+    u8 *dst = *dstp;
+    if (ok == 0) {
+        ch = D_000E2124;
+    }
+    if (ch < 0x80 || (u32)(ch - 0xA0) < 0x40) {
+        *dst++ = ch;
+    } else {
+        u32 hi = (ch >> 8) & 0x7F;
+        u32 lo = ch & 0x7F;
+        u32 row = hi - 0x20;
+        u32 col = lo - 0x20;
+        if ((ch >> 15) == 0) {
+            *dst++ = (row < 0x3F) ? ((hi + 0xE1) >> 1) : ((hi + 0x161) >> 1);
+        } else if (row < 0x10) {
+            *dst++ = ((hi + 0x1BF) >> 1) - (row >> 3) * 3;
+        } else {
+            *dst++ = (hi + 0x17B) >> 1;
+        }
+        if ((row & 1) == 0) {
+            /* identical arms: reproduces the original source */
+            if (ch) {
+                *dst++ = col - 0x62;
+            } else {
+                *dst++ = col - 0x62;
+            }
+        } else {
+            *dst++ = (col < 0x40) ? (col + 0x3F) : (col + 0x40);
+        }
+    }
+    *dstp = dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC988);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACA9C);
 #endif

@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
 /* SDK gmo_model.o (cc1 1.6.1): Draw / SetWorldMatrix are built -O2 (rest of the unit is -Os) */

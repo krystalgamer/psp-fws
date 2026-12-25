@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* lang: c++ */
 /* cflags[100]: -O0 -g */
 #include "common.h"

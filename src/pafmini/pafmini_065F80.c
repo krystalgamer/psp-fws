@@ -866,48 +866,72 @@ Class_000D9150::~Class_000D9150() {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);
-
 #if FW_VERSION == 100
-struct PhScrollAppear {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
-    virtual s32 SetStyle(s32, s32, bool);
-};
-struct PhScrollObj {
-    u8 pad0[0x1E8];
-    PhScrollAppear *appear;
-    u8 pad1EC[0x144];
-    float unk330;
-    float f334;
-    float f338;
-    float unk33C;
-    float unk340;
-    float f344;
-    float unk348;
-};
-extern "C" void func_00067AA4(PhScrollObj *scroll);
-extern "C" s32 func_0007F134(u8 *scroll, float v) {
+int paf::PhScroll::SetMaxValue(float max) {
+    float f = max;
+    if (f <= 0.0f) {
+        return -1;
+    }
+    this->maxValue = f;
+    f = this->maxValue - this->visibleAmount;
+    if (f < this->target) {
+        this->KillTimerCB(0x1000009);
+        if (f < 0.0f) {
+            f = 0.0f;
+            this->visibleAmount = this->maxValue;
+        }
+        this->value = f;
+        this->target = f;
+    }
+    func_00077B8C((struct PafAppearE60 *) this->appear, this->value / this->maxValue);
+    func_00077BAC((struct PafAppearE60 *) this->appear, this->visibleAmount / this->maxValue);
+    this->UpdateArrows();
+    return 0;
+}
+
+int paf::PhScroll::SetVisibleAmount(float amount) {
+    float f = amount;
+    if (f <= 0.0f) {
+        return -1;
+    }
+    this->visibleAmount = f;
+    f = this->maxValue - this->visibleAmount;
+    if (f < this->target) {
+        this->KillTimerCB(0x1000009);
+        if (f < 0.0f) {
+            f = 0.0f;
+            this->maxValue = this->visibleAmount;
+        }
+        this->value = f;
+        this->target = f;
+        func_00077B8C((struct PafAppearE60 *) this->appear, f / this->maxValue);
+    }
+    func_00077BAC((struct PafAppearE60 *) this->appear, this->visibleAmount / this->maxValue);
+    this->UpdateArrows();
+    return 0;
+}
+
+int paf::PhScroll::SetValue(float v) {
     if (v < 0.0f) {
         v = 0.0f;
     } else {
-        float max = *(float *) (scroll + 0x334) - *(float *) (scroll + 0x338);
+        float max = this->maxValue - this->visibleAmount;
         if (max < v) {
             v = max;
         }
     }
-    ((paf::PhHandler *) scroll)->KillTimerCB(0x1000009);
-    *(float *) (scroll + 0x330) = v;
-    *(float *) (scroll + 0x344) = v;
-    func_00077B8C(*(struct PafAppearE60 **) (scroll + 0x1E8), v / *(float *) (scroll + 0x334));
-    func_00067AA4((PhScrollObj *)scroll);
+    this->KillTimerCB(0x1000009);
+    this->value = v;
+    this->target = v;
+    func_00077B8C((struct PafAppearE60 *) this->appear, v / this->maxValue);
+    this->UpdateArrows();
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
+
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);
+
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F134);
 #endif
 #else
@@ -919,32 +943,28 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 #endif
 
 #if FW_VERSION == 100
-struct PhScroll_67BEC;
 struct Ev_66980;
-extern "C" void func_00067BEC(PhScroll_67BEC *, Ev_66980 *);
-struct PhScroll679A4 : PhScrollObj {
-    s32 SetValue(s32 a1, float val, float duration);
-};
-s32 PhScroll679A4::SetValue(s32 a1, float val, float duration) {
+extern "C" void func_00067BEC(paf::PhScroll *, Ev_66980 *);
+int paf::PhScroll::SetValue(int easing, float v, float duration) {
     if (duration < 0.0f) {
         return -1;
     }
-    if (val < 0.0f) {
-        val = 0.0f;
+    if (v < 0.0f) {
+        v = 0.0f;
     } else {
-        float maxVal = this->f334 - this->f338;
-        if (maxVal < val) {
-            val = maxVal;
+        float maxVal = this->maxValue - this->visibleAmount;
+        if (maxVal < v) {
+            v = maxVal;
         }
     }
     if (duration == 0.0f) {
-        duration = this->unk348;
+        duration = this->defaultDuration;
     }
-    this->unk340 = val;
-    this->f344 = val;
-    this->unk33C = this->unk330;
-    scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, a1, (void *) func_00067BEC, 0);
-    func_00067AA4(this);
+    this->animEnd = v;
+    this->target = v;
+    this->animStart = this->value;
+    scePaf_DDA68BE8(this, 0x1000009, duration, 0.0f, easing, (void *) func_00067BEC, 0);
+    this->UpdateArrows();
     return 0;
 }
 #else
@@ -977,20 +997,20 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00067AA4(PhScrollObj *scroll) {
-    if (scroll->f344 > 0.0f) {
-        scroll->appear->SetStyle(6, 0xD, true);
-        scroll->appear->SetStyle(7, 0xD, true);
+void paf::PhScroll::UpdateArrows() {
+    if (this->target > 0.0f) {
+        this->appear->SetStyle(6, 0xD, true);
+        this->appear->SetStyle(7, 0xD, true);
     } else {
-        scroll->appear->SetStyle(6, 0xD, false);
-        scroll->appear->SetStyle(7, 0xD, false);
+        this->appear->SetStyle(6, 0xD, false);
+        this->appear->SetStyle(7, 0xD, false);
     }
-    if (scroll->f344 < scroll->f334 - scroll->f338) {
-        scroll->appear->SetStyle(8, 0xD, true);
-        scroll->appear->SetStyle(9, 0xD, true);
+    if (this->target < this->maxValue - this->visibleAmount) {
+        this->appear->SetStyle(8, 0xD, true);
+        this->appear->SetStyle(9, 0xD, true);
     } else {
-        scroll->appear->SetStyle(8, 0xD, false);
-        scroll->appear->SetStyle(9, 0xD, false);
+        this->appear->SetStyle(8, 0xD, false);
+        this->appear->SetStyle(9, 0xD, false);
     }
 }
 #else
@@ -999,26 +1019,15 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 #if FW_VERSION == 100
 extern const float D_000D913C;
-struct PhScroll_67BEC {
-    u8 pad0[0x1E8];
-    struct PafAppearE60 *appear;
-    u8 pad1EC[0x144];
-    float f330;
-    float f334;
-    float f338;
-    float f33C;
-    float f340;
-};
-extern "C" void func_00067BEC(PhScroll_67BEC *arg0, Ev_66980 *arg1);
-extern "C" void func_00067BEC(PhScroll_67BEC *arg0, Ev_66980 *arg1) {
+extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
     float t = arg1->t;
     if (t < D_000D913C) {
-        float a = arg0->f33C;
-        arg0->f330 = (arg0->f340 - a) * t + a;
+        float a = scroll->animStart;
+        scroll->value = (scroll->animEnd - a) * t + a;
     } else {
-        arg0->f330 = arg0->f340;
+        scroll->value = scroll->animEnd;
     }
-    func_00077B8C(arg0->appear, arg0->f330 / arg0->f334);
+    func_00077B8C((struct PafAppearE60 *) scroll->appear, scroll->value / scroll->maxValue);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);

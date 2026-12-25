@@ -45,7 +45,124 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008AB0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000799C);
+s32 func_0000799C(void *sfo, GameSfoInfo *out)
+{
+    void *entry;
+    s32 ret;
+
+    sce_paf_private_memset(out, 0, sizeof(*out));
+    ret = func_0000DFC8(sfo, "TITLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->title);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "PARENTAL_LEVEL", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, &out->parentalLevel);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "DISC_ID", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, out->discId);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "DISC_TOTAL", &entry);
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->discTotal);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "DISC_NUMBER", &entry);
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->discNumber);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "DISC_VERSION", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, out->discVersion);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "REGION", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, &out->region);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "BOOTABLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, &out->bootable);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "DRIVER_PATH", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, out->driverPath);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "PSP_SYSTEM_VER", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, out->pspSystemVer);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    ret = func_0000DFC8(sfo, "CATEGORY", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    ret = func_0000A614(sfo, entry, out->category);
+    if (ret != 0) {
+        ret = 0x801085F7;
+        goto err;
+    }
+    return 0;
+err:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282

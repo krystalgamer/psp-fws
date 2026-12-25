@@ -443,9 +443,10 @@ public:
 #if FW_VERSION == 100
     void *vt;
     s32 f4;
-    s32 f8;
+    s32 f8;                     /* sceGuTexFunc mode */
     u32 fC;
     s32 f10;
+    int SetupTexture(void **tex, float *uv);    /* 1.50+: (SurfaceRCPtr<Surface> const &, vec4 const &) const */
 #else
     u8 unk0[0x14];
 #endif
@@ -649,7 +650,19 @@ class PhSRender;
 class PhScroll : public PhWidget {
 public:
     static const char *WidgetType();
+    int SetMaxValue(float);
+    int SetVisibleAmount(float);
+    int SetValue(float);
+    int SetValue(int easing, float value, float duration);
     void SetShadowRender(PhSRender *);
+    void UpdateArrows();            /* name guessed */
+    float value;                    /* 0x330 (1.00 offsets) */
+    float maxValue;                 /* 0x334 */
+    float visibleAmount;            /* 0x338 */
+    float animStart;                /* 0x33C */
+    float animEnd;                  /* 0x340 */
+    float target;                   /* 0x344: the value, or where the running animation ends */
+    float defaultDuration;          /* 0x348 */
 };
 
 class PhLabelText : public PhWidget {

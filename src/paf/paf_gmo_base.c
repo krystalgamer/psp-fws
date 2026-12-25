@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* lang: c++ */
 #include "common.h"
 #define PAF_OWN_func_0015A118

@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections -fno-merge-constants -fno-if-conversion */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
