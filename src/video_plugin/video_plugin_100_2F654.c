@@ -776,7 +776,7 @@ void Obj_3057C::Method_30E7C() {
         this->stripCount = 4;
     }
 
-    vec4 pos; /* original slip: only x is ever set; the strips copy whatever y/z/w held */
+    vec4 pos; /* uninitialised read: reproduces the original source (only x is ever set) */
     f32 px;
     if (this->unk412) {
         f32 n2 = (f32)this->stripCount + (f32)this->stripCount;
