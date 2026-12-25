@@ -493,12 +493,12 @@ void vsh::OptionMenu::UpdateItems() {
     if (D_00003B00 == 0) {
 
     } else {
-        ((paf::PhList *) (D_00003B00))->paf::PhList::Redraw();
+        D_00003B00->Redraw();
     }
     if (D_00003B04 == 0) {
 
     } else {
-        ((paf::PhList *) (D_00003B04))->paf::PhList::Redraw();
+        D_00003B04->Redraw();
     }
 }
 #endif
