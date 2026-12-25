@@ -123,7 +123,7 @@ struct UFatUnit {
     s32 sectorsPerCluster; /* 0x48 */
     s32 clusterSize; /* 0x4C */
     s32 activeFat; /* 0x50 */
-    u8 pad54[0x4];
+    s32 rootCluster; /* 0x54 */
     s32 fsInfoSector; /* 0x58, 0 = none */
     s32 freeCount; /* 0x5C */
     s32 nextFree; /* 0x60 */
@@ -653,7 +653,7 @@ s32 func_0000362C(SceIoIob *iob);
 s32 func_0000372C_v100(SceIoIob *iob, const u8 *buf, s32 len);
 void func_00003AA0(struct Unk_func_00003AA0_0 *arg0);
 void func_00003ACC(s32 arg0);
-s32 func_00003AD8(s32, s32, s32);
+s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode);
 void func_00003AE8(struct Unk_func_00003AE8_0 *arg0);
 void func_00003B14(struct Unk_func_00003B14_0 *arg0);
 void func_00003B3C(s32 *args);
