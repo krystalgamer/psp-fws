@@ -139,7 +139,7 @@ typedef struct SceWlanMlmeMsg {
     struct SceWlanMlmeMsg *next;    /* 0x00 SceKernelMsgPacket */
     u8 msgPriority;                 /* 0x04 */
     u8 pad5[3];
-    u32 cmd;                        /* 0x08 */
+    s32 cmd;                        /* 0x08 */
     s32 status;                     /* 0x0C */
     union {
         u32 arg;                    /* 0x10 (or a 6-byte address, cmd 7) */
