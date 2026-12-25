@@ -671,7 +671,18 @@ namespace paf {
 #endif
 
 #ifdef __cplusplus
-enum PSJSValueType {};
+enum PSJSValueType {   /* names guessed */
+    PSJS_TYPE_UNDEFINED,
+    PSJS_TYPE_NULL,
+    PSJS_TYPE_BOOL,
+    PSJS_TYPE_INT,
+    PSJS_TYPE_FLOAT,
+    PSJS_TYPE_NAN,
+    PSJS_TYPE_INFINITY,
+    PSJS_TYPE_NEG_INFINITY,
+    PSJS_TYPE_STRING,
+    PSJS_TYPE_OBJECT
+};
 class psjsvector;
 enum Locale {};
 namespace paf { enum OpResizeType {}; enum ImageFormat {}; }
@@ -923,9 +934,14 @@ namespace paf { class PhSRender; }
 namespace paf { class PhEvent; }
 namespace paf { class PhFontStyle; }
 class PSJSValueImpl;
+struct ScriptContext;
 class PSJSContext {
 public:
-    s32 *impl;
+#if FW_VERSION == 100
+    ScriptContext *impl;
+#else
+    s32 *impl;                  /* its reference count comes first */
+#endif
     PSJSContext();
     PSJSContext(PSJSContext const&);
     ~PSJSContext();
@@ -1426,7 +1442,11 @@ extern unsigned short D_00170848[];
 class psjsstring {
 public:
     psjsstring() {}
-    psjsstring(int i) { func_00034394(this, i); }              /* func_00034394 in 1.00 */
+#if FW_VERSION == 100
+    psjsstring(int i);
+#else
+    psjsstring(int i) { func_00034394(this, i); }
+#endif
     psjsstring(unsigned short const *s);
     psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_00170848; }
@@ -1438,6 +1458,7 @@ class psjsname {
 public:
     psjsname() {}
     psjsname(PSJSContext const&, unsigned short const*, int);
+    psjsname(PSJSContext const&, unsigned short const*);
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_0002CB34((s32) this, (s32 *) ctx, (s32) s); }
     ~psjsname() { if (impl) impl->DecRef(); }
     bool operator==(psjsname const &o) const { return impl == o.impl; }
@@ -1509,8 +1530,8 @@ public:
     s32 unkC;
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
-    static s32 NewFromPool(PSJSContext const&, PSJSValueType);
-    static s32 NewFromPool(PSJSContext const&, int);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSValueType);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, int);
     static s32 NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSObject*);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, psjsstring const&);
@@ -1523,6 +1544,7 @@ public:
     static void operator delete[](void *);
     void Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
+    int IsSubClass(unsigned short const*) const;
     void SetAttr(psjsname const&, PSJSValue const&);
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);

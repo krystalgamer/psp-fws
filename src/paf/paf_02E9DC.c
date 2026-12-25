@@ -1005,23 +1005,17 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if FW_VERSION == 282
-s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {
-    s32 *arg0 = (s32 *) &cxxp1;
-    s32 arg1 = (s32) cxxp2;
-    s32 temp_v0;
-    struct PSJSVec *temp_v0_2;
-    struct PSJSVec *var_v1;
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSValueType type) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
 
-    var_v1 = 0;
-    temp_v0 = *arg0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = (struct PSJSVec *)func_000331AC(temp_v0 + 0x10);
-        var_v1 = temp_v0_2;
-        if (temp_v0_2 != 0) {
-            temp_v0_2->count = arg1;
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC((pool + 0x10));
+        if (r != 0) {
+            r->type = type;
         }
     }
-    return (s32)var_v1;
+    return r;
 }
 #endif
 
@@ -1067,24 +1061,18 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
-s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
-    s32 *arg0 = (s32 *) &cxxp1;
-    s32 arg1 = (s32) cxxp2;
-    s32 temp_v0;
-    struct PSJSVec *temp_v0_2;
-    struct PSJSVec *var_v1;
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, int i) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
 
-    var_v1 = 0;
-    temp_v0 = *arg0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = (struct PSJSVec *)func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
-        var_v1 = temp_v0_2;
-        if (temp_v0_2 != 0) {
-            var_v1->count = 3;
-            var_v1->cap = arg1;
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC((pool + 8 + LAYOUT_282_P8));
+        if (r != 0) {
+            r->type = PSJS_TYPE_INT;
+            r->i = i;
         }
     }
-    return (s32)var_v1;
+    return r;
 }
 #endif
 

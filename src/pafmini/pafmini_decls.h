@@ -4124,7 +4124,18 @@ public:
 
 #ifdef __cplusplus
 enum Locale {};
-enum PSJSValueType {};
+enum PSJSValueType {   /* names guessed */
+    PSJS_TYPE_UNDEFINED,
+    PSJS_TYPE_NULL,
+    PSJS_TYPE_BOOL,
+    PSJS_TYPE_INT,
+    PSJS_TYPE_FLOAT,
+    PSJS_TYPE_NAN,
+    PSJS_TYPE_INFINITY,
+    PSJS_TYPE_NEG_INFINITY,
+    PSJS_TYPE_STRING,
+    PSJS_TYPE_OBJECT
+};
 /* paf's array container (data, count); its inline operator[] puts the base first in the address add */
 s32 sceKernelWaitSema(s32, s32, void *);
 s32 sceKernelSignalSema(s32, s32);
@@ -4381,9 +4392,10 @@ enum ToPrimitiveHint {};
 class PSJSFile;
 class PSJSContext;
 class PSJSAPIEntry;
+struct ScriptContext;
 class PSJSContext {
 public:
-    s32 *impl;
+    ScriptContext *impl;
     PSJSContext();
     PSJSContext(PSJSContext const &);
     ~PSJSContext();
@@ -4459,7 +4471,11 @@ public:
 #endif
     void Assign(PSJSContext const&, PSJSValueImpl*);
     void SetPrototype(PSJSValue const&);
+#if FW_VERSION == 100
+    int IsSubClass(unsigned short const*) const;
+#else
     void IsSubClass(unsigned short const*) const;
+#endif
     void ToNumber(PSJSContext const&) const;
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
@@ -4618,7 +4634,11 @@ public:
     int DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
+#if FW_VERSION == 100
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSValueType);
+#else
     void NewFromPool(PSJSContext const&, PSJSValueType);
+#endif
 };
 void func_0000E794(void *arg0, void *arg1);
 inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00013CF4(this, tmp); }
@@ -5107,7 +5127,11 @@ extern unsigned short D_000FF198[];
 class psjsstring {
 public:
     psjsstring() {}
+#if FW_VERSION == 100
+    psjsstring(int i);
+#else
     psjsstring(int i) { func_00031524(this, i); }
+#endif
     psjsstring(unsigned short const *s);
     psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
@@ -5121,6 +5145,7 @@ public:
     psjsname() {}
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
     psjsname(PSJSContext const &, unsigned short const *, int);
+    psjsname(PSJSContext const &, unsigned short const *);
     ~psjsname() { if (impl) impl->DecRef(); }
     bool operator==(psjsname const &o) const { return impl == o.impl; }
     psjsname_impl *impl;
