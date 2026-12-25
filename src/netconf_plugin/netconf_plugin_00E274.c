@@ -144,9 +144,9 @@ s32 func_0000E580(void) {
     return r;
 }
 
-void func_0000E5F0(void *arg0, s32 arg1) {
+void func_0000E5F0(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ((NcVec *)arg0)->unk4 = 0;
+        arg0->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
@@ -370,9 +370,9 @@ s32 func_0000EBCC(s32 arg0) {
     return var_v1;
 }
 
-void func_0000EBFC(void *arg0, s32 arg1) {
+void func_0000EBFC(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ((NcVec *)arg0)->unk8 = 0;
+        arg0->unk8 = 0;
         Job_Start(0, func_0000EC3C, arg0, -1, -1, arg1);
     }
 }
