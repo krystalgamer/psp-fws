@@ -329,39 +329,39 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005AA70);
 
 #if FW_VERSION < 282
 void func_00020934(void) {
-    void *temp_v0;
+    paf::PhWidget *temp_v0;
 
     if ((D_0005F858 != NULL) && (D_0005F858->unkC != 0)) {
-        temp_v0 = (void *)((LftvMainObj *)D_0005F858)->unk1C;
+        temp_v0 = D_0005F858->unk1C;
         if (temp_v0 != NULL) {
-            ((LftvMainObj *)temp_v0)->unk1FD = 1;
-            ((LftvMainObj *)temp_v0)->unk1FE = 1;
-            ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+            temp_v0->unk1FD = 1;
+            temp_v0->unk1FE = 1;
+            temp_v0->paf::PhWidget::UpdateCameras();
         }
     }
 }
 
 void func_0002097C(void) {
     u8 var_v0;
-    void *temp_v1;
-    void *temp_v1_2;
+    paf::PhWidget *temp_v1;
+    paf::PhWidget *temp_v1_2;
 
     if (D_0005F858 != NULL) {
-        temp_v1 = (void *)((LftvMainObj *)D_0005F858)->unk10;
+        temp_v1 = D_0005F858->unk10;
         if (temp_v1 == NULL) {
             var_v0 = D_0005F858->unkC;
         } else {
-            var_v0 = ((LftvMainObj *)temp_v1)->unk1FD;
+            var_v0 = temp_v1->unk1FD;
         }
         if (var_v0 != 0) {
-            temp_v1_2 = (void *)((LftvMainObj *)D_0005F858)->unk1C;
+            temp_v1_2 = D_0005F858->unk1C;
             if (temp_v1_2 != NULL) {
-                if (((LftvMainObj *)temp_v1_2)->unk1FD == 0) {
+                if (temp_v1_2->unk1FD == 0) {
 
                 } else {
-                    ((LftvMainObj *)temp_v1_2)->unk1FD = 0U;
-                    ((LftvMainObj *)temp_v1_2)->unk1FE = 0;
-                    ((paf::PhWidget *) (temp_v1_2))->paf::PhWidget::UpdateCameras();
+                    temp_v1_2->unk1FD = 0U;
+                    temp_v1_2->unk1FE = 0;
+                    temp_v1_2->paf::PhWidget::UpdateCameras();
                 }
             }
         }
@@ -2877,7 +2877,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00027404);
 void func_000265C4(void) {
     sceKernelPowerUnlock(0);
     if (D_000490C8 != NULL) {
-        ((LftvMainObj *)D_000490C8)->unk78 = 1;
+        D_000490C8->unk78 = 1;
     }
 }
 #endif
@@ -2972,7 +2972,7 @@ void func_00026AFC(s32 arg0) {
                 InputDevice_PspPad_Lock();
                 temp_v0 = Job_Start(0, &func_00026B84, 0, -1, -1, &func_00026C30);
                 if (D_000490C8 != NULL) {
-                    ((LftvMainObj *)D_000490C8)->unkB0 = temp_v0;
+                    D_000490C8->unkB0 = temp_v0;
                 }
             }
         }
@@ -2985,7 +2985,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026C30);
 
 void func_00026D34(s32 arg0) {
     if ((sce_paf_private_strcmp(&D_000447A8, arg0) == 0) && (&D_0005EEA0 != NULL)) {
-        ((LftvMainObj *)&D_0005EEA0)->unk68C = 0;
+        D_0005EEA0.unk68C = 0;
     }
 }
 

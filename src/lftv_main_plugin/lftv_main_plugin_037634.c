@@ -654,7 +654,7 @@ void func_00039CB4(void) {
 
 #if FW_VERSION < 282
 s32 func_0002D184(void) {
-    return ((LftvMainObj *)(void *)((LftvMainObj *)D_000482D0)->unk0C)->unk3C;
+    return D_000482D0->unk0C->unk3C;
 }
 #else
 void func_00039CD4(void) {
@@ -674,11 +674,11 @@ void func_00039D14(void) {
 
 #if FW_VERSION < 282
 s32 func_0002D1C0(void) {
-    return ((LftvMainObj *)(void *)((LftvMainObj *)D_000482D0)->unk0C)->unk48;
+    return D_000482D0->unk0C->unk48;
 }
 
 void func_00039D34(s32 arg0, s32 arg1) {
-    func_0000AC4C(((LftvMainObj *)D_000482D0)->unk0C + 0x48, arg1);
+    func_0000AC4C((s32) &D_000482D0->unk0C->unk48, arg1);
 }
 #else
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00039D34);
@@ -727,17 +727,17 @@ s32 func_0002D234(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00039DA0);
 
-void func_00039DCC(void *arg0) {
+void func_00039DCC(s32 *arg0) {
     s32 var_v0;
-    void *var_a0;
+    s32 *var_a0;
 
     var_a0 = arg0;
     var_v0 = 7;
     do {
         var_v0 -= 1;
-        ((LftvMainObj *)var_a0)->unk00 = 0;
-        ((LftvMainObj *)var_a0)->unk20 = 0;
-        var_a0 += 4;
+        var_a0[0] = 0;
+        var_a0[8] = 0;
+        var_a0++;
     } while (var_v0 >= 0);
 }
 #endif
