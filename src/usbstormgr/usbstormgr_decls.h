@@ -54,7 +54,24 @@ struct Unk_func_000001CC_1 {
     s8 unk3;
 };
 
-extern M2C_UNK D_00004B00;
+typedef struct UsbstormgrState {
+    u8 unk0[0x34];
+    s32 ms;     /* 0x34 */
+    u32 mode;   /* 0x38 */
+    s32 unk3C;  /* 0x3C */
+    s32 fpl;    /* 0x40 */
+    u8 *buf;    /* 0x44 */
+    s32 pool;   /* 0x48 */
+    s32 page;   /* 0x4C */
+    s32 unk50;  /* 0x50 */
+    s32 keyreg; /* 0x54 */
+    u32 flags;  /* 0x58 */
+    s32 unk5C;  /* 0x5C */
+    u32 unk60;  /* 0x60 */
+    s32 unk64;  /* 0x64 */
+} UsbstormgrState;
+
+extern UsbstormgrState D_00004B00;
 extern u32 *D_00004B48;
 extern struct D_00005150_s D_00005150;
 extern M2C_UNK D_00005170;

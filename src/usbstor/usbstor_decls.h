@@ -23,7 +23,6 @@ typedef struct {
     s32 unk24;          /* 0x24 */
 } UsbStorReq;
 
-#if FW_VERSION == 100
 typedef struct {
     u8 lun;                /* 0x00 */
     u8 pad1;               /* 0x01 */
@@ -54,7 +53,7 @@ typedef struct {
     s32 numHandlers;    /* 0x2C */
     s32 unk30[8];       /* 0x30 */
     u32 maxLun;         /* 0x50 */
-    u32 pad54;          /* 0x54 */
+    s32 maxPacket;      /* 0x54 */
     SceUID fpl;         /* 0x58 */
     SceUID thid;        /* 0x5C */
     SceUID evf;         /* 0x60 */
@@ -75,15 +74,25 @@ typedef struct {
     UsbStorCsw *csw;    /* 0x150 */
     UsbStorSense sense[4]; /* 0x154 */
 } UsbStorCtx;
+
+typedef struct {
+    u8 pad0[0x10];
+    void *hiDev;        /* 0x10 */
+    void *hiConf;       /* 0x14 */
+    void *fsDev;        /* 0x18 */
+    void *fsConf;       /* 0x1C */
+} UsbStorDriverDesc;
+
+#if FW_VERSION == 100
 extern void *D_00002A64;
 s32 func_00001758(u32 timeout);
 s32 func_00001908(u32 timeout);
 #endif
 
 extern s32 D_00002724;
-extern s32 D_000029A8;
+extern UsbStorDriverDesc D_000029A8;
 extern s32 D_000029C8;
-extern s32 D_000029F0;
+extern UsbStorCtx D_000029F0;
 extern u8 *D_00002A70; /* SCSI inquiry data */
 extern s32 D_00002AB0;
 extern s32 D_00002AD8;
