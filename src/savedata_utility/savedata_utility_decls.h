@@ -1397,13 +1397,21 @@ struct Unk_Unk_func_000015EC_0_4 {
 };
 
 struct Unk_Unk_func_000020F4_0_4 {
-    u8 pad0[0x4];
+    SuVt *vptr;
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
 };
 
 struct Unk_Unk_func_00003144_0_4 {
-    u8 pad0[0x4];
+    SuVt *vptr;
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
 };
 
 struct Unk_Unk_func_00003520_0_0 {
@@ -1413,12 +1421,20 @@ struct Unk_Unk_func_00003520_0_0 {
 
 struct Unk_Unk_func_00005510_0_4 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
 };
 
 struct Unk_Unk_func_00005A4C_0_4 {
     u8 pad0[0x4];
+#ifdef __cplusplus
+    paf::View *unk4;
+#else
     s32 unk4;
+#endif
 };
 
 struct Unk_Unk_func_0000CDAC_0_18 {
@@ -1511,7 +1527,7 @@ struct Unk_func_00001E0C_0 {
 
 struct Unk_func_00002084_0 {
     u8 pad0[0x4];
-    void ** unk4;
+    struct Unk_Unk_func_000020F4_0_4 *unk4;
 };
 
 struct Unk_func_000020F4_0 {
@@ -1539,7 +1555,7 @@ struct Unk_func_00002D50_0 {
 
 struct Unk_func_000030D4_0 {
     u8 pad0[0x4];
-    void ** unk4;
+    struct Unk_Unk_func_00003144_0_4 *unk4;
 };
 
 struct Unk_func_00003144_0 {
@@ -2536,7 +2552,11 @@ extern const paf::EventFunctionEntry D_00020478[];
 extern s32 D_00020510[];
 extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
+#ifdef __cplusplus
+extern paf::View *D_000205AC;
+#else
 extern s32 D_000205AC;
+#endif
 extern SuPageCtx *D_000205B0;
 extern s8 D_000205B4;
 extern u8 D_000205B5;
@@ -2675,7 +2695,11 @@ void func_000001E4(paf::View *view);
 void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000404(void);
+#ifdef __cplusplus
+void func_00000440(paf::Module *arg0);
+#else
 void func_00000440(s32 arg0);
+#endif
 void func_00000494(void *arg0);
 void func_000004D8(void *arg0);
 s32 func_00000850(SuStateObj *arg0);

@@ -2546,7 +2546,11 @@ void func_000001D0(paf::View *view);
 #endif
 void func_000002A0(void);
 void func_0000030C(void);
+#ifdef __cplusplus
+void func_00000348(paf::Module *arg0);
+#else
 void func_00000348(s32 arg0);
+#endif
 void func_0000036C(M2C_UNK **arg0);
 void func_000003A8(M2C_UNK **arg0);
 #if FW_VERSION == 100

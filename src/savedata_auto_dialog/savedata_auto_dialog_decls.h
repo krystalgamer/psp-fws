@@ -1568,7 +1568,11 @@ extern M2C_UNK D_00020930;
 #endif
 extern const char *D_0002097C[];  /* SFO key names */
 extern const char *const D_000209AC[];  /* file names */
+#ifdef __cplusplus
+extern paf::View *D_000209FC;
+#else
 extern s32 D_000209FC;
+#endif
 extern s8 D_00020A00;
 extern u8 D_00020A01;
 #if FW_VERSION == 100
@@ -1577,7 +1581,11 @@ extern SuDlgParam *D_00020A04;
 #if FW_VERSION == 100
 extern SuLog D_00020A08;
 #endif
+#ifdef __cplusplus
+extern paf::View *D_00020A1C;
+#else
 extern s32 D_00020A1C;
+#endif
 extern SuPageCtx *D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
@@ -1731,7 +1739,11 @@ void func_000003B0(void);
 M2C_UNK func_000004D8(M2C_UNK, M2C_UNK);
 void func_000004DC(s32 arg0);
 void func_000004FC(void);
+#ifdef __cplusplus
+void func_00000518(paf::Module *arg0);
+#else
 void func_00000518(s32 arg0);
+#endif
 s32 func_0000053C(s32);
 void func_0000057C(void);
 void func_00000598(void);
