@@ -1158,3 +1158,4 @@ _ZN3paf7PhTimer6UpdateEf = func_000D5FD4;
 func_00102D38 = _ZN13Appear_102D3817SetTexturePaletteEPP17PalSurface_102D38jf;
 _ZN13PalRef_102D38C1ERKS_ = func_00103654;
 func_000B0AC0 = _ZN19PhAppearXmItem_Ctor8InitAnimEiP9AnimRangeRK4vec4;
+func_000C5890 = _ZN10Surf_C55CC10ExtendEdgeEPh;
