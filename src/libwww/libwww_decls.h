@@ -4383,7 +4383,7 @@ s32 func_000A7D2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000A7D58(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000A7D84(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000A7DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000A8390(NfWwwObj *arg0, s32 arg1, s32 arg2, void ** arg3);
+s32 func_000A8390(NfWwwObj *arg0, s32 arg1, s32 arg2, NfWwwObj ** arg3);
 M2C_UNK func_000A86A0();
 s32 func_000A904C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000A91C8(NfWwwObj *arg0, s32 arg1, s32 arg2, s32 arg3);

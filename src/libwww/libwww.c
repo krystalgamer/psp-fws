@@ -2344,10 +2344,10 @@ void func_00007EDC(struct Unk_func_00007EDC_0 *arg0) {
 }
 #else
 void func_00007EDC(struct Unk_func_00007EDC_0 *arg0) {
-    struct Unk_func_00007EDC_temp_a2 *temp_a2;
+    NfBrowserCtx *temp_a2;
 
-    temp_a2 = arg0->unk10;
-    func_0001B3D8((s32)((NfBrowserCtx *)temp_a2)->peerHost, -1, (s32) temp_a2, 0, 0);
+    temp_a2 = (NfBrowserCtx *)arg0->unk10;
+    func_0001B3D8((s32)temp_a2->peerHost, -1, (s32) temp_a2, 0, 0);
 }
 #endif
 
@@ -2390,10 +2390,10 @@ void func_00008050(struct Unk_func_00008050_0 *arg0) {
 
 #if FW_VERSION < 303
 void func_00008050(struct Unk_func_00008050_0 *arg0) {
-    struct Unk_func_00008050_temp_a2 *temp_a2;
+    NfBrowserCtx *temp_a2;
 
-    temp_a2 = arg0->unk10;
-    func_0001B3D8((s32)((NfBrowserCtx *)temp_a2)->peerHost, -1, (s32) temp_a2, 0, 1);
+    temp_a2 = (NfBrowserCtx *)arg0->unk10;
+    func_0001B3D8((s32)temp_a2->peerHost, -1, (s32) temp_a2, 0, 1);
 }
 #endif
 
