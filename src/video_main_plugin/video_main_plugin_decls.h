@@ -35,7 +35,7 @@ namespace vsh {
 class FixedAlloc {
 public:
     int Unlock(char const*);
-    static int Instance();
+    static FixedAlloc *Instance();
 };
 }
 class PSJSExec {

@@ -1184,7 +1184,7 @@ extern "C" u32 D_00045A68;
 extern "C" u32 D_00045A6C;
 extern "C" s32 func_000097DC(void) {
     if (D_00045A58 == 0) {
-        u32 base = (u32)((vsh::FixedAlloc *)vsh::FixedAlloc::Instance())->Lock((const char *)&D_00041490);
+        u32 base = (u32)vsh::FixedAlloc::Instance()->Lock((const char *)&D_00041490);
         D_00045A58 = base;
         if (base == 0) {
             sce_paf_private_printf("Error at vsh::FixedAlloc::Instance()->Lock()\n");
@@ -1209,7 +1209,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097DC);
 
 void func_000098C8(void) {
     if (D_00045A58 != 0) {
-        ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00041490));
+        vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_00041490));
         D_00045A58 = 0;
         D_00045A5C = 0;
         D_00045A60 = 0;

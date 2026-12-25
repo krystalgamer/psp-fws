@@ -2005,11 +2005,11 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000CBF0);
 #endif
 
 void func_0000CA3C(void) {
-    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (&D_00023724));
+    vsh::FixedAlloc::Instance()->Lock((char const*) (&D_00023724));
 }
 
 void func_0000CA68(void) {
-    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00023724));
+    vsh::FixedAlloc::Instance()->Unlock((char const*) (&D_00023724));
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
