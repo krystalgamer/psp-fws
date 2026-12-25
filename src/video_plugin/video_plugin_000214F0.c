@@ -4167,8 +4167,8 @@ s32 func_00024FC0(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_00024FC8(void **arg0, s32 arg1) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn20)(arg0, arg1, 1);
+void func_00024FC8(VideoPluginVt **arg0, s32 arg1) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn20)(arg0, arg1, 1);
 }
 #endif
 
@@ -4250,8 +4250,8 @@ s32 func_00025080(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_00025088(void **arg0) {
-    ((s32 (*)(void *, s32))((VideoPluginVt *)(*arg0))->fn40)(arg0, 1);
+void func_00025088(VideoPluginVt **arg0) {
+    ((s32 (*)(void *, s32))(*arg0)->fn40)(arg0, 1);
 }
 #endif
 
@@ -4260,8 +4260,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025088);
 #endif
 
 #if FW_VERSION < 201
-void func_000250AC(void **arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn40)(arg0, 1, arg3);
+void func_000250AC(VideoPluginVt **arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn40)(arg0, 1, arg3);
 }
 #endif
 
@@ -8406,20 +8406,20 @@ void func_00031F3C(VideoStateObj *arg0, s32 arg1) {
     arg0->unk04 = arg1;
 }
 
-void func_00031F44(s32 arg0, s32 arg1, bool arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), arg2);
+void func_00031F44(PhSRenderWrap *arg0, s32 arg1, bool arg2) {
+    arg0->render.SetStyle((int) (arg1), arg2);
 }
 
-void func_00031F64(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
+void func_00031F64(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_00031F80(s32 arg0, s32 arg1, float farg0) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
+void func_00031F80(PhSRenderWrap *arg0, s32 arg1, float farg0) {
+    arg0->render.SetStyle((int) (arg1), (float) (farg0));
 }
 
-void func_00031F9C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
+void func_00031F9C(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00031FB8);
@@ -8458,84 +8458,84 @@ s32 func_00032078(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032078);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_000320B8(void **arg0, s32 arg1, s32 arg2) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn0C)(arg0, arg1, arg2 & 0xFF);
+void func_000320B8(VideoPluginVt **arg0, s32 arg1, s32 arg2) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn0C)(arg0, arg1, arg2 & 0xFF);
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000320B8);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_000320DC(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn10)();
+void func_000320DC(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn10)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000320DC);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_00032100(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn14)();
+void func_00032100(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn14)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032100);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_00032124(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn18)();
+void func_00032124(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn18)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032124);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_00032148(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((s32 (*)(void *, s32, s32, s32))((VideoPluginVt *)(*arg0))->fn1C)(arg0, arg1, arg2, arg3 & 0xFF);
+void func_00032148(VideoPluginVt **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ((s32 (*)(void *, s32, s32, s32))(*arg0)->fn1C)(arg0, arg1, arg2, arg3 & 0xFF);
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032148);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_0003216C(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn20)();
+void func_0003216C(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn20)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003216C);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_00032190(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn24)();
+void func_00032190(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn24)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032190);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_000321B4(void **arg0) {
-    ((M2C_UNK (*)())((VideoPluginVt *)(*arg0))->fn28)();
+void func_000321B4(VideoPluginVt **arg0) {
+    ((M2C_UNK (*)())(*arg0)->fn28)();
 }
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000321B4);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 271
-void func_000321D8(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
+void func_000321D8(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_000321F4(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
+void func_000321F4(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_00032210(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
+void func_00032210(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(float *) (arg2));
 }
 
-void func_0003222C(s32 arg0, s32 arg1, s32 arg2) {
-    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
+void func_0003222C(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
+    arg0->render.GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 260
