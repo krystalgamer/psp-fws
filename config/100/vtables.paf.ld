@@ -1167,3 +1167,4 @@ _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType = func_00030334;
 _ZNK9PSJSValue10IsSubClassEPKt = func_000324B4;
 _ZN10psjsstringC1Ei = func_00034394;
 _ZN8psjsnameC1ERK11PSJSContextPKt = func_0002CB34;
+func_00014F44 = _ZN9Obj_153A88GetAttr1ERK8psjsnameP9PSJSValue;

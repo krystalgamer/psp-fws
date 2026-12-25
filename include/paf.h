@@ -263,7 +263,13 @@ public:
     u32 unk10;                  /* 0x10 */
     u32 flags;                  /* 0x14 */
     bool inCb18;                /* 0x18 */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    u8 pad19[3];
+    s32 node;                   /* 0x1C: the resource node the widget was built from */
+    u8 pad20[0x150 - 0x20];
+#else
     u8 pad19[0x150 - 0x19];
+#endif
     PhCbVec cbVec150;           /* 0x150 */
     PhCbVec cbVec160;           /* 0x160 */
     PhCbVec cbVec170;           /* 0x170 */
@@ -421,7 +427,11 @@ public:
     u8 unk1F0[0x1FC - 0x1F0];
     u8 destroyed;               /* 0x1FC */
     u8 unk1FD;                  /* camera update flags (2.xx) */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    bool unk1FE;                /* shown */
+#else
     u8 unk1FE;                  /* camera update flags */
+#endif
     u8 unk1FF;
     s32 unk200;
     s32 unk204;

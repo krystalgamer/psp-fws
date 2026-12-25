@@ -2047,8 +2047,6 @@ M2C_UNK *func_000140F8(void) {
     return &D_000FDF38;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014104);
-
 #if FW_VERSION == 100
 struct DispatchLock_14560 {
     s32 state;
@@ -2056,23 +2054,25 @@ struct DispatchLock_14560 {
     ~DispatchLock_14560() { sceKernelResumeDispatchThread(state); }
 };
 
+
 struct Names_14560 {
     u8 pad0[0x134];
-    u32 f134;
-    u32 f138;
-    u32 f13C;
-    u32 f140;
+    psjsname f134;
+    psjsname f138;
+    psjsname f13C;
+    psjsname f140;
     s32 sym144;
     u8 pad148[0x20];
     s32 sym168;
     u8 pad16C[0x14];
-    u32 f180;
+    psjsname f180;
 };
 
 struct Obj_14560 : public PSJSObject {
     void *f1C;
     Names_14560 *f20;
     PSJSValue f24;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
     void SetAttr1(const psjsname &name, const PSJSValue &val);
 };
 
@@ -2089,13 +2089,112 @@ struct Widget_14560 : public paf::PhWidget {
     }
 };
 
+static inline bool IsWidgetType(paf::PhWidget *w, const char *type) { return (const char *) w->GetWidgetType() == type; }
+
+/* the script value of a widget's resource node; only this form of the argument, with a flag that is
+   always set, reproduces the original code */
+static inline PSJSValue NodeValue(Names_14560 *names, paf::PhWidget *w, bool hasNode) {
+    return func_00008E78(names, hasNode ? w->node : 0);
+}
+
+s32 Obj_14560::GetAttr1(const psjsname &name, PSJSValue *out) {
+    Names_14560 *n = f20;
+    if (name == n->f134) {
+        if (out != 0) {
+            DispatchLock_14560 lk;
+            paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(f1C);
+            const PSJSContext &ctx = *context;
+            if (w != 0) {
+                *out = PSJSValueImpl::NewFromPool(ctx, w->unk1FE);
+            } else {
+                *out = PSJSValueImpl::NewFromPool(ctx);
+            }
+        }
+        return 1;
+    } else if (name == n->f138) {
+        if (out != 0) {
+            u8 *parentNode;
+            s32 res = func_000333F8((u8 *) f1C, &parentNode);
+            if (parentNode != 0) {
+                DispatchLock_14560 lk;
+                *out = func_00008E78(f20, (s32) parentNode);
+            }
+        }
+        return 1;
+    } else if (name == n->f13C) {
+        if (out != 0) {
+            DispatchLock_14560 lk;
+            paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(f1C);
+            const PSJSContext &ctx = *context;
+            if (w != 0) {
+                s32 childNum = w->children.count;
+                s32 start = 0;
+                s32 count = childNum;
+                /* the first child of a scene is its camera */
+                if (IsWidgetType(w, paf::PhScene::WidgetType())) {
+                    start = 1;
+                    count = childNum - 1;
+                }
+                PSJSValue *arr = new PSJSValue[count];
+                for (s32 i = start; i < childNum; i++) {
+                    paf::PhWidget *child = w->GetChild(i);
+                    arr[i - start] = NodeValue(f20, child, true);
+                }
+                *out = PSJS_BuildValueImpl_Array(ctx, count, arr);
+                for (s32 i = start; i < childNum; i++) {
+                    paf::PhWidget *child = w->GetChild(i);
+                    const char *str = child->name;
+                    s32 len = sce_paf_private_strlen(str);
+                    if (len < 0x20) {
+                        u16 wide[0x20];
+                        for (s32 j = 0; j <= len; j++) {
+                            wide[j] = (u8) str[j];
+                        }
+                        out->SetAttr(psjsname(ctx, wide, len), arr[i - start]);
+                    }
+                }
+                delete[] arr;
+            } else {
+                *out = PSJSValueImpl::NewFromPool(ctx);
+            }
+        }
+        return 1;
+    } else if (name == n->f180) {
+        if (out != 0) {
+            DispatchLock_14560 lk;
+            paf::PhWidget *w = *(paf::PhWidget **)func_0000ED54(f1C);
+            if (w != 0) {
+                const char *str = w->name;
+                s32 len = sce_paf_private_strlen(str);
+                if (len < 0x20) {
+                    u16 wide[0x20];
+                    for (s32 j = 0; j <= len; j++) {
+                        wide[j] = (u8) str[j];
+                    }
+                    const PSJSContext &ctx = *context;
+                    psjsstring s(wide);
+                    *out = PSJSValueImpl::NewFromPool(ctx, s);
+                } else {
+                    *out = PSJSValueImpl::NewFromPool(*context);
+                }
+            }
+        }
+        return 1;
+    } else if (name == n->f140) {
+        if (out != 0) {
+            *out = f24;
+        }
+        return 1;
+    }
+    return PSJSObject::GetAttr(name, out);
+}
+
 extern const u16 *PSJS_ClassType_ScriptFunc();
 extern const u16 *PSJS_ClassType_NativeFunc();
 
 void Obj_14560::SetAttr1(const psjsname &name, const PSJSValue &val) {
     Names_14560 *n = f20;
-    u32 k = *(const u32 *)&name;
-    if (k == n->f134) {
+    if (name == n->f134) {
         DispatchLock_14560 lk;
         Widget_14560 *w = *(Widget_14560 **)func_0000ED54(f1C);
         if (w != 0) {
@@ -2105,9 +2204,9 @@ void Obj_14560::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 w->Hide();
             }
         }
-    } else if (k == n->f138 || k == n->f13C || k == n->f180) {
+    } else if (name == n->f138 || name == n->f13C || name == n->f180) {
         return;
-    } else if (k == n->f140) {
+    } else if (name == n->f140) {
         DispatchLock_14560 lk;
         f24.Assign(*context, *(PSJSValueImpl * const *)&val);
         Widget_14560 *w = *(Widget_14560 **)func_0000ED54(f1C);
@@ -2123,6 +2222,8 @@ void Obj_14560::SetAttr1(const psjsname &name, const PSJSValue &val) {
     PSJSObject::SetAttr(name, val);
 }
 #else
+INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014104);
+
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00014560);
 #endif
 
