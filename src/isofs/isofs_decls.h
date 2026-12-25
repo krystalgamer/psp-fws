@@ -119,17 +119,20 @@ typedef struct {
 } IsofsCacheEntry;
 typedef char chk_IsofsCacheEntry[(sizeof(IsofsCacheEntry) == 0x30) ? 1 : -1];
 
-/* parsed path table entry (0x38) */
-typedef struct {
-    u8 nameLen; /* 0x0 */
-    u8 earLen; /* 0x1 */
-    u32 lbn __attribute__((packed, aligned(2))); /* 0x2 */
-    u16 parentNum; /* 0x6 */
-    char name[32]; /* 0x8 */
-    u32 dirNum; /* 0x28 */
-    u32 dirLevel; /* 0x2C */
-    u32 lbnSize; /* 0x30 */
-    u32 unk34;
+/* parsed path table entry (0x38): the ISO 9660 record is copied in as bytes, then the rest is filled in */
+typedef union {
+    struct {
+        s8 nameLen; /* 0x0 */
+        u8 earLen; /* 0x1 */
+        u32 lbn __attribute__((packed, aligned(2))); /* 0x2 */
+        u16 parentNum; /* 0x6 */
+        char name[32]; /* 0x8 */
+        u32 dirNum; /* 0x28 */
+        u32 dirLevel; /* 0x2C */
+        u32 lbnSize; /* 0x30 */
+        u32 unk34;
+    };
+    u8 raw[0x38]; /* the record */
 } IsofsPath;
 typedef char chk_IsofsPath[(sizeof(IsofsPath) == 0x38) ? 1 : -1];
 
