@@ -655,8 +655,13 @@ public:
     s32 unk78;
     s32 unk7C;
     s32 unk80;
+#if FW_VERSION == 100 && defined(__cplusplus)
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+#else
     s32 unk84;
     s32 unk88;
+#endif
     s8 unk8C;
     s8 unk8D;
     u8 pad8E[0x6];
@@ -2514,7 +2519,14 @@ struct VideoCtrlB60 {
     s32 f20;
     paf::PhDispatcher *f24;
     paf::PhDispatcher *f28;
-    u8 pad2C[0x88];
+    u8 pad2C[0x8];
+    paf::PhWidget *w34;
+    u8 pad38[0x4C];
+    paf::PhWidget *w84;
+    paf::PhWidget *w88;
+    u8 pad8C[0x18];
+    float fA4;
+    u8 padA8[0xC];
     VideoCtrlB60Sub *fB4;
 };
 #endif

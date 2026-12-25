@@ -1907,7 +1907,7 @@ s32 O_B160::Method_B160(s32 id) {
     }
     if (o->w != 0) {
         if (func_0000B78C((s32) o) == 0 || id != 0) {
-            ((paf::PhHandler *)o->w)->KillTimerCB(0x3000003);
+            o->w->KillTimerCB(0x3000003);
         } else {
             paf::PhWidget *w = o->w;
             float t = D_000418F0;
