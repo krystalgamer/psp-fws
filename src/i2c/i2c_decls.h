@@ -13,9 +13,19 @@ struct D_00001730_s {
 };
 
 typedef struct {
+    s32 unk0;
+    s32 (*txStart)(s32 addr, u8 *buf, s32 size);
+    s32 (*txEnd)(u32 status);
+    s32 (*rxStart)(s32 addr, s32 size);
+    s32 (*rxEnd)(u32 status, u8 *buf, s32 size);
+    s32 (*txRxStart)(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, s32 rxSize);
+    s32 (*txRxEnd)(u32 status, u8 *rxBuf, s32 rxSize);
+} SceI2cDebugHandlers;
+
+typedef struct {
     s32 eventFlag;
     s32 sema;
-    s32 unk8;
+    SceI2cDebugHandlers *unk8;
 #if FW_VERSION >= 150
     s32 unkC_150;
 #endif
