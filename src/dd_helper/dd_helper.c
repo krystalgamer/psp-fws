@@ -456,7 +456,7 @@ void func_00001138(struct Unk_func_00001138_0 *arg0) {
 #if FW_VERSION == 271
 void func_00001138(struct Unk_func_00001138_0 *arg0) {
     func_00003830((DdTaskObj *) &arg0->pad0[0xC]);
-    sceKernelSetEventFlag(((DdObj *)arg0)->unkCC, 1);
+    sceKernelSetEventFlag(arg0->unkCC, 1);
 }
 #endif
 
@@ -471,14 +471,14 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AAA0_v280);
 #if FW_VERSION >= 310 && FW_VERSION < 330
 void func_00001138(struct Unk_func_00001138_0 *arg0) {
     func_00003830((DdTaskObj *) &arg0->pad0[0x10]);
-    sceKernelSetEventFlag(((DdObj *)arg0)->unk104, 1);
+    sceKernelSetEventFlag(arg0->unk104, 1);
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void func_00001138(struct Unk_func_00001138_0 *arg0) {
     func_00003830((DdTaskObj *) &arg0->pad0[0x10]);
-    sceKernelSetEventFlag(((DdObj *)arg0)->unk11C, 1);
+    sceKernelSetEventFlag(arg0->unk11C, 1);
 }
 #endif
 
@@ -773,7 +773,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000010C0);
 
 void func_00001138(struct Unk_func_00001138_0 *arg0) {
     func_00003830((DdTaskObj *) &arg0->pad0[0x80]);
-    sceKernelSetEventFlag(((DdObj *)arg0)->unk154, 1);
+    sceKernelSetEventFlag(arg0->unk154, 1);
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002A2D0);
@@ -835,7 +835,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000014E0);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_000014E0(struct Unk_func_000014E0_0 *arg0) {
-    func_00002B2C((DdObj *)&arg0->pad0[0x10], ((DdObj *)arg0)->unk94);
+    func_00002B2C((DdObj *)&arg0->pad0[0x10], arg0->unk94);
 }
 #endif
 
@@ -2313,7 +2313,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000694C);
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_0000694C(struct Unk_func_0000694C_0 *arg0) {
-    func_00007668(&arg0->pad0[0xC], ((DdObj *)arg0)->unk40);
+    func_00007668(&arg0->pad0[0xC], arg0->unk40);
 }
 #endif
 
@@ -3354,7 +3354,7 @@ void func_0001630C(paf::PhHandler *arg0) {
 
 #if FW_VERSION >= 330
 void func_0001637C(void) {
-    func_00016890(func_00016610());
+    func_00016890((s32) func_00016610());
 }
 
 void func_000163A0(void) {
@@ -3369,8 +3369,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000164FC);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000165B0);
 
-s32 func_00016610(void) {
-    return D_0002D984;
+DdObj *func_00016610(void) {
+    return (DdObj *) D_0002D984;
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001661C);
@@ -3412,13 +3412,13 @@ void func_00016A48(DdTaskObj *arg0, s8 arg1) {
 }
 
 void func_00016A50(void) {
-    s32 temp_v0;
+    DdObj *temp_v0;
     s32 temp_v0_2;
 
     temp_v0 = func_00016610();
-    func_0001E120(temp_v0);
+    func_0001E120((s32) temp_v0);
     func_000165B0();
-    temp_v0_2 = func_000164FC(((DdObj *)temp_v0)->unk04, 4, 0x80000401, 0);
+    temp_v0_2 = func_000164FC(temp_v0->unk04, 4, 0x80000401, 0);
     func_0001E0C0(temp_v0_2);
     func_0001E198(temp_v0_2);
 }
@@ -4183,7 +4183,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001A5CC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001A630);
 
 s32 func_0001A6A0(void) {
-    return D_0002D990;
+    return D_0002D990.unk00;
 }
 
 s32 func_0001A6AC(void) {
@@ -4243,26 +4243,27 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001AF94);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B02C);
 
+struct DdPair8 { s32 unk00; s32 unk04; };
 void func_0001B0A8(DdObj *arg0) {
-    DdObj *temp_v0;
-    void *var_v1;
+    struct DdPair8 *temp_v0;
+    struct DdPair8 *var_v1;
 
-    temp_v0 = (DdObj *)(arg0->unk44);
+    temp_v0 = (struct DdPair8 *)(arg0->unk44);
     if (temp_v0 != NULL) {
         var_v1 = temp_v0;
         if (temp_v0->unk04 != 0) {
             do {
-                var_v1 += 8;
-            } while (((DdObj *)var_v1)->unk04 != 0);
+                var_v1++;
+            } while (var_v1->unk04 != 0);
         }
     }
 }
 
 void func_0001B0DC(s32 arg0, s32 arg1) {
     if ((arg1 == 0xFFFF) & (arg0 == 1)) {
-        ((DdObj *)&D_0002D990)->unk00 = 0;
-        ((DdState *)&D_0002D990)->unk04 = 0;
-        ((DdObj *)&D_0002D990)->unk08 = 0;
+        D_0002D990.unk00 = 0;
+        D_0002D990.unk04 = 0;
+        D_0002D990.unk08 = 0;
     }
 }
 

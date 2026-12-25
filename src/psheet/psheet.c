@@ -16,8 +16,8 @@ INCLUDE_ASM("nonmatchings/psheet", sceDRMInstallInstall);
 INCLUDE_ASM("nonmatchings/psheet", module_start);
 
 s32 module_reboot_before(void) {
-    if (((PsheetState *)&D_00002A80)->semaId > 0) {
-        sceKernelDeleteSema(((PsheetState *)&D_00002A80)->semaId);
+    if ((s32) D_00002A80.unk0 > 0) {
+        sceKernelDeleteSema(D_00002A80.unk0);
     }
     if (D_00002A80.unk4 > 0) {
         sceKernelDeleteSema(D_00002A80.unk4);
@@ -61,7 +61,7 @@ s32 func_0000127C(struct Unk_func_0000127C_0 *arg0) {
     s32 var_v1;
 
     var_v0 = sceKernelWaitSema(D_00002A80.unk0, 1, NULL);
-    if ((var_v0 < 0) || (arg0->unk0 = (s32) D_00002A80.unk8, arg0->unk4 = (s32) ((PsheetState *)&D_00002A80)->unkC, var_v0 = sceKernelSignalSema(D_00002A80.unk0, 1), var_v1 = 0, (var_v0 < 0))) {
+    if ((var_v0 < 0) || (arg0->unk0 = (s32) D_00002A80.unk8, arg0->unk4 = (s32) D_00002A80.unkC, var_v0 = sceKernelSignalSema(D_00002A80.unk0, 1), var_v1 = 0, (var_v0 < 0))) {
         var_v1 = var_v0;
     }
     return var_v1;
@@ -124,12 +124,12 @@ INCLUDE_ASM("nonmatchings/psheet", func_00001D3C);
 
 INCLUDE_ASM("nonmatchings/psheet", func_00001E64);
 
-s32 func_00001F40(s32 *arg0) {
+s32 func_00001F40(PsheetState *arg0) {
     memset(arg0, 0, 0x90);
-    ((PsheetState *)arg0)->semaId = D_000029AC;
-    ((PsheetState *)arg0)->unk4 = 1;
-    ((PsheetState *)arg0)->unk48 = 0x400;
-    ((PsheetState *)arg0)->unk4C = 0x90;
+    arg0->semaId = D_000029AC;
+    arg0->unk4 = 1;
+    arg0->unk48 = 0x400;
+    arg0->unk4C = 0x90;
     return 0;
 }
 

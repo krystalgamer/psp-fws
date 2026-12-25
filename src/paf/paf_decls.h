@@ -5233,8 +5233,8 @@ struct PafPsmf {
 };
 
 struct PafGmoAttach {
-    void *next;
-    void **owner;
+    struct PafGmoAttach *next;
+    struct PafGmoAttach **owner;
 };
 
 struct PafGmoChunk {
@@ -9781,8 +9781,8 @@ s32 func_00058A64(void *a, void *b, s32 c);
 #else
 s32 func_00058A64(s32, s32, s32);
 #endif
-s32 func_00058B68(void *arg0, void *arg1, void *arg2, s32 arg3);
-void func_00058B90(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+s32 func_00058B68(void *arg0, struct PafCallback10 *arg1, void *arg2, s32 arg3);
+void func_00058B90(s32 arg0, struct PafCallback10 *arg1, s32 arg2, s32 arg3);
 M2C_UNK func_00058D4C(s32);
 s32 func_00059694(s32);
 void func_00059A58(struct PafPngRowInfo *arg0, s32 arg1);
@@ -12694,9 +12694,9 @@ void func_0015A228(s32 arg0);
 void func_0015A244(s32 arg0, struct Unk_func_0015A244_1 *arg1);
 void func_0015A26C(s32 arg0, M2C_UNK arg1);
 void func_0015A290(s32 *arg0);
-void func_0015A2A0(void **arg0);
+void func_0015A2A0(struct PafGmoAttach **arg0);
 void func_0015A2D0(void);
-void func_0015A2D8(void **arg0, void *arg1);
+void func_0015A2D8(struct PafGmoAttach **arg0, struct PafGmoAttach *arg1);
 M2C_UNK func_0015A5E4(s32);
 s32 func_0015A630(s32, M2C_UNK);
 s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0);

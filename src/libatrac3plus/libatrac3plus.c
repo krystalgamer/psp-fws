@@ -1891,19 +1891,18 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002C24);
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
 unsigned int func_00002CE0(AtracInfo *info) {
-    s32 arg0 = (s32)info;
     s32 temp_a2;
     s32 temp_s0;
     u32 temp_v0;
     u32 var_a0;
 
-    temp_a2 = func_0000326C(arg0);
+    temp_a2 = func_0000326C((s32) info);
     var_a0 = 0;
-    if (((SceAtracCtx *)arg0)->readState != 2) {
-        var_a0 = ((SceAtracCtx *)arg0)->buf1Pos;
+    if (info->unk38 != 2) {
+        var_a0 = info->unk48;
     }
-    temp_s0 = func_00003150(var_a0, ((SceAtracCtx *)arg0)->buf1Size, (u32) temp_a2, ((SceAtracCtx *)arg0)->frameSize);
-    temp_v0 = func_0000302C(arg0);
+    temp_s0 = func_00003150(var_a0, info->unk44, (u32) temp_a2, info->sampleSize);
+    temp_v0 = func_0000302C((s32) info);
     return (temp_v0 >= (u32) temp_s0) ? temp_s0 : (s32) temp_v0;
 }
 #endif

@@ -1340,11 +1340,11 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002680);
 
 #if FW_VERSION < 201
 s32 func_00002700(SceNetAdhocMatchingCtx *arg0, s32 prio, s32 stack) {
-    void *p = arg0;
+    SceNetAdhocMatchingCtx *p = arg0;
     s32 ret;
 
-    ((SceNetAdhocMatchingCtx *)p)->inputThid = sceKernelCreateThread("SceNetAdhocMatchingInput", func_000027FC, prio, stack, 0, NULL);
-    if (((SceNetAdhocMatchingCtx *)p)->inputThid < 0) {
+    p->inputThid = sceKernelCreateThread("SceNetAdhocMatchingInput", func_000027FC, prio, stack, 0, NULL);
+    if (p->inputThid < 0) {
         ret = arg0->inputThid;
         goto end;
     }
@@ -2398,20 +2398,20 @@ s32 func_000026F8(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000026F0(void) {
-    s32 temp_a1;
-    s32 temp_s0;
-    s32 var_s1;
+    SceNetAdhocMatchingPeer *temp_a1;
+    SceNetAdhocMatchingPeer *temp_s0;
+    SceNetAdhocMatchingPeer *var_s1;
 
-    var_s1 = D_00003DC8;
-    if (var_s1 != 0) {
+    var_s1 = (SceNetAdhocMatchingPeer *) D_00003DC8;
+    if (__builtin_expect(var_s1 != NULL, 1)) {
         do {
-            temp_s0 = (s32)((SceNetAdhocMatchingPeer *)var_s1)->next;
-            sceKernelFreeVpl((u32) D_00003DB0, ((SceNetAdhocMatchingPeer *)var_s1)->rxBuf);
-            ((SceNetAdhocMatchingPeer *)var_s1)->rxBuf = NULL;
+            temp_s0 = var_s1->next;
+            sceKernelFreeVpl((u32) D_00003DB0, var_s1->rxBuf);
+            var_s1->rxBuf = NULL;
             temp_a1 = var_s1;
             var_s1 = temp_s0;
             sceKernelFreeVpl((u32) D_00003DB0, (void *) temp_a1);
-        } while (temp_s0 != 0);
+        } while (temp_s0 != NULL);
     }
     return 0;
 }
@@ -2464,20 +2464,20 @@ s32 func_00002FC4(void) {
 }
 
 s32 func_00002FD4(void) {
-    s32 temp_a1;
-    s32 temp_s0;
-    s32 var_s1;
+    SceNetAdhocMatchingPeer *temp_a1;
+    SceNetAdhocMatchingPeer *temp_s0;
+    SceNetAdhocMatchingPeer *var_s1;
 
-    var_s1 = D_00003DC8;
-    if (var_s1 != 0) {
+    var_s1 = (SceNetAdhocMatchingPeer *) D_00003DC8;
+    if (__builtin_expect(var_s1 != NULL, 1)) {
         do {
-            temp_s0 = (s32)((SceNetAdhocMatchingPeer *)var_s1)->next;
-            sceKernelFreeVpl((u32) D_00003DB0, ((SceNetAdhocMatchingPeer *)var_s1)->rxBuf);
-            ((SceNetAdhocMatchingPeer *)var_s1)->rxBuf = NULL;
+            temp_s0 = var_s1->next;
+            sceKernelFreeVpl((u32) D_00003DB0, var_s1->rxBuf);
+            var_s1->rxBuf = NULL;
             temp_a1 = var_s1;
             var_s1 = temp_s0;
             sceKernelFreeVpl((u32) D_00003DB0, (void *) temp_a1);
-        } while (temp_s0 != 0);
+        } while (temp_s0 != NULL);
     }
     return 0;
 }

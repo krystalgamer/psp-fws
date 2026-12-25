@@ -256,8 +256,8 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016AC);
 #endif
 
 #if FW_VERSION == 260
-void func_000016A0(s32 arg0, void *arg1) {
-    ((RssCtx *)arg1)->unk14 = 0;
+void func_000016A0(s32 arg0, RssCtx *arg1) {
+    arg1->unk14 = 0;
     func_0000130C((s32) arg1);
 }
 #endif
@@ -271,8 +271,8 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016E0);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00001738);
 #else
-void func_00001738(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    sceHtmlViewerHelper_C92C71B7(((RssCtx *)arg3)->helper);
+void func_00001738(s32 arg0, s32 arg1, s32 arg2, RssCtx *arg3) {
+    sceHtmlViewerHelper_C92C71B7(arg3->helper);
 }
 #endif
 
@@ -337,17 +337,16 @@ void func_000028BC(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_0000290C);
 
-#if FW_VERSION >= 350
-void func_00002948(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+void func_00002948(RssRbNode **arg0) {
+    RssRbNode *temp_s0;
+    RssRbNode *var_a0;
+    RssRbNode *var_v0;
 
     var_a0 = *arg0;
-    var_v0 = ((RssRbNode *)var_a0)->left;
+    var_v0 = var_a0->left;
     if (var_v0 != var_a0) {
         do {
-            temp_s0 = ((RssRbNode *)var_v0)->left;
+            temp_s0 = var_v0->left;
             sce_paf_private_free2(var_v0);
             var_a0 = *arg0;
             var_v0 = temp_s0;
@@ -355,25 +354,6 @@ void func_00002948(void **arg0) {
     }
     sce_paf_private_free2(var_a0);
 }
-#else
-void func_00002948(void **arg0) {
-    void *temp_s0;
-    struct Unk_func_00002948_var_a0 *var_a0;
-    struct Unk_func_00002948_var_v0 *var_v0;
-
-    var_a0 = *arg0;
-    var_v0 = var_a0->unk4;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->unk4;
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
-    }
-    sce_paf_private_free2(var_a0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_000029A0);
 

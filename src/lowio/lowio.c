@@ -1041,8 +1041,8 @@ s32 func_0000869C(void) {
 s32 func_000086BC(void) {
     sceNandLock(0);
     sceKernelUnregisterSysEventHandler(&D_0000BC48);
-    sceKernelDeleteSema(((LowioSync *)&D_0000CE94)->semaId);
-    sceKernelDeleteEventFlag(((LowioSync *)&D_0000CE94)->evFlagId);
+    sceKernelDeleteSema(D_0000CE94.semaId);
+    sceKernelDeleteEventFlag(D_0000CE94.evFlagId);
     sceKernelReleaseIntrHandler(0x14);
     return 0;
 }
@@ -1050,8 +1050,8 @@ s32 func_000086BC(void) {
 s32 sceNandEnd(void) {
     sceNandLock(0);
     sceKernelUnregisterSysEventHandler(&D_0000BC48);
-    sceKernelDeleteSema(((LowioSync *)&D_0000CE94)->semaId);
-    sceKernelDeleteEventFlag(((LowioSync *)&D_0000CE94)->evFlagId);
+    sceKernelDeleteSema(D_0000CE94.semaId);
+    sceKernelDeleteEventFlag(D_0000CE94.evFlagId);
     sceKernelReleaseIntrHandler(0x14);
     return 0;
 }

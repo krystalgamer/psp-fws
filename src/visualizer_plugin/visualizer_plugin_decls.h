@@ -270,7 +270,9 @@ struct Unk_func_00000D70_0 {
 };
 
 struct Unk_func_00000DE4_0 {
-    u8 pad0[0x20];
+    u8 pad0[0x8];
+    s32 unk8;
+    u8 padC[0x14];
     s32 unk20;
 };
 
@@ -294,7 +296,9 @@ struct Unk_func_00001A40_0 {
 };
 
 struct Unk_func_00006E88_0 {
-    u8 pad0[0x20];
+    u8 pad0[0x8];
+    s32 unk8;
+    u8 padC[0x14];
     s32 unk20;
 };
 
@@ -558,8 +562,8 @@ void func_00000A0C(void **arg0);
 void func_00000A4C(void **arg0);
 M2C_UNK func_00000A94(s32);
 M2C_UNK func_00000AB0(s32);
-s32 func_00000ACC(s32 arg0);
-s32 func_00000AE8(s32 arg0);
+s32 func_00000ACC(VisObj *arg0);
+s32 func_00000AE8(VisObj *arg0);
 M2C_UNK func_00000C54(s32);
 M2C_UNK func_00000C94(s32);
 void func_00000CC0(s32 arg0, s32 arg1);
@@ -605,7 +609,7 @@ s32 func_00001E84(void);
 void func_00001E8C(void);
 void func_00002BA0(s32 *arg0, s32 arg1);
 M2C_UNK func_00002C38(...);
-void func_00005650(void *arg0, s32 arg1);
+void func_00005650(VisObj *arg0, s32 arg1);
 void func_00005928(M2C_UNK **arg0);
 void func_00005938(s32 **arg0);
 void func_00005960(M2C_UNK **arg0);

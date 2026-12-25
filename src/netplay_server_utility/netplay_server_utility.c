@@ -1290,10 +1290,10 @@ void func_000032A0(Class_00004490_2 *p) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_000025E4(void *arg0) {
-    ((paf::View *) (((NsuPageMgr *)arg0)->view))->paf::View::PageCloseAll();
-    ((NsuPageMgr *)arg0)->unk1C = 0;
-    func_00003558(arg0 + 0x20);
+void func_000025E4(NsuPageMgr *arg0) {
+    ((paf::View *) (arg0->view))->paf::View::PageCloseAll();
+    arg0->unk1C = 0;
+    func_00003558((u8 *)arg0 + 0x20);
 }
 #endif
 

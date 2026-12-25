@@ -157,21 +157,29 @@ struct Unk_func_00001880_0 {
 struct Unk_func_0000188C_0 {
     u8 pad0[0x4];
     u8 unk4;
+    u8 pad5[0xE];
+    u8 flags13;
 };
 
 struct Unk_func_00001898_0 {
     u8 pad0[0x17];
     u8 unk17;
+    u8 pad18[0xF];
+    u8 flags27;
 };
 
 struct Unk_func_000018A4_0 {
     u8 pad0[0x17];
     u8 unk17;
+    u8 pad18[0xF];
+    u8 flags27;
 };
 
 struct Unk_func_000018CC_0 {
     u8 pad0[0x10];
     s32 unk10;
+    u8 pad14[0xC];
+    s32 unk20;
 };
 
 struct Unk_func_00003B44_temp_v0 {
@@ -265,7 +273,7 @@ struct Unk_func_00006780_0 {
 };
 
 
-s32 func_000001E0(s32 arg0, s32 arg1, s32 *arg2);
+s32 func_000001E0(SceAsfParser *arg0, s32 arg1, s32 *arg2);
 s32 func_00000214(SceAsfParser *arg0, s32 arg1, void ** arg2);
 void func_00000548(SceAsfParser *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00000698(s32, s32, s32, s32);
@@ -313,7 +321,7 @@ s32 func_00001838(struct Unk_func_00001838_0 *arg0);
 s32 func_00001844(struct Unk_func_00001844_0 *arg0);
 s32 func_00001850(struct Unk_func_00001850_0 *arg0);
 s32 func_0000185C(struct Unk_func_0000185C_0 *arg0);
-s32 func_00001868(s32 arg0);
+s32 func_00001868(SceAsfPacket *arg0);
 s32 func_00001874(struct Unk_func_00001874_0 *arg0);
 s32 func_00001880(struct Unk_func_00001880_0 *arg0);
 s32 func_0000188C(struct Unk_func_0000188C_0 *arg0);

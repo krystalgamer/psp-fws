@@ -240,7 +240,7 @@ s32 func_000008C4(s32 arg0, struct Unk_func_000008C4_1 *arg1);
 void func_00000944(s32 arg0, s32 arg1, M2C_UNK arg2);
 void func_00000F18(s32 arg0);
 void func_00001120(struct Unk_func_00001120_0 *arg0);
-void func_00001BBC(s32 arg0, void *arg1);
+void func_00001BBC(s32 arg0, DhuCtx *arg1);
 s32 func_00001CFC(s32 arg0, s32 arg1);
 M2C_UNK func_00001D4C(s32, s32, s32);
 s32 func_00001E18(s32, s32, s32);

@@ -501,12 +501,12 @@ s32 func_00004134(struct Unk_func_00004134_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/libslim", func_0000418C);
 
-void func_000041D4(s32 arg0, s32 arg1, s32 arg2) {
-    sceHVSlim_Library_1A02495A(arg2, func_000095F4(arg0, func_000040FC()), ((SlimNode *)arg0)->sC);
+void func_000041D4(SlimNode *arg0, s32 arg1, s32 arg2) {
+    sceHVSlim_Library_1A02495A(arg2, func_000095F4((s32) arg0, func_000040FC()), arg0->sC);
 }
 
-void func_00004220(s32 arg0, s32 arg1, s32 arg2) {
-    sceHVSlim_Library_1A02495A(func_000095F4(arg0, func_000040FC()), arg2, ((SlimNode *)arg0)->sC);
+void func_00004220(SlimNode *arg0, s32 arg1, s32 arg2) {
+    sceHVSlim_Library_1A02495A(func_000095F4((s32) arg0, func_000040FC()), arg2, arg0->sC);
 }
 
 s32 func_0000426C(s32 arg0) {
@@ -519,10 +519,10 @@ void func_000042A0(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/libslim", func_000042E0);
 
-void func_0000436C(s32 arg0, void *arg1) {
+void func_0000436C(s32 arg0, SlimNode *arg1) {
     void **temp_v0;
 
-    temp_v0 = ((SlimNode *)arg1)->unk8_pp;
+    temp_v0 = arg1->unk8_pp;
     if (temp_v0 != NULL) {
         sceHVSlim_Library_B29BE9CE(temp_v0);
     }
@@ -599,10 +599,10 @@ void func_000046D0(struct Unk_func_000046D0_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/libslim", func_00004700);
 
-void func_00004788(s32 arg0, void *arg1) {
+void func_00004788(s32 arg0, SlimNode *arg1) {
     void **temp_v0;
 
-    temp_v0 = ((SlimNode *)arg1)->unk8_pp;
+    temp_v0 = arg1->unk8_pp;
     if (temp_v0 != NULL) {
         sceHVSlim_Library_B29BE9CE(temp_v0);
     }
@@ -934,15 +934,15 @@ INCLUDE_ASM("nonmatchings/libslim", func_00006974);
 INCLUDE_ASM("nonmatchings/libslim", func_00006954);
 
 #if FW_VERSION != 282
-s32 func_00006A98(void *arg0, s32 arg1, void *arg2) {
+s32 func_00006A98(SlimNode *arg0, s32 arg1, SlimNode *arg2) {
     s32 var_s0;
     s32 var_v0;
 
     var_s0 = arg1;
     sceHVSlim_Library_D611E938(arg2, 0, 0xC);
-    if ((var_s0 != 0) || (var_s0 = ((SlimNode *)arg0)->unk18, var_v0 = 0, (var_s0 != 0))) {
-        ((SlimNode *)arg2)->unk0 = var_s0;
-        ((SlimNode *)arg2)->unk8 = sceHVSlim_Library_440B8F87(arg0, (var_s0 & 0x3FFFFF) * 4, (s32) (arg2 + 4));
+    if ((var_s0 != 0) || (var_s0 = arg0->unk18, var_v0 = 0, (var_s0 != 0))) {
+        arg2->unk0 = var_s0;
+        arg2->unk8 = sceHVSlim_Library_440B8F87(arg0, (var_s0 & 0x3FFFFF) * 4, (s32) ((u8 *)arg2 + 4));
         var_v0 = 1;
     }
     return var_v0;
@@ -951,10 +951,10 @@ s32 func_00006A98(void *arg0, s32 arg1, void *arg2) {
 INCLUDE_ASM("nonmatchings/libslim", func_00006A98);
 #endif
 
-void func_00006B10(s32 arg0, void *arg1) {
+void func_00006B10(s32 arg0, SlimNode *arg1) {
     void **temp_v0;
 
-    temp_v0 = ((SlimNode *)arg1)->unk4;
+    temp_v0 = arg1->unk4;
     if (temp_v0 != NULL) {
         sceHVSlim_Library_B29BE9CE(temp_v0);
     }
@@ -1055,16 +1055,16 @@ void func_000071B4(s32 arg0) {
 }
 
 #if FW_VERSION != 282
-s32 func_000071D0(s32 arg0, s32 arg1) {
+s32 func_000071D0(SlimNode *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
     if (func_00009520((struct Unk_func_00009520_0 *) arg0) != 0) {
-        ((SlimNode *)arg0)->s10 = (s16) ((arg1 + 3) & 0xFFFC);
+        arg0->s10 = (s16) ((arg1 + 3) & 0xFFFC);
         var_v1 = 1;
-        ((SlimNode *)arg0)->unkC = 0;
-        ((SlimNode *)arg0)->s12 = 0;
-        ((SlimNode *)arg0)->unk14 = 0;
+        arg0->unkC = 0;
+        arg0->s12 = 0;
+        arg0->unk14 = 0;
     }
     return var_v1;
 }

@@ -39,10 +39,10 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000015C);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
+void func_0000015C(paf::PhWidget *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    ((paf::PhWidget *) arg0)->UpdateCameras();
+    arg0->UpdateCameras();
 }
 #endif
 
@@ -59,10 +59,10 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000180);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00000180(struct Unk_func_00000180_0 *arg0) {
+void func_00000180(paf::PhWidget *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
-    ((paf::PhWidget *) arg0)->UpdateCameras();
+    arg0->UpdateCameras();
 }
 #endif
 
@@ -195,11 +195,11 @@ void func_000001A4(void) {
     w138C = (ImposeWidget *) D_000014CC->FindWidget(D_0000138C);
     w1398 = (ImposeWidget *) D_000014CC->FindWidget(D_00001398);
     w1380->vfunc58(vec4(vol * 12, 20.0f, 0.0f, 1.0f));
-    ((paf::PhHandler *) w1380)->KillTimerCB(0x1000004);
+    w1380->KillTimerCB(0x1000004);
     w1380->vfunc74(0x17, vec4(0.0f, 0.0f, vol, 1.0f));
     rest = 30 - vol;
     w138C->vfunc58(vec4(rest * 12, 20.0f, 0.0f, 1.0f));
-    ((paf::PhHandler *) w138C)->KillTimerCB(0x1000004);
+    w138C->KillTimerCB(0x1000004);
     w138C->vfunc74(0x17, vec4(0.0f, 0.0f, rest, 1.0f));
     w1378->unk1FE = 1;
     w1378->unk1FF = 1;
@@ -208,7 +208,7 @@ void func_000001A4(void) {
     w1398->unk1FE = 0;
     w1398->unk1FF = 0;
     w1398->UpdateCameras();
-    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+    w1398->KillTimerCB(100);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000001A4);
@@ -317,7 +317,7 @@ void func_000003BC(void) {
     w1398->unk1FE = 0;
     w1398->unk1FF = 0;
     w1398->UpdateCameras();
-    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+    w1398->KillTimerCB(100);
 }
 #endif
 
@@ -395,7 +395,7 @@ void func_0000082C(void) {
     off->unk1FE = 0;
     off->unk1FF = 0;
     off->UpdateCameras();
-    ((paf::PhHandler *) off)->KillTimerCB(100);
+    off->KillTimerCB(100);
 }
 #else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
@@ -560,7 +560,7 @@ void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 
     sceCtrlReadBufferPositive(pad, 1);
     if (pad[1] & 0x2000) {
-        ((paf::PhHandler *) w)->KillTimerCB(100);
+        w->KillTimerCB(100);
         if (fn != NULL) {
             fn(D_000014CC);
         }

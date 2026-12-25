@@ -260,13 +260,13 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000076C);
 #if FW_VERSION == 260
 void func_0000076C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    OpSysIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
         if (temp_v0_2 != NULL) {
-            ((OpSysIface *)temp_v0_2)->op10(0xD);
+            temp_v0_2->op10(0xD);
         }
     }
 }
@@ -275,13 +275,13 @@ void func_0000076C(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000076C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    OpSysIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
         if (temp_v0_2 != NULL) {
-            ((OpSysIface *)temp_v0_2)->op14(0xD);
+            temp_v0_2->op14(0xD);
         }
     }
 }
@@ -290,13 +290,13 @@ void func_0000076C(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000076C(void) {
     s32 temp_v0;
-    void *temp_v0_2;
+    OpSysIface *temp_v0_2;
 
     temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+        temp_v0_2 = (OpSysIface *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1);
         if (temp_v0_2 != NULL) {
-            ((OpSysIface *)temp_v0_2)->op1C(0xC);
+            temp_v0_2->op1C(0xC);
         }
     }
 }
@@ -814,12 +814,12 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000012EC);
 #endif
 
 #if FW_VERSION >= 303
-void func_000012EC(void **arg0) {
-    void *temp_a0;
+void func_000012EC(OpSysIface **arg0) {
+    OpSysIface *temp_a0;
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        ((OpSysIface *)temp_a0)->refCount = (s32) (((OpSysIface *)temp_a0)->refCount + 1);
+        temp_a0->refCount = (s32) (temp_a0->refCount + 1);
     }
 }
 #endif
