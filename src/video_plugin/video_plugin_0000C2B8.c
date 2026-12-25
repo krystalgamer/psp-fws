@@ -773,22 +773,22 @@ void func_0000D56C(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
     s32 temp_v0_4;
-    void **temp_v0;
-    void **temp_v0_2;
-    void **temp_v0_3;
+    VideoPluginVt **temp_v0;
+    VideoPluginVt **temp_v0_2;
+    VideoPluginVt **temp_v0_3;
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
-    if (((s32 (*)(void **, void *))((VideoPluginVt150P4 *)(*temp_v0))->fnFC)(temp_v0, &sp0) != 0) {
+    if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
 
     } else {
         temp_v0_2 = arg0->iface08;
-        if (((s32 (*)(void **, s32, s32 *))((VideoPluginVt150P4 *)(*temp_v0_2))->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
                 temp_v0_3 = arg0->iface08;
-                if (((s32 (*)(void **, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*temp_v0_3))->fn7C)(temp_v0_3, 2, 1) == 0) {
+                if (((s32 (*)(VideoPluginVt **, M2C_UNK, M2C_UNK))(*temp_v0_3)->fn7C)(temp_v0_3, 2, 1) == 0) {
                     temp_v0_4 = arg0->unk14;
                     if (temp_v0_4 == 0) {
                         arg0->unk40 = 1;
@@ -1500,22 +1500,22 @@ void func_0000E62C(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
     s32 temp_v0_4;
-    void **temp_v0;
-    void **temp_v0_2;
-    void **temp_v0_3;
+    VideoPluginVt **temp_v0;
+    VideoPluginVt **temp_v0_2;
+    VideoPluginVt **temp_v0_3;
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
-    if (((s32 (*)(void **, void *))((VideoPluginVt150P4 *)(*temp_v0))->fnFC)(temp_v0, &sp0) != 0) {
+    if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
 
     } else {
         temp_v0_2 = arg0->iface08;
-        if (((s32 (*)(void **, s32, s32 *))((VideoPluginVt150P4 *)(*temp_v0_2))->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
                 temp_v0_3 = arg0->iface08;
-                if (((s32 (*)(void **, M2C_UNK))((VideoPluginVt *)(*temp_v0_3))->fn6C)(temp_v0_3, 1) == 0) {
+                if (((s32 (*)(VideoPluginVt **, M2C_UNK))(*temp_v0_3)->fn6C)(temp_v0_3, 1) == 0) {
                     temp_v0_4 = arg0->unk14;
                     if (temp_v0_4 == 0) {
 
@@ -1548,22 +1548,22 @@ void func_0000E770(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
     s32 temp_v0_4;
-    void **temp_v0;
-    void **temp_v0_2;
-    void **temp_v0_3;
+    VideoPluginVt **temp_v0;
+    VideoPluginVt **temp_v0_2;
+    VideoPluginVt **temp_v0_3;
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
-    if (((s32 (*)(void **, void *))((VideoPluginVt150P4 *)(*temp_v0))->fnFC)(temp_v0, &sp0) != 0) {
+    if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
 
     } else {
         temp_v0_2 = arg0->iface08;
-        if (((s32 (*)(void **, s32, s32 *))((VideoPluginVt150P4 *)(*temp_v0_2))->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
                 temp_v0_3 = arg0->iface08;
-                if (((s32 (*)(void **, M2C_UNK))((VideoPluginVt *)(*temp_v0_3))->fn78)(temp_v0_3, 1) == 0) {
+                if (((s32 (*)(VideoPluginVt **, M2C_UNK))(*temp_v0_3)->fn78)(temp_v0_3, 1) == 0) {
                     temp_v0_4 = arg0->unk14;
                     if (temp_v0_4 == 0) {
 

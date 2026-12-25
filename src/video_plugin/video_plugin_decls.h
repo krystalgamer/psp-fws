@@ -2407,7 +2407,7 @@ typedef struct VideoThumbCtx {
 
 typedef struct VideoPlayerCtrl {
     u8 pad0[8];
-    void **iface08;
+    VideoPluginVt **iface08;
     u8 padC[8];
     s32 unk14;
     u8 pad18[8];
