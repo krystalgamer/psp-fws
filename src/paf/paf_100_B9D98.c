@@ -417,11 +417,21 @@ INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BA3D0);
 #endif
 struct ObjBA8C0 {
     char pad0[0xC];
-    s32 f0C;
+    u8 *f0C;
     union { s32 f10; u16 w10; };
     union { s32 f14; u16 w14; };
 };
-struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
+/* the PSP SDK's SceFontGlyphImage */
+struct ParBA8C0 {
+    s32 kind;
+    s32 x64;        /* 26.6 */
+    s32 y64;
+    u16 width;
+    u16 height;
+    u16 pitch;
+    u16 pad12;
+    u8 *buf;
+};
 struct SizeBA7DC { u16 w; u16 h; };
 extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
 struct GlyphObj_BC96C;
@@ -502,8 +512,8 @@ extern "C" s32 func_000BA850(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
     out->h = h;
     return 0;
 }
-extern "C" void func_000BCE0C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
-extern "C" void func_000BD15C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
+extern "C" void func_000BCE0C(u8 *, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
+extern "C" s32 func_000BD15C(u8 *, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
 extern "C" s32 func_000BA8C0(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
     s32 ret;
     if (o == 0) {
@@ -524,13 +534,13 @@ extern "C" s32 func_000BA8C0(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
     }
     switch (p->kind) {
     case 0:
-        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->width, p->height);
     case 1:
     case 3:
     case 4:
         break;
     case 2:
-        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->width, p->height);
         return 0;
     }
     return 0;
@@ -556,13 +566,13 @@ extern "C" s32 func_000BA9C4(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
     }
     switch (p->kind) {
     case 0:
-        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->width, p->height);
     case 1:
     case 3:
     case 4:
         break;
     case 2:
-        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->width, p->height);
         return 0;
     }
     return 0;
@@ -586,10 +596,10 @@ extern "C" s32 func_000BAAC8(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32
     if (y + h == 0) {
         return ret;
     }
-    if (x >= p->wC) {
+    if (x >= p->width) {
         return ret;
     }
-    if (y < p->wE) {
+    if (y < p->height) {
         ret = func_000BC530(o, id, 0);
         if (ret != 0) {
             return ret;
@@ -634,10 +644,10 @@ extern "C" s32 func_000BAC4C(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32
     if (y + h == 0) {
         return ret;
     }
-    if (x >= p->wC) {
+    if (x >= p->width) {
         return ret;
     }
-    if (y < p->wE) {
+    if (y < p->height) {
         ret = func_000BC96C((GlyphObj_BC96C *)o, id, p);
         if (ret != 0) {
             return ret;
@@ -1979,7 +1989,75 @@ done_ok:
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BC96C);
 #endif
 INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BCE0C);
-INCLUDE_ASM("nonmatchings/paf_100_B9D98", func_000BD15C);
+
+/* adds an 8 bit glyph to an 8 bit image with sub-pixel x position.
+   Both slips are in the original: the right edge is compared with the height, and the
+   left edge test uses `top` */
+extern "C" s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, ParBA8C0 *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH) {
+    u32 hi, c;
+    s32 y0 = img->y64 >> 6;
+    s32 frac = img->x64 % 64;
+    s32 x0 = img->x64 >> 6;
+    u8 *d = img->buf;
+    d += y0 * img->pitch + x0;
+    u8 *dst = d;
+    if (frac < 0) {
+        frac += 64;
+    }
+    s32 bottom = clipY + clipH;
+    s32 top = clipY < 0 ? 0 : clipY;
+    if (img->height < (u32) bottom) {
+        bottom = img->height;
+    }
+    s32 right = clipX + clipW > img->height ? img->width : clipX + clipW;
+    for (s32 row = 0; row < srcH; row++) {
+        u8 *s = src;
+        d = dst;
+        if (y0 + row >= top && y0 + row < bottom) {
+            for (s32 col = 0; col < srcW; col++) {
+                if (x0 + col >= top && x0 + col < right) {
+                    c = *s++;
+                    c |= c << 4;
+                    hi = (frac * c) >> 6;
+                    u32 v = *d + (c - hi);
+                    if (v > 0xFF) {
+                        v = 0xFF;
+                    }
+                    *d++ = v;
+                    if (x0 + col + 1 < img->width) {
+                        hi += *d;
+                        if (hi > 0xFF) {
+                            hi = 0xFF;
+                        }
+                        *d = hi;
+                    }
+                } else if (x0 + col >= right) {
+                    break;
+                } else if (x0 + col + 1 >= img->width) {
+                    break;
+                } else {
+                    c = *s++;
+                    d++;
+                    c |= c << 4;
+                    hi = (frac * c) >> 6;
+                    if (x0 + col + 1 >= 0 && x0 + col + 1 < img->width) {
+                        hi += *d;
+                        if (hi > 0xFF) {
+                            hi = 0xFF;
+                        }
+                        *d = hi;
+                    }
+                }
+            }
+        } else if (y0 + row >= bottom) {
+            break;
+        }
+        src += srcW;
+        dst += img->pitch;
+    }
+    return 0;
+}
+
 #if FW_VERSION == 100
 extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n);
 struct GlyphRef_BD364 {
