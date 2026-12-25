@@ -1359,7 +1359,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
 #if FW_VERSION < 150
 void func_000020B8(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.7f));
-    func_00001BB0(((PhotoObj *)w)->unk04, 0.6f);
+    func_00001BB0((s32) w->name, 0.6f);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
@@ -2749,7 +2749,7 @@ Class_0002F000::~Class_0002F000() {
             operator delete[]((void *) temp_v0);
             var_v1 = this->unk38;
         }
-        s32 temp_v0_2 = ((PhotoObj *)var_v1)->unk04;
+        s32 temp_v0_2 = var_v1[1];
         if (temp_v0_2 != 0) {
             operator delete[]((void *) temp_v0_2);
         }
@@ -2801,7 +2801,7 @@ Class_0002EFC8::~Class_0002EFC8() {
         if (temp_v0 != 0) {
             operator delete[]((void *) temp_v0);
         }
-        s32 temp_v0_2 = ((PhotoObj *)this->unk3C)->unk04;
+        s32 temp_v0_2 = this->unk3C[1];
         if (temp_v0_2 != 0) {
             operator delete[]((void *) temp_v0_2);
         }
