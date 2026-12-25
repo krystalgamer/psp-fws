@@ -665,7 +665,33 @@ s32 func_00009418(s32 idx, GameItemDetail *out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009418);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000094D4(s32 idx)
+{
+    char buf[0x40];
+    s32 ret = func_00008940(idx);
+
+    if (ret != 0) {
+        goto err;
+    }
+    func_00008BB0(idx);
+    sce_paf_private_sprintf(buf, D_000122A0, D_0001222C, D_000116D8_v100[idx]->info);
+    ret = func_00008DC8(buf);
+    if (ret == 0) {
+        ret = func_00008D30(idx);
+        if (ret == 0) {
+            return 0;
+        }
+        ret = 0x801085E6;
+        goto err;
+    }
+    ret = 0x801085E5;
+err:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000094D4);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00009574(s32 idx, s32 *out)

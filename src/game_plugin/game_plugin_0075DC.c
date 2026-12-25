@@ -4,10 +4,10 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
-/* this unit's instance of the paf smart pointer for Rc_00008020 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef();
-template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p);
-template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p);
+/* this unit's instance of the paf smart pointer for paf::SurfaceCLUT (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::SurfaceCLUT>::AddRef();
+template <> paf::SurfaceRCPtr<paf::SurfaceCLUT>::SurfaceRCPtr(paf::SurfaceCLUT *p);
+template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceCLUT>::operator=(paf::SurfaceCLUT *p);
 
 #if FW_VERSION >= 282
 void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
@@ -344,7 +344,93 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BE4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006C00);
+/* loads the image file `path` into a new surface */
+s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path)
+{
+    s32 ret;
+    SceIoStat st;
+
+    ret = sceIoGetstat(path.CStr(), &st);
+    if (ret != 0) {
+        *out = 0;
+        return -1;
+    }
+    void *buf = sce_paf_private_malloc((u32) st.st_size);
+    ret = sceIoOpen(path.CStr(), 1, 0x1FF);
+    s32 fd = ret;
+    if (fd < 0) {
+        sce_paf_private_free(buf);
+        *out = 0;
+        return -1;
+    }
+    ret = sceIoRead(fd, buf, (u32) st.st_size);
+    if (ret == (s32) st.st_size) {
+        sceIoClose(fd);
+        paf::Image *img = paf::Image::Open(buf, (u32) st.st_size, 0, (paf::ImageFormat) 1);
+        if (img == 0) {
+            sce_paf_private_free(buf);
+            *out = 0;
+            return -1;
+        }
+        img->Load(true);
+        paf::ImageAttr *attr = &img->attr;
+        paf::ImageExtent ext = img->GetExtent();
+        paf::Image::ImageBuffer image = img->ToBuffer(true);
+        u16 align = attr->align;
+        void *mem = ::operator new(sizeof(paf::Surface));
+        paf::SurfacePool *pool = D_0001157C.view->unk1B4;
+        ImageMode mode = attr->mode;
+        paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                                      false, img->GetBufferSize().h);
+
+        *out = surf;
+        paf::Surface *s = out->ptr;
+        bool ok = s != 0;
+        if (ok) {
+            ImageOrder order = attr->order;
+            s32 pitch = (s->PixelsToBytes(ext.w) + align - 1) / align * align;
+
+            s->Copy(0, image.ptr, order, pitch);
+        }
+        if ((u32) (attr->mode - 4) < 4) {
+            paf::Image::ImageBuffer clutData = img->ToCLUTBuffer(true);
+
+            if (clutData.ptr != 0) {
+                paf::SurfaceRCPtr<paf::SurfaceCLUT> clut(0);
+
+                switch (img->clutMode) {
+                case 0:
+                case 1:
+                case 2: {
+                    void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                    clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 1);
+                    break;
+                }
+                case 3: {
+                    void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                    clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 2);
+                    break;
+                }
+                }
+                if (clut.ptr != 0) {
+                    clut.ptr->Copy(clutData.ptr);
+                }
+                out->ptr->AttachCLUT(clut);
+            }
+        }
+        if (img != 0) {
+            img->UnLoad();
+            delete img;
+        }
+        sce_paf_private_free(buf);
+        return 0;
+    } else {
+        sceIoClose(fd);
+        sce_paf_private_free(buf);
+        *out = 0;
+        return -1;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -358,129 +444,63 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CCA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
 #elif FW_VERSION == 100
-struct Buf7AF4 { void *ptr; u32 size; };
-struct ImgExt7AF4 {
-    s32 w; s32 h;
-};
-struct ImgExtL7AF4 { long w; long h; };
-struct ImgRect7AF4 {
-    s32 x; s32 y; long w; long h;
-};
-struct ImgAttr7AF4 {
-    ImgExt7AF4 ext;
-    u8 pad8[0x30];
-    ImageMode mode38;
-    s32 order3C;
-    u8 pad40[8];
-    u16 align48;
-};
-struct Img7AF4 : public paf::Image {
-    u8 pad0[4];
-    ImgRect7AF4 rect4;
-    u8 pad14[0x18];
-    ImgAttr7AF4 attr2C;
-    u8 pad76[4];
-    s32 clutMode7C;
-};
-
-struct Global7AF4 {
-    u32 pad0;
-    struct { u8 pad0[0x1B4]; void *pool1B4; } *fw4;
-};
-
-struct Rc7AF4 {
-    virtual void v0();
-    virtual void v4();
-    s32 ref;
-};
-
-struct ClutPtr7AF4 {
-    Rc7AF4 *p;
-    ClutPtr7AF4(Rc_00008020 *x) {
-        new (this) paf::SurfaceRCPtr<Rc_00008020>(x);
-    }
-    ~ClutPtr7AF4() {
-        if (p != 0) {
-            if (--p->ref <= 0) {
-                p->v4();
-            }
-        }
-    }
-    void operator=(Rc_00008020 *x) {
-        *(paf::SurfaceRCPtr<Rc_00008020> *)this = x;
-    }
-};
-
-extern "C" s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *outSurf, void *buf, u32 size) {
-    Img7AF4 *img = (Img7AF4 *)paf::Image::Open(buf, size, 0, (paf::ImageFormat)1);
+/* loads the image in `buf` into a new surface */
+s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
+{
+    paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
     if (img == 0) {
-        *outSurf = 0;
+        *out = 0;
         return -1;
     }
     img->Load(true);
-    ImgAttr7AF4 *attr = &img->attr2C;
-    ImgExt7AF4 ext;
-    { ImgExt7AF4 t = attr->ext; ext = t; }
-    paf::Image::ImageBuffer b = img->ToBuffer(true);
-    u16 align = attr->align48;
-    paf::Surface *surf = (paf::Surface *)operator new(0x78);
-    ImgRect7AF4 *sub4 = &img->rect4;
-    ImgExt7AF4 w1;
-    { ImgExt7AF4 w2 = attr->ext; w1 = w2; }
-    ImgExt7AF4 h1, h2;
-    ImgExtL7AF4 r1, r2;
-    void *pool;
-    ImageMode mode;
-    pool = ((Global7AF4 *)&D_0001157C)->fw4->pool1B4;
-    mode = attr->mode38;
-    h2 = attr->ext; h1 = h2;
-    r2.w = sub4->w; r2.h = sub4->h; r1 = r2;
-    new (surf) paf::Surface(
-        (paf::SurfacePool *)pool,
-        w1.w,
-        h1.h,
-        mode,
-        (ImageOrder)2,
-        false,
-        r1.h);
-    *outSurf = surf;
-    paf::Surface *s = *(paf::Surface **)outSurf;
-    if (__builtin_expect(s != 0, 0)) {
-        s32 order = attr->order3C;
-        s32 rowBytes = s->PixelsToBytes(ext.w);
-        s32 pitch = ((rowBytes + align - 1) / align) * align;
-        s->Copy(0, b.ptr, (ImageOrder)order, pitch);
+    paf::ImageAttr *attr = &img->attr;
+    paf::ImageExtent ext = img->GetExtent();
+    paf::Image::ImageBuffer image = img->ToBuffer(true);
+    u16 align = attr->align;
+    void *mem = ::operator new(sizeof(paf::Surface));
+    paf::SurfacePool *pool = D_0001157C.view->unk1B4;
+    ImageMode mode = attr->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                                  false, img->GetBufferSize().h);
+
+    *out = surf;
+    paf::Surface *s = out->ptr;
+    bool ok = s != 0;
+    if (ok) {
+        ImageOrder order = attr->order;
+        s32 pitch = (s->PixelsToBytes(ext.w) + align - 1) / align * align;
+
+        s->Copy(0, image.ptr, order, pitch);
     }
-    if ((u32)(attr->mode38 - 4) < 4) {
-        paf::Image::ImageBuffer cb = img->ToCLUTBuffer(true);
-        if (cb.ptr != 0) {
-            ClutPtr7AF4 clut(0);
-            switch (img->clutMode7C) {
-                case 0:
-                case 1:
-                case 2: {
-                    Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
-                    new (c) paf::SurfaceCLUT((paf::SurfacePool *)((Global7AF4 *)&D_0001157C)->fw4->pool1B4, (ImageMode)img->clutMode7C, cb.size >> 1);
-                    clut = c;
-                    break;
-                }
-                case 3: {
-                    Rc_00008020 *c = (Rc_00008020 *)operator new(0x28);
-                    new (c) paf::SurfaceCLUT((paf::SurfacePool *)((Global7AF4 *)&D_0001157C)->fw4->pool1B4, (ImageMode)img->clutMode7C, cb.size >> 2);
-                    clut = c;
-                    break;
-                }
+    if ((u32) (attr->mode - 4) < 4) {
+        paf::Image::ImageBuffer clutData = img->ToCLUTBuffer(true);
+
+        if (clutData.ptr != 0) {
+            paf::SurfaceRCPtr<paf::SurfaceCLUT> clut(0);
+
+            switch (img->clutMode) {
+            case 0:
+            case 1:
+            case 2: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 1);
+                break;
             }
-            if (clut.p != 0) {
-                ((paf::SurfaceCLUT *)clut.p)->Copy(cb.ptr);
+            case 3: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 2);
+                break;
             }
-            (*(paf::Surface **)outSurf)->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+            }
+            if (clut.ptr != 0) {
+                clut.ptr->Copy(clutData.ptr);
+            }
+            out->ptr->AttachCLUT(clut);
         }
     }
     if (img != 0) {
         img->UnLoad();
-        img->paf::Image::~Image();
-        operator delete(img);
+        delete img;
     }
     return 0;
 }
@@ -512,11 +532,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D118);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D20C);
 #endif
 
-template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p) : ptr(p) {
+template <> paf::SurfaceRCPtr<paf::SurfaceCLUT>::SurfaceRCPtr(paf::SurfaceCLUT *p) : ptr(p) {
     AddRef();
 }
 
-template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p) {
+template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceCLUT>::operator=(paf::SurfaceCLUT *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;
@@ -527,7 +547,7 @@ template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::oper
     return *this;
 }
 
-template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::SurfaceCLUT>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }
