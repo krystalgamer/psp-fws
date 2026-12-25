@@ -1257,13 +1257,6 @@ struct uio {
     s32 uio_resid;
 };
 s32 _sce_pspnet_uiomove(void *cp, s32 n, struct uio *uio);
-union mbuf_dat_so {
-    struct {
-        struct ifnet *rcvif;
-        s32 len;
-    } pkthdr;
-    char databuf[16];
-};
 static __inline u32 ulmin_sosend(u32 a, u32 b) { return a < b ? a : b; }
 #define snderr(errno) { error = (errno); _sce_pspnet_splunlock(s); goto release; }
 
@@ -1371,7 +1364,7 @@ nopages:
                 resid = uio->uio_resid;
                 m->m_len = len;
                 *mp = m;
-                ((union mbuf_dat_so *)&top->m_pkthdr)->pkthdr.len = *(long *)&top->m_pkthdr.len + len;
+                top->m_pkthdr.len += len;
                 if (error)
                     goto release;
                 mp = &m->m_next;

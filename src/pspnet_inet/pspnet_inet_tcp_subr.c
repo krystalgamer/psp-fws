@@ -2646,8 +2646,7 @@ void func_00024FB0(struct ifnet *ifp, struct mbuf *m) {
     struct sppp *sp = (struct sppp *)ifp;
 
     if (ifp->if_flags & IFF_UP) {
-        struct sce_pkthdr *ph = (struct sce_pkthdr *)&m->m_pkthdr;
-        ifp->if_data.ifi_ibytes += (u32)(ph->len + sp->pp_framebytes);
+        ifp->if_data.ifi_ibytes += m->m_pkthdr.len + sp->pp_framebytes;
     }
 
     if (m->m_pkthdr.len <= 4) {
@@ -2884,7 +2883,7 @@ void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void 
     if ((ifp->if_flags & 0x400) == 0) {
         (*ifp->if_start)(ifp);
     }
-    ifp->if_data.ifi_obytes += (u32)(m->m_pkthdr.len + sp->pp_framebytes);
+    ifp->if_data.ifi_obytes += m->m_pkthdr.len + sp->pp_framebytes;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025638);
@@ -3655,15 +3654,6 @@ void func_00026F58(struct sppp *sp, struct mbuf *m) {
 }
 
 #if FW_VERSION == 100
-union mbuf_pkthdr_auth {
-    struct {
-        struct ifnet *rcvif;
-        s32 len;
-        void *aux;
-    } pkthdr;
-    char databuf[16];
-};
-#define MPKTHDR_AUTH(m) (((union mbuf_pkthdr_auth *)&(m)->m_pkthdr)->pkthdr)
 
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ...) {
     struct ifnet *ifp = &sp->pp_if;
@@ -3720,7 +3710,7 @@ void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ..
     }
     __builtin_va_end(ap);
 
-    MPKTHDR_AUTH(m).len = hlen + len + 4;
+    m->m_pkthdr.len = hlen + len + 4;
     m->m_len = hlen + len + 4;
     nlen = htons((u16)(len + 4));
     memcpy(lenp, &nlen, 2);
@@ -3742,7 +3732,7 @@ void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ..
     if ((ifp->if_flags & 0x400) == 0) {
         (*ifp->if_start)(ifp);
     }
-    ifp->if_data.ifi_obytes += MPKTHDR_AUTH(m).len + 3;
+    ifp->if_data.ifi_obytes += m->m_pkthdr.len + 3;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026FF4);

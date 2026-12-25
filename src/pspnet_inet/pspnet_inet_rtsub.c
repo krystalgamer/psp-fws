@@ -860,7 +860,73 @@ s32 func_0000E928(struct rtentry *rt, void *v){
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000EACC);
+s32 func_0000EACC(s32 af, struct walkarg *w, s32 type)
+{
+	struct ifnet *ifp;
+	struct ifaddr *ifa;
+	struct rt_addrinfo info;
+	int error = 0;
+	TAILQ_HEAD(, ifnet) ifnet;
+	int len;
+
+	_sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+	bzero_i(&info, sizeof(info));
+	for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+		if (w->w_arg && w->w_arg != ifp->if_index)
+			continue;
+		ifa = ifp->if_addrlist.tqh_first;
+		info.rti_info[RTAX_IFP] = ifa->ifa_addr;
+		switch (type) {
+		case NET_RT_IFLIST:
+			error = func_0000DF08(RTM_IFINFO, &info, 0, w, &len);
+			break;
+		}
+		if (error)
+			return (error);
+		info.rti_info[RTAX_IFP] = 0;
+		if (w->w_where && w->w_tmem && w->w_needed <= 0) {
+			switch (type) {
+			case NET_RT_IFLIST: {
+				struct if_msghdr *ifm;
+
+				ifm = (struct if_msghdr *)w->w_tmem;
+				ifm->ifm_index = ifp->if_index;
+				ifm->ifm_flags = ifp->if_flags;
+				ifm->ifm_data = ifp->if_data;
+				ifm->ifm_addrs = info.rti_addrs;
+				bcopy(ifm, w->w_where, len);
+				w->w_where += len;
+				break;
+			}
+			}
+		}
+		goto next;
+		while (ifa != 0) {
+			if (af && af != ifa->ifa_addr->sa_family)
+				goto next;
+			info.rti_info[RTAX_IFA] = ifa->ifa_addr;
+			info.rti_info[RTAX_NETMASK] = ifa->ifa_netmask;
+			info.rti_info[RTAX_BRD] = ifa->ifa_dstaddr;
+			if ((error = func_0000DF08(RTM_NEWADDR, &info, 0, w, &len)))
+				return (error);
+			if (w->w_where && w->w_tmem && w->w_needed <= 0) {
+				struct ifa_msghdr *ifam;
+
+				ifam = (struct ifa_msghdr *)w->w_tmem;
+				ifam->ifam_index = ifa->ifa_ifp->if_index;
+				ifam->ifam_flags = ifa->ifa_flags;
+				ifam->ifam_metric = ifa->ifa_metric;
+				ifam->ifam_addrs = info.rti_addrs;
+				bcopy(w->w_tmem, w->w_where, len);
+				w->w_where += len;
+			}
+next:
+			ifa = ifa->ifa_list.tqe_next;
+		}
+		info.rti_info[RTAX_IFA] = info.rti_info[RTAX_NETMASK] = info.rti_info[RTAX_BRD] = 0;
+	}
+	return (0);
+}
 
 s32 raw_attach(struct socket *so, s32 proto) {
     struct rawcb *rp = (struct rawcb *)so->so_pcb;
