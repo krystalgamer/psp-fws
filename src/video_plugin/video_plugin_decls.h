@@ -2463,6 +2463,40 @@ struct PageCtl {
     s32 w20;
     s32 unk24;
     s32 unk28;
+    s32 IsOpen();
+    void Activate() {
+        if (IsOpen() == 0) {
+            v5();
+            if (view != 0 && page != 0) {
+                view->PageActivate(page);
+            }
+        }
+    }
+    void Open() {
+        if (!opened) {
+            if (view != 0 && page != 0) {
+                view->PageOpen(page, 0, 0);
+            }
+            opened = true;
+            v3();
+        }
+        if (b18) {
+            Activate();
+        }
+    }
+    void Show() {
+        if (opened) {
+            paf::PhWidget *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->unk1FE = 1;
+                w->unk1FF = 1;
+                w->UpdateCameras();
+                if (b18) {
+                    Activate();
+                }
+            }
+        }
+    }
 };
 
 struct VideoMainPage : public PageCtl {
@@ -3495,7 +3529,11 @@ extern s32 D_00045A58;
 extern s32 D_00045A5C;
 extern s32 D_00045A60;
 extern u8 D_00045A70;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern PageCtl *D_00045A74;
+#else
 extern s32 D_00045A74;
+#endif
 extern s32 D_00045A78;
 #ifdef __cplusplus
 extern PageCtl *D_00045A80;
@@ -3843,7 +3881,11 @@ s32 func_0000A3EC(void);
 s32 func_0000A424(s32 arg0);
 void func_0000AD98(void);
 void func_0000AEA4(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000AF6C(PageCtl *);
+#else
 void func_0000AF6C(char *);
+#endif
 void func_0000B010(s32 arg0, VideoStateObj *arg1);
 s32 func_0000B130(VideoStateObj *arg0);
 s32 func_0000B160(s32, s32);

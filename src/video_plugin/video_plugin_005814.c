@@ -1758,26 +1758,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 #endif
 
 
-extern "C" void func_0000AF6C(char *a) {
-    paf::PhWidget *o = *(paf::PhWidget **)(a + 0x24);
+extern "C" void func_0000AF6C(PageCtl *a) {
+    paf::PhWidget *o = (paf::PhWidget *)a->unk24;
     if (__builtin_expect(o != 0, 0)) {
-        ((char *)o)[0x1FE] = 0;
-        ((char *)o)[0x1FF] = 0;
+        o->unk1FE = 0;
+        o->unk1FF = 0;
         o->UpdateCameras();
     }
-    o = *(paf::PhWidget **)(a + 0x28);
+    o = (paf::PhWidget *)a->unk28;
     if (__builtin_expect(o != 0, 0)) {
-        ((char *)o)[0x1FE] = 0;
-        ((char *)o)[0x1FF] = 0;
+        o->unk1FE = 0;
+        o->unk1FF = 0;
         o->UpdateCameras();
     }
-    o = *(paf::PhWidget **)(a + 0x50);
+    o = *(paf::PhWidget **)((char *)a + 0x50);
     if (__builtin_expect(o != 0, 0)) {
-        ((char *)o)[0x1FE] = 0;
-        ((char *)o)[0x1FF] = 0;
+        o->unk1FE = 0;
+        o->unk1FF = 0;
         o->UpdateCameras();
     }
-    o = *(paf::PhWidget **)(a + 0x14);
+    o = a->w14;
     if (__builtin_expect(o != 0, 0)) o->KillTimerCB(0x3000002);
 }
 

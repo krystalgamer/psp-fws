@@ -196,13 +196,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 
 s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 
-extern "C" void func_00029910(s32 *obj, const char *path);
-
 extern "C" s32 func_0002951C(s32 a) {
-    s32 *t = (s32 *)operator new(0x138);
-    func_00029910((s32 *) t, a);
-    s32 *o = t;
-    if (*o != 0) {
+    Mp4PlaylistMgr *t = (Mp4PlaylistMgr *)operator new(0x138);
+    t->Method_29910((const char *)a);
+    Mp4PlaylistMgr *o = t;
+    if (o->err != 0) {
         func_00029C38((s32)o);
         operator delete(o);
         o = 0;
@@ -367,53 +365,52 @@ fail:
     func_00029BB8((s32)this);
 }
 
-extern "C" void func_00029910(s32 *obj, const char *path) {
-    u8 *b = (u8 *)obj;
-    new ((void *)(b + 0x10C)) Class_00043F60();
-    new ((void *)(b + 0x118)) Class_00043F50();
-    new ((void *)(b + 0x124)) Class_00043F40();
-    func_0002E110((VideoStateObj *)(b + 4));
-    *obj = 0;
-    if (__builtin_expect((*obj = func_0002E144(path, b + 4)) != 0, 0)) {
+void Mp4PlaylistMgr::Method_29910(const char *path) {
+    new ((void *)&list10C) Class_00043F60();
+    new ((void *)&list118) Class_00043F50();
+    new ((void *)&list124) Class_00043F40();
+    func_0002E110((VideoStateObj *)pad4);
+    err = 0;
+    if (__builtin_expect((err = func_0002E144(path, pad4)) != 0, 0)) {
         goto fail;
     }
-    if (__builtin_expect((*obj = ((Mp4PlaylistMgr *)obj)->Method_29694()) != 0, 0)) {
+    if (__builtin_expect((err = Method_29694()) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)(b + 4), (char *)(b + 0x130));
-    if (sce_paf_private_memcmp(b + 0x130, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp(b + 0x130, D_00043C04, 4) != 0) {
-        *obj = 3;
+    func_0002E3B8((s32 *)pad4, (char *)((u8 *)this + 0x130));
+    if (sce_paf_private_memcmp((u8 *)this + 0x130, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp((u8 *)this + 0x130, D_00043C04, 4) != 0) {
+        err = 3;
         goto fail;
     }
     s32 count;
-    if (__builtin_expect((*obj = func_0002E3F8((VideoStateObj *)(b + 4), &count)) != 0, 0)) {
+    if (__builtin_expect((err = func_0002E3F8((VideoStateObj *)pad4, &count)) != 0, 0)) {
         goto fail;
     }
     for (s32 i = 0; i < count; i++) {
         u8 *p = (u8 *)::operator new(0x310);
         func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
         new ((void *)(p + 0x304)) Class_00043828();
-        if ((*obj = func_0002E408(b + 4, i, p)) != 0) {
+        if ((err = func_0002E408(pad4, i, p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
         }
-        if ((*obj = ((Mp4PlaylistMgr *)obj)->Method_29320(p)) != 0) {
+        if ((err = Method_29320(p)) != 0) {
             if (__builtin_expect(p != 0, 0)) {
                 func_000291A0((Mp4PlaylistEntry *)p);
                 ::operator delete(p);
             }
             goto fail;
         }
-        func_0002A9F4((PsLL *)(b + 0x118), (s32)p);
+        func_0002A9F4(&list118, (s32)p);
     }
-    *obj = 0;
+    err = 0;
     return;
 fail:
-    func_00029BB8((s32)obj);
+    func_00029BB8((s32)this);
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
