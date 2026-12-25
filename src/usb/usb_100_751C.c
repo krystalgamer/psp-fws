@@ -493,28 +493,28 @@ SceUsbdDriver *func_000082A4(SceUsbdDriver *list, SceUsbdDriver **prev, const ch
     return list;
 }
 
-void *func_00008334(void *arg0, void *arg1) {
-    UsbReqNode *temp_a0;
-    void *temp_a2;
-    void *var_v0;
-    UsbReqNode *var_v1;
+SceUsbdDriver *func_00008334(SceUsbdDriver *arg0, SceUsbdDriver *arg1) {
+    SceUsbdDriver *temp_a0;
+    SceUsbdDriver *temp_a2;
+    SceUsbdDriver *var_v0;
+    SceUsbdDriver *var_v1;
 
     var_v0 = arg0;
     if (arg0 != NULL) {
-        var_v1 = ((UsbReqNode *)arg0)->next;
+        var_v1 = arg0->link;
         if (var_v1 == NULL) {
-            ((UsbReqNode *)arg0)->next = (UsbReqNode *)arg1;
+            arg0->link = arg1;
         } else {
             do {
-                temp_a2 = var_v1->next;
+                temp_a2 = var_v1->link;
                 temp_a0 = var_v1;
                 var_v1 = temp_a2;
             } while (temp_a2 != NULL);
-            temp_a0->next = (UsbReqNode *)arg1;
+            temp_a0->link = arg1;
             var_v0 = temp_a0;
         }
     }
-    ((UsbReqNode *)arg1)->next = 0;
+    arg1->link = 0;
     return var_v0;
 }
 
