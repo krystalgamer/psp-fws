@@ -561,7 +561,64 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000758);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A14);
+extern "C" Str_00000EA0 scePaf_8860B0FD(const paf::View::Argument &arg); /* its string form */
+
+/* the string inside a view argument (paf.h only has its bytes) is destroyed by hand */
+static inline void destroyArg(paf::View::Argument &arg)
+{
+    Str_00000EA0 &s = *(Str_00000EA0 *) arg.str;
+
+    s.~Str_00000EA0();
+}
+static inline Str_00000EA0 getArgStr(paf::View *view, const char *name)
+{
+    paf::View::Argument arg = view->GetArg(name);
+    Str_00000EA0 val = scePaf_8860B0FD(arg);
+
+    destroyArg(arg);
+    return val;
+}
+/* the plugin was started with a PBP/SFO in memory: take them from the view's arguments */
+extern "C" void func_00000A14(paf::View *view)
+{
+    Str_00000EA0 path = getArgStr(view, "path");
+
+    if (path.len != 0) {
+        sce_paf_private_snprintf(&D_000115D8, 0x80, path.CStr());
+    }
+    {
+        paf::View::Argument arg = view->GetArg("pbp_size");
+
+        D_00011658 = arg;
+        destroyArg(arg);
+    }
+    {
+        paf::View::Argument arg = view->GetArg("pbp_buffer");
+
+        D_0001165C = (u8 *) (s32) arg;
+        destroyArg(arg);
+    }
+    {
+        paf::View::Argument arg = view->GetArg("sfo_size");
+
+        D_00011660 = arg;
+        destroyArg(arg);
+    }
+    {
+        paf::View::Argument arg = view->GetArg("sfo_buffer");
+
+        D_00011664_v100 = arg;
+        destroyArg(arg);
+    }
+    {
+        paf::View::Argument arg = view->GetArg("callback");
+
+        D_00011670 = (GameExitCb *) (s32) arg;
+        destroyArg(arg);
+    }
+    sce_paf_private_printf("PBP(%d, %08x), SFO(%d, %08x), CB(%08x)\n", D_00011658, D_0001165C, D_00011660, D_00011664_v100, D_00011670);
+    func_00008120(&D_0001157C);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
