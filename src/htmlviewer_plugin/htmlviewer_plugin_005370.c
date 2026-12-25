@@ -111,7 +111,7 @@ s32 sceHtmlViewerHelper_787D9486(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = ((HvPair *)D_00008C00)->second;
+        var_v0 = D_00008C00->second;
     }
     return var_v0;
 }
@@ -171,7 +171,7 @@ s32 sceHtmlViewerHelper_55732F91(s32 arg0) {
 
     var_v0 = 0;
     if (arg0 == 0) {
-        var_v0 = ((HvPair *)D_00008C00)->second;
+        var_v0 = D_00008C00->second;
     }
     return var_v0;
 }
