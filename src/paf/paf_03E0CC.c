@@ -5,6 +5,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
+#include "paf_mem_stream.h"
 
 #if FW_VERSION == 100
 struct K_4D040 {
@@ -349,12 +350,6 @@ struct SemaLock_4EE70 {
     ~SemaLock_4EE70() { sceKernelSignalSema(*sema, 1); }
 };
 
-struct MemStream_4EE70 {
-    void *buf;
-    u32 size;
-    u32 pos;
-};
-
 struct Path_4EFA0 {
     const char *path;
     s32 len;
@@ -377,8 +372,8 @@ s32 Img_4EE70::Method(void *buf, u32 size, void *a3, s32 a4, s32 a5) {
     if (__builtin_expect(a5 == 0, 0)) {
         return 0;
     }
-    MemStream_4EE70 ms;
-    ms.buf = buf;
+    MemStream ms;
+    ms.ptr = (u8 *)buf;
     ms.size = size;
     ms.pos = 0;
     if (func_0003EB5C(this, &ms, a3, a4, a5, 0) == 0) {
@@ -1041,31 +1036,79 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FC04);
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FD54);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0005073C);
+struct JpegMem_50924 {
+    void *(*alloc_small)(void *, s32, u32);
+};
+
+struct JpegSrc_50924 {
+    u8 *next_input_byte;
+    u32 bytes_in_buffer;
+    void *init_source;
+    void *fill_input_buffer;
+    void *skip_input_data;
+    void *resync_to_restart;
+    void *term_source;
+    MemStream *stream;
+    u8 *buffer;
+    s32 start_of_file;
+};
+
+struct JpegErr_50924 {
+    void (*error_exit)(struct JpegInfo_50924 *);
+    u8 pad4[0x10];
+    s32 msg_code;
+};
+
+struct JpegInfo_50924 {
+    JpegErr_50924 *err;
+    JpegMem_50924 *mem;
+    u8 pad8[0x10];
+    JpegSrc_50924 *src;
+};
+
+extern "C" s32 func_0005073C(MemStream *ms, void *dst, u32 len) {
+    u32 n;
+    u32 rem;
+    if (ms == 0 || dst == 0) {
+        return 0;
+    }
+    if (ms->ptr == 0) {
+        return 0;
+    }
+    rem = ms->Left();
+    if (len < rem) {
+        n = len;
+        ms->Get(dst, n);
+    } else {
+        n = rem;
+        if (n == 0) {
+            return 0;
+        }
+        ms->Get(dst, n);
+    }
+    return n;
+}
 
 void func_000507E8(struct Unk_func_000507E8_0 *arg0) {
     arg0->unk18->unk24 = 1;
 }
 
-extern "C" s32 func_0005073C(s32, s32, s32);
-extern "C" s32 func_000507F8(char *p);
-
-extern "C" s32 func_000507F8(char *p) {
-    char *st = *(char **)(p + 0x18);
-    s32 r = func_0005073C(*(s32 *)(st + 0x1C), *(s32 *)(st + 0x20), 0x1000);
-    if (r == 0) {
-        if (__builtin_expect(*(s32 *)(st + 0x24) != 0, 0)) {
-            char *o = *(char **)p;
-            *(s32 *)(o + 0x14) = 0x2A;
-            (*(void (**)(char *))o)(p);
+/* fill_input_buffer: at the end of the stream a fake EOI marker is inserted */
+extern "C" s32 func_000507F8(JpegInfo_50924 *cinfo) {
+    JpegSrc_50924 *src = cinfo->src;
+    s32 n = func_0005073C(src->stream, src->buffer, 0x1000);
+    if (n == 0) {
+        if (src->start_of_file) {
+            cinfo->err->msg_code = 0x2A;
+            cinfo->err->error_exit(cinfo);
         }
-        **(s8 **)(st + 0x20) = -1;
-        (*(s8 **)(st + 0x20))[1] = -0x27;
-        r = 2;
+        src->buffer[0] = 0xFF;
+        src->buffer[1] = 0xD9;
+        n = 2;
     }
-    *(s32 *)(st + 4) = r;
-    *(s32 *)st = *(s32 *)(st + 0x20);
-    *(s32 *)(st + 0x24) = 0;
+    src->bytes_in_buffer = n;
+    src->next_input_byte = src->buffer;
+    src->start_of_file = 0;
     return 1;
 }
 
@@ -1075,7 +1118,7 @@ void Img_50898::Method(char *self, s32 n) {
     if (n > 0) {
         while (p[1] < n) {
             n -= p[1];
-            func_000507F8(self);
+            func_000507F8((JpegInfo_50924 *)self);
         }
         p[1] -= n;
         p[0] += n;
@@ -1085,30 +1128,6 @@ void Img_50898::Method(char *self, s32 n) {
 void func_0005091C(void) {
 }
 
-struct JpegMem_50924 {
-    void *(*alloc_small)(void *, s32, u32);
-};
-
-struct JpegSrc_50924 {
-    void *next_input_byte;
-    u32 bytes_in_buffer;
-    void *init_source;
-    void *fill_input_buffer;
-    void *skip_input_data;
-    void *resync_to_restart;
-    void *term_source;
-    void *stream;
-    void *buffer;
-    u32 pad24;
-};
-
-struct JpegInfo_50924 {
-    u32 f0;
-    JpegMem_50924 *mem;
-    u8 pad8[0x10];
-    JpegSrc_50924 *src;
-};
-
 extern "C" void func_0008E728(void *);
 
 struct Img_50924 { s32 Method(JpegInfo_50924 *cinfo, void *stream); };
@@ -1116,7 +1135,7 @@ s32 Img_50924::Method(JpegInfo_50924 *cinfo, void *stream) {
     if (cinfo->src == 0) {
         cinfo->src = (JpegSrc_50924 *)cinfo->mem->alloc_small(cinfo, 0, sizeof(JpegSrc_50924));
         JpegSrc_50924 *src = cinfo->src;
-        src->buffer = cinfo->mem->alloc_small(cinfo, 0, 0x1000);
+        src->buffer = (u8 *)cinfo->mem->alloc_small(cinfo, 0, 0x1000);
     }
     JpegSrc_50924 *src = cinfo->src;
     src->init_source = (void *)func_000507E8;
@@ -1124,7 +1143,7 @@ s32 Img_50924::Method(JpegInfo_50924 *cinfo, void *stream) {
     src->skip_input_data = (void *)Img_50898::Method;
     src->resync_to_restart = (void *)func_0008E728;
     src->term_source = (void *)func_0005091C;
-    src->stream = stream;
+    src->stream = (MemStream *)stream;
     src->bytes_in_buffer = 0;
     src->next_input_byte = 0;
     return 1;

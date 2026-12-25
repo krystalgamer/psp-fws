@@ -4,6 +4,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
+#include "paf_mem_stream.h"
 
 #if FW_VERSION == 100
 extern "C" s32 func_00052AF0(void *);
@@ -183,7 +184,6 @@ block_2:
     return var_a2;
 }
 
-struct MemStream_5765C;
 #if FW_VERSION == 100
 struct BmpDec_41D40 {
     u8 pad0[0x30];
@@ -215,8 +215,6 @@ struct ImgAttr_41D40 {
 };
 #endif
 extern "C" {
-s32 func_000575B0(void *, void *, u32);
-s32 func_0005765C(MemStream_5765C *, s32, s32);
 void func_000581E0(void *, void *);
 #if FW_VERSION == 100
 s32 func_00041D40(void *, BmpDec_41D40 *, void *, void *, ImgAttr_41D40 *);
@@ -226,11 +224,6 @@ s32 func_00041D40(void *, void *, s32, s32, s32);
 }
 
 #if FW_VERSION == 100
-struct MemBuf_41BAC {
-    void *ptr;
-    u32 size;
-    u32 pos;
-};
 struct Ctx_41BAC {
     u8 err;
     u8 pad[0x8F];
@@ -239,9 +232,9 @@ extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, voi
     if (a1 == NULL || a2 == 0 || a5 == NULL) {
         return 0;
     }
-    MemBuf_41BAC buf;
+    MemStream buf;
     Ctx_41BAC ctx;
-    buf.ptr = a1;
+    buf.ptr = (u8 *)a1;
     buf.size = a2;
     buf.pos = 0;
     func_000580D8((Unk_func_000580D8_0 *)&ctx, (s32)&buf, (s32)func_000575B0, (s32)func_0005765C);
@@ -381,19 +374,10 @@ INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
 
 struct Bmp_565E8;
 struct Info_565E8;
-struct MemStream_5765C;
 
 extern "C" {
-s32 func_000575B0(void *, void *, u32);
-s32 func_0005765C(MemStream_5765C *, s32, s32);
 s32 func_000565E8(void *, Bmp_565E8 *, void *, void *, Info_565E8 *, s32, s32);
 }
-
-struct MemStream_41ED0 {
-    void *cur;
-    u32 size;
-    u32 pos;
-};
 
 struct BmpReader_41ED0 : public Unk_func_00058420_0 {
     u8 pad5C[0x90 - 0x5C];
@@ -406,8 +390,8 @@ s32 BmpDec_41ED0::Method(void *surf, void *clut, Info_565E8 *info, void *buf, u3
     if (buf == 0 || size == 0 || surf == 0 || info == 0) {
         return 0;
     }
-    MemStream_41ED0 ms;
-    ms.cur = buf;
+    MemStream ms;
+    ms.ptr = (u8 *)buf;
     ms.size = size;
     ms.pos = 0;
     BmpReader_41ED0 obj(&ms, (void *)func_000575B0, (void *)func_0005765C);
@@ -932,15 +916,30 @@ s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_000575B0);
+extern "C" s32 func_000575B0(MemStream *ms, void *dst, u32 len) {
+    u32 n;
+    u32 rem;
+    if (ms == 0 || dst == 0) {
+        return -1;
+    }
+    if (ms->ptr == 0) {
+        return -1;
+    }
+    rem = ms->Left();
+    if (len < rem) {
+        n = len;
+        ms->Get(dst, n);
+    } else {
+        n = rem;
+        if (n == 0) {
+            return 0;
+        }
+        ms->Get(dst, n);
+    }
+    return n;
+}
 
-struct MemStream_5765C {
-    u8 *cur;
-    u32 size;
-    u32 pos;
-};
-
-extern "C" s32 func_0005765C(MemStream_5765C *ms, s32 off, s32 whence) {
+extern "C" s32 func_0005765C(MemStream *ms, s32 off, s32 whence) {
     if (ms == 0) {
         return 0;
     }
@@ -949,7 +948,7 @@ extern "C" s32 func_0005765C(MemStream_5765C *ms, s32 off, s32 whence) {
         if (((s32)ms->size < off) | (off < 0)) {
             return -1;
         }
-        ms->cur = ms->cur - ms->pos + off;
+        ms->ptr = ms->ptr - ms->pos + off;
         ms->pos = off;
         break;
     case 1:
@@ -957,13 +956,13 @@ extern "C" s32 func_0005765C(MemStream_5765C *ms, s32 off, s32 whence) {
             return -1;
         }
         ms->pos += off;
-        ms->cur += off;
+        ms->ptr += off;
         break;
     case 2:
         if (off > 0) {
             return -1;
         }
-        ms->cur = ms->cur + (ms->size - ms->pos) + off;
+        ms->ptr = ms->ptr + (ms->size - ms->pos) + off;
         ms->pos = ms->size + off;
         break;
     default:
