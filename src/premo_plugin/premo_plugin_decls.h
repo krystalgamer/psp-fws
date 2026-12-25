@@ -2398,19 +2398,24 @@ void func_00013A34(M2C_UNK **arg0);
 void func_00013A5C(struct Unk_func_00013A5C_0 *arg0);
 void func_00013A78(struct Unk_func_00013A78_0 *arg0);
 void func_00013AAC(struct Unk_func_00013AAC_0 *arg0, s32 arg1);
-void func_00013AD4(s32 arg0, s32 arg1, s32 arg2);
-void func_00013AF0(s32 arg0, s32 arg1, float farg0);
-void func_00013B0C(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+struct PremoSrHost { u8 pad0[8]; paf::PhSRender render; };
+#else
+struct PremoSrHost;
+#endif
+void func_00013AD4(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
+void func_00013AF0(struct PremoSrHost *arg0, s32 arg1, float farg0);
+void func_00013B0C(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
 void func_00013C4C(struct Unk_vt_func_00013C4C_arg0 **arg0);
 void func_00013C70(struct Unk_vt_func_00013C70_arg0 **arg0);
 void func_00013C94(struct Unk_vt_func_00013C94_arg0 **arg0);
 void func_00013CDC(struct Unk_vt_func_00013CDC_arg0 **arg0);
 void func_00013D00(struct Unk_vt_func_00013D00_arg0 **arg0);
 void func_00013D24(struct Unk_vt_func_00013D24_arg0 **arg0);
-void func_00013D48(s32 arg0, s32 arg1, s32 arg2);
-void func_00013D64(s32 arg0, s32 arg1, s32 arg2);
-void func_00013D80(s32 arg0, s32 arg1, s32 arg2);
-void func_00013D9C(s32 arg0, s32 arg1, s32 arg2);
+void func_00013D48(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
+void func_00013D64(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
+void func_00013D80(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
+void func_00013D9C(struct PremoSrHost *arg0, s32 arg1, s32 arg2);
 void func_00013EB8(void);
 s32 func_00013EC0(void);
 s32 func_00013EC8(void);
