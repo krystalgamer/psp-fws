@@ -2563,7 +2563,7 @@ struct CamSub_PO {
 };
 
 struct PhCamera_PO : public paf::PhCamera {
-    u8 pad33C[0x420 - sizeof(paf::PhCamera)];
+    u8 pad33C[0x420 - 0x33C];
     CamSub_PO sub;
     u8 pad454[0x490 - 0x420 - sizeof(CamSub_PO)];
     static inline PhCamera_PO *Create(void *p, void *a) {

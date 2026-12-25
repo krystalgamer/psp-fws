@@ -31,6 +31,11 @@ inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): n
 /* forward declarations (tools/cxx_methods.py) */
 namespace paf { class PhEvent; }
 namespace paf { class PhTimer; }
+/* like the SDK's ScePspFMatrix4: 16-byte aligned (this is what aligns the widget classes) */
+struct PafMatrix4 {
+    float m[4][4];
+} __attribute__((aligned(16)));
+
 class vec4 {
 public:
     vec4() {}
@@ -421,7 +426,7 @@ public:
     vec4 scale;                 /* 0x230 */
     vec4 rot;                   /* 0x240 */
     vec4 rot250;                /* 0x250 */
-    u8 unk260[0x320 - 0x260];
+    PafMatrix4 mtx[3];          /* 0x260 */
     struct { float x, y, z, w; } unk320;
 };
 
@@ -589,10 +594,23 @@ public:
 #endif
 };
 
-class PhSText;
+class PhSText {
+public:
+    PhSText(PhSRender *shadow, int);
+    int SetColumnOffset(float);
+    int SetStyle(int, int);             /* the names of the methods below are guessed (as in PhWidget) */
+    int SetStyle(int, float);
+    int SetStyle(int, vec4 const &);
+    int SetText(const void *wstr);
+    int SetColor(int, vec4 const &);
+    u8 unk0[0x190];                     /* 1.00 size */
+};
 
 class PhSpin : public PhWidget {
 public:
+#if FW_VERSION == 100
+    virtual void AlignText();       /* +0xC8 (name guessed): place the text by unk350 (left/right/center) */
+#endif
     static const char *WidgetType();
     int SetSelected(int);
     int SetMaxSelected(int);
@@ -635,13 +653,35 @@ public:
     PhWidget *text;             /* 0x670 */
 };
 
+template <class T>
+struct PhSpinVec {
+    T *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    T &operator[](u32 i) { return data[i]; }
+    void Resize(s32 n);
+};
+
 class PhNumSpin : public PhSpin {
 public:
     PhNumSpin(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
+#if FW_VERSION == 100
+    bool ownDigitTexts;         /* 0x674: digitTexts were created here, not passed to Create() */
+    bool unk675;                /* 0x675: width of the shown digits only (style 0x32) */
+    u8 unk676;
+    PhSRender digitRender;      /* 0x678 */
+    PhSText *digitTexts[10];    /* 0x68C */
+    PhSpinVec<float> widths;    /* 0x6B4 */
+    PhSpinVec<u8> digitMax;     /* 0x6C4 */
+    PhSpinVec<u8> shown;        /* 0x6D4: which of the two labels of a digit is shown */
+    PhSpinVec<PhWidget *> labels[2];    /* 0x6E4 */
+#else
     u8 unk674[0x710 - sizeof(PhSpin)];
+#endif
 };
 
 class PhFontStyle;
@@ -1045,10 +1085,6 @@ public:
     static s32 SetShadowBlendMode(int);
 };
 
-class PhSText {
-public:
-    int SetColumnOffset(float);
-};
 
 class PhApplication {
 public:

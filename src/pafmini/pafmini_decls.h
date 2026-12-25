@@ -332,8 +332,17 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000D1EB0 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+struct Dim_13C80;
+#endif
 class Class_000D1EB0 : public Class_000FF5D8 {
 public:
+#if FW_VERSION == 100
+    Class_000D1EB0(const Dim_13C80 &size, long n);
+    s32 w;
+    s32 h;
+    long n;
+#endif
     virtual ~Class_000D1EB0();
 };
 #endif
@@ -4452,7 +4461,7 @@ public:
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
-    PSJSValue() {}
+    PSJSValue() : impl(0) {}
     inline PSJSValue(PSJSValueImpl *p);
     inline PSJSValue(PSJSValue const &o);
     inline PSJSObject *GetObject() const;
@@ -4701,6 +4710,10 @@ public:
 #endif
 };
 }
+#if FW_VERSION == 100
+struct Dim_13C80;
+struct Img_13C80;
+#endif
 namespace paf {
 #if FW_VERSION == 100
 struct ImgStreamObj {
@@ -4712,10 +4725,19 @@ struct ImgStreamObj {
 };
 struct ImgMember14 {
     u32 unk00;
-    u32 unk04;
+    void *heap;
     paf::ImageBufExtent ext08;
     u32 unk10;
+    ImgMember14();
+    ImgMember14(void *heap);
     ~ImgMember14();
+    /* the planes (one {data, size} per level) */
+    s32 Init(s32 w, s32 h);
+    s32 SetSizes(const struct Img_13C80 *info);        /* image planes */
+    s32 SetCLUTSizes(const struct Img_13C80 *info);    /* palette planes */
+    s32 Alloc();
+    s32 Free();
+    s32 Clear();
     paf::ImageBufExtent GetExt() const { return ext08; }
 };
 struct ImgOpVector {
@@ -5097,6 +5119,7 @@ public:
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
     psjsname(PSJSContext const &, unsigned short const *, int);
     ~psjsname() { if (impl) impl->DecRef(); }
+    bool operator==(psjsname const &o) const { return impl == o.impl; }
     psjsname_impl *impl;
 };
 class vec4;

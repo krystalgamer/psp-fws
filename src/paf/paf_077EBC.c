@@ -1155,16 +1155,16 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D32DC);
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D3388);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079CAC);
-
 #if FW_VERSION == 100
 struct Cfg_7A028 {
     u8 pad[0x14];
     float f14;
-    u8 pad18[0x3C - 0x18];
+    u8 pad18[0x28 - 0x18];
+    float f28[5];
     bool b3C;
     bool b3D;
-    u8 pad3E[2];
+    bool b3E;
+    u8 pad3F;
     s32 align;
     u8 pad44[0xD0 - 0x44];
     s32 fD0;
@@ -1172,7 +1172,8 @@ struct Cfg_7A028 {
 
 struct Owner_7A028 {
     u8 pad[0x34];
-    u8 f34[0x0C];
+    VecU16_000D196C f34;
+    u8 pad3C[4];
     Cfg_7A028 cfg;
     u8 pad114[0x148 - 0x114];
     float f148;
@@ -1188,20 +1189,103 @@ struct Vec_7A028 {
     u32 unk;
     u32 size() const { return count; }
     T &operator[](u32 i) { return data[i]; }
+    void Clear();
+    void Resize(s32 n);
+    void PushBack(const T &v);
 };
 
 struct Obj_7A028 {
     Owner_7A028 *owner;
-    u8 pad04[0x1C - 0x04];
+    s32 state;
+    u8 pad08[0x1C - 0x08];
     u32 f1C;
-    u32 pad20;
+    u32 f20;
     s32 f24;
-    Vec_7A028<s32> arr28;
+    Vec_7A028<long> arr28;
     s32 f38;
+    u32 Break(u32 start, s32 maxWidth, s32 *outWidth);     /* name guessed */
     s32 GetRange(s32 arg1, u32 *outStart, u32 *outEnd);
 };
+extern "C" s32 func_0007C0CC(void *, void *, u16, u16);
+extern "C" s32 func_000C5BB0(Cfg_7A028 *, s32, u32, s32 *, s32 *, s32 *);
 
-extern "C" s32 func_000C5BB0(Cfg_7A028 *, s32, u32, s32, s32 *, s32 *);
+/* fills the pen positions of one line, starting at text index `start`; returns the end index */
+u32 Obj_7A028::Break(u32 start, s32 maxWidth, s32 *outWidth) {
+    if (this->state <= 0) {
+        s32 a, b, adv;
+        long x;
+        u32 i;      /* first the pen position after the next character, later an index */
+        u32 pos;
+        i = 0;
+        this->f1C = start;
+        maxWidth <<= 6;     /* 26.6 fixed point */
+        Cfg_7A028 *cfg = &this->owner->cfg;
+        this->f38 = 0;
+        x = 0;
+        this->arr28.Clear();
+        u16 c = func_000D196C(&this->owner->f34, start, &this->owner->sema);
+        for (pos = start; c != 0; pos++) {
+            u16 nc = func_000D196C(&this->owner->f34, pos + 1, &this->owner->sema);
+            if (func_000C5BB0(cfg, 0, c, &a, &b, &adv) != 0) {
+                if (x + a < 0) {
+                    x = -a;
+                }
+                if (cfg->b3C && maxWidth != 0 && maxWidth < x + b) {
+                    if (cfg->b3E) {
+                        for (i = pos; i > start; i--) {
+                            nc = func_000D196C(&this->owner->f34, i - 1, &this->owner->sema);
+                            if (func_000783CC((u8 *)cfg, nc) != 0 && func_000D1AA4((u8 *)cfg, c) != 0) {
+                                break;
+                            }
+                            c = nc;
+                        }
+                        if (i > start && pos != i) {
+                            x = this->arr28[i - start];
+                            pos = i;
+                            this->arr28.Resize(i - start);
+                        }
+                    }
+                    break;
+                }
+                i = x + adv + func_0007C0CC(cfg, cfg->f28, c, nc);
+            }
+            this->arr28.PushBack(x);
+            if (c == 10) {
+                break;
+            }
+            x = i;
+            c = nc;
+        }
+        if (pos > start) {
+            u16 p = func_000D196C(&this->owner->f34, pos - 1, &this->owner->sema);
+            u16 n = func_000D196C(&this->owner->f34, pos, &this->owner->sema);
+            x -= func_0007C0CC(cfg, cfg->f28, p, n);
+        }
+        this->arr28.PushBack(x);
+        i = pos - start;
+        this->f38 = this->arr28[i];
+        if (pos > start) {
+            if (func_000C5BB0(cfg, 0, func_000D196C(&this->owner->f34, pos - 1, &this->owner->sema), 0, &b, 0) != 0) {
+                s32 w = this->arr28[i - 1] + b;
+                if (this->f38 < w) {
+                    this->f38 = w;
+                }
+            }
+        }
+        if (func_000D196C(&this->owner->f34, pos, &this->owner->sema) == 10) {
+            pos++;
+        }
+        this->f20 = pos;
+    }
+    u32 end = this->f20;
+    *outWidth = this->f38;
+    return end;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079CAC);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_000D59E8(s32, const void *, s32, s32, Cfg_7A028 *, s32);
 extern s32 D_001A5BD0[];
 
@@ -1266,9 +1350,9 @@ s32 Obj_7A028::GetRange(s32 arg1, u32 *outStart, u32 *outEnd) {
     *outEnd = f1C + i;
     if (cfg->fD0 != 0) {
         u32 ch = 0;
-        if (*outEnd > f1C && func_000D196C((VecU16_000D196C *)this->owner->f34, *outEnd - 1, &this->owner->sema) == 0xA) {
+        if (*outEnd > f1C && func_000D196C(&this->owner->f34, *outEnd - 1, &this->owner->sema) == 0xA) {
             ch = 0x21E9;
-        } else if (func_000D196C((VecU16_000D196C *)this->owner->f34, *outEnd, &this->owner->sema) == 0) {
+        } else if (func_000D196C(&this->owner->f34, *outEnd, &this->owner->sema) == 0) {
             ch = 0x25C1;
         }
         if (ch != 0) {

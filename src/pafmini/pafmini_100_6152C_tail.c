@@ -955,7 +955,114 @@ void PhNumSpin_7D0C8::SetCol(const vec4 &col) {
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", func_0007D0C8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" char D_00106CA8[];
+struct Str_91600 {
+    u16 *ptr;
+    u32 len;
+    u8 pad8[0x18];
+    Str_91600(const u16 *s) : ptr((u16 *)&D_000E6034), len(0) { func_000340C4((s32)this, s); }
+    ~Str_91600() { ((void (*)(void *))func_0000A8F8)(this); }
+};
+struct SRender_91600 : public paf::PhSRender {
+    SRender_91600(s32 mode = 0x1110140) {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = mode;
+        f10 = 0;
+    }
+};
+struct AppearDigit_91600 {
+    void *vt;
+    void *f4;
+    SRender_91600 sr;
+    paf::PhSText *stext;
+    bool owned;
+    AppearDigit_91600(paf::PhSText *st) : f4(0) {
+        vt = &D_00106CA8;
+        paf::PhSText *t = st;
+        if (st == 0) {
+            t = new paf::PhSText(&sr, 0);
+        }
+        stext = t;
+        owned = (st == 0);
+    }
+};
+extern "C" const u16 *D_0010EF34[10];
+extern "C" int func_000698E4(paf::PhNumSpin *, int, int, bool);
+extern "C" void func_0006998C(paf::PhNumSpin *);
+
+int paf::PhNumSpin::Create(int minValue, int maxValue, bool c, int digits, PhSText **texts, const int *maxTbl) {
+    if (digits < 0) {
+        return -1;
+    }
+    int ret = func_000698E4(this, minValue, maxValue, c);
+    if (ret != 0) {
+        return ret;
+    }
+    if (digits != 0 && maxTbl != 0) {
+        this->digitMax.Resize(digits);
+        for (int i = 0; i < digits; i++) {
+            this->digitMax[i] = maxTbl[i];
+        }
+    } else {
+        if (digits == 0) {
+            digits = 1;
+            for (int v = maxValue / 10; v > 0; v /= 10) {
+                digits++;
+            }
+        }
+        this->digitMax.Resize(digits);
+        for (int i = 0; i < digits; i++) {
+            this->digitMax[i] = 10;
+        }
+    }
+    this->widths.Resize(digits);
+    this->widths[0] = 0.0f;
+    for (int i = 1; i < digits; i++) {
+        this->widths[i] = 11.0f;
+    }
+    this->shown.Resize(digits);
+    for (int i = 0; i < digits; i++) {
+        this->shown[i] = 0;
+    }
+    this->unk354 = (float)(digits - 1) * 11.0f;
+    this->unk676 = 0;
+    if (texts == 0) {
+        this->ownDigitTexts = true;
+    }
+    if (this->unk320.x == 0.0f) {
+        this->text->vfunc74(0x12, vec4(this->unk354 + 44.0f, 0.0f, 0.0f, 1.0f));
+    }
+    for (int i = 0; i < 10; i++) {
+        this->digitTexts[i] = texts != 0 ? texts[i] : new PhSText(&this->digitRender, 0);
+        this->digitTexts[i]->SetStyle(0xE, 0x30);
+        this->digitTexts[i]->SetStyle(0xF, 0x70);
+        this->digitTexts[i]->SetStyle(0x1B, 7.605f);
+        this->digitTexts[i]->SetStyle(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        this->digitTexts[i]->SetStyle(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        this->digitTexts[i]->SetColor(0, this->color);
+        Str_91600 str(D_0010EF34[i]);
+        this->digitTexts[i]->SetText(&str);
+    }
+    for (int j = 0; j < 2; j++) {
+        this->labels[j].Resize(digits);
+    }
+    for (int i = digits - 1; i >= 0; i--) {
+        for (int j = 0; j < 2; j++) {
+            this->labels[j][i] = new PhLabelText(this, (PhAppear *)new AppearDigit_91600(this->digitTexts[0]));
+            this->labels[j][i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+            this->labels[j][i]->SetVisible(1, this->metaAlpha);
+        }
+    }
+    func_0006998C(this);
+    this->AlignText();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_6152C_tail", _ZN3paf9PhNumSpin6CreateEiibiPPNS_7PhSTextEPKi);
+#endif
 
 int paf::PhNumSpin::SetDigitMaxTbl(int const *tbl) {
     int r = -1;
