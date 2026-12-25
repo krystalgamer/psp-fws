@@ -2482,7 +2482,94 @@ extern "C" s32 func_0000281C(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const char D_00040B44[];
+extern const char D_00040AF8[];
+extern const char D_00040B14[];
+extern const char D_00040B24[];
+extern const char D_00040B34[];
+extern const char D_00040B4C[];
+extern const char D_00040B5C[];
+extern const char D_00040B68[];
+
+extern "C" s32 sce_paf_private_toupper(s32);
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" s32 sce_paf_private_snprintf(char *, u32, const char *, ...);
+extern "C" s32 sce_paf_private_strcmp(const char *, const char *);
+extern "C" s32 sceIoDopen(const char *);
+extern "C" s32 sceIoDread(s32, void *);
+extern "C" s32 sceIoDclose(s32);
+
+struct Dirent2874 {
+    u8 pad0[0x58];
+    char d_name[0x108];
+};
+
+extern "C" s32 func_00002874(s32 lang, char *outPath, s32 outSize) {
+    char name[13] = {0};
+    Dirent2874 ent;
+    Dirent2874 *p = &ent;
+    s32 found = 0;
+    sce_paf_private_memset(p, 0, sizeof(ent));
+
+    s32 dfd = sceIoDopen(D_00040AF8);
+    if (dfd < 0) {
+        return dfd;
+    }
+
+    while (sceIoDread(dfd, p) > 0) {
+        sce_paf_private_sprintf(name, D_00040B14, sce_paf_private_toupper((char)((u16)lang >> 8)), sce_paf_private_toupper((char)lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+            found = 5;
+            outPath[outSize - 1] = '\0';
+            break;
+        }
+        sce_paf_private_sprintf(name, D_00040B24, sce_paf_private_toupper((char)((u16)lang >> 8)), sce_paf_private_toupper((char)lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+            found = 5;
+            outPath[outSize - 1] = '\0';
+        } else if (found < 5) {
+            sce_paf_private_sprintf(name, D_00040B34, sce_paf_private_toupper((char)((u16)lang >> 8)), sce_paf_private_toupper((char)lang));
+            if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+                sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+                found = 4;
+            set_nul_a:
+                outPath[outSize - 1] = '\0';
+            } else {
+                sce_paf_private_sprintf(name, D_00040B4C, sce_paf_private_toupper((char)((u16)lang >> 8)), sce_paf_private_toupper((char)lang));
+                if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+                    sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+                    found = 4;
+                    goto set_nul_b;
+                } else if (found < 3) {
+                    if (sce_paf_private_strcmp(D_00040B5C, p->d_name + 2) != 0) {
+                        if (found < 2 && sce_paf_private_strcmp(D_00040B68, p->d_name + 2) == 0) {
+                            sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+                            found = 2;
+                        set_nul_b:
+                            outPath[outSize - 1] = '\0';
+                        }
+                    } else {
+                        sce_paf_private_snprintf(outPath, outSize, D_00040B44, D_00040AF8, p->d_name);
+                        found = 3;
+                        goto set_nul_a;
+                    }
+                }
+            }
+        }
+    }
+
+    s32 r = sceIoDclose(dfd);
+    if (found == 0) {
+        r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002874);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3114,7 +3201,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
 
 #if FW_VERSION == 100
 extern "C" {
-extern char D_00040B44[];
+extern const char D_00040B44[];
 extern char D_00040D58[];
 extern char D_00040D70[];
 extern const char D_00040D90[];
