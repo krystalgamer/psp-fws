@@ -264,44 +264,42 @@ extern "C" void func_00015F8C(Obj15F8C *arg0) {
 }
 
 #if FW_VERSION == 100
-struct Wid_16020 {
-    void **vt;
-    u8 pad4[0x1FA];
-    bool b1FE;
-    bool b1FF;
-};
 struct S_16020 {
     u8 pad0[0x24];
-    Wid_16020 *p24;
-    Wid_16020 *p28;
+    paf::PhWidget *p24;
+    paf::PhWidget *p28;
     u8 pad2C[0x34];
-    Wid_16020 *p60;
+    paf::PhWidget *p60;
     u8 pad64[8];
-    Wid_16020 *p6C;
+    paf::PhWidget *p6C;
     bool b70;
     void Method_16020();
 };
 
 void S_16020::Method_16020() {
     if (this->p24 != 0) {
-        this->p24->b1FE = true;
-        this->p24->b1FF = true;
-        ((paf::PhWidget *)this->p24)->UpdateCameras();
+        paf::PhWidget *w = this->p24;
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
     }
     if (this->p28 != 0) {
-        this->p28->b1FE = true;
-        this->p28->b1FF = true;
-        ((paf::PhWidget *)this->p28)->UpdateCameras();
+        paf::PhWidget *w = this->p28;
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
     }
     if (this->p60 != 0) {
-        this->p60->b1FE = true;
-        this->p60->b1FF = true;
-        ((paf::PhWidget *)this->p60)->UpdateCameras();
+        paf::PhWidget *w = this->p60;
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
     }
     if (this->p6C != 0) {
-        this->p6C->b1FE = false;
-        this->p6C->b1FF = false;
-        ((paf::PhWidget *)this->p6C)->UpdateCameras();
+        paf::PhWidget *w = this->p6C;
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
     }
     this->b70 = false;
 }

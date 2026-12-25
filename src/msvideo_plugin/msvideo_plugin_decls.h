@@ -6185,7 +6185,7 @@ struct Page1BF00 : public W_1AC04 {
 };
 #endif
 
-#if FW_VERSION == 100 && defined(__cplusplus)
+#ifdef __cplusplus
 extern MsvTimeJumpPage *D_0007E584;
 #else
 extern s32 D_0007E584;
