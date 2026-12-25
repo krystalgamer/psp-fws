@@ -339,8 +339,8 @@ s32 func_0007006C(struct Unk_func_0007006C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_0007006C(struct Unk_func_0007006C_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk308;
+s32 func_0007006C(MsVideoMainObj *arg0) {
+    return arg0->unk308;
 }
 #endif
 
@@ -364,8 +364,8 @@ s32 func_00070094(struct Unk_func_00070094_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_00070094(struct Unk_func_00070094_0 *arg0, s32 arg1) {
-    ((MsVideoMainObj *)arg0)->unk314 = arg1;
+s32 func_00070094(MsVideoMainObj *arg0, s32 arg1) {
+    arg0->unk314 = arg1;
     return 0;
 }
 #endif
@@ -514,8 +514,8 @@ s32 func_000722C4(struct Unk_func_000722C4_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 301 && FW_VERSION < 350
-s32 func_000722C4(struct Unk_func_000722C4_0 *arg0) {
-    return ((MsVideoMainObj *)arg0)->unk98;
+s32 func_000722C4(MsVideoMainObj *arg0) {
+    return arg0->unk98;
 }
 #endif
 
