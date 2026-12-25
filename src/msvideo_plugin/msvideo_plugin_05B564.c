@@ -8,7 +8,48 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005A1D0);
+#include "likely.h"
+
+extern "C" s32 sce_paf_private_look_ctype_table(s32);
+
+/* match a name against a pattern ('?' = letter or digit, 'n' = digit) and return the number formed by the 'n' digits, 0 if it differs */
+extern "C" s32 func_0005A1D0(void *owner, const char *name, const char *pat) {
+    if (name == NULL || pat == NULL) {
+        return 0;
+    }
+    const char *p = name;
+    s32 num = 0;
+    bool err = false;
+    const char *q = pat;
+    if (sce_paf_private_strlen((s32)p) == sce_paf_private_strlen((s32)q)) {
+        char c, pc;
+        while ((c = *p++) != 0 && (pc = *q++) != 0) {
+            if (pc == '?') {
+                if ((sce_paf_private_look_ctype_table(c) & 7) == 0) {
+                    err = true;
+                    break;
+                }
+                if ((sce_paf_private_look_ctype_table(c) & 3) != 0) {
+                    if (!(sce_paf_private_look_ctype_table(c) & 1)) {
+                        err = true;
+                    }
+                }
+            } else if (pc == 'n') {
+                if ((sce_paf_private_look_ctype_table(c) & 4) != 0) {
+                    num = num * 10 + (c - '0');
+                } else {
+                    err = true;
+                }
+            } else if (unlikely(pc != c)) {
+                err = true;
+            }
+            if (err) {
+                break;
+            }
+        }
+    }
+    return err ? 0 : num;
+}
 
 struct DirEntry40F20 {
     u8 type;

@@ -1609,7 +1609,7 @@ void Obj_40C6C::Method_40C6C() {
     dir.priv = extra;
     while (sceIoDread(dfd, &dir) > 0) {
         if (dir.attr & 0x1000) {
-            s32 n = func_00040D1C((s32)this, (s32)dir.name);
+            s32 n = func_00040D1C(this, dir.name);
             if (n != 0) {
                 u32 idx = n - 100;
                 this->bits[idx >> 5] |= (1 << (idx & 0x1F));

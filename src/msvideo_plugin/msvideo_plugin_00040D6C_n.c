@@ -7,9 +7,9 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" u32 func_00040D6C(s32 a0, s32 a1) {
-    if (a1 == 0) return 0;
-    u32 t = func_0005A1D0(a0, a1, "M4V?nnnn.MP4");
+extern "C" u32 func_00040D6C(void *owner, const char *name) {
+    if (name == NULL) return 0;
+    u32 t = func_0005A1D0(owner, name, "M4V?nnnn.MP4");
     if (t >= 10000) t = 0;
     return t;
 }
