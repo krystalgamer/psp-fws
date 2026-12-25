@@ -3279,7 +3279,7 @@ s32 func_0001603C(s32);
 s32 func_00016100(s32 arg0);
 void func_000161EC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000162CC(s32, s32, s32, s32);
-s32 func_0001646C(void *arg0);
+s32 func_0001646C(SuBufHdr *arg0);
 s32 func_00016470(void);
 void func_00016560(s32 arg0, s8 arg1);
 s32 func_00016578(void);

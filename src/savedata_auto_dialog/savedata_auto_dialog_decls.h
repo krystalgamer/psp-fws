@@ -2037,7 +2037,7 @@ s32 func_0000A680(s32);
 void func_0000A6C0(SuVec *arg0);
 void func_0000A6D0(SuStateObj *arg0);
 M2C_UNK func_0000A710(s32);
-s32 func_0000A734(void *arg0);
+s32 func_0000A734(SuBufHdr *arg0);
 void func_0000A764(SuVec *arr, const void *e);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);

@@ -3552,7 +3552,7 @@ s32 func_00019798(SfWriter *w, s32 a);
 s32 func_00019820(...);
 M2C_UNK func_00019930(s32);
 void func_00019A20(s32 arg0);
-s32 func_00019DE0(void *arg0);
+s32 func_00019DE0(SuBufHdr *arg0);
 s32 func_00019E68(u8 *arg0, s32 arg1);
 void func_00019E90(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0001A23C(s32);
