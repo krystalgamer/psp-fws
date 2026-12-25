@@ -16,8 +16,7 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
     if (obj == 0) return;
     func_00010260(obj->unk2C);
     func_00010104(2, 0);
-    v = (void **)obj->host;
-    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
+    obj->host->vslot1C();
     func_000111EC((s32)obj->host);
         obj->host->GetView24()->PageActivate(D_000223B4);
     obj->list->ShowFade(D_00020FC8, 1, 0);

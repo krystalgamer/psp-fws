@@ -412,12 +412,23 @@ public:
     virtual void vslot02();
     virtual void vslot03();
     virtual void vslot04();
-    virtual void vslot05();
+    virtual void vslot14(s32);      /* +0x14 */
     virtual void vslot06();
-    virtual void vslot07();
+    virtual void vslot1C();         /* +0x1C */
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
     virtual paf::View *GetView28(); /* +0x28 */
+    virtual void vslot2C();         /* +0x2C */
+    virtual void vslot30();         /* +0x30 */
+    virtual void vslot34();         /* +0x34 */
+    virtual void vslot38();         /* +0x38 */
+    virtual void vslot3C();         /* +0x3C */
+    virtual void vslot40();         /* +0x40 */
+    virtual void vslot44(const void *); /* +0x44 */
+    virtual void vslot48();         /* +0x48 */
+    virtual void vslot4C();         /* +0x4C */
+    virtual void vslot50();         /* +0x50 */
+    virtual void vslot54(const char *, s32); /* +0x54 */
     u8 pad04[0x2C];
     s32 mode30;
 };

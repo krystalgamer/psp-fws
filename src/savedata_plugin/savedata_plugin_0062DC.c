@@ -23,14 +23,12 @@ extern const float D_00020ECC;
 extern const float D_00020ED0;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 void func_00006504(SuPageCtx *obj) {
-    void **v;
     void *l;
     s32 idx;
     SuListItem *p;
     void *pg;
     func_00010104(3, 0);
-    v = (void **)obj->host;
-    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
+    obj->host->vslot1C();
     func_00010260(obj->unk2C);
     l = obj->pageMgr;
     idx = -1;
@@ -40,8 +38,7 @@ void func_00006504(SuPageCtx *obj) {
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(p->entry);
     func_000111EC((s32)obj->host);
-    v = (void **)obj->host;
-    ((void (*)(void **, void *))((SuVt *)(*v))->fn44)(v, &D_00021FAC);
+    obj->host->vslot44(&D_00021FAC);
     float t = D_00020ED0;
     obj->list->SetOtherItemAlpha(D_00020ECC, t, t);
         pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
@@ -1069,8 +1066,7 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     }
     p = func_00012CB4((Class_000227B8Ex *) l, idx);
     func_0000CE64(p->entry);
-    v = (void **)obj->host;
-    ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
+    obj->host->vslot1C();
     func_000111EC((s32)obj->host);
         obj->host->GetView24()->PageActivate((const char *) &D_00021FAC);
     obj->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);

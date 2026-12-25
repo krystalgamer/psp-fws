@@ -353,13 +353,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
 
 void func_000002A0(void) {
-    s32 g = (s32) D_00022EE0;
+    SuPageCtx *g = D_00022EE0;
 
-    if (g != 0) {
-        void *v = ((SuListItem *)(g))->entry;
+    if (__builtin_expect(g != 0, 0)) {
+        SuHost *v = g->host;
 
         D_00021CA4 = 0;
-        ((void (*)(void *, const char *, s32))((SuVt *)(*(void ***) v))->fn54)(v, D_00020738, 0);
+        v->vslot54(D_00020738, 0);
     }
 }
 #endif
@@ -1659,12 +1659,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
 
 #if FW_VERSION == 100
 void func_00001ED0(SuStateObj *arg0, s32 arg1) {
-    void **temp_a0;
-
     func_00005EF8((Class_00020CB8 *)(arg0->unk20));
     func_0000D214(arg0->unk28);
-    temp_a0 = (void **)((SuPageCtx *)arg0)->host;
-    ((M2C_UNK (*)(void **, M2C_UNK))((SuVt *)(*temp_a0))->fn14)(temp_a0, 2);
+    ((SuPageCtx *)arg0)->host->vslot14(2);
     func_000007B4(arg0);
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
 }
