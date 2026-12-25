@@ -494,8 +494,8 @@ void func_00042FD0(s32 init, s32 prio) {
         D_000630F4 = D_000630E0;
     }
     if ((prio == 0xFFFF) & (init == 0)) {
-        ((Class_0005E088 *) &D_000630EC)->Class_0005E088::~Class_0005E088();
-        ((Class_0005E098 *) &D_000630E4)->Class_0005E098::~Class_0005E098();
+        D_000630EC.Class_0005E088::~Class_0005E088();
+        D_000630E4.Class_0005E098::~Class_0005E098();
     }
 }
 
@@ -514,7 +514,7 @@ Class_0005FAC0::~Class_0005FAC0() {
 }
 
 s32 *func_0004312C(void) {
-    return &D_000630FC;
+    return (s32 *)&D_000630FC;
 }
 
 #if FW_VERSION == 100
@@ -643,7 +643,7 @@ extern "C" s32 func_0004352C(s32 arg0, s32 arg1) {
         new (&D_000630FC) Class_0005FAC0();
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
-        ((Class_0005FAC0 *)&D_000630FC)->Class_0005FAC0::~Class_0005FAC0();
+        D_000630FC.Class_0005FAC0::~Class_0005FAC0();
     }
 }
 

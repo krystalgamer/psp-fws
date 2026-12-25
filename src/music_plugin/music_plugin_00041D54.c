@@ -270,13 +270,13 @@ Class_0005FAC0::~Class_0005FAC0() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 s32 *func_0004312C(void) {
-    return &D_000630FC;
+    return (s32 *)&D_000630FC;
 }
 #endif
 
 #if FW_VERSION == 152
 M2C_UNK *func_0004312C(void) {
-    return &D_000630FC;
+    return (M2C_UNK *)&D_000630FC;
 }
 #endif
 

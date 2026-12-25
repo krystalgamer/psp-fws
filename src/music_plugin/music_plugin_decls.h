@@ -4982,7 +4982,11 @@ extern u8 D_00061FDA;
 extern s32 D_00061FE8;
 extern s32 D_00061FEC;
 extern s32 D_00061FF0;
+#ifdef __cplusplus
+extern Class_0005D138_2 D_00062058;
+#else
 extern s32 D_00062058;
+#endif
 extern s32 D_00062088;
 extern s32 D_0006208C;
 extern s32 D_00062090;
@@ -5009,7 +5013,9 @@ extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
-    u8 unk0[0x138];
+    u8 unk0[0x12C];
+    u8 unk12C;
+    u8 unk12D[0xB];
     s32 unk138;
     u8 unk13C[0x20];
     union {
@@ -5094,19 +5100,42 @@ extern MusicEngineState D_00063070;
 extern s32 D_000630C8;
 extern s32 D_000630D0;
 extern void (*D_000630DC)(s32);
+#ifdef __cplusplus
+extern Class_0005E098 D_000630E4;
+extern Class_0005E088 D_000630EC;
+#else
 extern M2C_UNK D_000630E4;
 extern M2C_UNK D_000630EC;
+#endif
 extern u8 D_000630E0;
 extern u8 D_000630F4;
+#ifdef __cplusplus
+extern Class_0005FAC0 D_000630FC;
+#else
 extern s32 D_000630FC;
+#endif
 extern s32 D_00063100;
 extern u8 D_00063110;
+#ifdef __cplusplus
+extern Class_0005E088 D_0006313C;
+extern Class_0005E098 D_00063144;
+#else
 extern M2C_UNK D_0006313C;
 extern M2C_UNK D_00063144;
+#endif
+#ifdef __cplusplus
+extern Class_0005E098 D_00063114;
+extern Class_0005E088 D_0006311C;
+#else
 extern M2C_UNK D_00063114;
 extern M2C_UNK D_0006311C;
+#endif
 extern u8 D_00063124;
+#ifdef __cplusplus
+extern Class_0005FC88 D_0006312C;
+#else
 extern s32 D_0006312C;
+#endif
 extern s32 D_00063134;
 extern s32 D_00063BE8;
 extern s32 D_00064CFC;

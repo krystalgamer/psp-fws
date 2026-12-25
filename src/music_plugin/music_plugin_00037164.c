@@ -797,10 +797,10 @@ s32 func_00038744(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00038D48(arg0->unk08, ((MusicMainObj *)&D_00063070)->unk00);
+    temp_v0 = func_00038D48(arg0->unk08, D_00063070.unk0);
     if (temp_v0 == 0) {
-        ((MusicCommonObj *)&D_00063070)->unk04 = (s32) arg0->unk08;
-        ((MusicCommonObj *)&D_00063070)->unk08 = (s32) arg0->unk10;
+        D_00063070.unk4 = (s32) arg0->unk08;
+        D_00063070.unk8 = (s32) arg0->unk10;
     }
     func_00038F5C((s32 *)(arg3), temp_v0);
     return temp_v0;
@@ -810,7 +810,7 @@ s32 func_000387C4(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3) {
     s32 temp_v0;
 
     *arg2 = 0;
-    temp_v0 = func_00038D48(arg0->unk08, ((MusicMainObj *)&D_00063070)->unk00);
+    temp_v0 = func_00038D48(arg0->unk08, D_00063070.unk0);
     if (temp_v0 == 0) {
         D_00063070.unk44 = 1;
         D_00063070.unk48 = (s32) arg0->unk08;

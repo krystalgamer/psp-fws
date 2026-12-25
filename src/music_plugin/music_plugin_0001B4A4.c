@@ -1096,7 +1096,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_000102D4);
 
 #if (FW_VERSION >= 103 && FW_VERSION < 152) || FW_VERSION == 201
 s32 *func_0001E318(void) {
-    return &D_00062058;
+    return (s32 *)&D_00062058;
 }
 #endif
 
@@ -1106,7 +1106,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001E318);
 
 #if FW_VERSION == 152
 M2C_UNK *func_0001E318(void) {
-    return &D_00062058;
+    return (M2C_UNK *)&D_00062058;
 }
 #endif
 
