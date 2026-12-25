@@ -360,7 +360,7 @@ void func_000109A8(s32, s32) {
     surf = (paf::Surface *) s;
     paf::Surface *sp = surf.ptr;
     ImageOrder order = attr->order;
-    s32 stride = (((paf::SurfaceBase *) sp)->PixelsToBytes(sz.w) + align - 1) / align * align;
+    s32 stride = (sp->PixelsToBytes(sz.w) + align - 1) / align * align;
     sp->Copy(0, buf.pixels, order, stride);
     paf::PhWidget *pw = (paf::PhWidget *) D_000308B8->FindWidget(D_0002AED4);
     pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
@@ -436,7 +436,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
         surf = (paf::Surface *) s;
         paf::Surface *sp = surf.ptr;
         ImageOrder order = attr->order;
-        s32 stride = (((paf::SurfaceBase *) sp)->PixelsToBytes(sz.w) + align - 1) / align * align;
+        s32 stride = (sp->PixelsToBytes(sz.w) + align - 1) / align * align;
         sp->Copy(0, buf.pixels, order, stride);
         w = (float) sz.w;
         h = (float) sz.h;

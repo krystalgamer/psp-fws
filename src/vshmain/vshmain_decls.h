@@ -1638,11 +1638,19 @@ struct Unk_D_0003089C {
     s32 unk120;
     s32 unk124;
     u8 pad128[0x384];
+#ifdef __cplusplus
+    VshMainVt *unk4AC;
+    u8 pad4B0[0x4];
+    VshMainVt *unk4B4;
+    VshMainVt *unk4B8;
+    VshMainVt *unk4BC;
+#else
     void *unk4AC;
     u8 pad4B0[0x4];
     s32 unk4B4;
     s32 unk4B8;
     s32 unk4BC;
+#endif
     u8 pad4C0[0x60];
     s32 unk520;
     u8 pad524[0x18];
@@ -1651,11 +1659,19 @@ struct Unk_D_0003089C {
     s32 unk54C;
     s32 unk550;
     u8 pad554[0x38C];
+#ifdef __cplusplus
+    VshMainVt *unk8E0;
+    u8 pad8E4[0x10];
+    VshMainVt *unk8F4;
+    u8 pad8F8[0x80];
+    VshMainVt *unk978;
+#else
     s32 unk8E0;
     u8 pad8E4[0x10];
     s32 unk8F4;
     u8 pad8F8[0x80];
     s32 unk978;
+#endif
 };
 #endif
 
