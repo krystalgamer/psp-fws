@@ -758,11 +758,11 @@ void func_0000B98C(struct Unk_func_0000B98C_0 *arg0) {
     paf::PhWidget *temp_v0;
     paf::PhWidget *temp_v0_2;
 
-    temp_v0 = ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A778), 0);
+    temp_v0 = arg0->unk8->FindChild((char const*) (&D_0009A778), 0);
     temp_v0->unk1FD = 1;
     temp_v0->unk1FE = 1;
     temp_v0->paf::PhWidget::UpdateCameras();
-    temp_v0_2 = ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A790), 0);
+    temp_v0_2 = arg0->unk8->FindChild((char const*) (&D_0009A790), 0);
     temp_v0_2->unk1FD = 0;
     temp_v0_2->unk1FE = 0;
     temp_v0_2->paf::PhWidget::UpdateCameras();
@@ -779,11 +779,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_0000BFAC);
 INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_0000C068);
 
 void func_0000C184(struct Unk_func_0000C184_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk18;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->HideDelete();
         arg0->unk18 = 0;
     }
 }
@@ -791,11 +791,11 @@ void func_0000C184(struct Unk_func_0000C184_0 *arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_0000C1C0);
 
 void func_0000C274(struct Unk_func_0000C274_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk1C;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
+    if (__builtin_expect(temp_v0 != 0, 0)) {
+        temp_v0->HideDelete();
         arg0->unk1C = 0;
     }
 }

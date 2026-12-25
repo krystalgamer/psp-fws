@@ -493,7 +493,7 @@ public:
 class Class_00097DC8_v271 {
 public:
     s32 unk4;
-    s32 unk8;
+    paf::PhWidget *unk8;
     virtual ~Class_00097DC8_v271();
 };
 #endif
@@ -3067,17 +3067,29 @@ struct Unk_func_0000A60C_0 {
 
 struct Unk_func_0000B98C_0 {
     u8 pad0[0x8];
+#ifdef __cplusplus
+    paf::PhWidget *unk8;
+#else
     s32 unk8;
+#endif
 };
 
 struct Unk_func_0000C184_0 {
     u8 pad0[0x18];
+#ifdef __cplusplus
+    vsh::MessageDialog *unk18;
+#else
     s32 unk18;
+#endif
 };
 
 struct Unk_func_0000C274_0 {
     u8 pad0[0x1C];
+#ifdef __cplusplus
+    vsh::MessageDialog *unk1C;
+#else
     s32 unk1C;
+#endif
 };
 
 struct Unk_func_0000EA30_0 {
@@ -7752,7 +7764,7 @@ s32 func_00003414(s32);
 void func_00003A34(struct Unk_func_00003A34_0 *arg0);
 void func_00003A80(struct Unk_func_00003A80_0 *arg0);
 void func_00003BD4(void);
-void func_000042DC(MusicMainObj *obj, s32 arg1);
+void func_000042DC(struct Unk_func_0000B98C_0 *obj, s32 arg1);
 s32 func_00004360(void);
 s32 func_00004740(void);
 void func_00005B6C(void);
@@ -8213,7 +8225,7 @@ void func_0003003C(M2C_UNK **arg0);
 void func_00030064(M2C_UNK **arg0);
 void func_00030068(void);
 void func_00030374(void);
-s32 func_00030AD0(MusicMainObj *obj, s32 arg1);
+s32 func_00030AD0(struct Unk_func_0000B98C_0 *obj, s32 arg1);
 s32 func_00030C10(s32, s32, s32);
 s32 func_00030C34(void);
 s32 func_00030D4C(s32 arg0);
@@ -8297,9 +8309,9 @@ s32 func_00035F50(void);
 s32 func_000360CC(s32, s32, s32);
 s32 func_0003635C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000363DC(s32);
-void func_00036490(MusicMainObj *arg0);
-void func_00036C80(MusicMainObj *arg0);
-void func_00036D70(MusicMainObj *arg0);
+void func_00036490(struct Unk_func_0000B98C_0 *arg0);
+void func_00036C80(struct Unk_func_0000C184_0 *arg0);
+void func_00036D70(struct Unk_func_0000C274_0 *arg0);
 s32 func_00036F5C(s32, s32);
 s32 func_000371D4(s32, s32, s32);
 s32 func_00037388(s32, s32);

@@ -925,7 +925,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001B00);
 
 #if FW_VERSION >= 282
 void func_00001C50(void) {
-    func_000042DC((MusicMainObj *)D_000A4064, 1);
+    func_000042DC((struct Unk_func_0000B98C_0 *) D_000A4064, 1);
 }
 #endif
 
@@ -935,7 +935,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001C50);
 
 #if FW_VERSION == 260
 void func_00001C50(void) {
-    func_00030AD0((MusicMainObj *) &D_00099090, 1);
+    func_00030AD0((struct Unk_func_0000B98C_0 *) &D_00099090, 1);
 }
 #endif
 
@@ -945,7 +945,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001D2C);
 
 #if FW_VERSION >= 282
 void func_00001D98(void) {
-    func_000042DC((MusicMainObj *)D_000A4064, 3);
+    func_000042DC((struct Unk_func_0000B98C_0 *) D_000A4064, 3);
 }
 #endif
 
@@ -955,7 +955,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00001D98);
 
 #if FW_VERSION == 260
 void func_00001D98(void) {
-    func_00030AD0((MusicMainObj *) &D_00099090, 3);
+    func_00030AD0((struct Unk_func_0000B98C_0 *) &D_00099090, 3);
 }
 #endif
 
@@ -1855,7 +1855,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003494);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003798);
 
 Class_00096E38::~Class_00096E38() {
-    ((paf::PhHandler *) (this->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
+    this->unk8->SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003AD4);
@@ -1888,13 +1888,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004240);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_000042DC(MusicMainObj *obj, s32 arg1) {
+void func_000042DC(struct Unk_func_0000B98C_0 *obj, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D20), 0));
+    temp_v0 = (void **) obj->unk8->FindChild((char const*) (&D_00098D20), 0);
     (*(MusicMainVt **)temp_v0)->fn70(temp_v0, 0x18, arg1);
-    temp_v0_2 = ((void **) ((paf::PhWidget *) (obj->unk08))->paf::PhWidget::FindChild((char const*) (&D_00098D40), 0));
+    temp_v0_2 = (void **) obj->unk8->FindChild((char const*) (&D_00098D40), 0);
     (*(MusicMainVt **)temp_v0_2)->fn70(temp_v0_2, 0x18, arg1);
 }
 #endif
