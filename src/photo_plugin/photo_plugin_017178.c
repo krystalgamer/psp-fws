@@ -3785,9 +3785,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A550);
 #endif
 
 #if FW_VERSION == 100
-void func_0000A550(PhotoObj *arg0, void ** arg1) {
+void func_0000A550(PhotoObj *arg0, PhotoVt **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
-    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn10)(arg1) != 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
 
     } else {
         arg0->unk0C = (s32)(arg1);
@@ -3797,9 +3797,9 @@ void func_0000A550(PhotoObj *arg0, void ** arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000A550(PhotoObj *arg0, void ** arg1) {
+void func_0000A550(PhotoObj *arg0, PhotoVt **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
-    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn0C)(arg1) != 1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) != 1) {
 
     } else {
         arg0->unk08 = (s32)(arg1);
@@ -3822,8 +3822,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A72C);
 #endif
 
 #if FW_VERSION == 100
-void func_0000A52C(PhotoObj *arg0, void ** arg1) {
-    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn10)(arg1) != 1) {
+void func_0000A52C(PhotoObj *arg0, PhotoVt **arg1) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
 
     } else {
         arg0->unk0C = (s32)(arg1);
@@ -3880,10 +3880,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A6E4);
 #endif
 
 #if FW_VERSION < 150
-void func_0000A8B0(PhotoObj *arg0, void ** arg1) {
+void func_0000A8B0(PhotoObj *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if (((s32 (*)(void **))((PhotoVt *)(*(void **)(arg1)))->fn10)(arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
         temp_v0 = arg0->unk0C;
         arg0->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -3896,10 +3896,10 @@ void func_0000A8B0(PhotoObj *arg0, void ** arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000A8B0(PhotoObj *arg0, void ** arg1) {
+void func_0000A8B0(PhotoObj *arg0, PhotoVt **arg1) {
     s32 temp_v0;
 
-    if (((s32 (*)(void **))((PhotoVt *)(*arg1))->fn0C)(arg1) == 0) {
+    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) == 0) {
         temp_v0 = arg0->unk0C;
         arg0->unk04 = (s32)(arg1);
         if (temp_v0 != 0) {
@@ -4784,14 +4784,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CED4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000CE48(PhotoObj *arg0) {
-    s32 temp_v0;
     void **temp_a0;
 
     temp_a0 = (void **)arg0->unk08;
     if (((s32 (*)(void **))((PhotoVt *)(*temp_a0))->fn10)(temp_a0) != 0) {
-        temp_v0 = ((s32) paf::View::Find((char const*) (&D_000301E8)));
-        if (temp_v0 != 0) {
-            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00030680));
+        paf::View *temp_v0 = paf::View::Find((char const*) (&D_000301E8));
+        if (temp_v0 != NULL) {
+            temp_v0->PlaySound((char const*) (&D_00030680));
         }
     }
     func_0000DBD0((s32) arg0);

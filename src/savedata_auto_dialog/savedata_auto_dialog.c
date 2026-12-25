@@ -1248,7 +1248,7 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
     SdNewData *p = (SdNewData *)(x->newData);
     if (p != 0 && p->title != 0 && *p->title != 0) {
         s32 n = sce_paf_private_strlen(p->title);
-        s32 r = func_0000EB74(((SdNewData *)(x->newData))->title, n, o->title, 0x80);
+        s32 r = func_0000EB74(x->newData->title, n, o->title, 0x80);
         o->titleLen = r;
         if (r <= 0) {
             o->title[0] = 0;
@@ -3276,27 +3276,27 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         if (obj->unk51 == 0) {
             Class_00020098Ex *l = (Class_00020098Ex *)obj->pageMgr;
             s32 idx = -1;
-            void *item;
-            SuWidget *c;
+            SuListItem *item;
+            paf::PhWidget *c;
             s32 r;
             SdSaveEntry *ent;
             if (obj->list->itemCount != 0) {
                 idx = obj->list->curIndex;
             }
             item = func_0000FC80(l, idx);
-            ent = ((SuListItem *)item)->entry;
+            ent = item->entry;
             r = func_0000C5D0(obj->keyTable, 5);
             if (__builtin_expect(r != 0, 1)) {
-                c = (SuWidget *)(w->FindChild((const char *) r, 0));
-                if ((c->flags10 >> 12) & 1) {
+                c = w->FindChild((const char *) r, 0);
+                if ((c->unk10 >> 12) & 1) {
                     return;
                 }
             }
             if (ent->state != 3) {
                 r = func_0000C5D0(obj->keyTable, 7);
                 if (__builtin_expect(r != 0, 1)) {
-                    c = (SuWidget *)(w->FindChild((const char *) r, 0));
-                    if (c != 0 && ((c->flags10 >> 12) & 1)) {
+                    c = w->FindChild((const char *) r, 0);
+                    if (c != 0 && ((c->unk10 >> 12) & 1)) {
                         return;
                     }
                 }
@@ -3338,7 +3338,7 @@ void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
             return;
         }
     }
-    if (((SuWidget *)(w))->unk1CC == 0) {
+    if (w->parent == NULL) {
         return;
     }
     if (sel == 1) {
@@ -3994,11 +3994,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005854);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005970);
 
-void func_000059E4(void *arg0) {
+void func_000059E4(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
 
-    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_a0 = arg0->ctx->host;
     temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
@@ -4473,7 +4473,7 @@ s32 func_00008E48(SuStateObj *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)arg0)->flags10;
+    temp_v0 = (u32)arg0->unk10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));

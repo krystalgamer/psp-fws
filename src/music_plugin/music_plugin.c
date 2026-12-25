@@ -218,12 +218,12 @@ void func_00000F08(void) {
 }
 
 void func_00000F24(paf::View *arg0) {
-    void *temp_v0;
+    MusicPluginVt *temp_v0;
 
     vsh::BusyIcon_Dec();
-    temp_v0 = ((void *) arg0->paf::View::GetInterface(1));
+    temp_v0 = (MusicPluginVt *) arg0->GetInterface(1);
     if (temp_v0 != NULL) {
-        ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))((MusicPluginVt *)(temp_v0))->fn04)(&func_00000FC8, 0);
+        ((M2C_UNK (*)(M2C_UNK *, M2C_UNK))temp_v0->fn04)(&func_00000FC8, 0);
     }
 }
 
@@ -232,14 +232,14 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00000F70);
 INCLUDE_ASM("nonmatchings/music_plugin", func_00000FC8);
 
 void func_00001000(void) {
-    s32 temp_v0;
-    void *temp_v0_2;
+    paf::View *temp_v0;
+    MusicPluginVt *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0005AF74)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+    temp_v0 = paf::View::Find((char const*) (&D_0005AF74));
+    if (temp_v0 != NULL) {
+        temp_v0_2 = (MusicPluginVt *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
-            ((M2C_UNK (*)())((MusicPluginVt *)(temp_v0_2))->fn0C)();
+            ((M2C_UNK (*)())temp_v0_2->fn0C)();
         }
     }
     func_000009D4();

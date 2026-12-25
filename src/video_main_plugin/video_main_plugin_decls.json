@@ -1724,7 +1724,7 @@
     "Unk_func_0004C28C_0": "struct Unk_func_0004C28C_0 {\n    u8 pad0[0x534];\n    s32 unk534;\n    s32 unk538;\n};",
     "Unk_func_0004C2B0_0": "struct Unk_func_0004C2B0_0 {\n    u8 pad0[0x4D8];\n    s32 unk4D8;\n    u8 pad4DC[0x60];\n    s8 unk53C;\n};",
     "Unk_func_0004C2D8_0": "struct Unk_func_0004C2D8_0 {\n    u8 pad0[0x4D8];\n    s32 unk4D8;\n    u8 pad4DC[0x61];\n    s8 unk53D;\n};",
-    "Unk_func_0004CFA8_0": "struct Unk_func_0004CFA8_0 {\n    u8 pad0[0x14];\n    s32 unk14;\n    u8 pad18[0x8];\n    void * unk20;\n};",
+    "Unk_func_0004CFA8_0": "struct Unk_func_0004CFA8_0 {\n    u8 pad0[0x14];\n    paf::PhWidget *unk14;\n    u8 pad18[0x8];\n    void * unk20;\n};",
     "Unk_func_0004CFA8_temp_v0_2": "struct Unk_func_0004CFA8_temp_v0_2 {\n    u8 pad0[0x1FD];\n    s8 unk1FD;\n    s8 unk1FE;\n};",
     "Unk_func_0004D010_0": "struct Unk_func_0004D010_0 {\n    u8 pad0[0x20];\n    s32 unk20;\n};",
     "Unk_func_0004D684_0": "struct Unk_func_0004D684_0 {\n    u8 pad0[0x10];\n    u8 unk10;\n};",

@@ -1001,8 +1001,8 @@ s32 func_0001854C(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_00018554(void **arg0, s32 arg1) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn20)(arg0, arg1, 1);
+void func_00018554(VideoPluginVt **arg0, s32 arg1) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn20)(arg0, arg1, 1);
 }
 #endif
 
@@ -1116,8 +1116,8 @@ s32 func_00018614(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_0001861C(void **arg0) {
-    ((s32 (*)(void *, s32))((VideoPluginVt *)(*arg0))->fn40)(arg0, 1);
+void func_0001861C(VideoPluginVt **arg0) {
+    ((s32 (*)(void *, s32))(*arg0)->fn40)(arg0, 1);
 }
 #endif
 
@@ -1126,8 +1126,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_0001861C);
 #endif
 
 #if FW_VERSION < 201
-void func_00018640(void **arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
-    ((s32 (*)(void *, s32, s32))((VideoPluginVt *)(*arg0))->fn40)(arg0, 1, arg3);
+void func_00018640(VideoPluginVt **arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn40)(arg0, 1, arg3);
 }
 #endif
 

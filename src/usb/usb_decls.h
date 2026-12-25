@@ -32,14 +32,31 @@ typedef struct SceUsbdInterface {
     s32 numInterfaces;
 } SceUsbdInterface;
 
+typedef struct UsbbdDevDesc0C90 {
+    u8 bLength;
+    u8 bDescriptorType;
+    u16 bcdUSB;
+    u8 bDeviceClass;
+    u8 bDeviceSubClass;
+    u8 bDeviceProtocol;
+    u8 bMaxPacketSize0;
+    u16 idVendor;
+    u16 idProduct;
+    u16 bcdDevice;
+    u8 iManufacturer;
+    u8 iProduct;
+    u8 iSerialNumber;
+    u8 bNumConfigurations;
+} UsbbdDevDesc0C90;
+
 typedef struct SceUsbdDriver {
     const char *name;
     s32 numEndpoints;
     SceUsbdEndpoint *endpoints;
     SceUsbdInterface *interface;
-    void *descriptorHi;
+    UsbbdDevDesc0C90 *descriptorHi;
     void *configHi;
-    void *descriptor;
+    UsbbdDevDesc0C90 *descriptor;
     void *config;
     void *stringDescriptor;
     s32 (*processRequest)(s32, s32, SceUsbdDeviceRequest *);
@@ -77,8 +94,9 @@ typedef struct UsbbdEpRec {
     SceUsbdDeviceReq *tail;
 } UsbbdEpRec;
 
+struct UsbbdConfig;
 typedef struct UsbbdDescRef {
-    u8 *desc;
+    struct UsbbdConfig *desc;
 } UsbbdDescRef;
 
 /* bus driver state (.data) */
@@ -93,9 +111,9 @@ typedef struct UsbbdState {
     u32 connState; /* 1 / 2 */
     s32 numInterfaces;
     s32 numEndpoints;
-    void *unkFC; /* hi-speed device descriptor */
+    UsbbdDevDesc0C90 *unkFC; /* hi-speed device descriptor */
     struct UsbbdDescRef *unk100; /* hi-speed configuration */
-    void *unk104; /* full-speed device descriptor */
+    UsbbdDevDesc0C90 *unk104; /* full-speed device descriptor */
     struct UsbbdDescRef *unk108; /* full-speed configuration */
     u8 *unk10C; /* extra string descriptors (0x40 each) */
     void *unk110; /* GET_DESCRIPTOR buffers (FPL unk180) */
@@ -163,7 +181,7 @@ typedef struct UsbbdHw {
     u16 unk222;
     SceUID fpl;
     SceUID alarm;
-    u32 unk22C; /* setup packet DMA descriptor address */
+    UsbbdDmaDesc *unk22C; /* setup packet DMA descriptor address */
 } UsbbdHw;
 typedef char chk_UsbbdHw[(sizeof(UsbbdHw) == 0x230) ? 1 : -1];
 
@@ -308,7 +326,7 @@ s32 func_000026E8(s32 n);
 void func_00002808(UsbbdEpRec *rec, s32 status);
 s32 func_0000293C(s32 size, void *args);
 s32 func_00002A48(s32 size, void *args);
-s32 func_00002DC8(u8 *desc);
+s32 func_00002DC8(UsbbdConfig *desc);
 s32 func_00002E4C(s32, s32, s32, s32);
 s32 func_00002E80(s32 n);
 s32 func_00002F64(s32, s32, s32, s32);
@@ -363,7 +381,7 @@ s32 func_00008318_v300(void);
 s32 func_00008318_v301(void);
 s32 func_00008318_v302(void);
 s32 func_00008318_v303(void);
-void *func_00008334(void *arg0, void *arg1);
+SceUsbdDriver *func_00008334(SceUsbdDriver *arg0, SceUsbdDriver *arg1);
 #if FW_VERSION == 352
 s32 func_00008348(void);
 #endif

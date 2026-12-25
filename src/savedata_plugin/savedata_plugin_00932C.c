@@ -20,7 +20,7 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
     ((void (*)(void **))((SuVt *)(*v))->fn1C)(v);
     func_000111EC((s32)obj->host);
         obj->host->GetView24()->PageActivate(D_000223B4);
-    ((paf::PhWidget *) obj->list)->ShowFade(D_00020FC8, 1, 0);
+    obj->list->ShowFade(D_00020FC8, 1, 0);
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, obj, 0);

@@ -4097,8 +4097,8 @@ s32 func_00012BF4(s32);
 #endif
 void func_00012C38(s32 arg0, u8 arg1);
 void func_00012C6C(s32 arg0, u8 arg1);
-void func_00012CCC(void **arg0);
-void func_00012CF4(void **arg0);
+void func_00012CCC(VideoPluginVt **arg0);
+void func_00012CF4(VideoPluginVt **arg0);
 void func_00012F80(void **arg0);
 s32 func_00013000(s32, s32);
 void func_00013098(void);

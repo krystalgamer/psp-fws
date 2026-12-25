@@ -7,7 +7,7 @@
 
 typedef struct AdhocQueueNode {
     u8 pad0[8];
-    void *next;
+    struct AdhocQueueNode *next;
     void **prev;
     u8 pad10[0x48];
     s32 unk58;

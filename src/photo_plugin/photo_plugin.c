@@ -782,8 +782,8 @@ void func_00000D2C(paf::PhHandler *arg0) {
 }
 
 #if FW_VERSION < 201
-void func_00000D58(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((PhotoVt *)(*arg0))->fn6C)(arg0, 0x2F, 3);
+void func_00000D58(PhotoVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 0x2F, 3);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
@@ -1776,16 +1776,16 @@ void func_00002E40(paf::PhHandler *arg0) {
 }
 
 #if FW_VERSION < 201
-void func_00002E6C(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((PhotoVt *)(*arg0))->fn6C)(arg0, 6, 9);
+void func_00002E6C(PhotoVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 9);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E6C);
 #endif
 
 #if FW_VERSION < 201
-void func_00002E94(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((PhotoVt *)(*arg0))->fn6C)(arg0, 6, 3);
+void func_00002E94(PhotoVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 3);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E94);

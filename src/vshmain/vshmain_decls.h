@@ -2077,7 +2077,9 @@ extern s32 D_0001E2A0;
 extern s32 D_0001E2A4;
 extern s32 D_0001E2A8;
 extern s32 D_0001E2AC;
-extern s32 D_000208B4;
+#ifdef __cplusplus
+extern paf::View *D_000208B4;
+#endif
 extern s32 D_00020920;
 extern s32 D_00020924;
 extern s32 D_00020928;
@@ -2103,7 +2105,9 @@ extern s32 D_00020CFC;
 extern VmCtrlData D_00020E6C;
 extern s32 D_00020E74;
 extern s32 D_00020E7C;
-extern s32 D_00020E80;
+#ifdef __cplusplus
+extern paf::View *D_00020E80;
+#endif
 extern s32 D_00020E9C;
 extern s32 D_00020EA0;
 extern s32 D_00020EA4;
@@ -2238,7 +2242,9 @@ extern M2C_UNK D_0002B928;
 extern char D_0002B9AC[];
 extern const paf::EventFunctionEntry D_000301E0[];
 extern const paf::EventFunctionEntry D_00030204[];
-extern s32 D_00030304;
+#ifdef __cplusplus
+extern paf::View *D_00030304;
+#endif
 #ifdef __cplusplus
 extern Arr_000040EC D_0003030C;
 #endif
@@ -2410,10 +2416,12 @@ extern s32 D_0003C968;
 extern s32 D_0003CD6C;
 extern u8 D_0003CD70;
 extern s32 D_0003CD74;
-extern s32 D_0003CDB8;
+#ifdef __cplusplus
+extern paf::View *D_0003CDB8;
 extern paf::View *D_0003CDD4;
-extern s32 D_0003CDD8;
-extern s32 D_0003CDDC;
+extern paf::View *D_0003CDD8;
+extern paf::View *D_0003CDDC;
+#endif
 extern s32 D_0003CE0C;
 extern s32 D_0003CE10;
 extern s32 D_0003CEF8;

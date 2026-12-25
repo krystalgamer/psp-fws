@@ -408,7 +408,7 @@ s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)(arg0))->flags10;
+    temp_v0 = (u32)arg0->unk10;
     var_a1 = 0;
     if (temp_v0 >= 2U) {
         var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
@@ -422,7 +422,7 @@ s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    temp_v0 = ((SuWidget *)(arg0))->flags10;
+    temp_v0 = (u32)arg0->unk10;
     var_v1 = 0;
     if (temp_v0 >= 2U) {
         var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));
@@ -2870,14 +2870,14 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000D850(SpDlg103 *arg0) {
-    s32 var_v0;
+    vsh::MessageDialog *var_v0;
 
     var_v0 = arg0->unk0C;
-    if (var_v0 != 0) {
-        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
-        arg0->unk0C = 0;
+    if (__builtin_expect(var_v0 != NULL, 0)) {
+        var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
+        arg0->unk0C = NULL;
     }
-    return var_v0;
+    return (s32) var_v0;
 }
 #endif
 
@@ -2889,12 +2889,12 @@ void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_00010224(struct Unk_func_00010184_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk10;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk10 = 0;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->HideDelete();
+        arg0->unk10 = NULL;
     }
 }
 #endif

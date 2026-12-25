@@ -450,14 +450,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026338);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00026338(void) {
-    struct Unk_func_00026338_temp_v0 *temp_v0;
+    paf::PhWidget *temp_v0;
 
     if ((D_0005F85C != 0) && (D_0005F85C->unkC != 0)) {
         temp_v0 = D_0005F85C->unk1C;
         if (temp_v0 != NULL) {
             temp_v0->unk1FD = 1;
             temp_v0->unk1FE = 1;
-            ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+            temp_v0->UpdateCameras();
         }
     }
 }
@@ -469,29 +469,28 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026380);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00026380(void) {
-    s32 var_v0;
-    struct Unk_func_00026380_temp_v1 *temp_v1;
-    struct Unk_func_00026380_temp_v1_2 *temp_v1_2;
+    struct Unk_D_0005F85C *g;
+    s32 flag;
+    paf::PhWidget *temp_v1;
+    paf::PhWidget *temp_v1_2;
 
-    var_v0 = D_0005F85C;
-    if (var_v0 != 0) {
-        temp_v1 = (void *)((LftvMainObj *)var_v0)->unk10;
+    g = D_0005F85C;
+    if (g != 0) {
+        temp_v1 = g->unk10;
         if (temp_v1 == NULL) {
-            var_v0 = (s32) ((LftvMainFlags *)var_v0)->unk0C;
+            flag = (s32) g->unkC;
         } else {
-            var_v0 = (s32) temp_v1->unk1FD;
+            flag = (s32) temp_v1->unk1FD;
         }
-        if (var_v0 != 0) {
-            var_v0 = D_0005F85C;
-            temp_v1_2 = (void *)((LftvMainObj *)var_v0)->unk1C;
+        if (flag != 0) {
+            temp_v1_2 = D_0005F85C->unk1C;
             if (temp_v1_2 != NULL) {
-                var_v0 = (s32) temp_v1_2->unk1FD;
-                if (var_v0 == 0) {
+                if (temp_v1_2->unk1FD == 0) {
 
                 } else {
                     temp_v1_2->unk1FD = 0U;
                     temp_v1_2->unk1FE = 0;
-                    ((paf::PhWidget *) temp_v1_2)->UpdateCameras();
+                    temp_v1_2->UpdateCameras();
                 }
             }
         }
@@ -1409,13 +1408,13 @@ void func_0002B030(void) {
 
 void func_0002B048(struct Unk_func_0002B048_0 *arg0) {
     s32 temp_v0;
-    s32 temp_v0_2;
+    paf::PhScene *temp_v0_2;
 
     temp_v0 = arg0->unk4;
     if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) ((paf::View *) (temp_v0))->paf::View::PageRoot((char const*) (&D_0005B578)));
+        temp_v0_2 = ((paf::View *) (temp_v0))->paf::View::PageRoot((char const*) (&D_0005B578));
         if (temp_v0_2 != 0) {
-            ((paf::PhHandler *) (temp_v0_2))->paf::PhHandler::KillTimerCB(0x3E8);
+            temp_v0_2->KillTimerCB(0x3E8);
         }
     }
     func_0002D230((Class_0005B860*) arg0);

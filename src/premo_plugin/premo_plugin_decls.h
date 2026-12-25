@@ -393,7 +393,8 @@ struct Unk_Unk_func_00018E78_0_0 {
 };
 
 struct Unk_Unk_func_0001CAEC_0_4 {
-    u8 pad0[0x94];
+    u8 pad0[0x90];
+    s32 unk90;
     s32 unk94;
 };
 
@@ -672,7 +673,7 @@ struct Unk_func_00009CA4_temp_v0 {
 
 struct Unk_func_0000A91C_0 {
     u8 pad0[0x8];
-    s32 unk8;
+    vsh::MessageDialog *unk8;
 };
 
 struct Unk_func_0000A958_0 {
@@ -2011,7 +2012,7 @@ extern s8 D_00024834;
 extern s8 D_00024835;
 extern s32 D_00024838;
 extern M2C_UNK D_00026FEC;
-extern s32 D_00027108;
+extern PremoObj *D_00027108;
 extern s8 D_00027120;
 extern s32 D_00027124;
 extern s32 D_00027128;
@@ -2141,7 +2142,7 @@ s32 func_00002038(struct Unk_func_00002038_0 *arg0);
 s32 func_00002044(s32, s32);
 s32 func_00002094(struct Unk_func_00002094_0 *arg0, s32 arg1);
 s32 func_000020CC(void);
-s32 func_00002204(s32);
+s32 func_00002204(PremoObj *);
 M2C_UNK func_000022B8(s32);
 M2C_UNK func_00002330(s32);
 s32 func_00002478(...);

@@ -299,12 +299,12 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A208);
 
 #if FW_VERSION >= 350
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk8;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk8 = 0;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->HideDelete();
+        arg0->unk8 = NULL;
     }
 }
 #else

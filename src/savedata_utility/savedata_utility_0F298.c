@@ -245,16 +245,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F7E8);
 #endif
 
 #if FW_VERSION == 100
-void *func_00016C7C(Class_00025348 *o, s32 idx)
+SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
 {
-    void *r = 0;
+    SuListItem *r = 0;
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->unk10;
         if (!(o->list.count < n)) {
             it.advance(n);
-            r = *it;
+            r = (SuListItem *)*it;
         }
     }
     return r;

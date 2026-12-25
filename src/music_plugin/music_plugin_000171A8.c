@@ -40,10 +40,10 @@ extern "C" s32 func_000171A8(s32 arg0, struct Obj_171A8 *arg1, s32 arg2_raw) {
     }
 }
 
-extern "C" s32 func_00017058(s32 arg0, void **arg1);
+extern "C" s32 func_00017058(s32 arg0, MusicPluginVt **arg1);
 
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
-    if (arg2 == 0 && func_00017058(arg0, (void **)arg1) != 0) return 0x80004005;
+    if (arg2 == 0 && func_00017058(arg0, (MusicPluginVt **)arg1) != 0) return 0x80004005;
     return ((s32 (*)(s32 *))(*(s32 **)arg1)[6])(arg1);
 }
 

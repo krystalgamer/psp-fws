@@ -15,13 +15,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00001F84);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00001F84(void) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     struct Unk_func_00001F84_temp_v0_2 *temp_v0_2;
 
     D_00065E18 = 0;
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000615CC)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
+    temp_v0 = paf::View::Find((char const*) (&D_000615CC));
+    if (temp_v0 != NULL) {
+        temp_v0_2 = (struct Unk_func_00001F84_temp_v0_2 *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             D_00065E18 = temp_v0_2->unk30();
         }

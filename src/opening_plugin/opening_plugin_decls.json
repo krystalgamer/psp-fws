@@ -44,7 +44,7 @@
     "func_00000DD0": "void func_00000DD0(void);",
     "func_00000DE8": "void func_00000DE8(s32 *arg0, s32 arg1);",
     "func_00000E00": "void func_00000E00(void);",
-    "func_00000E84": "void func_00000E84(s32 arg0);",
+    "func_00000E84": "#ifdef __cplusplus\nvoid func_00000E84(paf::Module *arg0);\n#else\nvoid func_00000E84(s32 arg0);\n#endif",
     "func_00000ED8": "void func_00000ED8(s32 *arg0, s32 arg1);",
     "func_00000F48": "M2C_UNK func_00000F48(...);",
     "func_00000F78": "M2C_UNK func_00000F78(s32, s32, s32);",

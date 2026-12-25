@@ -10,6 +10,7 @@ typedef struct SdFileData {
     const char *path;
 } SdFileData;
 
+struct SdNewData;
 typedef struct SdSaveParam {
     u8 pad0[0x10];
     s32 unk10;
@@ -30,7 +31,7 @@ typedef struct SdSaveParam {
     SdFileData icon1;
     SdFileData pic1;
     SdFileData snd0;
-    void *newData;
+    struct SdNewData *newData;
     u8 pad5C8[0x24];
     u32 unk5EC;
     s32 unk5F0;

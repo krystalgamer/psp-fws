@@ -374,8 +374,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C75C);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C84C);
 
 Class_0005C300::~Class_0005C300() {
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
+    this->KillTimerCB(0x01000009);
+    this->KillTimerCB(0x0100000A);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CA34);

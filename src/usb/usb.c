@@ -566,23 +566,6 @@ INCLUDE_ASM("nonmatchings/usb", func_00000A38);
 #if FW_VERSION == 100
 extern u8 D_0000A9FC[];
 
-typedef struct UsbbdDevDesc0C90 {
-    u8 bLength;
-    u8 bDescriptorType;
-    u16 bcdUSB;
-    u8 bDeviceClass;
-    u8 bDeviceSubClass;
-    u8 bDeviceProtocol;
-    u8 bMaxPacketSize0;
-    u16 idVendor;
-    u16 idProduct;
-    u16 bcdDevice;
-    u8 iManufacturer;
-    u8 iProduct;
-    u8 iSerialNumber;
-    u8 bNumConfigurations;
-} UsbbdDevDesc0C90;
-
 typedef struct UsbbdStrBuf0C90 {
     s32 id;
     u8 data[0x40];
@@ -685,39 +668,39 @@ s32 func_00000C90(s32 pid, s32 *strCounts) {
         buf = (u8 *)buf + 0x14;
         func_000005E4(g_usbbd.unkFC, drv->descriptorHi, 0x14);
         for (drv = drv->link; drv != NULL; drv = drv->link) {
-            if (((UsbbdDevDesc0C90 *)drv->descriptorHi)->bcdUSB < ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->bcdUSB) {
-                ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->bcdUSB = ((UsbbdDevDesc0C90 *)drv->descriptorHi)->bcdUSB;
+            if (drv->descriptorHi->bcdUSB < g_usbbd.unkFC->bcdUSB) {
+                g_usbbd.unkFC->bcdUSB = drv->descriptorHi->bcdUSB;
             }
         }
     }
 
     g_usbbd.unk12C = 0;
-    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->idVendor = vendorId;
-    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->idProduct = pid;
+    g_usbbd.unk104->idVendor = vendorId;
+    g_usbbd.unk104->idProduct = pid;
     if (str1.id >= 0) {
         g_usbbd.unk12C = 1;
         g_usbbd.unk124 = buf;
         buf = (u8 *)buf + 0x40;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer = 1;
+        g_usbbd.unk104->iManufacturer = 1;
         memcpy(g_usbbd.unk124, str1.data, 0x40);
     } else {
-        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer = 0;
+        g_usbbd.unk104->iManufacturer = 0;
     }
     if (str2.id < 0) {
-        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct = 0;
+        g_usbbd.unk104->iProduct = 0;
     } else {
         g_usbbd.unk128 = buf;
         buf = (u8 *)buf + 0x40;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct = ++g_usbbd.unk12C;
+        g_usbbd.unk104->iProduct = ++g_usbbd.unk12C;
         memcpy(g_usbbd.unk128, str2.data, 0x40);
     }
-    ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iSerialNumber = 0;
+    g_usbbd.unk104->iSerialNumber = 0;
     if (speed == 2) {
-        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->idVendor = vendorId;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->idProduct = pid;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iManufacturer = ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iManufacturer;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iProduct = ((UsbbdDevDesc0C90 *)g_usbbd.unk104)->iProduct;
-        ((UsbbdDevDesc0C90 *)g_usbbd.unkFC)->iSerialNumber = 0;
+        g_usbbd.unkFC->idVendor = vendorId;
+        g_usbbd.unkFC->idProduct = pid;
+        g_usbbd.unkFC->iManufacturer = g_usbbd.unk104->iManufacturer;
+        g_usbbd.unkFC->iProduct = g_usbbd.unk104->iProduct;
+        g_usbbd.unkFC->iSerialNumber = 0;
     }
 
     if (strCounts[8] != 0) {
@@ -764,10 +747,10 @@ s32 func_00001790(void) {
     u32 size;
     u8 *buf;
 
-    size = USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength) + 12;
+    size = USBBD_ALIGN64(g_usbbd.unk108->desc->wTotalLength) + 12;
     if (g_usbbd.unk100 != NULL) {
-        size = USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength) + 12
-             + USBBD_ALIGN64(((UsbbdConfig *)g_usbbd.unk100->desc)->wTotalLength) + 12;
+        size = USBBD_ALIGN64(g_usbbd.unk108->desc->wTotalLength) + 12
+             + USBBD_ALIGN64(g_usbbd.unk100->desc->wTotalLength) + 12;
     }
     g_usbbd.unk180 = sceKernelCreateFpl("SceUsbGetDescData", 1, 0x100, size, 1, NULL);
     if (g_usbbd.unk180 < 0) {
@@ -782,10 +765,10 @@ s32 func_00001790(void) {
         return -1;
     }
     g_usbbd.unk11C = buf;
-    buf += usbbdAlign64(((UsbbdConfig *)g_usbbd.unk108->desc)->wTotalLength);
+    buf += usbbdAlign64(g_usbbd.unk108->desc->wTotalLength);
     if (g_usbbd.unk100 != NULL) {
         g_usbbd.unk118 = buf;
-        buf += usbbdAlign64(((UsbbdConfig *)g_usbbd.unk100->desc)->wTotalLength);
+        buf += usbbdAlign64(g_usbbd.unk100->desc->wTotalLength);
     }
     g_usbbd.unk114 = buf;
     buf += 12;
@@ -1666,10 +1649,10 @@ s32 sceUsbWaitCancel(void) {
 INCLUDE_ASM("nonmatchings/usb", sceUsbWaitCancel);
 #endif
 
-s32 func_00002DC8(u8 *desc) {
+s32 func_00002DC8(UsbbdConfig *desc) {
     s32 i;
 
-    for (i = 0; i < desc[4]; i++) {
+    for (i = 0; i < desc->bNumInterfaces; i++) {
         if (func_00001E20(i, -1, desc) < 0) {
             return -1;
         }
@@ -2711,13 +2694,13 @@ void func_000047AC(void) {
             if (epIntr & (1 << (i + 16))) {
                 hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
                 s32 cur = hw->unk18;
-                if (hw->desc[cur]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur == 0]->bs == 2) {
+                if (hw->desc[cur]->bs == 2 || (i == 0 && g_usbbdHw.unk22C->bs == 2) || hw->desc[cur == 0]->bs == 2) {
                     func_00005400(i);
                 } else if (!(*(volatile u32 *)0xBD800404 & 4)) {
                     *(volatile u32 *)0xBD000004 |= 1;
                     while (*(volatile u32 *)0xBD000004 & 1) {
                     }
-                    if (hw->desc[0]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[1]->bs == 2) {
+                    if (hw->desc[0]->bs == 2 || (i == 0 && g_usbbdHw.unk22C->bs == 2) || hw->desc[1]->bs == 2) {
                         func_00005400(i);
                     }
                 }
@@ -2731,7 +2714,7 @@ void func_000047AC(void) {
                 if (sts & 0x2B0) {
                     hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
                     s32 cur = hw->unk18;
-                    if ((hw->desc[cur]->bs == 2 || (i == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur == 0]->bs == 2) && !(ctrl & 4)) {
+                    if ((hw->desc[cur]->bs == 2 || (i == 0 && g_usbbdHw.unk22C->bs == 2) || hw->desc[cur == 0]->bs == 2) && !(ctrl & 4)) {
                         if (!((*(volatile u32 *)0xBD800414 >> (i + 16)) & 1)) {
                             func_00005400(i);
                             epIntr |= 1 << (i + 16);
@@ -2794,7 +2777,7 @@ s32 func_00004F58(UsbbdHwEpBf *hw) {
 
     if (sts & 0x2B0) {
         s32 cur = hw->unk18;
-        if ((hw->desc[cur]->bs == 2 || (n == 0 && ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs == 2) || hw->desc[cur ? 0 : 1]->bs == 2) && !(ctrl & 4)) {
+        if ((hw->desc[cur]->bs == 2 || (n == 0 && g_usbbdHw.unk22C->bs == 2) || hw->desc[cur ? 0 : 1]->bs == 2) && !(ctrl & 4)) {
             if (((*(volatile u32 *)0xBD800414 >> (n + 16)) & 1) == 0) {
                 hw->unk20 = 0;
                 func_00005400(n);
@@ -2956,7 +2939,7 @@ handle_out:
         UsbbdHwEp *ep0 = &g_usbbdHw.eps[0];
         UsbbdHwEp *ep9 = &g_usbbdHw.eps[9];
 
-        if (((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs != 2) {
+        if (g_usbbdHw.unk22C->bs != 2) {
             UsbbdHwEpDesc *hwDesc = (UsbbdHwEpDesc *)&g_usbbdHw.eps[ep];
             if (hwDesc->desc[hwDesc->unk18]->bs == 2) {
                 sts &= ~0x20;
@@ -3030,7 +3013,7 @@ s32 func_0000574C(void) {
     s32 ret;
     s32 intr;
 
-    g_usbbdHw.unk22C = __builtin_allegrex_ins(0xA0000000, (u32)&D_0000ACC0[0], 0, 29);
+    g_usbbdHw.unk22C = (UsbbdDmaDesc *) __builtin_allegrex_ins(0xA0000000, (u32)&D_0000ACC0[0], 0, 29);
     for (i = 0; i < 10; i++) {
         UsbbdHwEpDesc *ep = (UsbbdHwEpDesc *)&g_usbbdHw.eps[i];
         for (j = 0; j < 2; j++) {
@@ -3143,7 +3126,7 @@ void func_00005870(void) {
 
 #if FW_VERSION >= 300
 void func_00005AB0(void) {
-    g_usbbdHw.unk22C = 0x3D090;
+    g_usbbdHw.unk22C = (UsbbdDmaDesc *) 0x3D090;
     func_00008B28();
     sceSysregUsbBusClockDisable();
     sceSysregUsbClkDisable(9);
@@ -3798,9 +3781,9 @@ s32 func_00006B4C(void) {
             u32 alt = (*(volatile u32 *)0xBD800408 & 0xF00) >> 8;
             SceUsbdDriver *drv;
             if (g_usbbd.speed == 2) {
-                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk100->desc);
+                func_00001E20(iface, alt, g_usbbd.unk100->desc);
             } else {
-                func_00001E20(iface, alt, (UsbbdConfig *)g_usbbd.unk108->desc);
+                func_00001E20(iface, alt, g_usbbd.unk108->desc);
             }
             for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
                 SceUsbdInterface *intf = drv->interface;
@@ -4469,28 +4452,28 @@ SceUsbdDriver *func_000082A4(SceUsbdDriver *list, SceUsbdDriver **prev, const ch
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void *func_00008334(void *arg0, void *arg1) {
-    UsbReqNode *temp_a0;
-    void *temp_a2;
-    void *var_v0;
-    UsbReqNode *var_v1;
+SceUsbdDriver *func_00008334(SceUsbdDriver *arg0, SceUsbdDriver *arg1) {
+    SceUsbdDriver *temp_a0;
+    SceUsbdDriver *temp_a2;
+    SceUsbdDriver *var_v0;
+    SceUsbdDriver *var_v1;
 
     var_v0 = arg0;
     if (arg0 != NULL) {
-        var_v1 = ((UsbReqNode *)arg0)->next;
+        var_v1 = arg0->link;
         if (var_v1 == NULL) {
-            ((UsbReqNode *)arg0)->next = (UsbReqNode *)arg1;
+            arg0->link = arg1;
         } else {
             do {
-                temp_a2 = var_v1->next;
+                temp_a2 = var_v1->link;
                 temp_a0 = var_v1;
                 var_v1 = temp_a2;
             } while (temp_a2 != NULL);
-            temp_a0->next = (UsbReqNode *)arg1;
+            temp_a0->link = arg1;
             var_v0 = temp_a0;
         }
     }
-    ((UsbReqNode *)arg1)->next = 0;
+    arg1->link = 0;
     return var_v0;
 }
 #endif

@@ -1440,7 +1440,7 @@ struct Unk_Unk_func_00005A4C_0_4 {
 
 struct Unk_Unk_func_0000CDAC_0_18 {
     u8 pad0[0x4];
-    s32 unk4;
+    paf::View *unk4;
 };
 
 struct Unk_func_00000A78_0 {
@@ -1821,7 +1821,7 @@ struct Unk_func_00013D44_0 {
 struct Unk_func_00014344_0 {
     u8 pad0[0xC];
     s32 unkC;
-    s32 unk10;
+    vsh::MessageDialog *unk10;
 };
 
 struct Unk_func_00014420_0 {
@@ -2826,7 +2826,7 @@ void func_00003F08(s32 arg0);
 void func_00003F24(s32 a0, SuPageCtx *arg1);
 void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
-s32 func_00003FF8(void *arg0);
+s32 func_00003FF8(SuPageCtx *arg0);
 void func_000041B8(s32 arg0, SuPageCtx *arg1);
 #if FW_VERSION == 100
 void func_00004220(s32 arg0, s32 arg1);
@@ -2955,7 +2955,7 @@ void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag);
-extern "C" s32 func_00007ED4(SuPageCtx *o);
+extern "C" s32 func_00007ED4(SuListPage *o);
 void func_00008134(s32 **arg0);
 s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1);
 void func_00008210(SuListPage *o);
@@ -3103,7 +3103,7 @@ s32 func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
-void func_0000BEC0(void *a, s32 b, s32 c, void *d);
+void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d);
 void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3);
 struct SuC0F8Obj;
@@ -3473,7 +3473,7 @@ void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
 s32 func_00016A78(Class_00025348 *o, s32 id);
 s32 func_00016AD8(s32 fd, SfFile **out);
-void *func_00016C7C(Class_00025348 *o, s32 idx);
+SuListItem *func_00016C7C(Class_00025348 *o, s32 idx);
 void *func_00016CE0(Class_00024FA8 *o);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, Class_00024FA8 *o);
@@ -3695,7 +3695,7 @@ s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
 s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
 s32 sceSdSetIndex(void *ctx, s32 mode);
-s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
+vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);

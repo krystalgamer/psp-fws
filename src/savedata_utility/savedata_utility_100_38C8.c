@@ -493,17 +493,17 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION < 250
 #if FW_VERSION == 100
-s32 func_00003FF8(void *arg0) {
+s32 func_00003FF8(SuPageCtx *arg0) {
     s32 idx = -1;
-    paf::PhXmList *q = (paf::PhXmList *)(((SuListPage *)(arg0))->ctx);
-    void *l = ((SuPageCtx *)(arg0))->pageMgr;
-    void *r;
+    paf::PhXmList *q = arg0->list;
+    Class_00025348 *l = (Class_00025348 *)arg0->pageMgr;
+    SuListItem *r;
 
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
     r = func_00016C7C(l, idx);
-    return func_0000998C((s32)((SdSaveEntry *)((SuListItem *)(r))->entry)->name) ? 1 : 2;
+    return func_0000998C((s32)r->entry->name) ? 1 : 2;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003FF8);
@@ -522,8 +522,8 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) {
         return;
     }
-    struct { VWStr s; s32 pad[6]; } sp;
-    void *root;
+    struct { Str_000015CC s; s32 pad[6]; } sp;
+    paf::PhScene *root;
     sp.s.buf = (u16 *)&PRX_ZERO;
     sp.s.len = 0;
     sp.s.Assign(D_0001F604);
@@ -545,10 +545,9 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
         goto show_dlg;
     }
 cleanup:
-    ((Str_000015CC *)&sp)->~Str_000015CC();
     return;
 show_dlg:
-    func_0000C784((SuUtilDlg103 *)arg1->unk2C, ((SuWidget *)(root))->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784((SuUtilDlg103 *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #else
@@ -978,7 +977,7 @@ s32 func_00004418(SuPageCtx *obj, u8 flag)
             }
             r = func_00016C7C(l, idx);
         } else {
-            r = ((SuPageCtx *)(obj->pageMgr))->unk5C;
+            r = obj->pageMgr->unk5C;
             if (r == 0) {
                 return 0;
             }

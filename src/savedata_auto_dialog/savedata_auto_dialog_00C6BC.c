@@ -464,19 +464,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 
 void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     s32 r;
-    SuWidget *c;
+    paf::PhWidget *c;
     SuKeyTable *tb = obj->keyTable;
     r = func_0000C5D0(tb, 5);
     if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
-        if (c != 0 && ((c->flags10 >> 12) & 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
     r = func_0000C5D0(obj->keyTable, 7);
     if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
-        if (c != 0 && ((c->flags10 >> 12) & 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
@@ -519,7 +519,7 @@ extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     paf::PhWidget *c;
-    if (__builtin_expect(((SuWidget *)(w))->unk1CC == 0, 0)) return;
+    if (__builtin_expect(w->parent == NULL, 0)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
     } else {
@@ -1197,8 +1197,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
 void Class_000200B8_2::LoadTexture() {
     paf::SurfaceRCPtr<Rc_00003B4C> *d = (paf::SurfaceRCPtr<Rc_00003B4C> *) &tex;
     *(s32 *)((char *)this + 0x18) = 0;
-    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)v)->GetTexture("icon_loading");
+    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
+    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
     d->operator=(*(Rc_00003B4C **)&t);
 }
 #else
@@ -1546,16 +1546,16 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
     return 0;
 }
 
-void *func_0000FC80(Class_00020098Ex *o, s32 idx)
+SuListItem *func_0000FC80(Class_00020098Ex *o, s32 idx)
 {
-    void *r = 0;
+    SuListItem *r = 0;
 
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->curIndex;
         if (!(o->list.count < n)) {
             it.advance(n);
-            r = *it;
+            r = (SuListItem *)*it;
         }
     }
     return r;

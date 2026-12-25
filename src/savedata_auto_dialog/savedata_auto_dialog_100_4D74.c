@@ -32,7 +32,7 @@ extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuLis
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *)(((SuPageCtx *)(arg->ctx))->jobMgr)) != 0) {
+    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) {
         goto kill;
     }
     {
@@ -145,8 +145,8 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
     return 0;
 }
 
-s32 func_00005148(SuPageCtx *o, u8 flag) {
-    SuPageCtx *q = (SuPageCtx *)o->list;
+s32 func_00005148(SuListPage *o, u8 flag) {
+    SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
     Class_00020098Ex *c = (Class_00020098Ex *)q->pageMgr;
     s32 idx;
@@ -159,7 +159,7 @@ s32 func_00005148(SuPageCtx *o, u8 flag) {
     }
     func_0000BD58((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
-    func_0000AFC4(((SuListPage *)(o))->ctx->jobMgr, job);
+    func_0000AFC4(o->ctx->jobMgr, job);
     obj->unk0C = job;
     return 1;
 }
@@ -335,7 +335,7 @@ s32 SuListPage::InitNewEntry() {
     }
     q = this->ctx;
     {
-        void *u = ((SuListItem *)(this->unk58))->entry;
+        void *u = (void *)this->unk58->unk1C;
         SdAuto501C_6 *info = (SdAuto501C_6 *)q->unk54->newData;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk58, 4);
@@ -343,15 +343,15 @@ s32 SuListPage::InitNewEntry() {
             func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)this->unk58, info);
         } else {
             paf::SurfaceRCPtr<Rc_00003B4C> &tex = ((SdAuto501C_5 *)this->unk58)->tex;
-            tex = (Rc_00003B4C *) ((SdAuto501C *) q)->unk1C->v24()->GetTexture(D_0001F9B0).ptr;
+            tex = (Rc_00003B4C *) q->host->GetView24()->GetTexture(D_0001F9B0).ptr;
         }
         void *data = q->unk54;
-        u16 *s = (u16 *) scePaf_BB3CBD19((s32) ((SdAuto501C *) q)->unk1C->v24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
+        u16 *s = (u16 *) scePaf_BB3CBD19((s32) q->host->GetView24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
         func_0000099C((SdSaveEntry *) u, (SdSaveParam *) data, s);
         func_0000BD58(this->unk58, 8);
     }
     {
-        void *u = ((SuListItem *)(this->unk5C))->entry;
+        void *u = (void *)this->unk5C->unk1C;
         SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584);
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk5C, 4);
@@ -401,46 +401,46 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 extern const float D_0001F9A8;
 
-s32 func_00005970(void *arg0, paf::PhWidget *arg1) {
+s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1) {
     paf::PhWidget *x = arg1->parent;
-    func_00002EE4(x, ((SuListPage *)(arg0))->ctx, 0);
+    func_00002EE4(x, arg0->ctx, 0);
     arg1->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
     arg1->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);
 }
 
-void func_000059E4(void *arg0) {
+void func_000059E4(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
 
-    temp_a0 = ((SuListPage *)(arg0))->ctx->host;
+    temp_a0 = arg0->ctx->host;
     temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
     } else {
-        func_00005A50(temp_v0, 0, 0, (s32) arg0);
+        func_00005A50((paf::PhWidget *) temp_v0, 0, 0, arg0);
     }
 }
 
-extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    void *s = ((SuListPage *)(arg))->ctx;
-    if (((SuPageCtx *)(s))->unk51 != 0) {
+extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *arg) {
+    SuPageCtx *s = arg->ctx;
+    if (s->unk51 != 0) {
         return;
     }
     s32 idx;
-    if (func_0000AFB8((SuStateObj *)(((SuPageCtx *)(s))->jobMgr)) != 0) {
+    if (func_0000AFB8((SuStateObj *)s->jobMgr) != 0) {
         return;
     }
     idx = -1;
-    paf::PhXmList *l = (paf::PhXmList *)(((SuListPage *)(s))->ctx);
+    paf::PhXmList *l = s->list;
     if (l->itemCount != 0) {
         idx = l->curIndex;
     }
-    SuEntry34 *e = func_00009C9C(((SuPageCtx *)s)->table, idx);
-    ((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50)->Start((SuPageCtx *) s, (void *) e, idx);
+    SuEntry34 *e = func_00009C9C(s->table, idx);
+    arg->unk50->Start(s, (void *) e, idx);
     float f = D_0001F9AC;
-    w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, ((SuJobCtx *)arg)->unk50);
-    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) ((SuListItem *)(s))->entry)[9])(((SuListItem *)(s))->entry);
+    w->SetInterval(0x65, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000C378, arg->unk50);
+    paf::View *v = s->host->GetView24();
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F9E0);
     if (pg != 0) {
         pg->KillTimerCB(0xDC);

@@ -341,7 +341,7 @@ extern UmdInquiryId D_00019940;
 extern M2C_UNK D_00019940;
 #endif
 extern s32 D_00019A78;
-extern M2C_UNK D_00019AB0;
+extern UmdCbSlot D_00019AB0;
 extern s32 D_00019ABC;
 extern UmdManDiscInfo D_00019AC0;
 extern s32 D_00019B38;

@@ -3677,7 +3677,7 @@ void func_00017EC0(DdObj *arg0, DdObj *arg1) {
     if (((u32) arg1->unk08 >> 8) & 0x80) {
 
     } else if (func_00018B70(func_00018094()) != 0) {
-        temp_v0 = ((void **) ((paf::PhWidget *) (arg0->unk1CC))->paf::PhWidget::FindChild((char const*) (&D_0002BC70), 0));
+        temp_v0 = ((void **) arg0->unk1CC->FindChild((char const*) (&D_0002BC70), 0));
         (*(DdWidgetVt **)temp_v0)->vfuncBC(temp_v0, 0, 0);
     }
 }

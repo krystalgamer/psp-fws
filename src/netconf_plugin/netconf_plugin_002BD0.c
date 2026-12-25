@@ -312,8 +312,8 @@ void func_0000629C(paf::PhWidget *w, NetconfListItem *item)
     w->vfuncB0(&str.str, (index << 16) | 0xC8);
 }
 
-void func_00006318(void **arg0) {
-    ((s32 (*)(void *, s32, s32))((NcVt *)(*arg0))->fn6C)(arg0, 6, 9);
+void func_00006318(NcVt **arg0) {
+    ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 9);
 }
 
 s32 func_000037E0(paf::PhWidget *w, const char *s, s32 n, s32 a)

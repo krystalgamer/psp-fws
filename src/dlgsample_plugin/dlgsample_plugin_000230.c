@@ -9,7 +9,7 @@ u8 func_00000230(void) {
 
 void func_0000023C(paf::View *view) {
     D_00000540 = 1;
-    D_0000053C = (s32) view;
+    D_0000053C = view;
     view->SetEventHandler((const paf::EventFunctionEntry *) D_000004E8);
     view->SetInterface(1, D_00000500);
 }
@@ -20,8 +20,8 @@ void func_00000290(void) {
 void func_00000298(void) {
 }
 
-void func_000002A0(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_0000050C));
+void func_000002A0(paf::Module *arg0) {
+    arg0->SetInterface(1, (void *) &D_0000050C);
 }
 
 void func_000002C4(void **p) {

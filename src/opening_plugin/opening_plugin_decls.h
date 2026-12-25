@@ -264,7 +264,11 @@ void func_00000D8C(void);
 void func_00000DD0(void);
 void func_00000DE8(s32 *arg0, s32 arg1);
 void func_00000E00(void);
+#ifdef __cplusplus
+void func_00000E84(paf::Module *arg0);
+#else
 void func_00000E84(s32 arg0);
+#endif
 void func_00000ED8(s32 *arg0, s32 arg1);
 M2C_UNK func_00000F48(...);
 M2C_UNK func_00000F78(s32, s32, s32);

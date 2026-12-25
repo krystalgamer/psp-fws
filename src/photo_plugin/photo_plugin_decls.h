@@ -4077,7 +4077,7 @@ void func_000009D0(paf::PhHandler *arg0);
 void func_000009FC(s32 widget, PhotoObj *event);
 void func_00000B28(s32 arg0, PhotoObj *arg1);
 void func_00000D2C(paf::PhHandler *arg0);
-void func_00000D58(void **arg0);
+void func_00000D58(PhotoVt **arg0);
 void func_00000EBC(paf::PhHandler *arg0);
 void func_00000FC0(void);
 void func_00000FC8(s32 widget, PhotoObj *event);
@@ -4136,8 +4136,8 @@ s32 func_00002B70(s32 action);
 void func_00002B70(s32 action);
 #endif
 void func_00002E40(paf::PhHandler *arg0);
-void func_00002E6C(void **arg0);
-void func_00002E94(void **arg0);
+void func_00002E6C(PhotoVt **arg0);
+void func_00002E94(PhotoVt **arg0);
 #ifdef __cplusplus
 void func_00002F10(paf::PhWidget *w);
 #endif
@@ -4287,8 +4287,8 @@ s32 func_0000A0C4(PhotoObj *arg0);
 #ifdef __cplusplus
 paf::PhInfoList *func_0000A49C(PhInfoOwner *o);
 #endif
-void func_0000A52C(PhotoObj *arg0, void ** arg1);
-void func_0000A550(PhotoObj *arg0, void ** arg1);
+void func_0000A52C(PhotoObj *arg0, PhotoVt **arg1);
+void func_0000A550(PhotoObj *arg0, PhotoVt **arg1);
 #if FW_VERSION == 100
 void func_0000A584(PhotoObj *obj);
 #else
@@ -4301,7 +4301,7 @@ void func_0000A810(PhotoObj *obj);
 #else
 M2C_UNK func_0000A810(PhotoObj *obj);
 #endif
-void func_0000A8B0(PhotoObj *arg0, void ** arg1);
+void func_0000A8B0(PhotoObj *arg0, PhotoVt **arg1);
 void func_0000A91C(PhotoObj *arg0);
 s32 func_0000A960(PhotoObj *arg0);
 s32 func_0000A97C(s32);

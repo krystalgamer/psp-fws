@@ -2595,37 +2595,37 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_03D428", D_000565E0);
 
 #if FW_VERSION < 350
 void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
-    s32 temp_v0;
-    struct Unk_func_0004CFA8_temp_v0_2 *temp_v0_2;
+    paf::PhWidget *temp_v0;
+    paf::PhWidget *temp_v0_2;
 
     temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
+    if (__builtin_expect(temp_v0 == NULL, 1)) {
 
     } else {
-        temp_v0_2 = ((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0));
+        temp_v0_2 = temp_v0->FindChild((char const*) ("video_home_menu_plane"), 0);
         arg0->unk20 = temp_v0_2;
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk1FD = 0;
             temp_v0_2->unk1FE = 0;
-            ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+            temp_v0_2->UpdateCameras();
         }
     }
 }
 #else
 void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
-    s32 temp_v0;
-    VideoMainObj *temp_v0_2;
+    paf::PhWidget *temp_v0;
+    paf::PhWidget *temp_v0_2;
 
     temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
+    if (__builtin_expect(temp_v0 == NULL, 1)) {
 
     } else {
-        temp_v0_2 = (VideoMainObj *)(((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0)));
+        temp_v0_2 = temp_v0->FindChild((char const*) ("video_home_menu_plane"), 0);
         arg0->unk20 = temp_v0_2;
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk1FD = 0;
             temp_v0_2->unk1FE = 0;
-            ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+            temp_v0_2->UpdateCameras();
         }
     }
 }

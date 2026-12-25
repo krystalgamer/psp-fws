@@ -6329,7 +6329,7 @@ void func_0002C758(struct Unk_func_0002C758_0 *arg0, s32 arg1) {
     if (arg1 != 0) {
         temp_a2 = arg0->unk24;
         arg0->unk20 |= 0x200;
-        if (!(temp_a2->unk8 & 1) && (((NfBrowserCtx *)temp_a2)->peerHost->unk8C >= 0)) {
+        if (!(temp_a2->unk8 & 1) && (temp_a2->peerHost->unk8C >= 0)) {
             func_00027688((s32) arg0, arg1, 0);
         }
     }

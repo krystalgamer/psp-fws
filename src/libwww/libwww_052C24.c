@@ -8409,7 +8409,7 @@ s32 func_000B2504(struct Unk_func_000B2504_0 *arg0, s32 arg1) {
     NfWwwObj *var_s0;
 
     var_s1 = 1;
-    if (((NfWwwObj *)arg0)->unk240 != 0) {
+    if (arg0->unk240 != 0) {
         var_s0 = (NfWwwObj *)&arg0->pad0[4];
         do {
             temp_v0 = func_000B415C((s32) var_s0, arg1);
@@ -8442,7 +8442,7 @@ s32 func_000B2504(struct Unk_func_000B2504_0 *arg0, M2C_UNK arg1) {
 void func_000B2560(struct Unk_func_000B2560_0 *arg0) {
     NfWwwObj *var_s0;
 
-    if (((NfWwwObj *)arg0)->unk240 != 0) {
+    if (arg0->unk240 != 0) {
         var_s0 = (NfWwwObj *)&arg0->pad0[4];
         do {
             func_000B1970((struct Unk_func_000B1970_0 *) var_s0);
@@ -8988,13 +8988,13 @@ INCLUDE_ASM("nonmatchings/libwww_052C24", func_000B9198);
 
 #if FW_VERSION < 271
 void func_000B92E8(struct Unk_func_000B92E8_0 *arg0) {
-    func_0009B698(((NfWwwObj *)arg0->unkC->unk4)->unk244 + 0x8C4);
+    func_0009B698(arg0->unkC->unk4->unk244 + 0x8C4);
 }
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
 void func_000B92E8(struct Unk_func_000B92E8_0 *arg0) {
-    func_00014384(((NfWwwObj *)arg0->unkC->unk4)->unk244);
+    func_00014384(arg0->unkC->unk4->unk244);
 }
 #endif
 
@@ -10500,7 +10500,7 @@ void func_000BFC84(void) {
 
 #if FW_VERSION >= 271 && FW_VERSION < 303
 struct Unk_ret_sceHVWWW_Library_AFE281B5 *sceHVWWW_Library_AFE281B5(struct Unk_func_000C00C0_0 *arg0) {
-    return (struct Unk_ret_sceHVWWW_Library_AFE281B5 *)((NfBrowserCtx *)arg0->unk4->unk14)->peerHost->unk10;
+    return (struct Unk_ret_sceHVWWW_Library_AFE281B5 *)arg0->unk4->unk14->peerHost->unk10;
 }
 #endif
 

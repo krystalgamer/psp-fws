@@ -527,7 +527,7 @@ s32 func_0001CAEC(struct Unk_func_0001CAEC_0 *arg0) {
 }
 #else
 s32 func_0001CAEC(struct Unk_func_0001CAEC_0 *arg0) {
-    return ((PremoObj *)arg0->unk4)->unk90;
+    return arg0->unk4->unk90;
 }
 #endif
 

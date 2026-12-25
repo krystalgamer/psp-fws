@@ -1723,12 +1723,12 @@ void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_000143E4(struct Unk_func_00014344_0 *arg0) {
-    s32 temp_v0;
+    vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk10;
-    if (temp_v0 != 0) {
-        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk10 = 0;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->HideDelete();
+        arg0->unk10 = NULL;
     }
 }
 

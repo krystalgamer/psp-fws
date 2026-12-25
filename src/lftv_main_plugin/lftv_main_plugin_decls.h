@@ -1269,8 +1269,18 @@ typedef struct LftvJobCtx24 {
 struct Unk_D_0005F85C {
     u8 pad0[0xC];
     u8 unkC;
-    u8 padD[0xF];
+    u8 padD[0x3];
+#ifdef __cplusplus
+    paf::PhWidget *unk10;
+#else
+    void *unk10;
+#endif
+    u8 pad14[0x8];
+#ifdef __cplusplus
+    paf::PhWidget *unk1C;
+#else
     void *unk1C;
+#endif
 };
 
 struct Unk_D_0005F860 {
@@ -3510,7 +3520,11 @@ extern u8 D_0005EB0C;
 extern s32 D_0005EBD4;
 extern s32 D_0005EBDC;
 extern s32 D_0005EE50;
+#ifdef __cplusplus
+extern paf::Module *D_0005EE9C;
+#else
 extern s32 D_0005EE9C;
+#endif
 extern struct D_0005EEA0_s D_0005EEA0;
 extern void *D_0005EED8;
 extern void *D_0005EEE4;

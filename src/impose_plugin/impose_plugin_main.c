@@ -236,12 +236,12 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000420);
 
 #if FW_VERSION == 152
 void func_000003BC_v152(s32 arg0) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     ImpSysIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
+    temp_v0 = paf::View::Find((const char *) &D_000013A4);
     if (temp_v0 != 0) {
-        temp_v0_2 = (ImpSysIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (ImpSysIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->opA4(arg0 != 0);
         }
@@ -251,12 +251,12 @@ void func_000003BC_v152(s32 arg0) {
 
 #if FW_VERSION == 150
 void func_000003BC_v150(s32 arg0) {
-    s32 temp_v0;
+    paf::View *temp_v0;
     ImpSysIface *temp_v0_2;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
+    temp_v0 = paf::View::Find((const char *) &D_000013A4);
     if (temp_v0 != 0) {
-        temp_v0_2 = (ImpSysIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
+        temp_v0_2 = (ImpSysIface *) temp_v0->GetInterface(1);
         if (temp_v0_2 != NULL) {
             temp_v0_2->opA4(arg0 != 0);
         }
@@ -464,7 +464,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_00001734))->GetInterface(1)));
+    temp_v0 = (ImpSysIface *) paf::View::Find((const char *) &D_00001734)->GetInterface(1);
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -487,7 +487,7 @@ void func_00000964(void) {
     ImpSysIface *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = (ImpSysIface *)(((void *) paf::View::Find((char const*) (&D_000013A4))->GetInterface(1)));
+    temp_v0 = (ImpSysIface *) paf::View::Find((const char *) &D_000013A4)->GetInterface(1);
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             temp_v0->op10C(0x1F, 1);
@@ -509,11 +509,11 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000BAC);
 #endif
 
 #if FW_VERSION >= 350
-void func_00000BAC(s32 arg0) {
+void func_00000BAC(paf::PhHandler *arg0) {
     InputDevice_PspPad_Unlock();
     InputDevice_PspHprm_Unlock();
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x64);
-    ((paf::View *) (D_0000189C))->paf::View::PageClose((char const*) (&D_000016F4));
+    arg0->KillTimerCB(0x64);
+    D_0000189C->PageClose((const char *) &D_000016F4);
     vsh_6D4C06F7(1);
 }
 #endif
@@ -658,7 +658,7 @@ void func_0000104C(void) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00001054);
 #else
-void func_00001054(s32 arg0) {
-    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000014A0));
+void func_00001054(paf::Module *arg0) {
+    arg0->SetInterface(1, (void *) &D_000014A0);
 }
 #endif

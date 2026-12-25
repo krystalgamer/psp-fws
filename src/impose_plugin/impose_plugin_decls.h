@@ -77,7 +77,11 @@ extern paf::View *D_000014CC;
 extern u8 D_000014D0;
 extern M2C_UNK D_000016F4;
 extern M2C_UNK D_00001734;
+#ifdef __cplusplus
+extern paf::View *D_0000189C;
+#else
 extern s32 D_0000189C;
+#endif
 extern char PRX_ZERO;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
@@ -115,7 +119,11 @@ void func_0000082C(void);
 void func_000008DC(void);
 void func_00000924(void);
 void func_00000964(void);
+#ifdef __cplusplus
+void func_00000BAC(paf::PhHandler *arg0);
+#else
 void func_00000BAC(s32 arg0);
+#endif
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000CDC(void);
@@ -125,7 +133,11 @@ M2C_UNK func_00000DE8(...);
 void func_00000E6C(paf::View *view);
 void func_00000ED0(void);
 void func_0000104C(void);
+#ifdef __cplusplus
+void func_00001054(paf::Module *arg0);
+#else
 void func_00001054(s32 arg0);
+#endif
 void func_00001078(void);
 M2C_UNK func_000010D0(...);
 s32 module_start(s32 arg0, s32 *arg1);

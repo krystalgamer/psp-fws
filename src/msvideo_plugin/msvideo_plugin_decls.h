@@ -1032,6 +1032,9 @@ public:
     virtual void vf0();
     virtual ~Class_000644C0();
     virtual void vf3();
+#if FW_VERSION == 100
+    bool Start(const char *name, int stack);
+#endif
 };
 #endif
 
@@ -1053,111 +1056,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00047548 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
-extern "C" s32 D_00063588;
-struct Base38_47548 {
-    virtual void b38_v00(); virtual void b38_v01(); virtual void b38_v02(); virtual void b38_v03();
-    virtual void b38_v04(); virtual void b38_v05(); virtual void b38_v06(); virtual void b38_v07();
-    virtual void b38_v08(); virtual void b38_v09(); virtual void b38_v10(); virtual void b38_v11();
-    virtual void b38_v12(); virtual void b38_v13(); virtual void b38_v14(); virtual void b38_v15();
-    virtual void b38_v16(); virtual void b38_v17(); virtual void b38_v18(); virtual void b38_v19();
-    virtual void b38_v20(); virtual void b38_v21(); virtual void b38_v22(); virtual void b38_v23();
-    virtual void b38_v24(); virtual void b38_v25(); virtual void b38_v26(); virtual void b38_v27();
-    virtual void b38_v28(); virtual void b38_v29(); virtual void b38_v30(); virtual void b38_v31();
-    virtual void b38_v32(); virtual void b38_v33(); virtual void b38_v34(); virtual void b38_v35();
-    virtual void b38_v36(); virtual void b38_v37(); virtual void b38_v38(); virtual void b38_v39();
-    virtual void b38_v40(); virtual void b38_v41(); virtual void b38_v42(); virtual void b38_v43();
-    virtual void b38_v44(); virtual void b38_v45(); virtual void b38_v46(); virtual void b38_v47();
-    virtual void b38_v48(); virtual void b38_v49(); virtual void b38_v50(); virtual void b38_v51();
-    virtual void b38_v52(); virtual void b38_v53(); virtual void b38_v54(); virtual void b38_v55();
-    virtual void b38_v56(); virtual void b38_v57(); virtual void b38_v58(); virtual void b38_v59();
-    virtual void b38_v60(); virtual void b38_v61(); virtual void b38_v62(); virtual void b38_v63();
-    virtual void b38_v64(); virtual void b38_v65(); virtual void b38_v66(); virtual void b38_v67();
-    virtual void b38_v68(); virtual void b38_v69(); virtual void b38_v70(); virtual void b38_v71();
-    virtual void b38_v72(); virtual void b38_v73(); virtual void b38_v74(); virtual void b38_v75();
-    virtual void b38_v76(); virtual void b38_v77(); virtual void b38_v78(); virtual void b38_v79();
-    virtual void b38_v80();
-    ~Base38_47548() {}
-};
-struct Class_00064420_Base {
-    virtual void b3c_v00();
-    ~Class_00064420_Base();
-    void *GetB3C() { return this; }
-};
-struct VirtDel47548 { virtual ~VirtDel47548(); };
-struct V76C_F7D4 {
-    virtual ~V76C_F7D4();
-    virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60();
-    virtual void v64(char *);
-    virtual void v68();
-    virtual void v6C(void *);
-    u8 pad04[0x50];
-    CThread th54;
-    u8 pad68[0x3A8 - 0x54 - sizeof(CThread)];
-    u8 f3A8[0x14];
-};
-struct SubTh40 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x110 - 0x40]; u8 m150[0x14]; u8 m164[0x14]; };
-struct SubTh178 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x88 - 0x40]; };
-struct SubTh200 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x9C - 0x40]; };
-struct SubTh29C : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x17C - 0x40]; };
-struct SubTh418 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x140 - 0x40]; };
-struct SubTh558 : public CThread { u8 pad14[0x3C - sizeof(CThread)]; s32 err; s32 GetErr() const { return err; } u8 pad40[0x214 - 0x40]; };
-class Class_00047548 : public Class_00064400, public Base38_47548, public Class_00064420_Base {
-public:
-    SubTh40 m40;
-    SubTh178 m178;
-    SubTh200 m200;
-    SubTh29C m29C;
-    SubTh418 m418;
-    SubTh558 m558;
-    V76C_F7D4 *f76C;
-    CThread m770;
-    u8 pad784[0x3C - sizeof(CThread)];
-    VirtDel47548 *f7AC;
-    u8 m7B0[0x8];
-    volatile s32 f7B8;
-    u8 m7BC[0x58];
-    bool f814;
-    u8 pad815[3];
-    bool f818;
-    u8 pad819[3];
-    u8 m81C[0x140];
-    s32 f95C;
-    u8 pad960[0x18];
-    s32 f978;
-    u8 m97C[0x24];
-    char f9A0[0x100];
-    Class_00047548();
-    Class_00047548(const char *path);
-    virtual ~Class_00047548();
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
-    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-};
-#else
+#if FW_VERSION != 100
 class Class_00047548 : public Class_00064400 {
 public:
     virtual ~Class_00047548();
@@ -1271,6 +1170,7 @@ public:
 class Class_00048C70 : public Class_00064400, public Class_00064420 {
 public:
     s32 unk3C;
+    s32 GetErr() const { return unk3C; }
     u8 pad40[8];
     Class_000644E8 m48;
     u8 unk50;
@@ -1293,6 +1193,7 @@ public:
 class Class_00064B30 : public Class_00064400, public Class_00064420 {
 public:
     u32 m3C;
+    s32 GetErr() const { return (s32)m3C; }
     u32 m40;
     Class_000644E8 m44;
     Class_000644E8 m4C;
@@ -1369,6 +1270,7 @@ public:
         u8 pad14[0x14];
     };
     s32 f3C;
+    s32 GetErr() const { return f3C; }
     s32 pad40;
     struct W8 {
         Class_000644E8 b;
@@ -1406,6 +1308,10 @@ public:
 /* vtable _ZTV14Class_00048EB0 is data (vptr = label - 8 + 8) */
 class Class_00048EB0 : public Class_00064BB8 {
 public:
+#if FW_VERSION == 100
+    s32 pad13C;
+    Class_00048EB0();
+#endif
     virtual ~Class_00048EB0();
     void InitC2();
     void InitC1();
@@ -1442,7 +1348,9 @@ public:
 class Class_00064CE0 : public Class_00064400, public Class_00064420 {
 public:
 #if FW_VERSION == 100
-    u8 pad3C[8];
+    s32 f3C;
+    s32 GetErr() const { return f3C; }
+    s32 pad40;
     struct W8 {
         Class_000644E8 b;
         W8() {}
@@ -1486,6 +1394,11 @@ public:
 /* vtable _ZTV14Class_00048EF0 is data (vptr = label - 8 + 8) */
 class Class_00048EF0 : public Class_00064CE0 {
 public:
+#if FW_VERSION == 100
+    s32 f174;
+    s32 f178;
+    Class_00048EF0();
+#endif
     virtual ~Class_00048EF0();
     void InitC2();
     void InitC1();
@@ -1513,6 +1426,7 @@ public:
 class Class_00064AA0 : public Class_00064400, public Class_00064420 {
 public:
     volatile s32 f3C;
+    s32 GetErr() const { return f3C; }
     u8 pad40[0x10];
     volatile s32 f50, f54;
     struct W8 {
@@ -1609,6 +1523,105 @@ public:
     s32 unk38;
     Class_00065060();
     virtual ~Class_00065060();
+};
+#endif
+
+#if defined(__cplusplus) && FW_VERSION == 100
+extern "C" s32 D_00063588;
+struct Base38_47548 {
+    virtual void b38_v00(); virtual void b38_v01(); virtual void b38_v02(); virtual void b38_v03();
+    virtual void b38_v04(); virtual void b38_v05(); virtual void b38_v06(); virtual void b38_v07();
+    virtual void b38_v08(); virtual void b38_v09(); virtual void b38_v10(); virtual void b38_v11();
+    virtual void b38_v12(); virtual void b38_v13(); virtual void b38_v14(); virtual void b38_v15();
+    virtual void b38_v16(); virtual void b38_v17(); virtual void b38_v18(); virtual void b38_v19();
+    virtual void b38_v20(); virtual void b38_v21(); virtual void b38_v22(); virtual void b38_v23();
+    virtual void b38_v24(); virtual void b38_v25(); virtual void b38_v26(); virtual void b38_v27();
+    virtual void b38_v28(); virtual void b38_v29(); virtual void b38_v30(); virtual void b38_v31();
+    virtual void b38_v32(); virtual void b38_v33(); virtual void b38_v34(); virtual void b38_v35();
+    virtual void b38_v36(); virtual void b38_v37(); virtual void b38_v38(); virtual void b38_v39();
+    virtual void b38_v40(); virtual void b38_v41(); virtual void b38_v42(); virtual void b38_v43();
+    virtual void b38_v44(); virtual void b38_v45(); virtual void b38_v46(); virtual void b38_v47();
+    virtual void b38_v48(); virtual void b38_v49(); virtual void b38_v50(); virtual void b38_v51();
+    virtual void b38_v52(); virtual void b38_v53(); virtual void b38_v54(); virtual void b38_v55();
+    virtual void b38_v56(); virtual void b38_v57(); virtual void b38_v58(); virtual void b38_v59();
+    virtual void b38_v60(); virtual void b38_v61(); virtual void b38_v62(); virtual void b38_v63();
+    virtual void b38_v64(); virtual void b38_v65(); virtual void b38_v66(); virtual void b38_v67();
+    virtual void b38_v68(); virtual void b38_v69(); virtual void b38_v70(); virtual void b38_v71();
+    virtual void b38_v72(); virtual void b38_v73(); virtual void b38_v74(); virtual void b38_v75();
+    virtual void b38_v76(); virtual void b38_v77(); virtual void b38_v78(); virtual void b38_v79();
+    virtual void b38_v80();
+    ~Base38_47548() {}
+};
+struct Class_00064420_Base {
+    virtual void b3c_v00();
+    ~Class_00064420_Base();
+    void *GetB3C() { return this; }
+};
+struct VirtDel47548 { virtual ~VirtDel47548(); };
+struct V76C_F7D4 {
+    virtual ~V76C_F7D4();
+    virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60();
+    virtual void v64(char *);
+    virtual void v68();
+    virtual void v6C(void *);
+    u8 pad04[0x50];
+    CThread th54;
+    u8 pad68[0x3A8 - 0x54 - sizeof(CThread)];
+    u8 f3A8[0x14];
+};
+class Class_00047548 : public Class_00064400, public Base38_47548, public Class_00064420_Base {
+public:
+    Class_00064AA0 m40;
+    Class_00048C70 m178;
+    Class_00064B30 m200;
+    Class_00048EF0 m29C;
+    Class_00048EB0 m418;
+    Class_00064D88 m558;
+    V76C_F7D4 *f76C;
+    Class_00065060 m770;
+    VirtDel47548 *f7AC;
+    Class_000644E8 m7B0;
+    volatile s32 f7B8;
+    u8 m7BC[0x58];
+    bool f814;
+    u8 pad815[3];
+    bool f818;
+    u8 pad819[3];
+    u8 m81C[0x140];
+    s32 f95C;
+    u8 pad960[0x18];
+    s32 f978;
+    u8 m97C[0x24];
+    char f9A0[0x100];
+    Class_00047548();
+    Class_00047548(const char *path);
+    virtual ~Class_00047548();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
+    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
 };
 #endif
 
@@ -3259,7 +3272,7 @@ struct Unk_func_0001BA0C_0 {
     u8 pad0[0x20];
     s32 unk20;
     u8 pad24[0x8];
-    s32 unk2C;
+    vsh::MessageDialog *unk2C;
 };
 
 struct Unk_func_0001BED0_0 {
@@ -6378,8 +6391,8 @@ s32 func_00001AD0(s32, s32);
 #if FW_VERSION == 100
 void func_00001B80(u8 show, s32 mode);
 #endif
-void func_00001C08(void **arg0);
-void func_00001C30(void **arg0);
+void func_00001C08(VideoPluginVt **arg0);
+void func_00001C30(VideoPluginVt **arg0);
 s32 func_00001E3C(s32, s32, s32);
 #if FW_VERSION == 100
 void func_00001ED0(u8 show);
@@ -7288,7 +7301,7 @@ s32 func_00018534(void);
 s32 func_0001853C(void);
 s32 func_00018544(void);
 s32 func_0001854C(void);
-void func_00018554(void **arg0, s32 arg1);
+void func_00018554(VideoPluginVt **arg0, s32 arg1);
 s32 func_00018578(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00018590(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_000185A0(s32 arg0, s32 arg1, s32 *arg2);
@@ -7300,8 +7313,8 @@ s32 func_000185E8(s32 arg0, s32 arg1, M2C_UNK **arg2);
 s32 func_00018604(void);
 s32 func_0001860C(void);
 s32 func_00018614(void);
-void func_0001861C(void **arg0);
-void func_00018640(void **arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
+void func_0001861C(VideoPluginVt **arg0);
+void func_00018640(VideoPluginVt **arg0, s32 arg1, s32 arg2, M2C_UNK arg3);
 void func_00018668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00018690(void);
 s32 func_00018698(void);

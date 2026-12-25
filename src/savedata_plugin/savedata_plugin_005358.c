@@ -45,7 +45,7 @@ extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
 extern char D_00020A64[];
 extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag);
 extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
-    void *c;
+    paf::PhWidget *c;
     if (o == 0) {
         w->KillTimerCB(0xD2);
         return;
@@ -59,7 +59,7 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
         w->KillTimerCB(0xD2);
         return;
     }
-    if ((((SuWidget *)(c))->flags10 >> 12) & 1) return;
+    if ((c->unk10 >> 12) & 1) return;
     func_000054FC(w, o, 1);
     w->KillTimerCB(0xD2);
 }
@@ -354,7 +354,7 @@ extern "C" void func_00004670(void *, void *, s32);
 extern const float D_00020C98;
 extern "C" void func_00004670(void *, void *, s32);
 extern "C" void func_00005FCC(SuListPage *arg0, paf::PhWidget *w) {
-    void *t = (void *)((SuWidget *)w)->unk1CC;
+    paf::PhWidget *t = w->parent;
     func_00004670(t, arg0->ctx, 1);
     w->KillTimerCB(0x64);
     w->KillTimerCB(0x6E);
