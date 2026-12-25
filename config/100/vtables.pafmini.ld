@@ -1051,3 +1051,4 @@ _ZN3paf11ImgMember144FreeEv = func_000191D0;
 _ZN3paf11ImgMember145ClearEv = func_00018F1C;
 _ZN14Class_000D1EB0C1ERK9Dim_13C80l = func_0001A9F8;
 _ZN9Img_13C80C1Ev = func_00019278;
+func_00034E18 = _ZN12ResObj_3526810GetSectionEt;

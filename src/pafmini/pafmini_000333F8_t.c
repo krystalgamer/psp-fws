@@ -652,7 +652,81 @@ extern "C" s32 func_00010084(s32 res, u16 id, u8 **out) {
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00010084);
 #endif
 
+#if FW_VERSION == 100
+struct ResObj_35268 {
+    u8 pad[0xC];
+    u8 *base;
+    u8 *GetSection(u16 id);     /* name guessed */
+};
+
+static inline u8 *SectionAt(u8 *base, u32 off) {
+    u8 *r = base + off;
+    if (off == 0) {
+        r = 0;
+    }
+    return r;
+}
+
+/* address of a section of the resource file; id is a node table (0x300..0x1000) or a data block (0xF001..) */
+/* the odd test below matches the same in any other case; which one had it is not known */
+u8 *ResObj_35268::GetSection(u16 id) {
+    u8 *base = this->base;
+    u8 *hdr = base + 0x10;
+    u8 *ret;
+
+    switch (id) {
+    case 0x300:
+        if (ret) {      /* uninitialised read: reproduces the original source */
+            ret = SectionAt(base, mk4(hdr[0x8], hdr[0x9], hdr[0xA], hdr[0xB]));
+        } else {        /* identical arms: reproduces the original source */
+            ret = SectionAt(base, mk4(hdr[0x8], hdr[0x9], hdr[0xA], hdr[0xB]));
+        }
+        break;
+    case 0x400:
+        ret = SectionAt(base, mk4(hdr[0x14], hdr[0x15], hdr[0x16], hdr[0x17]));
+        break;
+    case 0x500:
+        ret = SectionAt(base, mk4(hdr[0x10], hdr[0x11], hdr[0x12], hdr[0x13]));
+        break;
+    case 0x600:
+        ret = SectionAt(base, mk4(hdr[0xC], hdr[0xD], hdr[0xE], hdr[0xF]));
+        break;
+    case 0x800:
+        ret = SectionAt(base, mk4(hdr[0x20], hdr[0x21], hdr[0x22], hdr[0x23]));
+        break;
+    case 0x900:
+        ret = SectionAt(base, mk4(hdr[0x24], hdr[0x25], hdr[0x26], hdr[0x27]));
+        break;
+    case 0x1000:
+        ret = SectionAt(base, mk4(hdr[0x18], hdr[0x19], hdr[0x1A], hdr[0x1B]));
+        break;
+    case 0xF001:
+        ret = SectionAt(base, mk4(hdr[0x28], hdr[0x29], hdr[0x2A], hdr[0x2B]));
+        break;
+    case 0xF002:
+        ret = SectionAt(base, mk4(hdr[0x30], hdr[0x31], hdr[0x32], hdr[0x33]));
+        break;
+    case 0xF003:
+        ret = SectionAt(base, mk4(hdr[0x38], hdr[0x39], hdr[0x3A], hdr[0x3B]));
+        break;
+    case 0xF004:
+        ret = SectionAt(base, mk4(hdr[0x70], hdr[0x71], hdr[0x72], hdr[0x73]));
+        break;
+    case 0xF005:
+        ret = SectionAt(base, mk4(hdr[0x78], hdr[0x79], hdr[0x7A], hdr[0x7B]));
+        break;
+    case 0xF006:
+        ret = SectionAt(base, mk4(hdr[0x80], hdr[0x81], hdr[0x82], hdr[0x83]));
+        break;
+    default:
+        ret = 0;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034E18);
+#endif
 
 extern "C" u32 func_00010540(char *s, u32 m) {
     s32 n = sce_paf_private_strlen(s);
@@ -698,11 +772,6 @@ extern "C" void func_00035060(u8 **o, u32 k, u8 **out2, u32 *out1) {
 }
 
 #if FW_VERSION == 100
-struct ResObj_35268 {
-    u8 pad[0xC];
-    u8 *base;
-};
-
 struct ResNode_35268 {
     u32 f00;
     u32 name_off;
