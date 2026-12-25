@@ -177,7 +177,7 @@ void func_0000D5B4(NetconfFade *f, void *cb)
     }
     D_000131C0->PageInactivate(D_000131C4.top().name);
     vec4 pos = p->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    if (((NcWidget *)(p))->elapsed208 == f->elapsed && pos.x == f->color.x && pos.y == f->color.y &&
+    if (p->metaAlpha == f->elapsed && pos.x == f->color.x && pos.y == f->color.y &&
         pos.z == f->color.z && pos.w == f->color.w) {
         p->SetTimeout(0x3000000, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
     } else {
