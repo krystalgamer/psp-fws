@@ -545,7 +545,160 @@ void func_000036A8(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000036E8);
+void func_000036E8(u32 arg0, u32 arg1) {
+    if (G_IMPOSE->unk84 != 0 && (arg0 & 0xB1FFFF)) {
+        func_00000028(0);
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+    if (G_IMPOSE->unk64 & 0x10) {
+        arg1 |= 0x100000;
+    }
+    if (G_IMPOSE->unk64 & 0x20) {
+        arg1 |= 0x200000;
+    }
+
+    if (G_IMPOSE->unk74 & 0x200000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x200000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x200000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x200000;
+            } else {
+                G_IMPOSE->unk1C--;
+                if (G_IMPOSE->unk1C < 0) {
+                    G_IMPOSE->unk1C = 0;
+                }
+                G_IMPOSE->unk74 &= ~0x200000;
+                if (G_IMPOSE->unk58 & 2) {
+                    G_IMPOSE->unk58 |= 0x2000;
+                    G_IMPOSE->unkA4 = 0;
+                }
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C--;
+            if (G_IMPOSE->unk1C < 0) {
+                G_IMPOSE->unk1C = 0;
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x100000) {
+        s32 maxVol = (G_IMPOSE->unk28 != 0) ? 20 : 30;
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x100000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x100000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x100000;
+            } else {
+                G_IMPOSE->unk1C++;
+                if (G_IMPOSE->unk1C > maxVol) {
+                    G_IMPOSE->unk1C = maxVol;
+                    if (G_IMPOSE->unk7C == 0) {
+                        G_IMPOSE->unk7C = 1;
+                    }
+                    if (G_IMPOSE->unk28 != 0) {
+                        G_IMPOSE->unk70 |= 0x80000000;
+                        G_IMPOSE->unk6C &= ~0x40;
+                    }
+                }
+                G_IMPOSE->unk74 &= ~0x100000;
+                if (G_IMPOSE->unk58 & 2) {
+                    G_IMPOSE->unk58 |= 0x2000;
+                    G_IMPOSE->unkA4 = 0;
+                }
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C++;
+            if (G_IMPOSE->unk1C > maxVol) {
+                G_IMPOSE->unk1C = maxVol;
+                if (G_IMPOSE->unk7C == 0) {
+                    G_IMPOSE->unk7C = 1;
+                }
+                if (G_IMPOSE->unk28 != 0) {
+                    G_IMPOSE->unk70 |= 0x80000000;
+                    G_IMPOSE->unk6C &= ~0x40;
+                }
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x800000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk70 |= 8;
+            if (G_IMPOSE->unk58 & 2) {
+                G_IMPOSE->unk58 |= 0x2000;
+                G_IMPOSE->unkA4 = 0;
+            }
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        } else if (!(arg1 & 0x800000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x800000;
+            } else {
+                if ((G_IMPOSE->unk58 & 4) && G_IMPOSE->unk40 != 0) {
+                    G_IMPOSE->unk2C++;
+                    if (G_IMPOSE->unk2C >= 5) {
+                        G_IMPOSE->unk2C = 0;
+                    }
+                    if (G_IMPOSE->unk58 & 2) {
+                        G_IMPOSE->unk58 |= 0x4000;
+                        G_IMPOSE->unkA4 = 0;
+                    }
+                    G_IMPOSE->unk6C &= ~1;
+                    func_00000000(0x40);
+                }
+                G_IMPOSE->unk74 &= ~0x800000;
+            }
+        } else if (G_IMPOSE->unkBC >= 61) {
+            G_IMPOSE->unk20 = 1;
+            G_IMPOSE->unk70 |= 8;
+            if (G_IMPOSE->unk58 & 2) {
+                G_IMPOSE->unk58 |= 0x2000;
+                G_IMPOSE->unkA4 = 0;
+            }
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x400000) {
+        if (G_IMPOSE->unk84 != 0) {
+            func_00000028(0);
+            G_IMPOSE->unk74 &= ~0x400000;
+            G_IMPOSE->unk70 |= 0x40000000;
+        } else if (!(arg1 & 0x400000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x400000;
+            } else {
+                func_00000028(0);
+                G_IMPOSE->unk74 &= ~0x400000;
+            }
+        } else if (G_IMPOSE->unkB8 >= 61) {
+            func_00000028(2);
+            G_IMPOSE->unk74 &= ~0x400000;
+            G_IMPOSE->unk70 |= 0x40000000;
+        }
+    }
+}
 
 extern u64 D_000086C8[][60];
 extern u64 D_00009988[][60];
