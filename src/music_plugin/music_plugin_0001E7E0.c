@@ -920,7 +920,7 @@ void func_0001E368(MusicMainObj *arg0) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-extern "C" void func_0001E488(s32);
+extern "C" void func_0001E488(struct PowerSaverTimer *);
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1);
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
     s32 p = (s32)*arg1;
@@ -952,7 +952,44 @@ u8 func_0001E47C(void *arg0) {
     return *(volatile u8 *) ((u8 *) arg0 + 4);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E488);
+/* the state of the "UMDAudioPowerSaverTimerThread" */
+struct PowerSaverTimer {
+    void *vt;
+    volatile bool expired; /* no wake-up for 15 seconds */
+    volatile bool quit;
+    u8 pad06[2];
+    s32 thread;
+    s32 cond[2];
+    s32 mutex[2];
+};
+extern "C" s32 func_0002D9D0(void *cond, void *mutex, s32, u32 *timeout);
+
+extern "C" void func_0001E488(PowerSaverTimer *timer) {
+    bool on = true;
+again:
+    func_0002DC5C(timer->mutex);
+    if (timer->quit) goto out;
+    {
+        u32 timeout = 15000000;
+        if (!timer->expired) {
+            func_0002D9D0(timer->cond, timer->mutex, 1, &timeout);
+            if (timeout == 0) {
+                timer->expired = on;
+            } else if (timer->expired) {
+                timer->quit = on;
+            }
+        } else {
+            func_0002D9D0(timer->cond, timer->mutex, 1, 0);
+            if (timer->expired) {
+                timer->quit = on;
+            }
+        }
+    }
+    func_0002DC98((s32) timer->mutex);
+    goto again;
+out:
+    func_0002DC98((s32) timer->mutex);
+}
 #endif
 #endif
 

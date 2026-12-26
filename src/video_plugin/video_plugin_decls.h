@@ -324,7 +324,6 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
-    s32 Method_2BF9C(s32 a1);
     s32 Method_2C0E8(s32 a, s32 v);
     s32 Method_2C144(s32 key);
     u8 unk0[8];
@@ -975,6 +974,10 @@ public:
     Class_00044158();
     Class_00044158(const char *);
     virtual ~Class_00044158();
+#if FW_VERSION == 100
+    void Lock();
+    void Unlock();
+#endif
 };
 #endif
 
@@ -992,6 +995,7 @@ public:
     Cx_00043A98(const char *s) : Class_00044158(s) {}
     virtual ~Cx_00043A98() {}
     virtual void key();
+    s32 Method_2BF9C(s32 a1);
 };
 
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
@@ -1003,7 +1007,8 @@ public:
     u8 unk50;
     u8 pad51[3];
     s32 unk54;
-    s32 unk58;
+    bool unk58;
+    u8 pad59[3];
     s32 unk5C;
     s32 *unk60;
     s32 unk64;
@@ -1177,7 +1182,7 @@ class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
     s32 GetErr() const { return (s32)m3C; }
-    u32 m40;
+    VidQueOwner_14 *m40;
     Class_00044158 m44;
     Class_00044158 m4C;
     Class_00045238 m54;
@@ -1192,15 +1197,16 @@ public:
     volatile u32 m70;
     volatile u32 m74;
     volatile u32 m78;
-    u32 m7C;
-    u32 m80;
-    u32 *m84;
+    AvOutBlock *m7C;
+    AvOutBlock *m80;
+    AvOutBlock **m84;
     Cx_00043A98 m88;
     u8 pad94[0x9C - 0x88 - sizeof(Cx_00043A98)];
     Class_00044F70();
     virtual ~Class_00044F70();
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
+    s32 Method_36454(s32 count);
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
 public:
@@ -1345,6 +1351,13 @@ struct Class_00043250_Sub {
 #endif
 };
 
+/* filled in by Class_00043250_Hdl::v9 */
+struct HdlInfo9 { s32 f0, f4, f8, fC, f10, f14; };
+/* filled in by v10 / v11 */
+struct HdlInfo10 { s32 f0, f4, f8, fC; long f10; };
+/* filled in by v12 / v13 (size from the callers' stack frames) */
+struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[0x1F]; };
+
 /* the object at Class_00043250::m764 */
 class Class_00043250_Hdl {
 public:
@@ -1356,8 +1369,11 @@ public:
     virtual void v6();
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
-    virtual s32 v9(s32 *);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual s32 v9(HdlInfo9 *);
+    virtual s32 v10(HdlInfo10 *);
+    virtual s32 v11(HdlInfo10 *);
+    virtual s32 v12(HdlInfo12 *);
+    virtual s32 v13(HdlInfo12 *);
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
     virtual void v22(); virtual void v23(); virtual void v24();
@@ -1368,6 +1384,10 @@ public:
     s32 err90;
     s32 GetErr() const { return err90; }
 };
+
+/* results of Class_00043250::Method_1FC64 and of Method_20308 / 203A0 / 20438; the last member is the current time */
+struct Out1FC64 { s32 f0, f4, f8, fC; long f10; long f14; s32 f18, f1C, f20, f24; };
+struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };
 
 /* the object at Class_00043250::m768 */
 class Class_00043250_Hdl2 {
@@ -1468,6 +1488,10 @@ public:
     s32 GetPos(s32 *outA, s32 *outB);
     void Method_2087C(s32 a1, s32 a2, s32 a3);
     s32 Method_2091C();
+    s32 Method_1FC64(Out1FC64 *out);
+    s32 Method_20308(Out20308 *out);
+    s32 Method_203A0(Out20308 *out);
+    s32 Method_20438(Out20308 *out);
 };
 #else
 class Class_00043250 {
@@ -3673,6 +3697,7 @@ extern s32 D_00046378;
 extern s32 D_0004637C;
 extern s32 D_00046380;
 extern s32 D_00046384;
+extern s32 D_00046388;
 extern s32 D_0004638C;
 extern s32 D_000463A4;
 extern s32 D_000463B8;

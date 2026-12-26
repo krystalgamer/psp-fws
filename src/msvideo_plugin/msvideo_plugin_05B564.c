@@ -6997,29 +6997,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006ED30);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-struct Node_5CB34 {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    Node_5CB34 *next;
-    u32 *arr;
-};
-extern "C" s32 func_0005CB34(void *a0, u32 a1, u32 a2, u32 a3, u32 *out) {
+extern "C" s32 func_0005CB34(SampleTable *a0, u32 a1, u32 a2, u32 a3, u32 *out) {
     *out = 0;
     u32 idx = a1;
-    Node_5CB34 *node = (Node_5CB34 *) func_0005D0EC((s32 *) a0, &idx);
+    SampleTable *node = func_0005D0EC(a0, &idx);
     if (node == 0) {
         return 0x5001;
     }
     for (u32 i = a1; i <= a2; i++) {
-        if (node->w0 == idx) {
+        if (node->count == idx) {
             node = node->next;
             idx = 0;
             if (node == 0) {
                 return 0x5001;
             }
         }
-        *out += node->arr[node->w8 * idx + a3];
+        *out += node->data[node->cols * idx + a3];
         idx++;
     }
     return 0;
@@ -7029,15 +7022,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CB34);
 #endif
 
 #if FW_VERSION == 100
-struct Blk5CC0C {
-    u32 count;
-    u32 f4;
-    u32 stride;
-    Blk5CC0C *next;
-    u32 *data;
-};
-
-extern "C" s32 func_0005CC0C(Blk5CC0C *blk, u32 key, u32 col, u32 *outIdx) {
+extern "C" s32 func_0005CC0C(SampleTable *blk, u32 key, u32 col, u32 *outIdx) {
     u32 base = 0;
     if (blk == 0) {
         return 0x5001;
@@ -7049,7 +7034,7 @@ extern "C" s32 func_0005CC0C(Blk5CC0C *blk, u32 key, u32 col, u32 *outIdx) {
         u32 *p = blk->data;
         u32 n = blk->count;
         for (u32 i = 0; i < n; i++) {
-            if (key < p[i * blk->stride + col]) {
+            if (key < p[i * blk->cols + col]) {
                 if (base == 0 && i == 0) {
                     return 0x5001;
                 }
@@ -7067,27 +7052,51 @@ extern "C" s32 func_0005CC0C(Blk5CC0C *blk, u32 key, u32 col, u32 *outIdx) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CC0C);
 #endif
 
+#if FW_VERSION == 100
+/* finds the row whose running total of column `col` reaches *key; *key becomes the rest */
+extern "C" s32 func_0005CCA4(SampleTable *table, u32 *key, u32 col, u32 *outIdx) {
+    u32 val;
+    u32 idx = 0;
+    s32 r;
+    s32 ret;
+
+    goto start;
+    for (;;) {
+        idx++;
+start:
+        val = 0;
+        r = func_0005CFDC(table, idx, col, &val);
+        ret = 0x5001;
+        if (*key > val) {
+            if (r != 0) {
+                ret = 0x5001; /* set again: reproduces the original source */
+                goto end;
+            }
+            *key -= val;
+        } else {
+            break;
+        }
+    }
+    *outIdx = idx;
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CCA4);
+#endif
 
 #if FW_VERSION == 100
-struct TableNode5CD48 {
-    u32 count;
-    u32 cap;
-    u32 cols;
-    TableNode5CD48 *next;
-    u32 *data;
-};
-struct O5D490;
-extern "C" s32 func_0005D490(O5D490 *, s32, s32);
-extern "C" s32 func_0005CD48(s32 a0, s32 a1, u32 *vals, s32 a3) {
-    TableNode5CD48 **self = (TableNode5CD48 **)a0;
-    u32 nvals = (u32)a1;
-    u32 cap = (u32)a3;
-    TableNode5CD48 *orig = *self;
-    TableNode5CD48 *node = orig;
+extern "C" s32 func_0005D490(SampleTable *, s32, s32);
+/* appends a row; *head is the first chunk and is allocated here when it is NULL */
+extern "C" s32 func_0005CD48(SampleTable **head, s32 ncols, u32 *vals, s32 capacity) {
+    u32 nvals = ncols;
+    u32 cap = capacity;
+    SampleTable *orig = *head;
+    SampleTable *node = orig;
     if (node == NULL) {
-        node = (TableNode5CD48 *)func_00041908(0x18);
-        *self = node;
+        node = (SampleTable *)func_00041908(0x18);
+        *head = node;
         if (node == NULL) {
             return 1;
         }
@@ -7095,11 +7104,11 @@ extern "C" s32 func_0005CD48(s32 a0, s32 a1, u32 *vals, s32 a3) {
         return 0x5001;
     }
     if (node->data == NULL) {
-        if (func_0005D490((O5D490 *)node, cap, nvals) != 0) {
+        if (func_0005D490(node, cap, nvals) != 0) {
             if (orig == NULL) {
                 func_00041C08(node);
             }
-            *self = NULL;
+            *head = NULL;
             return 1;
         }
     }
@@ -7107,11 +7116,11 @@ extern "C" s32 func_0005CD48(s32 a0, s32 a1, u32 *vals, s32 a3) {
         node = node->next;
     }
     if (node->cap == node->count) {
-        node->next = (TableNode5CD48 *)func_00041908(0x18);
+        node->next = (SampleTable *)func_00041908(0x18);
         if (node->next == NULL) {
             return 1;
         }
-        if (func_0005D490((O5D490 *)node->next, cap, node->cols) != 0) {
+        if (func_0005D490(node->next, cap, node->cols) != 0) {
             func_00041C08(node->next);
             node->next = NULL;
             return 1;
@@ -7131,16 +7140,28 @@ extern "C" s32 func_0005CD48(s32 a0, s32 a1, u32 *vals, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CD48);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0005CF38(SampleTable **head, u32 row, u32 cols, u32 col, u32 val) {
+    SampleTable *table = *head;
+    if (table == NULL) goto fail;
+    if (table->cols < cols || col >= cols) return 0x5001;
+    table = func_0005D0EC(table, &row);
+    if (table == NULL) goto fail;
+    table->data[row * cols + col] = val;
+    return 0;
+fail:
+    return 0x5001;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CF38);
+#endif
 
 #if FW_VERSION == 100
-struct M5CFDC { u8 pad[8]; s32 w; u8 pad2[4]; s32 *arr; };
-extern "C" s32 func_0005CFDC(struct M5CFDC *a, s32 row, s32 c, s32 *out) {
-    u32 col = c;
-    if (a != 0 && col >= (u32)a->w) return 0x5001;
-    M5CFDC *m = ((M5CFDC *(*)(M5CFDC *, s32 *))func_0005D0EC)(a, &row);
+extern "C" s32 func_0005CFDC(SampleTable *a, u32 row, u32 col, u32 *out) {
+    if (a != 0 && col >= a->cols) return 0x5001;
+    SampleTable *m = func_0005D0EC(a, &row);
     if (m == 0) return 0x5001;
-    *out = m->arr[row * m->w + col];
+    *out = m->data[row * m->cols + col];
     return 0;
 }
 #else
@@ -7148,10 +7169,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CFDC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0005D064(struct M5CFDC *a, s32 row, s32 *out) {
-    M5CFDC *m = ((M5CFDC *(*)(M5CFDC *, s32 *))func_0005D0EC)(a, &row);
+extern "C" s32 func_0005D064(SampleTable *a, u32 row, u32 *out) {
+    SampleTable *m = func_0005D0EC(a, &row);
     if (m == 0) return 0x5001;
-    for (u32 i = 0; i < (u32)m->w; i++) out[i] = m->arr[row * m->w + i];
+    for (u32 i = 0; i < m->cols; i++) out[i] = m->data[row * m->cols + i];
     return 0;
 }
 #else
@@ -7160,18 +7181,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D064);
 #endif
 
 #if FW_VERSION == 100
-s32 *func_0005D0EC(s32 *arg0, u32 *arg1) {
-    s32 *n = arg0;
-    if (n == 0) {
-        return 0;
+SampleTable *func_0005D0EC(SampleTable *head, u32 *row) {
+    SampleTable *n = head;
+    if (n == NULL) {
+        return NULL;
     }
-    while ((u32) n[0] < *arg1 + 1) {
-        s32 *c = (s32 *) n[3];
-        if (c == 0) {
-            return 0;
+    while (n->count < *row + 1) {
+        SampleTable *next = n->next;
+        if (next == NULL) {
+            return NULL;
         }
-        *arg1 -= n[0];
-        n = c;
+        *row -= n->count;
+        n = next;
     }
     return n;
 }
@@ -7208,15 +7229,7 @@ s32 func_0005D148(struct Unk_func_0005D148_0 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION == 100
-struct Chunk5D164 {
-    u32 count;
-    u32 cap;
-    u32 cols;
-    Chunk5D164 *next;
-    void *data;
-};
-
-extern "C" s32 func_0005D164(Chunk5D164 **head, u32 newCols) {
+extern "C" s32 func_0005D164(SampleTable **head, u32 newCols) {
     if (*head == NULL) {
         return 0;
     }
@@ -7230,11 +7243,11 @@ extern "C" s32 func_0005D164(Chunk5D164 **head, u32 newCols) {
         return 1;
     }
     while (*head != NULL) {
-        Chunk5D164 *cur = *head;
-        Chunk5D164 *newNode = NULL;
+        SampleTable *cur = *head;
+        SampleTable *newNode = NULL;
         for (u32 i = 0; i < cur->count; i++) {
-            func_0005D064((s32)cur, i, (s32)tmp);
-            if (func_0005CD48((s32)&newNode, newCols, (s32)tmp, cur->cap) != 0) {
+            func_0005D064(cur, i, (u32 *)tmp);
+            if (func_0005CD48(&newNode, newCols, (u32 *)tmp, cur->cap) != 0) {
                 func_00041C08(tmp);
                 return 1;
             }
@@ -7255,31 +7268,58 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D164);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00043658(SampleTable **head, u32 startIdx, u32 endIdx, u32 stride);
+
+/* drops every run of rows whose column `col` is 0 */
+extern "C" s32 func_000432DC(SampleTable **head, u32 cols, u32 col, u32 *count) {
+    SampleTable *table = *head;
+    if (table == NULL) {
+        return 0;
+    }
+    if (table->cols < cols || col >= cols) {
+        return 0x5001;
+    }
+    for (u32 i = 0; i < *count; i++) {
+        u32 val;
+        /* the second test repeats the first: reproduces the original source */
+        if (func_0005CFDC(table, i, col, &val) == 0 && val != 0) continue;
+        if (val != 0) continue;
+        u32 j = i;
+        while (1) {
+            func_0005CFDC(table, j, col, &val);
+            if (val != 0 || j >= *count) {
+                j--;
+                break;
+            }
+            j++;
+        }
+        func_00043658(head, i, j, cols);
+        table = *head;
+        *count = *count + (i - j) - 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000432DC);
+#endif
 
 #if FW_VERSION == 100
-struct Node5D3DC {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    Node5D3DC *next;
-    void *f10;
-};
-extern "C" Node5D3DC *func_0005D3DC(Node5D3DC *head) {
-    Node5D3DC *prev;
-    while (head->f0 == 0) {
+extern "C" SampleTable *func_0005D3DC(SampleTable *head) {
+    SampleTable *prev;
+    while (head->count == 0) {
         prev = head->next;
-        func_00041C08(head->f10);
+        func_00041C08(head->data);
         func_00041C08(head);
         head = prev;
         if (prev == 0) return 0;
     }
     prev = head;
     while (prev->next != 0) {
-        Node5D3DC *cur = prev->next;
-        if (cur->f0 == 0) {
-            Node5D3DC *next = cur->next;
-            func_00041C08(cur->f10);
+        SampleTable *cur = prev->next;
+        if (cur->count == 0) {
+            SampleTable *next = cur->next;
+            func_00041C08(cur->data);
             func_00041C08(prev->next);
             prev->next = next;
         } else {
@@ -7294,18 +7334,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D3DC);
 #endif
 
 #if FW_VERSION == 100
-struct O5D490 { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; };
-
-extern "C" s32 func_0005D490(O5D490 *o, s32 a, s32 b) {
+extern "C" s32 func_0005D490(SampleTable *o, s32 a, s32 b) {
     s32 r;
-    s32 p = ((s32 (*)(s32))func_00041928)(a * b * 4);
-    o->f10 = p;
+    u32 *p = ((u32 *(*)(s32)) func_00041928)(a * b * 4);
+    o->data = p;
     r = 1;
     if (p != 0) {
-        o->f8 = b;
-        o->f4 = a;
-        o->f0 = 0;
-        o->fC = 0;
+        o->cols = b;
+        o->cap = a;
+        o->count = 0;
+        o->next = 0;
         r = 0;
     }
     return r;
@@ -7654,7 +7692,7 @@ s32 func_0005E0E4(struct Unk_func_0005E0E4_0 *arg0, M2C_UNK arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 3, arg1, 0x3E8) == 0) {
+    if (func_0005CD48(&arg0->table, 3, arg1, 0x3E8) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7665,7 +7703,7 @@ s32 func_0005E134(struct Unk_func_0005E134_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 2, arg1, 0x3E8) == 0) {
+    if (func_0005CD48(&arg0->table, 2, arg1, 0x3E8) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7676,7 +7714,7 @@ s32 func_0005E184(struct Unk_func_0005E184_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 2, arg1, 0x3E8) == 0) {
+    if (func_0005CD48(&arg0->table, 2, arg1, 0x3E8) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7689,7 +7727,7 @@ s32 func_0005E0E4(struct Unk_func_0005E0E4_0 *arg0, M2C_UNK arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 3, arg1, 0x2710) == 0) {
+    if (func_0005CD48(&arg0->table, 3, arg1, 0x2710) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7700,7 +7738,7 @@ s32 func_0005E134(struct Unk_func_0005E134_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 2, arg1, 0x2710) == 0) {
+    if (func_0005CD48(&arg0->table, 2, arg1, 0x2710) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7711,7 +7749,7 @@ s32 func_0005E184(struct Unk_func_0005E184_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x14, 2, arg1, 0x2710) == 0) {
+    if (func_0005CD48(&arg0->table, 2, arg1, 0x2710) == 0) {
         var_v1 = 0;
         arg0->unk10 = (s32) (arg0->unk10 + 1);
     }
@@ -7728,7 +7766,7 @@ s32 func_0005E228(struct Unk_func_0005E228_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x10, 3, arg1, 0x3E8) == 0) {
+    if (func_0005CD48(&arg0->table, 3, arg1, 0x3E8) == 0) {
         var_v1 = 0;
         arg0->unkC = (s32) (arg0->unkC + 1);
     }
@@ -7761,7 +7799,7 @@ s32 func_0005E228(struct Unk_func_0005E228_0 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (func_0005CD48((u8 *)arg0 + 0x10, 3, arg1, 0x2710) == 0) {
+    if (func_0005CD48(&arg0->table, 3, arg1, 0x2710) == 0) {
         var_v1 = 0;
         arg0->unkC = (s32) (arg0->unkC + 1);
     }

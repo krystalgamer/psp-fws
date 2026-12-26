@@ -166,7 +166,7 @@ Class_00064420::~Class_00064420() {
 }
 
 #if FW_VERSION == 100
-s32 CMutex::Method_247F4(s32 a1) {
+s32 Cx_00064AD8::Method_247F4(s32 a1) {
     ObserverList *list = (ObserverList *)((u8 *)this + 8);
     s32 n;
     s32 i;

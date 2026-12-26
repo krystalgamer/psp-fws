@@ -363,9 +363,10 @@ struct Stat56128 {
 };
 
 struct Self56128 {
-    u8 pad0[0x8004];
-    s32 f8004;
-    s32 f8008;
+    void *vptr;
+    u8 buf[0x8000];
+    volatile s32 f8004;     /* file position of buf, -1 = empty */
+    volatile s32 f8008;     /* bytes in buf */
     Str56128 path;
     volatile s32 fd;
     volatile s32 size;
@@ -377,6 +378,7 @@ struct Self56128 {
     s32 f8030;
     void Method_56198();
     void Method_56314(s32 a1, s32 a2, s32 a3);
+    void *Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr);
 };
 
 extern "C" {
@@ -464,12 +466,12 @@ void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
         (void) this->f802C;
         cmd.h2 = 0;
         cmd.fC = 0xFFFF;
-        this->f8004 = -1;
-        cmd.f14 = this->f802C / 0x800 + 1;
-        this->f8008 = 0;
         cmd.b0 = 0;
         cmd.b1 = 0;
         cmd.f4 = 0;
+        cmd.f14 = this->f802C / 0x800 + 1;
+        this->f8004 = -1;
+        this->f8008 = 0;
         break;
     case 0:
     default:
@@ -494,7 +496,130 @@ void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     func_0002DC98((s32) &D_00063144);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
+// symbol: func_000564A0
+
+void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
+    if (this->fd < 0) {
+        *outErr = 0x1005;
+        return 0;
+    }
+    if (this->size < 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (offset < 0 || offset > this->size) {
+        *outErr = 0x1007;
+        return 0;
+    }
+    if (len > 0x8000) {
+        *outErr = 0x10FF;
+        return 0;
+    }
+
+    s32 pos;
+    if (whence == 0) {
+        pos = offset;
+    } else {
+        if (whence != 1) {
+            *outErr = 0x10FF;
+            return 0;
+        }
+        pos = this->size - offset;
+        offset = pos;
+    }
+
+    func_0002DC5C((volatile s32 *) &D_00063144);
+    if (this->f8004 >= 0) {
+        s32 bp = this->f8004;
+        if (pos >= this->f8004 && pos + len <= this->f8004 + this->f8008) {
+            *outErr = 0x1000;
+            func_0002DC98((s32) &D_00063144);
+            return &this->buf[pos - bp];
+        }
+    }
+
+    if (this->size >= 0x8000 && pos + 0x8000 > this->size) {
+        pos = this->size - 0x8000;
+    }
+
+    s32 lbaStart = this->f8020 + pos / 2048;
+    s32 lbaAhead = this->f8020 + (pos + this->f802C) / 2048;
+    s32 lbaEnd = this->f8020 + this->size / 2048;
+
+    if (this->f8024 == 0 && !D_00063138) {
+        s32 doStart = 0;
+        if (D_00061CD8 < 0) {
+            doStart = 1;
+        } else if (lbaStart < D_00061CD4 || lbaAhead < D_00061CD4) {
+            this->Method_56198();
+            doStart = 1;
+        } else if (lbaStart > D_00061CD8) {
+            this->Method_56198();
+            doStart = 1;
+        } else if (!func_0001E47C(func_0001E318())) {
+            doStart = 1;
+        } else {
+            s32 mid = (lbaStart + lbaAhead) / 2;
+            if (D_00061CD8 < mid || (D_00061CD8 < lbaEnd && lbaEnd < mid)) {
+                doStart = 1;
+            }
+        }
+        if (doStart) {
+            func_00056128((s32) this);
+            D_00061CD4 = lbaStart;
+            D_00061CD8 = lbaAhead;
+            D_00063138 = 1;
+        }
+    }
+
+    if (func_0001E47C(func_0001E318()) && D_00063138) {
+        u8 devOut[0x18];
+        if ((s32) vshIoDevctl((M2C_UNK *) &D_00061090, 0x01E280D9, 0, 0, (s32) devOut, 0x18) >= 0) {
+            s32 cur = (devOut[2] << 16) + (devOut[3] << 8) + devOut[4];
+            if (cur >= D_00061CD8) {
+                s32 cmd = 8;
+                if ((s32) vshIoDevctl((M2C_UNK *) &D_00061090, 0x01E18021, (s32) &cmd, 4, 0, 0) >= 0) {
+                    D_00063138 = 0;
+                }
+            }
+        }
+    }
+
+    if (sceIoLseek(this->fd, pos, 0) < 0) {
+        *outErr = 0x1004;
+        func_0002DC98((s32) &D_00063144);
+        return 0;
+    }
+
+    s32 nRead = sceIoRead(this->fd, this->buf, 0x8000);
+    if (nRead < 0) {
+        *outErr = 0x1003;
+        func_0002DC98((s32) &D_00063144);
+        return 0;
+    }
+
+    if (D_00063138) {
+        func_00056160((s32) this);
+    }
+
+    if (nRead >= len) {
+        this->f8004 = pos;
+        *outErr = 0x1000;
+        this->f8008 = nRead;
+        func_0002DC98((s32) &D_00063144);
+        return this->buf + (offset - pos);
+    }
+    if (nRead > 0) {
+        this->f8004 = pos;
+        *outErr = 0x1007;
+        this->f8008 = nRead;
+        func_0002DC98((s32) &D_00063144);
+        return 0;
+    }
+    *outErr = 0x1007;
+    func_0002DC98((s32) &D_00063144);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

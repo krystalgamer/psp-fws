@@ -124,34 +124,11 @@ s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_00042330(void *, s32, void *);
-
-extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
-    s32 r = 0x2003;
-    s32 buf[4];
-    void *o = *a0;
-    if (*(s32 *)o != 0) {
-        if (a1 == 0) {
-            r = 6;
-        } else {
-            s32 t = func_00042330(o, a1, buf);
-            r = 0x2002;
-            if (t == 0) {
-                r = 0;
-                *a2 = buf[0];
-            }
-        }
-    }
-    return r;
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003AFC4);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 102 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B020);
 #endif
 

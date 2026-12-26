@@ -296,7 +296,7 @@ extern "C" ObsRec2BF9C func_0002BC78(void *list, s32 i);
 #define RemoveObs(l, i) func_0002BC78(l, i)
 #endif
 
-s32 CMutex::Method_2BF9C(s32 a1) {
+s32 Cx_00043A98::Method_2BF9C(s32 a1) {
     void *list = (u8 *)this + 8;
     s32 n;
     s32 i;
