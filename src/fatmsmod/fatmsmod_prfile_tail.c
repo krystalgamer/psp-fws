@@ -410,9 +410,9 @@ PfFile *func_0000F95C(const char *path, const char *mode) {
         }
     }
     if (truncate) {
-        u32 cl = *(u32 *)fp->pad2C;
+        u32 cl = fp->unk2C;
         if (cl != 0) {
-            *(u32 *)fp->pad2C = 0;
+            fp->unk2C = 0;
             fp->size = 0;
             if (func_00007814((PfDirCursor *)fp) == -1) {
                 func_0000B650();
@@ -510,7 +510,131 @@ s32 func_0000FE34(PfDirCursor *cur) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00008028(u32 mode, u32 rem, void *dst, u32 curCl, u32 *outCl, u32 *outGot, u32 clIdx);
+
+/* read count records of size bytes; returns the number of whole records read */
+u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
+    u32 curCl;
+    u32 got;
+    u32 mode;
+    u32 clIdx;
+    u32 rem;
+    u32 pos;
+    u32 fsize;
+    u16 bps;
+    u16 spc;
+    u32 secOff;
+    u32 byteOff;
+    u32 secInCl;
+    u32 total;
+    u8 *dst;
+    s32 ret;
+
+    if (size == 0 || count == 0) {
+        return 0;
+    }
+    ret = -1;
+    if (func_0000ABF8(fp) == ret) {
+        return 0;
+    }
+    ret = 0; /* not used after this: reproduces the original source */
+    if (!(fp->unk48 & 5)) {
+        fp->unk50 = 0xD;
+        D_00019E08 = 0xD;
+        func_0000B5CC();
+        return 0;
+    }
+    if (0xFFFFFFFFU / size < count) {
+        fp->unk50 = 0x16;
+        D_00019E08 = 0x16;
+        func_0000B5CC();
+        return 0;
+    }
+    rem = size * count;
+    pos = fp->pos;
+    fsize = fp->size;
+    dst = buf;
+    if (pos >= fsize) {
+        fp->unk50 = 0xD;
+        D_00019E08 = 0xD;
+        func_0000B5CC();
+        return 0;
+    }
+    if (fsize - pos < rem) {
+        rem = ((fsize - pos) / size) * size;
+        if (rem == 0) {
+            func_0000B5CC();
+            return 0;
+        }
+    }
+    bps = D_0002790C.bytesPerSector;
+    spc = D_0002790C.sectorsPerCluster;
+    secOff = pos / bps;
+    byteOff = pos % bps;
+    clIdx = secOff / spc;
+    if (((fp->unk24 != 0) ? func_00008EFC(fp->unk24, fp->unk28, &curCl)
+                          : func_00008EFC(fp->unk2C, clIdx, &curCl)) == -1) {
+        if (D_00019E04 == 0) {
+            D_00019E04 = 0x1C;
+        }
+        fp->unk50 = D_00019E04;
+        D_00019E08 = D_00019E04;
+        func_0000B5CC();
+        return 0;
+    }
+    secInCl = secOff % spc;
+    if (secInCl == 0 && byteOff == 0 && (rem / bps) >= spc) {
+        secInCl = spc;
+    }
+    mode = 2;
+    total = 0;
+    do {
+        u32 sector;
+        if (secInCl == spc) {
+            s32 res = func_00008028(mode, rem, dst, curCl, &curCl, &got, clIdx);
+            secInCl = 0;
+            dst += got;
+            total += got;
+            rem -= got;
+            if (res == -1) {
+                fp->unk50 = D_00019E04;
+                D_00019E08 = D_00019E04;
+                break;
+            }
+            if (rem == 0) {
+                break;
+            }
+        }
+        mode = 0;
+        sector = func_00007BB0(curCl);
+        byteOff += secInCl * bps;
+        if (func_00007C30(0, byteOff, rem, dst, sector, &got) == -1) {
+            fp->unk50 = D_00019E04;
+            D_00019E08 = D_00019E04;
+            func_0000B5CC();
+            return 0;
+        }
+        byteOff = 0;
+        secInCl = spc;
+        rem -= got;
+        total += got;
+        dst += got;
+    } while (rem != 0);
+
+    fp->pos += total;
+    fp->unk24 = curCl;
+    if (fp->pos % (bps * spc) != 0) {
+        fp->unk28 = 0;
+    } else {
+        fp->unk28 = 1;
+    }
+    func_0000B5CC();
+    return total / size;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_0000FF1C);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {

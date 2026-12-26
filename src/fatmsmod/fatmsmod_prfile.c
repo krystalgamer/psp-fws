@@ -4,6 +4,7 @@
 #include "common.h"
 #include "fatmsmod_decls.h"
 #include "k1.h"
+#include "likely.h"
 
 #if FW_VERSION < 201
 void func_00004FAC(void)
@@ -1241,7 +1242,48 @@ s32 func_000086E8(u32 cl, u32 *next) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00008878(u8 *buf, u32 len) {
+    u16 n = D_0002790C.unk18;
+    u16 stride;
+    u8 *end;
+    u32 val; /* the device flags, later the row size (reproduces the original source) */
+
+    if (n < 2) {
+        return 1;
+    }
+    val = D_000276E4->flags;
+    if (val & 0x1000) {
+        stride = n * 4;
+        end = buf + len - 1;
+        buf += (len / stride) * stride;
+        while (n != 0) {
+            n--;
+            if (buf != end && *(u32 *)buf != 0) {
+                return 0;
+            }
+            buf += 4;
+        }
+    } else {
+        val = n * 2;
+        stride = val;
+        end = buf + len - 1;
+        buf += (len / stride) * stride;
+        while (n != 0) {
+            n--;
+            if (buf != end) {
+                if (*(u16 *)buf != 0) {
+                    return 0;
+                }
+            }
+            buf += 2;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00008954(u32 cl, u32 value) {
@@ -3395,7 +3437,97 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001467C);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+/* change the current directory */
+s32 func_0000C120(s8 *path) {
+    s8 buf1[0x110];
+    s8 buf2[0x110];
+    s32 end;
+    s32 next;
+    s32 len;
+    s8 oldDrv;
+
+    if (path == NULL || (u32)func_00004E68(path) >= 0x104) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf2, path);
+    func_0000A128();
+    if (buf2[0] == 0) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (func_0000B71C(D_00027804, buf2) == -1) {
+        D_00019E08 = 2;
+        return -1;
+    }
+    len = func_00004E68(buf2);
+    if (buf2[1] == ':') {
+        /* goto into the second if (twice here) and likely() on the two length errors: reproduces the original source */
+        if (buf2[2] == '\\') {
+            goto drive_root;
+        }
+        if (buf2[2] == '/') {
+        drive_root:
+            if (likely(len >= 0x104)) {
+                D_00019E08 = 0x16;
+                return -1;
+            }
+        }
+    }
+    if (buf2[1] == ':' && buf2[2] != '\\' && buf2[2] != '/') {
+        if (likely(len + 1 >= 0x104)) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+    }
+    if (buf2[0] == '\\') {
+        goto root;
+    }
+    if (buf2[0] == '/') {
+    root:
+        if (len + 2 >= 0x104) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+    }
+
+    end = len + 1;
+    func_00007718(buf1, buf2, len + 1);
+    if ((buf1[len - 1] != '\\' && buf1[len - 1] != '/') || (func_0000BB3C(&buf1[len - 1], buf1) == 0 && len >= 2)) {
+        buf1[len++] = '\\';
+        next = end;
+        end++;
+        len = next;
+    }
+    buf1[len] = 'D';
+    buf1[end] = 0;
+    D_00019E1C = 2;
+    if (func_000057CC(buf1) != 0) {
+        D_00019E1C = 0;
+        D_00019E08 = 2;
+        return -1;
+    }
+    D_00019E1C = 0;
+    buf2[0] = D_000193F8;
+    buf2[1] = ':';
+    func_00007718(&buf2[2], D_00027804, 0x102);
+    oldDrv = D_000193F8;
+    if (func_0000AAC4() == -1 || func_0000AD4C() == -1) {
+        D_00019E0C = buf2[0];
+        if (func_00009FF4() == -1) {
+            D_000193F8 = oldDrv;
+        } else {
+            D_000193F8 = D_00019E0C;
+        }
+        func_00007718(D_00027804, &buf2[2], 0x102);
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000C120);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -3405,7 +3537,7 @@ void func_00014E4C(s32 arg0) {
     if (D_0002C7CC != 0) {
         func_00014AF8(arg0);
     } else {
-        func_0000C120(arg0);
+        func_0000C120((s8 *)arg0);
     }
 }
 #endif

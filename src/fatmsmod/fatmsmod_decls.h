@@ -177,7 +177,7 @@ typedef struct {
 #endif
     s32 unk24;
     s32 unk28;
-    u8 pad2C[4];
+    u32 unk2C;
     s32 unk30;
     u8 pad34[4];
     s32 unk38;
@@ -882,7 +882,7 @@ void func_0000BC84(void);
 s32 func_0000BCF0(void);
 u32 func_0000C03C(u32 x);
 s32 func_0000C108(s32 drv);
-s32 func_0000C120(s32);
+s32 func_0000C120(s8 *path);
 s32 func_0000C7A8(s32, s32, s32, s32);
 s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
