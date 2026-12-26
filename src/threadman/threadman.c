@@ -1383,7 +1383,51 @@ void func_00001430(SceThread *thread) {
     thread->unk48 = NULL;
 }
 
+#if FW_VERSION == 100
+/* thread level in the top bits of the attributes, with the kernel bit inverted (a higher value may not be watched) */
+static inline u32 threadLevel(SceThread *thread) {
+    return (thread->attr ^ 0x80000000) & 0xF0000000;
+}
+
+/* does the event handler apply to this thread? */
+static inline s32 isEventTarget(SceThreadCbObj *h, SceThread *thread) {
+    s32 r;
+    u32 cur;
+
+    /* r holds the thread's level, then the result of the test (reproduces the original source) */
+    cur = threadLevel(g_threadmanInfo.currentThread);
+    r = threadLevel(thread);
+    r = cur < (u32)r;
+    if (r) {
+        return 0;
+    }
+    r = 0;
+    if (h->thread == (SceThread *)-1 ||
+        ((s32)thread->attr < 0 && h->thread == (SceThread *)-16 && (s32)g_threadmanInfo.currentThread->attr < 0) ||
+        ((s32)thread->attr >= 0 && h->thread == (SceThread *)-8) || h->thread == thread) {
+        return 1;
+    }
+    return 0;
+}
+
+/* is there an idle handler for these events? */
+s32 func_000014BC(s32 mask, SceThread *thread) {
+    SceThreadCbObj *ev;
+    SceThreadCbObj *next;
+
+    for (ev = (SceThreadCbObj *)g_threadmanInfo.unk5CC.next; ev != (SceThreadCbObj *)&g_threadmanInfo.unk5CC; ev = next) {
+        next = ev->next;
+        if ((mask & ev->notifyArg) && ev->unk10 == 0) {
+            if (isEventTarget(ev, thread)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_000014BC);
+#endif
 #endif
 
 #if FW_VERSION >= 282
