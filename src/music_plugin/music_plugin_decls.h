@@ -3351,10 +3351,18 @@ typedef struct MusicRpcInfo {
 typedef char chk_MusicRpcInfo[(sizeof(MusicRpcInfo) == 0x2C) ? 1 : -1];
 typedef struct MusicRpcRes {
     MusicRpcInfo info;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    u8 unk38[0x10];
+    union { /* depends on the request */
+        struct {
+            s32 failed;
+            s32 error; /* argument of the error callback D_000620A0 */
+        } play;
+        struct {
+            s32 unk0;
+            s32 unk4;
+            s32 unk8;
+        } cb; /* arguments of the callback D_000620A4 */
+        u8 raw[0x1C];
+    } u;
 } MusicRpcRes;
 typedef char chk_MusicRpcRes[(sizeof(MusicRpcRes) == 0x48) ? 1 : -1];
 /* argument of the event callback D_00062098 */
@@ -6370,7 +6378,7 @@ s32 func_00038D48(s32, s32);
 s32 func_00038EFC(void);
 #endif
 void func_00038F5C(s32 *, s32);
-s32 func_000394F8(s32, s32, s32, s32, s32, s32, s32);
+s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 errorEvent, MusicRpcRes *res);
 s32 func_00039210(s32 arg0);
 s32 func_000396B4(s32 *, M2C_UNK);
 s32 func_000396B8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
