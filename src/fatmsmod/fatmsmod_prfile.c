@@ -2178,7 +2178,7 @@ s32 func_0000A698(s32 a0, s32 a1, s32 a2) {
     s32 err;
 
     D_00019E10[D_00019E0C - 'A'] = 0;
-    err = D_000276E8(a0, a1, a2);
+    err = D_000276E8.unk0(a0, a1, a2);
     if (err != 0) {
         D_00019E04 = 0x1000;
         D_00019E10[D_00019E0C - 'A'] = err;
@@ -5294,7 +5294,7 @@ void func_00013E3C(void) {
     cur->unk38 = D_00019E2C.unk0;
     cur->unk44 = D_00019E2C.unk4;
     func_00007814(cur);
-    if (D_00019E2C.pending != 0) {
+    if (D_00019E2C.name[0] != '\0') {
         func_0000A460(D_00019E2C.drive, D_00019E2C.unk0, D_00019E2C.unk8, 0, 0);
     }
 }

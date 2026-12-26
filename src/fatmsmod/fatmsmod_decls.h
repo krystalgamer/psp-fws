@@ -167,9 +167,14 @@ typedef struct {
 
 /* PrFILE open-file record (table D_0001BEFC[10]; 0x264 bytes in 1.x, 0x700 in 2.01+). */
 typedef struct {
-    u8 pad0[0xD];
+    u8 pad0[0xB];
+    u8 attr; /* 0xB */
+    u8 padC;
     s8 flags; /* 0xD, bit 7 = in use */
-    u8 padE[0xE];
+    u8 padE[6];
+    u16 clusterHi; /* 0x14 */
+    u8 pad16[4];
+    u16 clusterLo; /* 0x1A */
     u32 size; /* 0x1C */
     u32 pos; /* 0x20, current file position */
 #if FW_VERSION >= 201
@@ -219,14 +224,15 @@ typedef struct {
     u16 fatStart; /* 0x4, reserved sectors = first FAT sector */
     u16 rootEntries; /* 0x6, 0 = FAT32 */
     u8 numFats; /* 0x8 */
-    u8 pad9[3];
+    u8 media; /* 0x9, media descriptor (first FAT byte) */
+    u8 padA[2];
     u32 totalSectors; /* 0xC */
     u32 fatSectors; /* 0x10, sectors per FAT */
     u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
     u16 unk1A; /* 0x1A, FSInfo sector */
     u16 unk1C; /* 0x1C, backup boot sector */
-    u8 pad1E[2];
+    u16 unk1E; /* 0x1E, bit 0: the driver formats the medium itself */
     u16 unk20; /* 0x20 */
     u8 pad22[2];
     u32 unk24; /* 0x24 */
@@ -240,8 +246,17 @@ typedef struct {
     s32 unk8; /* 0x8 */
     s8 drive; /* 0xC */
     char path[0x104]; /* 0xD */
-    s8 pending; /* 0x111 */
+    char name[0x100]; /* 0x111, long name ('\0' = none) */
 } PfSavedEnt;
+
+/* file split request (stub cmd 0x1B) */
+typedef struct {
+    char *path; /* 0x0, file to split */
+    s32 count; /* 0x4, clusters of the first part */
+    char *name1; /* 0x8 */
+    char *name2; /* 0xC */
+    u32 size1; /* 0x10, bytes of the first part */
+} PfSplitReq;
 
 /* PrFILE stat result (stub cmd 0xC), FAT DOS date/time words. */
 typedef struct {
@@ -281,6 +296,14 @@ typedef struct {
     s32 unk1C; /* 0x1C */
     u32 fatBufSectors; /* 0x20, size of the FAT buffer in sectors */
 } PfVolume;
+
+/* PrFILE driver functions (0x10 bytes). */
+typedef struct {
+    s32 (*unk0)(s32, s32, s32); /* 0x0 */
+    s32 (*unk4)(s32, s32, s32); /* 0x4 */
+    s32 (*unk8)(s32); /* 0x8, format; 0 = not done */
+    s32 (*unkC)(void); /* 0xC */
+} PfDriverOps;
 
 /* PrFILE drive registration (D_00027CC8[drive - A]). */
 typedef struct {
@@ -580,6 +603,7 @@ extern PfCwd D_0001BCE8;
 extern u32 *D_0001BD00;
 extern u32 *D_0001BD40;
 extern u32 *D_0001BEC0;
+extern char D_0001BDF8[0x104]; /* path of the file being split */
 extern PfFile D_0001BEFC[10];
 extern u8 D_0001D6E4[];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
@@ -590,7 +614,7 @@ extern const s8 D_00024BE0[];
 extern const char D_00024BF0[]; /* characters not allowed in names */
 extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
-extern s32 (*D_000276E8)(s32, s32, s32);
+extern PfDriverOps D_000276E8; /* functions of the current drive */
 extern s32 (*D_000276EC)(s32, s32, s32);
 extern s8 D_000276F8;
 extern s8 D_000276F9;
@@ -934,7 +958,9 @@ s32 func_00012480(s32);
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
+u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012964(char *oldPath, char *newPath);
+s32 func_0001337C(PfSplitReq *req);
 void func_00012B7C(s32 arg0, s32 arg1);
 s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);

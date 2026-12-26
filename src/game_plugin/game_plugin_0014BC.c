@@ -17,6 +17,8 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
+extern s32 D_000115CC;  /* the parental lock level */
+
 s32 func_000014BC(GameLoadJob *job, s32 jobId)
 {
     s32 type;
@@ -65,7 +67,67 @@ s32 func_000014BC(GameLoadJob *job, s32 jobId)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001614);
+/* completion of an entry's data job: show its icon, or the broken data / parental lock pictures.
+   The game shadow and focus are set up in both arms: the compiler merges them, and a shared
+   tail in the source (goto or inline) gives other registers */
+void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
+{
+    if (canceled == 0) {
+        paf::SurfaceRCPtr<paf::Surface> shadow(0);
+        paf::SurfaceRCPtr<paf::Surface> focus(0);
+
+        e->jobA.state = 2;
+        if (err == 0) {
+            paf::SurfaceRCPtr<paf::Surface> &icon = e->jobA.icon;
+            if (icon.ptr != 0) {
+                if (D_000115CC > 0 && e->info.parentalLevel > 0 && D_000115CC < e->info.parentalLevel) {
+                    D_00011674_v100->vfunc6C((e->id << 16) | 0x30, 1);
+                    D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_parental_lock", -1)).str, (e->id << 16) | 4);
+                    icon = D_0001157C.view->GetTexture("tex_parental_lock").ptr;
+                    shadow = D_0001157C.view->GetTexture("tex_parental_lock_s").ptr;
+                    focus = D_0001157C.view->GetTexture("tex_parental_lock_f").ptr;
+                    e->type = 4;
+                    D_00011674_v100->SetTexture(icon, e->id << 16);
+                    D_00011674_v100->SetTexture(shadow, (e->id << 16) | 0xE);
+                    D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
+                } else {
+                    shadow = D_0001157C.view->GetTexture("tex_game_shadow").ptr;
+                    focus = D_0001157C.view->GetTexture("tex_game_focus").ptr;
+                    D_00011674_v100->SetTexture(icon, e->id << 16);
+                    D_00011674_v100->SetStyle((e->id << 16) | 0xE, 0x19, 3);
+                    D_00011674_v100->SetTexture(shadow, (e->id << 16) | 0xE);
+                    D_00011674_v100->SetStyle((e->id << 16) | 7, 0x19, 3);
+                    D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
+                }
+            } else {
+                icon = D_0001157C.view->GetTexture("tex_default_icon").ptr;
+                shadow = D_0001157C.view->GetTexture("tex_game_shadow").ptr;
+                focus = D_0001157C.view->GetTexture("tex_game_focus").ptr;
+                D_00011674_v100->SetTexture(icon, e->id << 16);
+                D_00011674_v100->SetStyle((e->id << 16) | 0xE, 0x19, 3);
+                D_00011674_v100->SetTexture(shadow, (e->id << 16) | 0xE);
+                D_00011674_v100->SetStyle((e->id << 16) | 7, 0x19, 3);
+                D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
+            }
+        } else {
+            paf::SurfaceRCPtr<paf::Surface> &icon = e->jobA.icon;
+            D_00011674_v100->vfunc6C((e->id << 16) | 0x30, 1);
+            D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_corrupted_data", -1)).str, (e->id << 16) | 4);
+            icon = D_0001157C.view->GetTexture("tex_broken_data").ptr;
+            shadow = D_0001157C.view->GetTexture("tex_broken_data_s").ptr;
+            focus = D_0001157C.view->GetTexture("tex_broken_data_f").ptr;
+            e->type = 3;
+            D_00011674_v100->SetTexture(icon, e->id << 16);
+            D_00011674_v100->SetTexture(shadow, (e->id << 16) | 0xE);
+            D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
+        }
+        e->jobA.icon = 0;
+    } else {
+        e->jobA.state = 4;
+    }
+    D_0001167C--;
+    vsh::BusyIcon_Dec();
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001CC8);
 
@@ -206,7 +268,7 @@ void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
             break;
         }
         e->jobA.state = 1;
-        e->jobA.job = Job_Start(0, (s32 (*)(void *)) func_000014BC, e, -1, -1, func_00001614);
+        e->jobA.job = Job_Start(0, (s32 (*)(void *)) func_000014BC, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
         D_0001167C++;
         vsh::BusyIcon_Inc();
     }
