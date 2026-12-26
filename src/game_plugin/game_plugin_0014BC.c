@@ -129,7 +129,8 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
     vsh::BusyIcon_Dec();
 }
 
-/* the icon job: loads an entry's pictures, and its icon and movie if they fit in 0x7D000 bytes (the icon alone if not) */
+/* the icon job: loads an entry's pictures, and its icon and movie if they fit in 0x7D000 bytes (the icon alone if not).
+   The icon-only case is written once per failing condition; gcc merges the two copies */
 s32 func_00001CC8(GameListEntry *e, s32 jobId)
 {
     u32 tex0Size;

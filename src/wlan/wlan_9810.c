@@ -1074,6 +1074,7 @@ union WlanCmd2AParam {
     u16 value;                  /* op 3-6 */
 };
 
+/* op 2 comes last in the switch (seen in the register renaming); `len` is reused for the padded length */
 s32 func_0000BC54(SceWlanMac *mac, s32 op, WlanCmd2AParam *param) {
     WlanCmdHdr2A *hdr = (WlanCmdHdr2A *)mac->sync->buf->frame;
     s32 ret = 0;
