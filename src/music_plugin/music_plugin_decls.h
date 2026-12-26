@@ -363,7 +363,8 @@ class MusicDeviceNode : public Class_0005CF48 {
 public:
     s32 unk80; /* 2: UMD */
     SceUID *sema;
-    s32 unk88[3];
+    s32 unk88[2];
+    s32 unk90; /* UMD: position of the group entries in 03GINF01.DAT */
     s32 unk94; /* UMD: size and position of the track entries in 04CNTINF.DAT */
     s32 unk98;
     MusicDeviceNode();
@@ -393,10 +394,10 @@ class Class_0005D078;
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
-    s32 unk80;
-    s32 unk84;
+    s32 unk80; /* entry in 03GINF01.DAT */
+    s32 unk84; /* first track, number of tracks and their ids */
     s32 unk88;
-    char *unk8C;
+    s32 *unk8C;
     s32 unk90;
     Class_0005D078 *unk94;
     Class_0005D078 *unk98;
@@ -405,6 +406,9 @@ public:
     Class_0005D078 *unkA4;
     Class_0005DFA0();
     virtual ~Class_0005DFA0();
+#if FW_VERSION == 100
+    s32 Method_2B790(s32 flags);
+#endif
 };
 #endif
 
@@ -758,8 +762,7 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
-    s32 unk20;
+    u8 unk1C[8]; /* rest of the table header; TPLB, GPLB: number of tracks, groups (big endian) */
     Class_0005E7F8();
     virtual ~Class_0005E7F8();
 };
@@ -2067,6 +2070,16 @@ public:
 /* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */
 class Class_0005DE90 : public Class_00062E20 {
 public:
+#if FW_VERSION == 100
+    /* position and entry size of the tables of the disc's track lists */
+    s32 chdbPos;
+    s32 chdbSize;
+    s32 gpfbPos;
+    s32 gpfbSize;
+    s32 cnfbPos;
+    s32 cnfbSize;
+    s32 Method_2AA24(s32 flags);
+#endif
     virtual ~Class_0005DE90();
 };
 #endif
@@ -5554,7 +5567,7 @@ void func_000011A0(void);
 M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);
 void func_00001250(void);
 void func_00001270(void);
-void func_000012F0(s32 arg0, s32 arg1);
+void func_000012F0(void *arg0, const u16 *arg1);
 void func_00001310(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00001340(s32 arg0, s32 arg1);
