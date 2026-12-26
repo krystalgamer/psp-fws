@@ -5196,11 +5196,11 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00012964);
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000216E0);
 
-void func_00022054(s32 arg0, s32 arg1) {
+void func_00022054(char *oldPath, char *newPath) {
     if (D_0002C7CC != 0) {
-        func_000216E0(arg0, arg1);
+        func_000216E0(oldPath, newPath);
     } else {
-        func_00012964(arg0, arg1);
+        func_00012964(oldPath, newPath);
     }
 }
 #endif
