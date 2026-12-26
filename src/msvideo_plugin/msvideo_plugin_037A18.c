@@ -1,7 +1,8 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags[150]: -Os */
-/* cflags[100,103]: -Os */
+/* cflags[100]: -O2 */
+/* cflags[103]: -Os */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
