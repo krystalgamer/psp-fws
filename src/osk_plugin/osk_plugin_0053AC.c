@@ -1168,7 +1168,6 @@ s32 func_0000C404(OskEdit *o) {
         func_000094D8(o->sub, o->unk000 > 0);
         func_0000AD20(0, buf2, 0x200, buf1);
         VWStr tmp;
-        s32 pad[4];
         u16 wbuf[0x40];
         long start, len;
         tmp.Assign(D_00012390);
@@ -1210,7 +1209,39 @@ s32 func_00009284(OskEdit *o)
     return o->unk484 == 0;
 }
 
+#if FW_VERSION == 100
+/* sends the marked characters to the parent as Shift-JIS key codes, one at a time */
+s32 func_0000C560(OskEdit *o) {
+    if (o->unk470 <= 0) {
+        return 0;
+    }
+    VWStr s;
+    for (s32 i = 0; i < o->unk470; i++) {
+        scePaf_D1EE972C(o->text418, &s, o->unk46C + i, 1);
+        u8 buf[0x20];
+        u16 ch = s.buf[0];
+        if (ch < 0x80) {
+            *(u16 *) buf = s.buf[0];
+            if (ch != 0) {
+                o->unk424 = 1;
+                o->ime->Put(o->ime, ch);
+            }
+        } else {
+            func_0000AD44(0, buf, 0x20, s.buf);
+            s32 code = (buf[0] << 8) | buf[1];
+            if (code != 0) {
+                o->unk424 = 1;
+                o->ime->Put(o->ime, code);
+            }
+        }
+    }
+    o->ime->Flush(o->ime);
+    func_0000C404(o);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C560);
+#endif
 
 #if FW_VERSION == 100
 void func_000094D8(OskSub *s, u8 on) {
