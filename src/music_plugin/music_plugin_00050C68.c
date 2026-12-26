@@ -113,7 +113,7 @@ s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
     for (s32 i = 0; i < count; i++) {
         double r = b0 * *inR + b1 * lastInR - a1 * lastOutR;
         double l = b0 * *inL + b1 * lastInL - a1 * lastOutL;
-        s16 sampleR = (s16) r;
+        s16 sampleR = (s16) r; /* the two temporaries reproduce the original source */
         *outR = sampleR;
         outR += 2;
         s16 sampleL = (s16) l;
