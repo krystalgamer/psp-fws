@@ -1447,7 +1447,171 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_0000A094);
+/* SSL_CTX verify callback: checks the server certificate chain; 1 = accepted, 0 = refused with *err set */
+int func_0000A094(void *ctx, void **certs, int count, SceHttpConn *con, int *err) {
+    char timeStr[256];
+    u8 digest[32];
+    int type;
+    void *data;
+    int len;
+    int digestLen;
+    int isCa;
+    u32 pathLen = 10;
+    int hasPathLen;
+    int nameOk = 0;
+    void *name;  /* subject / issuer of the current certificate */
+    void *other; /* issuer of a root certificate, then subject of the next certificate */
+    void *key;
+    int i;
+    int j;
+    int n;
+    int k;
+
+    if (D_0000DC20.server_verify != 1) {
+        *err = 0;
+        goto ok;
+    }
+    if (count == 0)
+        return 0;
+    if (D_0000E0A8 == 0)
+        return 1;
+    for (i = 0; i < count; i++) {
+        if (SSLCERT_get_serialNumber_info(certs[i], &type, &data, &len) != 0) {
+            for (k = 0; k < len; k++)
+                ; /* empty loops: probably removed debug output */
+            if (data != NULL) {
+                CRYPTO_free(data);
+                data = NULL;
+            }
+        }
+        name = SSLCERT_get_subject_name(certs[i]);
+        if (name != NULL && D_0000DC20.check_name == 1 && nameOk != 1) {
+            if (func_00009D54(name, con->hostname) == 0)
+                nameOk = 1;
+            SSLCERT_NAME_free(name);
+        }
+        name = SSLCERT_get_issuer_name(certs[i]);
+        if (name == NULL) {
+            *err = 2;
+            goto ng;
+        }
+        func_00009CA4(name);
+        SSLCERT_NAME_free(name);
+        if (D_0000DC20.check_not_before == 1 && SSLCERT_get_notBefore(certs[i], &type, &data, &len) != 0) {
+            void *now;
+            void *limit;
+
+            memset(timeStr, 0, sizeof(timeStr));
+            memcpy(timeStr, data, len);
+            CRYPTO_free(data);
+            data = NULL;
+            now = CRYPTO_malloc(12);
+            limit = CRYPTO_malloc(12);
+            if (now == NULL || limit == NULL) {
+                if (now != NULL)
+                    CRYPTO_free(now);
+                if (limit != NULL)
+                    CRYPTO_free(limit);
+                *err = 17;
+                goto ng;
+            }
+            CRYPTO_time_import(timeStr, len, 1, limit);
+            CRYPTO_time(now);
+            if (CRYPTO_time_cmp(now, limit) == -1) {
+                CRYPTO_free(now);
+                CRYPTO_free(limit);
+                *err = 9;
+                goto ng;
+            }
+            CRYPTO_free(now);
+            CRYPTO_free(limit);
+        }
+        if (D_0000DC20.check_not_after == 1 && SSLCERT_get_notAfter(certs[i], &type, &data, &len) != 0) {
+            void *now;
+            void *limit;
+
+            memset(timeStr, 0, sizeof(timeStr));
+            memcpy(timeStr, data, len);
+            CRYPTO_free(data);
+            data = NULL;
+            now = CRYPTO_malloc(12);
+            limit = CRYPTO_malloc(12);
+            if (now == NULL || limit == NULL) {
+                if (now != NULL)
+                    CRYPTO_free(now);
+                if (limit != NULL)
+                    CRYPTO_free(limit);
+                *err = 17;
+                goto ng;
+            }
+            CRYPTO_time_import(timeStr, len, 1, limit);
+            CRYPTO_time(now);
+            if (CRYPTO_time_cmp(now, limit) == 1) {
+                CRYPTO_free(now);
+                CRYPTO_free(limit);
+                *err = 10;
+                goto ng;
+            }
+            CRYPTO_free(now);
+            CRYPTO_free(limit);
+        }
+        SSLCERT_fingerprint(certs[i], digest, &digestLen);
+        for (k = 0; k < digestLen; k++)
+            ;
+    }
+    /* follow the chain up to a certificate issued by a known root */
+    for (n = 0;;) {
+        name = SSLCERT_get_issuer_name(certs[n]);
+        for (j = 0; j < D_0000E0A8; j++) {
+            other = SSLCERT_get_issuer_name(D_0000E0AC[j]);
+            if (name != NULL && other != NULL) {
+                if (SSLCERT_NAME_cmp(other, name) == 0) {
+                    SSLCERT_NAME_free(name);
+                    SSLCERT_NAME_free(other);
+                    goto found;
+                }
+            }
+            if (other != NULL)
+                SSLCERT_NAME_free(other);
+        }
+        if (n + 1 >= count)
+            return 0;
+        other = SSLCERT_get_subject_name(certs[n + 1]);
+        if (name == NULL || other == NULL || SSLCERT_NAME_cmp(name, other) != 0) {
+            if (name != NULL)
+                SSLCERT_NAME_free(name);
+            if (other != NULL)
+                SSLCERT_NAME_free(other);
+            goto ng;
+        }
+        n++;
+        if (name != NULL)
+            SSLCERT_NAME_free(name);
+    }
+found:
+    key = SSLCERT_get_pubkey(D_0000E0AC[j]);
+    if (key == NULL) {
+        *err = 17;
+        goto ng;
+    }
+    if (SSLCERT_verify(certs[n], key) == 0)
+        return 0;
+    for (i = n; i >= 0; i--) {
+        if (i > 0 && SSLCERT_get_basic_constraints_int(certs[i], &isCa, &pathLen, &hasPathLen) == 1) {
+            if (hasPathLen == 0)
+                goto ng;
+            if (pathLen + 1 < i)
+                goto ng;
+        }
+    }
+    if (D_0000DC20.check_name == 1 && nameOk != 1)
+        goto ng;
+ok:
+    *err = 0;
+    return 1;
+ng:
+    return 0;
+}
 
 int func_0000A67C(void *ssl, void **cert_out, void **key_out) {
     int count;
@@ -1857,22 +2021,22 @@ s32 sceHttpsEnableOption(s32 arg0) {
 
     temp_a1 = arg0 & 2;
     if (temp_a1 != 0) {
-        D_0000DC24 = 1;
+        D_0000DC20.client_verify = 1;
     }
     if (arg0 & 1) {
-        D_0000DC20 = 1;
+        D_0000DC20.server_verify = 1;
     }
     if (temp_a1 != 0) {
-        D_0000DC24 = 1;
+        D_0000DC20.client_verify = 1;
     }
     if (arg0 & 4) {
-        D_0000DC28 = 1;
+        D_0000DC20.check_name = 1;
     }
     if (arg0 & 8) {
-        D_0000DC2C = 1;
+        D_0000DC20.check_not_after = 1;
     }
     if (arg0 & 0x10) {
-        D_0000DC30 = 1;
+        D_0000DC20.check_not_before = 1;
     }
     return 0;
 }
@@ -1882,22 +2046,22 @@ s32 sceHttpsDisableOption(s32 arg0) {
 
     temp_a1 = arg0 & 2;
     if (temp_a1 != 0) {
-        D_0000DC24 = 0;
+        D_0000DC20.client_verify = 0;
     }
     if (arg0 & 1) {
-        D_0000DC20 = 0;
+        D_0000DC20.server_verify = 0;
     }
     if (temp_a1 != 0) {
-        D_0000DC24 = 0;
+        D_0000DC20.client_verify = 0;
     }
     if (arg0 & 4) {
-        D_0000DC28 = 0;
+        D_0000DC20.check_name = 0;
     }
     if (arg0 & 8) {
-        D_0000DC2C = 0;
+        D_0000DC20.check_not_after = 0;
     }
     if (arg0 & 0x10) {
-        D_0000DC30 = 0;
+        D_0000DC20.check_not_before = 0;
     }
     return 0;
 }
@@ -2007,7 +2171,64 @@ s32 func_0000B598(SceHttpConnObj *arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_0000B5C4);
+/* decodes the base64 body between the "-----" lines of a PEM text; without `out` only the needed size is returned */
+int func_0000B5C4(const char *pem, u8 *out, SceSize *out_len, SceSize out_cap) {
+    const char *p;
+    const char *end;
+    const char *eol;
+    const char *cr;
+    SceSize total = 0;
+    SceSize len;
+    int size;
+    int ret;
+    int decode = out != NULL;
+
+    p = strchr(pem, '-');
+    if (p == NULL)
+        return 0x80431025;
+    p = strchr(p, '\n');
+    if (p == NULL)
+        return 0x80431025;
+    end = strchr(p, '-');
+    if (end == NULL)
+        return 0x80431025;
+    p++;
+    while (p < end) {
+        eol = strchr(p, '\n');
+        if (eol == NULL)
+            goto err;
+        cr = strchr(p, '\r');
+        if (cr != NULL && cr < eol)
+            len = eol - p - 1;
+        else
+            len = eol - p;
+        size = len / 4 * 3;
+        if (decode == 1) {
+            if (total + size > out_cap) {
+                ret = 0x80431104;
+                goto end;
+            }
+            ret = sceBase64Decoder(out + total, p, len);
+            if (ret < 0)
+                goto err;
+            size = ret;
+        }
+        total += size;
+        p = eol;
+        p++;
+    }
+    if (out_len != NULL) {
+        if (decode == 1)
+            *out_len = total;
+        else
+            *out_len = total + 1;
+    }
+    return 0;
+err:
+    ret = 0x80431025;
+end:
+    return ret;
+}
 
 void func_00009CA4(void *name) {
     u8 *oid;
