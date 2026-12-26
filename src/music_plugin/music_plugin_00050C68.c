@@ -1,4 +1,7 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
+/* cst[100]: unmerged */
+/* cst8[100]: first */
 /* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -9,13 +12,13 @@ void func_00050C68(s32 arg0) {
 }
 
 Class_00060C38::Class_00060C38() {
-    *(long long *) ((u8 *) this + 8) = 0;
-    *(s32 *) ((u8 *) this + 0x28) = -1;
-    *(long long *) ((u8 *) this + 0x10) = 0;
-    *(long long *) ((u8 *) this + 0x30) = 0;
-    *(s32 *) ((u8 *) this + 0x2C) = 0xFF;
-    *(long long *) ((u8 *) this + 0x38) = 0;
-    *(long long *) ((u8 *) this + 0x40) = 0;
+    lastOutR = 0;
+    rate = -1;
+    lastOutL = 0;
+    b0 = 0;
+    mode = FILTER_UNSET;
+    b1 = 0;
+    a1 = 0;
 }
 
 Class_00060C38::~Class_00060C38() {
@@ -58,23 +61,81 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B50);
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060BC0);
 
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
+extern "C" float sce_paf_private_tanf(float);
+extern "C" float sce_paf_private_powf(float, float);
+extern "C" float sce_paf_private_sqrtf(float);
+extern float D_00061CAC;
+extern float D_00061CB0;
+extern float D_00061CB4;
+extern float D_00061CB8;
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C0C);
+/* returns 0xF1 for bad arguments, 0x45 when the output is too small */
+s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
+    if (in == NULL || out == NULL) {
+        return 0xF1;
+    }
+    if (in->buf == NULL || out->buf == NULL) {
+        return 0xF1;
+    }
+    if (in->f08 > out->size) {
+        return 0x45;
+    }
+    s32 count = in->f08 / 4;
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C10);
+    if (rate != in->f14 || mode != in->f18) {
+        switch (in->f18) {
+        case FILTER_EMPHASIS: {
+            double t = sce_paf_private_tanf(1.0 / sce_paf_private_sqrtf(D_00061CAC * D_00061CB0) * 0.5 / in->f14);
+            b0 = (t + sce_paf_private_sqrtf(D_00061CB0 / D_00061CAC)) / (t + sce_paf_private_sqrtf(D_00061CAC / D_00061CB0));
+            b1 = (t - sce_paf_private_sqrtf(D_00061CB0 / D_00061CAC)) / (t + sce_paf_private_sqrtf(D_00061CAC / D_00061CB0));
+            a1 = (t - sce_paf_private_sqrtf(D_00061CAC / D_00061CB0)) / (t + sce_paf_private_sqrtf(D_00061CAC / D_00061CB0));
+            break;
+        }
+        case FILTER_SHELF: {
+            double t = sce_paf_private_tanf(D_00061CB4 * 6.2831854820251465 * 0.5 / in->f14);
+            double q = 1.0 / sce_paf_private_powf(10.0f, D_00061CB8 / 20.0);
+            b0 = (t + q) / (t + 1.0 / q);
+            b1 = (t - q) / (t + 1.0 / q);
+            a1 = (t - 1.0 / q) / (t + 1.0 / q);
+            break;
+        }
+        default:
+            return 0xF1;
+        }
+        rate = in->f14;
+        mode = in->f18;
+    }
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C14);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C1C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050DA8);
+    s16 *inL = (s16 *) in->buf;
+    s16 *inR = inL + 1;
+    s16 *outL = (s16 *) out->buf;
+    s16 *outR = outL + 1;
+    for (s32 i = 0; i < count; i++) {
+        double r = b0 * *inR + b1 * lastInR - a1 * lastOutR;
+        double l = b0 * *inL + b1 * lastInL - a1 * lastOutL;
+        s16 sampleR = (s16) r;
+        *outR = sampleR;
+        outR += 2;
+        s16 sampleL = (s16) l;
+        *outL = sampleL;
+        outL += 2;
+        lastOutR = r;
+        lastInR = *inR;
+        inR += 2;
+        lastOutL = r; /* the right output here too: the original does this */
+        lastInL = *inL;
+        inL += 2;
+    }
+    out->f08 = in->f08;
+    out->f0C = in->f0C;
+    out->f10 = in->f10;
+    out->f14 = in->f14;
+    out->f18 = FILTER_NONE;
+    out->f1C = in->f1C;
+    lastOutL = outL[-2];
+    lastOutR = outR[-2];
+    return 0;
+}
 
 void func_00051510(s32 *arg0) {
     func_000507B0((MusicMainObj *)arg0);
