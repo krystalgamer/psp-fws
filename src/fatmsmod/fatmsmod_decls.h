@@ -662,6 +662,11 @@ extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
+#if FW_VERSION == 100
+extern char D_00019978[0x40]; /* its device name */
+extern char D_000199B8[0x40]; /* its description */
+extern SceIoDeviceFunction D_000199F8; /* its functions */
+#endif
 extern s32 D_0002B5CC;
 extern s32 D_0002B604;
 extern FatmsHeapEnt D_0002B608[128];
@@ -852,7 +857,11 @@ char *func_00007AB4(char *dst, const char *src, u32 n);
 #if FW_VERSION == 271
 s32 func_00007AE0(void);
 #endif
+#if FW_VERSION < 150
+s32 func_00007AEC(void);
+#else
 void func_00007AEC(void);
+#endif
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
 s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done); /* read/write bytes of a directory sector */

@@ -403,6 +403,7 @@
   "stub_pf_settime": "s32 stub_pf_settime(); /* FcpSendMsg wrapper; 1.50+ take one more argument */"
  },
  "types": {
+  "D_00019978": "#if FW_VERSION == 100\nextern char D_00019978[0x40]; /* its device name */\nextern char D_000199B8[0x40]; /* its description */\nextern SceIoDeviceFunction D_000199F8; /* its functions */",
   "D_0001B088": "#if FW_VERSION == 100\nextern PfDrive *D_0001B088[2];\n#else",
   "FatDirEnt": "/* FAT on-disk directory entry (32 bytes). */\ntypedef struct {\n    char name[8]; /* 0x0 */\n    char ext[3]; /* 0x8 */\n    u8 attr; /* 0xB */\n    u8 ntres; /* 0xC */\n    u8 ctimeTenth; /* 0xD */\n    u16 ctime; /* 0xE */\n    u16 cdate; /* 0x10 */\n    u16 adate; /* 0x12 */\n    u16 clusterHi; /* 0x14 */\n    u16 wtime; /* 0x16 */\n    u16 wdate; /* 0x18 */\n    u16 clusterLo; /* 0x1A */\n    u32 size; /* 0x1C */\n} FatDirEnt;",
   "FatSecCache": "typedef struct FatSecCache {\n    u8 pad0[0x40];\n    u32 sector;\n} FatSecCache;",
@@ -446,6 +447,7 @@
   "Unk_func_00013798_0": "struct Unk_func_00013798_0 {\n    u8 pad0[0x20];\n    s32 unk20;\n    u8 pad24[0xFA54];\n    struct Unk_Unk_func_00013798_0_FA78 *unkFA78;\n    u8 padFA7C[0x48];\n    s32 unkFAC4;\n    u8 padFAC8[0x18];\n    s32 unkFAE0;\n};",
   "drive": "    s8 drive; /* 0x55 */",
   "func_00001FA4": "#if FW_VERSION == 100\ns32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);\n#else",
+  "func_00007AEC": "#if FW_VERSION < 150\ns32 func_00007AEC(void);\n#else",
   "func_00012480": "#if FW_VERSION == 100\ns32 func_00012480(const char *path);\n#else",
   "hand_func_00000020": "#if FW_VERSION == 150\n#endif",
   "hand_func_0000D440": "typedef struct {\n    long wtime; \n    long wdate; \n    u32 size; \n    u8 attr; \n    u8 padD[3];\n    long ctime; \n    long cdate; \n    long adate; \n} PfStatWords;",
@@ -460,6 +462,8 @@
   "text__endif__": "#endif",
   "text__endif___": "#endif",
   "text__endif____": "#endif",
+  "text__endif_____": "#endif",
+  "text__endif______": "#endif",
   "text_typedef_char_chk_PfGeometry_sizeof_PfGeo": "typedef char chk_PfGeometry[(sizeof(PfGeometry) == 0x28) ? 1 : -1];",
   "unk24": "    s32 unk24;",
   "unk28": "    s32 unk28;",

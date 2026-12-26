@@ -33,7 +33,48 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v152);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v151);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode);
+s32 func_0000152C(SceIoIob *iob, const char *name);
+s32 func_000022B8(SceIoIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata);
+s32 df_umount(SceIoIob *iob);
+
+/* fills in the driver record and its function table */
+s32 func_00007AEC(void) {
+    memset(D_00019978, 0, 4); /* only the first word is cleared */
+    memset(D_000199B8, 0, 4);
+    D_0002B568.dt_string = D_00019978;
+    D_0002B568.dt_desc = D_000199B8;
+    D_0002B568.dt_type = 0x10;
+    D_0002B568.dt_size = 0x800;
+    D_0002B568.dt_func = &D_000199F8;
+    D_000199F8.df_init = func_00000134;
+    D_000199F8.df_exit = func_00000264;
+    D_000199F8.df_open = func_000009A0;
+    D_000199F8.df_close = df_close;
+    D_000199F8.df_read = df_read;
+    D_000199F8.df_write = df_write;
+    D_000199F8.df_lseek = func_00000EF8;
+    D_000199F8.df_ioctl = df_ioctl;
+    D_000199F8.df_remove = df_remove;
+    D_000199F8.df_mkdir = df_mkdir;
+    D_000199F8.df_rmdir = df_rmdir;
+    D_000199F8.df_dopen = func_0000152C;
+    D_000199F8.df_dclose = df_dclose;
+    D_000199F8.df_dread = df_dread;
+    D_000199F8.df_getstat = df_getstat;
+    D_000199F8.df_chstat = df_chstat;
+    strcpy(D_00019978, "fatms");
+    strcpy(D_000199B8, "FATMS");
+    D_000199F8.df_rename = df_rename;
+    D_000199F8.df_chdir = func_00001F98;
+    D_000199F8.df_mount = func_00001FA4;
+    D_000199F8.df_umount = df_umount;
+    D_000199F8.df_devctl = func_000022B8;
+    D_000199F8.df_cancel = func_00002B48;
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00007AEC);
 #endif
 
@@ -50,7 +91,7 @@ void func_0000022C(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_000146FC);
 #endif
 
@@ -132,7 +173,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00015B80);
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00015B88);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00014704);
 #endif
 
@@ -741,7 +782,7 @@ void *get_heap(SceUID *heap, SceSize size) {
     }
     p->mem = (void *)-1;
     sceKernelCpuResumeIntr(intr);
-    *heap = sceKernelCreateHeap(1, size, 1, D_00014704);
+    *heap = sceKernelCreateHeap(1, size, 1, "FATMS");
     if (*heap < 0) {
         Kprintf("prfile_mod.c:%s:Cannot create heap:0x%x\n", "get_heap", *heap);
         p->mem = NULL;
