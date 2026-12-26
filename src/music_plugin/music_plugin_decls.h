@@ -306,12 +306,26 @@ class Class_0005CF20 {
 public:
     s32 unk4;
     s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 buf14[0x44];
+    Class_0005CF20 *unkC;
+    char *unk10;
+    char buf14[0x44];
     s32 unk58;
     Class_0005CF20();
     virtual ~Class_0005CF20();
+    virtual s32 Virtual08();
+    virtual s32 Virtual0C();
+    virtual s32 Virtual10();
+    virtual s32 Virtual14();
+    virtual s32 Virtual18();
+    virtual s32 Virtual1C();
+    virtual s32 Virtual20();
+    virtual s32 Virtual24();
+    virtual s32 Virtual28();
+    virtual s32 Virtual2C();
+    /* the path is kept in buf14 unless it is too long */
+    const char *GetPath() const {
+        return unk10 != 0 ? unk10 : buf14;
+    }
 };
 #endif
 
@@ -323,6 +337,17 @@ public:
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
+};
+#endif
+
+#ifdef __cplusplus
+/* node of a storage device (unk4 == 1, unk58 == 0x80); the semaphore serialises access to its files */
+class MusicDeviceNode : public Class_0005CF48 {
+public:
+    s32 unk80;
+    SceUID *sema;
+    MusicDeviceNode();
+    virtual ~MusicDeviceNode();
 };
 #endif
 
@@ -620,7 +645,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005E718 is data (vptr = label - 8 + 8) */
-struct Arr_00035FC8;
+struct Arr_00013558;
 class Class_0005E718 {
 public:
     u8 unk4;
@@ -640,7 +665,7 @@ public:
     u8 GetU8(s32 off);
     s32 GetU16(s32 off);
     s32 GetU32(s32 off);
-    s32 Method_361BC(Arr_00035FC8 *arr);
+    s32 Method_361BC(Arr_00013558 *arr);
 };
 #endif
 
@@ -806,9 +831,10 @@ public:
 /* vtable _ZTV14Class_0005F6E8 is data (vptr = label - 8 + 8) */
 class Class_0005F6E8 : public Class_0005CF48 {
 public:
-    s32 unk80;
+    Class_0005E548 *unk80;
     Class_0005F6E8();
     virtual ~Class_0005F6E8();
+    s32 Method_3D5A8(s32 flags);
 };
 #endif
 
@@ -824,9 +850,10 @@ public:
 /* vtable _ZTV14Class_0005F758 is data (vptr = label - 8 + 8) */
 class Class_0005F758 : public Class_0005CF48 {
 public:
-    s32 unk80;
+    Class_0005E548 *unk80;
     Class_0005F758();
     virtual ~Class_0005F758();
+    s32 Method_3E0A0(s32 flags);
 };
 #endif
 
@@ -3324,10 +3351,18 @@ typedef struct MusicRpcInfo {
 typedef char chk_MusicRpcInfo[(sizeof(MusicRpcInfo) == 0x2C) ? 1 : -1];
 typedef struct MusicRpcRes {
     MusicRpcInfo info;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    u8 unk38[0x10];
+    union { /* depends on the request */
+        struct {
+            s32 failed;
+            s32 error; /* argument of the error callback D_000620A0 */
+        } play;
+        struct {
+            s32 unk0;
+            s32 unk4;
+            s32 unk8;
+        } cb; /* arguments of the callback D_000620A4 */
+        u8 raw[0x1C];
+    } u;
 } MusicRpcRes;
 typedef char chk_MusicRpcRes[(sizeof(MusicRpcRes) == 0x48) ? 1 : -1];
 /* argument of the event callback D_00062098 */
@@ -3366,6 +3401,7 @@ public:
     s32 count;
     s32 capacity;
     ~Arr_00013558();
+    void Clear();
 };
 #endif
 
@@ -3416,17 +3452,6 @@ public:
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001AEA8 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00035FC8 {
 public:
     VArrElem *data;
     s32 count;
@@ -3524,21 +3549,21 @@ extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sceIoGetstat(const char *, void *);
@@ -3586,7 +3611,6 @@ typedef struct Arr_00013558 Arr_00013558;
 typedef struct Arr_00019AEC Arr_00019AEC;
 typedef struct Arr_0001AE54 Arr_0001AE54;
 typedef struct Arr_0001AEA8 Arr_0001AEA8;
-typedef struct Arr_00035FC8 Arr_00035FC8;
 typedef struct Class_0005CDA0 Class_0005CDA0;
 typedef struct Class_0005CE78 Class_0005CE78;
 typedef struct Class_0005CE98 Class_0005CE98;
@@ -3850,9 +3874,6 @@ struct Arr_0001AE54 {
     void *vptr;
 };
 struct Arr_0001AEA8 {
-    void *vptr;
-};
-struct Arr_00035FC8 {
     void *vptr;
 };
 struct Class_0005CDA0 {
@@ -5066,18 +5087,92 @@ extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
-    u8 unk0[0x12C];
+    s32 dir;
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    char path[0x100];
+    u8 *unk110;
+    s32 unk114;
+    s32 unk118;
+    s32 unk11C;
+    s16 unk120;
+    s16 unk122;
+    s16 unk124;
+    u8 unk126[6];
     u8 unk12C;
-    u8 unk12D[0xB];
+    u8 unk12D;
+    u8 unk12E;
+    s32 unk130;
+    u8 unk134[4];
     s32 unk138;
-    u8 unk13C[0x20];
-    union {
-        u16 h;
-        u8 b[2];
-    } flags;
+    s32 unk13C;
+    s32 unk140;
+    s32 unk144;
+    u8 unk148[0x14];
+    u16 flags;
     u8 unk15E;
 } MusicStreamState;
 extern MusicStreamState D_00062BF4;
+/* message of the audio tasks (func_000266EC); what follows the head depends on the code */
+typedef struct MusicAuMsg {
+    s32 unk0;
+    u8 unk4;
+    u8 pad5[7];
+    u16 code;
+    u16 padE;
+    s32 sender;
+    s32 receiver;
+    u8 mode;
+    u8 pad19[3];
+    s32 result;
+    s32 *unk20;
+    union {
+        s32 err;
+        struct {
+            const char *path;
+            s32 first;
+            s32 last;
+            s32 speed;
+            s32 dir;
+            s32 cb10;
+            s32 cb14;
+            s32 cb18;
+        } play;
+        struct {
+            s32 dir;
+            u8 speed;
+        } speed;
+        struct { /* 0xC018 */
+            s32 codec;
+            s32 buf;
+            s32 size;
+            s32 skip;
+        } decode;
+        struct { /* 0xC024 */
+            s32 dir;
+            s32 cur;
+            s32 next;
+            s32 last;
+        } block;
+        struct { /* 0xC025 */
+            const char *path;
+            s32 dir;
+            s32 cur;
+            s32 next;
+            s32 last;
+        } read;
+    } u;
+} MusicAuMsg;
+typedef char chk_MusicAuMsg[(sizeof(MusicAuMsg) == 0x44) ? 1 : -1];
+/* the track opened ahead of time and its buffer slot (0xFF: none) */
+typedef struct MusicHeadCache {
+    MusicStreamState *cur;
+    u8 flag;
+} MusicHeadCache;
+extern MusicHeadCache D_000617C8;
+extern s32 D_000617D4;
 extern u8 D_00062BF8;
 extern s32 D_00062D10;
 extern u8 D_00062D20;
@@ -5086,7 +5181,7 @@ typedef struct MusicPendingMsg {
     s32 code;
     s32 cur;
     s32 unk0C;
-    s32 unk10;
+    s32 (*cb10)(s32, s32);
     s32 (*cb14)(s32, s32);
     void (*cb18)(void);
 } MusicPendingMsg;
@@ -5945,7 +6040,7 @@ u8 func_00027814(u8 arg0);
 s32 func_0002782C(s32 arg0, s32 arg1);
 s32 func_00027B58(s32 arg0);
 s32 func_000283DC(s32, s32, s32, s32, s32, s32, s32);
-M2C_UNK func_000288E4(M2C_UNK, MusicStreamState *);
+void func_000288E4(s32, MusicStreamState *);
 s32 func_00028D34(s32);
 #if FW_VERSION == 100
 struct MusicOmaParser;
@@ -6182,7 +6277,7 @@ void func_00033930(s32 **arg0);
 void func_00033940(s32 **arg0);
 void func_00033950(s32 **arg0);
 void func_00033960(s32 **arg0);
-s32 func_00033DB0(s32, s32, s32);
+s32 func_00033DB0(const char *, const u32 *, s32);
 s32 func_000341D8(s32, s32);
 void func_00034244(void *arg0);
 void func_0003426C(M2C_UNK **arg0);
@@ -6283,7 +6378,7 @@ s32 func_00038D48(s32, s32);
 s32 func_00038EFC(void);
 #endif
 void func_00038F5C(s32 *, s32);
-s32 func_000394F8(s32, s32, s32, s32, s32, s32, s32);
+s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 errorEvent, MusicRpcRes *res);
 s32 func_00039210(s32 arg0);
 s32 func_000396B4(s32 *, M2C_UNK);
 s32 func_000396B8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
@@ -6401,8 +6496,9 @@ s32 func_000415D4(s32 arg0);
 s32 func_000415EC(u32 arg0);
 s32 func_00041604(s32 arg0);
 s32 func_0004161C(u32 arg0);
-M2C_UNK func_00041634(s32);
-M2C_UNK func_000416E0(s32);
+s32 func_00041634(s32);
+s32 func_000416E0(s32);
+s32 func_00041A1C(u32 hdrA, u32 hdrB);
 #if FW_VERSION == 100
 s32 func_0004178C(u32 arg0);
 #endif
@@ -6415,7 +6511,7 @@ void func_00041A60(MusicFlagObj *arg0);
 void func_00041A6C(MusicFlagObj *arg0);
 void func_00041A78(void);
 void func_00041A80(s32 arg0);
-void func_00041AE4(s32 *arg0);
+s32 func_00041AE4(s32 *arg0);
 s32 func_00041B00(s32 *arg0);
 void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00041BDC(s32 arg0);
@@ -7245,24 +7341,6 @@ struct PushArr {
     s32 *data;
     s32 count;
     s32 capacity;
-};
-
-struct Seek28A78 {
-    s32 unk0;
-    s32 pad4;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[0x104];
-    s32 unk114;
-    s32 unk118;
-    s32 unk11C;
-    u8 pad120[0x10];
-    s32 unk130;
-    u8 pad134[8];
-    s32 unk13C;
-    s32 unk140;
-    s32 unk144;
-    u8 unk148[1];
 };
 #endif
 
