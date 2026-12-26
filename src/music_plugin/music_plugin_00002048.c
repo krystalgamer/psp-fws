@@ -1307,12 +1307,11 @@ void func_000058D8(s32 *arg0) {
     func_00017104(D_00061E34, (struct Obj17104 *)*arg0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
-
+struct Job12C63C;
 struct Node63C4 {
     Node63C4 *prev;
     Node63C4 *next;
-    void *val;
+    Job12C63C *val;
 };
 struct Iter63C4 {
     Node63C4 *p;
@@ -1320,7 +1319,7 @@ struct Iter63C4 {
     Iter63C4(Node63C4 *x) : p(x) {}
     ~Iter63C4() {}
     bool operator!=(const Iter63C4 &o) const { return p != o.p; }
-    void *&operator*() { return p->val; }
+    Job12C63C *&operator*() { return p->val; }
     Iter63C4 operator++(int) { Iter63C4 tmp(*this); p = p->next; return tmp; }
 };
 struct List63C4 {
@@ -1331,6 +1330,255 @@ struct List63C4 {
 };
 extern "C" s32 D_00061DEC;
 extern "C" List63C4 D_00061DC0;
+
+struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
+struct List64B4 {
+    LNode_6764 *head;
+    s32 count;
+};
+extern s32 D_00061DF0;
+extern List64B4 D_00061DCC;
+
+#if FW_VERSION == 100
+extern "C" s32 func_000130D8(void *, const void *);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+struct WStrC63C {
+    Str_000012C0 b;
+    s32 len;
+    WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; }
+    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32)this, (s32)p); }
+    WStrC63C(const WStrC63C &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
+    WStrC63C &operator=(const WStrC63C &o) { func_000130D8(this, &o); return *this; }
+    bool operator==(const u16 *p) const {
+        const u16 *a = (const u16 *)b.buf;
+        return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
+    }
+    bool operator!=(const u16 *p) const {
+        return !(*this == p);
+    }
+};
+
+struct WgtVirtC63C {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68();
+    virtual s32 v6C(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78();
+    virtual s32 v7C(s32, s32, s32);
+    virtual void v80();
+    virtual s32 v84(s32, s32, const vec4 &);
+    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
+    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual s32 vA8(const paf::SurfaceRCPtr<paf::Surface> &, s32);
+    virtual void vAC();
+    virtual s32 vB0(const WStrC63C &, s32);
+};
+
+struct SurfC63C {
+    u8 pad0[0x18];
+    s32 w;
+    s32 h;
+};
+
+struct Job12C63C {
+    void *item;
+    WgtVirtC63C *list;
+    s32 idx;
+};
+
+struct Job32C63C {
+    void *item;
+    WgtVirtC63C *list;
+    s32 idx;
+    s32 iconSize;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    Job32C63C() : f10(0), f14(0), f18(0), f1C(0) {}
+};
+
+struct ListNode32C63C {
+    ListNode32C63C *next;
+    ListNode32C63C *prev;
+    Job32C63C *val;
+};
+
+struct List32C63C {
+    ListNode32C63C *head;
+    u32 size;
+};
+
+struct WStrE1A8;
+
+extern "C" {
+extern s32 D_00061DEC;
+extern s32 D_00061DF0;
+extern s32 D_00061E14;
+extern s32 D_00061E24;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061E4C[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061E74[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061E9C[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061EEC[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F3C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F40;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F44;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F48;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F4C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F50;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F54;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F58;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F5C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F60;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F64;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F6C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F70;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F74;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F78;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F80;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
+extern const u16 *D_00061FA0;
+extern const u16 *D_00061FA4;
+extern const u16 D_000021F8[];
+
+s32 func_00013A50(s32);
+s32 func_000141BC(s32);
+s32 func_000165FC(s32, s32);
+s32 func_00016660(s32, s32);
+s32 func_000177DC(s32, void *, s32);
+WStrC63C func_00015ACC(s32, s32);
+WStrC63C func_00015B3C(s32, s32);
+s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
+void func_00013390(List63C4 *);
+void func_000133EC(List63C4 *, Job12C63C **);
+void func_00012FA0(List32C63C *);
+void func_00012FFC(List32C63C *, Job32C63C **);
+s32 func_000172D0(u8 *, s32);
+s32 func_00015BAC(s32, s32, s32);
+void func_0001307C(List63C4 *);
+s32 func_00013EA0(s32);
+s32 func_00014020(void *);
+void func_0000B7E8(s32);
+s32 func_000130D8(void *, const void *);
+void func_000064B4(s32, struct JobArg64B4 *);
+extern s32 D_000613D0;
+extern void *D_00061F94;
+s32 Job_Start(s32, void *, void *, s32, s32, void *);
+s32 func_00006450(s32 *, s32);
+
+}
+
+/* a list row whose track has been examined: fill it in, then take the next row of the queue */
+extern "C" void func_00005900(s32 status, Job12C63C *job, s32 arg2, s32 result) {
+    switch (status) {
+    case 0: {
+        struct Obj168F8 *item = (struct Obj168F8 *) job->item;
+        D_00061DEC = 0;
+        func_000168F8((struct Self168F8 *) D_00061E34, item, result);
+        while (true) {
+            paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
+            switch (func_00013EA0((s32) job->item)) {
+            case 0: {
+                s32 rating = func_00013A50((s32) job->item);
+                paf::PhWidget *shown = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+                if ((WgtVirtC63C *) shown == job->list) {
+                    WStrC63C str;
+                    str = func_00015ACC(D_00061E34, (s32) job->item);
+                    job->list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (job->idx << 16) | 4);
+                    str = func_00015B3C(D_00061E34, (s32) job->item);
+                    job->list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (job->idx << 16) | 5);
+                }
+                if (func_00015BAC(D_00061E34, (s32) job->item, 0) == 0) {
+                    Job32C63C *iconJob;
+                    if ((u32) D_00061DCC.count < 10) {
+                        iconJob = new Job32C63C();
+                    } else {
+                        iconJob = (Job32C63C *) D_00061DCC.head->next->data;
+                        func_00012FA0((List32C63C *) &D_00061DCC);
+                        func_00017D58(D_00061E34, (s32) iconJob->item, 0);
+                    }
+                    iconJob->item = job->item;
+                    iconJob->list = job->list;
+                    iconJob->idx = job->idx;
+                    iconJob->iconSize = 0x40;
+                    func_00017D28(D_00061E34, (s32) iconJob->item, 0);
+                    if (D_00061DF0 == 0) {
+                        D_00061DF0 = Job_Start(0, (void *) func_00006450, iconJob, -1, -1, (void *) func_000064B4);
+                    } else {
+                        func_00012FFC((List32C63C *) &D_00061DCC, &iconJob);
+                    }
+                }
+                job->list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 2);
+                job->list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0xF);
+                break;
+            }
+            case 1:
+                job->list->v6C((job->idx << 16) | 0x30, 1);
+                job->list->vB0(WStrC63C((const u16 *)D_00061F98), (job->idx << 16) | 4);
+                job->list->vA8(D_00061F6C, job->idx << 16);
+                job->list->vA8(D_00061F70, (job->idx << 16) | 7);
+                job->list->vA8(D_00061F74, (job->idx << 16) | 0xE);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 1);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x11);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x14);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x12);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x15);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x13);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x16);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0xA);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0xB);
+                break;
+            case 2:
+                job->list->v6C((job->idx << 16) | 0x30, 1);
+                job->list->vB0(WStrC63C((const u16 *)D_00061F9C), (job->idx << 16) | 4);
+                job->list->vA8(D_00061F78, job->idx << 16);
+                job->list->vA8(D_00061F7C, (job->idx << 16) | 7);
+                job->list->vA8(D_00061F80, (job->idx << 16) | 0xE);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 1);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x11);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x14);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x12);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x15);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x13);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0x16);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0xA);
+                job->list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (job->idx << 16) | 0xB);
+                break;
+            case 3:
+                func_0000B7E8(func_00014020(job->item));
+                break;
+            }
+            delete job;
+            if (D_00061DC0.size != 0) {
+                job = D_00061DC0.head->prev->val;
+                func_0001307C(&D_00061DC0);
+                if (func_000172D0((u8 *) D_00061E34, (s32) job->item) == 0) {
+                    D_00061DEC = Job_Start(0, (void *) func_000058D8, job, -1, -1, (void *) func_00005900);
+                    break;
+                }
+            } else {
+                break;
+            }
+        }
+        break;
+    }
+    case 1:
+    case 2:
+        delete job;
+        break;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
+#endif
 
 extern "C" void func_000063C4(void) {
     if (D_00061DEC != 0) {
@@ -1347,14 +1595,6 @@ extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
     *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, (void *)arg1, arg0[3]);
     return 0;
 }
-
-struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
-struct List64B4 {
-    LNode_6764 *head;
-    s32 count;
-};
-extern s32 D_00061DF0;
-extern List64B4 D_00061DCC;
 
 #if FW_VERSION == 100
 struct JobArg64B4 {
@@ -3660,139 +3900,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BDF4);
 #endif
 
 #if FW_VERSION == 100
-struct WStrC63C {
-    Str_000012C0 b;
-    s32 len;
-    WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; }
-    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32)this, (s32)p); }
-    WStrC63C(const WStrC63C &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
-    WStrC63C &operator=(const WStrC63C &o) { func_000130D8(this, &o); return *this; }
-    bool operator==(const u16 *p) const {
-        const u16 *a = (const u16 *)b.buf;
-        return (*a == *p && sce_paf_private_wcscmp(a, p) == 0);
-    }
-    bool operator!=(const u16 *p) const {
-        return !(*this == p);
-    }
-};
-
-struct SurfC63C {
-    u8 pad0[0x18];
-    s32 w;
-    s32 h;
-};
-
-struct Job12C63C {
-    void *item;
-    void *list;
-    s32 idx;
-};
-
-struct ListNode12C63C {
-    ListNode12C63C *next;
-    ListNode12C63C *prev;
-    Job12C63C *val;
-};
-
-struct List12C63C {
-    ListNode12C63C *head;
-    u32 size;
-};
-
-struct Job32C63C {
-    void *item;
-    void *list;
-    s32 idx;
-    s32 iconSize;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    Job32C63C() : f10(0), f14(0), f18(0), f1C(0) {}
-};
-
-struct ListNode32C63C {
-    ListNode32C63C *next;
-    ListNode32C63C *prev;
-    Job32C63C *val;
-};
-
-struct List32C63C {
-    ListNode32C63C *head;
-    u32 size;
-};
-
-struct WgtVirtC63C {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68();
-    virtual s32 v6C(s32, s32);
-    virtual void v70(); virtual void v74(); virtual void v78();
-    virtual s32 v7C(s32, s32, s32);
-    virtual void v80();
-    virtual s32 v84(s32, s32, const vec4 &);
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual s32 vA8(const paf::SurfaceRCPtr<paf::Surface> &, s32);
-    virtual void vAC();
-    virtual s32 vB0(const WStrC63C &, s32);
-};
-
-struct WStrE1A8;
-
-extern "C" {
-extern s32 D_00061DEC;
-extern s32 D_00061DF0;
-extern s32 D_00061E14;
-extern s32 D_00061E24;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061E4C[];
-extern paf::SurfaceRCPtr<paf::Surface> D_00061E74[];
-extern paf::SurfaceRCPtr<paf::Surface> D_00061E9C[];
-extern paf::SurfaceRCPtr<paf::Surface> D_00061EEC[];
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F3C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F40;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F44;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F48;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F4C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F50;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F54;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F58;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F5C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F60;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F64;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F6C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F70;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F74;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F78;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F80;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
-extern const u16 *D_00061FA0;
-extern const u16 *D_00061FA4;
-extern const u16 D_000021F8[];
-
-s32 func_00013A50(s32);
-s32 func_000141BC(s32);
-s32 func_000165FC(s32, s32);
-s32 func_00016660(s32, s32);
-s32 func_000177DC(s32, void *, s32);
-WStrC63C func_00015ACC(s32, s32);
-WStrC63C func_00015B3C(s32, s32);
-s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
-void func_00013390(List12C63C *);
-void func_000133EC(List12C63C *, Job12C63C **);
-void func_00012FA0(List32C63C *);
-void func_00012FFC(List32C63C *, Job32C63C **);
-void func_00005900(void *);
-}
-
 struct WStrDAB4;
 namespace paf {
 WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
@@ -3916,8 +4023,8 @@ extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
         if ((u32)D_00061DC0.size < 10) {
             job = new Job12C63C;
         } else {
-            job = (Job12C63C *)D_00061DC0.head->next->val;
-            func_00013390((List12C63C *)&D_00061DC0);
+            job = D_00061DC0.head->next->val;
+            func_00013390(&D_00061DC0);
         }
         job->item = (void *)item;
         job->list = list;
@@ -3925,7 +4032,7 @@ extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
         if (D_00061DEC == 0) {
             D_00061DEC = Job_Start(0, (void *)func_000058D8, job, -1, -1, (void *)func_00005900);
         } else {
-            func_000133EC((List12C63C *)&D_00061DC0, &job);
+            func_000133EC(&D_00061DC0, &job);
         }
     } else {
         status = func_00013EA0(item);
