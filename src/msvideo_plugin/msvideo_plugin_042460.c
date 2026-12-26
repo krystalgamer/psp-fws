@@ -6692,14 +6692,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D318);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004D38C(char *a0, u32 a1) {
-    s32 r = 7; s32 junk;
+extern "C" s32 func_0004D38C(char *a0, u32 a1, s32 offset) {
+    s32 r = 7;
     char *o = *(char **)(a0 + 0x108);
     if (o) {
         u32 t = *(u32 *)(o + 4);
         r = 0x2002;
         if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xC4)) {
-            func_0003CF0C(a0 + 0xB4, a1 - t, junk);
+            func_0003CF0C(a0 + 0xB4, a1 - t, offset);
             r = 0;
         }
     }
