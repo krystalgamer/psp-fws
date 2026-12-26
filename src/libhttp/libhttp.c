@@ -2230,7 +2230,9 @@ int func_0000325C(SceHttpReq *req) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static const SceUChar8 authorizationHeader[] = "Authorization";
+#elif FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D730);
 #endif
 
@@ -2326,7 +2328,7 @@ s32 func_000032B0(SceHttpReq *req) {
     if (auth.proxy == 1) {
         ret = sceHttpAddExtraHeader(req->id, (const SceUChar8 *)"Proxy-Authorization", (const SceUChar8 *)authVal, 0);
     } else {
-        ret = sceHttpAddExtraHeader(req->id, D_0000D730, (const SceUChar8 *)authVal, 0);
+        ret = sceHttpAddExtraHeader(req->id, authorizationHeader, (const SceUChar8 *)authVal, 0);
     }
     if (ret == 0x80431022)
         goto end;
@@ -2868,7 +2870,138 @@ void func_000042D4(void) {
     }
 }
 
+#if FW_VERSION == 100
+/* follows a redirect: takes over the Location URL (or the proxy of a 305) and sends the request again */
+s32 func_000043A0(SceHttpReq *req) {
+    SceUriElement100 elem;
+    SceSize size = 0;
+    char *host = NULL;
+    void *pool = NULL;
+    char *url = NULL;
+    char *str;
+    int ret;
+
+    if (req->status == 2 || req->connection->tmpl.redirect != 1 || req->redirect_count > req->tmpl.unk28 ||
+        ((req->res.response_code < 300 || req->res.response_code > 303) && req->res.response_code != 305 &&
+         req->res.response_code != 307))
+        return 0;
+    if (req->res.response_code == 303) {
+        if (req->unk14 != 2)
+            req->unk14 = 0;
+    }
+    ret = func_00003AA8(req);
+    if (ret < 0)
+        goto end;
+    if (req->res.location == NULL) {
+        ret = 0x80431064;
+        goto end;
+    }
+    url = _sceHttpMallocInternal(req->res.location_len + 1);
+    if (url == NULL) {
+        ret = 0x80431022;
+        goto end;
+    }
+    memcpy(url, req->res.location, req->res.location_len);
+    url[req->res.location_len] = '\0';
+    req->total_body_recv = 0;
+    req->status = 0;
+    req->redirect_count++;
+    if (req->path != NULL) {
+        _sceHttpFreeInternal(req->path);
+        req->path = NULL;
+    }
+    if (req->query != NULL) {
+        _sceHttpFreeInternal(req->query);
+        req->query = NULL;
+    }
+    if (req->fragment != NULL) {
+        _sceHttpFreeInternal(req->fragment);
+        req->fragment = NULL;
+    }
+    DeleteHttpHeader(&req->tmpl.header_list, authorizationHeader);
+    ret = sceUriParse(NULL, url, NULL, &size, 0);
+    if (ret < 0) {
+        req->path = url;
+    } else {
+        pool = _sceHttpMallocInternal(size);
+        if (pool == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        sceUriParse(&elem, url, pool, NULL, size);
+        size = func_0000BE38(elem.path) + 1;
+        str = _sceHttpMallocInternal(size);
+        if (str == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(str, elem.path);
+        req->path = str;
+        size = func_0000BE38(elem.query) + 1;
+        str = _sceHttpMallocInternal(size);
+        if (str == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(str, elem.query);
+        req->query = str;
+        size = func_0000BE38(elem.fragment) + 1;
+        str = _sceHttpMallocInternal(size);
+        if (str == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(str, elem.fragment);
+        req->fragment = str;
+        if (req->res.response_code != 305) {
+            ret = CreateConnectionWithUrl(0, url, req->connection->tmpl.keep_alive, 100, req);
+            if (ret < 0)
+                goto end;
+            if (req->res.response_code == 301)
+                func_00006EA4(NULL, url);
+        } else {
+            host = _sceHttpMallocInternal(func_0000BE38(elem.hostname) + 1);
+            if (host == NULL) {
+                ret = 0x80431022;
+                goto end;
+            }
+            func_0000C0DC(host, elem.hostname);
+            ret = CreateConnectionWithUrl(0, NULL, req->tmpl.keep_alive, 100, req);
+            if (ret < 0)
+                goto end;
+            req->redirect_con->tmpl.proxy_status = 1;
+            req->redirect_con->tmpl.proxy_host = host;
+            req->redirect_con->tmpl.proxy_port = elem.port;
+            req->redirect_con->tmpl.use_netcnf = 0;
+        }
+        if (pool != NULL) {
+            _sceHttpFreeInternal(pool);
+            pool = NULL;
+        }
+    }
+    if (url != NULL) {
+        _sceHttpFreeInternal(url);
+        url = NULL;
+    }
+    ret = func_00006F94(req);
+    if (ret < 0)
+        goto end;
+    ret = func_000031DC(req);
+    if (ret >= 0)
+        return ret;
+end:
+    str = NULL; /* never read again; needed to reproduce the original code */
+    if (pool != NULL)
+        _sceHttpFreeInternal(pool);
+    if (url != NULL)
+        _sceHttpFreeInternal(url);
+    if (host != NULL)
+        _sceHttpFreeInternal(host);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_000043A0);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

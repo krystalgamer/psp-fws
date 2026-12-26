@@ -200,7 +200,7 @@
   "func_0000BF6C": "int func_0000BF6C(const char *s1, const char *s2, int n);",
   "func_0000C030": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define func_0000C030 strncpy\n#endif\nchar *func_0000C030(char *dst, const char *src, s32 n);",
   "func_0000C0AC": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define func_0000C0AC strchr\nchar *func_0000C0AC(const char *s, int c);",
-  "func_0000C0DC": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define func_0000C0DC strcpy\n#endif\nchar *func_0000C0DC(char *dst, const char *src);",
+  "func_0000C0DC": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define func_0000C0DC strcpy\nchar *func_0000C0DC(char *dst, const char *src);",
   "func_0000C114": "s32 func_0000C114(const char *, char **, s32);",
   "func_0000C1F0": "void func_0000C1F0(_SceHttpReqHeaderList *list);",
   "func_0000C26C": "SceSize func_0000C26C(SceHttpReq *req, char *header, unsigned short calc_only);",
@@ -363,6 +363,7 @@
   "text__endif_": "#endif",
   "text__endif__": "#endif",
   "text__endif___": "#endif",
+  "text__endif____": "#endif",
   "text__if_FW_VERSION_150_typedef_char_chk_SceH": "#if FW_VERSION < 150\ntypedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];\n#endif",
   "text__if_FW_VERSION_150_typedef_char_chk_SceH_": "#if FW_VERSION < 150\ntypedef char chk_SceHttpReq[(sizeof(SceHttpReq) == HTTP_REQ_V(0x188, 0x1A0, 0x1A0)) ? 1 : -1];\n#endif",
   "text_typedef_char_chk_SceHttpResHeader_sizeof": "typedef char chk_SceHttpResHeader[(sizeof(SceHttpResHeader) == HTTP_REQ_V(0x58, 0x68, 0x68)) ? 1 : -1];",
@@ -371,7 +372,6 @@
   "text_typedef_struct___attribute___packed_u32__": "typedef struct __attribute__((packed)) {\n    u32 w;\n    u16 h;\n} SceHttpStr6;"
  },
  "vars": {
-  "D_0000D730": "extern const SceUChar8 D_0000D730[]; /* \"Authorization\" */",
   "D_0000D9A0": "extern const char D_0000D9A0[];",
   "D_0000DA48": "extern const char D_0000DA48[];",
   "D_0000DAEC": "extern const char D_0000DAEC[];",

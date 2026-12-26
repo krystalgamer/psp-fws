@@ -1142,7 +1142,6 @@ typedef struct SceHttpFlashCert {
     struct SceHttpFlashCert *next;
 } SceHttpFlashCert;
 
-extern const SceUChar8 D_0000D730[]; /* "Authorization" */
 extern const char D_0000D9A0[];
 int sceBase64Encoder(char *dst, const char *src, SceSize len);
 int sceLoadCertFromFlash(int cert_type, int bit, SceHttpFlashCert **list, void *buf, SceSize buf_size, SceSize *out_size);
