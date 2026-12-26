@@ -1765,7 +1765,7 @@ void func_000048B8(SceMsStubMsg *msg) {
         msg->ret = func_00013EE0(msg->p3, msg->x1, msg->p0);
         break;
     case 0x1B:
-        msg->ret = func_0001337C(msg->x2);
+        msg->ret = func_0001337C((PfSplitReq *)msg->x2);
         break;
     case 0x22:
         msg->ret = func_0000F2CC((const char *)msg->p2, (PfDate *)msg->p3, (PfTime *)msg->p4, (PfDate *)msg->p5, (PfTime *)msg->p6);
