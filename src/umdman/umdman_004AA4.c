@@ -1734,7 +1734,37 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00005358);
+/* looks up the data-phase protocol of a packet command and stores it in the drive descriptor */
+s32 func_00005358(s32 cmd, SceUmdDrive *drive) {
+    const SceUmdCmdInfo *p;
+    const SceUmdCmdInfo *e;
+
+    if (drive == NULL) {
+        return 0x80010016;
+found: /* shared exit inside the first if: reproduces the original source */
+        drive->ataDrive->protocol = e->protocol;
+        return 0;
+    }
+    if (cmd >= 0xF0) {
+        u32 i;
+
+        p = D_00010D68;
+        for (i = 0, e = p; i < UMD_VCMD_TABLE_NUM; i++, p++, e++) {
+            if (p->cmd == cmd)
+                goto found;
+        }
+    } else {
+        u32 i;
+
+        /* indexed here, stepped above: reproduces the original source */
+        p = D_00010C90;
+        for (i = 0, e = p; i < UMD_CMD_TABLE_NUM; e++, i++) {
+            if (p[i].cmd == cmd)
+                goto found;
+        }
+    }
+    return 0x8021101D;
+}
 
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D380);
 
