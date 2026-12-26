@@ -68,78 +68,46 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D0Ev);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-struct Info25F04 {
-    u8 f0;
-    u8 f1;
-    u8 f2;
-    u8 f3;
-    u8 pad4[0x20];
-    s32 f24;
-    s32 f28;
-    u8 pad2C[0xC];
-};
-struct Obj25F04 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18();
-    virtual s32 v1C();
-    virtual s32 v20(s32 *);
-    u8 pad4[0x4C];
-    s32 f50;
-    u8 pad54[0x14];
-    s32 f68;
-    s32 f6C;
-    s32 f70;
-    u8 pad74[8];
-    u8 f7C;
-    u8 f7D;
-    u8 pad7E[2];
-    Info25F04 f80;
-    Info25F04 fB8;
-    u8 padF0[0x84];
-    s32 f174;
-    s32 Method_25F04(Info25F04 *info);
-};
-extern "C" s32 func_0002487C(Obj25F04 *, s32);
 extern "C" s32 func_000383A8(s32, s32, s32 *, s32);
 
-s32 Obj25F04::Method_25F04(Info25F04 *info) {
-    s32 f28 = info->f28;
-    s32 f24 = info->f24;
+s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
+    s32 f28 = info->m28;
+    s32 f24 = info->m24;
     s32 sp;
-    if (info->f3 == 0) {
-        this->fB8 = *info;
-        if (info->f1 != 0) {
-            this->f7C = 1;
-            this->f7D = 0;
-            this->f80 = *info;
+    if (info->b3 == 0) {
+        this->info = *info;
+        if (info->b1 != 0) {
+            this->b7C = 1;
+            this->b7D = 0;
+            this->cur = *info;
         }
     }
     s32 ret;
     s32 cnt;
-    if (info->f3 != 0) {
-        ret = this->v20(&this->f6C);
-        cnt = this->f6C;
-        this->f68 = cnt * this->f174 * 0xBBB;
+    if (info->b3 != 0) {
+        ret = this->Start(&this->m6C);
+        cnt = this->m6C;
+        this->m68 = cnt * this->f174 * 0xBBB;
     } else {
         sp = 0;
         ret = func_000383A8(f28, f24, &sp, 0);
         if (ret == 0) {
-            this->f6C = 1;
+            this->m6C = 1;
             cnt = 1;
         } else {
-            this->f6C = 0;
+            this->m6C = 0;
             cnt = 0;
         }
     }
-    this->f70 = cnt;
+    this->m70 = cnt;
     if (ret == 0 && __builtin_expect(cnt > 0, 1)) {
-        s32 x = this->v1C();
+        VidPicture *x = this->Next();
         if (x == 0) {
             return -1;
         }
-        func_0002487C(this, x);
-        if (this->f50 == 0) {
-            this->v20(NULL);
+        SubmitItem(x);
+        if (this->m50 == 0) {
+            this->Start(NULL);
         }
     } else {
         return ret;
@@ -150,7 +118,67 @@ s32 Obj25F04::Method_25F04(Info25F04 *info) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_00025F04);
 #endif
 
+#if FW_VERSION == 100
+/* the picture just decoded, as a VidPicture for the output side */
+VidPicture *MsvPlayer2::Next() {
+    AvcPicture frame;
+    s32 idx = m6C - m70;
+    AvcDecoder *decoder = (AvcDecoder *)info.m28;
+    m70--;
+    if (b7C) {
+        u32 rate = 1;
+        b7C = false;
+        m54 = cur.unk20;
+        b64 = rate;
+        rate = func_00028D38(sink) >> 16;
+        if (rate >= 20) {
+            m74 = 0;
+            f178 = 2;
+        } else if (rate >= 10) {
+            f178 = 4;
+            m74 = 3;
+        }
+        m78 = f178 * 0xBBB;
+    } else {
+        m54 = info.unk20;
+    }
+    if (info.unk04 == AV_TRICK_2 || info.unk04 == AV_TRICK_3) {
+        f174 = 2;
+    } else if (info.unk04 == AV_TRICK_NONE) {
+        f174 = f178;
+    }
+    VidPicture *pic = (VidPicture *)q.Acquire();
+    if (pic == NULL) {
+        return NULL;
+    }
+    if (func_000384CC(decoder, &frame) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    /* extra temporaries: the three members are read before anything is stored */
+    AvTrickMode mode = info.unk04;
+    s32 fields = f174;
+    s32 unk20 = m74;
+    s32 time = m54;
+    pic->fields = fields;
+    pic->unk20 = unk20;
+    pic->time = time;
+    pic->detail = frame.detail;
+    pic->width = frame.width;
+    pic->height = frame.height;
+    pic->idx = idx;
+    pic->unk10 = info.unk10;
+    pic->unk04 = mode;
+    pic->unk08 = info.unk08;
+    pic->unk14 = 1;
+    pic->b0 = false;
+    pic->b1 = false;
+    pic->unk18 = 0;
+    return pic;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
+#endif
 #endif
 
 #if FW_VERSION == 201

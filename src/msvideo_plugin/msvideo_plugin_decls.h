@@ -8082,7 +8082,11 @@ s32 func_00028C18(VideoStateObj *arg0);
 #endif
 s32 func_00028C3C(VideoStateObj *arg0);
 s32 func_00028D04(void);
+#if FW_VERSION == 100
+u32 func_00028D38(struct MsvSink *);
+#else
 void func_00028D38(VideoStateObj *arg0);
+#endif
 s32 func_00028D54(void *arg0);
 void func_00028E0C(VideoStateObj *arg0);
 void func_00028E28(s32 arg0);
@@ -9224,6 +9228,236 @@ struct Q1FF50 {
     s32 Method_168FC(s32 a1, s32 a2);
 };
 struct C505B0 { u8 pad[8]; s32 err; };
+#endif
+
+#if FW_VERSION == 100
+/* the H.264 player of msvideo_plugin */
+/* one decode request */
+struct MsvInfo {
+    u8 p0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    AvTrickMode unk04;
+    AvTrickSpeed unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;                  /* time */
+    s32 m24;
+    s32 m28;                    /* decoder handle */
+    s32 w2c[3];
+};
+struct MsvItem {
+    u8 p0;
+    bool b1;
+    u8 b2;
+    bool b3;
+    u8 pad4[0x8];
+    s32 mC;
+    s32 m10;
+    u8 pad14[0x10];
+    s32 m24;
+    s32 m28;
+    union {
+        u32 flags;
+        u8 done;
+    };
+    u8 pad30[4];
+    MsvItem *next;
+    bool NotDone() const { return !(done & 1); }
+};
+
+struct MsvQueue {
+    s32 *data;
+    u8 pad4[4];
+    volatile unsigned long count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    void Remove(s32 val) {
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                s32 v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+    }
+    bool Full() const { return count >= cap; }
+    void *Acquire() {
+        mtx.Lock();
+        void *item;
+        if (count < cap) {
+            item = (void *)data[count++];
+        } else {
+            item = NULL;
+        }
+        mtx.Unlock();
+        return item;
+    }
+    void Release(void *item) {
+        mtx.Lock();
+        Remove((s32)item);
+        mtx.Unlock();
+    }
+};
+
+class MsvSink {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual s32 Put(MsvItem *it);
+    u8 pad4[0x90];
+    s32 unk94;                  /* demuxer handle, func_00035F00 */
+};
+
+/* one decoded picture, handed to the output side (0x34 bytes) */
+struct VidPicture {
+    bool b0;
+    bool b1;
+    AvTrickMode unk04;
+    AvTrickSpeed unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u32 time;
+    s32 unk20;
+    s32 fields;                 /* display time, in fields */
+    u16 width;
+    u16 height;
+    long detail;                /* AvcDetail2 */
+    long idx;
+};
+/* results of sceMpegAvcDecodeDetail and sceMpegAvcDecodeDetail2 */
+struct AvcDetail {
+    s32 unk00;
+    s32 unk04;
+    s32 width;
+    s32 height;
+    s32 unk10[8];
+};
+struct AvcPicInfo {
+    s32 unk00[8];
+    u32 structure : 8;          /* pic_struct */
+    s32 GetStructure() const { return structure; }
+};
+struct AvcPic {
+    s32 unk00[9];
+    AvcPicInfo *info;
+    s32 unk28;
+};
+struct AvcSeqInfo {
+    s32 unk00[8];
+    s32 unk20;
+};
+struct AvcDetail2 {
+    s32 unk00[11];
+    long pics;                  /* AvcPic[] */
+    AvcSeqInfo *seq;
+};
+extern "C" s32 sceMpegAvcDecodeDetail(s32, AvcDetail *);
+extern "C" s32 sceMpegAvcDecodeDetail2(s32, AvcDetail2 **);
+/* H.264 player thread; the vtable is D_00048CC0 */
+class MsvPlayer {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 Accept(MsvItem *it);
+    virtual VidPicture *Next();
+    virtual s32 Start(s32 *out);
+    u8 pad4[0x3C];
+    MsvSink *sink;
+    CMutex m44;
+    u8 pad4C[4];
+    s32 m50;
+    s32 m54;                    /* time of the current picture */
+    s32 m58;
+    s32 m5C;
+    u32 m60;
+    u8 b64;
+    u8 pad64b[3];
+    s32 m68;
+    s32 m6C;
+    s32 m70;
+    s32 m74;
+    u32 m78;
+    bool b7C;
+    bool b7D;
+    u8 pad7E[2];
+    MsvInfo cur;
+    MsvInfo info;
+    s32 mF0;
+    s32 mF4;
+    MsvItem *mF8;
+    s32 mFC;
+    MsvItem *head;
+    MsvItem **tail;
+    u8 pad108[0x38];
+    MsvQueue q;
+    s32 SubmitItem(VidPicture *item);
+    void Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item);
+    s32 Method_241CC();
+    s32 Method_24350(MsvInfo *info);
+};
+/* what func_000384CC reads from the decoder: the picture and its size.
+ * AvcPicSize: name and enumerators are guesses. MsvPlayer2::Next() only shows that the two sizes have a type of
+ * their own: with s32 or long the width is read before the fields of MsvInfo. */
+enum AvcPicSize { AVC_SIZE_0, AVC_SIZE_1, AVC_SIZE_2 };
+struct AvcPicture {
+    long detail;
+    AvcPicSize width;
+    AvcPicSize height;
+};
+struct AvcDecoder {
+    struct Frame {
+        long detail;
+        s32 unk04;
+        struct Size { AvcPicSize width; AvcPicSize height; } *size;
+    } *frame;
+};
+extern "C" s32 func_000384CC(AvcDecoder *, AvcPicture *);
+/* the player for the other decoder (func_000383A8); its vtable is D_00048EF0 */
+class MsvPlayer2 : public MsvPlayer {
+public:
+    virtual VidPicture *Next();
+    u8 pad160[0x174 - 0x140 - sizeof(MsvQueue)];
+    s32 f174;                   /* display time of a picture, in fields */
+    s32 f178;                   /* the same outside trick play, from the frame rate */
+    s32 Method_25F04(MsvInfo *info);
+};
 #endif
 
 #endif

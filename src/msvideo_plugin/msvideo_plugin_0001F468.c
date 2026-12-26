@@ -549,6 +549,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020134);
 // symbol: func_00020180
 
 /* choose the picture to show at this vblank; called once per frame by the owner */
+/* The order of the out->... stores differs between otherwise equal blocks: it was found by a search, it is not evidence of the original order. */
 s32 MsvAvFilter::Method_20180(VidFrame *out) {
     mtx58.Lock();
     if (st60 == VID_STOPPED) {
