@@ -7088,14 +7088,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CCA4);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0005D490(SampleTable *, s32, s32);
-extern "C" s32 func_0005CD48(SampleTable **self, s32 a1, u32 *vals, s32 a3) {
-    u32 nvals = (u32)a1;
-    u32 cap = (u32)a3;
-    SampleTable *orig = *self;
+/* appends a row; *head is the first chunk and is allocated here when it is NULL */
+extern "C" s32 func_0005CD48(SampleTable **head, s32 ncols, u32 *vals, s32 capacity) {
+    u32 nvals = ncols;
+    u32 cap = capacity;
+    SampleTable *orig = *head;
     SampleTable *node = orig;
     if (node == NULL) {
         node = (SampleTable *)func_00041908(0x18);
-        *self = node;
+        *head = node;
         if (node == NULL) {
             return 1;
         }
@@ -7107,7 +7108,7 @@ extern "C" s32 func_0005CD48(SampleTable **self, s32 a1, u32 *vals, s32 a3) {
             if (orig == NULL) {
                 func_00041C08(node);
             }
-            *self = NULL;
+            *head = NULL;
             return 1;
         }
     }
