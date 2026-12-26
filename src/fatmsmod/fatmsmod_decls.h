@@ -949,7 +949,7 @@ void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3);
 s32 func_0000D950(FatDirEnt **de, u32 *pos); /* find the volume-label entry */
 s32 func_0000DA6C(s32, s32, s32, s32);
 void func_0000DBD4(s32 arg0, s32 arg1, s8 arg2, s32 arg3);
-s32 func_0000DCF4(s32);
+s32 func_0000DCF4(const char *path);
 s32 func_0000E050(void);
 void func_0000E0BC(void);
 s32 func_0000E278(s32, s32);
