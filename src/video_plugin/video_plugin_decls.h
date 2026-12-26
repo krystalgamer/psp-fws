@@ -375,6 +375,7 @@ public:
     s32 Post_000366B8();
     s32 Post_00036758();
     s32 Post_000366F0();
+    s32 Method_27EE4();         /* the player is MsvPlayer: same function as MsvPlayer::Method_27EE4 */
     u8 unk0[0x14];
     CMsgQue que;
     u8 unk38[0xC];
@@ -1002,25 +1003,30 @@ class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
     s32 GetErr() const { return unk3C; }
-    u8 pad40[8];
+    VidQueOwner_14 *m40;
+    VidQueOwner_14 *m44;
     Class_00044158 m48;
     u8 unk50;
     u8 pad51[3];
     s32 unk54;
     bool unk58;
     u8 pad59[3];
-    s32 unk5C;
-    s32 *unk60;
-    s32 unk64;
-    s32 *unk68;
-    s32 unk6C;
-    s32 unk70;
+    AvPicNode *unk5C;           /* picture queue */
+    AvPicNode **unk60;
+    AvSyncNode *unk64;          /* the other queue */
+    AvSyncNode **unk68;
+    AvPicNode *unk6C;           /* taken from the queues */
+    AvSyncNode *unk70;
     Cx_00043A98 m74;
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
     virtual ~Class_00043B98();
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
+    s32 Method_28DB0(AvSyncOut *out);
+    void AddNode(AvSyncNode *node);
+    void SetPictureSource(class Class_00043B00 *src);
+    void SetNodeSource(class Class_00043A60 *src);
 };
 
 extern "C" void sce_paf_private_free(s32);
@@ -1723,10 +1729,15 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000449D8 is data (vptr = label - 8 + 8) */
 class Class_00044AA8;
+/* first and last button of a row of the control panel */
+struct PanelRow { s32 lo; s32 hi; };
+struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };
 class Class_000449D8 : public paf::PhWidget {
 public:
 #if FW_VERSION == 100
-    u8 pad_w[0x460 - sizeof(paf::PhWidget)];
+    u8 pad_w[0x338 - sizeof(paf::PhWidget)];
+    PanelNav nav[18];
+    u8 pad458[8];
     Class_00044AA8 *btns[19];
     paf::PhText *label;
     u32 m4B0;
@@ -1742,10 +1753,11 @@ public:
     u8 b508;
     bool b509;
     u8 pad50A[2];
-    s32 m50C;
+    float m50C;                 /* x of the selected button */
     s32 m510;
     u8 pad514[0xC];
     Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);
+    void Method_33178();
 #endif
     virtual ~Class_000449D8();
 };
@@ -1772,13 +1784,13 @@ public:
     VWStr44AA8 str334;
     bool b340;
     u8 pad341[3];
-    s32 f344;
+    float f344;                 /* x of the border to the button on the left */
     s32 idx348;
     s32 pad34C;
     Class_00044AA8(paf::PhWidget *parent, paf::PhAppear *app, s32 idx)
         : PhButton(parent, app), str334() {
         b340 = false;
-        f344 = 0;
+        f344 = 0.0f;
         idx348 = idx;
     }
 #endif
@@ -4995,8 +5007,6 @@ s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d);
 s32 func_00028CD4(u8 *a);
 s32 func_00028D1C(VideoWorkerCtrl *arg0);
 void func_00028D48(VideoListHead *arg0);
-void func_0002903C(s32 a, s32 b);
-void func_00029064(s32 a, s32 b);
 void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

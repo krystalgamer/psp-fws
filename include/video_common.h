@@ -972,6 +972,44 @@ typedef struct AvOutBlock {
     struct AvOutBlock *next;    /* 0x24 */
 } AvOutBlock;
 
+/* a decoded picture queued in the A/V sync object (video func_00028A28) */
+typedef struct AvPicNode {
+    bool unk00;
+    bool unk01;
+    void *unk04;
+    s32 unk08[2];
+    s32 unk10;
+    s32 unk14[2];
+    u32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28[3];
+    struct AvPicNode *next;     /* 0x34 */
+} AvPicNode;
+
+/* the other queue of the A/V sync object: compared with AvPicNode.unk1C by its first two words */
+typedef struct AvSyncNode {
+    u32 unk00;
+    u32 unk04;
+    u8 unk08[0xB8];
+    struct AvSyncNode *next;    /* 0xC0 */
+} AvSyncNode;
+
+/* what the A/V sync object hands out */
+typedef struct AvSyncOut {
+    AvPicNode *pic;
+    AvSyncNode *node;
+} AvSyncOut;
+
+/* what the sync object's observers are told about the head picture */
+typedef struct AvPicEvent {
+    long unk00;                 /* AvPicNode.unk1C */
+    s32 unk04;                  /* AvPicNode.unk24 */
+    s32 unk08;                  /* AvPicNode.unk10 */
+    void *unk0C;                /* AvPicNode.unk04 */
+    bool unk10;                 /* AvPicNode.unk00 */
+} AvPicEvent;
+
 /* what the output thread's observers are told about the head block */
 typedef struct AvOutEvent {
     long unk00;                 /* AvOutBlock.unk04 */

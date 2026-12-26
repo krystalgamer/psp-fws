@@ -802,7 +802,29 @@ fail:
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047784);
+extern "C" s32 func_00047784(void *arg0, s32 status);
+
+/* decoder status -> error code.
+ * The last case pair repeats the default: the compare tree needs a two-value case above 0x10FF whose code is
+ * the same as the default's, so the values 0x1100/0x1101 are a guess. */
+s32 func_00047784(void *arg0, s32 status) {
+    switch ((u32)status) {
+    case 0x1000:
+        return 0;
+    case 0x1003:
+    case 0x1004:
+        return 0x9627;
+    case 0x1005:
+        return 0x80041005;
+    case 0x10FF:
+        return 0x9619;
+    case 0x1100:
+    case 0x1101:
+        return 0x8300;
+    default:
+        return 0x8300;
+    }
+}
 #endif
 
 #if FW_VERSION == 100

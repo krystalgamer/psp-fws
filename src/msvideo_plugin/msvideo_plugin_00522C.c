@@ -106,9 +106,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004F00);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004564);
-
 extern "C" s32 func_00004380(VideoStateObj *);
+extern "C" void func_00004C64(s32 *);
+extern "C" void func_00004CCC(char *);
+
+/* the last step is repeated in each arm: reproduces the original source */
+extern "C" void func_00004564(MsvPlayerCtrl *player) {
+    s32 state = func_00004380((VideoStateObj *)player);
+    if (state == 2) {
+        func_00005420((s32)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+        }
+        return;
+    } else if (state == 0) {
+        if (func_00003E90(player)) {
+            func_00004CCC((char *)player);
+            player->unk38 = 2;
+        } else {
+            func_00004C64((s32 *)player);
+            if (player->unk14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+            }
+            return;
+        }
+    } else {
+        func_00005420((s32)player);
+        func_00004C64((s32 *)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+        }
+        return;
+    }
+    if (player->unk14 != 0) {
+        func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+    }
+}
+
 extern "C" void func_00004720(void *, s32, s32);
 struct V460C {
     void *f0[0x49];
@@ -7326,7 +7360,14 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00047120);
 #if FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062778);
 
+#if FW_VERSION == 100
+/* the rows of the control panel: first and last button */
+struct Range_114B8 { s32 lo; s32 hi; };
+extern "C" const Range_114B8 D_00062788[3] = { { 0, 3 }, { 4, 11 }, { 12, 13 } };
+extern "C" const s32 D_000627A0 = 3; /* not referenced; presumably the number of rows */
+#else
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062788);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000627A4);
 
@@ -7550,9 +7591,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000108D0);
 #endif
 
 #if FW_VERSION == 100
-struct Range_114B8 { s32 lo; s32 hi; };
-extern Range_114B8 D_00062788[3];
-
 struct Ev10A30 { u32 w0; u16 m4; u16 m6; u8 b8; };
 struct Nav10A30 { s32 left, right, pad8, padC; };
 struct Btn10A30 : public paf::PhWidget {
@@ -7571,13 +7609,14 @@ struct Panel10A30 : public paf::PhHandler {
     u8 pad408[8];
     Btn10A30 *m410[0xE];
     s32 m448;
-    s32 m44C;
-    s32 m450;
-    s32 m454;
+    u32 m44C;
+    float m450;
+    float m454;
     float m458;
     s32 m45C;
     s32 Method_10964(u32 idx);
     s32 Method_10A30(Ev10A30 *ev);
+    void Method_10CF8();
 };
 
 static inline bool le_10964(s32 a, s32 b) { return a <= b; }
@@ -7698,7 +7737,51 @@ extern "C" void func_00010C94(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010C94);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+/* column offsets and grid positions of the 14 buttons */
+struct PanelX10CF8 { float v[3]; };
+struct PanelPos10CF8 { struct { float x, y; } p[14]; };
+extern "C" const PanelX10CF8 D_000627C8;
+extern "C" const PanelPos10CF8 D_000627D4;
+
+// symbol: func_00010CF8
+
+/* places the buttons and links each one to its neighbours */
+void Panel10A30::Method_10CF8() {
+    float w[3];
+    PanelX10CF8 x = D_000627C8;
+    PanelPos10CF8 pos = D_000627D4;
+    s32 i;
+    for (i = 0; i < 14; i++) {
+        Btn10A30 *btn = m410[i];
+        btn->SetPos_ontimer(vec4(pos.p[i].x * 32.0f, pos.p[i].y * 32.0f, 0.0f, 1.0f), 0);
+        btn->KillTimerCB(0x1000001);
+    }
+    for (i = 0; i < 3; i++) {
+        for (s32 k = D_00062788[i].lo; k <= D_00062788[i].hi; k++) {
+            float left = m410[k]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x - m410[k]->unk320.x * 0.5f;
+            if (k != D_00062788[i].lo) {
+                m338[k].left = k - 1;
+                left = (left + m410[k - 1]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x + m410[k - 1]->unk320.x * 0.5f) * 0.5f;
+            } else {
+                m338[k].left = D_00062788[i].hi;
+            }
+            if (k != D_00062788[i].hi) {
+                m338[k].right = k + 1;
+            } else {
+                m338[k].right = D_00062788[i].lo;
+            }
+            m410[k]->f344 = left;
+        }
+    }
+    m450 = 0.0f;
+    /* w is never set, uninitialised read: reproduces the original source */
+    m454 = (x.v[0] - x.v[2]) + w[0] * 0.5f + w[2] * 0.5f;
+    if (m44C < 14 && m410[m44C] != 0) {
+        m458 = m410[m44C]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x;
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010CF8);
 #endif
 

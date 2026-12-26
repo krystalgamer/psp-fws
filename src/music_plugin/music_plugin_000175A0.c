@@ -404,6 +404,12 @@ extern "C" s32 func_00018084(Self17DF8 *arg0, s32 arg1, const u16 *arg2) {
     return n;
 }
 
+static inline void SwapBytes(u8 *b) {
+    s8 t = b[0];
+    b[0] = b[1];
+    b[1] = t;
+}
+
 extern "C" s32 func_0001810C(Self17DF8 *arg0, s32 arg1, u16 *arg2) {
     u16 *src = arg2;
     u16 *dst = arg0->buf;
@@ -413,10 +419,7 @@ extern "C" s32 func_0001810C(Self17DF8 *arg0, s32 arg1, u16 *arg2) {
     }
     if (arg1 >= 0) {
         do {
-            u8 *b = (u8 *)src;
-            s8 t = b[0];
-            b[0] = b[1];
-            b[1] = t;
+            SwapBytes((u8 *)src);
             s32 c = sceCccDecodeUTF16((const u16 **)&src);
             *dst++ = c;
             if ((u16)c == 0) {
