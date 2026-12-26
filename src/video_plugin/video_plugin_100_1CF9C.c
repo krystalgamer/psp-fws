@@ -1218,7 +1218,40 @@ void func_0001FC48(s32 arg0) {
     func_00036A38(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8));
 }
 
+#if FW_VERSION == 100
+// symbol: func_0001FC64
+
+s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
+    if (out == NULL) {
+        return 1;
+    }
+    HdlInfo9 info;
+    if (this->m764->v9(&info) == 0) {
+        s32 f8 = info.f8;
+        s32 f10 = info.f10;
+        s32 f4 = info.f4;
+        s32 fC = info.fC;
+        s32 f0 = info.f0;
+        s32 f14 = info.f14;
+        out->f14 = 2;
+        out->f0 = f0;
+        out->f4 = f4;
+        out->fC = fC;
+        out->f1C = f14;
+        out->f8 = f8;
+        out->f18 = f10;
+        out->f10 = f8 != 0;
+        s32 flag = 0;
+        if (f10 != 0) {
+            flag = this->m178.unk58 != 0;
+        }
+        out->f20 = flag;
+    }
+    return func_0003790C(this->sub40(), &out->f24);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FC64);
+#endif
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;
@@ -1512,11 +1545,75 @@ s32 func_00020300(s32 arg0) {
 
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020308);
+// symbol: func_00020308
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000203A0);
+s32 Class_00043250::Method_20308(Out20308 *out) {
+    HdlInfo10 info;
+    s32 ret = this->m764->v10(&info);
+    out->f0 = info.f0;
+    out->f4 = info.f4;
+    out->f8 = info.f8;
+    out->fC = info.fC;
+    out->f10 = info.f10;
+    out->f14 = 0;
+    if (ret == 0) {
+        ret = func_0003790C(this->sub40(), &out->f18);
+    } else {
+        out->f18 = 0;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020438);
+// symbol: func_000203A0
+
+s32 Class_00043250::Method_203A0(Out20308 *out) {
+    HdlInfo10 info;
+    s32 ret = this->m764->v11(&info);
+    out->f0 = info.f0;
+    out->f4 = info.f4;
+    out->f8 = info.f8;
+    out->fC = info.fC;
+    out->f10 = info.f10;
+    out->f14 = 0;
+    if (ret == 0) {
+        ret = func_0003790C(this->sub40(), &out->f18);
+    } else {
+        out->f18 = 0;
+    }
+    return ret;
+}
+
+// symbol: func_00020438
+
+s32 Class_00043250::Method_20438(Out20308 *out) {
+    s32 ret;
+    HdlInfo12 info;
+    if (this->m178.unk58) {
+        ret = this->m764->v12(&info);
+        out->f0 = info.f0;
+        out->f4 = info.f4;
+        out->f8 = info.f8;
+        out->fC = info.fC;
+        out->f10 = info.f10;
+        if (info.f14) {
+            out->f14 = 0;
+        }
+    } else {
+        ret = this->m764->v13(&info);
+        out->f0 = info.f0;
+        out->f4 = info.f4;
+        out->f8 = info.f8;
+        out->fC = info.fC;
+        out->f10 = info.f10;
+        out->f14 = 1;
+    }
+    if (ret == 0) {
+        ret = func_0003790C(this->sub40(), &out->f18);
+    } else {
+        out->f18 = 0;
+    }
+    return ret;
+}
 
 s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
@@ -1652,24 +1749,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002087C);
 #endif
 
 #if FW_VERSION == 100
-struct V2091C_Obj {
-    virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
-    virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
-    virtual s32 v8(); virtual s32 v9(void *);
-};
 struct S2091C_Out {
     s32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30;
 };
-struct S2091C_In {
-    s32 f0, f4, f8, fC, f10, f14;
-};
-
 s32 Class_00043250::Method_2091C() {
     S2091C_Out out;
-    S2091C_In in;
+    HdlInfo9 in;
     if (func_0003790C(this->sub40(), &out.f2C) == 0) {
-        V2091C_Obj *o = *(V2091C_Obj **)((u8 *)this + 0x764);
-        s32 r = o->v9(&in);
+        s32 r = this->m764->v9(&in);
         if (r == 0) {
             out.f8 = in.f0;
             out.fC = in.f4;
@@ -1681,7 +1768,7 @@ s32 Class_00043250::Method_2091C() {
             out.f20 = in.f10;
             s32 b;
             if (in.f10 != 0) {
-                b = (*((u8 *)this + 0x1D0) != 0);
+                b = this->m178.unk58 != 0;
             } else {
                 b = 0;
             }
