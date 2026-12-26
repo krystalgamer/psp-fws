@@ -81,7 +81,59 @@ extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
 #endif
 
+#if FW_VERSION == 100
+/* sceVideocodec / sceMpegBaseCsc parameters, built at work + 0x180 */
+struct CodecParam38274 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 type;
+    s32 pad14[7];
+};
+
+/* head of the caller's work memory */
+struct CodecWork38274 {
+    void *codec;
+    void *csc;
+    CodecParam38274 *param;
+};
+
+extern "C" s32 func_0003877C(void *codec, CodecParam38274 *param, void *csc);
+
+/* work holds an address in an integer: reproduces the original source */
+extern "C" s32 func_00038274(void **handle, u32 work, u32 size, s32 a3, s32 a4, s32 a5, s32 a6) {
+    CodecWork38274 *head = (CodecWork38274 *)work;
+    if (handle == NULL || head == NULL) {
+        return 0x80610103;
+    }
+    if (size == 0 || a3 == 0 || a4 == 0 || a5 == 0) {
+        return 0x806101FE;
+    }
+    sce_paf_private_memset(head, 0, size);
+    *handle = (void *)work;
+    work = ((work + 0x4B) >> 6) << 6;   /* past the head, 0x40-aligned */
+    u32 base = work;
+    head->codec = (void *)base;
+    work += 0x80;
+    head->csc = (void *)work;
+    CodecParam38274 *param = (CodecParam38274 *)(work = base + 0x180);
+    param->unk00 = a3;
+    param->unk04 = a4;
+    param->unk08 = a5;
+    work = a6;                          /* variable reused: reproduces the original source */
+    param->unk0C = work;
+    param->type = 1;
+    head->param = param;
+    func_00038660((s32)base, (s32)param, (s32)head->csc);
+    if (func_0003877C(head->codec, param, head->csc) != 0) {
+        return 0x80618006;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000383A8);
 #endif

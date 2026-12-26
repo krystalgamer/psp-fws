@@ -720,6 +720,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 #if FW_VERSION == 100
 extern "C" s32 func_000399F0(s32, s32, s32, s32, s32, s32 *, u16 *);
 
+/* big-endian UTF-16 to host order */
+static inline void SwapUtf16Bytes(u8 *p, u32 count) {
+    if (count != 0) {
+        for (u32 i = count; i != 0; i--) {
+            u8 b0 = p[0];
+            u8 b1 = p[1];
+            p[1] = b0;
+            p[0] = b1;
+            p += 2;
+        }
+    }
+}
+
 extern "C" s32 func_00019B70(s32 a0) {
     u16 len;
     s32 id;
@@ -734,16 +747,7 @@ extern "C" s32 func_00019B70(s32 a0) {
                 return 1;
             }
             len >>= 1;
-            u8 *p = (u8 *)D_0004E3CC;
-            if (len != 0) {
-                for (u32 i = len; i != 0; i--) {
-                    u8 b0 = p[0];
-                    u8 b1 = p[1];
-                    p[1] = b0;
-                    p[0] = b1;
-                    p += 2;
-                }
-            }
+            SwapUtf16Bytes((u8 *) D_0004E3CC, len);
             D_0004E3CC[0x80] = 0;
         }
     }

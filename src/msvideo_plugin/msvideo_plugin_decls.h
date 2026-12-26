@@ -5162,8 +5162,8 @@ extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
 extern "C" s32 func_00010E3C(struct PlayObj10E3C *, s32, s32, s32, s32, S40);
-extern "C" s32 func_00013C0C(s32, u8);
-extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_00013C0C(void **, u8);
+extern "C" s32 func_00013D38(void **, u8);
 extern "C" void func_000114E8(struct Obj114E8 *t, u8);
 extern "C" s32 func_00011748_v100(struct Obj11748 *, u8);
 
