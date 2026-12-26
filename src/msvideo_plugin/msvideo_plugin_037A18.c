@@ -193,7 +193,76 @@ s32 func_00038514(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct CodecFrame38554 {
+    s32 pad00[12];
+    u32 width;              /* 0x30 */
+    u32 height;             /* 0x34 */
+    u32 pad38[7];
+    u8 *y;                  /* 0x54 */
+    u8 *cb;
+    u8 *cr;
+};
+
+struct CodecBuf38554 {
+    s32 pad00[4];
+    CodecFrame38554 *frame; /* 0x10 */
+};
+
+struct CscParam38554 {
+    u32 pad00[3];
+    u32 stride;             /* 0xC: pixels */
+};
+
+struct CodecCtx38554 {
+    CodecBuf38554 *buf;
+    s32 unk4;
+    CscParam38554 *csc;
+};
+
+/* sceMpegBaseCscVme argument */
+struct CscInfo38554 {
+    s32 mbHeight;
+    s32 mbWidth;
+    s32 unk08;
+    s32 unk0C;
+    u8 *y0;
+    u8 *y1;
+    u8 *cb0;
+    u8 *cr0;
+    u8 *cb1;
+    u8 *cr1;
+};
+
+extern "C" s32 sceMpegBaseCscVme(void *rgb0, void *rgb1, s32 width, CscInfo38554 *info);
+
+extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb) {
+    if (handle == NULL || rgb == NULL) {
+        return 0x80610103;
+    }
+    CodecFrame38554 *frame = (*handle)->buf->frame;
+    CscParam38554 *param = (*handle)->csc;
+    CscInfo38554 info;
+    u32 offset;
+    u8 *rgb1 = rgb + param->stride * (frame->height >> 1) * 4;
+    u8 *y = frame->y;
+    info.mbWidth = (frame->width >> 4) + 2;
+    info.mbHeight = frame->height >> 4;
+    info.unk08 = 0;
+    info.unk0C = 1;
+    u8 *cb = frame->cb;
+    u8 *cr = frame->cr;
+    info.y0 = y;
+    offset = (frame->width + 32) * (frame->height >> 1);
+    info.y1 = y + offset;
+    offset = ((frame->width >> 1) + 16) * (frame->height >> 2);
+    info.cb0 = cb;
+    info.cr0 = cr;
+    info.cb1 = cb + offset;
+    info.cr1 = cr + offset;
+    return sceMpegBaseCscVme(rgb, rgb1, param->stride, &info) >= 0 ? 0 : 0x80618006;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038554);
 #endif
 
