@@ -356,7 +356,8 @@ class Class_00049058 {
 public:
     virtual ~Class_00049058();
 #if FW_VERSION == 100
-    u8 pad04[0x90];
+    u8 pad04[0x8C];
+    s32 unk90;
     s32 unk94;
     s32 pad98;
     MsvPoolQueue q0;
@@ -7955,7 +7956,7 @@ s32 func_000274B4(struct Unk_func_000274B4_0 *arg0, s32 arg1, M2C_UNK arg2, M2C_
 s32 func_000275CC(s32);
 void func_000277A0(s32 arg0);
 void func_000277BC(s32 arg0);
-s32 func_00027A40(s32, s32, s32, s32, s32);
+void func_00027A40(s32, s32, s32, s32, s32);
 s32 func_00027B2C(struct Unk_func_00027B2C_0 *arg0);
 s32 func_00027B48(struct Unk_func_00027B48_0 *arg0);
 void func_00027CC0(MsvList54 *arg0);
@@ -7979,14 +7980,15 @@ s32 func_000287A4(Class_00049058 *arg0, s32 arg1, s32 arg2);
 s32 func_00028784(VideoStateObj *arg0);
 s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2);
 #endif
-void func_000287C4(void *arg0, s32 arg1, s32 arg2);
+s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00028890(s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
 s32 func_00028B6C(Class_00049058 *arg0);
+s32 func_00028C18(Class_00049058 *arg0);
 #else
 s32 func_00028B6C(MsvPoolPair *arg0);
-#endif
 s32 func_00028C18(VideoStateObj *arg0);
+#endif
 s32 func_00028C3C(VideoStateObj *arg0);
 s32 func_00028D04(void);
 void func_00028D38(VideoStateObj *arg0);
