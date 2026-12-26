@@ -585,7 +585,7 @@ struct FileSlot22598 {
     char path[0x100];
     u8 refcnt;
     u8 pad101[3];
-    void *buf;
+    u8 *buf;
     s32 fd;
     s32 unk10C;
     u8 unk110;
@@ -594,7 +594,7 @@ struct FileSlot22598 {
     s32 unk120;
     void *unk124;
     s64 unk128;
-    s32 sema;
+    long sema;
     s32 pad134;
 };
 
@@ -1048,7 +1048,30 @@ extern "C" s32 func_000234A4(s32 arg0, s32 *arg1) {
     return func_000248FC(r);
 }
 
+#if FW_VERSION == 100
+/* fills the header page of an open file slot: big-endian total, page count, id */
+extern "C" s32 func_00023518(s32 arg0, u32 arg1, s32 arg2) {
+    s8 idx;
+    s32 r = func_00023778(arg0, &idx);
+    u8 cnt = arg2 - 1;
+
+    if (r == 0) {
+        FileSlot22598 *slot = &((FileSlot22598 *) &D_000620E0)[idx];
+        u16 n = slot->size64 / 16384 - 1;
+
+        func_000208E8(slot->sema, -1);
+        u8 *buf = slot->buf;
+        *(u32 *)(buf + 0x18) = ((arg1 >> 24) & 0xFF) | ((arg1 >> 8) & 0xFF00) | ((arg1 & 0xFF00) << 8) | (arg1 << 24);
+        *(u16 *)(buf + 0x370) = ((n & 0xFF) << 8) | (n >> 8);
+        buf[0x372] = 0;
+        buf[0x373] = cnt;
+        func_0002088C(slot->sema);
+    }
+    return func_000248FC(r);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023518);
+#endif
 
 #endif
 

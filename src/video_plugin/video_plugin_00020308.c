@@ -145,7 +145,7 @@ void func_000210FC(s32 arg0, s32 arg1) {
 }
 
 void func_00021118(s32 arg0, s32 arg1) {
-    func_0001F890(arg0 - 0x38, arg1);
+    func_0001F890((struct Obj1F890 *)(arg0 - 0x38), (u32 *)arg1);
 }
 
 void func_00021134(s32 arg0) {
