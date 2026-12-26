@@ -2524,14 +2524,13 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E6C8);
 INCLUDE_RODATA("nonmatchings/paf", D_0016E6F4);
 
 #if FW_VERSION == 100
-struct View_8E6C;
-struct Node_8E6C;
+#include "paf_appear.h"
+#include "paf_widget_data.h"
+
 extern "C" {
 extern const float D_0016EE3C;
 extern const float D_0016EE40;
-void func_00008E6C(View_8E6C *, void *, void *, s32, void *, s32, Node_8E6C *);
 void func_000DB188(void *, void *, void *);
-void func_00005360_v100(void *, void *, void *);
 void func_0000BDD4(paf::View *, s32);
 void *PAF_Resource_DOMGetNodeData(void *);
 }
@@ -2588,10 +2587,10 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
     scene->f334 = a2;
     scene->f1C = node;
     u8 *data = (u8 *)PAF_Resource_DOMGetNodeData(node);
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onInit", (u8 *)this + 0x140, 0x2000A, (Node_8E6C *)(data + 0x4));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onCancel", (u8 *)this + 0x144, 0x80001, (Node_8E6C *)(data + 0xC));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onContextMenu", (u8 *)this + 0x188, 0x80002, (Node_8E6C *)(data + 0x14));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onActivate", (u8 *)this + 0x168, 0x80003, (Node_8E6C *)(data + 0x1C));
+    SetWidgetEvent((s32)node, (paf::PhHandler *)scene, "onInit", &jsNames[18], 0x2000A, (const PafRef *)(data + 0x4));
+    SetWidgetEvent((s32)node, (paf::PhHandler *)scene, "onCancel", &jsNames[19], 0x80001, (const PafRef *)(data + 0xC));
+    SetWidgetEvent((s32)node, (paf::PhHandler *)scene, "onContextMenu", &jsNames[36], 0x80002, (const PafRef *)(data + 0x14));
+    SetWidgetEvent((s32)node, (paf::PhHandler *)scene, "onActivate", &jsNames[28], 0x80003, (const PafRef *)(data + 0x1C));
     if (id != 0) {
         func_0000202C((s32)((u8 *)scene + 4), (s32)id);
     }
@@ -2611,7 +2610,7 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
     s32 child;
     PAF_Resource_DOMGetNodeFirstChild((s32)node, &child);
     while (child != 0) {
-        func_00005360_v100(this, (void *)child, scene);
+        CreateWidget(child, (paf::PhWidget *)scene);
         PAF_Resource_DOMGetNodeNext(child, &child);
     }
     func_0000BDD4(this, (s32)node);
@@ -2978,11 +2977,8 @@ INCLUDE_ASM("nonmatchings/paf", func_00005624);
 #endif
 
 #if FW_VERSION == 100
-#include "paf_appear.h"
-#include "paf_widget_data.h"
-
 /* creates the widget of a resource node, and the ones below it */
-void View100_Ops::CreateWidget(s32 node, paf::PhWidget *parent) {
+void paf::View::CreateWidget(s32 node, paf::PhWidget *parent) {
     s32 type = PAF_Resource_DOMGetNodeType(node);
     const char *id = PAF_Resource_DOMGetNodeID(resource, node);
     paf::PhWidget *w;
@@ -3692,35 +3688,25 @@ INCLUDE_ASM("nonmatchings/paf", func_00008214);
 #endif
 
 #if FW_VERSION == 100
-struct __attribute__((packed)) Packed8658 {
-    float pos[3];
-    float col[4];
-    float sz[3];
-    float sc[3];
-    s16 style;
-    u8 pad36[2];
-    u8 rest[4];
-};
-
-extern "C" void func_00008658(void *a0, void *a1, paf::PhWidget *w, const Packed8658 *d, void *a4) {
-    if (a4 != NULL) {
-        ((void (*)(s32, s32))func_0000202C)((s32)((u8 *)w + 4), (s32)a4);
+void paf::View::SetWidgetData(s32 node, paf::PhWidget *w, const PafWidgetData *d, const char *name) {
+    if (name != NULL) {
+        func_0000202C((s32) &w->name, (s32) name);
     }
 
     w->SetPos_ontimer(vec4(d->pos[0], d->pos[1], d->pos[2], 1.0f), (paf::PhWidget *)NULL);
     w->KillTimerCB(0x1000001);
 
-    w->vfunc50(vec4(d->col[0], d->col[1], d->col[2], d->col[3]));
+    w->vfunc50(vec4(d->color[0], d->color[1], d->color[2], d->color[3]));
     w->KillTimerCB(0x1000002);
 
-    w->vfunc58(vec4(d->sz[0], d->sz[1], d->sz[2], 1.0f));
+    w->vfunc58(vec4(d->size[0], d->size[1], d->size[2], 1.0f));
     w->KillTimerCB(0x1000004);
 
-    w->SetScale_ontimer(vec4(d->sc[0], d->sc[1], d->sc[2], 1.0f));
+    w->SetScale_ontimer(vec4(d->scale[0], d->scale[1], d->scale[2], 1.0f));
     w->KillTimerCB(0x1000005);
 
     w->vfunc6C(0xE, d->style);
-    ((void (*)(void *, void *, void *, const char *, void *, s32, const void *))func_00008E6C)(a0, a1, w, "onInit", (u8 *)a0 + 0x140, 0x2000A, d->rest);
+    SetWidgetEvent(node, w, "onInit", &jsNames[18], 0x2000A, &d->onInit);
 }
 #elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf", func_00008658);
@@ -3734,7 +3720,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
 
-void View100_Ops::SetWidgetTex(paf::PhWidget *w, s32 id, const PafRef *ref, const paf::SurfaceRCPtr<paf::Surface> &deflt) {
+void paf::View::SetWidgetTex(paf::PhWidget *w, s32 id, const PafRef *ref, const paf::SurfaceRCPtr<paf::Surface> &deflt) {
     int h;
     func_00034880(this->resource, (s32) ref, &h);
     if (h != 0) {
@@ -3752,7 +3738,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00008C68);
 extern "C" s32 *func_0000C4F0(s32 *, const u16 *, s32);
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
 
-void View100_Ops::SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref) {
+void paf::View::SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref) {
     u16 type;
     s32 t[2];
     s32 pad[4];
@@ -3777,13 +3763,12 @@ INCLUDE_ASM("nonmatchings/paf", func_00008D44);
 #if FW_VERSION == 100
 extern "C" s32 func_0000B5AC(void *, s32);
 extern "C" s32 func_00034880(s32, s32, s32 *);
-extern "C" void func_00008E00(char *p, paf::PhModel *m, s32 a2);
 
-void func_00008E00(char *p, paf::PhModel *m, s32 a2) {
-    s32 buf;
-    func_00034880(*(s32 *)(p + 0x50), a2, &buf);
-    if (__builtin_expect(buf != 0, 0)) {
-        m->SetModel((void *)func_0000B5AC(p, buf), 0);
+void paf::View::SetWidgetModel(paf::PhModel *w, const PafRef *ref) {
+    s32 h;
+    func_00034880(this->resource, (s32) ref, &h);
+    if (__builtin_expect(h != 0, 0)) {
+        w->SetModel((void *)func_0000B5AC(this, h), 0);
     }
 }
 #else
@@ -3791,10 +3776,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00008E00);
 #endif
 
 #if FW_VERSION == 100
-struct Node_8E6C {
-    u16 type;
-} __attribute__((packed));
-
 struct Alloc_8E6C {
     ~Alloc_8E6C() {}
 };
@@ -3808,55 +3789,46 @@ struct Str_8E6C {
     ~Str_8E6C() { ((void (*)(Str_8E6C *))func_00001DB4)(this); }
 };
 
-struct View_8E6C {
-    u8 pad0[0x50];
-    void *f50;
-    u8 pad54[0x94];
-    u8 fE8[4];
-    void ParseNode(void *a1, paf::PhHandler *a2, s32 a3, void *a4, s32 a5, Node_8E6C *a6);
-};
-
 struct Str_90A8;
 extern "C" {
-void func_00034954(void *, Node_8E6C *, void **);
+void func_00034954(void *, const PafRef *, void **);
 s32 func_000090A8(void *, const char *, Str_90A8 *, Str_90A8 *);
-s32 func_0000A9FC(paf::View *, const char *);
 PSJSValue func_000095AC(void *, void *);
 PSJSValue func_0001B4DC(void *, void *);
 }
 
-void View_8E6C::ParseNode(void *a1, paf::PhHandler *a2, s32 a3, void *a4, s32 a5, Node_8E6C *a6) {
-    switch (a6->type) {
+void paf::View::SetWidgetEvent(s32 node, paf::PhHandler *w, const char *name, void *jsName, s32 event, const PafRef *ref) {
+    switch (ref->type) {
     case 0x400: {
         void *str;
-        func_00034954(this->f50, a6, &str);
+        func_00034954(this->resource, ref, &str);
         if (str != 0) {
             Str_8E6C s0, s1;
             s32 kind = func_000090A8(this, (const char *)str, (Str_90A8 *)&s0, (Str_90A8 *)&s1);
             if (kind == 1) {
-                s32 cb = func_0000A9FC((paf::View *)this, s1.data);
-                a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)a1);
+                s32 cb = FindSound(s1.data);
+                w->SetCallBack(event, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)node);
             } else if (kind == 2) {
-                PSJSValue v0 = func_000095AC(this, a1);
-                PSJSValue v1 = func_0001B4DC(&this->fE8, (void *)s1.data);
-                v0.SetAttr(*(const psjsname *)(a4), *(const PSJSValue *)(&v1));
+                PSJSValue v0 = func_000095AC(this, (void *)node);
+                PSJSValue v1 = func_0001B4DC(&this->jsContext, (void *)s1.data);
+                v0.SetAttr(*(const psjsname *)jsName, *(const PSJSValue *)(&v1));
             }
         }
         break;
     }
     case 0x407: {
         s32 val;
-        func_00034880((s32)this->f50, (s32)a6, &val);
+        func_00034880(this->resource, (s32)ref, &val);
         if (val != 0) {
-            a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005290, (void *)val);
+            w->SetCallBack(event, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00005290, (void *)val);
         }
         break;
     }
     case 0x408: {
         s32 val;
-        func_00034880((s32)this->f50, (s32)a6, &val);
+        func_00034880(this->resource, (s32)ref, &val);
         if (val != 0) {
-            a2->SetCallBack(a5, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000531C, (void *)val);
+            w->SetCallBack(event, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000531C, (void *)val);
         }
         break;
     }
@@ -3867,9 +3839,9 @@ INCLUDE_ASM("nonmatchings/paf", func_00008E6C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00009070(s32 arg0, paf::PhHandler *h, s32 arg2, s32 arg3, void *arg4) {
-    if (arg4 != 0) {
-        h->SetCallBack(arg3 | 0x100000, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000052E8, arg4);
+void paf::View::SetWidgetSound(paf::PhHandler *w, const char *name, s32 event, void *sound) {
+    if (sound != 0) {
+        w->SetCallBack(event | 0x100000, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000052E8, sound);
     }
 }
 #else
@@ -4478,7 +4450,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000A950);
 #if FW_VERSION == 100
 extern char D_0016EC80[];
 
-s32 View100_Ops::FindSound(const char *name) {
+s32 paf::View::FindSound(const char *name) {
     PafMapRef it(0);
     {
     PafMapTmp_9178 tmp;
@@ -4567,6 +4539,8 @@ struct Ev_AAB8 {
     u8 pad0[0x1C];
     void *f1C;
 };
+
+extern "C" s32 func_0000A9FC(paf::View *, const char *);
 
 struct View_AAB8 {
     u8 pad0[0x50];
