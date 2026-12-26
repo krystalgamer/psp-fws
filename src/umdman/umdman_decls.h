@@ -1017,7 +1017,7 @@ typedef struct {
 } SceUmdModCmd;
 
 extern s32 D_0000EB40;
-void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
+void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
 typedef struct UmdManBuf8410 {
     void *p0;
