@@ -119,17 +119,6 @@ typedef struct SceWlanDmaLink {
     u32 ctrl;                   /* 0x0C */
 } SceWlanDmaLink;
 
-/* 0xC4-byte MLME request (cmd 0x105/0x106) */
-typedef struct {
-    u8 unk0[8];
-    u32 cmd;                    /* 0x08 */
-    u32 unkC;                   /* 0x0C */
-    u8 unk10;
-    u8 rateIdx;                 /* 0x11 index into D_00018FEC */
-    u16 rate;                   /* 0x12 */
-    u8 unk14[0xC4 - 0x14];
-} SceWlanMlmeReq;
-
 typedef struct {
     u8 addr[6];
 } SceWlanEtherAddr;
@@ -144,6 +133,11 @@ typedef struct SceWlanMlmeMsg {
     union {
         u32 arg;                    /* 0x10 (or a 6-byte address, cmd 7) */
         u16 arg16;
+        struct {                    /* cmd 0x105/0x106 */
+            u8 unk10;
+            u8 rateIdx;             /* 0x11 index into D_00018FEC */
+            u16 rate;               /* 0x12 */
+        };
     };
     union {
         void *buf;                  /* 0x14 */
