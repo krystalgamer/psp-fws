@@ -907,10 +907,13 @@ typedef struct Mp4PlaylistMgr {
 class MsvDemuxDev {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
+    virtual s32 v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32 *);
+    virtual void v8();
+    virtual s32 v24(s32, s32 *, u32 *);
     virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30();
+    virtual void v2C();
+    virtual s32 v30(s32, s32 *);
     virtual s32 v34(s32, s32 *, u32 *);
     virtual s32 v38();
     virtual void v3C();
@@ -977,13 +980,17 @@ typedef struct AvPicNode {
     bool unk00;
     bool unk01;
     void *unk04;
-    s32 unk08[2];
+    s32 unk08;
+    long unk0C;                 /* 1-4: how the previous stream ended */
     s32 unk10;
-    s32 unk14[2];
-    u32 unk1C;
+    s32 unk14;                  /* title */
+    s32 unk18;                  /* chapter table id */
+    u32 unk1C;                  /* time */
     s32 unk20;
-    s32 unk24;
-    s32 unk28[3];
+    s32 unk24;                  /* display time, in fields */
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
     struct AvPicNode *next;     /* 0x34 */
 } AvPicNode;
 
