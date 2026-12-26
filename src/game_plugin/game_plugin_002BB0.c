@@ -529,46 +529,30 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #endif
 
 #if FW_VERSION == 100
-/* heap buffers (real names unknown; named after their vtables D_00011AC8 / D_00010BE8 = vtable + 8) */
-class Class_00011AC8 : public Class_00011AE8 {
-public:
-    virtual ~Class_00011AC8();
-    s32 unk04;
-    void *buf;              /* +0x08 */
-    void *heap;             /* +0x0C */
-};
-class Class_00010BE8 : public Class_00011AE8 {
-public:
-    virtual ~Class_00010BE8();
-    s32 unk04;
-    void *buf;              /* +0x08 */
-    void *heap;             /* +0x0C */
-};
-
-Class_00011AC8::~Class_00011AC8()
+Mp_00000A78::~Mp_00000A78()
 {
     if (buf != 0) {
         Heap_Free(heap, 0, buf);
     }
 }
 
-Class_00010BE8::~Class_00010BE8()
+Mp_00000AA8::~Mp_00000AA8()
 {
     if (buf != 0) {
         Heap_Free(heap, 0, buf);
     }
 }
 
-/* Class_00011AE8's destructor is inline (inlined into the two above); its out-of-line copies (the decls'
+/* paf::MiconPointee's destructor is inline (inlined into the two above); its out-of-line copies (the decls'
    #pragma interface suppresses gcc's) */
-void Class_00011AE8_D1(Class_00011AE8 *p)
+void MiconPointee_D1(paf::MiconPointee *p)
 {
-    p->Class_00011AE8::~Class_00011AE8();
+    p->paf::MiconPointee::~MiconPointee();
 }
 
-void Class_00011AE8_D0(Class_00011AE8 *p)
+void MiconPointee_D0(paf::MiconPointee *p)
 {
-    p->Class_00011AE8::~Class_00011AE8();
+    p->paf::MiconPointee::~MiconPointee();
     operator delete(p);
 }
 #else

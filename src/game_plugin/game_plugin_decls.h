@@ -100,11 +100,7 @@ public:
 /* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
 class Class_00011AE8 {
 public:
-#if FW_VERSION == 100
-    virtual ~Class_00011AE8() {}
-#else
     virtual ~Class_00011AE8();
-#endif
 };
 #endif
 
@@ -629,7 +625,12 @@ namespace paf {
 /* refcounted resource base (paf) */
 class MiconPointee {
 public:
+#if FW_VERSION == 100
+    MiconPointee() : refCount(0) {}
+    virtual ~MiconPointee() {}
+#else
     virtual ~MiconPointee();
+#endif
     void AddRef();
     void Release();
 
@@ -650,14 +651,47 @@ public:
     T *ptr;
 };
 }
-/* MiconPointee-derived resources held by the module's MiconRCPtr instances (real classes unknown; named after their AddRef) */
+extern "C" void *Heap_Alloc(void *heap, s32 a, u32 size);
+extern "C" void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+/* MiconPointee-derived heap copies of icon / movie data, held by the module's MiconRCPtr instances (real classes
+   unknown; named after their AddRef; 1.00 vtables D_00011AC8 / D_00010BE8 = vtable + 8) */
 class Mp_00000A78 : public paf::MiconPointee {
 public:
-    s32 unk08;              /* +0x08 */
+#if FW_VERSION == 100
+    Mp_00000A78(const void *src, u32 n) : buf(0), heap(0), size(n) {
+        buf = Heap_Alloc(heap, 0, size);
+        if (buf != 0) {
+            sce_paf_private_memcpy(buf, src, size);
+        } else {
+            heap = 0;
+            size = 0;
+        }
+    }
+    virtual ~Mp_00000A78();
+#endif
+
+    void *buf;              /* +0x08 */
+    void *heap;             /* +0x0C */
+    u32 size;               /* +0x10 */
 };
 class Mp_00000AA8 : public paf::MiconPointee {
 public:
-    s32 unk08;              /* +0x08 */
+#if FW_VERSION == 100
+    Mp_00000AA8(const void *src, u32 n) : buf(0), heap(0), size(n) {
+        buf = Heap_Alloc(heap, 0, size);
+        if (buf != 0) {
+            sce_paf_private_memcpy(buf, src, size);
+        } else {
+            heap = 0;
+            size = 0;
+        }
+    }
+    virtual ~Mp_00000AA8();
+#endif
+
+    void *buf;              /* +0x08 */
+    void *heap;             /* +0x0C */
+    u32 size;               /* +0x10 */
 };
 /* the job that reads an entry's data (same layout as Class_00011880) */
 class GameDataJob : public GameJob {
@@ -1288,8 +1322,8 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err);
 void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
-s32 func_00001CC8(void *arg);
 #ifdef __cplusplus
+s32 func_00001CC8(GameListEntry *e, s32 jobId);
 void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err);
 #endif
 #ifdef __cplusplus
