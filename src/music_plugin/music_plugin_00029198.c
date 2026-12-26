@@ -2241,7 +2241,54 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DAD0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00022B40(const char *);
+/* Take over the pre-loaded next track if it is the one asked for, otherwise drop it. */
+extern "C" s32 func_0002924C(MusicStreamState *dst, u8 *slot) {
+    s32 ret;
+    if (func_000208E8(D_00061828, -1) != 0) {
+        func_00024D58(D_0005D9C8, 0x79D, "acf_play_head_cache_chk", D_0005DA70);
+    }
+    s32 cached = D_000617C8.cur != 0;
+    if (cached != 0) {
+        MusicStreamState *p = D_000617C8.cur;
+        if (func_000249E4(dst->path, p->path) == 0) {
+            ret = 0;
+            *dst = *p;
+            D_000617C8.cur = 0;
+            *slot = D_000617C8.flag;
+            D_000617C8.flag = 0xFF;
+        } else {
+            if (p->flags.h & 4) {
+                func_000266B4(p->unk138);
+                p->flags.h &= ~4;
+            }
+            func_00022B40(p->path);
+            p->flags.h = 0;
+            p->unk15E = 0;
+            if (D_000617C8.flag != 0xFF) {
+                func_00021E7C(0, D_000617C8.flag);
+            }
+            *slot = 0xFF;
+            ret = 1;
+        }
+        if (func_0002A6A8(p, (M2C_UNK *) D_0005D9C8, 0x7D0) != 0) {
+            func_00024D58(D_0005D9C8, 0x7D2, "acf_play_head_cache_chk", D_0005D9E0);
+        }
+        D_000617C8.cur = 0;
+        D_000617C8.flag = 0xFF;
+    } else {
+        *slot = 0xFF;
+        ret = 1;
+    }
+    if (func_0002088C(D_00061828) != 0) {
+        func_00024D58(D_0005D9C8, 0x7E1, "acf_play_head_cache_chk", D_0005DA64);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002924C);
+#endif
 #endif
 
 #if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 260)

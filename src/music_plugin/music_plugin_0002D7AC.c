@@ -1709,7 +1709,46 @@ extern "C" s32 func_00030A84(void) {
     return sum;
 }
 
+#if FW_VERSION == 100
+extern s32 D_00063058;
+extern s32 D_00063068;
+extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
+/* Fill the current 0x400-sample output buffer from the queue; returns whether more data is queued. */
+extern "C" s32 func_00030B04(void) {
+    s32 more = 0;
+    u32 filled = 0;
+    s32 i = 0;
+    s32 idx;
+    do {
+        idx = (D_00063064 + i) % 16;
+        i++;
+        if (D_00063040[idx].e != 0 && D_00063044[2] == D_00063040[idx].a) {
+            if (filled + D_00063040[idx].b <= 0x400) {
+                sce_paf_private_memcpy(((u8 **) &D_00063058)[D_00063068] + filled * 4, D_00063040[idx].c, D_00063040[idx].b * 4);
+                filled += D_00063040[idx].b;
+                D_00063040[idx].e = 0;
+                D_00063040[idx].b = 0;
+                D_00063044[4]--;
+                ((void (*)(void *)) D_00063040[idx].d)(D_00063040[idx].c);
+            } else {
+                u32 take = (0x400 - filled) * 4;
+                sce_paf_private_memcpy(((u8 **) &D_00063058)[D_00063068] + filled * 4, D_00063040[idx].c, take);
+                sce_paf_private_memmove(D_00063040[idx].c, (u8 *) D_00063040[idx].c + take, (D_00063040[idx].b + filled - 0x400) * 4);
+                D_00063040[idx].b = D_00063040[idx].b + filled - 0x400;
+                break;
+            }
+        } else {
+            sce_paf_private_memset(((u8 **) &D_00063058)[D_00063068] + filled * 4, 0, (0x400 - filled) * 4);
+            more = D_00063040[idx].e != 0;
+            break;
+        }
+    } while (i < 16);
+    D_00063064 = idx;
+    return more;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030B04);
+#endif
 
 #if FW_VERSION == 100
 extern s32 D_00063058;
