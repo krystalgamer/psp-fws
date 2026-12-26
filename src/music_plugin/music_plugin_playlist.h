@@ -67,6 +67,23 @@ static inline MusicDeviceNode *GetDevice(Class_0005CF20 *node) {
     }
     return 0;
 }
+
+/* created by func_00000180, deleted by func_000020C4 */
+struct MusicDatabase {
+    u8 pad0[0x858];
+    MusicDatabase(s32 lang, s32 a, s32 b, s32 c);
+    ~MusicDatabase();
+};
+struct MusicPlayer {
+    u8 pad4[0x420 - 4];
+    MusicPlayer(MusicDatabase *database);
+    virtual ~MusicPlayer();
+};
+/* stored with sceVshCommonUtil_2B8B7775(8) */
+struct MusicPlayMode {
+    u8 shuffle;
+    s32 repeat;
+};
 #endif
 
 #endif

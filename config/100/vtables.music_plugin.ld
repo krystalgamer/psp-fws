@@ -354,4 +354,6 @@ _ZN11IconJobListC1ERK9ListAllocIP10IconJobArgE = func_000138F0;
 _ZN11IconJobListD1Ev = func_0001392C;
 _ZN8List64B4D1Ev = func_00013984;
 _ZN8List63C4D1Ev = func_000139DC;
-_ZN12Database20C4D1Ev = func_0001592C;
+_ZN13MusicDatabaseD1Ev = func_0001592C;
+_ZN13MusicDatabaseC1Eiiii = func_00015720;
+_ZN11MusicPlayerC1EP13MusicDatabase = func_0001BB90;

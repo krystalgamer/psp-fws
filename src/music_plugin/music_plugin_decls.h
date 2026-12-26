@@ -3526,6 +3526,7 @@ class Class_0005CE98 {
 public:
     u8 pad4[0x804];
     Arr_00019AEC unk808;
+    s32 unk814;
     Class_0005CE98();
     virtual ~Class_0005CE98();
 };

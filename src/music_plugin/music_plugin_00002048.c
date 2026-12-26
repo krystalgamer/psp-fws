@@ -65,20 +65,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8F0);
 #endif
 
-/* what the objects behind D_00061E1C, D_00061E10 and D_00061E34 need to be deleted */
-struct Player20C4 {
-    virtual ~Player20C4();
-};
-struct Loader20C4 {
-    virtual ~Loader20C4();
-};
-struct Database20C4 {
-    ~Database20C4();
-};
-struct PlayMode20C4 {
-    u8 shuffle;
-    s32 repeat;
-};
 extern "C" void func_00006764(void);
 extern "C" void func_000063C4(void);
 extern paf::SurfaceRCPtr<paf::Surface> D_00061E4C[], D_00061E74[], D_00061E9C[], D_00061EEC[];
@@ -127,25 +113,25 @@ extern "C" void func_000020C4(void) {
         func_0001E368((MusicMainObj *) func_0001E318());
     }
     if (D_00061E1C != 0) {
-        PlayMode20C4 mode;
+        MusicPlayMode mode;
         mode.shuffle = func_0001C970(D_00061E1C) ^ 1;
         mode.repeat = func_0001C7B4(D_00061E1C);
         sceVshCommonUtil_2B8B7775(8, &mode, 8);
         if (D_00061E1C->unk14 != 0) {
             func_0000166C(D_00061E1C);
-            delete (Player20C4 *) D_00061E1C;
+            delete (MusicPlayer *) D_00061E1C;
             paf::Framework::Instance()->unk8C = D_00061E32;
         } else {
-            delete (Player20C4 *) D_00061E1C;
+            delete (MusicPlayer *) D_00061E1C;
         }
         D_00061E1C = 0;
     }
     if (D_00061E34 != 0) {
-        delete (Database20C4 *) D_00061E34;
+        delete (MusicDatabase *) D_00061E34;
         D_00061E34 = 0;
     }
     if (D_00061E10 != 0) {
-        delete (Loader20C4 *) D_00061E10;
+        delete (Class_0005CE98 *) D_00061E10;
         D_00061E10 = 0;
     }
     func_00014540();
