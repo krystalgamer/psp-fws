@@ -32,8 +32,8 @@ s32 func_00009818(SceWlanMac *mac)
         *(void **)&mac->modeStop = (void *)ops[i].stop;
         *(void **)&mac->reset = (void *)ops[i].reset;
         *(void **)&mac->op88 = (void *)ops[i].fn[0];
-        *(void **)&mac->unk8C[0] = (void *)ops[i].fn[1];
-        *(void **)&mac->unk8C[1] = (void *)ops[i].fn[2];
+        *(void **)&mac->txSend = (void *)ops[i].fn[1];
+        *(void **)&mac->rxRecv = (void *)ops[i].fn[2];
         *(void **)&mac->regWrite = (void *)ops[i].regWrite;
         *(void **)&mac->gpSend = (void *)ops[i].gpSend;
         *(void **)&mac->gpRecv = (void *)ops[i].gpRecv;
