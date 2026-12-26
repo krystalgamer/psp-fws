@@ -781,7 +781,50 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000B328);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000D194);
+/* 16-bit field at an odd offset of a frame */
+typedef struct {
+    u16 v;
+} __attribute__((packed)) WlanUnaligned16;
+
+static inline u32 readUnaligned16(const void *p) {
+    return ((const WlanUnaligned16 *)p)->v;
+}
+
+/* Tell the MLME thread the result (f[8]), id (f[6]) and rate (f[0xA]) of a frame; the rate is passed on as the index of
+   the first table entry that is not below it. */
+s32 func_0000D194(SceWlanMac *mac, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(mac->sc, sizeof(SceWlanMlmeMsg));
+    u32 i;
+    u32 rate;
+    s32 cmd;
+    s32 status;
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    cmd = (readUnaligned16(&f[8]) == 0) ? 0x106 : 0x105;
+    rate = readUnaligned16(&f[0xA]);
+    status = readUnaligned16(&f[6]);
+    msg->cmd = cmd;
+    msg->status = status;
+    for (i = 0; i < 8; i++) {
+        /* the rate is cut to 16 bits in two different ways: reproduces the original source */
+        if (i == 0) {
+            if ((u16)rate <= D_00018FEC[0])
+                break;
+        } else if (i == 7) {
+            if ((u16)rate >= D_00018FEC[7])
+                break;
+        } else if (D_00018FEC[i - 1] < (rate & 0xFFFF) && (rate & 0xFFFF) <= D_00018FEC[i]) {
+            break;
+        }
+    }
+    if (i < 8)
+        msg->rateIdx = i;
+    else
+        msg->rateIdx = 7;
+    msg->rate = D_00018FEC[msg->rateIdx];
+    sceKernelSendMbx(mac->mbx, msg);
+    return 0;
+}
 
 s32 func_0000AD1C(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
