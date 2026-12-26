@@ -394,17 +394,17 @@ s32 func_00006148(char *shortName, s32 *freeSlot, u8 *flags) {
             *freeSlot = i;
             *flags |= 1;
         } else {
-            if (func_00007A5C(&D_000276FC, (u8 *)f + 0x15C) != 0) {
+            if (func_00007A5C(&D_000276FC, f->path) != 0) {
                 continue;
             }
             if (f->drive != D_00019E0C) {
                 continue;
             }
             if (D_00027B98[0] != 0) {
-                if (func_00007A5C(D_00027B98, (u8 *)f + 0x5C) == 0) {
+                if (func_00007A5C(D_00027B98, f->longName) == 0) {
                     *flags |= 2;
                 }
-                if (D_00027C98 == 1) {
+                if (D_00027C98.kind == 1) {
                     if (func_00007968(shortName, f, 11) == 0) {
                         *flags |= 2;
                     }
@@ -2760,7 +2760,7 @@ s32 func_0000AD4C(void) {
     }
     if (func_0000565C() == 1 || (s8)D_000193F8 != D_00019E0C) {
         D_000193F8 = D_00019E0C;
-        saved = D_00027C98;
+        saved = D_00027C98.kind;
         if (func_00009DC0() == err || func_00005118() == err) {
             if (D_00019E04 == 0) {
                 D_00019E04 = 2;
@@ -2768,7 +2768,7 @@ s32 func_0000AD4C(void) {
             D_00019E08 = D_00019E04;
             return err;
         }
-        D_00027C98 = saved;
+        D_00027C98.kind = saved;
         func_00007718(D_00027804, D_000276FC, 0x103);
     }
     return 0;
@@ -2918,7 +2918,74 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AFD0);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 150
+/* Finds the entry of the parsed name (openFlag 1) or creates it. */
+s32 func_0000B1D8(PfFile *file, s32 openFlag) {
+    s32 ret;
+    s32 num;
+
+    file->drive = D_00019E0C;
+    func_00007718(file->path, D_000276FC, 0x103);
+    file->unk44 = D_000276E4->unk1C;
+    if (D_00027B98[0] == '\0') {
+        func_00007718(file->name, D_00027C98.name, 8);
+        func_00007718(file->ext, D_00027C98.ext, 3);
+        file->longName[0] = '\0';
+    } else {
+        func_00007718(file->longName, D_00027B98, 0x100);
+        if (D_00027C98.kind == 1) {
+            func_00007718(file->name, D_00027C98.name, 8);
+            func_00007718(file->ext, D_00027C98.ext, 3);
+        }
+    }
+    if (D_00027C98.attr & 0x10) {
+        D_00019E08 = D_00019E04 = 0xD;
+        return -1;
+    }
+    if (openFlag == 1) {
+        if (D_00027B98[0] == '\0') {
+            ret = func_00006414(file, D_00027B98, 3, 0);
+        } else {
+            ret = func_00006414(file, D_00027B98, 5, 0);
+        }
+        if (ret != 0) {
+            if (D_00019E04 == 0) {
+                D_00019E04 = 2;
+            }
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+        
+    } else {
+        if (D_00027B98[0] == '\0') {
+            ret = func_00006414(file, D_00027B98, 9, 1);
+        } else {
+            num = func_0000764C();
+            if (num < 2) {
+                D_00019E08 = 0x16;
+                return -1;
+            }
+            ret = func_00006414(file, D_00027B98, 9, (s8)num);
+        }
+        if (ret != 0) {
+            if (ret == 0x11) {
+                D_00019E04 = ret;
+            } else if (D_00019E04 == 0) {
+                D_00019E04 = 0x1C;
+            }
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+        if (D_000276E4->flags & 0x800) {
+            D_00019E08 = 0xD;
+            return -1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B1D8);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -3573,8 +3640,8 @@ s32 func_0000BE6C(const char *path) {
         D_00027934.unk5C = 0;
     } else {
         func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
-        if (D_00027C98 == 1) {
-            func_00007718(&D_00027934.de, &D_00027C98 + 1, 11);
+        if (D_00027C98.kind == 1) {
+            func_00007718(&D_00027934.de, D_00027C98.name, 11);
         }
     }
     func_00006148(D_00027C99, outBuf, flagsBuf);
@@ -5416,7 +5483,7 @@ s32 func_0000FE34(PfDirCursor *cur) {
 
     if (D_00027B98[0] != 0)
         x = func_0000764C();
-    if (cur->unk5C != 0 && !(D_00027C98 & 1)) {
+    if (cur->unk5C != 0 && !(D_00027C98.kind & 1)) {
         if (func_0000A3AC(cur) == -1) {
             D_00019E08 = D_00019E04;
             return -1;
@@ -5663,7 +5730,7 @@ s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) 
     s32 saved38;
     s32 ret;
 
-    if ((D_00027C98 & 3) == 0) {
+    if ((D_00027C98.kind & 3) == 0) {
         cur = &D_00027934;
         func_000072F0(cur);
         savedIndex = cur->index;

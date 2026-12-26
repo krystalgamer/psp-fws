@@ -335,7 +335,7 @@ PfFile *func_0000F95C(const char *path, const char *mode) {
         }
     }
 
-    func_00007718((u8 *)fp + 0x5C, D_00027B98, 0x100);
+    func_00007718(fp->longName, D_00027B98, 0x100);
     {
         u8 attr = ((u8 *)fp)[0xB];
         if (attr & 0x10) {
@@ -432,7 +432,7 @@ s32 func_0000FE34(PfDirCursor *cur) {
 
     if (D_00027B98[0] != 0)
         x = func_0000764C();
-    if (cur->unk5C != 0 && !(D_00027C98 & 1)) {
+    if (cur->unk5C != 0 && !(D_00027C98.kind & 1)) {
         if (func_0000A3AC(cur) == -1) {
             D_00019E08 = D_00019E04;
             return -1;
@@ -1458,8 +1458,8 @@ s32 func_00012480(const char *path) {
         D_00027934.unk5C = 0;
     } else {
         func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
-        if (D_00027C98 == 1) {
-            func_00007718(&D_00027934.de, &D_00027C98 + 1, 11);
+        if (D_00027C98.kind == 1) {
+            func_00007718(&D_00027934.de, D_00027C98.name, 11);
         }
     }
     func_00006148(D_00027C99, outBuf, flagsBuf);
@@ -1593,7 +1593,7 @@ s32 func_00012788(void) {
         while (i < 10) {
             PfFile *f = &D_0001BEFC[i];
             if ((s8)f->unk54 != 0 && (s8)D_000193F8 == f->drive) {
-                p = (char *)f + 0x15C;
+                p = f->path;
                 q = D_00027804;
                 break;
             }
@@ -1698,9 +1698,9 @@ s32 func_00012964(char *oldPath, char *newPath) {
                 D_00027934.unk5C = 0;
             } else {
                 func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
-                if (D_00027C98 == 1) {
-                    func_00007718(D_00027934.de.name, (char *)&D_00027C98 + 1, 8);
-                    func_00007718(D_00027934.de.ext, (char *)&D_00027C98 + 9, 3);
+                if (D_00027C98.kind == 1) {
+                    func_00007718(D_00027934.de.name, D_00027C98.name, 8);
+                    func_00007718(D_00027934.de.ext, D_00027C98.ext, 3);
                 }
             }
         }
@@ -1842,7 +1842,7 @@ s32 func_00012964(char *oldPath, char *newPath) {
             oldSec = D_00027934.unk38;
             oldIndex = D_00027934.index;
             if (D_00027B98[0] != '\0') {
-                if (D_00027C98 != 2) {
+                if (D_00027C98.kind != 2) {
                     oldLfnCnt = func_0000764C();
                 }
                 func_00007718(&savedDe, &D_00027934, 0x20);
@@ -1857,9 +1857,9 @@ s32 func_00012964(char *oldPath, char *newPath) {
             if (D_00027B98[0] != '\0') {
                 func_00007718(&D_00027934.unk5C, D_00027CCC, 0x100);
                 newLfnCnt = func_0000764C();
-                if (D_00027C98 == 1) {
-                    func_00007718(D_00027934.de.name, (char *)&D_00027C98 + 1, 8);
-                    func_00007718(D_00027934.de.ext, (char *)&D_00027C98 + 9, 3);
+                if (D_00027C98.kind == 1) {
+                    func_00007718(D_00027934.de.name, D_00027C98.name, 8);
+                    func_00007718(D_00027934.de.ext, D_00027C98.ext, 3);
                 }
             } else {
                 func_00007718(D_00027934.de.name, D_00027C99, 8);
@@ -1868,7 +1868,7 @@ s32 func_00012964(char *oldPath, char *newPath) {
             }
             dirClus = D_00027934.unk34;
             func_00007718(&savedDe, &D_00027934, 0x20);
-            type = D_00027C98;
+            type = D_00027C98.kind;
             clus2 = D_00027934.unk34;
             sec2 = D_00027934.unk38;
             index2 = D_00027934.index;
@@ -1884,7 +1884,7 @@ s32 func_00012964(char *oldPath, char *newPath) {
             D_00027934.unk34 = clus2;
             D_00027934.unk38 = sec2;
             D_00027934.index = index2;
-            D_00027C98 = type;
+            D_00027C98.kind = type;
         }
     }
     ret = func_00009DC0();
@@ -1905,7 +1905,7 @@ s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) 
     s32 saved38;
     s32 ret;
 
-    if ((D_00027C98 & 3) == 0) {
+    if ((D_00027C98.kind & 3) == 0) {
         cur = &D_00027934;
         func_000072F0(cur);
         savedIndex = cur->index;
@@ -2026,8 +2026,8 @@ s32 func_0001337C(PfSplitReq *req) {
         D_00027934.unk5C = 0;
     } else {
         func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
-        if (D_00027C98 == 1) {
-            func_00007718(&D_00027934.de, &D_00027C98 + 1, 11);
+        if (D_00027C98.kind == 1) {
+            func_00007718(&D_00027934.de, D_00027C98.name, 11);
         }
     }
     func_00006148(D_00027C99, &nameIdx, &kind);

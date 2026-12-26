@@ -167,7 +167,8 @@ typedef struct {
 
 /* PrFILE open-file record (table D_0001BEFC[10]; 0x264 bytes in 1.x, 0x700 in 2.01+). */
 typedef struct {
-    u8 pad0[0xB];
+    char name[8]; /* 0x0 */
+    char ext[3]; /* 0x8 */
     u8 attr; /* 0xB */
     u8 padC;
     s8 flags; /* 0xD, bit 7 = in use */
@@ -188,7 +189,7 @@ typedef struct {
     s32 unk38;
     s32 unk3C;
     s32 unk40;
-    u8 pad44[4];
+    s32 unk44; /* 0x44 */
     u16 unk48; /* 0x48, open mode bits */
     u8 pad4A[2];
     s32 unk4C;
@@ -200,11 +201,22 @@ typedef struct {
 #if FW_VERSION >= 201
     u8 pad5C[0x700 - 0x6C];
 #else
-    u8 pad5C[0x260 - 0x5C];
+    char longName[0x100]; /* 0x5C, empty = the 8.3 name is used */
+    char path[0x104]; /* 0x15C, directory the file is in */
     s8 index; /* 0x260 */
     u8 pad261[3];
 #endif
 } PfFile;
+
+/* Classification of the name in D_00027B98 (D_00027C98). */
+typedef struct {
+    s8 kind; /* 0x0, 1 = name and ext hold the 8.3 form */
+    char name[8]; /* 0x1 */
+    char ext[3]; /* 0x9 */
+    u8 padC[0x1C];
+    u8 attr; /* 0x28 */
+    u8 pad29[3];
+} PfNameInfo;
 
 typedef struct {
     s8 drive; /* 0x0 */
@@ -630,7 +642,7 @@ extern PfDirCursor D_00027934;
 extern s32 D_0002798C;
 extern s8 D_00027B94;
 extern char D_00027B98[]; /* name being created */
-extern s8 D_00027C98;
+extern PfNameInfo D_00027C98;
 extern char D_00027C99[];
 extern u32 D_00027CC4[1]; /* per drive: first freed cluster hint */
 extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00) */
