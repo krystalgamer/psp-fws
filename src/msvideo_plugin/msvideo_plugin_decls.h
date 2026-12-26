@@ -350,6 +350,135 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+/* read state of one track: mode and speed, then the position (kept twice: the current and the next sample) */
+struct MsvReadMode {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 f14;
+};
+struct MsvReadTrack {
+    u32 timescale;
+    void *table;
+    u32 last;
+    u32 fC;
+    struct Pos {
+        u32 sync;
+        u32 sample;
+        u32 time;
+    };
+    Pos cur;
+    Pos next;
+    s32 f28;
+    s32 playing;
+    s32 f30;
+    u16 h34;
+    u8 pad36[0x12];
+};
+
+/* one video sample to read: its place in the file and how to show it */
+struct MsvVideoSample {
+    s32 sample;
+    s32 size;
+    s32 offset;
+    s32 duration;
+    s32 f10;
+    s32 f14;
+    long f18;
+    long sync;
+    long last;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 fd;
+    s32 time;                   /* in 1/90000 s */
+    s32 f34;
+    s32 f38;
+    long f3C;
+};
+/* the same for audio */
+struct MsvAudioSample {
+    s32 sample;
+    s32 size;
+    s32 offset;
+    s32 duration;
+    s32 codec;                  /* 'mp4a' */
+    s32 f14;
+    long sync;
+    long last;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 fd;
+    s32 time;                   /* in 1/90000 s */
+    s32 f30;
+};
+struct MsvAudioTrack {
+    u32 timescale;
+    void *table;
+    u32 last;
+    MsvReadTrack::Pos cur;
+    MsvReadTrack::Pos next;
+    s32 playing;
+    s32 pad28[2];
+};
+/* the movie being read (0x198 bytes, cleared by func_0002A8E4) */
+struct MsvReader {
+    MsvReadMode mode;
+    MsvReadTrack video;
+    MsvAudioTrack audio;
+    u8 pad90[0x104];
+    s32 fd;
+};
+
+/* one read request for the file thread */
+struct MsvReadReq {
+    s32 fd;
+    s32 offset;
+    s32 size;
+    u8 *buf;
+};
+/* the access unit read by a request */
+struct MsvAu {
+    u8 pad00[0x10];
+    u8 *buf;
+    long size;
+};
+/* header block written in front of the first video sample */
+struct MsvMp4Head {
+    u8 data[0x100];
+    s32 size;
+};
+struct MsvVideoItem {
+    bool b0;
+    bool sync;
+    bool last;
+    bool b3;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 f0C;                    /* 1 after a seek, 2 when trick play ends */
+    s32 f10;
+    long f14;
+    u8 pad18[8];
+    s32 time;
+    MsvAu *au;
+    void *f28;
+    u8 pad2C[0xC];
+};
+struct MsvAudioItem {
+    bool sync;
+    s32 time;
+    s32 f08;
+    u8 pad0C[4];
+    MsvAu *au;
+    void *f14;
+    u8 pad18[4];
+};
+#endif
+#endif
+
+#ifdef __cplusplus
 #ifndef CLASS_00049058_DEFINED
 /* vtable _ZTV14Class_00049058 is data (vptr = label - 8 + 8) */
 class Class_00049058 {
@@ -358,11 +487,14 @@ public:
 #if FW_VERSION == 100
     u8 pad04[0x8C];
     s32 unk90;
-    s32 unk94;
+    MsvReader *reader;
     s32 pad98;
-    MsvPoolQueue q0;
+    MsvPoolQueue q0;            /* video */
     u8 padC0[0x1A0 - sizeof(MsvPoolQueue)];
-    MsvPoolQueue q1;
+    MsvPoolQueue q1;            /* audio */
+    u8 pad25C[0x134];
+    bool first;                 /* the header block is still to be sent */
+    s32 Method_287E0();
 #endif
 };
 #else
@@ -8078,11 +8210,12 @@ s32 func_00028890(s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
 s32 func_00028B6C(Class_00049058 *arg0);
 s32 func_00028C18(Class_00049058 *arg0);
+s32 func_00028C3C(Class_00049058 *arg0, MsvReadReq *req);
 #else
 s32 func_00028B6C(MsvPoolPair *arg0);
 s32 func_00028C18(VideoStateObj *arg0);
-#endif
 s32 func_00028C3C(VideoStateObj *arg0);
+#endif
 s32 func_00028D04(void);
 #if FW_VERSION == 100
 u32 func_00028D38(struct MsvSink *);

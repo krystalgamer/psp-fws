@@ -1339,34 +1339,6 @@ s32 Obj29B9C::Method_29B9C(u32 ts) {
     return 0;
 }
 
-/* read state of one track: mode and speed, then the position (kept twice: the current and the next sample) */
-struct MsvReadMode {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    AvTrickMode mode;
-    AvTrickSpeed speed;
-    s32 f14;
-};
-struct MsvReadTrack {
-    u32 timescale;
-    void *table;
-    u32 last;
-    u32 fC;
-    struct Pos {
-        u32 sync;
-        u32 sample;
-        u32 time;
-    };
-    Pos cur;
-    Pos next;
-    s32 f28;
-    s32 playing;
-    s32 f30;
-    u16 h34;
-    u8 pad36[0x12];
-};
-
 extern "C" {
 s32 func_0002AC40(MsvReadMode *, MsvReadTrack *, s32);
 s32 func_00036294(MsvReadMode *, MsvReadTrack *, s32);
@@ -1621,59 +1593,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035A24);
 #endif
 
 #if FW_VERSION == 100
-/* one video sample to read: its place in the file and how to show it */
-struct MsvVideoSample {
-    s32 sample;
-    s32 offset;
-    s32 size;
-    s32 duration;
-    s32 f10;
-    s32 f14;
-    long f18;
-    long sync;
-    long last;
-    AvTrickMode mode;
-    AvTrickSpeed speed;
-    s32 fd;
-    s32 time;                   /* in 1/90000 s */
-    s32 f34;
-    s32 f38;
-    long f3C;
-};
-/* the same for audio */
-struct MsvAudioSample {
-    s32 sample;
-    s32 offset;
-    s32 size;
-    s32 duration;
-    s32 codec;                  /* 'mp4a' */
-    s32 f14;
-    long sync;
-    long last;
-    AvTrickMode mode;
-    AvTrickSpeed speed;
-    s32 fd;
-    s32 time;                   /* in 1/90000 s */
-    s32 f30;
-};
-struct MsvAudioTrack {
-    u32 timescale;
-    void *table;
-    u32 last;
-    MsvReadTrack::Pos cur;
-    MsvReadTrack::Pos next;
-    s32 playing;
-    s32 pad28[2];
-};
-/* the movie being read (0x198 bytes, cleared by func_0002A8E4) */
-struct MsvReader {
-    MsvReadMode mode;
-    MsvReadTrack video;
-    MsvAudioTrack audio;
-    u8 pad90[0x104];
-    s32 fd;
-};
-
 extern "C" s32 func_0002A2D8(MsvReader *reader, MsvVideoSample *out) {
     s32 info[12];
     MsvReadMode mode;
@@ -1696,8 +1615,8 @@ extern "C" s32 func_0002A2D8(MsvReader *reader, MsvVideoSample *out) {
     if (__builtin_expect(ret != 0, 0)) {
         return 1;
     }
-    out->offset = info[0];
-    out->size = info[1];
+    out->size = info[0];
+    out->offset = info[1];
     out->duration = info[2];
     out->sample = track.cur.sample;
     out->f14 = track.f28 < 0 ? 0 : track.f28;
@@ -1770,8 +1689,8 @@ extern "C" s32 func_00035D10(MsvReader *reader, MsvAudioSample *out) {
         return 1;
     }
     out->sample = track.cur.sample;
-    out->offset = info[0];
-    out->size = info[1];
+    out->size = info[0];
+    out->offset = info[1];
     out->duration = info[2];
     out->codec = 0x6D703461;
     out->f14 = 0;

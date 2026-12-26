@@ -1,5 +1,5 @@
 /* cflags: -Os */
-/* cflags[100]: -Os -freorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
@@ -47,12 +47,12 @@ s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
 
 #if FW_VERSION == 100
 s32 func_00028784(Class_00049058 *arg0) {
-    func_000296D0(arg0->unk94);
+    func_000296D0((Obj2A8E4 *) arg0->reader);
     return 0;
 }
 
 s32 func_000287A4(Class_00049058 *arg0, s32 arg1, s32 arg2) {
-    func_00029D80(arg0->unk94, arg1, arg2);
+    func_00029D80((struct Obj29B9C *) arg0->reader, arg1, arg2);
     return 0;
 }
 
@@ -60,7 +60,120 @@ s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return func_000287A4((Class_00049058 *) arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000287E0);
+extern "C" {
+s32 func_000345E4(MsvPoolQueue *, u32 size, u32 head, u32 tag, u32 delay, void **item, void **buf, void **req);
+s32 func_00029B9C(MsvReader *, u32 time);
+s32 func_0002A2D8(MsvReader *, MsvVideoSample *);
+s32 func_00035D10(MsvReader *, MsvAudioSample *);
+s32 func_000357D0(MsvReader *, s32 mode, u32 speed);
+}
+
+static inline s32 CountFree(MsvPoolQueue *q) {
+    func_000250D4((VideoStateObj *) q->mtx);
+    s32 n = 0;
+    for (MsvPoolNode *node = q->free; node != NULL; node = node->next) {
+        n++;
+    }
+    func_000250F0((VideoStateObj *) q->mtx);
+    return n;
+}
+
+/* fills the free slots of both queues: asks the reader for the next samples and sends the read requests */
+s32 Class_00049058::Method_287E0() {
+    MsvVideoSample v;
+    MsvAudioSample a;
+    MsvVideoItem *video;
+    void *buf;
+    MsvReadReq *req;
+    MsvAudioItem *audio;
+    MsvReadReq *areq;
+    MsvMp4Head *head;
+    s32 seeked = 0;
+    s32 ret;
+    s32 size;
+    s32 total;
+    s32 delay;
+
+    while (CountFree(&q0) != 0) {
+        if ((ret = func_0002A2D8(reader, &v)) == 6) {
+            break;
+        }
+        if (v.mode == AV_TRICK_3 && v.f38 == 1) {
+            seeked = 1;
+            func_00029B9C(reader, v.time);
+            func_000287A4(this, 0, 1);
+            continue;
+        }
+        if (!first) {
+            total = v.size + 0x40;
+            size = v.size;
+        } else {
+            head = (MsvMp4Head *) func_0002A704(reader);
+            total = v.size + head->size + 0x40;
+            size = v.size + head->size;
+        }
+        s32 skip = first ? head->size : 0;
+        delay = 0;
+        if (v.sync) {
+            delay = func_00035F10((MsvMediaInfo *) reader) - v.time;
+        }
+        func_000345E4(&q0, total, skip, v.f14, delay, (void **) &video, &buf, (void **) &req);
+        if (first) {
+            sce_paf_private_memcpy(buf, head, head->size);
+            first = false;
+        }
+        /* this store order was found by a search */
+        video->b0 = v.f18 != 0;
+        video->sync = v.sync;
+        video->time = v.time;
+        video->last = v.last != 0;
+        video->au->size = size;
+        video->f10 = v.f34;
+        video->mode = v.mode;
+        video->b3 = false;
+        video->speed = v.speed;
+        video->au->buf = (u8 *) buf;
+        video->f14 = 1;
+        video->f0C = 0;
+        if (v.mode == AV_TRICK_2 && v.f3C == 1) {
+            video->f0C = 2;
+            func_000357D0(reader, 0, 1);
+            video->speed = AV_SPEED_1;
+            video->mode = AV_TRICK_NONE;
+        }
+        if (seeked) {
+            video->f0C = 1;
+            seeked = 0;
+        }
+        req->fd = v.fd;
+        req->buf = (u8 *) buf + skip;
+        req->offset = v.offset;
+        req->size = v.size;
+        func_00028C3C(this, req);
+    }
+    while (CountFree(&q1) != 0) {
+        if ((ret = func_00035D10(reader, &a)) == 6) {
+            break;
+        }
+        total = a.size + 0x40;
+        delay = 0;
+        if (a.sync) {
+            delay = func_00035F10((MsvMediaInfo *) reader) - a.time;
+        }
+        func_000345E4(&q1, total, 0, a.f14, delay, (void **) &audio, &buf, (void **) &areq);
+        audio->sync = a.sync != 0;
+        audio->au->buf = (u8 *) buf;
+        audio->au->size = a.size;
+        audio->time = a.time;
+        audio->f08 = a.f30;
+        areq->fd = a.fd;
+        areq->offset = a.offset;
+        areq->size = a.size;
+        areq->buf = (u8 *) buf;
+        func_00028C3C(this, areq);
+    }
+    return 0;
+}
 
 s32 func_00028B6C(Class_00049058 *arg0) {
 #else
@@ -122,9 +235,16 @@ s32 func_00028B6C(MsvPoolPair *arg0) {
 
 #if FW_VERSION == 100
 s32 func_00028C18(Class_00049058 *arg0) {
+    func_00030974(arg0->unk90, (s32) arg0->reader);
+    return 0;
+}
+
+s32 func_00028C3C(Class_00049058 *arg0, MsvReadReq *req) {
+    ((MsvQueOwner_30680 *) arg0->unk90)->Post_000309A8((s32) req);
+    return 0;
+}
 #else
 s32 func_00028C18(VideoStateObj *arg0) {
-#endif
     func_00030974(arg0->unk90, arg0->unk94);
     return 0;
 }
@@ -133,6 +253,7 @@ s32 func_00028C3C(VideoStateObj *arg0) {
     func_000309A8(arg0->unk90);
     return 0;
 }
+#endif
 
 extern "C" void func_000247F4(u8 *a0, s32);
 extern "C" s32 func_0003470C(void *, s32);

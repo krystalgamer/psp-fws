@@ -197,6 +197,7 @@ public:
     u32 pad3A4;
     Cx_00064AD8 cond3A8;    /* +0x3A8..+0x3BC */
     s32 Method_283D8(const char *str);
+    s32 Method_287E0();
     void Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4);
     s32 Method_28C5C(void *item, u32 a2, u32 a3);
     s32 Method_338E8(void *item, u32 a2, u32 a3);
@@ -321,7 +322,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 #if FW_VERSION == 100
 extern "C" {
 void func_00033944(Class_00049058 *);
-s32 func_000287E0(Class_00049058 *);
 s32 func_00029B9C(Obj29B9C *, u32);
 s32 func_0003470C(QBuf_49058 *, s32);
 s32 func_000347C4(QBuf_49058 *);
@@ -362,7 +362,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             if (func_00029B9C(p94, f98) == 0) {
                 state36C = 3;
                 func_00033944(this);
-                func_000287E0(this);
+                Method_287E0();
             }
             break;
         case 0:
@@ -387,7 +387,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
                 } else {
                     func_00028B6C(this);
                     state36C = 3;
-                    func_000287E0(this);
+                    Method_287E0();
                     func_00033944(this);
                 }
             }
@@ -441,22 +441,22 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
                 } else {
                     state36C = 3;
                     func_00028B6C(this);
-                    func_000287E0(this);
+                    Method_287E0();
                     func_00033944(this);
                 }
             }
             break;
         case 2:
             func_000287C4(this, arg2, arg3, arg4);
-            func_000287E0(this);
+            Method_287E0();
             break;
         case 5:
             func_0003470C(&buf9C, arg2);
-            func_000287E0(this);
+            Method_287E0();
             break;
         case 6:
             func_0003470C(&buf23C, arg2);
-            func_000287E0(this);
+            Method_287E0();
             break;
         case 8:
             if (buf9C.MarkDone(arg2) == 0) {
@@ -488,7 +488,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
                 } else {
                     func_00028B6C(this);
                     state36C = 3;
-                    func_000287E0(this);
+                    Method_287E0();
                     func_00033944(this);
                 }
             }
@@ -508,7 +508,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
                     func_00028B6C(this);
                     func_000266CC(p90);
                     state36C = 3;
-                    func_000287E0(this);
+                    Method_287E0();
                     func_00033944(this);
                 }
             }
