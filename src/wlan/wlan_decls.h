@@ -98,7 +98,7 @@ typedef struct SceWlanMsg {
     u8 pad5[3];
     u32 cmd;                    /* 0x08 0x8000000x */
     u32 unkC;
-    u32 unk10;
+    void *data;                 /* 0x10 */
     u32 arg;                    /* 0x14 */
     u32 state;                  /* 0x18 bit 0: queued */
 } SceWlanMsg;
@@ -291,6 +291,34 @@ typedef struct {
     u8 unk4A[5];                /* 0x4A */
     u8 unk4F;
 } SceWlanScanInfo;
+
+/* request block of the interface ioctl; the driver fills in the result fields */
+typedef struct SceWlanIfReq {
+    char ifname[0x10];              /* 0x00 */
+    union {
+        s32 value;
+        struct {
+            SceWlanScanInfo *bss;
+            s32 result;
+        } join;
+        struct {
+            u8 pad[0xC];
+            s32 result;
+        } scan;
+        struct {
+            u8 rssi;
+            u8 rate;
+            s16 level;              /* average of the ring entries */
+            u16 unk4;
+            u8 percent;
+        } stat;
+        struct {
+            u32 id;
+            u32 len;
+            void *data;
+        } param;
+    } u;                            /* 0x10 */
+} SceWlanIfReq;
 
 /* WEP-style key slot */
 typedef struct {
@@ -609,7 +637,8 @@ struct SceWlanSoftc {
     u16 unk188;                 /* 0x188 */
     u16 unk18A;                 /* 0x18A */
 #if FW_VERSION < 201
-    u8 unk18C[0x228 - 0x18C];
+    u32 unk18C;                 /* 0x18C */
+    u8 unk190[0x228 - 0x190];
 #else
     u8 unk18C[0x60];
 #endif
@@ -1191,7 +1220,7 @@ extern s32 D_0002EE00;
 extern M2C_UNK func_00003F08;
 
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
-s32 func_00000874(void *ifh, void *m);
+void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
 s32 func_000010E0(SceSize args, void *argp);
 s32 func_00001118(SceSize args, void *argp);
 void func_00001B5C(s32 sw, SceWlanSoftc *sc);

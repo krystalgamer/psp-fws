@@ -425,8 +425,6 @@ err:
     setK1(oldK1);
     return ret;
 }
-
-const u8 D_00013318[8] = { 0x00, 0x02, 0x04, 0x0B, 0x16, 0x00, 0x00, 0x00 };
 #elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDevAttach);
 #endif
@@ -579,7 +577,312 @@ INCLUDE_ASM("nonmatchings/wlan", func_000008A4);
 INCLUDE_RODATA("nonmatchings/wlan", D_00013318);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+/* signal level (0..40) in percent, at least 1 */
+static __inline__ u8 wlanRssiPercent(s16 v) {
+    u8 r;
+
+    if (v <= 0)
+        r = 1;
+    else if (v < 40)
+        r = v * 100 / 40;
+    else
+        r = 100;
+    return r;
+}
+
+/* ioctl of the network interface: checks the state and passes the request to the driver thread;
+   err > 0: answered here, err < 0: refused */
+void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req) {
+    SceWlanSoftc *sc = sceNetGetIfhandleOpt(ifh);
+    s32 err = 0;
+    void *data = req;
+    SceWlanMsg *msg = func_0000840C(sc, sizeof(SceWlanMsg));
+    u32 flags = sc->flags;
+
+    if (flags & 0x200) {
+        switch (cmd) {
+        case 2:
+            cmd = 7;
+            break;
+        case 3:
+            cmd = 8;
+            break;
+        default:
+            err = 0x80410D05;
+            break;
+        case 0x32:
+            if (flags & 4) {
+                err = 0x80410D02;
+            } else if (flags & 1) {
+                err = 0x80410D01;
+            } else if (flags & 8) {
+                err = 0x80410D01;
+            } else {
+                cmd = 0x102;
+            }
+            break;
+        case 0x33:
+            cmd = 0x103;
+            break;
+        case 0x34:
+            if (flags & 2) {
+                err = 0x80410D03;
+                req->u.scan.result = -2;
+                break;
+            }
+            cmd = 2;
+            break;
+        case 0x35:
+            cmd = 5;
+            if (flags & 2) {
+                err = 0x80410D03;
+                req->u.join.result = -2;
+                break;
+            }
+            if (flags & 4) {
+                err = 0x80410D02;
+                req->u.join.result = -3;
+                break;
+            }
+            if (flags & 1) {
+                err = 0x80410D01;
+                req->u.join.result = -4;
+                break;
+            }
+            if (flags & 8) {
+                err = 0x80410D01;
+                req->u.join.result = -5;
+                break;
+            }
+            if (req->u.join.bss->bssType == 1) {
+                if ((req->u.join.bss->unk3E & 3) != 1) {
+                    err = 0x80410D04;
+                    req->u.join.result = -0x65;
+                }
+            } else {
+                if ((req->u.join.bss->unk3E & 3) != 2) {
+                    err = 0x80410D04;
+                    req->u.join.result = -0xC9;
+                }
+            }
+            if ((!(req->u.join.bss->unk3E & 0x10) && sc->unk18C != 0) ||
+                ((req->u.join.bss->unk3E & 0x10) && sc->unk18C == 0)) {
+                err = 0x80410D04;
+                req->u.join.result = -6;
+            }
+            break;
+        case 0x36:
+            cmd = 3;
+            if (flags & 2) {
+                err = 0x80410D03;
+                req->u.join.result = -2;
+                break;
+            }
+            if (flags & 4) {
+                err = 0x80410D02;
+                req->u.join.result = -3;
+                break;
+            }
+            if (flags & 1) {
+                err = 0x80410D01;
+                req->u.join.result = -4;
+                break;
+            }
+            if (flags & 8) {
+                err = 0x80410D01;
+                req->u.join.result = -5;
+                break;
+            }
+            if (req->u.join.bss->bssType == 1) {
+                if ((req->u.join.bss->unk3E & 3) != 1) {
+                    err = 0x80410D04;
+                    req->u.join.result = -0x65;
+                }
+            } else {
+                if ((req->u.join.bss->unk3E & 3) != 2) {
+                    err = 0x80410D04;
+                    req->u.join.result = -0xC9;
+                }
+            }
+            if ((!(req->u.join.bss->unk3E & 0x10) && sc->unk18C == 1) ||
+                ((req->u.join.bss->unk3E & 0x10) && sc->unk18C != 1)) {
+                err = 0x80410D04;
+                req->u.join.result = -6;
+            }
+            break;
+        case 0x37:
+            if (!(sc->flags & 1) && !(sc->flags & 8)) {
+                err = 0x80410D06;
+            }
+            cmd = 0x10C;
+            break;
+        case 0x38:
+            cmd = (flags & 0x800) ? 0x301 : 4;
+            if (!(sc->flags & 1) && !(sc->flags & 8)) {
+                err = 0x80410D06;
+                break;
+            }
+            if (sc->flags & 2) {
+                err = 0x80410D03;
+                req->u.value = -2;
+                break;
+            }
+            if (sc->flags & 4) {
+                err = 0x80410D02;
+                req->u.value = -3;
+                break;
+            }
+            break;
+        case 0x39: {
+            u8 rates[5] = { 0x00, 0x02, 0x04, 0x0B, 0x16 };
+            SceWlanRingEnt *e;
+            s16 n = 0;
+            s16 sum = 0;
+
+            req->u.stat.rssi = sc->unkA3;
+            req->u.stat.rate = rates[sc->unk9C];
+            for (e = sc->ringHead->next; e != sc->ringHead; e = e->next) {
+                if (e->flags & 1) {
+                    sum += e->unk2;
+                    n++;
+                }
+            }
+            if (n > 0) {
+                sum /= n;
+            } else {
+                sum = 0;
+            }
+            req->u.stat.level = sum;
+            req->u.stat.unk4 = sc->unk256;
+            req->u.stat.percent = wlanRssiPercent(req->u.stat.level);
+            err = 1;
+            break;
+        }
+        case 0x3A:
+            if (flags & 2) {
+                req->u.value = 2;
+            } else if (flags & 4) {
+                req->u.value = 3;
+            } else if (flags & 9) {
+                req->u.value = 5;
+            } else if (flags & 0x400) {
+                req->u.value = 4;
+            } else {
+                req->u.value = 1;
+            }
+            err = 1;
+            break;
+        case 0x40:
+            if (flags & 1) {
+                err = 0x80410D01;
+            } else if (flags & 8) {
+                err = 0x80410D01;
+            } else {
+                cmd = 0x10A;
+            }
+            break;
+        case 0x41:
+            cmd = 0x10B;
+            break;
+        case 0x42:
+            cmd = 0x10D;
+            break;
+        case 0x43:
+            cmd = 0x10E;
+            break;
+        case 0x44:
+            /* without bit 3 the command is passed on unchanged */
+            if (flags & 1) {
+                err = 0x80410D01;
+            } else if (flags & 8) {
+                cmd = 0x300;
+            }
+            break;
+        /* the reserved commands and the two parameter commands come last in the source */
+        case 0x3B:
+        case 0x3C:
+        case 0x3D:
+            err = 0x80410D05;
+            break;
+        case 0x3E:
+            data = req->u.param.data;
+            switch (req->u.param.id) {
+            default:
+                err = 0x80410D05;
+                break;
+            case 1:
+                cmd = 0x101;
+                break;
+            case 2:
+                cmd = 0x110;
+                break;
+            case 3:
+                cmd = 0x202;
+                break;
+            case 5:
+                cmd = 0x215;
+                break;
+            case 6:
+                cmd = 0x213;
+                break;
+            case 7:
+                cmd = 0x211;
+                break;
+            case 8:
+                cmd = 0x204;
+                break;
+            case 10:
+                cmd = 0x400;
+                break;
+            }
+            break;
+        case 0x3F:
+            data = req->u.param.data;
+            switch (req->u.param.id) {
+            default:
+                err = 0x80410D05;
+                break;
+            case 2:
+                cmd = 0x111;
+                break;
+            case 3:
+                cmd = 0x201;
+                break;
+            case 5:
+                cmd = 0x214;
+                break;
+            case 6:
+                cmd = 0x212;
+                break;
+            case 7:
+                cmd = 0x210;
+                break;
+            case 8:
+                cmd = 0x203;
+                break;
+            case 9:
+                cmd = 0x220;
+                break;
+            }
+            break;
+        }
+    } else {
+        err = 0x80410D0E;
+    }
+    if (err == 0) {
+        msg->cmd = cmd;
+        msg->data = data;
+        sceKernelSendMbx(sc->mbx, msg);
+    } else if (err > 0) {
+        func_000067B8(sc, msg);
+        sceNetSendIfEvent(ifh, 3, 0);
+    } else {
+        func_000067B8(sc, msg);
+        sceNetSendIfEvent(ifh, 4, err);
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan", func_00000874);
 #endif
 
@@ -2851,7 +3154,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00006FD8);
 #if FW_VERSION < 152
 #if FW_VERSION == 100
 s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg) {
-    SceWlanBssParam *in = (SceWlanBssParam *)msg->unk10;
+    SceWlanBssParam *in = msg->data;
     SceWlanJoinCfg *cfg;
     u32 preamble;
     s32 ret;
@@ -2915,7 +3218,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00005688);
 
 #if FW_VERSION == 100
 s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {
-    SceWlanBssParam *in = (SceWlanBssParam *)msg->unk10;
+    SceWlanBssParam *in = msg->data;
     SceWlanAdhocCfg *cfg;
     u32 preamble;
     s32 ret;
@@ -3028,7 +3331,7 @@ typedef struct {
 } SceWlanInfraCfg;
 
 s32 func_00005C88(SceWlanSoftc *sc, SceWlanMsg *msg) {
-    SceWlanInfraParam *in = (SceWlanInfraParam *)msg->unk10;
+    SceWlanInfraParam *in = msg->data;
     SceWlanInfraCfg *cfg;
     u32 preamble;
     s32 ret;
