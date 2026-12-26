@@ -5567,7 +5567,7 @@ void func_000011A0(void);
 M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);
 void func_00001250(void);
 void func_00001270(void);
-void func_000012F0(s32 arg0, s32 arg1);
+void func_000012F0(void *arg0, const u16 *arg1);
 void func_00001310(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00001340(s32 arg0, s32 arg1);

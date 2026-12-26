@@ -65,7 +65,7 @@
   "func_000011C4": "M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);",
   "func_00001250": "void func_00001250(void);",
   "func_00001270": "void func_00001270(void);",
-  "func_000012F0": "void func_000012F0(s32 arg0, s32 arg1);",
+  "func_000012F0": "void func_000012F0(void *arg0, const u16 *arg1);",
   "func_00001310": "void func_00001310(s32 arg0, s32 arg1);",
   "func_00001340": "void func_00001340(s32 arg0, s32 arg1);",
   "func_00001390": "void func_00001390(void);",
