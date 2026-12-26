@@ -128,8 +128,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00028D38);
 #endif
 
 #if FW_VERSION == 100
-void func_00028D38(VideoStateObj *arg0) {
-    func_00035F00(arg0->unk94);
+u32 func_00028D38(MsvSink *sink) {
+    return func_00035F00(sink->unk94);
 }
 #endif
 

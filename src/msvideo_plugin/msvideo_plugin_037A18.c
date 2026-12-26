@@ -181,21 +181,14 @@ s32 func_0003848C(void **arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000384CC(s32 **a0, s32 *a1) {
-    s32 r = 0x80610103;
-    s32 *out = a1;
-    if (a0 == 0 || a1 == 0) {
-    } else {
-        s32 *p = *a0;
-        r = 0;
-        a1 = (s32 *)p[2];
-        register s32 x __asm__("$3") = p[0]; /* stand-in */
-        register s32 y __asm__("$4") = a1[0]; /* stand-in */
-        out[0] = x;
-        out[1] = y;
-        out[2] = a1[1];
+extern "C" s32 func_000384CC(AvcDecoder *decoder, AvcPicture *out) {
+    if (decoder == NULL || out == NULL) {
+        return 0x80610103;
     }
-    return r;
+    out->detail = decoder->frame->detail;
+    out->width = decoder->frame->size->width;
+    out->height = decoder->frame->size->height;
+    return 0;
 }
 #endif
 

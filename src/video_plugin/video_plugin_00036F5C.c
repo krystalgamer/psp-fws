@@ -493,6 +493,7 @@ s32 func_00037A4C(u8 *a) { u8 *p = a + 0x58; ((void (*)(u8 *))func_0002C600)(p);
 // symbol: func_00037A98
 
 /* choose the picture to show at this vblank; called once per frame by the owner */
+/* The order of the out->... stores differs between otherwise equal blocks: it was found by a search, it is not evidence of the original order. */
 s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
     mtx58.Lock();
     if (m60 == VID_STOPPED) {
