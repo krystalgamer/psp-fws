@@ -820,7 +820,7 @@ extern s32 D_00061FE8;
 /* player callback: keep the event and flag what func_0001D94C has to report */
 extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     MusicPlayerEvent ev = *arg0;
-    const MusicPlayerEvent *p = &ev;
+    const MusicPlayerEvent *p = &ev; /* the original reads the copy both directly and through a pointer */
     s32 code;
     s32 err;
     s32 sp[4];

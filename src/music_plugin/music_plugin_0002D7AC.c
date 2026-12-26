@@ -2587,6 +2587,7 @@ s32 Class_00062130_b3::Method_32768(s32 flags) {
                             if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
                                 Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
                                 func_0003B1B0(track);
+                                /* tested through a flag: a direct test of track does not match */
                                 bool created = track != 0;
                                 if (created) {
                                     func_0001A128(track, name);
