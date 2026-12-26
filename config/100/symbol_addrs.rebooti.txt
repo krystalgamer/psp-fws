@@ -74,3 +74,5 @@ sceSysregSpiIoEnable = 0x000126EC; // type:func
 sceSysregSpiIoDisable = 0x00012730; // type:func
 sceSysregGpioIoEnable = 0x00012774; // type:func
 sceSysregGpioIoDisable = 0x00012790; // type:func
+D_00017228 = 0x00017228; // size:0x58
+D_000173A4 = 0x000173A4; // size:0x68
