@@ -624,7 +624,69 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E42C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+/* Appends the 13 characters of a long-name entry to out, converted to the 8-bit code set. */
+static inline s32 isEndOfName(const u8 *p) {
+    return p[0] == 0 && p[1] == 0;
+}
+
+void func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done) {
+    u8 mb[2];
+    u8 buf[0x100];
+    u8 *start;
+    s32 len;
+    s32 n;
+    s32 i;
+    u8 *base;
+
+    len = func_00004E68(out);
+    if (func_0000A7C0(out) != 0 && *out == 5) {
+        *out = 0xE5;
+    }
+    func_00007718(buf, out, len);
+    start = out;
+    func_0000793C(start, 0, 0x100);
+    base = ent;
+    n = len;
+    for (i = 0; i < 13; i++) {
+        u8 lo;
+        u8 hi;
+
+        ent = base + D_00024BE0[i];
+        if (isEndOfName(ent)) {
+            break;
+        }
+        lo = ent[0];
+        hi = ent[1];
+        func_0001A620(lo, hi, &mb[0], &mb[1]);
+        func_0001A620(lo, hi, &mb[0], &mb[1]); /* called twice in the original */
+        if (mb[1] == 0) {
+            if (mb[0] < 0x7B && lower == 0) {
+                *out++ = func_00004BBC(mb[0]);
+            } else {
+                *out++ = mb[0];
+            }
+            n++;
+        } else {
+            if (mb[0] == 0xE5 && i == 0) {
+                mb[0] = 5;
+            }
+            *out++ = mb[0];
+            *out++ = mb[1];
+            n += 2;
+        }
+    }
+    if (n < 0x100 && *done == 0) {
+        func_00007718(out, buf, len);
+        out[len] = 0;
+    } else {
+        *start = 0;
+        *done = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000070E0);
+#endif
 #endif
 
 #if FW_VERSION == 100
