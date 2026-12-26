@@ -4,6 +4,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
+#include "music_plugin_playlist.h"
 
 extern "C" void Job_Cancel2(s32, s32);
 extern s32 D_00061DE4;
@@ -29,7 +30,10 @@ struct Slot6Obj {
 };
 struct Ops61E08 {
     s32 (*fn0)(s32);
-    s32 f4, f8, fC, f10, f14;
+    s32 f4, f8;
+    void (*fnC)(s32, s32);
+    s32 (*fn10)(s32);
+    s32 (*fn14)(s32);
     void (*fn18)(s32);
     void *f1C;
     void (*fn20)(s32, s32, float);
@@ -4617,7 +4621,173 @@ extern "C" void func_0000F150(s32 item) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F150);
 #endif
 
+#if FW_VERSION == 100
+extern u8 D_00061E2E;
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
+
+/* position of a list entry in its parent list; long, not s32: the loads through
+ * it are scheduled before the store to D_000613D0 */
+typedef long EntryIndex;
+struct IdIter {
+    const EntryIndex *p;
+    IdIter(const EntryIndex *q) : p(q) {}
+    ~IdIter() {}
+    IdIter operator--(int) { IdIter t(*this); p--; return t; }
+    IdIter &operator+=(s32 n) { p += n; return *this; }
+    IdIter operator+(s32 n) const { IdIter t(*this); return t += n; }
+    bool operator!=(const IdIter &o) const { return p != o.p; }
+    bool operator>(const IdIter &o) const { return p > o.p; }
+    const EntryIndex &operator*() const { return *p; }
+};
+static inline IdIter IdsBegin(const TrackIds &ids) { return IdIter((const EntryIndex *) ids.At(0)); }
+static inline IdIter IdsEnd(const TrackIds &ids) { return IdIter((const EntryIndex *) ids.At(ids.arr.count)); }
+/* the root a node belongs to, the node itself if it is a root */
+static inline s32 GetRootNode(s32 node) {
+    s32 parent = (s32) ((Class_0005CF20 *) node)->unkC;
+    return parent != 0 ? (s32) func_00013858((void *) parent) : node;
+}
+
+/* leave the player: open the lists on the way to the track that is playing */
+extern "C" void func_0000F394(void) {
+    const float t = 200.0f;
+    D_00061E48->FindChild(D_0005C0C4, 0)->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_00061E48->FindChild(D_0005C0DC, 0)->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    if (D_00061E3C != 0) {
+        D_00061E3C->HideDelete();
+        D_00061E3C = 0;
+    }
+    paf::PhXmItem *icon = WIDGET_CAST_2840(paf::PhXmItem, D_00061E48->FindChild(D_0005C124, 0));
+    icon->SetVisible(1, 0.0f);
+    icon->PlayerEnd(t, 0.0f);
+    icon->KillTimerCB(3);
+    WgtVirtC63C *text = (WgtVirtC63C *) D_00061E48->FindChild(D_0005C140, 0);
+    text->vB0(WStrC63C((const u16 *) D_000021EC), 1);
+    text->vB0(WStrC63C((const u16 *) D_000021EC), 2);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::Infobar_Close();
+    D_00061E2D = 0;
+    D_00061E2E = 0;
+    D_00061E2F = 0;
+    D_00061E30 = 0;
+    func_0000A24C();
+    D_00061DFC->PageActivate(D_0005B8AC);
+
+    TrackIds path;
+    s32 track = func_00016774(D_00061E34, D_00061E20, D_00061E24);
+    s32 node = track;
+    while (node != GetRootNode(node)) {
+        s32 parent = func_0001689C(D_00061E34, node);
+        s32 count = func_000166C4(D_00061E34, parent);
+        for (s32 i = 0; i < count; i++) {
+            if (func_00016850(D_00061E34, parent, i) == node) {
+                func_00013598(&path.arr, &i);
+                node = parent;
+                break;
+            }
+        }
+    }
+    D_00061E14 = node;
+    D_000613D0 = 0;
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(1));
+    switch (func_00014020((void *) D_00061E14)) {
+    case 2:
+        list->SetItemType(4, 0xFFFF);
+        scePaf_98A6C193(
+            list,
+            D_00061E00->GetTexture((const char *)&D_0000206C),
+            D_00061E00->GetTexture(D_000020AC),
+            vec4(-26.0f, 26.0f, 0.0f, 1.0f),
+            vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+            0x3C, 0x1E
+        );
+        ((vec4 *)D_00061D20)[0] = vec4(-104.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[1] = vec4(-190.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[2] = vec4(-276.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[3] = vec4(-130.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[4] = vec4(-50.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[9] = vec4(-50.0f, 0.0f, 0.0f, 1.0f);
+        D_00061358 = 1;
+        D_0006135C = 6;
+        D_00061E08->fnC(2, D_00061E08->fn14(2));
+        break;
+    case 1:
+        list->SetItemType(5, 0xFFFF);
+        scePaf_98A6C193(
+            list,
+            D_00061E00->GetTexture((const char *)&D_0000206C),
+            D_00061E00->GetTexture(D_000020AC),
+            vec4(-26.0f, 46.0f, 0.0f, 1.0f),
+            vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+            0x3C, 0x1E
+        );
+        ((vec4 *)D_00061D20)[0] = vec4(-154.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[1] = vec4(-184.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[2] = vec4(-280.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[3] = vec4(-150.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[4] = vec4(-47.0f, 0.0f, 0.0f, 1.0f);
+        ((vec4 *)D_00061D20)[9] = vec4(-17.0f, 0.0f, 0.0f, 1.0f);
+        D_00061358 = 2;
+        D_0006135C = 7;
+        D_00061E08->fnC(2, D_00061E08->fn10(2));
+        break;
+    }
+
+    for (IdIter it = IdsEnd(path); it != IdsBegin(path);) {
+        it--;
+        list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+        list->SetOtherLabelAlpha(1.0f, 0.0f, 0.0f);
+        list->PlayerEnd(0.0f);
+        list->SetItemNum(func_000166C4(D_00061E34, D_00061E14));
+        if (*it > 0) {
+            list->Redraw(*it);
+        }
+        if (it > IdsBegin(path)) {
+            func_0000370C(list);
+            list->SelectIn(0.0f, 48.0f, 6.0f);
+            if (it > IdsBegin(path) + 1) {
+                list->SetPos(D_00061D20[D_000613D0].pos2);
+            } else {
+                list->SetPos(D_00061D20[D_000613D0].pos1);
+                list->SetAnim(0x1000003, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+            D_00061E14 = func_00016850(D_00061E34, D_00061E14, *it);
+            D_000613D0++;
+            D_00061E18 = *it;
+        } else {
+            list->FocusIn(0.0f);
+            list->SetFocus(NULL, false);
+            list->SetPos(D_00061D20[D_000613D0].pos0);
+            list->SetVisible(1, 1.0f);
+            list->PlayerStart(0.0f);
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->PlayerEnd(t);
+            list->SetOtherItemAlpha(1.0f, t, 0.0f);
+            if (func_00013EA0(track) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *) track, 0, 0x40);
+                func_0000ECC8((ItemECC8 *) track, list, *it, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+                    float w = (float) sp->w;
+                    float h = (float) sp->h;
+                    vec4 sz1(w, h, 0.0f, 1.0f);
+                    vec4 sz2(w * 0.53125f, h * 0.53125f, 0.0f, 1.0f);
+                    list->IconSize(*it, sz1, 0.0f, 0.0f);
+                    list->IconSize(*it, sz2, t, 0.0f);
+                }
+            }
+        }
+    }
+
+    D_00061E08->fn18(D_00061358);
+    if (D_000613D0 > 0) {
+        D_00061E08->fn18(4);
+    }
+    D_00061E08->fn18(0xA);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F394);
+#endif
 
 #if FW_VERSION == 100
 #define WIDGET_CAST_101A8(T, expr) WIDGET_CAST_2840(T, expr)
@@ -4792,6 +4962,7 @@ struct Param10C84 {
 
 extern "C" {
 extern u8 D_00061E2E;
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 extern s32 D_00061E20;
 extern s32 D_00061E24;
 extern s32 D_00061E28;
