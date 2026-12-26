@@ -106,9 +106,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004F00);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004564);
-
 extern "C" s32 func_00004380(VideoStateObj *);
+extern "C" void func_00004C64(s32 *);
+extern "C" void func_00004CCC(char *);
+
+/* the last step is repeated in each arm: reproduces the original source */
+extern "C" void func_00004564(MsvPlayerCtrl *player) {
+    s32 state = func_00004380((VideoStateObj *)player);
+    if (state == 2) {
+        func_00005420((s32)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+        }
+        return;
+    } else if (state == 0) {
+        if (func_00003E90(player)) {
+            func_00004CCC((char *)player);
+            player->unk38 = 2;
+        } else {
+            func_00004C64((s32 *)player);
+            if (player->unk14 != 0) {
+                func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+            }
+            return;
+        }
+    } else {
+        func_00005420((s32)player);
+        func_00004C64((s32 *)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+        }
+        return;
+    }
+    if (player->unk14 != 0) {
+        func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+    }
+}
+
 extern "C" void func_00004720(void *, s32, s32);
 struct V460C {
     void *f0[0x49];
