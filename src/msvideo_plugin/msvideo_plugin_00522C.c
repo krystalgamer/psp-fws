@@ -9365,8 +9365,7 @@ s32 func_00013BB0(struct Unk_vt_func_00013BB0_arg0 **arg0) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00013C0C(s32 a0, u8 arg1) {
-    void **arg0 = (void **)a0;
+extern "C" s32 func_00013C0C(void **arg0, u8 arg1) {
     typedef void (*F0)(void *);
     typedef s32 (*F1)(void *, s32);
     ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);
@@ -9430,8 +9429,7 @@ s32 func_00013CD4(struct Unk_vt_func_00013CD4_arg0 **arg0, M2C_UNK arg1) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00013D38(s32 a0, u8 arg1) {
-    void **arg0 = (void **)a0;
+extern "C" s32 func_00013D38(void **arg0, u8 arg1) {
     typedef void (*F0)(void *);
     typedef s32 (*F1)(void *, s32);
     ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);

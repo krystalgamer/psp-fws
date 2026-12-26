@@ -3818,9 +3818,9 @@ s32 func_0001FFBC(MsvAvFilter *arg0) {
 
     temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return temp_v0->width;
+        return temp_v0->unk04;
     }
-    return arg0->width;
+    return arg0->f94;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
@@ -3828,9 +3828,9 @@ s32 func_0001FFD8(MsvAvFilter *arg0) {
 
     temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return temp_v0->height;
+        return temp_v0->unk08;
     }
-    return arg0->height;
+    return arg0->f98;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001FFF4);

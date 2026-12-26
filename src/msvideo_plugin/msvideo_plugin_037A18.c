@@ -1,7 +1,8 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags[150]: -Os */
-/* cflags[100,103]: -Os */
+/* cflags[100]: -O2 */
+/* cflags[103]: -Os */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -80,7 +81,59 @@ extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
 #endif
 
+#if FW_VERSION == 100
+/* sceVideocodec / sceMpegBaseCsc parameters, built at work + 0x180 */
+struct CodecParam38274 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 type;
+    s32 pad14[7];
+};
+
+/* head of the caller's work memory */
+struct CodecWork38274 {
+    void *codec;
+    void *csc;
+    CodecParam38274 *param;
+};
+
+extern "C" s32 func_0003877C(void *codec, CodecParam38274 *param, void *csc);
+
+/* work holds an address in an integer: reproduces the original source */
+extern "C" s32 func_00038274(void **handle, u32 work, u32 size, s32 a3, s32 a4, s32 a5, s32 a6) {
+    CodecWork38274 *head = (CodecWork38274 *)work;
+    if (handle == NULL || head == NULL) {
+        return 0x80610103;
+    }
+    if (size == 0 || a3 == 0 || a4 == 0 || a5 == 0) {
+        return 0x806101FE;
+    }
+    sce_paf_private_memset(head, 0, size);
+    *handle = (void *)work;
+    work = ((work + 0x4B) >> 6) << 6;   /* past the head, 0x40-aligned */
+    u32 base = work;
+    head->codec = (void *)base;
+    work += 0x80;
+    head->csc = (void *)work;
+    CodecParam38274 *param = (CodecParam38274 *)(work = base + 0x180);
+    param->unk00 = a3;
+    param->unk04 = a4;
+    param->unk08 = a5;
+    work = a6;                          /* variable reused: reproduces the original source */
+    param->unk0C = work;
+    param->type = 1;
+    head->param = param;
+    func_00038660((s32)base, (s32)param, (s32)head->csc);
+    if (func_0003877C(head->codec, param, head->csc) != 0) {
+        return 0x80618006;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000383A8);
 #endif
@@ -192,7 +245,76 @@ s32 func_00038514(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct CodecFrame38554 {
+    s32 pad00[12];
+    u32 width;              /* 0x30 */
+    u32 height;             /* 0x34 */
+    u32 pad38[7];
+    u8 *y;                  /* 0x54 */
+    u8 *cb;
+    u8 *cr;
+};
+
+struct CodecBuf38554 {
+    s32 pad00[4];
+    CodecFrame38554 *frame; /* 0x10 */
+};
+
+struct CscParam38554 {
+    u32 pad00[3];
+    u32 stride;             /* 0xC: pixels */
+};
+
+struct CodecCtx38554 {
+    CodecBuf38554 *buf;
+    s32 unk4;
+    CscParam38554 *csc;
+};
+
+/* sceMpegBaseCscVme argument */
+struct CscInfo38554 {
+    s32 mbHeight;
+    s32 mbWidth;
+    s32 unk08;
+    s32 unk0C;
+    u8 *y0;
+    u8 *y1;
+    u8 *cb0;
+    u8 *cr0;
+    u8 *cb1;
+    u8 *cr1;
+};
+
+extern "C" s32 sceMpegBaseCscVme(void *rgb0, void *rgb1, s32 width, CscInfo38554 *info);
+
+extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb) {
+    if (handle == NULL || rgb == NULL) {
+        return 0x80610103;
+    }
+    CodecFrame38554 *frame = (*handle)->buf->frame;
+    CscParam38554 *param = (*handle)->csc;
+    CscInfo38554 info;
+    u32 offset;
+    u8 *rgb1 = rgb + param->stride * (frame->height >> 1) * 4;
+    u8 *y = frame->y;
+    info.mbWidth = (frame->width >> 4) + 2;
+    info.mbHeight = frame->height >> 4;
+    info.unk08 = 0;
+    info.unk0C = 1;
+    u8 *cb = frame->cb;
+    u8 *cr = frame->cr;
+    info.y0 = y;
+    offset = (frame->width + 32) * (frame->height >> 1);
+    info.y1 = y + offset;
+    offset = ((frame->width >> 1) + 16) * (frame->height >> 2);
+    info.cb0 = cb;
+    info.cr0 = cr;
+    info.cb1 = cb + offset;
+    info.cr1 = cr + offset;
+    return sceMpegBaseCscVme(rgb, rgb1, param->stride, &info) >= 0 ? 0 : 0x80618006;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038554);
 #endif
 

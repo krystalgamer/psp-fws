@@ -339,7 +339,7 @@ void func_00012C68(s32 arg0) {
     func_000102C0(arg0 - 0x38);
 }
 
-void func_00012C84(s32 a, u8 b) { func_00013C0C(a - 0x38, b); }
+void func_00012C84(s32 a, u8 b) { func_00013C0C((void **)(a - 0x38), b); }
 
 void func_00012CA4(s32 arg0, s32 arg1) {
     func_00010380(arg0 - 0x38, arg1);
@@ -349,7 +349,7 @@ void func_00012CC0(s32 arg0, s32 arg1) {
     func_000103E0(arg0 - 0x38, arg1);
 }
 
-void func_00012CDC(s32 a, u8 b) { func_00013D38(a - 0x38, b); }
+void func_00012CDC(s32 a, u8 b) { func_00013D38((void **)(a - 0x38), b); }
 
 void func_00012CFC(s32 arg0, s32 arg1, s32 arg2) {
     func_000104A4(arg0 - 0x38, arg1, arg2);
