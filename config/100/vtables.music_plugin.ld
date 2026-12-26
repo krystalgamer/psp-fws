@@ -346,3 +346,4 @@ func_00043F6C = _ZN14Class_0005FB0012Method_43F6CEP11Mp3FrameOut;
 _ZN9Mp3Reader11GetDurationEPiPj = func_0004DAB0;
 _ZN9Mp3Reader13GetSampleRateEPtPj = func_0004DD94;
 _ZN9Mp3Reader15GetFrameSamplesEPtPj = func_0004DE70;
+func_0002AA24 = _ZN14Class_0005DE9012Method_2AA24Ei;

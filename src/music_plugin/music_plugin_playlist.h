@@ -9,6 +9,12 @@ extern "C" s32 func_000367B4(Class_0005E718 *list, Arr_00013558 *ids);
 extern "C" const char *func_0001B66C(void *path, const char *name);
 extern "C" s32 func_0001A128(Class_0005CF20 *node, const char *path);
 extern "C" s32 func_0001A66C(Class_0005CF20 *parent, Class_0005CF20 *child);
+/* reader of the disc's track lists (/UMD_AUDIO); a file has tables of entries */
+extern "C" s32 func_0002CCF0(Class_0005E058 *file, const char *path);
+extern "C" s32 func_0002D258(Class_0005E058 *file);
+extern "C" s32 func_0002D41C(Class_0005E058 *file, u32 tag, Class_0005E7F8 **table, s32 pos);
+extern "C" s32 func_0002D67C(Class_0005E058 *file, u32 tag, s32 index);
+extern "C" Class_0005E078 *func_0002D7AC(Class_0005E058 *file, s32 pos);
 
 /* holds the semaphore of the device while one of its files is read */
 struct DeviceLock {

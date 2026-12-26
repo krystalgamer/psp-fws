@@ -1921,11 +1921,6 @@ extern "C" s32 func_000363AC(void *arg0);
 #if FW_VERSION == 100
 extern "C" void func_000322B4(void *, s32);
 extern "C" {
-s32 func_0002CCF0(Class_0005E058 *file, const char *path);
-s32 func_0002D258(Class_0005E058 *file);
-s32 func_0002D41C(Class_0005E058 *file, u32 tag, u32 *pos, s32 arg3);
-s32 func_0002D67C(Class_0005E058 *file, u32 tag, s32 index);
-Class_0005E078 *func_0002D7AC(Class_0005E058 *file, s32 pos);
 s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
 }
 /* a text of 0x80 bytes, always terminated */
@@ -1985,8 +1980,8 @@ s32 Class_0005E500_2::Method_31164() {
         if (ret < 0) {
             return ret;
         }
-        u32 pos = 0;
-        ret = func_0002D41C(&info, 'CNFB', &pos, 0);
+        Class_0005E7F8 *table = 0;
+        ret = func_0002D41C(&info, 'CNFB', &table, 0);
         if (ret < 0) {
             return ret;
         }
