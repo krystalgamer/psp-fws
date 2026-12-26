@@ -1723,10 +1723,15 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000449D8 is data (vptr = label - 8 + 8) */
 class Class_00044AA8;
+/* first and last button of a row of the control panel */
+struct PanelRow { s32 lo; s32 hi; };
+struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };
 class Class_000449D8 : public paf::PhWidget {
 public:
 #if FW_VERSION == 100
-    u8 pad_w[0x460 - sizeof(paf::PhWidget)];
+    u8 pad_w[0x338 - sizeof(paf::PhWidget)];
+    PanelNav nav[18];
+    u8 pad458[8];
     Class_00044AA8 *btns[19];
     paf::PhText *label;
     u32 m4B0;
@@ -1742,10 +1747,11 @@ public:
     u8 b508;
     bool b509;
     u8 pad50A[2];
-    s32 m50C;
+    float m50C;                 /* x of the selected button */
     s32 m510;
     u8 pad514[0xC];
     Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);
+    void Method_33178();
 #endif
     virtual ~Class_000449D8();
 };
@@ -1772,13 +1778,13 @@ public:
     VWStr44AA8 str334;
     bool b340;
     u8 pad341[3];
-    s32 f344;
+    float f344;                 /* x of the border to the button on the left */
     s32 idx348;
     s32 pad34C;
     Class_00044AA8(paf::PhWidget *parent, paf::PhAppear *app, s32 idx)
         : PhButton(parent, app), str334() {
         b340 = false;
-        f344 = 0;
+        f344 = 0.0f;
         idx348 = idx;
     }
 #endif

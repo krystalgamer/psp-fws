@@ -1768,8 +1768,8 @@
     "Class_00044780": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044780 is data (vptr = label - 8 + 8) */\nclass Class_00044780 {\npublic:\n    virtual ~Class_00044780();\n};\n#endif",
     "Class_00044818": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044818 is data (vptr = label - 8 + 8) */\nclass Class_00044818 {\npublic:\n    virtual ~Class_00044818();\n};\n#endif",
     "Class_00044830": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044830 is data (vptr = label - 8 + 8) */\nclass Class_00044830 {\npublic:\n    virtual ~Class_00044830();\n};\n#endif",
-    "Class_000449D8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000449D8 is data (vptr = label - 8 + 8) */\nclass Class_000449D8 : public paf::PhWidget {\npublic:\n    virtual ~Class_000449D8();\n};\n#endif",
-    "Class_00044AA8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044AA8 is data (vptr = label - 8 + 8) */\nclass Class_00044AA8 : public paf::PhButton {\npublic:\n    virtual ~Class_00044AA8();\n};\n#endif",
+    "Class_000449D8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000449D8 is data (vptr = label - 8 + 8) */\nclass Class_000449D8 : public paf::PhWidget {\npublic:\n#if FW_VERSION == 100\n    u8 pad_w[0x338 - sizeof(paf::PhWidget)];\n    PanelNav nav[18];\n    u8 pad458[8];\n    Class_00044AA8 *btns[19];\n    paf::PhText *label;\n    u32 m4B0;\n    float m4B4;\n    float m4B8;\n    s32 m4BC;\n    vec4 c4C0;\n    vec4 c4D0;\n    vec4 c4E0;\n    vec4 c4F0;\n    s32 m500;\n    s32 m504;\n    u8 b508;\n    bool b509;\n    u8 pad50A[2];\n    float m50C;                 /* x of the selected button */\n    s32 m510;\n    u8 pad514[0xC];\n    Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear);\n    void Method_33178();\n#endif\n    virtual ~Class_000449D8();\n};\n#endif",
+    "Class_00044AA8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044AA8 is data (vptr = label - 8 + 8) */\nclass Class_00044AA8 : public paf::PhButton {\npublic:\n#if FW_VERSION == 100\n    u8 pad_b[0x334 - sizeof(paf::PhButton)];\n    VWStr44AA8 str334;\n    bool b340;\n    u8 pad341[3];\n    float f344;                 /* x of the border to the button on the left */\n    s32 idx348;\n    s32 pad34C;\n    Class_00044AA8(paf::PhWidget *parent, paf::PhAppear *app, s32 idx)\n        : PhButton(parent, app), str334() {\n        b340 = false;\n        f344 = 0.0f;\n        idx348 = idx;\n    }\n#endif\n    virtual ~Class_00044AA8();\n};\n#endif",
     "Class_00044D80": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044D80 is data (vptr = label - 8 + 8) */\nclass Class_00044D80 : public Class_00042AE0 {\npublic:\n    virtual ~Class_00044D80();\n};\n#endif",
     "Class_00044DF0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044DF0 is data (vptr = label - 8 + 8) */\nclass Class_00044DF0 : public Class_00042AE0 {\npublic:\n    virtual ~Class_00044DF0();\n};\n#endif",
     "Class_00044DF0_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00044DF0_2 is data (vptr = label - 8 + 8) */\nclass Class_00044DF0_2 : public Class_00042AE0 {\npublic:\n    u8 pad4[0x1C];\n    s32 unk20;\n    Class_00044DF0_2(s32 arg1);\n    virtual ~Class_00044DF0_2();\n};\n#endif",
@@ -1912,7 +1912,9 @@
     "HdlInfo10": "struct HdlInfo10 { s32 f0, f4, f8, fC; long f10; };",
     "HdlInfo12": "struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[0x1F]; };",
     "Out1FC64": "struct Out1FC64 { s32 f0, f4, f8, fC; long f10; long f14; s32 f18, f1C, f20, f24; };",
-    "Out20308": "struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };"
+    "Out20308": "struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };",
+    "PanelRow": "struct PanelRow { s32 lo; s32 hi; };",
+    "PanelNav": "struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };"
   },
   "vars": {
     "D_000022F8": "extern M2C_UNK D_000022F8;",
