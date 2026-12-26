@@ -1817,7 +1817,62 @@ INCLUDE_ASM("nonmatchings/usb", func_000030D4);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+/* create the software FIFO pool and give every endpoint its buffers */
+s32 func_0000305C(void) {
+    u32 count = 1;
+    u32 ptr;
+    s32 i;
+    u32 sz;
+    u32 total = ((g_usbbdHw.unk168[0].unk4 - 1) | 0x3F) + 1;
+    for (i = 1; i < 9; i++) {
+        sz = g_usbbdHw.unk168[i].unk4;
+        if (sz != 0) {
+            sz <<= 4;
+            count += 16;
+            if (sz > 0xCC0) {
+                sz = 0xCC0;
+            }
+            sz = ((sz - 1) | 0x3F) + 1;
+            g_usbbdHw.unk168[i].unk4 = sz;
+            total += sz;
+        }
+    }
+    total += count * 8;
+    g_usbbdHw.fpl = sceKernelCreateFpl("SceUsbSoftwareFIFO", 1, 0x100, total, 1, NULL);
+    if (g_usbbdHw.fpl < 0) {
+        Kprintf("usbbd ERROR : cannot create FPL to SW FIFO\n");
+        return 0x80243004;
+    }
+    if (sceKernelTryAllocateFpl(g_usbbdHw.fpl, (void **)&ptr) < 0) {
+        Kprintf("usbbd ERROR : cannot allocate memory to SW FIFO\n");
+        if (sceKernelDeleteFpl(g_usbbdHw.fpl) < 0) {
+            Kprintf(D_00009D20);
+        }
+        return 0x80243004;
+    }
+    for (i = 0; i < 9; i++) {
+        sz = g_usbbdHw.unk168[i].unk4;
+        if (sz != 0) {
+            g_usbbdHw.unk168[i].unk0 = ptr;
+            ptr += sz;
+        }
+    }
+    g_usbbdHw.unk168[0].unk10 = (u32 *)ptr;
+    ptr += 8;
+    for (i = 1; i < 9; i++) {
+        if (g_usbbdHw.unk168[i].unk4 != 0) {
+            g_usbbdHw.unk168[i].unk10 = (u32 *)ptr;
+            ptr += 0x80;
+        }
+    }
+    sceSysregUsbClkEnable(1);
+    sceSysregUsbBusClockEnable();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_0000305C);
+#endif
 #endif
 
 #if FW_VERSION == 282
