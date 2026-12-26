@@ -455,9 +455,9 @@ s32 func_0001FFBC(MsvAvFilter *arg0) {
 
     temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return temp_v0->width;
+        return temp_v0->unk04;
     }
-    return arg0->width;
+    return arg0->f94;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
@@ -465,9 +465,9 @@ s32 func_0001FFD8(MsvAvFilter *arg0) {
 
     temp_v0 = arg0->dimPtr;
     if (temp_v0 != NULL) {
-        return temp_v0->height;
+        return temp_v0->unk08;
     }
-    return arg0->height;
+    return arg0->f98;
 }
 
 #if FW_VERSION == 100
@@ -675,7 +675,50 @@ s32 func_00020B70(struct Obj20B70 *obj, s32 mode, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020B70);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00020D44
+
+void MsvAvFilter::Method_20D44(s32 arg1, MsvDimPair *pic, s32 arg3) {
+    s32 mode = 0x40;
+    switch (this->st60) {
+    case 0:
+        if (this->fA4) {
+            if (this->f94 == 2) {
+                mode = this->f98 + 15;
+            } else if (this->f94 == 3) {
+                mode = this->f98 + 31;
+            } else {
+                mode = 1;
+            }
+        } else {
+            mode = 1;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        mode = 2;
+        break;
+    case 3:
+        mode = 3;
+        break;
+    default:
+        mode = 3;
+        break;
+    }
+    if (this->f50 != NULL) {
+        s32 unk04 = pic->unk14;
+        s32 frame = this->unkA4;
+        AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
+        this->f4C->v5C();
+        this->f4C->v28(pic->unk18, pic->unk1C, &event.time);
+        this->f4C->v60();
+        this->f50->v3(&event);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020D44);
+#endif
 
 #if FW_VERSION == 100
 struct Cb_212D0 {

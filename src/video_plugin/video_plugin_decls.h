@@ -1207,6 +1207,7 @@ public:
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
     s32 Method_36454(s32 count);
+    s32 Method_36790(AvOutBlock *block);
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
 public:
@@ -1343,6 +1344,7 @@ struct Class_00043250_Sub {
     u8 m190;
     u8 pad191[0x724 - 0x191];
 #if FW_VERSION == 100 && defined(__cplusplus)
+    void Method_3865C(s32 arg1, Class_00043250_SubSrc *pic, s32 arg3);
     void Method_3878C();
     void Method_3893C();
     void Method_38A9C();

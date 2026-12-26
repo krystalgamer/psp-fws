@@ -1241,8 +1241,10 @@ public:
     Cx_00064AD8 m88;
     Class_00064B30();
     virtual ~Class_00064B30();
+    virtual void vf4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void vf5();
     s32 Method_21C34(s32 count);
+    s32 Method_21F70(AvOutBlock *block);
 };
 
 extern "C" void sce_paf_private_free(void *);
@@ -2659,8 +2661,12 @@ typedef struct MsvPlayerCtrl {
 
 typedef struct MsvDimPair {
     s32 unk00;
-    s32 width;
-    s32 height;
+    s32 unk04;
+    s32 unk08;
+    u8 pad0C[8];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 } MsvDimPair;
 
 typedef struct MsvAvFilter {
@@ -2680,9 +2686,11 @@ typedef struct MsvAvFilter {
     u8 pad64[0x24];
     MsvDimPair *dimPtr;
     u8 pad54[8];
-    s32 width;
-    s32 height;
-    u8 pad64b[0x40];
+    s32 f94;
+    s32 f98;
+    u8 pad9C[8];
+    s32 fA4;
+    u8 padA8[0x34];
     volatile s32 unkA4;
     s32 fE0;
     u8 padE4[8];
@@ -2690,6 +2698,7 @@ typedef struct MsvAvFilter {
     u8 padB8[0xC];
     s32 unkC4;
 #if FW_VERSION == 100 && defined(__cplusplus)
+    void Method_20D44(s32 arg1, MsvDimPair *pic, s32 arg3);
     void Method_20E74();
     void Method_21024();
     void Method_21184();
