@@ -553,6 +553,43 @@ typedef char chk_SceHttpMd5Entry[(sizeof(SceHttpMd5Entry) == 0x40) ? 1 : -1];
 #else
 #define HTTP_REQ_V(a, b, c) (c)
 #endif
+/* parsed response header, filled by RecvResponseHeader (0x58 bytes in 1.00, 0x68 later); strings point into res_header_buf */
+typedef struct {
+    SceULong64 content_length; /* 0x00 */
+    s32 has_content_length; /* 0x08 */
+#if FW_VERSION >= 102
+    s32 chunked;
+#endif
+#if FW_VERSION >= 103
+    s32 unk10;
+#endif
+    s32 http_major_ver;     /* 0x0C */
+    s32 http_minor_ver;     /* 0x10 */
+    s32 response_code;      /* 0x14 (1.02: 0x18, 1.03: 0x1C) */
+    const unsigned char *reason_phrase; /* 0x18 */
+    SceSize reason_len;     /* 0x1C */
+    const unsigned char *etags; /* 0x20 */
+    SceSize etags_len;      /* 0x24 */
+    const unsigned char *server; /* 0x28 */
+    SceSize server_len;     /* 0x2C */
+    const unsigned char *date; /* 0x30 */
+    SceSize date_len;       /* 0x34 */
+    const unsigned char *last_modified; /* 0x38 */
+    SceSize modified_len;   /* 0x3C */
+    const unsigned char *location; /* 0x40 */
+    SceSize location_len;   /* 0x44 */
+    const unsigned char *authorization; /* 0x48 */
+    SceSize authorization_len; /* 0x4C */
+    const unsigned char *connection; /* 0x50 */
+    SceSize connection_len; /* 0x54 */
+#if FW_VERSION == 102
+    u8 unk5C[0x68 - 0x5C];
+#elif FW_VERSION >= 103
+    u8 unk60[0x68 - 0x60];
+#endif
+} SceHttpResHeader;
+typedef char chk_SceHttpResHeader[(sizeof(SceHttpResHeader) == HTTP_REQ_V(0x58, 0x68, 0x68)) ? 1 : -1];
+
 typedef struct SceHttpReq {
     SceUInt64 body_remaining; /* 0x00 request body bytes not sent yet */
     SceUInt64 total_body_recv; /* 0x08 */
@@ -570,7 +607,8 @@ typedef struct SceHttpReq {
     _SceHttpRequestStatus status; /* 0x2C */
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
-    u8 unk38[0x40 - 0x38];
+    u32 redirect_count;     /* 0x38 */
+    s32 unk3C;
     SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
@@ -588,12 +626,7 @@ typedef struct SceHttpReq {
     void *send_data;        /* 0x80 (1.02: 0x84, 1.03: 0x88) */
     SceHttpTmpl tmpl;       /* 0x84 (1.02: 0x88, 1.03: 0x8C) */
     u8 unk108[HTTP_REQ_V(0x110, 0x118, 0x118) - HTTP_REQ_V(0x108, 0x10C, 0x110)];
-    SceULong64 content_length; /* 0x110 (1.02/1.03: 0x118) */
-    s32 has_content_length; /* 0x118 (1.02/1.03: 0x120) */
-    s32 chunked;            /* 0x11C (1.02/1.03: 0x124) */
-    u8 unk120[HTTP_REQ_V(0x124, 0x130, 0x134) - HTTP_REQ_V(0x120, 0x128, 0x128)];
-    s32 response_code;      /* 0x124 (1.02: 0x130, 1.03: 0x134) */
-    u8 unk128[HTTP_REQ_V(0x168, 0x180, 0x180) - HTTP_REQ_V(0x128, 0x134, 0x138)];
+    SceHttpResHeader res;   /* 0x110 (1.02/1.03: 0x118) */
     SceHttpConn *connection; /* 0x168 (1.02/1.03: 0x180) */
     SceHttpConn *redirect_con; /* 0x16C (1.02/1.03: 0x184) */
     struct SceHttpCacheEntry *cache_entry; /* 0x170 (1.02/1.03: 0x188) */
@@ -1093,6 +1126,7 @@ M2C_UNK sceNetMemset(s32 *, M2C_UNK, M2C_UNK);
 int sceNetResolverCreate(int *rid, void *buf, SceSize buflen);
 int sceNetResolverDelete(int rid);
 int sceNetResolverStartNtoA(int rid, const char *hostname, struct SceNetInetInAddr *addr, unsigned int timeout, int retry);
+int sceParseHttpStatusLine(const unsigned char *status_line, SceSize line_len, s32 *http_major_ver, s32 *http_minor_ver, s32 *response_code, const unsigned char **reason_phrase, SceSize *phrase_len);
 int sceParseHttpResponseHeader(); /* (const unsigned char *header, SceSize len, const unsigned char *field, unsigned char **value, SceSize *value_len) */
 M2C_UNK sceRtcFormatRFC2822();
 int sceRtcGetCurrentTick(); /* (u64 *tick); unprototyped for other versions' C */
@@ -1118,5 +1152,19 @@ SceUID sceIoOpen(const char *path, int flags, int mode);
 s64 sceIoLseek(SceUID fd, s64 offset, int whence);
 int sceIoRead(SceUID fd, void *buf, SceSize size);
 int sceIoClose(SceUID fd);
+
+/* library initialised: 1.00-1.03 read the global, 1.50+ call an accessor */
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008510(void);
+s32 func_0000BA58(void);
+#define HTTP_STATE() func_00008510()
+#define HTTP_CACHE_STATE() func_0000BA58()
+#else
+#define HTTP_STATE() D_0000DCCC.inited
+#define HTTP_CACHE_STATE() D_0000DCCC.cache_inited
+#endif
+
+#define HTTP_INITED() (HTTP_STATE() == 1)
 
 #endif

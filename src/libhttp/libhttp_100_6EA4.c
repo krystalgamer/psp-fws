@@ -4,8 +4,6 @@
 #include "common.h"
 #include "libhttp_decls.h"
 
-/* library initialised: 1.00-1.03 read the global, 1.50+ call an accessor */
-
 #if FW_VERSION == 100
 void func_00006EA4(const char *key, const char *value) {
     SceHttpMd5Entry *entry;
