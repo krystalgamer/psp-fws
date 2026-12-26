@@ -1014,7 +1014,154 @@ INCLUDE_RODATA("nonmatchings/wlan_9810", D_0001359C);
 
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_0001901C);
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000BC54);
+/* 0x2A command: `cfg` for subcommand 1, `val` for the single-value subcommands */
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 unk06;
+    u32 subcmd;
+    u32 unk0C;
+    union {
+        struct __attribute__((packed)) {
+            u8 p0;
+            u8 p1;
+            u8 p2;
+            u8 p3;
+            u8 p4;
+            u8 p5;
+            u8 p6;
+            u8 p7;
+            u32 unk18;
+            u32 unk1C;
+            u16 unk20;
+            u8 unk22[32];
+            u8 unk42[6];
+            u16 unk48;
+            u8 unk4A[16];
+            u16 unk5A;
+            u16 unk5C;
+            u8 unk5E[6];
+        } cfg;
+        struct __attribute__((packed)) {
+            u16 unk10;
+            u16 unk12;
+        } val;
+    } u;
+} WlanCmdHdr2A;
+
+union WlanCmd2AParam {
+    struct {
+        u8 unk0;
+        u8 unk1;
+        u8 unk2;
+        u8 unk3;
+        u8 unk4;
+        u8 unk5;
+        u8 unk6;
+        u8 unk7;
+        u32 unk8;
+        u32 unkC;
+        u16 unk10;
+        u8 unk12[32];
+        u8 unk32[6];
+        u16 unk38;
+        u8 unk3A[16];
+        u16 unk4A;
+        u16 unk4C;
+        u8 unk4E[6];
+    } cfg;                      /* op 0 */
+    u16 value;                  /* op 3-6 */
+};
+
+s32 func_0000BC54(SceWlanMac *mac, s32 op, WlanCmd2AParam *param) {
+    WlanCmdHdr2A *hdr = (WlanCmdHdr2A *)mac->sync->buf->frame;
+    s32 ret = 0;
+    s32 len = 0;
+
+    memset(hdr, 0, sizeof(WlanCmdHdr2A));
+    hdr->cmd = 0x2A;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    switch (op) {
+    case 0:
+        hdr->subcmd = 1;
+        len = sizeof(WlanCmdHdr2A);
+        if (param->cfg.unk0 == 0) {
+            hdr->u.cfg.p0 = 1;
+        } else {
+            hdr->u.cfg.p0 = 0;
+        }
+        hdr->u.cfg.p1 = param->cfg.unk1;
+        hdr->u.cfg.p2 = param->cfg.unk2;
+        hdr->u.cfg.p3 = param->cfg.unk3;
+        if (param->cfg.unk4 == 0) {
+            hdr->u.cfg.p4 = 1;
+        } else {
+            hdr->u.cfg.p4 = 0;
+        }
+        hdr->u.cfg.p5 = param->cfg.unk5;
+        hdr->u.cfg.p6 = param->cfg.unk6;
+        hdr->u.cfg.p7 = param->cfg.unk7;
+        hdr->u.cfg.unk18 = param->cfg.unk8;
+        hdr->u.cfg.unk1C = param->cfg.unkC;
+        hdr->u.cfg.unk20 = param->cfg.unk10;
+        __builtin_memcpy(hdr->u.cfg.unk22, param->cfg.unk12, 32);
+        __builtin_memcpy(hdr->u.cfg.unk42, param->cfg.unk32, 6);
+        if (param->cfg.unk38 == 16) {
+            hdr->u.cfg.unk48 = 16;
+            __builtin_memcpy(hdr->u.cfg.unk4A, param->cfg.unk3A, 16);
+        }
+        if (param->cfg.unk4A != 0) {
+            hdr->u.cfg.unk5A = 1;
+        } else {
+            hdr->u.cfg.unk5A = 0;
+        }
+        hdr->u.cfg.unk5C = param->cfg.unk4C;
+        __builtin_memcpy(hdr->u.cfg.unk5E, param->cfg.unk4E, 6);
+        break;
+    case 1:
+        hdr->subcmd = 0;
+        len = sizeof(WlanCmdHdr2A);
+        break;
+    case 3:
+        hdr->subcmd = 7;
+        len = sizeof(WlanCmdHdr2A);
+        hdr->u.val.unk10 = 1;
+        hdr->u.val.unk12 = param->value;
+        break;
+    case 4:
+        hdr->subcmd = 9;
+        len = sizeof(WlanCmdHdr2A);
+        hdr->u.val.unk10 = 1;
+        hdr->u.val.unk12 = param->value;
+        break;
+    case 5:
+        hdr->subcmd = 10;
+        len = sizeof(WlanCmdHdr2A);
+        hdr->u.val.unk10 = 1;
+        hdr->u.val.unk12 = param->value;
+        break;
+    case 6:
+        hdr->subcmd = 11;
+        len = sizeof(WlanCmdHdr2A);
+        hdr->u.val.unk10 = 1;
+        hdr->u.val.unk12 = param->value;
+        break;
+    case 2:
+        hdr->subcmd = 4;
+        len = sizeof(WlanCmdHdr2A);
+        ret = 1;
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    hdr->len = len;
+    len += -(len & 3) & 3;
+    func_0000B194((u8 *)hdr, len);
+    func_0000C488(mac, (s32)hdr, len);
+    return ret;
+}
 
 s32 func_0000C054(SceWlanMac *m) {
     SceWlanMlmeSync *s = m->sync;
@@ -2551,7 +2698,7 @@ void func_00010F6C(SceWlanMac *arg0) {
         sceKernelClearEventFlag(temp_s0->evf38, -0x201U);
         temp_s0->unk6C = -1;
         temp_s0->unk30 = 1;
-        func_0000BC54((s32) arg0, 2, 0);
+        func_0000BC54(arg0, 2, NULL);
         sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
         temp_s0->unk74 = 1;
     }
