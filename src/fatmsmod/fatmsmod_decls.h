@@ -693,7 +693,11 @@ void func_000004B8(void);
 s32 func_0000058C(FatmsPrivate *priv);
 M2C_UNK func_00000CE4();
 M2C_UNK func_00000E00();
+#if FW_VERSION == 100
+SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence);
+#else
 M2C_UNK func_00000EF8();
+#endif
 s32 func_00001834(u32 attr);
 char *func_00001A18(char *s);
 s32 func_00001CD0_v151(u32 attr);
