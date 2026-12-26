@@ -1910,9 +1910,9 @@ struct ipoption {
     (m) = sceNetMallocInternal(MSIZE); \
     if (m) { \
         (m)->m_type = (type); \
-        (m)->m_data = (u8 *)&(m)->m_ext; \
         (m)->m_next = NULL; \
         (m)->m_nextpkt = NULL; \
+        (m)->m_data = (u8 *)&(m)->m_ext; \
         (m)->m_flags = M_PKTHDR; \
         (m)->m_pkthdr.aux = NULL; \
     } \
@@ -1922,8 +1922,10 @@ struct ipoption {
         ((m)->m_data + (m)->m_len) : \
         &((u8 *)(m) + 0x14)[MLEN] - ((m)->m_data + (m)->m_len))
 #define m_copy(m, o, l) sceNetMCopym((m), (o), (l), M_DONTWAIT)
-#define htonl(x) __builtin_allegrex_wsbw(x)
-#define ntohl(x) __builtin_allegrex_wsbw(x)
+static __inline__ u32 htonl(u32 x) {
+    return __builtin_allegrex_wsbw(x);
+}
+#define ntohl(x) htonl(x)
 #define EINVAL 0x16
 #define ENOBUFS 0x69
 #define EPERM 1
@@ -2811,7 +2813,7 @@ extern s32 tcp_compat_42; /* tcp_compat_42 */
 extern struct tcp_ctlvar tcp_ctlvars[]; /* tcp_ctlvars */
 extern s32 tcp_cwm;
 extern s32 tcp_cwm_burstsize;
-extern struct tcpcb *tcp_delacks; /* tcp_delacks */
+extern struct tcp_delack_head { struct tcpcb *lh_first; } tcp_delacks; /* connections with a delayed ACK */
 extern s32 tcp_do_newreno;
 extern s32 tcp_init_win; /* tcp_init_win */
 extern u32 tcp_iss_seq; /* tcp_iss_seq */
@@ -3433,7 +3435,7 @@ void tcp_timer_init(void);
 struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer);
 struct tcpcb *tcp_usrclosed(struct tcpcb *tp);
 s32 tcp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
-void tcp_xmit_timer(struct tcpcb *tp, s16 rtt);
+void tcp_xmit_timer(struct tcpcb *tp, s32 rtt);
 s32 udp4_realinput(struct sockaddr_in *src, struct sockaddr_in *dst, struct mbuf *m, s32 off);
 void udp4_sendup(struct mbuf *m, s32 off, struct sockaddr *src, struct socket *so);
 void *udp_ctlinput(s32 cmd, struct sockaddr *sa, void *v);

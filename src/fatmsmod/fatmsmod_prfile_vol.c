@@ -101,7 +101,190 @@ s32 func_00018570(s8 drive) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_vol", func_0000DCF4);
+/* mkdir: creates the directory, writes its "." and ".." entries, then enters it in the parent */
+s32 func_0000DCF4(const char *path) {
+    s8 kind;
+    char pathBuf[0x104];
+    u8 dots[32] = {'.', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', 0x10};
+    s32 fileIdx;
+    u32 newClus;
+    u32 done;
+    s32 nameLen;
+    s32 i, j, k;
+    char *p;
+    char longName;
+    PfFile *file;
+    s32 lfnCount;
+    u32 parentClus;
+    s32 ret;
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(pathBuf, path);
+    if (func_0000B71C(D_00027804, pathBuf) == -1) {
+        D_00019E08 = 2;
+        return -1;
+    }
+    if (func_0000B440(pathBuf, 2) == -1) {
+        ret = -1; /* a plain "return -1" predicts the branch differently */
+        return ret;
+    }
+
+    nameLen = func_00004E68((s8 *)D_000276FC);
+    p = D_00027B98;
+    if (*p != '\0') {
+        nameLen += func_00004E68((s8 *)p);
+    } else {
+        for (j = 0; j < 8; j++) {
+            if (D_00027C98.name[j] != ' ') {
+                nameLen++;
+            }
+        }
+        for (j = 0; j < 3; j++) {
+            if (D_00027C98.ext[j] != ' ') {
+                nameLen++;
+            }
+        }
+    }
+    if (nameLen + 2 >= 0x102) {
+        D_00019E08 = 0x16;
+        func_0000B650();
+        return -1;
+    }
+
+    if (func_0000AAC4() == -1) {
+        goto err_unlock;
+    }
+    if (func_0000AD4C() == -1) {
+        goto err_unlock;
+    }
+    func_00006148(D_00027C98.name, &fileIdx, (u8 *)&kind);
+    if (kind == 0) {
+        D_00019E08 = 0x18;
+        func_0000B650();
+        return -1;
+    }
+    file = &D_0001BEFC[fileIdx];
+    if (func_0000B1D8(file, 0) == -1) {
+        if (D_00019E04 == 0x11) {
+            D_00019E08 = D_00019E04;
+        }
+        func_0000B650();
+        return -1;
+    }
+    if ((u8)D_00027B98[0] != 0) {
+        lfnCount = func_0000764C();
+    }
+    if (D_00027B98[0] != '\0') {
+        if ((D_00027C98.kind & 1) == 0 && func_0000A3AC((PfDirCursor *)file) == -1) {
+            D_00019E08 = D_00019E04;
+            func_0000B650();
+            return -1;
+        }
+    }
+    if (func_00009BF0() == -1) {
+        goto err;
+    }
+    if (func_000090A8(0, &newClus) == -1) {
+        if (D_00019E04 == 0) {
+            D_00019E04 = 0x1C;
+        }
+        D_00019E08 = D_00019E04;
+        func_0000B650();
+        return -1;
+    }
+    file->clusterLo = newClus;
+    file->clusterHi = newClus >> 16;
+    file->unk2C = newClus;
+    if (func_00008954(newClus, 0x0FFFFFFF) == -1) {
+        goto err;
+    }
+    D_00027CC4[D_00019E0C - 'A'] = newClus + 1;
+
+    parentClus = D_000276E4->unk1C;
+    if (func_0000AEAC(newClus, &D_00027934.sector, 1) == -1) {
+        func_0000793C(&D_0001BCE8, 0, 0x214);
+        func_00008954(newClus, 0);
+        func_00009BF0();
+        D_00019E08 = D_00019E04;
+        func_0000B650();
+        return -1;
+    }
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    if (func_00009BF0() == -1) {
+        goto err;
+    }
+
+    func_00009F90((FatDirEnt *)dots, 1);
+    ((FatDirEnt *)dots)->clusterHi = file->clusterHi;
+    ((FatDirEnt *)dots)->clusterLo = file->clusterLo;
+    if (func_00007C30(1, 0, 0x20, dots, D_00027934.sector, &done) == -1) {
+        goto err;
+    }
+    dots[1] = '.';
+    ((FatDirEnt *)dots)->clusterLo = (u32)D_000276E4->unk1C;
+    ((FatDirEnt *)dots)->clusterHi = (u32)D_000276E4->unk1C >> 16;
+    if ((D_000276E4->flags & 0x1000) != 0 && D_000276E4->unk1C == 2) {
+        ((FatDirEnt *)dots)->clusterLo = 0;
+        ((FatDirEnt *)dots)->clusterHi = 0;
+    }
+    if (func_00007C30(1, 0x20, 0x20, dots, D_00027934.sector, &done) == -1) {
+        goto err;
+    }
+
+    D_000276E4->unk1C = newClus;
+    /* append the new name and a backslash to the current path */
+    longName = D_00027B98[0];
+    for (i = 0; i < 0x103; i++) {
+        if (D_00027804[i] == '\0') {
+            if (longName != '\0') {
+                for (k = 0;; k++) {
+                    if (D_00027B98[k] == '\0') {
+                        break;
+                    }
+                    D_00027804[i++] = D_00027B98[k];
+                }
+            } else {
+                for (k = 0; k < 11; k++) {
+                    if (k == 8 && file->ext[0] != ' ') {
+                        D_00027804[i++] = '.';
+                        D_00027804[i++] = file->ext[0];
+                    } else {
+                        p = file->name + k;
+                        if (*p != ' ') {
+                            D_00027804[i++] = *p;
+                        }
+                    }
+                }
+            }
+            p = &D_00027804[i];
+            p[0] = '\\';
+            p[1] = '\0';
+            break;
+        }
+    }
+    func_00009F90((FatDirEnt *)file, 1);
+    file->attr = 0x10;
+    file->size = 0;
+    D_000276E4->unk1C = parentClus;
+    if ((file->longName[0] == '\0' ? func_00007814((PfDirCursor *)file) : func_000078D8((PfDirCursor *)file, lfnCount)) == -1) {
+        goto err_unlock;
+    }
+    ret = func_00009DC0();
+    if (ret != 0) {
+        D_00019E08 = D_00019E04;
+    }
+    func_0000B650();
+    return ret;
+
+err:
+    D_00019E08 = D_00019E04;
+err_unlock:
+    func_0000B650();
+    return -1;
+}
 
 void func_00004FAC(void);
 
@@ -360,5 +543,4 @@ s32 func_0000E5F8(const char *path) {
     return ret;
 }
 
-INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_vol", D_00024D84);
 #endif

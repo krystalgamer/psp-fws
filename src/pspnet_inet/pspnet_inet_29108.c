@@ -346,7 +346,243 @@ s32 func_0002B640(const char *ethname) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_29108", func_00029C28);
+/* unaligned big-endian read that advances p (NetBSD PPPOE_ADD_16 in reverse) */
+#define PPPOE_GET_16(p, v) (v) = ((p)[0] << 8) | (p)[1]; (p) += 2
+
+static __inline struct pppoe_softc *pppoe_find_softc_by_session(u32 session, struct ifnet *rcvif) {
+    struct pppoe_softc *sc = &D_0002C628;
+
+    if (session == 0) {
+        return NULL;
+    }
+    if (sc->sc_state == 3 && sc->sc_session == session) {
+        if (sc->sc_eth_if == rcvif) {
+            return sc;
+        }
+        return NULL;
+    }
+    return NULL;
+}
+
+static __inline struct pppoe_softc *pppoe_find_softc_by_hunique(u8 *token, u32 len, struct ifnet *rcvif) {
+    struct pppoe_softc *sc = &D_0002C628;
+    struct pppoe_softc *hunique;
+
+    if (len != sizeof(hunique)) {
+        return NULL;
+    }
+    memcpy(&hunique, token, len);
+    if (hunique != sc) {
+        return NULL;
+    }
+    if (sc->sc_state != 1 && sc->sc_state != 2) {
+        return NULL;
+    }
+    if (sc->sc_eth_if != rcvif) {
+        return NULL;
+    }
+    return sc;
+}
+
+/* SCE: sc->unk504 is the furthest connection step reached so far, it never goes back */
+#define PPPOE_REACHED(sc, step) { \
+    s32 cur = (sc)->unk504; \
+    if (cur <= (step)) \
+        cur = (step); \
+    (sc)->unk504 = cur; \
+}
+
+/* NetBSD 1.6 pppoe_dispatch_disc_pkt(); SCE reads the header bytewise and keeps the error tags in the softc */
+void func_00029C28(struct mbuf *m, s32 off) {
+    struct mbuf *n;
+    s32 noff;
+    struct pppoe_softc *sc;
+    u8 *p;
+    s32 tag, len;
+    s32 code, session, plen;
+    s32 err = 0;
+    s32 size;
+    u8 *ac_cookie;
+    s32 ac_cookie_len;
+    struct pppoe_ether_header *eh;
+
+    if (m->m_len < sizeof(*eh)) {
+        m = sceNetMPullup(m, sizeof(*eh));
+        if (!m) {
+            goto done;
+        }
+    }
+    eh = mtod(m, struct pppoe_ether_header *);
+    off += sizeof(*eh);
+
+    ac_cookie = NULL;
+    ac_cookie_len = 0;
+    if (m->m_pkthdr.len - off <= 6) {
+        goto done;
+    }
+
+    n = sceNetMPulldown(m, off, 6, &noff);
+    if (!n) {
+        m = NULL;
+        goto done;
+    }
+    p = mtod(n, u8 *) + noff;
+    if (*p++ != 0x11) {
+        goto done;
+    }
+    code = *p++;
+    PPPOE_GET_16(p, session);
+    PPPOE_GET_16(p, plen);
+    off += 6;
+
+    if (plen + off > m->m_pkthdr.len) {
+        goto done;
+    }
+    sceNetMAdj(m, off + plen - m->m_pkthdr.len); /* ignore trailing garbage */
+    sc = pppoe_find_softc_by_session(session, m->m_pkthdr.rcvif);
+    while (off + 4 <= m->m_pkthdr.len) {
+        n = sceNetMPulldown(m, off, 4, &noff);
+        if (!n) {
+            m = NULL;
+            goto done;
+        }
+        p = mtod(n, u8 *) + noff;
+        PPPOE_GET_16(p, tag);
+        PPPOE_GET_16(p, len);
+        if (off + len > m->m_pkthdr.len) {
+            goto done;
+        }
+        switch (tag) {
+        case 0: /* EOL */
+            goto breakbreak;
+        case 0x0101: /* SNAME, ignored */
+        case 0x0102: /* ACNAME, ignored */
+            break;
+        case 0x0103: /* HUNIQUE */
+            if (sc != NULL) {
+                break;
+            }
+            n = sceNetMPulldown(m, off + 4, len, &noff);
+            if (!n) {
+                m = NULL;
+                goto done;
+            }
+            sc = pppoe_find_softc_by_hunique(mtod(n, u8 *) + noff, len, m->m_pkthdr.rcvif);
+            break;
+        case 0x0104: /* ACCOOKIE */
+            if (ac_cookie == NULL) {
+                n = sceNetMPulldown(m, off + 4, len, &noff);
+                if (!n) {
+                    m = NULL;
+                    goto done;
+                }
+                ac_cookie = mtod(n, u8 *) + noff;
+                ac_cookie_len = len;
+            }
+            break;
+        case 0x0201: /* SNAME_ERR */
+            err = 0x0201;
+            break;
+        case 0x0202: /* ACSYS_ERR */
+            err = 0x0202;
+            break;
+        case 0x0203: /* GENERIC_ERR */
+            err = 0x0203;
+            break;
+        }
+        if (sc != NULL && err != 0) {
+            sc->unk508 = err;
+            switch (code) {
+            case 0x07: /* PADO */
+                PPPOE_REACHED(sc, 2);
+                break;
+            case 0x65: /* PADS */
+                PPPOE_REACHED(sc, 4);
+                break;
+            }
+            if (len != 0 && *p != 0) {
+                memset(&sc->unk50C, 0, sizeof(sc->unk50C));
+                size = len;
+                if (size >= sizeof(sc->unk50C)) {
+                    size = sizeof(sc->unk50C);
+                }
+                memcpy(&sc->unk50C, p, size);
+            }
+            goto done;
+        }
+        off += 4 + len;
+    }
+breakbreak:
+    switch (code) {
+    case 0x09: /* PADI */
+    case 0x19: /* PADR */
+        /* ignore, we are no access concentrator */
+        goto done;
+    case 0x07: /* PADO */
+        if (sc == NULL) {
+            goto done;
+        }
+        if (sc->sc_state != 1) {
+            goto done;
+        }
+        if (ac_cookie) {
+            if (sc->sc_ac_cookie) {
+                sceNetFreeInternal(sc->sc_ac_cookie);
+            }
+            sc->sc_ac_cookie = sceNetMallocInternal(ac_cookie_len);
+            if (sc->sc_ac_cookie == NULL) {
+                goto done;
+            }
+            sc->sc_ac_cookie_len = ac_cookie_len;
+            memcpy(sc->sc_ac_cookie, ac_cookie, ac_cookie_len);
+        }
+        memcpy_i(sc->sc_dest, eh->ether_shost, sizeof(sc->sc_dest));
+        _sce_pspnet_callout_stop(sc->sc_timeout);
+        sc->sc_state = 2;
+        PPPOE_REACHED(sc, 3);
+        sc->sc_padr_retried = 0;
+        func_00029460(sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        break;
+    case 0x65: /* PADS */
+        if (sc == NULL) {
+            goto done;
+        }
+        sc->sc_session = session;
+        _sce_pspnet_callout_stop(sc->sc_timeout);
+        sc->sc_state = 3;
+        PPPOE_REACHED(sc, 5);
+        sc->sc_sppp.pp_up(&sc->sc_sppp); /* notify upper layers */
+        break;
+    case 0xA7: { /* PADT */
+        s32 cur;
+
+        if (sc == NULL) {
+            goto done;
+        }
+        _sce_pspnet_callout_stop(sc->sc_timeout);
+        sc->sc_state = 0;
+        cur = sc->unk504;
+        if (cur < 6) {
+            cur = 6;
+        }
+        sc->unk504 = cur;
+        memset(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
+        if (sc->sc_ac_cookie) {
+            sceNetFreeInternal(sc->sc_ac_cookie);
+            sc->sc_ac_cookie = NULL;
+        }
+        sc->sc_ac_cookie_len = 0;
+        sc->sc_session = 0;
+        sc->sc_sppp.pp_down(&sc->sc_sppp); /* signal upper layer */
+        break;
+    }
+    default:
+        break;
+    }
+done:
+    sceNetMFreem(m);
+}
 
 void func_0002BD24(struct pppoe_softc *sc){
 

@@ -183,7 +183,7 @@ send:
     if ((tp->t_flags & (TF_REQ_TSTMP | TF_NOOPT)) == TF_REQ_TSTMP && (flags & TH_RST) == 0 &&
         ((flags & (TH_SYN | TH_ACK)) == TH_SYN || (tp->t_flags & TF_RCVD_TSTMP))) {
         /* timestamp option as shown in appendix A of RFC 1323 */
-        s32 *lp = (s32 *) (opt + optlen);
+        u32 *lp = (u32 *) (opt + optlen);
 
         *lp++ = htonl(TCPOPT_TSTAMP_HDR);
         *lp++ = htonl(tcp_now);
@@ -309,14 +309,17 @@ send:
     }
 
     switch (af) {
-    case AF_INET:
+    case AF_INET: {
+        struct ipovly *ipov = (struct ipovly *) ip; /* CAST-EXCEPTION: NetBSD 1.5 tcp_output.c */
+
         if (len + optlen) {
-            ((struct ipovly *) ip)->ih_len = htons((u16) (sizeof(struct tcphdr) + optlen + len));
+            ipov->ih_len = htons((u16) (sizeof(struct tcphdr) + optlen + len));
         }
-        memset(((struct ipovly *) ip)->ih_x1, 0, sizeof(((struct ipovly *) ip)->ih_x1));
+        memset(ipov->ih_x1, 0, sizeof(ipov->ih_x1));
         th->th_sum = 0;
         th->th_sum = in_cksum(m, (s32) (hdrlen + len));
         break;
+    }
     }
 
     /* time the transmission and arrange for the retransmit; in persist state, just set snd_max */
