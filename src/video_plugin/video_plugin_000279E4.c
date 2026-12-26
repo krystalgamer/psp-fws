@@ -19,6 +19,19 @@ void func_000279F0(s32 arg0) {
 
 }
 
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043A60);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043A98);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AA0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AB0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AC0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AD0);
+
+
 struct MsvItem {
     u8 p0;
     bool b1;
@@ -58,6 +71,22 @@ struct MsvQueue {
         }
     }
     bool Full() const { return count >= cap; }
+    void *Acquire() {
+        mtx.Lock();
+        void *item;
+        if (count < cap) {
+            item = (void *)data[count++];
+        } else {
+            item = NULL;
+        }
+        mtx.Unlock();
+        return item;
+    }
+    void Release(void *item) {
+        mtx.Lock();
+        Remove((s32)item);
+        mtx.Unlock();
+    }
 };
 
 class MsvSink {
@@ -87,6 +116,17 @@ public:
     virtual s32 Put(MsvItem *it);
 };
 
+struct VidInfo_28068 {
+    u8 p0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    s32 w[8];
+    s32 m24;
+    s32 m28;
+    s32 w2c[3];
+};
+struct VidPicture;
 class MsvPlayer {
 public:
     virtual void v0();
@@ -96,7 +136,7 @@ public:
     virtual void v4();
     virtual void v5();
     virtual s32 Accept(MsvItem *it);
-    virtual s32 Next();
+    virtual VidPicture *Next();
     virtual s32 Start(s32 *out);
     u8 pad4[0x3C];
     MsvSink *sink;
@@ -116,11 +156,9 @@ public:
     u32 m78;
     bool b7C;
     bool b7D;
-    u8 pad7E[0xE];
-    s32 m8C;
-    u8 pad90[0x50];
-    s32 mE0;
-    u8 padE4[0xC];
+    u8 pad7E[2];
+    VidInfo_28068 cur;
+    VidInfo_28068 info;
     s32 mF0;
     s32 mF4;
     MsvItem *mF8;
@@ -131,6 +169,7 @@ public:
     MsvQueue q;
     void Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item);
     s32 Method_27EE4();
+    s32 Method_28068(VidInfo_28068 *info);
     s32 Method_28594(MsvItem *item);
 };
 
@@ -170,7 +209,7 @@ void MsvPlayer::Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
         }
         MsvQueue *q = &this->q;
         if (!q->Full() && this->head == 0 && item->b1 && this->m70 == 0) {
-            this->mE0 = item->m28;
+            this->info.m28 = item->m28;
             this->Start(&this->m6C);
             u32 f = item->flags;
             this->m70 = this->m6C;
@@ -355,48 +394,13 @@ s32 func_0002803C(VideoStateObj *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct VidInfo_28068 {
-    u8 p0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s32 w[8];
-    s32 m24;
-    s32 m28;
-    s32 w2c[3];
-};
-class VidPlayer_28068 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual s32 v6();
-    virtual s32 Next();
-    virtual s32 Start(s32 *out);
-    u8 pad4[0x4C];
-    s32 m50;
-    u8 pad54[0x14];
-    s32 m68;
-    s32 m6C;
-    s32 m70;
-    u8 pad74[8];
-    u8 b7C;
-    u8 b7D;
-    u8 pad7E[2];
-    VidInfo_28068 cur;
-    VidInfo_28068 info;
-    s32 Method_28068(VidInfo_28068 *info);
-};
-struct MsvPlayer;
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
-extern "C" s32 sceMpegAvcDecodeDetail2(s32, s32 *);
+struct AvcDetail2;
+extern "C" s32 sceMpegAvcDecodeDetail2(s32, AvcDetail2 **);
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
 
-s32 VidPlayer_28068::Method_28068(VidInfo_28068 *info) {
-    s32 detail;
+s32 MsvPlayer::Method_28068(VidInfo_28068 *info) {
+    AvcDetail2 *detail;
     s32 mpeg = info->m28;
     s32 a = info->m24;
     if (!info->b3) {
@@ -418,11 +422,11 @@ s32 VidPlayer_28068::Method_28068(VidInfo_28068 *info) {
     if (ret != 0) {
         ret = sceMpegAvcDecodeDetail2(mpeg, &detail);
     } else if (this->m6C > 0) {
-        s32 next = this->Next();
+        VidPicture *next = this->Next();
         if (next == 0) {
             return -1;
         }
-        func_00028594((MsvPlayer *)this, (MsvItem *)next);
+        func_00028594(this, (MsvItem *)next);
         if (this->m50 == 0) {
             this->Start(0);
         }
@@ -433,7 +437,114 @@ s32 VidPlayer_28068::Method_28068(VidInfo_28068 *info) {
 INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028068);
 #endif
 
+#if FW_VERSION == 100
+/* one decoded picture, handed to the output side (0x34 bytes) */
+struct VidPicture {
+    u8 b0;
+    u8 b1;
+    long unk04;
+    long unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    long unk18;
+    s32 time;
+    s32 unk20;
+    s32 fields;                 /* display time, in fields */
+    u16 width;
+    u16 height;
+    s32 detail;                 /* AvcDetail2 */
+    long idx;
+};
+/* results of sceMpegAvcDecodeDetail and sceMpegAvcDecodeDetail2 */
+struct AvcDetail {
+    s32 unk00;
+    s32 unk04;
+    s32 width;
+    s32 height;
+    s32 unk10[8];
+};
+struct AvcPicInfo {
+    s32 unk00[8];
+    u32 structure : 8;          /* pic_struct */
+    s32 GetStructure() const { return structure; }
+};
+struct AvcPic {
+    s32 unk00[9];
+    AvcPicInfo *info;
+    s32 unk28;
+};
+struct AvcSeqInfo {
+    s32 unk00[8];
+    s32 unk20;
+};
+struct AvcDetail2 {
+    s32 unk00[11];
+    s32 pics;                   /* AvcPic[] */
+    AvcSeqInfo *seq;
+};
+extern "C" s32 sceMpegAvcDecodeDetail(s32, AvcDetail *);
+
+// symbol: func_00028220
+
+VidPicture *MsvPlayer::Next() {
+    AvcDetail detail;
+    AvcDetail2 *detail2;
+    s32 idx = m6C - m70;
+    s32 mpeg = info.m28;
+    m70--;
+    if (b7C) {
+        b64 = true;
+        m54 = cur.w[7];
+        b7C = false;
+    } else {
+        u32 sum = m78 + m58;
+        m54 += sum >> 1;
+        m58 = sum & 1;
+    }
+    VidPicture *pic = (VidPicture *)q.Acquire();
+    if (pic == NULL) {
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail(mpeg, &detail) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail2(mpeg, &detail2) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    /* fields shown per pic_struct */
+    const s32 fields[7] = { 2, 2, 2, 2, 2, 3, 3 };
+    pic->detail = (s32)detail2;
+    AvcPic *entry = (AvcPic *)detail2->pics;
+    entry += idx;
+    AvcPicInfo *picInfo = entry->info;
+    s32 rate = detail2->seq->unk20;
+    pic->fields = fields[picInfo->structure];
+    if (rate == 5005 && picInfo->GetStructure() == 0) {
+        pic->fields += m5C++ & 1;
+        pic->unk20 = 2;
+    } else if (picInfo->structure == 0) {
+        pic->unk20 = 0;
+    }
+    pic->time = m54;
+    pic->width = detail.width;
+    pic->height = detail.height;
+    pic->idx = idx;
+    pic->unk10 = info.w[3];
+    pic->unk04 = info.w[0];
+    pic->unk08 = info.w[1];
+    pic->unk14 = info.w[5];
+    m78 = pic->fields * 0xBBB;
+    pic->unk18 = info.w[6];
+    pic->b0 = 0;
+    pic->b1 = 0;
+    return pic;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028220);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
@@ -460,7 +571,7 @@ s32 MsvPlayer::Method_28594(MsvItem *item) {
     s32 ret = 1;
     if (this->b64) {
         if (this->m60 < this->m78) {
-            item->mC = this->m8C;
+            item->mC = this->cur.w[2];
             item->p0 = 1;
             this->m60 = 0;
             this->b64 = 0;

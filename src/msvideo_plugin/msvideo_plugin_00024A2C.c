@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* linkonce: last */
+/* data-align: 16 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -74,30 +75,6 @@ void func_00024EF0(s32 arg0) {
 void func_00024EFC(void) {
 
 }
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00048C70);
-
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00048CA0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00048CB0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00048CC0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064BA0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064BB8);
-
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064C88);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064C98);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064CA8);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064CB8);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00048D5C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064CE0);
 

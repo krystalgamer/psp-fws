@@ -348,3 +348,4 @@ func_0002194C = _ZN14Class_00064B303vf4Eiiii;
 func_00021F70 = _ZN14Class_00064B3012Method_21F70EP10AvOutBlock;
 func_00020D44 = _ZN11MsvAvFilter12Method_20D44EiP10MsvDimPairi;
 func_00010CF8 = _ZN10Panel10A3012Method_10CF8Ev;
+func_00024508 = _ZN9MsvPlayer4NextEv;
