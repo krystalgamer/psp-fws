@@ -705,7 +705,7 @@ extern "C" void func_00004BBC(Vec12 *, E12 *);
 struct E12_A38 {
     s32 cb;
     s32 arg;
-    u8 flag;
+    bool flag;
     u8 pad[3];
 };
 struct It_A38 {
@@ -753,7 +753,7 @@ void Obj_A38::Method_A38(s32 cb, s32 arg) {
     E12_A38 e;
     e.cb = cb;
     e.arg = arg;
-    e.flag = 0;
+    e.flag = false;
     if (this->flag350 != 0) {
         func_00004BBC((Vec12 *)&this->v2, (E12 *)&e);
     } else {
@@ -764,14 +764,7 @@ void Obj_A38::Method_A38(s32 cb, s32 arg) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000A38);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000B40);
-
 #if FW_VERSION == 100
-extern u8 D_00045A28;
-extern s32 D_00045A2C;
-extern "C" s32 func_0000C40C(void *);
-extern "C" void func_0000236C(void);
-
 struct It_CEC {
     E12_A38 *p;
     It_CEC() : p(0) {}
@@ -798,6 +791,7 @@ struct Vec12_CEC {
     bool empty() const { return count == 0; }
     It_CEC begin() { return It_CEC(data); }
     It_CEC end() { It_CEC r(data); r.p += count; return r; }
+    /* removes one entry */
     It_CEC erase(It_CEC it) {
         return ((It_CEC (*)(Vec12_CEC *, It_CEC, It_CEC))func_00004C48)(this, it, it + 1);
     }
@@ -808,8 +802,50 @@ struct Obj_CEC {
     Vec12_CEC v1;
     Vec12_CEC v2;
     bool flag350;
+    void Method_B40(s32 cb, s32 arg);
     void Method_CEC();
 };
+
+// symbol: func_00000B40
+
+/* unregisters a callback; while the callbacks run (flag350) it is only marked */
+void Obj_CEC::Method_B40(s32 cb, s32 arg) {
+    It_CEC it;
+    it = this->v1.begin();
+    while (it != this->v1.end()) {
+        if (this->flag350) {
+            if (it->cb == cb && it->arg == arg) {
+                it->flag = true;
+            }
+            it++;
+        } else {
+            if (it->cb == cb && it->arg == arg) {
+                it = this->v1.erase(it);
+            } else {
+                it++;
+            }
+        }
+    }
+    if (this->flag350) {
+        it = this->v2.begin();
+        while (it != this->v2.end()) {
+            if (it->cb == cb && it->arg == arg) {
+                it = this->v2.erase(it);
+            } else {
+                it++;
+            }
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin", func_00000B40);
+#endif
+
+#if FW_VERSION == 100
+extern u8 D_00045A28;
+extern s32 D_00045A2C;
+extern "C" s32 func_0000C40C(void *);
+extern "C" void func_0000236C(void);
 
 void Obj_CEC::Method_CEC() {
     if (D_00045A38 == 0) {
