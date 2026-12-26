@@ -4,6 +4,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
+#include "music_plugin_playlist.h"
 
 #if FW_VERSION == 100
 struct Reader2D7AC {
@@ -28,7 +29,7 @@ Class_0005E078 *Reader2D7AC::Method_2D7AC(s32 off) {
     if (p == 0) {
         return 0;
     }
-    sce_paf_private_memcpy(p->pad4, this->buf + off, 0x80);
+    sce_paf_private_memcpy(p->tag, this->buf + off, 0x80);
     return p;
 }
 
@@ -1919,7 +1920,153 @@ extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
 extern "C" void func_000322B4(void *, s32);
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031164);
+extern "C" {
+s32 func_0002CCF0(Class_0005E058 *file, const char *path);
+s32 func_0002D258(Class_0005E058 *file);
+s32 func_0002D41C(Class_0005E058 *file, u32 tag, u32 *pos, s32 arg3);
+s32 func_0002D67C(Class_0005E058 *file, u32 tag, s32 index);
+Class_0005E078 *func_0002D7AC(Class_0005E058 *file, s32 pos);
+s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
+}
+/* a text of 0x80 bytes, always terminated */
+static inline char *cutText(Class_0005E078 *entry) {
+    entry->text[0x7A] = 0;
+    entry->text[0x7B] = 0;
+    entry->text[0x7C] = 0;
+    return entry->text;
+}
+/* read the texts of a UMD track (title, artist, genre, picture) from the disc's 04CNTINF.DAT */
+s32 Class_0005E500_2::Method_31164() {
+    MusicDeviceNode *device = GetDevice(this);
+    if (device == 0) {
+        return 0x8000FFFF;
+    }
+    DeviceLock lock(device->sema);
+    unk64 = 0;
+    unk68 = -1;
+    if (unk6C != 0) {
+        delete unk6C;
+        unk6C = 0;
+    }
+    if (unk70 != 0) {
+        delete unk70;
+        unk70 = 0;
+    }
+    if (unk74 != 0) {
+        delete unk74;
+        unk74 = 0;
+    }
+    if (unk78 != 0) {
+        delete unk78;
+        unk78 = 0;
+    }
+    unk7C = -1;
+    if (unk5C <= 0) {
+        return 0x8000FFFF;
+    }
+    Class_0005CFA0 path((s32) device->GetPath());
+    const char *infoPath = func_0001B66C(&path, "/UMD_AUDIO/04CNTINF.DAT");
+    if (infoPath == 0) {
+        return 0x8000FFFF;
+    }
+    SceIoStat infoStat;
+    if (sceIoGetstat(infoPath, &infoStat) != 0) {
+        return 0x8000FFFF;
+    }
+    Class_0005E058 info;
+    s32 ret = func_0002CCF0(&info, infoPath);
+    if (ret < 0) {
+        return ret;
+    }
+    if (device != 0 && device->unk80 == 2 && device->unk98 > 0) {
+        ret = func_0002CE88((s32) &info, device->unk98 + (unk5C - 1) * device->unk94 + 0x10, 0);
+    } else {
+        ret = func_0002D258(&info);
+        if (ret < 0) {
+            return ret;
+        }
+        u32 pos = 0;
+        ret = func_0002D41C(&info, 'CNFB', &pos, 0);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = func_0002D67C(&info, 'CNFB', unk5C);
+    }
+    if (ret >= 0) {
+        ret = func_0002CDB0(&info, 0x390);
+        if (ret < 0) {
+            return ret;
+        }
+        func_0002CD64(&info);
+        unk60 = func_0002CFB4((MusicMainObj *) &info, 2);
+        unk64 = func_0002CFF0((MusicMainObj *) &info, 4);
+        unk68 = func_0002CFF0((MusicMainObj *) &info, 8);
+        if (func_0002CFB4((MusicMainObj *) &info, 0xE) != 0x80) {
+            return 0x8000FFFF;
+        }
+        s32 count = func_0002CFB4((MusicMainObj *) &info, 0xC);
+        if (count >= 8) {
+            count = 7;
+        }
+        for (s32 i = 0; i < count; i++) {
+            Class_0005E078 *entry = func_0002D7AC(&info, 0x10 + i * 0x80);
+            if (entry == 0) {
+                break;
+            }
+            s32 encoding = 0;
+            if (entry->encoding != 0) {
+                if (entry->encoding == 2) {
+                    encoding = 0x84;
+                }
+            } else {
+                encoding = 3;
+            }
+            Class_0005D078 **text = 0;
+            switch ((((((entry->tag[0] << 8) | entry->tag[1]) << 8) | entry->tag[2]) << 8) | entry->tag[3]) {
+            case 'TIT2':
+                if (unk6C != 0) {
+                    break;
+                }
+                text = &unk6C;
+                break;
+            case 'TPE1':
+                if (unk70 != 0) {
+                    break;
+                }
+                text = &unk70;
+                break;
+            case 'TCON':
+                if (unk74 != 0) {
+                    break;
+                }
+                text = &unk74;
+                break;
+            case 'DTCH':
+                if (unk78 == 0 && device->unk80 == 2) {
+                    func_0002C124(device, entry, &unk78);
+                }
+                break;
+            default:
+                text = 0;
+                break;
+            }
+            if (text != 0) {
+                *text = (Class_0005D078 *) new Class_0005E548((s32) cutText(entry), 0x80, encoding);
+            }
+            if (entry != 0) {
+                delete entry;
+            }
+            if (unk6C != 0 && unk70 != 0 && unk74 != 0 && unk78 != 0) {
+                break;
+            }
+        }
+    }
+    SceIoStat trackStat;
+    if (sceIoGetstat(GetPath(), &trackStat) >= 0) {
+        unk7C = trackStat.size;
+    }
+    return 0;
+}
 
 struct Obj31D20 {
     u8 pad[0x64];
@@ -2783,7 +2930,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E670);
 #if FW_VERSION == 100
 extern "C" {
 const char *func_0001B66C(void *, const char *);
-s32 func_000367B4(void *, s32);
+
 }
 extern "C" s32 func_00033988(void *arg0, void *arg1) {
     Class_0005CFA0 path((s32) arg0);
@@ -2806,7 +2953,7 @@ extern "C" s32 func_00033988(void *arg0, void *arg1) {
     }
     r = loader.Load();
     if (r >= 0) {
-        r = func_000367B4(&loader, (s32) arg1);
+        r = func_000367B4(&loader, (Arr_00013558 *) arg1);
         if (r >= 0) {
             ok = 1;
         }
