@@ -2509,13 +2509,170 @@ s32 Mdia45D44::Method_45D44(u32 rem, Stream45D44 *st) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00045D44);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" u16 func_0003AA9C(s32 *);
+
+struct Usmt46090 {
+    u32 size;
+    u32 type;
+    u32 uuid[4];
+    List44358 mtdf;
+    List444B4 mtdt;
+    s32 Method_46090(u32 rem, Stream45D44 *st);
+};
+
+/* reads the user metadata box: the text list (MTDF) and the data list (MTDT) */
+s32 Usmt46090::Method_46090(u32 rem, Stream45D44 *st) {
+    u8 text[0x20];
+    u32 size;
+    u32 type;
+    u32 next;
+    u32 count;
+    u32 count2;
+    u32 i;
+    s32 left;
+    u16 len;
+    u16 dataLen;
+    while (rem >= 8) {
+        size = func_000590D0((s32 *) st);
+        if (size < 8) {
+            func_0004912C(0x55534D54, 1, (VideoStateObj *) st);
+            return 0;
+        }
+        type = func_000590D0((s32 *) st);
+        if (rem < size) {
+            func_0004912C(type, 1, (VideoStateObj *) st);
+            size = rem;
+        }
+        next = func_000189C8(st->fd) + size - 8;
+        switch (type) {
+        case 0x4D544446:
+            if (size < 10) {
+                func_0004912C(0x4D544446, 0x20000000, (VideoStateObj *) st);
+            } else if (mtdf.w0 != 0) {
+                func_0004912C(0x4D544446, 8, (VideoStateObj *) st);
+                func_0003A1CC(st->fd, next);
+            } else {
+                left = size - 10;
+                mtdf.w0 = size;
+                mtdf.w4 = type;
+                count = func_0003AA9C((s32 *) st);
+                for (i = 0; i < count; i++) {
+                    u16 b;
+                    u16 c;
+                    u32 a;
+                    s32 avail = left;
+                    left -= 10;
+                    if (avail < 10) {
+                        func_0004912C(0x4D544446, 0x20000000, (VideoStateObj *) st);
+                        break;
+                    }
+                    len = func_0003AA9C((s32 *) st);
+                    if (len < 10) {
+                        func_0004912C(0x4D544446, 1, (VideoStateObj *) st);
+                        break;
+                    }
+                    if (len > 0x2A) {
+                        func_0004912C(0x4D544446, 1, (VideoStateObj *) st);
+                        len = 0x2A;
+                    }
+                    a = func_000590D0((s32 *) st);
+                    b = func_0003AA9C((s32 *) st);
+                    c = func_0003AA9C((s32 *) st);
+                    dataLen = len - 10;
+                    if (left < dataLen) {
+                        func_0004912C(0x4D544446, 0x20000000, (VideoStateObj *) st);
+                        break;
+                    }
+                    if (dataLen != 0) {
+                        func_00059210((s32) text, dataLen, (s32 *) st);
+                        left -= dataLen;
+                    }
+                    if (mtdf.Method_44358(len, a, b, c, mtdf.count, text) == 1) {
+                        func_0004912C(0x4D544446, 0x40000000, (VideoStateObj *) st);
+                        return 0x5001;
+                    }
+                }
+            }
+            break;
+        case 0x4D544454:
+            if (size < 10) {
+                func_0004912C(0x4D544454, 0x20000000, (VideoStateObj *) st);
+            } else if (mtdt.w0 != 0) {
+                func_0004912C(0x4D544454, 8, (VideoStateObj *) st);
+                func_0003A1CC(st->fd, next);
+            } else {
+                left = size - 10;
+                mtdt.w0 = size;
+                mtdt.w4 = type;
+                count2 = func_0003AA9C((s32 *) st);
+                for (i = 0; i < count2; i++) {
+                    u16 b;
+                    u16 c;
+                    u32 a;
+                    void *data = NULL;
+                    if (left < 10) {
+                        func_0004912C(0x4D544454, 0x20000000, (VideoStateObj *) st);
+                        break;
+                    }
+                    len = func_0003AA9C((s32 *) st);
+                    a = func_000590D0((s32 *) st);
+                    b = func_0003AA9C((s32 *) st);
+                    c = func_0003AA9C((s32 *) st);
+                    left -= 10;
+                    if (len < 10) {
+                        func_0004912C(0x4D544454, 0x20000000, (VideoStateObj *) st);
+                        break;
+                    }
+                    if (left < len - 10) {
+                        func_0004912C(0x4D544454, 1, (VideoStateObj *) st);
+                        len = left + 10;
+                    }
+                    dataLen = len - 10;
+                    if (dataLen != 0) {
+                        data = func_00041908(dataLen);
+                        if (data == NULL) {
+                            func_0004912C(0x4D544454, 0x40000000, (VideoStateObj *) st);
+                            return 0x5001;
+                        }
+                        func_00059210((s32) data, dataLen, (s32 *) st);
+                        left -= dataLen;
+                    }
+                    if (mtdt.Method_444B4(len, a, b, c, mtdt.count, data) != 0) {
+                        func_0004912C(0x4D544446 /* MTDF here too: reproduces the original source */, 0x40000000, (VideoStateObj *) st);
+                        return 0x5001;
+                    }
+                    if (data != NULL) {
+                        func_00041C08(data);
+                    }
+                }
+            }
+            break;
+        case 0x75756964:
+        default:
+            func_0004912C(0x55534D54, 4, (VideoStateObj *) st);
+            func_0003A1CC(st->fd, next);
+            break;
+        }
+        if ((st->err & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if ((u32) func_000189C8(st->fd) < next) {
+            func_0004912C(type, 1, (VideoStateObj *) st);
+            func_0003A1CC(st->fd, next);
+        }
+        rem -= size;
+    }
+    if (rem != 0) {
+        func_0004912C(0x55534D54, 1, (VideoStateObj *) st);
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046090);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00038490);
-
 struct Ftyp46510 {
     u32 size;
     u32 type;
@@ -4476,6 +4633,7 @@ struct Stbl498A4 {
     s32 Method_4AB74(u32 idx, s32 a2, s32 a3);
     s32 Method_4AF50(u32 idx, s32 a2, s32 a3);
     s32 Method_4AFE0(u32 idx, s32 a2, s32 a3);
+    s32 Method_4B068(u32 sample, u32 *outChunk, u32 *outFirst);
 };
 
 struct O4B7F4;
@@ -5304,7 +5462,7 @@ s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
     if (o == 0) return 7;
     if (idx < o->f34) return 0x2009;
     if (func_0004BE54((s32) this, idx, a3) != 0) return 0x2009;
-    return func_0004B068((s32) this, idx, (u32 *)a2, &sp0);
+    return Method_4B068(idx, (u32 *) a2, &sp0);
 }
 #endif
 
@@ -5312,7 +5470,105 @@ s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AFE0);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+/* finds the chunk of a sample and the first sample of its run; starts from the cached position */
+s32 Stbl498A4::Method_4B068(u32 sample, u32 *outChunk, u32 *outFirst) {
+    u32 per = 0;
+    u32 first = 0;
+    u32 chunk = 0;
+    u32 index = 0;
+    bool found;
+    u32 next;
+    u32 i;
+    u32 start;
+    u32 cur;
+    u32 span;
+    u32 idx;
+    u32 n;
+    u32 end;
+    if (sample >= f108->f0 + fA0 || sample < f108->f0) {
+        return 0x2009;
+    }
+    if (*(u32 *) stsc == 0 || *(u32 *) stco == 0) {
+        return 0x2003;
+    }
+    if (stscIdx == 0) {
+        stscSample = f108->f0;
+    }
+    if (sample < stscSample) {
+         if (sample - f108->f0 < stscSample - sample) {
+            stscIdx = 0;
+            stscSample = f108->f0;
+        }
+    } else if (f108->f0 + fA0 - sample < sample - stscSample) {
+        if (stscIdx != stscCnt - 1) {
+            stscIdx = stscCnt - 1;
+            next = f108->f4 + stcoCnt + 1;
+            cur = func_0004B538((s32) stsc, stscIdx, 0);
+            n = func_0004B538((s32) stsc, stscCnt - 1, 1);
+            stscSample = f108->f0 + fA0 - (next - cur) * n;
+        }
+    }
+    if (sample >= stscSample) {
+        found = false;
+        idx = stscIdx;
+        start = stscSample;
+        cur = func_0004B538((s32) stsc, idx, 0);
+        for (i = idx; i < stscCnt; i++) {
+            if (i == stscCnt - 1) {
+                func_0003E788((MsvAtom21C *) this, (s32 *) &next);
+                next++;
+            } else {
+                next = func_0004B538((s32) stsc, i + 1, 0);
+            }
+            n = func_0004B538((s32) stsc, i, 1);
+            span = (next - cur) * n;
+            end = start + span;
+            if (sample < end) {
+                index = i;
+                first = start;
+                chunk = cur - 1;
+                per = n;
+                found = true;
+                break;
+            }
+            start = end;
+            cur = next;
+        }
+        if (!found) {
+            return 0x2003;
+        }
+    } else {
+        found = false;
+        idx = stscIdx - 1;
+        start = stscSample;
+        cur = func_0004B538((s32) stsc, stscIdx, 0);
+        for (i = 0; i <= idx; i++) {
+            next = func_0004B538((s32) stsc, idx - i, 0);
+            n = func_0004B538((s32) stsc, idx - i, 1);
+            span = (cur - next) * n;
+            start -= span;
+            if (sample >= start) {
+                index = idx - i;
+                first = start;
+                chunk = next - 1;
+                per = n;
+                found = true;
+                break;
+            }
+            cur = next;
+        }
+        if (!found) {
+            return 0x2003;
+        }
+    }
+    *outChunk = chunk + (sample - first) / per;
+    *outFirst = first + (sample - first) / per * per;
+    stscIdx = index;
+    stscSample = first;
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B068);
 #endif
 
