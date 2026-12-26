@@ -456,9 +456,9 @@ s32 func_0001FFBC(MsvAvFilter *arg0) {
 
     temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
-        return (s32)temp_v0->unk04;
+        return temp_v0->unk04;
     }
-    return (s32)arg0->m90.unk04;
+    return arg0->m90.unk04;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
@@ -641,7 +641,7 @@ s32 MsvAvFilter::Method_20180(VidFrame *out) {
                 out->state = VID_FRAME_NEW;
                 out->unk08 = m88.pic->unk30;
                 Method_20E74();
-                if (m88.pic->unk04 == 0) {
+                if (m88.pic->unk04 == AV_TRICK_NONE) {
                     m80 = 1;
                     Method_20D44(6, m88.pic, 0);
                 }
@@ -770,7 +770,7 @@ s32 MsvAvFilter::Method_20180(VidFrame *out) {
                 m78 = 1;
             }
         }
-        if ((s32)m88.pic->unk04 == 3) {
+        if (m88.pic->unk04 == AV_TRICK_3) {
             out->state = VID_FRAME_LAST;
         }
     } else if (out->state == VID_FRAME_WAIT) {
@@ -884,9 +884,9 @@ void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
     switch (this->st60) {
     case 0:
         if (this->m90.unk14) {
-            if ((s32)this->m90.unk04 == 2) {
+            if (this->m90.unk04 == AV_TRICK_2) {
                 mode = this->m90.unk08 + 15;
-            } else if ((s32)this->m90.unk04 == 3) {
+            } else if (this->m90.unk04 == AV_TRICK_3) {
                 mode = this->m90.unk08 + 31;
             } else {
                 mode = 1;

@@ -975,12 +975,17 @@ typedef struct AvOutBlock {
     struct AvOutBlock *next;    /* 0x24 */
 } AvOutBlock;
 
+/* how a picture is played: 0 normal, 2 and 3 the two trick-play directions (AvFrameEvent.mode 0x10+ / 0x20+) */
+typedef enum AvTrickMode { AV_TRICK_NONE, AV_TRICK_1, AV_TRICK_2, AV_TRICK_3 } AvTrickMode;
+/* trick-play speed step, counted from 1 (only added to the mode base, never compared) */
+typedef enum AvTrickSpeed { AV_SPEED_0, AV_SPEED_1, AV_SPEED_2, AV_SPEED_3, AV_SPEED_4 } AvTrickSpeed;
+
 /* a decoded picture queued in the A/V sync object (video func_00028A28) */
 typedef struct AvPicNode {
     bool unk00;
     bool unk01;
-    void *unk04;
-    s32 unk08;
+    AvTrickMode unk04;
+    AvTrickSpeed unk08;
     long unk0C;                 /* 1-4: how the previous stream ended */
     s32 unk10;
     s32 unk14;                  /* title */
@@ -988,9 +993,10 @@ typedef struct AvPicNode {
     u32 unk1C;                  /* time */
     s32 unk20;
     s32 unk24;                  /* display time, in fields */
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
+    u16 width;
+    u16 height;
+    s32 unk2C;                  /* AvcDetail2 */
+    s32 unk30;                  /* index in the access unit */
     struct AvPicNode *next;     /* 0x34 */
 } AvPicNode;
 
@@ -1032,7 +1038,7 @@ typedef struct AvPicEvent {
     long unk00;                 /* AvPicNode.unk1C */
     s32 unk04;                  /* AvPicNode.unk24 */
     s32 unk08;                  /* AvPicNode.unk10 */
-    void *unk0C;                /* AvPicNode.unk04 */
+    AvTrickMode unk0C;          /* AvPicNode.unk04 */
     bool unk10;                 /* AvPicNode.unk00 */
 } AvPicEvent;
 
