@@ -458,7 +458,41 @@ s32 func_000004E4(SceIsofsMgr *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000504(void) {
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+    s32 ret;
+
+    g_isofsCache = sceKernelAllocHeapMemory(mgr->heapId, 0x300);
+    if (g_isofsCache == NULL) {
+        return 0x8001000C;
+    }
+    ret = sceKernelCreateFpl("SceIsofsCacheData", 1, 0, 0x1000, 8, NULL);
+    if (ret < 0) {
+        SysMemForKernel_7B749390(mgr->heapId, g_isofsCache);
+        return ret;
+    }
+    i = 0;
+    /* a loop that runs once: reproduces the original source */
+    while (1) {
+        mgr->fplId = ret;
+        break;
+    }
+    for (; i < 16; i++) {
+        g_isofsCache[i].used = 0;
+        g_isofsCache[i].refCount = 0;
+        g_isofsCache[i].size = g_isofsCache[i].lbn = 0;
+        g_isofsCache[i].memory = NULL;
+        ret = i;
+        memset(g_isofsCache[ret].umdId, 0, 32);
+    }
+    ret = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00000504);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
