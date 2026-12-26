@@ -598,7 +598,7 @@ Class_0005F638::~Class_0005F638() {
 }
 
 Class_0005F658::Class_0005F658() {
-    this->unk84 = 0;
+    this->m3uPath = 0;
     this->unk80 = 1;
 }
 #endif

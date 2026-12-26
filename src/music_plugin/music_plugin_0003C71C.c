@@ -8,9 +8,9 @@
 
 #if FW_VERSION == 100
 Class_0005F658::~Class_0005F658() {
-    if (unk84) {
-        delete[] (char *) unk84;
-        unk84 = 0;
+    if (m3uPath) {
+        delete[] m3uPath;
+        m3uPath = 0;
     }
 }
 
@@ -29,7 +29,271 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F644);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003C814);
+extern "C" {
+extern const char *D_00061C38[]; /* ".", ".." */
+extern const char *D_00061C40[];
+extern const char *D_00061C48[];
+s32 func_0003B1B0(Class_0005CF20 *track);
+const char *func_0003D164(const char *path);
+u32 sce_paf_private_look_ctype_table(s32);
+}
+
+inline void Class_0005F658::SetM3uPath(const char *path) {
+    if (m3uPath != 0) {
+        delete[] m3uPath;
+        m3uPath = 0;
+    }
+    u32 len = sce_paf_private_strlen((s32) path);
+    m3uPath = new char[len + 1];
+    if (m3uPath != 0) {
+        sce_paf_private_strncpy((s32) m3uPath, (s32) path, len);
+        m3uPath[len] = 0;
+    }
+}
+
+inline void Class_0005F658::AddTrack(const char *path) {
+    Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
+    func_0003B1B0(track);
+    if (track != 0) {
+        func_0001A128(track, path);
+        func_0001A66C(this, track);
+    }
+}
+
+/* list a music folder: the entries of its m3u file, or all its mp3 files; flags & 1 only looks for the m3u file */
+s32 Class_0005F658::Method_3C814(s32 flags) {
+    MusicDeviceNode *device = GetDevice(this);
+    if (device == 0) {
+        return 0x8000FFFF;
+    }
+    DeviceLock lock(device->sema);
+    s32 ret;
+    if (flags & 2) {
+        ret = Virtual2C();
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (m3uPath != 0) {
+        delete[] m3uPath;
+        m3uPath = 0;
+    }
+    if (flags & 2) {
+        s32 dir = sceIoDopen(buf14);
+        if (dir < 0) {
+            goto openError;
+        }
+        for (;;) {
+            MusicDirEntry entry;
+            entry.priv = 0;
+            ret = sceIoDread(dir, &entry);
+            if (ret == 0) {
+                break;
+            }
+            if (ret < 0) {
+                break;
+            }
+            bool skip = false;
+            for (u32 i = 0; i < 2; i++) {
+                if (sce_paf_private_strcmp(entry.name, D_00061C38[i]) == 0) {
+                    skip = true;
+                    break;
+                }
+            }
+            if (skip) {
+                continue;
+            }
+            if (entry.mode & 0x4000) {
+                continue;
+            }
+            if (entry.mode & 0x1000) {
+                continue;
+            }
+            if (m3uPath != 0) {
+                continue;
+            }
+            if (entry.mode & 0x2000) {
+                Class_0005CFA0 path((s32) GetPath());
+                const char *name = func_0001B66C(&path, entry.name);
+                if (name != 0) {
+                    const char *ext = GetExtension(&path);
+                    if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "m3u") == 0) {
+                        SetM3uPath(name);
+                    }
+                }
+            }
+        }
+        sceIoDclose(dir);
+
+        bool parsed = false;
+        if (m3uPath != 0 && m3uPath[0] != 0) {
+            char *text = new char[0x801];
+            if (text != 0) {
+                char *line = new char[0x801];
+                if (line != 0) {
+                    s32 fd = sceIoOpen(m3uPath, 1, 0);
+                    if (fd >= 0) {
+                        s32 size = 0;
+                        while (children.Size() < 999) {
+                            line[0] = 0;
+                            s32 n = sceIoRead(fd, text + size, 0x800 - size);
+                            if (n < 0) {
+                                break;
+                            }
+                            parsed = true;
+                            if (n == 0) {
+                                if (size <= 0) {
+                                    break;
+                                }
+                            }
+                            size += n;
+                            text[size] = 0;
+                            s32 pos = 0;
+                            s32 len = 0;
+                            for (; pos < size; pos++) {
+                                char c = text[pos];
+                                if (c == '\r' || c == '\n' || c == 0) {
+                                    pos++;
+                                    break;
+                                }
+                                if (len == 0) {
+                                    if (c > 0 && (sce_paf_private_look_ctype_table(c) & 8) != 0) {
+                                        continue;
+                                    }
+                                }
+                                line[len++] = text[pos];
+                            }
+                            if (len > 0 && line[0] != '#') {
+                                line[len] = 0;
+                                Class_0005CFA0 linePath((s32) line);
+                                const char *ext = GetExtension(&linePath);
+                                if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
+                                    const char *file = func_0003D164(line);
+                                    if (file != 0) {
+                                        Class_0005CFA0 path((s32) GetPath());
+                                        const char *name = func_0001B66C(&path, file);
+                                        if (name != 0 && func_0003E870(name) != 0) {
+                                            AddTrack(name);
+                                        }
+                                    }
+                                }
+                            }
+                            while (pos < size) {
+                                char c = text[pos];
+                                if (c != '\r' && c != '\n' && c != 0) {
+                                    break;
+                                }
+                                pos++;
+                            }
+                            size -= pos;
+                            sce_paf_private_memmove(text, text + pos, size);
+                        }
+                        sceIoClose(fd);
+                    }
+                    if (line != 0) {
+                        delete[] line;
+                    }
+                }
+                if (text != 0) {
+                    delete[] text;
+                }
+            }
+        }
+        if (!parsed) {
+            s32 dir = sceIoDopen(buf14);
+            if (dir < 0) {
+                goto openError;
+            }
+            while (children.Size() < 999) {
+                MusicDirEntry entry;
+                entry.priv = 0;
+                ret = sceIoDread(dir, &entry);
+                if (ret == 0) {
+                    break;
+                }
+                if (ret < 0) {
+                    break;
+                }
+                bool skip = false;
+                for (u32 i = 0; i < 2; i++) {
+                    if (sce_paf_private_strcmp(entry.name, D_00061C40[i]) == 0) {
+                        skip = true;
+                        break;
+                    }
+                }
+                if (skip) {
+                    continue;
+                }
+                if (entry.mode & 0x4000) {
+                    continue;
+                }
+                if (entry.mode & 0x1000) {
+                    continue;
+                }
+                if (entry.mode & 0x2000) {
+                    Class_0005CFA0 path((s32) GetPath());
+                    const char *name = func_0001B66C(&path, entry.name);
+                    if (name != 0) {
+                        const char *ext = GetExtension(&path);
+                        if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
+                            AddTrack(name);
+                        }
+                    }
+                }
+            }
+            sceIoDclose(dir);
+            Virtual3C();
+        }
+    }
+    if ((flags & 1) && m3uPath == 0) {
+        s32 dir = sceIoDopen(buf14);
+        if (dir < 0) {
+            goto openError;
+        }
+        for (;;) {
+            MusicDirEntry entry;
+            entry.priv = 0;
+            ret = sceIoDread(dir, &entry);
+            if (ret == 0) {
+                break;
+            }
+            if (ret < 0) {
+                break;
+            }
+            bool skip = false;
+            for (u32 i = 0; i < 2; i++) {
+                if (sce_paf_private_strcmp(entry.name, D_00061C48[i]) == 0) {
+                    skip = true;
+                    break;
+                }
+            }
+            if (skip) {
+                continue;
+            }
+            if (entry.mode & 0x4000) {
+                continue;
+            }
+            if (entry.mode & 0x1000) {
+                continue;
+            }
+            if (entry.mode & 0x2000) {
+                Class_0005CFA0 path((s32) GetPath());
+                const char *name = func_0001B66C(&path, entry.name);
+                if (name != 0) {
+                    const char *ext = GetExtension(&path);
+                    if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "m3u") == 0) {
+                        SetM3uPath(name);
+                        break;
+                    }
+                }
+            }
+        }
+        sceIoDclose(dir);
+    }
+    return 0;
+openError:
+    return 0x80070005;
+}
 
 extern "C" {
     void *func_00048A6C(void *, s32);
@@ -197,6 +461,8 @@ Class_0005F6E8::~Class_0005F6E8() {
         unk80 = 0;
     }
 }
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F650);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F658);
 

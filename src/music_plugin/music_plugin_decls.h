@@ -330,14 +330,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct MusicNodeList {
+    s32 *data;
+    u32 count;
+    s32 unk8;
+    s32 unkC;
+    u32 Size() const {
+        return count;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
 class Class_0005CF48 : public Class_0005CF20 {
 public:
     u8 pad5C[0x10];
-    s32 *unk6C; /* tracks (func_0001A66C) */
-    u32 unk70; /* number of tracks */
-    s32 unk74;
-    s32 unk78;
+    MusicNodeList children; /* added by func_0001A66C */
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
@@ -1025,9 +1034,12 @@ public:
 /* vtable _ZTV14Class_0005F658 is data (vptr = label - 8 + 8) */
 class Class_0005F658 : public Class_0005FD70 {
 public:
-    s32 unk84;
+    char *m3uPath; /* the playlist file of the folder, if there is one */
     Class_0005F658();
     virtual ~Class_0005F658();
+    s32 Method_3C814(s32 flags);
+    void SetM3uPath(const char *path);
+    void AddTrack(const char *path);
 };
 #endif
 
