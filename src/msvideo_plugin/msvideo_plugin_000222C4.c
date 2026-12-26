@@ -82,7 +82,78 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B80);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B90);
 
+#if FW_VERSION == 100
+/* an item for the second queue arrived */
+inline void Class_00048C70::AddNode(AvSyncNode *node) {
+    m48.Lock();
+    if (unk6C != NULL && node->unk00 >= unk6C->unk1C) {
+        if (unk70 != NULL) {
+            m44->Post_000251DC((s32)unk70);
+        }
+        unk70 = node;
+        m48.Unlock();
+        return;
+    }
+    *unk68 = node;
+    unk68 = &node->next;
+    node->next = NULL;
+    m48.Unlock();
+}
+
+// symbol: func_000225A8
+
+void Class_00048C70::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    default:
+        break;
+    case 2:
+        m48.Lock();
+        m40->Method_241CC();
+        m44->Post_00025124();
+        unk54 = 0;
+        unk60 = &unk5C;
+        unk68 = &unk64;
+        unk5C = NULL;
+        unk64 = NULL;
+        unk6C = NULL;
+        unk70 = NULL;
+        m48.Unlock();
+        break;
+    case 5: {
+        /* queue the picture, or give it back while pictures are being skipped */
+        AvPicNode *pic = (AvPicNode *)arg0;
+        m48.Lock();
+        if (pic->unk00) {
+            unk54 = 0;
+        }
+        if (unk54 != 0 && !pic->unk01) {
+            unk54--;
+            m40->Post_000242E8((s32)pic);
+            m48.Unlock();
+            break;
+        }
+        *unk60 = pic;
+        unk60 = &pic->next;
+        pic->next = NULL;
+        m48.Unlock();
+        if (unk5C == pic) {
+            AvPicEvent event = { pic->unk1C, pic->unk24, pic->unk10, pic->unk04, pic->unk00 };
+            m74.Method_247F4((s32)&event);
+        }
+        break;
+    }
+    case 6:
+        AddNode((AvSyncNode *)arg0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_000225A8);
+#endif
 
 #if FW_VERSION == 100
 void func_00022760(MsvQueOwner_18700 *arg0_, s32 arg1, s32 arg2, s32 arg3) {
@@ -170,93 +241,56 @@ s32 func_000228E0(s32 a0, u8 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_000228E0);
 #endif
 
-struct MsvNode5C_22930 {
-    u32 unk0;
-    u32 unk4;
-    u8 pad8[0x14];
-    u32 unk1C;
-    u8 pad20[0x14];
-    MsvNode5C_22930 *next;
-};
-struct MsvNode64_22930 {
-    u32 unk0;
-    u32 unk4;
-    u8 pad8[0xB8];
-    MsvNode64_22930 *next;
-};
-struct MsvSyncOut_22930;
-struct MsvSync_22930 {
-    u8 pad0[0x40];
-    s32 unk40;
-    s32 unk44;
-    CMutex mtx;
-    u8 pad50[8];
-    bool unk58;
-    u8 pad59[3];
-    MsvNode5C_22930 *head5C;
-    MsvNode5C_22930 **tail5C;
-    MsvNode64_22930 *head64;
-    MsvNode64_22930 **tail64;
-    MsvNode5C_22930 *cur6C;
-    MsvNode64_22930 *cur70;
-    s32 Method_22930(MsvSyncOut_22930 *out);
-};
-struct MsvSyncOut_22930 {
-    MsvNode5C_22930 *a;
-    MsvNode64_22930 *b;
-};
-extern "C" s32 func_000242E8(s32, MsvNode5C_22930 *);
-extern "C" s32 func_000251DC(s32, MsvNode64_22930 *);
-s32 MsvSync_22930::Method_22930(MsvSyncOut_22930 *out) {
-    this->mtx.Lock();
-    if (this->head5C == 0) {
-        this->mtx.Unlock();
+s32 Class_00048C70::Method_22930(AvSyncOut *out) {
+    m48.Lock();
+    if (unk5C == 0) {
+        m48.Unlock();
         return 3;
     }
-    if (this->cur6C != 0) {
-        func_000242E8(this->unk40, this->cur6C);
-        this->cur6C = 0;
+    if (unk6C != 0) {
+        m40->Post_000242E8((s32)unk6C);
+        unk6C = 0;
     }
-    MsvNode5C_22930 *n = this->head5C;
-    this->cur6C = n;
-    this->head5C = n->next;
-    if (this->head5C == 0) {
-        this->tail5C = &this->head5C;
+    AvPicNode *n = unk5C;
+    unk6C = n;
+    unk5C = n->next;
+    if (unk5C == 0) {
+        unk60 = &unk5C;
     }
-    if (this->cur6C->unk4 != 0) {
-        while (this->cur70 != 0 && this->head64 != 0) {
-            func_000251DC(this->unk44, this->cur70);
-            MsvNode64_22930 *m = this->head64;
-            this->cur70 = m;
-            this->head64 = m->next;
-            if (this->head64 == 0) {
-                this->tail64 = &this->head64;
+    if (unk6C->unk04 != 0) {
+        while (unk70 != 0 && unk64 != 0) {
+            m44->Post_000251DC((s32)unk70);
+            AvSyncNode *m = unk64;
+            unk70 = m;
+            unk64 = m->next;
+            if (unk64 == 0) {
+                unk68 = &unk64;
             }
         }
     } else {
-        if (this->head64 != 0 && this->head64->unk0 <= this->cur6C->unk1C) {
-            if (this->cur70 != 0) {
-                func_000251DC(this->unk44, this->cur70);
+        if (unk64 != 0 && unk64->unk00 <= unk6C->unk1C) {
+            if (unk70 != 0) {
+                m44->Post_000251DC((s32)unk70);
             }
-            MsvNode64_22930 *m = this->head64;
-            this->cur70 = m;
-            this->head64 = m->next;
-            if (this->head64 == 0) {
-                this->tail64 = &this->head64;
+            AvSyncNode *m = unk64;
+            unk70 = m;
+            unk64 = m->next;
+            if (unk64 == 0) {
+                unk68 = &unk64;
             }
         }
     }
-    if (this->cur70 != 0 && this->cur70->unk4 < this->cur6C->unk1C) {
-        func_000251DC(this->unk44, this->cur70);
-        this->cur70 = 0;
+    if (unk70 != 0 && unk70->unk04 < unk6C->unk1C) {
+        m44->Post_000251DC((s32)unk70);
+        unk70 = 0;
     }
-    out->a = this->cur6C;
-    if (this->unk58) {
-        out->b = this->cur70;
+    out->pic = unk6C;
+    if (unk58) {
+        out->node = unk70;
     } else {
-        out->b = 0;
+        out->node = 0;
     }
-    this->mtx.Unlock();
+    m48.Unlock();
     return 0;
 }
 

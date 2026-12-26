@@ -86,6 +86,8 @@ struct MsvInfo {
     s32 w2c[3];
 };
 
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00048C68);
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00048C70);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00048CA0);

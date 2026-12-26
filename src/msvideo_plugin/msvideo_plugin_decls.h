@@ -238,6 +238,7 @@ public:
     s32 Post_000234B0(s32 a1, s32 a2, s32 a3);
     s32 Post_000242AC(s32 a1, s32 a2, s32 a3);
     s32 Post_00021ED0();
+    s32 Method_241CC();         /* the player is MsvPlayer: same function as MsvPlayer::Method_241CC */
     u8 unk0[0x14];
     CMsgQue que;
     u8 unk38[0xC];
@@ -1198,22 +1199,27 @@ class Class_00048C70 : public Class_00064400, public Class_00064420 {
 public:
     s32 unk3C;
     s32 GetErr() const { return unk3C; }
-    u8 pad40[8];
+    MsvQueOwner_18700 *m40;
+    MsvQueOwner_18700 *m44;
     Class_000644E8 m48;
     u8 unk50;
     u8 pad51[3];
     s32 unk54;
-    s32 unk58;
-    s32 unk5C;
-    s32 *unk60;
-    s32 unk64;
-    s32 *unk68;
-    s32 unk6C;
-    s32 unk70;
+    bool unk58;
+    u8 pad59[3];
+    AvPicNode *unk5C;           /* picture queue */
+    AvPicNode **unk60;
+    AvSyncNode *unk64;          /* the other queue */
+    AvSyncNode **unk68;
+    AvPicNode *unk6C;           /* taken from the queues */
+    AvSyncNode *unk70;
     Cx_00064AD8 m74;
     Class_00048C70();
     virtual ~Class_00048C70();
     virtual void vf5();
+    virtual void vf4(s32 type, s32 arg0, s32 arg1, s32 arg2);
+    s32 Method_22930(AvSyncOut *out);
+    void AddNode(AvSyncNode *node);
 };
 
 

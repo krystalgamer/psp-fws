@@ -375,6 +375,7 @@ public:
     s32 Post_000366B8();
     s32 Post_00036758();
     s32 Post_000366F0();
+    s32 Method_27EE4();         /* the player is MsvPlayer: same function as MsvPlayer::Method_27EE4 */
     u8 unk0[0x14];
     CMsgQue que;
     u8 unk38[0xC];
@@ -1002,25 +1003,30 @@ class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
     s32 GetErr() const { return unk3C; }
-    u8 pad40[8];
+    VidQueOwner_14 *m40;
+    VidQueOwner_14 *m44;
     Class_00044158 m48;
     u8 unk50;
     u8 pad51[3];
     s32 unk54;
     bool unk58;
     u8 pad59[3];
-    s32 unk5C;
-    s32 *unk60;
-    s32 unk64;
-    s32 *unk68;
-    s32 unk6C;
-    s32 unk70;
+    AvPicNode *unk5C;           /* picture queue */
+    AvPicNode **unk60;
+    AvSyncNode *unk64;          /* the other queue */
+    AvSyncNode **unk68;
+    AvPicNode *unk6C;           /* taken from the queues */
+    AvSyncNode *unk70;
     Cx_00043A98 m74;
     u8 pad80[0x88 - 0x74 - sizeof(Cx_00043A98)];
     Class_00043B98();
     virtual ~Class_00043B98();
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
+    s32 Method_28DB0(AvSyncOut *out);
+    void AddNode(AvSyncNode *node);
+    void SetPictureSource(class Class_00043B00 *src);
+    void SetNodeSource(class Class_00043A60 *src);
 };
 
 extern "C" void sce_paf_private_free(s32);
@@ -5001,8 +5007,6 @@ s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d);
 s32 func_00028CD4(u8 *a);
 s32 func_00028D1C(VideoWorkerCtrl *arg0);
 void func_00028D48(VideoListHead *arg0);
-void func_0002903C(s32 a, s32 b);
-void func_00029064(s32 a, s32 b);
 void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

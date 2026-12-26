@@ -110,6 +110,8 @@ void func_00029280(void) {
 
 }
 
+INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B90);
+
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B98);
 
 extern const char D_00043BC8[0xC] = "IN_time: ";
