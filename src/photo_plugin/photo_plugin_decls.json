@@ -289,7 +289,7 @@
     "func_0000B720": "s32 func_0000B720(void *arg0);",
     "func_0000B73C": "s32 func_0000B73C(s32, s32);",
     "func_0000B8A4": "M2C_UNK func_0000B8A4();",
-    "func_0000BB6C": "s32 func_0000BB6C(s32, s32);",
+    "func_0000BB6C": "void func_0000BB6C(struct ObjB73C *obj, s32 count);",
     "func_0000BB98": "s32 func_0000BB98(s32, s32, s32, s32, s32, s32);",
     "func_0000BCCC": "void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);",
     "func_0000BCE8": "void func_0000BCE8(s32 arg0);",

@@ -4198,7 +4198,9 @@ struct Glob31B40_B73C {
     u8 f1C;
 };
 struct ObjB73C {
-    u8 pad0[0xC];
+    u8 pad0[4];
+    PhAsyncLoader *loader;
+    u8 pad8[4];
     paf::PhXmList *w;
 };
 extern const char D_000304A4[];
@@ -4233,7 +4235,7 @@ extern "C" s32 func_0000B73C(ObjB73C *obj, ItemB73C *item) {
         if (item->f28 < 2) {
             func_0001B280(item, func_0000BCCC, obj);
         } else {
-            func_0000BB6C((s32) obj, item->v14());
+            func_0000BB6C(obj, item->v14());
         }
     }
 }
@@ -4241,10 +4243,36 @@ extern "C" s32 func_0000B73C(ObjB73C *obj, ItemB73C *item) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B73C);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00023C68[];
+extern const char D_00023C84[];
+
+/* show the number of pictures of a folder ("1 picture" / "%s pictures") and, if there are any, load the first */
+extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
+    if (count >= 0) {
+        char buf[16];
+        sce_paf_private_sprintf(buf, D_00023A54, count);
+        Str_000038CC s = func_000101C4((const char *const *) &Str_0000389C(buf).buf);
+        /* the two arms are written out in full; the compiler merges them only after scheduling */
+        if (count == 1) {
+            s.VWStr::operator=(paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00023C84, -1),
+                                                 (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
+        } else {
+            s.VWStr::operator=(paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00023C68, -1),
+                                                 (const wchar_t *) s.buf, 0, 0, 0, 0, 0, 0, 0, 0));
+        }
+        obj->w->vfuncB0(&s, (func_0000B720((PhotoObj *) obj) << 16) | 5);
+        if (obj->loader != NULL && count > 0) {
+            obj->loader->LoadStage(func_0000BCE8, (s32) obj);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BB6C);
+#endif
 
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0000BB6C(arg2, arg1);
+    func_0000BB6C((ObjB73C *) arg2, arg1);
 }
 
 void func_0000BCE8(s32 arg0) {
