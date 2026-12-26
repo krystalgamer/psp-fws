@@ -18,7 +18,7 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
         var_a4 = 0;
         D_00062D54.cb18 = (void (*)(void))arg2;
         D_00062D54.code = 0x961C;
-        D_00062D54.unk10 = arg0;
+        D_00062D54.cb10 = (s32 (*)(s32, s32))arg0;
         D_00062D54.cb14 = (s32 (*)(s32, s32))arg1;
         D_00062D54.cur = 0;
     }
@@ -31,7 +31,7 @@ void func_00029C78(void) {
     p->cb18 = 0;
     p->code = 0;
     p->cur = 0;
-    p->unk10 = 0;
+    p->cb10 = 0;
     p->cb14 = 0;
 }
 

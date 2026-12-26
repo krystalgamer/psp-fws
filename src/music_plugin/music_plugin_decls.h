@@ -5066,11 +5066,15 @@ extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
-    u8 unk0[0x10];
-    char path[0x110];
+    s32 dir;
+    u8 unk4[0xC];
+    char path[0x10C];
+    s32 unk11C;
     u8 unk120[0xC];
     u8 unk12C;
-    u8 unk12D[0xB];
+    u8 unk12D;
+    u8 unk12E;
+    u8 unk12F[9];
     s32 unk138;
     u8 unk13C[0x20];
     union {
@@ -5088,7 +5092,7 @@ typedef struct MusicPendingMsg {
     s32 code;
     s32 cur;
     s32 unk0C;
-    s32 unk10;
+    s32 (*cb10)(s32, s32);
     s32 (*cb14)(s32, s32);
     void (*cb18)(void);
 } MusicPendingMsg;
@@ -5947,7 +5951,7 @@ u8 func_00027814(u8 arg0);
 s32 func_0002782C(s32 arg0, s32 arg1);
 s32 func_00027B58(s32 arg0);
 s32 func_000283DC(s32, s32, s32, s32, s32, s32, s32);
-M2C_UNK func_000288E4(M2C_UNK, MusicStreamState *);
+void func_000288E4(s32, MusicStreamState *);
 s32 func_00028D34(s32);
 #if FW_VERSION == 100
 struct MusicOmaParser;

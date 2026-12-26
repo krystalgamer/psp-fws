@@ -1942,7 +1942,50 @@ void S_28814::Method_28814() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000288E4);
+extern "C" {
+s32 func_00029630(MusicMainObj *);
+s32 func_0002948C(MusicMainObj *);
+s32 func_00022DF8(const char *, s32);
+s32 func_00022B40(const char *);
+}
+static inline s32 firstError(s32 err, s32 next) {
+    if (err != 0) {
+        return err;
+    }
+    return next;
+}
+/* Close the track: stop its tasks, release the file and report the first error to whoever waits for the end. */
+void func_000288E4(s32 err, MusicStreamState *st) {
+    s32 r;
+    if (st->flags.h & 0x20) {
+        func_00022368();
+        st->flags.h &= ~0x20;
+    }
+    r = func_00029630((MusicMainObj *) &D_00062BF4);
+    err = firstError(err, r);
+    r = func_0002948C((MusicMainObj *) &D_00062BF4);
+    err = firstError(err, r);
+    if (st->flags.h & 4) {
+        r = func_000266B4(st->unk138);
+        st->flags.h &= ~4;
+        r = func_00024970(r);
+        err = firstError(err, r);
+        if (st->unk15E & 4) {
+            st->unk15E &= 4; /* keeps the bit it has just tested (probably meant ~4) */
+            r = func_00022DF8(st->path, 0xFF);
+            err = firstError(err, r);
+        }
+    }
+    if (st->flags.h & 2) {
+        st->flags.h &= ~2;
+        r = func_00022B40(st->path);
+        err = firstError(err, r);
+    }
+    if (D_00062D54.state == 1) {
+        D_00062D54.cb10(err, func_00024BE0(st->unk11C + (st->dir == 0 ? -1 : 1), st->unk12E));
+        func_00029C78();
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2242,7 +2285,6 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DAD0);
 
 #if FW_VERSION == 100
-extern "C" s32 func_00022B40(const char *);
 /* Take over the pre-loaded next track if it is the one asked for, otherwise drop it. */
 extern "C" s32 func_0002924C(MusicStreamState *dst, u8 *slot) {
     s32 ret;
@@ -2329,7 +2371,7 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
         var_a4 = 0;
         D_00062D54.cb18 = (void (*)(void))arg2;
         D_00062D54.code = 0x961C;
-        D_00062D54.unk10 = arg0;
+        D_00062D54.cb10 = (s32 (*)(s32, s32))arg0;
         D_00062D54.cb14 = (s32 (*)(s32, s32))arg1;
         D_00062D54.cur = 0;
     }
@@ -2348,7 +2390,7 @@ void func_00029C78(void) {
     p->cb18 = 0;
     p->code = 0;
     p->cur = 0;
-    p->unk10 = 0;
+    p->cb10 = 0;
     p->cb14 = 0;
 }
 #endif
