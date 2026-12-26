@@ -1503,8 +1503,6 @@ s32 VidQueOwner_68::Post_0003B878() {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B8B0);
-
 #if FW_VERSION == 100
 struct Pool3C270 {
     void **arr;
@@ -1544,6 +1542,220 @@ struct Pool3C270 {
         ((void (*)(void *)) func_0002C61C)(lock);
     }
 };
+
+struct P94_3CB64 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual s32 v5C();
+    virtual s32 v60();
+};
+
+struct Obj3CB64 {
+    u8 pad0[0x18];
+    u8 que18[0x7C];
+    P94_3CB64 *p94;
+    u8 pad98[0x4];
+    u8 lock9C[8];
+    u8 padA4[0xE0 - 0xA4];
+    s32 wE0;
+    s32 wE4;
+    s32 wE8;
+    u32 wEC;
+    u32 wF0;
+    u32 wF4;
+    s32 wF8;
+    s32 wFC;
+    s32 w100;
+    s32 w104;
+    s32 w108;
+    u32 w10C;
+    u8 pad110[4];
+    bool b114;
+    u8 pad115[3];
+    u32 w118;
+    s32 w11C;
+    bool b120;
+    u8 pad121[3];
+    s32 w124;
+    u8 pad128[0x264];
+    u8 b38C;
+    u8 b38D;
+    u8 b38E;
+    long w390;
+    u8 pad394[8];
+    s32 w39C;
+    u8 pad3A0[4];
+    s32 w3A4;
+    u8 pad3A8[0xC];
+    s32 w3B4;
+    u8 pad3B8[8];
+    s32 vidIdx3C0;
+    u8 pad3C4[0x3A8];
+    volatile s32 w76C;
+    s32 w770;
+    volatile s32 w774;
+    volatile u32 w778;
+    s32 w77C;
+    volatile s32 w780;
+    volatile u8 b784;
+    u8 pad785[0xF];
+    void *p794;
+    void *p798;
+    void *p79C;
+    u8 pad7A0[0xA8];
+    Pool3C270 pool848;
+    u8 pad868[0x70];
+    Pool3C270 pool8D8;
+    u8 pad8F8[0x28];
+    Pool3C270 pool920;
+    void *mpeg940;
+    u8 pad944[0x14];
+    void *streams958[9];
+    u8 pad97C[0xA0];
+    u8 subA1C[4];
+    s32 Method_3B8B0();
+    s32 Method_3CF20();
+};
+
+/* an access unit of the video stream */
+struct Au3B8B0 {
+    s32 w0;
+    long pts4;
+};
+/* one entry of pool848: a compressed picture on its way to the decoder */
+struct Elem3B8B0 {
+    bool b0;                    /* key picture */
+    bool b1;                    /* first one after a seek */
+    bool b2;
+    bool b3;                    /* end of the stream */
+    long w4;
+    long w8;
+    long wC;
+    s32 gen10;
+    s32 w14;
+    s32 w18;
+    s32 w1C;
+    long pts20;
+    Au3B8B0 *au24;
+    s32 w28[2];
+    long seq30;
+};
+struct Msg3B8B0 {
+    long skip0;
+    s32 diff4;
+    Elem3B8B0 *elem8;
+};
+extern "C" s32 sceMpegGetAvcAu(void *, void *, Au3B8B0 *, s32 *);
+extern "C" s32 func_0002BF9C(u8 *, s32);
+extern "C" s32 sceMpeg_B27711A8(void *, void *, s32, s32 *);
+extern "C" s32 func_0003D0D8(struct Obj3CB64 *obj);
+extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj);
+
+// symbol: func_0003B8B0
+
+/* fetches the next picture of the video stream and passes it on */
+s32 Obj3CB64::Method_3B8B0() {
+    Msg3B8B0 msg;
+    s32 picInfo[0x204];
+    s32 attr;
+    if (w778 & 1) {
+        return 0;
+    }
+    if (w778 & 0x10) {
+        return 0;
+    }
+    Elem3B8B0 *elem;
+    if (w778 & 0x100) {
+        elem = (Elem3B8B0 *)p794;
+        p794 = 0;
+    } else {
+        if (pool848.isFull()) {
+            w778 |= 1;
+            return 0;
+        }
+        elem = (Elem3B8B0 *)pool848.acquire();
+    }
+    Au3B8B0 *au = elem->au24;
+    s32 ret = sceMpegGetAvcAu(mpeg940, streams958[vidIdx3C0], au, &attr);
+    elem->b2 = false;
+    elem->b0 = false;
+    elem->w4 = wE8;
+    msg.skip0 = 0;
+    elem->w8 = wEC;
+    elem->w18 = wE0;
+    elem->w1C = wE4;
+    elem->pts20 = -1;
+    elem->b1 = false;
+    msg.diff4 = 0;
+    elem->b3 = false;
+    msg.elem8 = elem;
+    elem->wC = 0;
+    elem->seq30 = -1;
+    elem->gen10 = w77C;
+    if (ret == 0) {
+        elem->seq30 = D_000463A8++;
+        if (au->pts4 != -1) {
+            sceMpeg_B27711A8(mpeg940, streams958[vidIdx3C0], 0, picInfo);
+            elem->b0 = picInfo[0] == 0;
+            s32 pts = au->pts4;
+            elem->pts20 = pts;
+            w124 = pts;
+        }
+        if (b38C) {
+            elem->b1 = true;
+            D_000463A8 = 1;
+            elem->wC = w76C;
+            b38C = 0;
+            elem->seq30 = 0;
+            if (wE8 == 0) {
+                if (w108 & 1) {
+                    w108 &= ~1;
+                    msg.skip0 = 0;
+                } else {
+                    msg.skip0 = w390 - w39C;
+                }
+                msg.diff4 = w3A4 - elem->pts20 - msg.skip0;
+            }
+        }
+        w778 &= ~0x100;
+        p794 = elem;
+        func_0002BF9C(que18, (s32)&msg);
+    } else if ((u32)ret == 0x80618001) {
+        if (b784) {
+            if (wE8 == 0) {
+                elem->b3 = true;
+                func_0002BF9C(que18, (s32)&msg);
+                b784 = false;
+            } else {
+                pool848.release(elem);
+                if (wE8 == 2) {
+                    if (Method_3CF20() == 2) {
+                        func_0003D2A0(this);
+                    }
+                } else if (wE8 == 3) {
+                    if (func_0003D0D8(this) == 2) {
+                        func_0003D2A0(this);
+                    }
+                }
+            }
+        } else {
+            p794 = elem;
+            w778 |= 0x110;
+        }
+    } else {
+        pool848.release(elem);
+        w778 |= 1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B8B0);
+#endif
+
+#if FW_VERSION == 100
 
 struct Au3C270 {
     s32 w0;
@@ -1928,90 +2140,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C674);
 #endif
 
 #if FW_VERSION == 100
-struct Pool3CB64 {
-    void **arr;
-    u32 cap;
-    volatile u32 count;
-    u8 pad0C[0xC];
-    u8 lock[8];
-    inline void release(void *elem) {
-        ((void (*)(void *)) func_0002C600)(lock);
-        for (u32 i = 0; i < count; i++) {
-            if (arr[i] == elem) {
-                void *tmp = arr[i];
-                arr[i] = arr[count - 1];
-                count--;
-                arr[count] = tmp;
-                break;
-            }
-        }
-        ((void (*)(void *)) func_0002C61C)(lock);
-    }
-};
 
-struct P94_3CB64 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual s32 v5C();
-    virtual s32 v60();
-};
 
-struct Obj3CB64 {
-    u8 pad0[0x94];
-    P94_3CB64 *p94;
-    u8 pad98[0x4];
-    u8 lock9C[8];
-    u8 padA4[0x44];
-    s32 wE8;
-    u32 wEC;
-    u32 wF0;
-    u32 wF4;
-    s32 wF8;
-    s32 wFC;
-    s32 w100;
-    s32 w104;
-    s32 w108;
-    u32 w10C;
-    u8 pad110[4];
-    bool b114;
-    u8 pad115[3];
-    u32 w118;
-    s32 w11C;
-    bool b120;
-    u8 pad121[3];
-    s32 w124;
-    u8 pad128[0x264];
-    bool b38C;
-    bool b38D;
-    bool b38E;
-    u8 pad38F[0x25];
-    s32 w3B4;
-    u8 pad3B8[0x3B4];
-    volatile s32 w76C;
-    s32 w770;
-    volatile s32 w774;
-    volatile u32 w778;
-    s32 w77C;
-    volatile s32 w780;
-    volatile u8 b784;
-    u8 pad785[0xF];
-    void *p794;
-    void *p798;
-    void *p79C;
-    u8 pad7A0[0xA8];
-    Pool3CB64 pool848;
-    u8 pad868[0x70];
-    Pool3CB64 pool8D8;
-    u8 pad8F8[0x28];
-    Pool3CB64 pool920;
-    void *mpeg940;
-    u8 pad944[0xD8];
-    u8 subA1C[4];
-    s32 Method_3CF20();
-};
 
 extern "C" s32 sceMpegFlushAllStream(s32);
 
