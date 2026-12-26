@@ -1170,7 +1170,92 @@ s32 func_00007F24(u32 *stat, u32 *out) {
     return 0x80211006;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000A630);
+/* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
+   depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
+   the fixed-timeout commands jump to it. */
+s32 func_0000A630(s32 cmd, s32 a2) {
+    u32 unk;
+    u32 outBits;
+    u32 timeout;
+    u32 stat;
+    s32 timer;
+    s32 ret = 0;
+    u32 cnt;
+
+    func_00005F0C(&unk);
+    switch (cmd) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 12:
+        timeout = 20000000;
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        sceKernelClearEventFlag(D_00012C00, ~0x430);
+        if (ret != 0) {
+            return 0x802110B1;
+        }
+        goto check_stat;
+    case 8:
+    case 10:
+        if (cmd != 8) {
+            cnt = *(volatile u32 *)0xBDF00090;
+            if (cnt >= 0x2000) {
+                if (cnt <= 0xFFFF) {
+                    timer = func_0000C174(60000000);
+                } else if (cnt <= 0x1FFFF) {
+                    timer = func_0000C174(90000000);
+                } else if (cnt <= 0x3FFFF) {
+                    timer = func_0000C174(120000000);
+                } else if (cnt <= 0x7FFFF) {
+                    timer = func_0000C174(150000000);
+                } else {
+                    timer = func_0000C174(180000000);
+                }
+            } else {
+                timer = func_0000C174(30000000);
+            }
+        } else {
+            timer = func_0000C174(30000000);
+        }
+    retry:
+        timeout = 1000000;
+        if (func_0000C1B8() == 1) {
+            sceKernelClearEventFlag(D_00012C00, ~0x430);
+            if (cmd == 8) {
+                goto timed_out;
+            }
+            return 0x8001006E;
+        }
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            sceKernelClearEventFlag(D_00012C00, ~outBits);
+            if (ret == (s32)0x800201A8 && (*(volatile u8 *)0xBD70000E & 1)) {
+                return 0x8021100F;
+            }
+            goto retry;
+        }
+        sceKernelClearEventFlag(D_00012C00, ~outBits);
+        func_0000C118(timer);
+    check_stat:
+        ret = func_000087C4(&stat);
+        if (stat != 0) {
+            return ret;
+        }
+        break;
+    case 1:
+        sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, NULL);
+        sceKernelClearEventFlag(D_00012C00, ~0x430);
+        ret = func_000087C4(&stat);
+        break;
+    }
+    return ret;
+timed_out:
+    return 0x802110B1;
+}
 
 s32 func_000081EC(void *buf) {
     u8 reply[0x10];
