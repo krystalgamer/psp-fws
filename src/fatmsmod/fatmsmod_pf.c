@@ -1747,7 +1747,7 @@ void func_000048B8(SceMsStubMsg *msg) {
         msg->ret = func_0000D558(msg->drive, (PfDiskInfo *)msg->p2);
         break;
     case 0x15:
-        msg->ret = func_0000EC18(msg->drive, msg->p2);
+        msg->ret = func_0000EC18(msg->drive, (char *)msg->p2);
         break;
     case 0x16:
         msg->ret = func_0001815C(msg->drive, (PfVolLabel *)msg->p2);
