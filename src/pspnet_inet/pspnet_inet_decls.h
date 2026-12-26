@@ -1922,8 +1922,10 @@ struct ipoption {
         ((m)->m_data + (m)->m_len) : \
         &((u8 *)(m) + 0x14)[MLEN] - ((m)->m_data + (m)->m_len))
 #define m_copy(m, o, l) sceNetMCopym((m), (o), (l), M_DONTWAIT)
-#define htonl(x) __builtin_allegrex_wsbw(x)
-#define ntohl(x) __builtin_allegrex_wsbw(x)
+static __inline__ u32 htonl(u32 x) {
+    return __builtin_allegrex_wsbw(x);
+}
+#define ntohl(x) htonl(x)
 #define EINVAL 0x16
 #define ENOBUFS 0x69
 #define EPERM 1

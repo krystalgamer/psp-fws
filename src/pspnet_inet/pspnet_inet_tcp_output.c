@@ -183,7 +183,7 @@ send:
     if ((tp->t_flags & (TF_REQ_TSTMP | TF_NOOPT)) == TF_REQ_TSTMP && (flags & TH_RST) == 0 &&
         ((flags & (TH_SYN | TH_ACK)) == TH_SYN || (tp->t_flags & TF_RCVD_TSTMP))) {
         /* timestamp option as shown in appendix A of RFC 1323 */
-        s32 *lp = (s32 *) (opt + optlen);
+        u32 *lp = (u32 *) (opt + optlen);
 
         *lp++ = htonl(TCPOPT_TSTAMP_HDR);
         *lp++ = htonl(tcp_now);
