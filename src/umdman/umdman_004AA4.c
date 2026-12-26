@@ -1834,5 +1834,113 @@ INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D658);
 
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010D68);
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_000053F0);
+/* SPK DMA list for command 10 (data in up to three buffers; mode is the bit mask of those present) and 8 (MKI);
+   unused entries point behind the last buffer */
+void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode) {
+    u8 *p;
+
+    if (cmd == 10) {
+        switch (mode) {
+        case 0:
+            break;
+        case 1:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            p = a + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 2:
+            spk->addr[0] = b;
+            spk->len[0] = size;
+            p = b + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 3:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = b;
+            spk->len[1] = size;
+            p = b + 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 4:
+            spk->addr[0] = c;
+            spk->len[0] = 0x800;
+            p = c + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 5:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = c;
+            spk->len[1] = 0x800;
+            p = c + 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 6:
+            spk->addr[0] = b;
+            spk->len[0] = size;
+            spk->addr[1] = c;
+            spk->len[1] = 0x800;
+            spk->addr[2] = c;   /* not c + 4 as in the other modes: reproduces the original source */
+            spk->len[2] = 0;
+            p = c + 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 7:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = b;
+            spk->len[1] = size;
+            spk->addr[2] = c;
+            spk->len[2] = 0x800;
+            p = c + 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        }
+    } else if (cmd == 8) {
+        s32 *mki = sceUmdManSPKGetMKI();
+
+        sceKernelDcacheWritebackInvalidateRange(mki, size);
+        spk->addr[0] = (u8 *)mki++;
+        spk->len[0] = size;
+        spk->addr[1] = (u8 *)mki++;
+        spk->len[1] = 0;
+        spk->addr[2] = (u8 *)mki++;
+        spk->len[2] = 0;
+        spk->addr[3] = (u8 *)mki;
+        spk->len[3] = 0;
+    }
+}
 #endif

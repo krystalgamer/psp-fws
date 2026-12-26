@@ -5,14 +5,102 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* compiler[150]: 1.5.1 */
+/* cflags[100]: -O2 -frename-registers -g */
 /* cflags: -O2 -frename-registers */
 /* 1.00 only: own object, its .rodata starts at 0xD780 after a gap up to the next 64-byte boundary
-   (all .rodata in this module is 64-byte aligned per object; the prx has 8 GCC idents) */
+   (all .rodata in this module is 64-byte aligned per object; the prx has 8 GCC idents).
+   -g: cc1 marks the start of the inlined spkCreateSync in func_000055F4 with a block label, which keeps the
+   assembler from moving the 0xBDF0001C read into the delay slot of the following jal; no other code changes */
 #include "common.h"
 #include "umdman_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_000055F4);
+/* DMA lists of the first two SPK commands */
+typedef struct {
+    u32 *addr0[6];              /* 0x00 */
+    u32 len0[6];                /* 0x18 */
+    u32 *addr1[4];              /* 0x30 */
+    u32 len1[4];                /* 0x40 */
+} SceUmdManSpkInit;
+
+/* creates the semaphore and the event flag of the SPK interface */
+static inline s32 spkCreateSync(void) {
+    s32 ret;
+
+    ret = sceKernelCreateSema("SceUmdManBridge", 0, 1, 1, NULL);
+    if (ret < 0)
+        return ret;
+    D_00012C10 = ret;
+    ret = sceKernelCreateEventFlag("SceUmdManBridge", 0, 0, NULL);
+    if (ret < 0) {
+        sceKernelDeleteSema(D_00012C10);
+        return ret;
+    }
+    D_00012C00 = ret;
+    return 0;
+}
+
+/* brings up the SPK interface unless it is already running */
+s32 func_000055F4(s32 mode) {
+    SceUmdManSpkInit st;
+    u32 running;
+    u32 *cfg0;
+    u32 *cfg1;
+    u32 *p;
+    u32 *q;
+    s32 ret;
+
+    running = *(volatile u32 *)0xBDF0001C;
+    ret = spkCreateSync();
+    if (ret != 0)
+        return ret;
+    if (running == 0) {
+        func_000058D8();
+        ret = func_00006CE0();
+        if (ret != 0)
+            return ret;
+        func_000058D8();
+        sceUmdManSPKInitConfiguration();
+        cfg0 = (u32 *)func_00006D6C();
+        cfg1 = (u32 *)func_0000995C();
+        st.addr0[0] = cfg0;
+        st.len0[0] = 0x1C;
+        p = cfg0 + 1;
+        st.addr0[1] = p;
+        st.len0[1] = 0;
+        p++;
+        st.addr0[2] = p;
+        st.len0[2] = 0;
+        p++;
+        st.addr0[3] = p;
+        st.len0[3] = 0;
+        p++;
+        st.addr0[4] = p;
+        st.len0[4] = 0;
+        p++;
+        st.addr0[5] = p;
+        st.len0[5] = 0;
+        st.addr1[0] = cfg1;
+        st.len1[0] = 0x1C;
+        q = cfg1 + 1;
+        st.addr1[1] = q;
+        st.len1[1] = 0;
+        q++;
+        st.addr1[2] = q;
+        st.len1[2] = 0;
+        q++;
+        st.addr1[3] = q;
+        st.len1[3] = 0;
+        ret = func_00005BE8(mode);
+        if (ret != 0)
+            return ret;
+    }
+    D_0000EC40 = 0;
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    if (running == 0)
+        ret = func_000081EC(&st);
+    return ret;
+}
 
 /* size of the UMD drive table in idstorage (header 0xC0 + count * 20), rounded up to whole 512-byte leaves */
 s32 func_000057C0(void) {
@@ -431,7 +519,34 @@ s32 func_000091F8(SceUmdSpkParam *param) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_000092A4);
+/* collects the key pointers and lengths for command 9 from the disc's and the drive's key tables */
+s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out) {
+    s32 ret;
+    u32 n;
+    u32 v;      /* reused for unrelated values: reproduces the original source */
+    u32 num;    /* extra variable, only used once: reproduces the original source */
+
+    if (hdr == NULL || dev == NULL || out == NULL) {
+        /* set, then returned (not `return 0x80010016;`): the only matching form, reproduces the original source */
+        ret = 0x80010016;
+        return ret;
+    }
+    func_0000A918((s32)hdr++);
+    v = dev->size;
+    n = v * 5;
+    v = (n * 32 + 0x1A0) / 8;
+    out->len0 = v;
+    out->len4 = 0x10;
+    ret = (s32)dev->keys;       /* pointer held in int: reproduces the original source */
+    v = (u32)(hdr + 1);         /* pointer held in int: reproduces the original source */
+    out->p4 = (u8 *)v;
+    num = hdr->numKeys;
+    out->p0 = (u8 *)dev;
+    ret = func_00009370(out->p4, num, (u8 *)ret, n / 6 - 1, out);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 
 s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
     SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
@@ -970,41 +1085,32 @@ void func_0000A364(void) {
 }
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 *f00[6];
-    u32 f18;
-    u32 f1C[5];
-    u32 *f30[4];
-    u32 f40;
-    u32 f44[3];
-} SceUmdManSpkInit;
-
 s32 func_00007CF4(s32 arg0) {
     u32 *p1 = (u32 *)func_00006D6C();
     u32 *p2 = (u32 *)func_0000995C();
     SceUmdManSpkInit st;
     s32 ret;
 
-    st.f00[0] = p1++;
-    st.f00[1] = p1++;
-    st.f00[2] = p1++;
-    st.f00[3] = p1++;
-    st.f00[4] = p1++;
-    st.f00[5] = p1;
-    st.f18 = 0x1C;
-    st.f1C[0] = 0;
-    st.f1C[1] = 0;
-    st.f1C[2] = 0;
-    st.f1C[3] = 0;
-    st.f1C[4] = 0;
-    st.f30[0] = p2++;
-    st.f30[1] = p2++;
-    st.f30[2] = p2++;
-    st.f30[3] = p2;
-    st.f40 = 0x1C;
-    st.f44[0] = 0;
-    st.f44[1] = 0;
-    st.f44[2] = 0;
+    st.addr0[0] = p1++;
+    st.addr0[1] = p1++;
+    st.addr0[2] = p1++;
+    st.addr0[3] = p1++;
+    st.addr0[4] = p1++;
+    st.addr0[5] = p1;
+    st.len0[0] = 0x1C;
+    st.len0[1] = 0;
+    st.len0[2] = 0;
+    st.len0[3] = 0;
+    st.len0[4] = 0;
+    st.len0[5] = 0;
+    st.addr1[0] = p2++;
+    st.addr1[1] = p2++;
+    st.addr1[2] = p2++;
+    st.addr1[3] = p2;
+    st.len1[0] = 0x1C;
+    st.len1[1] = 0;
+    st.len1[2] = 0;
+    st.len1[3] = 0;
 
     ret = func_00005BE8(arg0);
     if (ret < 0) {

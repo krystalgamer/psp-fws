@@ -1,8 +1,10 @@
 /* 1.00: UART/debug-port object, -mno-split-addresses; the psp-0.10.4 object (movz/movn) starts at 0x3580 (reboot_003580.c) */
 /* compiler[100]: 1.3.1 */
 /* compiler[150,151]: 1.6.1 */
-/* cflags[100]: -O2 -mno-split-addresses */
+/* cflags[100]: -O2 -mno-split-addresses -g */
 /* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
+/* -g (1.00): cc1 marks the start of the block with its own local in func_000040CC with a label, which keeps the
+   assembler from moving the store before it into the delay slot of the following jal; no other code changes */
 #include "common.h"
 #include "reboot_decls.h"
 
@@ -67,7 +69,34 @@ void func_000030F0(s32 mode) {
     hw[13] = v;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000040CC);
+/* starts the debug UART at 9600 baud, once */
+s32 func_000040CC(void) {
+    volatile u32 *hw;
+    s32 intr;
+
+    if (D_00014CFC <= 0) {
+        intr = func_00002C2C();
+        *(volatile u32 *)0xBC100050 |= 0x4000;
+        *(volatile u32 *)0xBC100058 |= 0x200;
+        *(volatile u32 *)0xBC100078 |= 0x80000;
+        __asm__ volatile("sync");
+        func_0000326C(9600);
+        hw = (volatile u32 *)0xBE4C0000;
+        hw[11] = 0x60;
+        hw[12] = *(volatile u32 *)0xBE4C0030 | 0x301;
+        {   /* inner block with its own local: the only matching form, reproduces the original source */
+            s32 intr2;
+
+            func_000030F0(4);
+            intr2 = func_00002C2C();
+            hw[17] = hw[17] | 0x7FF;
+            func_00002C58(intr2);
+        }
+        func_00002C58(intr);
+        D_00014CFC++;
+    }
+    return 0;
+}
 
 s32 func_0000326C(s32 baud) {
     volatile u32 *uart = (volatile u32 *)0xBE4C0000;

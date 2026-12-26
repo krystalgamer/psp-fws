@@ -2815,6 +2815,7 @@ s32 func_000053CC(SceWlanSoftc *sc, SceWlanScanReq *req) {
     return ret;
 
 found:
+    /* cleanup and return repeated instead of shared: the only matching form, reproduces the original source */
     req->len = n * sizeof(SceWlanScanEnt);
     req->buf[n - 1].next = NULL;
     if (cmd->results != NULL)

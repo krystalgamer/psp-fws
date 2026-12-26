@@ -621,7 +621,6 @@ typedef struct {
 #endif
 #if FW_VERSION == 100
 s32 func_00008F0C(s32 *p);
-s32 func_000092A4(void *a0, void *a1, void *a2);
 s32 func_00006250(s32 *p);
 s32 func_00009970(void *param);
 s32 func_00009978(s32 a1, void *param);
@@ -1018,7 +1017,7 @@ typedef struct {
 } SceUmdModCmd;
 
 extern s32 D_0000EB40;
-void func_000053F0(s32 cmd, SceUmdSpkParam *spk, void *a2, s32 a3, void *a4, void *a5, s32 a6);
+void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
 typedef struct UmdManBuf8410 {
     void *p0;
@@ -1053,6 +1052,20 @@ typedef struct {
     u32 len4;
     u32 len5;
 } SceUmdKeyPair;
+
+/* record header of the disc key data (MKI): one unused record, then the key record */
+typedef struct {
+    u32 numKeys;
+    u8 unk4[8];
+} SceUmdKeyRecHdr;
+
+/* the drive's own key table */
+typedef struct {
+    u32 size;
+    u8 unk4[0x20];
+    u8 keys[1];                 /* 0x24 */
+} SceUmdDevKeyTbl;
+s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out);
 #endif
 
 #endif
