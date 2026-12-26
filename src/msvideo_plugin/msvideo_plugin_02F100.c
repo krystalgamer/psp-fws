@@ -126,7 +126,7 @@ VidPicture *MsvPlayer2::Next() {
     AvcDecoder *decoder = (AvcDecoder *)info.m28;
     m70--;
     if (b7C) {
-        u32 rate = 1;
+        u32 rate = 1;                   /* also the constant for b64: variable reused, reproduces the original source */
         b7C = false;
         m54 = cur.unk20;
         b64 = rate;
@@ -155,7 +155,8 @@ VidPicture *MsvPlayer2::Next() {
         q.Release(pic);
         return NULL;
     }
-    /* extra temporaries: the three members are read before anything is stored */
+    /* extra temporaries: the members are read before anything is stored.
+     * The store order below was found by a search. */
     AvTrickMode mode = info.unk04;
     s32 fields = f174;
     s32 unk20 = m74;

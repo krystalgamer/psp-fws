@@ -391,6 +391,7 @@ VidPicture *MsvPlayer::Next() {
     } else if (picInfo->structure == 0) {
         pic->unk20 = 0;
     }
+    /* the order of these stores was found by a search */
     pic->time = m54;
     pic->width = detail.width;
     pic->height = detail.height;
