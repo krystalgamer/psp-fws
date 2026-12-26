@@ -8,60 +8,9 @@
 #include "common.h"
 #include "k1.h"
 #include "wlan_decls.h"
-
-#if FW_VERSION < 201
-s32 func_000071F8(SceSize args, void *argp);
-s32 func_00006D74(SceWlanMac *mac);
-s32 func_0000B268(SceWlanMac *mac);
-s32 func_0000B450(s32 intr, s32 arg, void *mac);
-s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *common, void *opt);
-
-static __inline__ s32 wlanMsifStart(SceWlanMac *mac) {
-    s32 ret = 0;
-    s32 intr;
-    SceWlanBus *bus;
-
-    sceKernelDisableIntr(8);
-    sceSysregMsifResetEnable(1);
-    sceSysregMsifClkSelect(1, 0);
-    sceSysregMsifBusClockEnable(1);
-    sceSysregMsifClkEnable(1);
-    sceSysregMsifIoEnable(1);
-    sceSysregMsifResetDisable(1);
-    intr = sceKernelCpuSuspendIntr();
-    bus = &mac->bus;
-    *bus->reg |= 0x2020;
-    *bus->reg1C |= 0x10000;
-    mac->flags |= 4;
-    *bus->reg1C |= 0x20;
-    mac->flags |= 8;
-    *bus->reg1C |= 0x400;
-    sceKernelCpuResumeIntrWithSync(intr);
-    sceKernelRegisterIntrHandler(8, 1, func_0000B450, mac, 0);
-    sceKernelEnableIntr(8);
-    sceKernelClearEventFlag(mac->bus.evf, 0);
-    sceKernelCancelSema(mac->bus.sema, 1, 0);
-    if (func_0000B268(mac) < 0)
-        ret = -1;
-    return ret;
-}
-
-#endif
+#include "wlan_mac.h"
 
 #if FW_VERSION < 150
-static __inline__ s32 wlanThreadStart(SceWlanMac *mac, s32 prio, s32 stack) {
-    sceKernelCancelEventFlag(mac->evfB8, 0, NULL);
-    if (mac->thread == 0)
-        mac->thread = sceKernelCreateThread(D_00018DE4, func_000071F8, prio, stack, 0x200001, NULL);
-    if (mac->thread < 0) {
-        mac->thread = 0;
-        return -1;
-    }
-    if (sceKernelStartThread(mac->thread, 4, &mac) < 0)
-        return -1;
-    return mac->thread;
-}
-
 s32 func_00006B04(SceWlanMac *mac) {
     u32 bits = 0;
     u32 *outBits;
@@ -128,7 +77,6 @@ fail:
 #endif
 
 #if FW_VERSION < 201
-
 s32 func_00006D74(SceWlanMac *mac) {
     func_000067D4(mac);
     if (mac->status & 1) {
@@ -143,6 +91,7 @@ s32 func_00006D74(SceWlanMac *mac) {
     sceSysregMsifResetDisable(1);
     return 0;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00006DFC(SceWlanMac *mac) {
@@ -204,7 +153,9 @@ s32 func_00006DFC(SceWlanMac *mac) {
     func_000067B8(mac->sc, buf);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00006DFC);
 #endif
 
@@ -254,10 +205,13 @@ s32 func_00007060(SceWlanMac *mac, s32 dir, void *buf, s32 len) {
     }
     return (sceKernelDmaOpEnQueue(dmaOp) == 0) ? 0 : -1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007060);
 #endif
 
+#if FW_VERSION < 201
 s32 func_000071F8(SceSize args, void *argp) {
     SceWlanMac *mac = *(SceWlanMac **)argp;
     u8 v0;
@@ -356,361 +310,23 @@ s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2) {
     sceKernelSignalSema(arg0->unkC, 1);
     return temp_s1;
 }
-
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000091D4);
-
-#if FW_VERSION == 100
-static inline void bus_wait_evf4_9468(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *(u32 *)bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x4000) == 0) {
-        sceKernelWaitEventFlag(bus->evf, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~4);
-    }
-}
-
-static inline s32 bus_wait_evf2_9468(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-    s32 ret;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *(u32 *)bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x1000) == 0) {
-        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~2);
-        if (ret == (s32)0x800201A8)
-            return -1;
-        intr = sceKernelCpuSuspendIntr();
-        st = *bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    if (st & 0x200)
-        return -2;
-    if (st & 0x100)
-        return -1;
-    return 0;
-}
-
-s32 func_00009468(SceWlanBus *bus, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
-    u8 pkt[16];
-    s32 ret = 0;
-    s32 intr;
-    u32 st;
-    s32 r;
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0xA00;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    for (;;) {
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->reg;
-        sceKernelCpuResumeIntrWithSync(intr);
-        if (!(st & 0x200))
-            break;
-        sceKernelDelayThread(10000);
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0x100;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    pkt[0] = (a1 != NULL) ? *a1 : 0;
-    pkt[1] = (a2 != NULL) ? *a2 : 0;
-    pkt[2] = (a3 != NULL) ? *a3 : 0;
-    pkt[3] = (a4 != NULL) ? *a4 : 0;
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->cmdReg = 0x8004;
-    sceKernelCpuResumeIntrWithSync(intr);
-    bus_wait_evf4_9468(bus, 1000);
-
-    {
-        u32 w = *(u32 *)pkt;
-        intr = sceKernelCpuSuspendIntr();
-        *(u32 *)bus->reg10 = w;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    bus_wait_evf4_9468(bus, 1000);
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg10 = 0;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    r = bus_wait_evf2_9468(bus, 1000);
-    if (r != 0) {
-        if (r == -2) {
-            return ret;
-        }
-        if (r == -1) {
-            ret = -1;
-        }
-    }
-    return ret;
-}
-#else
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00009468);
-#endif
-
-#if FW_VERSION == 100
-static inline s32 bus_wait_evf2_97dc(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-    s32 ret;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x1000) == 0) {
-        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~2);
-        if (ret == (s32)0x800201A8)
-            return -1;
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    if (st & 0x200)
-        return -2;
-    if (st & 0x100)
-        return -1;
-    return 0;
-}
-
-s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
-    s32 ret = 0;
-    s32 intr;
-    u32 st;
-    u32 d0, d1;
-    s32 r;
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0xA00;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    while (1) {
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->reg;
-        sceKernelCpuResumeIntrWithSync(intr);
-        if ((st & 0x200) == 0)
-            break;
-        sceKernelDelayThread(10000);
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg = *(volatile u32 *)bus->reg & ~0x100;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    {
-        u32 w = cmd | 0x4000;
-        intr = sceKernelCpuSuspendIntr();
-        *(u32 *)bus->cmdReg = w;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    bus_wait_evf4_9468(bus, 1000);
-
-    intr = sceKernelCpuSuspendIntr();
-    d0 = *(u32 *)bus->reg10;
-    sceKernelCpuResumeIntrWithSync(intr);
-    out[0] = d0;
-    bus_wait_evf4_9468(bus, 1000);
-
-    intr = sceKernelCpuSuspendIntr();
-    d1 = *(u32 *)bus->reg10;
-    sceKernelCpuResumeIntrWithSync(intr);
-    out[1] = d1;
-
-    r = bus_wait_evf2_97dc(bus, 1000);
-    if (r != 0) {
-        if (r == -2) {
-            return ret;
-        }
-        if (r == -1) {
-            ret = -1;
-        }
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0x800;
-    sceKernelCpuResumeIntrWithSync(intr);
-    return ret;
-}
-#else
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000097DC);
-#endif
-
-#if FW_VERSION == 100
-static inline void bus_write_data_7c78(SceWlanBus *bus, u32 val) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg10 = val;
-    sceKernelCpuResumeIntrWithSync(intr);
-}
-
-static inline void bus_wait_evf4_7c78(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *(u32 *)bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x4000) == 0) {
-        sceKernelWaitEventFlag(bus->evf, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~4);
-    }
-}
-
-static inline s32 bus_wait_evf2_7c78(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-    s32 ret;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x1000) == 0) {
-        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~2);
-        if (ret == (s32)0x800201A8)
-            return -1;
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    if (st & 0x200)
-        return -2;
-    if (st & 0x100)
-        return -1;
-    return 0;
-}
-
-s32 func_00007C78(SceWlanBus *bus, u32 *data, u32 cmd) {
-    s32 ret = 0;
-    s32 intr;
-    s32 st2;
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0xA00;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    for (;;) {
-        u32 st;
-
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->reg;
-        sceKernelCpuResumeIntrWithSync(intr);
-        if ((st & 0x200) == 0)
-            break;
-        sceKernelDelayThread(10000);
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0x100;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    for (;;) {
-        u32 st;
-
-        intr = sceKernelCpuSuspendIntr();
-        st = *(u32 *)bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
-        if (st & 0x1000)
-            break;
-        sceKernelDelayThread(10000);
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->cmdReg = cmd | 0xB000;
-    sceKernelCpuResumeIntrWithSync(intr);
-
-    bus_wait_evf4_7c78(bus, 1000);
-    bus_write_data_7c78(bus, data[0]);
-    bus_wait_evf4_7c78(bus, 1000);
-    bus_write_data_7c78(bus, data[1]);
-
-    st2 = bus_wait_evf2_7c78(bus, 1000);
-    if (st2 != 0) {
-        if (st2 == -2)
-            return ret;
-        if (st2 == -1)
-            ret = -1;
-    }
-
-    intr = sceKernelCpuSuspendIntr();
-    *(u32 *)bus->reg |= 0x800;
-    sceKernelCpuResumeIntrWithSync(intr);
-    return ret;
-}
-#else
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007C78);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000091D4);
+
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00009468);
+
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000097DC);
+
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007C78);
+
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00008AF8);
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_0000868C);
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000088CC);
-#endif
 
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/wlan_00006B04", D_00018DE4);
-
-SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
-    SceWlanMac *mac = func_0000840C(sc, sizeof(SceWlanMac));
-
-    if (mac != NULL) {
-        memset(mac, 0, sizeof(SceWlanMac));
-        mac->bus.base = 0xBD300000;
-        mac->bus.cmdReg = (volatile u32 *)0xBD300030;
-        mac->bus.reg10 = (volatile u32 *)0xBD300034;
-        mac->bus.statusReg = (volatile u32 *)0xBD300038;
-        mac->bus.reg = (volatile u32 *)0xBD30003C;
-        mac->bus.reg1C = (volatile u32 *)0xBD300040;
-        mac->bus.evf = sceKernelCreateEventFlag(D_00018DE4, 0x201, 0, NULL);
-        mac->bus.sema = sceKernelCreateSema("SceWlanHalMsHostLock", 1, 1, 1, NULL);
-        mac->dmaOp = 0;
-        mac->dmaBuf = NULL;
-        mac->evfB8 = sceKernelCreateEventFlag("SceWlanHalMsHostLock", 1, 0, NULL);
-        mac->mbx = sceKernelCreateMbx("SceWlanHalMbx", 1, NULL);
-        mac->sc = sc;
-        mac->txBuf = func_0000840C(sc, 0x200);
-        mac->rxBuf = func_0000840C(sc, 0x200);
-        mac->unk168 = 0;
-    }
-    return mac;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000806C(SceWlanMac *obj) {
-    void *temp_s1;
-
-    temp_s1 = obj->sc;
-    if (obj != NULL) {
-        sceKernelDeleteEventFlag(obj->bus.evf);
-        sceKernelDeleteSema(obj->bus.sema);
-        sceKernelDeleteEventFlag(obj->evfB8);
-        sceKernelDeleteMbx(obj->mbx);
-        func_000067B8(obj->sc, obj->txBuf);
-        func_000067B8(obj->sc, obj->rxBuf);
-        func_000067B8(temp_s1, obj);
-    }
-}
-#endif
-
-#if FW_VERSION < 150
 void func_0000806C(SceWlanMac *obj) {
     void *temp_s1;
 
@@ -726,24 +342,12 @@ void func_0000806C(SceWlanMac *obj) {
     }
 }
 
-s32 func_000080E0(SceWlanMac *mac, s32 prio, s32 stack) {
-    return wlanThreadStart(mac, prio, stack);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000080E0(SceWlanMac *mac) {
     return wlanMsifStart(mac);
 }
 #endif
 
-#if FW_VERSION < 150
-s32 func_000081AC(SceWlanMac *mac) {
-    return wlanMsifStart(mac);
-}
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION == 150
 s32 func_000082D4(s32 arg0, s32 arg1) {
     return -(func_000091D4(arg0 + 0xC, arg1) < 0);
 }
@@ -755,7 +359,7 @@ s32 func_000082D4(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000ABA0(SceWlanMac *mac) {
     u8 buf[4];
     s32 ret;
