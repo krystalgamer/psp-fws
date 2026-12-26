@@ -713,7 +713,80 @@ out:
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateLeaf);
 #endif
 
+#if FW_VERSION == 100
+/* Two variables hold unrelated values here: `i` also takes the read only error and the size
+ * comparison, `size` also the saved interrupt state and the result (reproduces the original source). */
+s32 sceIdStorageCreateAtomicLeaves(u16 *keys, s32 size) {
+    s32 ret;
+    s32 intr;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    if (!D_00006630.formatted) {
+        return 0x80000108;
+    }
+    if (D_00006630.unk15) {
+        i = -1;
+        return i;
+    }
+    if (size <= 0 || (i = size > D_00006630.pagesPerBlock)) {
+        size = 0x80000104;
+        return size;
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    /* check the keys; ret holds the key until it is looked up */
+    for (i = 0; i < size; i++) {
+        ret = keys[i];
+        if ((u32)ret > 0xFFEF) {
+            ret = 0x80000100;
+            goto out;
+        }
+        ret = _sceIdStorageFindKeyPos(ret);
+        if (ret >= 0) {
+            ret = 0x80000020;
+            goto out;
+        }
+    }
+    if (ret >= 0) {
+        goto out;
+    }
+
+    ret = 0x80000022;
+    /* find a block with enough free pages */
+    for (i = 0; i < 512; i += D_00006630.pagesPerBlock) {
+        n = 0;
+        for (j = 0; j < D_00006630.pagesPerBlock; j++) {
+            if (D_00006630.index[i + j] == 0xFFFF) {
+                n++;
+            }
+        }
+        if (n >= size) {
+            n = 0;
+            for (j = 0; j < D_00006630.pagesPerBlock; j++) {
+                if (D_00006630.index[i + j] == 0xFFFF) {
+                    D_00006630.index[i + j] = keys[n];
+                    n++;
+                    if (n == size) {
+                        break;
+                    }
+                }
+            }
+            D_00006630.dirty = 1;
+            ret = 0;
+            break;
+        }
+    }
+out:
+    size = intr;
+    sceKernelCpuResumeIntr(size);
+    size = ret;
+    return size;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateAtomicLeaves);
+#endif
 
 #if FW_VERSION < 300
 s32 sceIdStorageDeleteLeaf(u16 key) {
