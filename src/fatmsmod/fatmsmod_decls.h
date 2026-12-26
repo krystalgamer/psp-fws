@@ -807,6 +807,9 @@ s32 func_00004D24(s32 a0, s32 a1, s32 a2);
 s32 func_00004DAC(s32 a0, s32 a1);
 s32 func_00004E68(s8 *arg0);
 s32 func_00004F40(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
+#if FW_VERSION == 100
+void func_00004FAC(void);
+#endif
 s32 func_00004FD4(s32 a0, s32 a1, s32 a2);
 s32 func_00005068(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000050E4(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
@@ -902,10 +905,16 @@ s32 func_0000A8F8(s32);
 void func_0000A90C(u8 *buf, s32 len);
 s32 func_0000A99C(PfDirCursor *cur);
 s32 func_0000AAC4(void);
+#if FW_VERSION == 100
+void func_0000AB38(PfGeometry *g, PfVolume *vol);
+#endif
 s32 func_0000ABF8(PfFile *fp);
 s32 func_0000ACF8(void);
 s32 func_0000AD4C(void);
 s32 func_0000AE30(); /* 1.00: (const char *path) select the drive/dir of a path */
+#if FW_VERSION == 100
+s32 func_0000AFD0(u32 *outSec);
+#endif
 s32 func_0000B1D8(PfFile *file, s32 openFlag);
 void func_0000B418(u8 *p, u32 v);
 s32 func_0000B440(const char *path, s8 mode);

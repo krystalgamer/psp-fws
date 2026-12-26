@@ -400,7 +400,10 @@
   "stub_pf_remove": "s32 stub_pf_remove(); /* FcpSendMsg wrapper; 1.50+ take one more argument */",
   "stub_pf_rename": "s32 stub_pf_rename(); /* FcpSendMsg wrapper; 1.50+ take one more argument */",
   "stub_pf_rmdir": "s32 stub_pf_rmdir(); /* FcpSendMsg wrapper; 1.50+ take one more argument */",
-  "stub_pf_settime": "s32 stub_pf_settime(); /* FcpSendMsg wrapper; 1.50+ take one more argument */"
+  "stub_pf_settime": "s32 stub_pf_settime(); /* FcpSendMsg wrapper; 1.50+ take one more argument */",
+  "func_00004FAC": "#if FW_VERSION == 100\nvoid func_00004FAC(void);\n#endif",
+  "func_0000AB38": "#if FW_VERSION == 100\nvoid func_0000AB38(PfGeometry *g, PfVolume *vol);\n#endif",
+  "func_0000AFD0": "#if FW_VERSION == 100\ns32 func_0000AFD0(u32 *outSec);\n#endif"
  },
  "types": {
   "D_00019978": "#if FW_VERSION == 100\nextern char D_00019978[0x40]; /* its device name */\nextern char D_000199B8[0x40]; /* its description */\nextern SceIoDeviceFunction D_000199F8; /* its functions */",

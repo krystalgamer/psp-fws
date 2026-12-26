@@ -286,7 +286,6 @@ err_unlock:
     return -1;
 }
 
-void func_00004FAC(void);
 
 s32 func_0000E318(PfDrive **drives) {
     s32 i;
