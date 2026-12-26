@@ -1067,10 +1067,38 @@ struct Obj3AE08 {
     Entry28C entries28C[41];
     u8 pad3D4[4];
     s32 curIdx2;
+    s32 Method_3AE08(Out3AC80 *out);
     s32 Method_3AEB0(Out3AC80 *out);
 };
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
+// symbol: func_0003AE08
+
+s32 Obj3AE08::Method_3AE08(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr16C[0] == 0) {
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        ret = 0x501;
+        out->isFirst = false;
+    } else {
+        s32 i = 0;
+        if (curIdx2 != -1) {
+            i = curIdx2 + 1;
+            if (arr16C[i] == 0) {
+                i = 0;
+            }
+        }
+        out->langHi = (arr16C[i] >> 8) & 0xFF;
+        out->isFirst = i == 0;
+        out->extra = entries28C[i].f0;
+        out->langLo = arr16C[i] & 0xFF;
+        out->cur = i + 1;
+        out->total = entries28C[i].f4;
+    }
+    return ret;
+}
 
 s32 Obj3AE08::Method_3AEB0(Out3AC80 *out) {
     Obj3AE08 *self = this;
