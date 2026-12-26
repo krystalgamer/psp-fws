@@ -2868,11 +2868,86 @@ extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
-
-struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; s32 *data; };
+/* argument of the list icon jobs */
+struct IconJobArg {
+    void *item;
+    paf::PhWidget *icon;
+    V16_64B4 v16;
+    IconJobArg() {
+        v16.img = 0;
+        v16.f4 = 0;
+        v16.f8 = 0;
+        v16.fC = 0;
+    }
+};
+struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; IconJobArg *data; };
+struct IconJobList {
+    LNode_A24C *head;
+    u32 count;
+};
 extern s32 D_00061DF4;
-extern LNode_A24C *D_00061DD8;
+extern IconJobList D_00061DD8;
+
+#if FW_VERSION == 100
+extern s32 D_00061E24;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
+extern "C" void func_000132D8(IconJobList *);
+
+extern "C" void func_00009CDC(s32 status, IconJobArg *arg) {
+    switch (status) {
+    case 0:
+        D_00061DF4 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+            if (func_000140FC((Track10C84 *) arg->item, D_00061E24) != 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, arg->item, 0, 0x40);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    arg->icon->SetStyle(7, 0x19, 3);
+                    arg->icon->SetStyle(0xE, 0x19, 3);
+                    arg->icon->SetTexture(surf, 0);
+                    arg->icon->SetTexture(D_00061F84, 7);
+                    arg->icon->SetTexture(D_00061F88, 0xE);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 1);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x11);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x14);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x12);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x15);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x13);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x16);
+                }
+            }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        while (D_00061DD8.count != 0) {
+            IconJobArg *next = D_00061DD8.head->prev->data;
+            func_000132D8(&D_00061DD8);
+            if (func_00015BAC(D_00061E34, (s32) next->item, 0) == 0) {
+                D_00061DF4 = Job_Start(0, (void *) func_00009C78, next, -1, -1, (void *) func_00009CDC);
+                break;
+            }
+            func_00017D58(D_00061E34, (s32) next->item, 0);
+            delete next;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017D58(D_00061E34, (s32) arg->item, 0);
+    delete arg;
+}
+#else
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
+#endif
 
 struct LIter_A24C {
     LNode_A24C *node;
@@ -2881,7 +2956,7 @@ struct LIter_A24C {
     ~LIter_A24C() {}
     LIter_A24C operator++(int) { LIter_A24C t(*this); node = node->next; return t; }
     bool operator!=(const LIter_A24C &o) const { return node != o.node; }
-    s32 *&operator*() const { return node->data; }
+    IconJobArg *&operator*() const { return node->data; }
 };
 
 extern "C" void func_0000A24C(void) {
@@ -2889,8 +2964,8 @@ extern "C" void func_0000A24C(void) {
         Job_Cancel2(0, D_00061DF4);
         D_00061DF4 = 0;
     }
-    for (LIter_A24C it(D_00061DD8->next); it != LIter_A24C(D_00061DD8); it++) {
-        func_00017D58(D_00061E34, **it, 0);
+    for (LIter_A24C it(D_00061DD8.head->next); it != LIter_A24C(D_00061DD8.head); it++) {
+        func_00017D58(D_00061E34, (s32) (*it)->item, 0);
         register LNode_A24C *t __asm__("$3") = it.node;
         operator delete(t->data);
     }
@@ -3954,33 +4029,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CC24);
 #endif
 
 #if FW_VERSION == 100
-struct Job24D0C8 {
-    void *item;
-    void *icon;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    s32 f14;
-    Job24D0C8() : f08(0), f0C(0), f10(0), f14(0) {}
-};
-
-struct ListNode24D0C8 {
-    ListNode24D0C8 *next;
-    ListNode24D0C8 *prev;
-    Job24D0C8 *val;
-};
-
-struct List24D0C8 {
-    ListNode24D0C8 *head;
-    u32 size;
-};
-
 extern "C" {
 extern s32 D_00061DF4;
 extern const char D_0005C140[];
-void func_0001346C(List24D0C8 *);
-void func_000134C8(List24D0C8 *, Job24D0C8 **);
-void func_00009CDC(void *);
+void func_0001346C(IconJobList *);
+void func_000134C8(IconJobList *, IconJobArg **);
 }
 
 extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum) {
@@ -4010,21 +4063,21 @@ extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum) {
     text->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), 2);
 
     if (func_00015BAC(D_00061E34, item, 0) == 0) {
-        Job24D0C8 *job;
-        if (((List24D0C8 *)&D_00061DD8)->size < 5) {
-            job = new Job24D0C8();
+        IconJobArg *job;
+        if (D_00061DD8.count < 5) {
+            job = new IconJobArg();
         } else {
-            job = ((List24D0C8 *)&D_00061DD8)->head->prev->val;
-            func_0001346C((List24D0C8 *)&D_00061DD8);
+            job = D_00061DD8.head->next->data;
+            func_0001346C(&D_00061DD8);
             func_00017D58(D_00061E34, (s32)job->item, 0);
         }
         job->item = (void *)item;
-        job->icon = icon;
+        job->icon = (paf::PhWidget *)icon;
         func_00017D28(D_00061E34, item, 0);
         if (D_00061DF4 == 0) {
             D_00061DF4 = Job_Start(0, (void *)func_00009C78, job, -1, -1, (void *)func_00009CDC);
         } else {
-            func_000134C8((List24D0C8 *)&D_00061DD8, &job);
+            func_000134C8(&D_00061DD8, &job);
         }
     } else {
         surf = func_00016310(D_00061E34, (void *)item, 0, 0x40).ptr;
