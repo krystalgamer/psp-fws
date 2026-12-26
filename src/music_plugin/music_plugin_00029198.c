@@ -53,7 +53,37 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7CC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7D4);
 
+#if FW_VERSION == 100
+extern const char D_0005D7CC[];
+
+struct MsfDirent {
+    u8 stat[0x58];
+    char name[0x100];
+    void *priv;
+};
+
+/* no return value when the call succeeds (the callers still get buf): reproduces the original source */
+static inline char *GetMsfDir(char *buf) {
+    if (func_00024F0C(buf) == 0) return buf;
+}
+
+/* path of the next XXXXXXXX.MSF file of an open directory; returns the result of sceIoDread */
+extern "C" s32 func_000250E4(s32 dir, char *out) {
+    char buf[0x80];
+    MsfDirent ent;
+    s32 ret;
+    ent.priv = 0;
+    while ((ret = sceIoDread(dir, &ent)) > 0) {
+        if (func_00024FD0(ent.name) != 0) {
+            sce_paf_private_sprintf(out, D_0005D7CC, GetMsfDir(buf), ent.name);
+            break;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000250E4);
+#endif
 
 void func_00025180(s32 arg0) {
     sceIoDclose(arg0);

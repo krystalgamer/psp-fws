@@ -99,7 +99,6 @@ struct Sub3A5D8;
 struct Track3BB74;
 struct Ui1A998;
 struct W_1AC04;
-struct W_1B830;
 struct Writer503E4;
 
 extern "C" {
@@ -6237,6 +6236,13 @@ struct W_1AC04 {
     u8 pad11[3];
     s32 w14;
     u8 b18;
+};
+/* a dialog with a callback that runs after it was closed */
+struct W_1B830 : W_1AC04 {
+    u8 pad19[0xB];
+    u8 b24; /* a close was requested */
+    u8 pad25[3];
+    void (*cb28)(void);
 };
 
 struct MsvTimeJumpPage : public W_1AC04 {

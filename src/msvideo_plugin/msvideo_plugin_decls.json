@@ -1051,7 +1051,7 @@
     "func_0001B4A4": "void func_0001B4A4(void);",
     "func_0001B4C4": "s32 func_0001B4C4(s32 arg0);",
     "func_0001B578": "void func_0001B578(s32 *a, s32 b);",
-    "func_0001B830": "M2C_UNK func_0001B830(s32, s32, M2C_UNK, M2C_UNK);",
+    "func_0001B830": "void func_0001B830(struct W_1B830 *obj, s32, M2C_UNK, M2C_UNK);",
     "func_0001B834": "void func_0001B834(void *arg0, void *arg1);",
     "func_0001BA0C": "s32 func_0001BA0C(struct Unk_func_0001BA0C_0 *arg0);",
     "func_0001BA50": "void func_0001BA50(void);",
@@ -2850,7 +2850,9 @@
     "SampleTable": "struct SampleTable {\n    u32 count;\n    u32 cap;\n    u32 cols;\n    SampleTable *next;\n    u32 *data;\n};",
     "TableCursor": "struct TableCursor {\n    u32 type;\n    u32 f04;\n    u32 f08;\n    u32 f0C;\n    u32 count;\n    SampleTable *rows;\n    u32 curIdx;\n    u32 curSample; /* first sample of row curIdx */\n    u32 curTime;   /* start time of row curIdx */\n};",
     "MediaChunk": "struct MediaChunk {\n    u32 firstSample;\n    u32 f04;\n    u32 startTime;\n    u32 duration;\n};",
-    "MediaStbl": "struct MediaStbl {\n    u8 pad00[0x24];\n    TableCursor stts;\n    u8 pad48[0x58];\n    u32 sampleCount;\n    u8 padA4[0x34];\n    TableCursor ctts;\n    u8 padFC[0xC];\n    MediaChunk *chunk;\n};"
+    "MediaStbl": "struct MediaStbl {\n    u8 pad00[0x24];\n    TableCursor stts;\n    u8 pad48[0x58];\n    u32 sampleCount;\n    u8 padA4[0x34];\n    TableCursor ctts;\n    u8 padFC[0xC];\n    MediaChunk *chunk;\n};",
+    "W_1AC04": "struct W_1AC04 {\n    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();\n    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();\n    virtual void v20(); virtual s32 v24(); virtual s32 v28();\n    u8 pad4[0xC];\n    u8 b10;\n    u8 pad11[3];\n    s32 w14;\n    u8 b18;\n};",
+    "W_1B830": "struct W_1B830 : W_1AC04 {\n    u8 pad19[0xB];\n    u8 b24; /* a close was requested */\n    u8 pad25[3];\n    void (*cb28)(void);\n};"
   },
   "vars": {
     "D_00046FE4": "extern M2C_UNK D_00046FE4;",
