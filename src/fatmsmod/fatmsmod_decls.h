@@ -167,9 +167,15 @@ typedef struct {
 
 /* PrFILE open-file record (table D_0001BEFC[10]; 0x264 bytes in 1.x, 0x700 in 2.01+). */
 typedef struct {
-    u8 pad0[0xD];
+    char name[8]; /* 0x0 */
+    char ext[3]; /* 0x8 */
+    u8 attr; /* 0xB */
+    u8 padC;
     s8 flags; /* 0xD, bit 7 = in use */
-    u8 padE[0xE];
+    u8 padE[6];
+    u16 clusterHi; /* 0x14 */
+    u8 pad16[4];
+    u16 clusterLo; /* 0x1A */
     u32 size; /* 0x1C */
     u32 pos; /* 0x20, current file position */
 #if FW_VERSION >= 201
@@ -183,7 +189,7 @@ typedef struct {
     s32 unk38;
     s32 unk3C;
     s32 unk40;
-    u8 pad44[4];
+    s32 unk44; /* 0x44 */
     u16 unk48; /* 0x48, open mode bits */
     u8 pad4A[2];
     s32 unk4C;
@@ -195,11 +201,22 @@ typedef struct {
 #if FW_VERSION >= 201
     u8 pad5C[0x700 - 0x6C];
 #else
-    u8 pad5C[0x260 - 0x5C];
+    char longName[0x100]; /* 0x5C, empty = the 8.3 name is used */
+    char path[0x104]; /* 0x15C, directory the file is in */
     s8 index; /* 0x260 */
     u8 pad261[3];
 #endif
 } PfFile;
+
+/* Classification of the name in D_00027B98 (D_00027C98). */
+typedef struct {
+    s8 kind; /* 0x0, 1 = name and ext hold the 8.3 form */
+    char name[8]; /* 0x1 */
+    char ext[3]; /* 0x9 */
+    u8 padC[0x1C];
+    u8 attr; /* 0x28 */
+    u8 pad29[3];
+} PfNameInfo;
 
 typedef struct {
     s8 drive; /* 0x0 */
@@ -219,14 +236,15 @@ typedef struct {
     u16 fatStart; /* 0x4, reserved sectors = first FAT sector */
     u16 rootEntries; /* 0x6, 0 = FAT32 */
     u8 numFats; /* 0x8 */
-    u8 pad9[3];
+    u8 media; /* 0x9, media descriptor (first FAT byte) */
+    u8 padA[2];
     u32 totalSectors; /* 0xC */
     u32 fatSectors; /* 0x10, sectors per FAT */
     u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
     u16 unk1A; /* 0x1A, FSInfo sector */
     u16 unk1C; /* 0x1C, backup boot sector */
-    u8 pad1E[2];
+    u16 unk1E; /* 0x1E, bit 0: the driver formats the medium itself */
     u16 unk20; /* 0x20 */
     u8 pad22[2];
     u32 unk24; /* 0x24 */
@@ -240,8 +258,17 @@ typedef struct {
     s32 unk8; /* 0x8 */
     s8 drive; /* 0xC */
     char path[0x104]; /* 0xD */
-    s8 pending; /* 0x111 */
+    char name[0x100]; /* 0x111, long name ('\0' = none) */
 } PfSavedEnt;
+
+/* file split request (stub cmd 0x1B) */
+typedef struct {
+    char *path; /* 0x0, file to split */
+    s32 count; /* 0x4, clusters of the first part */
+    char *name1; /* 0x8 */
+    char *name2; /* 0xC */
+    u32 size1; /* 0x10, bytes of the first part */
+} PfSplitReq;
 
 /* PrFILE stat result (stub cmd 0xC), FAT DOS date/time words. */
 typedef struct {
@@ -281,6 +308,14 @@ typedef struct {
     s32 unk1C; /* 0x1C */
     u32 fatBufSectors; /* 0x20, size of the FAT buffer in sectors */
 } PfVolume;
+
+/* PrFILE driver functions (0x10 bytes). */
+typedef struct {
+    s32 (*unk0)(s32, s32, s32); /* 0x0 */
+    s32 (*unk4)(s32, s32, s32); /* 0x4 */
+    s32 (*unk8)(s32); /* 0x8, format; 0 = not done */
+    s32 (*unkC)(void); /* 0xC */
+} PfDriverOps;
 
 /* PrFILE drive registration (D_00027CC8[drive - A]). */
 typedef struct {
@@ -544,7 +579,7 @@ extern s8 D_00019B04;
 extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
 extern s8 D_00019E0C; /* current drive letter */
-extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
+extern long D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
 extern s32 D_00019E14[];
 extern s32 D_00019E18[];
 extern s8 D_00019E1C;
@@ -580,6 +615,7 @@ extern PfCwd D_0001BCE8;
 extern u32 *D_0001BD00;
 extern u32 *D_0001BD40;
 extern u32 *D_0001BEC0;
+extern char D_0001BDF8[0x104]; /* path of the file being split */
 extern PfFile D_0001BEFC[10];
 extern u8 D_0001D6E4[];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
@@ -590,7 +626,7 @@ extern const s8 D_00024BE0[];
 extern const char D_00024BF0[]; /* characters not allowed in names */
 extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
-extern s32 (*D_000276E8)(s32, s32, s32);
+extern PfDriverOps D_000276E8; /* functions of the current drive */
 extern s32 (*D_000276EC)(s32, s32, s32);
 extern s8 D_000276F8;
 extern s8 D_000276F9;
@@ -606,7 +642,7 @@ extern PfDirCursor D_00027934;
 extern s32 D_0002798C;
 extern s8 D_00027B94;
 extern char D_00027B98[]; /* name being created */
-extern s8 D_00027C98;
+extern PfNameInfo D_00027C98;
 extern char D_00027C99[];
 extern u32 D_00027CC4[1]; /* per drive: first freed cluster hint */
 extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00) */
@@ -819,7 +855,8 @@ s32 func_00007AE0(void);
 void func_00007AEC(void);
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
-s32 func_00007C30(s32 write, u32 off, u32 size, void *data, u32 sector, void *buf); /* read/write bytes of a directory sector */
+s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done); /* read/write bytes of a directory sector */
+s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx); /* read/write whole clusters of a file */
 s32 func_00008274(s32, s32, s32, s32);
 s32 func_00008314(u32 cl, u32 *off, u32 *sector); /* locate the FAT entry and load its sector */
 s32 func_000085D4(u32 sector, u8 **buf);
@@ -934,7 +971,9 @@ s32 func_00012480(s32);
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
+u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012964(char *oldPath, char *newPath);
+s32 func_0001337C(PfSplitReq *req);
 void func_00012B7C(s32 arg0, s32 arg1);
 s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);

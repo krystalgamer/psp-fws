@@ -498,7 +498,6 @@ public:
     s32 unk00;
     s32 state;              /* +0x04 */
     s32 job;                /* +0x08 */
-    s32 unk0C;              /* icon job: 1 icon only, 2 movie only, 3 both */
     void Cancel();
     bool IsDone() const { return state == 2; }
 };
@@ -660,9 +659,15 @@ class Mp_00000AA8 : public paf::MiconPointee {
 public:
     s32 unk08;              /* +0x08 */
 };
+/* the job that reads an entry's data (same layout as Class_00011880) */
+class GameDataJob : public GameJob {
+public:
+    paf::SurfaceRCPtr<paf::Surface> icon;       /* +0x0C */
+};
 /* the job that loads an entry's icon and pictures (same layout as Class_00011870, whose destructor releases them) */
 class GameIconJob : public GameJob {
 public:
+    s32 unk0C;                                  /* +0x0C: 1 icon only, 2 movie only, 3 both */
     paf::MiconRCPtr<Mp_00000A78> icon0;         /* +0x10 */
     paf::MiconRCPtr<Mp_00000AA8> icon1;         /* +0x14 */
     paf::SurfaceRCPtr<paf::Surface> tex0;       /* +0x18 */
@@ -672,10 +677,13 @@ public:
 class GameListEntry : public VListItem {
 public:
     s32 type;               /* +0x08 */
-    GameJob jobA;           /* +0x0C */
+    GameDataJob jobA;       /* +0x0C */
     GameIconJob jobB;       /* +0x1C */
     const char *path;       /* +0x3C */
     s32 pathLen;            /* +0x40 */
+    s32 unk44;
+    GameItemDetail detail;  /* +0x48 */
+    GameSfoInfo info;       /* +0xA0 */
 };
 }
 #endif
@@ -1274,7 +1282,9 @@ void func_00001374(M2C_UNK **arg0);
 #endif
 void func_000013BC(M2C_UNK **arg0);
 s32 func_000014BC(GameLoadJob *job, s32 jobId);
-void func_00001614(s32 err, void *arg, s32 a2, s32 cancelled);
+#ifdef __cplusplus
+void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err);
+#endif
 void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
