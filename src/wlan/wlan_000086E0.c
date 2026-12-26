@@ -1751,7 +1751,7 @@ void func_00010F6C(SceWlanMac *arg0) {
         sceKernelClearEventFlag(temp_s0->evf38, -0x201U);
         temp_s0->unk6C = -1;
         temp_s0->unk30 = 1;
-        func_0000BC54((s32) arg0, 2, 0);
+        func_0000BC54(arg0, 2, NULL);
         sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
         temp_s0->unk74 = 1;
     }
@@ -1766,7 +1766,7 @@ void func_00010F6C(SceWlanMac *arg0) {
         sceKernelClearEventFlag(temp_s0->evf38, -0x201U);
         temp_s0->unk6C = -1;
         temp_s0->unk30 = 1;
-        func_0000BC54((s32) arg0, 2, 0);
+        func_0000BC54(arg0, 2, NULL);
         sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
         temp_s0->unk74 = 1;
     }
