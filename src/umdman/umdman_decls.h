@@ -602,7 +602,7 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
 s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
 #if FW_VERSION == 100
-s32 func_000084A0(); /* (key, key); func_00008374 passes the two words of the second key as separate ints */
+s32 func_000084A0(); /* (UmdLbaKey, UmdLbaKey), but func_00008374 passes the second key as two ints: the old-style declaration hides the mismatch, reproduces the original source */
 #else
 s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);
 #endif
