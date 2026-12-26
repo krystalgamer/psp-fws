@@ -5066,7 +5066,9 @@ extern s32 D_00062BE0;
 extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
-    u8 unk0[0x12C];
+    u8 unk0[0x10];
+    char path[0x110];
+    u8 unk120[0xC];
     u8 unk12C;
     u8 unk12D[0xB];
     s32 unk138;
