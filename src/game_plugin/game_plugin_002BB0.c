@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -Os -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -449,14 +449,13 @@ Str_00000E88 &Str_00000E88::operator=(const u16 *s)
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003DC8);
 
-void func_00003DF8(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_00003DF8(s32 arg0, const u16 *s) {
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_wcslen(s);
     }
-    func_00003F78(arg0, arg1, var_v0);
+    func_00003F78(arg0, s, len);
 }
 #endif
 
@@ -528,13 +527,20 @@ Str_00000E88 &Str_00000E88::Assign(const u16 *s, s32 n)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 Mp_00000A78::~Mp_00000A78()
 {
     if (buf != 0) {
         Heap_Free(heap, 0, buf);
     }
 }
+#elif FW_VERSION < 350
+Class_00011AE8::~Class_00011AE8() {
+}
+#else
+Class_00019308::~Class_00019308() {
+}
+#endif
 
 Mp_00000AA8::~Mp_00000AA8()
 {
@@ -543,7 +549,7 @@ Mp_00000AA8::~Mp_00000AA8()
     }
 }
 
-/* paf::MiconPointee's destructor is inline (inlined into the two above); its out-of-line copies (the decls'
+/* paf::MiconPointee's destructor is inline (inlined into the ones above); its out-of-line copies (the decls'
    #pragma interface suppresses gcc's) */
 void MiconPointee_D1(paf::MiconPointee *p)
 {
@@ -555,40 +561,6 @@ void MiconPointee_D0(paf::MiconPointee *p)
     p->paf::MiconPointee::~MiconPointee();
     operator delete(p);
 }
-#else
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D98);
-
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003DF0);
-
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003E50);
-
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EA8);
-#endif
-
-#if FW_VERSION < 350
-Class_00011AE8::~Class_00011AE8() {
-}
-#endif
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004104);
-#endif
-
-#if FW_VERSION >= 350
-Class_00019308::~Class_00019308() {
-}
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004064);
-#endif
-
-#if FW_VERSION >= 250
-Class_00011AE8_2::~Class_00011AE8_2() {
-}
-#endif
 
 #if FW_VERSION == 100
 s32 func_00004154(void)
@@ -1587,14 +1559,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005C88);
 
 #if FW_VERSION == 282
 void func_00005C88(void) {
-    s32 temp_v0;
-    struct Unk_func_00005C88_temp_v0_2 *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00011CFC);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011CFC)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->unkC(0, &func_00005CE8, 0, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_00005CE8, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1724,14 +1695,13 @@ void func_000062D4(void) {
     func_00006340();
 }
 
-void func_000062F0(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_000062F0(s32 arg0, const char *s) {
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_strlen(s);
     }
-    func_0000636C(arg0, arg1, var_v0);
+    func_0000636C(arg0, s, len);
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006340);
@@ -1751,14 +1721,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006584);
 
 #if FW_VERSION == 282
 void func_00006584(void) {
-    s32 temp_v0;
-    struct Unk_func_00006584_temp_v0_2 *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00011D88);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011D88)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->unkC(0, &func_000064F4, 0, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_000064F4, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1845,14 +1814,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000670C);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000670C(void) {
-    s32 temp_v0;
-    GpIface *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00011DEC);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->op0C(0, &func_0000669C, 0, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_0000669C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1861,14 +1829,13 @@ void func_0000670C(void) {
 
 #if FW_VERSION == 201
 void func_0000670C(void) {
-    s32 temp_v0;
-    GpIface *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00011DEC);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->op0C(0, &func_0000669C, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_0000669C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1893,14 +1860,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006974);
 
 #if FW_VERSION == 282
 void func_00006974(void) {
-    s32 temp_v0;
-    struct Unk_func_00006974_temp_v0_2 *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00011DEC);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->unkC(0, &func_000068E4, 0, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_000068E4, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1941,14 +1907,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006BF4);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00006BF4(void) {
-    s32 temp_v0;
-    GpIface *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00010E80);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->op0C(0, &func_00006B7C, 0, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_00006B7C, 0, 0);
         }
     }
     InputDevice_PspPad_Unlock();
@@ -1957,14 +1922,13 @@ void func_00006BF4(void) {
 
 #if FW_VERSION == 201
 void func_00006BF4(void) {
-    s32 temp_v0;
-    GpIface *temp_v0_2;
+    paf::View *view = paf::View::Find((char const *) &D_00010E80);
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = (GpIface *)(((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1)));
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->op0C(0, &func_00006B7C, 0);
+    if (view != 0) {
+        GpIface *iface = (GpIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->op0C(0, &func_00006B7C, 0);
         }
     }
     InputDevice_PspPad_Unlock();
