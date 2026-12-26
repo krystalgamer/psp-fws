@@ -223,6 +223,11 @@ typedef struct {
     u8 b[2];
 } SceWlanBytes2;
 
+/* unaligned MAC address copy */
+typedef struct {
+    u8 b[6];
+} SceWlanBytes6;
+
 typedef struct {
     u8 code;
     u8 len;

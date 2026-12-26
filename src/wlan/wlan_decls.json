@@ -199,6 +199,7 @@
   "SceWlanBssParam": "typedef struct {\n    u32 bssidLo;      /* 0x00 */\n    u16 bssidHi;      /* 0x04 */\n    u8 channel;       /* 0x06 */\n    u8 pad07;\n    u8 ssid[32];      /* 0x08 */\n    u8 pad28[4];\n    u32 beaconPeriod; /* 0x2C */\n    u32 dtimPeriod;   /* 0x30 */\n    u8 pad34[8];\n    u16 capInfo;      /* 0x3C */\n    u16 flags;        /* 0x3E */\n    SceWlanHalf4 unk40; /* 0x40..0x47 */\n    u8 pad48[8];\n    u32 unk50;        /* 0x50 */\n    u32 unk54;        /* 0x54 */\n    SceWlanBytes8 unk58; /* 0x58..0x5F */\n} SceWlanBssParam;",
   "SceWlanBusCmd": "/* 8-byte bus command: opcode in b[0], cleared as two words */\ntypedef union {\n    u8 b[8];\n    u32 w[2];\n} SceWlanBusCmd;",
   "SceWlanBytes2": "typedef struct {\n    u8 b[2];\n} SceWlanBytes2;",
+  "SceWlanBytes6": "/* unaligned MAC address copy */\ntypedef struct {\n    u8 b[6];\n} SceWlanBytes6;",
   "SceWlanBytes8": "typedef struct {\n    u8 b[8];\n} SceWlanBytes8;",
   "SceWlanCisEnt": "typedef struct {\n    u16 type;                   /* 0x00 */\n    u16 off;                    /* 0x02 */\n    u16 len;                    /* 0x04 */\n    u16 pad;                    /* 0x06 */\n} SceWlanCisEnt;",
   "SceWlanCisTupleHdr": "typedef struct {\n    u8 code;\n    u8 len;\n} SceWlanCisTupleHdr;",
