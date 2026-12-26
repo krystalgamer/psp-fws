@@ -8,19 +8,7 @@
 #include "pspnet_inet_decls.h"
 
 #if FW_VERSION == 100
-static inline struct pppoe_softc *pppoe_find_softc_by_session(u32 session, struct ifnet *rcvif) {
-    struct pppoe_softc *sc = &D_0002C628;
-    if (session == 0) {
-        return NULL;
-    }
-    if (sc->sc_state == 3 && sc->sc_session == session) {
-        if (sc->sc_eth_if == rcvif) {
-            return sc;
-        }
-        return NULL;
-    }
-    return NULL;
-}
+#include "pspnet_inet_pppoe.h"
 
 void func_00028FBC(struct mbuf *m) {
     u8 *p;

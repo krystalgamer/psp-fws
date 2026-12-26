@@ -1308,7 +1308,8 @@ findpcb:
 	switch (af) {
 	case AF_INET:
 	    {
-		struct ipovly *ipov = (struct ipovly *)ip; /* CAST-EXCEPTION: NetBSD 1.5 tcp_input.c */
+		struct ipovly *ipov;
+		ipov = (struct ipovly *)ip;
 		bzero_i(ipov->ih_x1, sizeof ipov->ih_x1);
 		ipov->ih_len = htons(tlen + off);
 

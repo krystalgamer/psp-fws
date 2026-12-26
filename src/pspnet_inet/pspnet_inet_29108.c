@@ -7,6 +7,8 @@
 #include "pspnet_inet_decls.h"
 
 #if FW_VERSION == 100
+#include "pspnet_inet_pppoe.h"
+
 struct pppoe_state_req {
     u8 name[0x10];
     s32 state;
@@ -348,21 +350,6 @@ s32 func_0002B640(const char *ethname) {
 
 /* unaligned big-endian read that advances p (NetBSD PPPOE_ADD_16 in reverse) */
 #define PPPOE_GET_16(p, v) (v) = ((p)[0] << 8) | (p)[1]; (p) += 2
-
-static __inline struct pppoe_softc *pppoe_find_softc_by_session(u32 session, struct ifnet *rcvif) {
-    struct pppoe_softc *sc = &D_0002C628;
-
-    if (session == 0) {
-        return NULL;
-    }
-    if (sc->sc_state == 3 && sc->sc_session == session) {
-        if (sc->sc_eth_if == rcvif) {
-            return sc;
-        }
-        return NULL;
-    }
-    return NULL;
-}
 
 static __inline struct pppoe_softc *pppoe_find_softc_by_hunique(u8 *token, u32 len, struct ifnet *rcvif) {
     struct pppoe_softc *sc = &D_0002C628;
