@@ -920,12 +920,13 @@ public:
     virtual void v4C(); virtual void v50();
     virtual s32 v54(s32, s32, void **);
     virtual void v58();
-    virtual void v5C();
+    virtual s32 v5C();
     virtual s32 v60();
 };
 class MsvEventSink {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(struct AvFrameEvent *event);
     virtual void v4();
     virtual void v14(s32);
 };
@@ -956,17 +957,17 @@ typedef struct MsvPoolPair {
     MsvPoolQueue q1;
 } MsvPoolPair;
 
+#ifdef __cplusplus
 /* one decoded audio block waiting for the output thread (Class_00044F70 of
  * video_plugin, Class_00064B30 of msvideo_plugin) */
 typedef struct AvOutBlock {
-    u8 unk00;
-    u8 unk01;
-    u8 pad02[2];
-    long unk04;
+    bool unk00;
+    bool unk01;
+    s32 unk04;
     s32 unk08;
     s32 unk0C;
     void *data;                 /* 0x10: passed to vshVaudioOutputBlocking */
-    u8 pad14[0xC];
+    s32 unk14[3];
     s32 unk20;
     struct AvOutBlock *next;    /* 0x24 */
 } AvOutBlock;
@@ -977,8 +978,19 @@ typedef struct AvOutEvent {
     s32 unk04;                  /* AvOutBlock.unk0C */
     s32 unk08;                  /* AvOutBlock.unk20 */
     s32 unk0C;                  /* AvOutBlock.unk08 */
-    u8 unk10;
-    u8 unk11;
+    bool unk10;
+    bool unk11;
 } AvOutEvent;
+
+/* what the frame-ready callback (slot 3 of MsvEventSink) is told */
+typedef struct AvFrameEvent {
+    s32 mode;                   /* 0x40 = playing; 1, 2, 3 or 0x10+ / 0x20+ step codes otherwise */
+    s32 unk04;                  /* unk14 of the picture */
+    s32 frame;
+    s32 time;                   /* written by slot 10 of MsvDemuxDev */
+    s32 unk10;
+    s32 unk14;
+} AvFrameEvent;
+#endif
 
 #endif /* VIDEO_COMMON_H */

@@ -48,7 +48,74 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F10);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F20);
 
+#if FW_VERSION == 100
+extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
+
+// symbol: func_0003616C
+
+void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 10:
+    default:
+        break;
+    case 7:
+        m44.Lock();
+        m44.Unlock();
+        break;
+    case 9:
+        m44.Lock();
+        if (m64 != 0) {
+            m44.Unlock();
+            return;
+        }
+        while (m80 != NULL) {
+            AvOutBlock *block = m80;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m44.Unlock();
+            vshVaudioOutputBlocking(m70, block->data);
+            m44.Lock();
+            if (m7C != NULL) {
+                m40->Post_00035A34((s32)m7C);
+            }
+            m7C = block;
+            if (m64 != 0) {
+                break;
+            }
+        }
+        if (m64 == 1) {
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+                m88.Method_2BF9C((s32)&event);
+            }
+        } else if (m64 == 2) {
+            m84 = &m80;
+            m6C = -1;
+            m80 = NULL;
+            m7C = NULL;
+        } else if (m64 == 4) {
+            m64 = 1;
+        } else {
+            m64 = 3;
+        }
+        m44.Unlock();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003616C);
+#endif
 
 void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 == 0) {
@@ -130,22 +197,12 @@ s32 Class_00044F70::Method_36454(s32 count) {
             m40->Post_00035A34((s32)m7C);
             m7C = NULL;
         }
-        s32 n = count;
-        if (n != 0) {
-            m6C = n;
-        } else {
-            n = 1; /* reused as the flag value: reproduces the original source */
-            if (m80 != NULL) {
-                AvOutBlock *head = m80;
-                AvOutEvent event;
-                event.unk00 = head->unk04;
-                event.unk04 = head->unk0C;
-                event.unk08 = head->unk20;
-                event.unk0C = head->unk08;
-                event.unk10 = n;
-                event.unk11 = n;
-                m88.Method_2BF9C((s32)&event);
-            }
+        if (count != 0) {
+            m6C = count;
+        } else if (m80 != NULL) {
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
+            m88.Method_2BF9C((s32)&event);
         }
     }
     m44.Unlock();
@@ -249,7 +306,53 @@ s32 VidQueOwner_14::Post_00036758() {
     return 0;
 }
 
+#if FW_VERSION == 100
+// symbol: func_00036790
+
+s32 Class_00044F70::Method_36790(AvOutBlock *block) {
+    m44.Lock();
+    if (m6C > 0) {
+        m6C = m6C - 1;
+        m40->Post_00035A34((s32)block);
+    } else {
+        if (m6C == 0) {
+            m6C = -1;
+            block->unk00 = true;
+        }
+        *m84 = block;
+        m84 = &block->next;
+        block->next = NULL;
+        s32 sent = 0;
+        if (block->unk00 && !block->unk01) {
+            D_00046388 = 2;
+        } else if (D_00046388 == 1 || block->unk01) {
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+            m88.Method_2BF9C((s32)&event);
+            D_00046388 = -1;
+            sent = 1;
+        } else if (D_00046388 >= 2) {
+            D_00046388--;
+        } else if (m64 == 3 && !m80->unk00) {
+            CMsg msg;
+            m64 = 0;
+            msg.type = 9;
+            msg.arg0 = 0;
+            msg.arg1 = 0;
+            msg.arg2 = 0;
+            que.Push(&msg);
+        }
+        if (!sent && block == m80 && m64 == 1) {
+            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
+            m88.Method_2BF9C((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036790);
+#endif
 
 void func_0003696C(s32 arg0, s32 arg1) {
     s32 a = arg0 + 0x38;

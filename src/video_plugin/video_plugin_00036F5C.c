@@ -622,7 +622,50 @@ s32 Obj38488::Method_38488(s32 mode, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038488);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0003865C
+
+void Class_00043250_Sub::Method_3865C(s32 arg1, Class_00043250_SubSrc *pic, s32 arg3) {
+    s32 mode = 0x40;
+    switch (this->m60) {
+    case 0:
+        if (this->mA4) {
+            if (this->m94 == 2) {
+                mode = this->m98 + 15;
+            } else if (this->m94 == 3) {
+                mode = this->m98 + 31;
+            } else {
+                mode = 1;
+            }
+        } else {
+            mode = 1;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        mode = 2;
+        break;
+    case 3:
+        mode = 3;
+        break;
+    default:
+        mode = 3;
+        break;
+    }
+    if (this->f50 != NULL) {
+        s32 unk04 = pic->m14;
+        s32 frame = this->mDC;
+        AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
+        this->m4C->v5C();
+        this->m4C->v28(pic->m18, pic->m1C, &event.time);
+        this->m4C->v60();
+        this->f50->v3(&event);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003865C);
+#endif
 
 #if FW_VERSION == 100
 struct Cb_38BE8 {
