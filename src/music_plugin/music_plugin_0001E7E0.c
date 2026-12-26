@@ -594,15 +594,26 @@ s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct Global61FF8 {
-    u8 pad0[0x28];
+/* a player event as the callback func_0001DBF0 gets it */
+struct MusicPlayerEvent {
+    s32 code;
+    s32 state;
+    s32 unk8;
+    s32 unkC;
+    s32 speed;
+    s32 position;
+    s32 length;
+    s32 unk1C;
+    s32 unk20;
+    s32 error;
     s32 unk28;
+    s32 unk2C;
 };
 extern "C" {
 extern u8 D_00061FDD;
 extern s32 D_00061FE4;
 extern s32 D_00062034;
-extern Global61FF8 D_00061FF8;
+extern MusicPlayerEvent D_00061FF8; /* the last failed event */
 void func_00017B44(s32, s32, s32);
 void func_0001D378(void *);
 void sce_paf_private_printf(const char *, ...);
@@ -658,8 +669,8 @@ extern "C" s32 func_0001D6D8(Obj1D6D8 *arg0, s32 *arg1) {
         case 0x96C1:
         case 0x96C2:
         case 0x96C3:
-            func_00017B44(arg0->unk4, func_00016774(arg0->unk4, arg0->unk8, (&D_00061FF8)->unk28), *arg1);
-            sp[0] = (&D_00061FF8)->unk28;
+            func_00017B44(arg0->unk4, func_00016774(arg0->unk4, arg0->unk8, D_00061FF8.unk28), *arg1);
+            sp[0] = D_00061FF8.unk28;
             sp[1] = D_00062034;
             sp[2] = D_00061FE4;
             if (D_00061FC4 != 0) {
@@ -687,23 +698,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D6D8);
 #endif
 
 #if FW_VERSION == 100
-struct Global62028 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x14];
-    s32 unk24;
-    s32 unk28;
-};
-struct Global61FF8_B {
-    u8 pad0[0x24];
-    s32 unk24;
-    s32 unk28;
-};
 extern "C" {
 extern u8 D_00061FD8, D_00061FD9, D_00061FDB, D_00061FDC, D_00061FDE;
 extern s32 D_00061FCC, D_00061FD0, D_00061FD4, D_00061FC8;
 extern s32 D_00061FE0, D_00061FEC, D_00061FF0, D_00061FF4, D_00062050;
-extern Global62028 D_00062028;
+extern MusicPlayerEvent D_00062028; /* the last good event */
 void func_0001BFE4(void *, s32);
 s32 func_0001C9EC(void *, s32);
 s32 func_0001D31C(MusicPlayerObj *);
@@ -734,8 +733,8 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
     s32 err = 0;
 
     sp[0] = sceKernelSuspendDispatchThread();
-    err = ((Global61FF8_B *) &D_00061FF8)->unk24;
-    ((Global61FF8_B *) &D_00061FF8)->unk24 = 0;
+    err = D_00061FF8.error;
+    D_00061FF8.error = 0;
     sceKernelResumeDispatchThread(sp[0]);
 
     if (!func_0001D6D8((Obj1D6D8 *) arg0, &err)) {
@@ -762,7 +761,7 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
     }
 
     if (D_00061FDD == 1) {
-        if (D_00062028.unk24 != 0x5012) {
+        if (D_00062028.error != 0x5012) {
             msg[0] = D_00062028.unk28;
             msg[1] = D_00062028.unkC;
             msg[2] = D_00061FE4;
@@ -812,7 +811,130 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+extern u8 D_00061FDA;
+extern s32 D_00061FE8;
+}
+
+/* player callback: keep the event and flag what func_0001D94C has to report */
+extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
+    MusicPlayerEvent ev = *arg0;
+    const MusicPlayerEvent *p = &ev; /* the original reads the copy both directly and through a pointer */
+    s32 code;
+    s32 err;
+    s32 sp[4];
+
+    sp[0] = sceKernelSuspendDispatchThread();
+    switch (ev.error) {
+        case 0x500E:
+        case 0x500F:
+        case 0x5010:
+        default:
+            D_00061FF8 = *p;
+            err = p->error;
+            sceKernelResumeDispatchThread(sp[0]);
+            return err;
+        case 0x5009:
+        case 0x500A:
+            code = ev.code;
+            if (code != 22) {
+                D_00061FF8 = ev;
+                code = p->code;
+            }
+        check:
+            if (code != 6) {
+                sceKernelResumeDispatchThread(sp[0]);
+                return 0;
+            }
+            break;
+        case 0x500D:
+            code = ev.code;
+            goto check;
+        case 0:
+        case 0x5011:
+        case 0x5012:
+            D_00062028 = *p;
+            code = p->code;
+            break;
+    }
+
+    switch (code) {
+        case 10:
+            if (p->error == 0) {
+                D_00061FF4 = p->unk20;
+                D_00061FF0 = p->unkC;
+                D_00061FDD = 1;
+            } else if (p->error == 0x5012) {
+                D_00061FF4 = p->unk20;
+            }
+            if (D_00061FE0 != p->speed) {
+                D_00061FD8 = 1;
+                D_00061FE0 = p->speed;
+            }
+            break;
+        case 2:
+            D_00061FE4 = p->state;
+            D_00061FDD = 1;
+            D_00061FD8 = 1;
+            break;
+        case 3:
+        case 4:
+            D_00061FDD = 1;
+            break;
+        case 5:
+        case 7:
+        case 8:
+        case 9:
+        case 11:
+        case 12:
+        update_state:
+            if (p->state != 4) {
+                D_00061FE4 = p->state;
+            }
+            break;
+        case 13:
+        case 14:
+            D_00061FD8 = 1;
+            D_00061FE0 = p->speed;
+            break;
+        case 19:
+            D_00061FDC = 1;
+            break;
+        case 21:
+            if (D_00061FE0 != p->speed) {
+                D_00061FD8 = 1;
+                D_00061FE0 = p->speed;
+            }
+            D_00061FDD = 1;
+            goto update_state;
+        case 6:
+        case 22:
+            if (D_00061FDA != 0) {
+                if (p->state != 4) {
+                    D_00061FE8 = p->state;
+                } else {
+                    D_00061FDB = 1;
+                }
+            } else {
+                if (p->state == 4) {
+                    D_00061FE4 = p->state;
+                }
+            }
+            break;
+    }
+
+    if (D_00061FE0 == 2) {
+        D_00061FDE = p->length - p->position < 1000;
+    } else {
+        D_00061FDE = 0;
+    }
+    sceKernelResumeDispatchThread(sp[0]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
+#endif
 
 s32 func_0001DF68(s32 arg0) {
     s32 sp[4];
@@ -885,6 +1007,10 @@ Class_0005D138_2::~Class_0005D138_2() {
 s32 *func_0001E318(void) {
     return (s32 *)&D_00062058;
 }
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
 

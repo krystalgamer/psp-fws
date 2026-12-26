@@ -33,13 +33,22 @@ struct TrackIdAlloc {
 struct TrackIds {
     Arr_00013558 arr;
     s32 unkC;
-    TrackIds(const TrackIdAlloc &a = TrackIdAlloc()) {
-        ((void (*)(void *, const TrackIdAlloc &)) func_00013548)(this, a);
-    }
+    TrackIds(const TrackIdAlloc &a = TrackIdAlloc());
     const s32 *At(s32 i) const {
         return (const s32 *) arr.data + i;
     }
 };
+
+struct MusicDirEntry {
+    u32 mode; /* 0x1000: directory, 0x2000: file, 0x4000: link */
+    u8 pad4[0x54];
+    char name[0x100];
+    void *priv;
+    s32 unk15C;
+};
+static inline const char *GetExtension(Class_0005CFA0 *path) {
+    return ((const char *(*)(void *)) func_0001B800)(path);
+}
 
 static inline bool IsStorage(const Class_0005CF20 *node) {
     return node->unk58 == 0x80;

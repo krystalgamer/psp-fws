@@ -330,13 +330,30 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct MusicNodeList {
+    s32 *data;
+    u32 count;
+    s32 unk8;
+    s32 unkC;
+    u32 Size() const {
+        return count;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
 class Class_0005CF48 : public Class_0005CF20 {
 public:
-    u8 pad5C[0x20];
+    u8 pad5C[0x10];
+    MusicNodeList children; /* added by func_0001A66C */
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
+    virtual s32 Virtual30();
+    virtual s32 Virtual34();
+    virtual s32 Virtual38();
+    virtual s32 Virtual3C();
 };
 #endif
 
@@ -344,8 +361,11 @@ public:
 /* node of a storage device (unk4 == 1, unk58 == 0x80); the semaphore serialises access to its files */
 class MusicDeviceNode : public Class_0005CF48 {
 public:
-    s32 unk80;
+    s32 unk80; /* 2: UMD */
     SceUID *sema;
+    s32 unk88[3];
+    s32 unk94; /* UMD: size and position of the track entries in 04CNTINF.DAT */
+    s32 unk98;
     MusicDeviceNode();
     virtual ~MusicDeviceNode();
 };
@@ -499,7 +519,10 @@ public:
 class Class_0005E078 {
 public:
     virtual ~Class_0005E078();
-    u8 pad4[0x84];
+    u8 tag[4]; /* ID3-like: TIT2, TPE1, TCON, DTCH */
+    u8 unk8;
+    u8 encoding;
+    char text[0x7E];
 };
 #endif
 
@@ -631,6 +654,9 @@ public:
     s32 unk7C;
     Class_0005E500_2();
     virtual ~Class_0005E500_2();
+#if FW_VERSION == 100
+    s32 Method_31164();
+#endif
 };
 #endif
 
@@ -1008,9 +1034,12 @@ public:
 /* vtable _ZTV14Class_0005F658 is data (vptr = label - 8 + 8) */
 class Class_0005F658 : public Class_0005FD70 {
 public:
-    s32 unk84;
+    char *m3uPath; /* the playlist file of the folder, if there is one */
     Class_0005F658();
     virtual ~Class_0005F658();
+    s32 Method_3C814(s32 flags);
+    void SetM3uPath(const char *path);
+    void AddTrack(const char *path);
 };
 #endif
 
@@ -1425,6 +1454,20 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+/* reads the frames of an MP3 file; the results of all calls are 0 on failure, with the reason in *err */
+class Mp3Reader {
+public:
+    virtual ~Mp3Reader();
+    virtual s32 ReadFirst(struct Mp3Frame *frame, u32 *err);
+    virtual s32 ReadNext(struct Mp3Frame *frame, u32 *err);
+    virtual s32 Virtual10();
+    virtual s32 ReadAt(s32 ms, struct Mp3Frame *frame, u32 *err);
+    s32 GetDuration(s32 *ms, u32 *err);
+    s32 GetSampleRate(u16 *rate, u32 *err);
+    s32 GetFrameSamples(u16 *samples, u32 *err);
+};
+#endif
 /* vtable _ZTV14Class_0005FB00 is data (vptr = label - 8 + 8) */
 class Class_0005FB00 : public Class_00060C48 {
 public:
@@ -1437,13 +1480,14 @@ public:
     volatile s32 speed;
     volatile s32 startMs;
     volatile s32 endMs;
-    s32 curSpeed;
+    s32 duration;
     volatile float curTime;
     float step;
     s32 unk54;
-    Class_00060D70 *unk58;
-    Class_00060D70 *unk5C;
-    u8 unk60;
+    Mp3Reader *reader;
+    Mp3Reader *unk5C;
+    bool seeked;
+    s32 Method_43F6C(struct Mp3FrameOut *out);
 #else
     u8 pad8[0x50];
     Class_00060D70 *unk58;
@@ -2040,6 +2084,9 @@ public:
 class Class_00062130_b3 : public Class_00062E20 {
 public:
     virtual ~Class_00062130_b3();
+#if FW_VERSION == 100
+    s32 Method_32768(s32 flags);
+#endif
 };
 #endif
 
@@ -7039,7 +7086,8 @@ MusicPluginVt **func_00052F94(MusicMainObj *arg0);
 s32 func_00052F9C(void);
 s32 func_00052FA4(void);
 s32 func_00052FAC(s32 arg0, s32 *arg1);
-M2C_UNK func_00052FF4(s32);
+struct Obj532B4;
+void func_00052FF4(struct Obj532B4 *task);
 s32 func_00053A38(s32, s32);
 s32 func_00053C04(struct S_53C04 *obj, s32);
 s32 func_00053F74(s32, s32);

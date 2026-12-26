@@ -663,10 +663,10 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FAC0);
 
 #if FW_VERSION == 100
 Class_0005FB00::Class_0005FB00()
-    : speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+    : speed(0), startMs(-1), endMs(-1), duration(-1), curTime(-1.0f), unk54(0), reader(0), unk5C(0), seeked(1) {}
 
 Class_0005FB00::Class_0005FB00(s32 arg)
-    : Class_00060C48(arg), speed(0), startMs(-1), endMs(-1), curSpeed(-1), curTime(-1.0f), unk54(0), unk58(0), unk5C(0), unk60(1) {}
+    : Class_00060C48(arg), speed(0), startMs(-1), endMs(-1), duration(-1), curTime(-1.0f), unk54(0), reader(0), unk5C(0), seeked(1) {}
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_000435E8);
 
@@ -679,6 +679,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_0004372C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+Class_0005FB00::~Class_0005FB00() {
+    if (reader != 0) {
+        delete reader;
+        reader = 0;
+    }
+    if (unk5C != 0) {
+        delete unk5C;
+        reader = 0;
+    }
+}
+#else
 Class_0005FB00::~Class_0005FB00() {
     if (unk58 != 0) {
         delete unk58;
@@ -689,6 +701,7 @@ Class_0005FB00::~Class_0005FB00() {
         unk58 = 0;
     }
 }
+#endif
 
 #if FW_VERSION == 100
 struct Sub4392C {
@@ -968,5 +981,270 @@ s32 func_00043F38(MusicCommonObj *arg0) {
     return ret;
 }
 
+#if FW_VERSION == 100
+struct Mp3Frame {
+    s32 buf;
+    s32 size;
+    u32 rate;
+    u32 samples;
+    u8 chMode;
+    u8 unk11;
+    u16 delay;
+    u16 padding;
+    u8 unk16[0xA];
+};
+struct Mp3FrameOut {
+    s32 buf;
+    s32 size;
+    s32 outSize;
+    float outTime;
+    float outDur;
+    u32 outRate;
+    s32 outCh;
+    s32 outFlag; /* 0: normal speed, 1: other speed, 2: end */
+    bool seeked;
+    u16 delay;   /* samples to skip at the start and at the end of the frame */
+    u16 padding;
+};
+
+/* read the next frame; at any other speed than 1 the frames in between are skipped */
+s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
+    if (reader == 0) {
+        return 4;
+    }
+    if (out == 0) {
+        return 0xF1;
+    }
+    if (speed == 0) {
+        return 0;
+    }
+    Mp3Frame frame;
+    u32 err = -1;
+    frame.buf = out->buf;
+    frame.size = out->size;
+    if (speed == 0) {
+        return 0xF1;
+    }
+    s32 ok;
+
+    if (curTime < 0.0f) {
+        ok = reader->GetDuration(&duration, &err);
+        if (ok == 0) {
+            switch (err) {
+            case 0x1003:
+                return 0x14;
+            case 0x1004:
+                return 0x11;
+            case 0x1006:
+                return 0x51;
+            default:
+                return -1;
+            }
+        }
+        if (duration < 0) {
+            return 0x52;
+        }
+        if (speed > 0) {
+            if (startMs < 0) {
+                ok = reader->ReadFirst(&frame, &err);
+                if (ok != 0) {
+                    curTime = 0.0f;
+                    step = (float)frame.samples * 1000.0f / (float)frame.rate;
+                    out->seeked = 0;
+                    seeked = 0;
+                }
+            } else {
+                ok = reader->ReadAt(startMs, &frame, &err);
+                if (ok != 0) {
+                    curTime = (float)startMs;
+                    step = (float)frame.samples * 1000.0f / (float)frame.rate;
+                    out->seeked = 1;
+                    seeked = 1;
+                }
+            }
+        } else {
+            if (endMs < 0) {
+                u16 frameSamples = 0;
+                u16 rate = 0;
+                ok = reader->GetSampleRate(&rate, &err);
+                if (ok == 0) {
+                    switch (err) {
+                    case 0x1003:
+                        return 0x14;
+                    case 0x1004:
+                        return 0x13;
+                    case 0x1006:
+                        return 0x51;
+                    default:
+                        return -1;
+                    }
+                }
+                ok = reader->GetFrameSamples(&frameSamples, &err);
+                if (ok == 0) {
+                    switch (err) {
+                    case 0x1003:
+                        return 0x14;
+                    case 0x1004:
+                        return 0x13;
+                    case 0x1006:
+                        return 0x51;
+                    default:
+                        return -1;
+                    }
+                }
+                ok = reader->ReadAt((u32)((float)(u32)duration - (float)frameSamples * 2000.0f / (float)rate), &frame, &err);
+                if (ok != 0) {
+                    curTime = (float)(u32)duration - (float)frame.samples * 1000.0f / (float)frame.rate;
+                    step = (float)frame.samples * 1000.0f / (float)frame.rate;
+                    out->seeked = 1;
+                    seeked = 1;
+                }
+            } else {
+                if ((float)endMs > (float)duration * 1000.0f) {
+                    out->outSize = 0;
+                    out->outFlag = 2;
+                    return 5;
+                }
+                ok = reader->ReadAt(endMs, &frame, &err);
+                if (ok != 0) {
+                    curTime = (float)endMs;
+                    step = (float)frame.samples * 1000.0f / (float)frame.rate;
+                    out->seeked = 1;
+                    seeked = 1;
+                }
+            }
+        }
+    } else {
+        if (speed > 0) {
+            if (endMs >= 0 && (s32)curTime >= endMs) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        } else {
+            if ((s32)curTime <= startMs) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        }
+
+        if (speed == 1) {
+            ok = reader->ReadNext(&frame, &err);
+            if (ok != 0) {
+                curTime += (float)(s32)step;
+                out->seeked = 0;
+                seeked = 0;
+
+            }
+        } else {
+            s32 nextTime = -1;
+            if (seeked) {
+                if (speed > 0) {
+                    nextTime = (s32)(curTime + step);
+                    if (endMs >= 0 && nextTime >= endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                if (speed < 0) {
+                    nextTime = (s32)(curTime - step);
+                    if (nextTime <= startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = reader->ReadNext(&frame, &err);
+                if (ok != 0) {
+                    curTime = (float)nextTime;
+                    if (curTime < 0.0f) {
+                        curTime = 0.0f;
+                    }
+                    out->seeked = 0;
+                    seeked = 0;
+                }
+            } else {
+                if (speed > 0) {
+                    nextTime = (s32)(curTime + step * (float)(speed - 1));
+                    if (endMs >= 0 && nextTime >= endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                if (speed < 0) {
+                    nextTime = (s32)(curTime + step * (float)(speed + 1));
+                    if (nextTime <= startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = reader->ReadAt(nextTime, &frame, &err);
+                if (ok != 0) {
+                    curTime = (float)nextTime;
+                    if (curTime < 0.0f) {
+                        curTime = 0.0f;
+                    }
+                    out->seeked = 1;
+                    seeked = 1;
+                }
+            }
+        }
+    }
+
+    if (ok == 0) {
+        if (err == 0x1007) {
+            out->outSize = 0;
+            out->outFlag = 2;
+            return 5;
+        }
+        switch (err) {
+        case 0x1003:
+            return 0x14;
+        case 0x1004:
+            return 0x13;
+        case 0x1008:
+            return 0x51;
+        case 0x100B:
+            return 0x45;
+        default:
+            return -1;
+        }
+    }
+
+    out->outRate = frame.rate;
+    out->outSize = frame.size;
+    out->outTime = curTime;
+    out->outDur = (float)(frame.samples - frame.delay - frame.padding) * 1000.0f / (float)frame.rate;
+    switch (frame.chMode) {
+    case 0:
+        out->outCh = 0;
+        break;
+    case 1:
+        out->outCh = 1;
+        break;
+    case 2:
+        out->outCh = 2;
+        break;
+    case 3:
+        out->outCh = 2;
+        break;
+    default:
+        return -1;
+    }
+    out->delay = frame.delay;
+    out->padding = frame.padding;
+    if (speed == 1) {
+        out->outFlag = 0;
+    } else {
+        out->outFlag = 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043F6C);
+#endif
 #endif
