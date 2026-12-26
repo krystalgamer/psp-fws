@@ -54,7 +54,7 @@
   "func_00002A00": "void func_00002A00(u8 *arg0, u8 *arg1);",
   "func_00002A4C": "void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);",
   "func_00002C2C": "s32 func_00002C2C(void);",
-  "func_00002C58": "void func_00002C58(s32 intr);",
+  "func_00002C58": "s32 func_00002C58(s32 intr);",
   "func_00002CB8": "s32 func_00002CB8(s32 arg0);",
   "func_00002F5C": "s32 func_00002F5C(const char *a, const char *b);",
   "func_00002FDC": "void *func_00002FDC(void *dst, const void *src, s32 n);",
@@ -67,7 +67,7 @@
   "func_00003B50": "void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret);",
   "func_00003B68": "s32 func_00003B68(s32 arg0, SceLoadCoreExecFileInfo *execInfo);",
   "func_00003DD8": "s32 func_00003DD8(SceHeader *hdr);",
-  "func_000040CC": "M2C_UNK func_000040CC();",
+  "func_000040CC": "s32 func_000040CC(void);",
   "func_00004244": "s32 func_00004244(s8 c);",
   "func_0000436C": "s32 func_0000436C(u8 *buf, s32 n);",
   "func_000043B8": "void func_000043B8(void);",
@@ -292,6 +292,7 @@
   "text__include_likely_h_": "#include \"likely.h\""
  },
  "vars": {
+  "D_00014CFC": "extern s32 D_00014CFC;",
   "D_00014D00": "extern void *D_00014D00;",
   "D_00014EE4": "extern s32 (*D_00014EE4)(s32, u32);",
   "D_000152C4": "extern char D_000152C4[];",
