@@ -143,7 +143,7 @@
   "func_0000834C": "s32 func_0000834C(void);",
   "func_00008374": "s32 func_00008374(void *p, s32 n, s32 a, s32 b);",
   "func_00008410": "s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);",
-  "func_000084A0": "#if FW_VERSION == 100\ns32 func_000084A0(); /* (key, key); func_00008374 passes the two words of the second key as separate ints */\n#else\ns32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);",
+  "func_000084A0": "#if FW_VERSION == 100\ns32 func_000084A0(); /* (key, key); func_00008374 passes the two words of the second key as separate ints */\n#else\ns32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);\n#endif",
   "func_000087C4": "s32 func_000087C4(u32 *out);",
   "func_0000888C": "s32 func_0000888C(SceUmdDrive *drive, u8 *param);",
   "func_00008958": "s32 func_00008958(SceUmdDrive *drive, SceUmdCmdParam7 *param);",
@@ -516,7 +516,6 @@
   "text__endif": "#endif",
   "text__endif_": "#endif",
   "text__endif__": "#endif",
-  "text__endif___": "#endif",
   "unk20": "    u32 unk20;                /* 0x20 (1.50+: 0x1C) */"
  },
  "vars": {
