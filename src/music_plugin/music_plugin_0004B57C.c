@@ -64,7 +64,110 @@ s32 func_0004B640(s32 arg0, s32 *arg1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 sce_paf_private_look_ctype_table(u8 c);
+s32 sce_paf_private_atoi(const char *s);
+}
+static inline s32 compareText(const u8 *a, const char *b, s32 len) {
+    return sce_paf_private_memcmp((s32) a, (s32) b, len);
+}
+static inline s32 isDigit(u8 c) {
+    return sce_paf_private_look_ctype_table(c) & 4;
+}
+/* ID3v2.2 and ID3v2.3 write a genre as "(number)", ID3v2.4 as a plain number */
+static inline bool hasGenreInParens(u32 major) {
+    if (major == 2) {
+        return true;
+    }
+    if (major == 3) {
+        return true;
+    }
+    return false;
+}
+static inline s32 setText(char *out, u32 *outLen, const char *text) {
+    *outLen = sce_paf_private_strlen((s32) text) + 1;
+    sce_paf_private_memcpy(out, text, *outLen);
+    return 1;
+}
+/* text of an ID3v2 frame; the genre frame (0x30) may hold a number or an abbreviation */
+extern "C" s32 func_0004B650(const u8 *src, u32 len, s32 frame, u16 version, u32 *outLen, char *out) {
+    char num[16];
+    u32 i;
+
+    if (frame == 0x30) {
+        u32 major = func_0004B098(version);
+        if (!hasGenreInParens(major)) {
+            if (major == 4) {
+                if (isDigit(src[0])) {
+                    i = 1;
+                    while (isDigit(src[i])) {
+                        i++;
+                    }
+                    if (src[i] != 0) {
+                        goto plain;
+                    }
+                    u32 digits = i;
+                    while (src[i] == 0 && i < len) {
+                        i++;
+                    }
+                    if (i < len) {
+                        *outLen = len - i;
+                        sce_paf_private_memcpy(out, src + i, len - i);
+                        return 1;
+                    }
+                    if (digits < 4) {
+                        sce_paf_private_memcpy(num, src, digits);
+                        num[digits] = 0;
+                        return setText(out, outLen, (const char *) func_000492F0(sce_paf_private_atoi(num)));
+                    }
+                } else {
+                    if (compareText(src, "RX", 3) != 0) {
+                        if (compareText(src, "CR", 3) == 0) {
+                            return setText(out, outLen, "Cover");
+                        }
+                    } else {
+                        return setText(out, outLen, "Remix");
+                    }
+                }
+            }
+        } else {
+            if (compareText(src, "(", 1) == 0) {
+                i = 1;
+                const u8 *p = src + 1;
+                if (isDigit(*p)) {
+                    while (isDigit(src[i]) && i < 4) {
+                        i++;
+                    }
+                    if (compareText(src + i, ")", 1) == 0) {
+                        sce_paf_private_memcpy(num, p, i - 1);
+                        num[i] = 0; /* one past the digits: num[i - 1] keeps what was on the stack */
+                        return setText(out, outLen, (const char *) func_000492F0(sce_paf_private_atoi(num)));
+                    }
+                } else {
+                    if (compareText(p, "(", 1) == 0) {
+                        *outLen = len - 1;
+                        sce_paf_private_memcpy(out, src, len - 1); /* no return: overwritten below */
+                    }
+                    if (compareText(p, "RX)", 3) != 0) {
+                        if (compareText(p, "CR)", 3) == 0) {
+                            return setText(out, outLen, "Cover");
+                        }
+                    } else {
+                        return setText(out, outLen, "Remix");
+                    }
+                }
+            }
+        }
+    }
+plain:
+    *outLen = len;
+    sce_paf_private_memcpy(out, src, len);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B650);
+#endif
 
 void func_0004B910(MusicFlags *arg0) {
     arg0->unk0A = 0;
