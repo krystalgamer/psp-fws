@@ -161,28 +161,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012238);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
 
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000C800);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000C854);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000C8A8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000C928);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000C9A8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CA28);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAA8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAAC);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAB0);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAC4);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012390);
-
 #if FW_VERSION == 100
 struct ImeInit_5880 {
     void *f00;
@@ -433,9 +411,606 @@ s32 func_000065EC(OskEdit *o) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000664C);
+/* ends the composition: reports it, then puts the cursor behind the composed text */
+static inline void OskFinish(OskEdit *o) {
+    if (o->onCommit != 0) {
+        o->onCommit(o->cbArg, 0);
+    }
+    func_0000B1C0(o, o->unk480);
+    func_00009C14();
+    o->unk484 = 0;
+    if (o->unk468 > 0) {
+        o->unk460 = o->unk464 + o->unk468;
+    }
+    o->unk470 = 0;
+    o->unk468 = 0;
+    o->unk464 = o->unk460;
+    o->unk46C = o->unk460;
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006EF0);
+static inline bool OskAtEnd(OskEdit *o) {
+    return o->unk460 >= (s32)o->text418->GetTextLength();
+}
+
+static inline bool OskBeforeEnd(OskEdit *o) {
+    return o->unk460 < (s32)o->text418->GetTextLength();
+}
+
+static inline void OskMoveRight(OskEdit *o) {
+    if (OskBeforeEnd(o)) {
+        o->text418->CharRight(1);
+        o->unk460++;
+        o->text418->SetCurrentPos(o->unk460);
+        o->text418->EnsureVisible();
+        o->unk460 = o->text418->GetCurrentPos();
+    }
+}
+
+static inline void OskMoveLeft(OskEdit *o) {
+    if (o->unk460 > 0) {
+        o->text418->CharLeft(1);
+        o->unk460--;
+        o->text418->SetCurrentPos(o->unk460);
+        o->text418->EnsureVisible();
+        o->unk460 = o->text418->GetCurrentPos();
+    }
+}
+
+static inline void OskInsert(OskEdit *o, s32 limit, u32 pos, VWStr *s) {
+    func_0000B0EC(o, limit, pos, s);
+    func_00008408(o, o->unk454);
+}
+
+static inline void OskInsertNewline(OskEdit *o) {
+    VWStr s(D_0001223C);
+    func_0000B0EC(o, 1, o->unk460, &s);
+    func_00008408(o, o->unk454);
+}
+
+/*
+ * Both arms insert the ASCII space (identical arms: reproduces the original source). 1.02 has L"\u3000" in the first arm
+ * and tests D_0000E408[].unk04. The compiler drops the 1.00 test completely, so its exact form is inferred.
+ */
+static inline void OskInsertSpace(OskEdit *o) {
+    VWStr s;
+    if (o->unk47C != 0 && D_0000E408[o->unk438].unk04 != 0) {
+        s.Assign(D_00012238);
+    } else {
+        s.Assign(D_00012238);
+    }
+    OskInsert(o, 1, o->unk460, &s);
+}
+
+/* puts the cursor behind whichever of the two ranges ends later */
+static inline void OskCursorToEnd(OskEdit *o) {
+    if (o->unk46C + o->unk470 < o->unk464 + o->unk468) {
+        if (o->unk468 > 0) {
+            o->unk460 = o->unk464 + o->unk468;
+        }
+    } else {
+        if (o->unk470 > 0) {
+            o->unk460 = o->unk46C + o->unk470;
+        }
+    }
+}
+
+static inline void OskClearRanges(OskEdit *o) {
+    o->unk470 = 0;
+    o->unk46C = o->unk460;
+    o->unk464 = o->unk460;
+    o->unk468 = 0;
+}
+
+static inline void OskClearCandidates(OskSub *s) {
+    s->mode = -1;
+    s->unk004 = -1;
+    s->text->EraseText(0, s->text->GetTextLength());
+    func_000089A4(s);
+}
+
+static inline void OskSelectCandidate(OskSub *s, s32 n) {
+    if (s->mode < 0) {
+        return;
+    }
+    if (s->mode == 0) {
+        return;
+    }
+    s->unk004 = n;
+    func_000089A4(s);
+}
+
+/* a key press in the input field, by D_0000F144 state (unk454); returns whether the key was used */
+s32 func_0000664C(OskEdit *o, s32 key) {
+    s32 ret = 0;
+    s32 flag = 1;
+    if (func_000065EC(o) < 0) {
+        return 0;
+    }
+    o->unk458 = o->unk454;
+    switch (o->unk454) {
+    case 0:
+        switch (key) {
+        case 0:
+            ret = 1;
+            flag = 0;
+            OskInsertSpace(o);
+            OskMoveRight(o);
+            break;
+        case 1:
+        case 2:
+            flag = 0;
+            break;
+        case 3:
+            ret = 1;
+            flag = 0;
+            OskMoveLeft(o);
+            break;
+        case 4:
+            ret = 1;
+            o->text418->LineUp(1);
+            o->text418->EnsureVisible();
+            flag = 0;
+            o->unk41C = 1;
+            break;
+        case 5:
+            ret = 1;
+            o->text418->LineDown(1);
+            o->text418->EnsureVisible();
+            flag = 0;
+            o->unk41C = 1;
+            break;
+        case 6:
+            ret = 1;
+            flag = 0;
+            if (OskAtEnd(o)) {
+                OskInsertSpace(o);
+                OskMoveRight(o);
+            } else {
+                OskMoveRight(o);
+            }
+            break;
+        case 7:
+            if (o->unk468 > 0 || o->unk460 > 0) {
+                func_00008D44(o);
+            } else if (OskBeforeEnd(o)) {
+                func_00008E68(o);
+            }
+            ret = 1;
+            flag = 0;
+            break;
+        case 8:
+            flag = 0;
+            break;
+        case 20:
+            if (o->unk478 == 0) {
+                if (o->unk468 > 0) {
+                    o->unk460 = o->unk464 + o->unk468;
+                }
+                o->unk468 = 0;
+                o->unk470 = 0;
+                o->unk464 = o->unk460;
+                o->unk46C = o->unk460;
+                OskInsertNewline(o);
+                OskMoveRight(o);
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            ret = 1;
+            flag = 0;
+            break;
+        default:
+            func_00009A70(key);
+            if (o->unk468 <= 0 && o->unk470 <= 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            break;
+        }
+        break;
+    case 1:
+        switch (key) {
+        case 0:
+            ret = 1;
+            flag = 0;
+            if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+                OskInsertSpace(o);
+                OskMoveRight(o);
+            } else {
+                if (o->unk468 > 0) {
+                    s32 end = o->unk464 + o->unk468;
+                    o->unk468 = 0;
+                    o->unk464 = end;
+                    o->unk460 = end;
+                    func_00008408(o, o->unk454);
+                }
+                if (func_0000C560(o) != 0) {
+                    func_00009C14();
+                    o->unk484 = 0;
+                    o->unk458 = 2;
+                    o->onReset(o->cbArg, 2);
+                }
+            }
+            break;
+        case 1:
+            func_0000B1C0(o, o->unk480);
+            OskCursorToEnd(o);
+            OskClearRanges(o);
+            func_00008408(o, o->unk454);
+            o->unk458 = 0;
+            OskFinish(o);
+            ret = 1;
+            flag = 0;
+            break;
+        case 2:
+            func_000090A0(o);
+            o->unk458 = 0;
+            OskFinish(o);
+            ret = 1;
+            flag = 0;
+            break;
+        case 4:
+            if (o->unk470 > 0) {
+                o->unk460 = o->unk46C;
+                o->unk464 = o->unk46C;
+                o->unk468 = 0;
+                func_00008408(o, o->unk454);
+            } else {
+                o->unk454 = 0;
+                OskFinish(o);
+                func_00008408(o, o->unk454);
+                o->text418->LineUp(1);
+                o->text418->EnsureVisible();
+                o->unk41C = 1;
+            }
+            flag = 0;
+            break;
+        case 5:
+            if (o->unk470 <= 0) {
+                o->unk454 = 0;
+                OskFinish(o);
+                func_00008408(o, o->unk454);
+                o->text418->LineDown(1);
+                o->text418->EnsureVisible();
+                o->unk41C = 1;
+            } else {
+                o->unk460 = o->unk46C + o->unk470;
+                o->unk464 = o->unk460;
+                o->unk468 = 0;
+                func_00008408(o, o->unk454);
+            }
+            ret = 1;
+            flag = 0;
+            break;
+        case 7:
+            if (func_00008D44(o) == 0 && func_00008E68(o) == 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            if (o->unk470 <= 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            ret = 1;
+            flag = 0;
+            break;
+        case 8:
+            flag = 0;
+            break;
+        case 20:
+            if (o->unk478 == 0) {
+                if (o->unk468 > 0) {
+                    o->unk460 = o->unk464 + o->unk468;
+                }
+                o->unk468 = 0;
+                o->unk470 = 0;
+                o->unk464 = o->unk460;
+                o->unk46C = o->unk460;
+                OskInsertNewline(o);
+                func_00008164(o);
+                OskMoveRight(o);
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            ret = 1;
+            flag = 0;
+            break;
+        default:
+            func_00009A70(key);
+            break;
+        }
+        break;
+    case 2:
+        break;
+    default:
+        break;
+    }
+    o->unk454 = o->unk458;
+    if (flag != 0) {
+        ret = 1;
+    }
+    return ret;
+}
+
+/* a pad button in the input field, by the same state */
+s32 func_00006EF0(OskEdit *o, u32 key) {
+    s32 ret = 1;
+
+    if (func_000065EC(o) < 0) {
+        return 0;
+    }
+    o->unk458 = o->unk454;
+    switch (o->unk454) {
+    case 0:
+        switch (key) {
+        case 0x1F:
+            if (!OskAtEnd(o)) {
+                OskMoveRight(o);
+                break;
+            }
+            /* fall through */
+        case 0x1C:
+            OskInsertSpace(o);
+            OskMoveRight(o);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            ret = 0;
+            break;
+        case 6:
+            func_00005684(o, func_00008210(o, o->unk438));
+            break;
+        case 7:
+            ret = 0;
+            o->unk45C = true;
+            if (o->onSpecial != 0) {
+                o->onSpecial(o->cbArg, 1);
+            }
+            break;
+        case 0x1B:
+            ret = 0;
+            o->unk45C = true;
+            break;
+        case 0x1A:
+            o->unk45C = true;
+            break;
+        case 0x1D:
+            if (o->unk468 > 0 || o->unk460 > 0) {
+                func_00008D44(o);
+            } else if (OskBeforeEnd(o)) {
+                func_00008E68(o);
+            }
+            break;
+        case 0x1E:
+            OskMoveLeft(o);
+            break;
+        }
+        break;
+    case 1:
+        switch (key) {
+        case 0x1F:
+            func_00009A70(6);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 0x1A:
+            ret = 0;
+            break;
+        case 6:
+            OskCursorToEnd(o);
+            OskClearRanges(o);
+            func_00008408(o, o->unk454);
+            func_00005684(o, func_00008210(o, o->unk438));
+            o->unk458 = 0;
+            OskFinish(o);
+            break;
+        case 7:
+            func_0000B1C0(o, o->unk480);
+            OskCursorToEnd(o);
+            OskClearRanges(o);
+            func_00008408(o, o->unk454);
+            o->unk458 = 0;
+            OskFinish(o);
+            break;
+        case 0x1B:
+            func_000090A0(o);
+            o->unk458 = 0;
+            OskFinish(o);
+            break;
+        case 0x1C:
+            if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+                OskInsertSpace(o);
+                OskMoveRight(o);
+            } else {
+                if (o->unk468 > 0) {
+                    s32 end = o->unk464 + o->unk468;
+                    o->unk468 = 0;
+                    o->unk464 = end;
+                    o->unk460 = end;
+                    func_00008408(o, o->unk454);
+                }
+                if (func_0000C560(o)) {
+                    func_00009C14();
+                    o->unk484 = 0;
+                    o->unk458 = 2;
+                    o->onReset(o->cbArg, 2);
+                }
+            }
+            break;
+        case 0x1D:
+            if (func_00008D44(o) == 0 && func_00008E68(o) == 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            if (o->unk470 <= 0) {
+                o->unk458 = 0;
+                OskFinish(o);
+            }
+            func_00009C14();
+            break;
+        case 0x1E:
+            func_00009A70(3);
+            break;
+        }
+        break;
+    case 2:
+        switch (key) {
+        case 1:
+        case 0x1F:
+            o->ime->fn30(o->ime);
+            func_0000C404(o);
+            OskClearCandidates(o->sub);
+            break;
+        case 3:
+            o->ime->fn40(o->ime);
+            func_0000C404(o);
+            o->sub->UpdateCandidates();
+            OskSelectCandidate(o->sub, o->unk004);
+            break;
+        case 0x1C:
+            o->ime->fn44(o->ime);
+            func_0000C404(o);
+            o->sub->UpdateCandidates();
+            OskSelectCandidate(o->sub, o->unk004);
+            break;
+        case 5:
+            ret = 0;
+            break;
+        case 6:
+            o->ime->fn24(o->ime);
+            func_00009284(o);
+            func_0000C404(o);
+            o->ime->Reset(o->ime);
+            o->onReset(o->cbArg, 0);
+            OskCursorToEnd(o);
+            OskClearRanges(o);
+            func_0000B1C0(o, o->unk480);
+            func_00008408(o, o->unk454);
+            func_00005684(o, func_00008210(o, o->unk438));
+            o->unk458 = 0;
+            OskFinish(o);
+            break;
+        case 7:
+            o->ime->fn24(o->ime);
+            func_00009284(o);
+            func_0000C404(o);
+            o->ime->Reset(o->ime);
+            o->onReset(o->cbArg, 0);
+            OskCursorToEnd(o);
+            OskClearRanges(o);
+            func_00008408(o, o->unk454);
+            o->unk458 = 0;
+            OskFinish(o);
+            break;
+        case 0x1A: {
+            OskClearCandidates(o->sub);
+            o->ime->fn20(o->ime);
+            s32 done = func_00009284(o);
+            func_0000C404(o);
+            if (done) {
+                o->ime->Reset(o->ime);
+                o->onReset(o->cbArg, 0);
+                o->unk458 = 0;
+                OskFinish(o);
+                o->unk460 = o->text418->GetCurrentPos();
+                o->unk46C = o->unk460;
+                o->unk464 = o->unk460;
+                o->unk470 = 0;
+                o->unk468 = 0;
+            }
+            break;
+        }
+        case 0x1B:
+        case 0x1D:
+            o->ime->fn3C(o->ime);
+            func_0000C404(o);
+            OskSelectCandidate(o->sub, o->unk004);
+            o->ime->Reset(o->ime);
+            OskClearCandidates(o->sub);
+            o->unk460 = o->unk464 = o->unk46C + o->unk470;
+            o->unk468 = 0;
+            func_00008408(o, o->unk454);
+            o->unk458 = 1;
+            o->onReset(o->cbArg, 0);
+            break;
+        case 4:
+            o->ime->fn44(o->ime);
+            func_0000C404(o);
+            o->sub->UpdateCandidates();
+            OskSelectCandidate(o->sub, o->unk004);
+            break;
+        case 2:
+        case 0x1E:
+            o->ime->fn34(o->ime);
+            func_0000C404(o);
+            OskClearCandidates(o->sub);
+            break;
+        }
+        break;
+    case 3:
+        switch (key) {
+        case 0x1A:
+            o->ime->fn48(o->ime);
+            func_0000C404(o);
+            o->unk458 = 0;
+            break;
+        case 1:
+        case 3:
+            o->ime->fn50(o->ime);
+            func_0000C404(o);
+            break;
+        case 2:
+        case 4:
+            o->ime->fn54(o->ime);
+            func_0000C404(o);
+            break;
+        case 0x1E:
+        case 0x1F:
+            ret = 0;
+            break;
+        case 5:
+        case 6:
+        case 7:
+            ret = 0;
+            break;
+        case 0x1B:
+            ret = 0;
+            o->unk45C = true;
+            break;
+        case 0x1C:
+            o->ime->fn4C(o->ime);
+            func_0000C404(o);
+            if (func_0000C560(o)) {
+                func_00009C14();
+                o->unk484 = 0;
+                o->unk458 = 2;
+            }
+            break;
+        }
+        break;
+    }
+    o->unk454 = o->unk458;
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAB0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAC4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012390);
 
 void func_0000A064(OskEdit *o, VWStr *text)
 {
