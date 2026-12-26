@@ -524,9 +524,10 @@ s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out
     s32 ret;
     u32 n;
     u32 v;      /* reused for unrelated values: reproduces the original source */
-    u32 num;
+    u32 num;    /* extra variable, only used once: reproduces the original source */
 
     if (hdr == NULL || dev == NULL || out == NULL) {
+        /* set, then returned (not `return 0x80010016;`): the only matching form, reproduces the original source */
         ret = 0x80010016;
         return ret;
     }
