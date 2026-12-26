@@ -8,7 +8,7 @@
 s32 func_0000EC18(s8 drive, char *label) {
     FatDirEnt de;
     char name[12] = "           ";
-    s32 len;
+    u32 len;
     u32 next;
     u32 newClus;
     s32 got;

@@ -8,7 +8,7 @@ s32 func_0000EA3C(s8 drive) {
     u8 buf[0x20];
     FatDirEnt *sp20;
     u32 sp24;
-    s32 sp28;
+    u32 sp28;
     s32 ret;
     s32 i;
 

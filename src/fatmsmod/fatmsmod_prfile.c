@@ -917,7 +917,7 @@ s32 func_00007814(PfDirCursor *cur) {
 
     saved = cur->de.ctimeTenth;
     cur->de.ctimeTenth = 0;
-    if (func_00007C30(1, cur->index << 5, 0x20, cur, cur->unk38, buf) == -1) {
+    if (func_00007C30(1, cur->index << 5, 0x20, cur, cur->unk38, (u32 *)buf) == -1) {
         cur->de.ctimeTenth = saved;
         func_0000793C(&D_0001BCE8, 0, 0x214);
         D_00019E08 = D_00019E04;
@@ -940,7 +940,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007814);
 #if FW_VERSION == 100
 s32 func_000078D8(PfDirCursor *cur, s32 nEntries) {
     u8 lfnEnt[0x20];
-    s32 dummy20;
+    u32 dummy20;
     s32 flag24;
     u8 csum;
     s32 i;
@@ -1059,14 +1059,256 @@ u32 func_00007BD4(u32 sector) {
     return n;
 }
 
+#if FW_VERSION < 151
+/* read or write size bytes at offset off of a run of sectors through the directory buffer;
+   whole sectors are transferred directly */
+s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done)
+{
+    u32 bps = D_0002790C.bytesPerSector;
+    u32 pos;
+    u32 sec;
+    u32 rem;
+    u32 n;
+    u32 cnt;
+    s32 avail;
+    u32 s;
+    u32 left;
+    s32 ret;
+    u8 *p;
+    PfDirCursor *cur;
+
+    *done = 0;
+    sec = sector + off / bps;
+    s = bps * D_0002790C.sectorsPerCluster - off;
+    if (s < size) {
+        size = s;
+    }
+    rem = off % bps;
+    if (bps - rem < size) {
+        n = bps - rem;
+    } else {
+        n = size;
+    }
+    if (n == bps) {
+        cnt = size / bps;
+    }
+    pos = 0;
+    while (1) {
+        cur = D_00027800;
+        avail = func_00007BD4(cur->sector);
+        if ((u32)avail > D_0001BCC4.rootSectors) {
+            avail = D_0001BCC4.rootSectors;
+        }
+        if (n != bps) {
+            for (; avail > 0; avail--) {
+                if (sec == cur->sector + avail - 1) {
+                    break;
+                }
+            }
+            if (sec != D_00027800->sector && avail == 0) {
+                if (func_00009DC0() == -1) {
+                    return -1;
+                }
+                avail = func_00007BD4(sec);
+                cnt = D_0001BCC4.rootSectors;
+                cnt = __builtin_allegrex_min(cnt, avail);
+                if (func_0000A698(D_00027DD4, sec, cnt) == -1) {
+                    D_00027800->sector = 0;
+                    return -1;
+                }
+                D_00027800->sector = sec;
+            } else {
+                avail = func_00007BD4(D_00027800->sector);
+                if (avail < (s32)D_0001BCC4.rootSectors) {
+                    cnt = avail;
+                } else {
+                    cnt = D_0001BCC4.rootSectors;
+                }
+            }
+            p = (u8 *)D_00027DD4 + rem + (sec - D_00027800->sector) * bps;
+            left = size - pos;
+            s = (cnt - (sec - D_00027800->sector)) * bps - rem;
+            if (left <= s) {
+                n = left;
+            } else {
+                n = s;
+            }
+            if (write == 0) {
+                func_00007718(data, p, n);
+            } else {
+                u32 i;
+                u32 at;
+
+                func_00007718(p, data, n);
+                D_00027800->unk4C |= 0x12;
+                at = p - (u8 *)D_00027DD4;
+                i = sec - D_00027800->sector;
+                for (;; i++) {
+                    D_00027800->dirtyMask |= 1 << i;
+                    ret = at + n; /* `ret` holds the end offset here: with a variable of its own the loop set-up is ordered differently */
+                    if ((i + 1) * bps >= ret) {
+                        break;
+                    }
+                }
+            }
+            pos += n;
+            data += n;
+            sec = D_00027800->sector + cnt;
+        } else {
+            s = cur->sector + avail;
+            while (avail > 0) {
+                s--;
+                if (s >= sec && s <= sec + cnt - 1) {
+                    break;
+                }
+                avail--;
+            }
+            if (avail != 0) {
+                if (func_00009DC0() == -1) {
+                    return -1;
+                }
+                if (write != 0) {
+                    D_00027800->sector = 0;
+                }
+            }
+            if (write == 0) {
+                ret = func_0000A698((s32)data, sec, cnt);
+            } else {
+                ret = func_0000A744((s32)data, sec, cnt);
+            }
+            if (ret != 0) {
+                return -1;
+            }
+            sec += cnt;
+            pos += bps * cnt;
+            data += bps * cnt;
+        }
+        if (pos == size) {
+            break;
+        }
+        cnt = (size - pos) / bps;
+        if (cnt != 0) {
+            n = bps;
+        } else {
+            n = (size - pos) % bps;
+            rem = 0;
+        }
+    }
+    *done = pos;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007C30);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EB9C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 151
+/* read or write whole clusters of a file (mode bit 0: write, bit 1: start at cl itself instead of the
+   next cluster); runs of consecutive clusters are transferred at once. clIdx is not used */
+s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx)
+{
+    u32 last;
+    u32 next;
+    s32 step = 0;
+    u8 flags = mode;
+    u32 bps;
+    u32 spc;
+    u32 sector;
+    u32 run;
+    u32 i;
+    u32 n;
+    s32 avail;
+    s32 ret;
+    PfDirCursor *cur;
+
+    *done = 0;
+    last = cl;
+    *clOut = last;
+    if (!(flags & 2)) {
+        step = 1;
+    }
+    mode = flags & 1;
+    while (size != 0) {
+        if (func_00008EFC(last, step, &last) == -1) {
+            if (D_00019E04 == 0) {
+                D_00019E04 = 0x1C;
+            }
+            return -1;
+        }
+        if (last >= D_0001BCC4.clusterCount) {
+            ret = 0x1C; /* the error code goes through `ret` (a plain store is scheduled differently) */
+            D_00019E04 = ret;
+            return -1;
+        }
+        bps = D_0002790C.bytesPerSector;
+        spc = D_0002790C.sectorsPerCluster;
+        step = 1;
+        if (size < bps * spc) {
+            break;
+        }
+        sector = func_00007BB0(last);
+        run = 1;
+        n = size / bps / spc;
+        if (n >= 2) {
+            for (i = n - 1; i > 0; i--) {
+                if (func_00008EFC(last, 1, &next) == -1) {
+                    if (D_00019E04 != 0) {
+                        return -1;
+                    }
+                    break;
+                }
+                if (last + 1 != next) {
+                    break;
+                }
+                last++;
+                run++;
+            }
+        }
+        cur = D_00027800;
+        avail = func_00007BD4(cur->sector);
+        if ((u32)avail > D_0001BCC4.rootSectors) {
+            avail = D_0001BCC4.rootSectors;
+        }
+        bps = cur->sector + avail; /* `bps` walks the sectors here */
+        while (avail > 0) {
+            bps--;
+            if (bps >= sector && bps <= sector + run * D_0002790C.sectorsPerCluster - 1) {
+                break;
+            }
+            avail--;
+        }
+        if (avail != 0) {
+            if (func_00009DC0() == -1) {
+                return -1;
+            }
+            if (mode != 0) {
+                D_00027800->sector = 0;
+            }
+        }
+        n = run * D_0002790C.sectorsPerCluster;
+        if (mode == 0) {
+            ret = func_0000A698((s32)data, sector, n);
+        } else {
+            ret = func_0000A744((s32)data, sector, n);
+        }
+        if (ret != 0) {
+            return -1;
+        }
+        n *= D_0002790C.bytesPerSector;
+        *done += n;
+        size -= n;
+        data += n;
+    }
+    *clOut = last;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008028);
 #endif
 
@@ -2106,7 +2348,7 @@ void func_000113C4(s32 arg0) {
 #if FW_VERSION == 100
 s32 func_0000A460(s32 idx, u32 sec, u32 dirClus, s32 total, s32 skip) {
     u8 ent[0x20];
-    s32 dummy20;
+    u32 dummy20;
     s32 isLast;
     s32 wrapped;
     s32 off;

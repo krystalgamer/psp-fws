@@ -453,13 +453,12 @@ s32 func_0000FE34(PfDirCursor *cur) {
 }
 
 #if FW_VERSION == 100
-s32 func_00008028(u32 mode, u32 rem, void *dst, u32 curCl, u32 *outCl, u32 *outGot, u32 clIdx);
 
 /* read count records of size bytes; returns the number of whole records read */
 u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 curCl;
     u32 got;
-    u32 mode;
+    s8 mode;
     u32 clIdx;
     u32 rem;
     u32 pos;
@@ -1103,7 +1102,7 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 end;
     u32 total;
     u32 oldSize;
-    u32 mode;
+    s8 mode;
     u32 secOff;
     u32 clIdx;
     u32 len;
