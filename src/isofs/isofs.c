@@ -1188,7 +1188,40 @@ INCLUDE_ASM("nonmatchings/isofs", func_00001BBC);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/isofs", isofs_alloc_vfd);
+/* Find a free descriptor on the unit: in the second fd work area when the unit has only one work entry and
+   lbn lies past its end, else in the first. */
+IsofsFile *isofs_alloc_vfd(IsofsUnit *unit, u32 lbn, s32 *outRet) {
+    s32 i;
+    IsofsFdw *fdw;
+
+    fileAssert(unit != NULL, D_00006070, "isofs_alloc_vfd", 0x9B);
+    *outRet = 0;
+    if (unit == NULL) {
+        *outRet = 0x80010013;
+        return NULL;
+    }
+    while (1) { /* runs once: reproduces the original source */
+        if (unit->fdwCount == 1 && unit->totalSectors < lbn) {
+            fdw = unit->fdw;
+            for (i = 0; i < fdw[1].fd.filesCount; i++) {
+                if (fdw[1].fd.files[i].iob == NULL && fdw[1].fd.files[i].flags == 0) {
+                    fdw[1].fd.files[i].usedFlag++;
+                    return &unit->fdw[1].fd.files[i];
+                }
+            }
+        } else {
+            for (i = 0; i < unit->fdw->fd.filesCount; i++) {
+                if (unit->fdw->fd.files[i].iob == NULL && unit->fdw->fd.files[i].flags == 0) {
+                    unit->fdw->fd.files[i].usedFlag++;
+                    return &unit->fdw->fd.files[i];
+                }
+            }
+        }
+        *outRet = 0x80010002;
+        break;
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
