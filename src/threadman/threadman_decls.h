@@ -28,6 +28,7 @@ typedef struct SceSysmemUidCB {
 } SceSysmemUidCB;
 
 #define UID_CB_TO_DATA(cb, type, T) ((T *)((u8 *)(cb) + (type)->size * 4))
+#define UID_DATA_TO_CB(data, type) ((SceSysmemUidCB *)((u8 *)(data) - (type)->size * 4))
 
 /* "MsgPipe" uid type data (partial) */
 typedef struct SceMsgPipe {

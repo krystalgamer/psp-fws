@@ -1359,7 +1359,77 @@ INCLUDE_ASM("nonmatchings/threadman", func_00001260);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+/* thread level in the top bits of the attributes, with the kernel bit inverted (a higher value may not be watched) */
+static inline u32 threadLevel(SceThread *thread) {
+    return (thread->attr ^ 0x80000000) & 0xF0000000;
+}
+
+/* does the event handler apply to these events of this thread? */
+static inline s32 isEventTarget(s32 mask, SceThreadCbObj *h, SceThread *thread) {
+    s32 r;
+    u32 cur;
+
+    if (!(mask & h->notifyArg) || h->unk10 != 0) {
+        return 0;
+    }
+    /* r holds the thread's level, then the result of the test (reproduces the original source) */
+    cur = threadLevel(g_threadmanInfo.currentThread);
+    r = threadLevel(thread);
+    r = cur < (u32)r;
+    if (r) {
+        return 0;
+    }
+    r = 0;
+    if (h->thread == (SceThread *)-1 ||
+        ((s32)thread->attr < 0 && h->thread == (SceThread *)-16 && (s32)g_threadmanInfo.currentThread->attr < 0) ||
+        ((s32)thread->attr >= 0 && h->thread == (SceThread *)-8) || h->thread == thread) {
+        return 1;
+    }
+    return 0;
+}
+
+/* run the event handlers of a thread */
+s32 func_00001220(s32 mask, SceThread *thread, s32 intr) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    SceThreadCbObj *next;
+    SceThreadCbObj *ev;
+    s32 deleted = 0;
+    SceSysmemUidCB *cb;
+
+    cur->unk44 |= mask;
+    for (ev = (SceThreadCbObj *)g_threadmanInfo.unk5CC.next; ev != (SceThreadCbObj *)&g_threadmanInfo.unk5CC; ev = next) {
+        cb = UID_DATA_TO_CB(ev, g_threadmanInfo.uidThreadEventHandlerType);
+        if (isEventTarget(mask, ev, thread)) {
+            cur->unk48 = cb;
+            ev->unkC++;
+            if (func_00000BD8(ev->notifyCount, ev->unk20, mask, thread->uid, ev->callback, 0, ev->common) != 0) {
+                ev->unk10 = 1;
+            }
+            cur->unk48 = NULL;
+            ev->unkC--;
+            next = ev->next;
+            if (ev->unk10 != 0 && ev->unkC == 0) {
+                next->prev = ev->prev;
+                ev->prev->next = next;
+                ev->prev = ev;
+                ev->next = ev;
+                deleted += func_000003F0(cb, 0);
+            }
+        } else {
+            next = ev->next;
+        }
+    }
+    if (deleted != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, intr);
+    }
+    cur->unk44 &= ~mask;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_00001220);
+#endif
 
 void func_00001430(SceThread *thread) {
     SceSysmemUidCB *cb = thread->unk48;
@@ -1384,32 +1454,6 @@ void func_00001430(SceThread *thread) {
 }
 
 #if FW_VERSION == 100
-/* thread level in the top bits of the attributes, with the kernel bit inverted (a higher value may not be watched) */
-static inline u32 threadLevel(SceThread *thread) {
-    return (thread->attr ^ 0x80000000) & 0xF0000000;
-}
-
-/* does the event handler apply to this thread? */
-static inline s32 isEventTarget(SceThreadCbObj *h, SceThread *thread) {
-    s32 r;
-    u32 cur;
-
-    /* r holds the thread's level, then the result of the test (reproduces the original source) */
-    cur = threadLevel(g_threadmanInfo.currentThread);
-    r = threadLevel(thread);
-    r = cur < (u32)r;
-    if (r) {
-        return 0;
-    }
-    r = 0;
-    if (h->thread == (SceThread *)-1 ||
-        ((s32)thread->attr < 0 && h->thread == (SceThread *)-16 && (s32)g_threadmanInfo.currentThread->attr < 0) ||
-        ((s32)thread->attr >= 0 && h->thread == (SceThread *)-8) || h->thread == thread) {
-        return 1;
-    }
-    return 0;
-}
-
 /* is there an idle handler for these events? */
 s32 func_000014BC(s32 mask, SceThread *thread) {
     SceThreadCbObj *ev;
@@ -1417,10 +1461,8 @@ s32 func_000014BC(s32 mask, SceThread *thread) {
 
     for (ev = (SceThreadCbObj *)g_threadmanInfo.unk5CC.next; ev != (SceThreadCbObj *)&g_threadmanInfo.unk5CC; ev = next) {
         next = ev->next;
-        if ((mask & ev->notifyArg) && ev->unk10 == 0) {
-            if (isEventTarget(ev, thread)) {
-                return 1;
-            }
+        if (isEventTarget(mask, ev, thread)) {
+            return 1;
         }
     }
     return 0;
