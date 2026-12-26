@@ -129,7 +129,100 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
     vsh::BusyIcon_Dec();
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001CC8);
+/* the icon job: loads an entry's pictures, and its icon and movie if they fit in 0x7D000 bytes (the icon alone if not).
+   The icon-only case is written once per failing condition; gcc merges the two copies */
+s32 func_00001CC8(GameListEntry *e, s32 jobId)
+{
+    u32 tex0Size;
+    void *tex0Buf;
+    u32 tex1Size;
+    void *tex1Buf;
+    u32 iconSize;
+    u32 movieSize;
+    void *iconBuf;
+    void *movieBuf;
+
+    if (Job_isCanceled(jobId)) {
+        return 0;
+    }
+    if (e == 0) {
+        return 0x80108501;
+    }
+    if (e->jobB.IsDone()) {
+        return 0;
+    }
+    if (e->type == 4) {
+        return 0;
+    }
+    if (e->type == 3) {
+        return 0;
+    }
+    tex0Buf = 0;
+    tex1Buf = 0;
+    iconBuf = 0;
+    movieBuf = 0;
+    tex0Size = 0;
+    tex1Size = 0;
+    iconSize = 0;
+    movieSize = 0;
+    if (func_000090C0(e->id, 2, &tex0Size) >= 0 && tex0Size != 0 && tex0Size <= 0xFA000) {
+        if (func_00008578(e->id, 4, tex0Size, &tex0Buf) >= 0 && tex0Buf != 0) {
+            func_00007AF4(&e->jobB.tex0, tex0Buf, tex0Size);
+            func_0000797C(tex0Buf);
+        }
+    }
+    if (func_000090C0(e->id, 3, &tex1Size) >= 0 && tex1Size != 0 && tex1Size <= 0xFA000) {
+        if (func_00008578(e->id, 3, tex1Size, &tex1Buf) >= 0 && tex1Buf != 0) {
+            func_00007AF4(&e->jobB.tex1, tex1Buf, tex1Size);
+            func_0000797C(tex1Buf);
+        }
+    }
+    if (func_000090C0(e->id, 2, &iconSize) < 0 || iconSize == 0 || iconSize > 0x7D000) {
+        iconSize = 0;
+    }
+    if (func_000090C0(e->id, 5, &movieSize) < 0 || movieSize == 0 || movieSize > 0x7D000) {
+        movieSize = 0;
+    }
+    if (iconSize != 0 && movieSize != 0) {
+        if (iconSize + movieSize <= 0x7D000) {
+            e->jobB.unk0C = 3;
+            if (func_00008578(e->id, 2, iconSize, &iconBuf) >= 0 && iconBuf != 0) {
+                paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
+                icon0 = new Mp_00000A78(iconBuf, iconSize);
+                func_0000797C(iconBuf);
+            }
+            if (func_00008578(e->id, 5, movieSize, &movieBuf) >= 0 && movieBuf != 0) {
+                paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
+                icon1 = new Mp_00000AA8(movieBuf, movieSize);
+                func_0000797C(movieBuf);
+            }
+        } else {
+            e->jobB.unk0C = 1;
+            if (func_00008578(e->id, 2, iconSize, &iconBuf) >= 0 && iconBuf != 0) {
+                paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
+                icon0 = new Mp_00000A78(iconBuf, iconSize);
+                func_0000797C(iconBuf);
+            }
+        }
+    } else if (iconSize != 0) {
+        e->jobB.unk0C = 1;
+        if (func_00008578(e->id, 2, iconSize, &iconBuf) >= 0 && iconBuf != 0) {
+            paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
+            icon0 = new Mp_00000A78(iconBuf, iconSize);
+            func_0000797C(iconBuf);
+        }
+    } else if (movieSize != 0) {
+        e->jobB.unk0C = 2;
+        if (func_00008578(e->id, 5, movieSize, &movieBuf) >= 0 && movieBuf != 0) {
+            paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
+            icon1 = new Mp_00000AA8(movieBuf, movieSize);
+            func_0000797C(movieBuf);
+        }
+    } else {
+        e->jobB.unk0C = 0;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011980);
 
@@ -183,20 +276,20 @@ void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
             v = e->jobB.unk0C;
             if (v == 3) {
                 paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
-                if (icon0.ptr != 0 && icon0.ptr->unk08 != 0) {
+                if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
                     sceVshCommonGui_C4D809CB(D_00011678, icon0, 0);
                 } else {
                     sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
                 }
                 paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
-                if (icon1.ptr != 0 && icon1.ptr->unk08 != 0) {
+                if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
                     sceVshCommonGui_72C75A14(D_00011678, icon1);
                 } else {
                     sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
                 }
             } else if (v == 1) {
                 paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
-                if (icon0.ptr != 0 && icon0.ptr->unk08 != 0) {
+                if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
                     sceVshCommonGui_C4D809CB(D_00011678, icon0, 1);
                 } else {
                     sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
@@ -205,7 +298,7 @@ void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
             } else if (v == 2) {
                 sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
                 paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
-                if (icon1.ptr != 0 && icon1.ptr->unk08 != 0) {
+                if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
                     sceVshCommonGui_72C75A14(D_00011678, icon1);
                 } else {
                     sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
@@ -276,7 +369,7 @@ void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     if (item != 0) {
         GameListEntry *e = (GameListEntry *) item;
         e->jobB.state = 1;
-        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00002104);
+        e->jobB.job = Job_Start(0, (s32 (*)(void *)) func_00001CC8, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00002104);
         D_0001167C++;
         vsh::BusyIcon_Inc();
     }

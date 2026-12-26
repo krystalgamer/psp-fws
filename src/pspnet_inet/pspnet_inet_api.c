@@ -108,7 +108,7 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
 #endif
 
 #if FW_VERSION < 150
-/* NetBSD sys_accept() */
+/* NetBSD sys_accept(); `s` is reused for the saved spl once the socket is looked up */
 s32 sceNetInetAccept(s32 s, struct sockaddr *name, u32 *anamelen) {
     struct SceNetInetWaiter *w;
     struct socket *so;
