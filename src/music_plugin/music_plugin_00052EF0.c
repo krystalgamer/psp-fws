@@ -50,6 +50,50 @@ s32 func_00052FA4(void) {
     return 0;
 }
 
+struct TaskSink532B4 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void Notify(s32 what);
+};
+struct Obj532B4 {
+    u8 pad0[0x1C];
+    TaskSink532B4 *unk1C;
+    u32 mode;
+    s32 w24;
+    volatile s32 m28; /* lock */
+    u8 pad2C[4];
+    s32 m30; /* condition */
+    u8 pad34[8];
+    s32 w3C; /* command; 0x10000: none, 0xFFF1FFFF: quit */
+    u8 m40[0xC];
+    s32 w4C;
+    s32 w50;
+    s32 w54;
+    u8 pad58[0xD4];
+    s32 queue;
+};
+struct TaskEvent532B4 {
+    u32 type;
+    s32 param;
+    s32 unk8;
+};
+extern "C" {
+s32 func_0002D9D0(void *cond, volatile s32 *lock, s32 mask, u32 *timeout);
+s32 func_00052538(s32 *queue, TaskEvent532B4 *ev);
+void func_00054154(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_00054160(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_00054600(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_00054508(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_000542D4(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_00054960(Obj532B4 *task, TaskEvent532B4 *ev);
+void func_0005354C(Obj532B4 *task, s32 cmd);
+void func_000538AC(Obj532B4 *task, s32 cmd);
+void func_00053B24(Obj532B4 *task, s32 cmd);
+}
+
 s32 func_00052FAC(s32 arg0, s32 *arg1) {
     s32 temp_s0;
     s32 var_v0;
@@ -57,29 +101,105 @@ s32 func_00052FAC(s32 arg0, s32 *arg1) {
     var_v0 = -1;
     if (arg1 != NULL) {
         temp_s0 = *arg1;
-        func_00052FF4(temp_s0);
+        func_00052FF4((Obj532B4 *) temp_s0);
         func_0002DD6C(temp_s0 + 0x140, temp_s0 + 0x148, temp_s0 + 0x150);
         var_v0 = 1;
     }
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00052FF4);
+/* main loop of the decoder task: events first, then the command; the lock is not held while one is handled */
+void func_00052FF4(Obj532B4 *task) {
+    TaskEvent532B4 ev;
+
+    func_0002DC5C(&task->m28);
+    for (;;) {
+        if (task->w3C == (s32) 0xFFF1FFFF) {
+            break;
+        }
+        if (func_00052538(&task->queue, &ev) == 0) {
+            switch (task->mode) {
+            case 1:
+                func_0002DC98((s32) &task->m28);
+                func_00054154(task, &ev);
+                break;
+            case 2:
+                func_0002DC98((s32) &task->m28);
+                func_00054160(task, &ev);
+                break;
+            case 0x41:
+            case 0x42:
+                func_0002DC98((s32) &task->m28);
+                func_00054600(task, &ev);
+                break;
+            case 0x110:
+                func_0002DC98((s32) &task->m28);
+                func_00054508(task, &ev);
+                break;
+            case 0x200:
+            case 0x220:
+            case 0x240:
+                func_0002DC98((s32) &task->m28);
+                func_000542D4(task, &ev);
+                break;
+            case 0x1200:
+            case 0x1210:
+            case 0x1220:
+            case 0x1240:
+                func_0002DC98((s32) &task->m28);
+                func_00054960(task, &ev);
+                break;
+            default:
+                func_0002DC98((s32) &task->m28);
+                break;
+            }
+            func_0002DC5C(&task->m28);
+        } else {
+            s32 cmd = task->w3C;
+            if (cmd == 0x10000) {
+                func_0002D9D0(&task->m30, &task->m28, 3, 0);
+            } else {
+                task->w3C = 0x10000;
+                switch (task->mode) {
+                case 1:
+                    func_0002DC98((s32) &task->m28);
+                    func_0005354C(task, cmd);
+                    break;
+                case 2:
+                    func_0002DC98((s32) &task->m28);
+                    func_000538AC(task, cmd);
+                    break;
+                case 0x200:
+                    func_0002DC98((s32) &task->m28);
+                    func_00053B24(task, cmd);
+                    break;
+                /* identical arms: reproduces the original source (the constants of these cases are kept in registers) */
+                case 0x41:
+                case 0x42:
+                case 0x110:
+                case 0x220:
+                case 0x240:
+                    func_0002DC98((s32) &task->m28);
+                    if (task->unk1C != 0) {
+                        task->unk1C->Notify(0x21);
+                    }
+                    break;
+                default:
+                    func_0002DC98((s32) &task->m28);
+                    if (task->unk1C != 0) {
+                        task->unk1C->Notify(0x21);
+                    }
+                    break;
+                }
+                func_0002DC5C(&task->m28);
+            }
+        }
+    }
+    func_0002DC98((s32) &task->m28);
+}
+
 
 #if FW_VERSION == 100
-struct Obj532B4 {
-    u8 pad0[0x24];
-    s32 w24;
-    volatile s32 m28;
-    u8 pad2C[4];
-    s32 m30;
-    u8 pad34[8];
-    s32 w3C;
-    u8 m40[0xC];
-    s32 w4C;
-    s32 w50;
-    s32 w54;
-};
 extern "C" s32 func_000532B4(Obj532B4 *a, void *a1, s32 a2, s32 a3, s32 a4) {
     if (a->w24 < 0) return 4;
     if (a1 == 0) return 0xF1;
@@ -794,7 +914,7 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
     func_0002DC98((s32)&this->lock28);
 }
 
-extern "C" void func_00054154(void) {
+extern "C" void func_00054154(Obj532B4 *task, TaskEvent532B4 *ev) {
     s32 unused[2];
 }
 

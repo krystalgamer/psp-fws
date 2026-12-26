@@ -256,7 +256,7 @@ s32 func_00052FAC(s32 arg0, s32 *arg1) {
     var_v0 = -1;
     if (arg1 != NULL) {
         temp_s0 = *arg1;
-        func_00052FF4(temp_s0);
+        func_00052FF4((struct Obj532B4 *) temp_s0);
         func_0002DD6C(temp_s0 + 0x140, temp_s0 + 0x148, temp_s0 + 0x150);
         var_v0 = 1;
     }

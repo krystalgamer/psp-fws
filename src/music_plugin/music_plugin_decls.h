@@ -333,10 +333,18 @@ public:
 /* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
 class Class_0005CF48 : public Class_0005CF20 {
 public:
-    u8 pad5C[0x20];
+    u8 pad5C[0x10];
+    s32 *unk6C; /* tracks (func_0001A66C) */
+    u32 unk70; /* number of tracks */
+    s32 unk74;
+    s32 unk78;
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
+    virtual s32 Virtual30();
+    virtual s32 Virtual34();
+    virtual s32 Virtual38();
+    virtual s32 Virtual3C();
 };
 #endif
 
@@ -344,8 +352,11 @@ public:
 /* node of a storage device (unk4 == 1, unk58 == 0x80); the semaphore serialises access to its files */
 class MusicDeviceNode : public Class_0005CF48 {
 public:
-    s32 unk80;
+    s32 unk80; /* 2: UMD */
     SceUID *sema;
+    s32 unk88[3];
+    s32 unk94; /* UMD: size and position of the track entries in 04CNTINF.DAT */
+    s32 unk98;
     MusicDeviceNode();
     virtual ~MusicDeviceNode();
 };
@@ -499,7 +510,10 @@ public:
 class Class_0005E078 {
 public:
     virtual ~Class_0005E078();
-    u8 pad4[0x84];
+    u8 tag[4]; /* ID3-like: TIT2, TPE1, TCON, DTCH */
+    u8 unk8;
+    u8 encoding;
+    char text[0x7E];
 };
 #endif
 
@@ -631,6 +645,9 @@ public:
     s32 unk7C;
     Class_0005E500_2();
     virtual ~Class_0005E500_2();
+#if FW_VERSION == 100
+    s32 Method_31164();
+#endif
 };
 #endif
 
@@ -2040,6 +2057,9 @@ public:
 class Class_00062130_b3 : public Class_00062E20 {
 public:
     virtual ~Class_00062130_b3();
+#if FW_VERSION == 100
+    s32 Method_32768(s32 flags);
+#endif
 };
 #endif
 
@@ -7039,7 +7059,8 @@ MusicPluginVt **func_00052F94(MusicMainObj *arg0);
 s32 func_00052F9C(void);
 s32 func_00052FA4(void);
 s32 func_00052FAC(s32 arg0, s32 *arg1);
-M2C_UNK func_00052FF4(s32);
+struct Obj532B4;
+void func_00052FF4(struct Obj532B4 *task);
 s32 func_00053A38(s32, s32);
 s32 func_00053C04(struct S_53C04 *obj, s32);
 s32 func_00053F74(s32, s32);
