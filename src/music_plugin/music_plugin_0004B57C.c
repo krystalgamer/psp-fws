@@ -231,16 +231,14 @@ s32 func_0004BAC8(void *arg0) {
     return func_0004B204(func_0004B9C0(arg0));
 }
 
-Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
+Class_000608F0::Class_000608F0() : unk4(TAG_STATE_UNREAD), unk8(-1) {
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
 
 }
 
-Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
+Class_000608F0::Class_000608F0(Class_00060948 *arg1, Class_00060540_2 *arg2, MuSub4BF4C *arg3) : unk4(TAG_STATE_UNREAD), unk8(-1) {
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;
@@ -248,7 +246,6 @@ Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(
 }
 
 Class_000608F0::~Class_000608F0() {
-    func_00041A80((s32) ((u8 *) (u8 *) this + 0xC));
 }
 
 s32 func_0004BD00(s32 arg0) {
@@ -297,10 +294,10 @@ Class_00060900::Class_00060900() {
 Class_00060900::~Class_00060900() {
 }
 
-Class_00060928::Class_00060928() : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(0), unk34(0) {
+Class_00060928::Class_00060928() : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(0), unk34(0) {
 }
 
-Class_00060928::Class_00060928(s32 arg1, s32 arg2) : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(arg1), unk34(arg2) {
+Class_00060928::Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(arg1), unk34(arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C290);
@@ -325,10 +322,10 @@ s32 func_0004C774(MusicMainObj *arg0) {
     return arg0->unk2C;
 }
 
-Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938() : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
 }
 
-Class_00060938::Class_00060938(s32 arg1, s32 arg2) : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060938D2Ev);
@@ -480,16 +477,14 @@ s32 func_0004BAC8(void *arg0) {
     return func_0004B204(func_0004B9C0(arg0));
 }
 
-Class_000608F0::Class_000608F0() : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
+Class_000608F0::Class_000608F0() : unk4(TAG_STATE_UNREAD), unk8(-1) {
     this->unk14 = 0;
     this->unk18 = 0;
     this->unk1C = 0;
 
 }
 
-Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 0xC));
+Class_000608F0::Class_000608F0(Class_00060948 *arg1, Class_00060540_2 *arg2, MuSub4BF4C *arg3) : unk4(TAG_STATE_UNREAD), unk8(-1) {
     this->unk14 = arg1;
     this->unk18 = arg2;
     this->unk1C = arg3;
@@ -497,7 +492,6 @@ Class_000608F0::Class_000608F0(s32 arg1, s32 arg2, s32 arg3) : unk4(0xFF), unk8(
 }
 
 Class_000608F0::~Class_000608F0() {
-    func_00041A80((s32) ((u8 *) (u8 *) this + 0xC));
 }
 
 s32 func_0004BD00(s32 arg0) {
@@ -711,10 +705,10 @@ Class_00060900::Class_00060900() {
 Class_00060900::~Class_00060900() {
 }
 
-Class_00060928::Class_00060928() : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(0), unk34(0) {
+Class_00060928::Class_00060928() : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(0), unk34(0) {
 }
 
-Class_00060928::Class_00060928(s32 arg1, s32 arg2) : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(arg1), unk34(arg2) {
+Class_00060928::Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(arg1), unk34(arg2) {
 }
 #endif
 
@@ -886,10 +880,10 @@ s32 func_0004C774(MusicMainObj *arg0) {
     return arg0->unk2C;
 }
 
-Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938() : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
 }
 
-Class_00060938::Class_00060938(s32 arg1, s32 arg2) : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
 }
 
 #endif
