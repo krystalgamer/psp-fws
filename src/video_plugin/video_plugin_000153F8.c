@@ -651,13 +651,25 @@ void func_00016384(VideoPlayerApp * arg0, s32 arg1, paf::PhEvent *arg2) {
     }
 }
 
-extern "C" void func_000163D4(s32 a0) {
-    s32 *o = (s32 *)D_00045B40;
-    if (__builtin_expect(o != 0, 0)) {
-        void **vt = *(void ***)o;
-        o[5] = a0;
-        ((void (*)(void *))vt[2])(o);
+/* the object D_00045B40 points to, as far as func_000163D4 needs it */
+class Obj163D4 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    s32 unk04[4];
+    s32 unk14;
+};
+
+static inline void Update163D4(Obj163D4 *obj, s32 value) {
+    if (__builtin_expect(obj != 0, 0)) {
+        obj->unk14 = value;
+        obj->v2();
     }
+}
+
+extern "C" void func_000163D4(s32 a0) {
+    Update163D4((Obj163D4 *)D_00045B40, a0);
 }
 
 void func_00016418(s32 arg0, s32 arg1, s32 arg2) {
