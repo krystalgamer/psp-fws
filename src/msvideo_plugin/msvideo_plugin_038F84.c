@@ -394,6 +394,17 @@ s32 func_0002C4C8(s32 *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+s32 func_0002C500(struct Track3B020 *track, TrackInfo *out) {
+    s32 ret;
+
+    ret = 4;
+    if (track != NULL) {
+        ret = func_0003B020(track, out);
+    }
+    return ret;
+}
+#else
 s32 func_0002C500(s32 arg0) {
     s32 var_v1;
 
@@ -403,6 +414,7 @@ s32 func_0002C500(s32 arg0) {
     }
     return var_v1;
 }
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280

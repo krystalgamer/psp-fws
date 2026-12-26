@@ -3975,6 +3975,17 @@ struct Unk_func_0003AF34_temp_a0 {
     u16 unk8;
 };
 
+/* header data of a track, filled in by func_0003B020 */
+typedef struct TrackInfo {
+    s32 w0;
+    s32 w4;
+    s32 w8;                 /* 1 = track enabled (bit 0 of the flags) */
+    s32 width;
+    s32 height;
+    u16 unk14;
+    s32 unk18;
+    u16 unk1C;
+} TrackInfo;
 struct Unk_func_0003AF58_temp_a0 {
     s32 unk0;
     u8 pad4[0x4];
@@ -8112,7 +8123,11 @@ s32 func_0002C41C(s32 *arg0, s32 arg1);
 s32 func_0002C454(void **arg0, u16 *arg1);
 #endif
 s32 func_0002C4C8(s32 *arg0);
+#if FW_VERSION == 100
+s32 func_0002C500(struct Track3B020 *track, TrackInfo *out);
+#else
 s32 func_0002C500(s32 arg0);
+#endif
 s32 func_0002C570(s32 arg0);
 s32 func_0002C59C(s32 arg0);
 s32 func_0002C5C8(s32 arg0, s32 *arg1);
@@ -8501,7 +8516,11 @@ s32 func_0003AFC4(void **a0, s32 a1, s32 *a2);
 #else
 s32 func_0003AFC4(s32);
 #endif
+#if FW_VERSION == 100
+s32 func_0003B020(struct Track3B020 *track, TrackInfo *out);
+#else
 s32 func_0003B020(s32);
+#endif
 #if FW_VERSION == 100
 s32 func_0003B13C(s32 a0, s32 a1, u32 *a2);
 #else
