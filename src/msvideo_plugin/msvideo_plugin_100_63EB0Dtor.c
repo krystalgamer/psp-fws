@@ -308,17 +308,23 @@ s32 func_0001CD74(VideoStateObj *arg0) {
 
 #if FW_VERSION == 100
 extern const float D_00048140;
-extern "C" s32 func_000182E4(void *);
-struct Obj1CDA0 {
+/* the control panel: the pause / play marks */
+struct MsvPlayMarks {
     u8 pad0[0x14];
     paf::PhWidget *p14;
     u8 pad18[8];
-    s32 p20;
+    s32 player;
+    u8 pad24[0x54];
+    paf::PhWidget *base;
+    paf::PhWidget *play;
+    paf::PhWidget *pause;
+    paf::PhWidget *busy;
 };
-extern "C" s32 func_0001CDA0(Obj1CDA0 *a, s32 mode) {
+extern "C" s32 func_000182E4(MsvPlayMarks *);
+extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
     if (mode == -1) {
-        if (a->p20 != 0) {
-            mode = (func_00004B24(a->p20) != 0) ? -1 : 0;
+        if (a->player != 0) {
+            mode = (func_00004B24(a->player) != 0) ? -1 : 0;
         }
     }
     if (a->p14 != 0) {
@@ -479,7 +485,90 @@ void func_0001D38C(MsvOsdPanel *arg0) {
     arg0->unkF0 = -1;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_000182E4);
+extern "C" void func_0001D894(paf::PhWidget *, VideoStateObj *);
+static inline void HideMark(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+
+static inline void ShowMark(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+}
+
+/* shows the mark of the player state; false while the player waits for data */
+extern "C" s32 func_000182E4(MsvPlayMarks *marks) {
+    bool ret;
+    s32 st;
+    s32 one;
+    paf::PhWidget *w;
+
+    if (marks->player == 0) {
+        return true;
+    }
+    st = func_00004380(marks->player);
+    if (st == 0 && func_00003E90(marks->player) == 0) {
+        func_0001D8E4((char *) marks);
+        return true;
+    }
+    ShowMark(marks->base);
+    one = 1;
+    if (st == one) {
+        HideMark(marks->pause);
+        if (marks->busy != 0) {
+            marks->busy->KillTimerCB(0x3000005);
+            w = marks->busy;
+            w->unk1FE = 0;
+            w->unk1FF = 0;
+            w->UpdateCameras();
+            ret = true;
+        } else {
+            ret = true; /* identical arms: reproduces the original source */
+        }
+        w = marks->play;
+        if (__builtin_expect(w != 0, 0)) {
+            w->unk1FE = one;
+            w->unk1FF = 1;
+            w->UpdateCameras();
+        }
+        return ret;
+    } else if (st == 0 && func_00003E90(marks->player) != 0) {
+        HideMark(marks->play);
+        w = marks->pause;
+        if (__builtin_expect(w != 0, 0)) {
+            w->unk1FE = one;
+            w->unk1FF = 1;
+            w->UpdateCameras();
+        }
+        if (marks->busy != 0) {
+            if ((u8) marks->busy->IsTimerCB(0x3000005) == 0) {
+                marks->busy->SetInterval(0x3000005, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0001D894, 0);
+            }
+        }
+        return false;
+    } else if (st == 2) {
+        HideMark(marks->play);
+        ShowMark(marks->pause);
+        if (marks->busy != 0) {
+            marks->busy->KillTimerCB(0x3000005);
+            w = marks->busy;
+            w->unk1FE = 1;
+            w->unk1FF = 1;
+            w->UpdateCameras();
+        }
+        return true;
+    }
+    return true;
+}
+
+/* alignment words before the next object */
+extern "C" const u32 D_00048154_pad[3] = {0, 0, 0};
 
 #if FW_VERSION == 100
 struct Obj1D61C {

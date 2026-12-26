@@ -1476,6 +1476,9 @@ struct Traf3DC3C {
     u32 defaultDuration;
     u8 pad2C[8];
     u32 trunCount;
+    Mp4TrunBox *trunHead;
+    u32 firstSample;
+    u32 sampleCount;
 };
 
 struct Trun3DC3C {
@@ -1503,10 +1506,16 @@ struct Parent3DAF0 {
 };
 
 struct Moof3DAF0 {
-    u8 pad00[0x18];
+    u32 size;
+    u32 type;
+    u8 pad08[0x10];
     u32 trafCount;
-    Traf3DC3C *trafs[128];
+    Traf3DC3C *trafs[127];
+    Moof3DAF0 *next;
     Parent3DAF0 *parent;
+    u32 f220;                   /* file offset of this fragment */
+    s32 f224;
+    u32 f228;                   /* file offset of the next fragment, or the file size */
 };
 
 extern "C" s32 func_00043614(u8, s32);
@@ -3527,7 +3536,104 @@ s32 func_000337D0(MsvAtom21C *arg0, s32 *arg1) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+struct Trak337EC {
+    u8 pad000[0x178];
+    MsvAtom21C stbl;
+};
+extern "C" {
+s32 func_0004AFE0(MsvAtom21C *, u32 sample, u32 *chunk, s32);
+s32 func_0004D38C(MsvAtom21C *, u32 chunk, u32 offset);
+}
+
+/* moves the sample data of a fragment to a new file offset: all tracks (trackId 0) or one run of one track */
+extern "C" s32 func_000337EC(Moof3DAF0 *moof, s32 trackId, u32 index, u32 offset) {
+    u32 first;
+    u32 last;
+    u32 size;
+    u32 old;
+    u32 i;
+    u32 j;
+
+    if (moof == NULL) {
+        return 0x500F;
+    }
+    if (trackId == 0) {
+        if (func_0003DAF0(moof, &first, &last) != 0) {
+            return 0x1018;
+        }
+        if (first == 0xFFFFFFFF || last == 0) {
+            return 0x100D;
+        }
+        size = last - first;
+        if (~size < offset) {
+            return 6;
+        }
+        for (i = 0; i < moof->trafCount; i++) {
+            Trak337EC *trak;
+            s32 start;
+            s32 count;
+            u32 chunk = 0;
+            s32 found = 0;
+            if (func_00042330(moof->parent, moof->trafs[i]->trackId, (void **) &trak) != 0) {
+                return 0x1003;
+            }
+            func_0003E62C(&trak->stbl, &start, &count);
+            if (moof->trafs[i]->firstSample >= start && start + count >= moof->trafs[i]->firstSample + moof->trafs[i]->sampleCount) {
+                found = 1;
+                func_0004AFE0(&trak->stbl, moof->trafs[i]->firstSample, &chunk, 0);
+            }
+            for (j = 0; j < moof->trafs[i]->trunCount; j++) {
+                old = func_00040020(moof->trafs[i], j)->baseOffset;
+                Mp4TrunBox *trun = func_00040020(moof->trafs[i], j);
+                u32 pos = old - first + offset;
+                trun->baseOffset = pos;
+                if (found == 1) {
+                    func_0004D38C(&trak->stbl, chunk + j, pos);
+                }
+            }
+        }
+        return 0;
+    } else {
+        Traf3DC3C *traf;
+        Trak337EC *trak;
+        s32 start;
+        s32 count;
+        u32 chunk;
+
+        if (func_00030BF0((u8 *) moof, trackId, (void **) &traf) != 0) {
+            return 0x1003;
+        }
+        if (traf->trunCount == 0) {
+            return 0x100D;
+        }
+        Mp4TrunBox *trun = func_00040020(traf, index);
+        if (trun == NULL) {
+            return 0x100D;
+        }
+        old = trun->baseOffset;
+        func_0003DC3C(moof->parent->mvex, traf, index, &size);
+        if (~size < old) {
+            return 0x1018;
+        }
+        if (~size < offset) {
+            return 6;
+        }
+        trun->baseOffset = offset;
+        if (func_00042330(moof->parent, trackId, (void **) &trak) != 0) {
+            return 0x1003;
+        }
+        func_0003E62C(&trak->stbl, &start, &count);
+        if (traf->firstSample >= start && start + count >= traf->firstSample + traf->sampleCount) {
+            func_0004AFE0(&trak->stbl, traf->firstSample, &chunk, 0);
+            func_0004D38C(&trak->stbl, chunk + index, offset);
+        }
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000337EC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00044230(u32 *, s32);

@@ -625,35 +625,35 @@ s32 Obj299C::Method_299C() {
                 if (hasA != 0) {
                     if (evA.type == 2) {
                         if (evA.sub == 0) {
-                            func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 2);
+                            func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 2);
                             this->unk40 = 0;
                         } else if (evA.sub == 1) {
                             func_0001CE70((s32)this->unk14);
                             this->unk40 = 0;
                         } else if (this->unk40 != 2 && this->unk40 != 0) {
-                            func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 2);
+                            func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 2);
                         }
                     } else if (evA.type == 1) {
                         if (evA.sub == 2 || evA.sub == 5) {
                             if (this->unk14->unkF0 != -1 && this->unk14->unkF0 != 0) {
-                                func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 0);
+                                func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 0);
                             }
                             this->unk40 = 0;
                         } else if (evA.sub == 3 || evA.sub == 4) {
-                            func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 0);
+                            func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 0);
                             this->unk40 = 0;
                         } else if (this->unk40 == 4 || this->unk40 == 0xB) {
-                            func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 0);
+                            func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 0);
                         } else if (this->unk40 == 1) {
                             if (this->unk14->unkF0 != -1 && this->unk14->unkF0 != 0) {
-                                func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), 0);
+                                func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), 0);
                             }
                         }
                     }
                 }
                 if (hasB != 0 && evB.f00 == 0 && this->unk38 != 0) {
                     this->unk38 = 0;
-                    func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), -1);
+                    func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), -1);
                 }
                 if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
                     if ((u32)(evType - 0x10) >= 3 && (u32)(evType - 0x20) >= 3) {
@@ -661,7 +661,7 @@ s32 Obj299C::Method_299C() {
                     }
                 }
                 if (needUpdate != 0) {
-                    func_0001CDA0((struct Obj1CDA0 *)((s32)this->unk14), -1);
+                    func_0001CDA0((struct MsvPlayMarks *)((s32)this->unk14), -1);
                 }
             }
             if (clearState != 0) {
@@ -793,7 +793,7 @@ void MsvPlayerCtrl::Method_3798() {
     if (this->iface08 != 0) {
         if (((Iface464C *) this->iface08)->vC(1, 0, 0, 0, *(Param464C *) this->pad454) == 0) {
             if (this->unk14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(this->unk14), 0);
+                func_0001CDA0((struct MsvPlayMarks *)(this->unk14), 0);
             }
             this->unk40 = 0xB;
             func_00004858(this);
@@ -855,7 +855,7 @@ extern "C" void func_00003948(MsvPlayerCtrl *obj) {
     if (obj->iface08 != 0) {
         if (((Iface464C *) obj->iface08)->vC(1, pos, 0, 0, *(Param464C *) obj->pad454) == 0) {
             if (obj->unk14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(obj->unk14), 0);
+                func_0001CDA0((struct MsvPlayMarks *)(obj->unk14), 0);
             }
             obj->unk40 = 0xB;
             func_00004858(obj);
@@ -975,7 +975,7 @@ extern "C" void func_00003194(struct S3194 *obj) {
     }
     if ((*obj->f8)->v2C(obj->f8, 2, 1) == 0) {
         if (obj->f20 != 0 && obj->f14 != 0) {
-            func_0001CDA0((struct Obj1CDA0 *)((s32)obj->f14), 0);
+            func_0001CDA0((struct MsvPlayMarks *)((s32)obj->f14), 0);
         }
         obj->f40 = 1;
     }
@@ -990,7 +990,7 @@ extern "C" void func_00003238(struct Obj464C *obj) {
         obj->w30 = 0;
     }
     if (obj->p8->v74(0) == 0) {
-        if (obj->p14 != 0) func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 2);
+        if (obj->p14 != 0) func_0001CDA0((struct MsvPlayMarks *)(obj->p14), 2);
         obj->state40 = 2;
     }
     obj->p8->vB0();
@@ -1082,7 +1082,7 @@ s32 func_00003EFC(struct S_3EFC *obj) {
         }
         if (obj->w8->v70(0) == 0) {
             if (obj->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)((s32) obj->p14), 1);
+                func_0001CDA0((struct MsvPlayMarks *)((s32) obj->p14), 1);
             }
             obj->w40 = 3;
         }
@@ -1191,7 +1191,7 @@ extern "C" void func_00004208(Obj4208 *obj, s32 arg1) {
                             break;
                         }
                         if (obj->m14 != 0) {
-                            func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
+                            func_0001CDA0((struct MsvPlayMarks *)(obj->m14), p5);
                         }
                         obj->m40 = 8;
                         ((VideoStateObj *)obj)->ShowTrickSpeed(p17);
@@ -1318,7 +1318,7 @@ extern "C" void func_000044D4(Obj4208 *obj, s32 arg1) {
                     break;
                 }
                 if (obj->m14 != 0) {
-                    func_0001CDA0((struct Obj1CDA0 *)(obj->m14), p5);
+                    func_0001CDA0((struct MsvPlayMarks *)(obj->m14), p5);
                 }
                 obj->m40 = 7;
                 ((VideoStateObj *)obj)->ShowTrickSpeed(p17);
@@ -1359,7 +1359,7 @@ extern "C" void func_0000464C(struct Obj464C *obj) {
     if (obj->p8 != 0) {
         if (obj->p8->vC(1, 0, 0, 2, obj->param454) == 0) {
             if (obj->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 9);
+                func_0001CDA0((struct MsvPlayMarks *)(obj->p14), 9);
             }
             obj->state40 = 4;
             func_00004858((MsvPlayerCtrl *) obj);
@@ -1374,7 +1374,7 @@ s32 Obj464C::SeekTo(s32 a1, s32 a2) {
         r = self->p8->v10(0, a1, 0, 2, self->param454);
         if (r == 0) {
             if (self->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(self->p14), 0xC);
+                func_0001CDA0((struct MsvPlayMarks *)(self->p14), 0xC);
             }
             self->w47C = a2;
             self->state40 = 4;
@@ -1395,7 +1395,7 @@ extern "C" s32 func_0000480C(struct Obj464C *obj, s32 a1_, s32 a2) {
         s32 r = obj->p8->v5C(1, a1, 0, 2, obj->param454);
         if (r == 0) {
             if (obj->p14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)(obj->p14), 0xC);
+                func_0001CDA0((struct MsvPlayMarks *)(obj->p14), 0xC);
             }
             obj->w47C = a2;
             obj->state40 = 4;
@@ -1451,7 +1451,7 @@ void S3C18::Method_3C18() {
     if (this->f8 != 0) {
         if ((*this->f8)->v1C(this->f8, 1) == 0) {
             if (this->f14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)((s32)this->f14), 0xB);
+                func_0001CDA0((struct MsvPlayMarks *)((s32)this->f14), 0xB);
             }
             this->f40 = 5;
         }
@@ -1512,7 +1512,7 @@ void func_00003D44(MsvPlayerCtrl *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            func_0001CDA0((struct Obj1CDA0 *)(temp_v0), 0xA);
+            func_0001CDA0((struct MsvPlayMarks *)(temp_v0), 0xA);
         }
         arg0->unk40 = 6;
     }
