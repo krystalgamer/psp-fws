@@ -739,32 +739,25 @@ void func_0004362C(u8 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-struct Node43658 {
-    u32 count;
-    u32 m04;
-    u32 m08;
-    Node43658 *next;
-    u8 *data;
-};
-extern "C" Node43658 *func_0005D3DC(Node43658 *);
+extern "C" SampleTable *func_0005D3DC(SampleTable *);
 
-extern "C" s32 func_00043658(Node43658 **headPtr, u32 startIdx, u32 endIdx, u32 stride) {
-    Node43658 *cur = *headPtr;
+extern "C" s32 func_00043658(SampleTable **headPtr, u32 startIdx, u32 endIdx, u32 stride) {
+    SampleTable *cur = *headPtr;
     if (cur == NULL) {
         return 0x5001;
     }
-    Node43658 *startNode = (Node43658 *)func_0005D0EC((s32 *)cur, &startIdx);
+    SampleTable *startNode = func_0005D0EC(cur, &startIdx);
     if (startNode == NULL) {
         return 0x5001;
     }
-    Node43658 *endNode = (Node43658 *)func_0005D0EC((s32 *)cur, &endIdx);
+    SampleTable *endNode = func_0005D0EC(cur, &endIdx);
     if (endNode == NULL) {
         return 0x5001;
     }
     if (startNode != endNode) {
         cur = startNode->next;
         while (cur != endNode) {
-            Node43658 *next = cur->next;
+            SampleTable *next = cur->next;
             func_00041C08(cur->data);
             func_00041C08(cur);
             cur = next;
@@ -772,12 +765,12 @@ extern "C" s32 func_00043658(Node43658 **headPtr, u32 startIdx, u32 endIdx, u32 
         startNode->next = endNode;
         startNode->count = startIdx;
         for (u32 i = 0; i < (endNode->count - endIdx - 1) * stride; i++) {
-            *(u32 *)(endNode->data + i * 4) = *(u32 *)(endNode->data + (endIdx * 4 + 4) * stride + i * 4);
+            endNode->data[i] = *(u32 *)((u8 *)endNode->data + (endIdx * 4 + 4) * stride + i * 4);
         }
         endNode->count = endNode->count - endIdx - 1;
     } else {
         for (u32 i = 0; i < (startNode->count - endIdx - 1) * stride; i++) {
-            ((u32 *)startNode->data)[startIdx * stride + i] = *(u32 *)(startNode->data + (endIdx * 4 + 4) * stride + i * 4);
+            startNode->data[startIdx * stride + i] = *(u32 *)((u8 *)startNode->data + (endIdx * 4 + 4) * stride + i * 4);
         }
         startNode->count += startIdx - endIdx - 1;
     }
@@ -838,18 +831,31 @@ s32 func_00035B14(VideoStateObj *obj) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003E6F4(void *, s32 *, s32);
-extern "C" s32 func_00035B88(u8 *a0, s32 *a1, s32 a2);
+struct Track3BB74;
+struct Movie35B88 {
+    u8 pad0[0x84];
+    s32 fragmented;
+};
+struct Trak35B88 {
+    u8 pad0[0xA0];
+    s32 duration;
+    u8 padA4[0x14];
+    s32 mediaDuration;
+    u8 padBC[0xBC];
+    u8 stbl[0x11C];
+    Movie35B88 *movie;
+};
+extern "C" s32 func_0003E6F4(struct Track3BB74 *, u32 *, s32);
 
-extern "C" s32 func_00035B88(u8 *a0, s32 *a1, s32 a2) {
+extern "C" s32 func_00035B88(Trak35B88 *a0, s32 *a1, s32 a2) {
     s32 r = 0x2003;
-    if (*(s32 *)(a0 + 0xA0) != 0) {
-        u8 *o = *(u8 **)(a0 + 0x294);
-        if (o != 0 && *(s32 *)(o + 0x84) == 0) {
+    if (a0->duration != 0) {
+        Movie35B88 *movie = a0->movie;
+        if (movie != 0 && movie->fragmented == 0) {
             r = 0;
-            *a1 = *(s32 *)(a0 + 0xB8);
+            *a1 = a0->mediaDuration;
         } else {
-            r = func_0003E6F4(a0 + 0x178, a1, a2);
+            r = func_0003E6F4((s32) a0->stbl, (s32) a1, a2);
         }
     }
     return r;
@@ -4680,7 +4686,7 @@ s32 Obj49F08::Method_49F08(s32 flag) {
                         self->stscCurIdx--;
                         self->stscCurSample -= (curFirst - prevFirst) * prevSpc;
                     }
-                    if (func_00043658((Node43658 **)&self->stscTbl, self->stscCount - 1, self->stscCount - 1, 3) != 0) {
+                    if (func_00043658((SampleTable **)&self->stscTbl, self->stscCount - 1, self->stscCount - 1, 3) != 0) {
                         return 1;
                     }
                     self->stscCount--;
@@ -4815,21 +4821,18 @@ struct Parent3BB74 {
     ParentSub3BB74 *sub294;
 };
 
-struct SrcTrack3BB74 {
+struct Track3BB74 {
     u8 pad0[0x24];
     void *stts24;
     u8 pad28[0x44];
     void *stsc6C;
     u8 pad70[0x20];
     void *stsz90;
-    u8 pad94[0x20];
-    void *stcoB4;
-};
-
-struct Track3BB74 {
-    u8 pad0[0xA0];
+    u8 pad94[0xC];
     u32 totalSamplesA0;
-    u8 padA4[0x20];
+    u8 padA4[0x10];
+    void *stcoB4;
+    u8 padB8[0xC];
     u32 chunkCountC4;
     u8 padC8[0x34];
     u8 flagFC;
@@ -4850,7 +4853,7 @@ struct SampleInfo3BB74 {
     u8 pad24[0xC];
 };
 
-extern "C" s32 func_0003E654(SrcTrack3BB74 *, u32 *, s32);
+extern "C" s32 func_0003E654(Track3BB74 *, u32 *, s32);
 extern "C" s32 func_0003DF58(Obj3DF58 *, u32, s32, Out3DF58 *, s32);
 extern "C" s32 func_000311A4(void *, Cfg3BB74 *, void *, void **, void **);
 extern "C" s32 func_00030BF0(void *, u32, void **);
@@ -4862,7 +4865,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
     SampleInfo3BB74 fragSample;
     u32 endChunkVal[4];
     SampleInfo3BB74 moovSample;
-    SrcTrack3BB74 *srcTrack;
+    Track3BB74 *srcTrack;
     u32 sampleCount;
     void *moof;
     void *nextFrag;
@@ -5087,7 +5090,7 @@ s32 Track4A75C::AdvanceChunks(s32 count_raw) {
         func_0005CFDC((s32)self->sttsTbl38, i, 1, (s32 *)&tmp14);
         durSum += tmpC * tmp14;
     }
-    func_00043658((Node43658 **)&self->sttsTbl38, 0, sttsEnd, 2);
+    func_00043658((SampleTable **)&self->sttsTbl38, 0, sttsEnd, 2);
     self->sttsCount34 = (self->sttsCount34 - sttsEnd) - 1;
 
     cttsEnd = 0;
@@ -5096,28 +5099,28 @@ s32 Track4A75C::AdvanceChunks(s32 count_raw) {
         if (func_0005CCA4((s32)self->cttsTblEC, (s32)&tmpC, 0, (s32 *)&cttsEnd) != 0) {
             return 0x101A;
         }
-        func_00043658((Node43658 **)&self->cttsTblEC, 0, cttsEnd, 2);
+        func_00043658((SampleTable **)&self->cttsTblEC, 0, cttsEnd, 2);
         self->cttsCountE8 = (self->cttsCountE8 - cttsEnd) - 1;
     }
 
     if (func_0005CC0C((s32)self->stscTbl80, chunk + 1, 0, (s32 *)&stscEnd) != 0) {
         return 0x101A;
     }
-    func_00043658((Node43658 **)&self->stscTbl80, 0, stscEnd, 3);
+    func_00043658((SampleTable **)&self->stscTbl80, 0, stscEnd, 3);
     self->stscCount7C = (self->stscCount7C - stscEnd) - 1;
 
     if (self->stszConst9C == 0) {
-        func_00043658((Node43658 **)&self->stszTblA4, 0, sampleCnt - 1, 1);
+        func_00043658((SampleTable **)&self->stszTblA4, 0, sampleCnt - 1, 1);
     }
     self->totalSamplesA0 -= sampleCnt;
 
-    func_00043658((Node43658 **)&self->stcoTblC8, 0, chunk - self->base108->startChunk, 1);
+    func_00043658((SampleTable **)&self->stcoTblC8, 0, chunk - self->base108->startChunk, 1);
     stssEnd = 0;
     self->chunkCountC4 = (self->chunkCountC4 + (self->base108->startChunk - chunk)) - 1;
 
     if (self->stss48 != 0 && self->stssTbl5C != 0) {
         if (func_0005CC0C((s32)self->stssTbl5C, sampleStart + 1, 0, (s32 *)&stssEnd) == 0) {
-            func_00043658((Node43658 **)&self->stssTbl5C, 0, stssEnd, 1);
+            func_00043658((SampleTable **)&self->stssTbl5C, 0, stssEnd, 1);
             self->stssCount58 = (self->stssCount58 - stssEnd) - 1;
         }
     }
@@ -5128,7 +5131,7 @@ s32 Track4A75C::AdvanceChunks(s32 count_raw) {
     b->startSample = sampleStart + 1;
     b->totalTime -= durSum;
     b->count20 -= count;
-    func_00043658((Node43658 **)&b->tbl1C, 0, lastIdx, 1);
+    func_00043658((SampleTable **)&b->tbl1C, 0, lastIdx, 1);
 
     Base4A75C *b2 = self->base108;
     if (b2->curSample14 < b2->startSample || b2->curSample14 > b2->startSample + self->totalSamplesA0) {
@@ -6273,9 +6276,67 @@ s32 func_0003E62C(MsvAtom21C *arg0, s32 *arg1, s32 *arg2) {
     return var_a3;
 }
 
+#if FW_VERSION == 100
+/* reads media until its last read position is known; `load` 0: only report it */
+extern "C" s32 func_0003E654(Track3BB74 *track, u32 *out, s32 load) {
+    s32 ret;
+    s32 eof;
+    if (track->base108 == NULL) {
+        ret = 7;
+    } else if (track->stsz90 == NULL) {
+        ret = 0x2003;
+    } else if (track->base108->eof24 == 1) {
+        *out = track->base108->endSample28;
+        ret = 0;
+    } else {
+        ret = 2;
+        eof = 0x5010;
+        if (!load) goto end;
+        do {
+            ret = func_0003BB74(track);
+            if (ret == eof) {
+                *out = track->base108->endSample28;
+                ret = 0;
+                break;
+            }
+        } while (ret == 0);
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003E654);
+#endif
 
+#if FW_VERSION == 100
+/* reads media until its last read position is known; `load` 0: only report it */
+extern "C" s32 func_0003E6F4(Track3BB74 *track, u32 *out, s32 load) {
+    s32 ret;
+    s32 eof;
+    if (track->base108 == NULL) {
+        ret = 7;
+    } else if (track->base108->eof24 == 1) {
+        *out = track->base108->endTime2C;
+        ret = 0;
+    } else {
+        ret = 2;
+        eof = 0x5010;
+        if (!load) goto end;
+        do {
+            ret = func_0003BB74(track);
+            if (ret == eof) {
+                *out = track->base108->endTime2C;
+                ret = 0;
+                break;
+            }
+        } while (ret == 0);
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003E6F4);
+#endif
 
 s32 func_0003E788(MsvAtom21C *arg0, s32 *arg1) {
     *arg1 = arg0->unk108[1] + arg0->unkC4;

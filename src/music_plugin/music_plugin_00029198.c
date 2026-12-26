@@ -61,7 +61,30 @@ void func_00025180(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002519C);
 
+#if FW_VERSION == 100
+extern const char D_0005D7D4[];
+
+/* asks the memory stick driver (0x02125008) for the write protect switch; *out is 1 while it reports 0 */
+extern "C" s32 func_0002525C(s32 *out) {
+    s32 val;
+    s32 fd;
+    s32 ret;
+
+    *out = 1;
+    fd = ret = sceIoOpen(D_0005D7D4, 1, 0);
+    if (fd < 0) goto fail;
+    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
+    if (ret == 0) *out = val == 0;
+    sceIoClose(fd);
+    if (ret == 0) goto end;
+fail:
+    ret = 0x96A7;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002525C);
+#endif
 
 s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
     char buf[128];

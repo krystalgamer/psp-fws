@@ -34,7 +34,7 @@ struct Ev_C06C;
 struct Item2B610;
 struct LList_400FC;
 struct List_25BF4;
-struct M5CFDC;
+struct SampleTable;
 struct O19370;
 struct O3AE64;
 struct Obj114E8;
@@ -4723,21 +4723,25 @@ struct Unk_func_0005D748_0 {
 struct Unk_func_0005E0E4_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E134_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E184_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E228_0 {
     u8 pad0[0xC];
     s32 unkC;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E480_0 {
@@ -8846,11 +8850,19 @@ void func_0005C170(void);
 s32 func_0005C178(struct Unk_func_0005C178_0 *arg0);
 M2C_UNK func_0005C1B0(s32 *p, u8 arg1);
 s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1);
-s32 func_0005CD48(s32, M2C_UNK, u32 *vals, M2C_UNK);
-s32 func_0005CF38(s32, s32, s32, s32, s32);
-s32 func_0005CFDC(struct M5CFDC *a, s32, s32, s32 *out);
+/* one chunk of an MP4 sample table (stts, stsc, stsz, stco...): count rows of cols words */
+struct SampleTable {
+    u32 count;
+    u32 cap;
+    u32 cols;
+    SampleTable *next;
+    u32 *data;
+};
+s32 func_0005CD48(struct SampleTable **head, s32 ncols, u32 *vals, s32 cap);
+s32 func_0005CF38(struct SampleTable **head, u32 row, u32 cols, u32 col, u32 val);
+s32 func_0005CFDC(struct SampleTable *table, u32 row, u32 col, u32 *out);
 #if FW_VERSION == 100
-s32 *func_0005D0EC(s32 *, u32 *);
+struct SampleTable *func_0005D0EC(struct SampleTable *head, u32 *row);
 #endif
 s32 func_0005D148(struct Unk_func_0005D148_0 *arg0, s32 *arg1);
 void func_0005D648(VideoStateObj *arg0);
