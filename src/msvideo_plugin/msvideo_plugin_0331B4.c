@@ -1339,14 +1339,39 @@ s32 Obj29B9C::Method_29B9C(u32 ts) {
     return 0;
 }
 
-struct A2AC40;
-struct B2AC40;
+/* read state of one track: mode and speed, then the position (kept twice: the current and the next sample) */
+struct MsvReadMode {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 f14;
+};
+struct MsvReadTrack {
+    u32 timescale;
+    void *table;
+    u32 last;
+    u32 fC;
+    struct Pos {
+        u32 sync;
+        u32 sample;
+        u32 time;
+    };
+    Pos cur;
+    Pos next;
+    s32 f28;
+    s32 playing;
+    s32 f30;
+    u16 h34;
+    u8 pad36[0x12];
+};
 
 extern "C" {
-s32 func_0002AC40(A2AC40 *, B2AC40 *, s32);
-struct Ctx36294;
-struct Trk36294;
-s32 func_00036294(Ctx36294 *, Trk36294 *, s32);
+s32 func_0002AC40(MsvReadMode *, MsvReadTrack *, s32);
+s32 func_00036294(MsvReadMode *, MsvReadTrack *, s32);
+s32 func_00036254(s32, s32 *, s32);
+s32 func_00036BD4(MsvReadMode *, MsvReadTrack *, long *);
 s32 func_000368D4(s32, s32, s32, s32, s32 *, s32 *);
 }
 
@@ -1387,14 +1412,14 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         case 0:
             break;
         case 2:
-            if (func_00036294((Ctx36294 *)&s18, (Trk36294 *)&s48, (s32)info[2]) != 0) {
+            if (func_00036294((MsvReadMode *)&s18, (MsvReadTrack *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
         case 3:
             s48.w[11] = 1;
             s30.w[9] = 1;
-            if (func_0002AC40((A2AC40 *)&s18, (B2AC40 *)&s48, (s32)info[2]) != 0) {
+            if (func_0002AC40((MsvReadMode *)&s18, (MsvReadTrack *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
@@ -1422,7 +1447,7 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         case 3:
             s48.w[11] = 1;
             s30.w[9] = 1;
-            if (func_0002AC40((A2AC40 *)&s18, (B2AC40 *)&s48, (s32)info[2]) != 0) {
+            if (func_0002AC40((MsvReadMode *)&s18, (MsvReadTrack *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
@@ -1446,7 +1471,7 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         case 2:
             s48.w[11] = 1;
             s30.w[9] = 1;
-            if (func_00036294((Ctx36294 *)&s18, (Trk36294 *)&s48, (s32)info[2]) != 0) {
+            if (func_00036294((MsvReadMode *)&s18, (MsvReadTrack *)&s48, (s32)info[2]) != 0) {
                 return 1;
             }
             break;
@@ -1595,7 +1620,123 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035A24);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+/* one video sample to read: its place in the file and how to show it */
+struct MsvVideoSample {
+    s32 sample;
+    s32 offset;
+    s32 size;
+    s32 duration;
+    s32 f10;
+    s32 f14;
+    long f18;
+    long sync;
+    long last;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 fd;
+    s32 time;                   /* in 1/90000 s */
+    s32 f34;
+    s32 f38;
+    long f3C;
+};
+/* the same for audio */
+struct MsvAudioSample {
+    s32 sample;
+    s32 offset;
+    s32 size;
+    s32 duration;
+    s32 codec;                  /* 'mp4a' */
+    s32 f14;
+    long sync;
+    long last;
+    AvTrickMode mode;
+    AvTrickSpeed speed;
+    s32 fd;
+    s32 time;                   /* in 1/90000 s */
+    s32 f30;
+};
+struct MsvAudioTrack {
+    u32 timescale;
+    void *table;
+    u32 last;
+    MsvReadTrack::Pos cur;
+    MsvReadTrack::Pos next;
+    s32 playing;
+    s32 pad28[2];
+};
+/* the movie being read (0x198 bytes, cleared by func_0002A8E4) */
+struct MsvReader {
+    MsvReadMode mode;
+    MsvReadTrack video;
+    MsvAudioTrack audio;
+    u8 pad90[0x104];
+    s32 fd;
+};
+
+extern "C" s32 func_0002A2D8(MsvReader *reader, MsvVideoSample *out) {
+    s32 info[12];
+    MsvReadMode mode;
+    MsvReadTrack track;
+    s32 ret;
+
+    if (reader == NULL || out == NULL) {
+        return 1;
+    }
+    if (reader->fd < 0) {
+        return 1;
+    }
+    if (reader->video.playing == 0) {
+        return 6;
+    }
+    sce_paf_private_memcpy(&mode, &reader->mode, sizeof(mode));
+    sce_paf_private_memcpy(&track, &reader->video, sizeof(track));
+    sce_paf_private_memcpy(&track.cur, &track.next, sizeof(track.cur));
+    ret = func_00036EF0((s32) track.table, track.cur.sample, 0, (s32) info);
+    if (__builtin_expect(ret != 0, 0)) {
+        return 1;
+    }
+    out->offset = info[0];
+    out->size = info[1];
+    out->duration = info[2];
+    out->sample = track.cur.sample;
+    out->f14 = track.f28 < 0 ? 0 : track.f28;
+    out->f18 = 1;
+    out->sync = track.cur.sync == track.cur.sample;
+    out->last = 0;
+    out->mode = mode.mode;
+    out->speed = mode.speed;
+    out->fd = reader->fd;
+    out->f34 = mode.f14;
+    if (func_00038A08(track.cur.time, track.timescale, 90000, (s32) &out->time) != 0) {
+        return 1;
+    }
+    out->f3C = 0;
+    out->f38 = 0;
+    if (mode.mode == AV_TRICK_2) {
+        if (func_00036BD4(&mode, &track, &out->f3C) != 0) {
+            return 1;
+        }
+        ret = func_00036294(&mode, &track, info[2]);
+    } else if (mode.mode == AV_TRICK_3) {
+        out->f38 = track.fC == track.cur.sample;
+        ret = func_0002AC40(&mode, &track, info[2]);
+    } else {
+        ret = func_00036254((s32) &mode, (s32 *) &track, info[2]);
+    }
+    if (ret == 0) {
+        if (track.playing == 0 && mode.mode != AV_TRICK_3) {
+            out->last = 1;
+        }
+        if (track.next.sample == track.next.sync) {
+            func_0002B158((s32 *) &mode, (s32 *) &track);
+        }
+    }
+    sce_paf_private_memcpy(&reader->mode, &mode, sizeof(mode));
+    sce_paf_private_memcpy(&reader->video, &track, sizeof(track));
+    return ret != 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002A2D8);
 #endif
 
@@ -1603,7 +1744,59 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002A2D8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035A68);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00035D10(MsvReader *reader, MsvAudioSample *out) {
+    s32 info[12];
+    MsvReadMode mode;
+    MsvAudioTrack track;
+
+    if (reader == NULL || out == NULL) {
+        return 1;
+    }
+    if (reader->fd < 0) {
+        return 1;
+    }
+    if (reader->mode.mode != AV_TRICK_NONE) {
+        return 6;
+    }
+    if (reader->audio.playing == 0) {
+        return 6;
+    }
+    sce_paf_private_memcpy(&mode, &reader->mode, sizeof(mode));
+    sce_paf_private_memcpy(&track, &reader->audio, sizeof(track));
+    sce_paf_private_memcpy(&track.cur, &track.next, sizeof(track.cur));
+    sce_paf_private_memset(out, 0, sizeof(*out));
+    if (func_00036EF0((s32) track.table, track.cur.sample, 0, (s32) info) != 0) {
+        return 1;
+    }
+    out->sample = track.cur.sample;
+    out->offset = info[0];
+    out->size = info[1];
+    out->duration = info[2];
+    out->codec = 0x6D703461;
+    out->f14 = 0;
+    out->sync = track.cur.sync == track.cur.sample;
+    out->last = track.last == track.cur.sample;
+    out->mode = mode.mode;
+    out->speed = mode.speed;
+    out->fd = reader->fd;
+    out->f30 = mode.f14;
+    if (func_00038A08(track.cur.time, track.timescale, 90000, (s32) &out->time) != 0) {
+        return 1;
+    }
+    if (out->last == 1) {
+        track.playing = 0;
+    } else if (mode.mode != AV_TRICK_2) {
+        if (mode.mode != AV_TRICK_3) {
+            track.next.time += info[2];
+            track.next.sample++;
+        }
+    }
+    sce_paf_private_memcpy(&reader->mode, &mode, sizeof(mode));
+    sce_paf_private_memcpy(&reader->audio, &track, sizeof(track));
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035D10);
 #endif
 
@@ -1916,29 +2109,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036254);
 #endif
 
 #if FW_VERSION == 100
-struct Ctx36294 {
-    u8 pad0[0x10];
-    u32 f10;
-};
-
-struct Trk36294 {
-    u32 f0;
-    void *f4;
-    u32 f8;
-    u32 fC;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1C;
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2C;
-    u32 f30;
-    u16 f34;
-};
-
-extern "C" s32 func_00036294(Ctx36294 *arg0, Trk36294 *arg1, s32 a2) {
+extern "C" s32 func_00036294(MsvReadMode *arg0, MsvReadTrack *arg1, s32 a2) {
     u32 info[12];
     u32 delta;
     u32 sample;
@@ -1948,26 +2119,26 @@ extern "C" s32 func_00036294(Ctx36294 *arg0, Trk36294 *arg1, s32 a2) {
     u32 sync_sample;
     u32 sync_off;
 
-    if (arg1->f34 == 0 && arg1->f30 == 0) {
-        s32 ret = func_000361F4(arg0->f10, arg1->f0, &delta);
+    if (arg1->h34 == 0 && arg1->f30 == 0) {
+        s32 ret = func_000361F4(arg0->speed, arg1->timescale, &delta);
         if (ret != 0) {
             return ret;
         }
-        arg1->f34 = 5;
-        u32 cur_ts = arg1->f18 + delta;
-        u32 saved_f14 = arg1->f14;
-        ret = func_00039020((s32)arg1->f4, cur_ts, &sample, 0, &flag, &out3c);
+        arg1->h34 = 5;
+        u32 cur_ts = arg1->cur.time + delta;
+        u32 saved_f14 = arg1->cur.sample;
+        ret = func_00039020((s32)arg1->table, cur_ts, &sample, 0, &flag, &out3c);
         if (ret != 0) {
             if (ret != 0x2004 && ret != 0x2005) {
                 return ret;
             }
-            sample = arg1->f8;
-            ret = func_00036EF0((s32)arg1->f4, sample, 0, info);
+            sample = arg1->last;
+            ret = func_00036EF0((s32)arg1->table, sample, 0, info);
             if (ret != 0) {
                 return ret;
             }
             flag = info[3];
-            ret = ((s32 (*)(void *, u32 *))func_0002C64C)(arg1->f4, &total_dur);
+            ret = ((s32 (*)(void *, u32 *))func_0002C64C)(arg1->table, &total_dur);
             if (ret != 0) {
                 return ret;
             }
@@ -1977,20 +2148,20 @@ extern "C" s32 func_00036294(Ctx36294 *arg0, Trk36294 *arg1, s32 a2) {
         cur_ts -= out3c;
         if (flag != 0) {
             arg1->f28 = 0;
-            arg1->f1C = sample;
-            arg1->f20 = sample;
+            arg1->next.sync = sample;
+            arg1->next.sample = sample;
         } else {
-            ret = func_00036E44((s32)arg1->f4, sample, 0, &sync_sample, &sync_off);
+            ret = func_00036E44((s32)arg1->table, sample, 0, &sync_sample, &sync_off);
             if (ret != 0) {
                 return ret;
             }
             if (saved_f14 >= sync_sample) {
-                if (sample == arg1->f8) {
+                if (sample == arg1->last) {
                     arg1->f30 = 1;
                     func_00036254((s32)arg0, (s32)arg1, a2);
                     return 0;
                 }
-                ret = func_00036E44((s32)arg1->f4, sample, 1, &sync_sample, &sync_off);
+                ret = func_00036E44((s32)arg1->table, sample, 1, &sync_sample, &sync_off);
                 if (ret == 0x2008) {
                     arg1->f30 = 1;
                     func_00036254((s32)arg0, (s32)arg1, a2);
@@ -2003,16 +2174,16 @@ extern "C" s32 func_00036294(Ctx36294 *arg0, Trk36294 *arg1, s32 a2) {
             } else {
                 cur_ts -= sync_off;
             }
-            arg1->f20 = sync_sample;
-            arg1->f1C = sync_sample;
+            arg1->next.sample = sync_sample;
+            arg1->next.sync = sync_sample;
             arg1->f28 = 0;
         }
-        arg1->f24 = cur_ts;
-        arg1->f34--;
+        arg1->next.time = cur_ts;
+        arg1->h34--;
     } else {
         func_00036254((s32)arg0, (s32)arg1, a2);
-        if (arg1->f30 == 0 && arg1->f1C <= arg1->f20) {
-            arg1->f34--;
+        if (arg1->f30 == 0 && arg1->next.sync <= arg1->next.sample) {
+            arg1->h34--;
         }
     }
     return 0;
@@ -2031,44 +2202,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DF94);
 #endif
 
 #if FW_VERSION == 100
-struct A2AC40 {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
-
-struct B2AC40 {
-    s32 f0;
-    void *f4;
-    s32 f8;
-    u32 fC;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1C;
-    u32 f20;
-    u32 f24;
-    s32 f28;
-    s32 f2C;
-    s32 f30;
-    u16 h34;
-};
-
-extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
+extern "C" s32 func_0002AC40(MsvReadMode *a, MsvReadTrack *b, s32 arg2) {
     if (b->h34 != 0) {
-        if (b->fC == b->f14) {
-            b->f2C = 0;
+        if (b->fC == b->cur.sample) {
+            b->playing = 0;
             return 0;
         }
         func_00036254((s32)a, (s32 *)b, arg2);
-        if (b->f2C == 0) {
-            b->f2C = 1;
+        if (b->playing == 0) {
+            b->playing = 1;
             b->h34 = 0;
             return func_0002AC40(a, b, arg2);
         }
-        if (b->f1C <= b->f20) {
+        if (b->next.sync <= b->next.sample) {
             b->h34--;
         }
     } else {
@@ -2079,18 +2225,18 @@ extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
         u32 targetTime;
         u32 syncSample;
         u32 syncDelta;
-        s32 r1 = func_000361F4(a->f10, b->f0, (s32)&step);
+        s32 r1 = func_000361F4(a->speed, b->timescale, (s32)&step);
         if (r1 != 0) {
             return r1;
         }
-        targetTime = b->f18 - step;
-        u32 lim = (b->f10 + 4 < b->f14) ? (b->f14 - 4) : b->f10;
+        targetTime = b->cur.time - step;
+        u32 lim = (b->cur.sync + 4 < b->cur.sample) ? (b->cur.sample - 4) : b->cur.sync;
         b->h34 = 5;
-        s32 r2 = func_00039020((s32)b->f4, targetTime, (s32)&nextSample, 1, (s32)&isSync, (s32)&delta);
+        s32 r2 = func_00039020((s32)b->table, targetTime, (s32)&nextSample, 1, (s32)&isSync, (s32)&delta);
         if (r2 == 0) {
             targetTime -= delta;
         } else if (r2 == 0x2004 || r2 == 0x2005) {
-            r2 = func_000367D8(0, a->f4, (s32)b->f4, 0, &nextSample, &targetTime, &isSync);
+            r2 = func_000367D8(0, a->f4, (s32)b->table, 0, &nextSample, &targetTime, &isSync);
             if (r2 != 0) {
                 return r2;
             }
@@ -2099,10 +2245,10 @@ extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
         }
         if (isSync != 0) {
             b->f28 = 0;
-            b->f1C = nextSample;
-            b->f20 = nextSample;
+            b->next.sync = nextSample;
+            b->next.sample = nextSample;
         } else {
-            s32 r4 = func_00036E44((s32)b->f4, nextSample, 1, (s32)&syncSample, (s32)&syncDelta);
+            s32 r4 = func_00036E44((s32)b->table, nextSample, 1, (s32)&syncSample, (s32)&syncDelta);
             if (r4 == 0x2008) {
                 syncSample = lim;
             } else if (r4 != 0) {
@@ -2110,12 +2256,12 @@ extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
             }
             if (syncSample >= lim) {
                 if (b->fC == nextSample) {
-                    b->f2C = 0;
+                    b->playing = 0;
                     return 0;
                 }
-                s32 r5 = func_00036E44((s32)b->f4, nextSample, 0, (s32)&syncSample, (s32)&syncDelta);
+                s32 r5 = func_00036E44((s32)b->table, nextSample, 0, (s32)&syncSample, (s32)&syncDelta);
                 if (r5 == 0x2008) {
-                    b->f2C = 0;
+                    b->playing = 0;
                     return 0;
                 }
                 if (r5 != 0) {
@@ -2125,11 +2271,11 @@ extern "C" s32 func_0002AC40(A2AC40 *a, B2AC40 *b, s32 arg2) {
             } else {
                 targetTime += syncDelta;
             }
-            b->f20 = syncSample;
-            b->f1C = syncSample;
+            b->next.sample = syncSample;
+            b->next.sync = syncSample;
             b->f28 = 0;
         }
-        b->f24 = targetTime;
+        b->next.time = targetTime;
         b->h34--;
     }
     return 0;
@@ -2264,22 +2410,7 @@ void func_00036BB4(struct Unk_func_00036BB4_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-struct Ctx36BD4 {
-    u8 pad0[0x10];
-    u32 f10;
-};
-
-struct Trk36BD4 {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fC;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-};
-
-extern "C" s32 func_00036BD4(Ctx36BD4 *arg0, Trk36BD4 *arg1, long *out) {
+extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
     u32 info[12];
     u32 delta;
     u32 sample;
@@ -2287,33 +2418,33 @@ extern "C" s32 func_00036BD4(Ctx36BD4 *arg0, Trk36BD4 *arg1, long *out) {
     u32 out3c;
     u32 ts;
     *out = 0;
-    sample = arg1->f14;
-    u32 cur_ts = arg1->f18;
-    if (arg1->f10 != arg1->f14) {
+    sample = arg1->cur.sample;
+    u32 cur_ts = arg1->cur.time;
+    if (arg1->cur.sync != arg1->cur.sample) {
         return 0;
     }
-    while (sample < arg1->f14 + 5 && sample <= arg1->f8) {
-        s32 ret = func_00036EF0(arg1->f4, sample, 0, info);
+    while (sample < arg1->cur.sample + 5 && sample <= arg1->last) {
+        s32 ret = func_00036EF0((s32)arg1->table, sample, 0, info);
         if (ret != 0) {
             return ret;
         }
         cur_ts += info[2];
         sample++;
     }
-    if (sample == arg1->f8) {
+    if (sample == arg1->last) {
         *out = 1;
         return 0;
     }
-    s32 ret = func_000361F4(arg0->f10, arg1->f0, &delta);
+    s32 ret = func_000361F4(arg0->speed, arg1->timescale, &delta);
     if (ret != 0) {
         return ret;
     }
     cur_ts += delta;
     u32 saved_sample = sample;
-    ret = func_00039020(arg1->f4, cur_ts, &sample, 0, &flag, &out3c);
+    ret = func_00039020((s32)arg1->table, cur_ts, &sample, 0, &flag, &out3c);
     if (ret == 0x2005) {
-        sample = arg1->f8;
-        ret = func_00036EF0(arg1->f4, sample, 0, info);
+        sample = arg1->last;
+        ret = func_00036EF0((s32)arg1->table, sample, 0, info);
         if (ret != 0) {
             return ret;
         }
@@ -2325,18 +2456,18 @@ extern "C" s32 func_00036BD4(Ctx36BD4 *arg0, Trk36BD4 *arg1, long *out) {
     if (flag == 1) {
         return 0;
     }
-    ret = func_00036E44(arg1->f4, sample, 0, &ts, &out3c);
+    ret = func_00036E44((s32)arg1->table, sample, 0, &ts, &out3c);
     if (ret != 0) {
         return ret;
     }
     if (saved_sample < ts) {
         return 0;
     }
-    if (sample == arg1->f8) {
+    if (sample == arg1->last) {
         *out = 1;
         return 0;
     }
-    ret = func_00036E44(arg1->f4, sample, 1, &ts, &out3c);
+    ret = func_00036E44((s32)arg1->table, sample, 1, &ts, &out3c);
     if (ret == 0x2008) {
         *out = 1;
         return 0;

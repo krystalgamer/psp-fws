@@ -31,7 +31,7 @@ extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
     func_00005304(arg0);
     s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0((struct Obj1CDA0 *)p, -1);
+        func_0001CDA0((struct MsvPlayMarks *)p, -1);
     }
 }
 #else
@@ -85,7 +85,7 @@ extern "C" void func_00005420(MsvPlayerCtrl *arg0) {
 done:
     s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
-        func_0001CDA0((struct Obj1CDA0 *)p, -1);
+        func_0001CDA0((struct MsvPlayMarks *)p, -1);
     }
 }
 #else
@@ -116,7 +116,7 @@ extern "C" void func_00004564(MsvPlayerCtrl *player) {
     if (state == 2) {
         func_00005420((s32)player);
         if (player->unk14 != 0) {
-            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
         }
         return;
     } else if (state == 0) {
@@ -126,7 +126,7 @@ extern "C" void func_00004564(MsvPlayerCtrl *player) {
         } else {
             func_00004C64((s32 *)player);
             if (player->unk14 != 0) {
-                func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+                func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
             }
             return;
         }
@@ -134,12 +134,12 @@ extern "C" void func_00004564(MsvPlayerCtrl *player) {
         func_00005420((s32)player);
         func_00004C64((s32 *)player);
         if (player->unk14 != 0) {
-            func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
         }
         return;
     }
     if (player->unk14 != 0) {
-        func_0001CDA0((struct Obj1CDA0 *)player->unk14, -1);
+        func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
     }
 }
 
@@ -2339,7 +2339,7 @@ void Obj8238::Method_8238() {
         }
     }
     if (this->unk24 != 0) {
-        func_0001CDA0((struct Obj1CDA0 *)this->unk24, -1);
+        func_0001CDA0((struct MsvPlayMarks *)this->unk24, -1);
     }
     func_000011CC();
 }

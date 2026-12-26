@@ -7618,8 +7618,8 @@ void func_0001CAC0(VideoStateObj *arg0, VideoQuad4 *arg1);
 void func_0001CBB4(char *);
 void func_0001CC60(s32 arg0, VideoStateObj *arg1);
 s32 func_0001CD74(VideoStateObj *arg0);
-struct Obj1CDA0;
-s32 func_0001CDA0(struct Obj1CDA0 *, s32);
+struct MsvPlayMarks;
+s32 func_0001CDA0(struct MsvPlayMarks *, s32);
 void func_0001CE70(s32 arg0);
 void func_0001D0D4(...);
 void func_0001D144(struct Unk_func_0001D144_0 *arg0, s32 arg1);
@@ -9436,7 +9436,7 @@ public:
 };
 /* what func_000384CC reads from the decoder: the picture and its size.
  * AvcPicSize: name and enumerators are guesses. MsvPlayer2::Next() only shows that the two sizes have a type of
- * their own: with s32 or long the width is read before the fields of MsvInfo. */
+ * their own: with s32, u32, long or unsigned long the width is read before the fields of MsvInfo. */
 enum AvcPicSize { AVC_SIZE_0, AVC_SIZE_1, AVC_SIZE_2 };
 struct AvcPicture {
     long detail;

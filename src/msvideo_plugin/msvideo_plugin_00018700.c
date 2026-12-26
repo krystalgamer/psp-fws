@@ -625,7 +625,7 @@ extern "C" s32 func_00019258(void) {
         }
     }
     if (__builtin_expect(D_0007E598 != 0, 1)) {
-        func_0001CDA0((struct Obj1CDA0 *)D_0007E598, -1);
+        func_0001CDA0((struct MsvPlayMarks *)D_0007E598, -1);
     }
     paf::View *v = paf::View::Find(D_00047B88);
     if (v != 0) {
