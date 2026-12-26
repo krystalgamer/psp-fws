@@ -454,6 +454,9 @@ typedef struct {
 #define func_0000C030 strncpy
 #endif
 
+/* asks for the user name and password of a realm (arguments as passed by the 401 handling, func_000032B0) */
+typedef int (*SceHttpPasswordFunction)(int request_id, int auth_type, const char *realm, char *username, char *password, int need_entity, void **entity_body, SceSize *entity_size, int *save);
+
 /* 1.00-1.03 template (sceHttpCreateTemplate); offsets from the 1.00 asm.
  * Embedded in SceHttpConn (+0xA4) and SceHttpReq (+0x84/+0x88). */
 typedef struct SceHttpTmpl {
@@ -481,7 +484,7 @@ typedef struct SceHttpTmpl {
     s32 use_netcnf;         /* 0x54 sceHttpCreateTemplate netcnf; 1 = SCE_HTTP_PROXY_AUTO */
     void *unk58;            /* 0x58 */
     void *unk5C;            /* 0x5C */
-    void *password_cb;      /* 0x60 sceHttpSetAuthInfoCB */
+    SceHttpPasswordFunction password_cb; /* 0x60 sceHttpSetAuthInfoCB */
     _SceHttpReqHeaderList *header_list; /* 0x64 */
     void *unk68;            /* 0x68 */
     void *unk6C;            /* 0x6C */
@@ -608,7 +611,7 @@ typedef struct SceHttpReq {
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
     u32 redirect_count;     /* 0x38 */
-    s32 unk3C;
+    u32 auth_count;         /* 0x3C */
     SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
@@ -742,11 +745,23 @@ struct Unk_func_00011B3C_1 {
     s32 unk38;
 };
 
+#if FW_VERSION == 100
+/* sceHttpsEnableOption / sceHttpsDisableOption */
+typedef struct {
+    s32 server_verify;      /* 0x00 option 0x01 */
+    s32 client_verify;      /* 0x04 option 0x02 */
+    s32 check_name;         /* 0x08 option 0x04: host name against the certificate subject */
+    s32 check_not_after;    /* 0x0C option 0x08 */
+    s32 check_not_before;   /* 0x10 option 0x10 */
+} SceHttpsOptions;
+extern SceHttpsOptions D_0000DC20;
+#else
 extern s32 D_0000DC20;
 extern s32 D_0000DC24;
 extern s32 D_0000DC28;
 extern s32 D_0000DC2C;
 extern s32 D_0000DC30;
+#endif
 extern char D_0000DC34[];
 extern u8 D_0000DC35[];
 extern SceHttpMallocFuncs D_0000DCC0;
@@ -868,7 +883,26 @@ void sceSsl_lib_D5ABC603(void *ctx, int arg);
 void *SSL_new(void *ctx);
 void *BIO_new_socket(int sock, int close_flag);
 void SSL_set_connect_state(void *ssl);
+#if FW_VERSION == 100
+int func_0000A094(void *ctx, void **certs, int count, SceHttpConn *con, int *err);
+#else
 int func_0000A094(void);
+#endif
+int SSLCERT_get_serialNumber_info(void *cert, int *type, void **data, int *len);
+int SSLCERT_get_notBefore(void *cert, int *type, void **data, int *len);
+int SSLCERT_get_notAfter(void *cert, int *type, void **data, int *len);
+void *SSLCERT_get_subject_name(void *cert);
+void *SSLCERT_get_pubkey(void *cert);
+int SSLCERT_verify(void *cert, void *key);
+int SSLCERT_get_basic_constraints_int(void *cert, int *ca, u32 *path_len, int *has_path_len);
+int SSLCERT_fingerprint(void *cert, u8 *digest, int *len);
+void SSLCERT_NAME_free(void *name);
+int CRYPTO_time_import(const char *str, int len, int type, void *time);
+int CRYPTO_time(void *time);
+int CRYPTO_time_cmp(void *a, void *b);
+void func_00009CA4(void *name);
+int func_00009D54(void *name, const char *host);
+int sceBase64Decoder(void *dst, const char *src, SceSize len);
 int func_0000A67C(void *ssl, void **cert_out, void **key_out);
 extern const char D_0000DA48[];
 extern const char D_000173D0[];
@@ -945,6 +979,9 @@ int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
 int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
+#if FW_VERSION == 100
+SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize *out_len);
+#endif
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 int func_0000BF6C(const char *s1, const char *s2, int n);
 s32 func_00007C58(void);
