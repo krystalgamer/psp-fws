@@ -2582,7 +2582,61 @@ INCLUDE_ASM("nonmatchings/umdman", func_00003188);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION == 100
+/* waits up to 30 s until the drive is ready; the sense data tells a missing disc (2/3A) from an incompatible one (9/5) */
+s32 func_00003800(s32 unit) {
+    u8 sense[18];
+    SceUmdDrive *drive;
+    s32 dipsw;
+    s32 noDiscOk;
+    s32 alarm;
+    s32 ret;
+    s32 key;
+
+    dipsw = sceKernelDipswAll();
+    drive = sceUmdManGetUmdDrive(unit);
+    alarm = sceUmdManSetAlarm(30000000);
+    noDiscOk = dipsw & 0x10000;
+    memset(sense, 0, sizeof(sense));
+    while (1) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            key = sceKernelCpuSuspendIntr(); /* reused for the interrupt state: reproduces the original source */
+            ret = 0x8001006E;
+            D_0000EB10 = ret;
+            sceKernelCpuResumeIntr(key);
+            break;
+        }
+        if (noDiscOk == 0 && func_0000222C() == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0x802110A0;
+            break;
+        }
+        ret = sceUmdManCheckDeviceReady(drive);
+        if (ret == 0)
+            break;
+        key = sceUmdExecReqSenseCmd(drive, sense, sizeof(sense));
+        if (key == 0) {
+            key = sense[2] & 0xF;
+            if (key == 2 && sense[12] == 0x3A) {
+                drive->unk10 = 0x20;
+                drive->unkC = 0x10;
+                ret = 0x802110A0;
+                break;
+            }
+            if (key == 9 && sense[12] == 5) {
+                ret = 0x80211009;
+                break;
+            }
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00003800);
+#endif
 #endif
 
 #if FW_VERSION == 100
