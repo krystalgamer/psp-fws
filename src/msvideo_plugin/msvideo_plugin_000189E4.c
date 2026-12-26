@@ -1483,9 +1483,67 @@ Arr_000208C0::~Arr_000208C0() {
 }
 
 #if FW_VERSION == 100
+struct MsvCamera {
+    u8 pad[0x454];
+    paf::SurfaceRCPtr<paf::Surface> surface;
+};
+/* decoded picture: the planes are in the ME's memory */
+struct MsvPicture {
+    u8 pad00[0x30];
+    u32 width;
+    u32 height;
+    u8 pad38[0x1C];
+    u32 y;
+    u32 u;
+    u32 v;
+};
+struct MsvPictureItem {
+    u8 pad00[0x10];
+    MsvPicture *pic;
+};
+struct MsvPictureSlot {
+    MsvPictureItem *item;
+    s32 unk04;
+    s32 state;
+};
+/* the widget that shows the movie */
+class MsvMovieWidget : public paf::PhWidget {
+public:
+    u8 pad330[0x338 - sizeof(paf::PhWidget)];
+    s32 zoomMode;
+    bool zoomDirty;
+    u8 pad33D[7];
+    MsvPictureSlot slot;
+};
+/* draws the movie, its black borders and the last picture (same object as Obj1AD68 / Class_00048360) */
+class MsvMovieRenderer {
+public:
+    void *vt0;
+    MsvMovieWidget *widget;
+    u8 pad08[0x28];
+    vec4 size;
+    paf::PhSPrim prims[6]; /* 0: movie, 1-4: borders, 5: last picture */
+    u32 width;
+    u32 height;
+    s32 unk4C8;
+    Rc2888_E7B0 *frame;
+    paf::SurfaceRCPtr<paf::Surface> back;
+    bool backValid;
+    inline void DrawSprite(s32 n) {
+        paf::PhWidget *w = widget;
+        vec4 col = w->color;
+        col.w *= w->metaAlpha;
+        prims[n].Sprite(w, 480, 272, col);
+    }
+    void Method_1B858();
+    void Method_1C260();
+    void Method_1C384();
+};
+#endif
+
+#if FW_VERSION == 100
 extern char D_00048360[];
-struct Obj1B7A4;
-extern "C" s32 func_0001B7A4(Obj1B7A4 *);
+extern "C" s32 func_0001B7A4(MsvMovieRenderer *);
 extern "C" void sceMpegBaseCscInit(s32);
 
 struct Render1AD68 {
@@ -1536,7 +1594,7 @@ static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32
     func_00002868(&self->rc4D0, 0);
     self->unk4D4 = 0;
     func_00002868(&self->rc4D8, 0);
-    func_0001B7A4((Obj1B7A4 *)self);
+    func_0001B7A4((MsvMovieRenderer *)self);
     void *surf = operator new(0x78);
     new (surf) paf::Surface(0x200, 0xF0, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_0000E7B0((s32)&self->rc4CC, (s32)surf);
@@ -1598,13 +1656,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
 
 
 #if FW_VERSION == 100
-struct Obj1B7A4 {
-    u8 pad0[0x400];
-    paf::PhSPrim prim;
-};
-extern "C" s32 func_0001B7A4(Obj1B7A4 *arg0) {
-    arg0->prim.SetStyle(0x12, vec4(480.0f, 272.0f, 0.0f, 1.0f));
-    arg0->prim.SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+extern "C" s32 func_0001B7A4(MsvMovieRenderer *arg0) {
+    arg0->prims[5].SetStyle(0x12, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+    arg0->prims[5].SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     return 1;
 }
 #else
@@ -1618,37 +1672,228 @@ void func_0001B834(VideoStateObj *arg0, VideoQuad4 *arg1) {
     arg0->unk3C = arg1->w[3];
 }
 
+#if FW_VERSION == 100
+struct SceMpegBaseCscParam {
+    s32 bufferHeight16;
+    s32 bufferWidth16;
+    s32 unk08;
+    s32 unk0C;
+    u8 *y;
+    u8 *y2;
+    u8 *cr;
+    u8 *cb;
+    u8 *cr2;
+    u8 *cb2;
+    s32 height;
+    s32 width;
+};
+extern "C" {
+s32 sceMpegBaseCscVme(void *, void *, s32, SceMpegBaseCscParam *);
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+extern const char D_00063F88[];
+}
+
+/* texture rectangle of a primitive, in texels */
+#define SET_PRIM_UV(prim, px, py, pw, ph) \
+    { \
+        vec4 *uv = &(prim).uv; \
+        paf::Surface *t = (paf::Surface *) (prim).tex; \
+        float invW = 1.0f / (float) t->width; \
+        float invH = 1.0f / (float) t->height; \
+        uv->x = (px) * invW; \
+        uv->y = (py) * invH; \
+        uv->z = (pw) * invW; \
+        uv->w = (ph) * invH; \
+    }
+
+/* draw the current picture; without one, a black screen or the copy of the last picture */
+void MsvMovieRenderer::Method_1B858() {
+    if (widget == NULL) {
+        return;
+    }
+    s32 pri = sceKernelGetThreadCurrentPriority();
+    if (pri > 0) {
+        if (sceKernelChangeThreadPriority(0, 0x10) != 0) {
+            pri = 0;
+        }
+    }
+    if (widget->vIsInherit((const char *) D_000495C8) != 0) {
+        MsvMovieWidget *scr = widget;
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        scr->DoCallBack(0x80002, &ev);
+        MsvPictureSlot *slot = &scr->slot;
+        if (slot == NULL || slot->state == 2) {
+            func_0000E7B0((s32) &prims[0].tex, 0);
+            prims[0].SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            prims[0].SetStyle(0x12, size);
+            prims[0].Render(widget, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            Method_1C384();
+        } else {
+            MsvPictureItem *item = slot->item;
+            bool dirty = scr->zoomDirty;
+            bool changed = false;
+            MsvPicture *pic;
+            if (item != 0 && (pic = item->pic) != 0) {
+                if (pic->width != width || pic->height != height) {
+                    width = pic->width;
+                    changed = true;
+                    height = pic->height;
+                    unk4C8 = 0;
+                }
+            }
+            if (dirty || changed) {
+                if (width == 320 && height == 240) {
+                    switch (scr->zoomMode) {
+                    case 0:
+                    default:
+                        size.x = 360.0f;
+                        size.y = 270.0f;
+                        break;
+                    case 1:
+                        size.x = 480.0f;
+                        size.y = 360.0f;
+                        break;
+                    case 2:
+                        size.x = 480.0f;
+                        size.y = 270.0f;
+                        break;
+                    case 3:
+                        size.x = 320.0f;
+                        size.y = 240.0f;
+                        break;
+                    }
+                } else if (width == 160 && height == 112) {
+                    switch (scr->zoomMode) {
+                    case 0:
+                    default:
+                        size.x = 380.0f;
+                        size.y = 266.0f;
+                        break;
+                    case 1:
+                        size.x = 480.0f;
+                        size.y = 336.0f;
+                        break;
+                    case 2:
+                        size.x = 480.0f;
+                        size.y = 270.0f;
+                        break;
+                    case 3:
+                        size.x = 160.0f;
+                        size.y = 112.0f;
+                        break;
+                    }
+                } else {
+                    size.x = 480.0f;
+                    size.y = 270.0f;
+                }
+                ((void (*)(MsvMovieWidget *, s32, s32, s32)) func_0000D944)(scr, width, height, unk4C8);
+                prims[1].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+                prims[2].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+                prims[3].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+                prims[4].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+                prims[1].SetStyle(0x10, vec4(0.0f, (size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+                prims[2].SetStyle(0x10, vec4(0.0f, -(size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+                prims[3].SetStyle(0x10, vec4((size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+                prims[4].SetStyle(0x10, vec4(-(size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+                vec4 black(0.0f, 0.0f, 0.0f, widget->metaAlpha);
+                prims[1].Render(widget, black);
+                prims[2].Render(widget, black);
+                prims[3].Render(widget, black);
+                prims[4].Render(widget, black);
+            }
+            SceMpegBaseCscParam csc;
+            if (item == NULL || slot->state == 3) {
+                Method_1C384();
+                MsvCamera *cam = (MsvCamera *) ((paf::PhScene *) widget->unk1D0)->GetCamera(0);
+                paf::SurfaceRCPtr<paf::Surface> surf(cam->surface);
+                if (backValid) {
+                    paf::SurfaceRCPtr<paf::Surface> *src = &back;
+                    if (src->ptr != NULL) {
+                        if (widget->metaAlpha == 1.0f) {
+                            func_0001C3F4(0);
+                            paf::Surface *s = surf.ptr;
+                            s->Copy(s->GetActivePage((paf::Surface::PageMode) 1), *src, 0);
+                        } else {
+                            func_0000E7B0((s32) &prims[5].tex, *(Rc2888_E7B0 **) src);
+                            prims[5].render->SetStyle(7, 0x10);
+                            s32 u = 0;
+                            prims[5].SetStyle(0x12, vec4(60.0f, 272.0f, 0.0f, 1.0f));
+                            float x = -210.0f;
+                            for (s32 i = 0; i < 8; i++) {
+                                SET_PRIM_UV(prims[5], (float) u, 0.0f, 60.0f, 272.0f);
+                                prims[5].SetStyle(0x10, vec4(x, 0.0f, 0.0f, 1.0f));
+                                DrawSprite(5);
+                                u += 60;
+                                x += 60.0f;
+                            }
+                        }
+                    }
+                }
+            } else {
+                pic = item->pic;
+                prims[0].render->SetStyle(7, 0x11);
+                csc.bufferWidth16 = (pic->width >> 4) + 2;
+                csc.bufferHeight16 = pic->height >> 4;
+                csc.unk08 = 0;
+                csc.unk0C = 1;
+                vec4 quarter(size.x * 0.25f, size.y, size.z, 1.0f);
+                prims[0].SetStyle(0x12, quarter);
+                func_0000E7B0((s32) &prims[0].tex, frame);
+                u32 w = pic->width;
+                u32 h = pic->height;
+                paf::Surface *tex = (paf::Surface *) prims[0].tex;
+                vec4 pos(prims[0].pos);
+                /* lines are 32 (luma) and 16 (chroma) bytes longer than the picture; the second set of planes starts half way down */
+                u32 luma = (w + 0x20) * (h >> 1);
+                u32 chroma = ((w >> 1) + 0x10) * (h >> 2);
+                csc.y = (u8 *) pic->y;
+                csc.cr = (u8 *) pic->u;
+                csc.cb = (u8 *) pic->v;
+                csc.y2 = csc.y + luma;
+                csc.cr2 = csc.cr + chroma;
+                csc.cb2 = csc.cb + chroma;
+                u8 *dst = (u8 *) tex->Lock();
+                s32 r = sceMpegBaseCscVme(dst, dst + ((pic->height >> 1) << 11), 0x200, &csc);
+                if (r != 0) {
+                    sce_paf_private_printf((M2C_UNK *) D_00063F88, r);
+                }
+                ((paf::Surface *) prims[0].tex)->Unlock();
+                s32 strip = pic->width >> 2;
+                pos.x = -prims[0].size.x * 0.5f * 3.0f;
+                s32 u = 0;
+                for (s32 i = 0; i < 4; i++) {
+                    prims[0].SetStyle(0x10, pos);
+                    SET_PRIM_UV(prims[0], (float) u, 0.0f, (float) strip, (float) (s32) pic->height);
+                    DrawSprite(0);
+                    pos.x += prims[0].size.x;
+                    u += strip;
+                }
+                func_0001C3F4(0);
+                Method_1C384();
+                Method_1C260();
+            }
+        }
+    }
+    if (pri > 0) {
+        sceKernelChangeThreadPriority(0, pri);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B858);
+#endif
 
 #if FW_VERSION == 100
-struct Cam1C260 {
-    u8 pad[0x454];
-    paf::SurfaceRCPtr<paf::Surface> surf454;
-};
-struct Scene1C260 {
-    u8 pad[0x1D0];
-    paf::PhScene *scene;
-    u8 pad1D4[0x34];
-    float f208;
-};
-struct Obj1C260 {
-    s32 f0;
-    Scene1C260 *f4;
-    u8 pad8[0x4C8];
-    paf::Surface *surf4D0;
-    u8 f4D4;
-    void Method_1C260();
-};
-
-void Obj1C260::Method_1C260() {
-    Cam1C260 *cam = (Cam1C260 *)this->f4->scene->GetCamera(0);
-    paf::SurfaceRCPtr<paf::Surface> rc(cam->surf454);
+/* keep a copy of the page on screen, to be shown while the next movie is opened */
+void MsvMovieRenderer::Method_1C260() {
+    MsvCamera *cam = (MsvCamera *) ((paf::PhScene *) widget->unk1D0)->GetCamera(0);
+    paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
-        paf::Surface *dst = this->surf4D0;
-        if (dst != 0 && this->f4->f208 == 1.0f) {
+        paf::Surface *dst = back.ptr;
+        if (dst != 0 && widget->metaAlpha == 1.0f) {
             s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, rc, page);
-            this->f4D4 = 1;
+            backValid = 1;
         }
     }
 }
@@ -1668,8 +1913,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C340);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0001C384(s32 *a0) {
-    paf::PhHandler *h = (paf::PhHandler *)a0[1];
+void MsvMovieRenderer::Method_1C384() {
+    paf::PhHandler *h = widget;
     if (h) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         h->DoCallBack(0x80003, &ev);
