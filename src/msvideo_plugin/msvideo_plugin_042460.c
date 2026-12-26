@@ -1254,7 +1254,21 @@ s32 func_000363D4(s32 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000363D4);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00044230(u32 *pos, s32 delta);
+
+s32 func_00044230(u32 *pos, s32 delta) {
+    if (delta >= 0) {
+        u32 next = *pos + delta;
+        if (next < *pos) return 0x500E;
+        *pos = next;
+    } else {
+        if (*pos < (u32)-delta) return 0x500D;
+        *pos += delta;
+    }
+    return 0;
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00044230);
 #endif
 
