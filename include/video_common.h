@@ -956,4 +956,29 @@ typedef struct MsvPoolPair {
     MsvPoolQueue q1;
 } MsvPoolPair;
 
+/* one decoded audio block waiting for the output thread (Class_00044F70 of
+ * video_plugin, Class_00064B30 of msvideo_plugin) */
+typedef struct AvOutBlock {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[2];
+    long unk04;
+    s32 unk08;
+    s32 unk0C;
+    void *data;                 /* 0x10: passed to vshVaudioOutputBlocking */
+    u8 pad14[0xC];
+    s32 unk20;
+    struct AvOutBlock *next;    /* 0x24 */
+} AvOutBlock;
+
+/* what the output thread's observers are told about the head block */
+typedef struct AvOutEvent {
+    long unk00;                 /* AvOutBlock.unk04 */
+    s32 unk04;                  /* AvOutBlock.unk0C */
+    s32 unk08;                  /* AvOutBlock.unk20 */
+    s32 unk0C;                  /* AvOutBlock.unk08 */
+    u8 unk10;
+    u8 unk11;
+} AvOutEvent;
+
 #endif /* VIDEO_COMMON_H */

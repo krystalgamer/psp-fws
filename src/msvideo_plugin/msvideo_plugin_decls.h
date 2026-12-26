@@ -187,7 +187,6 @@ class CMutex {
 public:
     void Lock();
     void Unlock();
-    s32 Method_247F4(s32 a1);
     s32 Method_24940(s32 a, s32 v);
     s32 Method_2499C(s32 key);
     u8 unk0[8];
@@ -1115,6 +1114,10 @@ public:
     Class_000644E8(const char *);
 #endif
     virtual ~Class_000644E8();
+#if FW_VERSION == 100
+    void Lock();
+    void Unlock();
+#endif
 };
 #endif
 
@@ -1188,6 +1191,7 @@ public:
     Cx_00064AD8(const char *s) : Class_000644E8(s) {}
     virtual ~Cx_00064AD8() {}
     virtual void key();
+    s32 Method_247F4(s32 a1);
 };
 
 class Class_00048C70 : public Class_00064400, public Class_00064420 {
@@ -1217,7 +1221,7 @@ class Class_00064B30 : public Class_00064400, public Class_00064420 {
 public:
     u32 m3C;
     s32 GetErr() const { return (s32)m3C; }
-    u32 m40;
+    MsvQueOwner_18700 *m40;
     Class_000644E8 m44;
     Class_000644E8 m4C;
     Class_000493E0 m54;
@@ -1231,13 +1235,14 @@ public:
     volatile u32 m70;
     volatile u32 m74;
     volatile u32 m78;
-    u32 m7C;
-    u32 m80;
-    u32 *m84;
+    AvOutBlock *m7C;
+    AvOutBlock *m80;
+    AvOutBlock **m84;
     Cx_00064AD8 m88;
     Class_00064B30();
     virtual ~Class_00064B30();
     virtual void vf5();
+    s32 Method_21C34(s32 count);
 };
 
 extern "C" void sce_paf_private_free(void *);
@@ -6091,6 +6096,7 @@ extern s32 D_0004E4DC;
 #endif
 extern s32 D_0004E4F8;
 extern s32 D_0004E510;
+extern s32 D_0004E514;
 extern s32 D_0004E518;
 extern s32 D_0004E51C;
 extern s32 D_0004E520;

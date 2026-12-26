@@ -2886,6 +2886,7 @@
     "D_0004E4DC": "#ifdef __cplusplus\nextern MsvObj19E38 *D_0004E4DC;\n#else\nextern s32 D_0004E4DC;\n#endif",
     "D_0004E4F8": "extern s32 D_0004E4F8;",
     "D_0004E510": "extern s32 D_0004E510;",
+    "D_0004E514": "extern s32 D_0004E514;",
     "D_0004E518": "extern s32 D_0004E518;",
     "D_0004E51C": "extern s32 D_0004E51C;",
     "D_0004E520": "extern s32 D_0004E520;",

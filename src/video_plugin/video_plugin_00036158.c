@@ -104,7 +104,56 @@ s32 func_00036410(VideoStateObj *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+// symbol: func_00036454
+
+s32 Class_00044F70::Method_36454(s32 count) {
+    m44.Lock();
+    if (m64 == 3 || m64 == 0) {
+        m64 = 4;
+    }
+    if (m64 == 1 || m64 == 4 || m64 == 2) {
+        while (count != 0) {
+            AvOutBlock *block = m80;
+            if (block == NULL) {
+                break;
+            }
+            count--;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m40->Post_00035A34((s32)block);
+            D_00046388++;
+        }
+        if (m7C != NULL) {
+            m40->Post_00035A34((s32)m7C);
+            m7C = NULL;
+        }
+        s32 n = count;
+        if (n != 0) {
+            m6C = n;
+        } else {
+            n = 1; /* reused as the flag value: reproduces the original source */
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event;
+                event.unk00 = head->unk04;
+                event.unk04 = head->unk0C;
+                event.unk08 = head->unk20;
+                event.unk0C = head->unk08;
+                event.unk10 = n;
+                event.unk11 = n;
+                m88.Method_2BF9C((s32)&event);
+            }
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036454);
+#endif
 
 s32 func_000365B8(VideoStateObj *arg0) {
     arg0->unk74 = 0;

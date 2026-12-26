@@ -162,7 +162,56 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+// symbol: func_00021C34
+
+s32 Class_00064B30::Method_21C34(s32 count) {
+    m44.Lock();
+    if (m64 == 3 || m64 == 0) {
+        m64 = 4;
+    }
+    if (m64 == 1 || m64 == 4 || m64 == 2) {
+        while (count != 0) {
+            AvOutBlock *block = m80;
+            if (block == NULL) {
+                break;
+            }
+            count--;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m40->Post_000234EC((s32)block);
+            D_0004E514++;
+        }
+        if (m7C != NULL) {
+            m40->Post_000234EC((s32)m7C);
+            m7C = NULL;
+        }
+        s32 n = count;
+        if (n != 0) {
+            m6C = n;
+        } else {
+            n = 1; /* reused as the flag value: reproduces the original source */
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event;
+                event.unk00 = head->unk04;
+                event.unk04 = head->unk0C;
+                event.unk08 = head->unk20;
+                event.unk0C = head->unk08;
+                event.unk10 = n;
+                event.unk11 = n;
+                m88.Method_247F4((s32)&event);
+            }
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021C34);
+#endif
 
 s32 func_00021D98(MsvWorkerA *arg0) {
     arg0->unk3C = 0;
