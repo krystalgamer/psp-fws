@@ -6188,7 +6188,7 @@ void func_00033930(s32 **arg0);
 void func_00033940(s32 **arg0);
 void func_00033950(s32 **arg0);
 void func_00033960(s32 **arg0);
-s32 func_00033DB0(s32, s32, s32);
+s32 func_00033DB0(const char *, const u32 *, s32);
 s32 func_000341D8(s32, s32);
 void func_00034244(void *arg0);
 void func_0003426C(M2C_UNK **arg0);

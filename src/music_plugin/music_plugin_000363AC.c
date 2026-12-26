@@ -1179,7 +1179,7 @@ void func_000414C4(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = ((u8 *)arg0) + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000363AC", D_00063FF8);
@@ -1228,7 +1228,7 @@ void func_00042010(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = ((u8 *)arg0) + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0004203C);
@@ -1314,7 +1314,7 @@ void func_00041044(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = (void *)arg0->unk10;
-    func_00033DB0((s32) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), arg1, arg2);
+    func_00033DB0((const char *) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), (const u32 *) arg1, arg2);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000363AC", D_00063990);
@@ -1364,7 +1364,7 @@ void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = (void *)arg0->unk10;
-    func_00033DB0((s32) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), arg1, arg2);
+    func_00033DB0((const char *) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), (const u32 *) arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041B84);
@@ -1543,7 +1543,7 @@ void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = ((u8 *)arg0) + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003DDC0);
@@ -1596,7 +1596,7 @@ void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = (u8 *)arg0 + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 #endif
 

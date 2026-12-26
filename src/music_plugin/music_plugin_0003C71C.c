@@ -455,7 +455,7 @@ void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = ((u8 *)arg0) + 0x14;
     }
-    func_00033DB0((s32) var_a0, arg1, arg2);
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 
 struct S_3DDC0 {
@@ -477,7 +477,7 @@ s32 S_3DDC0::Method_3DDC0(s32 a1, s32 a2) {
     Path_3DDC0 path(p->p10 ? p->p10 : p->buf14);
     void *f = func_0001B66C(&path, "/HIFI/PBLIST.MSF");
     if (f == 0) return 0x8000FFFF;
-    return func_00033DB0((s32) f, a1, a2);
+    return func_00033DB0((const char *) f, (const u32 *) a1, a2);
 }
 #endif
 
@@ -741,7 +741,7 @@ s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     if (var_a0 == NULL) {
         var_a0 = (u8 *)arg0 + 0x14;
     }
-    return func_00033DB0((s32) var_a0, arg1, arg2);
+    return func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 
 s32 func_0003E870(const char *arg0) {
