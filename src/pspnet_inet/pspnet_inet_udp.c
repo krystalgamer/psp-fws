@@ -1154,7 +1154,7 @@ union syn_cache_sa { struct sockaddr sa; struct sockaddr_in sin; };
 /* NetBSD 1.5 tcp_input() (netbsd-1-5 branch, September 2002), IPv4 only. SCE's build has no RST rate limit,
    no log() and no tcp_trace(); D_0002E8E4 is tcprexmtthresh, D_000302E4 tcp_log_refused,
    func_000046A8 sohasoutofband(), func_00005AB8 socantrcvmore(), func_0002CC40 a local strcpy() */
-void func_0001D85C(struct mbuf *m, ...) {
+void tcp_input(struct mbuf *m, ...) {
 	s32 proto;
 	struct tcphdr *th;
 	struct ip *ip;
