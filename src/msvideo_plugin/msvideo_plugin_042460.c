@@ -5725,7 +5725,53 @@ extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32 idx_, u32 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BBA8);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+static inline bool RangeHas(Base3BB74 *base, u32 time) {
+    u32 t = base->startTime8;
+    u32 len = base->totalTimeC;
+    s32 after = time >= t;
+    t = t + len;
+    return after && time < t;
+}
+
+extern "C" s32 func_0004BC84(Track3BB74 *track, u32 time, s32 load) {
+    /* Rule 13: v holds the range pointer for the NULL test, then the range length (only matching form found) */
+    s32 v = (s32) track->base108;
+    Base3BB74 *base = track->base108;
+    if (v == 0) {
+        return 7;
+    }
+    if (base->eof24 == 1 && time >= base->endTime2C) {
+        return 0x2005;
+    }
+    u32 t = base->startTime8;
+    v = base->totalTimeC;
+    s32 before = time < t;
+    s32 after = time >= t;
+    t = t + v;
+    if (after && time < t) {
+        return 0;
+    }
+    if (!load) {
+        return 2;
+    }
+    if (before) {
+        func_0003AF68((Obj3AF68 *)track);
+    }
+    while (1) {
+        if (RangeHas(track->base108, time)) {
+            return 0;
+        }
+        s32 r = func_0003BB74(track);
+        if (r != 0) {
+            if (r == 0x5010) {
+                return 0x2005;
+            }
+            return r;
+        }
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BC84);
 #endif
 
@@ -6105,7 +6151,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C3B4);
 #if FW_VERSION == 100
 struct P108_3DE90 { u8 pad0[0x38]; u32 w38; };
 struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; s32 Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5); };
-extern "C" s32 func_0004BC84(void *, u32, s32);
 
 s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     S_3DE90 *self = this;
@@ -6115,7 +6160,7 @@ s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     if (a1 < self->p108->w38) {
         return 0x2005;
     }
-    s32 r = func_0004BC84(self, a1, a5);
+    s32 r = func_0004BC84((Track3BB74 *)self, a1, a5);
     if (r != 0) {
         return r;
     }
