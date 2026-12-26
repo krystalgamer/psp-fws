@@ -333,10 +333,18 @@ public:
 /* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
 class Class_0005CF48 : public Class_0005CF20 {
 public:
-    u8 pad5C[0x20];
+    u8 pad5C[0x10];
+    s32 *unk6C; /* tracks (func_0001A66C) */
+    u32 unk70; /* number of tracks */
+    s32 unk74;
+    s32 unk78;
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
+    virtual s32 Virtual30();
+    virtual s32 Virtual34();
+    virtual s32 Virtual38();
+    virtual s32 Virtual3C();
 };
 #endif
 
@@ -2049,6 +2057,9 @@ public:
 class Class_00062130_b3 : public Class_00062E20 {
 public:
     virtual ~Class_00062130_b3();
+#if FW_VERSION == 100
+    s32 Method_32768(s32 flags);
+#endif
 };
 #endif
 

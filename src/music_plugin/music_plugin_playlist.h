@@ -33,9 +33,7 @@ struct TrackIdAlloc {
 struct TrackIds {
     Arr_00013558 arr;
     s32 unkC;
-    TrackIds(const TrackIdAlloc &a = TrackIdAlloc()) {
-        ((void (*)(void *, const TrackIdAlloc &)) func_00013548)(this, a);
-    }
+    TrackIds(const TrackIdAlloc &a = TrackIdAlloc());
     const s32 *At(s32 i) const {
         return (const s32 *) arr.data + i;
     }
