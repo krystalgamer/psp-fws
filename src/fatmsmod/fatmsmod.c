@@ -2093,7 +2093,60 @@ s32 func_00001834(u32 attr) {
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DA0);
 #endif
 
+#if FW_VERSION < 150
+s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dir) {
+    PfDirInfo *info = &priv->info;
+    char *name;
+    s32 len;
+    s32 ret;
+    s32 mode;
+    u32 size;
+
+    /* both arms are written out in full; the compiler merges them */
+    if (info->longName[0] == '\0') {
+        name = info->shortName;
+        len = strlen(name);
+        if (len >= 0x100) {
+            return -1;
+        }
+        strncpy(dir->d_name, name, len + 1);
+    } else {
+        name = info->longName;
+        len = strlen(name);
+        if (len >= 0x100) {
+            return -1;
+        }
+        strncpy(dir->d_name, name, len + 1);
+    }
+    if (dir->d_private != NULL) {
+        strncpy((char *)dir->d_private, info->shortName, 13);
+        strncpy((char *)dir->d_private + 13, info->longName, 256);
+    }
+    dir->d_stat.st_attr = info->attr;
+    mode = func_00001834(dir->d_stat.st_attr);
+    size = info->size;
+    dir->d_stat.st_mode = mode;
+    dir->d_stat.st_size = size;
+    ret = (info->mdate << 16) | info->mtime;
+    ret = sceRtcSetDosTime(&dir->d_stat.st_mtime, ret);
+    if (ret < 0) {
+        return -1;
+    }
+    ret = (info->cdate << 16) | info->ctime;
+    ret = sceRtcSetDosTime(&dir->d_stat.st_ctime, ret);
+    if (ret < 0) {
+        return -1;
+    }
+    ret = info->adate << 16;
+    ret = sceRtcSetDosTime(&dir->d_stat.st_atime, ret);
+    if (ret < 0) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DCC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001EA4);

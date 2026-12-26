@@ -1172,7 +1172,8 @@ s32 func_00007F24(u32 *stat, u32 *out) {
 
 /* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
    depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
-   the fixed-timeout commands jump to it. */
+   the fixed-timeout commands jump to it. The 30-second alarm call is written twice, once per failing condition: reproduces
+   the original source. */
 s32 func_0000A630(s32 cmd, s32 a2) {
     u32 unk;
     u32 outBits;
