@@ -1297,22 +1297,6 @@ public:
     virtual void v24();
 };
 #if FW_VERSION == 100
-/* a registered callback: function, two arguments of its owner */
-struct VidCallback {
-    void (*fn)(s32, s32, void *);
-    s32 a4;
-    s32 a8;
-};
-/* what Method_37A98 hands to the caller; state: 0 = new picture, 1 = last one, 2 = nothing decoded, 3 = nothing due */
-enum VidFrameState { VID_FRAME_NEW, VID_FRAME_LAST, VID_FRAME_NONE, VID_FRAME_WAIT };
-struct VidFrame {
-    s32 unk00;                  /* AvPicNode.unk2C */
-    AvSyncNode *node;
-    long unk08;                 /* AvPicNode.unk30 */
-    VidFrameState state;
-};
-/* m60 of the player; 1 and 2 are the two paused states */
-enum VidPlayState { VID_PLAYING, VID_PAUSED_1, VID_PAUSED_2, VID_STOPPED };
 struct Class_00043250_Sub {
     u8 pad00[0x40];
     Class_00043B98 *m40;
