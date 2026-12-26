@@ -177,7 +177,7 @@ typedef struct {
 #endif
     s32 unk24;
     s32 unk28;
-    u8 pad2C[4];
+    u32 unk2C;
     s32 unk30;
     u8 pad34[4];
     s32 unk38;
