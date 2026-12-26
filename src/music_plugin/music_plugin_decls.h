@@ -6407,8 +6407,9 @@ s32 func_000415D4(s32 arg0);
 s32 func_000415EC(u32 arg0);
 s32 func_00041604(s32 arg0);
 s32 func_0004161C(u32 arg0);
-M2C_UNK func_00041634(s32);
-M2C_UNK func_000416E0(s32);
+s32 func_00041634(s32);
+s32 func_000416E0(s32);
+s32 func_00041A1C(u32 hdrA, u32 hdrB);
 #if FW_VERSION == 100
 s32 func_0004178C(u32 arg0);
 #endif
@@ -6421,7 +6422,7 @@ void func_00041A60(MusicFlagObj *arg0);
 void func_00041A6C(MusicFlagObj *arg0);
 void func_00041A78(void);
 void func_00041A80(s32 arg0);
-void func_00041AE4(s32 *arg0);
+s32 func_00041AE4(s32 *arg0);
 s32 func_00041B00(s32 *arg0);
 void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00041BDC(s32 arg0);

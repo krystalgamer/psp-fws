@@ -1983,8 +1983,8 @@ void func_00041A80(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041A88);
 
-void func_00041AE4(s32 *arg0) {
-    func_00041634(*arg0);
+s32 func_00041AE4(s32 *arg0) {
+    return func_00041634(*arg0);
 }
 
 s32 func_00041B00(s32 *arg0) {
