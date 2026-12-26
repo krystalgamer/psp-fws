@@ -4972,93 +4972,78 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009A68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00009DA0(SceHttpHdrNode *arg0) {
-    void **p = arg0;
-
-    if (p[4] != NULL) {
-        _sceHttpFreeInternal(p[4]);
-        p[4] = NULL;
+void func_00009DA0(SceHttpCookieEntry *cookie) {
+    if (cookie->comment != NULL) {
+        _sceHttpFreeInternal(cookie->comment);
+        cookie->comment = NULL;
     }
-    if (p[5] != NULL) {
-        _sceHttpFreeInternal(p[5]);
-        p[5] = NULL;
+    if (cookie->comment_url != NULL) {
+        _sceHttpFreeInternal(cookie->comment_url);
+        cookie->comment_url = NULL;
     }
-    if (p[2] != NULL) {
-        _sceHttpFreeInternal(p[2]);
-        p[2] = NULL;
+    if (cookie->domain != NULL) {
+        _sceHttpFreeInternal(cookie->domain);
+        cookie->domain = NULL;
     }
-    if (p[0] != NULL) {
-        _sceHttpFreeInternal(p[0]);
-        p[0] = NULL;
+    if (cookie->name != NULL) {
+        _sceHttpFreeInternal(cookie->name);
+        cookie->name = NULL;
     }
-    if (p[3] != NULL) {
-        _sceHttpFreeInternal(p[3]);
-        p[3] = NULL;
+    if (cookie->path != NULL) {
+        _sceHttpFreeInternal(cookie->path);
+        cookie->path = NULL;
     }
-    if (p[1] != NULL) {
-        _sceHttpFreeInternal(p[1]);
-        p[1] = NULL;
+    if (cookie->value != NULL) {
+        _sceHttpFreeInternal(cookie->value);
+        cookie->value = NULL;
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009DA0(SceHttpHdrNode *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-
-    temp_a0 = arg0->unk10;
-    if (temp_a0 != 0) {
-        func_00006388(temp_a0);
-        arg0->unk10 = 0;
+void func_00009DA0(SceHttpCookieEntry *cookie) {
+    if (cookie->comment != NULL) {
+        func_00006388(cookie->comment);
+        cookie->comment = NULL;
     }
-    temp_a0_2 = arg0->unk14;
-    if (temp_a0_2 != 0) {
-        func_00006388(temp_a0_2);
-        arg0->unk14 = 0;
+    if (cookie->comment_url != NULL) {
+        func_00006388(cookie->comment_url);
+        cookie->comment_url = NULL;
     }
-    temp_a0_3 = (s32)arg0->next;
-    if (temp_a0_3 != 0) {
-        func_00006388(temp_a0_3);
-        arg0->next = 0;
+    if (cookie->domain != NULL) {
+        func_00006388(cookie->domain);
+        cookie->domain = NULL;
     }
-    temp_a0_4 = arg0->unk0;
-    if (temp_a0_4 != 0) {
-        func_00006388(temp_a0_4);
-        arg0->unk0 = 0;
+    if (cookie->name != NULL) {
+        func_00006388(cookie->name);
+        cookie->name = NULL;
     }
-    temp_a0_5 = arg0->unkC;
-    if (temp_a0_5 != 0) {
-        func_00006388(temp_a0_5);
-        arg0->unkC = 0;
+    if (cookie->path != NULL) {
+        func_00006388(cookie->path);
+        cookie->path = NULL;
     }
-    temp_a0_6 = arg0->unk4;
-    if (temp_a0_6 != 0) {
-        func_00006388(temp_a0_6);
-        arg0->unk4 = 0;
+    if (cookie->value != NULL) {
+        func_00006388(cookie->value);
+        cookie->value = NULL;
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00009E68(SceHttpsUnkGroup *g) {
-    SceHttpsUnkGroup *gnext;
-    SceHttpsUnkItem *item;
-    SceHttpsUnkItem *next;
+void func_00009E68(SceHttpCookieDomain *g) {
+    SceHttpCookieDomain *gnext;
+    SceHttpCookieEntry *item;
+    SceHttpCookieEntry *next;
 
     while (g != NULL) {
-        item = g->items;
+        item = g->cookies;
         while (item != NULL) {
             func_00009DA0(item);
             next = item->next;
             _sceHttpFreeInternal(item);
             item = next;
         }
-        _sceHttpFreeInternal(g->buf0C);
+        _sceHttpFreeInternal(g->domain);
         gnext = g->next;
         _sceHttpFreeInternal(g);
         g = gnext;
@@ -5067,20 +5052,20 @@ void func_00009E68(SceHttpsUnkGroup *g) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009E68(SceHttpsUnkGroup *g) {
-    SceHttpsUnkGroup *gnext;
-    SceHttpsUnkItem *item;
-    SceHttpsUnkItem *next;
+void func_00009E68(SceHttpCookieDomain *g) {
+    SceHttpCookieDomain *gnext;
+    SceHttpCookieEntry *item;
+    SceHttpCookieEntry *next;
 
     while (g != NULL) {
-        item = g->items;
+        item = g->cookies;
         while (item != NULL) {
             func_00009DA0(item);
             next = item->next;
             func_00006388(item);
             item = next;
         }
-        func_00006388(g->buf0C);
+        func_00006388(g->domain);
         gnext = g->next;
         func_00006388(g);
         g = gnext;

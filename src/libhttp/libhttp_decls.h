@@ -643,18 +643,30 @@ typedef struct {
     struct SceHttpMd5Entry *md5_table[16]; /* 0x1C, bucket = digest[0] >> 4 */
 } SceHttpGlobals;
 
-/* lists freed by func_00009E68 (https/cert side, 0xE0A0 in 1.00); meaning unknown */
-typedef struct SceHttpsUnkItem {
-    void *buf[6];           /* 0x00-0x14, freed by func_00009DA0 */
-    u8 unk18[0x48 - 0x18];
-    struct SceHttpsUnkItem *next; /* 0x48 */
-} SceHttpsUnkItem;
-typedef struct SceHttpsUnkGroup {
-    struct SceHttpsUnkGroup *next; /* 0x00 */
-    struct SceHttpsUnkGroup *prev; /* 0x04 */
-    SceHttpsUnkItem *items; /* 0x08 */
-    char *buf0C;            /* 0x0C domain */
-} SceHttpsUnkGroup;
+/* cookie jar (0xE0A0 in 1.00): one entry per domain, each with its list of cookies */
+typedef struct SceHttpCookieEntry {
+    char *name;         /* 0x00 */
+    char *value;        /* 0x04 */
+    char *domain;       /* 0x08 */
+    char *path;         /* 0x0C */
+    char *comment;      /* 0x10 */
+    char *comment_url;  /* 0x14 */
+    char *port;         /* 0x18 */
+    s32 secure;         /* 0x1C "secure" attribute given */
+    s32 unk20;          /* 0x20 */
+    s32 discard;        /* 0x24 */
+    u64 expires;        /* 0x28 */
+    s32 version;        /* 0x30 "Version" attribute */
+    u8 unk34[0x48 - 0x34];
+    struct SceHttpCookieEntry *next; /* 0x48 */
+    u8 unk4C[0x58 - 0x4C];
+} SceHttpCookieEntry;
+typedef struct SceHttpCookieDomain {
+    struct SceHttpCookieDomain *next; /* 0x00 */
+    struct SceHttpCookieDomain *prev; /* 0x04 */
+    SceHttpCookieEntry *cookies; /* 0x08 */
+    char *domain;           /* 0x0C */
+} SceHttpCookieDomain;
 
 /* WWW-Authenticate parse result (func_0000786C/func_00007918/func_000083B0, 0x3C bytes) */
 typedef struct {
@@ -732,7 +744,7 @@ extern s32 D_0000DD28;
 extern SceHttpTmpl D_0000DD2C;
 extern SceHttpConn D_0000DDB0;
 extern SceHttpReq D_0000DF18;
-extern SceHttpsUnkGroup *D_0000E0A0;
+extern SceHttpCookieDomain *D_0000E0A0;
 extern s32 D_0000E0A4; /* sceHttpsInit done */
 extern s32 D_0000E0A8; /* number of root certs */
 extern void **D_0000E0AC; /* root cert array (SSLCERT) */
@@ -828,9 +840,9 @@ int func_0000A67C(void *ssl, void **cert_out, void **key_out);
 extern const char D_0000DA48[];
 extern const char D_000173D0[];
 extern const char D_0001746C[];
-int func_00009A68(const u8 *val, SceSize val_len, void **out1, void **out2, void **out3);
-int func_00009460(void **cookie_out, void *a1, const unsigned char *a2, const unsigned char *a3, void *a4, void *a5);
-int func_00009EE0(SceHttpsUnkItem *cookie);
+int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *secure, int *discard);
+int func_00009460(SceHttpCookieEntry **out, _SceHttpReqHeaderList *list, const char *host, const char *reqPath, int secure, int discard);
+int func_00009EE0(SceHttpCookieEntry *cookie);
 int func_0000BED4(const char *a, const char *b, int len);
 M2C_UNK SSL_CTX_free(s32);
 M2C_UNK SSL_clear(s32);
@@ -923,11 +935,11 @@ void func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
 void func_00009A38(void);
 s32 func_00009ADC(void);
-void func_00009DA0(SceHttpHdrNode *arg0);
+void func_00009DA0(SceHttpCookieEntry *cookie);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00009E08(); /* CreateConnection core: (tmpl, host, scheme, 0, 0, port, keepalive, 0, 0) */
 #endif
-void func_00009E68(SceHttpsUnkGroup *g);
+void func_00009E68(SceHttpCookieDomain *g);
 s32 func_0000A02C(s32);
 void func_0000A08C(s32 arg0);
 s32 func_0000A0C0();
@@ -1088,24 +1100,6 @@ M2C_UNK sceRtcParseDateTime();
 M2C_UNK sceRtcTickAddSeconds();
 int sceUriBuild(char *out, SceSize *required, SceSize capacity, SceUriElement100 *elem, u32 option);
 int sceUriParse(SceUriElement100 *out, const unsigned char *src, void *pool, SceSize *required, SceSize capacity);
-typedef struct SceHttpCookieEntry {
-    char *name;         /* 0x00 */
-    char *value;        /* 0x04 */
-    char *domain;       /* 0x08 */
-    char *path;         /* 0x0C */
-    char *comment;      /* 0x10 */
-    char *comment_url;  /* 0x14 */
-    char *port;         /* 0x18 */
-    s32 version;        /* 0x1C */
-    s32 unk20;          /* 0x20 */
-    s32 secure;         /* 0x24 */
-    u64 expires;        /* 0x28 */
-    s32 max_age;        /* 0x30 */
-    u8 unk34[0x48 - 0x34];
-    struct SceHttpCookieEntry *next; /* 0x48 */
-    u8 unk4C[0x58 - 0x4C];
-} SceHttpCookieEntry;
-
 typedef struct SceHttpFlashCert {
     const char *pem;
     struct SceHttpFlashCert *next;
