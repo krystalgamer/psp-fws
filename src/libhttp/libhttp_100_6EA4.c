@@ -4,8 +4,6 @@
 #include "common.h"
 #include "libhttp_decls.h"
 
-/* library initialised: 1.00-1.03 read the global, 1.50+ call an accessor */
-
 #if FW_VERSION == 100
 void func_00006EA4(const char *key, const char *value) {
     SceHttpMd5Entry *entry;
@@ -898,7 +896,7 @@ void func_000050F4(void *arg0) {
 }
 
 int func_00008FB4(void **list, unsigned char *host) {
-    SceHttpsUnkGroup *cur = D_0000E0A0;
+    SceHttpCookieDomain *cur = D_0000E0A0;
     int ret;
 
     if (list == NULL) {
@@ -908,11 +906,11 @@ int func_00008FB4(void **list, unsigned char *host) {
     *list = NULL;
     while (cur != NULL) {
         SceSize hostLen = func_0000BE38((const char *)host);
-        SceSize domLen = func_0000BE38(cur->buf0C);
+        SceSize domLen = func_0000BE38(cur->domain);
         if (hostLen >= domLen) {
-            if (func_0000BC98(cur->buf0C, (const char *)(host + (hostLen - domLen))) == 0) {
+            if (func_0000BC98(cur->domain, (const char *)(host + (hostLen - domLen))) == 0) {
                 if (cur != NULL)
-                    *list = cur->items;
+                    *list = cur->cookies;
                 break;
             }
         }
@@ -1001,10 +999,10 @@ end:
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path) {
     const u8 *val;
     SceSize val_len;
-    void *list = NULL;
-    void *p2;
-    void *p3;
-    void *cookie;
+    _SceHttpReqHeaderList *list = NULL;
+    int secure;
+    int discard;
+    SceHttpCookieEntry *cookie;
     u32 pos = 0;
     int ret = 0;
 
@@ -1018,10 +1016,10 @@ int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigne
             }
         }
         pos += ret;
-        ret = func_00009A68(val, val_len, &list, &p2, &p3);
+        ret = func_00009A68(val, val_len, &list, &secure, &discard);
         if (ret < 0)
             break;
-        ret = func_00009460(&cookie, list, hostname, path, p2, p3);
+        ret = func_00009460(&cookie, list, (const char *)hostname, (const char *)path, secure, discard);
         if (ret < 0)
             break;
         if (cookie != NULL) {
@@ -1039,12 +1037,140 @@ int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigne
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00009460);
+/* frees a cookie list */
+static inline void freeCookies(SceHttpCookieEntry *cookie) {
+    SceHttpCookieEntry *next;
+
+    while (cookie != NULL) {
+        func_00009DA0(cookie);
+        next = cookie->next;
+        _sceHttpFreeInternal(cookie);
+        cookie = next;
+    }
+}
+
+/* builds the cookies of one Set-Cookie header from its name/value list */
+int func_00009460(SceHttpCookieEntry **out, _SceHttpReqHeaderList *list, const char *host, const char *reqPath, int secure, int discard) {
+    int version;
+    const char *comment;
+    const char *commentUrl;
+    const char *port;
+    s64 maxAge;
+    _SceHttpReqHeaderList *head;
+    _SceHttpReqHeaderList *node;
+    const char *domain;
+    const char *path;
+    const char *name;
+    const char *value;
+    int ret;
+    u64 expires;
+    SceHttpCookieEntry *cookie;
+    SceHttpCookieEntry *cookies;
+
+    cookie = NULL;
+    expires = 0;
+    head = NULL;
+    comment = NULL;
+    commentUrl = NULL;
+    port = NULL;
+    version = 0;
+    maxAge = 0;
+    path = NULL;
+    domain = NULL;
+    cookies = NULL;
+    node = NULL;
+
+    ret = 0x804311FE;
+    if (out == NULL || list == NULL)
+        goto end;
+    while (list != NULL) {
+        name = (const char *)list->field_name;
+        value = (const char *)list->field_value;
+        if (func_0000BD18(name, "Comment") == 0) {
+            comment = value;
+        } else if (func_0000BD18(name, "CommentURL") == 0) {
+            commentUrl = (const char *)list->field_value;
+        } else if (func_0000BD18(name, "Domain") == 0) {
+            domain = value;
+        } else if (func_0000BD18(name, "Max-Age") == 0) {
+            maxAge = _HttpAtoi64(value);
+            ret = sceRtcGetCurrentTick(&expires);
+            if (ret < 0)
+                goto err;
+            ret = sceRtcTickAddSeconds(&expires, &expires, maxAge);
+            if (ret < 0)
+                goto err;
+        } else if (func_0000BD18(name, "Path") == 0) {
+            path = value;
+        } else if (func_0000BD18(name, "Port") == 0) {
+            port = value;
+        } else if (func_0000BD18(name, "Version") == 0) {
+            version = func_00015A10(value);
+        } else if (func_0000BD18(name, "expires") == 0) {
+            if (maxAge == 0) {
+                ret = sceRtcParseDateTime(&expires, value);
+                if (ret < 0)
+                    goto err;
+            }
+        } else {
+            node = _sceHttpMallocInternal(sizeof(_SceHttpReqHeaderList));
+            if (node == NULL)
+                goto oom;
+            memset(node, 0, sizeof(_SceHttpReqHeaderList));
+            if (head == NULL) {
+                head = node;
+            } else {
+                node->next = head;
+                head = node;
+            }
+            node->field_name = _sceHttpMallocInternal(func_0000BE38(name) + 1);
+            if (node->field_name == NULL)
+                goto oom;
+            func_0000C0DC((char *)node->field_name, name);
+            if (value != NULL) {
+                node->field_value = _sceHttpMallocInternal(func_0000BE38(value) + 1);
+                if (node->field_value == NULL)
+                    goto oom;
+                func_0000C0DC((char *)node->field_value, value);
+            }
+        }
+        list = list->next;
+    }
+    if (path == NULL)
+        path = reqPath;
+    if (domain == NULL)
+        domain = host;
+    while (node != NULL) {
+        ret = func_000097F8(&cookie, (const char *)node->field_name, (const char *)node->field_value, comment,
+                            commentUrl, domain, path, port, &expires, version, secure, discard);
+        if (ret < 0)
+            goto err;
+        if (cookies == NULL) {
+            cookies = cookie;
+        } else {
+            cookie->next = cookies;
+            cookies = cookie;
+        }
+        node = node->next;
+    }
+    *out = cookies;
+    func_000050F4(head);
+    return 0;
+oom:
+    ret = 0x80431022;
+err:
+    if (head != NULL)
+        func_000050F4(head);
+    if (cookies != NULL)
+        freeCookies(cookies);
+end:
+    return ret;
+}
 
 int func_000097F8(SceHttpCookieEntry **out, const char *name, const char *value,
                   const char *comment, const char *comment_url, const char *domain,
                   const char *path, const char *port, const u64 *expires,
-                  s32 max_age, s32 version, s32 secure) {
+                  s32 version, s32 secure, s32 discard) {
     SceHttpCookieEntry *e;
 
     e = _sceHttpMallocInternal(sizeof(SceHttpCookieEntry));
@@ -1094,9 +1220,9 @@ int func_000097F8(SceHttpCookieEntry **out, const char *name, const char *value,
         func_0000C0DC(e->port, port);
     }
     e->expires = *expires;
-    e->max_age = max_age;
     e->version = version;
     e->secure = secure;
+    e->discard = discard;
     *out = e;
     return 0;
 err:
@@ -1111,61 +1237,141 @@ void func_00009A38(void) {
     D_0000E0A0 = NULL;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00009A68);
+/* splits a Set-Cookie value into its "name=value;" pairs; "secure" and "discard" are flags without a value */
+int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *secure, int *discard) {
+    _SceHttpReqHeaderList *head;
+    _SceHttpReqHeaderList *prev;
+    _SceHttpReqHeaderList *node;
+    int first;
+    SceSize pos;
+    SceSize cur;
+    SceSize nameLen;
+    SceSize valueLen;
+    int ret;
 
-void func_00009DA0(SceHttpHdrNode *arg0) {
-    void **p = arg0;
+    prev = NULL;
+    first = 1;
+    head = NULL;
+    pos = 0;
+    *secure = 0;
+    *discard = 0;
+    while (pos < len) {
+        nameLen = 0;
+        valueLen = 0;
+        if (func_0000BD18((const char *)str + pos, "secure") == 0) {
+            *secure = 1;
+            while (pos < len || str[pos] != ';')
+                pos++;
+            pos++;
+            continue;
+        }
+        if (func_0000BD18((const char *)str + pos, "discard") == 0) {
+            *discard = 0;
+            while (pos < len || str[pos] != ';')
+                pos++;
+            pos++;
+            continue;
+        }
+        node = _sceHttpMallocInternal(sizeof(_SceHttpReqHeaderList));
+        if (node == NULL)
+            goto oom;
+        memset(node, 0, sizeof(*node));
+        if (first == 1) {
+            head = node;
+            first = 0;
+            goto next; /* goto into the loop: only this form reproduces the original */
+        }
+        prev->next = node;
+        while (pos + nameLen < len && str[pos + nameLen] != '=') {
+            nameLen++;
+next:;
+        }
+        cur = pos + nameLen;
+        if (cur == len) {
+            ret = -1;
+            goto err;
+        }
+        node->field_name = _sceHttpMallocInternal(nameLen + 1);
+        if (node->field_name == NULL)
+            goto oom;
+        memcpy(node->field_name, str + pos, nameLen);
+        node->field_name[nameLen] = '\0';
+        pos = cur + 1;
+        while (pos + valueLen < len && str[pos + valueLen] != ';')
+            valueLen++;
+        node->field_value = _sceHttpMallocInternal(valueLen + 1);
+        if (node->field_value == NULL)
+            goto oom;
+        memcpy(node->field_value, str + pos, valueLen);
+        node->field_value[valueLen] = '\0';
+        if (str[pos + valueLen] == ';')
+            pos++;
+        pos += valueLen;
+        while (pos < len && (D_0000DC35[str[pos]] & 8))
+            pos++;
+        prev = node;
+    }
+    *out = head;
+    return 0;
+oom:
+    ret = 0x80431022;
+err:
+    if (head != NULL)
+        func_000050F4(head);
+    return ret;
+}
 
-    if (p[4] != NULL) {
-        _sceHttpFreeInternal(p[4]);
-        p[4] = NULL;
+void func_00009DA0(SceHttpCookieEntry *cookie) {
+    if (cookie->comment != NULL) {
+        _sceHttpFreeInternal(cookie->comment);
+        cookie->comment = NULL;
     }
-    if (p[5] != NULL) {
-        _sceHttpFreeInternal(p[5]);
-        p[5] = NULL;
+    if (cookie->comment_url != NULL) {
+        _sceHttpFreeInternal(cookie->comment_url);
+        cookie->comment_url = NULL;
     }
-    if (p[2] != NULL) {
-        _sceHttpFreeInternal(p[2]);
-        p[2] = NULL;
+    if (cookie->domain != NULL) {
+        _sceHttpFreeInternal(cookie->domain);
+        cookie->domain = NULL;
     }
-    if (p[0] != NULL) {
-        _sceHttpFreeInternal(p[0]);
-        p[0] = NULL;
+    if (cookie->name != NULL) {
+        _sceHttpFreeInternal(cookie->name);
+        cookie->name = NULL;
     }
-    if (p[3] != NULL) {
-        _sceHttpFreeInternal(p[3]);
-        p[3] = NULL;
+    if (cookie->path != NULL) {
+        _sceHttpFreeInternal(cookie->path);
+        cookie->path = NULL;
     }
-    if (p[1] != NULL) {
-        _sceHttpFreeInternal(p[1]);
-        p[1] = NULL;
+    if (cookie->value != NULL) {
+        _sceHttpFreeInternal(cookie->value);
+        cookie->value = NULL;
     }
 }
 
-void func_00009E68(SceHttpsUnkGroup *g) {
-    SceHttpsUnkGroup *gnext;
-    SceHttpsUnkItem *item;
-    SceHttpsUnkItem *next;
+void func_00009E68(SceHttpCookieDomain *g) {
+    SceHttpCookieDomain *gnext;
+    SceHttpCookieEntry *item;
+    SceHttpCookieEntry *next;
 
     while (g != NULL) {
-        item = g->items;
+        item = g->cookies;
         while (item != NULL) {
             func_00009DA0(item);
             next = item->next;
             _sceHttpFreeInternal(item);
             item = next;
         }
-        _sceHttpFreeInternal(g->buf0C);
+        _sceHttpFreeInternal(g->domain);
         gnext = g->next;
         _sceHttpFreeInternal(g);
         g = gnext;
     }
 }
 
-int func_00009EE0(SceHttpsUnkItem *cookie) {
-    SceHttpsUnkGroup *cur = D_0000E0A0;
-    SceHttpsUnkGroup *prev = NULL;
-    SceHttpsUnkItem *prev_item = NULL;
+int func_00009EE0(SceHttpCookieEntry *cookie) {
+    SceHttpCookieDomain *cur = D_0000E0A0;
+    SceHttpCookieDomain *prev = NULL;
+    SceHttpCookieEntry *prev_item = NULL;
     int found = 0;
     int ret = 0;
 
@@ -1174,7 +1380,7 @@ int func_00009EE0(SceHttpsUnkItem *cookie) {
     while (1) {
         if (cur == NULL)
             break;
-        if (func_0000BC98(cur->buf0C, (const char *)cookie->buf[2]) == 0) {
+        if (func_0000BC98(cur->domain, cookie->domain) == 0) {
             found = 1;
             break;
         }
@@ -1182,19 +1388,19 @@ int func_00009EE0(SceHttpsUnkItem *cookie) {
         cur = cur->next;
     }
     if (found == 1) {
-        SceHttpsUnkItem *it;
-        if (cur->items == NULL) {
-            cur->items = (SceHttpsUnkItem *)cookie;
+        SceHttpCookieEntry *it;
+        if (cur->cookies == NULL) {
+            cur->cookies = cookie;
             goto end;
         }
-        it = cur->items;
+        it = cur->cookies;
         while (it != NULL) {
-            SceHttpsUnkItem *c = cookie;
+            SceHttpCookieEntry *c = cookie;
             while (c != NULL) {
-                if (func_0000BC98((const char *)c->buf[0], (const char *)it->buf[0]) == 0) {
-                    SceHttpsUnkItem *del;
+                if (func_0000BC98(c->name, it->name) == 0) {
+                    SceHttpCookieEntry *del;
                     if (prev_item == NULL)
-                        cur->items = it->next;
+                        cur->cookies = it->next;
                     else
                         prev_item->next = it->next;
                     del = it;
@@ -1211,24 +1417,24 @@ int func_00009EE0(SceHttpsUnkItem *cookie) {
                 goto set_head;
             it = it->next;
         }
-        prev_item->next = (SceHttpsUnkItem *)cookie;
+        prev_item->next = cookie;
         goto end;
 set_head:
-        cur->items = (SceHttpsUnkItem *)cookie;
+        cur->cookies = cookie;
     } else {
-        SceHttpsUnkGroup *g = _sceHttpMallocInternal(0x20);
+        SceHttpCookieDomain *g = _sceHttpMallocInternal(0x20);
         if (g == NULL) {
             ret = 0x80431022;
             goto end;
         }
         memset(g, 0, 0x20);
-        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)cookie->buf[2]) + 1);
-        if (g->buf0C == NULL) {
+        g->domain = _sceHttpMallocInternal(func_0000BE38(cookie->domain) + 1);
+        if (g->domain == NULL) {
             ret = 0x80431022;
             goto end;
         }
-        func_0000C0DC(g->buf0C, (const char *)cookie->buf[2]);
-        g->items = (SceHttpsUnkItem *)cookie;
+        func_0000C0DC(g->domain, cookie->domain);
+        g->cookies = cookie;
         g->prev = cur;
         if (prev == NULL) {
             D_0000E0A0 = g;
