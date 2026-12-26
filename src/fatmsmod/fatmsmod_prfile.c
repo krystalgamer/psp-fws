@@ -1915,7 +1915,75 @@ fail:
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+/* finds a run of step free clusters, searching from the hint of the drive and wrapping once */
+s32 func_00009398(u32 *outCl) {
+    u32 off;
+    u32 sector;
+    u32 cl = D_00027CC4[D_00019E0C - 'A'];
+    u16 step = D_0002790C.unk18;
+    u16 minCl;
+    u32 maxCl;
+    u32 startCl;
+    u32 cacheBytes;
+    u32 entrySize;
+    u32 stepBytes;
+    u32 fatBuf; /* pointer held in int: reproduces the original source */
+    u16 i;
+    u8 *p;
+    u32 v;
+
+    if (D_0002790C.unk20 != 0xFFFF && D_0002790C.unk24 != 0xFFFFFFFF) {
+        minCl = D_0002790C.unk20;
+        maxCl = D_0002790C.unk24;
+    } else {
+        minCl = D_0002790C.unk18;
+        maxCl = (D_0001BCC4.clusterCount / step) * step;
+    }
+    if (cl % minCl != 0) {
+        cl += minCl - (cl % minCl);
+    }
+    if (cl >= maxCl || cl < minCl) {
+        cl = minCl;
+    }
+    startCl = cl;
+    cacheBytes = D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector;
+    off = cacheBytes;
+    fatBuf = (u32)D_000276E4->fatBuf;
+    entrySize = (D_000276E4->flags & 0x1000) ? 4 : 2;
+    stepBytes = step * entrySize;
+    do {
+        if (off >= cacheBytes) {
+            if (func_00008314(cl, &off, &sector) == -1) {
+                *outCl = 0;
+                return -1;
+            }
+        }
+        p = (u8 *)(off + fatBuf);
+        i = 0;
+        do {
+            v = (D_000276E4->flags & 0x1000) ? *(u32 *)p : *(u16 *)p;
+            if (v != 0) {
+                break;
+            }
+            p += entrySize;
+            i++;
+        } while (i != step);
+        if (v == 0) {
+            D_00027800->unk40 = *outCl = cl;
+            return 0;
+        }
+        off += stepBytes;
+        cl += step;
+        if (cl >= maxCl) {
+            off = cacheBytes;
+            cl = minCl;
+        }
+        continue; /* redundant, but it changes the branch prediction: reproduces the original source */
+    } while (startCl != cl);
+    return -1;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009398);
 #endif
 
