@@ -5080,16 +5080,29 @@ extern s32 D_00062BE4;
 extern s32 D_00062BE8;
 typedef struct MusicStreamState {
     s32 dir;
-    u8 unk4[0xC];
-    char path[0x10C];
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    char path[0x100];
+    u8 *unk110;
+    s32 unk114;
+    s32 unk118;
     s32 unk11C;
-    u8 unk120[0xC];
+    s16 unk120;
+    s16 unk122;
+    s16 unk124;
+    u8 unk126[6];
     u8 unk12C;
     u8 unk12D;
     u8 unk12E;
-    u8 unk12F[9];
+    s32 unk130;
+    u8 unk134[4];
     s32 unk138;
-    u8 unk13C[0x20];
+    s32 unk13C;
+    s32 unk140;
+    s32 unk144;
+    u8 unk148[0x14];
     union {
         u16 h;
         u8 b[2];
@@ -5097,6 +5110,13 @@ typedef struct MusicStreamState {
     u8 unk15E;
 } MusicStreamState;
 extern MusicStreamState D_00062BF4;
+/* the track opened ahead of time and its buffer slot (0xFF: none) */
+typedef struct MusicHeadCache {
+    MusicStreamState *cur;
+    u8 flag;
+} MusicHeadCache;
+extern MusicHeadCache D_000617C8;
+extern s32 D_000617D4;
 extern u8 D_00062BF8;
 extern s32 D_00062D10;
 extern u8 D_00062D20;

@@ -1091,7 +1091,6 @@ extern "C" s32 func_00026E68(void) {
 
 #if FW_VERSION == 100
 extern s32 D_000617D0;
-extern s32 D_000617D4;
 extern s32 D_000617D8;
 extern s32 D_000617E0;
 extern s32 D_000617E4;
@@ -1360,7 +1359,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027554);
 #if FW_VERSION != 100
 extern "C" s8 D_000616C4[];
 #endif
-extern "C" s32 D_000617D4;
 
 extern "C" s32 func_00027650(u8 *arg0, u8 *arg1) {
     s32 ret = 0;
@@ -1649,11 +1647,6 @@ extern "C" s32 func_00027F5C(void) {
     return r;
 }
 
-struct PlayState282CC {
-    MusicStreamState *cur;
-    u8 flag;
-};
-extern "C" PlayState282CC D_000617C8;
 struct Req28108 {
     u8 pad0[0x24];
     s32 dir;
@@ -6815,7 +6808,6 @@ struct G62BF4_294DC {
 
 extern const char D_0005D9C8[];
 extern char D_0005DA20[];
-extern s32 D_000617D4;
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
 
@@ -6861,7 +6853,6 @@ extern "C" s32 func_000294DC(TaskArg294DC *arg0, u8 arg1) {
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_000617D4;
 extern "C" s32 func_00029630(MusicMainObj *arg0) {
     s32 var_v1 = 0;
     if (arg0->unk15C & 0x10) {
