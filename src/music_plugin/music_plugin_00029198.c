@@ -2011,7 +2011,7 @@ struct Sub28D8C {
     u16 unk6;
 };
 
-extern "C" void func_00029054(s16, Sub28D8C *, void *, s32);
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table);
 
 struct Self28D8C {
     s32 unk0;
@@ -2166,7 +2166,19 @@ extern "C" void func_00029000(void) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+/* reads entry idx (24 bytes each, from +0x370) of the track information table */
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table) {
+    table += 0x370;
+    table += idx * 24;
+    out->unk0 = (table[0] << 8) | table[1];
+    out->unk2 = table[2];
+    out->unk4 = table[3];
+    sce_paf_private_memmove(id, table + 4, 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029054);
+#endif
 
 /* moves the list cursor to the next (dir == 0) or previous entry of the table at 0x370 */
 extern "C" void func_000290B8(ListCursor290B8 *cur, s32 dir, s32 pos, u8 *table) {
