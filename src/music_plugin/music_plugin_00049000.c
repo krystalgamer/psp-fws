@@ -148,7 +148,7 @@ void *func_000492F0(u8 arg0) {
 Class_00060530::Class_00060530() : unk10(-1), unk14(0), unk18(0) {
 }
 
-Class_00060530::Class_00060530(s32 arg1, s32 arg2) : unk10(-1), unk14(arg1), unk18(arg2) {
+Class_00060530::Class_00060530(Class_00060948 *arg1, Class_00060540_2 *arg2) : unk10(-1), unk14(arg1), unk18(arg2) {
 }
 
 Class_00060530::~Class_00060530() {
@@ -292,29 +292,26 @@ s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
 }
 
 Class_00060540_2::Class_00060540_2() {
-    func_0004B918((MusicFlags *)((u8 *) this + 4));
     this->unk1C = -1;
-    this->unk10 = 0xFF;
+    this->unk10 = TAG_STATE_UNREAD;
     this->unk14 = 0;
     this->unk18 = 0;
-    this->unk20 = 0xFF;
-    this->unk24 = 0xFF;
+    this->unk20 = TAG_STATE_UNREAD;
+    this->unk24 = TAG_STATE_UNREAD;
     this->unk28 = 0;
 }
 
-Class_00060540_2::Class_00060540_2(s32 arg1) {
-    func_0004B918((MusicFlags *)((u8 *) this + 4));
+Class_00060540_2::Class_00060540_2(Class_00060948 *arg1) {
     this->unk1C = -1;
-    this->unk10 = 0xFF;
+    this->unk10 = TAG_STATE_UNREAD;
     this->unk14 = 0;
     this->unk18 = 0;
-    this->unk20 = 0xFF;
-    this->unk24 = 0xFF;
+    this->unk20 = TAG_STATE_UNREAD;
+    this->unk24 = TAG_STATE_UNREAD;
     this->unk28 = arg1;
 }
 
 Class_00060540_2::~Class_00060540_2() {
-    func_0004B928((s32) ((u8 *) (u8 *) this + 4));
 }
 
 s32 func_000499B4(MusicMainObj *arg0) {
@@ -539,7 +536,7 @@ extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32 flag_, s32 *out) {
 Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
 
-Class_00060578::Class_00060578(s32 arg1, s32 arg2, s32 arg3) {
+Class_00060578::Class_00060578(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
     this->unk4 = arg1;
     this->unk8 = arg2;
     this->unkC = arg3;

@@ -1056,12 +1056,51 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_00060948;
+class Class_0005FDF0;
+class Class_00060540_2;
+class Class_00060530;
+class Class_000608F0;
+struct MuSub4BF4C;
+/* state of a tag that is read on demand */
+enum MusicTagState { TAG_STATE_FOUND_1 = 1, TAG_STATE_FOUND_2 = 2, TAG_STATE_UNREAD = 0xFF };
+enum MusicVbrState { VBR_STATE_FOUND = 1, VBR_STATE_UNREAD = 0xFF };
+extern "C" {
+void func_0004B918(MusicFlags *arg0);
+void func_0004B928(s32 arg0);
+void func_00041A6C(MusicFlagObj *arg0);
+void func_00041A80(s32 arg0);
+}
+/* raw file headers; the byte after the data is set once they are valid */
+struct MusicId3Header {
+    char raw[0xA];
+    char valid;
+    MusicId3Header() { func_0004B918((MusicFlags *) raw); }
+    ~MusicId3Header() { func_0004B928((s32) raw); }
+};
+struct MusicXingHeader {
+    char raw[0x10];
+    char valid;
+};
+struct MusicVbriHeader {
+    char raw[0x1A];
+    char valid;
+};
+struct MusicMpegHeader {
+    s32 raw;
+    bool valid;
+    MusicMpegHeader() { func_00041A6C((MusicFlagObj *) &raw); }
+    ~MusicMpegHeader() { func_00041A80((s32) &raw); }
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005FDF0 is data (vptr = label - 8 + 8) */
 class Class_0005FDF0 {
 public:
-    s32 unk4;
-    s32 unk8;
-    Class_0005FDF0(s32 arg1);
+    Class_00060948 *unk4;
+    MusicTagState unk8;
+    Class_0005FDF0(Class_00060948 *arg1);
     Class_0005FDF0();
     virtual ~Class_0005FDF0();
 };
@@ -1071,10 +1110,10 @@ public:
 /* vtable _ZTV14Class_0005FE00 is data (vptr = label - 8 + 8) */
 class Class_0005FE00 {
 public:
-    s32 unk4;
-    s32 unk8;
+    Class_00060948 *unk4;
+    Class_0005FDF0 *unk8;
     Class_0005FE00();
-    Class_0005FE00(s32 arg1, s32 arg2);
+    Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2);
     virtual ~Class_0005FE00();
 };
 #endif
@@ -1083,11 +1122,11 @@ public:
 /* vtable _ZTV14Class_00060530 is data (vptr = label - 8 + 8) */
 class Class_00060530 {
 public:
-    u8 pad4[0xC];
+    char unk4[10]; /* raw ID3v2 frame header: id, size, flags */
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    Class_00060530(s32 arg1, s32 arg2);
+    Class_00060948 *unk14;
+    Class_00060540_2 *unk18;
+    Class_00060530(Class_00060948 *arg1, Class_00060540_2 *arg2);
     Class_00060530();
     virtual ~Class_00060530();
 };
@@ -1106,17 +1145,16 @@ public:
 /* vtable _ZTV16Class_00060540_2 is data (vptr = label - 8 + 8) */
 class Class_00060540_2 {
 public:
-    u8 pad4[0x0C];
-    s32 unk10;
+    MusicId3Header unk4;
+    MusicTagState unk10;
     s32 unk14;
     s8 unk18;
-    u8 pad19[3];
     s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
+    MusicTagState unk20;
+    MusicTagState unk24;
+    Class_00060948 *unk28;
     Class_00060540_2();
-    Class_00060540_2(s32 arg1);
+    Class_00060540_2(Class_00060948 *arg1);
     virtual ~Class_00060540_2();
 };
 #endif
@@ -1127,11 +1165,11 @@ struct ApicOut49E98;
 struct TextOut4A9E0;
 class Class_00060578 {
 public:
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
+    Class_00060948 *unk4;
+    Class_00060540_2 *unk8;
+    Class_00060530 *unkC;
     Class_00060578();
-    Class_00060578(s32 arg1, s32 arg2, s32 arg3);
+    Class_00060578(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3);
     virtual ~Class_00060578();
     s32 Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr);
     s32 Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outErr);
@@ -1143,10 +1181,10 @@ public:
 /* vtable _ZTV14Class_00060588 is data (vptr = label - 8 + 8) */
 class Class_00060588 {
 public:
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Class_00060588(s32 arg1, s32 arg2, s32 arg3);
+    Class_00060948 *unk4;
+    Class_00060540_2 *unk8;
+    Class_00060530 *unkC;
+    Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3);
     Class_00060588();
     virtual ~Class_00060588();
 };
@@ -1156,14 +1194,13 @@ public:
 /* vtable _ZTV14Class_000608F0 is data (vptr = label - 8 + 8) */
 class Class_000608F0 {
 public:
-    s32 unk4;
+    MusicTagState unk4;
     s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    Class_000608F0(s32 arg1, s32 arg2, s32 arg3);
+    MusicMpegHeader unkC;
+    Class_00060948 *unk14;
+    Class_00060540_2 *unk18;
+    MuSub4BF4C *unk1C;
+    Class_000608F0(Class_00060948 *arg1, Class_00060540_2 *arg2, MuSub4BF4C *arg3);
     Class_000608F0();
     virtual ~Class_000608F0();
 };
@@ -1182,15 +1219,15 @@ public:
 /* vtable _ZTV14Class_00060928 is data (vptr = label - 8 + 8) */
 class Class_00060928 {
 public:
-    s32 unk4;
-    u8 pad8[0x1C];
+    MusicVbrState unk4;
+    MusicVbriHeader unk8;
     s32 unk24;
-    s32 unk28;
+    MusicTagState unk28;
     void *unk2C;
-    s32 unk30;
-    s32 unk34;
+    Class_00060948 *unk30;
+    Class_000608F0 *unk34;
     Class_00060928();
-    Class_00060928(s32 arg1, s32 arg2);
+    Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2);
     virtual ~Class_00060928();
 };
 #endif
@@ -1199,17 +1236,17 @@ public:
 /* vtable _ZTV14Class_00060938 is data (vptr = label - 8 + 8) */
 class Class_00060938 {
 public:
-    s32 unk4;
-    u8 pad8[0x14];
+    MusicVbrState unk4;
+    MusicXingHeader unk8;
     s32 unk1C;
-    s32 unk20;
+    MusicTagState unk20;
     char *unk24;
-    s32 unk28;
-    s32 unk2C;
+    Class_00060948 *unk28;
+    Class_000608F0 *unk2C;
     s32 unk30;
     s32 unk34;
     Class_00060938();
-    Class_00060938(s32 arg1, s32 arg2);
+    Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2);
     virtual ~Class_00060938();
 };
 #endif
@@ -1651,6 +1688,11 @@ struct MuStr610E0 {
         len = 0;
         func_0003F9D8((VStr *)this, &s);
     }
+    MuStr610E0(const MuStr610E0 &o) {
+        b.buf = &PRX_ZERO;
+        len = 0;
+        func_0003F9D8((VStr *)this, (const VStr *) &o);
+    }
 };
 /* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */
 class Class_00060948 {
@@ -1659,7 +1701,7 @@ public:
     Class_00060948(const VStr &s);
     virtual ~Class_00060948();
     void *f4;
-    u8 buf[0x4040];
+    char buf[0x403F];
     s32 f4048;
     volatile s32 f404C;
     MuStr610E0 unk4050;
@@ -1704,8 +1746,8 @@ void func_00056BCC(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00056BE4(s32 arg0);
 }
 struct MuSub4BF4C {
-    s32 v;
-    MuSub4BF4C(s32 a) { func_0004BF4C(&v, a); }
+    Class_00060948 *v;
+    MuSub4BF4C(Class_00060948 *a) { func_0004BF4C((s32 *) &v, (s32) a); }
     ~MuSub4BF4C() { func_0004BF5C((s32) &v); }
 };
 struct MuSub56BCC {

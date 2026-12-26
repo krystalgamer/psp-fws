@@ -546,7 +546,7 @@ public:
 };
 class VWStr {
 public:
-    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
     VWStr(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) { Assign(s); }
     ~VWStr();
     u16 *buf;
@@ -574,16 +574,6 @@ struct OskParentIf {
 #endif
 
 #ifdef __cplusplus
-/* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the
-   member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown */
-class VWStrLocal {
-public:
-    VWStr str;
-    s32 unk08[3];
-};
-#endif
-
-#ifdef __cplusplus
 #endif
 
 typedef void (*func_ptr)(void);
@@ -601,7 +591,6 @@ typedef struct PhText PhText;
 typedef struct Str_000053AC Str_000053AC;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
-typedef struct VWStrLocal VWStrLocal;
 struct Class_00010920 {
     void *vptr;
 };
@@ -638,11 +627,6 @@ struct VAlloc {
 };
 struct VWStr {
     void *vptr;
-};
-struct VWStrLocal {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk08[3];
 };
 #endif
 
@@ -1352,7 +1336,7 @@ const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #if FW_VERSION == 100
 #ifdef __cplusplus
 /* copy len characters of the text from pos into out */
-void scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
+s32 scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
 #endif
 #else
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);

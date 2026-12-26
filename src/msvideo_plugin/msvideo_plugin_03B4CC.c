@@ -1605,6 +1605,12 @@ struct Moof3DAF0 {
     u32 f228;                   /* file offset of the next fragment, or the file size */
 };
 
+struct MoofList {
+    u8 pad00[0xE8];
+    u32 count;
+    Moof3DAF0 *head;
+};
+
 extern "C" s32 func_00043614(u8, s32);
 extern "C" s32 func_00040068(void *, u32, s32 *);
 extern "C" s32 func_0003DC3C(Mvex3DC3C *, Traf3DC3C *, u32, u32 *);
@@ -1939,7 +1945,142 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003E0FC);
 #endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0003F960(Moof3DAF0 *);
+extern "C" s32 func_0004056C(struct Mp4TrafBox *, struct Mp4MoofCtx *, struct Mp4TrafBox *);
+
+/* Loads the fragment ('moof') at file offset start and appends it to the list.
+   nextPos: offset of the fragment after it, or the file size. */
+extern "C" s32 func_000311A4(MoofList *list, Mp4ParseCtx *ctx, u32 start, Moof3DAF0 **out, u32 *nextPos) {
+    s32 found = 0;
+    Moof3DAF0 *moof = NULL;
+    Moof3DAF0 *next;
+    u32 rest = func_00018B7C(ctx->stream);
+    func_0003A1CC(ctx->stream, start);
+    *nextPos = rest;
+    rest -= start;
+    ctx->errFlags = 0;
+    do {
+        if (rest < 8) {
+            break;
+        }
+        u32 size = func_000590D0((s32 *) ctx);
+        if (size < 8) {
+            break;
+        }
+        if (rest < size) {
+            size = rest;
+        }
+        u32 tag = func_000590D0((s32 *) ctx);
+        if ((s32) ctx->errFlags < 0) {
+            func_0004912C(0x736D666D, 1, (VideoStateObj *) ctx);
+            break;
+        }
+        u32 end = func_000189C8(ctx->stream) + size - 8;
+        switch (tag) {
+        case 0x6D6F6F66: /* 'moof' */
+            found++;
+            if (found >= 2) {
+                *nextPos = moof->f228 = end - size;
+                return 0;
+            }
+            if (list->count >= 2) {
+                Moof3DAF0 *node = list->head;
+                Moof3DAF0 *prev = NULL;
+                /* the jump back into the loop and the tests that cannot fail reproduce the original source */
+                while (node != NULL) {
+                again:
+                    if (node->f224) {
+                        next = node->next;
+                        if (node == list->head) {
+                            list->head = next;
+                        }
+                        node->next = NULL;
+                        if (prev != NULL) {
+                            prev->next = next;
+                        }
+                        func_0003F960(node);
+                        list->count--;
+                        node = next;
+                    } else {
+                        prev = node;
+                        if (node != NULL) {
+                            node = node->next;
+                            if (node != NULL) {
+                                goto again;
+                            }
+                        }
+                        continue;
+                    }
+                }
+                while (list->count >= 2) {
+                    node = list->head;
+                    if (node != NULL) {
+                        next = node->next;
+                        node->next = NULL;
+                        func_0003F960(node);
+                        list->head = next;
+                        list->count--;
+                    }
+                }
+            }
+            if (func_00049140(&moof, tag, 0x22C, end, ctx) == 0x5001) {
+                return 0x5001;
+            }
+            *out = moof;
+            moof->f228 = *nextPos;
+            moof->type = tag;
+            moof->size = size;
+            moof->f220 = end - size;
+            if (func_0003E728((Mp4ContainerParse *) moof, size - 8, ctx) == 0x5001) {
+                for (u8 i = 0; i < moof->trafCount; i++) {
+                    func_0003F9E8((struct Unk_func_0003F9E8_0 *) moof->trafs[i]);
+                    moof->trafs[i] = NULL;
+                }
+                moof->trafCount = 0;
+            }
+            func_0003FF80((List3FF80 *) list, (Node3FF80 *) moof);
+            if (moof->trafCount != 0) {
+                Traf3DC3C *prevTraf = NULL;
+                for (u32 i = 0; i < moof->trafCount; i++) {
+                    func_0004056C((struct Mp4TrafBox *) prevTraf, (struct Mp4MoofCtx *) moof, (struct Mp4TrafBox *) moof->trafs[i]);
+                    prevTraf = moof->trafs[i];
+                }
+            }
+            break;
+        case 0x6D646174: /* 'mdat' */
+        case 0x6D6F6F76: /* 'moov' */
+        case 0x66726565: /* 'free' */
+        case 0x66747970: /* 'ftyp' */
+            func_0003A1CC(ctx->stream, end);
+            break;
+        case 0x75756964: /* 'uuid' */
+        default:
+            return 0x5001;
+        }
+        if (ctx->errFlags & 0xE0000000) {
+            return 0x5005;
+        }
+        if ((u32) func_000189C8(ctx->stream) < end) {
+            return 0x5005;
+        }
+        rest -= size;
+    } while (found < 2);
+    if (found == 0) {
+        return 0x5010;
+    }
+    if ((s32) ctx->errFlags < 0) {
+        return 0x5001;
+    }
+    if ((ctx->errFlags & 0x5005) != 0) {
+        return 0x5005;
+    }
+    if (found > 0) {
+        return 0;
+    }
+    return 0x5001;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000311A4);
 #endif
 
@@ -2450,12 +2591,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003F8E8);
 #endif
 
 #if FW_VERSION == 100
-struct N3F960 { u8 p[0x1C]; struct Unk_func_0003F9E8_0 *tab[0x7F]; u8 q[0x218 - 0x1C - 0x7F * 4]; N3F960 *w218; };
-extern "C" void func_0003F960(N3F960 *n) {
+extern "C" void func_0003F960(Moof3DAF0 *n) {
     while (n != 0) {
-        N3F960 *next = n->w218;
+        Moof3DAF0 *next = n->next;
         for (u32 i = 0; i < 0x7F; i++) {
-            if (n->tab[i] != 0) func_0003F9E8(n->tab[i]);
+            if (n->trafs[i] != 0) func_0003F9E8((struct Unk_func_0003F9E8_0 *) n->trafs[i]);
         }
         func_00041C08(n);
         n = next;
@@ -3864,7 +4004,7 @@ extern "C" s32 func_00033DBC(void *arg0, u32 fourcc) {
         func_00041C08(*p);
         break;
     case 0x6D6F6F66:
-        func_0003F960((N3F960 *) *p);
+        func_0003F960((Moof3DAF0 *) *p);
         break;
     case 0x6D703476:
         func_00043C68(*p);

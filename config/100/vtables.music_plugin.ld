@@ -362,3 +362,4 @@ _ZN13MusicDatabaseD1Ev = func_0001592C;
 _ZN13MusicDatabaseC1Eiiii = func_00015720;
 _ZN11MusicPlayerC1EP13MusicDatabase = func_0001BB90;
 func_00050DA8 = _ZN14Class_00060C3812Method_50DA8EP14RingEntry4E7BCS1_;
+func_0003FA6C = _ZN14Class_0005F880C1ERKS_;

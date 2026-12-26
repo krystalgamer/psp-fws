@@ -240,10 +240,10 @@ Class_0005FDD0::Class_0005FDD0() {
 Class_0005FDD0::~Class_0005FDD0() {
 }
 
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(0xFF) {
+Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
 }
 
-Class_0005FDF0::Class_0005FDF0(s32 arg1) : unk4(arg1), unk8(0xFF) {
+Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
 }
 
 Class_0005FDF0::~Class_0005FDF0() {
@@ -260,7 +260,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00048E5C);
 Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
 
-Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
+Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
     this->unk4 = arg1;
     this->unk8 = arg2;
 }
@@ -282,7 +282,7 @@ void *func_000492F0(u8 arg0) {
 Class_00060530::Class_00060530() : unk10(-1), unk14(0), unk18(0) {
 }
 
-Class_00060530::Class_00060530(s32 arg1, s32 arg2) : unk10(-1), unk14(arg1), unk18(arg2) {
+Class_00060530::Class_00060530(Class_00060948 *arg1, Class_00060540_2 *arg2) : unk10(-1), unk14(arg1), unk18(arg2) {
 }
 
 Class_00060530::~Class_00060530() {
@@ -319,7 +319,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00049860);
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000498C4);
 
 Class_00060540_2::~Class_00060540_2() {
-    func_0004B928((s32) ((u8 *) (u8 *) this + 4));
 }
 
 s32 func_000499B4(MusicMainObj *arg0) {
@@ -359,7 +358,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00049C90);
 Class_00060578::Class_00060578() : unk4(0), unk8(0), unkC(0) {
 }
 
-Class_00060578::Class_00060578(s32 arg1, s32 arg2, s32 arg3) {
+Class_00060578::Class_00060578(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
     this->unk4 = arg1;
     this->unk8 = arg2;
     this->unkC = arg3;
@@ -393,7 +392,7 @@ Class_00060588::Class_00060588() {
     this->unkC = 0;
 }
 
-Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
+Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
     this->unk4 = arg1;
     this->unk8 = arg2;
     this->unkC = arg3;

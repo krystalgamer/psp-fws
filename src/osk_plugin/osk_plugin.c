@@ -2332,10 +2332,10 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000500);
 void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     {
-        VWStrLocal s;
+        VWStr s;
 
-        s.str.Assign(D_0000F2B4);
-        func_0000192C(D_0000F174, D_0001175C, &s.str);
+        s.Assign(D_0000F2B4);
+        func_0000192C(D_0000F174, D_0001175C, &s);
     }
     D_0000F2B0->SetCallBack(0x2000C, func_00000500, 0);
 }
@@ -2841,9 +2841,9 @@ void func_00001988(SceUtilityOskParams *param, u32 idx) {
     D_0000F144->unk480 = maxLen;
     if (__builtin_expect(param->data[idx].inText != 0, 0)) {
         u16 *inText = param->data[idx].inText;
-        VWStrLocal s;
-        s.str.Assign(inText);
-        func_0000A064(D_0000F144, &s.str);
+        VWStr s;
+        s.Assign(inText);
+        func_0000A064(D_0000F144, &s);
     }
     if (param->data[idx].desc != 0) {
         func_000006D8(param->data[idx].desc);
@@ -4204,7 +4204,6 @@ extern "C" void func_00004AE8(u32 idx, u8 ok) {
     }
     if (ok) {
         VWStr str;
-        s32 unused[4];
         if (D_0000F168->data[idx].outText != 0 && D_0000F144 != 0) {
             func_000079F0(D_0000F144, &str);
             func_00004F50(D_0000F168->data[idx].outText, str.buf, D_0000F168->data[idx].outTextLength);

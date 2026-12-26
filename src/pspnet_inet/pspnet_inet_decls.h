@@ -1444,6 +1444,18 @@ struct tcphdr {
     u16 th_sum;
     u16 th_urp;
 } __attribute__((packed));
+/* the same header with th_x2 and th_off as bit fields */
+struct tcphdr_bf {
+    u16 th_sport;
+    u16 th_dport;
+    u32 th_seq;
+    u32 th_ack;
+    u8 th_x2:4, th_off:4;
+    u8 th_flags;
+    u16 th_win;
+    u16 th_sum;
+    u16 th_urp;
+} __attribute__((packed));
 struct udphdr {
     u16 uh_sport;
     u16 uh_dport;
