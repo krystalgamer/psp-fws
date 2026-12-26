@@ -5348,12 +5348,12 @@ s32 func_0004B538(s32 arg0, s32 arg1, s32 arg2) {
     return x;
 }
 
-s32 func_0004B570(s32 arg0, s32 arg1, s32 arg2) {
-    s32 x;
-    if (arg0 == 0) {
+s32 func_0004B570(TableCursor *stts, u32 row, u32 col) {
+    u32 x;
+    if (stts == NULL) {
         return -1;
     }
-    if (func_0005CFDC(*(s32 *) (arg0 + 0x14), arg1, arg2, (s32) &x) != 0) {
+    if (func_0005CFDC(stts->rows, row, col, &x) != 0) {
         return -1;
     }
     return x;
@@ -5409,12 +5409,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B628);
 #endif
 
 #if FW_VERSION < 280
-s32 func_0004B670(s32 arg0, s32 arg1, s32 arg2) {
-    s32 x;
-    if (arg0 == 0) {
+s32 func_0004B670(TableCursor *ctts, u32 row, u32 col) {
+    u32 x;
+    if (ctts == NULL) {
         return -1;
     }
-    if (func_0005CFDC(*(s32 *) (arg0 + 0x14), arg1, arg2, (s32) &x) != 0) {
+    if (func_0005CFDC(ctts->rows, row, col, &x) != 0) {
         return -1;
     }
     return x;
@@ -5910,16 +5910,202 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BFF4);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+/* sample number -> decode time and duration (stts) */
+extern "C" s32 func_0004C088(MediaStbl *stbl, u32 sample, u32 *outDts, u32 *outDur) {
+    u32 foundIdx = 0;
+    u32 totalSamples = stbl->sampleCount;
+    if (sample >= stbl->chunk->firstSample + totalSamples || sample < stbl->chunk->firstSample) {
+        return 0x2009;
+    }
+    u32 curSample;
+    TableCursor *tbl = &stbl->stts;
+    if (tbl->curIdx == 0) {
+        tbl->curSample = stbl->chunk->firstSample;
+        tbl->curTime = stbl->chunk->startTime;
+    }
+    if (sample < tbl->curSample) {
+        if (sample - stbl->chunk->firstSample < tbl->curSample - sample) {
+            tbl->curIdx = 0;
+            tbl->curSample = stbl->chunk->firstSample;
+            tbl->curTime = stbl->chunk->startTime;
+        }
+    } else {
+        if (tbl->curSample < sample && tbl->curIdx != tbl->count - 1 &&
+            stbl->chunk->firstSample + totalSamples - sample < sample - tbl->curSample) {
+            tbl->curIdx = tbl->count - 1;
+            tbl->curSample = stbl->chunk->firstSample + totalSamples - func_0004B570(tbl, tbl->curIdx, 0);
+            tbl->curTime = stbl->chunk->startTime + stbl->chunk->duration -
+                           func_0004B570(tbl, tbl->count - 1, 0) * func_0004B570(tbl, tbl->count - 1, 1);
+        }
+    }
+    u32 startIdx;
+    u32 delta;
+    u32 dur;
+    u8 found;
+    u32 i;
+    if (sample >= tbl->curSample) {
+        startIdx = tbl->curIdx;
+        found = 0;
+        curSample = tbl->curSample;
+        if (startIdx >= tbl->count) return 0x2003;
+        delta = 0;
+        for (i = startIdx; i < tbl->count; i++) {
+            u32 cnt = func_0004B570(tbl, i, 0);
+            dur = func_0004B570(tbl, i, 1);
+            if (sample < curSample + cnt) {
+                found = 1;
+                foundIdx = i;
+                break;
+            }
+            curSample += cnt;
+            delta += dur * cnt;
+        }
+        if (!found) return 0x2003;
+        *outDts = tbl->curTime + delta + (sample - curSample) * dur;
+        *outDur = dur;
+        tbl->curIdx = foundIdx;
+        tbl->curTime += delta;
+    } else {
+        startIdx = tbl->curIdx - 1;
+        curSample = tbl->curSample;
+        if (startIdx >= tbl->count) return 0x2003;
+        delta = 0;
+        found = 0;
+        for (i = 0; i <= startIdx; i++) {
+            u32 idx = startIdx - i;
+            u32 cnt = func_0004B570(tbl, idx, 0);
+            dur = func_0004B570(tbl, idx, 1);
+            curSample -= cnt;
+            delta += dur * cnt;
+            if (sample >= curSample) {
+                found = 1;
+                foundIdx = idx;
+                break;
+            }
+        }
+        if (!found) return 0x2003;
+        *outDts = tbl->curTime - delta + (sample - curSample) * dur;
+        *outDur = dur;
+        tbl->curIdx = foundIdx;
+        tbl->curTime -= delta;
+    }
+    tbl->curSample = curSample;
+    return 0;
+}
+
+/* decode time -> sample number and rest (stts) */
+extern "C" s32 func_0004C3B4(MediaStbl *stbl, u32 time, u32 *outSample, u32 *outRem) {
+    u32 v; /* several unrelated values: reproduces the original source */
+    u32 newSample;
+    u32 n;
+    u32 foundIdx = 0;
+    if (stbl->stts.type == 0) {
+        return 0x2003;
+    }
+    if (time > stbl->chunk->startTime + stbl->chunk->duration || time < stbl->chunk->startTime) {
+        return 0x2005;
+    }
+    u32 t;
+    TableCursor *tbl = &stbl->stts;
+    if (0 == tbl->curIdx) {
+        tbl->curSample = stbl->chunk->firstSample;
+        tbl->curTime = stbl->chunk->startTime;
+    }
+    if (time < tbl->curTime) {
+        if (time - stbl->chunk->startTime < tbl->curTime - time) {
+            tbl->curIdx = 0;
+            tbl->curSample = stbl->chunk->firstSample;
+            tbl->curTime = stbl->chunk->startTime;
+        }
+    } else {
+        if (tbl->curTime < time && tbl->curIdx != tbl->count - 1 &&
+            stbl->chunk->startTime + stbl->chunk->duration - time < time - tbl->curTime) {
+            tbl->curIdx = tbl->count - 1;
+            tbl->curSample =
+                stbl->chunk->firstSample + stbl->sampleCount - func_0004B570(tbl, tbl->curIdx, 0);
+            tbl->curTime = stbl->chunk->startTime + stbl->chunk->duration -
+                           func_0004B570(tbl, tbl->count - 1, 0) * func_0004B570(tbl, tbl->count - 1, 1);
+        }
+    }
+    u32 startIdx;
+    u32 delta;
+    u32 dur;
+    u8 found;
+    u32 i;
+    if (time >= tbl->curTime) {
+        startIdx = tbl->curIdx;
+        found = 0;
+        t = tbl->curTime;
+        if (startIdx >= tbl->count) {
+            return 0x2003;
+        }
+        delta = 0;
+        for (i = startIdx; i < tbl->count; i++) {
+            u32 cnt = func_0004B570(tbl, i, 0);
+            dur = func_0004B570(tbl, i, 1);
+            newSample = cnt * dur;
+            if (time < t + newSample) {
+                found = 1;
+                foundIdx = i;
+                break;
+            }
+            t += newSample;
+            delta += cnt;
+        }
+        v = found;
+        if (!v) {
+            return 0x2003;
+        }
+        n = (time - t) / dur;
+        *outSample = tbl->curSample + delta + n;
+        *outRem = time - (t + n * dur);
+        tbl->curTime = t;
+        newSample = tbl->curSample + delta;
+    } else {
+        startIdx = tbl->curIdx - 1;
+        t = tbl->curTime;
+        if (startIdx >= tbl->count) {
+            return 0x2003;
+        }
+        found = delta = 0;
+        for (i = 0; i <= startIdx; i++) {
+            v = startIdx - i;
+            u32 cnt = func_0004B570(tbl, v, 0);
+            dur = func_0004B570(tbl, v, 1);
+            v = cnt * dur;
+            t -= v;
+            delta += cnt;
+            if (time >= t) {
+                found = 1;
+                foundIdx = v = startIdx - i;
+                break;
+            }
+        }
+        if (!found) {
+            return 0x2003;
+        }
+        n = (time - t) / dur;
+        *outSample = tbl->curSample - delta + n;
+        *outRem = time - (t + n * dur);
+        tbl->curTime = t;
+        newSample = tbl->curSample - delta;
+    }
+    tbl->curSample = newSample;
+    tbl->curIdx = foundIdx;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C088);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C3B4);
+#endif
 #endif
 
 #if FW_VERSION == 100
 struct P108_3DE90 { u8 pad0[0x38]; u32 w38; };
 struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; s32 Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5); };
 extern "C" s32 func_0004BC84(void *, u32, s32);
-extern "C" s32 func_0004C3B4(void *, u32, s32 *, s32);
 
 s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     S_3DE90 *self = this;
@@ -5933,7 +6119,7 @@ s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     if (r != 0) {
         return r;
     }
-    r = func_0004C3B4(self, a1, a2, a4);
+    r = func_0004C3B4((s32) self, a1, (s32) a2, a4);
     if (r != 0) {
         return r;
     }
@@ -6692,7 +6878,64 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D830);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+/* composition time offset of a sample (ctts) */
+extern "C" s32 func_0004D8B4(MediaStbl *stbl, u32 sample, u32 *outVal) {
+    u32 foundIdx;
+    u32 curSample;
+    if (sample >= stbl->chunk->firstSample + stbl->sampleCount || sample < stbl->chunk->firstSample)
+        return 0x2009;
+    TableCursor *tbl = &stbl->ctts;
+    if (tbl->type == 0) {
+        *outVal = 0;
+        return 0;
+    }
+    if (tbl->curIdx == 0) tbl->curSample = stbl->chunk->firstSample;
+    u32 startIdx;
+    u8 found;
+    u32 i;
+    if (sample >= tbl->curSample) {
+        startIdx = tbl->curIdx;
+        curSample = tbl->curSample;
+        if (startIdx >= tbl->count) return 0x2003;
+        found = 0;
+        foundIdx = 0;
+        for (i = startIdx; i < tbl->count; i++) {
+            u32 cnt = func_0004B670(tbl, i, 0);
+            if (sample < curSample + cnt) {
+                found = 1;
+                foundIdx = i;
+                break;
+            }
+            curSample += cnt;
+        }
+        if (!found) return 0x2003;
+    } else {
+        startIdx = tbl->curIdx - 1;
+        curSample = tbl->curSample;
+        if (startIdx >= tbl->count) return 0x2003;
+        found = 0;
+        foundIdx = 0;
+        for (i = 0; i <= startIdx; i++) {
+            u32 idx = startIdx - i;
+            u32 cnt = func_0004B670(tbl, idx, 0);
+            curSample -= cnt;
+            if (sample >= curSample) {
+                found = 1;
+                foundIdx = startIdx - i;
+                break;
+            }
+        }
+        if (!found) return 0x2003;
+    }
+    *outVal = func_0004B670(tbl, foundIdx, 1);
+    tbl->curIdx = foundIdx;
+    tbl->curSample = curSample;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D8B4);
+#endif
 #endif
 
 #if FW_VERSION == 100
