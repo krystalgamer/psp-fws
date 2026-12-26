@@ -1299,6 +1299,7 @@ int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *
         valueLen = 0;
         if (func_0000BD18((const char *)str + pos, "secure") == 0) {
             *secure = 1;
+            /* "||" where "&&" is meant (here and for "discard"): reproduces the original source */
             while (pos < len || str[pos] != ';')
                 pos++;
             pos++;

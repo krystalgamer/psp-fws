@@ -500,8 +500,27 @@ s32 func_00005050(SceUmdDrive *drive, s32 ret);
 s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);
-struct SceUmdRead10Param;
-s32 func_000054FC(s32 cmd, SceUmdDrive *drive, struct SceUmdRead10Param *param);
+
+typedef struct SceUmdRead10Param {
+    u64 lba;
+    u16 sectors;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+    u8 unkD;
+    u8 unkE;
+    u8 unkF;
+} SceUmdRead10Param;
+
+/* Command block of sceUmdExecAllocateFromReadCmd (layer/track path selector in unk6). */
+typedef struct SceUmdAllocParam {
+    u32 unk0;
+    u16 unk4;
+    u8 unk6;
+    u8 unk7;
+} SceUmdAllocParam;
+
+s32 func_000054FC(s32 cmd, SceUmdDrive *drive, SceUmdRead10Param *param);
 s32 func_0000567C(s32 cmd, SceUmdDrive *drive);
 s32 func_000057C0(void);
 s32 func_00005828(u32 size);
@@ -707,17 +726,6 @@ typedef struct {
     u8 pad4[12];
 } SceUmdEventCmd;
 
-typedef struct SceUmdRead10Param {
-    u64 lba;
-    u16 sectors;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-} SceUmdRead10Param;
-
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -895,7 +903,7 @@ s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf)
 s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param);
 s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent);
 s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf);
-s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf);
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf);
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf);
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size);
 s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk);

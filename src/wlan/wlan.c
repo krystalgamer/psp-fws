@@ -2700,7 +2700,131 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
     dst->rssi = func_0000321C(dst->rssi);
 }
 
+#if FW_VERSION == 100
+/* scan request parameters */
+typedef struct {
+    s32 bssType;                /* 0x00 */
+    u8 unk4[6];
+    u8 channels[14];            /* 0x0A 0-terminated */
+    u8 ssidLen;                 /* 0x18 */
+    u8 unk19[3];
+    u8 ssid[32];                /* 0x1C */
+    u32 scanType;               /* 0x3C */
+    u32 unk40;                  /* 0x40 */
+    s32 minTime;                /* 0x44 */
+    s32 maxTime;                /* 0x48 */
+} SceWlanScanParam;
+
+/* one entry of the caller's result list */
+typedef struct SceWlanScanEnt {
+    struct SceWlanScanEnt *next;
+    SceWlanScanInfo info;
+} SceWlanScanEnt;
+
+typedef struct {
+    u8 unk0[0x10];
+    SceWlanScanParam *param;    /* 0x10 */
+    u32 len;                    /* 0x14 size of buf, then of the result */
+    SceWlanScanEnt *buf;        /* 0x18 */
+} SceWlanScanReq;
+
+/* HAL command 2 block */
+typedef struct {
+    u32 bssType;                /* 0x00 0: 2, 1: 1, 2: any */
+    u8 bssid[6];                /* 0x04 */
+    u8 ssid[32];                /* 0x0A */
+    u8 passive;                 /* 0x2A */
+    u8 unk2B;
+    u32 unk2C;                  /* 0x2C */
+    u32 channelMask;            /* 0x30 */
+    s32 minTime;                /* 0x34 */
+    s32 maxTime;                /* 0x38 */
+    s32 count;                  /* 0x3C */
+    SceWlanBssDesc *results;    /* 0x40 */
+} SceWlanScanCmd;
+
+/* marks the driver as busy (flag in sc->flags) while a HAL command runs */
+static inline s32 wlanHalCmdBusy(SceWlanSoftc *sc, u32 flag, s32 cmd, void *arg) {
+    u32 clr = ~flag;
+    s32 ret;
+
+    sc->flags |= flag;
+    ret = func_0000A98C(sc->mac, cmd, arg);
+    sc->flags &= clr;
+    return ret;
+}
+
+/* scan: fills the caller's list with the BSSs found */
+s32 func_000053CC(SceWlanSoftc *sc, SceWlanScanReq *req) {
+    SceWlanScanParam *param = req->param;
+    SceWlanScanCmd *cmd;
+    s32 ret;
+    s32 i;
+    s32 n;
+    s32 val;    /* reused for the scan type and the error code: reproduces the original source */
+
+    cmd = func_0000840C(sc, sizeof(SceWlanScanCmd));
+    memset(cmd, 0, sizeof(SceWlanScanCmd));
+    switch (param->bssType) {
+    case 1:
+        cmd->bssType = 1;
+        break;
+    case 2:
+        cmd->bssType = 0;
+        break;
+    case 0:
+    default:
+        cmd->bssType = 2;
+        break;
+    }
+    memset(cmd->bssid, 0xFF, 6);
+    memcpy(cmd->ssid, param->ssid, param->ssidLen);
+    val = param->scanType;
+    cmd->passive = val != 1;
+    cmd->unk2C = param->unk40;
+    cmd->channelMask = 0;
+    for (i = 0; i < 14; i++) {
+        if (param->channels[i] == 0)
+            break;
+        cmd->channelMask |= 1 << (param->channels[i] - 1);
+    }
+    cmd->minTime = (param->minTime > 0) ? param->minTime : 0;
+    cmd->maxTime = (param->maxTime > 0) ? param->maxTime : 0;
+    ret = wlanHalCmdBusy(sc, 2, 2, cmd);
+    if (ret == 0) {
+        for (i = 0, n = 0; i < cmd->count && n < req->len / sizeof(SceWlanScanEnt); i++) {
+            if (cmd->results[i].valid == 1) {
+                func_0000529C(&req->buf[n].info, &cmd->results[i]);
+                req->buf[n].next = &req->buf[n + 1];
+                n++;
+            }
+        }
+        if (n != 0)
+            goto found;
+    } else {
+        val = -3;
+        if (ret == val)
+            ret = 0x80410D11;
+        else
+            ret = 0x80410D0D;
+    }
+    req->len = 0;
+    if (cmd->results != NULL)
+        func_000067B8(sc, cmd->results);
+    func_000067B8(sc, cmd);
+    return ret;
+
+found:
+    req->len = n * sizeof(SceWlanScanEnt);
+    req->buf[n - 1].next = NULL;
+    if (cmd->results != NULL)
+        func_000067B8(sc, cmd->results);
+    func_000067B8(sc, cmd);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_000053CC);
+#endif
 #endif
 
 #if FW_VERSION == 152

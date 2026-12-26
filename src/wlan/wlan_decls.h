@@ -258,7 +258,9 @@ typedef struct {
     u8 unk30;                   /* 0x30 */
     u8 unk31;
     u8 unk32;                   /* 0x32 */
-    u8 unk33[9];
+    u8 unk33;
+    s32 valid;                  /* 0x34 */
+    u8 unk38[4];
     u32 unk3C;                  /* 0x3C */
     u16 unk40;                  /* 0x40 */
     u8 unk42[10];

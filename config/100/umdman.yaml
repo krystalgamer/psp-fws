@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0x80, c, umdman]
       - [0x4B24, c, umdman_004AA4]
+      - [0x852C, c, umdman_0055F4]
       - { start: 0xC7C0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xCB60, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xCB64, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -69,6 +70,8 @@ segments:
       - [0xD340, .rodata, umdman]
       - { start: 0xD3D0, type: prxpad, order: .rodata }
       - [0xD400, .rodata, umdman_004AA4]
+      - { start: 0xD7C8, type: prxpad, order: .rodata }
+      - [0xD800, .rodata, umdman_0055F4]
       - { start: 0xD8FC, type: prxpad, order: .rodata }
   - name: umdman_seg1
     type: code
