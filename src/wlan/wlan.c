@@ -5848,7 +5848,7 @@ void func_00015218(SceWlanMac250 *arg0) {
         if ((u32) (sceKernelGetSystemTimeLow() - D_0002E3DC) >= (u32) (arg0->unk128.s * 0x3E8)) {
 
         } else if (sceKernelPollEventFlag(temp_s0->evf34, 0x400U, 1, NULL) != 0) {
-            func_0000BC54((s32) arg0, 2, 0);
+            func_0000BC54((SceWlanMac *)arg0, 2, NULL);
         }
         sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
         temp_s0->unk74 = 1;
@@ -5868,7 +5868,7 @@ void func_000144F0(SceWlanMac250 *arg0) {
         if (((u32) (sceKernelGetSystemTimeLow() - D_0002EE00) >= (u32) (arg0->unk128.s * 0x3E8)) || (temp_s0->unk144 != 1)) {
 
         } else {
-            func_0000BC54((s32) arg0, 2, 0);
+            func_0000BC54((SceWlanMac *)arg0, 2, NULL);
         }
         sceKernelSetEventFlag(temp_s0->evf38, 0x400U);
         temp_s0->unk74 = 1;
@@ -5890,7 +5890,7 @@ void func_00010F6C(SceWlanMac250 *arg0) {
         if ((u32) (sceKernelGetSystemTimeLow() - D_0002D7A8) >= (u32) (arg0->unk128.s * 0x3E8)) {
 
         } else {
-            func_0000BC54((s32) arg0, 2, 0);
+            func_0000BC54((SceWlanMac *)arg0, 2, NULL);
         }
         sceKernelSetEventFlag(temp_s1->evf38, 0x400U);
         temp_s1->unk74 = 1;

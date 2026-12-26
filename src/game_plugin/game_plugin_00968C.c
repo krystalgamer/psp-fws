@@ -195,7 +195,64 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008DC8);
+/* deletes a file, or a directory with everything in it */
+s32 func_00008DC8(const char *path) {
+    SceIoStat st;
+    s32 ret;
+
+    ret = sceIoGetstat(path, &st);
+    if (ret == 0) {
+        if (st.st_mode & 0x1000) {
+            SceUID dfd = sceIoDopen(path);
+            if (dfd < 0) {
+                return 0x801085E0;
+            }
+
+            SceIoDirent ent;
+            sce_paf_private_memset(&ent, 0, sizeof(ent));
+            while (sceIoDread(dfd, &ent) > 0) {
+                if (sce_paf_private_strcmp(ent.d_name, D_0001223C) == 0 ||
+                    sce_paf_private_strcmp(ent.d_name, D_00012240) == 0) {
+                    continue;
+                }
+                char sub[0x40];
+                sce_paf_private_sprintf(sub, D_000122A0, path, ent.d_name);
+                ret = func_00008DC8(sub);
+                if (ret != 0) {
+                    goto end;
+                }
+                if (ent.d_stat.st_mode & 0x1000) {
+                    ret = sceIoRmdir(sub);
+                    if (ret != 0) {
+                        ret = 0x801085E3;
+                        goto end;
+                    }
+                }
+            }
+            ret = sceIoDclose(dfd);
+            if (ret != 0) {
+                ret = 0x801085DF;
+                goto end;
+            }
+            ret = sceIoRmdir(path);
+            if (ret != 0) {
+                ret = 0x801085E3;
+                goto end;
+            }
+        } else {
+            ret = sceIoRemove(path);
+            if (ret != 0) {
+                ret = 0x801085E2;
+                goto end;
+            }
+        }
+        ret = 0;
+    } else {
+        ret = 0x801085E4;
+    }
+end:
+    return ret;
+}
 
 void func_00008F5C(GameItemInfo *info)
 {

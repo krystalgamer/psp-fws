@@ -2889,7 +2889,96 @@ INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+/* Splits a read past the first sector into head, whole sectors and tail. */
+static inline s32 isSectorAligned(u32 n) {
+    return (n & 0x7FF) == 0;
+}
+
+s32 func_00004538(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
+    u64 off;
+    u32 sec;
+    u32 head;
+    u32 rem;
+    u32 tail;
+    u32 num;
+    u32 ofs;
+
+    if (file == NULL || plan == NULL) {
+        return 0x80010016;
+    }
+    if (size == 0) {
+        return 0;
+    }
+    sec = file->fpos >> 11;
+    off = file->fpos & 0x7FF;
+    if (off == 0) {
+        tail = size & 0x7FF;
+        if (size <= 0x800) {
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = 1;
+            plan->headSize = 0;
+            plan->midSize = 0;
+            plan->tailSize = size;
+            plan->totalSize = size;
+        } else if (tail == 0) {
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = size >> 11;
+            plan->headSize = 0;
+            plan->midSize = size;
+            plan->tailSize = 0;
+            plan->totalSize = size;
+        } else {
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = (size >> 11) + 1;
+            plan->headSize = 0;
+            plan->midSize = size - tail;
+            plan->tailSize = tail;
+            plan->totalSize = size;
+        }
+    } else if (off != 0) { /* always true here */
+        ofs = off;
+        head = 0x800 - ofs;
+        rem = size - head;
+        tail = rem & 0x7FF;
+        if (ofs + size <= 0x800) {
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = 1;
+            plan->headSize = ofs;
+            plan->midSize = 0;
+            plan->tailSize = 0;
+            plan->totalSize = size;
+        } else if (isSectorAligned(rem)) {
+            num = (rem >> 11) + 1;
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = num;
+            plan->headSize = head;
+            plan->midSize = rem;
+            plan->tailSize = 0;
+            plan->totalSize = size;
+        } else if (rem <= 0x800 && head != 0) {
+            num = 2;
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = num;
+            plan->headSize = head;
+            plan->midSize = 0;
+            plan->tailSize = rem;
+            plan->totalSize = size;
+        } else if (tail != 0) { /* always true here */
+            num = ((rem - tail) >> 11) + 2;
+            plan->lbn = file->lbn + sec;
+            plan->numSectors = num;
+            plan->headSize = head;
+            plan->midSize = rem - tail;
+            plan->tailSize = tail;
+            plan->totalSize = size;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00004538);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201

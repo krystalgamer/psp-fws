@@ -203,6 +203,7 @@ struct socket {
 #define PR_CONNREQUIRED 0x04
 #define PR_WANTRCVD     0x08
 #define PR_RIGHTS       0x10
+#define PR_LISTEN       0x20
 
 #define M_WAITOK 0
 #define M_DONTWAIT 1
@@ -356,6 +357,8 @@ struct cmsghdr {
 #define MT_DATA     1
 #define MT_HEADER   2
 #define MT_SONAME   3
+
+#define SO_ACCEPTCONN 0x0002
 #define MT_SOOPTS   4
 #define MT_CONTROL  6
 #define MT_OOBDATA  7

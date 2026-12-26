@@ -69,6 +69,20 @@ typedef struct {
     char devName[0x40]; /* 0xC */
 } FatmsMountInfo;
 
+/* PrFILE directory search record (stub cmd 6), kept in FatmsPrivate. */
+typedef struct {
+    u8 pad0[0x118];
+    u16 mtime; /* 0x118 */
+    u16 mdate; /* 0x11A */
+    u32 size; /* 0x11C */
+    s8 attr; /* 0x120 */
+    char shortName[13]; /* 0x121 */
+    char longName[0x20E]; /* 0x12E */
+    u16 ctime; /* 0x33C */
+    u16 cdate; /* 0x33E */
+    u16 adate; /* 0x340 */
+} PfDirInfo;
+
 /* Per-iob private block checked by check_heap_alive: mode 0x10 = file, 2 = directory.
    2.60+ moved the file's heap/pool id to 0xC. */
 typedef struct {
@@ -80,6 +94,10 @@ typedef struct {
 #else
     u8 padC[0x60];
     SceUID fileHeap; /* 0x6C */
+#endif
+#if FW_VERSION < 150
+    u8 pad70[0x4F8];
+    PfDirInfo info; /* 0x568 */
 #endif
 } FatmsPrivate;
 
@@ -131,20 +149,6 @@ typedef struct {
     u8 pad261[3];
 #endif
 } PfDirCursor;
-
-/* PrFILE directory search record (stub cmd 6), kept at FatmsPrivate + 0x568. */
-typedef struct {
-    u8 pad0[0x118];
-    u16 mtime; /* 0x118 */
-    u16 mdate; /* 0x11A */
-    u32 size; /* 0x11C */
-    s8 attr; /* 0x120 */
-    char shortName[13]; /* 0x121 */
-    char longName[0x20E]; /* 0x12E */
-    u16 ctime; /* 0x33C */
-    u16 cdate; /* 0x33E */
-    u16 adate; /* 0x340 */
-} PfDirInfo;
 
 /* Drive count word: cleared as a word, read as its low byte. */
 typedef union {
@@ -662,6 +666,11 @@ extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
+#if FW_VERSION == 100
+extern char D_00019978[0x40]; /* its device name */
+extern char D_000199B8[0x40]; /* its description */
+extern SceIoDeviceFunction D_000199F8; /* its functions */
+#endif
 extern s32 D_0002B5CC;
 extern s32 D_0002B604;
 extern FatmsHeapEnt D_0002B608[128];
@@ -852,7 +861,11 @@ char *func_00007AB4(char *dst, const char *src, u32 n);
 #if FW_VERSION == 271
 s32 func_00007AE0(void);
 #endif
+#if FW_VERSION < 150
+s32 func_00007AEC(void);
+#else
 void func_00007AEC(void);
+#endif
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
 s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done); /* read/write bytes of a directory sector */
