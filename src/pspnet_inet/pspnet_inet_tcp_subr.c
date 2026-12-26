@@ -115,7 +115,7 @@ void tcp_init(void) {
     func_0002C94C(&tcp_stat, 0, sizeof(tcp_stat));
     tcp_timer_init();
     in_pcbinit(&tcbtable, tcbhashsize, tcbhashsize);
-    tcp_delacks = NULL;
+    tcp_delacks.lh_first = NULL;
     sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, NULL, NULL);
     if (max_protohdr < (s32)(sizeof(struct ip) + sizeof(struct tcphdr)))
         max_protohdr = sizeof(struct ip) + sizeof(struct tcphdr);
@@ -150,7 +150,7 @@ void tcp_init(void) {
     sceNetMemset(&tcp_stat, 0, sizeof(tcp_stat));
     tcp_timer_init();
     in_pcbinit(&tcbtable, D_0002C3A4, D_0002C3A4);
-    tcp_delacks = NULL;
+    tcp_delacks.lh_first = NULL;
     sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, NULL, NULL);
     if (max_protohdr < (s32)(sizeof(struct ip) + sizeof(struct tcphdr)))
         max_protohdr = sizeof(struct ip) + sizeof(struct tcphdr);
@@ -185,7 +185,7 @@ void tcp_init(void) {
     sceNetMemset(&tcp_stat, 0, sizeof(tcp_stat));
     func_000244B0();
     in_pcbinit(&tcbtable, D_0002C354, D_0002C354);
-    tcp_delacks = NULL;
+    tcp_delacks.lh_first = NULL;
     sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, NULL, NULL);
     if (max_protohdr < (s32)(sizeof(struct ip) + sizeof(struct tcphdr)))
         max_protohdr = sizeof(struct ip) + sizeof(struct tcphdr);
@@ -220,7 +220,7 @@ void tcp_init(void) {
     sceNetMemset(&tcp_stat, 0, sizeof(tcp_stat));
     tcp_timer_init();
     in_pcbinit(&tcbtable, D_0002C434, D_0002C434);
-    tcp_delacks = NULL;
+    tcp_delacks.lh_first = NULL;
     sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, NULL, NULL);
     if (max_protohdr < (s32)(sizeof(struct ip) + sizeof(struct tcphdr)))
         max_protohdr = sizeof(struct ip) + sizeof(struct tcphdr);
@@ -1367,7 +1367,7 @@ struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer) {
 void tcp_fasttimo(void) {
     s32 s = _sce_pspnet_spllock();
     struct tcpcb *tp, *next;
-    for (tp = tcp_delacks; tp != NULL; tp = next) {
+    for (tp = tcp_delacks.lh_first; tp != NULL; tp = next) {
         next = tp->t_delack.le_next;
         tp->t_flags |= 0x1; /* TF_ACKNOW */
         tcp_output(tp);
