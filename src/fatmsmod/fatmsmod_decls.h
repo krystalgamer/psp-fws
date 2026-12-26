@@ -167,9 +167,14 @@ typedef struct {
 
 /* PrFILE open-file record (table D_0001BEFC[10]; 0x264 bytes in 1.x, 0x700 in 2.01+). */
 typedef struct {
-    u8 pad0[0xD];
+    u8 pad0[0xB];
+    u8 attr; /* 0xB */
+    u8 padC;
     s8 flags; /* 0xD, bit 7 = in use */
-    u8 padE[0xE];
+    u8 padE[6];
+    u16 clusterHi; /* 0x14 */
+    u8 pad16[4];
+    u16 clusterLo; /* 0x1A */
     u32 size; /* 0x1C */
     u32 pos; /* 0x20, current file position */
 #if FW_VERSION >= 201
@@ -934,6 +939,7 @@ s32 func_00012480(s32);
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
+u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012964(char *oldPath, char *newPath);
 void func_00012B7C(s32 arg0, s32 arg1);
 s32 func_00013044(struct Unk_func_00013044_0 *arg0);

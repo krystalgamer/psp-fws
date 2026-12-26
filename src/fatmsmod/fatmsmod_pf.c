@@ -1696,7 +1696,7 @@ void func_000048B8(SceMsStubMsg *msg) {
         msg->ret = func_0000FF1C(msg->p3, msg->p0, msg->p1, msg->p2);
         break;
     case 0x04:
-        msg->ret = func_00011AB4(msg->p3, msg->p0, msg->p1, msg->p2);
+        msg->ret = func_00011AB4((u8 *)msg->p3, msg->p0, msg->p1, (PfFile *)msg->p2);
         break;
     case 0x05:
         msg->ret = func_00011910((PfFile *)msg->p2, msg->p1, msg->p0);
