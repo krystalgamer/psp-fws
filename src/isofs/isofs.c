@@ -4286,7 +4286,62 @@ INCLUDE_ASM("nonmatchings/isofs", isofs_open);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_read);
+#if FW_VERSION == 100
+#define ISOFS_READ_LINE 0x647
+#elif FW_VERSION < 150
+#define ISOFS_READ_LINE 0x648
+#elif FW_VERSION < 152
+#define ISOFS_READ_LINE 0x6A7
+#else
+#define ISOFS_READ_LINE 0x6C4
+#endif
+s32 isofs_read(SceIoIob *iob, void *buf, SceSize size) {
+    IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
+    IsofsFile *file;
+    s32 ret;
+    s32 n;
+    IsofsReadPlan plan;
+
+    isofsAssert(iob != NULL, D_00006200, "isofs_read", ISOFS_READ_LINE);
+    isofsAssert(unit != NULL, D_00006200, "isofs_read", ISOFS_READ_LINE + 1);
+    isofsAssert(buf != NULL, D_00006200, "isofs_read", ISOFS_READ_LINE + 2);
+#if FW_VERSION >= 150
+    plan.unk20 = 1;
+#endif
+#if FW_VERSION >= 102
+    if (unit == NULL) {
+        return 0x80010016;
+    }
+#endif
+    ret = sceKernelWaitSema(unit->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    file = iob->i_private;
+    if (strncmp(file->umdId, unit->umdId, 32) != 0) {
+        ret = 0x80010009;
+        goto end;
+    }
+    if (iob == NULL || buf == NULL || file == NULL) {
+        ret = 0x80010016;
+        goto end;
+    }
+    plan.unk0 = 0;
+    plan.unk4 = 0;
+    n = sceIsofsReadFile(unit->blockDev, file, buf, size, &plan);
+    if (n < 0) {
+        ret = n;
+        goto end;
+    }
+    ret = n;
+    file->fpos += n;
+    if ((u64)file->size < (u64)file->fpos) {
+        file->fpos = file->size;
+    }
+end:
+    sceKernelSignalSema(unit->semaId, 1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
