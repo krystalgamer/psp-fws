@@ -1245,11 +1245,37 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060C38 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+struct RingEntry4E7BC;
+enum FilterMode {
+    FILTER_NONE = 0,
+    FILTER_EMPHASIS = 1, /* shelf between two time constants */
+    FILTER_SHELF = 3,    /* shelf with a corner frequency and a gain in dB */
+    FILTER_UNSET = 0xFF
+};
+/* first order filter over 16-bit stereo samples */
+class Class_00060C38 {
+public:
+    Class_00060C38();
+    virtual ~Class_00060C38();
+    s32 Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out);
+    double lastOutR;
+    double lastOutL;
+    double lastInR;
+    double lastInL;
+    s32 rate;
+    FilterMode mode;
+    double b0;
+    double b1;
+    double a1;
+};
+#else
 class Class_00060C38 {
 public:
     Class_00060C38();
     virtual ~Class_00060C38();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1279,7 +1305,7 @@ struct RingEntry4E7BC {
     float f0C;
     float f10;
     s32 f14;
-    s32 f18;
+    FilterMode f18;
     s32 f1C;
     s32 f20;
     s32 f24;
@@ -1299,9 +1325,7 @@ public:
     s32 f2C;
     s32 f30;
     Class_0005E098 unk34;
-    char pad3C[4];
     Class_00060C38 unk40;
-    u8 pad48[0x44];
     u8 f88[0x1200];
     RingEntry4E7BC f1288;
     Class_000609C0_2();

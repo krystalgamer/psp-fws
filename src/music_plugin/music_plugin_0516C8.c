@@ -20,6 +20,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_0005172C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C2C);
+#endif
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C38);
 
 
