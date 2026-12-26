@@ -102,7 +102,7 @@
   "func_000091C4": "s32 func_000091C4(SceIoIob *iob);",
   "func_00009254": "void func_00009254(s32 arg0, M2C_UNK arg1);",
   "func_00009290": "void func_00009290(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);",
-  "func_000093BC": "s32 func_000093BC(void);",
+  "func_000093BC": "s32 func_000093BC(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen);",
   "func_000093E8": "s32 func_000093E8(SceIoIob *iob);",
   "func_00009484": "s32 func_00009484(void);",
   "func_00009638": "s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size);",

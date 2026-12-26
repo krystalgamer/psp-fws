@@ -679,7 +679,7 @@ s32 func_0000917C(s32 arg0, s32 arg1);
 s32 func_000091C4(SceIoIob *iob);
 void func_00009254(s32 arg0, M2C_UNK arg1);
 void func_00009290(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
-s32 func_000093BC(void);
+s32 func_000093BC(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen);
 s32 func_000093E8(SceIoIob *iob);
 s32 func_00009484(void);
 s32 func_00009BC8(UFatUnit *unit, u32 cluster);
