@@ -1241,7 +1241,48 @@ s32 func_000086E8(u32 cl, u32 *next) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00008878(u8 *buf, u32 len) {
+    u16 n = D_0002790C.unk18;
+    u16 stride;
+    u8 *end;
+    u32 val; /* the device flags, later the row size (reproduces the original source) */
+
+    if (n < 2) {
+        return 1;
+    }
+    val = D_000276E4->flags;
+    if (val & 0x1000) {
+        stride = n * 4;
+        end = buf + len - 1;
+        buf += (len / stride) * stride;
+        while (n != 0) {
+            n--;
+            if (buf != end && *(u32 *)buf != 0) {
+                return 0;
+            }
+            buf += 4;
+        }
+    } else {
+        val = n * 2;
+        stride = val;
+        end = buf + len - 1;
+        buf += (len / stride) * stride;
+        while (n != 0) {
+            n--;
+            if (buf != end) {
+                if (*(u16 *)buf != 0) {
+                    return 0;
+                }
+            }
+            buf += 2;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00008954(u32 cl, u32 value) {
