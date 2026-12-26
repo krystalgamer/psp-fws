@@ -187,3 +187,4 @@ CreateConnectionWithUrl = 0x00006B7C; // type:func
 _try_connect = 0x000074AC; // type:func
 _try_resolve_hostname = 0x00007704; // type:func
 CreateRequest = 0x0000673C; // type:func
+D_0000DC20 = 0x0000DC20; // size:0x14
