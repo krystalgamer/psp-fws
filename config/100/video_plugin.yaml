@@ -62,6 +62,7 @@ segments:
       - [0x13934, c, video_plugin_100_138B4]
       - [0x153B4, c, video_plugin_00015334]
       - [0x15478, c, video_plugin_000153F8]
+      - [0x16B18, c, video_plugin_016A98]
       - [0x1D01C, c, video_plugin_100_1CF9C]
       - [0x20B60, c, video_plugin_00020308]
       - [0x21570, c, video_plugin_000214F0]
@@ -105,6 +106,8 @@ segments:
       - { start: 0x4017C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x406F8, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x408A8, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x408B0, type: .rodata, name: video_plugin_000153F8, linker_section: .ctors }
+      - { start: 0x408B4, type: rodata, name: ctors_b, linker_section: .ctors }
       - { start: 0x408C8, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x408DC, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x408E0, type: rodata, name: eh_frame, linker_section: .eh_frame }
@@ -115,6 +118,7 @@ segments:
       - [0x42800, .rodata, video_plugin_100_138B4]
       - [0x42820, rodata, video_plugin_100_138B4_tail]
       - [0x428A8, .rodata, video_plugin_000153F8]
+      - [0x42B40, .rodata, video_plugin_016A98]
       - [0x431AC, .rodata, video_plugin_100_1CF9C]
       - [0x4328C, .rodata, video_plugin_000214F0]
       - [0x43A78, .rodata, video_plugin_00026F7C]
@@ -137,6 +141,8 @@ segments:
     bss_size: 0x9C4
     subsegments:
       - [0x45360, data, video_plugin_data]
-      - { start: 0x45A7C, type: bss, vram: 0x45A00 }
+      - { start: 0x45A7C, type: bss, vram: 0x45A00, name: bss_45A00 }
+      - { start: 0x45A7C, type: .bss, vram: 0x45B10, name: video_plugin_000153F8 }
+      - { start: 0x45A7C, type: bss, vram: 0x45B60, name: bss_45B60 }
   - [0x45A7C, bin, elf_trailer]
   - [0x5FD2C]
