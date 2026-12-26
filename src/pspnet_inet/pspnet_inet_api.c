@@ -107,7 +107,105 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
 }
 #endif
 
+#if FW_VERSION < 150
+/* NetBSD sys_accept() */
+s32 sceNetInetAccept(s32 s, struct sockaddr *name, u32 *anamelen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct socket *aso = NULL;
+    struct mbuf *nam;
+    u32 namelen = 0;
+    s32 error;
+    s32 fd;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    if (name != NULL) {
+        namelen = *anamelen;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+        goto leave;
+    }
+    SO_WAITER_ATTACH(w, so);
+    s = _sce_pspnet_spllock();
+    if ((so->so_proto->pr_flags & PR_LISTEN) == 0) {
+        _sce_pspnet_splunlock(s);
+        error = EOPNOTSUPP;
+        goto out;
+    }
+    if ((so->so_options & SO_ACCEPTCONN) == 0) {
+        _sce_pspnet_splunlock(s);
+        error = 0x16; /* EINVAL */
+        goto out;
+    }
+    if ((so->so_state & SS_NBIO) && so->so_qlen == 0) {
+        _sce_pspnet_splunlock(s);
+        error = 0xB; /* EWOULDBLOCK */
+        goto out;
+    }
+    while (so->so_qlen == 0 && so->so_error == 0) {
+        if (so->so_state & SS_CANTRCVMORE) {
+            so->so_error = 0x71; /* ECONNABORTED */
+            break;
+        }
+        error = _sce_pspnet_tsleep(&so->so_timeo, 0);
+        if (error) {
+            _sce_pspnet_splunlock(s);
+            goto out;
+        }
+    }
+    if (so->so_error) {
+        error = so->so_error;
+        so->so_error = 0;
+        _sce_pspnet_splunlock(s);
+        goto out;
+    }
+    fd = falloc();
+    if (fd < 0) {
+        error = 0x18; /* EMFILE */
+        _sce_pspnet_splunlock(s);
+        goto out;
+    }
+    aso = so->so_q.tqh_first;
+    soqremque(aso, 1);
+    nam = sceNetMGet(0, MT_SONAME);
+    if (nam == NULL) {
+        error = 0xC; /* ENOMEM */
+        _sce_pspnet_splunlock(s);
+        goto out;
+    }
+    error = soaccept(aso, nam);
+    if (error == 0) {
+        if (name != NULL) {
+            if (namelen > nam->m_len) {
+                namelen = nam->m_len;
+            }
+            bcopy(nam->m_data, name, namelen);
+            *anamelen = namelen;
+        }
+    }
+    if (error) {
+        aso->so_fd = -1;
+    } else {
+        aso->so_fd = fd;
+    }
+    sceNetMFreem(nam);
+    _sce_pspnet_splunlock(s);
+out:
+    SO_WAITER_DETACH(w, so);
+leave:
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return aso->so_fd;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetAccept);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetConnect(s32 s, const struct sockaddr *name, u32 namelen) {
