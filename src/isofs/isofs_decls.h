@@ -247,6 +247,18 @@ typedef struct {
 #endif
 } IsofsReadPlan;
 
+/* physical format information of the disc (CONT_L0.IMG) */
+typedef struct {
+    u8 bookType; /* 0x0 */
+    u8 partVersion; /* 0x1 */
+    u8 trackPath; /* 0x2, 1 = opposite track path */
+    u8 density; /* 0x3 */
+    u16 numLayers; /* 0x4 */
+    u16 regions; /* 0x6 */
+    u32 lastSector; /* 0x8 */
+    u32 startSector; /* 0xC */
+} IsofsDvdInfo;
+
 /* global manager (1.00: 0x30) */
 typedef struct {
     s32 maxUnits0; /* 0x0, setup arg 0 */
@@ -376,12 +388,14 @@ extern u8 D_00008E78[]; /* SceIoDrv "umd" */
 #endif
 extern u8 D_00008ED8[];
 extern s32 D_00009AC0;
+extern u8 *D_00009AD0;
 extern u8 *D_00009B00;
 extern u8 *D_00009B40;
 extern s32 D_00009B80;
 extern s32 D_00009BC0;
 extern s32 D_00009C00;
 extern s32 D_00009C70;
+extern IsofsDvdInfo D_00009C80;
 extern u8 D_00009C81;
 extern u8 D_00009C82;
 extern s32 D_00009C6C;
