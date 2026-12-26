@@ -1060,13 +1060,6 @@ struct Obj34D10 {
     s32 Method_34D10();
 };
 
-struct TrackInfo34D10 {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u8 padC[0x14];
-};
-
 struct VidDesc34D10 {
     u32 codec0;
     u32 esds4;
@@ -1097,7 +1090,7 @@ extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 
 s32 Obj34D10::Method_34D10() {
     u16 numTracks[8];
-    TrackInfo34D10 trackInfo;
+    TrackInfo trackInfo;
     VidDesc34D10 vidDesc;
     AudDesc34D10 audDesc;
     EsdsInfo34D10 esdsInfo;
@@ -1164,7 +1157,7 @@ s32 Obj34D10::Method_34D10() {
             }
             hasVid = 1;
             this->vidTrack1C = track;
-            if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
+            if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
                 return 1;
             }
             if (trackInfo.w8 != 1) {
@@ -1224,7 +1217,7 @@ s32 Obj34D10::Method_34D10() {
             }
             hasAud = 1;
             this->audTrack64 = track;
-            if (((s32 (*)(void *, TrackInfo34D10 *))func_0002C500)(track, &trackInfo) != 0) {
+            if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
                 return 1;
             }
             if (trackInfo.w8 != 1) {

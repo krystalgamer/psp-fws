@@ -104,7 +104,7 @@ segments:
       - [0x2C244, c, msvideo_plugin_038F84]
       - [0x2CEB4, c, msvideo_plugin_03A47C]
       - [0x2DFD8, c, msvideo_plugin_03AF58]
-      - [0x2E20C, c, msvideo_plugin_03B094]
+      - [0x2E13C, c, msvideo_plugin_03B094]
       - [0x2E2B4, c, msvideo_plugin_03B13C]
       - [0x2E54C, c, msvideo_plugin_02E4CC]
       - [0x2E5C0, c, msvideo_plugin_02E540]
