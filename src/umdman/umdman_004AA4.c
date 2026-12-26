@@ -1179,7 +1179,7 @@ end:
     return ret;
 }
 
-s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 stat;
     s32 ret;
@@ -1196,7 +1196,7 @@ s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     ret = func_00005358(173, drive);
     if (ret != 0)
         goto end;
-    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param[4]);
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
     {
         s32 st = stat;
         ret = 0x80010016;
@@ -1208,9 +1208,9 @@ s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
             if (ret == 0) {
                 ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
                 if (ret == 0) {
-                    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[4]);
+                    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
                     if (ret == 0)
-                        ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[4]);
+                        ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->sectors);
                 }
             }
         }

@@ -2482,7 +2482,150 @@ INCLUDE_ASM("nonmatchings/umdman", func_00003188);
 INCLUDE_ASM("nonmatchings/umdman", func_00003800);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+static inline s32 get24(u8 *p) {
+    return ((p[0] << 16) | (p[1] << 8) | p[2]) & 0xFFFFFF;
+}
+
+
+s32 func_00003994(void) {
+    SceUmdRead10Param cmd;
+    SceUmdAllocParam alloc;
+    u8 buf[0x20];
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 intr;
+    s32 key;
+    s32 ret;
+    s32 err;
+
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    cmd.lba = 0;
+    cmd.sectors = 0x20;
+    cmd.unkA = 0;
+    cmd.unkE = 0;
+    cmd.unkD = 0;
+    cmd.unkB = 0;
+    cmd.unkC = 0;
+    cmd.unkF = 0;
+    memset(buf, 0, sizeof(buf));
+    alarm = sceUmdManSetAlarm(20000000);
+    while (1) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x80211007;
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x8001006E;
+            sceKernelCpuResumeIntr(intr);
+            sceUmdManCancelAlarm(alarm);
+            return ret;
+        }
+        ret = sceUmdExecReadUMDStructureCmd(drive, &cmd, buf);
+        if (ret == 0 && (s8)buf[4] < 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 18);
+        key = drive->sense[2] & 0xF;
+        if (key == 9 && drive->sense[12] == 5) {
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x80210001;
+            sceKernelCpuResumeIntr(intr);
+            sceUmdManCancelAlarm(alarm);
+            return 0x80210001;
+        }
+        if ((key == 2 && drive->sense[12] == 0x3A) || func_0000222C() == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x80210003;
+            sceKernelCpuResumeIntr(intr);
+            sceUmdManCancelAlarm(alarm);
+            return 0x802110A0;
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    D_0000EA80.partVersion = buf[4] & 0xF;
+    D_0000EA80.bookType = buf[4] >> 4;
+    D_0000EA80.trackPath = (buf[6] >> 4) & 1;
+    D_0000EA80.density = buf[7];
+    D_0000EA80.numLayers = (buf[6] >> 5) & 3;
+    D_0000EA80.unk68 = buf[17];
+    if (D_0000EA80.numLayers != 0) {
+        s32 start1;
+
+        if (D_0000EA80.trackPath != 0) {
+            s32 last0;
+            s32 last1;
+
+            alloc.unk6 = 4;
+            alloc.unk0 = 0;
+            alloc.unk4 = 0;
+            last0 = get24(&buf[17]);
+            start1 = ~last0 & 0xFFFFFF;
+            last1 = get24(&buf[13]);
+            D_0000EA80.unk6C = last0 - 0x30000;
+            D_0000EA80.unk70 = D_0000EA80.unk6C + (last1 - start1) - 1;
+        } else {
+            s32 last0;
+
+            alloc.unk6 = 2;
+            alloc.unk0 = 0;
+            alloc.unk4 = 0;
+            last0 = get24(&buf[13]);
+            start1 = ~last0 & 0xFFFFFF;
+            D_0000EA80.unk6C = last0 - 0x30000;
+            D_0000EA80.unk70 = D_0000EA80.unk6C + (last0 - start1) - 1;
+        }
+    } else {
+        alloc.unk6 = 1;
+        alloc.unk0 = 0;
+        alloc.unk4 = 0;
+        D_0000EA80.unk6C = D_0000EA80.unk70 = get24(&buf[13]) - 0x30000;
+    }
+    alarm = sceUmdManSetAlarm(28000000);
+    while (1) {
+        if (func_0000222C() == 0) {
+            while (sceUmdManLPNNegateWakeup() != 0)
+                ;
+            err = 0x802110A0;
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x80210003;
+            sceKernelCpuResumeIntr(intr);
+            ret = err;
+            break;
+        }
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            err = 0x802110B1;
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x8001006E;
+            sceKernelCpuResumeIntr(intr);
+            return err;
+        }
+        ret = sceUmdExecAllocateFromReadCmd(drive, &alloc);
+        if (ret == 0) {
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0;
+            sceKernelCpuResumeIntr(intr);
+            break;
+        }
+        sceUmdExecReqSenseCmd(drive, drive->sense, 18);
+        if ((drive->sense[2] & 0xF) == 9 && drive->sense[12] == 5) {
+            err = 0x80210001;
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x80210001;
+            sceKernelCpuResumeIntr(intr);
+            ret = err;
+            break;
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00003994);
 #endif
 
@@ -4703,7 +4846,7 @@ end:
 #endif
 
 #if FW_VERSION == 102
-s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 stat;
     s32 ret;
@@ -4720,7 +4863,7 @@ s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     ret = func_00005358(173, drive);
     if (ret != 0)
         goto end;
-    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param[4]);
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
     {
         s32 st = stat;
         ret = 0x80010016;
@@ -4734,9 +4877,9 @@ s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
             ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
             if (ret != 0)
                 goto fail;
-            ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[4]);
+            ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
             if (ret == 0)
-                ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[4]);
+                ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->sectors);
             else {
             fail:
                 if (ret == 0x8001006E)
