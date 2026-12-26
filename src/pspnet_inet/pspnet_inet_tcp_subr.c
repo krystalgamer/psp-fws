@@ -306,18 +306,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022714);
 #endif
 
 #if FW_VERSION == 100
-struct tcphdr_bf {
-    u16 th_sport;
-    u16 th_dport;
-    u32 th_seq;
-    u32 th_ack;
-    u8 th_x2:4, th_off:4;
-    u8 th_flags;
-    u16 th_win;
-    u16 th_sum;
-    u16 th_urp;
-} __attribute__((packed));
-
 s32 tcp_respond(struct tcpcb *tp, struct mbuf *template, struct mbuf *m, struct tcphdr *th0, u32 ack, u32 seq, s32 flags) {
     s32 tlen;
     s32 win = 0;
