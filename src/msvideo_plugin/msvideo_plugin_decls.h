@@ -2997,6 +2997,7 @@ struct Unk_D_000663E8 {
 };
 
 #ifdef __cplusplus
+struct Info5A70;
 struct MsvPageCtl {
     virtual ~MsvPageCtl();
     virtual void v8();
@@ -3039,6 +3040,7 @@ struct MsvPageCtl {
     s32 s190;
     s32 pad194;
     s32 f198;
+    void FormatItemInfo(u16 *out, u32 size, struct Info5A70 *info);
 };
 #endif
 

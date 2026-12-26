@@ -455,16 +455,17 @@ struct DateTime5A70 : paf::DateTime {
         year = y; month = mo; day = d; hour = h; min = mi; sec = s_; usec = us;
     }
 };
+/* what the content list knows about one item (func_00018EF0); flags: 2 = date, 4 = playing time, 8 = file size */
 struct Info5A70 {
     u32 flags;
-    u16 year;
-    u16 pad6;
+    s32 year;
     u8 month;
     u8 day;
     u8 hour;
     u8 min;
     u32 size;
-    u8 pad10[0x10];
+    s32 playTime[3];            /* hours, minutes, seconds */
+    s32 unk1C;
 };
 struct Item5A70 {
     u32 f0;
@@ -1562,8 +1563,7 @@ extern "C" void func_000070BC(Obj5A70 *obj) {
         obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x200C9);
     }
     if (info.flags & 4) {
-        s32 *w = (s32 *) info.pad10;
-        func_00001FE0(buf, 0x100, w[0], w[1], w[2]);
+        func_00001FE0(buf, 0x100, info.playTime[0], info.playTime[1], info.playTime[2]);
         obj->f20->SetText(Str5A70(buf), 0x300C9);
     } else {
         obj->f20->SetText(Str5A70((const u16 *) scePaf_BB3CBD19((s32) obj->f4, (s32) D_00061B18, -1)), 0x300C9);
@@ -2287,16 +2287,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C78);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C94);
 
 #if FW_VERSION == 100
-struct Info8238 {
-    u32 unk0;
-    u16 year;
-    u16 unk6;
-    u8 month;
-    u8 day;
-    u8 hour;
-    u8 min;
-    u8 padC[0x14];
-};
 struct Entry8238 {
     s32 unk0;
     const u16 *title;
@@ -2338,7 +2328,7 @@ void Obj8238::Method_8238() {
         s32 idx = (s32) g->zoom2C;
         if (list != 0) {
             u16 wbuf[0x100];
-            Info8238 info;
+            Info5A70 info;
             func_00018EF0(list, idx, &info);
             DateTime5A70 dt(info.year, info.month, info.day, info.hour, info.min, 0, 0);
             dt.Format((wchar_t *)wbuf, 0x100, (const wchar_t *)D_00061C94);
@@ -4687,7 +4677,6 @@ extern "C" {
     s32 func_000192F4(void *, s32);
     s32 func_0000DAF4(struct ObjDAF4 *);
     void func_0000B7C4(void *, ArgB7C4 *, s32, s32);
-    void func_0000C6E4(void *, u16 *, s32, void *);
 }
 
 static inline s32 vcallA8_a2e4(void *o, void *a1, s32 a2) {
@@ -4724,9 +4713,9 @@ extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32
                     WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
                     vcallB0_a2e4(obj->list28, &s, key | 4);
                 }
-                s32 info[8];
-                func_00018EF0((void *) obj->f24, idx, info);
-                func_0000C6E4(obj, obj->buf5C, 0x100, info);
+                Info5A70 info;
+                func_00018EF0((void *) obj->f24, idx, &info);
+                obj->FormatItemInfo(obj->buf5C, 0x100, &info);
                 {
                     WStr6A14 s(obj->buf5C, VAlloc7988());
                     vcallB0_a2e4(obj->list28, &s, key | 5);
@@ -4775,7 +4764,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C21C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" {
+    extern const u16 D_00062504[];
+    extern const u16 D_0006250C[];
+    void sce_paf_private_wcscpy(u16 *, const u16 *);
+    void sce_paf_private_wcsncpy(u16 *, const u16 *, u32);
+}
+
+/* date and playing time of an item, for the second line of the list */
+void MsvPageCtl::FormatItemInfo(u16 *out, u32 size, Info5A70 *info) {
+    if ((info->flags & 6) == 0) {
+        if (size >= 2) {
+            sce_paf_private_wcscpy(out, D_0006250C);
+        }
+        return;
+    }
+    DateTime5A70 dt(info->year, info->month, info->day, info->hour, info->min, 0, 0);
+    u32 len = dt.Format((wchar_t *)out, size, (const wchar_t *)D_00062504);
+    if (size - len < 2) {
+        return;
+    }
+    u16 *p = out + len;
+    *p++ = ' ';
+    if (info->flags & 4) {
+        func_00001FE0(p, size - (p - out), info->playTime[0], info->playTime[1], info->playTime[2]);
+    } else {
+        sce_paf_private_wcsncpy(p, D_0006250C, size - (p - out));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C6E4);
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -5007,9 +5027,9 @@ extern "C" s32 func_0000C9E8(MsvPageCtl *obj, s32 mode) {
                         return 0;
                     }
                     if (sel >= 0) {
-                        u8 info[0x20];
-                        ((void (*)(void *, s32, void *)) func_00018EF0)((void *) obj->f24, sel, info);
-                        s32 flag = *(s32 *) (info + 0x1C);
+                        Info5A70 info;
+                        func_00018EF0((void *) obj->f24, sel, &info);
+                        s32 flag = info.unk1C;
                         StrC9E8 path;
                         ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, (void *) obj->f24, sel);
                         if (path.s.len != 0) {

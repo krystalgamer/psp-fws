@@ -289,6 +289,7 @@ func_00003C18 = _ZN5S3C1811Method_3C18Ev;
 func_00002CB0 = _ZN6S_2CB011Method_2CB0EPKci;
 func_0000299C = _ZN7Obj299C11Method_299CEv;
 func_00003798 = _ZN13MsvPlayerCtrl11Method_3798Ev;
+func_0000C6E4 = _ZN10MsvPageCtl14FormatItemInfoEPtjP8Info5A70;
 func_00025F04 = _ZN10MsvPlayer212Method_25F04EP7MsvInfo;
 func_000260C0 = _ZN10MsvPlayer24NextEv;
 func_00030818 = _ZN11Thread3081812Method_30818Ev;
