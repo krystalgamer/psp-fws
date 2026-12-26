@@ -328,6 +328,7 @@ public:
     u8 f360[0x10];
     u8 f370[0x10];
     Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear);
+    s32 SetRows(s32 count, float h);
     virtual ~Class_0019A170();
 };
 #endif
@@ -1161,12 +1162,15 @@ public:
     void Release();
 };
 }
+struct PafWStr;
 namespace paf {
 #if FW_VERSION == 100
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
     PhClock(PhWidget *parent);
+    int Create(const datetime_t *time, u32 flags, const PafWStr &am, const PafWStr &pm, int dateFormat, int timeFormat,
+               float interval);
     virtual ~PhClock();
     s32 WidgetType();
     int GetTime(paf::PhClock::datetime_t&);
@@ -1191,6 +1195,8 @@ public:
     PhWidget *sep1;
     u8 pad3D4[8];
     PhWidget *widgets[3];
+    u8 unk3E8[0xC];
+    PhWidget *ampm;                             /* 0x3F4 */
 };
 #else
 class PhClock {
@@ -1286,6 +1292,9 @@ namespace paf {
 #endif
 class PhXmList : public PhWidget {
 public:
+#if FW_VERSION == 100
+    PhXmList(PhWidget *parent, PhAppear *appear);
+#endif
     virtual ~PhXmList();
     s32 WidgetType();
     s32 SetItemType(int, int);
@@ -10447,7 +10456,7 @@ s32 func_000C3590(s32, s32);
 void func_000C360C(void);
 void func_000C362C(void);
 s32 func_000C3694(s32);
-s32 func_000C3B84(s32 arg0);
+s32 func_000C3B84(void);
 #ifdef __cplusplus
 paf::PhWidget *func_000C3D20(paf::PhWidget *arg0);
 #else

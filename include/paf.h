@@ -263,7 +263,13 @@ public:
     u32 unk10;                  /* 0x10 */
     u32 flags;                  /* 0x14 */
     bool inCb18;                /* 0x18 */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    u8 pad19[3];
+    s32 node;                   /* 0x1C: the resource node the widget was built from */
+    u8 pad20[0x150 - 0x20];
+#else
     u8 pad19[0x150 - 0x19];
+#endif
     PhCbVec cbVec150;           /* 0x150 */
     PhCbVec cbVec160;           /* 0x160 */
     PhCbVec cbVec170;           /* 0x170 */
@@ -294,7 +300,13 @@ class PhWidget : public PhHandler {
 public:
     PhWidget(PhWidget *parent, PhAppear *appear);
     virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
-    PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
+    PAF_VSLOT(10); PAF_VSLOT(11);
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    virtual int vfunc48(PhWidget *child);                   /* +0x48 (1.00; removes a child) */
+#else
+    PAF_VSLOT(12);
+#endif
+    PAF_VSLOT(13);
     virtual void vfunc50(vec4 const &v);                   /* +0x50 (1.00; SetColor_ontimer) */
 #ifdef PAF_INTERNAL
     virtual void vfunc54(float a, bool recurse);           /* +0x54 (1.00; SetMetaAlpha_ontimer) */
@@ -415,7 +427,11 @@ public:
     u8 unk1F0[0x1FC - 0x1F0];
     u8 destroyed;               /* 0x1FC */
     u8 unk1FD;                  /* camera update flags (2.xx) */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    bool unk1FE;                /* shown */
+#else
     u8 unk1FE;                  /* camera update flags */
+#endif
     u8 unk1FF;
     s32 unk200;
     s32 unk204;
@@ -521,6 +537,9 @@ public:
     virtual int vfuncCC(int item);
     virtual void vfuncD0(s32, s32);
     void Redraw();
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhList(PhWidget *parent, PhAppear *appear);
+#endif
     int SetItemNum(int);
     int GetShowState(int);
     int PushBackItem(int);
@@ -558,6 +577,9 @@ public:
 
 class PhMenuList : public PhList {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhMenuList(PhWidget *parent, PhAppear *appear);
+#endif
     virtual ~PhMenuList();
     static const char *WidgetType();
 #if FW_VERSION != 100
@@ -567,6 +589,7 @@ public:
     s32 HandleKeyEvent(paf::PhEvent *);
     void OnMenuEvent(paf::PhEvent *);
     void SetMenuState(s32, u8);
+    s32 SetDispNum(s32);
     void UpdateMenuLayout();
     s32 SetMenuStyleFloat(s32, float);
     void SetMenuSize(vec4 const &);
@@ -689,6 +712,9 @@ class PhSRender;
 
 class PhScroll : public PhWidget {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhScroll(PhWidget *parent, PhAppear *appear);
+#endif
     static const char *WidgetType();
     int SetMaxValue(float);
     int SetVisibleAmount(float);
@@ -724,6 +750,9 @@ public:
     s32 HandleFocusSwitchEvent(PhEvent *);
     int HandleFocusOutEvent(PhEvent *);
     int SetFocus(PhEvent *, bool);
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    u8 unk330[0x10];
+#endif
 };
 
 class PhXmItem : public PhWidget {
@@ -766,6 +795,11 @@ public:
 
 class PhItemSpin : public PhSpin {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhItemSpin(PhWidget *parent, PhAppear *appear);
+    u8 unk674[0x690 - 0x674];
+#endif
+    s32 SetItemCount(s32 count, bool loop);     /* name guessed */
     static const char *WidgetType();
 };
 
@@ -773,6 +807,15 @@ class PhSRender;
 
 class PhProgress : public PhWidget {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhProgress(PhWidget *parent, PhAppear *appear);
+    s32 unk330;
+    float unk334;
+    s32 unk338;
+    s32 unk33C;
+    s32 unk340;
+    float unk344;
+#endif
     static const char *WidgetType();
     void SetShadowRender(PhSRender *);
     int SetValue(float);
@@ -782,6 +825,9 @@ public:
 
 class PhIPAddr : public PhWidget {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhIPAddr(PhWidget *parent);
+#endif
     static const char *WidgetType();
     int SetValue(unsigned char *addr);
     int GetValue(unsigned char *addr, int size);
@@ -790,6 +836,9 @@ public:
     s32 octets[4];              /* 0x338 */
     u8 pad348[0x48];
     PhSpin *spins[4];           /* 0x390 */
+#if FW_VERSION == 100
+    u8 unk3A0[0x10];
+#endif
 };
 
 class PhCamera : public PhWidget {
@@ -802,6 +851,9 @@ public:
 
 class PhXmBar : public PhWidget {
 public:
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    PhXmBar(PhWidget *parent, PhAppear *appear);
+#endif
     static const char *WidgetType();
     void SetListNum(int);
     void SetFocusIndex(int, int);
@@ -956,6 +1008,13 @@ public:
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     s32 res54;                      /* 0x54 (1.00) */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    s32 unk58;
+    s32 unk5C;
+    SurfaceRCPtr<Surface> defaultTex[12];   /* 0x60: textures of the widget parts a page gives none for */
+    void *defaultSound[22];         /* 0x90: GetSound() handles, by widget type */
+    u8 jsContext[4];                /* 0xE8: a PSJSContext handle */
+#else
     u8 unk58[0x90 - 0x58];
     s32 unk90;                      /* 0x90 (1.00; osk_plugin: cleared on setup) */
     s32 unk94;                      /* 0x94 (1.00) */
@@ -970,8 +1029,15 @@ public:
     u8 unkC0[0xD0 - 0xC0];
     s32 unkD0;                      /* 0xD0 (1.00; sysconf_plugin: cleared on load) */
     u8 unkD4[0xEC - 0xD4];
+#endif
     void *psjsNode;                 /* 0xEC (1.00) */
+#if defined(PAF_INTERNAL) && FW_VERSION == 100
+    u8 unkF0[0xF8 - 0xF0];
+    u32 jsNames[37];                /* 0xF8: psjsname handles of the event handler properties */
+    u8 unk18C[0x1B4 - 0x18C];
+#else
     u8 unkF0[0x1B4 - 0xF0];
+#endif
     SurfacePool *unk1B4;            /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
     u8 unk1B8;                      /* 0x1B8 (1.00), 0x1C0 (2.82) */
     u8 unk1B9[0x1C4 - 0x1B9];

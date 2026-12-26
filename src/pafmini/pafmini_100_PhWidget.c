@@ -336,7 +336,7 @@ paf::PhWidget *paf::PhWidget::FindChild(char const *name, int mode) {
     return 0;
 }
 
-extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, paf::PhWidget *target, s32 mode) {
+extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, const paf::PhWidget *target, s32 mode) {
     WIter_FC it = fc_begin(w->children);
     if (mode == 2) {
         for (; it != fc_end(w->children); it++) {
@@ -368,7 +368,99 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget9FindChildEPKci
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00052A78);
 #endif
 
+#if FW_VERSION == 100
+extern "C" {
+WIter_FC func_0005597C(paf::PhWidgetChildren *, WIter_FC, paf::PhWidget *const &);   /* inserts before an iterator */
+paf::PhWidget *func_0003F458(s32);
+s32 func_0003F5B4(paf::PhWidget *, s32);
+extern const char D_000D7F74[];
+}
+
+int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidget *before, int flags) {
+    if (child == before) {
+        return 1;
+    }
+    s32 mode = 1;
+    if (flags & 0x100) {
+        mode = 2;
+    }
+    paf::PhWidget *c1 = func_00052A78(this, child, mode);
+    if (before == 0) {
+        if (c1 == 0) {
+            return 0;
+        }
+        vfunc48(c1);
+        if (flags & 0x10) {
+            func_0005597C(&children, fc_begin(children), c1);
+        } else {
+            func_00040A0C(&children, &c1);
+        }
+        if (c1->vIsInherit(paf::PhScene::WidgetType()) && sce_paf_private_strcmp(name, D_000D7F74) == 0) {
+            func_0003F504(c1);
+            if (flags & 0x10) {
+                func_0003F5B4(c1, 0);
+            } else {
+                func_0003F58C((s32) c1);
+            }
+        }
+        UpdateCameras();
+        return 1;
+    }
+    if (c1 == 0) {
+        if (flags & 0x100) {
+            return 0;
+        }
+        if (parent != 0) {
+            return parent->ReorderChildren(child, before, flags);
+        }
+        return 0;
+    }
+    paf::PhWidget *c2 = func_00052A78(this, before, mode);
+    if (c2 == 0) {
+        if (flags & 0x100) {
+            return 0;
+        }
+        if (parent != 0) {
+            return parent->ReorderChildren(this, before, flags);
+        }
+        return 0;
+    }
+    vfunc48(c1);
+    {
+        paf::PhWidgetChildren &list = children;
+        paf::PhWidget **end = 0;    /* redundant: set again in the loop condition; reproduces the original source */
+        WIter_FC it(list.data);
+        for (; it != WIter_FC(end = list.data + list.count); it++) {
+            if (*it == c2) {
+                break;
+            }
+        }
+        if (flags & 0x20) {
+            it++;
+        }
+        func_0005597C(&list, it, c1);
+    }
+    if (c1->vIsInherit(paf::PhScene::WidgetType()) && c2->vIsInherit(paf::PhScene::WidgetType()) &&
+        sce_paf_private_strcmp(name, D_000D7F74) == 0) {
+        func_0003F504(c1);
+        s32 n = func_0003F488();
+        s32 idx;
+        for (idx = 0; idx < n; idx++) {
+            if (c2 == func_0003F458(idx)) {
+                break;
+            }
+        }
+        if (flags & 0x20) {
+            idx++;
+        }
+        func_0003F5B4(c1, idx);
+    }
+    UpdateCameras();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i);
+#endif
 
 #if FW_VERSION == 100
 struct PhW_Del {
@@ -990,7 +1082,7 @@ int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
 }
 
 #if FW_VERSION == 100
-extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, paf::PhWidget *f, int a);
+extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, const paf::PhWidget *f, int a);
 
 int paf::PhWidget::ReleaseFocus(bool force) {
     paf::PhWidget *f = D_000E1788;

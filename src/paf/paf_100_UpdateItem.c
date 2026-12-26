@@ -173,38 +173,8 @@ extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x) {
 INCLUDE_RODATA("nonmatchings/paf_100_UpdateItem", D_0019B970);
 
 #if FW_VERSION == 100
+#include "paf_appear.h"
 namespace paf {
-struct PhSRender;
-struct V4_BS {
-    float x, y, z, w;
-    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-};
-struct PhSPrimImpl {
-    void *vt;
-    u32 flags;
-    s32 f8;
-    bool fC;
-    u8 pad[0x13];
-    V4_BS pos;
-    u8 pad2[0x90];
-    PhSPrimImpl(PhSRender &r);
-    void SetPos(float ax, float ay, float az, float aw) {
-        flags |= 0x10000;
-        pos.set(ax, ay, az, aw);
-    }
-};
-struct PhAppearBase {
-    u8 pad[0x2C];
-    PhAppearBase(const PhWidget *w);
-    virtual ~PhAppearBase();
-};
-class PhAppearBtnShadow : public PhAppearBase {
-    PhSPrimImpl s30;
-    PhSPrimImpl sF0;
-public:
-    PhAppearBtnShadow(const PhWidget *w);
-    virtual ~PhAppearBtnShadow();
-};
 PhAppearBtnShadow::PhAppearBtnShadow(const PhWidget *w)
     : PhAppearBase(w), s30(*(PhSRender *)&D_001A53C8), sF0(*(PhSRender *)&D_001A53C8) {
     s30.fC = false;

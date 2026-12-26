@@ -1,7 +1,7 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
 /* cst[100]: unmerged */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fshort-wchar */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -2527,10 +2527,6 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E6F4);
 struct View_8E6C;
 struct Node_8E6C;
 extern "C" {
-extern const char D_0016E768[];
-extern const char D_0016E770[];
-extern const char D_0016E77C[];
-extern const char D_0016E78C[];
 extern const float D_0016EE3C;
 extern const float D_0016EE40;
 void func_00008E6C(View_8E6C *, void *, void *, s32, void *, s32, Node_8E6C *);
@@ -2592,10 +2588,10 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
     scene->f334 = a2;
     scene->f1C = node;
     u8 *data = (u8 *)PAF_Resource_DOMGetNodeData(node);
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)D_0016E768, (u8 *)this + 0x140, 0x2000A, (Node_8E6C *)(data + 0x4));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)D_0016E770, (u8 *)this + 0x144, 0x80001, (Node_8E6C *)(data + 0xC));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)D_0016E77C, (u8 *)this + 0x188, 0x80002, (Node_8E6C *)(data + 0x14));
-    func_00008E6C((View_8E6C *)this, node, scene, (s32)D_0016E78C, (u8 *)this + 0x168, 0x80003, (Node_8E6C *)(data + 0x1C));
+    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onInit", (u8 *)this + 0x140, 0x2000A, (Node_8E6C *)(data + 0x4));
+    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onCancel", (u8 *)this + 0x144, 0x80001, (Node_8E6C *)(data + 0xC));
+    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onContextMenu", (u8 *)this + 0x188, 0x80002, (Node_8E6C *)(data + 0x14));
+    func_00008E6C((View_8E6C *)this, node, scene, (s32)"onActivate", (u8 *)this + 0x168, 0x80003, (Node_8E6C *)(data + 0x1C));
     if (id != 0) {
         func_0000202C((s32)((u8 *)scene + 4), (s32)id);
     }
@@ -2664,6 +2660,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
 }
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf", D_0016E768);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016E770);
@@ -2671,6 +2668,7 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E770);
 INCLUDE_RODATA("nonmatchings/paf", D_0016E77C);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016E78C);
+#endif
 
 #if FW_VERSION == 100
 void paf::View::PageClose(void *page) {
@@ -2980,13 +2978,562 @@ INCLUDE_ASM("nonmatchings/paf", func_00005624);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf", func_00005360_v100);
+#include "paf_appear.h"
+#include "paf_widget_data.h"
+
+/* creates the widget of a resource node, and the ones below it */
+void View100_Ops::CreateWidget(s32 node, paf::PhWidget *parent) {
+    s32 type = PAF_Resource_DOMGetNodeType(node);
+    const char *id = PAF_Resource_DOMGetNodeID(resource, node);
+    paf::PhWidget *w;
+    const PafIconButtonData *d2;    /* one variable for the XMItem and icon button cases: reproduces the original source */
+    switch (type) {
+    case PAF_NODE_WIDGET: {
+        paf::PhWidget *w = new paf::PhWidget(parent, 0);
+        *func_0003F340(node) = (s32) w;
+        w->node = node;
+        SetWidgetData(node, w, (const PafWidgetData *) PAF_Resource_DOMGetNodeData(node), id);
+        s32 child;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            CreateWidget(child, w);
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        break;
+    }
+    case PAF_NODE_PLANE: {
+        const PafPlaneData *d = (const PafPlaneData *) PAF_Resource_DOMGetNodeData(node);
+        if (d->shadow == 0) {
+            w = new paf::PhPlane(parent, 0);
+        } else {
+            w = new paf::PhPlane(parent, new paf::PhAppearTextPlane(0));
+            w->vfunc6C(0x19, d->shadow);
+        }
+        *func_0003F340(node) = (s32) w;
+        w->node = node;
+        SetWidgetData(node, w, d, id);
+        w->vfunc6C(0xF, d->blend);
+        SetWidgetTex(w, 0, &d->tex, paf::SurfaceRCPtr<paf::Surface>());
+        s32 child;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            CreateWidget(child, w);
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        break;
+    }
+    case PAF_NODE_BUTTON: {
+        const PafButtonData *d = (const PafButtonData *) PAF_Resource_DOMGetNodeData(node);
+        if (d->shadowTex.offset != -1) {
+            w = new paf::PhButton(parent, new paf::PhAppearBtnShadow(0));
+            SetWidgetTex(w, 3, &d->shadowTex, paf::SurfaceRCPtr<paf::Surface>());
+        } else {
+            w = new paf::PhButton(parent, 0);
+        }
+        *func_0003F340(node) = (s32) w;
+        w->node = node;
+        SetWidgetData(node, w, d, id);
+        w->vfunc6C(0xF, d->blend);
+        SetWidgetTex(w, 0, &d->tex, paf::SurfaceRCPtr<paf::Surface>());
+        SetWidgetTex(w, 2, &d->focusTex, defaultTex[0]);
+        SetWidgetText(w, 0, &d->text);
+        w->SetStyle(1, 0xF, 0xFFFF);
+        SetWidgetEvent(node, w, "onPush", &jsNames[21], 0x80001, &d->onPush);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[22], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[23], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[24], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[25], 0x20006, &d->onFocusRight);
+        SetWidgetEvent(node, w, "onFocusUp", &jsNames[26], 0x20003, &d->onFocusUp);
+        SetWidgetEvent(node, w, "onFocusDown", &jsNames[27], 0x20004, &d->onFocusDown);
+        SetWidgetEvent(node, w, "onContextMenu", &jsNames[36], 0x80002, &d->onContextMenu);
+        SetWidgetSound(w, "onPush(Sound)", 0x80003, defaultSound[0]);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80004, defaultSound[1]);
+        SetWidgetSound(w, "onFocusUpDown(Sound)", 0x80005, defaultSound[2]);
+        SetWidgetSound(w, "onFocusLeftRight(Sound)", 0x80006, defaultSound[3]);
+        break;
+    }
+    case PAF_NODE_XMBAR: {
+        paf::PhXmBar *bar = new paf::PhXmBar(parent, 0);
+        *func_0003F340(node) = (s32) bar;
+        w = bar;
+        const PafXmBarData *d = (const PafXmBarData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, bar, d, id);
+        bar->SetListNum(d->listNum);
+        SetWidgetEvent(node, bar, "onPush", &jsNames[36], 0x80001, &d->onPush);
+        SetWidgetEvent(node, bar, "onContextMenu", &jsNames[36], 0x80002, &d->onContextMenu);
+        SetWidgetEvent(node, bar, "onCursorMove", &jsNames[36], 0x80005, &d->onCursorMove);
+        SetWidgetEvent(node, bar, "onScrollIn", &jsNames[36], 0x80003, &d->onScrollIn);
+        SetWidgetEvent(node, bar, "onScrollOut", &jsNames[36], 0x80004, &d->onScrollOut);
+        SetWidgetSound(bar, "onPush(Sound)", 0x80006, defaultSound[4]);
+        SetWidgetSound(bar, "onCursorMove(Sound)", 0x80007, defaultSound[5]);
+        s32 child;
+        s32 list = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            if (PAF_Resource_DOMGetNodeType(child) == PAF_NODE_XMLIST_COUNT) {
+                const PafXmBarListData *ld = (const PafXmBarListData *) PAF_Resource_DOMGetNodeData(child);
+                bar->SetListItemNum(list, ld->itemNum);
+                SetWidgetTex(bar, list << 24 | 0x26, &ld->tex, defaultTex[9]);
+                SetWidgetTex(bar, list << 24 | 0x27, &ld->focusTex, paf::SurfaceRCPtr<paf::Surface>());
+                list++;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        break;
+    }
+    case PAF_NODE_XMLIST: {
+        paf::PhXmList *list = new paf::PhXmList(parent, 0);
+        *func_0003F340(node) = (s32) list;
+        w = list;
+        const PafXmListData *d = (const PafXmListData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        list->SetItemNum(d->itemNum);
+        SetWidgetEvent(node, w, "onPush", &jsNames[36], 0x80001, &d->onPush);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetEvent(node, w, "onContextMenu", &jsNames[36], 0x80002, &d->onContextMenu);
+        SetWidgetEvent(node, w, "onCursorMove", &jsNames[36], 0x80003, &d->onCursorMove);
+        SetWidgetEvent(node, w, "onScrollIn", &jsNames[36], 0x80004, &d->onScrollIn);
+        SetWidgetEvent(node, w, "onScrollOut", &jsNames[36], 0x80005, &d->onScrollOut);
+        SetWidgetSound(w, "onPush(Sound)", 0x80001, defaultSound[6]);
+        SetWidgetSound(w, "onCursorMove(Sound)", 0x80003, defaultSound[7]);
+        break;
+    }
+    case PAF_NODE_PROGRESS: {
+        paf::PhProgress *progress = new paf::PhProgress(parent, 0);
+        *func_0003F340(node) = (s32) progress;
+        w = progress;
+        const PafProgressData *d = (const PafProgressData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        progress->SetMaxValue(d->maxValue);
+        progress->SetValue(d->value);
+        SetWidgetTex(w, 1, &d->tex1, defaultTex[1]);
+        SetWidgetTex(w, 2, &d->tex2, defaultTex[2]);
+        SetWidgetTex(w, 3, &d->tex3, defaultTex[3]);
+        break;
+    }
+    case PAF_NODE_SCROLL: {
+        paf::PhScroll *scroll = new paf::PhScroll(parent, 0);
+        *func_0003F340(node) = (s32) scroll;
+        w = scroll;
+        const PafScrollData *d = (const PafScrollData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        scroll->SetMaxValue(d->maxValue);
+        scroll->SetVisibleAmount(d->visibleAmount);
+        scroll->SetValue(d->value);
+        SetWidgetTex(w, 1, &d->tex1, defaultTex[4]);
+        SetWidgetTex(w, 2, &d->tex2, defaultTex[5]);
+        SetWidgetTex(w, 3, &d->tex3, defaultTex[6]);
+        SetWidgetTex(w, 4, &d->tex4, defaultTex[7]);
+        SetWidgetTex(w, 5, &d->tex5, defaultTex[8]);
+        break;
+    }
+    case PAF_NODE_MENU_LIST: {
+        paf::PhMenuList *w = new paf::PhMenuList(parent, 0);
+        *func_0003F340(node) = (s32) w;
+        s32 child;
+        bool hasScroll = false;
+        s32 items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            s32 childType = PAF_Resource_DOMGetNodeType(child);
+            const char *childId = PAF_Resource_DOMGetNodeID(resource, child);
+            switch (childType) {
+            case PAF_NODE_SCROLL:
+                if (!hasScroll) {
+                    paf::PhScroll *scroll = new paf::PhScroll(w, 0);
+                    *func_0003F340(child) = (s32) scroll;
+                    const PafScrollData *sd = (const PafScrollData *) PAF_Resource_DOMGetNodeData(child);
+                    SetWidgetData(child, scroll, sd, id);
+                    scroll->SetMaxValue(sd->maxValue);
+                    scroll->SetVisibleAmount(sd->visibleAmount);
+                    scroll->SetValue(sd->value);
+                    SetWidgetTex(scroll, 1, &sd->tex1, defaultTex[4]);
+                    SetWidgetTex(scroll, 2, &sd->tex2, defaultTex[5]);
+                    SetWidgetTex(scroll, 3, &sd->tex3, defaultTex[6]);
+                    SetWidgetTex(scroll, 4, &sd->tex4, defaultTex[7]);
+                    SetWidgetTex(scroll, 5, &sd->tex5, defaultTex[8]);
+                    if (childId != 0) {
+                        func_0000202C((s32) &scroll->name, (s32) childId);
+                    }
+                    hasScroll = true;
+                }
+                break;
+            case PAF_NODE_MENU_ITEM:
+                items++;
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        const PafMenuListData *d = (const PafMenuListData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        w->vfuncC8(items, d->unk40, d->unk44, 3);
+        w->SetDispNum(d->selectable);
+        w->SetSelected(d->selected);
+        w->vfunc70(0x30, d->animTime);
+        SetWidgetTex(w, 10, &d->focusTex, defaultTex[0]);
+        SetWidgetTex(w, 4, 0, defaultTex[10]);
+        SetWidgetTex(w, 5, 0, defaultTex[11]);
+        SetWidgetEvent(node, w, "onPush", &jsNames[36], 0x80004, &d->onPush);
+        SetWidgetEvent(node, w, "onCursorMove", &jsNames[36], 0x80006, &d->onCursorMove);
+        SetWidgetEvent(node, w, "onScrollIn", &jsNames[36], 0x80001, &d->onScrollIn);
+        SetWidgetEvent(node, w, "onScrollOut", &jsNames[36], 0x80002, &d->onScrollOut);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetEvent(node, w, "onFocusUp", &jsNames[36], 0x20003, &d->onFocusUp);
+        SetWidgetEvent(node, w, "onFocusDown", &jsNames[36], 0x20004, &d->onFocusDown);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80003, defaultSound[10]);
+        SetWidgetSound(w, "onPush(Sound)", 0x80007, defaultSound[11]);
+        SetWidgetSound(w, "onCursorMove(Sound)", 0x80008, defaultSound[12]);
+        break;
+    }
+    case PAF_NODE_TEXT: {
+        paf::PhText *text = new paf::PhText(parent, 0);
+        *func_0003F340(node) = (s32) text;
+        w = text;
+        const PafTextData *d = (const PafTextData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        w->vfunc6C(0xF, d->blend);
+        SetWidgetText(w, 0, &d->text);
+        w->vfunc6C(0x24, d->align);
+        w->vfunc70(0x1B, d->fontSize);
+        w->vfunc74(0x25, vec4(d->topColor[0], d->topColor[1], d->topColor[2], 1.0f));
+        w->vfunc74(0x26, vec4(d->bottomColor[0], d->bottomColor[1], d->bottomColor[2], 1.0f));
+        w->vfunc70(0x1C, d->unk74);
+        w->vfunc70(0x1D, d->unk78);
+        w->vfunc70(0x1E, d->unk7C);
+        w->vfunc70(0x1F, d->unk80);
+        w->vfunc70(0x20, d->unk84);
+        w->vfunc68(0x21, d->multiline != 0);
+        w->vfunc6C(0x22, d->vAlign);
+        w->vfunc68(0x23, d->unk53 != 0);
+        w->vfunc68(0x2B, d->unk54 != 0);
+        w->vfunc74(0x2C, vec4(d->shadowOffset[0], d->shadowOffset[1], d->shadowOffset[2], 1.0f));
+        w->vfunc74(0x2D, vec4(d->shadowColor[0], d->shadowColor[1], d->shadowColor[2], d->shadowColor[3]));
+        break;
+    }
+    case PAF_NODE_MODEL: {
+        paf::PhModel *model = new paf::PhModel(parent, 0);
+        *func_0003F340(node) = (s32) model;
+        w = model;
+        const PafModelData *d = (const PafModelData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        SetWidgetModel(model, &d->model);
+        break;
+    }
+    case PAF_NODE_NUM_SPIN: {
+        void *jsName = &jsNames[36];
+        paf::PhNumSpin *spin;
+        if (id != 0) {      /* identical arms: reproduces the original source */
+            spin = new paf::PhNumSpin(parent, 0);
+        } else {
+            spin = new paf::PhNumSpin(parent, 0);
+        }
+        *func_0003F340(node) = (s32) spin;
+        w = spin;
+        const PafNumSpinData *d = (const PafNumSpinData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        spin->Create(d->minValue, d->maxValue, d->loop != 0, d->digits, 0, 0);
+        spin->SetSelected(d->selected);
+        w->vfunc68(0x32, d->zeroFill != 0);
+        w->vfunc70(0x33, d->digitWidth);
+        SetWidgetTex(w, 8, 0, defaultTex[0]);
+        SetWidgetTex(w, 2, &d->upTex, defaultTex[10]);
+        SetWidgetTex(w, 3, &d->downTex, defaultTex[11]);
+        SetWidgetEvent(node, w, "onDecide", jsName, 0x80002, &d->onDecide);
+        SetWidgetEvent(node, w, "onCancel", jsName, 0x80003, &d->onCancel);
+        SetWidgetEvent(node, w, "onRollIn", jsName, 0x80005, &d->onRollIn);
+        SetWidgetEvent(node, w, "onRollOut", jsName, 0x80006, &d->onRollOut);
+        SetWidgetEvent(node, w, "onFocusIn", jsName, 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", jsName, 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", jsName, 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", jsName, 0x20006, &d->onFocusRight);
+        SetWidgetSound(w, "onDecide(Sound)", 0x80007, defaultSound[16]);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80008, defaultSound[17]);
+        SetWidgetSound(w, "onItemRoll(Sound)", 0x80009, defaultSound[18]);
+        break;
+    }
+    case PAF_NODE_LIST: {
+        paf::PhList *w = new paf::PhList(parent, 0);
+        *func_0003F340(node) = (s32) w;
+        s32 child;
+        bool hasScroll = false;
+        s32 items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            s32 childType = PAF_Resource_DOMGetNodeType(child);
+            const char *childId = PAF_Resource_DOMGetNodeID(resource, child);
+            switch (childType) {
+            case PAF_NODE_SCROLL:
+                if (!hasScroll) {
+                    paf::PhScroll *scroll = new paf::PhScroll(w, 0);
+                    *func_0003F340(child) = (s32) scroll;
+                    const PafScrollData *sd = (const PafScrollData *) PAF_Resource_DOMGetNodeData(child);
+                    SetWidgetData(child, scroll, sd, id);
+                    scroll->SetMaxValue(sd->maxValue);
+                    scroll->SetVisibleAmount(sd->visibleAmount);
+                    scroll->SetValue(sd->value);
+                    SetWidgetTex(scroll, 1, &sd->tex1, defaultTex[4]);
+                    SetWidgetTex(scroll, 2, &sd->tex2, defaultTex[5]);
+                    SetWidgetTex(scroll, 3, &sd->tex3, defaultTex[6]);
+                    SetWidgetTex(scroll, 4, &sd->tex4, defaultTex[7]);
+                    SetWidgetTex(scroll, 5, &sd->tex5, defaultTex[8]);
+                    if (childId != 0) {
+                        func_0000202C((s32) &scroll->name, (s32) childId);
+                    }
+                    hasScroll = true;
+                }
+                break;
+            case PAF_NODE_LIST_ITEM:
+                items++;
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        const PafListData *d = (const PafListData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        w->vfuncC8(items, d->unk40, d->unk44, 3);
+        w->vfunc70(0x30, d->animTime);
+        SetWidgetTex(w, 4, 0, defaultTex[10]);
+        SetWidgetTex(w, 5, 0, defaultTex[11]);
+        SetWidgetEvent(node, w, "onScrollIn", &jsNames[36], 0x80001, &d->onScrollIn);
+        SetWidgetEvent(node, w, "onScrollOut", &jsNames[36], 0x80002, &d->onScrollOut);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetEvent(node, w, "onFocusUp", &jsNames[36], 0x20003, &d->onFocusUp);
+        SetWidgetEvent(node, w, "onFocusDown", &jsNames[36], 0x20004, &d->onFocusDown);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80003, defaultSound[8]);
+        break;
+    }
+    case PAF_NODE_IPADDR: {
+        paf::PhIPAddr *addr = new paf::PhIPAddr(parent);
+        *func_0003F340(node) = (s32) addr;
+        w = addr;
+        const PafIPAddrData *d = (const PafIPAddrData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        addr->SetValue((u8 *) d->addr);
+        SetWidgetTex(w, 6, &d->upTex, defaultTex[10]);
+        SetWidgetTex(w, 7, 0, defaultTex[11]);
+        SetWidgetTex(w, 8, &d->focusTex, defaultTex[0]);
+        SetWidgetEvent(node, w, "onDecide", &jsNames[36], 0x80001, &d->onDecide);
+        SetWidgetEvent(node, w, "onCancel", &jsNames[36], 0x80002, &d->onCancel);
+        SetWidgetEvent(node, w, "onDigitSwitch", &jsNames[36], 0x80004, &d->onDigitSwitch);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusUp", &jsNames[36], 0x20003, &d->onFocusUp);
+        SetWidgetEvent(node, w, "onFocusDown", &jsNames[36], 0x20004, &d->onFocusDown);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80005, defaultSound[10]);
+        SetWidgetSound(w, "onPush(Sound)", 0x80006, defaultSound[11]);
+        SetWidgetSound(w, "onCursorMove(Sound)", 0x80007, defaultSound[12]);
+        SetWidgetSound(w, "onItemRoll(Sound)", 0x80008, defaultSound[18]);
+        break;
+    }
+    case PAF_NODE_CLOCK: {
+        paf::PhClock *w = new paf::PhClock(parent);
+        *func_0003F340(node) = (s32) w;
+        u32 flags = 0;
+        const PafClockData *d = (const PafClockData *) PAF_Resource_DOMGetNodeData(node);
+        if (d->focusable == 1) {
+            flags = 1;
+        }
+        paf::PhClock::datetime_t time;
+        PafRtcTime now;
+        sceRtcGetCurrentClockLocalTime(&now);
+        time.year = now.year;
+        time.month = now.month;
+        time.day = now.day;
+        time.hour = now.hour;
+        time.min = now.minute;
+        time.sec = now.second;
+        w->Create(&time, flags, PafWStr(L"AM"), PafWStr(L"PM"), 0x10, 2, d->interval);
+        SetWidgetData(node, w, d, id);
+        SetWidgetText(w, 0x10, &d->dateSeparator);
+        SetWidgetText(w, 0x11, &d->timeSeparator);
+        SetWidgetTex(w, 0xF, 0, defaultTex[0]);
+        SetWidgetTex(w, 0xD, &d->upTex, defaultTex[10]);
+        SetWidgetTex(w, 0xE, 0, defaultTex[11]);
+        SetWidgetEvent(node, w, "onTick", &jsNames[36], 0x80003, &d->onTick);
+        SetWidgetEvent(node, w, "onDecide", &jsNames[36], 0x80001, &d->onDecide);
+        SetWidgetEvent(node, w, "onCancel", &jsNames[36], 0x80002, &d->onCancel);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetEvent(node, w, "onFocusUp", &jsNames[36], 0x20003, &d->onFocusUp);
+        SetWidgetEvent(node, w, "onFocusDown", &jsNames[36], 0x20004, &d->onFocusDown);
+        SetWidgetSound(w, "onDecide(Sound)", 0x80004, defaultSound[19]);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80005, defaultSound[20]);
+        SetWidgetSound(w, "onItemRoll(Sound)", 0x80006, defaultSound[21]);
+        break;
+    }
+    case PAF_NODE_ITEM_LIST: {
+        Class_0019A170 *w = new Class_0019A170(parent, 0);
+        *func_0003F340(node) = (s32) w;
+        s32 child;
+        bool hasScroll = false;
+        s32 items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            s32 childType = PAF_Resource_DOMGetNodeType(child);
+            const char *childId = PAF_Resource_DOMGetNodeID(resource, child);
+            switch (childType) {
+            case PAF_NODE_SCROLL:
+                if (!hasScroll) {
+                    paf::PhScroll *scroll = new paf::PhScroll(w, 0);
+                    *func_0003F340(child) = (s32) scroll;
+                    const PafScrollData *sd = (const PafScrollData *) PAF_Resource_DOMGetNodeData(child);
+                    SetWidgetData(child, scroll, sd, id);
+                    scroll->SetMaxValue(sd->maxValue);
+                    scroll->SetVisibleAmount(sd->visibleAmount);
+                    scroll->SetValue(sd->value);
+                    SetWidgetTex(scroll, 1, &sd->tex1, defaultTex[4]);
+                    SetWidgetTex(scroll, 2, &sd->tex2, defaultTex[5]);
+                    SetWidgetTex(scroll, 3, &sd->tex3, defaultTex[6]);
+                    SetWidgetTex(scroll, 4, &sd->tex4, defaultTex[7]);
+                    SetWidgetTex(scroll, 5, &sd->tex5, defaultTex[8]);
+                    if (childId != 0) {
+                        func_0000202C((s32) &scroll->name, (s32) childId);
+                    }
+                    hasScroll = true;
+                }
+                break;
+            case PAF_NODE_ITEM_LIST_ITEM:
+                items++;
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        const PafItemListData *d = (const PafItemListData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        w->SetRows(items, 0.0f);
+        w->vfunc70(0x30, d->animTime);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80001, defaultSound[9]);
+        items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            if (PAF_Resource_DOMGetNodeType(child) == PAF_NODE_ITEM_LIST_ITEM) {
+                const PafListItemData *item = (const PafListItemData *) PAF_Resource_DOMGetNodeData(child);
+                switch (item->left.type) {
+                case 0x401:
+                    SetWidgetText(w, items << 16 | 0xC8, &item->left);
+                    break;
+                case 0x402:
+                    SetWidgetTex(w, items << 16 | 0xC8, &item->left, paf::SurfaceRCPtr<paf::Surface>());
+                    break;
+                }
+                switch (item->right.type) {
+                case 0x401:
+                    SetWidgetText(w, items << 16 | 0xC9, &item->right);
+                    break;
+                case 0x402:
+                    SetWidgetTex(w, items << 16 | 0xC9, &item->right, paf::SurfaceRCPtr<paf::Surface>());
+                    break;
+                }
+                items++;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        break;
+    }
+    default:
+        sce_paf_private_printf("Error: unknown widget type. (type=%d).\n", type);
+        break;
+    case PAF_NODE_XMITEM: {
+        paf::PhXmItem *item = new paf::PhXmItem(parent, 0);
+        *func_0003F340(node) = (s32) item;
+        w = item;
+        d2 = (const PafIconButtonData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d2, id);
+        SetWidgetTex(w, 0, &d2->tex, paf::SurfaceRCPtr<paf::Surface>());
+        SetWidgetTex(w, 0xE, &d2->onPush, paf::SurfaceRCPtr<paf::Surface>());
+        SetWidgetTex(w, 7, &d2->onFocusIn, paf::SurfaceRCPtr<paf::Surface>());
+        break;
+    }
+    case PAF_NODE_ICON_BUTTON: {
+        d2 = (const PafIconButtonData *) PAF_Resource_DOMGetNodeData(node);
+        paf::PhButton *button = new paf::PhButton(parent, 0);
+        *func_0003F340(node) = (s32) button;
+        button->node = node;
+        SetWidgetData(node, button, d2, id);
+        button->vfunc6C(0xF, d2->blend);
+        SetWidgetTex(button, 0, &d2->tex, paf::SurfaceRCPtr<paf::Surface>());
+        SetWidgetEvent(node, button, "onPush", &jsNames[21], 0x80001, &d2->onPush);
+        SetWidgetEvent(node, button, "onFocusIn", &jsNames[22], 0x20001, &d2->onFocusIn);
+        SetWidgetEvent(node, button, "onFocusOut", &jsNames[23], 0x20002, &d2->onFocusOut);
+        SetWidgetEvent(node, button, "onFocusLeft", &jsNames[24], 0x20005, &d2->onFocusLeft);
+        SetWidgetEvent(node, button, "onFocusRight", &jsNames[25], 0x20006, &d2->onFocusRight);
+        SetWidgetEvent(node, button, "onFocusUp", &jsNames[26], 0x20003, &d2->onFocusUp);
+        SetWidgetEvent(node, button, "onFocusDown", &jsNames[27], 0x20004, &d2->onFocusDown);
+        break;
+    }
+    case PAF_NODE_SPIN: {
+        paf::PhItemSpin *w = new paf::PhItemSpin(parent, 0);
+        *func_0003F340(node) = (s32) w;
+        s32 child;
+        s32 items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            if (PAF_Resource_DOMGetNodeType(child) == PAF_NODE_SPIN_ITEM) {
+                items++;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        const PafSpinData *d = (const PafSpinData *) PAF_Resource_DOMGetNodeData(node);
+        SetWidgetData(node, w, d, id);
+        w->SetItemCount(items, d->loop != 0);
+        w->SetSelected(d->selected);
+        SetWidgetTex(w, 8, 0, defaultTex[0]);
+        SetWidgetTex(w, 2, &d->upTex, defaultTex[10]);
+        SetWidgetTex(w, 3, &d->downTex, defaultTex[11]);
+        SetWidgetEvent(node, w, "onDecide", &jsNames[36], 0x80002, &d->onDecide);
+        SetWidgetEvent(node, w, "onCancel", &jsNames[36], 0x80003, &d->onCancel);
+        SetWidgetEvent(node, w, "onRollIn", &jsNames[36], 0x80005, &d->onRollIn);
+        SetWidgetEvent(node, w, "onRollOut", &jsNames[36], 0x80006, &d->onRollOut);
+        SetWidgetEvent(node, w, "onFocusIn", &jsNames[36], 0x20001, &d->onFocusIn);
+        SetWidgetEvent(node, w, "onFocusOut", &jsNames[36], 0x20002, &d->onFocusOut);
+        SetWidgetEvent(node, w, "onFocusLeft", &jsNames[36], 0x20005, &d->onFocusLeft);
+        SetWidgetEvent(node, w, "onFocusRight", &jsNames[36], 0x20006, &d->onFocusRight);
+        SetWidgetSound(w, "onDecide(Sound)", 0x80007, defaultSound[13]);
+        SetWidgetSound(w, "onCancel(Sound)", 0x80008, defaultSound[14]);
+        SetWidgetSound(w, "onItemRoll(Sound)", 0x80009, defaultSound[15]);
+        items = 0;
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            if (PAF_Resource_DOMGetNodeType(child) == PAF_NODE_SPIN_ITEM) {
+                const PafRef *item = (const PafRef *) PAF_Resource_DOMGetNodeData(child);
+                switch (item->type) {
+                case 0x401:
+                    SetWidgetText(w, items << 16 | 9, item);
+                    break;
+                case 0x402:
+                    SetWidgetTex(w, items << 16 | 9, item, paf::SurfaceRCPtr<paf::Surface>());
+                    break;
+                }
+                items++;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf", func_00005E1C);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf", D_0016EA0C);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EA14);
@@ -2994,6 +3541,7 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EA14);
 INCLUDE_RODATA("nonmatchings/paf", D_0016EA1C);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EA24);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf", D_0016E78C_v280);
@@ -3033,10 +3581,6 @@ INCLUDE_RODATA("nonmatchings/paf", D_001109C0);
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/paf", D_00112840);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf", D_00124F00);
 #endif
 
 #if FW_VERSION == 282
@@ -3139,7 +3683,9 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EE3C);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE40);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE44);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00008214);
@@ -3174,7 +3720,7 @@ extern "C" void func_00008658(void *a0, void *a1, paf::PhWidget *w, const Packed
     w->KillTimerCB(0x1000005);
 
     w->vfunc6C(0xE, d->style);
-    ((void (*)(void *, void *, void *, const char *, void *, s32, const void *))func_00008E6C)(a0, a1, w, D_0016E768, (u8 *)a0 + 0x140, 0x2000A, d->rest);
+    ((void (*)(void *, void *, void *, const char *, void *, s32, const void *))func_00008E6C)(a0, a1, w, "onInit", (u8 *)a0 + 0x140, 0x2000A, d->rest);
 }
 #elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf", func_00008658);
@@ -3188,19 +3734,14 @@ INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
 
-struct View100_Ops : public paf::View {
-    void SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt);
-    void SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name);
-    s32 FindSound(const char *name);
-};
-void View100_Ops::SetWidgetTex(paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
+void View100_Ops::SetWidgetTex(paf::PhWidget *w, s32 id, const PafRef *ref, const paf::SurfaceRCPtr<paf::Surface> &deflt) {
     int h;
-    func_00034880(this->resource, name, &h);
+    func_00034880(this->resource, (s32) ref, &h);
     if (h != 0) {
         paf::SurfaceRCPtr<paf::Surface> tex = func_0000AA2C(this, h);
         w->SetTexture(tex, id);
     } else {
-        w->SetTexture(*deflt, id);
+        w->SetTexture(deflt, id);
     }
 }
 #else
@@ -3211,21 +3752,21 @@ INCLUDE_ASM("nonmatchings/paf", func_00008C68);
 extern "C" s32 *func_0000C4F0(s32 *, const u16 *, s32);
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
 
-void View100_Ops::SetWidgetStyle(paf::PhWidget *w, s32 a, s32 name) {
+void View100_Ops::SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref) {
     u16 type;
     s32 t[2];
     s32 pad[4];
     s32 str;
     u32 len;
     s32 k = ((s32 *) D_001A4E1C)[0x90 / 4];
-    PAF_Resource_ResolveRefString((s32) this->resource, name, k, &type, &str, &len);
+    PAF_Resource_ResolveRefString((s32) this->resource, (s32) ref, k, &type, &str, &len);
     if (str != 0 && type != 0) {
         if (type == 1)
             len >>= 1;
         t[0] = (s32) &D_001ABCF4;
         t[1] = 0;
         func_0000C4F0(t, (const u16 *) str, len - 1);
-        w->vfuncB0(t, a);
+        w->vfuncB0(t, id);
         ((void (*)(void *)) func_0000C450)(t);
     }
 }
