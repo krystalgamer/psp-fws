@@ -4,7 +4,8 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044848);
+/* the rows of the control panel */
+extern "C" const PanelRow D_00044848[3] = { { 0, 7 }, { 8, 16 }, { 17, 18 } };
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044860);
 
@@ -67,7 +68,7 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
       c4D0(1.0f, 1.0f, 1.0f, 0.5f),
       c4E0(0.5f, 0.5f, 0.5f, 1.0f),
       c4F0(0.5f, 0.5f, 0.5f, 0.5f),
-      m500(0), m504(0), b508(true), b509(true), m50C(0), m510(0) {
+      m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
     flags |= 0x590;
     for (s32 i = 0; i < 19; i++) {
         Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
@@ -177,8 +178,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032D44);
 #endif
 
 #if FW_VERSION == 100
-struct Range_339C4 { s32 lo; s32 hi; };
-extern Range_339C4 D_00044848[3];
 
 struct Item_32DE0 {
     u8 pad[0x344];
@@ -326,7 +325,49 @@ extern "C" void func_00033114(paf::PhWidget *w) {
     func_00033178(w);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033178);
+/* column offsets and grid positions of the 19 buttons */
+struct PanelX33178 { float v[3]; };
+struct PanelPos33178 { struct { float x, y; } p[19]; };
+extern "C" const PanelX33178 D_000448D8;
+extern "C" const PanelPos33178 D_000448E4;
+
+// symbol: func_00033178
+
+/* places the buttons and links each one to its neighbours */
+void Class_000449D8::Method_33178() {
+    float w[3];
+    PanelX33178 x = D_000448D8;
+    PanelPos33178 pos = D_000448E4;
+    s32 i;
+    for (i = 0; i < 19; i++) {
+        Class_00044AA8 *btn = btns[i];
+        btn->SetPos_ontimer(vec4(pos.p[i].x * 32.0f, pos.p[i].y * 32.0f, 0.0f, 1.0f), 0);
+        btn->KillTimerCB(0x1000001);
+    }
+    for (i = 0; i < 3; i++) {
+        for (s32 k = D_00044848[i].lo; k <= D_00044848[i].hi; k++) {
+            float left = btns[k]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x - btns[k]->unk320.x * 0.5f;
+            if (k != D_00044848[i].lo) {
+                nav[k].left = k - 1;
+                left = (left + btns[k - 1]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x + btns[k - 1]->unk320.x * 0.5f) * 0.5f;
+            } else {
+                nav[k].left = D_00044848[i].hi;
+            }
+            if (k != D_00044848[i].hi) {
+                nav[k].right = k + 1;
+            } else {
+                nav[k].right = D_00044848[i].lo;
+            }
+            btns[k]->f344 = left;
+        }
+    }
+    m4B4 = 0.0f;
+    /* w is never set, uninitialised read: reproduces the original source */
+    m4B8 = (x.v[0] - x.v[2]) + w[0] * 0.5f + w[2] * 0.5f;
+    if (m4B0 < 19 && btns[m4B0] != 0) {
+        m50C = btns[m4B0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x;
+    }
+}
 
 extern "C" void func_0003349C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
