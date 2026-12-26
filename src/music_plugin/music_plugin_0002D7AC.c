@@ -2490,16 +2490,6 @@ s32 func_00033AA8(void *path, Arr33AA8 *ids, s32 *total);
 s32 func_0002CAA4(s32);
 s32 func_0003B1B0(Class_0005CF20 *track);
 }
-struct DirEntry32768 {
-    u32 mode;
-    u8 pad4[0x54];
-    char name[0x100];
-    void *priv;
-    s32 unk15C;
-};
-static inline const char *getExtension(Class_0005CFA0 *path) {
-    return ((const char *(*)(void *)) func_0001B800)(path);
-}
 /* list the music of a device: the HIFI playlists, or all in one node if the lists do not agree; then /PSP/MUSIC */
 s32 Class_00062130_b3::Method_32768(s32 flags) {
     DeviceLock lock((SceUID *) unk84);
@@ -2555,7 +2545,7 @@ s32 Class_00062130_b3::Method_32768(s32 flags) {
         if (musicPath != 0 && sceIoGetstat(musicPath, &st) == 0) {
             s32 dir = sceIoDopen(musicPath);
             if (dir >= 0) {
-                DirEntry32768 entry;
+                MusicDirEntry entry;
                 for (;;) {
                     entry.priv = 0;
                     ret = sceIoDread(dir, &entry);
@@ -2589,11 +2579,11 @@ s32 Class_00062130_b3::Method_32768(s32 flags) {
                                 folders++;
                             }
                         }
-                    } else if (unk70 < 999 && (entry.mode & 0x2000)) {
+                    } else if (children.Size() < 999 && (entry.mode & 0x2000)) {
                         Class_0005CFA0 itemPath((s32) musicPath);
                         const char *name = func_0001B66C(&itemPath, entry.name);
                         if (name != 0) {
-                            const char *ext = getExtension(&itemPath);
+                            const char *ext = GetExtension(&itemPath);
                             if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
                                 Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
                                 func_0003B1B0(track);
