@@ -1949,7 +1949,11 @@ struct Obj3CB64 {
     u32 w10C;
     u8 pad110[4];
     bool b114;
-    u8 pad115[0xF];
+    u8 pad115[3];
+    u32 w118;
+    s32 w11C;
+    bool b120;
+    u8 pad121[3];
     s32 w124;
     u8 pad128[0x264];
     bool b38C;
@@ -1978,6 +1982,7 @@ struct Obj3CB64 {
     void *mpeg940;
     u8 pad944[0xD8];
     u8 subA1C[4];
+    s32 Method_3CF20();
 };
 
 extern "C" s32 sceMpegFlushAllStream(s32);
@@ -2137,7 +2142,61 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C73C);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CB64);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0003CF20
+
+/* fast forward: moves on by wEC * 2 + 2 key pictures (func_0003D0D8 is the rewind) */
+s32 Obj3CB64::Method_3CF20() {
+    s32 ret = sceMpegFlushAllStream((s32) mpeg940);
+    if (ret != 0) {
+        return ret;
+    }
+    p94->v5C();
+    wF8 += wEC * 2 + 2;
+    if (!b120 && wF8 >= wF4) {
+        wF8 = wF4;
+        p94->v60();
+        w76C = 2;
+        return 2;
+    }
+    if (b120 && wF8 >= w118) {
+        wF8 = w118;
+        p94->v60();
+        w76C = 4;
+        return 2;
+    }
+    s32 nextPos;
+    u32 next = wF8 + wEC * 2 + 2;
+    if (!b120 && next >= wF4) {
+        nextPos = -1;
+    } else if (b120 && next >= w118) {
+        nextPos = -1;
+    } else {
+        s32 pos;
+        func_00022B38((s32) p94, next, (s32) &pos);
+        nextPos = pos;
+    }
+    func_00022B38((s32) p94, wF8, (s32) &wFC);
+    func_00022BF0((Mp4StreamCtx *)((s32) p94), wF8, (s32) &w104);
+    if (w104 != 0x7FF) {
+        w780 = 0;
+        w778 = 0;
+        w774 = 2;
+        b38C = 1;
+        b38D = 1;
+        b38E = 1;
+        b784 = 0;
+        func_0003ED1C((VidIoWorker *) subA1C, wFC, w104, nextPos);
+        p94->v60();
+    } else {
+        /* unlocked in both arms: reproduces the original source */
+        p94->v60();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CF20);
+#endif
 
 extern "C" s32 func_0003D0D8(struct Obj3CB64 *obj) {
     s32 ret = sceMpegFlushAllStream((s32) obj->mpeg940);

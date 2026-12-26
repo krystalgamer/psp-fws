@@ -2482,6 +2482,7 @@ struct Obj24738 {
     s32 Method_22204(u32 id, void *dst);
     s32 Method_222C8(void *dst, s32 type);
     s32 Method_22380(s32 a1, s32 a2, void *out);
+    s32 Method_227C4(s32 a1, s32 id, u8 *out);
     s32 Method_22C18(u32 a1, s32 *out);
     s32 Method_230C8(u32 target, Pair230C8 *out);
     s32 Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4);
@@ -2748,7 +2749,45 @@ s32 Obj22714::Method_22714(s32 a1, u8 *a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022714);
 #endif
 
+#if FW_VERSION == 100
+/* a stream description tag */
+struct Tag_227C4 {
+    Mp4PsTag tag;
+    s32 unk8[2];
+};
+/* a track record (0x40 bytes in Obj24738::ch), as opened by func_000261F8 */
+struct Track_227C4 {
+    s32 unk0[5];
+    Tag_227C4 tag;
+    s32 unk24[3];
+};
+
+// symbol: func_000227C4
+
+s32 Obj24738::Method_227C4(s32 a1, s32 id, u8 *out) {
+    Track_227C4 track;
+    Tag_227C4 tag;
+    s32 type;
+    func_00025670((VideoStateObj *)&track);
+    this->err = func_000261F8((s32 *)&this->ch[this->idx], (s32 *)&track, a1);
+    if (this->err != 0) {
+        return this->err;
+    }
+    func_000257E4((struct Obj257E4 *)&track, id);
+    this->err = func_0002EBD0(&id, &type);
+    if (this->err != 0) {
+        return this->err;
+    }
+    if (type == 0xA0 || type == 0x10) {
+        func_000268C4(&tag.tag);
+        func_00025A74(&track, (s32)&tag, id, type);
+        return func_00026960(&track.tag.tag, out);
+    }
+    return 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000227C4);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
