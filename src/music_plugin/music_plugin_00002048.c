@@ -65,7 +65,201 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8F0);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+/* what the objects behind D_00061E1C, D_00061E10 and D_00061E34 need to be deleted */
+struct Player20C4 {
+    virtual ~Player20C4();
+};
+struct Loader20C4 {
+    virtual ~Loader20C4();
+};
+struct Database20C4 {
+    ~Database20C4();
+};
+struct PlayMode20C4 {
+    u8 shuffle;
+    s32 repeat;
+};
+extern "C" void func_00006764(void);
+extern "C" void func_000063C4(void);
+extern paf::SurfaceRCPtr<paf::Surface> D_00061E4C[], D_00061E74[], D_00061E9C[], D_00061EEC[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F3C, D_00061F40, D_00061F44, D_00061F48, D_00061F4C, D_00061F50, D_00061F54, D_00061F58, D_00061F5C, D_00061F60, D_00061F64, D_00061F68, D_00061F6C, D_00061F70, D_00061F74, D_00061F78, D_00061F7C, D_00061F80, D_00061F84, D_00061F88, D_00061F8C, D_00061F90;
+extern "C" void func_00007D04(void);
+extern "C" void func_0000A24C(void);
+extern "C" void func_00009180(void);
+extern "C" s32 sceVshCommonUtil_2B8B7775(s32, void *, s32);
+extern Ops61E08 *D_00061E08;
+extern s32 D_000613D0;
+extern s32 D_000613D8;
+extern s32 D_00061358;
+extern u8 D_000613D4;
+extern u8 D_000613D5;
+extern s32 D_00061E0C;
+extern s32 D_00061E10;
+extern s32 D_00061E20;
+extern s32 D_00061E24;
+extern s32 D_00061E28;
+extern u8 D_00061E2E;
+extern bool D_00061E2F;
+extern u8 D_00061E30;
+extern bool D_00061E32;
+extern u8 D_00061E33;
+
+/* leave the player: store the play mode, delete the objects, release the textures, reset the globals */
+extern "C" void func_000020C4(void) {
+    func_00007D04();
+    func_000046B8();
+    func_00006764();
+    func_000063C4();
+    func_0000A24C();
+    func_00009180();
+    if (D_00061E08 != 0) {
+        D_00061E08->fn20(2, 1, 99.9f);
+        D_00061E08->fn20(2, 0, 99.9f);
+    }
+    if (D_00061E04 != 0) {
+        if (((s32 (*)(void)) D_00061E04->f18)() == 0) {
+            paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+        } else {
+            paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        }
+    }
+    if (D_000613D5 == 0) {
+        func_0001E368((MusicMainObj *) func_0001E318());
+    }
+    if (D_00061E1C != 0) {
+        PlayMode20C4 mode;
+        mode.shuffle = func_0001C970(D_00061E1C) ^ 1;
+        mode.repeat = func_0001C7B4(D_00061E1C);
+        sceVshCommonUtil_2B8B7775(8, &mode, 8);
+        if (D_00061E1C->unk14 != 0) {
+            func_0000166C(D_00061E1C);
+            delete (Player20C4 *) D_00061E1C;
+            paf::Framework::Instance()->unk8C = D_00061E32;
+        } else {
+            delete (Player20C4 *) D_00061E1C;
+        }
+        D_00061E1C = 0;
+    }
+    if (D_00061E34 != 0) {
+        delete (Database20C4 *) D_00061E34;
+        D_00061E34 = 0;
+    }
+    if (D_00061E10 != 0) {
+        delete (Loader20C4 *) D_00061E10;
+        D_00061E10 = 0;
+    }
+    func_00014540();
+    D_00061E4C[0] = (paf::Surface *) NULL;
+    D_00061E4C[1] = (paf::Surface *) NULL;
+    D_00061E4C[2] = (paf::Surface *) NULL;
+    D_00061E4C[3] = (paf::Surface *) NULL;
+    D_00061E4C[4] = (paf::Surface *) NULL;
+    D_00061E4C[5] = (paf::Surface *) NULL;
+    D_00061E4C[6] = (paf::Surface *) NULL;
+    D_00061E4C[7] = (paf::Surface *) NULL;
+    D_00061E4C[8] = (paf::Surface *) NULL;
+    D_00061E4C[9] = (paf::Surface *) NULL;
+    D_00061E74[0] = (paf::Surface *) NULL;
+    D_00061E74[1] = (paf::Surface *) NULL;
+    D_00061E74[2] = (paf::Surface *) NULL;
+    D_00061E74[3] = (paf::Surface *) NULL;
+    D_00061E74[4] = (paf::Surface *) NULL;
+    D_00061E74[5] = (paf::Surface *) NULL;
+    D_00061E74[6] = (paf::Surface *) NULL;
+    D_00061E74[7] = (paf::Surface *) NULL;
+    D_00061E74[8] = (paf::Surface *) NULL;
+    D_00061E74[9] = (paf::Surface *) NULL;
+    D_00061E9C[0] = (paf::Surface *) NULL;
+    D_00061E9C[1] = (paf::Surface *) NULL;
+    D_00061E9C[2] = (paf::Surface *) NULL;
+    D_00061E9C[3] = (paf::Surface *) NULL;
+    D_00061E9C[4] = (paf::Surface *) NULL;
+    D_00061E9C[5] = (paf::Surface *) NULL;
+    D_00061E9C[6] = (paf::Surface *) NULL;
+    D_00061E9C[7] = (paf::Surface *) NULL;
+    D_00061E9C[8] = (paf::Surface *) NULL;
+    D_00061E9C[9] = (paf::Surface *) NULL;
+    D_00061E9C[10] = (paf::Surface *) NULL;
+    D_00061E9C[11] = (paf::Surface *) NULL;
+    D_00061E9C[12] = (paf::Surface *) NULL;
+    D_00061E9C[13] = (paf::Surface *) NULL;
+    D_00061E9C[14] = (paf::Surface *) NULL;
+    D_00061E9C[15] = (paf::Surface *) NULL;
+    D_00061E9C[16] = (paf::Surface *) NULL;
+    D_00061E9C[17] = (paf::Surface *) NULL;
+    D_00061E9C[18] = (paf::Surface *) NULL;
+    D_00061E9C[19] = (paf::Surface *) NULL;
+    D_00061EEC[0] = (paf::Surface *) NULL;
+    D_00061EEC[1] = (paf::Surface *) NULL;
+    D_00061EEC[2] = (paf::Surface *) NULL;
+    D_00061EEC[3] = (paf::Surface *) NULL;
+    D_00061EEC[4] = (paf::Surface *) NULL;
+    D_00061EEC[5] = (paf::Surface *) NULL;
+    D_00061EEC[6] = (paf::Surface *) NULL;
+    D_00061EEC[7] = (paf::Surface *) NULL;
+    D_00061EEC[8] = (paf::Surface *) NULL;
+    D_00061EEC[9] = (paf::Surface *) NULL;
+    D_00061EEC[10] = (paf::Surface *) NULL;
+    D_00061EEC[11] = (paf::Surface *) NULL;
+    D_00061EEC[12] = (paf::Surface *) NULL;
+    D_00061EEC[13] = (paf::Surface *) NULL;
+    D_00061EEC[14] = (paf::Surface *) NULL;
+    D_00061EEC[15] = (paf::Surface *) NULL;
+    D_00061EEC[16] = (paf::Surface *) NULL;
+    D_00061EEC[17] = (paf::Surface *) NULL;
+    D_00061EEC[18] = (paf::Surface *) NULL;
+    D_00061EEC[19] = (paf::Surface *) NULL;
+    D_00061F3C = (paf::Surface *) NULL;
+    D_00061F40 = (paf::Surface *) NULL;
+    D_00061F44 = (paf::Surface *) NULL;
+    D_00061F48 = (paf::Surface *) NULL;
+    D_00061F4C = (paf::Surface *) NULL;
+    D_00061F50 = (paf::Surface *) NULL;
+    D_00061F54 = (paf::Surface *) NULL;
+    D_00061F58 = (paf::Surface *) NULL;
+    D_00061F5C = (paf::Surface *) NULL;
+    D_00061F60 = (paf::Surface *) NULL;
+    D_00061F64 = (paf::Surface *) NULL;
+    D_00061F68 = (paf::Surface *) NULL;
+    D_00061F6C = (paf::Surface *) NULL;
+    D_00061F70 = (paf::Surface *) NULL;
+    D_00061F74 = (paf::Surface *) NULL;
+    D_00061F78 = (paf::Surface *) NULL;
+    D_00061F7C = (paf::Surface *) NULL;
+    D_00061F80 = (paf::Surface *) NULL;
+    D_00061F84 = (paf::Surface *) NULL;
+    D_00061F88 = (paf::Surface *) NULL;
+    D_00061F8C = (paf::Surface *) NULL;
+    D_00061F90 = (paf::Surface *) NULL;
+    D_00061E04 = 0;
+    D_00061E08 = 0;
+    D_00061E00 = 0;
+    D_00061DFC = 0;
+    D_00061E0C = 0;
+    D_00061E14 = 0;
+    D_00061E18 = 0;
+    D_000613D0 = -1;
+    D_000613D4 = 1;
+    D_000613D5 = 1;
+    D_000613D8 = 5;
+    D_00061358 = 1;
+    D_00061E20 = 0;
+    D_00061E24 = 0;
+    D_00061E28 = 0;
+    D_00061E2C = 0;
+    D_00061E2D = 0;
+    D_00061E2E = 0;
+    D_00061E2F = false;
+    D_00061E30 = 0;
+    D_00061E31 = 0;
+    D_00061E32 = false;
+    D_00061E33 = 0;
+    D_00061E38 = 0;
+    D_00061E3C = 0;
+    D_00061E40 = 0;
+    D_00061E44 = 0;
+    D_00061E48 = 0;
+}
 
 #if FW_VERSION == 100
 #define WIDGET_CAST_2840(T, expr) \
