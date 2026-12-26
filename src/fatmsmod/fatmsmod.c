@@ -1674,7 +1674,55 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000CE4);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000E00);
 #endif
 
+#if FW_VERSION == 100
+/* seek in an open file (only 32-bit offsets) */
+SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence) {
+    FatmsPrivate *priv;
+    PfFile *fp;
+    SceOff pos;
+    s32 err;
+
+    if (iob == NULL) {
+        return 0x80010016;
+    }
+    priv = iob->i_private;
+    if (check_reload_status(0, priv) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_lseek");
+        return 0x80010013;
+    }
+    if (priv->mode != 0x10) {
+        return 0x80010016;
+    }
+    fp = (PfFile *)priv->unk4; /* the handle field is an int (the store order in df_open shows it) */
+    /* same values on both sides: the seek origin is mapped to the one of the FAT driver */
+    switch (whence) {
+        case 0: /* SEEK_SET */
+            whence = 0;
+            break;
+        case 1: /* SEEK_CUR */
+            whence = 1;
+            break;
+        case 2: /* SEEK_END */
+            whence = 2;
+            break;
+        default:
+            return 0x80010016;
+    }
+    if ((offset >> 32) != 0 && (offset >> 32) != -1) {
+        return 0x80010016;
+    }
+    err = func_00004F40(fp, (s32)offset, whence);
+    if (err < 0) {
+        err = prErr(stub_pf_errnum());
+        return err;
+    }
+    pos = fp->pos;
+    iob->i_fpos = pos;
+    return pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000EF8);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000FA4);
