@@ -81,7 +81,7 @@ s32 func_00003174(void) {
         hw = (volatile u32 *)0xBE4C0000;
         hw[11] = 0x60;
         hw[12] = *(volatile u32 *)0xBE4C0030 | 0x301;
-        {
+        {   /* inner block with its own local: the only matching form, reproduces the original source */
             s32 intr2;
 
             func_000030F0(4);
