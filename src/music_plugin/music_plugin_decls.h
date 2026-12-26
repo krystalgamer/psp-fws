@@ -363,7 +363,8 @@ class MusicDeviceNode : public Class_0005CF48 {
 public:
     s32 unk80; /* 2: UMD */
     SceUID *sema;
-    s32 unk88[3];
+    s32 unk88[2];
+    s32 unk90; /* UMD: position of the group entries in 03GINF01.DAT */
     s32 unk94; /* UMD: size and position of the track entries in 04CNTINF.DAT */
     s32 unk98;
     MusicDeviceNode();
@@ -405,6 +406,9 @@ public:
     Class_0005D078 *unkA4;
     Class_0005DFA0();
     virtual ~Class_0005DFA0();
+#if FW_VERSION == 100
+    s32 Method_2B790(s32 flags);
+#endif
 };
 #endif
 

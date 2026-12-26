@@ -51,13 +51,267 @@ Class_0005DFA0::~Class_0005DFA0() {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DEE0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DEF0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002B790);
+extern "C" s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
+
+/* the text of an entry, always terminated */
+static inline char *cutText(Class_0005E078 *entry) {
+    entry->text[0x7A] = 0;
+    entry->text[0x7B] = 0;
+    entry->text[0x7C] = 0;
+    return entry->text;
+}
+static inline s32 GetTag(const Class_0005E078 *entry) {
+    return (((((entry->tag[0] << 8) | entry->tag[1]) << 8) | entry->tag[2]) << 8) | entry->tag[3];
+}
+
+/* flags & 2: add the songs of the group; flags & 1: read its texts and pictures from 03GINF01.DAT */
+s32 Class_0005DFA0::Method_2B790(s32 flags) {
+    MusicDeviceNode *device = GetDevice(this);
+    if (device == 0) {
+        return 0x8000FFFF;
+    }
+    DeviceLock lock(device->sema);
+    s32 ret = 0;
+    if ((flags & 2) && unk84 > 0 && Virtual28() <= 0 && unk88 > 0 && unk8C != 0) {
+        for (s32 i = 0; i < unk88; i++) {
+            s32 id = unk8C[i];
+            if (id <= 0) {
+                continue;
+            }
+            Class_0005CFA0 path((s32) device->GetPath());
+            char dir[0x410];
+            sce_paf_private_sprintf(dir, "/UMD_AUDIO/10F%02X", id / 256);
+            func_0001B66C(&path, dir);
+            const char *format = func_0001B66C(&path, "1000%04X.OMA");
+            if (format != 0) {
+                Class_0005E500_2 *song = new Class_0005E500_2();
+                if (song == 0) {
+                    return 0x8007000E;
+                }
+                char name[0x410];
+                sce_paf_private_sprintf(name, format, id);
+                func_0001A128(song, name);
+                song->unk5C = id;
+                func_0001A66C(this, song);
+            }
+        }
+    }
+    if (flags & 1) {
+        unk90 = -1;
+        if (unk94 != 0) {
+            delete unk94;
+            unk94 = 0;
+        }
+        if (unk98 != 0) {
+            delete unk98;
+            unk98 = 0;
+        }
+        if (unk9C != 0) {
+            delete unk9C;
+            unk9C = 0;
+        }
+        if (unkA0 != 0) {
+            delete unkA0;
+            unkA0 = 0;
+        }
+        if (unkA4 != 0) {
+            delete unkA4;
+            unkA4 = 0;
+        }
+        Class_0005E058 info;
+        ret = func_0002CCF0(&info, GetPath());
+        if (ret < 0) {
+            return ret;
+        }
+        if (device != 0 && device->unk80 == 2 && device->unk90 > 0) {
+            ret = func_0002CE88((s32) &info, device->unk90 + (unk80 - 1) * device->unk94 + 0x10, 0);
+        } else {
+            ret = func_0002D258(&info);
+            if (ret < 0) {
+                return ret;
+            }
+            Class_0005E7F8 *table = 0;
+            ret = func_0002D41C(&info, 'GPFB', &table, 0);
+            if (ret < 0) {
+                return ret;
+            }
+            ret = func_0002D67C(&info, 'GPFB', unk80);
+        }
+        if (ret < 0) {
+            return ret;
+        }
+        ret = func_0002CDB0(&info, 0x390);
+        if (ret < 0) {
+            return ret;
+        }
+        func_0002CD64(&info);
+        unk90 = func_0002CFF0((MusicMainObj *) &info, 8);
+        if (func_0002CFB4((MusicMainObj *) &info, 0xE) != 0x80) {
+            return 0x8000FFFF;
+        }
+        s32 count = func_0002CFB4((MusicMainObj *) &info, 0xC);
+        if (count >= 8) {
+            count = 7;
+        }
+        for (s32 i = 0; i < count; i++) {
+            Class_0005E078 *entry = func_0002D7AC(&info, 0x10 + i * 0x80);
+            if (entry == 0) {
+                break;
+            }
+            s32 encoding;
+            switch (entry->encoding) {
+            case 0:
+                encoding = 3;
+                break;
+            case 2:
+                encoding = 0x84;
+                break;
+            default:
+                encoding = 0;
+                break;
+            }
+            Class_0005D078 **text = 0;
+            Class_0005D078 **picture = 0;
+            switch (GetTag(entry)) {
+            case 'TIT2':
+                if (unk94 != 0) {
+                    break;
+                }
+                text = &unk94;
+                break;
+            case 'TPE1':
+                if (unk98 != 0) {
+                    break;
+                }
+                text = &unk98;
+                break;
+            case 'TCON':
+                if (unk9C != 0) {
+                    break;
+                }
+                text = &unk9C;
+                break;
+            case 'DTCH':
+            case 'PICP':
+                if (unkA0 != 0) {
+                    break;
+                }
+                picture = &unkA0;
+                break;
+            case 'PIC0':
+                if (unkA4 != 0) {
+                    break;
+                }
+                picture = &unkA4;
+                break;
+            default:
+                text = 0;
+                picture = 0;
+                break;
+            }
+            if (text != 0) {
+                *text = (Class_0005D078 *) new Class_0005E548((s32) cutText(entry), 0x7A, encoding);
+                if (*text == 0) {
+                    ret = 0x8007000E;
+                }
+            }
+            if (picture != 0) {
+                if (encoding == 0x84) {
+                    s32 start = 0;
+                    const char *name = 0;
+                    switch (GetTag(entry)) {
+                    case 'DTCH':
+                        if (device->unk80 == 2) {
+                            ret = func_0002C124(device, entry, picture);
+                            if (ret < 0) {
+                                ret = 0;
+                                *picture = 0;
+                            }
+                        }
+                        break;
+                    case 'PICP':
+                        name = cutText(entry);
+                        if (name != 0) {
+                            for (s32 j = 0; j < 0x78; j += 2) {
+                                if (name[j] == 0 && name[j + 1] == ';') {
+                                    start = j + 2;
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    case 'PIC0':
+                        name = cutText(entry);
+                        if (name != 0) {
+                            /* "480272;" in UTF-16BE */
+                            char prefix[] = "\0" "4\0" "8\0" "0\0" "2\0" "7\0" "2\0;";
+                            bool found = false;
+                            if (sce_paf_private_memcmp((s32) name, (s32) prefix, 14) == 0) {
+                                start = 14;
+                                found = true;
+                            } else {
+                                for (u32 j = 0; j < 0x6A; j += 2) {
+                                    if (name[j] == 0 && name[j + 1] == '|') {
+                                        if (sce_paf_private_memcmp((s32) (name + j + 2), (s32) prefix, 14) == 0) {
+                                            start = j + 16;
+                                            found = true;
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
+                            if (!found) {
+                                name = 0;
+                            }
+                        }
+                        break;
+                    default:
+                        name = 0;
+                        break;
+                    }
+                    if (name != 0 && (name[0] != 0 || name[1] != 0)) {
+                        const char *src = name + start;
+                        /* "disc0:/UMD_AUDIO" in UTF-16BE */
+                        char root[] = "\0d\0i\0s\0c\0" "0\0:\0/\0U\0M\0D\0_\0A\0U\0D\0I\0O";
+                        s32 length = 0xA0; /* variable length array: sp is saved and restored around it */
+                        char path[length];
+                        sce_paf_private_memset(path, 0, length);
+                        sce_paf_private_memcpy(path, root, sizeof(root));
+                        path[0x20] = 0;
+                        path[0x21] = '/';
+                        sce_paf_private_memcpy(path + 0x22, src, 0x7A - start);
+                        for (s32 j = 0; j < 0x9E; j += 2) {
+                            if (path[j] == 0 && path[j + 1] == '\\') {
+                                path[j + 1] = '/';
+                            }
+                        }
+                        for (s32 j = 0; j < 0x9E; j += 2) {
+                            if (path[j] == 0 && path[j + 1] == '|') {
+                                path[j + 1] = 0;
+                                break;
+                            }
+                        }
+                        *picture = (Class_0005D078 *) new Class_0005E538_b2((s32) path, 0x9E, encoding, 0, -1);
+                        if (*picture == 0) {
+                            ret = 0x8007000E;
+                        }
+                    }
+                }
+            }
+            if (entry != 0) {
+                delete entry;
+            }
+            if (unk94 != 0 && unk98 != 0 && unk9C != 0 && unkA0 != 0 && unkA4 != 0) {
+                break;
+            }
+        }
+    }
+    return ret;
+}
+
 
 struct Info2C124;
 struct Self2C124 {
