@@ -5103,13 +5103,61 @@ typedef struct MusicStreamState {
     s32 unk140;
     s32 unk144;
     u8 unk148[0x14];
-    union {
-        u16 h;
-        u8 b[2];
-    } flags;
+    u16 flags;
     u8 unk15E;
 } MusicStreamState;
 extern MusicStreamState D_00062BF4;
+/* message of the audio tasks (func_000266EC); what follows the head depends on the code */
+typedef struct MusicAuMsg {
+    s32 unk0;
+    u8 unk4;
+    u8 pad5[7];
+    u16 code;
+    u16 padE;
+    s32 sender;
+    s32 receiver;
+    u8 mode;
+    u8 pad19[3];
+    s32 result;
+    s32 *unk20;
+    union {
+        s32 err;
+        struct {
+            const char *path;
+            s32 first;
+            s32 last;
+            s32 speed;
+            s32 dir;
+            s32 cb10;
+            s32 cb14;
+            s32 cb18;
+        } play;
+        struct {
+            s32 dir;
+            u8 speed;
+        } speed;
+        struct { /* 0xC018 */
+            s32 codec;
+            s32 buf;
+            s32 size;
+            s32 skip;
+        } decode;
+        struct { /* 0xC024 */
+            s32 dir;
+            s32 cur;
+            s32 next;
+            s32 last;
+        } block;
+        struct { /* 0xC025 */
+            const char *path;
+            s32 dir;
+            s32 cur;
+            s32 next;
+            s32 last;
+        } read;
+    } u;
+} MusicAuMsg;
+typedef char chk_MusicAuMsg[(sizeof(MusicAuMsg) == 0x44) ? 1 : -1];
 /* the track opened ahead of time and its buffer slot (0xFF: none) */
 typedef struct MusicHeadCache {
     MusicStreamState *cur;
@@ -7285,24 +7333,6 @@ struct PushArr {
     s32 *data;
     s32 count;
     s32 capacity;
-};
-
-struct Seek28A78 {
-    s32 unk0;
-    s32 pad4;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[0x104];
-    s32 unk114;
-    s32 unk118;
-    s32 unk11C;
-    u8 pad120[0x10];
-    s32 unk130;
-    u8 pad134[8];
-    s32 unk13C;
-    s32 unk140;
-    s32 unk144;
-    u8 unk148[1];
 };
 #endif
 
