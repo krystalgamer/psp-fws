@@ -4418,7 +4418,207 @@ s32 func_0000CC88(void) {
     return D_00019E08;
 }
 
+#if FW_VERSION == 100
+/* Formats a drive: the driver formats the medium, then the FATs, the root directory and FSInfo are written. */
+s32 func_0000CC94(s8 drive, s32 arg) {
+    s8 no;
+    s32 freeCl;
+    s32 idx;
+    s32 d;
+    s32 ret;
+    s32 mounted;
+    PfGeometry *geo;
+    u8 *buf;
+    u8 *p;
+    u32 sector;
+    u32 n;
+    u32 done;
+    u32 cur;
+    u32 numSectors;
+    u32 i;
+    s32 j;
+    PfFile *f;
+    u32 v;
+    u16 step;
+
+    func_0000A128();
+    if (func_0000B50C(drive, (u8 *)&no) == -1) {
+        return -1;
+    }
+    idx = no;
+    if (!(D_00027CC8[idx]->vol->flags & 0x2021)) {
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    mounted = D_00027CC8[idx]->vol->flags & 1;
+    D_00027CC8[idx]->vol->flags |= 1;
+    if (func_0000AAC4() == -1) {
+        D_00027CC8[idx]->vol->flags |= mounted;
+        return -1;
+    }
+    D_00027CC8[idx]->vol->flags |= mounted;
+    D_00019E10[idx] = 0;
+    ret = D_000276E8.unk8(arg);
+    if (ret == 0) {
+        ret = D_000276E8.unkC();
+    }
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    if (ret != 0) {
+        D_00027CC8[idx]->vol->flags &= ~1;
+        D_00027CC8[idx]->vol->flags |= 0x20;
+        func_0000B5CC();
+        D_00019E10[idx] = ret;
+        D_00019E08 = 0x1000;
+        return -1;
+    }
+    if (D_00027CC8[idx]->vol->flags & 0x800) {
+        D_00027CC8[idx]->vol->flags &= ~1;
+        D_00027CC8[idx]->vol->flags |= 0x20;
+        func_0000B5CC();
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    geo = D_00027CC8[idx]->geometry;
+    func_0000AB38(geo, D_000276E4);
+    func_00007718(&D_0002790C, geo, 0x28);
+    func_00004FAC();
+    D_00027934.sector = 0;
+    D_00027934.unk4C = 0;
+    if (D_0002790C.unk1E & 1) {
+        D_000276E4->fatBufSector = -1;
+    } else {
+        D_000276E4->fatBufSector = D_0002790C.fatStart;
+        buf = D_000276E4->fatBuf;
+        p = buf;
+        for (i = 0; i < D_0002790C.bytesPerSector * D_0001BCC4.cacheSectors; i++) {
+            *p++ = 0;
+        }
+        sector = D_000276E4->fatBufSector + D_0001BCC4.cacheSectors;
+        done = D_0001BCC4.cacheSectors;
+        n = D_0001BCC4.cacheSectors;
+        while (done < D_0002790C.fatSectors) {
+            if (D_0002790C.fatSectors - done < n) {
+                n = D_0002790C.fatSectors - done;
+            }
+            for (j = 0; j < D_0002790C.numFats; j++) {
+                if (func_0000A744(buf, sector + D_0002790C.fatSectors * j, n) == -1) {
+                    goto err;
+                }
+            }
+            done += n;
+            sector += n;
+        }
+        buf[0] = D_0002790C.media;
+        buf[1] = 0xFF;
+        buf[2] = 0xFF;
+        if (D_000276E4->flags & 0x8000) {
+            buf[3] = 0xFF;
+        }
+        if (D_000276E4->flags & 0x1000) {
+            buf[3] = 0xF;
+            func_0000B418(buf + 4, 0xFFFFFFF);
+            geo->rootCluster = 0;
+            D_0002790C.rootCluster = 0;
+        }
+        sector = D_000276E4->fatBufSector;
+        n = D_0001BCC4.cacheSectors;
+        while (1) {
+            if (n == 0) {
+                break;
+            }
+            cur = n;
+            for (j = 0; j < D_0002790C.numFats; j++) {
+                if (func_0000A744(buf, sector + D_0002790C.fatSectors * j, n) == -1) {
+                    goto err;
+                }
+            }
+            n -= cur;
+            sector += cur;
+            buf += D_0002790C.bytesPerSector * cur;
+        }
+    }
+    d = D_00019E0C - 'A';
+    D_00019E14[d] = (D_0001BCC4.clusterCount - 2) | 0x80000000;
+    step = D_0002790C.unk18;
+    if (step >= 2) {
+        v = D_0001BCC4.clusterCount - step;
+        D_00019E18[d] = (v / step * step) | 0x80000000;
+        if ((D_0002790C.unk1E & 1) && (D_000276E4->flags & 0x1000)) {
+            if (step == 2) {
+                D_00019E18[d]--;
+            }
+        }
+    } else {
+        v = D_0001BCC4.clusterCount - 2;
+        if ((D_0002790C.unk1E & 1) && (D_000276E4->flags & 0x1000)) {
+            v = D_0001BCC4.clusterCount - 3;
+        }
+        D_00019E18[d] = v | 0x80000000;
+    }
+    D_00027CC4[d] = 2;
+    if (D_0002790C.unk1E & 1) {
+        D_000276E4->cwdSector = 0;
+    } else if (!(D_000276E4->flags & 0x1000)) {
+        sector = D_0001BCC4.rootStart;
+        numSectors = D_0001BCC4.dataStart - D_0001BCC4.rootStart;
+        ret = D_0001BCC4.rootSectors;
+        func_0000793C(D_00027DD4, 0, 0x1000);
+        D_00027934.sector = sector;
+        for (i = 0; i < numSectors; ) {
+            if ((u16)ret > (u16)(numSectors - i)) {
+                ret = numSectors - i;
+            }
+            if (func_0000A744(D_00027DD4, sector, ret) == -1) {
+                goto err;
+            }
+            i += ret;
+            sector += ret;
+        }
+    } else {
+        if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
+            goto err;
+        }
+        func_0000B418((u8 *)(D_00027DD4 + 0x1EC), 0);
+        func_0000B418((u8 *)(D_00027DD4 + 0x1E8), -1);
+        for (i = 0, j = -1; i < 2; i++) { /* j holds the error value */
+            if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == j) {
+                goto err;
+            }
+        }
+        if (func_0000AFD0(&freeCl) == -1) {
+        err:
+            D_00027CC8[idx]->vol->flags &= ~1;
+            D_00027CC8[idx]->vol->flags |= 0x20;
+            func_0000B5CC();
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+    }
+    D_000276E4->unk1C = 0;
+    D_000276E4->flags |= 1;
+    /* `done` is reused as the file index */
+    for (done = 0; done < 10; done++) {
+        f = &D_0001BEFC[done];
+        if (f->drive == D_00019E0C) {
+            f->unk54 = 0;
+            f->flags = 0;
+        }
+    }
+    D_00027DD0[d] = 0;
+    if (D_00019E0C != (s8)D_000193F8) {
+        if (func_0000B5CC() == -1) {
+            D_00027CC8[idx]->vol->flags &= ~1;
+            D_00027CC8[idx]->vol->flags |= 0x20;
+        }
+    }
+    D_00027804[0] = '\\';
+    D_00027804[1] = '\0';
+    D_00019E20[0] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000CC94);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

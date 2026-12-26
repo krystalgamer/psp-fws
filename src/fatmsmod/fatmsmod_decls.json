@@ -497,7 +497,7 @@
   "D_00019E04": "extern s32 D_00019E04;",
   "D_00019E08": "extern s32 D_00019E08; /* PrFILE errnum */",
   "D_00019E0C": "extern s8 D_00019E0C; /* current drive letter */",
-  "D_00019E10": "extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */",
+  "D_00019E10": "extern long D_00019E10[26]; /* last driver error per drive, index drive - 'A' */",
   "D_00019E14": "extern s32 D_00019E14[];",
   "D_00019E18": "extern s32 D_00019E18[];",
   "D_00019E1C": "extern s8 D_00019E1C;",

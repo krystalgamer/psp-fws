@@ -567,7 +567,7 @@ extern s8 D_00019B04;
 extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
 extern s8 D_00019E0C; /* current drive letter */
-extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
+extern long D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
 extern s32 D_00019E14[];
 extern s32 D_00019E18[];
 extern s8 D_00019E1C;
