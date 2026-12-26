@@ -1215,10 +1215,10 @@ s32 func_0000834C(void) {
 
 s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     u32 i;
-    volatile UmdLbaRange *e = (volatile UmdLbaRange *)((u8 *)p + 0x10);
+    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
 
     for (i = 0; i < n; i++) {
-        if (func_000084A0(e[i].a, e[i].b, a, b) == 1) {
+        if (func_000084A0(e[i].key, a, b) == 1) {
             return 1;
         }
     }
@@ -1248,7 +1248,25 @@ s32 func_00008410(s32 n, struct UmdManBuf8410 *out)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_000084A0);
+/* Does the table entry match ref? The sign bit of the high word marks a valid entry; the low word holds a
+   block address in bits 4-27 and, overlapping it, a 16-bit value compared with the high word of ref. */
+s32 func_000084A0(UmdLbaKey entry, UmdLbaKey ref) {
+    UmdLbaKey key;
+    UmdLbaKey mask = entry; /* only the low word is replaced and used: reproduces the original source */
+
+    mask.w.lo = 0xFFFFFF0;
+    key.w.hi = entry.w.hi;
+    key.w.lo = entry.w.lo & mask.w.lo;
+    if (key.w.hi >= 0) {
+        return 0;
+    }
+    if (key.w.lo == ref.w.lo) {
+        if ((entry.w.lo & 0xFFFF) == ref.w.hi) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param) {
     s32 ret;

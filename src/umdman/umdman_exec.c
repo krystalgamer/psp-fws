@@ -778,11 +778,11 @@ INCLUDE_ASM("nonmatchings/umdman_exec", func_00008374);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00008410);
 
-s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 >= 0) {
+s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+    if (entry.w.hi >= 0) {
         return 0;
     }
-    return (arg2 | arg3) == arg0;
+    return (arg2 | arg3) == entry.w.lo;
 }
 
 INCLUDE_RODATA("nonmatchings/umdman_exec", D_0000FC98);

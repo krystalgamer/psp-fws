@@ -9043,10 +9043,10 @@ s32 func_0000834C(void) {
 
 s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     u32 i;
-    volatile UmdLbaRange *e = (volatile UmdLbaRange *)((u8 *)p + 0x10);
+    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
 
     for (i = 0; i < n; i++) {
-        if (func_000084A0(e[i].a, e[i].b, a, b) == 1) {
+        if (func_000084A0(e[i].key, a, b) == 1) {
             return 1;
         }
     }
@@ -9055,11 +9055,11 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
 
-s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 >= 0) {
+s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+    if (entry.w.hi >= 0) {
         return 0;
     }
-    return (arg2 | arg3) == arg0;
+    return (arg2 | arg3) == entry.w.lo;
 }
 #endif
 

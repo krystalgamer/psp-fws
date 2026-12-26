@@ -149,10 +149,18 @@ typedef struct {
     u8 id[0x14];
 } UmdInquiryId;
 
-/* func_00008374 table entry (0x18 bytes); read volatile (no delay-slot fill from the loop head) */
+/* two words handled as one 64-bit value (passed in a register pair, loaded with one double-word move) */
+typedef union {
+    u64 v;
+    struct {
+        u32 lo;
+        s32 hi;
+    } w;
+} UmdLbaKey;
+
+/* func_00008374 table entry (0x18 bytes) */
 typedef struct {
-    s32 a;
-    s32 b;
+    UmdLbaKey key;
     u8 pad[0x10];
 } UmdLbaRange;
 
@@ -593,7 +601,11 @@ s32 func_0000834C(void);
 s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
 s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
-s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+s32 func_000084A0(); /* (key, key); func_00008374 passes the two words of the second key as separate ints */
+#else
+s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);
+#endif
 s32 func_000087C4(u32 *out);
 s32 func_0000888C(SceUmdDrive *drive, u8 *param);
 s32 func_00008958(SceUmdDrive *drive, SceUmdCmdParam7 *param);
