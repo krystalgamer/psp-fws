@@ -598,7 +598,164 @@ s32 func_00000584(s32 arg0) {
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+/* option value: an unsigned decimal number */
+static inline s32 opt_isdigit(u8 c) {
+    return c >= '0' && c <= '9';
+}
+
+static inline s32 opt_atoi(const char *p, s32 *out) {
+    s32 n = 0;
+
+    for (; *p != '\0'; p++) {
+        /* scaled before the digit test: reproduces the original source */
+        n *= 10;
+        if (!opt_isdigit(*p)) {
+            return -1;
+        }
+        n += *p - '0';
+    }
+    *out = n;
+    return 0;
+}
+
+static inline SceUID create_lock(const char *name) {
+    SceUID id = sceKernelCreateSema(name, 0x101, 1, 1, NULL);
+
+    if (id <= 0) {
+        Kprintf("CreateSema -> %d\n", id);
+    }
+    return id;
+}
+
+/* usbfat driver setup: parses the options, allocates the unit/node/buffer tables from one block
+   (units, nodes, buffer headers, sector data) and registers the driver */
+s32 func_00000604(s32 argc, char **argv) {
+    s32 nUnits = 2;
+    s32 nNodes = 40;
+    s32 nBufs = 4;
+    void *mem;
+    s32 unitSize;
+    s32 nodeSize;
+    s32 bufSize;
+    s32 total;
+    s32 intr;
+    s32 i;
+    s32 j;
+    s32 n;
+    UFatUnit *unit;
+    UFatNode *node;
+    UFatBuf *buf;
+    UFatBuf *first;
+    UFatBuf *next;
+    UFatBuf *prev;
+    u8 *data;
+
+    for (argc--, argv++; argc > 0; argc--, argv++) {
+        if (strncmp("-unit=", *argv, 6) == 0) {
+            if (opt_atoi(*argv + 6, &nUnits) < 0) {
+                return 1;
+            }
+        } else if (strncmp("-node=", *argv, 6) == 0) {
+            if (opt_atoi(*argv + 6, &nNodes) < 0) {
+                return 1;
+            }
+        } else if (strncmp("-buf=", *argv, 5) == 0) {
+            if (opt_atoi(*argv + 5, &nBufs) < 0) {
+                return 1;
+            }
+        } else if (**argv != '\0') {
+            goto usage;
+        }
+    }
+    if (nUnits < 2 || nNodes < 40 || nBufs < 4) {
+        goto usage;
+    }
+    unitSize = nUnits * sizeof(UFatUnit);
+    nodeSize = nNodes * sizeof(UFatNode);
+    bufSize = nBufs * (sizeof(UFatBuf) + 0x200);
+    D_0000D354 = create_lock("SceLFatFs");
+    if (D_0000D354 <= 0) {
+        return 1;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    total = unitSize + nodeSize + bufSize;
+    D_0000D350 = sceKernelCreateVpl("SceLFatFs", 1, 0x101, total * 2, NULL);
+    mem = NULL;
+    if (D_0000D350 > 0) {
+        if (sceKernelTryAllocateVpl(D_0000D350, total, &mem) < 0) {
+            mem = NULL;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    if (mem == NULL) {
+        goto del_sema;
+    }
+    D_0000D604 = i = nUnits;
+    D_0000D600 = mem;
+    D_0000D608 = unit = mem;
+    for (; i-- > 0; unit++) {
+        unit->flags = 0;
+    }
+    mem = unit;
+    D_0000D614 = node = mem;
+    for (j = nNodes; j-- > 0; node++) {
+        node->next = j != 0 ? node + 1 : NULL;
+    }
+    mem = node;
+    first = mem;
+    n = nBufs;
+    buf = mem;
+    data = (u8 *)(buf + nBufs);
+    for (; n-- > 0; buf++) {
+        next = buf + 1;
+        if (n == 0) {
+            D_0000D61C = buf;
+            next = NULL;
+        }
+        buf->next = next;
+        prev = buf - 1;
+        if (buf == first) {
+            D_0000D618 = buf;
+            prev = NULL;
+        }
+        buf->prev = prev;
+        buf->flags = 0;
+        buf->sector = -1;
+        buf->data = data;
+        data += 0x200;
+    }
+    D_0000D620 = D_0000D618;
+    D_0000D624 = D_0000D61C + 1;
+    mem = data;
+    sceIoDelDrv(D_0000CA1C);
+    if (sceIoAddDrv(&D_0000D5BC) >= 0) {
+        return 0;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelDeleteVpl(D_0000D350);
+    sceKernelCpuResumeIntr(intr);
+del_sema:
+    sceKernelDeleteSema(D_0000D354);
+    return 1;
+usage:
+    Kprintf("Usage: usbfat [<option>...]\n");
+    Kprintf("  <option>:\n");
+    Kprintf("    -unit=<U>    # %d <= <U>\n", 2);
+    Kprintf("    -node=<N>    # %d <= <N>\n", 40);
+    Kprintf("    -buf=<B>     # %d <= <B>\n", 4);
+    Kprintf("  This driver manages up to <U> drive(s) simultaneously.\n");
+    Kprintf("    (allocate %d bytes per unit. default: <U>=%d)\n", sizeof(UFatUnit), 2);
+    Kprintf("  This driver manages up to <N> node(s) simultaneously.\n");
+    Kprintf("    (allocate %d bytes per node. default: <N>=%d)\n", sizeof(UFatNode), 40);
+    Kprintf("  The number of disk buffer entries is <B>.\n");
+    Kprintf("    (allocate %d bytes per entry. default: <B>=%d)\n", sizeof(UFatBuf) + 0x200, 4);
+    Kprintf(" <U>,<N> and <B> must be specified by decimal.\n");
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000604);
+#endif
 #endif
 
 #if FW_VERSION < 310
@@ -623,7 +780,7 @@ s32 module_start(SceSize args, void *argp) {
         Kprintf("lfatfs.c:%s:register failed\n", "sceLfatfsEntry");
         return ret;
     }
-    ret = func_00000604(2, &cfg);
+    ret = func_00000604(2, cfg.argv);
     if (ret < 0) {
         Kprintf("fatfs failed\n");
         return ret;

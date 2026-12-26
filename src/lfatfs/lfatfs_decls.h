@@ -489,9 +489,18 @@ extern char D_0000CD94[];
 extern char D_0000CDB4[];
 #if FW_VERSION == 100
 typedef struct {
-    u32 w[4];
+    char *argv[4]; /* "usbfat" and its options */
 } LfatfsInitCfg;
 extern const LfatfsInitCfg D_0000CD34;
+extern UFatUnit *D_0000D600; /* pool block of the driver tables */
+extern UFatBuf *D_0000D618; /* buffer list: first */
+extern UFatBuf *D_0000D61C; /* buffer list: last */
+extern UFatBuf *D_0000D620; /* buffer array: start */
+extern UFatBuf *D_0000D624; /* buffer array: end */
+extern SceUID D_0000D350; /* VPL of the driver tables */
+extern const char D_0000CA1C[];
+extern SceIoDeviceTable D_0000D5BC;
+s32 func_00000604(s32 argc, char **argv);
 extern char D_0000CDBC[];
 extern char D_0000CDC8[];
 extern char D_0000CE20[];
