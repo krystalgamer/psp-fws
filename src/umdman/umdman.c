@@ -2137,6 +2137,7 @@ s32 func_00002884(void) {
         func_000019DC(1);
         sceAta_driver_C144826E(sceUmdManRandTranslationReply);
         drv = sceUmdManGetUmdDrive(0);
+        /* (u8): the field is signed everywhere else; reproduces the original source */
         unit = (u8)drv->ataDrive->driveId;
         sceAtaClearDriveStat(unit, 0x10);
         sceAtaSetDriveStat(unit, 0x40);
@@ -2149,6 +2150,7 @@ s32 func_00002884(void) {
     } else {
         sceAta_driver_C144826E(sceUmdManRandTranslationReply);
         drv = sceUmdManGetUmdDrive(0);
+        /* (u8): the field is signed everywhere else; reproduces the original source */
         unit = (u8)drv->ataDrive->driveId;
         sceAtaClearDriveStat(unit, 0x10);
         sceAtaSetDriveStat(unit, 0x40);
