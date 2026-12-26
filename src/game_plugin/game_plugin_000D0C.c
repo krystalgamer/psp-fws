@@ -90,7 +90,7 @@ VStr &VStr::Assign(const char *s) {
 
     n = 0;
     if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
+        n = sce_paf_private_strlen(s);
     }
     return Assign(s, n);
 }

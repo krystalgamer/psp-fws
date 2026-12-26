@@ -105,14 +105,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_00011AE8_2 is data (vptr = label - 8 + 8) */
-class Class_00011AE8_2 {
-public:
-    virtual ~Class_00011AE8_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00019308 is data (vptr = label - 8 + 8) */
 class Class_00019308 {
 public:
@@ -262,21 +254,6 @@ struct GamePluginIface {
     void (*unk8)(void);
 };
 #endif
-
-struct Unk_func_00005C88_temp_v0_2 {
-    u8 pad0[0xC];
-    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
-};
-
-struct Unk_func_00006584_temp_v0_2 {
-    u8 pad0[0xC];
-    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
-};
-
-struct Unk_func_00006974_temp_v0_2 {
-    u8 pad0[0xC];
-    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
-};
 
 struct Unk_func_00007024_temp_v0 {
     u8 pad0[0x4];
@@ -625,12 +602,8 @@ namespace paf {
 /* refcounted resource base (paf) */
 class MiconPointee {
 public:
-#if FW_VERSION == 100
     MiconPointee() : refCount(0) {}
     virtual ~MiconPointee() {}
-#else
-    virtual ~MiconPointee();
-#endif
     void AddRef();
     void Release();
 
@@ -657,7 +630,7 @@ extern "C" void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int
    unknown; named after their AddRef; 1.00 vtables D_00011AC8 / D_00010BE8 = vtable + 8) */
 class Mp_00000A78 : public paf::MiconPointee {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 250
     Mp_00000A78(const void *src, u32 n) : buf(0), heap(0), size(n) {
         buf = Heap_Alloc(heap, 0, size);
         if (buf != 0) {
@@ -676,7 +649,6 @@ public:
 };
 class Mp_00000AA8 : public paf::MiconPointee {
 public:
-#if FW_VERSION == 100
     Mp_00000AA8(const void *src, u32 n) : buf(0), heap(0), size(n) {
         buf = Heap_Alloc(heap, 0, size);
         if (buf != 0) {
@@ -687,7 +659,6 @@ public:
         }
     }
     virtual ~Mp_00000AA8();
-#endif
 
     void *buf;              /* +0x08 */
     void *heap;             /* +0x0C */
@@ -892,7 +863,6 @@ typedef struct Arr_0000613C Arr_0000613C;
 typedef struct Class_00011860 Class_00011860;
 typedef struct Class_00011890 Class_00011890;
 typedef struct Class_00011AE8 Class_00011AE8;
-typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
@@ -926,9 +896,6 @@ struct Class_00011890 {
     void *vptr;
 };
 struct Class_00011AE8 {
-    void *vptr;
-};
-struct Class_00011AE8_2 {
     void *vptr;
 };
 struct Class_00011F38 {
@@ -1394,7 +1361,7 @@ void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
-void func_00003DF8(s32 arg0, s32 arg1);
+void func_00003DF8(s32 arg0, const u16 *s);
 #if FW_VERSION == 100
 void func_00003F08(M2C_UNK **arg0);
 #endif
@@ -1466,10 +1433,10 @@ void func_000060EC(void);
 void func_0000610C(void);
 void func_0000612C(GpPageMgr *arg0);
 void func_000062D4(void);
-void func_000062F0(s32 arg0, s32 arg1);
+void func_000062F0(s32 arg0, const char *s);
 void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
-M2C_UNK func_0000636C(s32, s32, s32);
+M2C_UNK func_0000636C(s32, const char *, s32);
 void func_00006580(void);
 void func_00006584(void);
 s32 func_0000659C(void);
@@ -1732,7 +1699,7 @@ s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);
-s32 sce_paf_private_strlen(s32);
+s32 sce_paf_private_strlen(const char *s);
 char *sce_paf_private_strncpy(char *dst, const char *src, u32 n);
 s32 sce_paf_private_wcslen(const u16 *s);
 s32 vsh_7DA81064(s32 a, s32 b);

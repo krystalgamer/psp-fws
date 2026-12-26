@@ -4335,7 +4335,7 @@ s32 func_0000B73C(struct ObjB73C *, struct ItemB73C *);
 s32 func_0000B73C(s32, s32);
 #endif
 M2C_UNK func_0000B8A4(...);
-void func_0000BB6C(s32, s32);
+void func_0000BB6C(struct ObjB73C *obj, s32 count);
 s32 func_0000BB98(s32, s32, s32, s32, s32, s32);
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
