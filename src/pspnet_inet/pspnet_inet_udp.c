@@ -1308,8 +1308,9 @@ findpcb:
 	switch (af) {
 	case AF_INET:
 	    {
-		bzero_i(((struct ipovly *)ip)->ih_x1, sizeof ((struct ipovly *)ip)->ih_x1);
-		((struct ipovly *)ip)->ih_len = htons(tlen + off);
+		struct ipovly *ipov = (struct ipovly *)ip; /* CAST-EXCEPTION: NetBSD 1.5 tcp_input.c */
+		bzero_i(ipov->ih_x1, sizeof ipov->ih_x1);
+		ipov->ih_len = htons(tlen + off);
 
 		if (in_cksum(m, len) != 0) {
 			tcp_stat.tcps_rcvbadsum++;
