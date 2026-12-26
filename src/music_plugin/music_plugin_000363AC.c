@@ -139,9 +139,9 @@ extern "C" s32 func_0003676C(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 
-extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
+extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00013558 *arg1) {
     arg1->Clear();
     s32 off = 0x350;
     for (s32 i = 0x190; i > 0; i--) {

@@ -72,6 +72,8 @@ extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040804);
 #endif
 
+INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F74C);
+
 INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F758);
 
 

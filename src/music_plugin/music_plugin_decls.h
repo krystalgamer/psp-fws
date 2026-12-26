@@ -306,12 +306,26 @@ class Class_0005CF20 {
 public:
     s32 unk4;
     s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 buf14[0x44];
+    Class_0005CF20 *unkC;
+    char *unk10;
+    char buf14[0x44];
     s32 unk58;
     Class_0005CF20();
     virtual ~Class_0005CF20();
+    virtual s32 Virtual08();
+    virtual s32 Virtual0C();
+    virtual s32 Virtual10();
+    virtual s32 Virtual14();
+    virtual s32 Virtual18();
+    virtual s32 Virtual1C();
+    virtual s32 Virtual20();
+    virtual s32 Virtual24();
+    virtual s32 Virtual28();
+    virtual s32 Virtual2C();
+    /* the path is kept in buf14 unless it is too long */
+    const char *GetPath() const {
+        return unk10 != 0 ? unk10 : buf14;
+    }
 };
 #endif
 
@@ -323,6 +337,17 @@ public:
     s32 unk7C;
     Class_0005CF48();
     virtual ~Class_0005CF48();
+};
+#endif
+
+#ifdef __cplusplus
+/* node of a storage device (unk4 == 1, unk58 == 0x80); the semaphore serialises access to its files */
+class MusicDeviceNode : public Class_0005CF48 {
+public:
+    s32 unk80;
+    SceUID *sema;
+    MusicDeviceNode();
+    virtual ~MusicDeviceNode();
 };
 #endif
 
@@ -620,7 +645,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005E718 is data (vptr = label - 8 + 8) */
-struct Arr_00035FC8;
+struct Arr_00013558;
 class Class_0005E718 {
 public:
     u8 unk4;
@@ -640,7 +665,7 @@ public:
     u8 GetU8(s32 off);
     s32 GetU16(s32 off);
     s32 GetU32(s32 off);
-    s32 Method_361BC(Arr_00035FC8 *arr);
+    s32 Method_361BC(Arr_00013558 *arr);
 };
 #endif
 
@@ -806,9 +831,10 @@ public:
 /* vtable _ZTV14Class_0005F6E8 is data (vptr = label - 8 + 8) */
 class Class_0005F6E8 : public Class_0005CF48 {
 public:
-    s32 unk80;
+    Class_0005E548 *unk80;
     Class_0005F6E8();
     virtual ~Class_0005F6E8();
+    s32 Method_3D5A8(s32 flags);
 };
 #endif
 
@@ -824,9 +850,10 @@ public:
 /* vtable _ZTV14Class_0005F758 is data (vptr = label - 8 + 8) */
 class Class_0005F758 : public Class_0005CF48 {
 public:
-    s32 unk80;
+    Class_0005E548 *unk80;
     Class_0005F758();
     virtual ~Class_0005F758();
+    s32 Method_3E0A0(s32 flags);
 };
 #endif
 
@@ -3366,6 +3393,7 @@ public:
     s32 count;
     s32 capacity;
     ~Arr_00013558();
+    void Clear();
 };
 #endif
 
@@ -3416,17 +3444,6 @@ public:
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001AEA8 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00035FC8 {
 public:
     VArrElem *data;
     s32 count;
@@ -3586,7 +3603,6 @@ typedef struct Arr_00013558 Arr_00013558;
 typedef struct Arr_00019AEC Arr_00019AEC;
 typedef struct Arr_0001AE54 Arr_0001AE54;
 typedef struct Arr_0001AEA8 Arr_0001AEA8;
-typedef struct Arr_00035FC8 Arr_00035FC8;
 typedef struct Class_0005CDA0 Class_0005CDA0;
 typedef struct Class_0005CE78 Class_0005CE78;
 typedef struct Class_0005CE98 Class_0005CE98;
@@ -3850,9 +3866,6 @@ struct Arr_0001AE54 {
     void *vptr;
 };
 struct Arr_0001AEA8 {
-    void *vptr;
-};
-struct Arr_00035FC8 {
     void *vptr;
 };
 struct Class_0005CDA0 {

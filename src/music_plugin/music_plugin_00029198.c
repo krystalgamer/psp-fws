@@ -6739,7 +6739,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035EA8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035EF0);
 
-void Arr_00035FC8::Clear() {
+void Arr_00013558::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {
