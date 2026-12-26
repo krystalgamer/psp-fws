@@ -5180,7 +5180,349 @@ detach:
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000464C);
 #endif
 
+#if FW_VERSION == 100
+/* log2 of a power of two, -1 for any other value */
+static inline s32 log2_pow2(u32 val) {
+    s32 i;
+
+    for (i = 0; i < 32; i++) {
+        if ((1U << i) == val) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* boot sector fields, read one by one */
+typedef struct {
+    u16 bytesPerSector; /* boot sector 0xB */
+    u8 sectorsPerCluster; /* boot sector 0xD */
+    u8 pad3;
+    u16 reservedSectors; /* boot sector 0xE */
+    u8 numFats; /* boot sector 0x10 */
+    u8 pad7;
+    u16 rootEntries; /* boot sector 0x11 */
+    u16 totalSectors16; /* boot sector 0x13 */
+    u16 sectorsPerFat16; /* boot sector 0x16 */
+    u16 extFlags; /* boot sector 0x28 */
+    u16 fsVer; /* boot sector 0x2A */
+    u16 fsInfo; /* boot sector 0x30 */
+    u16 bootSig; /* last 2 bytes of the boot sector */
+    u8 pad16[0x4A];
+} MountBpb;
+
+static inline s32 dev_open(const char *devname, s32 flags) {
+    s32 perm = 0;
+
+    if (flags & 0x200) { /* PSP_O_CREAT */
+        perm = 0777;
+    }
+    return sceIoOpen(devname, flags, perm);
+}
+
+/* mounts a FAT volume: opens the block device and checks the boot sector and FSInfo */
+s32 ufat_mount(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen) {
+    MountBpb bpb;
+    u32 devInfo[0x11];
+    u32 totalSectors;
+    u32 sectorsPerFat32;
+    u32 rootClus;
+    u32 tmp;
+    s32 unitNum;
+    UFatUnit *unit;
+    s32 openFlags;
+    s32 fd;
+    s32 ret;
+    s32 shift;
+    s32 devTotal;
+    s32 devShift;
+    s32 nClus;
+    s32 fatBytes;
+
+    unitNum = iob->i_unit;
+    if (unitNum < 0 || unitNum >= D_0000D604) {
+        Kprintf("lfatfs.c:%s:illegal unit number %d\n", "ufat_mount", unitNum);
+        return 0x80010018;
+    }
+    unit = &D_0000D608[unitNum];
+    if (unit->flags & 1) {
+        return 0x80010010;
+    }
+    bzero(unit, sizeof(UFatUnit));
+    unit->nameMode = 2;
+    openFlags = (mode & 1) ? 1 : 3;
+    fd = dev_open(devname, openFlags);
+    unit->fd = fd;
+    if (!(openFlags & 2)) {
+        unit->flags |= 2;
+    }
+    ret = fd;
+    if (ret < 0) {
+        return ret;
+    }
+    if (sceIoIoctl(unit->fd, 0x3D001, NULL, 0, devInfo, sizeof(devInfo)) < 0) {
+        ret = 0x80010005;
+        goto err;
+    }
+    unit->devStart = devInfo[4];
+    unit->devSectors = devInfo[5];
+    unit->devSectorSize = devInfo[6];
+    unit->devShift = devInfo[7];
+    unit->devFlags = devInfo[8];
+    if (unit->devFlags & 1) {
+        unit->flags |= 2;
+    }
+    unit->sectorShift = unit->devShift;
+    ret = buf_read(unit, 0xB, (u8 *)&bpb.bytesPerSector, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0xD, &bpb.sectorsPerCluster, 1);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0xE, (u8 *)&bpb.reservedSectors, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0x10, &bpb.numFats, 1);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0x11, (u8 *)&bpb.rootEntries, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0x13, (u8 *)&bpb.totalSectors16, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    ret = buf_read(unit, 0x16, (u8 *)&bpb.sectorsPerFat16, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    unit->bytesPerSector = bpb.bytesPerSector;
+    shift = log2_pow2(bpb.bytesPerSector);
+    unit->sectorShift = shift;
+    if (shift < 9 || shift > 12) {
+        Kprintf("lfatfs.c:%s:bad bytes/sector (%d)\n", "ufat_mount", bpb.bytesPerSector);
+        ret = 0x80010005;
+        Kprintf("lfatfs.c:%s:end\n", "ufat_mount");
+        goto err;
+    }
+    nClus = bpb.sectorsPerCluster; /* variable reused, the cluster count comes later */
+    shift = log2_pow2(nClus);
+    if (shift < 0 || shift > 7) {
+        Kprintf("lfatfs.c:%s:bad sectors/cluster (%d)\n", "ufat_mount", bpb.sectorsPerCluster);
+        ret = 0x80010005;
+        goto err;
+    }
+    {
+        s32 spc = bpb.sectorsPerCluster;
+        unit->clusterSize = spc << unit->sectorShift;
+        unit->sectorsPerCluster = spc;
+    }
+    if (bpb.reservedSectors == 0) {
+        Kprintf("lfatfs.c:%s:bad reserved sectors (%d)\n", "ufat_mount", 0);
+        ret = 0x80010005;
+        goto err;
+    }
+    {
+        s32 nf = bpb.numFats;
+        unit->numFats = nf;
+        if (nf < 2) {
+            Kprintf("lfatfs.c:%s:bad # of FATs (%d)\n", "ufat_mount", nf);
+            ret = 0x80010005;
+            goto err;
+        }
+    }
+    unit->rootEntries = bpb.rootEntries;
+    if (bpb.rootEntries == 0) {
+        unit->fatMask = 0x0FFFFFFF;
+    }
+    totalSectors = bpb.totalSectors16;
+    if (bpb.totalSectors16 == 0) {
+        ret = buf_read(unit, 0x20, (u8 *)& totalSectors, 4);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:error r=0x%08x\n", "ufat_mount", ret);
+            goto err;
+        }
+    }
+    /* device sectors -> FAT sectors; the variable nClus is reused for the sector shift */
+    devTotal = unit->devSectors;
+    devShift = unit->devShift;
+    nClus = unit->sectorShift;
+    if (devShift <= nClus) {
+        devTotal >>= nClus - devShift;
+    } else {
+        devTotal <<= devShift - nClus;
+    }
+    if ((u32)devTotal < totalSectors) {
+        Kprintf("lfatfs.c:%s:bad total number of sectors (%d)\n", "ufat_mount", totalSectors);
+        ret = 0x80010005;
+        goto err;
+    }
+    unit->sectorsPerFat = bpb.sectorsPerFat16;
+    if (bpb.sectorsPerFat16 == 0) {
+        ret = buf_read(unit, 0x24, (u8 *)& sectorsPerFat32, 4);
+        if (ret < 0) {
+            goto err;
+        }
+        unit->sectorsPerFat = sectorsPerFat32;
+    }
+    devTotal = unit->fatMask; /* variable reused */
+    if (devTotal == 0x0FFFFFFF) {
+        ret = buf_read(unit, 0x2A, (u8 *)&bpb.fsVer, 2);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:r=0x%08x\n", "ufat_mount", ret);
+            goto err;
+        }
+        if (bpb.fsVer != 0) {
+            Kprintf("lfatfs.c:%s:unknown filesystem version 0x%x\n", "ufat_mount", bpb.fsVer);
+            ret = 0x80010005;
+            goto err;
+        }
+        ret = buf_read(unit, 0x28, (u8 *)&bpb.extFlags, 2);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:r=0x%08x\n", "ufat_mount", ret);
+            goto err;
+        }
+        if (bpb.extFlags & 0x80) {
+            s32 af = bpb.extFlags & 0xF;
+            s32 nf = bpb.numFats;
+            unit->activeFat = af;
+            if (af >= nf) {
+                Kprintf("lfatfs.c:%s:bad fat_num (%d)\n", "ufat_mount", af);
+                unit->activeFat = 0;
+            }
+        } else {
+            unit->flags |= 8;
+        }
+        ret = buf_read(unit, 0x2C, (u8 *)& rootClus, 4);
+        if (ret < 0) {
+            goto err;
+        }
+        rootClus &= 0x0FFFFFFF;
+        if (rootClus < 2 || rootClus >= 0xFFFFFFF6U) {
+            Kprintf("lfatfs.c:%s:bad root cluster (%d)\n", "ufat_mount", rootClus);
+            ret = 0x80010005;
+            goto err;
+        }
+        unit->rootCluster = rootClus;
+        ret = buf_read(unit, 0x30, (u8 *)&bpb.fsInfo, 2);
+        if (ret < 0) {
+            goto err;
+        }
+    } else {
+        bpb.fsInfo = 0;
+        unit->flags |= 8;
+    }
+    ret = buf_read(unit, bpb.bytesPerSector - 2, (u8 *)&bpb.bootSig, 2);
+    if (ret < 0) {
+        goto err;
+    }
+    if (bpb.bootSig != 0xAA55) {
+        Kprintf("lfatfs.c:%s:bad marker in boot record (0x%02x)\n", "ufat_mount", bpb.bootSig);
+        ret = 0x80010005;
+        goto err;
+    }
+    {
+        s32 nf = bpb.numFats;
+        s32 spc = bpb.sectorsPerCluster;
+        unit->fatStart = bpb.reservedSectors;
+        unit->rootDirStart = unit->fatStart + unit->sectorsPerFat * nf;
+        unit->dataStart = unit->rootDirStart + ((unit->rootEntries << 5) >> unit->sectorShift);
+        nClus = (totalSectors - unit->dataStart) / spc;
+    }
+    if (unit->fatMask == 0) {
+        if (nClus < 0xFF5) {
+            unit->fatMask = 0xFFF;
+        } else {
+            if (nClus <= 0xFFF4) {
+                unit->fatMask = 0xFFFF;
+            } else {
+                Kprintf("lfatfs.c:%s:bad rootdir_entries (%d)\n", "ufat_mount", bpb.rootEntries);
+                Kprintf("lfatfs.c:%s:passNG1\n", "ufat_mount");
+                ret = 0x80010005;
+                goto err;
+            }
+        }
+    }
+    unit->freeCount = -1;
+    unit->nextFree = 2;
+    if (bpb.fsInfo != 0 && bpb.fsInfo < bpb.reservedSectors) {
+        ret = buf_read(unit, bpb.fsInfo << unit->sectorShift, (u8 *)& tmp, 4);
+        if (ret < 0) {
+            goto err;
+        }
+        if (tmp == 0x41615252) {
+            ret = buf_read(unit, (bpb.fsInfo << unit->sectorShift) + 0x1E4, (u8 *)& tmp, 4);
+            if (ret < 0) {
+                goto err;
+            }
+            if (tmp == 0x61417272) {
+                ret = buf_read(unit, (bpb.fsInfo << unit->sectorShift) + 0x1FC, (u8 *)& tmp, 4);
+                if (ret < 0) {
+                    goto err;
+                }
+                if (tmp == 0xAA550000) {
+                    ret = buf_read(unit, (bpb.fsInfo << unit->sectorShift) + 0x1E8, (u8 *)& tmp, 4);
+                    if (ret < 0) {
+                        goto err;
+                    }
+                    if (tmp < (u32)nClus) {
+                        unit->freeCount = tmp;
+                    }
+                    ret = buf_read(unit, (bpb.fsInfo << unit->sectorShift) + 0x1EC, (u8 *)& tmp, 4);
+                    if (ret < 0) {
+                        goto err;
+                    }
+                    if (tmp >= 2 && tmp < (u32)nClus) {
+                        unit->nextFree = tmp;
+                    }
+                    unit->fsInfoSector = bpb.fsInfo;
+                }
+            }
+        }
+    }
+    fatBytes = unit->sectorsPerFat << unit->sectorShift;
+    unit->nClusters = fatBytes;
+    switch ((s32)unit->fatMask) {
+    case 0xFFF:
+        unit->nClusters = (fatBytes * 2) / 3;
+        break;
+    case 0xFFFF:
+        unit->nClusters = fatBytes >> 1;
+        break;
+    case 0x0FFFFFFF:
+        unit->nClusters = fatBytes >> 2;
+        break;
+    }
+    if (nClus < unit->nClusters) {
+        unit->nClusters = nClus;
+    }
+    if (unit->bytesPerSector == 0x200) {
+        ret = buf_read(unit, unit->fatStart << unit->sectorShift, unit->sectorBuf, 0x200);
+        if (ret < 0) {
+            goto err;
+        }
+        unit->cachedSector = unit->fatStart;
+    } else {
+        unit->cachedSector = -1;
+    }
+    unit->flags |= 1;
+    if (mode & 2) {
+        unit->flags |= 0x10;
+    }
+    return 0;
+err:
+    Kprintf("lfatfs.c:%s:err, r=0x%08x\n", "ufat_mount", ret);
+    sceIoClose(unit->fd);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
+#endif
 
 #if FW_VERSION == 100
 extern UFatBuf *D_0000D618;
