@@ -3463,6 +3463,7 @@ s32 func_0000C120(s8 *path) {
     }
     len = func_00004E68(buf2);
     if (buf2[1] == ':') {
+        /* goto into the second if (twice here) and likely() on the two length errors: reproduces the original source */
         if (buf2[2] == '\\') {
             goto drive_root;
         }
