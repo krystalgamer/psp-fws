@@ -909,7 +909,67 @@ extern "C" s32 func_00004478(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004478);
 #endif
 
+#if FW_VERSION == 100
+namespace paf {
+class Image {
+public:
+    ~Image();
+};
+}
+struct V16_64B4 {
+    paf::Image *img;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+};
+extern "C" s32 func_00015BAC(s32, s32, s32);
+extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+extern u8 D_00061E30;
+extern "C" void func_0000BB6C(void);
+extern "C" void func_0000BBE4(void);
+
+/* argument of the background picture job */
+struct JobArg44DC {
+    void *item;
+    V16_64B4 v16;
+};
+
+extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
+    switch (status) {
+    case 0:
+        D_00061DE8 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+            paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg->item, 1, 0);
+            if (tex.ptr != 0) {
+                ((paf::PhPlane *) D_00061E40)->SetTexture(tex, 0);
+                if (D_00061E30 == 0) {
+                    func_0000BB6C();
+                }
+            } else {
+                func_0000BBE4();
+            }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017D58(D_00061E34, (s32) arg->item, 1);
+    delete arg;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000044DC);
+#endif
 
 extern "C" void func_000046B8(void) {
     if (D_00061DE8 != 0) {
@@ -1297,18 +1357,6 @@ extern s32 D_00061DF0;
 extern List64B4 D_00061DCC;
 
 #if FW_VERSION == 100
-namespace paf {
-class Image {
-public:
-    ~Image();
-};
-}
-struct V16_64B4 {
-    paf::Image *img;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-};
 struct JobArg64B4 {
     void *item;
     s32 f4;
@@ -1316,9 +1364,6 @@ struct JobArg64B4 {
     s32 fC;
     V16_64B4 v16;
 };
-extern "C" s32 func_00015BAC(s32, s32, s32);
-extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
-extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
 extern "C" void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 extern "C" void func_000131D0(void *);
 extern "C" s32 Job_Start(s32, void *, void *, s32, s32, void *);
@@ -3499,7 +3544,9 @@ extern "C" void func_0000BBE4(void) {
 extern "C" {
 extern s32 D_00061DE8;
 paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+#if FW_VERSION != 100
 void func_000044DC(void *);
+#endif
 void Job_Cancel2(s32, s32);
 s32 Job_Start(s32, void *, void *, s32, s32, void *);
 }

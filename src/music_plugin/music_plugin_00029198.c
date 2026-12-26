@@ -53,7 +53,37 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7CC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7D4);
 
+#if FW_VERSION == 100
+extern const char D_0005D7CC[];
+
+struct MsfDirent {
+    u8 stat[0x58];
+    char name[0x100];
+    void *priv;
+};
+
+/* no return value when the call succeeds (the callers still get buf): reproduces the original source */
+static inline char *GetMsfDir(char *buf) {
+    if (func_00024F0C(buf) == 0) return buf;
+}
+
+/* path of the next XXXXXXXX.MSF file of an open directory; returns the result of sceIoDread */
+extern "C" s32 func_000250E4(s32 dir, char *out) {
+    char buf[0x80];
+    MsfDirent ent;
+    s32 ret;
+    ent.priv = 0;
+    while ((ret = sceIoDread(dir, &ent)) > 0) {
+        if (func_00024FD0(ent.name) != 0) {
+            sce_paf_private_sprintf(out, D_0005D7CC, GetMsfDir(buf), ent.name);
+            break;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000250E4);
+#endif
 
 void func_00025180(s32 arg0) {
     sceIoDclose(arg0);
@@ -61,7 +91,30 @@ void func_00025180(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002519C);
 
+#if FW_VERSION == 100
+extern const char D_0005D7D4[];
+
+/* asks the memory stick driver (0x02125008) for the write protect switch; *out is 1 while it reports 0 */
+extern "C" s32 func_0002525C(s32 *out) {
+    s32 val;
+    s32 fd;
+    s32 ret;
+
+    *out = 1;
+    fd = ret = sceIoOpen(D_0005D7D4, 1, 0);
+    if (fd < 0) goto fail;
+    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
+    if (ret == 0) *out = val == 0;
+    sceIoClose(fd);
+    if (ret == 0) goto end;
+fail:
+    ret = 0x96A7;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002525C);
+#endif
 
 s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
     char buf[128];
@@ -1958,7 +2011,7 @@ struct Sub28D8C {
     u16 unk6;
 };
 
-extern "C" void func_00029054(s16, Sub28D8C *, void *, s32);
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table);
 
 struct Self28D8C {
     s32 unk0;
@@ -2113,7 +2166,19 @@ extern "C" void func_00029000(void) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+/* reads entry idx (24 bytes each, from +0x370) of the track information table */
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table) {
+    table += 0x370;
+    table += idx * 24;
+    out->unk0 = (table[0] << 8) | table[1];
+    out->unk2 = table[2];
+    out->unk4 = table[3];
+    sce_paf_private_memmove(id, table + 4, 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029054);
+#endif
 
 /* moves the list cursor to the next (dir == 0) or previous entry of the table at 0x370 */
 extern "C" void func_000290B8(ListCursor290B8 *cur, s32 dir, s32 pos, u8 *table) {

@@ -498,7 +498,38 @@ extern "C" s32 func_00036F2C(Obj36F2C *a0, s32 a1, s32 *a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036F2C);
 #endif
 
+#if FW_VERSION == 100
+struct Obj37024 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+};
+extern "C" s32 func_00037024(Obj37024 *a0, s32 a1, s32 *a2, s32 *a3) {
+    s32 one = 1;
+    *a2 = 0;
+    s32 x = a0->unk8;
+    s32 lo = a0->unk10;
+    s32 hi = a0->unk14;
+    s32 ret = func_00039228(one, x, one, lo, hi, one);
+    if (ret == 0) {
+        D_00063070.unk4 = x;
+        D_00063070.unk8 = (lo == -1) ? 0 : lo;
+        D_00063070.unk24 = lo;
+        D_00063070.unk28 = hi;
+        D_00063070.unk18 = one;
+    } else {
+        D_00063070.unk4 = x;
+        D_00063070.unk8 = 0;
+    }
+    func_00038F5C(a3, ret);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00037024);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

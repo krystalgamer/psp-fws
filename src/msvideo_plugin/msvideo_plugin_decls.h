@@ -34,7 +34,9 @@ struct Ev_C06C;
 struct Item2B610;
 struct LList_400FC;
 struct List_25BF4;
-struct M5CFDC;
+struct SampleTable;
+struct TableCursor;
+struct MediaStbl;
 struct O19370;
 struct O3AE64;
 struct Obj114E8;
@@ -97,7 +99,6 @@ struct Sub3A5D8;
 struct Track3BB74;
 struct Ui1A998;
 struct W_1AC04;
-struct W_1B830;
 struct Writer503E4;
 
 extern "C" {
@@ -355,7 +356,8 @@ class Class_00049058 {
 public:
     virtual ~Class_00049058();
 #if FW_VERSION == 100
-    u8 pad04[0x90];
+    u8 pad04[0x8C];
+    s32 unk90;
     s32 unk94;
     s32 pad98;
     MsvPoolQueue q0;
@@ -4723,21 +4725,25 @@ struct Unk_func_0005D748_0 {
 struct Unk_func_0005E0E4_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E134_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E184_0 {
     u8 pad0[0x10];
     s32 unk10;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E228_0 {
     u8 pad0[0xC];
     s32 unkC;
+    SampleTable *table;
 };
 
 struct Unk_func_0005E480_0 {
@@ -5148,7 +5154,7 @@ extern "C" s32 func_00011748_v100(struct Obj11748 *, u8);
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" s32 func_00050864(u32, s32 *);
-extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" void func_00008828(s32 *, s32, s32);
 extern "C" void func_0001C1FC(s32 *, s32, s32);
@@ -5169,7 +5175,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5190,7 +5196,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5199,7 +5205,7 @@ extern "C" s32 func_00025458(s32, s32 *);
 struct Atom4008C;
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 #ifdef __cplusplus
 extern "C" {
@@ -5209,7 +5215,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5219,7 +5225,7 @@ extern "C" s32 func_0004008C(struct Atom4008C *, struct Writer503E4 *);
 
 extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32, s32);
 extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32, u32 *out);
-extern "C" s32 func_0004D8B4(s32, s32, s32);
+extern "C" s32 func_0004D8B4(struct MediaStbl *stbl, u32 sample, u32 *outOffset);
 extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32, s32);
 extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32, u32 *out);
 
@@ -6231,6 +6237,13 @@ struct W_1AC04 {
     u8 pad11[3];
     s32 w14;
     u8 b18;
+};
+/* a dialog with a callback that runs after it was closed */
+struct W_1B830 : W_1AC04 {
+    u8 pad19[0xB];
+    u8 b24; /* a close was requested */
+    u8 pad25[3];
+    void (*cb28)(void);
 };
 
 struct MsvTimeJumpPage : public W_1AC04 {
@@ -7943,7 +7956,7 @@ s32 func_000274B4(struct Unk_func_000274B4_0 *arg0, s32 arg1, M2C_UNK arg2, M2C_
 s32 func_000275CC(s32);
 void func_000277A0(s32 arg0);
 void func_000277BC(s32 arg0);
-s32 func_00027A40(s32, s32, s32, s32, s32);
+void func_00027A40(s32, s32, s32, s32, s32);
 s32 func_00027B2C(struct Unk_func_00027B2C_0 *arg0);
 s32 func_00027B48(struct Unk_func_00027B48_0 *arg0);
 void func_00027CC0(MsvList54 *arg0);
@@ -7967,14 +7980,15 @@ s32 func_000287A4(Class_00049058 *arg0, s32 arg1, s32 arg2);
 s32 func_00028784(VideoStateObj *arg0);
 s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2);
 #endif
-void func_000287C4(void *arg0, s32 arg1, s32 arg2);
+s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00028890(s32);
 #if FW_VERSION == 100 && defined(__cplusplus)
 s32 func_00028B6C(Class_00049058 *arg0);
+s32 func_00028C18(Class_00049058 *arg0);
 #else
 s32 func_00028B6C(MsvPoolPair *arg0);
-#endif
 s32 func_00028C18(VideoStateObj *arg0);
+#endif
 s32 func_00028C3C(VideoStateObj *arg0);
 s32 func_00028D04(void);
 void func_00028D38(VideoStateObj *arg0);
@@ -8700,8 +8714,8 @@ s32 func_0004A140(struct Obj4A140 *);
 void func_0004A274(void);
 M2C_UNK func_0004A290(...);
 s32 func_0004B538(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0004B570(s32 arg0, s32 arg1, s32 arg2);
-s32 func_0004B670(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0004B570(struct TableCursor *stts, u32 row, u32 col);
+s32 func_0004B670(struct TableCursor *ctts, u32 row, u32 col);
 s32 func_0004B7A0(struct Unk_func_0004B7A0_0 *arg0, u32 arg1, s32 arg2);
 s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2);
 s32 func_0004B988(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -8846,11 +8860,47 @@ void func_0005C170(void);
 s32 func_0005C178(struct Unk_func_0005C178_0 *arg0);
 M2C_UNK func_0005C1B0(s32 *p, u8 arg1);
 s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1);
-s32 func_0005CD48(s32, M2C_UNK, u32 *vals, M2C_UNK);
-s32 func_0005CF38(s32, s32, s32, s32, s32);
-s32 func_0005CFDC(struct M5CFDC *a, s32, s32, s32 *out);
+/* one chunk of an MP4 sample table (stts, stsc, stsz, stco...): count rows of cols words */
+struct SampleTable {
+    u32 count;
+    u32 cap;
+    u32 cols;
+    SampleTable *next;
+    u32 *data;
+};
+/* one box of the sample table with the position of the last lookup */
+struct TableCursor {
+    u32 type;
+    u32 f04;
+    u32 f08;
+    u32 f0C;
+    u32 count;
+    SampleTable *rows;
+    u32 curIdx;
+    u32 curSample; /* first sample of row curIdx */
+    u32 curTime;   /* start time of row curIdx */
+};
+struct MediaChunk {
+    u32 firstSample;
+    u32 f04;
+    u32 startTime;
+    u32 duration;
+};
+struct MediaStbl {
+    u8 pad00[0x24];
+    TableCursor stts;
+    u8 pad48[0x58];
+    u32 sampleCount;
+    u8 padA4[0x34];
+    TableCursor ctts;
+    u8 padFC[0xC];
+    MediaChunk *chunk;
+};
+s32 func_0005CD48(struct SampleTable **head, s32 ncols, u32 *vals, s32 cap);
+s32 func_0005CF38(struct SampleTable **head, u32 row, u32 cols, u32 col, u32 val);
+s32 func_0005CFDC(struct SampleTable *table, u32 row, u32 col, u32 *out);
 #if FW_VERSION == 100
-s32 *func_0005D0EC(s32 *, u32 *);
+struct SampleTable *func_0005D0EC(struct SampleTable *head, u32 *row);
 #endif
 s32 func_0005D148(struct Unk_func_0005D148_0 *arg0, s32 *arg1);
 void func_0005D648(VideoStateObj *arg0);

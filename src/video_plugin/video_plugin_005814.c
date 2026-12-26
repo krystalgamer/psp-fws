@@ -1884,7 +1884,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
 
 extern const float D_000418F0;
-extern "C" s32 func_0000B78C(s32);
+extern "C" s32 func_0000B78C(struct PlayMarks *);
 struct O_B160 {
     u8 pad0[0x14];
     paf::PhWidget *w;
@@ -2086,7 +2086,111 @@ extern "C" void func_0000B744(struct VideoStateObj *a0) {
     a0->unkFC = -1;
 }
 
+#if FW_VERSION == 100
+/* the pause / play marks of the control panel */
+struct PlayMarks {
+    u8 pad0[0x20];
+    s32 player;
+    u8 pad24[0x54];
+    paf::PhWidget *base;
+    paf::PhWidget *play;
+    paf::PhWidget *pause;
+    paf::PhWidget *stop;
+    paf::PhWidget *busy;
+};
+extern "C" void func_0000BD50(paf::PhWidget *, VideoStateObj *);
+
+static inline void HideMark(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+
+static inline void ShowMark(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+}
+
+/* shows the mark of the player state; false while the player waits for data */
+extern "C" s32 func_0000B78C(PlayMarks *marks) {
+    bool ret;
+    s32 st;
+    s32 one = 1;
+    paf::PhWidget *w;
+
+    if (marks->player == 0) {
+        ret = true;
+    } else {
+        st = func_0000F5B8(marks->player);
+        if (st == 0 && func_0000EAAC(marks->player) == 0) {
+            func_0000BDA0((char *) marks);
+            ret = true;
+        } else {
+            ShowMark(marks->base);
+            if (st == 1 || st == 2) {
+                HideMark(marks->stop);
+                if (__builtin_expect(marks->busy != 0, 0)) {
+                    marks->busy->KillTimerCB(0x3000005);
+                    w = marks->busy;
+                    w->unk1FE = 0;
+                    w->unk1FF = 0;
+                    w->UpdateCameras();
+                }
+                if (st == 1) {
+                    ShowMark(marks->play);
+                    HideMark(marks->pause);
+                } else {
+                    HideMark(marks->play);
+                    w = marks->pause;
+                    if (__builtin_expect(w != 0, 0)) {
+                        w->unk1FE = 1;
+                        w->unk1FF = one;
+                        w->UpdateCameras();
+                    }
+                }
+                ret = true;
+            } else if (st == 0 && func_0000EAAC(marks->player) != 0) {
+                HideMark(marks->play);
+                HideMark(marks->pause);
+                ShowMark(marks->stop);
+                if (marks->busy != 0) {
+                    if ((u8) marks->busy->IsTimerCB(0x3000005) == 0) {
+                        marks->busy->SetInterval(0x3000005, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BD50, 0);
+                    }
+                }
+                ret = false;
+            } else {
+                if (st == 3) {
+                    HideMark(marks->play);
+                    HideMark(marks->pause);
+                    ShowMark(marks->stop);
+                    if (marks->busy != 0) {
+                        marks->busy->KillTimerCB(0x3000005);
+                        w = marks->busy;
+                        w->unk1FE = 1;
+                        w->unk1FF = 1;
+                        w->UpdateCameras();
+                    }
+                    ret = true;
+                } else {
+                    ret = true; /* identical arms: reproduces the original source */
+                }
+            }
+        }
+    }
+    return ret;
+}
+
+/* alignment words before the next object */
+extern "C" const u32 D_00041904_pad[3] = {0, 0, 0};
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
+#endif
 
 #if FW_VERSION == 100
 struct ObjBA7C {

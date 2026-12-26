@@ -56,8 +56,8 @@ s32 func_000287A4(Class_00049058 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void func_000287C4(void *arg0, s32 arg1, s32 arg2) {
-    func_000287A4((Class_00049058 *) arg0, arg1, arg2);
+s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return func_000287A4((Class_00049058 *) arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000287E0);
@@ -74,8 +74,8 @@ s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void func_000287C4(void *arg0, s32 arg1, s32 arg2) {
-    func_000287A4(arg0, arg1, arg2);
+s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return func_000287A4(arg0, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000287E0);
@@ -120,7 +120,11 @@ s32 func_00028B6C(MsvPoolPair *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00028C18(Class_00049058 *arg0) {
+#else
 s32 func_00028C18(VideoStateObj *arg0) {
+#endif
     func_00030974(arg0->unk90, arg0->unk94);
     return 0;
 }

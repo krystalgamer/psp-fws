@@ -686,7 +686,36 @@ extern "C" s32 func_000199A0(s32 ctx) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
 #endif
 
+#if FW_VERSION == 100
+/* audio track parameters returned by func_0002CA5C */
+struct AudioInfo19AAC {
+    u32 w0;
+    u32 type;
+    u32 w8;
+    u32 wC;
+    u32 w10;
+    u32 w14;
+    u32 rate;
+    u32 channels;
+};
+/* 0: exactly one playable AAC track, 1: unsupported parameters, -1: error */
+extern "C" s32 func_00019AAC(s32 mp4) {
+    AudioInfo19AAC info;
+    if (((s32 (*)(s32, s32, AudioInfo19AAC *)) func_0002CA5C)(mp4, 1, &info) != 0) return -1;
+    if (info.type != 0x6D703461) return 1;
+    if ((info.w8 & 0xFFF) != 0x20F) return 1;
+    if ((info.wC & ~2U) != 0) return 1;
+    if (info.w10 >= 0x83) return 1;
+    if (info.rate != 24000) goto unsupported;
+    if (info.channels >= 3) goto unsupported;
+    if (((s32 (*)(s32, s32, AudioInfo19AAC *)) func_0002CA5C)(mp4, 2, &info) == 0x2002) return 0;
+    return -1;
+unsupported:
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000399F0(s32, s32, s32, s32, s32, s32 *, u16 *);

@@ -520,40 +520,54 @@ extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B674);
 #endif
 
+#if FW_VERSION == 100
+/* closes the current dialog, activates the one below it and runs the pending callback */
+extern "C" void func_0001B730(W_1B830 *obj) {
+    s8 active;
+    if (!(active = obj->b10)) {
+        return;
+    }
+    if (obj->b10 && obj->v24() != 0) {
+        obj->vC();
+        W_1AC04 *other = 0;
+        if (obj->b18 && func_0000EF10(obj) == 0) {
+            other = func_0000EFE4(obj);
+        }
+        obj->b10 = 0;
+        obj->w14 = 0;
+        if (other != 0 && func_0000EF10(other) == 0) {
+            other->v28();
+            other->v18();
+        }
+    }
+    if (obj->b24 && obj->cb28 != 0) {
+        obj->cb28();
+    }
+    obj->cb28 = 0;
+    obj->b24 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B730);
+#endif
 
 #if FW_VERSION == 100
-struct W_1B830 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual s32 v18(); virtual void v1C();
-    virtual void v20(); virtual s32 v24(); virtual s32 v28();
-    u8 pad4[0xC];
-    u8 b10;
-    u8 pad11[3];
-    s32 w14;
-    u8 b18;
-    u8 pad19[0xB];
-    u8 b24;
-    u8 pad25[3];
-    s32 w28;
-};
 void func_0001B830(struct W_1B830 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
     if (obj->b24 != 0) {
         return;
     }
-    obj->w28 = 0;
+    obj->cb28 = 0;
     if (obj->b10 != 0) {
         if (obj->v24() != 0) {
-            W_1B830 *other = 0;
+            W_1AC04 *other = 0;
             obj->vC();
             if (obj->b18 != 0) {
-                if (func_0000EF10((W_1AC04 *) obj) == 0) {
-                    other = (W_1B830 *) func_0000EFE4((W_1AC04 *) obj);
+                if (func_0000EF10(obj) == 0) {
+                    other = func_0000EFE4(obj);
                 }
             }
             obj->b10 = 0;
             obj->w14 = 0;
-            if (other != 0 && func_0000EF10((W_1AC04 *) other) == 0) {
+            if (other != 0 && func_0000EF10(other) == 0) {
                 other->v28();
                 other->v18();
             }
