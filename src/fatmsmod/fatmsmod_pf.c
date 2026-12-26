@@ -897,7 +897,130 @@ s32 func_00005D18(s32 *flag) {
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
 #endif
 
+#if FW_VERSION == 100
+#define BE16(p) ((u16)(((u32)(p)[0] << 8) | (p)[1]))
+
+/* reads the volume geometry from the boot sector and asks the Memory Stick driver for the boundary the clusters are aligned to */
+s32 func_00005DA4(void) {
+    u8 buf[0x200];
+    s32 wp;
+    s32 ret;
+    s8 type;
+    u16 align;
+    u32 fatEnd, dataStart;
+    s32 shift;
+    s32 secPerClus;
+    u32 val;
+    u32 clusters;
+
+    if ((*D_0001A07C & 0x2000) && D_0002B5CC == -1) {
+        Kprintf("ms_drv/ms_drv.c:%s:Driver Not Mounted\n", "build_a");
+        return -4;
+    }
+    ret = func_00005614(buf, 0, 1);
+    if (ret != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:lread err, ret:%d\n", "build_a", ret);
+        return ret;
+    }
+    D_0001B084->bytesPerSector = buf[0xB] | (buf[0xC] << 8);
+    if (D_0001B084->bytesPerSector != 0x200) {
+        return 0x8001007C;
+    }
+    D_0001B084->sectorsPerCluster = buf[0xD];
+    if (D_0001B084->sectorsPerCluster == 0) {
+        return 0x8001007C;
+    }
+    D_0001B084->fatStart = buf[0xE] | (buf[0xF] << 8);
+    D_0001B084->rootEntries = buf[0x11] | (buf[0x12] << 8);
+    D_0001B084->numFats = buf[0x10];
+    if (D_0001B084->numFats == 0) {
+        return 0x8001007C;
+    }
+    D_0001B084->media = buf[0x15];
+    D_0001B084->totalSectors = buf[0x13] | (buf[0x14] << 8);
+    if (D_0001B084->totalSectors == 0) {
+        D_0001B084->totalSectors = buf[0x20] | (buf[0x21] << 8) | (buf[0x22] << 16) | (buf[0x23] << 24);
+    }
+    if (D_0001B084->totalSectors == 0) {
+        return 0x8001007C;
+    }
+    if (D_0001B084->rootEntries == 0) {
+        D_0001B084->fatSectors = buf[0x24] | (buf[0x25] << 8) | (buf[0x26] << 16) | (buf[0x27] << 24);
+        D_0001B084->rootCluster = buf[0x2C] | (buf[0x2D] << 8) | (buf[0x2E] << 16) | (buf[0x2F] << 24);
+        D_0001B084->unk1A = buf[0x30] | (buf[0x31] << 8);
+        D_0001B084->unk1C = buf[0x32] | (buf[0x33] << 8);
+    } else {
+        D_0001B084->fatSectors = buf[0x16] | (buf[0x17] << 8);
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125803, NULL, 0, buf, 0x60);
+    if (ret < 0) {
+        D_0001B084->unk18 = 1;
+        D_0001B084->unk20 = -1;
+        D_0001B084->unk24 = -1;
+        return 0;
+    }
+    type = buf[0];
+    if (type != 2) {
+        val = 1;
+    } else {
+        val = BE16(buf + 2);
+        val *= BE16(buf + 0x2C);
+        val /= D_0001B084->bytesPerSector;
+        val /= D_0001B084->sectorsPerCluster;
+    }
+    D_0001B084->unk18 = val;
+    D_0001B084->unk1E = 1;
+    if (type == 2) {
+        if (D_0001B084->bytesPerSector != 0) {
+            align = BE16(buf + 0x2A);
+            if (align % D_0001B084->sectorsPerCluster != 0) {
+                align = align / D_0001B084->sectorsPerCluster + 1;
+            } else {
+                align = align / D_0001B084->sectorsPerCluster;
+            }
+            if (D_0001B084->unk18 == align || (D_0001B084->unk18 == 1 && align == 2)) {
+                D_0001B084->unk20 = align;
+            } else {
+                D_0001B084->unk20 = -1;
+            }
+            fatEnd = D_0001B084->numFats * D_0001B084->fatSectors;
+            fatEnd += D_0001B084->fatStart;
+            if (D_0001B084->rootEntries != 0) {
+                dataStart = D_0001B084->rootEntries / (D_0001B084->bytesPerSector >> 5) + fatEnd;
+            } else {
+                dataStart = fatEnd;
+            }
+            secPerClus = D_0001B084->sectorsPerCluster;
+            for (shift = 0;; shift++) {
+                if (secPerClus == 0) {
+                    break;
+                }
+                if (secPerClus & 1) {
+                    break;
+                }
+                secPerClus >>= 1;
+            }
+            clusters = ((D_0001B084->totalSectors - dataStart) >> shift) + 2;
+            clusters = clusters / D_0001B084->unk18 * D_0001B084->unk18;
+            D_0001B084->unk24 = clusters;
+        }
+    } else {
+        D_0001B084->unk20 = -1;
+        D_0001B084->unk24 = -1;
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125008, NULL, 0, &wp, 4);
+    if (ret == 0 && wp == 0) {
+        *D_0001A07C |= 0x800;
+    } else {
+        *D_0001A07C &= ~0x800;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063E8);
@@ -909,7 +1032,6 @@ extern void *D_0001A044;
 extern u8 D_0001B090[];
 extern void *D_0001BCC0;
 extern u8 D_0001BC94[];
-extern void *D_0001B084;
 extern u8 D_0001A048[];
 extern PfDrive D_0001A070;
 extern u8 D_000193E4[];

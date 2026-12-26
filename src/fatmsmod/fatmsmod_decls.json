@@ -608,6 +608,7 @@
   "PRX_ZERO": "extern s8 PRX_ZERO;",
   "g_autoAssignRes": "extern s32 g_autoAssignRes; /* result of the last auto assign */",
   "g_mountInfo": "extern FatmsMountInfo g_mountInfo;",
-  "g_msStubMbx": "extern SceUID g_msStubMbx;"
+  "g_msStubMbx": "extern SceUID g_msStubMbx;",
+  "D_0001B084": "extern PfGeometry *D_0001B084; /* geometry of the mounted medium, D_0001BC94 aligned to 4 */"
  }
 }

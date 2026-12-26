@@ -596,6 +596,7 @@ extern u32 *D_0001A07C; /* card status word */
 extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
 #if FW_VERSION == 100
+extern PfGeometry *D_0001B084; /* geometry of the mounted medium, D_0001BC94 aligned to 4 */
 extern PfDrive *D_0001B088[2];
 #else
 extern s32 D_0001B088;
