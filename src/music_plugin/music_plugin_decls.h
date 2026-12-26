@@ -3524,21 +3524,21 @@ extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern "C" s32 sceIoDopen(const char *);
 extern "C" char *func_00024F0C(char *);
 extern "C" char *func_00024F5C(char *, s32);
-extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_0002519C(const char *, void *, u32 *);
 extern "C" s32 func_00025348(char *, s32, s32);
 
 extern "C" s32 sceIoGetstat(const char *, void *);

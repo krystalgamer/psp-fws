@@ -89,7 +89,35 @@ void func_00025180(s32 arg0) {
     sceIoDclose(arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceIoRead(s32, void *, u32);
+/* Read a whole file into buf. *size is the room in buf on entry and the size of the file on return. */
+extern "C" s32 func_0002519C(const char *path, void *buf, u32 *size) {
+    SceIoStat st;
+    s32 ret = sceIoGetstat(path, &st);
+    if (ret != 0) {
+        ret = 0x96A7;
+    } else {
+        ret = 0x96A7;
+        if (*size >= (u32) st.size) {
+            s32 fd = sceIoOpen(path, 1, 0);
+            if (fd >= 0) {
+                ret = sceIoRead(fd, buf, *size);
+                if (ret >= 0) {
+                    ret = 0;
+                } else {
+                    ret = 0x96A7;
+                }
+                sceIoClose(fd);
+            }
+        }
+        *size = st.size;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002519C);
+#endif
 
 #if FW_VERSION == 100
 extern const char D_0005D7D4[];
@@ -119,7 +147,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002525C);
 s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
     char buf[128];
     func_00024F5C(buf, arg0);
-    return func_0002519C(buf, arg1, arg2);
+    return func_0002519C(buf, (void *) arg1, (u32 *) arg2);
 }
 
 extern "C" s32 func_00025348(char *path, s32 buf, s32 size) {
@@ -176,7 +204,7 @@ extern "C" s32 func_00025518(char *a0, s32 mode1, s32 mode2, s32 val, u8 *outFla
         return ret;
     }
     sce_paf_private_memset(buf, 0, 0x4000);
-    ret = func_0002519C(a0, (s32) buf, (s32) &sz);
+    ret = func_0002519C(a0, buf, (u32 *) &sz);
     if (ret == 0) {
         u8 *p = buf;
         u8 *p6 = p + 6;
@@ -310,7 +338,7 @@ extern "C" s32 func_000258F0(u32 id) {
         if (dfd >= 0) {
             while (func_000250E4(dfd, cur) > 0) {
                 size = 0x4000;
-                ret = func_0002519C(cur, (s32)buf, (s32)&size);
+                ret = func_0002519C(cur, buf, (u32 *) &size);
                 if (ret != 0) {
                     break;
                 }
@@ -336,7 +364,7 @@ extern "C" s32 func_000258F0(u32 id) {
             func_00025180(dfd);
             if (ret != 0 && sce_paf_private_strlen(prev) != 0) {
                 size = 0x4000;
-                ret = func_0002519C(prev, (s32)buf, (s32)&size);
+                ret = func_0002519C(prev, buf, (u32 *) &size);
                 if (ret == 0) {
                     buf[0xB] = savedFlag;
                     func_00025348(prev, (s32)buf, size);
