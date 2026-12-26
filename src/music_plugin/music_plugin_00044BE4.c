@@ -415,6 +415,8 @@ extern "C" s32 func_00045A2C(const char *path, s32 *out) {
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045A2C);
 #endif
 
+INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FAF4);
+
 INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FB00);
 
 

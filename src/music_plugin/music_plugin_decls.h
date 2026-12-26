@@ -1454,6 +1454,20 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+/* reads the frames of an MP3 file; the results of all calls are 0 on failure, with the reason in *err */
+class Mp3Reader {
+public:
+    virtual ~Mp3Reader();
+    virtual s32 ReadFirst(struct Mp3Frame *frame, u32 *err);
+    virtual s32 ReadNext(struct Mp3Frame *frame, u32 *err);
+    virtual s32 Virtual10();
+    virtual s32 ReadAt(s32 ms, struct Mp3Frame *frame, u32 *err);
+    s32 GetDuration(s32 *ms, u32 *err);
+    s32 GetSampleRate(u16 *rate, u32 *err);
+    s32 GetFrameSamples(u16 *samples, u32 *err);
+};
+#endif
 /* vtable _ZTV14Class_0005FB00 is data (vptr = label - 8 + 8) */
 class Class_0005FB00 : public Class_00060C48 {
 public:
@@ -1466,13 +1480,14 @@ public:
     volatile s32 speed;
     volatile s32 startMs;
     volatile s32 endMs;
-    s32 curSpeed;
+    s32 duration;
     volatile float curTime;
     float step;
     s32 unk54;
-    Class_00060D70 *unk58;
-    Class_00060D70 *unk5C;
-    u8 unk60;
+    Mp3Reader *reader;
+    Mp3Reader *unk5C;
+    bool seeked;
+    s32 Method_43F6C(struct Mp3FrameOut *out);
 #else
     u8 pad8[0x50];
     Class_00060D70 *unk58;

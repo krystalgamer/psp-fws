@@ -342,3 +342,7 @@ _ZN9Self334889SortItemsEv = func_0001AC18;
 _ZN7S_475F410CheckReadyEv = func_00047C28;
 _ZN8TrackIdsC1ERK12TrackIdAlloc = func_00013548;
 func_0003C814 = _ZN14Class_0005F65812Method_3C814Ei;
+func_00043F6C = _ZN14Class_0005FB0012Method_43F6CEP11Mp3FrameOut;
+_ZN9Mp3Reader11GetDurationEPiPj = func_0004DAB0;
+_ZN9Mp3Reader13GetSampleRateEPtPj = func_0004DD94;
+_ZN9Mp3Reader15GetFrameSamplesEPtPj = func_0004DE70;
