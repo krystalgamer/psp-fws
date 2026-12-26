@@ -53,13 +53,12 @@ s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_00029C78(void) {
-    volatile MusicPendingMsg *p = &D_00062D54;
-    p->state = 0;
-    p->cb18 = 0;
-    p->code = 0;
-    p->cur = 0;
-    p->cb10 = 0;
-    p->cb14 = 0;
+    D_00062D54.state = 0;
+    D_00062D54.code = 0;
+    D_00062D54.cur = 0;
+    D_00062D54.cb10 = 0;
+    D_00062D54.cb14 = 0;
+    D_00062D54.cb18 = 0;
 }
 
 s32 func_00029C9C(u8 arg0) {

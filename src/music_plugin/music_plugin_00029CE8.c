@@ -25,7 +25,28 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029CE8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029D90);
+/* drop the track that was opened ahead of time */
+extern "C" void func_00029D90(void) {
+    if (func_000208E8(D_00061828, -1) != 0) {
+        func_00024D58(D_0005D9C8, 0xA10, "ms_au_clr_play_inf", D_0005DA70);
+    }
+    MusicStreamState *st = D_000617C8.cur;
+    if (st != 0) {
+        if (st->flags & 4) {
+            func_000266B4(st->unk138);
+            st->flags &= ~4;
+        }
+        if (func_0002A6A8(D_000617C8.cur, (M2C_UNK *) D_0005D9C8, 0xA1E) != 0) {
+            func_00024D58(D_0005D9C8, 0xA20, "ms_au_clr_play_inf", "A_PLAY15");
+        }
+    }
+    D_00062BF4.unk15E &= ~1;
+    D_000617C8.flag = 0xFF;
+    D_000617C8.cur = 0;
+    if (func_0002088C(D_00061828) != 0) {
+        func_00024D58(D_0005D9C8, 0xA29, "ms_au_clr_play_inf", D_0005DA64);
+    }
+}
 
 s32 func_00029ED4(s32 arg0) {
     return 0;
