@@ -458,7 +458,41 @@ s32 func_000004E4(SceIsofsMgr *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000504(void) {
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+    s32 ret;
+
+    g_isofsCache = sceKernelAllocHeapMemory(mgr->heapId, 0x300);
+    if (g_isofsCache == NULL) {
+        return 0x8001000C;
+    }
+    ret = sceKernelCreateFpl("SceIsofsCacheData", 1, 0, 0x1000, 8, NULL);
+    if (ret < 0) {
+        SysMemForKernel_7B749390(mgr->heapId, g_isofsCache);
+        return ret;
+    }
+    i = 0;
+    /* a loop that runs once: reproduces the original source */
+    while (1) {
+        mgr->fplId = ret;
+        break;
+    }
+    for (; i < 16; i++) {
+        g_isofsCache[i].used = 0;
+        g_isofsCache[i].refCount = 0;
+        g_isofsCache[i].size = g_isofsCache[i].lbn = 0;
+        g_isofsCache[i].memory = NULL;
+        ret = i;
+        memset(g_isofsCache[ret].umdId, 0, 32);
+    }
+    ret = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00000504);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
@@ -2978,7 +3012,90 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00008750);
 
 INCLUDE_RODATA("nonmatchings/isofs", D_00008770);
 
+#if FW_VERSION == 100
+static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
+    return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
+}
+
+/* read the physical format information (CONT_L0.IMG) of the disc */
+s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
+    IsofsReadPlan param;
+    char fname[0x20];
+    u32 off = 0;
+    u8 *rec;
+    u32 len;
+    u32 end;
+    s32 ret;
+
+    fordvdAssert(unit != NULL, D_000061E0, "dvd_get_controlimg_lbn", 0xDB);
+    if (unit == NULL) {
+        return 0;
+    }
+    for (;;) {
+        rec = D_00009B40 + off;
+        if (rec[0] == 0) {
+            return 0x80010002;
+        }
+        memcpy(fname, rec + 0x21, rec[0x20]);
+        len = rec[0x20];
+        fname[len] = '\0';
+        if (strncmp(fname, "CONT_L0.IMG;1", len) == 0) {
+            param.tailSize = 0;
+            param.headSize = 0;
+            param.totalSize = 0x20;
+            param.lbn = rec[2] | (rec[3] << 8) | (rec[4] << 16) | (rec[5] << 24);
+            param.numSectors = 1;
+            param.tailSize = 0x20;
+            param.midSize = 0;
+            D_00009AD0 = sceKernelAllocHeapMemory(D_00009AC0, 0x800);
+            if (D_00009AD0 == NULL) {
+                D_00009AD0 = NULL;
+                return 0x8001000C;
+            }
+            /* a loop that runs once: reproduces the original source */
+            while (1) {
+                ret = sceIoDevctl(unit->blockDev, 0x1E380C0, &param, sizeof(param), D_00009AD0, param.totalSize);
+                break;
+            }
+            if (ret != 0) {
+                SysMemForKernel_7B749390(D_00009AC0, D_00009AD0);
+                D_00009AD0 = NULL;
+                return ret;
+            }
+            D_00009C80.bookType = D_00009AD0[0] & 0xF;
+            D_00009C80.partVersion = D_00009AD0[0] >> 4;
+            D_00009C80.trackPath = (D_00009AD0[2] >> 4) & 1;
+            D_00009C80.numLayers = (D_00009AD0[2] >> 5) & 2;
+            D_00009C80.density = D_00009AD0[3];
+            D_00009C80.regions = D_00009AD0[0x11] | (D_00009AD0[0x12] << 8);
+            if (D_00009C80.regions == 1) {
+                D_00009C80.regions = 0x10;
+            } else if (D_00009C80.regions == 2) {
+                D_00009C80.regions = 0x20;
+            } else if (D_00009C80.regions == 4) {
+                D_00009C80.regions = 0x40;
+            } else if (D_00009C80.regions == 0x10) {
+                D_00009C80.regions = 0x80;
+            } else {
+                D_00009C80.regions = 0;
+            }
+            if (D_00009C80.trackPath != 0) {
+                end = dvdGetSector(D_00009AD0, 0xD);
+                D_00009C80.startSector = dvdGetSector(D_00009AD0, 9);
+            } else {
+                end = dvdGetSector(D_00009AD0, 9);
+                D_00009C80.startSector = end - 0x30000;
+            }
+            D_00009C80.lastSector = D_00009C00 = end - 0x30000;
+            SysMemForKernel_7B749390(D_00009AC0, D_00009AD0);
+            return 0;
+        }
+        off += rec[0];
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", dvd_get_controlimg_lbn);
+#endif
 
 s32 func_00004D70(void) {
     static const char s[] = "USER_L0.IMG;1";

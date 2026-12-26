@@ -434,3 +434,5 @@ sceKernelDcacheWBinvAll = 0x00002A58; // type:func
 sceKernelIcacheClearAll = 0x00002A9C; // type:func
 sprintf_putc = 0x000029B4; // type:func
 sceKernelLoadExecutableObject = 0x000045FC; // type:func
+D_00016CA8 = 0x00016CA8; // size:0x58
+D_00016E24 = 0x00016E24; // size:0x68

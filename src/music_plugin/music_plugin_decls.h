@@ -6289,7 +6289,7 @@ s32 func_000396B4(s32 *, M2C_UNK);
 s32 func_000396B8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_00039764(M2C_UNK, M2C_UNK, s32);
 #if FW_VERSION == 100
-s32 func_000397EC(s32, s32, s32, s32, s32);
+s32 func_000397EC(s32, s32, s32, s32 *, s32);
 #endif
 void func_00039980(s32 arg0, s32 *arg1, s32 *arg2);
 s32 func_0003B8D8(s32);

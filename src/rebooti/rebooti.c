@@ -81,20 +81,28 @@ typedef struct RebootState {
     char buf1C[0x100];   /* 0x224 */
 } RebootState;
 
+/* module to load */
 typedef struct RebootEntry {
-    u32 unk0[5];
+    u32 nameOffset;
+    u8 *buf;
+    u32 size;
+    u8 *loadAddr;
+    u32 unk10;
     u32 unk14;
     u32 unk18[2];
 } RebootEntry;
 
 typedef struct RebootParam {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
+    void *memBase;
+    u32 memSize;
+    u32 nLoad;
     u32 count;          /* 0x0C */
     RebootEntry *list;  /* 0x10 */
     u32 unk14;          /* 0x14 */
-    u32 unk18[5];
+    u32 unk18;
+    u32 unk1C;
+    void *unk20;
+    u32 unk24[2];
     u32 unk2C;          /* 0x2C */
     u32 unk30;
     u32 unk34;
@@ -105,7 +113,7 @@ extern RebootState D_00016D04;
 
 void func_000034F8(void);
 s32 func_00000D40(u32 *, char *, char *, char *);
-void func_000010E4(RebootParam *);
+s32 func_000010E4(RebootParam *);
 char *strncpy(char *, const char *, s32);
 
 #define REBOOT_DEBUG_LED(code) do { \
@@ -529,21 +537,31 @@ INCLUDE_RODATA("nonmatchings/rebooti", D_00012A14);
 INCLUDE_RODATA("nonmatchings/rebooti", D_00012A34);
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 nameOffset;
-    u8 *buf;
-    u32 size;
-    u32 loadAddr;
-    u32 unk10[4];
-} RbiBootModule;
-
+/* start parameter of sysmem */
 typedef struct {
     u32 unk0;
-    u32 unk4;
-    u32 nLoad;
-    u32 nModule;
-    RbiBootModule *modules;
-} RbiBootParam;
+    void *unk4;
+    u32 memSize;        /* 0x08 */
+    u32 part0Addr;      /* 0x0C: memory partitions */
+    u32 part0Size;      /* 0x10 */
+    u32 part1Addr;      /* 0x14 */
+    u32 part1Size;      /* 0x18 */
+    u32 part2Addr;      /* 0x1C */
+    u32 part2Size;      /* 0x20 */
+    void *part3Addr;    /* 0x24 */
+    u32 part3Size;      /* 0x28 */
+    u32 unk2C;
+    u32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 flags;          /* 0x3C */
+    u32 unk40;
+    u32 unk44;
+    void *unk48;
+    u32 callback;       /* 0x4C */
+    u32 unk50;          /* size of the second module */
+    void *nextParam;    /* 0x54: parameter of the second module */
+} RbiSysMemParam;
 
 typedef struct {
     u32 unk0[0x10];
@@ -571,10 +589,10 @@ void func_00002F3C(void);
 void func_00002B6C(void);
 void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp);
 
-s32 func_00000E6C(RbiBootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
+s32 func_00000E6C(RebootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
     u32 args[12];
     SceLoadCoreExecFileInfo *info = &D_00017530[idx].info;
-    RbiBootModule *mod = &bootParam->modules[idx];
+    RebootEntry *mod = &bootParam->list[idx];
     u8 *buf = mod->buf;
     s32 ret;
 
@@ -593,7 +611,7 @@ s32 func_00000E6C(RbiBootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
         if ((*(u16 *)((u8 *)info + 0x58) & 0x1000) != 0) {
             info->topAddr = mod->loadAddr;
         } else {
-            Kprintf("../loadexec/boot.c:%s:nModule %d, nLoad %d\n", "kactivate", idx, bootParam->nModule);
+            Kprintf("../loadexec/boot.c:%s:nModule %d, nLoad %d\n", "kactivate", idx, bootParam->count);
             Kprintf(D_00012A14, D_00012A34, "kactivate", 0x22A);
             sceKernelAssert(0, 0);
         }
@@ -628,7 +646,60 @@ s32 func_00000E6C(RbiBootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
 INCLUDE_ASM("nonmatchings/rebooti", func_00000E6C);
 #endif
 
-INCLUDE_ASM("nonmatchings/rebooti", func_000010E4);
+extern RbiSysMemParam D_00017228;
+extern RbiSysParam D_000173A4;
+extern u32 D_0001525C;
+
+/* fill in the start parameters of sysmem and of the reboot module and start both */
+s32 func_000010E4(RebootParam *param) {
+    RebootEntry *sysmem;
+    RebootEntry *next;
+    u32 flags;
+    s32 intr;
+
+    D_00017228.unk4 = param->memBase;
+    D_00017228.part0Size = 0x300000;
+    D_00017228.part1Size = 0x100000;
+    D_00017228.part2Size = 0x400000;
+    D_00017228.unk34 = 3;
+    D_00017228.unk30 = 0;
+    D_00017228.unk38 = 6;
+    flags = param->unk2C | D_00015258;
+    D_00017228.part0Addr = (u32)param->memBase;
+    D_00017228.part1Addr = 0x88300000;
+    D_00017228.part2Addr = 0x08400000;
+    D_00017228.flags = flags;
+    D_00017228.unk2C = 0;
+    D_00017228.part3Addr = (void *)0x08800000;
+    sysmem = &param->list[0];
+    if (flags & 0x400) {
+        param->memSize = 0x03800000;
+        D_00017228.part3Size = 0x03000000;
+    } else {
+        param->memSize = 0x02000000;
+        D_00017228.part3Size = 0x01800000;
+    }
+
+    next = &sysmem[1];
+    sysmem->loadAddr = param->memBase;
+    D_00017228.memSize = param->memSize;
+    D_00017228.unk40 = D_0001525C;
+    D_00017228.unk44 = param->unk1C;
+    D_00017228.unk50 = next->size;
+    D_00017228.unk48 = param->unk20;
+    D_00017228.nextParam = &D_000173A4;
+    D_00017228.callback = (u32)func_000034F8;
+
+    intr = func_00001C2C();
+    func_00000E6C(param, 0, (RbiSysParam *)&D_00017228);
+    next->loadAddr = (u8 *)D_000173A4.unk0[10];
+    func_00000E6C(param, 1, &D_000173A4);
+    func_00001C58(intr);
+
+    Kprintf(D_00012A14, D_00012A34, "bootprx", 0x2B8);
+    sceKernelAssert(0, 0);
+    return 0;
+}
 
 SceKernelPutchar func_00001290(void) {
     return D_00015264;

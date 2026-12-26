@@ -3345,7 +3345,33 @@ INCLUDE_ASM("nonmatchings/usb", func_00005CD0);
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
 #endif
 
+#if FW_VERSION == 100
+/* fetch the setup packet of a finished descriptor and hand the descriptor back to the hardware */
+s32 func_00005F58(void) {
+    UsbbdDmaDesc *desc = (UsbbdDmaDesc *)g_usbbdHw.unk22C;
+    u32 status = *(u32 *)desc;
+    s32 ret = 0;
+    s32 ctl;
+
+    if ((status & 0xF0000000) != 0x80000000) {
+        Kprintf("usbbd ERROR : invalid descriptor's status bs=%d, stat=%d\n", status >> 30, (status >> 28) & 3);
+        ret = -1;
+    } else {
+        ctl = g_usbbdHw.unk21C;
+        ctl &= 1;
+        if (ctl != 0) {
+            ret = -1;
+        } else {
+            func_000005E4(&g_usbbd.setup, &desc->buf, 8);
+        }
+    }
+    ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->bs = 0;
+    ((UsbbdDmaDesc *)g_usbbdHw.unk22C)->rxsts = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00005F58);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/usb", func_00005F00);
