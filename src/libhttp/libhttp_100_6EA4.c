@@ -377,9 +377,76 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", func_00007918);
+static inline int compareKeyword(const char *str, const char *keyword) {
+    return func_0000BF6C(str, keyword, func_0000BE38(keyword));
+}
 
-SceSize func_00007C90(const u8 *str, SceSize len, const u8 **out_val, SceSize *out_len) {
+/* parses the value of a WWW-Authenticate header (Basic or Digest and its parameters) */
+int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len) {
+    int ret = 0; /* also "separator skipped" while parsing, so trailing separators make it return 1 */
+    SceSize pos;
+    SceSize staleLen = 0;
+    const char *stale = NULL;
+
+    if (auth == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    memset(auth, 0, sizeof(SceHttpAuth100));
+    if (value == NULL || value[0] == '\0') {
+        ret = 0x80431064;
+    }
+    if (compareKeyword((const char *)value, "Basic") == 0) {
+        auth->type = 0;
+        pos = 5;
+    } else if (compareKeyword((const char *)value, "Digest") == 0) {
+        auth->type = 1;
+        pos = 6;
+    } else {
+        ret = 0x80431069;
+        goto end;
+    }
+    while (pos < len) {
+        if (compareKeyword((const char *)&value[pos], "realm") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->realm, &auth->realmLen);
+        } else if (compareKeyword((const char *)&value[pos], "nonce") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->nonce, &auth->nonceLen);
+        } else if (compareKeyword((const char *)&value[pos], "opaque") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->opaque, &auth->opaqueLen);
+        } else if (compareKeyword((const char *)&value[pos], "stale") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &stale, &staleLen);
+            if (compareKeyword(stale, "true") == 0) {
+                auth->stale = 1;
+            } else if (compareKeyword(stale, "false") == 0) {
+                auth->stale = 0;
+            }
+        } else if (compareKeyword((const char *)&value[pos], "algorithm") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->algorithm, &auth->algorithmLen);
+        } else if (compareKeyword((const char *)&value[pos], "qop") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->qop, &auth->qopLen);
+        } else if (compareKeyword((const char *)&value[pos], "domain") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->domain, &auth->domainLen);
+        }
+        while (1) {
+            if (pos >= len)
+                break;
+            ret = 0;
+            if ((D_0000DC35[value[pos]] & 8) || value[pos] == ',') {
+                pos++;
+                ret = 1;
+            }
+            if (ret == 0)
+                goto next;
+        }
+        pos = len; /* never read again; needed to reproduce the original code */
+        break;
+next:;
+    }
+end:
+    return ret;
+}
+
+SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize *out_len) {
     SceSize i = 0;
 
     *out_val = NULL;
@@ -393,7 +460,7 @@ SceSize func_00007C90(const u8 *str, SceSize len, const u8 **out_val, SceSize *o
         i++;
     if (i > len)
         return i;
-    *out_val = str + i;
+    *out_val = (const char *)str + i;
     while (i < len && str[i] != '"' && str[i] != ',' && str[i] != '\n') {
         (*out_len)++;
         i++;
@@ -441,9 +508,9 @@ int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, co
     }
     memset(buf, 0, len);
     func_0000C0DC(buf, user);
-    func_0000BBF8(buf, D_000173D0);
+    func_0000BBF8(buf, ":");
     func_0000BBF8(buf, pass);
-    memcpy(out, D_0000D9A0, 7);
+    func_0000C0DC(out, "Basic ");
     enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
     out[enc] = '\0';
 free_buf:
@@ -453,34 +520,6 @@ end:
     return ret;
 }
 
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173B0);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173B8);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173C0);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173C8);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D96C);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D974);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D97C);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D988);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D98C);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D994);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_000173D0);
-
-INCLUDE_RODATA("nonmatchings/libhttp_100_6EA4", D_0000D9A0);
-
-extern const char D_000173B0[]; /* "realm" */
-extern const char D_000173B8[]; /* "nonce" */
-extern const char D_000173C0[]; /* "opaque" */
-extern const char D_0000D988[]; /* "qop" */
 void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
 void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
 
@@ -569,11 +608,11 @@ int func_00007F54(char *out, SceSize *out_len, SceSize cap,
     if (ret < 0) goto out_free;
     pos += needed;
 
-    ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173B0, digest.realm, write);
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
     if (ret < 0) goto out_free;
     pos += needed;
 
-    ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173B8, digest.nonce, write);
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
     if (ret < 0) goto out_free;
     pos += needed;
 
@@ -581,7 +620,7 @@ int func_00007F54(char *out, SceSize *out_len, SceSize cap,
     if (ret < 0) goto out_free;
     pos += needed;
 
-    ret = func_00008DA4(out + pos, cap - pos, &needed, D_0000D988, digest.qop, write);
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
     if (ret < 0) goto out_free;
     pos += needed;
 
@@ -598,7 +637,7 @@ int func_00007F54(char *out, SceSize *out_len, SceSize cap,
     pos += needed;
 
     if (digest.opaque != NULL && digest.opaque[0] != '\0') {
-        ret = func_00008DA4(out + pos, cap - pos, &needed, D_000173C0, digest.opaque, write);
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
         if (ret < 0) goto out_free;
         pos += needed;
     }
@@ -749,17 +788,17 @@ void func_000088E8(const char *alg, const char *user, const char *realm, const c
 
     sceKernelUtilsMd5BlockInit(ctx);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)user, func_0000BE38(user));
-    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)realm, func_0000BE38(realm));
-    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)pass, func_0000BE38(pass));
     sceKernelUtilsMd5BlockResult(ctx, digest);
     if (func_0000BC98(alg, k_md5_sess) == 0) {
         sceKernelUtilsMd5BlockInit(ctx);
         sceKernelUtilsMd5BlockUpdate(ctx, digest, 16);
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
         sceKernelUtilsMd5BlockResult(ctx, digest);
     }
@@ -774,10 +813,10 @@ void func_00008A80(const char *ha1, const char *nonce, const char *nc, const cha
 
     sceKernelUtilsMd5BlockInit(ctx);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)method, func_0000BE38(method));
-    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)uri, func_0000BE38(uri));
     if (func_0000BC98(qop, k_auth_int) == 0) {
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)hentity, 0x20);
     }
     sceKernelUtilsMd5BlockResult(ctx, ha2);
@@ -785,16 +824,16 @@ void func_00008A80(const char *ha1, const char *nonce, const char *nc, const cha
 
     sceKernelUtilsMd5BlockInit(ctx);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha1, 0x20);
-    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
     sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
-    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
     if (qop[0] != '\0') {
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nc, func_0000BE38(nc));
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)qop, func_0000BE38(qop));
-        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)":", 1);
         sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha2hex, 0x20);
         sceKernelUtilsMd5BlockResult(ctx, resp);
     }

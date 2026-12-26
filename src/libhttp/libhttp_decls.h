@@ -979,6 +979,9 @@ int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
 int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
+#if FW_VERSION == 100
+SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize *out_len);
+#endif
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 int func_0000BF6C(const char *s1, const char *s2, int n);
 s32 func_00007C58(void);
