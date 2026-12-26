@@ -697,6 +697,7 @@ s32 func_00000604(s32 argc, char **argv) {
     for (; i-- > 0; unit++) {
         unit->flags = 0;
     }
+    /* mem is written back after every table: reproduces the original source */
     mem = unit;
     D_0000D614 = node = mem;
     for (j = nNodes; j-- > 0; node++) {
@@ -704,6 +705,7 @@ s32 func_00000604(s32 argc, char **argv) {
     }
     mem = node;
     first = mem;
+    /* the counter is set ahead of the loop: reproduces the original source */
     n = nBufs;
     buf = mem;
     data = (u8 *)(buf + nBufs);

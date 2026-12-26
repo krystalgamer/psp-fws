@@ -193,7 +193,63 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelIfaddr);
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000014DC(char **bufp, u32 *lenp);
+
+s32 sceNetConfigFlushRoute(const char *ifname) {
+    char *buf = NULL;
+    u32 needed;
+    s32 ifindex;
+    s32 ret;
+    s32 s;
+    char *next;
+    char *lim;
+    s32 seq;
+    struct rt_msghdr *rtm;
+
+    ifindex = _sce_pspnet_get_ifindex(ifname);
+    if (ifindex < 0) {
+        return 0x80410203;
+    }
+    ret = func_000014DC(&buf, &needed);
+    if (ret < 0) {
+        return ret;
+    }
+    s = sceNetInetSocket(0x11, 3, 0);
+    if (s < 0) {
+        ret = 0x80410280;
+        goto done;
+    senderr: /* jumped to from the loop below: reproduces the original source */
+        ret = 0x8041020A;
+        goto done;
+    }
+    sceNetInetShutdown(s, 0);
+    seq = 0;
+    lim = buf + needed;
+    for (next = buf; next < lim; next += rtm->rtm_msglen) {
+        rtm = (struct rt_msghdr *)next;
+        if (!(rtm->rtm_flags & 2) || ((struct sockaddr *)(rtm + 1))->sa_family != 2 || rtm->rtm_index != ifindex) {
+            continue;
+        }
+        rtm->rtm_type = 2;
+        rtm->rtm_seq = seq++;
+        /* the offset form of next: reproduces the original source */
+        if (sceNetInetSend(s, &buf[next - buf], rtm->rtm_msglen, 0) < rtm->rtm_msglen) {
+            goto senderr;
+        }
+    }
+done:
+    if (buf != NULL) {
+        sceNetFreeInternal(buf);
+    }
+    if (s >= 0) {
+        sceNetInetClose(s);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushRoute);
+#endif
 
 #if FW_VERSION == 100
 #ifndef RT_ROUNDUP
@@ -208,8 +264,6 @@ typedef struct SceNetRouteEnt {
     struct in_addr mask;         /* 0x10 */
     char ifname[16];             /* 0x14 */
 } SceNetRouteEnt;
-
-s32 func_000014DC(char **bufp, u32 *lenp);
 
 s32 sceNetConfigGetRouteInfo(s32 *lenp, void *out) {
     char *buf;
@@ -390,7 +444,61 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
 #endif
 
+#if FW_VERSION == 100
+s32 sceNetConfigFlushArp(const char *ifname) {
+    char *buf = NULL;
+    u32 needed;
+    s32 ifindex;
+    s32 ret;
+    s32 s;
+    char *next;
+    char *lim;
+    s32 seq;
+    struct rt_msghdr *rtm;
+
+    ifindex = _sce_pspnet_get_ifindex(ifname);
+    if (ifindex < 0) {
+        return 0x80410203;
+    }
+    ret = func_000014DC(&buf, &needed);
+    if (ret < 0) {
+        return ret;
+    }
+    s = sceNetInetSocket(0x11, 3, 0);
+    if (s < 0) {
+        ret = 0x80410280;
+        goto done;
+    senderr: /* jumped to from the loop below: reproduces the original source */
+        ret = 0x80410285;
+        goto done;
+    }
+    sceNetInetShutdown(s, 0);
+    seq = 0;
+    lim = buf + needed;
+    for (next = buf; next < lim; next += rtm->rtm_msglen) {
+        rtm = (struct rt_msghdr *)next;
+        if (!(rtm->rtm_flags & 2) || ((struct sockaddr *)(rtm + 1))->sa_family != 2 || rtm->rtm_index != ifindex) {
+            continue;
+        }
+        rtm->rtm_type = 2;
+        rtm->rtm_seq = seq++;
+        /* the offset form of next: reproduces the original source */
+        if (sceNetInetSend(s, &buf[next - buf], rtm->rtm_msglen, 0) < rtm->rtm_msglen) {
+            goto senderr;
+        }
+    }
+done:
+    if (buf != NULL) {
+        sceNetFreeInternal(buf);
+    }
+    if (s >= 0) {
+        sceNetInetClose(s);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
+#endif
 
 #if FW_VERSION == 100
 struct ifnet *_sce_pspnet_ifplookup_index(u32 index);
