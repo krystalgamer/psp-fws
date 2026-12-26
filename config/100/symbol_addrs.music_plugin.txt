@@ -826,3 +826,4 @@ D_0005F874 = 0x0005F874; // vtable header padding after func_00040C64 float pool
 D_0005D470 = 0x0005D470; // force_not_migration:True
 D_0005D480 = 0x0005D480; // force_not_migration:True
 D_0005FAF4 = 0x0005FAF4; // padding and vtable header after the constants of func_00043F6C
+D_00060C2C = 0x00060C2C; // alignment and vtable header (Class_00060C38) after the constants of func_00050DA8

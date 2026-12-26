@@ -331,7 +331,7 @@ s32 Self2D258::Find(s32 id, Class_0005E7F8 **out, s32 baseOff) {
     found->unk10 = func_0002CFB4((MusicMainObj *)(self), rel + 4);
     found->unk14 = func_0002CFB4((MusicMainObj *)(self), rel + 6);
     found->unk18 = func_0002CFB4((MusicMainObj *)(self), rel + 8);
-    self->ReadBytes(&found->unk1C, rel + 10, 6);
+    self->ReadBytes(found->unk1C, rel + 10, 6);
     if (out != 0) {
         *out = found;
     }

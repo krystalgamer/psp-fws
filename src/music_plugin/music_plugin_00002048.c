@@ -65,7 +65,187 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8F0);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+extern "C" void func_00006764(void);
+extern "C" void func_000063C4(void);
+extern paf::SurfaceRCPtr<paf::Surface> D_00061E4C[], D_00061E74[], D_00061E9C[], D_00061EEC[];
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F3C, D_00061F40, D_00061F44, D_00061F48, D_00061F4C, D_00061F50, D_00061F54, D_00061F58, D_00061F5C, D_00061F60, D_00061F64, D_00061F68, D_00061F6C, D_00061F70, D_00061F74, D_00061F78, D_00061F7C, D_00061F80, D_00061F84, D_00061F88, D_00061F8C, D_00061F90;
+extern "C" void func_00007D04(void);
+extern "C" void func_0000A24C(void);
+extern "C" void func_00009180(void);
+extern "C" s32 sceVshCommonUtil_2B8B7775(s32, void *, s32);
+extern Ops61E08 *D_00061E08;
+extern s32 D_000613D0;
+extern s32 D_000613D8;
+extern s32 D_00061358;
+extern u8 D_000613D4;
+extern u8 D_000613D5;
+extern s32 D_00061E0C;
+extern s32 D_00061E10;
+extern s32 D_00061E20;
+extern s32 D_00061E24;
+extern s32 D_00061E28;
+extern u8 D_00061E2E;
+extern bool D_00061E2F;
+extern u8 D_00061E30;
+extern bool D_00061E32;
+extern u8 D_00061E33;
+
+/* leave the player: store the play mode, delete the objects, release the textures, reset the globals */
+extern "C" void func_000020C4(void) {
+    func_00007D04();
+    func_000046B8();
+    func_00006764();
+    func_000063C4();
+    func_0000A24C();
+    func_00009180();
+    if (D_00061E08 != 0) {
+        D_00061E08->fn20(2, 1, 99.9f);
+        D_00061E08->fn20(2, 0, 99.9f);
+    }
+    if (D_00061E04 != 0) {
+        if (((s32 (*)(void)) D_00061E04->f18)() == 0) {
+            paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+        } else {
+            paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        }
+    }
+    if (D_000613D5 == 0) {
+        func_0001E368((MusicMainObj *) func_0001E318());
+    }
+    if (D_00061E1C != 0) {
+        MusicPlayMode mode;
+        mode.shuffle = func_0001C970(D_00061E1C) ^ 1;
+        mode.repeat = func_0001C7B4(D_00061E1C);
+        sceVshCommonUtil_2B8B7775(8, &mode, 8);
+        if (D_00061E1C->unk14 != 0) {
+            func_0000166C(D_00061E1C);
+            delete (MusicPlayer *) D_00061E1C;
+            paf::Framework::Instance()->unk8C = D_00061E32;
+        } else {
+            delete (MusicPlayer *) D_00061E1C;
+        }
+        D_00061E1C = 0;
+    }
+    if (D_00061E34 != 0) {
+        delete (MusicDatabase *) D_00061E34;
+        D_00061E34 = 0;
+    }
+    if (D_00061E10 != 0) {
+        delete (Class_0005CE98 *) D_00061E10;
+        D_00061E10 = 0;
+    }
+    func_00014540();
+    D_00061E4C[0] = (paf::Surface *) NULL;
+    D_00061E4C[1] = (paf::Surface *) NULL;
+    D_00061E4C[2] = (paf::Surface *) NULL;
+    D_00061E4C[3] = (paf::Surface *) NULL;
+    D_00061E4C[4] = (paf::Surface *) NULL;
+    D_00061E4C[5] = (paf::Surface *) NULL;
+    D_00061E4C[6] = (paf::Surface *) NULL;
+    D_00061E4C[7] = (paf::Surface *) NULL;
+    D_00061E4C[8] = (paf::Surface *) NULL;
+    D_00061E4C[9] = (paf::Surface *) NULL;
+    D_00061E74[0] = (paf::Surface *) NULL;
+    D_00061E74[1] = (paf::Surface *) NULL;
+    D_00061E74[2] = (paf::Surface *) NULL;
+    D_00061E74[3] = (paf::Surface *) NULL;
+    D_00061E74[4] = (paf::Surface *) NULL;
+    D_00061E74[5] = (paf::Surface *) NULL;
+    D_00061E74[6] = (paf::Surface *) NULL;
+    D_00061E74[7] = (paf::Surface *) NULL;
+    D_00061E74[8] = (paf::Surface *) NULL;
+    D_00061E74[9] = (paf::Surface *) NULL;
+    D_00061E9C[0] = (paf::Surface *) NULL;
+    D_00061E9C[1] = (paf::Surface *) NULL;
+    D_00061E9C[2] = (paf::Surface *) NULL;
+    D_00061E9C[3] = (paf::Surface *) NULL;
+    D_00061E9C[4] = (paf::Surface *) NULL;
+    D_00061E9C[5] = (paf::Surface *) NULL;
+    D_00061E9C[6] = (paf::Surface *) NULL;
+    D_00061E9C[7] = (paf::Surface *) NULL;
+    D_00061E9C[8] = (paf::Surface *) NULL;
+    D_00061E9C[9] = (paf::Surface *) NULL;
+    D_00061E9C[10] = (paf::Surface *) NULL;
+    D_00061E9C[11] = (paf::Surface *) NULL;
+    D_00061E9C[12] = (paf::Surface *) NULL;
+    D_00061E9C[13] = (paf::Surface *) NULL;
+    D_00061E9C[14] = (paf::Surface *) NULL;
+    D_00061E9C[15] = (paf::Surface *) NULL;
+    D_00061E9C[16] = (paf::Surface *) NULL;
+    D_00061E9C[17] = (paf::Surface *) NULL;
+    D_00061E9C[18] = (paf::Surface *) NULL;
+    D_00061E9C[19] = (paf::Surface *) NULL;
+    D_00061EEC[0] = (paf::Surface *) NULL;
+    D_00061EEC[1] = (paf::Surface *) NULL;
+    D_00061EEC[2] = (paf::Surface *) NULL;
+    D_00061EEC[3] = (paf::Surface *) NULL;
+    D_00061EEC[4] = (paf::Surface *) NULL;
+    D_00061EEC[5] = (paf::Surface *) NULL;
+    D_00061EEC[6] = (paf::Surface *) NULL;
+    D_00061EEC[7] = (paf::Surface *) NULL;
+    D_00061EEC[8] = (paf::Surface *) NULL;
+    D_00061EEC[9] = (paf::Surface *) NULL;
+    D_00061EEC[10] = (paf::Surface *) NULL;
+    D_00061EEC[11] = (paf::Surface *) NULL;
+    D_00061EEC[12] = (paf::Surface *) NULL;
+    D_00061EEC[13] = (paf::Surface *) NULL;
+    D_00061EEC[14] = (paf::Surface *) NULL;
+    D_00061EEC[15] = (paf::Surface *) NULL;
+    D_00061EEC[16] = (paf::Surface *) NULL;
+    D_00061EEC[17] = (paf::Surface *) NULL;
+    D_00061EEC[18] = (paf::Surface *) NULL;
+    D_00061EEC[19] = (paf::Surface *) NULL;
+    D_00061F3C = (paf::Surface *) NULL;
+    D_00061F40 = (paf::Surface *) NULL;
+    D_00061F44 = (paf::Surface *) NULL;
+    D_00061F48 = (paf::Surface *) NULL;
+    D_00061F4C = (paf::Surface *) NULL;
+    D_00061F50 = (paf::Surface *) NULL;
+    D_00061F54 = (paf::Surface *) NULL;
+    D_00061F58 = (paf::Surface *) NULL;
+    D_00061F5C = (paf::Surface *) NULL;
+    D_00061F60 = (paf::Surface *) NULL;
+    D_00061F64 = (paf::Surface *) NULL;
+    D_00061F68 = (paf::Surface *) NULL;
+    D_00061F6C = (paf::Surface *) NULL;
+    D_00061F70 = (paf::Surface *) NULL;
+    D_00061F74 = (paf::Surface *) NULL;
+    D_00061F78 = (paf::Surface *) NULL;
+    D_00061F7C = (paf::Surface *) NULL;
+    D_00061F80 = (paf::Surface *) NULL;
+    D_00061F84 = (paf::Surface *) NULL;
+    D_00061F88 = (paf::Surface *) NULL;
+    D_00061F8C = (paf::Surface *) NULL;
+    D_00061F90 = (paf::Surface *) NULL;
+    D_00061E04 = 0;
+    D_00061E08 = 0;
+    D_00061E00 = 0;
+    D_00061DFC = 0;
+    D_00061E0C = 0;
+    D_00061E14 = 0;
+    D_00061E18 = 0;
+    D_000613D0 = -1;
+    D_000613D4 = 1;
+    D_000613D5 = 1;
+    D_000613D8 = 5;
+    D_00061358 = 1;
+    D_00061E20 = 0;
+    D_00061E24 = 0;
+    D_00061E28 = 0;
+    D_00061E2C = 0;
+    D_00061E2D = 0;
+    D_00061E2E = 0;
+    D_00061E2F = false;
+    D_00061E30 = 0;
+    D_00061E31 = 0;
+    D_00061E32 = false;
+    D_00061E33 = 0;
+    D_00061E38 = 0;
+    D_00061E3C = 0;
+    D_00061E40 = 0;
+    D_00061E44 = 0;
+    D_00061E48 = 0;
+}
 
 #if FW_VERSION == 100
 #define WIDGET_CAST_2840(T, expr) \
@@ -79,7 +259,14 @@ struct Virt2840 {
     s32 f08;
 };
 
-struct PosEntryB3CC;
+/* positions of a list on the pages around it */
+struct PosEntryB3CC {
+    vec4 pos0;
+    vec4 pos1;
+    vec4 pos2;
+    vec4 pos3;
+    vec4 pos4;
+};
 
 enum Locale { LOCALE_DEFAULT = -1 };
 namespace vsh {
@@ -449,124 +636,6 @@ extern "C" void func_00003434(u32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021EC);
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB70);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB88);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBD4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBF4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC3C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC5C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC84);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCA0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCCC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCEC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD10);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD2C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD48);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD54);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD60);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD70);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD88);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD9C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDB8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDCC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDE8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE08);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE24);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE3C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE58);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE74);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE7C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE84);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE8C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEB4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BED4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEF4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF2C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF50);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF64);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF7C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFF4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C008);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C028);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C040);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C060);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C084);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0A0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0B4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C10C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
-
 
 #if FW_VERSION == 100
 extern "C" char D_000021EC[];
@@ -579,7 +648,7 @@ struct Str3600 {
     Str3600(const char *s, const StrAlloc3600 &a = StrAlloc3600()) {
         b.buf = &PRX_ZERO;
         len = 0;
-        func_000012F0((s32) this, (s32) s);
+        func_000012F0(this, (const u16 *) s);
     }
 };
 extern "C" void func_00003600(paf::PhXmList *arg0) {
@@ -732,18 +801,6 @@ struct WStr3E94 {
     void Assign(const u16 *s) { ((void *(*)(void *, const void *))func_000012F0)(this, s); }
 };
 extern "C" {
-    extern const char D_0005BB70[];
-    extern const char D_0005BB88[];
-    extern const char D_0005BBB0[];
-    extern const char D_0005BBD4[];
-    extern const char D_0005BBF4[];
-    extern const char D_0005BC18[];
-    extern const char D_0005BC3C[];
-    extern const char D_0005BC5C[];
-    extern const char D_0005BC84[];
-    extern const char D_0005BCA0[];
-    extern const char D_0005BCCC[];
-    extern const char D_0005BCEC[];
     extern s32 D_000613D0;
     extern s32 D_00061E14;
     
@@ -759,7 +816,7 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
     case (s32) 0x80040004:
     case 0x96C2:
     case 0x96C3:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BB70, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback", -1));
         break;
     case (s32) 0x8000FFFF:
     case (s32) 0x80041006:
@@ -769,42 +826,42 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
     case 0x9620:
     case 0x96B2:
     case 0x96B3:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BB88, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgshare_error_content_corrupted_music", -1));
         break;
     case (s32) 0x80041001:
     case 0x960A:
     case 0x9617:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBB0, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_cannot_open", -1));
         break;
     case (s32) 0x80040A04:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBD4, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_folder", -1));
         break;
     case (s32) 0x80040A03:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BBF4, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_no_track", -1));
         break;
     case (s32) 0x80070005:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC18, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgshare_error_ms_no_access_music", -1));
         break;
     case (s32) 0x800496C4:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC3C, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_limited", -1));
         break;
     case 0x9621:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC5C, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_unsupported_ms", -1));
         break;
     case 0x96A7:
     case 0x96B1:
     case 0x96C0:
     case 0x96C1:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BC84, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_mg", -1));
         break;
     case 0x9625:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCA0, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_unsupported_data", -1));
         break;
     case 0x96B7:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCCC, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_expired", -1));
         break;
     case 0x96B4:
-        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, D_0005BCEC, -1));
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_remaining", -1));
         break;
     default:
         func_0000B7E8(func_00014020(D_00061E14));
@@ -837,8 +894,6 @@ extern "C" {
 extern bool D_00061E2F;
 extern u8 D_00061E31;
 extern s32 D_00061E20;
-extern const char D_0005BD10[];
-extern const char D_0005BD2C[];
 s32 sceVshCommonGui_FE305D6D(s32, WStr4200 *, s32, void (*)(void), s32);
 void func_0000B3C0(void);
 void func_0000B7E8(s32);
@@ -847,14 +902,14 @@ extern "C" void func_00004200(s32 arg0, s32 err) {
     WStr4200 msg(D_000021EC);
     switch (err) {
     case 0x5009:
-        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD2C, -1));
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_no_nexttrack", -1));
         if (D_00061E3C != 0) {
             D_00061E3C->HideDelete();
         }
         D_00061E3C = (vsh::MessageDialog *)sceVshCommonGui_FE305D6D(arg0, &msg, 1, func_0000B3C0, 0);
         break;
     case 0x500A:
-        msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BD10, -1));
+        msg.Assign(scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_no_prevtrack", -1));
         if (D_00061E3C != 0) {
             D_00061E3C->HideDelete();
         }
@@ -893,6 +948,96 @@ extern "C" void func_00004200(s32 arg0, s32 err) {
         break;
     }
 }
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD48);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD54);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD60);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD88);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD9C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDB8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDCC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDE8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE08);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE24);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE3C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE58);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE74);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE7C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE84);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE8C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEB4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BED4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEF4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF18);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF2C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF50);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF64);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF7C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFF4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C008);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C028);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C040);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C060);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C084);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0A0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0B4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C10C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
 
@@ -994,14 +1139,6 @@ extern "C" void func_000046F8(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
 }
 
 #if FW_VERSION == 100
-struct PosEntryB3CC {
-    vec4 pos0;
-    vec4 pos1;
-    vec4 pos2;
-    vec4 pos3;
-    vec4 pos4;
-};
-
 struct List47AC : paf::PhXmList {
     s32 GetFocus() {
         return this->itemCount != 0 ? this->curIndex : -1;
@@ -1326,9 +1463,17 @@ struct Iter63C4 {
     Job12C63C *&operator*() { return p->val; }
     Iter63C4 operator++(int) { Iter63C4 tmp(*this); p = p->next; return tmp; }
 };
+/* allocator of a list, empty */
+template <class T> struct ListAlloc {
+    u8 pad[0x10];
+    ListAlloc() {}
+};
 struct List63C4 {
     Node63C4 *head;
     u32 size;
+    s32 unk8;
+    List63C4(const ListAlloc<Job12C63C *> &a = ListAlloc<Job12C63C *>());
+    ~List63C4();
     Iter63C4 begin() { return Iter63C4(head->next); }
     Iter63C4 end() { return Iter63C4(head); }
 };
@@ -1339,6 +1484,9 @@ struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
 struct List64B4 {
     LNode_6764 *head;
     s32 count;
+    s32 unk8;
+    List64B4(const ListAlloc<s32 *> &a = ListAlloc<s32 *>());
+    ~List64B4();
 };
 extern s32 D_00061DF0;
 extern List64B4 D_00061DCC;
@@ -1350,7 +1498,7 @@ struct WStrC63C {
     Str_000012C0 b;
     s32 len;
     WStrC63C(const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; }
-    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32)this, (s32)p); }
+    WStrC63C(const u16 *p, const StrAlloc3600 &a = StrAlloc3600()) { b.buf = &PRX_ZERO; len = 0; func_000012F0(this, p); }
     WStrC63C(const WStrC63C &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
     WStrC63C &operator=(const WStrC63C &o) { func_000130D8(this, &o); return *this; }
     bool operator==(const u16 *p) const {
@@ -1903,7 +2051,7 @@ extern "C" void func_0000717C(paf::PhWidget *list, s32 *item, s32 node) {
     PAF_Resource_ResolveRefWString(res, data, lang, work, &str, &len);
     ((s32 *) &t)[0] = (s32) &PRX_ZERO;
     ((s32 *) &t)[1] = 0;
-    func_000012F0((s32) &t, str);
+    func_000012F0(&t, (const u16 *) str);
     list->vfuncB0((s32) &t, (pos << 16) | 0xC8);
 }
 #else
@@ -2201,7 +2349,7 @@ struct Alloc_7C28 { ~Alloc_7C28() {} };
 struct Str_7C28 {
     Str_000012C0 b;
     s32 len;
-    Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) { b.buf = &PRX_ZERO; len = 0; func_000012F0((s32) this, (s32) s); }
+    Str_7C28(void *s, const Alloc_7C28 & = Alloc_7C28()) { b.buf = &PRX_ZERO; len = 0; func_000012F0(this, (const u16 *) s); }
 };
 extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
@@ -2684,7 +2832,7 @@ struct Str8D10 {
         len = 0;
         ((Str8D10 &(*)(Str8D10 *, const void *))func_000012F0)(this, s);
     }
-    void Assign(const void *s) { func_000012F0((s32)this, (s32)s); }
+    void Assign(const void *s) { func_000012F0(this, (const u16 *) s); }
 };
 
 extern "C" {
@@ -3128,6 +3276,9 @@ struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; IconJobArg *data; };
 struct IconJobList {
     LNode_A24C *head;
     u32 count;
+    s32 unk8;
+    IconJobList(const ListAlloc<IconJobArg *> &a = ListAlloc<IconJobArg *>());
+    ~IconJobList();
 };
 extern s32 D_00061DF4;
 extern IconJobList D_00061DD8;
@@ -4251,7 +4402,7 @@ struct WStrDAB4 {
     WStrDAB4(const u16 *s, const StrAlloc3600 &a = StrAlloc3600()) {
         b.buf = &PRX_ZERO;
         len = 0;
-        func_000012F0((s32) this, (s32) s);
+        func_000012F0(this, (const u16 *) s);
     }
     WStrDAB4(const WStrDAB4 &o) {
         b.buf = &PRX_ZERO;
@@ -4348,7 +4499,7 @@ extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
     row++;
     s32 codec = func_000177DC(D_00061E34, item, info);
     const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
-    func_000012F0((s32) &name, (s32) codecStr);
+    func_000012F0(&name, (const u16 *) codecStr);
     setTextDAB4(w, name, (row << 16) | 0xC9);
 }
 #else
@@ -4534,7 +4685,7 @@ extern "C" void func_0000E1A8(void *item, WgtVirtE1A8 *list) {
                 list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
             }
         } else {
-            func_000012F0((s32)&str, (s32)call3434(codec));
+            func_000012F0(&str, (const u16 *) call3434(codec));
             list->vB0(str, (row << 16) | 0xC9);
         }
     }
@@ -5521,40 +5672,89 @@ extern "C" s32 func_00011FE4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011FE4);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
-
-void func_00001250(void) {
-    func_000011C4(1, 0xFFFF);
-}
-
-void func_00001270(void) {
-    func_000011C4(0, 0xFFFF);
-}
-
-MuBuf_00001290::~MuBuf_00001290() {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-}
-
-Str_000012C0::~Str_000012C0() {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-}
-
-template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
-    AddRef();
-}
-
-template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
-    if (ptr != p) {
-        if (ptr != 0 && --ptr->refCount <= 0) {
-            delete ptr;
-        }
-        ptr = p;
-        AddRef();
-    }
-    return *this;
-}
+/* this TU's globals (.bss 0x61D20-0x61FA8, in definition order); the list positions, the lists and the
+   surfaces are constructed and destroyed by its static initialization (func_000011C4 = 0x12194,
+   called by _GLOBAL__I/_D func_00001250/func_00001270 from .ctors/.dtors) */
+PosEntryB3CC D_00061D20[2] = {
+    {
+        vec4(-104.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-190.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-276.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-130.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-50.0f, 0.0f, 0.0f, 1.0f),
+    },
+    {
+        vec4(-104.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-190.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-276.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-130.0f, 0.0f, 0.0f, 1.0f),
+        vec4(-50.0f, 0.0f, 0.0f, 1.0f),
+    },
+};
+List63C4 D_00061DC0;
+List64B4 D_00061DCC;
+IconJobList D_00061DD8;
+s32 D_00061DE4;
+s32 D_00061DE8;
+s32 D_00061DEC;
+s32 D_00061DF0;
+s32 D_00061DF4;
+s32 D_00061DF8;
+paf::View *D_00061DFC;
+paf::View *D_00061E00;
+Slot6Obj *D_00061E04;
+Ops61E08 *D_00061E08;
+s32 D_00061E0C;
+s32 D_00061E10;
+s32 D_00061E14;
+s32 D_00061E18;
+MusicPlayerObj *D_00061E1C;
+s32 D_00061E20;
+s32 D_00061E24;
+s32 D_00061E28;
+u8 D_00061E2C;
+u8 D_00061E2D;
+u8 D_00061E2E;
+bool D_00061E2F;
+u8 D_00061E30;
+u8 D_00061E31;
+bool D_00061E32;
+u8 D_00061E33;
+s32 D_00061E34;
+vsh::MessageDialog *D_00061E38;
+vsh::MessageDialog *D_00061E3C;
+paf::PhWidget *D_00061E40;
+paf::PhWidget *D_00061E44;
+paf::PhWidget *D_00061E48;
+paf::SurfaceRCPtr<paf::Surface> D_00061E4C[10];
+paf::SurfaceRCPtr<paf::Surface> D_00061E74[10];
+paf::SurfaceRCPtr<paf::Surface> D_00061E9C[20];
+paf::SurfaceRCPtr<paf::Surface> D_00061EEC[20];
+paf::SurfaceRCPtr<paf::Surface> D_00061F3C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F40;
+paf::SurfaceRCPtr<paf::Surface> D_00061F44;
+paf::SurfaceRCPtr<paf::Surface> D_00061F48;
+paf::SurfaceRCPtr<paf::Surface> D_00061F4C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F50;
+paf::SurfaceRCPtr<paf::Surface> D_00061F54;
+paf::SurfaceRCPtr<paf::Surface> D_00061F58;
+paf::SurfaceRCPtr<paf::Surface> D_00061F5C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F60;
+paf::SurfaceRCPtr<paf::Surface> D_00061F64;
+paf::SurfaceRCPtr<paf::Surface> D_00061F68;
+paf::SurfaceRCPtr<paf::Surface> D_00061F6C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F70;
+paf::SurfaceRCPtr<paf::Surface> D_00061F74;
+paf::SurfaceRCPtr<paf::Surface> D_00061F78;
+paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F80;
+paf::SurfaceRCPtr<paf::Surface> D_00061F84;
+paf::SurfaceRCPtr<paf::Surface> D_00061F88;
+paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
+paf::SurfaceRCPtr<paf::Surface> D_00061F90;
+void *D_00061F94;
+const char *D_00061F98;
+const char *D_00061F9C;
+const u16 *D_00061FA0;
+const u16 *D_00061FA4;
 #endif

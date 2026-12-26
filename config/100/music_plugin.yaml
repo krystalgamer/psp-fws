@@ -57,7 +57,7 @@ segments:
       - [0xA4, c, music_plugin_crtbegin]
       - [0x18C, c, music_plugin]
       - [0x20C8, c, music_plugin_00002048]
-      - [0x12FB0, c, music_plugin_000012F0]
+      - [0x12EB8, c, music_plugin_000012F0]
       - [0x13020, c, music_plugin_00012FA0]
       - [0x132AC, c, music_plugin_0001322C]
       - [0x13358, c, music_plugin_000132D8]
@@ -93,6 +93,7 @@ segments:
       - [0x2502C, c, music_plugin_00029198]
       - [0x29710, c, music_plugin_00029690]
       - [0x29D68, c, music_plugin_00029CE8]
+      - [0x2B470, c, music_plugin_0002B3F0]
       - [0x2C95C, c, music_plugin_0002C8DC]
       - [0x2CA9C, c, music_plugin_02CA1C]
       - [0x2D7A4, c, music_plugin_0002D724]
@@ -181,7 +182,11 @@ segments:
       - { start: 0x5A4D8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x5A98C, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x5ACF8, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x5ACFC, type: .rodata, name: music_plugin_00002048, linker_section: .ctors }
+      - { start: 0x5AD00, type: rodata, name: ctors_5AD00, linker_section: .ctors }
       - { start: 0x5AD1C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x5AD20, type: .rodata, name: music_plugin_00002048, linker_section: .dtors }
+      - { start: 0x5AD24, type: rodata, name: dtors_5AD24, linker_section: .dtors }
       - { start: 0x5AD40, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5AD44, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5AD78, .rodata, music_plugin]
@@ -199,6 +204,7 @@ segments:
       - [0x5D84C, .rodata, music_plugin_00029198]
       - [0x5DB90, .rodata, music_plugin_00029690]
       - [0x5DBE0, .rodata, music_plugin_00029CE8]
+      - [0x5DF60, .rodata, music_plugin_0002B3F0]
       - [0x5E020, .rodata, music_plugin_02CA1C]
       - [0x5E0A0, .rodata, music_plugin_0002D7AC]
       - [0x5E76C, .rodata, music_plugin_000363AC]
@@ -220,7 +226,7 @@ segments:
       - [0x609E8, .rodata, music_plugin_0004E7BC]
       - [0x60A38, rodata]
       - [0x60A40, .rodata, music_plugin_00050C68]
-      - [0x60CB8, .rodata, music_plugin_0516C8]
+      - [0x60CAC, .rodata, music_plugin_0516C8]
       - [0x60D5C, .rodata, music_plugin_00051C04]
       - [0x60D68, .rodata, music_plugin_00052EF0]
       - [0x60F38, .rodata, music_plugin_00054E44]
@@ -240,6 +246,8 @@ segments:
     bss_size: 0x1470
     subsegments:
       - [0x61400, data, music_plugin_data]
-      - { start: 0x61D8C, type: bss, vram: 0x61D00 }
+      - { start: 0x61D8C, type: bss, vram: 0x61D00, name: bss_61D00 }
+      - { start: 0x61D8C, type: .bss, vram: 0x61D20, name: music_plugin_00002048 }
+      - { start: 0x61D8C, type: bss, vram: 0x61FA8, name: bss_61FA8 }
   - [0x61D8C, bin, elf_trailer]
   - [0x8DF44]
