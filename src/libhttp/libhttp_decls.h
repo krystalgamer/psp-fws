@@ -454,6 +454,9 @@ typedef struct {
 #define func_0000C030 strncpy
 #endif
 
+/* asks for the user name and password of a realm (arguments as passed by the 401 handling, func_000032B0) */
+typedef int (*SceHttpPasswordFunction)(int request_id, int auth_type, const char *realm, char *username, char *password, int need_entity, void **entity_body, SceSize *entity_size, int *save);
+
 /* 1.00-1.03 template (sceHttpCreateTemplate); offsets from the 1.00 asm.
  * Embedded in SceHttpConn (+0xA4) and SceHttpReq (+0x84/+0x88). */
 typedef struct SceHttpTmpl {
@@ -481,7 +484,7 @@ typedef struct SceHttpTmpl {
     s32 use_netcnf;         /* 0x54 sceHttpCreateTemplate netcnf; 1 = SCE_HTTP_PROXY_AUTO */
     void *unk58;            /* 0x58 */
     void *unk5C;            /* 0x5C */
-    void *password_cb;      /* 0x60 sceHttpSetAuthInfoCB */
+    SceHttpPasswordFunction password_cb; /* 0x60 sceHttpSetAuthInfoCB */
     _SceHttpReqHeaderList *header_list; /* 0x64 */
     void *unk68;            /* 0x68 */
     void *unk6C;            /* 0x6C */
@@ -608,7 +611,7 @@ typedef struct SceHttpReq {
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
     u32 redirect_count;     /* 0x38 */
-    s32 unk3C;
+    u32 auth_count;         /* 0x3C */
     SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
@@ -1139,6 +1142,7 @@ typedef struct SceHttpFlashCert {
     struct SceHttpFlashCert *next;
 } SceHttpFlashCert;
 
+extern const SceUChar8 D_0000D730[]; /* "Authorization" */
 extern const char D_0000D9A0[];
 int sceBase64Encoder(char *dst, const char *src, SceSize len);
 int sceLoadCertFromFlash(int cert_type, int bit, SceHttpFlashCert **list, void *buf, SceSize buf_size, SceSize *out_size);
