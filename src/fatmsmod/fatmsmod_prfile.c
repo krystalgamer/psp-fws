@@ -1214,7 +1214,7 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
     u32 last;
     u32 next;
     s32 step = 0;
-    u8 flags = mode;
+    u8 flags = mode; /* `mode` is then reused for the write bit: a variable of its own takes another stack slot */
     u32 bps;
     u32 spc;
     u32 sector;
