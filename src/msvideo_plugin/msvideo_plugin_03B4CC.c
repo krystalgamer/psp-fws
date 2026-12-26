@@ -940,7 +940,7 @@ struct MoofBox {
 };
 
 extern "C" void *func_00041908(s32);
-extern "C" s32 func_0003CB00(Obj2F7CC *, u32, s32, void **);
+extern "C" s32 func_0003CB00(Obj2F7CC *, u32, u32, void **);
 
 s32 Obj2F7CC::Method_2F7CC(s32 *arr, MoofBox **outMoof) {
     s32 r = 7;
@@ -995,8 +995,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000257F8);
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CB00);
-
 #if FW_VERSION == 100
 struct ChunkInfo3CE2C {
     u32 chunk;
@@ -1006,6 +1004,129 @@ struct ChunkInfo3CE2C {
     u32 size;
 };
 
+typedef struct Mp4TrexDefaults {
+    u8 pad0[0x10];
+    u32 descIdx;
+    u32 duration;
+    u32 size;
+    u8 pad1C[4];
+    u32 flags;
+} Mp4TrexDefaults;
+
+typedef struct Mp4MvexBox {
+    u8 pad0[0x1C];
+    Mp4TrexDefaults *trex[1];
+} Mp4MvexBox;
+
+typedef struct Mp4MoovBox {
+    u8 pad0[0x84];
+    Mp4MvexBox *mvex;
+} Mp4MoovBox;
+
+typedef struct Mp4TfhdOut {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 pad09[2];
+    u8 flags;
+    u32 trackId;
+    u32 pad10;
+    u32 baseOffset;
+    u32 descIdx;
+    u32 duration;
+    u32 sampleSize;
+    u32 sampleFlags;
+} Mp4TfhdOut;
+
+struct Traf3CB00 {
+    u32 size;
+    u32 type;
+    Mp4TfhdOut tfhd;
+    u8 pad30[0xC];
+    u32 firstSample;
+    u32 sampleCount;
+    u32 duration;
+    u8 pad48[0x14];
+};
+struct Trak3CB00 {
+    u8 pad000[0x178];
+    u8 stbl[0x124];
+    u32 nextSample;             /* the first sample that is not in a fragment yet, counted from 1 */
+};
+
+extern "C" {
+s32 func_0004AFE0(void *stbl, u32 sample, u32 *chunk, s32);
+s32 func_0003CE2C(void *stbl, u32 firstSample, u32 firstChunk, u32 lastSample, u32 lastChunk, ChunkInfo3CE2C *chunks);
+s32 func_0003D150(Mp4MoovBox *, u32 firstSample, u32 firstChunk, u32 lastSample, u32 lastChunk, u32 track, Mp4TfhdOut *, ChunkInfo3CE2C *chunks);
+}
+
+/* makes the 'traf' box of one track for the samples nextSample to end (counted from 1) */
+extern "C" s32 func_0003CB00(Obj2F7CC *moov, u32 track, u32 end, void **out) {
+    u32 last;
+    u32 firstChunk;
+    u32 lastChunk;
+    Traf3CB00 *traf;
+    u32 startTime;
+    u32 duration;
+    u32 endTime;
+    u8 *stbl = ((Trak3CB00 *) func_00042278((s32) moov, track))->stbl;
+    u32 start = ((Trak3CB00 *) func_00042278((s32) moov, track))->nextSample;
+    ChunkInfo3CE2C *chunks;
+    s32 ret;
+    u32 i;
+
+    func_0003E654(stbl, &last, 0);
+    if (last < start || end < start || end == 0) {
+        return 0x101A;
+    }
+    if (last < end) {
+        end = last;
+    }
+    traf = (Traf3CB00 *) func_00041908(sizeof(Traf3CB00));
+    if (traf == NULL) {
+        return 1;
+    }
+    traf->size = 8;
+    traf->type = 0x74726166;
+    func_0004AFE0(stbl, start - 1, &firstChunk, 0);
+    func_0004AFE0(stbl, end - 1, &lastChunk, 0);
+    firstChunk++;
+    lastChunk++;
+    chunks = (ChunkInfo3CE2C *) func_00041908((lastChunk - firstChunk + 1) * sizeof(ChunkInfo3CE2C));
+    if (func_0003CE2C(stbl, start - 1, firstChunk - 1, end - 1, lastChunk - 1, chunks) != 0) {
+        return 0x2003;
+    }
+    ret = func_0003D150((Mp4MoovBox *) moov, start - 1, firstChunk - 1, end - 1, lastChunk - 1, track, &traf->tfhd, chunks);
+    if (ret != 0) {
+        func_00041C08(traf);
+        return ret;
+    }
+    for (i = 0; i < lastChunk - firstChunk + 1; i++) {
+        ret = ((Obj2F36C *) moov)->Method_3D464((Tfhd3D464 *) traf, track, i, chunks);
+        if (ret != 0) {
+            func_00033DBC(&traf, 0x74726166);
+            return ret;
+        }
+    }
+    traf->firstSample = chunks[0].first;
+    traf->sampleCount = chunks[lastChunk - firstChunk].last - chunks[0].first + 1;
+    ret = func_0004BFF4((MsvObj4BFF4 *) stbl, chunks[0].first, (s32) &startTime, (s32) &duration, 0);
+    s32 r2 = func_0004BFF4((MsvObj4BFF4 *) stbl, chunks[lastChunk - firstChunk].last, (s32) &endTime, (s32) &duration, 0);
+    s32 r3 = func_0004B988((s32) stbl, chunks[lastChunk - firstChunk].last, (s32) &duration, 0);
+    if (ret != 0 || r2 != 0 || r3 != 0) {
+        func_00033DBC(&traf, 0x74726166);
+        return 0x101A;
+    }
+    traf->duration = endTime - startTime + duration;
+    func_00041C08(chunks);
+    *out = traf;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CB00);
+#endif
+
+#if FW_VERSION == 100
 extern "C" {
 s32 func_0004AB74(void *, u32, u32 *, s32);
 s32 func_0004AF50(void *, u32, u32 *, s32);
@@ -1079,46 +1200,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CE2C);
 #endif
 
 #if FW_VERSION == 100
-typedef struct Mp4TrexDefaults {
-    u8 pad0[0x10];
-    u32 descIdx;
-    u32 duration;
-    u32 size;
-    u8 pad1C[4];
-    u32 flags;
-} Mp4TrexDefaults;
-
-typedef struct Mp4MvexBox {
-    u8 pad0[0x1C];
-    Mp4TrexDefaults *trex[1];
-} Mp4MvexBox;
-
-typedef struct Mp4MoovBox {
-    u8 pad0[0x84];
-    Mp4MvexBox *mvex;
-} Mp4MoovBox;
-
 typedef struct Mp4TrackInfo {
     u8 pad0[0x20];
     u32 trackId;
     u8 pad24[0x27C];
     u32 baseOffset;
 } Mp4TrackInfo;
-
-typedef struct Mp4TfhdOut {
-    u32 size;
-    u32 type;
-    u8 version;
-    u8 pad09[2];
-    u8 flags;
-    u32 trackId;
-    u32 pad10;
-    u32 baseOffset;
-    u32 descIdx;
-    u32 duration;
-    u32 sampleSize;
-    u32 sampleFlags;
-} Mp4TfhdOut;
 
 extern "C" s32 func_0003D150(Mp4MoovBox *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, Mp4TfhdOut *arg6, ChunkInfo3CE2C *arg7) {
     u8 flags;
@@ -3542,7 +3629,6 @@ struct Trak337EC {
     MsvAtom21C stbl;
 };
 extern "C" {
-s32 func_0004AFE0(MsvAtom21C *, u32 sample, u32 *chunk, s32);
 s32 func_0004D38C(MsvAtom21C *, u32 chunk, u32 offset);
 }
 
