@@ -1708,11 +1708,11 @@ s32 func_0001F7E8(s32 msg) {
     v2 = func_0001F5CC(msg + 14, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     ret = func_0002DF30(v0, v1, v2, &res);
-    if (D_000620A0 != 0 && res.unk2C == 1) {
-        if (res.unk30 != 0) {
+    if (D_000620A0 != 0 && res.u.play.failed == 1) {
+        if (res.u.play.error != 0) {
             res.info.unk20 = 0x5012;
         }
-        ret = ((s32 (*)(s32))D_000620A0)(res.unk30);
+        ret = ((s32 (*)(s32))D_000620A0)(res.u.play.error);
     }
     ret = func_0001F4A4(res, 4);
     return ret;
@@ -1825,11 +1825,11 @@ s32 func_0001FAE0(s32 msg) {
     v0 = func_0001F5CC(msg + 6, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     ret = func_0002E128(v0, &res);
-    if (D_000620A0 != 0 && res.unk2C == 1) {
-        if (res.unk30 != 0) {
+    if (D_000620A0 != 0 && res.u.play.failed == 1) {
+        if (res.u.play.error != 0) {
             res.info.unk20 = 0x5012;
         }
-        ret = ((s32 (*)(s32))D_000620A0)(res.unk30);
+        ret = ((s32 (*)(s32))D_000620A0)(res.u.play.error);
     }
     ret = func_0001F4A4(res, 10);
     return ret;
@@ -1931,7 +1931,7 @@ s32 func_0001FCE8(s32 msg) {
     sce_paf_private_memset(&res, 0, sizeof(res));
     ret = func_0002E2A8(v0, &res);
     if (D_000620A4 != 0) {
-        ret = ((s32 (*)(s32, s32, s32))D_000620A4)(res.unk2C, res.unk30, res.unk34);
+        ret = ((s32 (*)(s32, s32, s32))D_000620A4)(res.u.cb.unk0, res.u.cb.unk4, res.u.cb.unk8);
     }
     ret = func_0001F4A4(res, 0x10);
     return ret;
@@ -2060,11 +2060,11 @@ s32 func_0001FFBC(s32 msg) {
     v1 = func_0001F5CC(msg + 10, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     ret = func_0002E43C(v0, v1, &res);
-    if (D_000620A0 != 0 && res.unk2C == 1) {
-        if (res.unk30 != 0) {
+    if (D_000620A0 != 0 && res.u.play.failed == 1) {
+        if (res.u.play.error != 0) {
             res.info.unk20 = 0x5012;
         }
-        ret = ((s32 (*)(s32))D_000620A0)(res.unk30);
+        ret = ((s32 (*)(s32))D_000620A0)(res.u.play.error);
     }
     st = func_0002E54C();
     if (st == 1 || st == 2 || st == 0xC || st == 0xD || st == 8 || st == 0x13 || st == 0x17) {

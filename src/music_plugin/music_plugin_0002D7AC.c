@@ -2837,10 +2837,10 @@ struct Tracks33AA8 {
     }
 };
 
-struct Arr_00035FC8;
+struct Arr_00013558;
 extern "C" {
-s32 func_000361BC(Class_0005E718 *, Arr_00035FC8 *);
-s32 func_00035EF0(Class_0005E718 *, Arr_00035FC8 *);
+s32 func_000361BC(Class_0005E718 *, Arr_00013558 *);
+s32 func_00035EF0(Class_0005E718 *, Arr_00013558 *);
 }
 
 extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
@@ -2864,7 +2864,7 @@ extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
     }
     ret = f.Class_0005E768::Load();
     if (ret >= 0) {
-        ret = func_000361BC(&f, (Arr_00035FC8 *) outList);
+        ret = func_000361BC(&f, (Arr_00013558 *) outList);
         f.Close();
         if (ret >= 0) {
             Class_0005CFA0 dir((s32) root);
@@ -2881,7 +2881,7 @@ extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
                         ret = pl.Class_0005E738::Load();
                         if (ret >= 0) {
                             Tracks33AA8 tracks;
-                            ret = func_00035EF0(&pl, (Arr_00035FC8 *) &tracks);
+                            ret = func_00035EF0(&pl, &tracks.a);
                             if (ret >= 0) {
                                 ok++;
                                 total += tracks.a.count;
@@ -3246,7 +3246,7 @@ extern char D_0005E6A4[];
 extern char D_0005E6B8[];
 
 struct List34CA8;
-struct Arr_00035FC8;
+struct Arr_00013558;
 
 extern "C" {
 const char *func_0001B66C(void *, const char *);
@@ -3254,7 +3254,7 @@ s32 sce_paf_private_sprintf(char *, const char *, ...);
 s32 sceIoGetstat(const char *, void *);
 s32 func_00033D30(const char *);
 s32 func_00034CA8(const char *, List34CA8 *);
-void func_00013598(Arr_00035FC8 *, const s32 *);
+void func_00013598(Arr_00013558 *, const s32 *);
 s32 func_00035030(const char *, List34CA8 *);
 s32 func_000353B8(const char *, u32);
 }
@@ -3514,9 +3514,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035030);
 #endif
 
 #if FW_VERSION == 100
-struct Arr_00035FC8;
-extern "C" s32 func_000361BC(Class_0005E718 *, Arr_00035FC8 *);
-extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+struct Arr_00013558;
+extern "C" s32 func_000361BC(Class_0005E718 *, Arr_00013558 *);
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 
 struct ArrAlloc353B8 {
     u8 pad[0x10];
@@ -3545,14 +3545,14 @@ extern "C" s32 func_000353B8(const char *path, u32 val) {
     }
     f.Class_0005E718::Close();
     Arr353B8 arrList;
-    ret = func_000361BC(&f, (Arr_00035FC8 *) &arrList.arr);
+    ret = func_000361BC(&f, &arrList.arr);
     if (ret < 0) {
         return ret;
     }
     if ((u32) arrList.arr.count >= 0x190) {
         return 0x8000FFFF;
     }
-    func_00013598((Arr_00035FC8 *) &arrList.arr, (const s32 *) &val);
+    func_00013598(&arrList.arr, (const s32 *) &val);
     u32 rev = f.Class_0005E718::GetU32(8) + 1;
     Class_0005CFA0 p2((s32) dir);
     char tmpName[0x20];
@@ -3828,9 +3828,9 @@ s32 Class_0005E738::Load() {
     return 0;
 }
 
-extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 
-extern "C" s32 func_00035EF0(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
+extern "C" s32 func_00035EF0(Class_0005E718 *arg0, Arr_00013558 *arg1) {
     arg1->Clear();
     s32 off = 0x350;
     for (s32 i = 0x190; i > 0; i--) {
@@ -3855,7 +3855,7 @@ extern "C" s32 func_00035EF0(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
     return 0;
 }
 
-void Arr_00035FC8::Clear() {
+void Arr_00013558::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {
@@ -3893,7 +3893,7 @@ s32 Class_0005E768::Load() {
 }
 
 #if FW_VERSION == 100
-s32 Class_0005E718::Method_361BC(Arr_00035FC8 *arr) {
+s32 Class_0005E718::Method_361BC(Arr_00013558 *arr) {
     arr->Clear();
     s32 off = 0x350;
     s32 cnt = *(s32 *)((u8 *)this + 0x2C);

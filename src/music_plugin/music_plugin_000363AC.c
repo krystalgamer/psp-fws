@@ -139,9 +139,9 @@ extern "C" s32 func_0003676C(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00013598(Arr_00035FC8 *, const s32 *);
+extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 
-extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00035FC8 *arg1) {
+extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00013558 *arg1) {
     arg1->Clear();
     s32 off = 0x350;
     for (s32 i = 0x190; i > 0; i--) {
@@ -438,7 +438,7 @@ extern "C" s32 func_00036E4C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
         if (D_00063070.unk3C == 1) {
             D_00063070.unk3C = 0;
             D_00063070.unk4 = arg0->unk8;
-            r = func_000394F8(D_00063070.unk18, *(s32 *)((char *)&D_00063070 + 0x40), 1, (s32)arg2, 2, 1, arg3);
+            r = func_000394F8(D_00063070.unk18, *(s32 *)((char *)&D_00063070 + 0x40), 1, arg2, 2, 1, (MusicRpcRes *) arg3);
         } else {
             r = func_0003942C(arg2, 1);
             if (r != 0) {

@@ -60,7 +60,7 @@ extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     } else {
         s32 g = D_00063070.unk18;
         s32 f = g < 1;
-        v = func_000394F8(g, f + 1, 1, (s32)arg2, 1, 2, arg3);
+        v = func_000394F8(g, f + 1, 1, arg2, 1, 2, (MusicRpcRes *) arg3);
         if (v != 0) {
             D_00063070.unk8 = arg0[4];
         }
@@ -421,7 +421,7 @@ extern "C" s32 func_00037C10(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
         }
         arg3[0x2C / 4] = 0;
     } else {
-        r = func_000394F8(1, mode, 0, (s32) arg2, 1, 2, (s32) arg3);
+        r = func_000394F8(1, mode, 0, arg2, 1, 2, (MusicRpcRes *) arg3);
         if (r != 0) {
             D_00063070.unk8 = arg0->unk10;
         }
@@ -1348,7 +1348,59 @@ extern "C" void func_0003942C(s32 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_000394F8);
+/* go to the next playable track and start it; without one the engine stops at the first track */
+s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 errorEvent, MusicRpcRes *res) {
+    s32 track;
+    s32 pos;
+    s32 status;
+    s32 from;
+    s32 to;
+    s32 ret = 0;
+
+    func_00039074(mode, D_00063070.unk4, D_00063070.unk0, D_00063070.unk14, dir, &track, &pos, &status);
+    if (status == 4) {
+        from = -1;
+        to = -1;
+        ret = func_00039228(start, track, pos, from, to, 1);
+        if (ret == 0) {
+            if (mode == 4 && D_00063070.unk4 == track) {
+                D_00063070.unk54 = 0x500A;
+            }
+            D_00063070.unk8 = 0;
+            D_00063070.unk18 = pos;
+            D_00063070.unk24 = from;
+            D_00063070.unk28 = to;
+            D_00063070.unk4 = track;
+        } else {
+            D_00063070.unk4 = track;
+            D_00063070.unk8 = 0;
+            D_00063070.unk18 = 1;
+            *event = stopEvent;
+        }
+        res->u.play.failed = 0;
+    } else if (status == 0) {
+        D_00063070.unk4 = 1;
+        D_00063070.unk8 = 0;
+        D_00063070.unk24 = -1;
+        D_00063070.unk28 = -1;
+        D_00063070.unk18 = 1;
+        res->u.play.error = func_00039210(0);
+        res->u.play.failed = 1;
+        *event = stopEvent;
+        ret = 0x5009;
+    } else {
+        D_00063070.unk4 = 1;
+        D_00063070.unk8 = 0;
+        D_00063070.unk24 = -1;
+        D_00063070.unk28 = -1;
+        D_00063070.unk18 = pos;
+        D_00063070.unk20 = status;
+        res->u.play.error = func_00039210(status);
+        res->u.play.failed = 1;
+        *event = errorEvent;
+    }
+    return ret;
+}
 
 extern "C" s32 func_000396B4(s32 *arg0, M2C_UNK arg1) {
     s32 u4 = D_00063070.unk4;
