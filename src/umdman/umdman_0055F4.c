@@ -431,7 +431,33 @@ s32 func_000091F8(SceUmdSpkParam *param) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_000092A4);
+/* collects the key pointers and lengths for command 9 from the disc's and the drive's key tables */
+s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out) {
+    s32 ret;
+    u32 n;
+    u32 v;      /* reused for unrelated values: reproduces the original source */
+    u32 num;
+
+    if (hdr == NULL || dev == NULL || out == NULL) {
+        ret = 0x80010016;
+        return ret;
+    }
+    func_0000A918((s32)hdr++);
+    v = dev->size;
+    n = v * 5;
+    v = (n * 32 + 0x1A0) / 8;
+    out->len0 = v;
+    out->len4 = 0x10;
+    ret = (s32)dev->keys;       /* pointer held in int: reproduces the original source */
+    v = (u32)(hdr + 1);         /* pointer held in int: reproduces the original source */
+    out->p4 = (u8 *)v;
+    num = hdr->numKeys;
+    out->p0 = (u8 *)dev;
+    ret = func_00009370(out->p4, num, (u8 *)ret, n / 6 - 1, out);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 
 s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
     SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
