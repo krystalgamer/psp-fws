@@ -67,7 +67,7 @@ s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
         *outErr = 0x1006;
         return 0;
     }
-    const char *tag = func_0004AF78(func_0004B9C0((void *)func_000499D4(this->unk8)));
+    const char *tag = func_0004AF78(func_0004B9C0((void *)func_000499D4((s32) this->unk8)));
     if (tag == 0) {
         *outErr = 0x10FF;
         return 0;
@@ -76,35 +76,35 @@ s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
         return 0;
     }
     s32 frameSize = 0;
-    if (!func_0004B244((void *)func_000493E8(this->unkC), func_0004B9C0((void *)func_000499D4(this->unk8)), &frameSize)) {
+    if (!func_0004B244((void *)func_000493E8((s32) this->unkC), func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &frameSize)) {
         *outErr = 0x1006;
         return 0;
     }
     u8 extra = 0;
-    u16 flags = (((u8 *)func_000493E8(this->unkC))[8] << 8) + ((u8 *)func_000493E8(this->unkC))[9];
+    u16 flags = (((u8 *)func_000493E8((s32) this->unkC))[8] << 8) + ((u8 *)func_000493E8((s32) this->unkC))[9];
     u8 flag = 0;
-    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra = 1;
     }
-    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 1;
     }
-    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4((s32) this->unk8)) + extra;
     if (off < 0) {
         *outErr = 0x1006;
         return 0;
@@ -113,13 +113,13 @@ s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
     if (enc == 0) {
         return 0;
     }
-    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4(this->unk8)), &out->encoding)) {
+    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &out->encoding)) {
         *outErr = 0x1006;
         return 0;
     }
     off++;
     s32 rem = frameSize - extra - 1;
-    s32 ver = (s32)func_0004B098(func_0004B9C0((void *)func_000499D4(this->unk8)));
+    s32 ver = (s32)func_0004B098(func_0004B9C0((void *)func_000499D4((s32) this->unk8)));
     s32 len = 0;
     u8 *p;
     switch (ver) {
@@ -218,7 +218,7 @@ s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
         *outErr = -1;
         return 0;
     }
-    s32 n = func_0004D1E4(this->unk4, off, rem, 0, out->data, outErr);
+    s32 n = func_0004D1E4((s32) this->unk4, off, rem, 0, out->data, outErr);
     if (n < 0) {
         delete out->data;
         return 0;
@@ -242,7 +242,7 @@ s32 Class_00060578::Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outEr
         *outErr = 0x1006;
         return 0;
     }
-    const char *tag = func_0004AF78(func_0004B9C0((void *)func_000499D4(this->unk8)));
+    const char *tag = func_0004AF78(func_0004B9C0((void *)func_000499D4((s32) this->unk8)));
     if (tag == 0) {
         *outErr = 0x10FF;
         return 0;
@@ -251,48 +251,48 @@ s32 Class_00060578::Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outEr
         return 0;
     }
     s32 frameSize = 0;
-    if (!func_0004B244((void *)func_000493E8(this->unkC), func_0004B9C0((void *)func_000499D4(this->unk8)), &frameSize)) {
+    if (!func_0004B244((void *)func_000493E8((s32) this->unkC), func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &frameSize)) {
         *outErr = 0x1006;
         return 0;
     }
     u8 extra = 0;
-    u16 flags = (((u8 *)func_000493E8(this->unkC))[8] << 8) + ((u8 *)func_000493E8(this->unkC))[9];
+    u16 flags = (((u8 *)func_000493E8((s32) this->unkC))[8] << 8) + ((u8 *)func_000493E8((s32) this->unkC))[9];
     u8 flag = 0;
-    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra = 1;
     }
-    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 1;
     }
-    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4((s32) this->unk8)) + extra;
     u8 *enc = (u8 *)func_0004D020(this->unk4, off, 1, 0, outErr);
     if (enc == 0) {
         return 0;
     }
     s32 encoding = 0xFF;
-    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4(this->unk8)), &encoding)) {
+    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &encoding)) {
         *outErr = 0x1006;
         return 0;
     }
     s32 rem = frameSize - extra - 1;
     off++;
     VStr4A3A8 mime;
-    s32 ver = (s32)func_0004B098(func_0004B9C0((void *)func_000499D4(this->unk8)));
+    s32 ver = (s32)func_0004B098(func_0004B9C0((void *)func_000499D4((s32) this->unk8)));
     s32 len = 0;
     u8 *p;
     switch (ver) {
@@ -401,7 +401,7 @@ Class_00060588::Class_00060588() {
     this->unkC = 0;
 }
 
-Class_00060588::Class_00060588(s32 arg1, s32 arg2, s32 arg3) {
+Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
     this->unk4 = arg1;
     this->unk8 = arg2;
     this->unkC = arg3;
@@ -419,7 +419,7 @@ s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
         *outErr = 0x1006;
         return 0;
     }
-    const char *tag = ((const char *(*)(s32, s32))func_0004ADA8)(id, func_0004B9C0((void *)func_000499D4(this->unk8)));
+    const char *tag = ((const char *(*)(s32, s32))func_0004ADA8)(id, func_0004B9C0((void *)func_000499D4((s32) this->unk8)));
     if (tag == 0) {
         *outErr = 0x1006;
         return 0;
@@ -428,40 +428,40 @@ s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
         return 0;
     }
     s32 frameSize = 0;
-    if (!func_0004B244((void *)func_000493E8(this->unkC), func_0004B9C0((void *)func_000499D4(this->unk8)), &frameSize)) {
+    if (!func_0004B244((void *)func_000493E8((s32) this->unkC), func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &frameSize)) {
         *outErr = 0x1006;
         return 0;
     }
     u8 extra = 0;
-    u16 flags = (((u8 *)func_000493E8(this->unkC))[8] << 8) + ((u8 *)func_000493E8(this->unkC))[9];
+    u16 flags = (((u8 *)func_000493E8((s32) this->unkC))[8] << 8) + ((u8 *)func_000493E8((s32) this->unkC))[9];
     u8 flag = 0;
-    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B2E0(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra = 1;
     }
-    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B3F8(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 1;
     }
-    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4(this->unk8)), &flag)) {
+    if (!func_0004B504(flags, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &flag)) {
         *outErr = 0x1006;
         return 0;
     }
     if (flag != 0) {
         extra += 4;
     }
-    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4(this->unk8)) + extra;
+    s32 off = func_000493F0((MusicMainObj *)this->unkC) + func_0004BAC8((void *)func_000499D4((s32) this->unk8)) + extra;
     u8 *enc = (u8 *)func_0004D020(this->unk4, off, 1, 0, outErr);
     if (enc == 0) {
         return 0;
     }
-    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4(this->unk8)), &out->encoding)) {
+    if (!func_0004B57C(*enc, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &out->encoding)) {
         *outErr = 0x1006;
         return 0;
     }
@@ -471,7 +471,7 @@ s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
     }
     u8 tmp[readLen + 2];
     off++;
-    s32 n = func_0004D1E4(this->unk4, off, readLen, 0, tmp, outErr);
+    s32 n = func_0004D1E4((s32) this->unk4, off, readLen, 0, tmp, outErr);
     if (n < 0) {
         return 0;
     }
@@ -481,7 +481,7 @@ s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
     }
     tmp[n] = 0;
     tmp[n + 1] = 0;
-    if (!func_0004B650(tmp, n + 2, id, func_0004B9C0((void *)func_000499D4(this->unk8)), &out->bufSize, out->buf)) {
+    if (!func_0004B650(tmp, n + 2, id, func_0004B9C0((void *)func_000499D4((s32) this->unk8)), &out->bufSize, out->buf)) {
         *outErr = 0x1006;
         return 0;
     }

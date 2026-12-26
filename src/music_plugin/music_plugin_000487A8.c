@@ -158,10 +158,10 @@ Class_0005FDD0::Class_0005FDD0() {
 Class_0005FDD0::~Class_0005FDD0() {
 }
 
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(0xFF) {
+Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
 }
 
-Class_0005FDF0::Class_0005FDF0(s32 arg1) : unk4(arg1), unk8(0xFF) {
+Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
 }
 
 Class_0005FDF0::~Class_0005FDF0() {
@@ -248,7 +248,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048E5C);
 Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
 
-Class_0005FE00::Class_0005FE00(s32 arg1, s32 arg2) {
+Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
     this->unk4 = arg1;
     this->unk8 = arg2;
 }
