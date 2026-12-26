@@ -2675,6 +2675,71 @@ typedef struct MsvDimPair {
     s32 unk1C;
 } MsvDimPair;
 
+#if FW_VERSION == 100 && defined(__cplusplus)
+/* the player sub-object (same class as Class_00043250_Sub of video_plugin) */
+struct MsvAvFilter {
+    u8 pad00[0x40];
+    Class_00048C70 *m40;
+    Class_00064B30 *m44;        /* audio output */
+    VideoPluginVt **sink;
+    MsvDemuxDev *f4C;
+    MsvEventSink *f50;
+    VidCallback *f54;           /* three of them */
+    CMutex mtx58;
+    volatile VidPlayState st60;
+    s32 m64;
+    volatile unsigned long m68;
+    s32 m6C;
+    volatile u32 m70;
+    u32 m74;
+    volatile bool m78;
+    u8 pad79[3];
+    volatile s32 m7C;
+    volatile u8 m80;
+    u8 m81;
+    bool m82;
+    volatile u8 m83;
+    s32 m84;
+    AvSyncOut m88;              /* taken from m40 */
+    AvPicNode m90;              /* copy of the picture shown last */
+    volatile s32 mC8;
+    volatile unsigned long mCC;
+    volatile long mD0;
+    volatile unsigned long mD4;
+    volatile s32 mD8;
+    volatile s32 mDC;
+    s32 mE0;
+    u8 padE4;
+    volatile u8 mE5;
+    u8 padE6[2];
+    volatile s32 mE8;
+    s32 mEC;
+    u32 mF0;
+    s32 mF4;
+    bool mF8;
+    u8 padF9[3];
+    s32 mFC;
+    u32 m100;
+    s32 m104;
+    bool m108;
+    u8 pad109[3];
+    volatile s32 m10C;
+    Cx_00064AD8 m110;
+    u8 pad11C[0x124 - 0x110 - sizeof(Cx_00064AD8)];
+    Cx_00064AD8 m124;
+    u8 pad130[0x190 - 0x124 - sizeof(Cx_00064AD8)];
+    u8 m190;
+    u8 pad191[0x724 - 0x191];
+    s32 Method_20180(VidFrame *out);
+    s32 Method_20B70(s32 mode, s32 a2, s32 a3);
+    void Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3);
+    void Method_20E74();
+    void Method_21024();
+    void Method_21184();
+    void Method_212D0(struct Arg_212D0 *arg);
+    void Method_213E4(struct Arg_213E4 *arg);
+};
+#else
 typedef struct MsvAvFilter {
     u8 base[PAF_BASE_SIZE];
     u8 pad00[0x10];
@@ -2703,14 +2768,8 @@ typedef struct MsvAvFilter {
     s32 unkB4;
     u8 padB8[0xC];
     s32 unkC4;
-#if FW_VERSION == 100 && defined(__cplusplus)
-    void Method_20D44(s32 arg1, MsvDimPair *pic, s32 arg3);
-    void Method_20E74();
-    void Method_21024();
-    void Method_21184();
-    void Method_212D0(struct Arg_212D0 *arg);
-#endif
 } MsvAvFilter;
+#endif
 
 typedef struct MsvWorkerA {
     u8 base[PAF_BASE_SIZE];
@@ -6120,7 +6179,7 @@ extern MsvObj19E38 *D_0004E4DC;
 #else
 extern s32 D_0004E4DC;
 #endif
-extern s32 D_0004E4F8;
+extern volatile s32 D_0004E4F8;
 extern s32 D_0004E510;
 extern s32 D_0004E514;
 extern s32 D_0004E518;

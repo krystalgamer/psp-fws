@@ -907,10 +907,13 @@ typedef struct Mp4PlaylistMgr {
 class MsvDemuxDev {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
+    virtual s32 v4(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32 *);
+    virtual void v8();
+    virtual s32 v24(s32, s32 *, u32 *);
     virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30();
+    virtual void v2C();
+    virtual s32 v30(s32, s32 *);
     virtual s32 v34(s32, s32 *, u32 *);
     virtual s32 v38();
     virtual void v3C();
@@ -972,18 +975,28 @@ typedef struct AvOutBlock {
     struct AvOutBlock *next;    /* 0x24 */
 } AvOutBlock;
 
+/* how a picture is played: 0 normal, 2 and 3 the two trick-play directions (AvFrameEvent.mode 0x10+ / 0x20+) */
+typedef enum AvTrickMode { AV_TRICK_NONE, AV_TRICK_1, AV_TRICK_2, AV_TRICK_3 } AvTrickMode;
+/* trick-play speed step, counted from 1 (only added to the mode base, never compared) */
+typedef enum AvTrickSpeed { AV_SPEED_0, AV_SPEED_1, AV_SPEED_2, AV_SPEED_3, AV_SPEED_4 } AvTrickSpeed;
+
 /* a decoded picture queued in the A/V sync object (video func_00028A28) */
 typedef struct AvPicNode {
     bool unk00;
     bool unk01;
-    void *unk04;
-    s32 unk08[2];
+    AvTrickMode unk04;
+    AvTrickSpeed unk08;
+    long unk0C;                 /* 1-4: how the previous stream ended */
     s32 unk10;
-    s32 unk14[2];
-    u32 unk1C;
+    s32 unk14;                  /* title */
+    s32 unk18;                  /* chapter table id */
+    u32 unk1C;                  /* time */
     s32 unk20;
-    s32 unk24;
-    s32 unk28[3];
+    s32 unk24;                  /* display time, in fields */
+    u16 width;
+    u16 height;
+    s32 unk2C;                  /* AvcDetail2 */
+    s32 unk30;                  /* index in the access unit */
     struct AvPicNode *next;     /* 0x34 */
 } AvPicNode;
 
@@ -1001,12 +1014,31 @@ typedef struct AvSyncOut {
     AvSyncNode *node;
 } AvSyncOut;
 
+#ifdef __cplusplus
+/* a registered callback: function, two arguments of its owner */
+struct VidCallback {
+    void (*fn)(s32, s32, void *);
+    s32 a4;
+    s32 a8;
+};
+/* what Method_37A98 hands to the caller; state: 0 = new picture, 1 = last one, 2 = nothing decoded, 3 = nothing due */
+enum VidFrameState { VID_FRAME_NEW, VID_FRAME_LAST, VID_FRAME_NONE, VID_FRAME_WAIT };
+struct VidFrame {
+    s32 unk00;                  /* AvPicNode.unk2C */
+    AvSyncNode *node;
+    long unk08;                 /* AvPicNode.unk30 */
+    VidFrameState state;
+};
+/* m60 of the player; 1 and 2 are the two paused states */
+enum VidPlayState { VID_PLAYING, VID_PAUSED_1, VID_PAUSED_2, VID_STOPPED };
+#endif
+
 /* what the sync object's observers are told about the head picture */
 typedef struct AvPicEvent {
     long unk00;                 /* AvPicNode.unk1C */
     s32 unk04;                  /* AvPicNode.unk24 */
     s32 unk08;                  /* AvPicNode.unk10 */
-    void *unk0C;                /* AvPicNode.unk04 */
+    AvTrickMode unk0C;          /* AvPicNode.unk04 */
     bool unk10;                 /* AvPicNode.unk00 */
 } AvPicEvent;
 

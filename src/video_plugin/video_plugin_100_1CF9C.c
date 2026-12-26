@@ -1199,7 +1199,7 @@ s32 func_0001FBAC(s32 arg0, s32 arg1) {
 }
 
 void func_0001FBD0(s32 arg0, s32 arg1) {
-    func_00037A98(arg0 + 0x40, arg1);
+    ((Class_00043250_Sub *)(arg0 + 0x40))->Method_37A98((VidFrame *)arg1);
 }
 
 void func_0001FBEC(s32 arg0) {
@@ -1698,10 +1698,11 @@ extern "C" void func_00020774(Class_00043250 *t, s32 mode) {
         break;
     case 2: {
         Class_00043250_Sub *s = t->sub40();
-        if (s->mE8 == mode) {
+        s32 repeat = s->mE8;
+        if (repeat == mode) {
             if (func_0003797C(s, &v) == 0)
                 t->v7(v, s->m10C, 0, 0, k);
-        } else if (s->mE8 == 3) {
+        } else if (repeat == 3) {
             if (func_0003797C(s, &v) == 0)
                 t->v6(v, t->m920, 0, 0, k);
         }

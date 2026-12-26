@@ -1296,6 +1296,70 @@ public:
     virtual void v23();
     virtual void v24();
 };
+#if FW_VERSION == 100
+struct Class_00043250_Sub {
+    u8 pad00[0x40];
+    Class_00043B98 *m40;
+    Class_00044F70 *m44;        /* audio output */
+    void **m48;
+    MsvDemuxDev *m4C;
+    MsvEventSink *f50;
+    VidCallback *f54;           /* three of them */
+    CMutex mtx58;
+    volatile VidPlayState m60;
+    s32 m64;
+    volatile unsigned long m68;
+    s32 m6C;
+    volatile u32 m70;
+    u32 m74;
+    volatile bool m78;
+    u8 pad79[3];
+    volatile s32 m7C;
+    volatile u8 m80;
+    u8 m81;
+    bool m82;
+    volatile u8 m83;
+    s32 m84;
+    AvSyncOut m88;              /* taken from m40 */
+    AvPicNode m90;              /* copy of the picture shown last */
+    volatile s32 mC8;
+    volatile unsigned long mCC;
+    volatile long mD0;
+    volatile unsigned long mD4;
+    volatile s32 mD8;
+    volatile s32 mDC;
+    s32 mE0;
+    u8 padE4;
+    volatile u8 mE5;
+    u8 padE6[2];
+    volatile s32 mE8;
+    s32 mEC;
+    u32 mF0;
+    s32 mF4;
+    bool mF8;
+    u8 padF9[3];
+    s32 mFC;
+    u32 m100;
+    s32 m104;
+    bool m108;
+    u8 pad109[3];
+    volatile s32 m10C;
+    Cx_00043A98 m110;
+    u8 pad11C[0x124 - 0x110 - sizeof(Cx_00043A98)];
+    Cx_00043A98 m124;
+    u8 pad130[0x190 - 0x124 - sizeof(Cx_00043A98)];
+    u8 m190;
+    u8 pad191[0x724 - 0x191];
+    s32 Method_37A98(VidFrame *out);
+    s32 Method_38488(s32 mode, s32 a2, s32 a3);
+    void Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3);
+    void Method_3878C();
+    void Method_3893C();
+    void Method_38A9C();
+    void Method_38BE8(struct Arg_38BE8 *arg);
+    void Method_38CFC(struct Arg_38CFC *arg);
+};
+#else
 struct Class_00043250_Sub {
     u8 pad00[0x44];
     s32 m44;
@@ -1349,15 +1413,8 @@ struct Class_00043250_Sub {
     u8 pad110[0x190 - 0x110];
     u8 m190;
     u8 pad191[0x724 - 0x191];
-#if FW_VERSION == 100 && defined(__cplusplus)
-    void Method_3865C(s32 arg1, Class_00043250_SubSrc *pic, s32 arg3);
-    void Method_3878C();
-    void Method_3893C();
-    void Method_38A9C();
-    void Method_38BE8(struct Arg_38BE8 *arg);
-    void Method_38CFC(struct Arg_38CFC *arg);
-#endif
 };
+#endif
 
 /* filled in by Class_00043250_Hdl::v9 */
 struct HdlInfo9 { s32 f0, f4, f8, fC, f10, f14; };
@@ -3712,7 +3769,7 @@ extern s32 D_0004637C;
 extern s32 D_00046380;
 extern s32 D_00046384;
 extern s32 D_00046388;
-extern s32 D_0004638C;
+extern volatile s32 D_0004638C;
 extern s32 D_000463A4;
 extern s32 D_000463B8;
 extern s32 D_000463BC;
@@ -5483,7 +5540,6 @@ s32 func_000378F0(Class_00043250_Sub *arg0);
 s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1);
 #endif
 s32 func_00037A4C(u8 *a);
-s32 func_00037A98(s32, s32);
 void func_000381FC(s32 **arg0);
 struct VidPlayerThread;
 s32 func_00038384(struct VidPlayerThread *a0);
@@ -5493,8 +5549,6 @@ s32 func_00038418(s32 arg0, s32 arg1);
 s32 func_00038444(s32 arg0, s32 arg1);
 s32 func_00038470(VideoStateObj *arg0, s32 arg1);
 s32 func_0003847C(VideoStateObj *arg0, s32 arg1);
-struct Obj38488;
-s32 func_00038488(struct Obj38488 *, s32, M2C_UNK, M2C_UNK);
 void func_00038E2C(s32 arg0);
 void func_00038E48(s32 arg0);
 #if FW_VERSION == 100

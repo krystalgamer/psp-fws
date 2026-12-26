@@ -40,6 +40,7 @@ extern s32 D_0004E4FC;
 extern s32 D_00049678;
 extern "C" s32 sceDisplayWaitVblankStart(void);
 extern "C" void func_00021ED0(s32);
+extern "C" s32 func_00022854(struct MsvDemuxWorker *);
 
 struct V4C_26E08 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -95,8 +96,8 @@ struct Obj26E08 {
 extern "C" void func_00026E08(struct Obj26E08 *obj) {
     while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
-        if ((*(volatile s32 *)&D_0004E4F8) & 0x80) {
-            (*(volatile s32 *)&D_0004E4F8) &= ~0x80;
+        if (D_0004E4F8 & 0x80) {
+            D_0004E4F8 &= ~0x80;
         }
         if (obj->f50 != NULL) {
             if (D_00049678 >= obj->f50->v8()) {
@@ -291,13 +292,13 @@ s32 func_0001FC0C(MsvAvFilter *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     temp_s4 = (s32) ((u8 *) arg0 + (PAF_BASE_SIZE + 0x20));
     func_000250D4((VideoStateObj *)(temp_s4));
-    temp_s0 = func_00020B70((s32) arg0, arg1, arg2, arg3);
+    temp_s0 = arg0->Method_20B70(arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = arg0->sink;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_v0))->fn14)(temp_v0, 0, arg0->unkB4);
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_v0))->fn14)(temp_v0, 0, arg0->mEC);
             temp_a0 = arg0->sink;
-            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, arg0->unkC4);
+            ((M2C_UNK (*)(void **, M2C_UNK, s32))((VideoPluginVt *)(*temp_a0))->fn14)(temp_a0, 1, arg0->mFC);
         }
     }
     func_000250F0((VideoStateObj *)(temp_s4));
@@ -451,23 +452,23 @@ extern "C" s32 func_0001FF88(s32 arg0) {
 }
 
 s32 func_0001FFBC(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk04;
     }
-    return arg0->f94;
+    return arg0->m90.unk04;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk08;
     }
-    return arg0->f98;
+    return arg0->m90.unk08;
 }
 
 #if FW_VERSION == 100
@@ -526,7 +527,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020064);
 
 s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1) {
     if (arg1 != NULL) {
-        *arg1 = arg0->unkA4;
+        *arg1 = arg0->mDC;
     }
     return 0;
 }
@@ -545,7 +546,241 @@ s32 func_00020134(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020134);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020180);
+// symbol: func_00020180
+
+/* choose the picture to show at this vblank; called once per frame by the owner */
+s32 MsvAvFilter::Method_20180(VidFrame *out) {
+    mtx58.Lock();
+    if (st60 == VID_STOPPED) {
+        out->unk00 = 0;
+        out->unk08 = 0;
+        if (m82) {
+            out->node = 0;
+            out->state = VID_FRAME_NONE;
+        } else {
+            out->state = VID_FRAME_WAIT;
+            out->node = m88.node;
+        }
+    } else if (m78) {
+        if (m7C == 3) {
+            mC8 = 0;
+            mD4 = m70 * 2;
+            if (m70 < m68) {
+                s32 left = m68 - m70;
+                if (left >= 0x5DE) {
+                    u32 n = (u32)left / m74 + 1;
+                    m7C &= ~2;
+                    m44->Method_21C34(n);
+                    out->state = VID_FRAME_WAIT;
+                    mtx58.Unlock();
+                    return 0;
+                }
+            } else {
+                s32 ahead = (m70 - m68) * 2;
+                if (ahead >= 0xBBC) {
+                    mC8 = (ahead + 0xBBB) / 0xBBB;
+                }
+            }
+            if (mC8 == 0 && st60 != VID_PAUSED_2 && st60 != VID_PAUSED_1) {
+                func_00021ED0((s32)m44);
+            }
+            m7C &= ~1;
+            if (st60 != VID_PAUSED_2 && st60 != VID_PAUSED_1) {
+                m7C &= ~2;
+            }
+            m40->Method_22930(&m88);
+            mCC = m68 * 2;
+            out->state = VID_FRAME_NEW;
+            out->node = m88.node;
+            mD0 = m88.pic->unk24;
+            out->unk00 = m88.pic->unk2C;
+            out->unk08 = m88.pic->unk30;
+            m82 = 0;
+            m78 = 0;
+            if (st60 == VID_PAUSED_2 || st60 == VID_PAUSED_1) {
+                m80 = 1;
+            }
+            Method_21184();
+            Method_21024();
+            if (mE8 == 2) {
+                Method_20B70(2, 0, 0);
+            }
+            m124.Method_247F4(0);
+            Method_20D44(6, m88.pic, 0);
+        } else {
+            /* same as for a stopped player */
+            out->unk00 = 0;
+            out->unk08 = 0;
+            if (m82) {
+                out->node = 0;
+                out->state = VID_FRAME_NONE;
+            } else {
+                out->node = m88.node;
+                out->state = VID_FRAME_WAIT;
+            }
+        }
+    } else if (st60 == VID_PAUSED_2 || st60 == VID_PAUSED_1) {
+        mD0 = 0;
+        if (m80) {
+            out->unk00 = 0;
+            out->node = m88.node;
+            out->unk08 = 0;
+            out->state = VID_FRAME_WAIT;
+        } else {
+            m7C &= ~1;
+            s32 r = m40->Method_22930(&m88);
+            if (r == 3) {
+                out->unk00 = 0;
+                out->node = m88.node;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            } else if (r == 0) {
+                mCC = m68 * 2;
+                out->unk00 = m88.pic->unk2C;
+                out->node = m88.node;
+                out->state = VID_FRAME_NEW;
+                out->unk08 = m88.pic->unk30;
+                Method_20E74();
+                if (m88.pic->unk04 == AV_TRICK_NONE) {
+                    m80 = 1;
+                    Method_20D44(6, m88.pic, 0);
+                }
+            } else {
+                out->unk00 = 0;
+                out->state = VID_FRAME_NONE;
+                out->node = 0;
+                out->unk08 = 0;
+            }
+        }
+        if (out->state == VID_FRAME_NEW && (m7C & 2) && m70 < m68 && m68 - m70 >= 0x5DE) {
+            m7C &= ~2;
+            m44->Method_21C34(1);
+        }
+    } else {
+        if (mC8 == 0 && mCC < mD4 && mD4 - mCC > (u32)(mD0 * 0xBBB)) {
+            if (mD0 != 0) {
+                mD0 = 0;
+                func_00022854((MsvDemuxWorker *)m40);
+            }
+        } else {
+            mCC += 0xBBB;
+        }
+        if (mD0 == 0) {
+            s32 r = m40->Method_22930(&m88);
+            if (r == 3) {
+                out->node = m88.node;
+                out->unk00 = 0;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            } else if (r == 0) {
+                mCC = m68 * 2;
+                mD0 = m88.pic->unk24;
+                out->node = m88.node;
+                out->unk00 = m88.pic->unk2C;
+                out->state = VID_FRAME_NEW;
+                out->unk08 = m88.pic->unk30;
+                Method_20E74();
+            } else {
+                out->state = VID_FRAME_NONE;
+                out->unk00 = 0;
+                out->node = 0;
+                out->unk08 = 0;
+            }
+        } else {
+            out->node = m88.node;
+            out->state = VID_FRAME_WAIT;
+            out->unk00 = 0;
+            out->unk08 = 0;
+        }
+    }
+    if (out->state == VID_FRAME_NEW) {
+        if (D_0004E4F8 == 0x10) {
+            D_0004E4F8 = 0;
+        }
+        if (m90.unk14 != 0 && (m90.unk04 != m88.pic->unk04 || m90.unk08 != m88.pic->unk08)) {
+            s32 ev;
+            m90 = *m88.pic;
+            switch (m90.unk0C) {
+                case 1:
+                    if (mE8 == 0) {
+                        st60 = VID_PAUSED_2;
+                        m80 = 1;
+                        if (m83) {
+                            m7C |= ~1;        /* sic: every other place clears the bit with &= ~1 */
+                        } else {
+                            func_00021BA8((s32)m44);
+                            m7C = 0;
+                        }
+                        m70 = 0;
+                        m90.unk0C = 0;
+                        mC8 = 0;
+                        m110.Method_247F4(2);
+                    } else {
+                        m110.Method_247F4(0);
+                    }
+                    ev = 0;
+                    break;
+                case 2:
+                    ev = 1;
+                    m110.Method_247F4(0);
+                    break;
+                case 3:
+                    ev = mE8 == 2 ? 3 : mE8 == 3 ? 4 : 6;
+                    m110.Method_247F4(0);
+                    break;
+                case 4:
+                    ev = mE8 == 2 ? 2 : mE8 == 3 ? 5 : 6;
+                    m110.Method_247F4(0);
+                    break;
+                default:
+                    ev = 6;
+                    break;
+            }
+            Method_20D44(ev, m88.pic, 0);
+        } else {
+            m90 = *m88.pic;
+        }
+        D_0004E500 += 0x57E4;
+        m81 = 1;
+        if (mE8 != 0 && mE8 != 1 && m108 && m100 <= m90.unk1C && m104 == m90.unk18) {
+            if (st60 != VID_PAUSED_2) {
+                st60 = VID_PAUSED_2;
+                m80 = 1;
+                m7C = 0;
+                func_00021BA8((s32)m44);
+                m70 = 0;
+                mC8 = 0;
+            }
+            m124.Method_247F4(1);
+        } else if (m88.pic->unk01) {
+            f4C->v5C();
+            s32 last = f4C->v4() - 1;
+            f4C->v60();
+            if (m88.pic->unk18 == last) {
+                VidCallback *cb;
+                if (f54 != 0 && (cb = &f54[1])->fn != 0) {
+                    s32 idx = m88.pic->unk14;
+                    cb->fn(1, cb->a8, &idx);
+                }
+                mE5 = 1;
+                st60 = VID_PAUSED_2;
+                m80 = 1;
+                Method_20D44(1, m88.pic, 0);
+            } else {
+                m78 = 1;
+            }
+        }
+        if (m88.pic->unk04 == AV_TRICK_3) {
+            out->state = VID_FRAME_LAST;
+        }
+    } else if (out->state == VID_FRAME_WAIT) {
+        D_0004E504 += 0x57E4;
+    }
+    D_0004E4FC += 0x57E4;
+    mtx58.Unlock();
+    return 0;
+}
+
 
 #if FW_VERSION == 100
 extern "C" s32 func_00022B60(s32);
@@ -602,72 +837,38 @@ s32 func_00020B64(VideoStateObj *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct V4C_20B70 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual s32 v1C(s32 *);
-    virtual void v20();
-    virtual s32 v24(s32, s32 *, s32 *);
-    virtual void v28(); virtual void v2C();
-    virtual s32 v30(s32, s32 *);
-    virtual s32 v34(s32, s32 *, s32 *);
-    virtual s32 v38();
-    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
-    virtual s32 v5C();
-    virtual s32 v60();
-};
+// symbol: func_00020B70
 
-struct Obj20B70 {
-    u8 pad0[0x4C];
-    V4C_20B70 *f4C;
-    u8 pad50[0xDC - 0x50];
-    volatile s32 fDC;
-    u8 padE0[8];
-    volatile s32 fE8;
-    s32 fEC;
-    s32 fF0;
-    s32 fF4;
-    bool fF8;
-    u8 padF9[3];
-    s32 fFC;
-    s32 f100;
-    s32 f104;
-    bool f108;
-    u8 pad109[3];
-    volatile s32 f10C;
-};
-
-s32 func_00020B70(struct Obj20B70 *obj, s32 mode, s32 a2, s32 a3) {
-    obj->fE8 = mode;
+s32 MsvAvFilter::Method_20B70(s32 mode, s32 a2, s32 a3) {
+    mE8 = mode;
     if (mode == 3) {
-        obj->f4C->v5C();
-        obj->fEC = a2;
-        obj->f4C->v24(a2, &obj->fF4, &obj->fF0);
-        obj->fF8 = true;
-        obj->fFC = a3;
-        obj->f4C->v24(a3, &obj->f104, &obj->f100);
-        obj->f108 = true;
-        obj->f4C->v60();
-        obj->f10C = 0;
+        f4C->v5C();
+        mEC = a2;
+        f4C->v24(a2, &mF4, &mF0);
+        mF8 = true;
+        mFC = a3;
+        f4C->v24(a3, &m104, &m100);
+        m108 = true;
+        f4C->v60();
+        m10C = 0;
     } else if (mode == 2) {
-        obj->f4C->v5C();
-        obj->f10C = obj->fDC;
-        obj->f4C->v30(obj->fDC, &obj->fEC);
-        obj->f4C->v34(obj->fDC, &obj->fF4, &obj->fF0);
-        obj->fF8 = true;
-        if (obj->f4C->v38() == obj->fDC) {
-            obj->f4C->v1C(&obj->fFC);
+        f4C->v5C();
+        m10C = mDC;
+        f4C->v30(mDC, &mEC);
+        f4C->v34(mDC, &mF4, &mF0);
+        mF8 = true;
+        if (f4C->v38() == mDC) {
+            f4C->v1C(&mFC);
         } else {
-            obj->f4C->v30(obj->fDC + 1, &obj->fFC);
+            f4C->v30(mDC + 1, &mFC);
         }
-        obj->fFC -= 0xBBB;
-        obj->f4C->v24(obj->fFC, &obj->f104, &obj->f100);
-        obj->f108 = true;
-        obj->f4C->v60();
+        mFC -= 0xBBB;
+        f4C->v24(mFC, &m104, &m100);
+        m108 = true;
+        f4C->v60();
     } else {
-        obj->fF8 = false;
-        obj->f108 = false;
+        mF8 = false;
+        m108 = false;
     }
     return 0;
 }
@@ -678,15 +879,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020B70);
 #if FW_VERSION == 100
 // symbol: func_00020D44
 
-void MsvAvFilter::Method_20D44(s32 arg1, MsvDimPair *pic, s32 arg3) {
+void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
     s32 mode = 0x40;
     switch (this->st60) {
     case 0:
-        if (this->fA4) {
-            if (this->f94 == 2) {
-                mode = this->f98 + 15;
-            } else if (this->f94 == 3) {
-                mode = this->f98 + 31;
+        if (this->m90.unk14) {
+            if (this->m90.unk04 == AV_TRICK_2) {
+                mode = this->m90.unk08 + 15;
+            } else if (this->m90.unk04 == AV_TRICK_3) {
+                mode = this->m90.unk08 + 31;
             } else {
                 mode = 1;
             }
@@ -708,7 +909,7 @@ void MsvAvFilter::Method_20D44(s32 arg1, MsvDimPair *pic, s32 arg3) {
     }
     if (this->f50 != NULL) {
         s32 unk04 = pic->unk14;
-        s32 frame = this->unkA4;
+        s32 frame = this->mDC;
         AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
         this->f4C->v5C();
         this->f4C->v28(pic->unk18, pic->unk1C, &event.time);
@@ -721,41 +922,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00020D44);
 #endif
 
 #if FW_VERSION == 100
-struct Cb_212D0 {
-    void (*fn)(s32, s32, void *);
-    s32 a4;
-    s32 a8;
-};
-struct Dev_21024 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30();
-    virtual s32 v34(s32, s32 *, u32 *);
-    virtual s32 v38();
-    virtual void v3C();
-    virtual s32 v40(s32, void **);
-    virtual void v44();
-    virtual s32 v48(s32);
-    virtual void v4C(); virtual void v50();
-    virtual s32 v54(s32, s32, void **);
-    virtual void v58();
-    virtual void v5C();
-    virtual s32 v60();
-};
-struct Sink_21184 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4();
-    virtual void v14(s32);
-};
-struct State_21024 {
-    u8 pad[0x18];
-    s32 f18;
-    u32 f1C;
-    s32 f20;
-    u32 f24;
-};
 struct Ent_21024 {
     s32 f0;
     u8 pad4[0xC];
@@ -779,79 +945,59 @@ struct Out_212D0 {
     s32 f24;
     s32 f28;
 };
-struct Obj_21024 {
-    u8 pad0[0x4C];
-    Dev_21024 *f4C;
-    Sink_21184 *f50;
-    Cb_212D0 *f54;
-    u8 pad58[8];
-    volatile s32 st60;
-    u8 pad64[0x24];
-    State_21024 *f88;
-    u8 pad8C[4];
-    State_21024 defState;
-    u8 padB8[0xDC - 0xB8];
-    volatile s32 fDC;
-    s32 fE0;
-    void Method_20E74();
-    void Method_21024();
-    void Method_21184();
-    void Method_212D0(Arg_212D0 *arg);
-};
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
-extern "C" void func_000213E4(struct Obj_213E4 *, struct Arg_213E4 *);
 void MsvAvFilter::Method_20E74() {
-    State_21024 *st = (State_21024 *) this->dimPtr;
-    if (st == 0) st = (State_21024 *) &this->pad54[4];
-    s32 id = st->f18;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
     this->f4C->v5C();
     s32 n = this->f4C->v48(id);
-    s32 i = this->fE0;
+    s32 i = this->mE0;
     if (i < n) do {
         Ent_21024 *ent;
-        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
+        u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
         if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
             if (__builtin_expect(ent->f10 >= lim, 0)) {
-                this->fE0 = i;
+                this->mE0 = i;
                 break;
             }
             if (ent->f0 == 5) {
-                this->unkA4++;
+                this->mDC++;
                 if (this->f50 != NULL) {
-                    this->f50->v14(this->unkA4);
+                    this->f50->v14(this->mDC);
                 }
                 this->Method_212D0((Arg_212D0 *)ent);
             } else if (__builtin_expect(ent->f0 == 0x10, 1)) {
-                func_000213E4((Obj_213E4 *)this, (Arg_213E4 *)ent);
+                this->Method_213E4((Arg_213E4 *)ent);
             }
         }
         i++;
     } while (i < n);
     if (i == n) {
-        this->fE0 = 0x7FFFFFFF;
+        this->mE0 = 0x7FFFFFFF;
     }
     this->f4C->v60();
 }
 
 void MsvAvFilter::Method_21024() {
-    State_21024 *st = (State_21024 *) this->dimPtr;
-    if (st == 0) st = (State_21024 *) &this->pad54[4];
-    s32 id = st->f18;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
     this->f4C->v5C();
     s32 i = 0;
     s32 n = this->f4C->v48(id);
     while (i < n) {
         Ent_21024 *ent;
-        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
+        u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2;
         if (__builtin_expect(this->f4C->v54(id, i, (void **)&ent) == 0, 0)) {
-            if (ent->f10 >= st->f1C) {
+            if (ent->f10 >= st->unk1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
-                        func_000213E4((Obj_213E4 *)this, (Arg_213E4 *)ent);
+                        this->Method_213E4((Arg_213E4 *)ent);
                     }
                 } else {
-                    this->fE0 = i;
+                    this->mE0 = i;
                     break;
                 }
             }
@@ -859,27 +1005,27 @@ void MsvAvFilter::Method_21024() {
         i++;
     }
     if (i == n) {
-        this->fE0 = 0x7FFFFFFF;
+        this->mE0 = 0x7FFFFFFF;
     }
     this->f4C->v60();
 }
 
 void MsvAvFilter::Method_21184() {
-    State_21024 *st = (State_21024 *) this->dimPtr;
-    if (st == 0) st = (State_21024 *) &this->pad54[4];
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
     this->f4C->v5C();
     s32 n = this->f4C->v38();
     for (; __builtin_expect(n != 0, 1); n--) {
         s32 a;
         u32 b;
         if (__builtin_expect(this->f4C->v34(n, &a, &b) == 0, 0)) {
-            if (a == st->f18 && st->f1C >= b) {
-                if (this->unkA4 != n) {
+            if (a == st->unk18 && st->unk1C >= b) {
+                if (this->mDC != n) {
                     void *info;
-                    this->unkA4 = n;
-                    this->f4C->v40(this->unkA4, &info);
+                    this->mDC = n;
+                    this->f4C->v40(this->mDC, &info);
                     if (this->f50 != 0) {
-                        this->f50->v14(this->unkA4);
+                        this->f50->v14(this->mDC);
                     }
                     this->Method_212D0((Arg_212D0 *)info);
                 }
@@ -888,20 +1034,20 @@ void MsvAvFilter::Method_21184() {
             }
         }
     }
-    this->unkA4 = 1;
+    this->mDC = 1;
     this->f4C->v60();
 }
 
 void MsvAvFilter::Method_212D0(Arg_212D0 *arg) {
-    Cb_212D0 *cb = &((Cb_212D0 *) this->f54)[0];
+    VidCallback *cb = &this->f54[0];
     if (cb->fn == 0) return;
     Out_212D0 out;
     out.f0 = arg->f18;
     this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = this->unkA4;
-    out.f24 = (this->st60 == 2);
+    out.f20 = this->mDC;
+    out.f24 = (this->st60 == VID_PAUSED_2);
     switch (this->st60) {
         case 0: out.f28 = D_00049668[func_0001FFBC(this)]; break;
         case 1: out.f28 = 1; break;
@@ -921,19 +1067,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_00021184);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F468", func_000212D0);
 #endif
 
-struct Cb_213E4 {
-    void (*fn)(s32, s32, void *);
-    s32 a4;
-    s32 a8;
-};
-
-struct Dev_213E4 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-};
-
 struct Arg_213E4 {
     s32 f0;
     s32 f4;
@@ -943,16 +1076,6 @@ struct Arg_213E4 {
     s32 f14;
     s32 f18;
     char name[0x18];
-};
-
-struct Obj_213E4 {
-    u8 pad0[0x4C];
-    Dev_213E4 *f4C;
-    void *f50;
-    Cb_213E4 *f54;
-    u8 pad58[8];
-    volatile long st60;
-    void NotifyEvent(Arg_213E4 *arg);
 };
 
 struct Out_213E4 {
@@ -968,15 +1091,14 @@ struct Out_213E4 {
 extern "C" s32 D_00049668[];
 extern "C" void sce_paf_private_strncpy(char *, const char *, s32);
 
-void Obj_213E4::NotifyEvent(Arg_213E4 *arg) {
-    Obj_213E4 *self = this;
-    Cb_213E4 *cb = &self->f54[2];
+void MsvAvFilter::Method_213E4(Arg_213E4 *arg) {
+    VidCallback *cb = &this->f54[2];
     if (cb->fn == 0) {
         return;
     }
     Out_213E4 out;
     out.f0 = arg->f18;
-    self->f4C->v28(arg->f8, arg->f10, &out.f4);
+    this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) {
         out.name[arg->f4] = 0;
@@ -984,10 +1106,10 @@ void Obj_213E4::NotifyEvent(Arg_213E4 *arg) {
     s32 f14 = arg->f14;
     out.f20 = ((u8 *)&arg->f14)[1];
     out.f24 = f14 & 0xFF;
-    out.f28 = (self->st60 == 2);
-    switch (self->st60) {
+    out.f28 = (this->st60 == VID_PAUSED_2);
+    switch (this->st60) {
         case 0:
-            out.f2C = D_00049668[func_0001FFBC((MsvAvFilter *) self)];
+            out.f2C = D_00049668[func_0001FFBC(this)];
             break;
         case 1:
             out.f2C = 1;

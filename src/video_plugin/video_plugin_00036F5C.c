@@ -80,8 +80,8 @@ struct Obj36F70 {
 extern "C" void func_00036F70(struct Obj36F70 *obj) {
     while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
-        if ((*(volatile s32 *)&D_0004638C) & 0x80) {
-            (*(volatile s32 *)&D_0004638C) &= ~0x80;
+        if (D_0004638C & 0x80) {
+            D_0004638C &= ~0x80;
         }
         if (obj->f50 != NULL) {
             if (D_000459F8 >= obj->f50->v8()) {
@@ -285,7 +285,7 @@ s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3
 
     temp_s4 = (VideoStateObj *) &arg0->mtx58;
     func_0002C600(temp_s4);
-    temp_s0 = func_00038488((Obj38488 *)arg0, arg1, arg2, arg3);
+    temp_s0 = arg0->Method_38488(arg1, arg2, arg3);
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = arg0->m48;
@@ -340,11 +340,11 @@ extern "C" s32 func_00037684(Class_00043250_Sub *o) {
         } else {
             o->m80 = 0;
             o->m7C = 1;
-            func_000363C8(o->m44);
+            func_000363C8((s32)o->m44);
             o->m70 = 0;
             o->mC8 = 0;
         }
-        o->m60 = 2;
+        o->m60 = VID_PAUSED_2;
     }
     o->mtx58.Unlock();
     return r;
@@ -364,15 +364,15 @@ extern "C" s32 func_0003772C(Class_00043250_Sub *o) {
         case 1:
             break;
         case 2:
-            o->m60 = 1;
+            o->m60 = VID_PAUSED_1;
         z:
             o->mD8 = 0;
             break;
         case 0:
-            o->m60 = 1;
+            o->m60 = VID_PAUSED_1;
             o->m80 = 0;
             o->m7C = 1;
-            func_000363C8(o->m44);
+            func_000363C8((s32)o->m44);
             o->m70 = 0;
             o->mC8 = 0;
             goto z;
@@ -392,19 +392,19 @@ extern "C" s32 func_000377DC(Class_00043250_Sub *o, u8 flag) {
     if (o->mE5 != 0 && flag == 0) {
         r = 2;
     } else if (o->mE5 != 0 && flag != 0) {
-        if (o->m60 == 2)
-            o->m60 = 0;
+        if (o->m60 == VID_PAUSED_2)
+            o->m60 = VID_PLAYING;
     } else {
         switch (o->m60) {
         case 0:
             break;
         case 1:
             o->m78 = 1;
-            o->m60 = 0;
+            o->m60 = VID_PLAYING;
             break;
         case 2:
             o->m78 = 1;
-            o->m60 = 0;
+            o->m60 = VID_PLAYING;
             break;
         }
     }
@@ -423,31 +423,31 @@ extern "C" s32 func_000378A0(s32 arg0) {
 }
 
 s32 func_000378D4(Class_00043250_Sub *arg0) {
-    Class_00043250_SubSrc *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->m88;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
-        return temp_v0->m04;
+        return temp_v0->unk04;
     }
-    return arg0->m94;
+    return arg0->m90.unk04;
 }
 
 s32 func_000378F0(Class_00043250_Sub *arg0) {
-    Class_00043250_SubSrc *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->m88;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
-        return temp_v0->m08;
+        return temp_v0->unk08;
     }
-    return arg0->m98;
+    return arg0->m90.unk08;
 }
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
-    if (o->m88 != 0) {
-        o->m4C->v28(o->m88->m18, o->m88->m1C, out);
-    } else if (o->mA8 != 0) {
-        o->m4C->v28(o->mA8, o->mAC, out);
+    if (o->m88.pic != 0) {
+        o->m4C->v28(o->m88.pic->unk18, o->m88.pic->unk1C, out);
+    } else if (o->m90.unk18 != 0) {
+        o->m4C->v28(o->m90.unk18, o->m90.unk1C, out);
     } else {
         *out = 0;
     }
@@ -490,7 +490,241 @@ s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1) {
 
 s32 func_00037A4C(u8 *a) { u8 *p = a + 0x58; ((void (*)(u8 *))func_0002C600)(p); a[0x78] = 1; *(s32 *)(a + 0x7C) = 0; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A98);
+// symbol: func_00037A98
+
+/* choose the picture to show at this vblank; called once per frame by the owner */
+s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
+    mtx58.Lock();
+    if (m60 == VID_STOPPED) {
+        out->unk00 = 0;
+        out->unk08 = 0;
+        if (m82) {
+            out->node = 0;
+            out->state = VID_FRAME_NONE;
+        } else {
+            out->state = VID_FRAME_WAIT;
+            out->node = m88.node;
+        }
+    } else if (m78) {
+        if (m7C == 3) {
+            mC8 = 0;
+            mD4 = m70 * 2;
+            if (m70 < m68) {
+                s32 left = m68 - m70;
+                if (left >= 0x5DE) {
+                    u32 n = (u32)left / m74 + 1;
+                    m7C &= ~2;
+                    m44->Method_36454(n);
+                    out->state = VID_FRAME_WAIT;
+                    mtx58.Unlock();
+                    return 0;
+                }
+            } else {
+                s32 ahead = (m70 - m68) * 2;
+                if (ahead >= 0xBBC) {
+                    mC8 = (ahead + 0xBBB) / 0xBBB;
+                }
+            }
+            if (mC8 == 0 && m60 != VID_PAUSED_2 && m60 != VID_PAUSED_1) {
+                func_000366F0((s32)m44);
+            }
+            m7C &= ~1;
+            if (m60 != VID_PAUSED_2 && m60 != VID_PAUSED_1) {
+                m7C &= ~2;
+            }
+            m40->Method_28DB0(&m88);
+            mCC = m68 * 2;
+            out->state = VID_FRAME_NEW;
+            out->node = m88.node;
+            mD0 = m88.pic->unk24;
+            out->unk00 = m88.pic->unk2C;
+            out->unk08 = m88.pic->unk30;
+            m82 = 0;
+            m78 = 0;
+            if (m60 == VID_PAUSED_2 || m60 == VID_PAUSED_1) {
+                m80 = 1;
+            }
+            Method_38A9C();
+            Method_3893C();
+            if (mE8 == 2) {
+                Method_38488(2, 0, 0);
+            }
+            m124.Method_2BF9C(0);
+            Method_3865C(6, m88.pic, 0);
+        } else {
+            /* same as for a stopped player */
+            out->unk00 = 0;
+            out->unk08 = 0;
+            if (m82) {
+                out->node = 0;
+                out->state = VID_FRAME_NONE;
+            } else {
+                out->node = m88.node;
+                out->state = VID_FRAME_WAIT;
+            }
+        }
+    } else if (m60 == VID_PAUSED_2 || m60 == VID_PAUSED_1) {
+        mD0 = 0;
+        if (m80) {
+            out->unk00 = 0;
+            out->node = m88.node;
+            out->unk08 = 0;
+            out->state = VID_FRAME_WAIT;
+        } else {
+            m7C &= ~1;
+            s32 r = m40->Method_28DB0(&m88);
+            if (r == 3) {
+                out->unk00 = 0;
+                out->node = m88.node;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            } else if (r == 0) {
+                mCC = m68 * 2;
+                out->unk00 = m88.pic->unk2C;
+                out->node = m88.node;
+                out->state = VID_FRAME_NEW;
+                out->unk08 = m88.pic->unk30;
+                Method_3878C();
+                if (m88.pic->unk04 == AV_TRICK_NONE) {
+                    m80 = 1;
+                    Method_3865C(6, m88.pic, 0);
+                }
+            } else {
+                out->unk00 = 0;
+                out->state = VID_FRAME_NONE;
+                out->node = 0;
+                out->unk08 = 0;
+            }
+        }
+        if (out->state == VID_FRAME_NEW && (m7C & 2) && m70 < m68 && m68 - m70 >= 0x5DE) {
+            m7C &= ~2;
+            m44->Method_36454(1);
+        }
+    } else {
+        if (mC8 == 0 && mCC < mD4 && mD4 - mCC > (u32)(mD0 * 0xBBB)) {
+            if (mD0 != 0) {
+                mD0 = 0;
+                func_00028CD4((u8 *)m40);
+            }
+        } else {
+            mCC += 0xBBB;
+        }
+        if (mD0 == 0) {
+            s32 r = m40->Method_28DB0(&m88);
+            if (r == 3) {
+                out->node = m88.node;
+                out->unk00 = 0;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            } else if (r == 0) {
+                mCC = m68 * 2;
+                mD0 = m88.pic->unk24;
+                out->node = m88.node;
+                out->unk00 = m88.pic->unk2C;
+                out->state = VID_FRAME_NEW;
+                out->unk08 = m88.pic->unk30;
+                Method_3878C();
+            } else {
+                out->state = VID_FRAME_NONE;
+                out->unk00 = 0;
+                out->node = 0;
+                out->unk08 = 0;
+            }
+        } else {
+            out->node = m88.node;
+            out->state = VID_FRAME_WAIT;
+            out->unk00 = 0;
+            out->unk08 = 0;
+        }
+    }
+    if (out->state == VID_FRAME_NEW) {
+        if (D_0004638C == 0x10) {
+            D_0004638C = 0;
+        }
+        if (m90.unk14 != 0 && (m90.unk04 != m88.pic->unk04 || m90.unk08 != m88.pic->unk08)) {
+            s32 ev;
+            m90 = *m88.pic;
+            switch (m90.unk0C) {
+                case 1:
+                    if (mE8 == 0) {
+                        m60 = VID_PAUSED_2;
+                        m80 = 1;
+                        if (m83) {
+                            m7C |= ~1;        /* sic: every other place clears the bit with &= ~1 */
+                        } else {
+                            func_000363C8((s32)m44);
+                            m7C = 0;
+                        }
+                        m70 = 0;
+                        m90.unk0C = 0;
+                        mC8 = 0;
+                        m110.Method_2BF9C(2);
+                    } else {
+                        m110.Method_2BF9C(0);
+                    }
+                    ev = 0;
+                    break;
+                case 2:
+                    ev = 1;
+                    m110.Method_2BF9C(0);
+                    break;
+                case 3:
+                    ev = mE8 == 2 ? 3 : mE8 == 3 ? 4 : 6;
+                    m110.Method_2BF9C(0);
+                    break;
+                case 4:
+                    ev = mE8 == 2 ? 2 : mE8 == 3 ? 5 : 6;
+                    m110.Method_2BF9C(0);
+                    break;
+                default:
+                    ev = 6;
+                    break;
+            }
+            Method_3865C(ev, m88.pic, 0);
+        } else {
+            m90 = *m88.pic;
+        }
+        D_00046394 += 0x57E4;
+        m81 = 1;
+        if (mE8 != 0 && mE8 != 1 && m108 && m100 <= m90.unk1C && m104 == m90.unk18) {
+            if (m60 != VID_PAUSED_2) {
+                m60 = VID_PAUSED_2;
+                m80 = 1;
+                m7C = 0;
+                func_000363C8((s32)m44);
+                m70 = 0;
+                mC8 = 0;
+            }
+            m124.Method_2BF9C(1);
+        } else if (m88.pic->unk01) {
+            m4C->v5C();
+            s32 last = m4C->v4() - 1;
+            m4C->v60();
+            if (m88.pic->unk18 == last) {
+                VidCallback *cb;
+                if (f54 != 0 && (cb = &f54[1])->fn != 0) {
+                    s32 idx = m88.pic->unk14;
+                    cb->fn(1, cb->a8, &idx);
+                }
+                mE5 = 1;
+                m60 = VID_PAUSED_2;
+                m80 = 1;
+                Method_3865C(1, m88.pic, 0);
+            } else {
+                m78 = 1;
+            }
+        }
+        if (m88.pic->unk04 == AV_TRICK_3) {
+            out->state = VID_FRAME_LAST;
+        }
+    } else if (out->state == VID_FRAME_WAIT) {
+        D_00046398 += 0x57E4;
+    }
+    D_00046390 += 0x57E4;
+    mtx58.Unlock();
+    return 0;
+}
+
 
 #if FW_VERSION == 100
 extern "C" s32 func_00028FE0(s32 *);
@@ -548,73 +782,36 @@ s32 func_0003847C(VideoStateObj *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct V4C_38488 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual s32 v1C(s32 *);
-    virtual void v20();
-    virtual s32 v24(s32, s32 *, s32 *);
-    virtual void v28(); virtual void v2C();
-    virtual s32 v30(s32, s32 *);
-    virtual s32 v34(s32, s32 *, s32 *);
-    virtual s32 v38();
-    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
-    virtual s32 v5C();
-    virtual s32 v60();
-};
-
-struct Obj38488 {
-    u8 pad0[0x4C];
-    V4C_38488 *f4C;
-    u8 pad50[0xDC - 0x50];
-    volatile s32 fDC;
-    u8 padE0[8];
-    volatile s32 fE8;
-    s32 fEC;
-    s32 fF0;
-    s32 fF4;
-    bool fF8;
-    u8 padF9[3];
-    s32 fFC;
-    s32 f100;
-    s32 f104;
-    bool f108;
-    u8 pad109[3];
-    volatile s32 f10C;
-    s32 Method_38488(s32 mode, s32 a2, s32 a3);
-};
-
-s32 Obj38488::Method_38488(s32 mode, s32 a2, s32 a3) {
-    this->fE8 = mode;
+s32 Class_00043250_Sub::Method_38488(s32 mode, s32 a2, s32 a3) {
+    this->mE8 = mode;
     if (mode == 3) {
-        this->f4C->v5C();
-        this->fEC = a2;
-        this->f4C->v24(a2, &this->fF4, &this->fF0);
-        this->fF8 = true;
-        this->fFC = a3;
-        this->f4C->v24(a3, &this->f104, &this->f100);
-        this->f108 = true;
-        this->f4C->v60();
-        this->f10C = 0;
+        this->m4C->v5C();
+        this->mEC = a2;
+        this->m4C->v24(a2, &this->mF4, &this->mF0);
+        this->mF8 = true;
+        this->mFC = a3;
+        this->m4C->v24(a3, &this->m104, &this->m100);
+        this->m108 = true;
+        this->m4C->v60();
+        this->m10C = 0;
     } else if (mode == 2) {
-        this->f4C->v5C();
-        this->f10C = this->fDC;
-        this->f4C->v30(this->fDC, &this->fEC);
-        this->f4C->v34(this->fDC, &this->fF4, &this->fF0);
-        this->fF8 = true;
-        if (this->f4C->v38() == this->fDC) {
-            this->f4C->v1C(&this->fFC);
+        this->m4C->v5C();
+        this->m10C = this->mDC;
+        this->m4C->v30(this->mDC, &this->mEC);
+        this->m4C->v34(this->mDC, &this->mF4, &this->mF0);
+        this->mF8 = true;
+        if (this->m4C->v38() == this->mDC) {
+            this->m4C->v1C(&this->mFC);
         } else {
-            this->f4C->v30(this->fDC + 1, &this->fFC);
+            this->m4C->v30(this->mDC + 1, &this->mFC);
         }
-        this->fFC -= 0xBBB;
-        this->f4C->v24(this->fFC, &this->f104, &this->f100);
-        this->f108 = true;
-        this->f4C->v60();
+        this->mFC -= 0xBBB;
+        this->m4C->v24(this->mFC, &this->m104, &this->m100);
+        this->m108 = true;
+        this->m4C->v60();
     } else {
-        this->fF8 = false;
-        this->f108 = false;
+        this->mF8 = false;
+        this->m108 = false;
     }
     return 0;
 }
@@ -625,15 +822,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038488);
 #if FW_VERSION == 100
 // symbol: func_0003865C
 
-void Class_00043250_Sub::Method_3865C(s32 arg1, Class_00043250_SubSrc *pic, s32 arg3) {
+void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
     s32 mode = 0x40;
     switch (this->m60) {
     case 0:
-        if (this->mA4) {
-            if (this->m94 == 2) {
-                mode = this->m98 + 15;
-            } else if (this->m94 == 3) {
-                mode = this->m98 + 31;
+        if (this->m90.unk14) {
+            if (this->m90.unk04 == AV_TRICK_2) {
+                mode = this->m90.unk08 + 15;
+            } else if (this->m90.unk04 == AV_TRICK_3) {
+                mode = this->m90.unk08 + 31;
             } else {
                 mode = 1;
             }
@@ -654,11 +851,11 @@ void Class_00043250_Sub::Method_3865C(s32 arg1, Class_00043250_SubSrc *pic, s32 
         break;
     }
     if (this->f50 != NULL) {
-        s32 unk04 = pic->m14;
+        s32 unk04 = pic->unk14;
         s32 frame = this->mDC;
         AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
         this->m4C->v5C();
-        this->m4C->v28(pic->m18, pic->m1C, &event.time);
+        this->m4C->v28(pic->unk18, pic->unk1C, &event.time);
         this->m4C->v60();
         this->f50->v3(&event);
     }
@@ -668,41 +865,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003865C);
 #endif
 
 #if FW_VERSION == 100
-struct Cb_38BE8 {
-    void (*fn)(s32, s32, void *);
-    s32 a4;
-    s32 a8;
-};
-struct Dev_3893C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30();
-    virtual s32 v34(s32, s32 *, u32 *);
-    virtual s32 v38();
-    virtual void v3C();
-    virtual s32 v40(s32, void **);
-    virtual void v44();
-    virtual s32 v48(s32);
-    virtual void v4C(); virtual void v50();
-    virtual s32 v54(s32, s32, void **);
-    virtual void v58();
-    virtual void v5C();
-    virtual s32 v60();
-};
-struct Sink_38A9C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4();
-    virtual void v14(s32);
-};
-struct State_3893C {
-    u8 pad[0x18];
-    s32 f18;
-    u32 f1C;
-    s32 f20;
-    u32 f24;
-};
 struct Ent_3893C {
     s32 f0;
     u8 pad4[0xC];
@@ -726,36 +888,17 @@ struct Out_38BE8 {
     s32 f24;
     s32 f28;
 };
-struct Obj_3893C {
-    u8 pad0[0x4C];
-    Dev_3893C *f4C;
-    Sink_38A9C *f50;
-    Cb_38BE8 *f54;
-    u8 pad58[8];
-    volatile s32 st60;
-    u8 pad64[0x24];
-    State_3893C *f88;
-    u8 pad8C[4];
-    State_3893C defState;
-    u8 padB8[0xDC - 0xB8];
-    volatile s32 fDC;
-    s32 fE0;
-    void Method_3878C();
-    void Method_3893C();
-    void Method_38A9C();
-    void Method_38BE8(Arg_38BE8 *arg);
-};
 extern "C" s32 D_000459E8[];
 void Class_00043250_Sub::Method_3878C() {
-    State_3893C *st = (State_3893C *) this->m88;
-    if (st == 0) st = (State_3893C *) &this->pad8C[4];
-    s32 id = st->f18;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
     this->m4C->v5C();
     s32 n = this->m4C->v48(id);
     s32 i = this->mE0;
     if (i < n) do {
         Ent_3893C *ent;
-        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2 - 1;
+        u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
         if (__builtin_expect(this->m4C->v54(id, i, (void **)&ent) == 0, 0)) {
             if (__builtin_expect(ent->f10 >= lim, 0)) {
                 this->mE0 = i;
@@ -780,17 +923,17 @@ void Class_00043250_Sub::Method_3878C() {
 }
 
 void Class_00043250_Sub::Method_3893C() {
-    State_3893C *st = (State_3893C *) this->m88;
-    if (st == 0) st = (State_3893C *) &this->pad8C[4];
-    s32 id = st->f18;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
     this->m4C->v5C();
     s32 i = 0;
     s32 n = this->m4C->v48(id);
     while (i < n) {
         Ent_3893C *ent;
-        u32 lim = st->f1C + (st->f24 * 0xBBB) / 2;
+        u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2;
         if (__builtin_expect(this->m4C->v54(id, i, (void **)&ent) == 0, 0)) {
-            if (ent->f10 >= st->f1C) {
+            if (ent->f10 >= st->unk1C) {
                 if (ent->f10 < lim) {
                     if (ent->f0 == 0x10) {
                         this->Method_38CFC((Arg_38CFC *)ent);
@@ -810,15 +953,15 @@ void Class_00043250_Sub::Method_3893C() {
 }
 
 void Class_00043250_Sub::Method_38A9C() {
-    State_3893C *st = (State_3893C *) this->m88;
-    if (st == 0) st = (State_3893C *) &this->pad8C[4];
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
     this->m4C->v5C();
     s32 n = this->m4C->v38();
     for (; __builtin_expect(n != 0, 1); n--) {
         s32 a;
         u32 b;
         if (__builtin_expect(this->m4C->v34(n, &a, &b) == 0, 0)) {
-            if (a == st->f18 && st->f1C >= b) {
+            if (a == st->unk18 && st->unk1C >= b) {
                 if (this->mDC != n) {
                     void *info;
                     this->mDC = n;
@@ -838,7 +981,7 @@ void Class_00043250_Sub::Method_38A9C() {
 }
 
 void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
-    Cb_38BE8 *cb = &((Cb_38BE8 *) this->f54)[0];
+    VidCallback *cb = &this->f54[0];
     if (cb->fn == 0) return;
     Out_38BE8 out;
     out.f0 = arg->f18;
@@ -846,7 +989,7 @@ void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
     sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
     out.f20 = this->mDC;
-    out.f24 = (this->m60 == 2);
+    out.f24 = (this->m60 == VID_PAUSED_2);
     switch (this->m60) {
         case 0: out.f28 = D_000459E8[func_000378D4(this)]; break;
         case 1: out.f28 = 1; break;
@@ -866,19 +1009,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038A9C);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
 #endif
 
-struct Cb_38CFC {
-    void (*fn)(s32, s32, void *);
-    s32 a4;
-    s32 a8;
-};
-
-struct Dev_38CFC {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-};
-
 struct Arg_38CFC {
     s32 f0;
     s32 f4;
@@ -888,16 +1018,6 @@ struct Arg_38CFC {
     s32 f14;
     s32 f18;
     char name[0x18];
-};
-
-struct Obj_38CFC {
-    u8 pad0[0x4C];
-    Dev_38CFC *f4C;
-    void *f50;
-    Cb_38CFC *f54;
-    u8 pad58[8];
-    volatile long st60;
-    void Method_38CFC(Arg_38CFC *arg);
 };
 
 struct Out_38CFC {
@@ -914,13 +1034,13 @@ extern "C" s32 func_000378D4(Class_00043250_Sub *);
 extern "C" s32 D_000459E8[];
 
 void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
-    Cb_38CFC *cb = &((Cb_38CFC *) this->f54)[2];
+    VidCallback *cb = &this->f54[2];
     if (cb->fn == 0) {
         return;
     }
     Out_38CFC out;
     out.f0 = arg->f18;
-    ((Dev_38CFC *) this->m4C)->v28(arg->f8, arg->f10, &out.f4);
+    this->m4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
     if (arg->f4 < 0x18) {
         out.name[arg->f4] = 0;
@@ -928,7 +1048,7 @@ void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
     s32 f14 = arg->f14;
     out.f20 = ((u8 *)&arg->f14)[1];
     out.f24 = f14 & 0xFF;
-    out.f28 = (this->m60 == 2);
+    out.f28 = (this->m60 == VID_PAUSED_2);
     switch (this->m60) {
         case 0:
             out.f2C = D_000459E8[func_000378D4(this)];
