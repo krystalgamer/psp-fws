@@ -4,6 +4,7 @@
 /* cflags[100,103]: -O2 -ffunction-sections */
 /* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
+/* data-align: 16 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
@@ -19,24 +20,6 @@ void func_00028A14(s32 arg0) {
 void func_00028A20(s32 arg0) {
 
 }
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043A60);
-
-
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043A98);
-
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043AA0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043AB0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043AC0);
-
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043AD0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043ADC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B00);
 
