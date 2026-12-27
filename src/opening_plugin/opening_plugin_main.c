@@ -1,11 +1,11 @@
 /* lang: c++ */
-/* cflags[100,102,103,150]: -O2 -ffunction-sections */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 __asm__(".section .rodata.cst4,\"a\",@progbits\n.previous");
 #endif
 
@@ -110,7 +110,7 @@ void func_00000258(paf::PhModel *model) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 void func_000002AC(const char *moviePath, const char *anim) {
     paf::PhWidget *root;
 
@@ -132,7 +132,7 @@ void func_000002AC(const char *moviePath, const char *anim) {
 #if FW_VERSION >= 103
     sceKernelPowerLock(0);
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
     {
         paf::View *impose = paf::View::Find("impose_plugin");
         if (impose != NULL) {
@@ -154,7 +154,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003F04);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000005A0);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 // symbol: func_00000570
 
 void func_00000570(void) {
@@ -243,7 +243,7 @@ void func_000006F8(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006F8);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 // symbol: func_00000720
 
 void func_00000720(void) {
@@ -362,7 +362,7 @@ void func_00000790(void) {
 }
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 // symbol: func_000007D8
 
 void func_000007D8(void) {
@@ -468,7 +468,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000019E4);
 #endif
 
 /* 1.00..1.50: func_00000AE0's strings (its C emits them) */
-#if FW_VERSION > 150
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015E4);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015EC);
@@ -512,7 +512,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000167C);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000168C);
 #endif
 
-#if FW_VERSION > 150
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001698);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
@@ -520,7 +520,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000016A0);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 // symbol: func_0000088C
 
 void func_0000088C(void) {
@@ -544,7 +544,7 @@ void func_0000088C(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000088C);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 // symbol: func_000008F0
 
 void func_000008F0(void) {
@@ -610,14 +610,14 @@ void func_000009B0(void) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 extern "C" {
 extern const char D_00001510[];
 void func_000009E8(void) {
     D_000017DC->PlaySound(D_00001510);
 }
 }
-#elif FW_VERSION > 150 && FW_VERSION < 282
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009E8);
 #endif
 
@@ -703,7 +703,7 @@ void func_00000A30(paf::View *view) {
     view->SetEventHandler(D_00001738);
     view->SetInterface(1, &D_00001810);
 }
-#elif FW_VERSION == 150
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
 extern "C" {
 extern const paf::EventFunctionEntry D_00001778[];
 extern void *D_00001850;
@@ -726,7 +726,7 @@ void func_00000A90(paf::PhWidget *w, paf::PhTimer *timer, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 void func_00000AE0(void) {
     const char *name = D_000017DC->unk10;
     int type;
