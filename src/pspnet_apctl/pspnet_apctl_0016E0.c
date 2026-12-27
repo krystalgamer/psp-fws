@@ -681,7 +681,9 @@ s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
     }
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000161C);
 #endif
 
@@ -1129,7 +1131,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 151
 static inline s32 parseStatic102(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
     s32 ret;
 
@@ -1154,7 +1156,9 @@ static inline s32 parseStatic102(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, Sc
 end:
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001C54(SceNetApctlCtx *ctx) {
     u32 ip[4];
     u32 bcast[4];
@@ -2104,7 +2108,9 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
         return 6;
     }
 }
-#elif FW_VERSION < 151
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002818);
 #endif
 
@@ -3839,7 +3845,9 @@ s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
     ret = sceNetConfigSetIfaddr(ifname, &addr, &brdaddr, &mask);
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000407C);
 #endif
 
