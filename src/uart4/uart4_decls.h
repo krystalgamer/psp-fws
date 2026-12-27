@@ -36,7 +36,11 @@ s32 sceKernelUart4ReceiveBytesFix(s32 port, void *data, s32 len);
 s32 sceKernelUart4SendBytes(const u8 *buf, s32 len);
 s32 sceKernelUart4SendBytesFix(s32 port, const void *data, s32 len);
 s32 sceKernelUart4SendChar(s8 c);
+#if FW_VERSION == 150
+s32 sceKernelUart4SendCharFix(s8 arg0);
+#else
 void sceKernelUart4SendCharFix(s8 arg0);
+#endif
 s32 sceKernelUart4SetBps(s32 bps);
 
 #endif
