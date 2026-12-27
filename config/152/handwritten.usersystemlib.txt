@@ -1,0 +1,5 @@
+# 1.50 usersystemlib: same words as the functions tagged in config/100/handwritten.usersystemlib.txt (relocated fields aside)
+sceKernelCpuSuspendIntr  # mfie/mtie .word, 7-nop pipeline padding
+sceKernelCpuResumeIntr  # mtie .word + nop padding
+sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word + nop padding
+sceKernelIsCpuIntrEnable  # mfie .word, jr with nop tail padding

@@ -76,7 +76,53 @@ INCLUDE_ASM("nonmatchings/memlmd", func_000000A8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/memlmd", func_0000006C_v152);
+s32 func_0000006C_v152(const s8 *hdr, const s8 *table, u32 tableSize) {
+    u32 count = tableSize >> 5;
+    u32 i;
+    s32 ret;
+
+    for (i = 0; i < count; i++) {
+        {
+            const s8 *a = &table[i * 32];
+            const s8 *b = hdr + 0xD4;
+            s32 j;
+            ret = 0;
+            for (j = 0; j < 16; j++) {
+                if (*a != *b) {
+                    ret = *a - *b;
+                    break;
+                }
+                a++;
+                b++;
+            }
+        }
+        if (ret == 0) {
+            ret = 1;
+            goto done;
+        }
+        {
+            const s8 *a = &table[i * 32 + 16];
+            const s8 *b = hdr + 0x140;
+            s32 j;
+            ret = 0;
+            for (j = 0; j < 16; j++) {
+                if (*a != *b) {
+                    ret = *a - *b;
+                    break;
+                }
+                a++;
+                b++;
+            }
+        }
+        if (ret == 0) {
+            ret = 1;
+            goto done;
+        }
+    }
+    ret = 0;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -408,7 +454,7 @@ s32 func_00001270(void)
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_0000133C(void) {
     func_00001218(0x80, 1);
     *(volatile u32 *)0xBDE00008 = 1;
