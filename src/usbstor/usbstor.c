@@ -10,7 +10,7 @@
 #include "usbstor_decls.h"
 #include "usbstor_hand.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 #define ST ((UsbStorCtx *)&D_000029F0)
 
 s32 func_00000000(s32 arg0, s32 arg1, u16 *req)
@@ -127,7 +127,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002598);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000025C8);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.sendReq;
@@ -173,11 +173,7 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
     }
     return sent;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
-#endif
 
-#if FW_VERSION < 152
 s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.recvReq;
@@ -199,8 +195,6 @@ s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout)
     req->data = buf;
     return func_00001908(timeout);
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorRecvData);
 #endif
 
 #if FW_VERSION >= 282
@@ -217,7 +211,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000026B8);
 
 INCLUDE_RODATA("nonmatchings/usbstor", D_000026E8);
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern char D_000024C4[];
 extern char D_000024E0[];
 extern char D_00002510[];
@@ -275,8 +269,6 @@ s32 sceUsbstor_internal_489E6BF1(UsbStorHandler *handler) {
     }
     return 0;
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstor", sceUsbstor_internal_489E6BF1);
 #else
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
 #endif
@@ -426,17 +418,19 @@ INCLUDE_ASM("nonmatchings/usbstor", func_000010CC);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstor", func_000008BC);
+INCLUDE_ASM("nonmatchings/usbstor", func_000008E4);
 
 INCLUDE_ASM("nonmatchings/usbstor", func_00000EB8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00000EDC(s32 lun, u8 *cdb);
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
 s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout);
 s32 sceUsbbdStall(void *ep);
+#endif
 
+#if FW_VERSION < 152
 s32 func_000008E4(void) {
     u32 dlen;
     u32 lun;
@@ -613,9 +607,7 @@ abort_err:
     ST->errFlags &= ~2;
     return 0x80243109;
 }
-#endif
 
-#if FW_VERSION < 152
 s32 func_00000EDC(s32 lun, u8 *cdb) {
     u8 buf[0x12];
     u8 cdbLen = cdb[4];
@@ -647,7 +639,7 @@ s32 func_00000EDC(s32 lun, u8 *cdb) {
 }
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 struct UsbDescSet;
 extern u8 D_00002978[];
 void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
@@ -790,8 +782,6 @@ err_fpl:
     Kprintf("%serror - cannot start USB Mass Storage Driver\n", &D_00002724);
     return 0x80243101;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstor", func_00000FE0);
 #endif
 
 #if FW_VERSION >= 282
@@ -804,20 +794,13 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001004);
 INCLUDE_ASM("nonmatchings/usbstor", func_000010E4);
 #endif
 
-#if FW_VERSION != 100
-#if FW_VERSION > 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002868);
-#endif
 
-#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002890);
-#endif
 
-#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028B0);
-#endif
 
-#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028E0);
 #endif
 
@@ -825,17 +808,13 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000028E0);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000027E4_v271);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
-#if FW_VERSION > 150
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002904);
 #endif
-#endif
 
-#if FW_VERSION > 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002928);
-#endif
 
-#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002948);
 #endif
 
@@ -843,20 +822,17 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002948);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000027E4);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION >= 282
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/usbstor", D_0000296C);
 #endif
-#endif
 
-#if FW_VERSION > 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002990);
-#endif
+#else
+#define g_usbStor (*(UsbStorCtx *)&D_000029F0)
 #endif
 
 #if FW_VERSION < 152
-#define g_usbStor (*(UsbStorCtx *)&D_000029F0)
-
 s32 func_00001614(void) {
     s32 i;
 
@@ -887,8 +863,13 @@ s32 func_00001614(void) {
     g_usbStor.errFlags &= ~0x1000;
     return 0;
 }
+#endif
+
+#if FW_VERSION < 201
 #undef g_usbStor
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/usbstor", func_00001614);
 #endif
 
@@ -900,23 +881,7 @@ INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSetSubClass);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstor", module_start);
-#endif
-
-#if FW_VERSION == 152
-s32 module_start(void) {
-    s32 var_v1;
-
-    memset(&D_000029F0, 0, 0x194);
-    var_v1 = 0;
-    if (sceUsbbdRegister(&D_000029C8) < 0) {
-        Kprintf("%serror - cannot register protocol driver\n", &D_00002724);
-        var_v1 = 1;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION < 152
+#else
 s32 module_start(void) {
     s32 var_v1;
 
@@ -982,20 +947,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 module_stop(void) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (sceUsbbdUnregister(&D_000029C8) < 0) {
-        Kprintf("%serror - cannot unregister protocol driver\n", &D_00002724);
-        var_v1 = 1;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 module_stop(void) {
     s32 var_v1;
 
@@ -1006,9 +958,7 @@ s32 module_stop(void) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION < 152
 s32 func_00001758(u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.sendReq;
@@ -1041,11 +991,13 @@ err:
     }
     return req->recvsize;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001758);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00001908(u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.recvReq;
@@ -1196,12 +1148,14 @@ void func_00001D18(UsbStorReq *req)
 INCLUDE_ASM("nonmatchings/usbstor", func_00001D18);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern UsbStorReq D_00002AEC;
 extern UsbStorReq D_00002B14;
 s32 func_000008E4(void);
 s32 func_00002208(s32);
+#endif
 
+#if FW_VERSION < 152
 s32 func_00001BD8(void) {
     u32 timeout;
     u32 ev;
@@ -1296,7 +1250,9 @@ s32 func_00001BD8(void) {
     sceKernelSetEventFlag(ST->evf, 0x2000);
     return 0;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BD8);
 #endif
 
@@ -1304,11 +1260,15 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001BD8);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001EFC);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00001E4C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/usbstor", func_00001E5C);
+#endif
+
+#if FW_VERSION < 201
 typedef struct { u8 d[0x14]; } UsbDevDesc20;
 typedef struct { u32 w0; u16 maxPkt; u16 w1; u32 w2[2]; } UsbEp16;
 typedef struct { UsbEp16 ep[3]; } UsbEndpDesc48b;
@@ -1327,7 +1287,9 @@ extern const UsbConfDesc24 D_00002874;
 extern const UsbInterfDesc12 D_0000288C;
 extern const UsbEndpDesc48 D_00002898;
 extern const UsbEndpDesc48b D_000028C8;
+#endif
 
+#if FW_VERSION < 152
 void *func_00001E5C(s32 speed, u8 *devDesc, UsbDescSet *set, u8 *buf) {
     u8 *p = buf;
     set->conf = (UsbConfDesc24 *)p;
