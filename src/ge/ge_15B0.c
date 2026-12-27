@@ -1,4 +1,4 @@
-/* cflags[103]: -O2 -frename-registers */
+/* cflags[103,150,151,152]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -6,8 +6,8 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 150
-#if FW_VERSION == 103
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/ge_15B0", D_00002FF4);
 
 s32 _sceGeQueueSuspend(void) {
@@ -119,6 +119,7 @@ s32 _sceGeQueueResume(void) {
     return 0;
 }
 
+#if FW_VERSION < 150
 void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
     SceGeDisplayList *dl = g_AwQueue.active_first;
@@ -193,8 +194,12 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_15B0", _sceGeFinishInterrupt);
+#endif
 #endif
 
+#if FW_VERSION < 150
 void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
     SceGeDisplayList *dl = g_AwQueue.active_first;
@@ -297,4 +302,7 @@ void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_15B0", _sceGeListInterrupt);
+#endif
 #endif
