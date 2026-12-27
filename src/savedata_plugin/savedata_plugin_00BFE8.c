@@ -70,13 +70,7 @@ void Arr_0000E88C::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000E930);
-#endif
-
-#if FW_VERSION == 100
 void Arr_0000E7B0::Clear() {
     if (this->data != 0) {
         if (this->count <= 0) {
@@ -92,9 +86,7 @@ void Arr_0000E7B0::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000E9B8(SuList *l) {
     SuListNode *n;
 

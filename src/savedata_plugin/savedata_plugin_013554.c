@@ -470,37 +470,37 @@ s32 func_00014040(SuRdr *p, const char *dir) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00014144(s32 a, s32 b) {
     return func_000141D4(D_000228C8, "_NEW_", a, b);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014144);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00014174(s32 a, s32 b) {
     return func_000141D4(D_000228C8, "_OLD_", a, b);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014174);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000141A4(s32 a, s32 b) {
     return func_000141D4(D_000228C8, "_OWRITE_", a, b);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000141A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
     u32 t[2];
     char path[0xE0];
@@ -517,13 +517,9 @@ s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000141D4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015460);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000141D4);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015460);
 #endif
 

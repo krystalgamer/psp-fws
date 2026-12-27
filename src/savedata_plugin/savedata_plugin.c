@@ -1,4 +1,8 @@
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -349,9 +353,11 @@ void func_000001D0(paf::View *view) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
+#endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000002A0(void) {
     SuPageCtx *g = D_00022EE0;
 
@@ -364,11 +370,15 @@ void func_000002A0(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000002A0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020D98);
 #endif
 
@@ -417,7 +427,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000036C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 Class_00020768::~Class_00020768() {
     delete unk2C;
     delete unk20;
@@ -427,11 +437,13 @@ Class_00020768::~Class_00020768() {
     delete unk24;
     vsh::FixedAlloc::Instance()->Unlock(&D_00020748);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D1Ev);
@@ -1614,7 +1626,7 @@ VWStr &VWStr::Assign(const u16 *s) {
     return Assign(s, n);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
@@ -1774,7 +1786,7 @@ void func_00002EB0(void *, u32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
     if (obj == 0) return;
     Sd1F34Page *page = obj->f1C->GetCurPage();
@@ -1808,7 +1820,7 @@ extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F34);
 #endif
 

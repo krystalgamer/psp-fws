@@ -46,9 +46,7 @@ struct DbgVtbl14D5C {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -104,13 +102,7 @@ extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outB
     }
     return j;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00014D5C);
-#endif
-
-#if FW_VERSION < 201
 struct DbgVtbl15EAC {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);

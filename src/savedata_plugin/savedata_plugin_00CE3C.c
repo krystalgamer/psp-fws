@@ -1,4 +1,8 @@
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -321,7 +325,7 @@ void func_000098E8(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
     unk8 = arg1;
     unk4 = 0;
@@ -338,7 +342,7 @@ Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009908);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009968);
@@ -1647,7 +1651,7 @@ void Arr_0000DDFC::Clear() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void Arr_0000E83C::Clear() {
     VArrElem *p = this->data;
 
@@ -1663,7 +1667,7 @@ void Arr_0000E83C::Clear() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B420);
 #endif
 
@@ -1769,7 +1773,7 @@ void func_0000DF38(struct Vec20Full *obj, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DF38);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00022550::Class_00022550(s32 arg1) {
     unk4 = arg1;
     unk38 = 0;
@@ -1781,7 +1785,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B6D0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E0A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00022550::~Class_00022550() {
     unk28.Clear();
     unk8.Clear();

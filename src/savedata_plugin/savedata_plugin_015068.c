@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00015068(const char *path) {
     u8 stat[0x58];
     s32 ret;
@@ -15,7 +15,13 @@ s32 func_00015068(const char *path) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00015068);
+#endif
+
+#if FW_VERSION < 201
 s32 func_000131E0(const char *path, u32 size) {
     u8 stat[0x58];
 
@@ -27,13 +33,9 @@ s32 func_000131E0(const char *path, u32 size) {
     }
     return -1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char *D_00021C38;
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     char *p = 0;
     s32 n = 0;
@@ -48,7 +50,9 @@ extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     }
     return 0x8008300C;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00015094(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -57,7 +61,13 @@ s32 func_00015094(const char *a, const char *b, s32 len) {
     sce_paf_private_sprintf(buf, "%s/", a);
     return func_000151EC(buf, D_000213EC, b);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00015094);
+#endif
+
+#if FW_VERSION < 201
 void func_000150F8(const char *dir, char *out)
 {
     s32 len = sce_paf_private_strlen(dir);
@@ -119,4 +129,24 @@ s32 func_00013528(void) {
 void func_00013530(const char *arg0, s32 *arg1) {
     func_0001445C(arg0, (const char *) &D_000213EC, arg1);
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00021ADC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022180);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022A4C_v150);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022A3C);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_000213EC);
 #endif
