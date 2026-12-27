@@ -51,3 +51,4 @@ twobppswaptable = D_00137E98;
 fourbppswaptable = D_00137F98;
 func_0010B4B8 = func_000F66A0;
 func_000626C4 = func_00063300;
+D_0019295C = jpeg_natural_order;
