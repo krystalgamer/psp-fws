@@ -3744,7 +3744,7 @@
     "D_000FEAF0": "extern M2C_UNK D_000FEAF0;",
     "D_000FEDB8": "extern M2C_UNK D_000FEDB8;",
     "D_000FEE80": "extern s32 D_000FEE80;",
-    "D_000FEF30": "#if FW_VERSION == 100\nextern M2C_UNK D_000FEF30;\n#endif",
+    "D_000FEF30": "#if FW_VERSION == 100 || FW_VERSION == 150\nextern M2C_UNK D_000FEF30;\n#endif",
     "D_000FEF60": "extern M2C_UNK D_000FEF60;",
     "D_000FEFE0": "extern M2C_UNK D_000FEFE0;",
     "D_000FF5B4": "extern M2C_UNK D_000FF5B4;",

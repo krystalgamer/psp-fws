@@ -178,6 +178,8 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
 
 
 
+
+
 // symbol: func_0000F3F0
 void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
     RbNode_F3F0 *y;
@@ -400,6 +402,8 @@ static inline bool rbIsBlack_F7B0(const RbNode_F7B0 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
+
 
 
 
@@ -2724,7 +2728,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C208);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C278);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C45C);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0002C5D0(PafRbNode **root, PafRbNode *node) {
     PafRbNode *right = node->right;
     PafRbNode *parent = node->parent;
@@ -2800,7 +2806,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C8AC);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C8E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C924);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEF90);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC6A4);
@@ -2814,7 +2822,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEF9C);
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEF30);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEF60);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002D4A8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002CD2C);
@@ -2926,37 +2936,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EAB6C);
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EAB84);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC7F0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC804);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC814);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC824);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC83C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC84C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC85C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC874);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC890);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC89C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC8B0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC8C8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC8EC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC904);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF168);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF198);
@@ -3132,11 +3112,11 @@ void func_0000E808(void) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 282
+#if (FW_VERSION >= 151 && FW_VERSION < 201) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E824);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
     PSJSValueImpl *r = 0;
     u8 *pool = *(u8 **) &ctx;
@@ -3263,15 +3243,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EAC74);
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EAC9C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC9CC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EC9F4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000ECA1C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030A84);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl6DecRefEv);
@@ -3466,7 +3438,9 @@ void func_00032D88(s32 arg0) {
 void func_00032DA4(s32 arg0) {
     ::PSJS_Free((void*) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void *PSJSValue::operator new[](unsigned int size) {
     return ::PSJS_Malloc(size);
 }
@@ -3474,7 +3448,9 @@ void *PSJSValue::operator new[](unsigned int size) {
 void PSJSValue::operator delete[](void *p) {
     ::PSJS_Free(p);
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00032DF8(s32 arg0, s32 arg1) {
     return arg1;
 }
@@ -3496,7 +3472,7 @@ void PSJSHeap::private_free(void* cxxp1) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E950);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeTable);
@@ -3504,7 +3480,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeTable);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeFirstChild);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FD8);
 #endif
 
@@ -3512,7 +3488,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FD8);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EAD0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeNext);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeChildByID);
@@ -3524,17 +3500,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeChildByPos);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FAC);
 #endif
 
-#if FW_VERSION == 150
-s32 func_0003330C(struct PafResBytes *arg0) {
-    return (arg0->b13 << 0x18) | ((arg0->b12 << 0x10) | ((arg0->b11 << 8) | arg0->b10));
-}
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000ED00);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0) {
     return (arg0->unk1 << 8) | arg0->unk0;
 }
@@ -3546,35 +3516,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeData);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000ED54);
 #endif
 
-#if FW_VERSION == 150
-s32 func_000333F8(u8 *p, u8 **out) {
-    u32 x = p[0x1D], y = p[0x1C], z = p[0x1E], w = p[0x1F];
-    u32 o = w << 24 | (z << 16 | (x << 8 | y));
-    if (o) { *out = p - o; return 0; }
-    *out = 0;
-    return -0x74;
-}
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000333F8);
-#endif
 
-#if FW_VERSION == 150
-s32 func_00033440(u8 *p, u8 **out) {
-    u32 x = p[0x19], y = p[0x18], z = p[0x1A], w = p[0x1B];
-    u32 o = w << 24 | (z << 16 | (x << 8 | y));
-    if (o) { *out = p - o; return 0; }
-    *out = 0;
-    return -0x75;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033440);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00033EEC(s32 arg0, s32 arg1, s32 *arg2) {
     void *sp0;
     s32 temp_v0;
@@ -3590,9 +3536,7 @@ s32 func_00033EEC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000330D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000334B8);
@@ -3614,47 +3558,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033130);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033164);
 #endif
 
-#if FW_VERSION == 150
-s32 func_00033488(struct PafResBytes *arg0) {
-    return ((arg0->bF << 0x18) | ((arg0->bE << 0x10) | ((arg0->bD << 8) | arg0->bC))) != 0;
-}
-
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000334B8);
-
-s32 func_00033500(char *p, u32 *out) {
-    s32 r = -0x72;
-    u8 *q = 0;
-    if (p) {
-        q = *(u8 **)(p + 0xC);
-    }
-    if (!q) {
-        *out = 0;
-        return r;
-    }
-    u32 x = q[0xD], y = q[0xC], z = q[0xE], w = q[0xF];
-    *out = w << 24 | (z << 16 | (x << 8 | y));
-    return 0;
-}
-
-s32 func_00033554(char *p, u32 *out) {
-    s32 r = -0x72;
-    u8 *q = 0;
-    if (p) {
-        q = *(u8 **)(p + 0xC);
-    }
-    if (!q) {
-        *out = 0;
-        return r;
-    }
-    u32 x = q[5], y = q[4], z = q[6], w = q[7];
-    *out = w << 24 | (z << 16 | (x << 8 | y));
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000335A8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003366C);
 #endif
 
@@ -3694,11 +3598,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetScript);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EF70);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetWString);
-#endif
-
 #if FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetWString);
+
 s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
     return func_0000FF30(arg0, arg1, 0x400, arg2, 0);
 }

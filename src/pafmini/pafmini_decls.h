@@ -4453,6 +4453,10 @@ public:
     bool ToBool() const;
     int ToInt32() const;
     bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#elif FW_VERSION == 150
+    bool ToBool() const;
+    int ToInt32() const;
+    int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #else
     void ToBool() const;
     void ToInt32() const;
@@ -6283,7 +6287,7 @@ extern M2C_UNK D_000FE9B8;
 extern M2C_UNK D_000FEAF0;
 extern M2C_UNK D_000FEDB8;
 extern s32 D_000FEE80;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern M2C_UNK D_000FEF30;
 #endif
 extern M2C_UNK D_000FEF60;
@@ -6738,7 +6742,7 @@ void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(struct PafRbTree *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0000E824(void);
 #else
 M2C_UNK func_0000E824(...);
@@ -7310,7 +7314,7 @@ u16 *func_0002F084(u16 *d, u16 *s);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_0003032C(s32 *);
 #else
 s32 func_0003032C(s32);
