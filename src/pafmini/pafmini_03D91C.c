@@ -1,17 +1,19 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct K_1C344 {
     s32 a;
     s32 b;
 };
 
 struct Img_1C344 { s32 Method(const K_1C344 *key, const s32 *e, void *a3, K_1C344 *out); };
+
 s32 Img_1C344::Method(const K_1C344 *key, const s32 *e, void *a3, K_1C344 *out) {
     K_1C344 tmp = { 0, 0 };
     if (e[0] != 0 || e[1] != 0) {
@@ -24,10 +26,14 @@ s32 Img_1C344::Method(const K_1C344 *key, const s32 *e, void *a3, K_1C344 *out) 
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 Class_000D1ED8_2::~Class_000D1ED8_2() {
 }
+#endif
 
+#if FW_VERSION < 151
 s32 func_0001CA48(void) {
     return 0;
 }
@@ -154,9 +160,13 @@ s32 func_0001CC18(u16 a) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1ED8);
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 func_0001CC3C(u16 arg0) {
     s32 r;
     switch (arg0) {
@@ -229,7 +239,6 @@ s32 func_0001CE00(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 struct GimImg_1CE08 {
     u8 pad0[0xE];
     u16 fE;
@@ -257,6 +266,7 @@ struct Pair_1CE08 {
     bool operator!=(const Pair_1CE08 &o) const { return a != o.a || b != o.b; }
 };
 struct Img_1CE08 { s32 Method(Buf_1CE08 *imgBuf, Buf_1CE08 *palBuf, Info_1CE08 *info, const u8 *data, u32 size); };
+
 s32 Img_1CE08::Method(Buf_1CE08 *imgBuf, Buf_1CE08 *palBuf, Info_1CE08 *info, const u8 *data, u32 size) {
     const void *imgPtr = 0;
     const void *palPtr = 0;
@@ -288,21 +298,26 @@ s32 Img_1CE08::Method(Buf_1CE08 *imgBuf, Buf_1CE08 *palBuf, Info_1CE08 *info, co
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001CE08);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 Class_000D1ED8_3::~Class_000D1ED8_3() {
 }
+#endif
 
+#if FW_VERSION < 151
 Class_000D1FB0::Class_000D1FB0() {
     this->unk4 = 0;
     this->unk8 = 0;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 Class_000D1ED8::~Class_000D1ED8() {
 }
+#endif
 
+#if FW_VERSION < 151
 s32 func_0001D07C(s32 arg0, u32 arg1) {
     s32 var_v1;
 
@@ -312,10 +327,13 @@ s32 func_0001D07C(s32 arg0, u32 arg1) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1F40);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct PngReader_3E114 {
     u8 pad0[0x24];
     s32 w;
@@ -453,19 +471,14 @@ extern "C" s32 func_0003E114(PngReader_3E114 *png, s32 *outPitch, u32 *outFlags,
     }
     return 1;
 }
+
 /* vtable header (offset, typeinfo) following D_000FF86C */
 extern const u32 k_vthdr_3E114[2] = { 0, 0 };
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E114);
-#endif
 
 struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
 struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
-#if FW_VERSION != 100
-extern "C" s32 func_0003E114(void *, void *, void *, s32, s32, s32);
-#endif
 
 struct Img_3E3BC {
     u32 f00;
@@ -473,6 +486,7 @@ struct Img_3E3BC {
     s32 f08;
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 };
+
 s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     S08_0001E264 g;
     func_0001E264(&g, a1, a2);
@@ -480,7 +494,7 @@ s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a3, (void *)a4, (ImgAttr_3E114 *)a5) == 0) {
 #else
     if (func_0003E114(&g, &this->f08, &this->f04, a3, a4, a5) == 0) {
@@ -498,6 +512,7 @@ struct Img_3E458 {
     s32 f08;
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
+
 s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     S08_0001E344 g;
     func_0001E344(&g, a1, a2);
@@ -505,7 +520,7 @@ s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a4, (void *)a5, (ImgAttr_3E114 *)a6) == 0) {
 #else
     if (func_0003E114(&g, &this->f08, &this->f04, a4, a5, a6) == 0) {
@@ -556,7 +571,6 @@ s32 PngCtx1D5BC::ReadPal(u8 *dst, u8 *src, s32 maxEntries) {
     return 1;
 }
 
-#if FW_VERSION == 100
 struct Img_1DAA0 {
     u8 pad0[0x4C];
     s32 f4C;
@@ -569,6 +583,7 @@ s32 func_0001E80C(void *);
 s32 func_000194EC(void *, s32);
 s32 func_0001E9D0(void *, void *, s32, void *, void *);
 }
+
 s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_1DAA0 *a5, s32 a6, s32 a7) {
     u32 flags = (u32)flags_s;
     if (func_0001E80C(this) == 0) {
@@ -610,9 +625,6 @@ s32 PngDec_1DAA0::Decode(s32 a1, s32 flags_s, s32 a3, s32 a4, Img_1DAA0 *a5, s32
     }
     return func_0001E9D0(this, *(void **)func_00018D50((Unk_func_00018D50_0 *)a3, 0), stride, (void *)a6, (void *)a7) != 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001DAA0);
-#endif
 
 extern "C" s32 func_0001DAA0(void *, s32, s32, s32, s32, s32, s32, s32);
 
@@ -622,6 +634,7 @@ struct Img_3E7B4 {
     s32 f08;
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 };
+
 s32 Img_3E7B4::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     S08_0001E264 g;
     func_0001E264(&g, a4, a5);
@@ -643,6 +656,7 @@ struct Img_3E870 {
     s32 f08;
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 };
+
 s32 Img_3E870::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     S08_0001E344 g;
     func_0001E344(&g, a4, a5);
@@ -657,9 +671,13 @@ s32 Img_3E870::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s3
     func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1FB0);
+#endif
 
+#if FW_VERSION < 151
 struct PngDec_1E0BC {
     u8 err;
     void *pngPtr;
@@ -847,7 +865,9 @@ extern "C" void func_0001E5F8(char *png, void *data, s32 len) {
 
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
 extern "C" void png_set_read_fn(void *, void *, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->a = x;
     o->c = y;
@@ -857,10 +877,14 @@ extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->flag = r;
     return r;
 }
+#endif
 
+#if FW_VERSION < 151
 extern const char D_000D2004[];
 extern "C" s32 func_000376A4(s32);
+#endif
 
+#if FW_VERSION == 100
 void S08_0003EB28::SetPath(int pathArg, int offset) {
     const char **path = (const char **) pathArg;
     const char *name = *path;
@@ -894,7 +918,9 @@ extern "C" void func_0001E788(char *o, const char **path) {
     png_set_read_fn(*(void **) (o + 4), fp, (void *) func_0001E5F8);
     o[0x10] = 1;
 }
+#endif
 
+#if FW_VERSION < 151
 struct PngReader_1E80C {
     u8 _0[4];
     void *png;
@@ -915,7 +941,17 @@ struct PngReader_1E80C {
 extern "C" void png_read_info(void *png, void *info);
 extern "C" u32 png_get_IHDR(void *png, void *info, u32 *w, u32 *h, s32 *depth, s32 *ctype, s32 *interlace, s32 *compression, s32 *filter);
 extern "C" u32 png_get_PLTE(void *png, void *info, void **palette, s32 *num);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E64C);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E788);
+#endif
+
+#if FW_VERSION < 151
 s32 PngReader_1E80C::Read() {
     s32 r = 0;
     s32 compression;
