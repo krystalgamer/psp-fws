@@ -68,3 +68,5 @@ func_00002138 = 0x00001C8C; // type:func
 module_stop = 0x00000944; // type:func
 module_start = 0x000008E4; // type:func
 D_00002D00 = 0x00002E00; // rom:0x2E80
+sceKernelCpuSuspendIntr = 0x00002678; // type:func
+sceKernelCpuResumeIntr = 0x00002680; // type:func

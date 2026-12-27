@@ -119,7 +119,7 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000000_v282);
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000000_v280);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00000924(u8 *);
 s32 func_00000A9C(u8 *);
 s32 func_00000CA8(u8 *);
@@ -240,7 +240,7 @@ s32 func_00000000(s32 arg0, u8 *cmd) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000000);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 void func_00002138(void);
 
 s32 func_00000374_v102(s32 cmd, s32 arg1) {
@@ -267,9 +267,6 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000374_v152);
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000374_v151);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000374_v150);
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000544);
@@ -355,7 +352,7 @@ INCLUDE_RODATA("nonmatchings/usbstorms", D_00003A50);
 
 INCLUDE_RODATA("nonmatchings/usbstorms", D_00003424);
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 extern char D_000028FC[];
 extern char D_000034A8[];
 extern char D_00003500[];
@@ -376,7 +373,7 @@ s32 func_00000374(void) {
     s32 ret;
 
     D_00002D20.flags = 0;
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 150
     D_00002D20.unk8 = -1;
     D_00002D00.busy = 0;
     D_00002D20.unk4 = 2;
@@ -448,7 +445,7 @@ s32 func_00000374(void) {
         Kprintf(D_00003500, &D_00003460);
         goto err_th2;
     }
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 150
     ret = sceKernelStartThread(D_00002D20.unk38, 0, NULL);
     if (ret < 0) {
         Kprintf(D_000028FC, &D_00003460);
@@ -495,17 +492,17 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000374);
 
 INCLUDE_RODATA("nonmatchings/usbstorms", D_00003430);
 
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/usbstorms", D_000034A8);
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/usbstorms", D_000029E8);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/usbstorms", D_00003460);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/usbstorms", D_00002A14);
 #endif
 
@@ -601,7 +598,7 @@ s32 func_00000700(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00000700(void) {
     static const char str2[] = "%serror - cannot delete thread for command\n";
     static const char str1[] = "%serror - cannot delete thread for medium\n";
@@ -643,8 +640,8 @@ s32 func_00000700(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION == 103 || FW_VERSION == 150
 s32 func_00000700(void) {
     static const char str2[] = "%serror - cannot delete thread for command\n";
     static const char str1[] = "%serror - cannot delete thread for medium\n";
@@ -731,13 +728,13 @@ s32 func_00000700(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 module_start(void) {
     s32 var_v1;
 
     memset(&D_00002D20, 0, 0x60);
     var_v1 = 0;
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
     if (sceUsbstor_internal_489E6BF1(&D_00002D00) < 0) {
 #else
     if (sceUsbstor_internal_489E6BF1(&D_00002E00) < 0) {
@@ -752,7 +749,7 @@ s32 module_stop(void) {
     s32 var_v1;
 
     var_v1 = 0;
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
     if (sceUsbstor_internal_2CAFEFF1(&D_00002D00) < 0) {
 #else
     if (sceUsbstor_internal_2CAFEFF1(&D_00002E00) < 0) {
@@ -793,20 +790,6 @@ s32 module_start(void) {
     memset(&D_00002D20, 0, 0x60);
     var_v1 = 0;
     if (sceUsbstor_internal_489E6BF1(&D_00002DB0) < 0) {
-        Kprintf("%serror - cannot register handler\n", &D_00002A14);
-        var_v1 = 1;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 module_start(void) {
-    s32 var_v1;
-
-    memset(&D_00002D20, 0, 0x60);
-    var_v1 = 0;
-    if (sceUsbstor_internal_489E6BF1(&D_00002E10) < 0) {
         Kprintf("%serror - cannot register handler\n", &D_00002A14);
         var_v1 = 1;
     }
@@ -881,18 +864,6 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 module_stop(void) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (sceUsbstor_internal_2CAFEFF1(&D_00002E10) < 0) {
-        Kprintf("%serror - cannot unregister handler\n", &D_00002A14);
-        var_v1 = 1;
-    }
-    return var_v1;
-}
-#endif
 
 #if FW_VERSION < 201
 /* INQUIRY */
@@ -924,7 +895,7 @@ s32 func_00000924(u8 *cdb) {
 
 
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* MODE SENSE (10) */
 s32 func_00000A9C(u8 *cdb) {
     u32 pc = cdb[2] >> 6;
@@ -979,7 +950,7 @@ s32 func_00000A9C(u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* READ (10) */
 s32 func_00000CA8(u8 *cdb) {
     u32 lba;
@@ -1116,7 +1087,7 @@ s32 func_00001104(u8 *cmd) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_00001228(u8 *cdb) {
     s32 loej = msIsSet(cdb[4] & 2);
     s32 start = msIsSet(cdb[4] & 1);
@@ -1126,15 +1097,15 @@ s32 func_00001228(u8 *cdb) {
         return -1;
     }
     if (loej && !start) {
-        s32 intr = func_00002678();
+        s32 intr = sceKernelCpuSuspendIntr();
         D_00002D20.flags &= ~2;
-        func_00002680(intr);
+        sceKernelCpuResumeIntr(intr);
     }
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001238);
 #endif
 
@@ -1156,7 +1127,7 @@ s32 func_000011F0(u8 *cdb) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* VERIFY (10) */
 s32 func_00001264(u8 *cdb) {
     u32 lba;
@@ -1227,7 +1198,7 @@ fail:
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001264);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* WRITE (10) */
 s32 func_000014E0(u8 *cdb) {
     u32 lba;
@@ -1324,7 +1295,7 @@ fail:
 INCLUDE_ASM("nonmatchings/usbstorms", func_000014E0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* vendor command 'MGfmt': format the medium */
 s32 func_00001914(u8 *cdb) {
 #if FW_VERSION == 100
@@ -1423,7 +1394,7 @@ s32 func_00001B54(u8 *cdb) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 void func_00002138(void) {
     if (D_00002D20.unk4 == 2) {
         if (D_00002D20.unk18 & 0x20) {
@@ -1461,7 +1432,7 @@ void func_00002138(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001C9C);
 #endif
 
@@ -1523,14 +1494,14 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_000029BC);
 INCLUDE_ASM("nonmatchings/usbstorms", func_000025E4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 static inline void msMediumClose(void) {
 #if FW_VERSION == 100
     D_00002D20.flags &= ~1;
 #else
-    s32 intr = func_00002678();
+    s32 intr = sceKernelCpuSuspendIntr();
     D_00002D20.flags &= ~3;
-    func_00002680(intr);
+    sceKernelCpuResumeIntr(intr);
 #endif
     if (D_00002D20.unkC > 0) {
         sceIoClose(D_00002D20.unkC);
@@ -1585,9 +1556,9 @@ s32 func_000026A8(void) {
                             D_00002D20.flags |= 3;
 #else
                             {
-                                s32 intr = func_00002678();
+                                s32 intr = sceKernelCpuSuspendIntr();
                                 D_00002D20.flags |= 7;
-                                func_00002680(intr);
+                                sceKernelCpuResumeIntr(intr);
                             }
 #endif
                         }
@@ -1612,7 +1583,7 @@ s32 func_000026A8(void) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_000026A8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 /* command thread: data transfer and format requests */
 s32 func_00001E38(void) {
     s32 ret;
@@ -1698,7 +1669,7 @@ s32 func_00002030(u32 ev, s32 arg)
 #define UMS_MEDIUM_BIT 2
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 /* the sceKernelDelayThread stub is unnamed in 1.02/1.03 */
 s32 sceKernelDelayThread(u32 usec);
 #define UMS_DELAY sceKernelDelayThread
