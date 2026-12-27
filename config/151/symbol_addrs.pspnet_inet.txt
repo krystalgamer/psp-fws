@@ -267,6 +267,7 @@ D_0002F3B0 = 0x0002D5B0;
 route_cb = 0x0002D5B8;
 D_0002F3CC = 0x0002D5CC;
 rawcb = 0x0002D5D0;
+etherbroadcastaddr = 0x0002C690;
 loif = 0x0002D5D8;
 D_0002F500 = 0x0002D700;
 llinfo_arp_head = 0x0002D704;

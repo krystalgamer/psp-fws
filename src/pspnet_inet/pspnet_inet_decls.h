@@ -2777,6 +2777,7 @@ extern const struct cp ipcp; /* ipcp */
 extern struct ifqueue ipintrq; /* ipintrq, exported by sceNetInet_lib_D7928A6D */
 extern const struct cp lcp; /* lcp */
 extern struct { struct llinfo_arp *lh_first; } llinfo_arp_head; /* llinfo_arp */
+extern u8 etherbroadcastaddr[6];
 extern struct ifnet loif; /* loif */
 extern struct radix_node_head *mask_rnhead; /* mask_rnhead */
 extern s32 max_keylen; /* max_keylen */

@@ -495,6 +495,7 @@ tcp_setpersist = 0x00023BE4; // type:func
 tcp_new_iss = 0x000256DC; // type:func
 sce_alignbytes = 0x00005D70; // type:func
 somaxconn = 0x0002E480; // rom:0x2E500
+etherbroadcastaddr = 0x0002E490;
 loif = 0x0002F3D8;
 tcp_compat_42 = 0x0002EC20;
 tcp_backoff = 0x0002E928; // rom:0x2E9A8

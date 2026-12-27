@@ -2354,7 +2354,192 @@ struct ifqueue *sceNetInet_lib_D7928A6D(void) {
     return &ipintrq;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
+/* struct ether_header (if_ether.h), byte-aligned */
+struct ether_header {
+    u8 ether_dhost[6];
+    u8 ether_shost[6];
+    u16 ether_type;
+} __attribute__((packed));
+#define ETHERTYPE_ARP 0x0806
+#define ETHERTYPE_REVARP 0x8035
+#define ARPHRD_ETHER 1
+#define ARPOP_REQUEST 1
+#define ARPOP_REPLY 2
+#define ARPOP_REVREQUEST 3
+#define ARPOP_REVREPLY 4
+#define AF_UNSPEC 0
+#define AF_ARP 28
+#define pseudo_AF_HDRCMPLT 30
+#define IFF_RUNNING 0x40
+#define IFF_OACTIVE 0x400
+#define IFF_SIMPLEX 0x800
+#define RTF_REJECT 0x8
+#define EHOSTDOWN 0x75
+#define ETHER_MAP_IP_MULTICAST(ipaddr, enaddr) { \
+    (enaddr)[0] = 0x01; \
+    (enaddr)[1] = 0x00; \
+    (enaddr)[2] = 0x5e; \
+    (enaddr)[3] = ((u8 *)ipaddr)[1] & 0x7f; \
+    (enaddr)[4] = ((u8 *)ipaddr)[2]; \
+    (enaddr)[5] = ((u8 *)ipaddr)[3]; \
+}
+#define IF_QFULL(ifq) ((ifq)->ifq_len >= (ifq)->ifq_maxlen)
+#define IF_DROP(ifq) ((ifq)->ifq_drops++)
+#define IF_ENQUEUE(ifq, m) { \
+    (m)->m_nextpkt = 0; \
+    if ((ifq)->ifq_tail == 0) \
+        (ifq)->ifq_head = m; \
+    else \
+        (ifq)->ifq_tail->m_nextpkt = m; \
+    (ifq)->ifq_tail = m; \
+    (ifq)->ifq_len++; \
+}
+#define senderr(e) { error = (e); goto bad; }
+
+/* ether_output (NetBSD 1.5 if_ethersubr.c): puts the Ethernet header in front of the packet and queues it.
+   SCE: a rejecting route (RTF_REJECT) uses the uptime clock */
+s32 func_00009B84(struct ifnet *ifp, struct mbuf *m0, struct sockaddr *dst, struct rtentry *rt0) {
+    u16 etype;
+    s32 s, error, hdrcmplt;
+    u8 esrc[6], edst[6];
+    struct mbuf *m;
+    struct rtentry *rt;
+    struct mbuf *mcopy;
+    struct ether_header *eh;
+    struct arphdr *ah;
+
+    hdrcmplt = 0;
+    error = ENETDOWN; /* preset, cleared below: only form found that matches */
+    /* identical arms: reproduces the original source (the test is not
+       visible in the final code; of the conditions tried only rt0 matches) */
+    if (rt0 != NULL) {
+        mcopy = NULL;
+        m = m0;
+    } else {
+        mcopy = NULL;
+        m = m0;
+    }
+    etype = 0;
+    if ((ifp->if_flags & (IFF_UP | IFF_RUNNING)) != (IFF_UP | IFF_RUNNING))
+        goto bad;
+    error = 0;
+    if ((rt = rt0) != NULL) {
+        if ((rt->rt_flags & RTF_UP) == 0) {
+            if ((rt0 = rt = rtalloc1(dst, 1)) != NULL) {
+                rt->rt_refcnt--;
+                if (rt->rt_ifp != ifp)
+                    return (*rt->rt_ifp->if_output)(ifp, m0, dst, rt);
+            } else
+                senderr(EHOSTUNREACH);
+        }
+        if ((rt->rt_flags & RTF_GATEWAY) && dst->sa_family != AF_NS) {
+            if (rt->rt_gwroute == 0)
+                goto lookup;
+            if (((rt = rt->rt_gwroute)->rt_flags & RTF_UP) == 0) {
+                rtfree(rt);
+                rt = rt0;
+            lookup:
+                rt->rt_gwroute = rtalloc1(rt->rt_gateway, 1);
+                if ((rt = rt->rt_gwroute) == 0)
+                    senderr(EHOSTUNREACH);
+                /* the "G" test below also prevents rt == rt0 */
+                if ((rt->rt_flags & RTF_GATEWAY) || (rt->rt_ifp != ifp)) {
+                    rt->rt_refcnt--;
+                    rt0->rt_gwroute = 0;
+                    senderr(EHOSTUNREACH);
+                }
+            }
+        }
+        if (rt->rt_flags & RTF_REJECT) {
+            if (rt->rt_rmx.rmx_expire == 0) {
+            reject:
+                senderr(rt == rt0 ? EHOSTDOWN : EHOSTUNREACH);
+            }
+            if (sceNetGetSystemClockSec() < rt->rt_rmx.rmx_expire)
+                goto reject;
+        }
+    }
+    switch (dst->sa_family) {
+    case AF_INET:
+        if (m->m_flags & M_BCAST)
+            bcopy(etherbroadcastaddr, edst, sizeof(edst));
+        else if (m->m_flags & M_MCAST) {
+            ETHER_MAP_IP_MULTICAST(&satosin(dst)->sin_addr, edst);
+        } else if (!func_0000FBD0(ifp, rt, m, dst, edst))
+            return 0; /* if not yet resolved */
+        /* if broadcasting on a simplex interface, loopback a copy */
+        if ((m->m_flags & M_BCAST) && (ifp->if_flags & IFF_SIMPLEX))
+            mcopy = sceNetMCopym(m, 0, M_COPYALL, M_DONTWAIT);
+        etype = htons(ETHERTYPE_IP);
+        break;
+    case AF_ARP:
+        ah = mtod(m, struct arphdr *);
+        if (m->m_flags & M_BCAST)
+            bcopy(etherbroadcastaddr, edst, sizeof(edst));
+        else
+            bcopy((u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln, edst, sizeof(edst));
+        ah->ar_hrd = htons(ARPHRD_ETHER);
+        switch (htons(ah->ar_op)) {
+        case ARPOP_REVREQUEST:
+        case ARPOP_REVREPLY:
+            etype = htons(ETHERTYPE_REVARP);
+            break;
+        case ARPOP_REQUEST:
+        case ARPOP_REPLY:
+        default:
+            etype = htons(ETHERTYPE_ARP);
+        }
+        break;
+    case pseudo_AF_HDRCMPLT:
+        hdrcmplt = 1;
+        eh = (struct ether_header *)dst->sa_data;
+        bcopy(eh->ether_shost, esrc, sizeof(esrc));
+        /* FALLTHROUGH */
+    case AF_UNSPEC:
+        eh = (struct ether_header *)dst->sa_data;
+        bcopy(eh->ether_dhost, edst, sizeof(edst));
+        etype = eh->ether_type;
+        break;
+    default:
+        senderr(EAFNOSUPPORT);
+    }
+    if (mcopy)
+        (void)looutput(ifp, mcopy, dst, rt);
+    /* no type yet: the packet length (IEEE 802.3) */
+    if (etype == 0)
+        etype = htons((u16)m->m_pkthdr.len);
+    /* add the local net header; if there is no space in the first mbuf, allocate another */
+    M_PREPEND(m, sizeof(struct ether_header), M_DONTWAIT);
+    if (m == 0)
+        senderr(ENOBUFS);
+    eh = mtod(m, struct ether_header *);
+    bcopy(&etype, &eh->ether_type, sizeof(eh->ether_type));
+    bcopy(edst, eh->ether_dhost, sizeof(edst));
+    if (hdrcmplt)
+        bcopy(esrc, eh->ether_shost, sizeof(eh->ether_shost));
+    else
+        bcopy(LLADDR(ifp->if_sadl), eh->ether_shost, sizeof(eh->ether_shost));
+    s = _sce_pspnet_spllock();
+    /* queue the message, and start the output if the interface is not active yet */
+    if (IF_QFULL(&ifp->if_snd)) {
+        IF_DROP(&ifp->if_snd);
+        _sce_pspnet_splunlock(s);
+        senderr(ENOBUFS);
+    }
+    ifp->if_data.ifi_obytes += m->m_pkthdr.len;
+    if (m->m_flags & M_MCAST)
+        ifp->if_data.ifi_omcasts++;
+    IF_ENQUEUE(&ifp->if_snd, m);
+    if ((ifp->if_flags & IFF_OACTIVE) == 0)
+        (*ifp->if_start)(ifp);
+    _sce_pspnet_splunlock(s);
+    return error;
+
+bad:
+    if (m)
+        sceNetMFreem(m);
+    return error;
+}
 
 #if FW_VERSION < 282
 struct radix_node *func_0000A144(void *v_arg, struct radix_node_head *head) {

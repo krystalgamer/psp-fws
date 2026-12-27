@@ -72,6 +72,7 @@ D_0002CCB4 = 0x0002F304;
 rt_tables = 0x0002F308;
 D_0002CD38 = 0x0002F388;
 rawcb = 0x0002F3D0;
+etherbroadcastaddr = 0x0002E490;
 loif = 0x0002F3D8;
 llinfo_arp_head = 0x0002F504;
 arp_locked = 0x0002F508;
