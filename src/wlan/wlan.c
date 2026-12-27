@@ -3388,15 +3388,15 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
         dst->ssid[i] = src->ssid[i];
     }
     dst->ssidLen = i;
-    if (src->unk5C == 0)
+    if (src->bssType == 0)
         dst->bssType = 2;
     else
         dst->bssType = 1;
-    dst->unk3E = src->unk30;
-    dst->unk2C = src->unk3C;
-    dst->unk30 = src->unk32;
-    dst->channel = func_00003B78(src->unk4C);
-    dst->unk3C = src->unk40;
+    dst->unk3E = src->cap.b[0];
+    dst->unk2C = src->beaconPeriod;
+    dst->unk30 = src->cap.b[2];
+    dst->channel = func_00003B78(src->freq);
+    dst->unk3C = src->atimWindow;
     for (i = 0; i < 8; i++) {
         dst->rates[i] = src->rates[i].rate;
         dst->rates[i] |= (src->rates[i].basic == 0) << 7;
@@ -3406,7 +3406,7 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
     dst->unk4A[2] = src->unk80[2];
     dst->unk4A[3] = src->unk80[3];
     dst->unk4A[4] = src->unk80[4];
-    dst->rssi = src->rssi;
+    dst->rssi = (s8)src->rssi;
     dst->rssi = func_0000321C(dst->rssi);
 }
 
@@ -3503,7 +3503,7 @@ s32 func_000053CC(SceWlanSoftc *sc, SceWlanScanReq *req) {
     ret = wlanHalCmdBusy(sc, 2, 2, cmd);
     if (ret == 0) {
         for (i = 0, n = 0; i < cmd->count && n < req->len / sizeof(SceWlanScanEnt); i++) {
-            if (cmd->results[i].valid == 1) {
+            if (cmd->results[i].phyType == 1) {
                 func_0000529C(&req->buf[n].info, &cmd->results[i]);
                 req->buf[n].next = &req->buf[n + 1];
                 n++;
