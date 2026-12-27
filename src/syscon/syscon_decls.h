@@ -247,6 +247,9 @@ s32 sceSysconWriteAlarm(u32 arg0);
 s32 sceSysconWriteClock(u32 arg0);
 void sceSysconWriteGSensorReg(s32 arg0, s32 arg1);
 void sceSysconWritePolestarReg(s32 arg0, s32 arg1);
+void sceKernelDcacheWritebackAll(void);
+void sceKernelIcacheInvalidateAll(void);
+void **sceKernelSm1ReferOperations(void);
 void sceSysconWritePommelReg(s32 arg0, s32 arg1);
 
 #endif

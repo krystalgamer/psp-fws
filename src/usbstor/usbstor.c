@@ -127,7 +127,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002598);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000025C8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.sendReq;
@@ -173,7 +173,7 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
     }
     return sent;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION > 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
 #endif
 
@@ -647,7 +647,7 @@ s32 func_00000EDC(s32 lun, u8 *cdb) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 150
 struct UsbDescSet;
 extern u8 D_00002978[];
 void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
@@ -688,6 +688,10 @@ s32 func_00000FE0(void)
     s32 j;
 
     ST->unk8 = 1;
+#if FW_VERSION >= 103
+    ST->flags = 0;
+    ST->errFlags = 0;
+#endif
     for (i = 0; i < 8; i++) {
         ST->unk30[i] = -1;
     }
@@ -698,6 +702,9 @@ s32 func_00000FE0(void)
     }
     if (sceKernelTryAllocateFpl(ST->fpl, &buf) < 0) {
         Kprintf("%serror - cannot allocate memory\n", &D_00002724);
+#if FW_VERSION >= 103
+        sceKernelDeleteFpl(ST->fpl);
+#endif
         return 0x8024310A;
     }
     D_000029A8.hiDev = buf;
@@ -783,7 +790,7 @@ err_fpl:
     Kprintf("%serror - cannot start USB Mass Storage Driver\n", &D_00002724);
     return 0x80243101;
 }
-#elif FW_VERSION >= 103 && FW_VERSION < 201
+#elif FW_VERSION > 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00000FE0);
 #endif
 
@@ -798,19 +805,19 @@ INCLUDE_ASM("nonmatchings/usbstor", func_000010E4);
 #endif
 
 #if FW_VERSION != 100
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002868);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002890);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028B0);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028E0);
 #endif
 
@@ -819,16 +826,16 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_000027E4_v271);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002904);
 #endif
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002928);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002948);
 #endif
 
@@ -842,7 +849,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_0000296C);
 #endif
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002990);
 #endif
 #endif

@@ -4,7 +4,7 @@
 #include "k1.h"
 #include "usbstorboot_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceUsbstorBootGetDataSize(u32 *size)
 {
     u32 k1 = shiftK1();
@@ -106,7 +106,11 @@ s32 func_00000BD8(u32 *out)
 s32 module_start(void) {
     s32 var_v1;
 
+#if FW_VERSION == 100
     memset(&D_00001F20, 0, 0x104);
+#else
+    memset(&D_00001F20, 0, 0x100);
+#endif
     var_v1 = 0;
     if (sceUsbstor_internal_489E6BF1(&D_00001F00) < 0) {
         Kprintf("%serror - cannot register handler\n", &D_00001B60);
@@ -213,6 +217,14 @@ s32 func_00001128(u8 *cdb, u8 *sense) {
         sense[3] = 0;
         return -1;
     }
+#if FW_VERSION != 100
+    if (sb->flags & 0x10) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+#endif
     __builtin_memcpy(&size, &cdb[8], 4);
     size = __builtin_allegrex_wsbw(size);
     if (size & 0x1FF) {
@@ -268,6 +280,10 @@ s32 func_000012B4(u8 *sense) {
         sense[3] = 0;
         return -1;
     }
+#if FW_VERSION != 100
+    func_00000108();
+    func_0000005C();
+#endif
     sb->status = 2;
     sb->flags = 0;
     sb->unk0[3] = 0;
@@ -425,11 +441,13 @@ err_90:
     sense[2] = 0x84;
     sense[3] = 0;
 err_evf:
+#if FW_VERSION == 100
     intr = sceKernelCpuSuspendIntr();
     if ((D_00001F20.flags & 0x10) != 0 && (s32)D_00001F20.unk0[0] > 0) {
         sceKernelSetEventFlag(D_00001F20.evf, 4);
     }
     sceKernelCpuResumeIntr(intr);
+#endif
     ((Usb1F00 *)&D_00001F00)->unk2 = 0;
     return -1;
 }
@@ -439,6 +457,7 @@ s32 func_00001754(void) {
     u32 bits;
 
     while (1) {
+#if FW_VERSION == 100
         if (sceKernelWaitEventFlag(sb->evf, 5, 1, &bits, NULL) < 0)
             return 1;
         if (bits & 1) {
@@ -452,6 +471,18 @@ s32 func_00001754(void) {
             sb->flags &= ~0x10;
             sceKernelClearEventFlag(sb->evf, ~4);
         }
+#else
+        if (sceKernelWaitEventFlag(sb->evf, 5, 0x21, &bits, NULL) < 0)
+            return 1;
+        if (bits & 1) {
+            sb->state = sceSemawm_6FEA0A45(sb->unk44, sb->arg0, sb->arg1);
+            sceKernelSetEventFlag(sb->evf, 2);
+        } else if (bits & 4) {
+            if (sb->notifyEvf > 0)
+                sceKernelSetEventFlag(sb->notifyEvf, 4);
+            sb->flags &= ~0x10;
+        }
+#endif
     }
 }
 #endif

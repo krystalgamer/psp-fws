@@ -7,7 +7,7 @@
 #include "k1.h"
 #include "vaudio_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 static inline int k1BufBad(const void *buf, s32 size) {
     if (!k1IsUserMode())
         return 0;
@@ -80,7 +80,7 @@ s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     return ret;
 }
 #else
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     u32 oldK1 = shiftK1();
     s32 bytes = D_00000990.samples * D_00000990.channels * 2;
@@ -104,7 +104,11 @@ s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     outbuf = (u8 *)D_00000990.work + ((s8)D_00000990.unk11 << 13);
 
     if (D_00000990.effect != 0) {
+#if FW_VERSION == 150
+        ret = scePEQ_ED13C3B5((u8 *)D_00000990.work + 0x4000, buf, outbuf);
+#else
         ret = scePeqProc((u8 *)D_00000990.work + 0x4000, buf, outbuf);
+#endif
     } else {
         if (D_00000990.channels == 2) {
             outbuf = buf;
@@ -134,7 +138,11 @@ s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
         sceAudioSetVolumeOffset(-1);
         if (D_00000990.effect != 0) {
             u32 tbl = D_00000D9C[D_00000990.rateIdx][D_00000990.effect - 1];
+#if FW_VERSION == 102
             scePEQ_FC45514B((u8 *)D_00000990.work + 0x4000, D_00000990.samples, 0x392CCF, 0x800000, 0, tbl);
+#else
+            scePEQ_FC45514B((u8 *)D_00000990.work + 0x4000, D_00000990.samples, 0x392CCF, 0x7FFFFF, 0, tbl);
+#endif
         }
     }
 
@@ -148,7 +156,6 @@ INCLUDE_ASM("nonmatchings/vaudio", sceVaudioOutputBlocking);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-#if FW_VERSION == 102
 s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
     u32 oldK1;
     s32 ret;
@@ -178,13 +185,14 @@ s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
     D_00000990.rateIdx = func_000005DC(freq);
     D_00000990.changed = 1;
     D_00000990.unk11 = 0;
+#if FW_VERSION == 102
     scePeqInit((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
+#else
+    scePEQ_ED13C3B5((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
+#endif
     setK1(oldK1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChReserve);
-#endif
 
 s32 sceVaudioChRelease(void) {
     u32 oldK1 = shiftK1();
@@ -240,7 +248,46 @@ s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 310
+#if FW_VERSION == 150
+s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
+    u32 oldK1;
+    s32 ret;
+    s32 f;
+
+    if (D_00000990.channels != 0)
+        return 0x80000021;
+    if ((u32)(samples - 0x100) >= 0x701)
+        return 0x80000104;
+    if (channels != 4 && channels != 2)
+        return 0x80000108;
+    oldK1 = shiftK1();
+    if (freq == 48000 || freq == 44100) {
+        sceAudioSetFrequency(freq);
+        f = 0;
+    } else {
+        sceAudioSetFrequency(44100);
+        f = freq;
+    }
+    ret = sceAudioSRCChReserve(samples, f, 2);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    D_00000990.channels = channels;
+    D_00000990.samples = samples;
+    D_00000990.rateIdx = func_000005DC(freq);
+    D_00000990.unk11 = 0;
+    scePEQ_F7EA0632((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
+    if (D_00000990.effect != 0) {
+        u32 tbl = D_00000D9C[D_00000990.rateIdx][D_00000990.effect - 1];
+        scePEQ_FC45514B((u8 *)D_00000990.work + 0x4000, D_00000990.samples, 0x392CCF, 0x7FFFFF, 0, tbl);
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChReserve);
 #endif
 
