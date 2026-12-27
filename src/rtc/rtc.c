@@ -707,47 +707,72 @@ s32 sceRtcGetDaysInMonth(s32 year, s32 month) {
     return ret;
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceRtcCheckValid(const pspTime *date) {
     s32 days;
-    s32 ret;
 
-    ret = -1;
     if (date->year == 0)
-        goto end;
+        return -1;
     if (date->year >= 10000)
-        goto end;
-    ret = -2;
+        return -1;
     if (date->month == 0)
-        goto end;
+        return -2;
     if (date->month >= 13)
-        goto end;
+        return -2;
     if (sceRtcIsLeapYear(date->year) != 0)
         days = g_daysInMonth[1][date->month - 1];
     else
         days = g_daysInMonth[0][date->month - 1];
-    ret = -3;
     if (date->day == 0)
-        goto end;
+        return -3;
     if (days < date->day)
-        goto end;
-    ret = -4;
+        return -3;
     if (date->hour >= 24)
-        goto end;
+        return -4;
     if (date->minutes >= 60)
-        goto end;
-    ret = -5;
+        return -4;
     if (date->seconds >= 60)
-        goto end;
-    ret = (date->microseconds < 1000000) ? 0 : -6;
-end:
-    return ret;
+        return -5;
+    if (date->microseconds >= 1000000)
+        return -6;
+    return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
+    u32 oldK1 = shiftK1();
+    u32 y;
+    u32 dosDate, dosClock;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && (s32)dosTime < 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    y = date->year;
+    if (y < 1980) {
+        if (dosTime != NULL)
+            *dosTime = 0;
+        setK1(oldK1);
+        return -1;
+    }
+    if (y < 2108) {
+        dosDate = (((y - 1980) & 0x7F) << 9) | ((date->month & 0xF) << 5) | (date->day & 0x1F);
+    } else {
+        if (dosTime != NULL)
+            *dosTime = 0xFF9FBF7DU;
+        setK1(oldK1);
+        return -1;
+    }
+    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | __builtin_allegrex_ext(date->seconds, 1, 5);
+    if (dosTime != NULL)
+        *dosTime = (dosDate << 16) | dosClock;
+    setK1(oldK1);
+    return 0;
+}
+#elif FW_VERSION < 152
 s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
     u32 oldK1 = shiftK1();
     u32 y;
@@ -814,7 +839,26 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime64_t);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/rtc", func_000011E0);
+s32 func_000011E0(const pspTime *date, u64 *time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && (s32)time < 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcGetTick(date, &tick);
+    if (tick < 62135596800000000ULL) {
+        if (time != NULL)
+            *time = 0;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (time != NULL)
+        *time = (tick - 62135596800000000ULL) / 1000000;
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 270
@@ -1088,52 +1132,14 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetDosTime);
 #endif
 
-#if FW_VERSION > 151
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetWin32FileTime);
 #endif
 #endif
 
-#if FW_VERSION > 151
+#if FW_VERSION > 152
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime64_t);
-#endif
-
-#if FW_VERSION == 152
-s32 func_00001E10(pspTime *date, s64 time) {
-    u64 tick;
-    u32 oldK1 = shiftK1();
-
-    if (k1IsUserMode() && (s32)date < 0) {
-        setK1(oldK1);
-        return 0x80000023;
-    }
-    tick = time * 1000000 + 62135596800000000ULL;
-    sceRtcSetTick(date, &tick);
-    setK1(oldK1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 sceRtcSetTime_t(pspTime *date, u32 time) {
-    u64 tick;
-    u32 oldK1 = shiftK1();
-
-    if (k1IsUserMode() && (s32)date < 0) {
-        setK1(oldK1);
-        return 0x80000023;
-    }
-    tick = (u64)time * 1000000 + 62135596800000000ULL;
-    sceRtcSetTick(date, &tick);
-    setK1(oldK1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 sceRtcSetTime_t(pspTime *date, u32 time) {
-    return func_00001E10(date, time);
-}
 #endif
 
 #if FW_VERSION >= 201
