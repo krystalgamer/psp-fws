@@ -35,7 +35,7 @@
 extern const char D_00002E10[];
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 int func_00000000(const SceUChar8 in)
 {
     if (((const u8 *)&D_00002A19)[in] & 7 || in == '+' || in == '-' || in == '.')
@@ -48,7 +48,7 @@ int func_00000000(const SceUChar8 in)
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00000000);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 int _is_scheme_char(const SceUChar8 in)
 {
     if (((const u8 *)&D_00002A19)[in] & 7 || in == '+' || in == '-' || in == '.')
@@ -753,11 +753,7 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_00000DE8);
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000010AC);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libparse_uri", _scheme_parse);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 static __inline int is_host_char_inl(const SceUChar8 c)
 {
     extern M2C_UNK D_00002A19;
@@ -803,7 +799,7 @@ loop2:
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output)
 {
     SceSize len;

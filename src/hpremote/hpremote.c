@@ -197,10 +197,13 @@ s32 func_00000290(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000290);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_0000030C(void) {
     s32 got;
     u16 c;
+#if FW_VERSION == 150
+    s32 intr = sceKernelCpuSuspendIntr();
+#endif
 
     while (!(*(volatile u32 *)0xBE500018 & 0x20) && HP->txCount != 0) {
         *(volatile u32 *)0xBE500000 = D_00002080.txBuf[HP->txHead];
@@ -219,6 +222,9 @@ s32 func_0000030C(void) {
     }
     if (got)
         sceKernelSetEventFlag(D_00002080.evf, 0x10);
+#if FW_VERSION == 150
+    sceKernelCpuResumeIntr(intr);
+#endif
     return 0;
 }
 #else

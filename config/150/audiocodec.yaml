@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/150/.splat_cache.audiocodec
   symbol_addrs_path:
     - config/150/symbol_addrs.audiocodec.txt
+    - config/150/func_starts.audiocodec.txt
     - tmp/build/150/prx_syms.audiocodec.txt
   reloc_addrs_path: [tmp/build/150/reloc_addrs.audiocodec.txt]
   asset_path: tmp/assets/150/audiocodec
@@ -53,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, audiocodec]
+      - [0x6A8, c, audiocodec_b]
       - { start: 0xB68, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xBA8, type: prxpad, order: .text }
       - { start: 0xBB0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +67,7 @@ segments:
       - { start: 0xC60, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0xD2C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0xD4C, .rodata, audiocodec]
+      - [0xD9C, .rodata, audiocodec_b]
       - { start: 0xE44, type: prxpad, order: .rodata }
   - [0xE50, bin, elf_trailer]
   - [0x1700]

@@ -208,10 +208,6 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_0000044C);
 INCLUDE_ASM("nonmatchings/libparse_http", func_000004DC);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libparse_http", strncmp_uc);
-#endif
-
 #if FW_VERSION == 100
 static inline int http_toupper_inline(char c) {
     return (((const u8 *)&D_00000C41)[(s32)c] & 2) ? (c - 0x20) : c;
@@ -224,7 +220,7 @@ static inline int http_toupper_inline(char c) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 int strncmp_uc(const char *s, const char *t, SceSize n) {
     SceSize i;
     int diff = 0;
