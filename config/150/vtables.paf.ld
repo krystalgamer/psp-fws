@@ -49,3 +49,6 @@ _ZN9Obj_B97C010ClearSlotsEv = func_000BB2A4;
 onebppswaptable = D_00137D98;
 twobppswaptable = D_00137E98;
 fourbppswaptable = D_00137F98;
+__extendsfdf2 = func_0014D504;
+__gtdf2 = func_0016B8A4;
+__truncdfsf2 = func_0014D564;

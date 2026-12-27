@@ -13190,7 +13190,7 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_LIBC_IMPL)
 s32 sce_paf_private_strtol(const char *, char **, s32);
 #else
 s32 sce_paf_private_strtol(s32, s32, s32);

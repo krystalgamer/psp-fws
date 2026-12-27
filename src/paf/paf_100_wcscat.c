@@ -1,10 +1,11 @@
 /* cflags: -Os */
+/* cflags[100,150]: -Os */
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" int sce_paf_private_wcslen(const unsigned short *s);
 
 extern "C" u16 *func_0010C3D4(u16 *d, const u16 *s) {

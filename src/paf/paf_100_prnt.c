@@ -1,6 +1,6 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
-/* cst[100]: unmerged */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 */
+/* cst[100,150]: unmerged */
 /* printf core, 1.00 only. Its own object, and C: the function only matches with cc1 1.5.1
    (72 words off with cc1plus 1.5.1, 326 with the 1.3.1 compiler of the string functions around it), and it is the
    prnt of the kernel's sysclib. */
