@@ -1,8 +1,8 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+#if FW_VERSION < 150
 s32 func_00008754(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     s32 p0[2];
     s32 p1[2];
@@ -519,11 +519,79 @@ end:
     func_0000608C();
     return ret;
 }
+#elif FW_VERSION == 102 || FW_VERSION == 103
+s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag) {
+    s32 seg;
+    s32 ret;
+    s32 page;
+    s32 blk;
+    MgrMsCtrl *ms;
+    MgrMsCtrl *ms2;
+    s32 *blks;
+
+    ret = func_00006030();
+    if (ret < 0) {
+        return ret;
+    }
+    sceKernelPowerLock(0);
+    ret = func_00005194(arg0, 2);
+    if (ret >= 0) {
+        if (flag != 0) {
+            ms = &g_mgrMsCtrl;
+            blks = ms->info.map.seqBlk;
+            page = func_00008EB0(&seg, ms->info.map.seqPos[0]);
+            blk = blks[seg];
+            if (page < 0 || blk < 0) {
+            } else {
+                ret = func_00005768(arg0, blk, page, -0x11);
+                if (ret < 0) {
+                    if (ret != 0x80505003) {
+                        goto end;
+                    }
+                    blks[seg] = -1;
+                    if (blks[seg ^ 1] < 0) {
+                        ms->info.status |= 4;
+                        ret = 0x80505004;
+                        goto end;
+                    }
+                }
+            }
+        }
+        ms2 = &g_mgrMsCtrl;
+        if (ms2->info.map.poolValid < 0) {
+            if (flag != 0) {
+                ret = 0;
+                goto end;
+            }
+            ret = (s32)0x80505003;
+            goto end;
+        }
+        blks = ms2->info.map.poolBlk;
+        ret = func_00008EB0(&seg, ms2->info.map.poolPos[0]);
+        page = ret;
+        blk = blks[seg];
+        ret = 0;
+        if ((blk | page) >= 0) {
+            ret = func_00005768(arg0, blk, page, -0x11);
+            if (ret < 0) {
+                if (ret != 0x80505003) {
+                    goto end;
+                }
+                blks[seg] = -1;
+            }
+            ret = 0;
+        }
+    }
+end:
+    sceKernelPowerUnlock(0);
+    func_0000608C();
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceMgrMSWriteSeqPage(s32 fd, u8 *buf) {
     s32 *seqBlk = g_mgrMsCtrl.info.map.seqBlk;
     s32 idx;
@@ -590,7 +658,9 @@ loop_top:
             eraseBlk = seqBlk[idx ^ 1];
         }
     }
+#if FW_VERSION < 103
     sceKernelPowerLock(0);
+#endif
     if (eraseBlk >= 0) {
         ret = func_00006A20(fd, eraseBlk, NULL);
         if (ret < 0) {
@@ -1075,6 +1145,7 @@ s32 sceMgrMSCompareICV(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteICV);
 
@@ -1357,4 +1428,5 @@ s32 module_stop(void) {
     func_00000AC4();
     return 0;
 }
+#endif
 #endif

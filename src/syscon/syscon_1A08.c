@@ -1,5 +1,5 @@
 /* cflags: -O2 -frename-registers -mulsw */
-/* cflags[100]: -O2 -frename-registers -mulsw -fno-math-errno */
+/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw -fno-math-errno */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -112,7 +112,27 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00001CF8(u32 arg0) {
+    u8 buf[4];
+    s32 isNew = 0;
+    void **ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL && ((s32 (*)(void))ops[6])() < 6) {
+        isNew = 1;
+    }
+    buf[0] = 0x36;
+    buf[1] = 3;
+    buf[2] = arg0;
+    buf[3] = ~(arg0 + 0x39);
+    sceKernelCpuSuspendIntr();
+    memcpy((void *)0x10000, func_00003BC4, (u32)sceKernelCpuSuspendIntr - (u32)func_00003BC4);
+    sceKernelDcacheWritebackAll();
+    sceKernelIcacheInvalidateAll();
+    ((void (*)(u8 *, s32))0x10000)(buf, isNew);
+    return 0;
+}
+#elif FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/syscon_1A08", func_00001CF8);
 #endif
 
@@ -688,11 +708,7 @@ s32 sceSysconCtrlTachyonVoltage(s32 voltage) {
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlTachyonVoltage);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceSyscon_driver_9C4E3CA9(float *out)
 {
     s32 val;
@@ -706,7 +722,7 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
     *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 271
+#elif FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 

@@ -1464,7 +1464,7 @@ s32 func_000014BC(s32 mask, SceThread *thread) {
 INCLUDE_ASM("nonmatchings/threadman", func_0000114C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceKernelReferThreadEventHandlerStatus(SceUID uid, SceKernelThreadEventHandlerInfo *info) {
     SceKernelThreadEventHandlerInfo *tmp;
     SceSysmemUidCB *cb;

@@ -8,7 +8,7 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner) {
     SceWlanQEnt *start = sc->poolNext;
     SceWlanQEnt *ret = NULL;

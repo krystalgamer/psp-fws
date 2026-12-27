@@ -336,7 +336,74 @@ s32 func_00000E38(u32 *dst, u32 val)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E64);
+/* sceUtilsProfilePrint */
+void func_00000E64(void)
+{
+    SceProfRegs regs;
+    u32 stall;
+    u32 exec;
+    u32 cached;
+    u32 hi; /* integer part */
+    u32 lo; /* with fraction digits */
+
+    Kprintf("%s:%s()\n", "profile.c", "sceUtilsProfilePrint");
+    regs = *(SceProfRegs *)0xBC400000;
+    stall = regs.internal + regs.memory + regs.copz + regs.vfpu;
+
+    puts("****< Profile >***********************\n");
+    printf("          enable : %10u\n", regs.enable);
+    printf("1)     system ck : %10u [cycles]\n", regs.systemck);
+    printf("2) cpu ck(geared): %10u [cycles(geared)]\n", regs.cpuck);
+    printf("3) stall         : %10u [cycles(geared)]\n", stall);
+    printf("     +(internal) : (%10u) [cycles(geared)]\n", regs.internal);
+    printf("     +--(memory) : (%10u) [cycles(geared)]\n", regs.memory);
+    printf("     +----(COPz) : (%10u) [cycles(geared)]\n", regs.copz);
+    printf("     +----(VFPU) : (%10u) [cycles(geared)]\n", regs.vfpu);
+    printf("4)         sleep : %10u [cycles(geared)]\n", regs.sleep);
+    printf("5)    bus access : %10u [cycles]\n", regs.bus_access);
+    printf("6) uncached load : %10u [times]\n", regs.uncached_load);
+    printf("7)uncached store : %10u [times]\n", regs.uncached_store);
+    printf("8)   cached load : %10u [times]\n", regs.cached_load);
+    printf("9)  cached store : %10u [times]\n", regs.cached_store);
+    printf("10)      I$ miss : %10u [times]\n", regs.i_miss);
+    printf("11)      D$ miss : %10u [times]\n", regs.d_miss);
+    printf("12) D$ writeback : %10u [times]\n", regs.d_writeback);
+    printf("13)   COP0 inst. : %10u [inst.]\n", regs.cop0_inst);
+    printf("14)    FPU inst. : %10u [inst.]\n", regs.fpu_inst);
+    printf("15)   VFPU inst. : %10u [inst.]\n", regs.vfpu_inst);
+    printf("16)    local bus : %10u [cycle(geared)]\n", regs.local_bus);
+    puts("======================================\n");
+
+    exec = regs.cpuck - stall - regs.sleep;
+    printf("A) exec inst. (=2-3-4) : %u [inst.]\n", exec);
+    cached = regs.cached_load + regs.cached_store;
+    printf("B) cached ld/st (=8+9) : %u [times]\n", cached);
+
+    hi = (u64)regs.i_miss * 100 / exec;
+    lo = (u64)regs.i_miss * 100000 / exec;
+    printf("C) I$ miss rate (=10/A): %u.%03u [%%]\n", hi, lo - hi * 1000);
+    if (cached != 0) {
+        hi = (u64)regs.d_miss * 100 / cached;
+        lo = (u64)regs.d_miss * 100000 / cached;
+        printf("D) D$ miss rate1(=11/B): %u.%03u [%%]\n", hi, lo - hi * 1000);
+        hi = (u64)regs.d_miss * 100 / exec;
+        lo = (u64)regs.d_miss * 100000 / exec;
+        printf("E) D$ miss rate2(=11/A): %u.%03u [%%]\n", hi, lo - hi * 1000);
+    } else {
+        puts("D) D$ miss rate1(=11/B): -- [%%]\n");
+        puts("E) D$ miss rate2(=11/A): -- [%%]\n");
+    }
+    hi = (u64)regs.cpuck * 100 / regs.systemck;
+    lo = (u64)regs.cpuck * 1000 / regs.systemck;
+    printf("F) ave. gear rate (=2/1): %u.%u [%%]\n", hi, lo - hi * 10);
+    hi = (u64)regs.bus_access * 100 / regs.systemck;
+    lo = (u64)regs.bus_access * 1000 / regs.systemck;
+    printf("G) bus utilization (=5/1): %u.%u [%%]\n", hi, lo - hi * 10);
+    hi = (regs.cpuck - regs.sleep) / exec;
+    lo = (u64)(regs.cpuck - regs.sleep) * 1000 / exec;
+    printf("H) CPI (=2/A) : %u.%03u [cycle/inst.]\n", hi, lo - hi * 1000);
+    puts("**************************************\n");
+}
 
 void func_000013B4_h(void)
 {
@@ -771,7 +838,40 @@ s32 sceKernelUtilsMd5BlockResult(SceKernelUtilsMd5Context *ctx, u8 *digest)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5Digest);
+static inline s32 utilsMd5BlockInit(SceKernelUtilsMd5Context *ctx)
+{
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1PtrOk(ctx) || ctx == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->h[0] = 0x67452301;
+    ctx->ullTotalLen = 0;
+    ctx->h[1] = 0xEFCDAB89;
+    ctx->h[2] = 0x98BADCFE;
+    ctx->h[3] = 0x10325476;
+    ctx->usComputed = 0;
+    ctx->usRemains = 0;
+    setK1(k1);
+    return 0;
+}
+
+s32 sceKernelUtilsMd5Digest(u8 *data, u32 size, u8 *digest)
+{
+    SceKernelUtilsMd5Context ctx;
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1RangeOk(data, size) || (k1IsUserMode() && (s32)digest < 0)) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    utilsMd5BlockInit(&ctx);
+    sceKernelUtilsMd5BlockUpdate(&ctx, data, size);
+    sceKernelUtilsMd5BlockResult(&ctx, digest);
+    setK1(k1);
+    return 0;
+}
 
 s32 sceKernelUtilsMd5BlockInit(SceKernelUtilsMd5Context *ctx)
 {

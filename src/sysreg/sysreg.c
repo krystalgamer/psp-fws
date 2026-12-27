@@ -151,7 +151,16 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregSetMasterPriv);
 #endif
 
 #if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregGetFuseId);
+u64 sceSysregGetFuseId(void) {
+    union {
+        u64 id;
+        u32 w[2];
+    } u;
+
+    u.w[0] = *(volatile u32 *)0xBC100090;
+    u.w[1] = *(volatile u32 *)0xBC100094;
+    return u.id;
+}
 #endif
 
 u32 sceSysregGetFuseConfig(void) {

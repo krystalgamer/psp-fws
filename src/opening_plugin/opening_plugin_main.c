@@ -1,11 +1,11 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,102,103,150]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 __asm__(".section .rodata.cst4,\"a\",@progbits\n.previous");
 #endif
 
@@ -110,7 +110,7 @@ void func_00000258(paf::PhModel *model) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 void func_000002AC(const char *moviePath, const char *anim) {
     paf::PhWidget *root;
 
@@ -129,6 +129,20 @@ void func_000002AC(const char *moviePath, const char *anim) {
     D_00001774->SetMovie(movie);
     D_00001774->Play();
     D_000017DC->PlayAnimSequence(root, anim);
+#if FW_VERSION >= 103
+    sceKernelPowerLock(0);
+#endif
+#if FW_VERSION == 150
+    {
+        paf::View *impose = paf::View::Find("impose_plugin");
+        if (impose != NULL) {
+            OpeningIface *iface = (OpeningIface *)impose->GetInterface(1);
+            if (iface != NULL) {
+                ((void (*)(s32))iface->unk0[1])(0);
+            }
+        }
+    }
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000002AC);
@@ -140,7 +154,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003F04);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000005A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 // symbol: func_00000570
 
 void func_00000570(void) {
@@ -154,7 +168,11 @@ void func_00000570(void) {
         req = D_000017F8;
         if (req & 0x78) {
             if (D_0000177C != 0) {
+#if FW_VERSION == 100
                 ((void (*)(s32)) D_0000177C)(0);
+#else
+                ((void (*)(s32)) D_0000177C)(1);
+#endif
                 D_0000177C = 0;
                 cur = D_00001780;
             }
@@ -225,7 +243,7 @@ void func_000006F8(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 // symbol: func_00000720
 
 void func_00000720(void) {
@@ -233,7 +251,11 @@ void func_00000720(void) {
     D_00001774->DestroyWidget();
     D_00001774 = NULL;
     if (D_0000177C != 0) {
+#if FW_VERSION == 100
         ((void (*)(s32)) D_0000177C)(1);
+#else
+        ((void (*)(s32)) D_0000177C)(2);
+#endif
         D_0000177C = 0;
     }
 }
@@ -253,7 +275,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001420);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001434);
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 271
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000076C);
 #endif
 
@@ -302,7 +324,7 @@ void func_0000076C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000076C(void) {
     paf::View *topmenu;
     TopMenuIface *iface;
@@ -311,7 +333,11 @@ void func_0000076C(void) {
     if (topmenu != NULL) {
         iface = (TopMenuIface *) topmenu->GetInterface(1);
         if (iface != NULL) {
+#if FW_VERSION == 100
             iface->unk18(0xA);
+#else
+            iface->unk18(0xC);
+#endif
         }
     }
 }
@@ -336,7 +362,7 @@ void func_00000790(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 // symbol: func_000007D8
 
 void func_000007D8(void) {
@@ -441,8 +467,8 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015D8);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000019E4);
 #endif
 
-/* 1.00: func_00000AE0's strings (its C emits them) */
-#if FW_VERSION != 100
+/* 1.00..1.50: func_00000AE0's strings (its C emits them) */
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015E4);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015EC);
@@ -486,7 +512,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000167C);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000168C);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION > 150
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001698);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
@@ -494,7 +520,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000016A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 // symbol: func_0000088C
 
 void func_0000088C(void) {
@@ -505,7 +531,12 @@ void func_0000088C(void) {
     if (view != NULL) {
         iface = (OpeningIface *) view->GetInterface(1);
         if (iface != NULL) {
+#if FW_VERSION == 100
             iface->unk24(0, 500.0f);
+#else
+            iface->unk24(0, 300.0f);
+            iface->unk9C(0x63);
+#endif
         }
     }
 }
@@ -513,7 +544,7 @@ void func_0000088C(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000088C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 // symbol: func_000008F0
 
 void func_000008F0(void) {
@@ -570,11 +601,23 @@ void func_00000988(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000988);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009B0);
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" {
+extern const char D_00001430[];
+void func_000009B0(void) {
+    D_000017DC->PlaySound(D_00001430);
+}
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+extern "C" {
+extern const char D_00001510[];
+void func_000009E8(void) {
+    D_000017DC->PlaySound(D_00001510);
+}
+}
+#elif FW_VERSION > 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009E8);
 #endif
 
@@ -649,6 +692,28 @@ void func_00000A30(paf::View *view) {
     view->SetEventHandler(D_00001658_v100);
     view->SetInterface(1, D_00001724);
 }
+#elif FW_VERSION == 103
+extern "C" {
+extern const paf::EventFunctionEntry D_00001738[];
+extern void *D_00001810;
+}
+void func_00000A30(paf::View *view) {
+    sceKernelPowerLock(0);
+    D_000017DC = view;
+    view->SetEventHandler(D_00001738);
+    view->SetInterface(1, &D_00001810);
+}
+#elif FW_VERSION == 150
+extern "C" {
+extern const paf::EventFunctionEntry D_00001778[];
+extern void *D_00001850;
+}
+void func_00000A30(paf::View *view) {
+    sceKernelPowerLock(0);
+    D_000017DC = view;
+    view->SetEventHandler(D_00001778);
+    view->SetInterface(1, &D_00001850);
+}
 #else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A30);
 #endif
@@ -661,7 +726,7 @@ void func_00000A90(paf::PhWidget *w, paf::PhTimer *timer, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 void func_00000AE0(void) {
     const char *name = D_000017DC->unk10;
     int type;
@@ -711,7 +776,9 @@ void func_00000AE0(void) {
         sce_paf_private_snprintf(anim, sizeof(anim), "anim_month_%02d", now.month);
         D_00001780 |= 0x40;
         D_000017DC->PlayAnimSequence(glow, anim);
+#if FW_VERSION == 100
         D_000017DC->PlaySound("snd_opening");
+#endif
         D_00001780 |= 0x80;
         D_000017DC->PlayAnimSequence(scene, "anim_sound");
         return;

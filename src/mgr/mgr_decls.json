@@ -232,7 +232,7 @@
   "sceMgrMSGetMediaID": "s32 sceMgrMSGetMediaID(s32 arg0, u64 *id);",
   "sceMgrMSGetMediaType": "s32 sceMgrMSGetMediaType(s32 arg0);",
   "sceMgrMSInit": "s32 sceMgrMSInit(void);",
-  "sceMgrMSInvalidateICV": "s32 sceMgrMSInvalidateICV(s32 arg0);",
+  "sceMgrMSInvalidateICV": "#if FW_VERSION == 100\ns32 sceMgrMSInvalidateICV(s32 arg0);\n#else\ns32 sceMgrMSInvalidateICV(s32 arg0, s32 flag);\n#endif",
   "sceMgrMSMount": "s32 sceMgrMSMount(void);",
   "sceMgrMSReadIBD": "s32 sceMgrMSReadIBD(s32 arg0, u8 page, s32 arg2, s32 arg3);",
   "sceMgrMSReadPoolPage": "s32 sceMgrMSReadPoolPage(s32 arg0, u8 *buf, s32 pool);",

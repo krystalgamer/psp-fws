@@ -305,7 +305,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_template);
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022714);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 tcp_respond(struct tcpcb *tp, struct mbuf *template, struct mbuf *m, struct tcphdr *th0, u32 ack, u32 seq, s32 flags) {
     s32 tlen;
     s32 win = 0;
@@ -824,7 +824,7 @@ s32 tcp_freeq(struct tcpcb *tp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022F68);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void *func_00024C00(int cmd, struct sockaddr *sa, void *v)
 {
     struct ip *ip = v;
@@ -878,8 +878,6 @@ void *func_00024C00(int cmd, struct sockaddr *sa, void *v)
             notify);
     return NULL;
 }
-#elif FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00024C00);
 #endif
 
 #if FW_VERSION >= 282
@@ -2808,7 +2806,7 @@ s32 func_000253FC(struct ifnet *ifp, u32 cmd, void *data) {
     return error;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void *data) {
     struct ifnet *ifp = &sp->pp_if;
     struct mbuf *m;
@@ -2907,7 +2905,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002590C);
 INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002DFB4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 struct lcp_hdr_27304 {
     u8 type;
     u8 ident;
@@ -3185,7 +3183,7 @@ void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m) {
         break;
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00027304);
 #endif
 
@@ -3213,7 +3211,7 @@ void sppp_cp_change_state(const struct cp *cp, struct sppp *sp, s32 newstate) {
     }
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 struct lcp_header {
     u8 type;
     u8 ident;
@@ -3421,7 +3419,7 @@ void sppp_lcp_check_and_close(struct sppp *sp) {
     D_0002BB24(sp);
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
     u8 *buf, *r, *p;
     s32 origlen, rlen;
@@ -3641,7 +3639,7 @@ void func_00026F58(struct sppp *sp, struct mbuf *m) {
     }
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ...) {
     struct ifnet *ifp = &sp->pp_if;
     struct mbuf *m;
@@ -3762,7 +3760,7 @@ void func_00027260(void *dummy) {
     _sce_pspnet_callout_reset(D_0002C5DC, 1000, func_00027260, sp);
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 struct sppp_auth_buf {
     u32 w[0x20];
 };
@@ -3899,7 +3897,7 @@ s32 func_0002766C(const u8 *s, s32 max) {
     return n;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_000276A4(struct ifnet *ifp) {
     struct sppp *sp = (struct sppp *)ifp;
     void (*up)(struct sppp *);
@@ -4797,6 +4795,7 @@ void func_00028FA0(struct mbuf *m) {
     func_00029C28(m, 0);
 }
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
 
@@ -5896,4 +5895,5 @@ void sceNetInetDelArp(s32 arg0, s32 arg1) {
 void sceNetInetGetArpInfo(s32 arg0, s32 arg1) {
     sceNetConfigGetArpInfo(arg0, arg1);
 }
+#endif
 #endif

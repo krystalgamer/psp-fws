@@ -4,7 +4,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00006300(s32 arg0) {
     u8 buf[2];
     s32 ret = func_00006134(arg0, 1, buf, 2);
@@ -270,7 +270,7 @@ end:
     return func_00005834(ret);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00006B3C(s32 fd) {
     s32 out[8];
     u8 buf[0x10];

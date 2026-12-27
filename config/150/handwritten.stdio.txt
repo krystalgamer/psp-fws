@@ -1,0 +1,2 @@
+# 1.50 stdio: same words as the functions tagged in config/100/handwritten.stdio.txt (relocated fields aside)
+func_000006A0  # `syscall 21; jr ra` stub, no gcc frame; C attempt failed (w-c8)

@@ -332,7 +332,7 @@ s32 func_00000268(SceModule *mod);
 SceModule *func_000002B0(SceUID modId);
 SceModule *func_000002F8(SceUID modId);
 s32 func_00000340();
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000035C(void *buf, SceLoadCoreExecFileInfo *execInfo);
 #else
 void func_0000035C(void);

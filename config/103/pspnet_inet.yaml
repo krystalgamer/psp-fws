@@ -64,6 +64,9 @@ segments:
       - [0x1C38C, c, pspnet_inet_udp]
       - [0x22DFC, c, pspnet_inet_tcp_output]
       - [0x23CF4, c, pspnet_inet_tcp_subr]
+      - [0x2ABA0, c, pspnet_inet_28FBC]
+      - [0x2ACEC, c, pspnet_inet_29108]
+      - [0x2CD90, c, pspnet_inet_sprintf]
       - { start: 0x2D52C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2D75C, type: prxpad, order: .text }
       - { start: 0x2D760, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -81,6 +84,8 @@ segments:
       - [0x2DBF4, .rodata, pspnet_inet_in_cksum2]
       - [0x2DE9C, .rodata, pspnet_inet_udp]
       - [0x2DF34, .rodata, pspnet_inet_tcp_subr]
+      - [0x2E334, .rodata, pspnet_inet_29108]
+      - [0x2E348, .rodata, pspnet_inet_sprintf]
       - { start: 0x2E55C, type: prxpad, order: .rodata }
   - name: pspnet_inet_seg1
     type: code

@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #include "pspnet_inet_pppoe.h"
 
 struct pppoe_state_req {

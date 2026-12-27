@@ -608,3 +608,4 @@ icmp_reflect = 0x000198F4; // type:func
 memcpy = 0x0002C918; // type:func
 tcp_input = 0x0001D85C; // type:func
 D_0002D9C4 = 0x0002D9C4;
+ip_mtudisc_timeout = 0x0002E7C0; // rom:0x2E840

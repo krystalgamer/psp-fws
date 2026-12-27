@@ -1,0 +1,2 @@
+# 1.03 sysreg: see config/100/handwritten.sysreg.txt
+sysregIntrHandler  # interrupt handler: mfc0, pinned regs (same words as 1.00 except three call targets)

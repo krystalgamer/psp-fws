@@ -1088,9 +1088,12 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetDosTime);
 #endif
 
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetWin32FileTime);
 #endif
+#endif
 
+#if FW_VERSION > 150
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime64_t);
 #endif
@@ -1745,4 +1748,5 @@ INCLUDE_RODATA("nonmatchings/rtc", g_daysInMonth);
 INCLUDE_RODATA("nonmatchings/rtc", D_000044F4);
 
 INCLUDE_RODATA("nonmatchings/rtc", D_0000450C);
+#endif
 #endif

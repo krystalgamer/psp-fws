@@ -138,7 +138,7 @@ s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceGpioPortRead(void);
 void sceGpioPortClear(u32 mask);
 void sceGpioPortSet(u32 mask);
@@ -176,7 +176,7 @@ s32 func_00001D14(SceSysconPacket *pkt) {
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00001E60(SceSysconPacket *pkt) {
     volatile SceSysconSpiHw *spi = SYSCON_SPI;
     s32 ret = 0;

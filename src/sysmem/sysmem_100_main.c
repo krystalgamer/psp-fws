@@ -4,7 +4,7 @@
 #include "sysmem_decls.h"
 #include "sysmem_dbg.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern M2C_UNK D_0000A6F4;
 extern M2C_UNK D_0000A704;
 extern M2C_UNK D_0000A714;
@@ -139,7 +139,7 @@ s32 func_00009610(SceSysmemPtrPair *arg0) {
     return 2;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern char PRX_ZERO[];
 extern SceSysmemMemoryPartition D_0000C84C;
 extern SceSysmemMemoryPartition D_0000C868;
@@ -230,7 +230,7 @@ s32 sceKernelSysMemInit(
 INCLUDE_ASM("nonmatchings/sysmem_100_main", sceKernelSysMemInit);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
     u32 phys = (u32)addr & 0x1FFFFFFF;
     sysmemAssert(part != NULL, "sysmem.c", "AddrToSize", 0xCB);

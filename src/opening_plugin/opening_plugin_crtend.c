@@ -26,10 +26,12 @@ INCLUDE_ASM("nonmatchings/opening_plugin_crtend", func_0000107C);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION <= 150
 #if FW_VERSION == 100
 /* the vtables are 16-byte aligned (psp-gcc aligns 16-byte objects to 16); the build forces .rodata to
    4-byte alignment, so the padding before them is explicit */
 __asm__(".section .rodata\n.space 4\n.previous");
+#endif
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_crtend", _ZTVN3paf13MovieResourceE);
 
