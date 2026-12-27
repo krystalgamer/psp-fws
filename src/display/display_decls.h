@@ -13,7 +13,9 @@ typedef struct {
 } SceDisplayFrameBuf; /* 0x14 */
 
 typedef struct {
-    void *unk0[9];
+    void *unk0[4];
+    s32 (*unk10)(void);
+    void *unk14[4];
     s32 (*unk24)(s32);
 } SceDisplaySm1Ops;
 
