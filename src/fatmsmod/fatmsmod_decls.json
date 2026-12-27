@@ -110,7 +110,7 @@
   "func_00006148": "s32 func_00006148(char *name, s32 *index, u8 *kind);",
   "func_00006240": "s32 func_00006240(void);",
   "func_0000635C": "s32 func_0000635C(void);",
-  "func_00006414": "s32 func_00006414(PfDirCursor *cur, char *name, s32 a2, s32 a3);",
+  "func_00006414": "s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count);",
   "func_000065E4": "void func_000065E4(void);",
   "func_00006724": "s32 func_00006724(void);",
   "func_0000676C": "s32 func_0000676C(void);",
@@ -403,7 +403,9 @@
   "stub_pf_settime": "s32 stub_pf_settime(); /* FcpSendMsg wrapper; 1.50+ take one more argument */",
   "func_00004FAC": "#if FW_VERSION == 100\nvoid func_00004FAC(void);\n#endif",
   "func_0000AB38": "#if FW_VERSION == 100\nvoid func_0000AB38(PfGeometry *g, PfVolume *vol);\n#endif",
-  "func_0000AFD0": "#if FW_VERSION == 100\ns32 func_0000AFD0(u32 *outSec);\n#endif"
+  "func_0000AFD0": "#if FW_VERSION == 100\ns32 func_0000AFD0(u32 *outSec);\n#endif",
+  "func_000070E0": "#if FW_VERSION == 100\nvoid func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done);\n#endif",
+  "func_0000BD30": "#if FW_VERSION == 100\ns32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffset);\n#endif"
  },
  "types": {
   "D_00019978": "#if FW_VERSION == 100\nextern char D_00019978[0x40]; /* its device name */\nextern char D_000199B8[0x40]; /* its description */\nextern SceIoDeviceFunction D_000199F8; /* its functions */",
