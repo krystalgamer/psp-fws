@@ -82,3 +82,7 @@ func_00000FBC = 0x00000E44; // type:func rom:0xEC4
 func_00000CC4 = 0x00000E9C; // type:func rom:0xF1C
 D_0000144C_v152 = 0x0000144C; // rom:0x14CC
 // shared names (tools/add_version.py) end
+D_000012A8_v100 = 0x00001498;
+D_000012CC = 0x000014BC;
+D_00001310 = 0x00001500;
+D_00001314 = 0x00001504;
