@@ -451,7 +451,7 @@ s32 tcp_respond(struct tcpcb *tp, struct mbuf *template, struct mbuf *m, struct 
 
         switch (family) {
         case 2: {
-            struct ipovly *ipov = (struct ipovly *)ip;
+            struct ipovly *ipov = (struct ipovly *)ip; /* CAST-EXCEPTION: NetBSD 1.5 tcp_subr.c */
             memset(ipov->ih_x1, 0, sizeof(ipov->ih_x1));
             ipov->ih_len = htons((u16)tlen);
             th->th_sum = 0;
