@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os */
-/* cflags[100]: -O2 */
+/* cflags[100,102,103,150,152]: -O2 */
 #include "common.h"
 #include "game_plugin_decls.h"
 
@@ -46,7 +46,7 @@ err:
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000968C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000097A4(const char *path, u32 offset, u32 size, void **out)
 {
     s32 ret;
@@ -97,11 +97,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000914C);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011A94);
 
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091AC);
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008BB0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000972C);
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008D30);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -167,7 +167,9 @@ s32 func_00008BB0(s32 idx) {
     }
     return (s32)0x801085DE;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 func_00008D30(s32 idx)
 {
     s32 i;
@@ -184,18 +186,17 @@ s32 func_00008D30(s32 idx)
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008D30);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000093D0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* deletes a file, or a directory with everything in it */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00008DC8(const char *path) {
     SceIoStat st;
     s32 ret;
@@ -269,7 +270,9 @@ void func_00008F5C(GameItemInfo *info)
     }
     info->unk60 = 3;
 }
+#endif
 
+#if FW_VERSION < 201
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 {
     s32 p;
@@ -288,11 +291,11 @@ void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000911C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 {
     s32 i = lo + 1;
@@ -307,11 +310,13 @@ s32 func_0000911C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
     }
     return i;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000911C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp)
 {
     s32 l = lo;
@@ -338,7 +343,7 @@ s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091E4);
 #endif
 
@@ -357,14 +362,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A698);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011378);
 
-#define CMP_FIELD(f) \
-    if (r == 0) { \
-        if (p->detail.st_mtime.f < q->detail.st_mtime.f) { \
-            r = 1; \
-        } else if (q->detail.st_mtime.f < p->detail.st_mtime.f) { \
-            r = -1; \
-        } \
-    }
 s32 func_00009318(GameItem *x, GameItem *y)
 {
     GameItemInfo *p;
@@ -377,17 +374,52 @@ s32 func_00009318(GameItem *x, GameItem *y)
     if (p != 0) {
         q = y->info;
         if (q != 0) {
-            CMP_FIELD(year)
-            CMP_FIELD(month)
-            CMP_FIELD(day)
-            CMP_FIELD(hour)
-            CMP_FIELD(minute)
-            CMP_FIELD(second)
+            if (r == 0) {
+                if (p->detail.st_mtime.year < q->detail.st_mtime.year) {
+                    r = 1;
+                } else if (q->detail.st_mtime.year < p->detail.st_mtime.year) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.month < q->detail.st_mtime.month) {
+                    r = 1;
+                } else if (q->detail.st_mtime.month < p->detail.st_mtime.month) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.day < q->detail.st_mtime.day) {
+                    r = 1;
+                } else if (q->detail.st_mtime.day < p->detail.st_mtime.day) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.hour < q->detail.st_mtime.hour) {
+                    r = 1;
+                } else if (q->detail.st_mtime.hour < p->detail.st_mtime.hour) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.minute < q->detail.st_mtime.minute) {
+                    r = 1;
+                } else if (q->detail.st_mtime.minute < p->detail.st_mtime.minute) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.second < q->detail.st_mtime.second) {
+                    r = 1;
+                } else if (q->detail.st_mtime.second < p->detail.st_mtime.second) {
+                    r = -1;
+                }
+            }
         }
     }
     return r;
 }
-#undef CMP_FIELD
 #endif
 
 #if FW_VERSION >= 282

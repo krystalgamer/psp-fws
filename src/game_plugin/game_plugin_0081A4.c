@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #pragma interface
 #include "common.h"
@@ -91,7 +91,7 @@ s32 func_00008274(struct Unk_func_00008274_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000082D0(Class_00012158 *mgr, f32 time, f32 delay)
 {
     /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
@@ -111,7 +111,7 @@ loop:
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000082D0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008394(Class_00012158 *mgr, f32 time, f32 delay)
 {
     /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
@@ -238,7 +238,7 @@ Class_00012158::~Class_00012158()
 {
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000078EC(s32 mode)
 {
     switch (mode) {
@@ -255,7 +255,7 @@ s32 func_000078EC(s32 mode)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
 #endif
 

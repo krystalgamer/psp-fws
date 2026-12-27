@@ -128,11 +128,31 @@ typedef struct {
     u32 unk24;
 } SceDisplayHwCounter;
 
+typedef struct {
+    s32 pixelFormat;  /* 0x00 */
+    s32 bufferWidth;  /* 0x04 */
+    s32 waitFrames;   /* 0x08 */
+    s32 fadeStep;     /* 0x0C */
+    s32 alpha;        /* 0x10 */
+    s32 curBuf;       /* 0x14 */
+    void *fb[2];      /* 0x18, 0x1C */
+    u32 *geList;      /* 0x20 */
+} SceDisplayFade;
+
+typedef struct {
+    u16 u, v;
+    u32 color;
+    u16 x, y, z, pad;
+} SceDisplayVertex;
+
 extern u8 D_00001FF8[];
 extern s32 D_00002018;
 extern s32 D_00002060;
 extern s32 D_000020D0;
 extern s32 D_0000213C;
+extern const u32 D_00002B2C[0x14];
+extern const u32 D_00002BF8[0x18];
+extern SceDisplayFade D_00002D10;
 extern M2C_UNK D_00003D10;
 extern SceDisplayVblank g_Vblank;
 extern SceDisplay g_display;
@@ -140,6 +160,7 @@ extern SceDisplay g_display;
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, s32);
 s32 func_00000658(void);
 s32 func_00000868(s32 level);
+s32 func_00000890(void);
 s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFormat);
 s32 func_000009F8(void);
 s32 func_00001164(s32 level);
@@ -150,6 +171,9 @@ s32 func_00001728(void);
 s32 func_00001748();
 s32 func_00001B00(void);
 M2C_UNK func_00001CD0(M2C_UNK);
+s32 func_00001DE4(s32 pixelFormat, s32 bufferWidth, s32 waitFrames, s32 fadeStep);
+s32 func_00001F08(void);
+s32 func_00001FF0(void *src, void *dst, s32 bufWidth, s32 pixFmt, s32 w, s32 h, u32 color);
 s32 func_000021C8(void);
 void func_000023B8(void);
 s32 func_00002A64(void);
@@ -189,6 +213,8 @@ s32 sceGeEdramGetHwSize();
 u32 sceGeEdramGetSize(void);
 s32 sceGeEdramSetAddrTranslation(s32);
 M2C_UNK sceGeEdramSetSize(s32);
+s32 sceGeDrawSync(s32 syncType);
+s32 sceGeListEnQueue(void *list, void *stall, s32 cbid, void *arg);
 s32 sceGpioPortClear(s32 mask);
 s32 sceGpioPortSet(s32 mask);
 s32 sceGpioSetPortMode(s32 port, s32 mode);
@@ -206,6 +232,7 @@ s32 sceKernelRegisterIntrHandler(s32 intno, s32 unk1, void *handler, void *arg, 
 M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);
 M2C_UNK sceKernelReleaseSubIntrHandler(M2C_UNK, M2C_UNK);
 s32 sceKernelSetEventFlag(SceUID evid, u32 bits);
+s32 sceKernelSetInitCallback(void *cb, s32 pri, void *arg);
 s32 sceKernelSetUserModeIntrHanlerAcceptable(s32 intno, s32 subno, s32 accept);
 SceDisplaySm1Ops *sceKernelSm1ReferOperations(void);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);

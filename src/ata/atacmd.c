@@ -1081,7 +1081,26 @@ s32 func_000039AC(SceAtaDrive *drive, s32 a1, u8 *out)
 	return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/atacmd", func_000039AC);
+s32 func_000039AC(SceAtaDrive *drive, s32 a1, u8 *out)
+{
+	SceAtaAhbBlock *b = func_00002160();
+	s32 dma = (a1 == 8 || a1 == 16);
+	s32 n;
+
+	if (drive->unk8 == 0xB0)
+		n = 8;
+	else if (drive->unk8 == 0xC0)
+		n = 1;
+	else {
+		*out = 0;
+		return 0x8021101D;
+	}
+	if (dma)
+		*out = b->flags;
+	else
+		*out = b->pioArg | n;
+	return 0;
+}
 #endif
 
 #if FW_VERSION < 150

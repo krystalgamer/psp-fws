@@ -16,7 +16,7 @@ template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the list-item resource holders: this TU defines their destructors and ends with their vtables */
 /* the base of the list-item resource holders; 1.00: its inline destructor is inlined into the derived
    ones and emitted out of line with the vtable (D_00011890 = vtable + 8) */
@@ -50,7 +50,9 @@ public:
     Class_00011870 b;                           /* +0x1C */
     Str_00000EA0 name;                          /* +0x3C */
 };
+#endif
 
+#if FW_VERSION == 100
 Str_00000EA0::~Str_00000EA0() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -229,9 +231,14 @@ PmPageArray::~PmPageArray()
         sce_paf_private_free2(p);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 /* Class_00011890's destructor is inline (inlined into the derived ones above); its out-of-line copies,
    which the original emitted with the vtable, are these (the decls' #pragma interface suppresses gcc's) */
+#endif
+
+#if FW_VERSION == 100
 void Class_00011890_D1(Class_00011890 *p)
 {
     p->Class_00011890::~Class_00011890();
@@ -248,14 +255,9 @@ __asm__(".section .rodata\n.space 8\n.previous");  /* _ZTV14Class_00011860: offs
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
 
-
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
-
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011880);
 
-
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
-
-
 #endif

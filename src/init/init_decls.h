@@ -121,8 +121,15 @@ typedef struct {
     char file[0x100];
 } SceInitGlobal;
 
+typedef struct {
+    u8 pad[0x68];
+    u32 gp;
+} SceInitMod;
+
 extern char D_00001DC8[];
 extern char D_00001EB8[];
+extern char D_00002010[];
+extern char D_0000213C[];
 extern s32 D_00002248[];
 extern s32 D_000023B0;
 extern s32 D_000023D4;
@@ -130,20 +137,29 @@ extern s32 D_00002450;
 extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
+extern char D_0000297C[];
+extern char D_000029C4[];
+extern s32 D_00002B30;
+extern u32 *D_00002E10;
+extern u32 *D_00002E14;
 extern SceInitVshParam g_vshParam;
 
 M2C_UNK Kprintf(const char *, ...);
 s32 func_00001208(void);
 s32 func_00001284(void);
 s32 func_000012D0(InitModInfo *mod);
-M2C_UNK func_00001BB4(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_00001330(void);
+void func_00001BB4(SceKernelBootParam *info);
 M2C_UNK memset(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 module_reboot_before(void);
 s32 sceKernelApplicationType(void);
 s32 sceKernelFillFreeBlock(M2C_UNK, M2C_UNK);
+SceInitMod *sceKernelFindModuleByAddress(void *addr);
+void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelGetChunk(s32 arg0);
 s32 sceKernelInitApitype(void);
 s32 sceKernelInitFileName(void);
+s32 sceKernelLoadModuleBootInitConfig(const char *path, s32 flags, void *opt);
 s32 sceKernelQueryMemoryPartitionInfo(s32 pid, SceSysmemPartitionInfo *info);
 s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId);
 s32 sceKernelReleaseChunk(u32 chunkId);

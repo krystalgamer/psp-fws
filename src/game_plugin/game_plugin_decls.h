@@ -83,19 +83,6 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 #endif
 
 
-#if defined(__cplusplus) && FW_VERSION != 100
-/* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
-class Class_00011860 {
-public:
-    virtual ~Class_00011860();
-};
-/* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
-class Class_00011890 {
-public:
-    virtual ~Class_00011890();
-};
-#endif
-
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
 class Class_00011AE8 {
@@ -1020,6 +1007,7 @@ extern s32 D_00011594;
 extern Class_00011F38 D_000115B0;
 #endif
 extern s32 D_000115B8;
+extern s32 D_000115CC;
 extern s32 D_000115C8[];
 extern s32 D_000115D4;
 extern char D_000115D8[0x81]; /* path to boot */
@@ -1168,7 +1156,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000688;
 extern M2C_UNK func_00001260;
 extern M2C_UNK func_00005CE8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00005F40(s32 ev);
 #else
 extern M2C_UNK func_00005F40;
@@ -1203,7 +1191,7 @@ s32 Job_isCanceled(s32 job);
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(s32 *out);
@@ -1246,7 +1234,7 @@ void func_00000810(paf::PhWidget *w);
 void func_00000868(s32 arg0);
 M2C_UNK func_0000088C(M2C_UNK, M2C_UNK);
 void func_00000938(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000948(s32 arg0);
 #endif
 void func_00000958(void);
@@ -1278,7 +1266,7 @@ s32 func_000011C4(s32);
 void func_00001208(void);
 void func_00001298(paf::View *arg0);
 s32 func_000012D0(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001374(M2C_UNK **arg0);
 #endif
 void func_000013BC(M2C_UNK **arg0);
@@ -1362,7 +1350,7 @@ void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00003DF8(s32 arg0, const u16 *s);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003F08(M2C_UNK **arg0);
 #endif
 void func_00003F18(M2C_UNK **arg0);
