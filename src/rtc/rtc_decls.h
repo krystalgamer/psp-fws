@@ -117,7 +117,7 @@ s32 sceRtcSetCurrentTick(const u64 *tick);
 s32 sceRtcSetDosTime(pspTime *date, u32 dosTime);
 s32 sceRtcSetTick(pspTime *date, const u64 *tick);
 s32 sceRtcSetTime_t(pspTime *date, u32 time);
-#if FW_VERSION <= 150
+#if FW_VERSION <= 151
 s32 sceRtcSetWin32FileTime(pspTime *date, u64 win32Time);
 #else
 s32 sceRtcSetWin32FileTime(pspTime *date, const u64 *win32Time);

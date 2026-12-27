@@ -74,7 +74,7 @@ int module_start(SceSize args, void *argp) {
     return g_openPsidSema < 1;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 int sceOpenPSIDGetOpenPSID(u8 *psid) {
     u32 oldK1;
     int ret;
@@ -89,7 +89,11 @@ int sceOpenPSIDGetOpenPSID(u8 *psid) {
     }
     ret = 0x80000041;
     if (sceKernelWaitSema(g_openPsidSema, 1, NULL) != 0)
+#if FW_VERSION >= 152
+        goto end;
+#else
         goto clear;
+#endif
     ret = func_00000000(g_openPsidCert);
     if (ret != 0)
         goto clear;
