@@ -2,6 +2,15 @@
 #include "common.h"
 #include "k1.h"
 #include "videocodec_decls.h"
+
+#if FW_VERSION == 102
+/* sceMeWrapper_driver was split; these exports are in sceMeVideo_driver here (same NIDs) */
+#define sceMeWrapper_driver_06F0236A sceMeVideo_driver_06F0236A
+#define sceMeWrapper_driver_176BBE07 sceMeVideo_driver_176BBE07
+#define sceMeWrapper_driver_DE2E7E89 sceMeVideo_driver_DE2E7E89
+#define sceMeWrapper_driver_E67F4E0A sceMeVideo_driver_E67F4E0A
+#define sceMeWrapper_driver_1C6A60E1 sceMeVideo_driver_1C6A60E1
+#endif
 #include "videocodec_tony.h"
 
 #if FW_VERSION < 150

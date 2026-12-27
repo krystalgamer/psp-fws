@@ -1,15 +1,12 @@
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
 /* cflags[271,282,300,301,302,303,310,311,330,340]: -O2 -frename-registers -mext */
-/* cflags[201,250,260]: -O2 -frename-registers */
-/* cflags[152]: -O2 -frename-registers */
-/* cflags[150]: -O2 -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags[100,102,103,150,152,201,250,260]: -O2 -frename-registers */
 #include "common.h"
 #include "emc_sm_decls.h"
 #include "nand_ecc.h"
 #include "nand_xfer.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceNandReset(u8 *status) {
     s32 ret;
     u32 v;
@@ -135,7 +132,9 @@ s32 sceNandWriteAccess(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceNandEraseBlock(u32 ppn) {
     s32 ret;
     u8 st;
@@ -163,7 +162,45 @@ s32 sceNandEraseBlock(u32 ppn) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceNandEraseBlock(u32 ppn) {
+    s32 ret;
+    u8 st;
+
+    ret = nandWaitReady();
+    if (ret < 0) {
+        return ret;
+    }
+    if (g_nand.wpReleased) {
+        g_nand.wpReleased = 0;
+        if (sceKernelGetSystemTimeLow() - g_nand.wpReleaseTime < 10) {
+            sceKernelDelayThread(10);
+        }
+    }
+    NAND_CMD = 0x60;
+    NAND_ADDR = ppn << 10;
+    NAND_INTR &= ~1;
+    NAND_CMD = 0xD0;
+    ret = nandWaitReady();
+    if (ret < 0) {
+        return ret;
+    }
+    NAND_CMD = 0x70;
+    ret = 0;
+    st = NAND_DATA;
+    NAND_RESET = 1;
+    if ((s8)st >= 0) {
+        ret = 0x80230007;
+    } else if (st & 1) {
+        ret = 0x80230004;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceNandReadExtraOnly(u32 ppn, void *spare, s32 len) {
     s32 ret;
     s32 i;
@@ -228,7 +265,9 @@ s32 sceNandEnd(void) {
 s32 sceNandSuspend(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceNandResume(void) {
     sceSysregEmcsmBusClockEnable();
     sceSysregEmcsmIoEnable();
@@ -236,7 +275,26 @@ s32 sceNandResume(void) {
     NAND_STATUS |= 0x80;
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceNandResume(void) {
+    sceSysregEmcsmBusClockEnable();
+    sceSysregEmcsmIoEnable();
+    NAND_INTR = 0x303;
+    NAND_TIMING = 0x0B040205;
+    sceNandSetWriteProtect(0);
+    if (g_nand.ops == NULL || g_nand.ops->isBusClockOn() == 0) {
+        g_nand.busClockOn = 0;
+        sceSysregEmcsmBusClockDisable();
+    } else {
+        g_nand.busClockOn = 1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = NAND_STATUS;
     s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
@@ -248,7 +306,9 @@ s32 sceNandSetWriteProtect(s32 protect) {
     NAND_STATUS = v;
     return old;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 sceNandReadStatus(void) {
     u32 v;
     NAND_CMD = 0x70;
@@ -294,7 +354,9 @@ s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
 s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return sceNandWriteAccess(ppn, user, spare, len, 0x31);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 nandSysEventHandler(s32 ev) {
     switch (ev) {
     case 0x4004:
@@ -305,7 +367,32 @@ s32 nandSysEventHandler(s32 ev) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 nandSysEventHandler(s32 ev) {
+    switch (ev) {
+    case 0x4004:
+        break;
+    case 0x10004:
+        sceSysregEmcsmBusClockEnable();
+        sceSysregEmcsmIoEnable();
+        NAND_INTR = 0x303;
+        NAND_TIMING = 0x0B040205;
+        sceNandSetWriteProtect(0);
+        if (g_nand.ops == NULL || g_nand.ops->isBusClockOn() == 0) {
+            g_nand.busClockOn = 0;
+            sceSysregEmcsmBusClockDisable();
+        } else {
+            g_nand.busClockOn = 1;
+        }
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
     s32 ret = 0;
     u32 sp[4];
@@ -350,7 +437,6 @@ s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
     return ret;
 }
 
-#if FW_VERSION == 100
 s32 nandDmaWritePage(s32 mode, u32 ppn, void *user, u8 *spare) {
     u32 *dst = (u32 *)0x9FF00000;
     u32 *src = user;
@@ -408,11 +494,7 @@ s32 nandDmaWritePage(s32 mode, u32 ppn, void *user, u8 *spare) {
     *(volatile u32 *)0xBD101024 = 0x303;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/emc_sm_reset", nandDmaWritePage);
-#endif
 
-#if FW_VERSION == 100
 s32 nandWaitReady(void) {
     s32 intr;
     s32 ret;
@@ -443,9 +525,6 @@ s32 nandWaitReady(void) {
     sceKernelCpuResumeIntrWithSync(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/emc_sm_reset", nandWaitReady);
-#endif
 
 s32 sceNandDetectChip(void) {
     u8 id[2];

@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/103/.splat_cache.libatrac3plus
   symbol_addrs_path:
     - config/103/symbol_addrs.libatrac3plus.txt
+    - config/103/func_starts.libatrac3plus.txt
     - tmp/build/103/prx_syms.libatrac3plus.txt
   reloc_addrs_path: [tmp/build/103/reloc_addrs.libatrac3plus.txt]
   asset_path: tmp/assets/103/libatrac3plus
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, libatrac3plus]
+      - [0x25D0, c, libatrac3plus_25D4]
+      - [0x2740, c, libatrac3plus_100_2744]
       - { start: 0x36B0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x36E8, type: prxpad, order: .text }
       - { start: 0x36F0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +67,7 @@ segments:
       - { start: 0x3748, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x377C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x3894, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x38B0, .rodata, libatrac3plus]
+      - [0x38B0, .rodata, libatrac3plus_100_2744]
       - { start: 0x3904, type: prxpad, order: .rodata }
   - name: libatrac3plus_seg1
     type: code
