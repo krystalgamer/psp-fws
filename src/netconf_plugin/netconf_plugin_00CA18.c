@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     if (D_000131C0 != 0) {
         func_0000CAFC();
@@ -35,13 +35,21 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     func_0000DF2C((NetconfStrVec *) &D_000131C4);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000CAFC(void) {
     D_000131C0->PageCloseAll();
     D_000131C0 = 0;
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CAFC);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000CB30(void *arg)
 {
     const char *name;
@@ -66,7 +74,21 @@ s32 func_0000CB30(void *arg)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D6C8);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D6C8);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000CC04(void)
 {
     if (D_000131C4.count == 0) {
@@ -77,7 +99,9 @@ s32 func_0000CC04(void)
     func_0000DFB4(&D_000131C4);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_0000CC68(void)
 {
     if (D_000131C0 == 0) {
@@ -124,7 +148,9 @@ s32 func_0000CCF0(void) {
 done:
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 func_0000CDF8(void)
 {
     s32 ret = 0x80110400;
@@ -145,7 +171,13 @@ s32 func_0000CDF8(void)
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CDF8);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000CE80(void)
 {
     if (D_000131C0 == 0 || D_000131C4.count == 0) {
@@ -157,4 +189,8 @@ s32 func_0000CE80(void)
     }
     return ((s32 (*)(void))func_0000CB30)();
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CF24);
 #endif

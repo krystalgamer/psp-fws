@@ -9,7 +9,407 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AF80);
+
+void func_0000B01C(s32 arg0) {
+    D_0001617C = arg0;
+}
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B028);
+
+s32 func_0000B074(void) {
+    return D_00016168;
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001286C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001288C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128B4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128D4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128F8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012918);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001293C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012960);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012988);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012998);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001299C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000129CC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A04);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A14);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A28);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A40);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A50);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A88);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AD4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AF4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B38);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BB8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C20);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C94);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000EEB4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D00);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D48);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D60);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D78);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E08);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F024);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E74);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F070);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F0E4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F0C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F1C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F2C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F3C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F4C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F7C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F8C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F9C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FF8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001300C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F224);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013048);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001304C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013050);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013054);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013058);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001305C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013060);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013064);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013068);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001306C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013070);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013074);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013078);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001307C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013080);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013084);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013088);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001308C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013090);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AF80);
+
+void func_0000B01C(s32 arg0) {
+    D_0001617C = arg0;
+}
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B028);
+
+s32 func_0000B074(void) {
+    return D_00016168;
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001286C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001288C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128B4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128D4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128F8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012918);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001293C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012960);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012988);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012998);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001299C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000129CC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A04);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A14);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A28);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A40);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A50);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A88);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AD4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AF4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B38);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BB8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C20);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C94);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000EEB4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D00);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D48);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D60);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D78);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E08);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F024);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E74);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F0B0_v150);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F0E4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F0C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F1C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F2C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F3C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F4C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F7C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F8C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F9C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FF8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001300C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000F224);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013048);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001304C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013050);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013054);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013058);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001305C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013060);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013064);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013068);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001306C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013070);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013074);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013078);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001307C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013080);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013084);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013088);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001308C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013090);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
+#endif
+
+#if FW_VERSION < 150
 void func_00009548(void *ctx, const OskHostFuncs *funcs)
 {
     if (D_0000F360++ > 0) {
@@ -48,7 +448,393 @@ void func_0000967C(void) {
     func_0000E7F0(D_0000EE64, 0x15);
     func_0000EDB8(&D_0000F364, 0, sizeof(D_0000F364));
 }
+#endif
 
+#if FW_VERSION == 103
+void func_0000A504(s32 arg0) {
+    D_00010538 = arg0;
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001286C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001288C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128B4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128D4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128F8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012918);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001293C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012960);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012988);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012998);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001299C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000129CC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A04);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A14);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A28);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A40);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A50);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A88);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AD4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AF4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B38);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BB8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C20);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C94);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000DE80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D00);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D48);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D60);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D78);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E08);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000DFF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E74);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E07C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E0B0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F0C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F1C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F2C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F3C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F4C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F7C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F8C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F9C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FF8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001300C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E1F0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013048);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000D290);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001304C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013050);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013054);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013058);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001305C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013060);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013064);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013068);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001306C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013070);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013074);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013078);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001307C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013080);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013084);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013088);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001308C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013090);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
+#endif
+
+#if FW_VERSION == 102
+void func_0000A504(s32 arg0) {
+    D_00010538 = arg0;
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001286C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001288C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128B4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128D4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000128F8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012918);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001293C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012960);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012988);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012998);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001299C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_000129CC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A04);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A14);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A28);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A40);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A50);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012A88);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AD4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012AF4);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B38);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012B80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BB8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012BE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C20);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012C94);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000DE80);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D00);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D18);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D30);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D48);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D60);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D78);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012D90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012DF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E08);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000DFF0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E44);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E74);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012E90);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E07C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E0B0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F0C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F1C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F2C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F3C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F4C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F5C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F6C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F7C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F8C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012F9C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FAC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FC0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FD8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FE8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00012FF8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001300C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000E1F0);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013048);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0000D290);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001304C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013050);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013054);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013058);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001305C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013060);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013064);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013068);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001306C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013070);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013074);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013078);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001307C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013080);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013084);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013088);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001308C);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013090);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001286C);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001288C);
@@ -234,7 +1020,9 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_0001308C);
 INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013090);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
+#endif
 
+#if FW_VERSION < 150
 void func_00009724(s32 mode, s32, s32, s32)
 {
     func_00009FD8();
@@ -266,6 +1054,11 @@ void func_00009724(s32 mode, s32, s32, s32)
 const char *func_000097DC(void) {
     return D_0000F388;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_000097E8);
+#endif
 
 #if FW_VERSION == 100
 void func_000097E8(const char *str) {
@@ -317,13 +1110,11 @@ void func_000097E8(const char *str) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_000097E8);
 #endif
 
-#if FW_VERSION == 100
 extern "C" void func_0000A310(s32);
 
+#if FW_VERSION < 103
 extern "C" void func_00009A70(s32 key) {
     s32 f_digit = 0;
     s32 f_confirm = 0;
@@ -414,12 +1205,18 @@ extern "C" void func_00009A70(s32 key) {
         D_0000E480 = -1;
     }
 }
-extern const u32 osk_9a70_rodata_pad;
-const u32 osk_9a70_rodata_pad = 0;
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009A70);
 #endif
 
+#if FW_VERSION < 103
+extern const u32 osk_9a70_rodata_pad;
+const u32 osk_9a70_rodata_pad = 0;
+#endif
+
+#if FW_VERSION < 201
 void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F390 = arg0;
     D_0000F394 = arg1;
@@ -428,8 +1225,49 @@ void func_00009C00(s32 arg0, s32 arg1) {
 void func_00009C14(void) {
     func_00009F7C();
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B264);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2D0);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2FC);
+
+void func_0000B328(void) {
+
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B264);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2D0);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2FC);
+
+void func_0000B328(void) {
+
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AA1C);
+
+void func_0000AA48(void) {
+
+}
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AA1C);
+
+void func_0000AA48(void) {
+
+}
+#endif
+
+#if FW_VERSION < 201
 const char *func_0000E0B8(const u8 *s) {
     const u8 *ret;
     if (*s == 0) {
@@ -445,11 +1283,15 @@ const char *func_0000E0B8(const u8 *s) {
 done:
     return (const char *) ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E0B8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B37C);
+#endif
+
+#if FW_VERSION == 100
 #define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
+
 s32 func_00009C7C(OskStrList *l)
 {
     s32 i = 0;
@@ -518,7 +1360,33 @@ s32 func_00009C7C(OskStrList *l)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B700);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B788);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B700);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B788);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000E6A0(OskStrList *lists, s32 n) {
     s32 i;
 
@@ -527,7 +1395,13 @@ s32 func_0000E6A0(OskStrList *lists, s32 n) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E6A0);
+#endif
+
+#if FW_VERSION == 100
 void func_0000E7F0(OskStrList *lists, s32 n)
 {
     s32 i;
@@ -550,21 +1424,35 @@ void func_0000E7F0(OskStrList *lists, s32 n)
         l->count2 = 0;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E7F0);
+#endif
+
+#if FW_VERSION < 150
 void func_00009F7C(void)
 {
     D_0000E480 = -1;
     D_0000F388 = 0;
     D_0000F38C = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009F7C);
+#endif
+
+#if FW_VERSION < 201
 void func_0000E8C4(s32 a, s32 b)
 {
     if (D_0000F364.cb18 != 0) {
         D_0000F364.cb18(D_0001D780, a, b);
     }
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00009FD8(void) {
     if (D_0000F388 == 0) {
         return 0;
@@ -578,7 +1466,13 @@ s32 func_00009FD8(void) {
     }
     return D_0000F364.cb0C(D_0001D780, D_0000F388);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009FD8);
+#endif
+
+#if FW_VERSION == 100
 void func_0000EAD8(s32 a)
 {
     OskHostFuncs *f = &D_0000F364;
@@ -595,7 +1489,13 @@ void func_0000EAD8(s32 a)
         D_0000F364.cb10(D_0001D780, a);
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000EAD8);
+#endif
+
+#if FW_VERSION < 201
 void func_0000EBB8(void)
 {
     OskHostFuncs *f = &D_0000F364;
@@ -612,7 +1512,9 @@ void func_0000EBB8(void)
         D_0000F364.cb14(D_0001D780);
     }
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_0000A1B8(void) {
     if (D_0000F388 == 0) {
         return 0;
@@ -626,7 +1528,13 @@ s32 func_0000A1B8(void) {
     }
     return D_0000F364.cb08(D_0001D780, D_0000F388);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A1B8);
+#endif
+
+#if FW_VERSION < 201
 char *func_0000A240(char *dst, s32 size, const char *src)
 {
     if (D_0000F364.Convert != 0) {
@@ -634,7 +1542,9 @@ char *func_0000A240(char *dst, s32 size, const char *src)
     }
     return dst;
 }
+#endif
 
+#if FW_VERSION < 150
 void *func_0000ED64(void *a, s32 b, s32 c)
 {
     if (D_0000F364.cb20 != 0) {
@@ -642,7 +1552,9 @@ void *func_0000ED64(void *a, s32 b, s32 c)
     }
     return a;
 }
+#endif
 
+#if FW_VERSION < 201
 void func_0000EDB8(void *dst, s32 c, s32 n)
 {
     u8 *p = (u8 *) dst;
@@ -651,8 +1563,23 @@ void func_0000EDB8(void *dst, s32 c, s32 n)
         *p++ = c;
     }
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BC30);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BE88);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BC30);
+
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BE88);
+#endif
+
+#if FW_VERSION == 100
 /* move to the entry after the current one in the key's alternative lists */
+
 extern "C" void func_0000A310(s32 key)
 {
     const char *s;
@@ -687,7 +1614,13 @@ extern "C" void func_0000A310(s32 key)
         D_0000F388 = s;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A310);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000A478(s32 key, s32 prev)
 {
     if (D_0000F38C != 0) {
@@ -714,4 +1647,8 @@ first:
     func_00009F7C();
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A478);
 #endif

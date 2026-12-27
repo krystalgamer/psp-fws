@@ -489,11 +489,11 @@ s32 func_0002C7D8(u8 *arg0, void *arg1) {
     return func_0002E820(arg0, arg1);
 }
 #else
-s32 func_0002C7D8(s32 arg0) {
+s32 func_0002C7D8(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0002E820(arg0);
+    return func_0002E820((u8 *)arg0, (void *)arg1);
 }
 #endif
 

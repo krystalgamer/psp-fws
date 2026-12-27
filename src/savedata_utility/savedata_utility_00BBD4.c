@@ -50,7 +50,9 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
 }
 
 extern const u32 D_0001FA4C[3] = {0, 0, 0};
+#endif
 
+#if FW_VERSION < 103
 s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
     s32 *p;
     s32 r;
@@ -69,8 +71,13 @@ s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
     o->unk18 = r;
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BD50);
+#endif
+
+#if FW_VERSION < 201
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -105,11 +112,7 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     }
     func_0000B978((SuStateObj *)(arg1), 0x10);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BDD0);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00013960(SdPreviewLoader *obj, s32 arg1) {
     s32 v = obj->nextIndex;
     s32 job;
@@ -130,10 +133,9 @@ s32 func_00013960(SdPreviewLoader *obj, s32 arg1) {
     func_00012714((struct SdMgr12714 *)obj->owner->jobMgr, obj->jobId, 2);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013960);
 #endif
 
+#if FW_VERSION == 100
 void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         w->KillTimerCB(0x65);
@@ -146,11 +148,47 @@ void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader 
     func_00013960(arg3, 0x65);
     w->KillTimerCB(0x65);
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
+#endif
+
+#if FW_VERSION == 100
 Class_000252A0::Class_000252A0() {
     unk4.Clear();
 }
+#endif
 
+#if FW_VERSION < 201
 Class_000252A0::~Class_000252A0() {
     void *temp_s0;
 
@@ -158,7 +196,9 @@ Class_000252A0::~Class_000252A0() {
     func_00015388(temp_s0);
     func_00015320((Arr_00015310 *)(temp_s0));
 }
+#endif
 
+#if FW_VERSION == 100
 struct Ent16_13C30 {
     s32 id;
     SuMem_00000464 s;
@@ -197,4 +237,28 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
     obj->arr.push_back(&e);
     return 1;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
 #endif

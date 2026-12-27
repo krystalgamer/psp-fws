@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000E274(const char *s, s32 max) {
     s32 n = 0;
     u32 t1 = max--;
@@ -37,10 +37,14 @@ void func_0000E2A8(s32 v, u16 *out, s32 size) {
     sce_paf_private_sprintf(buf, "%ld", v);
     sceCccUTF8toUTF16(out, size, buf);
 }
+#endif
 
+#if FW_VERSION < 201
 /* an unreferenced empty string literal follows "%ld" */
 __asm__(".section .rodata\n.space 4\n.previous");
+#endif
 
+#if FW_VERSION < 150
 s32 func_00001B90(const u16 *str, s32 len) {
     s32 val = 0;
     s32 i = 0;
@@ -126,7 +130,9 @@ s32 func_00019090(s32 id, const void *in)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000E580(void) {
     s32 buf[4];
     s32 r;
@@ -143,7 +149,13 @@ s32 func_0000E580(void) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E580);
+#endif
+
+#if FW_VERSION < 150
 void func_0000E5F0(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4 = 0;
@@ -276,7 +288,9 @@ s32 func_0001961C(const u16 *name, s32 size, s32 id)
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000E9C4(void)
 {
     s32 ret = sceNetResolverInit();
@@ -291,7 +305,13 @@ s32 func_0000E9C4(void)
     D_00012BE0 = func_0000EA70();
     return D_00012BE0 < 0 ? D_00012BE0 : 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E9C4);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000EA18(void)
 {
     s32 ret;
@@ -305,11 +325,19 @@ s32 func_0000EA18(void)
     }
     return sceNetResolverTerm();
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000F568);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000EA70(void) {
     return sceHttpCreateTemplate("PSPHTTP-Test/0.1 libhttp/0.9", 0, 1);
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_0000EA98(s32 arg0) {
     s32 var_v1;
 

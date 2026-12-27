@@ -1564,7 +1564,7 @@ extern const char D_0002056C[];  /* "libsavedata_util.c" */
 extern u8 D_00020898[];
 #endif
 extern M2C_UNK D_000208A8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_00020930;
 #endif
 extern const char *D_0002097C[];  /* SFO key names */
@@ -2583,7 +2583,7 @@ s32 func_00048CB0(void);
 s32 func_00049220(s32, s32, s32);
 M2C_UNK func_00049D88(...);
 s32 module_reboot_before(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 module_start(s32 arg0, s32 *arg1);
 #else
 s32 module_start(void);

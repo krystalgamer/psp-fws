@@ -1259,7 +1259,11 @@ typedef struct SuTable10 {
     SuEntry34 *buf;
     SuEntry34 *items;
 #ifdef __cplusplus
+#if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
+#else
+    s32 Load(s32 x, s32 n0, s32 a3 = 0, s32 a4 = 0);
+#endif
     s32 Method_8FEC(s32 n);
 #endif
 } SuTable10;
@@ -2779,6 +2783,7 @@ void func_00002224(M2C_UNK **arg0, s32 arg1);
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b);
 void func_000023E4(s32 arg0, SuPageCtx *arg1);
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b);
+s32 func_000026C0(SuPageCtx *arg0);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(struct Sd2738 *o);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
@@ -3033,7 +3038,7 @@ void func_0000A8E8(SuJobCtx *arg0);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000A940(paf::PhWidget *w, SuPageCtx *o, u8 sel);
 #else
 s32 func_0000A940(s32, s32, s32);
@@ -3042,7 +3047,7 @@ void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 s32 func_0000ABD8(SuStateObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000A9AC(struct SdMgr12714 *mgr, s32 job);
 #else
 s32 func_0000A9AC(void);
@@ -3094,7 +3099,7 @@ void func_0000C7B0(struct SuC7B0Self *arg0, struct SuC7B0Item *job);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(SdPreviewLoader *o, s32 job);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
@@ -3292,7 +3297,7 @@ M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
 void func_00012000(SuVec *arr, const void *e);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000120E8(struct Vec20Full *obj, s32);
 #else
 s32 func_000120E8(struct Vec20Full *obj, s32);
@@ -3353,7 +3358,7 @@ void func_00013328(void);
 void func_00013344(void);
 s32 func_00013388(const char *a, const char *b);
 void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2);
 #endif
 s32 func_00013480(void);

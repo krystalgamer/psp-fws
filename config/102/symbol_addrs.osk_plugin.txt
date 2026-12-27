@@ -500,3 +500,5 @@ _ZN3vsh30SetButtonNavigationString_BackEPKw = 0x0000CA10; // type:func
 _ZN3vsh16Infobar_IsOpenedEv = 0x0000CA18; // type:func
 RebootLock_Lock = 0x0000CA20; // type:func
 RebootLock_Unlock = 0x0000CA28; // type:func
+D_0000D528 = 0x0000E4A8;
+D_0000F16C = 0x00010304;

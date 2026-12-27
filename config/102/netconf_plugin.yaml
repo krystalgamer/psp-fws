@@ -55,6 +55,26 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netconf_plugin]
+      - [0x2DE0, c, netconf_plugin_002BD0]
+      - [0x3E5C, c, netconf_plugin_003B64]
+      - [0x4104, c, netconf_plugin_003E0C]
+      - [0x4864, c, netconf_plugin_004540]
+      - [0x4B10, c, netconf_plugin_0047B8]
+      - [0x4FAC, c, netconf_plugin_004BF8]
+      - [0x58E4, c, netconf_plugin_0054CC]
+      - [0x5C50, c, netconf_plugin_0057F8]
+      - [0x6404, c, netconf_plugin_005F00]
+      - [0x9080, c, netconf_plugin_008810]
+      - [0x9298, c, netconf_plugin_008A64]
+      - [0x9D84, c, netconf_plugin_009490]
+      - [0x9F64, c, netconf_plugin_00965C]
+      - [0xAAD0, c, netconf_plugin_00A118]
+      - [0xBCBC, c, netconf_plugin_00B2E4]
+      - [0xCB84, c, netconf_plugin_00C114]
+      - [0xD540, c, netconf_plugin_00CA18]
+      - [0xDB74, c, netconf_plugin_100_D024]
+      - [0xEA48, c, netconf_plugin_00DEF8]
+      - [0xEDC4, c, netconf_plugin_00E274]
       - [0xF9E0, c, netconf_plugin_crtend]
       - { start: 0xFA38, type: asm, name: fini, linker_section: .fini }
       - { start: 0xFA54, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -74,6 +94,24 @@ segments:
       - { start: 0x105C0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x105C4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x105C8, .rodata, netconf_plugin]
+      - [0x11A80, .rodata, netconf_plugin_002BD0]
+      - [0x11BEC, .rodata, netconf_plugin_003E0C]
+      - [0x11D24, .rodata, netconf_plugin_004540]
+      - [0x11DA0, .rodata, netconf_plugin_0047B8]
+      - [0x11EA4, .rodata, netconf_plugin_004BF8]
+      - [0x1210C, .rodata, netconf_plugin_0054CC]
+      - [0x12198, .rodata, netconf_plugin_0057F8]
+      - [0x122DC, .rodata, netconf_plugin_005F00]
+      - [0x12784, .rodata, netconf_plugin_008810]
+      - [0x127AC, .rodata, netconf_plugin_008A64]
+      - [0x129A8, .rodata, netconf_plugin_009490]
+      - [0x12A00, .rodata, netconf_plugin_00965C]
+      - [0x12B50, .rodata, netconf_plugin_00A118]
+      - [0x12D80, .rodata, netconf_plugin_00B2E4]
+      - [0x12FD8, .rodata, netconf_plugin_00C114]
+      - [0x13138, .rodata, netconf_plugin_00CA18]
+      - [0x13140, .rodata, netconf_plugin_100_D024]
+      - [0x1317C, .rodata, netconf_plugin_00E274]
       - { start: 0x131AC, type: prxpad, order: .rodata }
   - name: netconf_plugin_seg1
     type: code
