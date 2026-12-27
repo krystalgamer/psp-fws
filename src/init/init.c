@@ -333,9 +333,7 @@ static inline void PowerUnlock(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/init", func_00000248);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/init", D_00002010);
 #endif
 
@@ -406,9 +404,7 @@ s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption *opt);
 s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelStopModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelUnloadModule(s32 modid);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u32 argsize, void *argp) {
     SceKernelLMOption lmopt;
     s32 status;
@@ -477,7 +473,6 @@ s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u
 }
 #endif
 
-
 #if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/init", D_0000213C);
 #endif
@@ -502,9 +497,7 @@ INCLUDE_ASM("nonmatchings/init", func_00001088);
 extern s32 D_000024B0;
 extern char D_00002184[];
 extern char D_0000213C[];
-#endif
 
-#if FW_VERSION < 103
 s32 func_00000908(SceKernelBootParam *bi) {
     u32 i;
     s32 ret;
@@ -537,13 +530,7 @@ s32 func_00000908(SceKernelBootParam *bi) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/init", func_00000908);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/init", D_00002184);
 
 extern char D_0000213C[];
@@ -608,9 +595,7 @@ extern u32 D_000025F8;
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelCheckPspConfig(void *buf, s32 size);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000C18(SceKernelBootParam *bootInfo) {
     u32 argVal;
     s32 blockId;
@@ -751,16 +736,12 @@ alloc_failed:
     Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "InitConfig", blockId);
     return blockId;
 }
-#endif
 
-#if FW_VERSION < 150
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelQueryBlockSize(void *addr);
 void *memmove(void *dst, const void *src, u32 n);
-#endif
 
-#if FW_VERSION < 150
 void func_00001008(SceKernelBootParam *info) {
     u32 i;
     SceUID id;
@@ -845,10 +826,7 @@ void func_00001008(SceKernelBootParam *info) {
         }
     }
 }
-#endif
 
-
-#if FW_VERSION < 150
 s32 func_000012D0(InitModInfo *mod) {
     SceSysmemPartitionInfo info;
 
@@ -876,9 +854,7 @@ s32 func_00001328(void)
 extern s32 D_00002648;
 
 extern SceInitBootMod D_00002624;
-#endif
 
-#if FW_VERSION < 150
 void func_00001404(SceSize args, void *argp) {
     SceSysmemPartitionInfo partInfo;
     s32 modStatus;
@@ -1071,13 +1047,9 @@ done_modules:
     sceKernelExitDeleteThread(0);
     return;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00001404(SceSize args, void *argp);
-#endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 module_bootstart(SceSize args, void *argp) {
 #else
