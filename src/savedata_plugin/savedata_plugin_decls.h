@@ -2391,7 +2391,7 @@ extern char D_00021B5C[];  /* "page_context_menu" */
 #endif
 extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern paf::View *D_00021C9C;
 #endif
 extern s8 D_00021CA4;
@@ -2458,8 +2458,8 @@ extern M2C_UNK D_00023634;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_000010A0;
 extern M2C_UNK func_000011A8;
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00001F34(struct Sd1F34 *obj, u32 *);
 #else
 extern M2C_UNK func_00001F34;
@@ -2564,13 +2564,13 @@ void func_00000924(struct Unk_func_00000924_0 *arg0);
 void func_00000940(void);
 s32 func_0000094C(SpPage1C_271 *arg0);
 s32 func_00000960(void *);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000009C8(s32, s32, s32);
 #else
 s32 func_000009C8(s32, s32);
 #endif
 s32 func_00000A58(struct Unk_func_00000A58_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000B00(s32, s32);
@@ -2763,7 +2763,7 @@ s32 func_000096D8(SdSaveParam *arg0);
 void func_0000978C(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00009804(SdSaveEntry *arg0);
 s32 func_000098B8(SdSaveParam *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000098E8(void);
 #endif
 void func_0000992C(struct Unk_func_0000763C_0 *arg0);
@@ -2771,7 +2771,7 @@ void func_00009978(struct Unk_func_00009978_0 *arg0);
 void func_000099B0(SuPageCtx *arg0);
 void func_000099C8(M2C_UNK **arg0);
 void func_00009A08(SuPageCtx *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32);
 #endif
 void func_00009A60(SuPageCtx *arg0);
@@ -2900,7 +2900,7 @@ s32 func_0000C760(struct Vec12Ptr *a, s32);
 void func_0000C844(void);
 void func_0000C860(void);
 void func_0000C87C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C898(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *));
 #else
 void func_0000C898(s32 arg0);
@@ -2960,7 +2960,7 @@ s32 func_0000D8E8(s32 arg0);
 void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);
 void func_0000D9B0(SuStateObj *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000D9C8(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 #else
 s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
@@ -2972,7 +2972,7 @@ void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(SuStateObj *arg0);
 void func_0000DE50(SuVec *arr, const void *e);
 void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000DF38(struct Vec20Full *obj, s32);
 #else
 s32 func_0000DF38(struct Vec20Full *obj, s32);
@@ -3398,7 +3398,7 @@ void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, cons
 void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 void func_00020510(void);
 M2C_UNK func_00020B3C(...);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 module_start(s32 arg0, s32 *arg1);
 #endif
 s32 module_stop(void);
