@@ -995,6 +995,7 @@ void func_00010BB0(u16 *date, u16 *time);
 s32 func_00011318(s32);
 void func_000113C4(s32 arg0);
 s32 func_00011430(const char *pat, const char *str, s32 arg2);
+void func_000117FC(char *dst, const char *entry);
 s32 func_000118E4(const char *s);
 s32 func_00012280(void);
 void func_000122FC(void);

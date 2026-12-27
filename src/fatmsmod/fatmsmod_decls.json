@@ -244,6 +244,7 @@
   "func_00011318": "s32 func_00011318(s32);",
   "func_000113C4": "void func_000113C4(s32 arg0);",
   "func_00011430": "s32 func_00011430(const char *pat, const char *str, s32 arg2);",
+  "func_000117FC": "void func_000117FC(char *dst, const char *entry);",
   "func_000118E4": "s32 func_000118E4(const char *s);",
   "func_00011AB4": "u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);",
   "func_00012280": "s32 func_00012280(void);",
