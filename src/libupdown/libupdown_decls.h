@@ -47,12 +47,19 @@ typedef struct UpdInfo {
 } UpdInfo;
 
 extern UpdMt D_000030D4;
+extern const char D_000032D0[];
+extern const char D_000032E0[];
+extern const char D_00003310[];
+extern const char D_00003320[];
 extern u8 D_000037B8;
 extern const char D_000037C0[];
 extern s32 D_000037C1;
 extern s32 D_00003854;
 extern M2C_UNK D_00003A98;
 extern s32 D_00003AC0;
+extern volatile s32 D_00003CD0;
+extern volatile s32 D_00003CD4;
+extern UpdNode *D_00003CDC;
 extern s32 D_00004278;
 extern s32 D_00004718;
 
@@ -68,7 +75,11 @@ s32 *func_0000257C(void);
 void *func_00002588(const void *s, int c, int n);
 u32 func_0000258C(void);
 int func_000025C0(const void *s1, const void *s2, int n);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void *func_00002600(void *arg0, const void *arg1, u32 arg2);
+#else
 u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2);
+#endif
 void *func_00002634(void *s, int c, int n);
 #if FW_VERSION < 201
 s32 func_00002660(UpdMt *, u32);

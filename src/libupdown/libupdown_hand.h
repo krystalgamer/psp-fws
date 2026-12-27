@@ -3,7 +3,7 @@
 /* 1.00 globals used by the hand-written functions */
 extern s32 D_00003094;
 extern volatile u8 D_00003090;
-extern s32 D_00003098;
+extern volatile s32 D_00003098;
 s32 sceNetApctlDelHandler(s32 id);
 s32 sceNetApctlGetInfo(s32 code, void *info);
 s32 sceNetApctlAddHandler(void *handler, void *arg);

@@ -88,7 +88,23 @@ s32 _sceGeEdramSuspend(void) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/ge_E6C", _sceGeEdramSuspend);
+s32 _sceGeEdramSuspend(void) {
+    u32 src;
+    u32 dst;
+    s32 oldBus;
+    u32 size;
+
+    HW_GE_EDRAM_ADDR_TRANS_DISABLE = 1;
+    sceKernelDcacheWritebackInvalidateAll();
+    src = __builtin_allegrex_ext(0x04000000, 0, 29);
+    dst = __builtin_allegrex_ext((u32)sceKernelGetAWeDramSaveAddr(), 0, 29);
+    oldBus = sceSysregAwRegABusClockEnable();
+    size = (HW_GE_EDRAM_HW_SIZE & 0xFFFF) << 10;
+    if (oldBus == 0)
+        sceSysregAwRegABusClockDisable();
+    memcpy((void *)dst, (void *)src, size);
+    return 0;
+}
 #endif
 
 s32 _sceGeEdramResume(void)
