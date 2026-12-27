@@ -181,7 +181,7 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_00002ADC);
 INCLUDE_RODATA("nonmatchings/libupdown", D_00002B00);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000002A0(const char *line, u32 len, u8 dest)
 {
     char head[16];
@@ -206,8 +206,13 @@ s32 func_000002A0(const char *line, u32 len, u8 dest)
         hex[1] = v + 'a' - 10;
     hex[2] = '\0';
     __builtin_memcpy(target, "Dest=", 6);
+#if FW_VERSION >= 151
+    func_00002AC0(target, hex);
+    func_00002AC0(target, ";");
+#else
     func_00002660_v100(target, hex);
     func_00002660_v100(target, ";");
+#endif
     __builtin_memcpy(head, line, 8);
     head[8] = '\0';
     if (func_00002780(head, target) == 0)
@@ -216,7 +221,7 @@ s32 func_000002A0(const char *line, u32 len, u8 dest)
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_000002A0);
 #endif
 
@@ -350,8 +355,11 @@ err:
 INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 func_00002780(const char *a, const char *b);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+#define func_00000B44 func_00000B68
+#endif
 extern u32 func_00000B44(const char *s, s32 base);
 
 s32 func_000007B4(UpdKv *kv, UpdInfo *info) {
@@ -453,7 +461,7 @@ done:
 INCLUDE_ASM("nonmatchings/libupdown", func_000007B4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00000A24(UpdNode **outHead, UpdInfo *info) {
     UpdNode *head = NULL;
     UpdNode *prev = NULL;
@@ -535,11 +543,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000A24);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C1C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libupdown", func_00000B68);
-#endif
-
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 u32 func_00000B44(const char *s, s32 base) {
     u32 val = 0;
     u32 d;
@@ -563,7 +567,8 @@ u32 func_00000B44(const char *s, s32 base) {
     while ((d = func_00000C0C(*s++)) < (u32)base) {
         if (val > 0xFFFFFFFFU / (u32)base) {
         }
-        val = val * base + d;
+        val *= base;
+        val += d;
     }
     return val;
 }
@@ -606,7 +611,7 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C10);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_00000D1C(void)
 {
     s32 id;
@@ -640,7 +645,7 @@ s32 func_00000D70(const char *url)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 D_000030A0;
 extern s32 D_000030A8;
 extern volatile s32 D_000030AC;
@@ -687,10 +692,15 @@ void func_00000DF4(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000DF4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
+#if FW_VERSION >= 151
+extern void func_000018D8(void);
+extern s32 func_00001BCC(s32 *contentLen, s32 *errOut);
+#else
 extern void func_000018B4(void);
 extern s32 func_00001B4C(s32 *contentLen, s32 *errOut);
+#endif
 extern s32 sceHttpCreateTemplate(const char *agent, s32 httpver, s32 proxy);
 extern s32 sceHttpSetResolveTimeOut(s32 id, u32 timeout);
 extern s32 sceHttpSetRecvTimeOut(s32 id, u32 timeout);
@@ -699,7 +709,7 @@ extern s32 sceHttpCreateConnectionWithURL(s32 tmplId, const char *url, s32 keepa
 extern s32 sceHttpReadData(s32 reqId, void *data, u32 size);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00000F24(s32 *errOut) {
     u64 contentLen = 0;
     s32 done = 0;
@@ -721,7 +731,11 @@ s32 func_00000F24(s32 *errOut) {
     sceHttpSetResolveTimeOut(D_000030A0, 3000000);
     sceHttpSetRecvTimeOut(D_000030A0, 60000000);
     sceHttpSetSendTimeOut(D_000030A0, 60000000);
+#if FW_VERSION >= 151
+    func_000018D8();
+#else
     func_000018B4();
+#endif
     if (D_00003878 == NULL) {
         ret = (s32)0x805F000C;
         goto check_abort;
@@ -744,7 +758,11 @@ s32 func_00000F24(s32 *errOut) {
         sceHttpDeleteRequest(D_000030B0);
         D_000030B0 = 0;
     }
+#if FW_VERSION >= 151
+    ret = func_00001BCC((s32 *)&contentLen, errOut);
+#else
     ret = func_00001B4C((s32 *)&contentLen, errOut);
+#endif
     if (ret < 0) {
         goto check_abort;
     }
@@ -821,7 +839,7 @@ check_abort:
 INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 sceHttpSetConnectTimeOut(s32 id, u32 timeout);
 extern s32 sceHttpCreateRequestWithURL(s32 connId, s32 method, const char *url, u64 contentLen);
 extern s32 sceHttpSendRequest(s32 reqId, const void *data, u32 size);
@@ -928,14 +946,19 @@ check_abort:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150
 s32 func_00001DBC(u32 *out);
 #else
 s32 func_00001DB8(u32 *out);
 #endif
 
-s32 func_000011D8(u32 *sizeOut, s32 *errOut) {
+#if FW_VERSION >= 151
+s32 func_00001188(u32 *sizeOut, s32 *errOut)
+#else
+s32 func_000011D8(u32 *sizeOut, s32 *errOut)
+#endif
+{
     s32 statusCode = 0;
     u64 contentLen;
     UpdNode *node = D_000030C4;
@@ -1048,7 +1071,7 @@ check_abort:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001188);
 #endif
 
@@ -1056,7 +1079,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001188);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001200);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00001534(void *buf, u32 size, s32 *err) {
     s32 statusCode = 0;
     s32 ret;
@@ -1181,7 +1204,7 @@ done:
 INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000017D0(void) {
     s32 ret = 0;
 
@@ -1551,15 +1574,15 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_00003320);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001944);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libupdown", func_000018D8);
-#endif
-
-#if FW_VERSION == 150
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char *D_00003878;
 
-void func_000018B4(void) {
+#if FW_VERSION >= 151
+void func_000018D8(void)
+#else
+void func_000018B4(void)
+#endif
+{
     if (D_000030D0 != NULL) {
         D_00003878 = D_000030D0;
         return;
@@ -1664,19 +1687,21 @@ void func_000018B4(void) {
         break;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
-#endif
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001BCC);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char *D_00003878;
 
-s32 func_00001B4C(s32 *contentLen, s32 *errOut) {
+#if FW_VERSION >= 151
+s32 func_00001BCC(s32 *contentLen, s32 *errOut)
+#else
+s32 func_00001B4C(s32 *contentLen, s32 *errOut)
+#endif
+{
     s32 ret;
     s32 statusCode = 0;
 
@@ -1743,10 +1768,6 @@ cleanup:
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION < 201
-extern s32 D_000030A0;
-extern volatile s32 D_000030B4;
-extern volatile s32 D_000030B8;
-extern UpdNode *D_000030C4;
 static inline u64 upd_atou64(const u8 *s) {
     u64 total = 0;
     const u8 *q = s;
@@ -1864,7 +1885,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
 #endif
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
 #endif
 
@@ -1976,7 +1997,7 @@ void func_000018B4(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
 #endif
 
@@ -2060,7 +2081,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001E30);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 *func_00001F84(u32 n)
 {
     u32 i;
