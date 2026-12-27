@@ -4,7 +4,11 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/music_plugin_0004178C", D_0005F880);
+#endif
+
+#if FW_VERSION < 201
 void func_000413BC(s32 arg0, s32 *arg1, s32 *arg2) {
     func_00040804(arg0 - 4, arg1, arg2);
 }
@@ -98,15 +102,11 @@ s32 func_00041604(s32 arg0) {
 s32 func_0004161C(u32 arg0) {
     return (4 - ((arg0 >> 0x11) & 3)) & 0xFF;
 }
-#endif
 
-#if FW_VERSION < 201
 extern s32 D_0005F8E8[];
 extern s32 D_0005F930[];
 extern s32 D_0005F978[];
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00041634(s32 arg0) {
     u32 s;
     if (func_0004161C(arg0) != 3) return 0;
@@ -118,17 +118,13 @@ extern "C" s32 func_00041634(s32 arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const u16 D_0005F928[];
 extern const u16 D_0005F970[];
 extern const u16 D_0005F9B8[];
 extern "C" s32 func_0004161C(u32);
 extern "C" s32 func_000415EC(u32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000416E0(s32 hdr_i) {
     u32 hdr = (u32)hdr_i;
     if (func_0004161C(hdr) != 3) {
@@ -165,7 +161,9 @@ extern "C" s32 func_0004178C(u32 arg0) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00041800(s32 arg0) {
     s32 temp_s0_2;
     s32 var_s2;
@@ -181,14 +179,16 @@ s32 func_00041800(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041800);
+#endif
+
 #if FW_VERSION < 201
 extern const u16 D_0005F928[];
 extern const u16 D_0005F970[];
 extern const u16 D_0005F9B8[];
 extern "C" s32 func_000415EC(u32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" u32 func_00041880(u32 a0) {
     s32 v = func_000415EC(a0);
     u32 idx = (a0 & 0xC00) >> 10;
@@ -210,16 +210,12 @@ extern "C" u32 func_00041880(u32 a0) {
     }
     return ((bps * 576) / rate) >> 3;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const u16 D_0005F928[];
 extern const u16 D_0005F970[];
 extern const u16 D_0005F9B8[];
 extern "C" s32 func_000415EC(u32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" u32 func_00041948_h(u32 hdr) {
     s32 ver = func_000415EC(hdr);
     u32 sr_idx = (hdr & 0xC00) >> 10;
@@ -241,9 +237,13 @@ extern "C" u32 func_00041948_h(u32 hdr) {
     }
     return ((bitrate * 576) / srate) / 8 + 1;
 }
+#endif
 
+#if FW_VERSION == 100
 /* same sample rate in both frame headers */
+#endif
 
+#if FW_VERSION < 201
 s32 func_00041A1C(u32 hdrA, u32 hdrB) {
     return func_000416E0(hdrA) == func_000416E0(hdrB);
 }
@@ -265,13 +265,9 @@ void func_00041A78(void) {
 void func_00041A80(s32 arg0) {
 
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000414F0(s32, s32 *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00041A88(u8 *arg0, s32 arg1) {
     s32 sp = 0xFFFF;
     s32 r = 0;
@@ -290,9 +286,13 @@ s32 func_00041AE4(s32 *arg0) {
 s32 func_00041B00(s32 *arg0) {
     return func_000416E0(*arg0);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0004178C", D_0005F880);
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00041B1C(s32 arg0) {
     s32 r = 1;
     if (sce_paf_private_memcmp((void *)arg0, "Xing", 4) != 0) {
@@ -300,13 +300,9 @@ extern "C" s32 func_00041B1C(s32 arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00041B1C(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00041B78(char *arg0, char *arg1) {
     s32 r = 0;
     if (func_00041B1C((s32) arg1) != 0) {

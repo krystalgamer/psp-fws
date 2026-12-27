@@ -1,3 +1,6 @@
+/* cflags[150]: -O2 -fno-merge-constants */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[103]: -O2 -fno-merge-constants */
 /* cflags: -O2 */
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
@@ -12,6 +15,10 @@ extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
     }
     return func_00047A00((struct Oma47C28 *)arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x8060)) - 1, 0), (struct FrameOut47A00 *)arg2, (s32 *)arg3);
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047960);
 #endif
 
 #if FW_VERSION < 201
@@ -90,7 +97,13 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
     out->unk14 = 0;
     return 1;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047A00);
+#endif
+
+#if FW_VERSION == 100
 /* codec information (2 bytes) of an ATRAC3+ / 0x10028B9 stream, NULL for the others */
 
 extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
@@ -109,7 +122,13 @@ extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
         return NULL;
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
 extern "C" s32 func_00047C28(Oma47C28 *obj) {
@@ -218,6 +237,10 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047C28);
+#endif
+
 #if FW_VERSION < 201
 extern "C" {
 s32 func_0004839C(void *, const u8 *, s32, const char *, s32);
@@ -297,7 +320,49 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004BB1C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004BCB8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004AB6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004AB6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FDD0);
+#endif
+
+#if FW_VERSION == 100
 s32 Oma47C28::Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;

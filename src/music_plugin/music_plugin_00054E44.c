@@ -7,14 +7,44 @@
 extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00065260);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00065270);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_000658C8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_000658D8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00063BE8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00063BF8);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00054E44(u8 *arg0) {
     if (arg0[0x4132] != 0) {
         if (sceAudiocodecReleaseEDRAM(*(void **)(arg0 + 0x44)) < 0) return -1;
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00054E44", func_00054E84);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
 #endif
 

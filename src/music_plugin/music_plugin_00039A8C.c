@@ -915,7 +915,7 @@ extern "C" void *func_0003ADC0(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ADC0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void *func_0003AE4C(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x74) == 0) return r;
@@ -925,7 +925,7 @@ extern "C" void *func_0003AE4C(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AE4C);
 #endif
 

@@ -2,7 +2,7 @@
 #ifndef MUSIC_PLUGIN_PLAYLIST_H
 #define MUSIC_PLUGIN_PLAYLIST_H
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_00013858(void *);
 extern "C" s32 func_00035EF0(Class_0005E718 *list, Arr_00013558 *ids);
 extern "C" s32 func_000367B4(Class_0005E718 *list, Arr_00013558 *ids);

@@ -1,3 +1,6 @@
+/* cflags[150]: -O2 */
+/* cflags[152]: -O2 */
+/* cflags[103]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* cflags[100]: -O2 */
 /* lang: c++ */
@@ -5,11 +8,256 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00054B50(s32 arg0, s32 arg1) {
     func_00053C04(arg0 - 4, arg1);
 }
+#endif
 
+#if FW_VERSION == 152
+Class_0005E088::Class_0005E088(void *arg1) {
+    id = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+}
+
+Class_0005E088::~Class_0005E088() {
+    sceKernelDeleteEventFlag(id);
+}
+
+Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
+    id = o.id;
+}
+
+s32 func_00058888(s32 arg0) {
+    return arg0;
+}
+
+s32 func_00058890(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D9D0);
+
+s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = -1;
+    temp_v0 = arg0->unk04;
+    if (temp_v0 > 0) {
+        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0005897C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000589B8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DB38);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058A50);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058A6C);
+
+Class_0005E098::~Class_0005E098() {
+    sceKernelDeleteSema(this->id);
+}
+
+s32 func_00058B14(s32 arg0) {
+    return arg0;
+}
+
+s32 func_00058B1C(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+
+void func_00058CA4(u32 arg0) {
+    sceKernelDelayThread(arg0);
+}
+
+s32 func_00058CC0(void) {
+    return -1;
+}
+
+void func_00058CC8(void) {
+    sceKernelGetThreadId();
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058DB8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D8BC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D2Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D1Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D0Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058ECC);
+
+void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1) {
+    arg0->unk00 = (s32)(&D_000658C8);
+    arg0->unk04 = (s32) arg1->unk04;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058EFC);
+
+s32 func_0002D9C4(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D9D0);
+
+s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = -1;
+    temp_v0 = arg0->unk04;
+    if (temp_v0 > 0) {
+        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058FF0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0005902C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DB38);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000590C4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000590E0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D2Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D1Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D0Ev);
+
+s32 func_00059188(s32 arg0) {
+    return arg0;
+}
+
+s32 func_0002DC50(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+
+void func_00059320(u32 arg0) {
+    sceKernelDelayThread(arg0);
+}
+
+s32 func_0005933C(void) {
+    return -1;
+}
+
+s32 func_00059344(void) {
+    return sceKernelGetThreadId();
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000572BC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D8BC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D2Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D1Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D0Ev);
+
+Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
+    id = o.id;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00057400);
+
+s32 func_0002D9C4(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D9D0);
+
+s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = -1;
+    temp_v0 = arg0->unk04;
+    if (temp_v0 > 0) {
+        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000574F4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00057530);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DB38);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000575C8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000575E4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D2Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D1Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D0Ev);
+
+s32 func_0005768C(s32 arg0) {
+    return arg0;
+}
+
+s32 func_0002DC50(MusicMainObj *arg0) {
+    return arg0->unk04 > 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+
+s32 func_00057824(void) {
+    return -1;
+}
+
+s32 func_0005782C(void) {
+    return sceKernelGetThreadId();
+}
+#endif
+
+#if FW_VERSION < 201
 void func_00054B6C(s32 *arg0) {
     func_00057D04(arg0);
     arg0[0] = (s32) &D_00060EF0;
@@ -27,15 +275,11 @@ void func_00054BB4(s32 *arg0) {
     arg0[0x11] = 0;
     *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00057D84(char *);
 extern "C" char D_00060EF0[];
 extern "C" void func_00054BFC(char *arg0);
-#endif
 
-#if FW_VERSION == 100
 void func_00054BFC(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
@@ -44,13 +288,9 @@ void func_00054BFC(char *arg0) {
     *(s8 *)(arg0 + 0x4132) = 0;
     *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00054C50(char *arg0);
-#endif
 
-#if FW_VERSION == 100
 void func_00054C50(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
@@ -71,6 +311,10 @@ void func_00054D84(void) {
 }
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054D8C);
+#endif
+
 #if FW_VERSION < 201
 extern "C" s32 sceAudiocodecCheckNeedMem(u32 *, s32);
 extern "C" s32 sceAudiocodecGetEDRAM(u32 *, s32);
@@ -85,7 +329,7 @@ struct Obj_54D8C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 Obj_54D8C::Method_54D8C() {
     s32 r;
     if (this->buf == 0) return 4;

@@ -1,10 +1,11 @@
+/* cflags[103]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00051C04(MusicMainObj *arg0, s32 arg1) {
     arg0->unk24 = arg1;
 }
@@ -58,7 +59,7 @@ struct AudioBufQueue {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void AudioBufQueue::Method_51C58() {
     func_0002DC5C(&this->lock2C);
     *(volatile s32 *) &this->f28 = -1;
@@ -78,7 +79,15 @@ u32 func_00051CB4(MusicMainObj *arg0) {
 s32 func_00051CC4(MusicMainObj *arg0) {
     return arg0->unk28;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051CCC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
+#endif
+
+#if FW_VERSION == 100
 s32 AudioBufQueue::Method_51CCC(void **out) {
     if (this->f0C == 0 || this->f10 == 0) {
         return 4;
@@ -159,13 +168,11 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     this->f28 = (s32) ptr->ts;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const u32 D_00060CE0[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 AudioBufQueue::Method_51FE4(void **out) {
     if (this->f0C == 0 || this->f10 == 0) {
         return 4;
@@ -280,6 +287,40 @@ void func_00052420(void) {
 void func_00052428(s32 arg0) {
 
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052430);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052538);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000526A0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052784);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060CE8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D20);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D58);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D88);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DD4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DF8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060E20);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060E48);
 #endif
 
 #if FW_VERSION < 201

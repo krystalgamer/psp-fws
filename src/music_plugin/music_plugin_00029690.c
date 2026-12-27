@@ -15,7 +15,7 @@ s32 func_000266EC(u16 code, s32 task, u8 mode, s32 arg3, MusicAuMsg *msg);
 /* tell the read task which file block is played now and which one it has to read next */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" void func_00029690(MusicStreamState *st) {
     MusicAuMsg *msg;
     if (func_0002A5E4((void **) &msg, sizeof(*msg), D_0005D9C8, 0x86D) != 0) {
@@ -36,6 +36,10 @@ extern "C" void func_00029690(MusicStreamState *st) {
     msg->u.block.cur = msg->u.block.cur > st->unk13C ? st->unk13C : msg->u.block.cur;
     func_000266EC(0xC024, D_000617D4, 1, 0, msg);
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_00029690);
 #endif
 
 #if FW_VERSION < 201
@@ -175,7 +179,13 @@ extern "C" s32 func_000297C0(const char *path) {
     }
     return err;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_000297C0);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_a4;
 
@@ -200,13 +210,21 @@ void func_00029C78(void) {
     D_00062D54.cb14 = 0;
     D_00062D54.cb18 = 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_0002B0D8);
+#endif
+
+#if FW_VERSION < 152
 s32 func_00029C9C(u8 arg0) {
     s32 u = ((arg0 ^ 1) != 0);
     s32 t = ((D_00062D54.state ^ u) != 0);
     return -t & 0x960E;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00029CC4(void) {
     return D_00062D10;
 }

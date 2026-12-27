@@ -1,4 +1,7 @@
 /* lang: c++ */
+/* cflags[150]: -O2 */
+/* cflags[152]: -O2 */
+/* cflags[103]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 /* cflags[100]: -O2 */
 #include "common.h"
@@ -146,44 +149,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047928);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047960);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047A00);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047B98);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047C28);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00048124);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004BB1C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004BCB8);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004839C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004AB6C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004870C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FD60);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FD70);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FDD0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */
 #endif
 
