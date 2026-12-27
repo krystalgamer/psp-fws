@@ -4,7 +4,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
     s32 ret;
     register s32 ie asm("$8");
@@ -226,9 +226,16 @@ s32 sceSysconEnd(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
 s32 sceSysconSuspend(void) {
     return 0;
 }
+#else
+s32 func_00001120(void) {
+    sceKernelDisableSubIntr(4, 4);
+    return 0;
+}
+#endif
 
 s32 sceSysconResume(s32 *arg0)
 {
@@ -245,6 +252,9 @@ s32 sceSysconResume(s32 *arg0)
     sceGpioSetPortMode(3, 0);
     sceGpioSetPortMode(4, 1);
     sceGpioSetIntrMode(4, 3);
+#if FW_VERSION != 100
+    sceKernelEnableSubIntr(4, 4);
+#endif
     D_00004600.unk28 = sceKernelGetSystemTimeLow();
     D_00004600.unk3C = 0;
     D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);

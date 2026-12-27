@@ -4,7 +4,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 s32 func_00000204(s32 ev, char *name, void *param) {
     u32 *p;
     volatile SceSysconSpiHw *spi;
@@ -13,6 +13,9 @@ s32 func_00000204(s32 ev, char *name, void *param) {
     case 0x402:
         return (sceSysconCmdSync(0, 1) == 0) - 1;
     case 0x4008:
+#if FW_VERSION != 100
+        sceKernelDisableSubIntr(4, 4);
+#endif
         break;
     case 0x10008:
         spi = SYSCON_SPI;
@@ -27,6 +30,9 @@ s32 func_00000204(s32 ev, char *name, void *param) {
         sceGpioSetPortMode(3, 0);
         sceGpioSetPortMode(4, 1);
         sceGpioSetIntrMode(4, 3);
+#if FW_VERSION != 100
+        sceKernelEnableSubIntr(4, 4);
+#endif
         D_00004600.unk28 = sceKernelGetSystemTimeLow();
         D_00004600.unk3C = 0;
         D_00004600.unk3D = __builtin_allegrex_ext(p[8], 21, 1);

@@ -112,6 +112,9 @@
   "sceSysconWriteClock": "s32 sceSysconWriteClock(u32 arg0);",
   "sceSysconWriteGSensorReg": "void sceSysconWriteGSensorReg(s32 arg0, s32 arg1);",
   "sceSysconWritePolestarReg": "void sceSysconWritePolestarReg(s32 arg0, s32 arg1);",
+  "sceKernelDcacheWritebackAll": "void sceKernelDcacheWritebackAll(void);",
+  "sceKernelIcacheInvalidateAll": "void sceKernelIcacheInvalidateAll(void);",
+  "sceKernelSm1ReferOperations": "void **sceKernelSm1ReferOperations(void);",
   "sceSysconWritePommelReg": "void sceSysconWritePommelReg(s32 arg0, s32 arg1);"
  },
  "types": {

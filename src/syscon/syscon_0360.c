@@ -2,7 +2,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 static inline u32 pspSetGp(u32 gp) {
     u32 old;
     asm volatile("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp) : "memory");
