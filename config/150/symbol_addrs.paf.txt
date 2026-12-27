@@ -5759,3 +5759,5 @@ _ZN16Class_00171704_6D1Ev = 0x0003F07C; // type:func
 _ZN16Class_00171704_6D0Ev = 0x0003F08C; // type:func
 _ZN16Class_00171704_7D1Ev = 0x0003F620; // type:func
 _ZN16Class_00171704_7D0Ev = 0x0003F630; // type:func
+png_gamma_shift = 0x001256C4; // size:0x20
+png_decompress_msg = 0x001256E4; // size:0x20
