@@ -2428,7 +2428,53 @@ s32 func_00001F08(void) {
 INCLUDE_ASM("nonmatchings/display", func_00001F08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00001FF0(void *src, void *dst, s32 bufWidth, s32 pixFmt, s32 w, s32 h, u32 color) {
+    u32 *list = D_00002D10.geList;
+    SceDisplayVertex *v = (SceDisplayVertex *)(list + 0x18);
+    u32 dstPhys, srcPhys;
+    u32 wh;
+    s32 i;
+    s32 x;
+    SceDisplayVertex *vp;
+
+    __builtin_memcpy(list, D_00002BF8, 0x60);
+    dstPhys = __builtin_allegrex_ext((u32)dst, 0, 29);
+    srcPhys = __builtin_allegrex_ext((u32)src, 0, 29);
+    list[0] = (dstPhys & 0xFFFFFF) | 0x9C000000;
+    list[1] = (((dstPhys >> 24) << 16) | bufWidth) | 0x9D000000;
+    list[2] = pixFmt | 0xD2000000;
+    wh = ((h - 1) << 10) | (w - 1);
+    list[4] = wh | 0xD5000000;
+    list[6] = wh | 0x16000000;
+    list[10] = (srcPhys & 0xFFFFFF) | 0xA0000000;
+    list[11] = (((srcPhys >> 24) << 16) | bufWidth) | 0xA8000000;
+    list[13] = pixFmt | 0xC3000000;
+    list[19] = ((__builtin_allegrex_ext((u32)v, 0, 29) >> 24) << 16) | 0x10000000;
+    list[20] = ((u32)v & 0xFFFFFF) | 0x01000000;
+    vp = v;
+    x = 0;
+    for (i = 0; i < 8; i++) {
+        s32 nx = x + 64;
+        vp[0].x = x;
+        vp[0].u = x;
+        vp[0].v = 0;
+        vp[0].y = 0;
+        vp[0].z = 0;
+        vp[0].color = color;
+        vp[1].u = nx;
+        vp[1].v = h;
+        vp[1].x = nx;
+        vp[1].y = h;
+        vp[1].z = 0;
+        vp[1].color = color;
+        x = nx;
+        vp += 2;
+    }
+    sceKernelDcacheWritebackRange(D_00002D10.geList, 0x160);
+    sceGeListEnQueue(D_00002D10.geList, NULL, -1, NULL);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_00001FF0);
 #endif
 

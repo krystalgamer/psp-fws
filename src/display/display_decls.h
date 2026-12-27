@@ -139,6 +139,12 @@ typedef struct {
     u32 *geList;      /* 0x20 */
 } SceDisplayFade;
 
+typedef struct {
+    u16 u, v;
+    u32 color;
+    u16 x, y, z, pad;
+} SceDisplayVertex;
+
 extern u8 D_00001FF8[];
 extern s32 D_00002018;
 extern s32 D_00002060;
