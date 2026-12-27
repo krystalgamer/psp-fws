@@ -60,6 +60,7 @@ D_0000192C = 0x00001BEC;
 func_000001C0 = 0x000001A0; // type:func rom:0x220
 func_00000294 = 0x000002D0; // type:func rom:0x350
 func_00000334 = 0x0000037C; // type:func rom:0x3FC
+func_00000418 = 0x00000428; // type:func rom:0x4A8
 func_00000804 = 0x00000764; // type:func rom:0x7E4
 func_000011E4 = 0x00001470; // type:func rom:0x14F0
 func_000011F0 = 0x0000147C; // type:func rom:0x14FC
