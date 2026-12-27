@@ -522,7 +522,7 @@ s32 func_000080E4(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000086F4(SceMSstorDev *dev, s32 block, s32 startPage, s32 endPage, u8 *buf, u8 *extra) {
     u8 ovr[0x10];
     s32 state;
@@ -580,7 +580,11 @@ s32 func_000086F4(SceMSstorDev *dev, s32 block, s32 startPage, s32 endPage, u8 *
             }
             sceMScmWaitAndEndDMA(dev->hc, 2, 1);
             if (ret != -7) {
+#if FW_VERSION < 103
                 return ret;
+#else
+                goto fail;
+#endif
             }
             /* The transfer stopped early: read the failing page directly and go on after it. */
             n = dev->hc->reg->unk10;
@@ -679,6 +683,59 @@ s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, 
         sceMScmWaitAndEndDMA(dev->hc, 2, 0);
     }
 end:
+    return ret;
+}
+#elif FW_VERSION == 103
+s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra)
+{
+    s32 state;
+    SceMScmHCReg *reg;
+    u16 n;
+    s32 retry = 2;
+    s32 ret = 0;
+
+    if (page < 0)
+        return -1;
+    if (endPage < page)
+        return -1;
+    if (dev->writable == 0)
+        return -13;
+    if (dev->wpSwitch != 0)
+        return -12;
+    do {
+        sceMScmClearALEvents(dev->hc);
+        if (dev->parallel == 1)
+            sceMScmIconLoadUcode(dev->hc, 0, D_00009758, 0x48);
+        else
+            sceMScmIconLoadUcode(dev->hc, 0, D_00009588, 0x52);
+        reg = dev->hc->reg;
+        n = endPage - page + 1;
+        reg->unk10 = n;
+        reg->unk14 = block;
+        reg->unk16 = page;
+        reg->unk18 = (extra[0] << 8) | extra[1];
+        reg->unk1A = (extra[2] << 8) | extra[3];
+        reg->unk0 = 0x10;
+        asm volatile("sync");
+        sceMScmStartWriteDataDMA(dev->hc, 0, 0, buf, n << 9, 2, 4, (n << 10) + 0x18A88);
+        if (sceMScmIconStartUcode(dev->hc, 0, 1000) < 0) {
+            sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+        } else {
+            ret = func_000019C8(dev, 5000, 4);
+            if (ret == 0) {
+                sceMScmWaitAndEndDMA(dev->hc, 2, 0);
+                break;
+            }
+            sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+        }
+        retry--;
+        sceMScmGetSlotState(dev->hc, &state);
+        if (state == 2)
+            break;
+        sceMScmResetHC(dev->hc, 2);
+        sceMScmResetHC(dev->hc, 4);
+        func_00006CD8(dev, 150000, 0);
+    } while (retry != -1);
     return ret;
 }
 #else
