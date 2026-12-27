@@ -102,7 +102,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000FDD4(s32 a, s32 b, const char *page) {
     func_00015A90((s32 *) a, b);
     if (page != NULL) {
@@ -111,7 +111,7 @@ void func_0000FDD4(s32 a, s32 b, const char *page) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
 #endif
 
@@ -131,7 +131,6 @@ s32 func_0000FE38(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011AEC);
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION == 100
 struct CStr_FE58 {
     const char *p;
@@ -172,9 +171,10 @@ s32 Obj_FE58::Find(const CStr_FE58 &name) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FE58);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FE58);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -371,7 +371,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000188A0);
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025388);
-
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -417,9 +416,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000124E0);
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000252E0);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025300);
-
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017430);
 
@@ -453,7 +450,6 @@ void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018AC0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000279C8);
-
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -538,21 +534,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000108E8);
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025348);
 #endif
 
-#if FW_VERSION >= 282
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 250
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FC80);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FC98);
-
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FCF0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FD00);
-
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010A8C);
 
