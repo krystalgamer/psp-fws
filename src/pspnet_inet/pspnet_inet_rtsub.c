@@ -196,7 +196,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B798);
 INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 #define dst info.rti_info[0]
 #define gate info.rti_info[1]
 #define netmask info.rti_info[2]
@@ -207,7 +207,9 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #define senderr(e) do { error = (e); goto flush; } while (0)
 
 void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2);
+#endif
 
+#if FW_VERSION < 151
 s32 func_0000D6D0(struct mbuf *m, ...) {
     struct rt_msghdr *rtm = 0;
     struct radix_node *rn = 0;
@@ -398,6 +400,9 @@ flush:
     }
     return error;
 }
+#endif
+
+#if FW_VERSION < 201
 #undef dst
 #undef gate
 #undef netmask
@@ -406,7 +411,9 @@ flush:
 #undef ifaaddr
 #undef brdaddr
 #undef senderr
-#else
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
 #endif
 

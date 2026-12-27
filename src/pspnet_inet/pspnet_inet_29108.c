@@ -379,6 +379,8 @@ static __inline struct pppoe_softc *pppoe_find_softc_by_hunique(u8 *token, u32 l
     (sc)->unk504 = cur; \
 }
 
+
+
 /* NetBSD 1.6 pppoe_dispatch_disc_pkt(); SCE reads the header bytewise and keeps the error tags in the softc */
 void func_00029C28(struct mbuf *m, s32 off) {
     struct mbuf *n;

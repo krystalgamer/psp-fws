@@ -57,5 +57,4 @@ void func_00028FBC(struct mbuf *m) {
 drop:
     sceNetMFreem(m);
 }
-
 #endif
