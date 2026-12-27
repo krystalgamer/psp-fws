@@ -1215,7 +1215,7 @@ s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arpans) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline u32 dhcp_make_xid(const u16 *hwaddr) {
     u16 hw[8];
     u32 now;
@@ -1295,7 +1295,7 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
     tx->bootp->options[idx] = 0xFF;
     return 0;
 }
-#elif FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000060AC);
 #endif
 
@@ -1433,9 +1433,13 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080F0);
 #endif
 
 #if FW_VERSION > 100 && FW_VERSION < 201
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080AC);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080D0);
+#endif
 #endif
 
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_00010DA4);

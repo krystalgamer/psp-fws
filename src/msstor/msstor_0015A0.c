@@ -1918,9 +1918,61 @@ s32 func_000046FC(SceMSstorDev *dev) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000047C8);
+s32 func_000047C8(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000048D4);
+    do {
+        ret = func_000077C4(sceMScmStartReadDataDMA(dev->hc, 0, 0, buf, 0x200, 1, 1, 1000));
+        if (ret < 0) {
+            break;
+        }
+        ret = func_000077C4(sceMScmSendTPCDMA(dev->hc, 2, 0x200, 1000));
+        if (ret < 0) {
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            return ret;
+        }
+        ret = func_000019C8(dev, 1, 1);
+        if (ret != 0) {
+            if (ret != -3) {
+                sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+                return ret;
+            }
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            continue;
+        }
+        ret = sceMScmWaitAndEndDMA(dev->hc, 1, 0);
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+
+s32 func_000048D4(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
+
+    do {
+        ret = func_000077C4(sceMScmStartWriteDataDMA(dev->hc, 0, 0, buf, 0x200, 1, 1, 1000));
+        if (ret < 0) {
+            break;
+        }
+        ret = func_000077C4(sceMScmSendTPCDMA(dev->hc, 13, 0x200, 1000));
+        if (ret < 0) {
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            return ret;
+        }
+        ret = func_000019C8(dev, 1, 1);
+        sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == -3) {
+            continue;
+        }
+        return ret;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1948,9 +2000,61 @@ void func_00004750(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004770);
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000047C8);
+s32 func_000047C8(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000048D4);
+    do {
+        ret = func_000077C4(sceMScmStartReadDataDMA(dev->hc, 0, 0, buf, 0x200, 1, 1, 1000));
+        if (ret < 0) {
+            break;
+        }
+        ret = func_000077C4(sceMScmSendTPCDMA(dev->hc, 2, 0x200, 1000));
+        if (ret < 0) {
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            return ret;
+        }
+        ret = func_000019C8(dev, 1, 1);
+        if (ret != 0) {
+            if (ret != -3) {
+                sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+                return ret;
+            }
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            continue;
+        }
+        ret = sceMScmWaitAndEndDMA(dev->hc, 1, 0);
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+
+s32 func_000048D4(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
+
+    do {
+        ret = func_000077C4(sceMScmStartWriteDataDMA(dev->hc, 0, 0, buf, 0x200, 1, 1, 1000));
+        if (ret < 0) {
+            break;
+        }
+        ret = func_000077C4(sceMScmSendTPCDMA(dev->hc, 13, 0x200, 1000));
+        if (ret < 0) {
+            sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+            return ret;
+        }
+        ret = func_000019C8(dev, 1, 1);
+        sceMScmWaitAndEndDMA(dev->hc, 1, 1);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == -3) {
+            continue;
+        }
+        return ret;
+    } while (retry-- != 0);
+    return ret;
+}
 
 void sceMSstorEntry(void) {
     sceMSstorRegisterCLDMSelf(0);
@@ -3043,7 +3147,86 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     return func_00007850(ret);
 }
 #else
+#if FW_VERSION < 150
+s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
+    u32 timeout;
+    u32 *timeoutPtr;
+    SceMSstorIoCtx *ctx;
+    SceMSstorDev *dev;
+    s32 ret = 0;
+
+    ctx = iob->i_de->d_private;
+    iob->i_private = ctx;
+    timeout = ctx->lockTimeout;
+    timeoutPtr = &timeout;
+    if (timeout == 0) {
+        timeoutPtr = NULL;
+    }
+    if (((cmd >> 15) & 1) && k1IsUserMode()) {
+        return 0x80220188;
+    }
+    sceKernelSetEventFlag(ctx->evf, 1);
+    dev = iob->i_private->dev;
+    sceKernelPowerLockForUser(0);
+    switch (cmd) {
+    case 0x02125801:
+        ret = func_00007234(iob, 0x02125801, in, inlen, out, outlen);
+        break;
+    case 0x02125802:
+        ret = func_000072A4(iob, 0x02125802, in, inlen, out, outlen);
+        break;
+    case 0x0211D814:
+        ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
+        if (ret == 0) {
+            sceLedSetMode(0, 2, &D_00008954);
+            *(u32 *)((u8 *)dev + 0x4E74) = 1;
+            *(u32 *)((u8 *)dev + 0x4E70) = 0;
+            if (*(s32 *)in != 0) {
+                ret = func_00000000(1);
+            } else {
+                ret = func_00000000(0);
+            }
+            sceLedSetMode(0, 2, &D_00008968);
+            sceKernelSignalSema(ctx->sema, 1);
+        }
+        break;
+    case 0x0212D819:
+        ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
+        if (ret == 0) {
+            *(unsigned long *)out = dev->unk4E64;
+            sceKernelSignalSema(ctx->sema, 1);
+        }
+        break;
+    case 0x0212D815:
+        if (outlen != 8 || out == NULL) {
+            ret = 0x80220183;
+        }
+        ((u32 *)out)[0] = *(u32 *)((u8 *)dev + 0x4E74);
+        ((u32 *)out)[1] = *(u32 *)((u8 *)dev + 0x4E70);
+        break;
+    case 0x0210D816:
+        ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
+        if (ret == 0) {
+            sceLedSetMode(0, 2, &D_00008954);
+            ret = func_0000009C();
+            if (ret != 0) {
+                sceIoDelDrv(&D_00009264);
+                sceIoDelDrv(&D_00009248);
+            }
+            sceLedSetMode(0, 2, &D_00008968);
+            sceKernelSignalSema(ctx->sema, 1);
+        }
+        break;
+    default:
+        ret = 0x80220183;
+        break;
+    }
+    sceKernelPowerUnlockForUser(0);
+    return func_00007850(ret);
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005D0C);
+#endif
 #endif
 #endif
 

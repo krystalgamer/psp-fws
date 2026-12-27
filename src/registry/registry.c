@@ -30,7 +30,7 @@ s32 sceRegInit(void) {
     if (id < 0)
         return 0x80082732;
     g_semaId = id;
-    if (func_00006358(0, 0x8000) < 0)
+    if (regHeapInit(0, 0x8000) < 0)
         return 0x8008272B;
     g_initialized = 1;
     setK1(oldK1);
@@ -157,7 +157,40 @@ end:
     return ret;
 }
 #else
+#if FW_VERSION < 150
+s32 sceRegExit(void) {
+    SceRegHive *h;
+    s32 i;
+    s32 ret;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    ret = 0x8008272C;
+    if (g_initialized == 0)
+        goto end;
+    h = g_hiveHead;
+    for (i = 0; i < g_hiveCount; i++) {
+        if (h->openCount != 0) {
+            regCloseFile(h->iregFd);
+            regCloseFile(h->dregFd);
+        }
+        h = h->next;
+    }
+    if (g_semaId > 0) {
+        sceKernelDeleteSema(g_semaId);
+        g_semaId = -1;
+    }
+    regHeapDelete();
+    g_openMode = 0;
+    g_initialized = 0;
+    setK1(oldK1);
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegExit);
+#endif
 
 s32 module_reboot_before(void) {
     sceRegExit();
@@ -353,7 +386,75 @@ end:
     return ret;
 }
 #else
+#if FW_VERSION < 150
+s32 sceRegCloseRegistry(s32 index) {
+    SceRegHive *h;
+    SceRegHive *prev;
+    SceRegCatNode *node;
+    SceRegCatNode *next;
+    s32 i;
+    s32 j;
+    s32 ret;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    ret = 0x80082733;
+    if (sceKernelWaitSema(g_semaId, 1, NULL) != 0)
+        goto end;
+    ret = 0x80082715;
+    if (regGetHive(index) == NULL)
+        goto end;
+    ret = regFlushHive(index);
+    if (ret != 0)
+        goto end;
+    h = g_hiveHead;
+    prev = NULL;
+    for (i = 0; i < g_hiveCount; i++) {
+        if (i == index)
+            break;
+        prev = h;
+        h = h->next;
+    }
+    if (h->openCount == 0) {
+        node = g_catHead;
+        for (j = 0; j < g_catCount; j++) {
+            next = node->next;
+            regFree(node);
+            node = next;
+        }
+        g_catCount = 0;
+        g_catHead = NULL;
+        g_catTail = NULL;
+        g_openMode = 0;
+        h->unk0 = 1;
+        ret = regCloseFile(h->iregFd);
+        if (ret != 0)
+            goto end;
+        ret = regCloseFile(h->dregFd);
+        if (ret != 0)
+            goto end;
+        if (--g_hiveCount == 0)
+            g_hiveHead = NULL;
+        else if (prev == NULL)
+            g_hiveHead = h->next;
+        else
+            prev->next = h->next;
+        regFree(h->ireg);
+        regFree(h);
+    } else {
+        h->openCount--;
+    }
+    ret = 0;
+end:
+    if (sceKernelSignalSema(g_semaId, 1) != 0) {
+        ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegCloseRegistry);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1164,7 +1265,61 @@ err_nomem:
 	goto err_free;
 }
 #elif FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/registry", func_000012B0);
+s32 func_000012B0(const char *name, SceRegIregHeader *hdr)
+{
+	SceRegIndexEntry tmpl;
+	s32 nwritten;
+	s32 fd;
+	s32 ret;
+	SceRegIndexEntry *buf;
+	SceRegIndexEntry *p;
+	u32 i;
+
+	ret = 0x80084E21;
+	fd = regCreateFile(name);
+	if (fd == -1) {
+		goto done;
+	}
+	ret = regWriteFile(hdr, 1, sizeof(SceRegIregHeader), fd, &nwritten);
+	if (ret != 0) {
+		goto done;
+	}
+	ret = func_00001608(fd, hdr->bitmapSize, 0, 0);
+	if (ret != 0) {
+		ret = 0x80084E23;
+	done:
+		return ret;
+	}
+	memset(&tmpl, 0, sizeof(tmpl));
+	tmpl.unk6 = 0xFFFF;
+	memset(tmpl.blocks, -1, 9);
+	buf = regAlloc(hdr->entriesSize);
+	if (buf == NULL) {
+		goto err_nomem;
+	}
+	p = buf;
+	for (i = 0; i < hdr->blockCount; i++, p++) {
+		*p = tmpl;
+	}
+	if (func_00001608(fd, hdr->entriesSize, (s32)buf, hdr->entriesSize) != 0) {
+		ret = 0x80084E23;
+		goto err_free;
+	}
+	regFree(buf);
+	ret = regCloseFile(fd);
+	if (ret == 0) {
+		return 0;
+	}
+	ret = 0x80084E26;
+err_free:
+	if (buf != NULL) {
+		regFree(buf);
+	}
+	return ret;
+err_nomem:
+	ret = 0x80082712;
+	goto err_free;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -1233,7 +1388,35 @@ s32 func_00001608(s32 fd, u32 size, s32 a, s32 b)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/registry", func_00001608);
+s32 func_00001608(s32 fd, u32 size, s32 a, s32 b)
+{
+    s32 written;
+    s32 ret;
+    void *buf;
+
+    if (a != 0) {
+        ret = regWriteFile((void *)a, 1, b, fd, &written);
+        if (ret == 0)
+            goto ok;
+        goto end;
+    }
+    buf = regAlloc(0x4000);
+    ret = 0x80082712;
+    if (buf == NULL)
+        goto end;
+    memset(buf, 0, 0x4000);
+    while (size != 0) {
+        ret = regWriteFile(buf, 1, (size > 0x4000) ? 0x4000 : size, fd, &written);
+        if (ret != 0)
+            goto end;
+        size -= written;
+    }
+    regFree(buf);
+ok:
+    ret = 0;
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -3968,7 +4151,7 @@ s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
 }
 
 s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
-    return ((s32)sceIoLseek(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
+    return ((s32)sceIoLseek(fd, offset, func_000061B4(whence)) < 0) ? -9 : 0;
 }
 
 s32 regStatFile(const char *name, u32 *size) {
@@ -3992,7 +4175,7 @@ s32 regStatFile(const char *name, u32 *size) {
     return ret;
 }
 
-s32 func_00006350(s32 arg0) {
+s32 func_000061B4(s32 arg0) {
     return arg0;
 }
 
@@ -4000,7 +4183,7 @@ INCLUDE_RODATA("nonmatchings/registry", D_00006888);
 
 INCLUDE_RODATA("nonmatchings/registry", D_00006890);
 
-s32 func_00006358(s32 arg0, s32 size) {
+s32 regHeapInit(s32 arg0, s32 size) {
     s32 ret;
 
     g_vplId = -1;
@@ -4014,7 +4197,7 @@ s32 func_00006358(s32 arg0, s32 size) {
     return ret;
 }
 
-void func_000063C4(void) {
+void regHeapDelete(void) {
     if (g_vplId >= 0) {
         sceKernelDeleteVpl(g_vplId);
         g_vplId = -1;
