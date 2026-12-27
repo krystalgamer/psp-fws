@@ -651,7 +651,7 @@ s32 func_00000EDC(s32 lun, u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstor", func_00000EDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct UsbDescSet;
 extern u8 D_00002978[];
 void *func_00001E5C(s32 speed, u8 *devDesc, struct UsbDescSet *set, u8 *buf);
@@ -787,7 +787,7 @@ err_fpl:
     Kprintf("%serror - cannot start USB Mass Storage Driver\n", &D_00002724);
     return 0x80243101;
 }
-#elif FW_VERSION < 201
+#elif FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00000FE0);
 #endif
 
@@ -802,35 +802,53 @@ INCLUDE_ASM("nonmatchings/usbstor", func_000010E4);
 #endif
 
 #if FW_VERSION != 100
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002868);
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002890);
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028B0);
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_000028E0);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/usbstor", D_000027E4_v271);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002904);
 #endif
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002928);
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002948);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/usbstor", D_000027E4);
 #endif
 
 #if FW_VERSION < 103 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/usbstor", D_0000296C);
 #endif
+#endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/usbstor", D_00002990);
+#endif
 #endif
 
 #if FW_VERSION < 150

@@ -1209,7 +1209,6 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000016D4);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 int get_domain_name(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border) {
     u32 walked = 0;
     u8 segLen;
@@ -1271,9 +1270,6 @@ int get_domain_name(const char *src, const char *src_border, char *dst, char **d
 out:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", get_domain_name);
-#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1380,11 +1376,11 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000019A4);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B9C);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 282
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", set_domain_name);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int set_domain_name(char **top_ptr, char *border, const char *hostname) {
     int ret = 0;
     int last = 0;
@@ -1536,7 +1532,7 @@ int func_00001C78(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 u8 *memcpy(u8 *arg0, u8 *arg1, s32 arg2) {
 #else
 u8 *func_00001CB8(u8 *arg0, u8 *arg1, s32 arg2) {
