@@ -75,8 +75,10 @@ typedef struct {
 #endif
     u8 inputHwFreq;
     s8 inputIsWaiting;
+#if FW_VERSION >= 150
     s8 inputInited;
     s8 unkCodecArg;
+#endif
 } SceAudio;
 
 /* sceAudioInputInitEx parameter (uOFW SceAudioInputParams) */
