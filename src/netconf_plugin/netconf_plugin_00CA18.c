@@ -37,6 +37,10 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CA18);
+#endif
+
 #if FW_VERSION == 100
 s32 func_0000CAFC(void) {
     D_000131C0->PageCloseAll();
@@ -45,7 +49,7 @@ s32 func_0000CAFC(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CAFC);
 #endif
 
@@ -76,6 +80,18 @@ s32 func_0000CB30(void *arg)
 }
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DAC4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DB5C_v150);
+#endif
+
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
 
@@ -101,8 +117,8 @@ s32 func_0000CC04(void)
 }
 #endif
 
-#if FW_VERSION < 150
-s32 func_0000CC68(void)
+#if FW_VERSION < 201
+extern "C" s32 func_0000CC68(void)
 {
     if (D_000131C0 == 0) {
         return -1;
@@ -113,7 +129,9 @@ s32 func_0000CC68(void)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_0000CCF0(void) {
     s32 ret;
 
@@ -150,6 +168,10 @@ done:
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CCF0);
+#endif
+
 #if FW_VERSION < 103
 s32 func_0000CDF8(void)
 {
@@ -173,11 +195,11 @@ s32 func_0000CDF8(void)
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CDF8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000CE80(void)
 {
     if (D_000131C0 == 0 || D_000131C4.count == 0) {
@@ -191,6 +213,6 @@ s32 func_0000CE80(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CF24);
 #endif

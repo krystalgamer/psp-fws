@@ -24,6 +24,122 @@ void func_0000B2E4(void)
 }
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B2E4);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C0D0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C14C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012048);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000132C8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012060);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012070);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012084);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012098);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120CC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120E4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120F8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012114);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F174);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F18C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1A4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1D8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1F8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F208);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F248);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F258);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2E8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001346C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B2E4);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C0D0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C14C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012048);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000132C8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012060);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012070);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012084);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012098);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120CC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120E4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_000120F8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012114);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F174);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F18C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1A4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1D8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F1F8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F208);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F248);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F258);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2E8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001346C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F4);
+#endif
+
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B2E4);
 
@@ -219,7 +335,7 @@ void func_0000B478(paf::PhHandler *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B478);
 #endif
 
@@ -273,11 +389,11 @@ void func_0000B500(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00016B70(paf::PhWidget *w, s32 a)
 {
     char info[0x80];
@@ -306,6 +422,10 @@ s32 func_00016C30(s32 w, s32 a) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C6D0);
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C26C);
 #endif
@@ -325,7 +445,7 @@ s32 func_0000B8DC(s32 w, s32 a) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000B950(paf::PhWidget *w, s32 a)
 {
     u32 info[0x20];
@@ -348,7 +468,7 @@ s32 func_0000B950(paf::PhWidget *w, s32 a)
     return r;
 }
 
-s32 func_00016E6C(s32 w, s32 a) {
+extern "C" s32 func_00016E6C(s32 w, s32 a) {
     u8 info[0x80];
     s32 ret;
 
@@ -529,7 +649,7 @@ void func_0000C02C(NetconfPage *page)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C02C);
 #endif
 
@@ -542,11 +662,11 @@ void func_00017788(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_00017788);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_0000C0F0(s32 v)
 {
     s32 old = D_00020958;
@@ -556,7 +676,13 @@ s32 func_0000C0F0(s32 v)
     }
     return old;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C0F0);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00017828(void)
 {
     return D_00020958;

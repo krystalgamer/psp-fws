@@ -29,6 +29,30 @@ void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
+
+void func_0000A1B0(s32 arg0, NcEvent *arg1) {
+    if ((u32) (arg1->key - 5) >= 2U) {
+
+    } else {
+        func_00009550(arg0, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
+
+void func_0000A1B0(s32 arg0, NcEvent *arg1) {
+    if ((u32) (arg1->key - 5) >= 2U) {
+
+    } else {
+        func_00009550(arg0, (s32) arg1);
+    }
+}
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
 #endif
@@ -42,6 +66,10 @@ void func_0000952C(void) {
     func_00005C24(0);
     func_00002C90(3);
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_0000952C);
 #endif
 
 #if FW_VERSION == 103
@@ -80,6 +108,10 @@ void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009550);
+#endif
+
 #if FW_VERSION == 100
 void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -97,12 +129,28 @@ void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009594);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00009640(void) {
     func_0000608C();
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E7C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E80);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E7C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E80);
 #endif

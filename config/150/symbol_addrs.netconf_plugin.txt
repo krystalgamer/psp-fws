@@ -985,3 +985,5 @@ D_00013224_v150 = 0x00013224; // rom:0x132A4
 func_0000D838_v150 = 0x0000D838; // type:func rom:0xD8B8
 func_0000DB5C_v150 = 0x0000DB5C; // type:func rom:0xDBDC
 // shared names (tools/add_version.py) end
+D_00011F64 = 0x000131B0;
+D_00011FB8 = 0x00013204;

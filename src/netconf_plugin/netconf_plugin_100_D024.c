@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000D024(const char *page, s32 mode) {
     if (D_000131C0 == 0 || page == 0) {
         return -1;
@@ -64,11 +64,19 @@ s32 func_0000D180(void)
 paf::View *func_0000D204(void) {
     return D_000131C0;
 }
+#endif
 
+#if FW_VERSION < 150
 paf::View *func_0000D210(void) {
     return (paf::View *) paf::View::Find("system_plugin");
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D210);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0000D230(const char *name, s32 arg)
 {
     paf::View *view = (paf::View *) func_0000D204();
@@ -78,7 +86,9 @@ s32 func_0000D230(const char *name, s32 arg)
     }
     return scePaf_BB3CBD19(view, name, arg);
 }
+#endif
 
+#if FW_VERSION < 150
 void func_0000D284(const char *sound)
 {
     paf::View *view = func_0000D210();
@@ -87,7 +97,13 @@ void func_0000D284(const char *sound)
         view->PlaySound(sound);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D284);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0000D2BC(void) {
     s32 var_v0;
 
@@ -168,7 +184,7 @@ void func_0000D3B4(NetconfFade *f, void *cb)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D3B4);
 #endif
 
@@ -199,7 +215,7 @@ void func_0000D5B4(NetconfFade *f, void *cb)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D5B4);
 #endif
 
@@ -215,7 +231,13 @@ void func_0000D7E0(void *arg)
         p->SetAnim(0x1000001, D_000131E0.time, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D7E0);
+#endif
+
+#if FW_VERSION < 201
 void func_0000D910(void) {
     func_0000CDF8();
 }
@@ -230,7 +252,9 @@ void func_0000D92C(f32 time) {
     D_000131E0.elapsed = 0.0f;
     func_0000D3B4(&D_000131E0, (void *) func_0000D910);
 }
+#endif
 
+#if FW_VERSION < 150
 void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000CE80() == 0) {
         func_0000D7E0(arg3);
@@ -239,7 +263,13 @@ void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         func_0000D31C(1.0f);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D9AC);
+#endif
+
+#if FW_VERSION < 150
 void func_0000D9FC(f32 time) {
     if (D_000131C0 == 0) {
         return;
@@ -250,7 +280,13 @@ void func_0000D9FC(f32 time) {
     D_000131E0.elapsed = 0.0f;
     func_0000D3B4(&D_000131E0, (void *) func_0000D9AC);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D9FC);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
     func_0000CC68();
     if (func_0000D024(arg3->name, 0) == 0) {
@@ -260,7 +296,13 @@ void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
         func_0000D31C(1.0f);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DA7C);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DAD8(s32 arg, f32 time) {
     if (D_000131C0 == 0) {
         return;
@@ -271,7 +313,13 @@ void func_0000DAD8(s32 arg, f32 time) {
     D_000131E0.elapsed = 0.0f;
     func_0000D3B4(&D_000131E0, (void *) func_0000DA7C);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DAD8);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
     if (func_0000CF24(arg3->name) == 0) {
         func_0000D7E0(arg3);
@@ -280,7 +328,13 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
         func_0000D31C(1.0f);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DB5C);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DBB0(const char *page, f32 time) {
     if (D_000131C0 != 0 && page != 0) {
         D_000131E0.time = time;
@@ -290,7 +344,13 @@ void func_0000DBB0(const char *page, f32 time) {
         func_0000D5B4(&D_000131E0, (void *) func_0000DB5C);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DBB0);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
     if (func_0000D024((const char *) arg3->arg, arg3->mode) == 0) {
         func_0000D7E0(arg3);
@@ -299,7 +359,13 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
         func_0000D31C(1.0f);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DC48);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
 {
     vec4 c = v;
@@ -321,7 +387,13 @@ void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
         func_0000D5B4(&D_000131E0, (void *) func_0000DC48);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DCA0);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000D180() == 0) {
         func_0000D7E0(arg3);
@@ -330,7 +402,13 @@ void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         func_0000D31C(1.0f);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DD58);
+#endif
+
+#if FW_VERSION < 150
 void func_0000DDA8(const vec4 &color, float time) {
     vec4 c = color;
     if (D_000131C0 == 0) {
@@ -341,6 +419,34 @@ void func_0000DDA8(const vec4 &color, float time) {
     D_000131E0.arg = 0;
     D_000131E0.elapsed = 0.0f;
     func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DDA8);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
+
+void func_0000DEB8(void) {
+    func_0000DE28(1, 0xFFFF);
+}
+
+void func_0000DED8(void) {
+    func_0000DE28(0, 0xFFFF);
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DDA8);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
+
+void func_0000DEB8(void) {
+    func_0000DE28(1, 0xFFFF);
+}
+
+void func_0000DED8(void) {
+    func_0000DE28(0, 0xFFFF);
 }
 #endif
 
