@@ -1073,7 +1073,7 @@ s32 func_0003D150(Mp4MoovBox *, u32 firstSample, u32 firstChunk, u32 lastSample,
 /* makes the 'traf' box of one track for the samples nextSample to end (counted from 1) */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_0003CB00(Obj2F7CC *moov, u32 track, u32 end, void **out) {
     u32 last;
     u32 firstChunk;
@@ -1137,7 +1137,7 @@ extern "C" s32 func_0003CB00(Obj2F7CC *moov, u32 track, u32 end, void **out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CB00);
 #endif
 
