@@ -127,6 +127,7 @@
   "sceKernelAssert": "void sceKernelAssert(s32 ok, s32 lvl);",
   "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
+  "sceKernelAllocateFpl": "s32 sceKernelAllocateFpl(SceUID fplId, void **data, u32 *timeout);",
   "sceKernelCreateFpl": "SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, SceSize blocks, void *opt);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(s32 partId, SceSize size, s32 attr, const char *name);",
   "sceKernelDeleteFpl": "s32 sceKernelDeleteFpl(s32);",
