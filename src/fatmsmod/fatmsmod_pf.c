@@ -708,11 +708,15 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
-#elif FW_VERSION == 100
+#endif
+
+#if FW_VERSION < 103
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 extern void *D_00019DC0;
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00005614(u8 *buf, s32 sector, s32 count) {
     s32 ret;
     s32 noTail;
@@ -785,7 +789,9 @@ s32 func_00005614(u8 *buf, s32 sector, s32 count) {
 ret_err:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
 #endif
 
@@ -859,9 +865,13 @@ s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
 ret_err:
     return ret;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000059A8);
 #endif
 
@@ -893,14 +903,17 @@ s32 func_00005D18(s32 *flag) {
     return ret;
 }
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 #define BE16(p) ((u16)(((u32)(p)[0] << 8) | (p)[1]))
 
 /* reads the volume geometry from the boot sector and asks the Memory Stick driver for the boundary the clusters are aligned to */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00005DA4(void) {
     u8 buf[0x200];
     s32 wp;
@@ -1024,7 +1037,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063E8);
-#elif FW_VERSION == 100
+#endif
+
+#if FW_VERSION < 103
 extern u8 D_00019B80[];
 extern void *D_00019DC0;
 extern u8 D_0001A080[];
@@ -1038,7 +1053,9 @@ extern u8 D_000193E4[];
 s32 func_000041D8(void);
 
 #define ALIGN4_PTR(p) (((u32)(p) & 3) ? (void *)((u8 *)(p) + (4 - ((u32)(p) & 3))) : (void *)(p))
+#endif
 
+#if FW_VERSION == 100
 s32 func_00006240(void) {
     PfVolume *vol;
 
@@ -1085,9 +1102,13 @@ s32 func_00006240(void) {
     }
     return func_000075CC(D_0001B088);
 }
+#endif
 
+#if FW_VERSION < 103
 #undef ALIGN4_PTR
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006240);
 #endif
 
@@ -1140,7 +1161,9 @@ s32 func_000041D8(void) {
     }
     return 0;
 }
-#elif FW_VERSION < 151
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
 #endif
 
@@ -1615,7 +1638,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000068C8);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006868);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 s32 func_00006918(void) {
     s32 temp_v0;
     s32 var_v0;
@@ -1635,24 +1658,6 @@ s32 func_00006918(void) {
 
 #if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006918);
-#endif
-
-#if FW_VERSION == 150
-s32 func_00006918(void) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
-    g_msStubMbx = temp_v0;
-    var_v0 = 0;
-    if (temp_v0 <= 0) {
-        var_v0 = 0x80020001;
-        if (temp_v0 != 0) {
-            var_v0 = temp_v0;
-        }
-    }
-    return var_v0;
-}
 #endif
 
 #if FW_VERSION == 100
@@ -1900,7 +1905,9 @@ void func_000048B8(SceMsStubMsg *msg) {
         break;
     }
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000048B8);
 #endif
 

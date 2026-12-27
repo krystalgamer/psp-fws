@@ -304,7 +304,7 @@ s32 func_00000280(SceLoadExecBoot100 *ctx, SceBtcnfEntry100 *file);
 s32 func_000005F0(SceBtcnfEntry100 *file, const char *name, char *conf, char *path);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
 {
     char *file[4];
@@ -338,7 +338,7 @@ load:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/loadexec", func_0000083C);
 #endif
 
@@ -389,7 +389,7 @@ typedef struct {
 } LoadExecFile;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000AD0(LoadExecFile *f)
 {
     s32 fd;
@@ -425,7 +425,7 @@ close:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #endif
 
@@ -452,7 +452,7 @@ extern u32 D_00003044;
 extern char D_00003470[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000C18(LoadExecFile *f)
 {
     s32 fd;
@@ -501,7 +501,7 @@ close:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
 #endif
 

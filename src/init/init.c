@@ -481,7 +481,7 @@ extern char D_00002184[];
 extern char D_0000213C[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000908(SceKernelBootParam *bi) {
     u32 i;
     s32 ret;
@@ -516,7 +516,7 @@ s32 func_00000908(SceKernelBootParam *bi) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/init", func_00000908);
 #endif
 

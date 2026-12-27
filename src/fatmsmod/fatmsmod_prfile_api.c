@@ -8,10 +8,13 @@
 
 /* own object from here on: func_00007BB0 (fatmsmod_prfile.c) is not known to be a pure function in func_0000C3C0, and
    its "\\" literal is not shared with the objects around it (the 1.00 prx has 66 GCC idents) */
-#if FW_VERSION < 271
-#if FW_VERSION == 100
+
+#if FW_VERSION < 103
 /* counts the used and free slots of the root directory: FAT32 gives the number of deleted and never-used entries plus the
    room the free clusters can still add, FAT16 only the free entries of the fixed root directory */
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000C3C0(u32 *count) {
     u32 done;
     u32 clus;
@@ -134,9 +137,10 @@ s32 func_0000C3C0(u32 *count) {
     *count = found;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000C3C0);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000C3C0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -361,9 +365,11 @@ s32 func_0000CC88(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* Formats a drive: the driver formats the medium, then the FATs, the root directory and FSInfo are written. */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000CC94(s8 drive, s32 arg) {
     s8 no;
     s32 freeCl;

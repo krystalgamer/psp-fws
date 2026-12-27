@@ -100,3 +100,4 @@ scePwmReferDuty = 0x00001DF0; // type:func
 sceKernelRegisterSysEventHandler = 0x00001DF8; // type:func
 sceSysregVblankIRQPolar = 0x00001E08; // type:func
 sceDisplaySetResumeMode = 0x00001378; // type:func
+D_0000213C = 0x000024DC;

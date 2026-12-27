@@ -339,10 +339,12 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FA0);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A8F8);
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION == 271
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* splits a path: the last component goes to D_00027CCC / D_00027B98, the directory part to D_000276FC, and D_00027C98 gets the 8.3 form
    and what kind of name it is. 0, or 0x16 (EINVAL) */
+#endif
+
+#if FW_VERSION == 100
 s32 func_000057CC(char *path) {
     s32 done;
     s32 extLen;
@@ -632,9 +634,10 @@ s32 func_000057CC(char *path) {
     func_000056FC(D_00027B98);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000057CC);
 #endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000057CC);
 #endif
 
 #if FW_VERSION == 260
@@ -867,10 +870,12 @@ void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* Finds the directory entry `name` (or, with flag 8, `count` free entries in a row) and stores it in `cur`.
    When the lookup cache is usable the search starts at its position (D_0001BCE8) and wraps around to it. */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
     u8 chk[0x10];
     char lfn[0x100];
@@ -1283,9 +1288,10 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1336,12 +1342,14 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E0B8);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E42C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* Appends the 13 characters of a long-name entry to out, converted to the 8-bit code set. */
 static inline s32 isEndOfName(const u8 *p) {
     return p[0] == 0 && p[1] == 0;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done) {
     u8 mb[2];
     u8 buf[0x100];
@@ -1838,7 +1846,6 @@ u32 func_00007BD4(u32 sector) {
 #if FW_VERSION < 151
 /* read or write size bytes at offset off of a run of sectors through the directory buffer;
    whole sectors are transferred directly */
-
 s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done)
 {
     u32 bps = D_0002790C.bytesPerSector;
@@ -1987,7 +1994,6 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EB9C);
 #if FW_VERSION < 151
 /* read or write whole clusters of a file (mode bit 0: write, bit 1: start at cl itself instead of the
    next cluster); runs of consecutive clusters are transferred at once. clIdx is not used */
-
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx)
 {
     u32 last;
@@ -2638,9 +2644,11 @@ fail:
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* finds a run of step free clusters, searching from the hint of the drive and wrapping once */
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009398(u32 *outCl) {
     u32 off;
     u32 sector;
@@ -2749,10 +2757,14 @@ s32 func_000095BC(u32 cl, u32 n, u32 *last, u32 *added) {
     *added = cnt;
     return ret;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* allocates up to n clusters behind cluster cl in whole groups of `align` clusters (the erase unit of the medium): first the rest of the
    group cl is in, then every group that is completely free; the last cluster and the number of clusters are returned */
+#endif
+
+#if FW_VERSION == 100
 s32 func_000096A8(u32 cl, u32 n, u32 *last, u32 *added) {
     u32 off;
     u32 sector;
@@ -2903,9 +2915,10 @@ s32 func_000096A8(u32 cl, u32 n, u32 *last, u32 *added) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000096A8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000096A8);
 #endif
 
 #if FW_VERSION == 100
@@ -3938,7 +3951,6 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AFD0);
 
 #if FW_VERSION < 150
 /* Finds the entry of the parsed name (openFlag 1) or creates it. */
-
 s32 func_0000B1D8(PfFile *file, s32 openFlag) {
     s32 ret;
     s32 num;
@@ -4765,9 +4777,11 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000144A8);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001467C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* change the current directory */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000C120(s8 *path) {
     s8 buf1[0x110];
     s8 buf2[0x110];

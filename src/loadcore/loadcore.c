@@ -4465,16 +4465,9 @@ SceUID func_00004B28(SceSysmemUidCB *cb, SceSysmemUidCB *uidWithFunc, s32 funcId
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00004B50(void) {
     sceKernelCreateUIDtype("SceModule", sizeof(SceModule), D_00007244, NULL, &g_ModuleType);
-    moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
-}
-#endif
-
-#if FW_VERSION == 102
-void func_00004B50(void) {
-    sceKernelCreateUIDtype("SceModule", sizeof(SceModule), D_000072C4, NULL, &g_ModuleType);
     moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
 }
 #endif

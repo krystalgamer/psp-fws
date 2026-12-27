@@ -130,3 +130,6 @@ sceKernelApplyPspRelSection = 0x00004844; // type:func
 sceKernelCheckExecFile = 0x000036BC; // type:func
 sceKernelLoadExecutableObject = 0x00003B18; // type:func
 sceKernelProbeExecutableObject = 0x0000395C; // type:func
+D_00007240 = 0x000072C0;
+D_00007244 = 0x000072C4;
+D_000088F8 = 0x00008978;
