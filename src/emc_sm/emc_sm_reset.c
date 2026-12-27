@@ -6,7 +6,7 @@
 #include "nand_ecc.h"
 #include "nand_xfer.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceNandReset(u8 *status) {
     s32 ret;
     u32 v;
@@ -164,7 +164,7 @@ s32 sceNandEraseBlock(u32 ppn) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceNandEraseBlock(u32 ppn) {
     s32 ret;
     u8 st;
@@ -200,7 +200,7 @@ s32 sceNandEraseBlock(u32 ppn) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceNandReadExtraOnly(u32 ppn, void *spare, s32 len) {
     s32 ret;
     s32 i;
@@ -277,7 +277,7 @@ s32 sceNandResume(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceNandResume(void) {
     sceSysregEmcsmBusClockEnable();
     sceSysregEmcsmIoEnable();
@@ -308,7 +308,7 @@ s32 sceNandSetWriteProtect(s32 protect) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceNandReadStatus(void) {
     u32 v;
     NAND_CMD = 0x70;
@@ -369,7 +369,7 @@ s32 nandSysEventHandler(s32 ev) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 nandSysEventHandler(s32 ev) {
     switch (ev) {
     case 0x4004:
@@ -392,7 +392,7 @@ s32 nandSysEventHandler(s32 ev) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 nandDmaReadPage(s32 mode, void *user, void *spare) {
     s32 ret = 0;
     u32 sp[4];
@@ -496,7 +496,7 @@ s32 nandDmaWritePage(s32 mode, u32 ppn, void *user, u8 *spare) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 nandWaitReady(void) {
     s32 intr;
     s32 ret;
@@ -529,7 +529,7 @@ s32 nandWaitReady(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceNandDetectChip(void) {
     u8 id[2];
     s32 i;
