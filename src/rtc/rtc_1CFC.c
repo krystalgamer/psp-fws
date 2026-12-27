@@ -75,7 +75,313 @@ s32 sceRtcCompareTick(const u64 *tick1, const u64 *tick2) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcParseDateTime);
+/* RFC 1123 ("Sun, 06 Nov 1994 08:49:37 GMT"), RFC 850 ("Sunday, 06-Nov-94 08:49:37 GMT") or
+   asctime ("Sun Nov  6 08:49:37 1994"); a string that starts with 4 digits is passed on as RFC 3339 */
+s32 sceRtcParseDateTime(u64 *destTick, const char *dateString) {
+    pspTime date;
+    s32 tz = 0;
+    const char *p = dateString;
+    u32 oldK1 = shiftK1();
+    s32 type;
+    s32 val;
+    s32 c;
+    s32 sep;
+
+    if (!k1PtrOk(destTick) || !k1PtrOk(dateString)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    while (*p == ' ' || *p == '\t') {
+        p++;
+    }
+    sep = parseDigits4(p); /* sep holds two unrelated values: reproduces the original source */
+    if (sep != -1) {
+        val = sceRtcParseRFC3339(destTick, p);
+        setK1(oldK1);
+        return val;
+    }
+
+    type = -1;
+    c = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+    switch (c) {
+    case 0x53756E2C: /* "Sun," */
+    case 0x4D6F6E2C: /* "Mon," */
+    case 0x5475652C: /* "Tue," */
+    case 0x5765642C: /* "Wed," */
+    case 0x5468752C: /* "Thu," */
+    case 0x4672692C: /* "Fri," */
+    case 0x5361742C: /* "Sat," */
+        type = 0;
+        p += 4;
+        break;
+    case 0x53756E20: /* "Sun " */
+    case 0x4D6F6E20: /* "Mon " */
+    case 0x54756520: /* "Tue " */
+    case 0x57656420: /* "Wed " */
+    case 0x54687520: /* "Thu " */
+    case 0x46726920: /* "Fri " */
+    case 0x53617420: /* "Sat " */
+        type = 2;
+        break;
+    case 0x53756E64: /* "Sund" */
+    case 0x4D6F6E64: /* "Mond" */
+    case 0x46726964: /* "Frid" */
+        type = 1;
+        p += 3;
+        break;
+    case 0x54756573: /* "Tues" */
+        type = 1;
+        p += 4;
+        break;
+    case 0x5765646E: /* "Wedn" */
+        if (p[4] == 'e' && p[5] == 's') {
+            type = 1;
+            p += 6;
+        }
+        break;
+    case 0x54687572: /* "Thur" */
+        if (p[4] == 's') {
+            type = 1;
+            p += 5;
+        }
+        break;
+    case 0x53617475: /* "Satu" */
+        if (p[4] == 'r') {
+            type = 1;
+            p += 5;
+        }
+        break;
+    }
+    if (type != 0) {
+        if (type == 1) {
+            if (p[0] == 'd' && p[1] == 'a' && p[2] == 'y' && p[3] == ',') {
+                p += 4;
+            } else {
+                setK1(oldK1);
+                return -1;
+            }
+        } else if (type == 2) {
+            p += 3;
+        } else {
+            setK1(oldK1);
+            return -1;
+        }
+    }
+    c = *p++;
+    sep = c;
+    if (c != ' ') {
+        setK1(oldK1);
+        return -1;
+    }
+
+    switch (type) {
+    case 0:
+    case 1:
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.day = val;
+        c = *p++;
+        if (c != ' ' && c != '-') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = func_00003188(p);
+        p += 3;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.month = val;
+        c = *p++;
+        if (c != ' ' && c != '-') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits4(p);
+        if (val < 0) {
+            val = parseDigits2(p);
+            if (val < 0) {
+                setK1(oldK1);
+                return -1;
+            }
+            if (val < 50) {
+                val += 2000;
+            } else {
+                val += 1900;
+            }
+            p += 2;
+        } else {
+            p += 4;
+        }
+        date.year = val;
+        c = *p++;
+        if (c != ' ') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.hour = val;
+        c = *p++;
+        if (c != ':') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.minutes = val;
+        c = *p++;
+        val = 0;
+        if (c != ' ') {
+            if (c != ':') {
+                setK1(oldK1);
+                return -1;
+            }
+            val = parseDigits2(p);
+            p += 2;
+            if (val < 0) {
+                setK1(oldK1);
+                return -1;
+            }
+        }
+        date.seconds = val;
+        c = *p++;
+        if (c != ' ') {
+            setK1(oldK1);
+            return -1;
+        }
+        if (*p == '+' || *p == '-') {
+            p++;
+            val = parseDigits4(p);
+            tz = val / 100 * 60 + val % 60;
+            /* p was not advanced, so this is the character after the digits, not the sign */
+            if (p[4] == '-') {
+                tz = -tz;
+            }
+        } else if (p[0] == 'U' || p[1] == 'T') {
+        utc:
+            tz = 0;
+        } else {
+            val = func_000030C4(p);
+            if (val != -1) {
+                tz = val;
+            } else {
+                /* military zones; K-M are one hour off because there is no J */
+                c = *p;
+                c &= ~0x20;
+                if (c >= 'A' && c <= 'I') {
+                    tz = (c - 'A') * 60;
+                } else if ((u8)(c - 'K') < 3) {
+                    tz = (c - 'A') * 60;
+                } else if ((u8)(c - 'N') < 12) {
+                    tz = ('N' - c) * 60;
+                } else if (c == 'Z') {
+                    goto utc;
+                } else {
+                    setK1(oldK1);
+                    return -1;
+                }
+            }
+        }
+        break;
+    case 2:
+        val = func_00003188(p);
+        p += 3;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.month = val;
+        c = *p++;
+        if (c != sep) {
+            setK1(oldK1);
+            return -1;
+        }
+        if (*p == ' ') {
+            val = p[1] - '0';
+            if (val >= 10) {
+                setK1(oldK1);
+                return -1;
+            }
+        } else {
+            val = parseDigits2(p);
+        }
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.day = val;
+        c = *p++;
+        if (c != ' ') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.hour = val;
+        c = *p++;
+        if (c != ':') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.minutes = val;
+        c = *p++;
+        if (c != ':') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits2(p);
+        p += 2;
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.seconds = val;
+        c = *p++;
+        if (c != ' ') {
+            setK1(oldK1);
+            return -1;
+        }
+        val = parseDigits4(p);
+        if (val < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        date.year = val;
+        break;
+    default:
+        setK1(oldK1);
+        return -1;
+    }
+    date.microseconds = 0;
+    sceRtcGetTick(&date, destTick);
+    sceRtcTickAddMinutes(destTick, destTick, -tz);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 sceRtcParseRFC3339(u64 *destTick, const char *dateString) {
     pspTime dt;

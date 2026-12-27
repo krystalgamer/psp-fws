@@ -1421,7 +1421,152 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000029AC);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00002040_v100);
+/* reads the next n bits */
+static __inline__ unsigned int BitGet(BitReader *br, int n)
+{
+	unsigned int v = br->bits >> (32 - n);
+
+	BitFill(br, n);
+	return v;
+}
+
+/* address of the current byte in the ring buffer */
+static __inline__ unsigned char *BitPtr(BitReader *br)
+{
+	unsigned char *p = br->base + ((unsigned int)br->pos >> 3);
+
+	if (p >= br->end)
+		p -= br->unk1C;
+	return p;
+}
+
+/* skips n bytes */
+static __inline__ void BitSkip(BitReader *br, int n)
+{
+	br->bits = 0;
+	br->avail = 0;
+	br->pos += n * 8;
+	br->p = br->base + ((unsigned int)br->pos >> 3);
+	if (br->p >= br->end)
+		br->p -= br->unk1C;
+	BitFill(br, 0);
+}
+
+/* parses one PES packet (ISO 13818-1, 2.4.3.7): stream id, time stamps, position and size of the payload */
+int func_00002040_v100(BitReader *br, SceMpegAuInfo *info)
+{
+	unsigned int ptsDts, escr, flags, ext, headerLen;
+	unsigned int a, b, c;
+	unsigned int start;
+	unsigned int privateData, packHeader, seqCounter, pStd, ext2;
+	unsigned int n, i;
+	int rest;
+	int len;
+
+	info->packet = BitPtr(br);
+	BitFill(br, 24);
+	info->streamId = BitGet(br, 8) << 24;
+	info->packetSize = BitGet(br, 16);
+	info->dtsMSB = -1;
+	info->ptsMSB = -1;
+	info->dts = -1;
+	info->pts = -1;
+	if (info->streamId != 0xBC000000 && info->streamId != 0xBE000000 && info->streamId != 0xBF000000
+	    && info->streamId != 0xF0000000 && info->streamId != 0xF1000000 && info->streamId != 0xFF000000
+	    && info->streamId != 0xF2000000 && info->streamId != 0xF8000000) {
+		BitFill(br, 2);
+		info->scrambling = BitGet(br, 2);
+		BitFill(br, 4);
+		ptsDts = BitGet(br, 2);
+		escr = BitGet(br, 1);
+		flags = BitGet(br, 4);
+		ext = BitGet(br, 1);
+		headerLen = BitGet(br, 8);
+		start = br->pos;
+		if (ptsDts & 2) {
+			BitFill(br, 4);
+			a = BitGet(br, 3);
+			BitFill(br, 1);
+			b = BitGet(br, 15);
+			BitFill(br, 1);
+			c = BitGet(br, 15);
+			BitFill(br, 1);
+			info->pts = (a << 30) | (b << 15) | c;
+			info->ptsMSB = a >> 2;
+		}
+		if (ptsDts == 3) {
+			BitFill(br, 4);
+			a = BitGet(br, 3);
+			BitFill(br, 1);
+			b = BitGet(br, 15);
+			BitFill(br, 1);
+			c = BitGet(br, 15);
+			BitFill(br, 1);
+			info->dts = (a << 30) | (b << 15) | c;
+			info->dtsMSB = a >> 2;
+		}
+		if (escr == 1)
+			BitFill(br, 48);
+		if (flags != 0) {
+			/* ES rate, trick mode, copy info and CRC: total number of bits */
+			n = D_00009BC8[flags];
+			BitFill(br, n);
+		}
+		if (ext == 1) {
+			privateData = BitGet(br, 1);
+			packHeader = BitGet(br, 1);
+			seqCounter = BitGet(br, 1);
+			pStd = BitGet(br, 1);
+			BitFill(br, 3);
+			ext2 = BitGet(br, 1);
+			if (privateData == 1) {
+				BitFill(br, 48);
+				BitFill(br, 48);
+				BitFill(br, 32);
+			}
+			if (packHeader == 1)
+				return 0x80618007;
+			if (seqCounter == 1)
+				BitFill(br, 16);
+			if (pStd == 1)
+				BitFill(br, 16);
+			if (ext2 == 1) {
+				BitFill(br, 1);
+				n = BitGet(br, 7);
+				for (i = 0; i < n; i++)
+					BitFill(br, 8);
+			}
+		}
+		rest = headerLen - ((br->pos - start) >> 3);
+		if (rest != 0)
+			BitSkip(br, rest);
+		len = info->packetSize - headerLen - 3;
+		info->size = len;
+		info->data = BitPtr(br);
+		if (info->streamId == 0xBD000000) {
+			info->streamId |= BitGet(br, 24);
+			len -= 3;
+		}
+		if (len != 0)
+			BitSkip(br, len);
+	} else if (info->streamId == 0xBC000000 || info->streamId == 0xBF000000 || info->streamId == 0xF0000000
+	    || info->streamId == 0xF1000000 || info->streamId == 0xFF000000 || info->streamId == 0xF2000000
+	    || info->streamId == 0xF8000000) {
+		len = info->packetSize;
+		if (info->streamId == 0xBF000000) {
+			info->data = BitPtr(br);
+			info->size = len;
+			info->streamId |= BitGet(br, 24);
+			len -= 3;
+		}
+		if (len != 0)
+			BitSkip(br, len);
+	} else if (info->streamId == 0xBE000000) {
+		if (info->packetSize != 0)
+			BitSkip(br, info->packetSize);
+	}
+	return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1554,7 +1699,7 @@ s32 sceMpegRingbufferAvailableSize(SceMpegRingbuffer *rb){
         if (e->head == (AuNode2 *)-1) {
             continue;
         }
-        func_00003794(rb, &pos, e->head->info.unk[7]);
+        func_00003794(rb, &pos, (s32)e->head->info.data);
         if (pos == -1) {
             break;
         }
@@ -1794,17 +1939,17 @@ s32 sceMpegGetPcmAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, u32 *attrOut
                 func_00007A68(sys->sema);
                 return 0x80618001;
             }
-            hdr = (u8 *)auInfo.unk[7];
+            hdr = auInfo.data;
             if (stream->unk18 & 1) {
                 stream->unk1C = func_00009530(hdr + 2);
                 if (stream->unk1C == -1) {
                     func_0000237C(e, 1, &count);
                     continue;
                 }
-                au->ptsMSB = auInfo.unk[3];
-                au->pts = auInfo.unk[4];
-                au->dtsMSB = auInfo.unk[5];
-                au->dts = auInfo.unk[6];
+                au->ptsMSB = auInfo.ptsMSB;
+                au->pts = auInfo.pts;
+                au->dtsMSB = auInfo.dtsMSB;
+                au->dts = auInfo.dts;
                 stream->unk18 = 0;
             } else {
                 au->dtsMSB = -1;
@@ -1842,20 +1987,9 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000047A8);
 #endif
 
 #if FW_VERSION == 100
-typedef struct AuInfoTyped {
-    u32 unk0[3];
-    u32 ptsMSB;
-    u32 pts;
-    u32 dtsMSB;
-    u32 dts;
-    u8 *data;
-    s32 size;
-    u32 unk24[2];
-} AuInfoTyped;
-
 s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr){
     MpegSys *sys = mp->sys;
-    AuInfoTyped auInfo;
+    SceMpegAuInfo auInfo;
     s32 count;
     StreamEntry *e;
     s32 ret;
@@ -2009,7 +2143,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_C345DED2);
 s32 sceMpegGetAtracAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, void *_p3){
     void **outPtr = (void **)_p3;
     MpegSys *sys = mp->sys;
-    AuInfoTyped auInfo;
+    SceMpegAuInfo auInfo;
     s32 count;
     StreamEntry *e;
     s32 ret;
@@ -2155,17 +2289,17 @@ s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
             au->iEsSize = 0;
             if (stream->unk10 == 0x7FFF) {
                 pair = stream->pair;
-                au->ptsMSB = info.unk[3];
-                au->pts = info.unk[4];
-                au->dtsMSB = info.unk[5];
-                au->dts = info.unk[6];
+                au->ptsMSB = info.ptsMSB;
+                au->pts = info.pts;
+                au->dtsMSB = info.dtsMSB;
+                au->dts = info.dts;
                 func_000022B4(pair, 0, 1, &pairInfo, &count);
                 if (count != 1) {
                 no_au:
                     func_00007A68(sys->sema);
                     return 0x80618001;
                 }
-                if (func_000050D8(sys->rb, info.unk[7], pairInfo.unk[7]) == 1) {
+                if (func_000050D8(sys->rb, (s32)info.data, (s32)pairInfo.data) == 1) {
                     func_00007A68(sys->sema);
                     ret = sceMpegNextAvcRpAu(mp, stream);
                     if (unlikely(ret != 0)) {
@@ -2177,8 +2311,8 @@ s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
                     continue;
                 }
                 func_0000237C(pair, 1, &count);
-                if ((u32)pairInfo.unk[8] <= 0x800) {
-                    memcpy(stream->unkC, (void *)pairInfo.unk[7], pairInfo.unk[8]);
+                if ((u32)pairInfo.size <= 0x800) {
+                    memcpy(stream->unkC, (void *)pairInfo.data, pairInfo.size);
                     stream->unk10 = 0;
                     stream->unk1C = 0;
                 } else {
@@ -2323,7 +2457,7 @@ typedef struct PesNode {
 } PesNode;
 
 s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
-    AuInfoTyped auInfo;
+    SceMpegAuInfo auInfo;
     s32 count;
     s32 ret;
     s32 consumed;
@@ -2357,7 +2491,7 @@ s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
         s32 off;
         PesNode *cur;
 
-        func_000022B4(e, i, 1, (SceMpegAuInfo *)&auInfo, &count);
+        func_000022B4(e, i, 1, &auInfo, &count);
         off = stream->unk1C;
         src = (s32)auInfo.data + stream->unk14 + off;
         esBuf = func_00005A28(mp, (int)au->pEsBuf);
@@ -3045,13 +3179,13 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
         ret = 0x80618004;
         val = 0xFFFF0000;
     } else {
-        val = (u32)info.unk[7];
+        val = (u32)info.data;
     }
     n = avc->num;
     for (i = 0; i < n; i++) {
         u32 cur;
         func_000022B4(avc, 0, 1, &info, &count);
-        cur = (u32)info.unk[7];
+        cur = (u32)info.data;
         if (cur > val) {
             if (cur >= val + 0x800)
                 ret = 0x80618007;
