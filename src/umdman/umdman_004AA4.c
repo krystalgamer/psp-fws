@@ -1607,7 +1607,9 @@ release:
     sceUmdMan_driver_815AA6D3(drive);
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 static inline s32 umdSetCmdState(SceAtaDrive *ata, volatile SceAtaCmdState *state, void *buf, s32 st) {
     if (__builtin_expect(ata == NULL, 1))
         return 0x80010016;
@@ -1616,7 +1618,9 @@ static inline s32 umdSetCmdState(SceAtaDrive *ata, volatile SceAtaCmdState *stat
     ata->cmdState->driveStat = st;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceUmdExecSetStreamingCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 stat;
@@ -1733,8 +1737,13 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 /* looks up the data-phase protocol of a packet command and stores it in the drive descriptor */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00005358(s32 cmd, SceUmdDrive *drive) {
     const SceUmdCmdInfo *p;
     const SceUmdCmdInfo *e;
@@ -1833,9 +1842,14 @@ INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D650);
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D658);
 
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010D68);
+#endif
 
+#if FW_VERSION < 103
 /* SPK DMA list for command 10 (data in up to three buffers; mode is the bit mask of those present) and 8 (MKI);
    unused entries point behind the last buffer */
+#endif
+
+#if FW_VERSION == 100
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode) {
     u8 *p;
 

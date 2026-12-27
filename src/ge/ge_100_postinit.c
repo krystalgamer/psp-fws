@@ -7,6 +7,7 @@
 
 /* $k1 shift in its own noreorder block: psp-as never moves the srl into a
    following branch delay slot (k1.h's shiftK1 lets it) */
+
 #if FW_VERSION == 100
 s32 sceGeGetReg(s32 regId) {
     u32 val = 0;
@@ -99,14 +100,18 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
     setK1(oldK1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 static inline s32 geAddrValid(u32 addr) {
     if (!((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)) {
         return 0;
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceGeSaveContext(SceGeContext *ctx) {
     u32 oldK1 = geShiftK1();
     s32 oldIntr;

@@ -3,15 +3,15 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
 /* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
-/* cflags[100]: -O2 -fno-thread-jumps -fno-delete-null-pointer-checks -fno-cse-skip-blocks */
-/* cflags[101-303]: -O2 -fno-thread-jumps */
+/* cflags[100,102]: -O2 -fno-thread-jumps -fno-delete-null-pointer-checks -fno-cse-skip-blocks */
+/* cflags[103,150,152,201,250,260,271,282,300,301,302,303]: -O2 -fno-thread-jumps */
 #include "common.h"
 #include "k1.h"
 #include "registry_decls.h"
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 s32 sceRegInit(void) {
     s32 id;
     u32 oldK1;
@@ -38,7 +38,7 @@ s32 sceRegInit(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 310)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 310)
 s32 sceRegInit(void) {
     s32 id;
     u32 oldK1;
@@ -1163,12 +1163,13 @@ err_nomem:
 	ret = 0x80082712;
 	goto err_free;
 }
-#elif FW_VERSION < 103
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/registry", func_000012B0);
 #endif
 
 #if FW_VERSION < 103
-
 s32 func_00001560(const char *name, SceRegIregHeader *hdr)
 {
 	s32 fd;
@@ -1292,8 +1293,7 @@ s32 regOpenFileFd(const char *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION <= 151
+#if FW_VERSION < 152
 s32 regAddHive(SceRegHive *hive) {
     s32 i;
     SceRegHive *cur;
@@ -1328,10 +1328,13 @@ done:
 end:
     return idx;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", regAddHive);
 #endif
 
+#if FW_VERSION < 282
 void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     if (type == 1) {
         *ireg = "/registry/system.ireg";
@@ -1467,7 +1470,7 @@ u32 func_00001E2C(const char *name, u32 size, s32 *hash)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceRegOpenCategory(s32 hive, const char *path, s32 mode, s32 *outCat) {
     SceRegIndexEntry *cat;
     s32 idx;
@@ -1766,7 +1769,7 @@ s32 regCloseCategory(SceRegIndexEntry *cat) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size) {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
     s32 freeSlots;
@@ -1806,7 +1809,9 @@ err_space:
     ret = 0x80082720;
     goto err;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_0000236C);
 #endif
 
@@ -1871,7 +1876,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030B8);
 INCLUDE_ASM("nonmatchings/registry", func_00003194);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00002630(s32 hive, SceRegIregHeader *hdr, s32 parentIdx, s32 hashIdx, const char *name, SceRegIndexEntry **outEntry) {
     SceRegIndexEntry *entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
     s32 maxEntries = hdr->blockCount;
@@ -1933,7 +1938,9 @@ fail:
     *outEntry = NULL;
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_00002630);
 #endif
 
@@ -1964,7 +1971,6 @@ s32 func_00002884(SceRegIregHeader *hdr, s32 *index)
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION < 150
 s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
     s32 block = -1;
@@ -2004,9 +2010,10 @@ err:
     *cat = NULL;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/registry", func_00002948);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/registry", func_00002948);
 #endif
 
 #if FW_VERSION == 152
@@ -2050,8 +2057,7 @@ s32 func_00002B18(SceRegIregHeader *hdr, s32 *block)
 INCLUDE_ASM("nonmatchings/registry", func_00003498);
 #endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00002C78(SceRegIregHeader *hdr, s32 unk4, s32 startIdx, const char *name, s32 block0, SceRegIndexEntry **outEntry)
 {
     SceRegIndexEntry *entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
@@ -2089,9 +2095,10 @@ found:
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/registry", func_00002C78);
 #endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/registry", func_00002C78);
 #endif
 
 #if FW_VERSION >= 282
@@ -2104,7 +2111,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030C0);
 INCLUDE_ASM("nonmatchings/registry", func_0000319C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00003340(SceRegIregHeader *hdr, s32 block)
 {
     s32 byteIdx = block / 8;
@@ -2167,7 +2174,7 @@ fail:
 INCLUDE_ASM("nonmatchings/registry", func_00002F10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00003070(s32 numBlocks, SceRegOpenCat **out) {
     SceRegCatData *buf;
     SceRegOpenCat *oc;
@@ -2212,11 +2219,13 @@ s32 func_00003070(s32 numBlocks, SceRegOpenCat **out) {
     *out = NULL;
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", func_00003070);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000031D4(SceRegIndexEntry *cat, s32 fd, SceRegOpenCat **out) {
     u8 *buf;
     SceRegOpenCat *oc;
@@ -2263,7 +2272,9 @@ err:
     *out = NULL;
     return ret;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000031D4);
 #endif
 
@@ -2309,7 +2320,7 @@ void regInitIndexEntry(SceRegIndexEntry *e) {
 INCLUDE_ASM("nonmatchings/registry", func_00003318);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000034E4(SceRegIndexEntry *cat)
 {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
@@ -2327,12 +2338,13 @@ s32 func_000034E4(SceRegIndexEntry *cat)
         return 0x80082724;
     return 0;
 }
-#elif FW_VERSION < 152
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_000034E4);
 #endif
 
 #if FW_VERSION < 152
-
 void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
 {
     s32 i;
@@ -2384,8 +2396,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00003594);
 INCLUDE_ASM("nonmatchings/registry", func_000034D0);
 #endif
 
-#if FW_VERSION < 152
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000377C(SceRegIndexEntry *cat, s32 block) {
     u8 *buf;
     s32 written;
@@ -2408,9 +2419,10 @@ cleanup:
 end:
     return;
 }
-#else
-INCLUDE_ASM("nonmatchings/registry", func_0000377C);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/registry", func_0000377C);
 #endif
 
 #if FW_VERSION >= 282
@@ -3790,7 +3802,9 @@ end:
     }
     return ret;
 }
-#elif FW_VERSION < 152
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_00005340);
 #endif
 
@@ -3889,11 +3903,13 @@ end:
     }
     return ret;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000058D8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 s32 regCreateFile(const char *name) {
     char *path;
     s32 fd;
@@ -3910,7 +3926,28 @@ s32 regCreateFile(const char *name) {
 fail:
     return -1;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 regCreateFile(const char *name) {
+    char *path;
+    s32 fd;
+
+    path = regAlloc(0x108);
+    if (path == NULL)
+        return 0;
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    fd = sceIoOpen(path, 0x203, 0xFFF);
+    regFree(path);
+    if (fd < 0)
+        goto fail;
+    return fd;
+fail:
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 103
 s32 regOpenFile(const char *name) {
     char *path;
     s32 fd;
@@ -3926,6 +3963,19 @@ s32 regOpenFile(const char *name) {
 #endif
 
 #if FW_VERSION == 102
+s32 regOpenFile(const char *name) {
+    char *path;
+    s32 fd;
+
+    path = regAlloc(0x108);
+    if (path == NULL)
+        return 0x80082712;
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    fd = sceIoOpen(path, 3, 0);
+    regFree(path);
+    return fd;
+}
+
 s32 regCloseFile(s32 arg0) {
     return -(sceIoClose(arg0) < 0);
 }
@@ -3933,9 +3983,7 @@ s32 regCloseFile(s32 arg0) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regCloseFile);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 regRemoveFile(const char *name) {
     char *path;
     s32 ret;
@@ -3950,7 +3998,26 @@ s32 regRemoveFile(const char *name) {
         regFree(path);
     return ret;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 regRemoveFile(const char *name) {
+    char *path;
+    s32 ret;
+
+    path = regAlloc(0x108);
+    ret = -11;
+    if (path != NULL) {
+        sprintf(path, D_000066DC, D_00006F8C, name);
+        ret = (sceIoRemove(path) < 0) ? -5 : 0;
+    }
+    if (path != NULL)
+        regFree(path);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 regWriteFile(void *buf, s32 size, s32 count, s32 fd, s32 *nwritten) {
     s32 len = size * count;
     s32 n = sceIoWrite(fd, buf, len);
@@ -3972,11 +4039,21 @@ s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
         ret = (n == 0) ? 1 : -8;
     return ret;
 }
+#endif
 
+#if FW_VERSION == 103
 s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
     return ((s32)sceIoLseek(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
+    return ((s32)sceIoLseek(fd, offset, func_000061B4(whence)) < 0) ? -9 : 0;
+}
+#endif
+
+#if FW_VERSION == 103
 s32 regStatFile(const char *name, u32 *size) {
     SceRegIoStat st;
     char *path;
@@ -3997,15 +4074,60 @@ s32 regStatFile(const char *name, u32 *size) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 regStatFile(const char *name, u32 *size) {
+    SceRegIoStat st;
+    char *path;
+    s32 ret;
+
+    path = regAlloc(0x108);
+    ret = -11;
+    if (path != NULL) {
+        ret = -10;
+        sprintf(path, D_000066DC, D_00006F8C, name);
+        if (sceIoGetstat(path, &st) >= 0) {
+            size[0] = st.st_size; size[1] = 0;
+            ret = 0;
+        }
+    }
+    if (path != NULL) {
+        regFree(path);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 s32 func_00006350(s32 arg0) {
     return arg0;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 func_000061B4(s32 arg0) {
+    return arg0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/registry", D_00006888);
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/registry", D_000066DC);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/registry", D_00006890);
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/registry", D_00006F8C);
+#endif
+
+#if FW_VERSION == 103
 s32 func_00006358(s32 arg0, s32 size) {
     s32 ret;
 
@@ -4019,7 +4141,25 @@ s32 func_00006358(s32 arg0, s32 size) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 regHeapInit(s32 arg0, s32 size) {
+    s32 ret;
+
+    g_vplId = -1;
+    g_vplMaxUsed = -1;
+    g_vplId = sceKernelCreateVpl("reg", 1, 0, size, NULL);
+    ret = g_vplId;
+    if (g_vplId >= 0) {
+        g_vplMaxUsed = 0;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000063C4(void) {
     if (g_vplId >= 0) {
         sceKernelDeleteVpl(g_vplId);

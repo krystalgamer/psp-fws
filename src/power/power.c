@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -mulsw */
+/* cflags[100,102]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -73,7 +73,7 @@ s32 _scePowerSysEventHandler(s32 eventId, char *eventName, void *param, s32 *res
 INCLUDE_ASM("nonmatchings/power", _scePowerSysEventHandler);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -90,6 +90,7 @@ static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
 }
 
 /* 1.00 returns SCE_ERROR_PRIV_REQUIRED even after registering */
+
 s32 scePowerRegisterCallback(s32 slot, SceUID cb) {
     SceSysmemUidCB *cbCb;
     s32 intr;
@@ -602,7 +603,6 @@ s32 scePowerWaitRequestCompletion(void) {
 INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 _scePowerOffThread(SceSize args, void *argp) {
     u32 outBits;
@@ -671,9 +671,10 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -721,8 +722,7 @@ INCLUDE_ASM("nonmatchings/power", func_00000F08);
 INCLUDE_ASM("nonmatchings/power", func_00000CF4);
 #endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void _scePowerResumePoint(ScePowerResumeInfo *arg);
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 s32 sceSuspendForKernel_67B59042(s32);
@@ -738,7 +738,9 @@ s32 sceSysconWriteScratchPad(u32, void *, u32);
 s32 sceSysconReadClock(u32 *);
 s32 sceSysconPowerStandby(void);
 s32 sceSysconPowerSuspend(u32);
+#endif
 
+#if FW_VERSION == 100
 s32 _scePowerSuspendOperation(s32 mode) {
     SceSysEventSuspendParam suspParam;
     SceSysEventResumeParam resParam;
@@ -886,9 +888,10 @@ s32 _scePowerSuspendOperation(s32 mode) {
     sceKernelSysEventDispatch(0xFF0000, 0x400000, "completed", &resParam, NULL, 0, NULL);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerSuspendOperation);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/power", _scePowerSuspendOperation);
 #endif
 
 #if FW_VERSION >= 282
@@ -1189,8 +1192,14 @@ s32 scePower_driver_CA3D34C1(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 scePower_driver_CA3D34C1(s32 arg0) {
+    return _scePowerUnlock(arg0, 0);
+}
+#endif
+
+#if FW_VERSION == 102
+s32 scePowerUnlockForKernel(s32 arg0) {
     return _scePowerUnlock(arg0, 0);
 }
 #endif
@@ -1469,7 +1478,9 @@ void _scePowerResumePoint(ScePowerResumeInfo *arg) {
     g_PowerSwitch.resumeCount++;
     sceSuspendForKernel_B2C9640B(1);
 }
-#elif FW_VERSION < 310
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/power", _scePowerResumePoint);
 #endif
 
@@ -1523,7 +1534,7 @@ s32 scePowerSetIdleCallback(u32 slot, u32 attr, u32 dueTime, s32 (*callback)(s32
 INCLUDE_ASM("nonmatchings/power", scePowerSetIdleCallback);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline u32 powerGetGp(void) {
     u32 gp;
     __asm__ __volatile__("move %0, $gp" : "=r"(gp));
@@ -1572,13 +1583,15 @@ s32 _scePowerVblankInterrupt(s32 subIntNm, void *arg) {
     powerSetGp(oldGp);
     return -1;
 }
-#elif FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
-#else
-INCLUDE_ASM("nonmatchings/power", func_00002C78);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/power", func_00002C78);
+#else
 s32 _scePowerIdleInit(void) {
     memset(&g_PowerIdle, 0, 0x104);
     g_PowerIdle.curSystemTime = sceKernelGetSystemTimeLow();
@@ -1586,46 +1599,48 @@ s32 _scePowerIdleInit(void) {
     sceKernelEnableSubIntr(0x1E, 0x1A);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerIdleInit);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/power", _scePowerIdleInit);
+#else
 s32 _scePowerIdleEnd(void) {
     sceKernelReleaseSubIntrHandler(0x1E, 0x1A);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_00002E48(void) {
     sceKernelReleaseSubIntrHandler(0x1E, 0x1A);
     return 0;
 }
-#endif
-
-#if FW_VERSION < 282
+#else
 s32 scePowerGetIdleTimer(u32 slot) {
     if (slot >= 8) {
         return 0x80000102;
     }
     return sceKernelGetSystemTimeLow() - g_PowerIdle.idleTimerCb[slot].baseTime;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", scePowerGetIdleTimer);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/power", scePowerGetIdleTimer);
+#else
 s32 scePowerIdleTimerEnable(void) {
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", scePowerIdleTimerEnable);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/power", scePowerIdleTimerEnable);
+#else
 s32 scePowerIdleTimerDisable(void) {
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/power", scePowerIdleTimerDisable);
 #endif
 

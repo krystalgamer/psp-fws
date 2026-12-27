@@ -110,7 +110,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008820);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000088AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int func_00008958(AudioCtx *ctx, int edram, unsigned int size, AudioParam2 *p2, AudioParam4 *p4) {
     int ret;
 
@@ -221,6 +221,7 @@ s32 func_000063E8(void)
 void func_00006420(void) {
 
 }
+#endif
 
 #if FW_VERSION == 100
 extern char D_00009CB8[][2];
@@ -241,10 +242,13 @@ s32 func_00006428(s32 *outSize, s32 mode)
     func_00007A68(D_00007F08);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006428);
 #endif
 
+#if FW_VERSION < 250
 s32 func_00006508(void) {
     return D_00007E40->count;
 }

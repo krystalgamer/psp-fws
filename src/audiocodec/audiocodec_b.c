@@ -1,4 +1,5 @@
-/* cflags: -O2 -frename-registers -fno-gcse */
+/* cflags[102,103]: -O2 -frename-registers */
+/* cflags[100,150,152,201,250,260]: -O2 -frename-registers -fno-gcse */
 #include "common.h"
 #include "k1.h"
 #include "audiocodec_decls.h"
@@ -24,7 +25,37 @@ s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
     setK1(oldK1);
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
+    s32 ret = 0;
+    u32 oldK1;
+    u32 p;
+
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x6C)) < 0) {
+        ret = 0x80000023;
+        goto end;
+    }
+    if ((u32)(type - 0x1000) >= 5) {
+        ret = 0x80000004;
+        goto end;
+    }
+    p = sceMeMalloc((buf[4] + 0x3F) | 0x3F);
+    buf[26] = p;
+    buf[3] = (p + 0x3F) & ~0x3F;
+    if (buf[3] == 0)
+        ret = 0x807F0003;
+end:
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
     s32 ret = 0;
     u32 oldK1;
@@ -55,7 +86,9 @@ s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
     setK1(oldK1);
     return ret;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000007D4(u32 *buf, s32 type) {
     s32 ret;
 
@@ -81,7 +114,44 @@ s32 func_000007D4(u32 *buf, s32 type) {
         return 0x807F0001;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000007D4(u32 *buf, s32 type) {
+    s32 ret;
+
+    switch (type) {
+    case 0x1000:
+        if (buf[12] != 0)
+            ret = 0x100A;
+        else
+            ret = buf[16] + 2;
+        break;
+    case 0x1001:
+        ret = buf[12] * 2 + 1;
+        break;
+    case 0x1002:
+        if (buf[14] == 9999) {
+            ret = sceAudiocodecGetInfo(buf, 0x1002);
+            if (ret < 0)
+                break;
+        }
+        ret = func_00000970(buf[14], buf[15], buf[17], buf[18], &buf[10]);
+        break;
+    case 0x1003:
+        ret = 0x600;
+        break;
+    case 0x1004:
+        ret = func_00000970(buf[12], buf[13], buf[15], buf[16], &buf[10]);
+        break;
+    default:
+        return 0x80000004;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_000008B4(u32 *buf, s32 type) {
     s32 ret;
     u32 v;
@@ -111,7 +181,48 @@ s32 func_000008B4(u32 *buf, s32 type) {
         return 0x807F0001;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000008B4(u32 *buf, s32 type) {
+    s32 ret;
+    u32 v;
+
+    switch (type) {
+    case 0x1000:
+        if (buf[14] == 1)
+            ret = 0x2000;
+        else
+            ret = buf[18] << 12;
+        break;
+    case 0x1001:
+    case 0x1003:
+        ret = 0x1000;
+        break;
+    case 0x1002:
+        v = buf[14];
+        if (v == 9999) {
+            ret = sceAudiocodecGetInfo(buf, 0x1002);
+            if (ret < 0)
+                break;
+            v = buf[14];
+        }
+        if (v == 1)
+            ret = 0x1200;
+        else
+            ret = 0x900;
+        break;
+    case 0x1004:
+        ret = 0x1200;
+        break;
+    default:
+        return 0x80000004;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00000A58(s32 a, s32 b);
 s32 func_00000AAC(s32 a, s32 b);
 
@@ -122,7 +233,11 @@ s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
 
     x = func_00000A58(a, c);
     v = func_00000AAC(a, d);
+#if FW_VERSION == 100
     if ((x == 0) | (v != 0)) {
+#else
+    if ((x == 0) | (v == 0)) {
+#endif
         w = 0x6C1;
         goto end;
     }
@@ -143,7 +258,9 @@ s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
 end:
     return w;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000A58(s32 a, s32 b) {
     s32 ret = 0;
 

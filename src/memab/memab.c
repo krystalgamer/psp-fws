@@ -2,7 +2,7 @@
 #include "memab_decls.h"
 #include "memab_tony.h"
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 void func_00000000(u8 *dst, const u8 *a, u32 alen, const u8 *b, u32 blen, const u8 *c, u32 clen, const u8 *d, u32 dlen)
 {
 	u8 *p = dst;
@@ -21,7 +21,7 @@ void func_00000000(u8 *dst, const u8 *a, u32 alen, const u8 *b, u32 blen, const 
 INCLUDE_ASM("nonmatchings/memab", func_00000000);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int func_000000E4(u8 *buf, const u8 *a, u32 alen, const u8 *b, u32 blen, const u8 *c, u32 clen)
 {
 	u8 *p;
@@ -41,7 +41,7 @@ int func_000000E4(u8 *buf, const u8 *a, u32 alen, const u8 *b, u32 blen, const u
 INCLUDE_ASM("nonmatchings/memab", func_000000E4);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int func_000001C4(u8 *buf, const u8 *a, const u8 *b, const u8 *c)
 {
 	u8 *p = buf;
@@ -59,7 +59,7 @@ int func_000001C4(u8 *buf, const u8 *a, const u8 *b, const u8 *c)
 INCLUDE_ASM("nonmatchings/memab", func_000001C4);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int func_0000026C(u8 *buf)
 {
 	if (sceIdStorageLookup(0x100, 0xF0, buf, 0xB8) < 0
@@ -73,7 +73,6 @@ int func_0000026C(u8 *buf)
 INCLUDE_ASM("nonmatchings/memab", func_0000026C);
 #endif
 
-#if FW_VERSION == 100
 s32 func_000002F8(KirkHeader *hdr, u32 keyseed, u8 *p1, u32 l1, u8 *p2, u32 l2, u8 *p3, u32 l3, u8 *p4, u32 l4, u8 *p5, u32 l5, u8 *p6, u32 l6) {
     u32 total = ((l1 + l2 + l3 + l4 + l5 + l6 + 0x1F) >> 4) << 4;
     u8 *dst;
@@ -116,15 +115,10 @@ s32 func_000002F8(KirkHeader *hdr, u32 keyseed, u8 *p1, u32 l1, u8 *p2, u32 l2, 
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_000002F8);
-#endif
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/memab", func_00000558);
-#endif
-
-#if FW_VERSION < 104
+#else
 int func_000005A4(KirkHeader *buf, int size, int keyseed)
 {
 	buf->keyseed = keyseed;
@@ -136,21 +130,21 @@ int func_000005A4(KirkHeader *buf, int size, int keyseed)
 		return -0x10A;
 	return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_000005A4);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", func_000005A4);
+#else
 int func_000005F8(KirkHeader *buf, int keyseed, const u8 *data, u32 size)
 {
 	MEMCPY((u8 *)buf + 0x14, data, size);
 	return func_000005A4(buf, size, keyseed);
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_000005F8);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", func_000005F8);
+#else
 int func_00000648(u8 *buf, u32 size, u64 *ctr, u64 *key)
 {
 	u32 i;
@@ -171,11 +165,11 @@ int func_00000648(u8 *buf, u32 size, u64 *ctr, u64 *key)
 	}
 	return func_000005A4((KirkHeader *)buf, size, 0x44);
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_00000648);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", func_00000648);
+#else
 s32 func_00000708(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *key, u8 *tag, s32 encrypt) {
     u32 words = len >> 2;
     u8 *p = tag;
@@ -203,11 +197,11 @@ s32 func_00000708(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *key, u8 *tag, s32 
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_00000708);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", func_00000708);
+#else
 s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key, u8 *tag, s32 encrypt, s32 check) {
     u32 words = len >> 2;
     s32 ret;
@@ -257,39 +251,31 @@ s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_000008C4);
 #endif
 
-#if FW_VERSION < 352
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", func_000008C4);
+#else
 int module_start(void)
 {
 	D_000028E0 = sceKernelCreateSema("SceMemab", 0, 1, 1, 0);
 	return D_000028E0 < 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", module_start);
-#endif
-#else
-INCLUDE_ASM("nonmatchings/memab", module_start);
 #endif
 
-#if FW_VERSION < 352
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", module_start);
+#else
 int module_stop(void)
 {
 	sceKernelDeleteSema(D_000028E0);
 	return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", module_stop);
-#endif
-#else
-INCLUDE_ASM("nonmatchings/memab", module_stop);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", module_stop);
+#else
 int sceAdhocBBInit(void)
 {
 	int ret = -0x109;
@@ -310,11 +296,11 @@ end:
 		ret = -0x109;
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", sceAdhocBBInit);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", sceAdhocBBInit);
+#else
 int sceAdhocBBShutdown(void)
 {
 	int ret = -0x109;
@@ -333,11 +319,11 @@ end:
 		ret = -0x109;
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", sceAdhocBBShutdown);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/memab", sceAdhocBBShutdown);
+#else
 int sceAdhocBBAuth1(u8 *arg0, u8 *out)
 {
 	int ret = -0x109;
@@ -364,7 +350,9 @@ end:
 		ret = -0x109;
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth1);
 #endif
 
@@ -444,7 +432,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 #define MEMCMP_STEP(ret, a, b, n) \
     do { \
         const s8 *_a = (const s8 *)(a); \
@@ -461,7 +449,9 @@ INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
             _b++; \
         } \
     } while (0)
+#endif
 
+#if FW_VERSION == 100
 int sceAdhocBBAuth3(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
     u8 buf[0x60];
     u8 seq_bytes[0x08];
@@ -574,7 +564,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth3);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceAdhocBBAuth4(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
     u8 seq_bytes[0x08];
     u8 mac_hdr[0x20];
@@ -656,7 +646,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth4);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int sceAdhocBBAuth5(u8 *obj, const u8 *in)
 {
 	int ret = -0x109;
@@ -686,7 +676,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth5);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int sceMemab_driver_E6D3ACE2(u8 *obj, u32 *data, u32 size, u8 *hdr, int encrypt)
 {
 	int ret = -0x109;
@@ -717,7 +707,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceMemab_driver_E6D3ACE2);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int sceMemab_driver_B54E1AA7(u8 *obj, u32 *data, u32 size, u8 *hdr, int decrypt, int check)
 {
 	int ret = -0x109;
@@ -750,7 +740,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceMemab_driver_B54E1AA7);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int sceMemab_driver_F1D2B9B0(u32 *data, u32 size, u8 *hdr, int encrypt)
 {
 	int ret = -0x109;
@@ -781,7 +771,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceMemab_driver_F1D2B9B0);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 352
 int sceMemab_driver_4DF566D3(u8 *obj, u32 *data, u32 size, u8 *hdr, int decrypt, int check)
 {
 	int ret = -0x109;
@@ -812,9 +802,7 @@ end:
 }
 #else
 INCLUDE_ASM("nonmatchings/memab", sceMemab_driver_4DF566D3);
-#endif
 
-#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBGMEncrypt);
 
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBGMDecrypt);

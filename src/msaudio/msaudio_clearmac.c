@@ -5,12 +5,14 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMgrMSWriteSeqPage(s32 id, void *buf);
 s32 sceMgrMSWriteICV(s32 id, void *icv, s32 flag);
 s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4);
 s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd);
+#endif
 
+#if FW_VERSION == 100
 s32 sceMSAudioClearMACEntry(s32 *indices, s32 count, SceMSAudioEkb *ekb) {
     u8 icv[16];
     s32 keyreg = -1;

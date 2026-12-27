@@ -37,7 +37,7 @@ int sceNetAdhocMatchingInit(u32 poolsize)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtxCreate {
     u8 pad0[0xC];
     s32 mode;
@@ -254,7 +254,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_matching", D_00004774);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_matching", D_00004784);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtxSel {
     u8 pad0[8];
     s32 running;
@@ -651,7 +651,7 @@ void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtxEv {
     u8 pad0[4];
     s32 id;
@@ -776,7 +776,9 @@ s32 func_00003674(u8 *ctx, s32 min);
     if ((ctx)->handler != NULL) \
         (ctx)->handler((ctx)->id, (ev), (peer)->mac, 0, NULL); \
 } while (0)
+#endif
 
+#if FW_VERSION == 100
 void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
 {
     u8 pktType = peer->rxBuf[1];
@@ -985,11 +987,18 @@ void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
         break;
     }
 }
+#endif
+
+#if FW_VERSION < 103
 #undef AM_CALL_CB_OPT
 #undef AM_CALL_CB
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
 #endif
 
@@ -1047,9 +1056,7 @@ s32 func_0000213C(SceNetAdhocMatchingCtx *arg0) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000213C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#else
 void func_0000181C(SceNetAdhocMatchingCtx *arg0) {
     sceNetAdhocPdpDelete(arg0->pdpId, 0);
     arg0->pdpId = 0;
@@ -1057,11 +1064,6 @@ void func_0000181C(SceNetAdhocMatchingCtx *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_0000181C(SceNetAdhocMatchingCtx *arg0) {
-    sceNetAdhocPdpDelete(arg0->pdpId, 0);
-    arg0->pdpId = 0;
-}
-
 s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data) {
     u8 *buf;
     u16 l;
@@ -1119,7 +1121,7 @@ s32 func_0000194C(SceNetAdhocMatchingCtx *obj, s32 len, void *data) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION < 282
 void func_00001A74(SceNetAdhocMatchingCtx *arg0) {
     if (arg0->helloLen > 0) {
         func_00002824((s32)arg0->helloBuf);
@@ -1130,14 +1132,6 @@ void func_00001A74(SceNetAdhocMatchingCtx *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_00001A74(SceNetAdhocMatchingCtx *arg0) {
-    if (arg0->helloLen > 0) {
-        func_00002824((s32)arg0->helloBuf);
-        arg0->helloLen = 0;
-        arg0->helloBuf = 0;
-    }
-}
-
 s32 func_00001AAC(SceNetAdhocMatchingCtx *arg0) {
     char *c = arg0;
     u8 bcast[6];
@@ -1240,16 +1234,7 @@ s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = sceNetAdhocPdpSend(arg0->pdpId, arg1 + 8, (u32) arg0->port, arg0->reqBuf, arg0->reqLen, 0U, 1);
-    return ((temp_v0 ^ 0x80410709) == 0) ? 0 : temp_v0;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -1285,7 +1270,7 @@ s32 func_000025B4(SceNetAdhocMatchingCtx *ctx, void * data, s32 len) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000025B4);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION < 282
 void func_00001D08(SceNetAdhocMatchingCtx *arg0) {
     if (arg0->reqLen > 0) {
         func_00002824((s32)arg0->reqBuf);
@@ -1296,14 +1281,6 @@ void func_00001D08(SceNetAdhocMatchingCtx *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_00001D08(SceNetAdhocMatchingCtx *arg0) {
-    if (arg0->reqLen > 0) {
-        func_00002824((s32)arg0->reqBuf);
-        arg0->reqLen = 0;
-        arg0->reqBuf = 0;
-    }
-}
-
 s32 func_00001D40(void *arg0)
 {
     char *c = arg0;
@@ -1409,7 +1386,7 @@ void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtxIn {
     u8 pad0[0xC];
     s32 mode;
@@ -2174,7 +2151,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000038AC);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003920);
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION < 150
 typedef struct AmPeer {
     struct AmPeer *next;
@@ -2209,10 +2185,13 @@ void func_0000245C(u8 *ctx)
     }
     func_00001D40(ctx);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000245C);
 #endif
 
+#if FW_VERSION < 152
 void func_00002528(void * ctx, SceNetAdhocMatchingPeer *m, s32 state) {
     s32 old = m->state;
 
@@ -2566,7 +2545,7 @@ s32 _sce_pspnet_adhoc_matching_pool_maxalloc(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtx2858 {
     struct AmCtx2858 *next;
     s32 id;
@@ -2630,9 +2609,13 @@ got_id:
     D_00003DC8 = (s32)ctx;
     return id;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002858);
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_00003178(void *arg0) {
     sceKernelFreeVpl((u32) D_00003DB0, arg0);
 }
@@ -2794,6 +2777,7 @@ typedef struct AmNode2 {
     s32 state;
     AmMac mac;
 } AmNode2;
+
 void func_00002BD0(u8 *ctx, s32 min, u8 *out, s32 *count) {
     AmNode2 *p;
     u8 *q;

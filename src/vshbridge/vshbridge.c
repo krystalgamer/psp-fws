@@ -3111,15 +3111,7 @@ s32 vshKernelExitVSH(void) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 vshKernelExitVSH(void) {
-    return sceKernelExitGame();
-}
-#endif
-
-#if FW_VERSION < 103
 s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelLoadExecVSHDiscUpdater(file, param);
@@ -3135,12 +3127,6 @@ s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
         asm volatile("break");
         return 0x80000023;
     }
-    return sceKernelLoadExecVSHDiscUpdater(file, param);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
     return sceKernelLoadExecVSHDiscUpdater(file, param);
 }
 #endif
@@ -3165,12 +3151,6 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
-    return sceKernelLoadExecVSHDisc(file, param);
-}
-#endif
-
 #if FW_VERSION < 103
 s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     u32 oldK1 = shiftK1Noreorder();
@@ -3187,12 +3167,6 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
         asm volatile("break");
         return 0x80000023;
     }
-    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
 #endif
@@ -3261,7 +3235,9 @@ s32 vshKernelLoadExecVSHMs3(const char *file, void *param) {
 s32 func_0000095C(void) {
     return sceKernelExitGame();
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelExitVSH(void) {
     return sceKernelExitGame();
 }
@@ -3277,9 +3253,7 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
     return sceKernelLoadExecVSHMs1(file, param);
 }
@@ -3353,11 +3327,7 @@ s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHPlain);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHPlain(size, buf, param);
 }
@@ -3490,11 +3460,7 @@ s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHFromHost);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHFromHost(size, buf, param);
 }

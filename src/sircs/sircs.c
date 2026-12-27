@@ -11,7 +11,7 @@
 INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceSircsSend(u8 *data, s32 count) {
     u32 buf[44];
     u32 outBits;
@@ -99,8 +99,9 @@ s32 func_00000294(u32 start) {
     sceKernelDelayThread(45000 - usec);
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000002E8(void) {
     volatile u32 *regs = (volatile u32 *)0xBE340000;
 
@@ -122,9 +123,10 @@ s32 func_000002E8(void) {
     }
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
 #endif
 
 #if FW_VERSION >= 282
@@ -426,7 +428,7 @@ s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
     s32 ret = 0;
 
@@ -1032,7 +1034,7 @@ s32 func_00001BC8(s32 ev) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00001C34(void) {
     s32 ret = 0;
 

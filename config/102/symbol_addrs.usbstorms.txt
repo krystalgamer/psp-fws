@@ -64,3 +64,5 @@ sceKernelTerminateDeleteThread = 0x00002758; // type:func
 sceUsbstorRecvData = 0x00002768; // type:func
 sceUsbstor_internal_489E6BF1 = 0x00002770; // type:func
 sceUsbstor_internal_2CAFEFF1 = 0x00002778; // type:func
+func_000011F0 = 0x00001228; // type:func
+func_00002138 = 0x00001C8C; // type:func

@@ -632,7 +632,6 @@ void sceSysconBatteryGetChargeTime(s32 arg0) {
     func_000038C4(0x72, arg0);
 }
 
-#if FW_VERSION == 100
 s32 func_000038C4(s32 cmd, void *ptr) {
     SceSysconPacket pkt;
     s32 ret;
@@ -655,9 +654,6 @@ s32 func_000038C4(s32 cmd, void *ptr) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon_1A08", func_000038C4);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -710,7 +706,9 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
     *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 

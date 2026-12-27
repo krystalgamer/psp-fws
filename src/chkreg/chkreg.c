@@ -1,7 +1,6 @@
 #include "common.h"
 #include "chkreg_decls.h"
 
-#if FW_VERSION == 100
 s32 _sceChkregLookupUMDRegionCodeInfo(void) {
     s32 i;
     s32 found;
@@ -45,11 +44,6 @@ s32 _sceChkregCheckRegion(u32 flags, u32 regionCode) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/chkreg", _sceChkregLookupUMDRegionCodeInfo);
-
-INCLUDE_ASM("nonmatchings/chkreg", _sceChkregCheckRegion);
-#endif
 
 #if FW_VERSION >= 152
 s32 _sceChkregLookupConsoleIdCertificate(void) {

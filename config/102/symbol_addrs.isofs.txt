@@ -169,3 +169,4 @@ sceIsofsGetPathTable = 0x000022D0; // type:func
 isofs_new_ptbl = 0x00002450; // type:func
 isofs_get_direc_count = 0x00002604; // type:func
 isofs_create_ptbl = 0x0000274C; // type:func
+func_00007FC0 = 0x00007F88; // type:func

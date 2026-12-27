@@ -1,4 +1,4 @@
-/* cflags[100]: -Os */
+/* cflags[100,102]: -Os */
 /* cflags: -Os -fno-sched-interblock */
 /* compiler[340]: 1.9.2 */
 #include "common.h"

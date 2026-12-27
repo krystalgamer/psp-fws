@@ -1,0 +1,4 @@
+longjmp  # frameless restore of ra/gp/sp/fp/s0-s7, returns a1
+setjmp  # frameless save of ra/gp/sp/fp/s0-s7 into the jmp_buf
+func_00001DC0  # word memcpy twin of wmemset, same unfilled delay slots
+wmemset  # unrolled word loop with unfilled branch delay slots (`bne; nop`, gas reorder mode)

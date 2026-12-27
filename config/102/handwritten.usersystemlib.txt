@@ -1,0 +1,4 @@
+sceKernelCpuSuspendIntr  # mfie/mtie .word, 7-nop pipeline padding
+sceKernelIsCpuIntrEnable  # mfie .word, jr with nop tail padding
+sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word + nop padding
+sceKernelCpuResumeIntr  # mtie .word + nop padding

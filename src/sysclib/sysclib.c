@@ -269,16 +269,17 @@ done:
     putc(pp, 0x201);
     return count;
 }
+
 #undef va_arg
 #undef UARG
 #undef SARG
 #else
 INCLUDE_ASM("nonmatchings/sysclib", prnt);
+
+INCLUDE_ASM("nonmatchings/sysclib", toupper);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/sysclib", toupper);
-#else
+#if FW_VERSION < 150
 s32 toupper(s32 arg0) {
     s32 var_v0;
 
@@ -288,11 +289,11 @@ s32 toupper(s32 arg0) {
     }
     return var_v0;
 }
+#else
+INCLUDE_ASM("nonmatchings/sysclib", tolower);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/sysclib", tolower);
-#else
+#if FW_VERSION < 150
 s32 tolower(s32 arg0) {
     s32 var_v0;
 
@@ -307,19 +308,17 @@ int look_ctype_table(int c) {
     __asm__(""); /* keeps gcc from marking it pure and merging the calls in func_000007A8 */
     return D_000022C1[c];
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/sysclib", look_ctype_table);
 
 INCLUDE_ASM("nonmatchings/sysclib", get_ctype_table);
-#else
+#endif
+
+#if FW_VERSION < 150
 M2C_UNK *get_ctype_table(void) {
     return &D_000022C1;
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 char *strtok_r(char *s, const char *delim, char **last)
 {
     const char *d;
@@ -361,7 +360,9 @@ char *strtok_r(char *s, const char *delim, char **last)
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 
 INCLUDE_ASM("nonmatchings/sysclib", strtoul);
-#else
+#endif
+
+#if FW_VERSION < 150
 int func_000007A8(int c) {
     char ch = c;
     int ret;
@@ -814,7 +815,6 @@ char *strncat(char *s1, const char *s2, int n)
     return strncat_inl(s1, s2, n);
 }
 
-
 s32 strncmp(const char *s1, const char *s2, s32 n) {
     if (s1 == NULL || s2 == NULL) {
         if (s1 == s2)
@@ -916,15 +916,13 @@ void *memmove(void *dst, const void *src, s32 n) {
     return dst;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/sysclib", D_00001EE8);
-#endif
-
 #if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/sysclib", D_00001EE8);
+
 INCLUDE_RODATA("nonmatchings/sysclib", D_00001ED0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 char *pseudo_fcvt(char *buf, s32 len, float val) {
     u8 digits[128];
     u8 expbuf[128];
@@ -988,7 +986,11 @@ char *pseudo_fcvt(char *buf, s32 len, float val) {
 INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102
+u64 __udivmoddi4(u64 n, u64 d, u64 *rp);
+#endif
+
+#if FW_VERSION < 201
 u64 __udivmoddi4(u64 n, u64 d, u64 *rp) {
     u64 q;
     u64 x;
@@ -1027,7 +1029,6 @@ u64 __udivmoddi4(u64 n, u64 d, u64 *rp) {
     return q;
 }
 #else
-u64 __udivmoddi4(u64 n, u64 d, u64 *rp);
 INCLUDE_ASM("nonmatchings/sysclib", __udivmoddi4);
 #endif
 

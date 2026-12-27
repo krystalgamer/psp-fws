@@ -2,6 +2,15 @@
 #include "common.h"
 #include "k1.h"
 #include "videocodec_decls.h"
+
+#if FW_VERSION == 102
+/* sceMeWrapper_driver was split; these exports are in sceMeVideo_driver here (same NIDs) */
+#define sceMeWrapper_driver_06F0236A sceMeVideo_driver_06F0236A
+#define sceMeWrapper_driver_176BBE07 sceMeVideo_driver_176BBE07
+#define sceMeWrapper_driver_DE2E7E89 sceMeVideo_driver_DE2E7E89
+#define sceMeWrapper_driver_E67F4E0A sceMeVideo_driver_E67F4E0A
+#define sceMeWrapper_driver_1C6A60E1 sceMeVideo_driver_1C6A60E1
+#endif
 #include "videocodec_tony.h"
 
 #if FW_VERSION < 150
@@ -126,7 +135,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecOpen);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecInit(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -177,11 +186,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecDecode(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -240,11 +249,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDecode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecStop(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -295,11 +304,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecStop);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecDelete(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -347,11 +356,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDelete);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecSetMemory(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -397,7 +406,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecSetMemory);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecScanHeader(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -445,7 +454,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecScanHeader);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecGetVersion(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;

@@ -91,3 +91,4 @@ sceKernelStartThread = 0x00002554; // type:func
 sceKernelExitThread = 0x0000255C; // type:func
 sceKernelGetUserLevel = 0x00002564; // type:func
 sceKernelPowerRebootStart = 0x0000256C; // type:func
+D_000028A4 = 0x00002938;

@@ -262,7 +262,6 @@ void memlmd_6A811217(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize) {
     func_0000006C(buf, size, newsize, 0);
@@ -271,7 +270,9 @@ void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize) {
 void sceUtilsGetLoadModuleABLengthByPolling(u8 *buf, u32 size, u32 *newsize) {
     func_0000006C(buf, size, newsize, 1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void sceUtilsGetLoadModuleABLength(s32 arg0, s32 arg1, s32 arg2) {
     func_0000006C(arg0, arg1, arg2, 0);
 }
@@ -279,7 +280,6 @@ void sceUtilsGetLoadModuleABLength(s32 arg0, s32 arg1, s32 arg2) {
 void sceUtilsGetLoadModuleABLengthByPolling(s32 arg0, s32 arg1, s32 arg2) {
     func_0000006C(arg0, arg1, arg2, 1);
 }
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 352
@@ -465,7 +465,6 @@ release:
     return 1;
 }
 
-#if FW_VERSION == 100
 s32 func_000015E8(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all) {
     s32 ret;
 
@@ -513,9 +512,6 @@ done:
     asm volatile("sync");
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
-#endif
 
 #if FW_VERSION < 352
 s32 func_00001760(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all)

@@ -4,8 +4,8 @@
 /* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
-/* cflags[102,103]: -O2 -mno-split-addresses */
-/* cflags[100]: -O2 -mno-split-addresses -fno-builtin */
+/* cflags[103]: -O2 -mno-split-addresses */
+/* cflags[100,102]: -O2 -mno-split-addresses -fno-builtin */
 /* cflags: -O2 -frename-registers -mno-split-addresses */
 #include "common.h"
 #include "loadexec_decls.h"
@@ -16,7 +16,6 @@
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B4C);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 280 && FW_VERSION < 300)
 #if FW_VERSION < 150
 s32 func_00000000(char *dst, const char *src, s32 len)
 {
@@ -37,9 +36,10 @@ s32 func_00000000(char *dst, const char *src, s32 len)
     *dst = '\0';
     return i;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", func_00000000);
 #endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || (FW_VERSION >= 280 && FW_VERSION < 300)
+INCLUDE_ASM("nonmatchings/loadexec", func_00000000);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -128,8 +128,9 @@ s32 func_00000214(char **path)
         return func_00000AD0(path);
     return func_00000C18(path);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     void *path;
     void *buf;
@@ -299,19 +300,22 @@ s32 func_000005F0(SceBtcnfEntry100 *info, const char *key, char *out1, char *out
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000005F0);
 #endif
-#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern char D_00003370[];
 extern char D_00003064[];
 s32 func_00000280(SceLoadExecBoot100 *ctx, SceBtcnfEntry100 *file);
 s32 func_000005F0(SceBtcnfEntry100 *file, const char *name, char *conf, char *path);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
 {
     char *file[4];
@@ -387,13 +391,16 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000B0C);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000BD8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern u32 D_00003040;
 typedef struct {
     char *path;
     u32 buf;
     s32 size;
 } LoadExecFile;
+#endif
+
+#if FW_VERSION == 100
 s32 func_00000AD0(LoadExecFile *f)
 {
     s32 fd;
@@ -452,10 +459,13 @@ s32 func_00000A68(void)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern s32 D_0000305C;
 extern u32 D_00003044;
 extern char D_00003470[];
+#endif
+
+#if FW_VERSION == 100
 s32 func_00000C18(LoadExecFile *f)
 {
     s32 fd;
@@ -502,7 +512,9 @@ close:
     }
     return 0;
 }
-#elif FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
 #endif
 
@@ -654,7 +666,6 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_000030F0);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000D80);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION < 150
 u32 *func_00000CA4(void)
 {
@@ -690,12 +701,11 @@ u32 *func_00000CA4(void)
     opt[10] = -1;
     return opt;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", func_00000CA4);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/loadexec", func_00000CA4);
+
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EC4);
 #endif
 
@@ -765,7 +775,7 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002B54);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u32 size;
     u32 unk4;
@@ -800,7 +810,9 @@ typedef struct {
 } LoadExecParam100;
 
 extern char D_00002AF4[];
+#endif
 
+#if FW_VERSION == 100
 s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
     SceMemBlockInfo100 info;
     s32 mpid;
@@ -888,7 +900,9 @@ s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
     Kprintf("loadexec.c:%s:illegal situation\n", "LoadExecAction");
     return 0x80020001;
 }
-#elif FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 280)
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EB0);
 #endif
 
@@ -983,7 +997,7 @@ void func_00001250(u32 *opt)
 INCLUDE_ASM("nonmatchings/loadexec", func_00001568);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u32 unk0;
     u32 unk4;
@@ -1012,7 +1026,9 @@ typedef struct {
     u32 unk24;
     u32 argSeg;
 } LoadExecParamBody100;
+#endif
 
+#if FW_VERSION == 100
 s32 func_00001350(SceSize args, void *argp) {
     SceLoadExecBodyArg100 *arg = (SceLoadExecBodyArg100 *)argp;
     LoadExecOpt local_opt;
@@ -1372,13 +1388,15 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002DC8);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002ED4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHVSH);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHKernel);
+#endif
 
+#if FW_VERSION == 152
 s32 func_000017D8(void) {
     return (sceKernelIsToolMode() != 0) ? 0 : 0x80020149;
 }
@@ -1465,6 +1483,7 @@ s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags)
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002F20);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002F50);
+#endif
 
 #if FW_VERSION < 103
 s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
@@ -1536,9 +1555,10 @@ s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
     setK1(k1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", func_00001B64);
 #endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/loadexec", func_00001B64);
 #endif
 
 #if FW_VERSION < 152
@@ -1621,11 +1641,67 @@ void sceKernelLoadExecVSHMs3(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00001F74(LoadExecOpt *opt)
+{
+    LoadExecOpt local;
+    s32 ret;
+    u32 k1 = shiftK1();
+
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf("loadexec.c:%s:This API for for VSH only\n", "sceKernelExitVSHVSH");
+        setK1(k1);
+        return 0x80020149;
+    }
+    if (opt != NULL) {
+        if (k1IsUserMode() && (s32)((u32)opt | ((u32)opt + 0x10)) < 0) {
+            setK1(k1);
+            Kprintf(D_00002F20, "sceKernelExitVSHVSH", opt);
+            return 0x800200D3;
+        }
+        if (opt->key != NULL && k1IsUserMode() && (s32)opt->key < 0) {
+            Kprintf(D_00002E78, "sceKernelExitVSHVSH", opt->key);
+            return 0x800200D3;
+        }
+        if (opt->path != NULL && k1IsUserMode() && (s32)opt->path < 0) {
+            Kprintf(D_00002EA4, "sceKernelExitVSHVSH", opt->path);
+            return 0x800200D3;
+        }
+        if (opt->unk1C != 0 && k1IsUserMode() && opt->unk1C < 0) {
+            Kprintf(D_00002ED4, "sceKernelExitVSHVSH", opt->unk1C);
+            return 0x800200D3;
+        }
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(k1);
+        return 0x80020064;
+    }
+    local.size = sizeof(local);
+    if (opt == NULL) {
+        local.unk20 = 0x10000;
+        opt = &local;
+        local.args = 0;
+        local.argp = NULL;
+        local.key = NULL;
+        local.unk10 = 0;
+        local.unk14 = 0;
+        local.unk1C = 0;
+    }
+    if (opt->key == NULL && opt->path == NULL)
+        opt->key = D_00002E74;
+    if (opt->path == NULL)
+        opt->path = D_00002E60;
+    opt->unk20 |= 0x10000;
+    ret = func_0000162C(0x220, 0, 0, (s32)opt, 0);
+    setK1(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/loadexec", func_00001F74);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
 #if FW_VERSION == 100
 s32 sceKernelExitVSHVSH(LoadExecOpt *opt)
 {
@@ -1681,9 +1757,6 @@ s32 sceKernelExitVSHVSH(LoadExecOpt *opt)
     setK1(k1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHVSH);
-#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1826,7 +1899,7 @@ s32 sceKernelUnregisterExitCallback(void) {
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
@@ -1856,14 +1929,6 @@ s32 func_000023C0(void)
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002E94);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHKernel);
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
 #if FW_VERSION >= 260

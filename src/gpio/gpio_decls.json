@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "func_000009F8": "s32 func_000009F8(void);",
+  "func_000009F8": "s32 func_000009F8(s32 intr, s32 unused, s32 arg);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "sceGpioEnd": "s32 sceGpioEnd(void);",
   "sceGpioGetCapturePort": "s32 sceGpioGetCapturePort(u32 arg0);",

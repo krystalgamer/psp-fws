@@ -20,11 +20,11 @@ static inline void layerAssert(s32 ok, const char *file, const char *func, s32 l
 /* cache.c strings (format, file, function names) per version */
 
 #if FW_VERSION == 102
-extern char D_00008448[], D_00008450[], D_00008468[], D_00008488[];
-#define STR_CACHE_FMT D_00008468
-#define STR_CACHE_C D_00008448
-#define STR_CACHE_CHECK D_00008450
-#define STR_CACHE_DELETE D_00008488
+extern char D_0000841C[], D_00008424[], D_0000843C[], D_0000845C[];
+#define STR_CACHE_FMT D_0000843C
+#define STR_CACHE_C D_0000841C
+#define STR_CACHE_CHECK D_00008424
+#define STR_CACHE_DELETE D_0000845C
 #endif
 
 #if FW_VERSION == 103
@@ -497,6 +497,7 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #if FW_VERSION < 201
 /* adds data read from a disc to the directory cache; frees the least used entries when it is full.
    "const" on size reproduces the original source: its stack slot is loaded before the byte store */
+
 s32 func_000005B0(const char *id, s32 kind, u32 lbn, void *memory, const u32 size) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
@@ -693,15 +694,19 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/isofs", D_00008448);
+INCLUDE_RODATA("nonmatchings/isofs", D_0000841C);
 
-INCLUDE_RODATA("nonmatchings/isofs", D_00008450);
+INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
 
-INCLUDE_RODATA("nonmatchings/isofs", D_00008468);
+INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/isofs", D_00008488);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
 #endif
 
 #if FW_VERSION == 103
@@ -1214,6 +1219,7 @@ s32 sceIsofsFileTerm(IsofsFile *files) {
     }
     return SysMemForKernel_7B749390(fd->heapId, fd->files);
 }
+#endif
 
 #if FW_VERSION < 152
 IsofsFile *isofs_alloc_fd(IsofsUnit *unit, IsoDirectory *dir, s32 *outRet) {
@@ -1250,18 +1256,18 @@ IsofsFile *isofs_alloc_fd(IsofsUnit *unit, IsoDirectory *dir, s32 *outRet) {
     *outRet = 0x80010002;
     return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", isofs_alloc_fd);
-#endif
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/isofs", isofs_alloc_fd);
+
 INCLUDE_ASM("nonmatchings/isofs", func_00001BBC);
 #endif
 
 #if FW_VERSION < 152
 /* Find a free descriptor on the unit: in the second fd work area when the unit has only one work entry and
    lbn lies past its end, else in the first. */
+
 IsofsFile *isofs_alloc_vfd(IsofsUnit *unit, u32 lbn, s32 *outRet) {
     s32 i;
     IsofsFdw *fdw;
@@ -1388,7 +1394,9 @@ IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *out
     }
     return NULL;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsLookupFile);
 #endif
 
@@ -1400,15 +1408,23 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006128);
 
 #if FW_VERSION < 201
 /* line of the first assert */
+#endif
+
 #if FW_VERSION < 103
 #define LOOKUPDIR_LINE 0x147
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 #define LOOKUPDIR_LINE 0x146
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define LOOKUPDIR_LINE 0x148
 #endif
 
+#if FW_VERSION < 201
 /* finds the path table entry of a directory; level is the depth of the last path component (root = 1) */
+
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet) {
     char dirname[32];
     s32 nameLen = 0;
@@ -1878,7 +1894,9 @@ IsofsPath *isofs_create_ptbl(IsofsUnit *unit, void *table, u32 size, s32 count, 
     } while (off < (s32)size);
     return paths;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_create_ptbl);
 #endif
 
@@ -2025,7 +2043,7 @@ s32 func_00001A4C(SceIsofsMgr *arg0) {
 }
 #endif
 
-#if FW_VERSION <= 201
+#if FW_VERSION < 250
 s32 func_00001B0C(const char *path, s32 mode)
 {
     s32 i;
@@ -2258,7 +2276,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_00002FD8);
 INCLUDE_ASM("nonmatchings/isofs", func_00002FE8);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 void *func_00002FC0(IsofsUnit *unit, IsofsPath *pt, s32 *outRet) {
     u32 req[8];
@@ -2340,12 +2357,12 @@ void *func_00002FC0(IsofsUnit *unit, IsofsPath *pt, s32 *outRet) {
     *outRet = 0;
     return buf;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00002FC0);
-#endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_00002FC0);
+#endif
+
 #if FW_VERSION == 100
 IsoDirectory *isofsReadIsoDir(IsofsUnit *unit, char *path, char *name, s32 flag, s32 *outRet) {
     char dirpath[0x100];
@@ -2408,7 +2425,9 @@ IsoDirectory *isofsReadIsoDir(IsofsUnit *unit, char *path, char *name, s32 flag,
     *outRet = 0;
     return dir;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
 #endif
 
@@ -2441,13 +2460,16 @@ s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize) {
     *outSize = strtol(p, NULL, 16);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
 #endif
 
 #if FW_VERSION == 100
 extern const char D_000060F8[];
 static const char k_readdirent_name[20] = "sceIsofsReadDirent";
+
 IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet) {
     u8 dot[2];
     IsoDirectory *rec;
@@ -2522,89 +2544,10 @@ IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet
     *outRet = 0;
     return (IsoDirectory *)((u8 *)dir->isoDir + recLen);
 }
-#elif FW_VERSION == 100
-IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *de, s32 *outRet) {
-    char dot[2];
-    IsoDirectory *iso;
-    u8 *rec;
-    u32 recLen;
-    u32 pad = 0;
-
-    __builtin_memcpy(dot, D_000060F8, 2);
-
-    lookupAssert(de != NULL, D_000060FC, "sceIsofsReadDirent", 0x5F4);
-    lookupAssert(dir != NULL, D_000060FC, "sceIsofsReadDirent", 0x5F5);
-    lookupAssert(dir->isoDir != NULL, D_000060FC, "sceIsofsReadDirent", 0x5F6);
-
-    iso = dir->isoDir;
-    rec = (u8 *)iso;
-    if (iso == NULL || de == NULL) {
-        *outRet = 0x80010016;
-        return NULL;
-    }
-
-    recLen = rec[0];
-    dir->dirRecLen += recLen;
-    if (recLen == 0) {
-        if (dir->lbnSize < 2) {
-            *outRet = 0x80010002;
-            return NULL;
-        }
-        if (dir->dirRecLen < 0x800) {
-            pad = 0x800 - dir->dirRecLen;
-        } else if (dir->dirRecLen > 0x800) {
-            pad = (((dir->dirRecLen >> 11) + 1) << 11) - dir->dirRecLen;
-        }
-        dir->dirRecLen += pad;
-        dir->lbnSize--;
-        return (IsoDirectory *)(rec + pad);
-    }
-
-    {
-        char *name = de->d_name;
-        if (memcmp(&rec[0x21], &dot[0], 1) == 0) {
-            SceOff sz;
-            name[0] = '.';
-            name[1] = '\0';
-            sz = (u32)(rec[0xA] | (rec[0xB] << 8) | (rec[0xC] << 16) | (rec[0xD] << 24));
-            dir->lbnSize = sz / 0x800;
-            de->d_stat.st_size = sz;
-        }
-        memcpy(name, &rec[0x21], rec[0x20]);
-    }
-
-    de->d_name[rec[0x20]] = '\0';
-
-    __builtin_memset(de->d_stat.st_private, 0, 6);
-    de->d_stat.st_private[0] = (u32)(rec[2] | (rec[3] << 8) | (rec[4] << 16) | (rec[5] << 24));
-    de->d_stat.st_private[1] = 0;
-    de->d_stat.st_private[2] = 0;
-    de->d_stat.st_private[3] = 0;
-    de->d_stat.st_private[4] = 0;
-    de->d_stat.st_private[5] = 0;
-    de->d_stat.st_size = (u32)(rec[0xA] | (rec[0xB] << 8) | (rec[0xC] << 16) | (rec[0xD] << 24));
-    de->d_stat.st_attr = 0;
-
-    de->d_stat.st_atime.year = de->d_stat.st_ctime.year = de->d_stat.st_mtime.year = rec[0x12] + 1900;
-    de->d_stat.st_atime.month = de->d_stat.st_ctime.month = de->d_stat.st_mtime.month = rec[0x13];
-    de->d_stat.st_atime.day = de->d_stat.st_ctime.day = de->d_stat.st_mtime.day = rec[0x14];
-    de->d_stat.st_atime.hour = de->d_stat.st_ctime.hour = de->d_stat.st_mtime.hour = rec[0x15];
-    de->d_stat.st_atime.minute = de->d_stat.st_ctime.minute = de->d_stat.st_mtime.minute = rec[0x16];
-    de->d_stat.st_atime.second = de->d_stat.st_ctime.second = de->d_stat.st_mtime.second = rec[0x17];
-    de->d_stat.st_atime.microsecond = de->d_stat.st_ctime.microsecond = de->d_stat.st_mtime.microsecond = 0;
-    de->d_stat.st_mode = 0x16D;
-
-    if (rec[0x19] & 2) {
-        de->d_stat.st_mode = 0x116D;
-    } else {
-        de->d_stat.st_mode = 0x216D;
-    }
-    *outRet = 0;
-    return (IsoDirectory *)((u8 *)dir->isoDir + recLen);
-}
-#else
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadDirent);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadDirent);
 #endif
 
 #if FW_VERSION < 150
@@ -2706,6 +2649,7 @@ void func_00002328(void) {
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/isofs", D_000086B0);
+#endif
 
 #if FW_VERSION == 100
 const char *isofs_get_dirname(const char *path, s32 *len, s32 mode, s32 *err) {
@@ -2756,9 +2700,10 @@ const char *isofs_get_dirname(const char *path, s32 *len, s32 mode, s32 *err) {
         return NULL;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", isofs_get_dirname);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", isofs_get_dirname);
 #endif
 
 #if FW_VERSION < 103
@@ -2885,9 +2830,13 @@ s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize s
     }
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadFile);
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_000023A4);
 #endif
 
@@ -2993,11 +2942,12 @@ s32 func_000027C0(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     }
     return 0;
 }
-#elif FW_VERSION < 280
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_000027C0);
 #endif
 
-#if FW_VERSION < 280
 #if FW_VERSION == 100
 s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     u32 fpos_lo;
@@ -3050,12 +3000,12 @@ s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
-#endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
+#endif
+
 #if FW_VERSION < 150
 /* Splits a read past the first sector into head, whole sectors and tail. */
 static inline s32 isSectorAligned(u32 n) {
@@ -3143,9 +3093,10 @@ s32 func_00004538(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00004538);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", func_00004538);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -3156,7 +3107,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_00004728);
 INCLUDE_ASM("nonmatchings/isofs", func_0000477C);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 typedef struct {
     u32 unk0;
@@ -3242,9 +3192,10 @@ s32 func_000048C8(IsofsUnit *unit, u32 *req) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00004714);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_00004714);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -3267,6 +3218,7 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000873C);
 INCLUDE_RODATA("nonmatchings/isofs", D_00008750);
 
 INCLUDE_RODATA("nonmatchings/isofs", D_00008770);
+#endif
 
 #if FW_VERSION == 100
 static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
@@ -3274,6 +3226,7 @@ static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
 }
 
 /* read the physical format information (CONT_L0.IMG) of the disc */
+
 s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
     IsofsReadPlan param;
     char fname[0x20];
@@ -3349,10 +3302,13 @@ s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
         off += rec[0];
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", dvd_get_controlimg_lbn);
 #endif
 
+#if FW_VERSION < 201
 s32 func_00004D70(void) {
     static const char s[] = "USER_L0.IMG;1";
     char name[0x20];
@@ -3602,7 +3558,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_000053C0);
 INCLUDE_ASM("nonmatchings/isofs", func_00005440);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 isofs_mount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, void *arg, s32 argLen) {
     u32 req[8];
@@ -3710,10 +3665,13 @@ out_unlock:
     sceKernelSignalSema(g_isofsMgr.semaId, 1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/isofs", isofs_mount);
 #endif
 
+#if FW_VERSION < 150
 s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
     s32 n = g_isofsMgr.maxUnits;
     s32 ret;
@@ -3800,10 +3758,10 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 static const char k_dopen_name[] = "isofs_dopen";
 static const char k_slash_dopen[4] = "/";
+
 s32 func_00005908(SceIoIob *iob, const char *path) {
     char buf[0x100];
     s32 ret = 0;
@@ -3903,9 +3861,10 @@ end:
     sceKernelSignalSema(unit->semaId, 1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00005908);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", func_00005908);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -3928,6 +3887,7 @@ INCLUDE_ASM("nonmatchings/isofs", func_00005CD4);
 extern const char D_00006318[];
 
 /* dread: "." and ".." are skipped; the next 4 KiB are read when the buffer is used up */
+
 s32 func_00005C50(SceIoIob *iob, SceIoDirent *dirent) {
     u8 dot[2];
     u32 timeout = 0;
@@ -4511,16 +4471,23 @@ end:
 INCLUDE_ASM("nonmatchings/isofs", isofs_open);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 #define ISOFS_READ_LINE 0x647
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #define ISOFS_READ_LINE 0x648
-#elif FW_VERSION < 152
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 #define ISOFS_READ_LINE 0x6A7
-#else
+#endif
+
+#if FW_VERSION == 152
 #define ISOFS_READ_LINE 0x6C4
 #endif
+
+#if FW_VERSION < 201
 s32 isofs_read(SceIoIob *iob, void *buf, SceSize size) {
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     IsofsFile *file;
@@ -4918,7 +4885,6 @@ end:
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     IsofsUnit *unit;
@@ -4954,9 +4920,10 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     __builtin_memcpy(unit->umdId, (u8 *)pvd + 0x373, 32);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
 #endif
 
 #if FW_VERSION == 100
@@ -5015,7 +4982,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_000074FC);
 INCLUDE_ASM("nonmatchings/isofs", func_0000756C);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_000073FC(s32 status, IsofsUnit *unit) {
     u32 req[8];
@@ -5081,12 +5047,11 @@ s32 func_000073FC(s32 status, IsofsUnit *unit) {
     sceUmdSetDriveStatus(4);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_000073FC);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_000073FC);
+
 INCLUDE_ASM("nonmatchings/isofs", func_000075C0);
 #endif
 
@@ -5252,9 +5217,7 @@ s32 module_start(SceSize argc, void *argp) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", module_start);
-#endif
-
-#if FW_VERSION < 201
+#else
 IsofsMgr *isofsGetMgr(void) {
     return &g_isofsMgr;
 }
@@ -5480,7 +5443,6 @@ s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount) {
 INCLUDE_ASM("nonmatchings/isofs", func_00007ED8);
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION == 100
 s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     s32 ret;
@@ -5547,9 +5509,10 @@ s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, vo
 
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", isofs_exec_ioctl_cmd);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/isofs", isofs_exec_ioctl_cmd);
 #endif
 
 #if FW_VERSION == 100
@@ -5688,8 +5651,18 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
 s32 func_0000812C(void *cb, s32 arg, s32 flags);
+#endif
 
+#if FW_VERSION == 103
 s32 func_00007F88(s32 arg0) {
+    D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
+    D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00007FC0(s32 arg0) {
     D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
     D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);
     return 0;

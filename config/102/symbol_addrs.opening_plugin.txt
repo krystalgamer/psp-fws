@@ -104,7 +104,7 @@ _ZN3paf4View12SetInterfaceEiPv = 0x000011E8; // type:func rom:0x1268
 _ZN3paf6Module12SetInterfaceEiPv = 0x00001208; // type:func rom:0x1288
 Heap_Free = 0x00001218; // type:func rom:0x1298
 D_00001658_v102 = 0x00001658; // rom:0x16D8
-D_000017C4_v102 = 0x000017C4;
+D_00001774 = 0x000017C4;
 // shared names (tools/add_version.py) end
 
 // NID-derived names
@@ -135,3 +135,6 @@ File_AllocLoad = 0x00001210; // type:func
 _ZN3paf8DateTime3NowEv = 0x00001220; // type:func
 _ZN3paf12MiconPointeeD1Ev = 0x0000101C; // type:func
 _ZN3paf12MiconPointeeD0Ev = 0x0000102C; // type:func
+D_00001764 = 0x00000124;
+D_00001768 = 0x00000128;
+D_0000176C = 0x0000012C;

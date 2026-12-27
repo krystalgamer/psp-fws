@@ -374,7 +374,7 @@ M2C_UNK sceSysregMsifIoDisable(s32);
 M2C_UNK sceSysregMsifIoEnable(s32);
 s32 sceSysregMsifResetDisable(s32);
 s32 sceSysregMsifResetEnable(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 SceUID sceKernelDmaOpAlloc(void);
 s32 sceKernelDmaOpAssign(SceUID op, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 sceKernelDmaOpSetupLink(SceUID op, u32 cfg, u32 lli);

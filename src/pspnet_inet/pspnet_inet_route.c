@@ -167,7 +167,7 @@ struct ifaddr *ifa_ifwithroute(s32 flags, struct sockaddr *dst, struct sockaddr 
     return (ifa);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 #define RTF_CLONED 0x2000
 #define RTM_RESOLVE 11
 #define rt_mask(r) ((struct sockaddr *)((r)->rt_nodes[0].rn_mask))

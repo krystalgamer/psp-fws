@@ -1,0 +1,1 @@
+sysregIntrHandler  # interrupt handler: mfc0, pinned regs

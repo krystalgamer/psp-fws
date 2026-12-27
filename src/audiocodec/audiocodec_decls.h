@@ -12,6 +12,7 @@ s32 func_000008B4(u32 *buf, s32 type);
 s32 func_00000AF8(void);
 s32 module_stop(void);
 s32 sceAudiocodecStartEntry(void);
+s32 sceMeAudio_driver_C00D873B(s32 type, u32 *buf);
 s32 sceMeWrapper_driver_C00D873B(s32 type, u32 *buf);
 
 #endif

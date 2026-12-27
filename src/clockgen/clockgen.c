@@ -37,9 +37,7 @@ s32 sceClockgenInit(void) {
         ((volatile ClockgenContext *)&D_00000930)->curReg[i] = recv[i + 1];
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 sceClockgenSetSpectrumSpreading(s32 mode) {
     s32 reg;
     s32 ret;
@@ -101,11 +99,11 @@ s32 sceClockgenSetSpectrumSpreading(s32 mode) {
         return ret;
     return mode;
 }
-#else
-INCLUDE_ASM("nonmatchings/clockgen", sceClockgenSetSpectrumSpreading);
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/clockgen", sceClockgenSetSpectrumSpreading);
+
 INCLUDE_ASM("nonmatchings/clockgen", module_start);
 #else
 s32 module_start(void) {

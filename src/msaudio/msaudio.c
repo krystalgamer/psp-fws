@@ -6,7 +6,7 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000000(s32 err) {
     s32 ret;
 
@@ -460,7 +460,7 @@ s32 func_00001A58(void)
 INCLUDE_ASM("nonmatchings/msaudio", func_00001A58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00001ACC(s32 *out)
 {
     s32 i;
@@ -617,7 +617,7 @@ M2C_UNK sceMSAudioEnd(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMSAudioAuth(u32 *out) {
     s32 ret;
     u8 *buf;
@@ -724,7 +724,7 @@ s32 sceMSAudioGetMediaType(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
     s32 keyreg = -1;
     s32 ret;
@@ -789,7 +789,7 @@ done:
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMSAudioCheckICVn(u32 a0, s32 a1, u32 *a2) {
     s32 ret;
 
@@ -857,7 +857,7 @@ s32 func_000026B0(struct Unk_func_000026B0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u32 w[20];
 } SceMSAudioTrackHdr;
@@ -1065,7 +1065,7 @@ s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInitFringe);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMSAudioDecryptFringe(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5) {
     extern u32 D_00003050[2];
     u8 mediaId[16];
@@ -1137,7 +1137,7 @@ s32 sceMSAudioEndFringe(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceMSAudioDecryptTrack(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5, void *a6) {
     u8 mediaId[16];
     s32 ret;
@@ -1346,10 +1346,12 @@ s32 sceMSAudioGetInitialEKB(void *a, void *b)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern u8 D_000031B8[];
 s32 func_00005780(s32, void *, void *, void *);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceMSAudioFormatICV(void)
 {
     MsaudioState *st = &D_00003080;
@@ -1382,7 +1384,29 @@ s32 sceMSAudioFormatICV(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 102
+s32 sceMSAudioGetICVInfo(u32 *out) {
+    MsaudioState *st = &D_00003080;
+    u8 *base;
+    u8 *p;
+
+    if (st->state < 2) {
+        return 0x80508004;
+    }
+    if (out == NULL) {
+        return 0x8050800D;
+    }
+    if ((st->flags >> 2) & 1) {
+        return 0x80508007;
+    }
+    base = D_000041B8;
+    p = base + 4;
+    *out = p[3] + (p[2] << 8) + (p[1] << 16) + (base[4] << 24);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetICVInfo);
 #endif
 
@@ -1526,9 +1550,83 @@ end:
 }
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005780);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
+    u64 kc;
+    u64 iv;
+    s32 k1, k2;
+    s32 ret;
+
+    k1 = sceMgrAllocKeyReg(1);
+    if (k1 < 0) {
+        ret = k1;
+        goto free_k1;
+    }
+    k2 = sceMgrAllocKeyReg(2);
+    if (k2 < 0) {
+        ret = k2;
+        goto free_k2;
+    }
+    ((u32 *)&iv)[0] = 0;
+    ((u32 *)&iv)[1] = 0;
+    if (a4 != 0) {
+        ret = sceMgrRandom(buf, a3);
+        if (ret < 0) {
+            goto free_k2;
+        }
+    }
+    if (sceMgr_driver_016A843B(a0, &kc, buf) < 0) {
+        ret = k1;
+        goto free_k2;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrDecryptKcWithKse(k1, &kc);
+    if (ret < 0) {
+        goto unlock;
+    }
+    ret = sceMgrGenerateKb(k2, &iv, &iv, k1);
+    if (ret < 0) {
+        goto unlock;
+    }
+    ret = sceMgrGenerateMACWithKbCBC(a1, buf + 0x20, &iv, 0xFE0, k2);
+    if (ret >= 0) {
+        goto ok;
+    }
+unlock:
+    sceKernelPowerUnlock(0);
+    goto free_k2;
+ok:
+    sceKernelPowerUnlock(0);
+    ret = 0;
+free_k2:
+    if (k2 >= 0) {
+        s32 r = sceMgrFreeKeyReg(k2);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = r;
+            }
+        }
+    }
+free_k1:
+    if (k1 >= 0) {
+        s32 r = sceMgrFreeKeyReg(k1);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = r;
+            }
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msaudio", func_00005A98);
+#endif
 
+#if FW_VERSION >= 102
 s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
 {
     s32 failed;
@@ -1605,6 +1703,45 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 INCLUDE_RODATA("nonmatchings/msaudio", D_00003050);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 102
+s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    s32 ret = func_00005D30(a0, a1, a3);
+
+    if (ret == 1) {
+        if (a4 < 0 || a5 == 0) {
+            ret = 0x80503003;
+        } else {
+            ret = func_00005F4C(a0, a1, a2, a3, a4);
+        }
+    }
+    if ((u32)ret >= 6) {
+        goto done;
+    }
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 1:
+        break;
+    case 2:
+    case 4:
+        ret = func_000061E4(a0, a1, a2, a3, a4, a5);
+        if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
+            ret = 1;
+        }
+        break;
+    case 5:
+        ret = func_00005780(a0, a1, a2, a3);
+        break;
+    case 3:
+        ret = 0x80503003;
+        break;
+    }
+done:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msaudio", func_00006414);
 #endif

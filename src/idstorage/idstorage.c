@@ -5,8 +5,8 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
-/* cflags[102,103]: -O2 -frename-registers */
-/* cflags[100]: -O2 -frename-registers -mulsw */
+/* cflags[103]: -O2 -frename-registers */
+/* cflags[100,102]: -O2 -frename-registers -mulsw */
 #include "common.h"
 #include "idstorage_decls.h"
 
@@ -182,7 +182,7 @@ s32 sceIdStorageIsDirty(void) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageIsDirty);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline void _sceIdStorageUnlockMutex(void) {
     D_00006630.owner = -1;
     sceKernelSignalSema(D_00006630.sema, 1);
@@ -292,7 +292,7 @@ s32 sceIdStorageUnformat(void) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageUnformat);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline s32 find_cache_slot(s32 pos) {
     s32 i;
     for (i = 0; i < 32; i++) {
@@ -391,7 +391,7 @@ s32 sceIdStorageReadLeaf(u16 key, void *buf) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageReadLeaf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceIdStorageWriteLeaf(u16 key, void *buf) {
     s32 ret;
     s32 pos;
@@ -445,14 +445,16 @@ s32 sceIdStorageWriteLeaf(u16 key, void *buf) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageWriteLeaf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern u16 D_00002230[512] __attribute__((aligned(4)));
 extern u8 D_00002630[0x4000];
 void *memset(void *, s32, u32);
 s32 Kprintf(const char *, ...);
 s32 sceNandReadBlockWithRetry(u32, void *, void *);
 s32 sceNandWriteBlockWithVerify(u32, void *, void *);
+#endif
 
+#if FW_VERSION == 100
 s32 sceIdStorageFlush(void) {
     u8 spare[0x200];
     u8 extra[32][12];
@@ -646,7 +648,7 @@ s32 sceIdStorageEnumId(s32 (*cb)(u16, s32, void *), void *arg) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageEnumId);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceIdStorageCreateLeaf(u16 key) {
     s32 intr;
     s32 i;
@@ -713,9 +715,10 @@ out:
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateLeaf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* Two variables hold unrelated values here: `i` also takes the read only error and the size
  * comparison, `size` also the saved interrupt state and the result (reproduces the original source). */
+
 s32 sceIdStorageCreateAtomicLeaves(u16 *keys, s32 size) {
     s32 ret;
     s32 intr;

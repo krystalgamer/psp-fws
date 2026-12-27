@@ -87,3 +87,4 @@ sceMgrInit = 0x00002C38; // type:func
 sceMgrMSInit = 0x00002CB0; // type:func
 sceMgrMSInvalidateICV = 0x00002CD0; // type:func
 sceMgrMSWriteSeqPage = 0x00002CD8; // type:func
+D_00002F7C = 0x00002FD8;

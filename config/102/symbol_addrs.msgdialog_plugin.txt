@@ -72,7 +72,7 @@ _ZN3vsh15GetString_EnterE6Locale = 0x00000D9C; // type:func rom:0xE1C
 _ZN3vsh25ShowButtonNavigation_BackEb = 0x00000DA4; // type:func rom:0xE24
 _ZN3vsh30SetButtonNavigationString_BackEPKw = 0x00000DAC; // type:func rom:0xE2C
 _ZN3vsh31SetButtonNavigationString_EnterEPKw = 0x00000DB4; // type:func rom:0xE34
-D_000012BC_v102 = 0x000012BC; // rom:0x133C
+D_000012CC = 0x000012BC; // rom:0x133C
 // shared names (tools/add_version.py) end
 
 // NID-derived names
@@ -86,3 +86,5 @@ scePaf_BB3CBD19 = 0x00000D54; // type:func
 _ZN3paf4View12SetInterfaceEiPv = 0x00000D64; // type:func
 sceVshCommonGui_1A6F3382 = 0x00000D8C; // type:func
 sceVshCommonUtil_7EEFA381 = 0x00000DBC; // type:func
+D_000012A8_v100 = 0x00000008;
+D_00001314 = 0x00000074;

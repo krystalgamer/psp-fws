@@ -323,7 +323,7 @@ INCLUDE_RODATA("nonmatchings/ata", D_00004488);
 INCLUDE_RODATA("nonmatchings/ata", D_000044B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceAtaWaitBusBusy1(void) {
     s32 i = 0;
     u8 status;
@@ -414,7 +414,27 @@ static inline s32 callAtaCb(void) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+static inline s32 callAtaCb(void) {
+    SceAtaCallBack *cb = &D_000046A8;
+    s32 r;
+    u32 gp;
+
+    if (D_000046A8.func != NULL) {
+        gp = pspSetGp(cb->gp);
+        r = D_000046A8.func();
+        pspSetGp(gp);
+        if (r != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceAtaWaitBusBusy2(void) {
     s32 i = 0;
     u8 status;

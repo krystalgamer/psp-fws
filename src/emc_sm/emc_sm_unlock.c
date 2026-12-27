@@ -3,8 +3,7 @@
 /* cflags[201,250,260]: -O2 -frename-registers */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
-/* cflags[102,103]: -O2 -frename-registers */
-/* cflags[100]: -O2 -frename-registers -gstabs */
+/* cflags[100,102,103]: -O2 -frename-registers -gstabs */
 #include "common.h"
 #include "emc_sm_decls.h"
 

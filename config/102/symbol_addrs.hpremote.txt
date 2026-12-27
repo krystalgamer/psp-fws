@@ -78,3 +78,4 @@ sceSysconGetHoldSwitch = 0x00001AF4; // type:func
 sceSysconGetHRPowerStatus = 0x00001AFC; // type:func
 sceSysconCtrlHRPower = 0x00001B04; // type:func
 sceSysregUartIoEnable = 0x00001B14; // type:func
+D_00001F50 = 0x00000040;
