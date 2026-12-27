@@ -697,7 +697,40 @@ u32 *func_00000CA4(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", func_00000CA4);
+u32 *func_00000CA4(void)
+{
+    s32 base, startAddr, args, endAddr;
+    u32 *opt;
+
+    base = 0x88400000;
+    opt = (u32 *)UPALIGN64(base + 0x10);
+    startAddr = UPALIGN64((s32)opt + 0x800);
+    args = UPALIGN64(startAddr + 0x1C000);
+    endAddr = UPALIGN64(args + 0x380);
+    sceKernelMemset((void *)base, 0, endAddr - base);
+    opt[4] = startAddr;
+    opt[8] = args;
+    opt[5] = endAddr;
+    opt[7] = 0;
+    opt[12] = 0;
+    opt[11] = sceKernelDipswAll();
+    if (sceKernelDipsw(30) == 1) {
+        opt[11] |= 0x5000;
+    } else {
+        opt[11] &= ~0x4000;
+        opt[11] &= ~0x1000;
+    }
+    if (sceKernelDipsw(10) == 1) {
+        opt[0] = 0x88000000;
+        opt[1] = 0x3800000;
+    } else {
+        opt[0] = 0x88000000;
+        opt[1] = 0x2000000;
+    }
+    opt[9] = -1;
+    opt[10] = -1;
+    return opt;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EC4);
 #endif
@@ -2065,7 +2098,55 @@ s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
+#if FW_VERSION == 150
+s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
+{
+    LoadExecOpt def;
+
+    def.size = sizeof(def);
+    if (opt == NULL) {
+        def.key = NULL;
+        opt = &def;
+        def.args = 0;
+        def.argp = NULL;
+        def.unk10 = 0;
+        def.unk14 = 0;
+        def.path = NULL;
+        def.unk20 = 0;
+        def.unk1C = 0;
+    }
+    if (opt->key == NULL && opt->path == NULL)
+        opt->key = D_00002E40;
+    if (opt->path == NULL)
+        opt->path = D_00002FD4;
+    opt->unk20 = 0;
+    return func_00001B64(0x100, size, (s32)buf, (s32)opt, 0);
+}
+#else
+s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
+{
+    LoadExecOpt def;
+
+    def.size = sizeof(def);
+    if (opt == NULL) {
+        def.key = NULL;
+        opt = &def;
+        def.args = 0;
+        def.argp = NULL;
+        def.unk10 = 0;
+        def.unk14 = 0;
+        def.path = NULL;
+        def.unk20 = 0;
+        def.unk1C = 0;
+    }
+    if (opt->key == NULL && opt->path == NULL)
+        opt->key = D_00002E40;
+    if (opt->path == NULL)
+        opt->path = D_00002FD4;
+    opt->unk20 = 0;
+    return func_00001D6C(0x100, size, (s32)buf, (s32)opt, 0);
+}
+#endif
 #endif
 
 #if FW_VERSION < 151
@@ -2176,7 +2257,13 @@ s32 sceKernelCheckExitCallback(void) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+s32 sceKernelCheckExitCallback(void) {
+    return D_00003060;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
+#endif
 #endif
 
 #if FW_VERSION == 151
