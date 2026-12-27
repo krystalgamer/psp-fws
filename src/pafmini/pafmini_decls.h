@@ -10284,7 +10284,7 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_LIBC_IMPL)
 s32 sce_paf_private_strtol(const char *, char **, s32);
 #else
 s32 sce_paf_private_strtol(s32, s32, s32);
@@ -11405,7 +11405,7 @@ u16 func_000E6B98(s32);
 #if (FW_VERSION == 100)
 u8 func_000EA138(s32 *, s32, s32);
 #endif
-#if (FW_VERSION == 100) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11432,10 +11432,10 @@ s32 func_0003316C(s32);
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 void func_0003350C(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void *func_000C2074(void *d, const void *s, int n);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void *func_000C20F0(void *d, int c, int n);
 #endif
 #ifndef PAF_STDIO_IMPL
