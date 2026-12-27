@@ -9,3 +9,9 @@
 Class_0000E6C0_2::~Class_0000E6C0_2() {
 }
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_0000E6C0_2::~Class_0000E6C0_2() {
+    func_000004B0((s32) ((u8 *) this + 0x20));
+}
+#endif
