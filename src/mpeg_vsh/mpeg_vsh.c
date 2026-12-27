@@ -1524,11 +1524,11 @@ int func_000019B0(BitReader *br, PackHeader *ph)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000019B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000029AC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* reads the next n bits */
 static __inline__ unsigned int BitGet(BitReader *br, int n)
 {
