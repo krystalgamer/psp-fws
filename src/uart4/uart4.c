@@ -142,6 +142,75 @@ s32 sceKernelUart4PostChar(s8 c) {
     return 0;
 }
 
+#if FW_VERSION == 150
+static inline s32 _postChar(s8 c) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+
+    if (hw[6] & 0x20)
+        return -1;
+    hw[0] = c;
+    return 0;
+}
+
+static inline s32 _sendChar(s8 arg0) {
+    do {
+    } while (_postChar(arg0) < 0);
+    return 0;
+}
+
+s32 sceKernelUart4SendChar(s8 arg0) {
+    return _sendChar(arg0);
+}
+
+s32 sceKernelUart4SendBytes(const u8 *buf, s32 len) {
+    const u8 *p = buf;
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (*p == '\n') {
+            if (_sendChar('\r') < 0)
+                return -1;
+        }
+        if (_sendChar(*p++) < 0)
+            return -1;
+    }
+    return 0;
+}
+
+s32 func_000002F4(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+
+    if (hw[6] & 0x10)
+        return -1;
+    return hw[0] & 0xFF;
+}
+
+s32 func_0000031C(void) {
+    s32 c;
+
+    do {
+        while (*(volatile u32 *)0xBE4C0018 & 0x10)
+            ;
+        c = *(volatile u32 *)0xBE4C0000 & 0xFF;
+    } while (c < 0);
+    return c;
+}
+
+s32 func_0000034C(u8 *buf, s32 len) {
+    s32 i = 0;
+    while (i < len) {
+        s32 c;
+        do {
+            while (*(volatile u32 *)0xBE4C0018 & 0x10)
+                ;
+            c = *(volatile u32 *)0xBE4C0000 & 0xFF;
+        } while (c < 0);
+        *buf++ = c;
+        i++;
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SendChar);
 
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SendBytes);
@@ -151,6 +220,7 @@ INCLUDE_ASM("nonmatchings/uart4", func_000002F4);
 INCLUDE_ASM("nonmatchings/uart4", func_0000031C);
 
 INCLUDE_ASM("nonmatchings/uart4", func_0000034C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -166,7 +236,13 @@ void func_00000398(void) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 sceKernelUart4SendCharFix(s8 arg0) {
+    return _sendChar(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SendCharFix);
+#endif
 
 s32 sceKernelUart4SendBytesFix(s32 port, const void *data, s32 len) {
     return sceKernelUart4SendBytes(data, len);
@@ -231,13 +307,34 @@ INCLUDE_ASM("nonmatchings/uart4", func_00000504_v152);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/uart4", func_00000504_v150);
+void func_00000504_v150(void) {
+    u32 st;
+loop:
+    st = *(volatile u32 *)0xBE4C0018;
+    if ((st & 0x80) == 0) goto loop;
+    if ((st & 8) != 0) goto loop;
+    *(volatile u32 *)0xBC100078 &= ~0x80000;
+    __asm__ volatile("sync");
+}
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/uart4", func_00000504);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+void func_00000548(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+    *(volatile u32 *)0xBC100050 |= 0x4000;
+    *(volatile u32 *)0xBC100058 |= 0x200;
+    *(volatile u32 *)0xBC100078 |= 0x80000;
+    hw[9] = 0x9C;
+    hw[10] = 0x30;
+    hw[11] = 0x70;
+    hw[13] = 0;
+    hw[12] = 0x301;
+    __asm__ volatile("sync");
+}
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/uart4", func_00000548);
 #endif

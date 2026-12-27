@@ -87,6 +87,7 @@ extern s32 D_00000FD0;
 extern s32 D_00000FD4;
 extern s32 D_00000FD8;
 extern s32 D_00000FDC;
+extern char D_00000FE0[0x20];
 extern s32 D_00001000;
 extern s32 D_00001004;
 extern s32 D_000012F8;

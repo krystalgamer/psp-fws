@@ -50,5 +50,5 @@ func_00001BFC = 0x00001BC8; // type:func rom:0x1C48
 func_00001C24 = 0x00001BF0; // type:func rom:0x1C70
 func_00001C48 = 0x00001C14; // type:func rom:0x1C94
 func_00001C6C = 0x00001C38; // type:func rom:0x1CB8
-D_00002080_v150 = 0x00002080;
+g_pesBuf = 0x00002080;
 // shared names (tools/add_version.py) end

@@ -24,7 +24,7 @@
   "sceKernelUart4SendBytes": "s32 sceKernelUart4SendBytes(const char *buf, s32 len);",
   "sceKernelUart4SendBytesFix": "s32 sceKernelUart4SendBytesFix(s32 port, const void *data, s32 len);",
   "sceKernelUart4SendChar": "s32 sceKernelUart4SendChar(s8 c);",
-  "sceKernelUart4SendCharFix": "void sceKernelUart4SendCharFix(s8 arg0);",
+  "sceKernelUart4SendCharFix": "#if FW_VERSION == 150\ns32 sceKernelUart4SendCharFix(s8 arg0);\n#else\nvoid sceKernelUart4SendCharFix(s8 arg0);\n#endif",
   "sceKernelUart4SetBps": "s32 sceKernelUart4SetBps(s32 bps);"
  },
  "types": {
