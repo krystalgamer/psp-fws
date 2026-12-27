@@ -576,7 +576,6 @@ done:
     return error;
 }
 
-#if FW_VERSION == 100
 union mbuf_pkthdr_bpf {
     struct {
         struct ifnet *rcvif;
@@ -655,10 +654,8 @@ bad:
     sceNetMFreem(m);
     return error;
 }
+
 #undef MPKTHDR_BPF
-#else
-INCLUDE_ASM("nonmatchings/pspnet_bpf", bpfwrite);
-#endif
 
 s32 bpfioctl(s32 minor, u32 cmd, void *addr) {
     struct bpf_d *d = &D_0000BC14[minor];
@@ -1832,7 +1829,6 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 struct SceNetIfEvData {
     u32 unk0;
     u32 unk4;
@@ -2007,11 +2003,7 @@ s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
     }
     return error;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_bpf", func_000064CC);
-#endif
 
-#if FW_VERSION == 100
 static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
     s32 handled;
 
@@ -2108,11 +2100,6 @@ s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
     _sce_pspnet_splunlock(s);
     return 0x7E;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006654);
-
-INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006844);
-#endif
 
 char *func_000069D4(const u8 *ap)
 {
@@ -2262,7 +2249,6 @@ s32 _sce_pspnet_stop_of_adhoc_module_in_if_ethersubr_core(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 struct ether_header {
     u8 ether_dhost[6];
     u8 ether_shost[6];
@@ -2349,9 +2335,6 @@ void ether_input(struct ifnet *ifp, struct mbuf *m) {
     }
     _sce_pspnet_splunlock(s);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_bpf", ether_input);
-#endif
 
 s32 func_00007020(void *a0, void *a1, void *a2, void *a3) {
     if (D_0000B3D4 > 0)
@@ -3178,6 +3161,7 @@ done:
     putc(pp, 0x201);
     return count;
 }
+
 #undef va_arg
 #undef UARG
 #undef SARG

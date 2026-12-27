@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
     s32 s;
     struct ifqueue *ifq;
@@ -284,7 +284,7 @@ void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FA70);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten) {
     struct llinfo_arp *la;
     struct sockaddr_dl *sdl;
@@ -334,7 +334,7 @@ s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 152
 s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten) {
     struct llinfo_arp *la;
     struct sockaddr_dl *sdl;
@@ -375,7 +375,7 @@ s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct 
                               &((struct sockaddr_in *)dst)->sin_addr, LLADDR(ifp->if_sadl));
             else {
                 rt->rt_flags |= 0x8;
-                rt->rt_rmx.rmx_expire += D_0002C748;
+                rt->rt_rmx.rmx_expire += D_0002E548;
                 la->la_asked = 0;
             }
         }
@@ -536,7 +536,7 @@ reply:
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FED8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void *func_0001044C(struct in_addr *addr, s32 create, s32 proxy) {
     struct rtentry *rt;
 
@@ -567,7 +567,7 @@ void *func_0001044C(struct in_addr *addr, s32 create, s32 proxy) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void *func_0001044C(struct in_addr *addr, s32 create, s32 proxy) {
     struct rtentry *rt;
 
@@ -809,13 +809,15 @@ void func_00010B98(void) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010874);
+INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_control);
+#endif
+
+#if FW_VERSION < 201
+s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp);
+void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
 #endif
 
 #if FW_VERSION < 151
-s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp);
-void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
-
 s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
     struct ifreq *ifr = (struct ifreq *)data;
     struct in_ifaddr *ia = (struct in_ifaddr *)0;
@@ -1053,7 +1055,7 @@ void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp){
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011968);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 static __inline void in_prefixlen2mask(u8 *p, s32 len){
     s32 i;
 
@@ -1212,8 +1214,6 @@ s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct i
         return 0x5F;
     }
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0001184C);
 #endif
 
 #if FW_VERSION >= 282
@@ -1235,7 +1235,7 @@ void func_00011D04(u8 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000119FC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* expanded in place like in in_purgeaddr(); separate from the global in_socktrim()/in_setmaxmtu() below */
 static __inline void in_socktrim_i(struct sockaddr_in *ap) {
     char *cplim = (char *)&ap->sin_addr;
@@ -1248,6 +1248,7 @@ static __inline void in_socktrim_i(struct sockaddr_in *ap) {
             break;
         }
 }
+
 static __inline void in_setmaxmtu_i(void) {
     struct in_ifaddr *ia;
     struct ifnet *ifp;
@@ -1264,7 +1265,9 @@ static __inline void in_setmaxmtu_i(void) {
     if (maxmtu)
         in_maxmtu = maxmtu;
 }
+#endif
 
+#if FW_VERSION < 151
 s32 func_00011DC8(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *sin, s32 scrub)
 {
 	u32 i = sin->sin_addr.s_addr;

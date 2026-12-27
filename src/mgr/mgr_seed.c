@@ -4,7 +4,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 s32 sceMgrInitSeed(MgrSeed *seed) {
     u8 *leaf = (u8 *)func_000013C8();
     u32 *key = (u32 *)func_00001420();
@@ -40,8 +40,9 @@ end:
     sceMgrUnLock();
     return ret;
 }
+#endif
 
-#if FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrRandom(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s2;
@@ -54,7 +55,9 @@ s32 sceMgrRandom(s32 arg0, s32 arg1) {
     }
     return var_s2;
 }
-#else
+#endif
+
+#if FW_VERSION >= 340
 s32 sceMgrRandom(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
     s32 var_s2;
@@ -69,6 +72,7 @@ s32 sceMgrRandom(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
+#if FW_VERSION >= 151
 s32 func_00002934(u64 *out, u64 *seed) {
     s32 ret;
 
@@ -87,8 +91,9 @@ s32 func_00002934(u64 *out, u64 *seed) {
     }
     return ret;
 }
+#endif
 
-#if FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrCreateKc(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -117,7 +122,9 @@ s32 sceMgrCreateKc(s32 arg0, s32 arg1) {
     }
     return var_s1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 340
 s32 sceMgrCreateKc(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -148,6 +155,7 @@ s32 sceMgrCreateKc(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
+#if FW_VERSION >= 151
 s32 sceMgrEncryptKcWithKse(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -232,7 +240,6 @@ s32 sceMgrDecryptKc(s32 arg0, s32 arg1, s32 arg2) {
     return var_s2;
 }
 
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrEncryptKicv);
 
 s32 sceMgrDecryptKicv(s32 arg0, s32 arg1, s32 arg2) {
@@ -266,7 +273,7 @@ s32 sceMgrDecryptKicv(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrGenerateKb(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -310,7 +317,7 @@ s32 sceMgrGenerateKb(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 sceMgrGenerateICV(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
     s32 var_s5;
@@ -323,8 +330,9 @@ s32 sceMgrGenerateICV(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return var_s5;
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00002F84(u32 *mac, void *src, u32 *iv, u32 size, s32 keyReg) {
     s32 ret;
 
@@ -376,10 +384,13 @@ s32 func_00002F84(u32 *mac, void *src, u32 *iv, u32 size, s32 keyReg) {
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00002F84);
 #endif
 
+#if FW_VERSION >= 151
 s32 func_0000310C(u64 *dst, u64 *src, s32 count, u32 cmd) {
     s32 ret;
 
@@ -429,7 +440,7 @@ s32 func_000031C8(u32 *dst, u64 *src, s32 count, u32 cmd) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrDecryptWithKbCBC(s32 arg0, s32 arg1, s32 *arg2, u32 arg3, s32 arg4) {
     s32 *var_v1;
     s32 var_a7;
@@ -575,8 +586,7 @@ void sceMgrGenerateMACWithKseCBC(s32 arg0, s32 arg1, M2C_UNK *arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000341C(u64 *dst, u64 *src, u32 *iv, u32 size, s32 keyReg, u32 *key, s32 op) {
     s32 ret;
     const u16 *tbl;
@@ -635,11 +645,13 @@ unlock:
     sceMgrUnLock();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_0000341C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceMgrGenerateMAC1d(u64 *a, u64 *b, s32 c, u64 *d, u64 *e) {
     u64 tmp;
     u64 *p1;
@@ -706,10 +718,13 @@ unlock:
     sceMgrUnLock();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrGenerateMAC1d);
 #endif
 
+#if FW_VERSION >= 151
 s32 sceMgrStartSession(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -749,7 +764,7 @@ s32 func_000038D0(u32 *arg0, u32 *arg1) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00003934);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00003578);
 #endif
 
@@ -757,7 +772,7 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00003578);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_0000391C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 sceMgrGenerateKse(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_s3;
@@ -794,8 +809,7 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00003BA8);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00003B90);
 #endif
 
-#if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceMgrDecryptEKB(s32 arg0, u8 *ekb, s32 size) {
     MgrId16 key;
     u32 depth;
@@ -831,11 +845,13 @@ s32 sceMgrDecryptEKB(s32 arg0, u8 *ekb, s32 size) {
     sceMgrUnLock();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrDecryptEKB);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceMgr_driver_B434A376(void *out, u32 outSize, u8 *ekb, s32 size) {
     u32 depth;
     u32 count;
@@ -878,12 +894,13 @@ s32 sceMgr_driver_B434A376(void *out, u32 outSize, u8 *ekb, s32 size) {
     sceMgrUnLock();
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed", sceMgr_driver_B434A376);
-#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/mgr_seed", sceMgr_driver_B434A376);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrDecryptLocalEKB(s32 arg0, u8 *ekb) {
     MgrId16 *id = (MgrId16 *)func_000013E8();
     u32 key[4];
@@ -929,7 +946,7 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00004130);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_000042E4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 func_00003BFC(s32 arg0, MgrId16 *id, u8 *ekb, MgrId16 *key, u32 *mac) {
     u32 tmp[4];
     u32 zero[4];
@@ -981,7 +998,7 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00004070);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004224);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_0000439C(u32 *a, u32 *b) {
     s32 ret = func_00000708(a, 0x1500);
 
@@ -998,7 +1015,7 @@ s32 func_0000439C(u32 *a, u32 *b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00003E08(u32 *key) {
     s32 ret;
 
@@ -1026,7 +1043,7 @@ s32 func_00004410(u32 *key) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00004460(u32 *p, s32 count) {
     s32 i;
     s32 ret;
@@ -1052,7 +1069,7 @@ s32 func_00004460(u32 *p, s32 count) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004460);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_000044DC(u32 *a0, u32 a1) {
     u32 buf[2];
     s32 ret;
@@ -1148,7 +1165,7 @@ INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrAesEcbDecrypt);
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrAesEcbEncrypt);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_000057CC(s32 err) {
     switch (err) {
     case 0x80220086:
@@ -1164,8 +1181,9 @@ s32 func_000057CC(s32 err) {
     }
     return (err < 0) ? err : 0;
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00005834(s32 err) {
     s32 ret;
 
@@ -1224,10 +1242,13 @@ s32 func_00005834(s32 err) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00005834);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_000059BC(s32 err) {
     switch (err) {
     case 0x80220086:
@@ -1238,8 +1259,9 @@ s32 func_000059BC(s32 err) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00004180(MgrMsInfo *info, s32 *out) {
     s32 wp;
     s32 pro;
@@ -1303,10 +1325,13 @@ close_fd:
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004180);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00005B88(void) {
     if (g_mgrMsCtrl.fd >= 0) {
         sceIoClose(g_mgrMsCtrl.fd);
@@ -1314,8 +1339,9 @@ s32 func_00005B88(void) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00004358(MgrMsInfo *info) {
     s32 sp0;
     u32 sp4;
@@ -1393,10 +1419,13 @@ end:
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004358);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrMSGetMediaType(s32 arg0) {
     s32 ret = func_00006030();
     u32 st;
@@ -1439,7 +1468,7 @@ INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000B020);
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004558);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 340
+#if (FW_VERSION >= 151 && FW_VERSION < 250) || FW_VERSION >= 340
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AEE0);
 
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AEF0);
@@ -1682,7 +1711,7 @@ s32 func_00005E30(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AFA0);
 
 s32 sceMgrMSInit(void) {
@@ -1721,7 +1750,7 @@ s32 sceMgrMSReset(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 void func_00005F7C(void) {
     func_00005B88();
     if (g_mgrMsCtrl.sema > 0) {
@@ -1744,7 +1773,7 @@ void func_00005F7C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 sceMgrMSEnd(void) {
     s32 ret = func_00006030();
 
@@ -1761,7 +1790,7 @@ s32 sceMgrMSEnd(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00006030(void) {
     s32 ret = sceKernelWaitSema(g_mgrMsCtrl.sema, 1, NULL);
 
@@ -1792,7 +1821,7 @@ s32 func_00006030(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_0000608C(void) {
     sceKernelSignalSema(D_0000955C, 1);
     return 0;
@@ -1809,7 +1838,7 @@ s32 func_000060B4(s32 fd, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00006104(s32 fd) {
     return (-((sceMScmHCLastStatus() & 0x300) == 0) & 0x7FAFE000) - 0x7FAFE000;
 }
@@ -1850,7 +1879,7 @@ s32 func_00006104(s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_00006134(s32 fd, s32 tpc, u8 *buf, s32 size) {
     s32 (*xfer)(s32, u8 *, s32, s32) = sceMScmWriteDataPIO;
     u8 st;
@@ -1917,8 +1946,9 @@ s32 func_00006300(s32 arg0) {
     }
     return (buf[0] << 8) | buf[1];
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006340(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     s32 ret;
     s32 rem = size;
@@ -1943,11 +1973,13 @@ s32 func_00006340(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006340);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006408(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     s32 ret;
     s32 rem = size;
@@ -1975,10 +2007,13 @@ s32 func_00006408(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006408);
 #endif
 
+#if FW_VERSION >= 151
 s32 func_000064EC(s32 arg0, s32 arg1) {
     s32 ret = sceMScmWriteMSReg(arg0, 0x11, 6, arg1, 1, -1);
 
@@ -1987,8 +2022,9 @@ s32 func_000064EC(s32 arg0, s32 arg1) {
     }
     return ret;
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006528(s32 arg0, s32 cmd) {
     u8 status;
     u8 reg[1];
@@ -2011,10 +2047,13 @@ s32 func_00006528(s32 arg0, s32 cmd) {
         return (s32)0x80505001;
     return func_000057CC(ret);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006528);
 #endif
 
+#if FW_VERSION >= 151
 s32 func_000065FC(s32 arg0, u8 *buf, s32 count) {
     s32 i;
     s32 ret;
@@ -2091,8 +2130,9 @@ s32 func_0000684C(s32 fd) {
 
     return sceIoIoctl(fd, 0x0211D019, &arg, 4, NULL, 0);
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006884(s32 fd, s32 flags) {
     s32 tmp;
     s32 state;
@@ -2145,12 +2185,13 @@ fixup:
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed", func_00006884);
-#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/mgr_seed", func_00006884);
+#endif
+
+#if FW_VERSION == 151
 s32 func_00005194(s32 arg0, s32 arg1) {
     s32 ret;
 
@@ -2191,7 +2232,7 @@ s32 func_000069E0(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_00006A20(s32 fd, s32 blk, u8 *cmd) {
     s32 args[8];
     s32 i;
@@ -2220,8 +2261,9 @@ s32 func_00006A20(s32 fd, s32 blk, u8 *cmd) {
 end:
     return func_00005834(ret);
 }
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006B3C(s32 fd) {
     s32 out[8];
     u8 buf[0x10];
@@ -2250,16 +2292,17 @@ retry_loop:
     }
     return out[0];
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed", func_00006B3C);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/mgr_seed", func_00006B3C);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00005324);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
     return func_00005834(sceIoIoctl(fd, (mode == 0) ? 0x2125803 : 0x213D020, &mode, 4, (mode != 0) ? buf : buf + 0x1A0, 0x200));
 }
@@ -2269,7 +2312,7 @@ s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006BF0);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_00006C40(s32 fd, s32 arg1, s32 arg2, s32 arg3, u8 *buf) {
     s32 args[8];
     u8 tmp[16];
@@ -2379,7 +2422,7 @@ s32 func_00006EAC(s32 fd, s32 arg1, s32 arg2, s32 arg3, u8 *buf) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_000056C4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3) {
     s32 args[8];
     u8 b;
@@ -2408,8 +2451,7 @@ s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006F90);
 #endif
 
-#if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION == 151
 s32 sceMgrMSMount(void) {
     s32 *info = (s32 *)&g_mgrMsCtrl.info;
     s32 ret;
@@ -2449,11 +2491,13 @@ fail:
     func_0000608C();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSMount);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 151
 s32 sceMgrMSAuth(s32 arg0) {
     union {
         u64 q[2];
@@ -2541,12 +2585,13 @@ fail:
     func_0000608C();
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSAuth);
-#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 152
+INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSAuth);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00007364(s32 arg0, u64 *id, s32 arg2) {
     s32 fd;
     u64 v8;
@@ -2654,7 +2699,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgr_driver_D3A061BE(s32 arg0, s32 arg1)
 {
     u64 leaf[2];
@@ -2715,7 +2760,7 @@ s32 sceMgrMSDeauth(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrMSDeauth(s32 arg0) {
     s32 temp_v0;
     s32 var_s1;
@@ -2753,7 +2798,7 @@ s32 sceMgrMSDeauth(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00007644(s32 arg0) {
     s32 fd;
     s32 val = 100000;
@@ -2778,7 +2823,7 @@ s32 func_00007644(s32 arg0) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00007644);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrMSGetMediaID(s32 arg0, u64 *id) {
     s32 ret = func_00006030();
 
@@ -2803,7 +2848,7 @@ s32 sceMgrMSGetMediaID(s32 arg0, u64 *id) {
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSGetMediaID);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 func_000077A0(s32 fd, u64 *a, u64 *b) {
     u64 buf[3];
     s32 ret = func_000065FC(fd, (u8 *)D_0000AFBC, 4);
@@ -2857,7 +2902,7 @@ s32 func_00007844(s32 fd, u64 *a, u64 *b, u64 *c, s32 flag) {
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AFB8);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AFBC);
 
 INCLUDE_RODATA("nonmatchings/mgr_seed", D_0000AFC0);
@@ -2879,7 +2924,7 @@ s32 func_000078F8(s32 fd, u64 *a, u64 *b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00006100(s32 fd) {
     return func_000065FC(fd, (u8 *)&D_0000AFCC, 4);
 }
@@ -2891,8 +2936,7 @@ s32 func_0000798C(s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000079B0(s32 fd) {
     u8 *page = g_mgrMsCtrl.page;
     s32 *p40 = (s32 *)(page - 0x40);
@@ -2935,12 +2979,13 @@ s32 func_000079B0(s32 fd) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed", func_000079B0);
-#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/mgr_seed", func_000079B0);
+#endif
+
+#if FW_VERSION == 151
 s32 func_00007AD8(s32 fd) {
     u8 *pg = g_mgrMsCtrl.page;
     MgrMsCtrl *ms = &g_mgrMsCtrl;
@@ -3042,7 +3087,7 @@ s32 func_00007AD8(s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00007BAC(s32 fd, s32 *blks, u8 *buf) {
     s32 max = g_mgrMsCtrl.info.unk4;
     s32 ret;
@@ -3082,10 +3127,11 @@ bad:
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00007BAC);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00007C84);
+#endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
     u8 tmp[0x10];
     s32 idx;
@@ -3148,11 +3194,13 @@ s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00007F24);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
     u8 extra[16];
     s32 maxBlk = g_mgrMsCtrl.info.unk4;
@@ -3197,11 +3245,13 @@ next:
 out_ret:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_000080F8);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00008204(s32 fd, s32 a1) {
     s32 saved[2];
     s32 ret;
@@ -3244,10 +3294,13 @@ s32 func_00008204(s32 fd, s32 a1) {
     } while (ret >= 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00008204);
 #endif
 
+#if FW_VERSION >= 151
 s32 func_00008374(s32 fd, s32 blk, s32 page, s32 count) {
     u8 extra[16];
     s32 i;
@@ -3285,5 +3338,4 @@ s32 func_00008460(s32 arg0, s32 arg1, s32 start, s32 step) {
     }
     return 0x80504003;
 }
-#endif
 #endif

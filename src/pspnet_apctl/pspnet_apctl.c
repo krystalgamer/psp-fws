@@ -1021,8 +1021,9 @@ s32 func_000002BC(SceNetApctlCtx *ctx) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000002BC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* lists the ids (1-based scan order) of the infrastructure BSS found by the last scan; *buflen gets the size needed */
+
 s32 func_0000038C(SceNetApctlCtx *ctx, u32 *buflen, SceNetApctlBssId *buf) {
     SceNetApctlBssId *cur;
     SceNetApctlScanEntry *desc;
@@ -1054,7 +1055,9 @@ out:
     *buflen = n * sizeof(SceNetApctlBssId);
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000038C);
 #endif
 
@@ -1132,7 +1135,6 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001550);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION < 151
 s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
     SceNetApctlBssDesc desc;
     u8 ipaddr[16];
@@ -1254,9 +1256,6 @@ s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000050C);
-#endif
 
 s32 func_00000788(SceNetApctlCtx *ctx) {
     SceNetApctlNetParam p;
@@ -1613,7 +1612,9 @@ end:
     sceKernelSignalSema(ctx->sema, 1);
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000B68);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000D60);

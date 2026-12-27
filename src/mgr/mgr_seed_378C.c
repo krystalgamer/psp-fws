@@ -3,7 +3,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceMgrGenerateKse(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_s3;

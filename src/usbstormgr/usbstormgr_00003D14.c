@@ -5,7 +5,7 @@
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00003D14(u32 p)
 {
 	s32 ret = 0;
@@ -32,6 +32,7 @@ s32 func_00003D14(u32 p)
 out:
 	return ret;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00003D88(s32 a0, u8 *seq, u8 *pool, void *a3){
@@ -145,10 +146,13 @@ ok:
 done:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
 #endif
 
+#if FW_VERSION < 151
 s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n) {
     u64 kc;
     u64 iv;
@@ -413,6 +417,7 @@ err1:
 done:
     return ret;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_000047EC(s32 ms, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
@@ -453,10 +458,13 @@ unlock:
 out:
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_000047EC);
 #endif
 
+#if FW_VERSION < 151
 s32 func_00004984(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 tmp[2];

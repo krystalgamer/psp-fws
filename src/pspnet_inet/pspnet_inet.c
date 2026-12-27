@@ -193,7 +193,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelIfaddr);
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000014DC(char **bufp, u32 *lenp);
 
 s32 sceNetConfigFlushRoute(const char *ifname) {
@@ -251,7 +251,7 @@ done:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushRoute);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 #ifndef RT_ROUNDUP
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
@@ -444,7 +444,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceNetConfigFlushArp(const char *ifname) {
     char *buf = NULL;
     u32 needed;
@@ -1216,7 +1216,7 @@ void pffasttimo(void *arg) {
     _sce_pspnet_callout_reset(D_0002CC50, 100 / 5, pffasttimo, NULL);
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 socreate(s32 dom, struct socket **aso, s32 type, s32 proto) {
     struct protosw *prp;
     struct socket *so;
@@ -1356,8 +1356,7 @@ bad:
     return error;
 }
 
-#if FW_VERSION < 282
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct uio {
     void *uio_iov;
     s32 uio_iovcnt;
@@ -1367,7 +1366,9 @@ struct uio {
 s32 _sce_pspnet_uiomove(void *cp, s32 n, struct uio *uio);
 static __inline u32 ulmin_sosend(u32 a, u32 b) { return a < b ? a : b; }
 #define snderr(errno) { error = (errno); _sce_pspnet_splunlock(s); goto release; }
+#endif
 
+#if FW_VERSION < 151
 s32 sosend(struct socket *so, struct mbuf *addr, struct uio *uio, struct mbuf *top, struct mbuf *control, s32 flags) {
     struct mbuf **mp, *m;
     s32 space, len, resid;
@@ -1515,8 +1516,13 @@ out:
         sceNetMFreem(control);
     return error;
 }
+#endif
+
+#if FW_VERSION < 201
 #undef snderr
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 
@@ -1777,16 +1783,17 @@ release:
     _sce_pspnet_splunlock(s);
     return error;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", soreceive);
 #endif
-#else
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002684);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002CAC);
-#endif
-
-#if FW_VERSION < 282
+#else
 void sorflush(struct socket *so) {
     struct sockbuf *sb = &so->so_rcv;
     struct protosw *pr = so->so_proto;
@@ -1806,7 +1813,9 @@ void sorflush(struct socket *so) {
     }
     func_00004A3C(&asb);
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void sorflush(struct socket *so) {
     struct sockbuf *sb = &so->so_rcv;
     struct protosw *pr = so->so_proto;

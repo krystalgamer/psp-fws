@@ -1,11 +1,11 @@
 /* compiler[340]: 1.9.2 */
 /* cflags[340]: -Os -mext */
 /* cflags: -Os */
-/* asflags[100,102,103]: -g */
+/* asflags[100,102,103,151,152]: -g */
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_00006288(MgrMsAuthInfo *out, u64 *a, u64 *b, u64 *c) {
     if (a != NULL)
         out->a = *a;

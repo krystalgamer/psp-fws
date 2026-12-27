@@ -19,7 +19,7 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v103);
 INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v102);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00000000(s32 *out) {
     u32 oldGp;
     s32 ret;
@@ -39,7 +39,9 @@ s32 func_00000000(s32 *out) {
     out[1] = v;
     return ret;
 }
-#elif FW_VERSION > 150
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
 #endif
 
@@ -103,7 +105,7 @@ INCLUDE_RODATA("nonmatchings/mediaman", D_00001328_v351);
 INCLUDE_RODATA("nonmatchings/mediaman", D_00001328_v350);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00000090(s32 unit, const char *drive) {
     s32 opt = 1;
     s32 ret;
@@ -128,11 +130,13 @@ s32 func_00000090(s32 unit, const char *drive) {
     D_00000FD0 = 0;
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
-#elif FW_VERSION > 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mediaman", func_00000090);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
 #endif
 
@@ -224,7 +228,6 @@ s32 func_0000042C(void) {
 
 #if FW_VERSION == 100
 /* 1C60/1CA4 are void(void) in mediaman_1BE8.c; this unit called them with an arg and used v0 */
-
 s32 func_00000000_v100(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
     s32 ef;
     s32 ret;
@@ -385,7 +388,6 @@ err_thread:
 INCLUDE_ASM("nonmatchings/mediaman", func_000002E0);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_000004AC(s32 args, void *argp) {
     u32 bits;
@@ -494,9 +496,10 @@ s32 func_000004AC(s32 args, void *argp) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
 #endif
 
 #if FW_VERSION == 100
@@ -803,6 +806,7 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/mediaman", D_000028FC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000F7C(void) {
@@ -864,9 +868,10 @@ s32 func_00000F7C(void) {
     sceUmdSetDriveStatus(8);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
 #endif
 
 #if FW_VERSION == 100
@@ -1352,11 +1357,11 @@ s32 sceUmdRegisterDeactivateCallBack(void *cb, void *param) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/mediaman", D_00000F5C);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/mediaman", D_00000F7C);
 #endif
 
@@ -1372,7 +1377,7 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterReplaceCallBack);
 INCLUDE_ASM("nonmatchings/mediaman", func_0000090C);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 sceUmdActivate(s32 unit, const char *drive) {
     u32 oldK1;
     s32 ret;
@@ -1387,7 +1392,13 @@ s32 sceUmdActivate(s32 unit, const char *drive) {
     setK1(oldK1);
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceUmdDeactivate(u32 unit, const char *drive) {
     u32 oldK1;
     s32 ret;
@@ -1404,14 +1415,11 @@ s32 sceUmdDeactivate(u32 unit, const char *drive) {
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
-
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-
 s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
