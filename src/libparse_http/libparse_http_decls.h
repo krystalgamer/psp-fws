@@ -19,7 +19,7 @@ typedef unsigned int SceUInt32;
 #define func_00000BD0 strchr
 #endif
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260 || FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 #define func_00000B4C strcpy
 #endif
 
