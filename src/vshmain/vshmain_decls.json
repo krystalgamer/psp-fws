@@ -848,7 +848,9 @@
     "vsh_EBF37120": "s32 vsh_EBF37120(void);",
     "vsh_F1A72B42": "void vsh_F1A72B42(const char *path);",
     "vsh_FD170E9D": "void vsh_FD170E9D(s32 arg0);",
-    "vsh_FDEE4109": "void vsh_FDEE4109(void);"
+    "vsh_FDEE4109": "void vsh_FDEE4109(void);",
+    "func_0000CB1C": "s32 func_0000CB1C(struct Unk_D_0003089C *arg0);",
+    "func_00014A8C": "void func_00014A8C(void);"
   },
   "types": {
     "0_PhModel": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass PhModel : public PhWidget {\npublic:\n    static const char *WidgetType();\n    int SetPatchDivide(int n);\n    void SetCurrentMotion(int motion, float t);\n};\n/* checked downcast of a widget (NULL if it is not a T) */\ntemplate <class T> inline T *WidgetCast(PhWidget *w) {\n    if (w != 0 && w->vIsInherit(T::WidgetType())) {\n        return (T *) w;\n    }\n    return 0;\n}\n}\n}\n#endif",
@@ -977,7 +979,7 @@
     "VmMainC0Item": "typedef struct VmMainC0Item {\n    s32 unk0[4];\n    s32 unk10;\n} VmMainC0Item;",
     "VmMainContent": "#ifdef __cplusplus\n/* the main object's unk70 (0x60 bytes, set up by sceVshCommonGui_35D57A35; real type unknown) */\nstruct VmMainContent;\nvoid sceVshCommonGui_57F57F40(VmMainContent *c);\nstruct VmMainContent : public vsh::ContentInfo {\n    ~VmMainContent() {\n        sceVshCommonGui_57F57F40(this);\n    }\n};\n#endif",
     "VmMainIfaceB8": "/* interface 1 of the main object's unk5C view */\ntypedef struct VmMainIfaceB8 {\n    void *unk0[20];\n    void (*unk50)(void);\n    void (*unk54)(void);\n    s32 (*unk58)(void);\n    s32 (*unk5C)(void);\n} VmMainIfaceB8;",
-    "VmMainIfaceBC": "/* interface 1 of the main object's view */\ntypedef struct VmMainIfaceBC {\n    void (*unk0)(void);\n    void (*unk4)(void);\n    void *unk8[4];\n    void (*unk18)(s32 a);\n    void *unk1C[3];\n#ifdef __cplusplus\n    Str_0000F020 (*unk28)(void);\n#else\n    void *unk28;\n#endif\n    s32 (*unk2C)(s32 a);\n} VmMainIfaceBC;",
+    "VmMainIfaceBC": "/* interface 1 of the main object's view */\ntypedef struct VmMainIfaceBC {\n    void (*unk0)(void);\n    void (*unk4)(void);\n    void *unk8[4];\n    void (*unk18)(s32 a);\n    void (*unk1C)(s32 a);\n    void *unk20[2];\n#ifdef __cplusplus\n    Str_0000F020 (*unk28)(void);\n#else\n    void *unk28;\n#endif\n    s32 (*unk2C)(s32 a);\n} VmMainIfaceBC;",
     "VmMusicIface": "typedef struct VmMusicIface {\n    void *unk0;\n    s32 (*unk4)(void);\n} VmMusicIface;",
     "VmOpeningIface": "/* interface 1 of the opening plugin view */\ntypedef struct VmOpeningIface {\n    void (*unk0)(s32 arg);\n    void (*unk4)(void (*cb)(s32, s32));\n} VmOpeningIface;",
     "VmPafAppear": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\nclass PhText : public PhWidget {\npublic:\n    static const char *WidgetType();\n    void ReleaseSurface();\n};\nclass PhScene : public PhWidget {\npublic:\n    PhWidget *GetCamera(int i) const;\n};\nclass PhAppear {\npublic:\n    static PhSRender *ShadowRender();\n};\nclass PhAppearXmItem {\npublic:\n    static void SetDefaultLabelColor(const vec4 &c);\n};\n}\n}\n#endif",
@@ -1493,6 +1495,8 @@
     "func_00007E94": "extern s32 func_00007E94;",
     "func_0000FC30": "extern M2C_UNK func_0000FC30;",
     "func_00014A8C": "extern M2C_UNK func_00014A8C;",
-    "func_0001FC94": "extern M2C_UNK func_0001FC94;"
+    "func_0001FC94": "extern M2C_UNK func_0001FC94;",
+    "D_00020DB4": "extern s32 D_00020DB4;",
+    "D_00021164": "extern s32 D_00021164;"
   }
 }

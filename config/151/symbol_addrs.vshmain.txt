@@ -1280,3 +1280,9 @@ D_00020EC4_v151 = 0x00020EC4;
 // shared names (tools/add_version.py) end
 _ZN11PageManagerD1Ev = 0x00019D40; // type:func
 _ZN11PageManagerD0Ev = 0x00019D68; // type:func
+D_0001AA4C = 0x00020E78;
+D_0001AA80 = 0x00020EAC;
+D_0001AA84 = 0x00020EB0;
+D_0001AA88 = 0x00020EB4;
+D_0001AA8C = 0x00020EB8;
+D_0001AA90 = 0x00020EBC;

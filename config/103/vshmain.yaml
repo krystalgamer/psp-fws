@@ -55,6 +55,17 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, vshmain]
+      - [0x194C, c, vshmain_b]
+      - [0x24E8, c, vshmain_0049D8]
+      - [0x64B4, c, vshmain_c1]
+      - [0xABF8, c, vshmain_c2]
+      - [0x10684, c, vshmain_c3]
+      - [0x12118, c, vshmain_d]
+      - [0x1222C, c, vshmain_d1]
+      - [0x128C4, c, vshmain_d2]
+      - [0x160C4, c, vshmain_e]
+      - [0x16C58, c, vshmain_pm]
+      - [0x17624, c, vshmain_f]
       - [0x18654, c, vshmain_crtend]
       - { start: 0x186AC, type: asm, name: fini, linker_section: .fini }
       - { start: 0x186C8, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -74,6 +85,16 @@ segments:
       - { start: 0x19BA0, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x19BA4, type: prxpad, order: .rodata }
       - [0x19BA8, .rodata, vshmain]
+      - [0x19E60, .rodata, vshmain_0049D8]
+      - [0x1AA58, .rodata, vshmain_c1]
+      - [0x1B3A0, .rodata, vshmain_c2]
+      - [0x1B8A0, .rodata, vshmain_c3]
+      - [0x1B95C, .rodata, vshmain_d]
+      - [0x1B964, .rodata, vshmain_d1]
+      - [0x1BA3C, .rodata, vshmain_d2]
+      - [0x1C240, .rodata, vshmain_e]
+      - [0x1C58C, .rodata, vshmain_pm]
+      - [0x1C668, .rodata, vshmain_f]
       - { start: 0x1C978, type: prxpad, order: .rodata }
   - name: vshmain_seg1
     type: code

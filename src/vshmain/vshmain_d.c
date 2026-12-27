@@ -1,6 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -45,5 +44,44 @@ s32 func_0001E5E4(VshDims *info) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00011EC0);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00011F18);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00011EC0);
+
+INCLUDE_ASM("nonmatchings/vshmain_d", func_00011F18);
 #endif
