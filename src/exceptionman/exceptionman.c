@@ -3,7 +3,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[150]: -Os -frename-registers */
+/* cflags[150]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 */
 /* cflags[152]: -O2 -frename-registers */
 #include "common.h"
@@ -14,6 +14,14 @@ extern char excVecEnd[];
 #endif
 
 #if FW_VERSION < 150
+#define DEFAULT_EXC_HDLR func_000006F8
+#else
+#define DEFAULT_EXC_HDLR (&func_00000A28)
+extern char func_00000A18[];
+extern char excVec2End[];
+#endif
+
+#if FW_VERSION <= 150
 s32 module_bootstart(void) {
     s32 intr = func_00000A80();
     s32 i;
@@ -28,6 +36,13 @@ s32 module_bootstart(void) {
     func_000004E8();
     asm volatile("ctc0 $0, $25");
     func_000005C0(&ExcepManCB);
+#if FW_VERSION == 150
+    dst = (u32 *)0xBFC01000;
+    src = (u32 *)func_00000A18;
+    end = (u32 *)excVec2End;
+    for (; src < end; src++, dst++)
+        *dst = *src;
+#endif
     dst = (u32 *)0xBFC00000;
     asm volatile("mfc0 %0, $22" : "=r"(v));
     if (v == 1) {
@@ -40,11 +55,135 @@ s32 module_bootstart(void) {
     }
     for (; src < end; src++, dst++)
         *dst = *src;
-    sceKernelRegisterDefaultExceptionHandler((SceExceptionHandler *)func_000006F8);
+    sceKernelRegisterDefaultExceptionHandler((SceExceptionHandler *)DEFAULT_EXC_HDLR);
     func_00000B20();
     func_00000AAC(intr);
     return 0;
 }
+#if FW_VERSION == 150
+s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *ex;
+    SceExceptionHandler *prev;
+    SceExceptionHandler *cur;
+    SceExceptionHandler *next;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prio &= 3;
+    ex = func_000004AC();
+    ex->cb = ((u32)func & ~3) | prio;
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    cur = prev->next;
+    if (cur == NULL)
+        goto found;
+    for (;;) {
+        if ((s32)(cur->cb & 3) >= prio)
+            goto found;
+        next = cur->next;
+        prev = cur;
+        if (next == NULL)
+            break;
+        cur = next;
+    }
+    cur = NULL;
+found:
+    ex->next = cur;
+    prev->next = ex;
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+
+s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptions *cb;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((char *)func == (char *)DEFAULT_EXC_HDLR && (cb = &ExcepManCB, cb->defaultHdlr != NULL)) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    cb = &ExcepManCB;
+    func->next = cb->defaultHdlr;
+    cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+
+s32 sceKernelReleaseExceptionHandler(s32 n, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *prev;
+    SceExceptionHandler *ex;
+    SceExceptionHandler *h;
+    SceExceptionHandler *next;
+
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    ex = prev->next;
+    if (ex == NULL)
+        goto notfound;
+    for (;;) {
+        h = (SceExceptionHandler *)(ex->cb & ~3);
+        if (h == func)
+            goto found;
+        next = ex->next;
+        prev = ex;
+        if (next == NULL)
+            goto notfound;
+        ex = next;
+    }
+notfound:
+    func_00000AAC(intr);
+    return 0x80020033;
+found:
+    {
+        SceExceptionHandler *next2 = ex->next;
+        h->next = NULL;
+        prev->next = next2;
+    }
+    func_00000570(ex);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+
+s32 sceKernelReleaseDefaultExceptionHandler(SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    u8 *actual = (u8 *)func + 8;
+    SceExceptionHandler *ex;
+
+    if ((char *)func != (char *)DEFAULT_EXC_HDLR) {
+        ex = (SceExceptionHandler *)&ExcepManCB.defaultHdlr;
+        while (ex->next != NULL) {
+            if ((u8 *)ex->next == actual)
+                goto found;
+            ex = (SceExceptionHandler *)((u8 *)ex->next - 8);
+        }
+    }
+    func_00000AAC(intr);
+    return 0x80020033;
+found:
+    ex->next = ((SceExceptionHandler *)(actual - 8))->next;
+    ((SceExceptionHandler *)(actual - 8))->next = NULL;
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+#endif
 #else
 INCLUDE_ASM("nonmatchings/exceptionman", module_bootstart);
 
@@ -375,7 +514,15 @@ void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION >= 201
+#if FW_VERSION == 150
+s32 sceKernelGetActiveDefaultExceptionHandler(void) {
+    if ((void *)ExcepManCB.defaultHdlr != (void *)DEFAULT_EXC_HDLR)
+        return (s32)ExcepManCB.defaultHdlr;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelGetActiveDefaultExceptionHandler);
 #endif
 
@@ -435,7 +582,7 @@ s32 func_00000B0C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000B14);
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION <= 152
 s32 func_00000B20(void) {
     s32 intr = func_00000A80();
     s32 i;
@@ -468,7 +615,7 @@ s32 sceKernelRegisterNmiHandler(u32 no, void *func) {
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterNmiHandler);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION <= 152
 s32 sceKernelReleaseNmiHandler(u32 nmino) {
     s32 ret = 0;
     s32 intr;
