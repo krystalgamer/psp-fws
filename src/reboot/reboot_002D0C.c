@@ -206,8 +206,7 @@ char *strchr(const char *s, s32 c) {
     return NULL;
 }
 
-#if FW_VERSION == 100
-s32 func_00002144(const char *s1, const char *s2, s32 n) {
+s32 strncmp(const char *s1, const char *s2, s32 n) {
     if (s1 == NULL || s2 == NULL) {
         if (s1 == s2)
             return 0;
@@ -221,22 +220,6 @@ s32 func_00002144(const char *s1, const char *s2, s32 n) {
     }
     return (n < 0) ? 0 : *s1 - *(s2 - 1);
 }
-#else
-s32 func_0000311C(const char *s1, const char *s2, s32 n) {
-    if (s1 == NULL || s2 == NULL) {
-        if (s1 == s2)
-            return 0;
-        return (s1 == NULL) ? -1 : 1;
-    }
-    n--;
-    while (n >= 0 && *s1 == *s2++) {
-        if (*s1++ == 0)
-            return 0;
-        n--;
-    }
-    return (n < 0) ? 0 : *s1 - *(s2 - 1);
-}
-#endif
 
 char *strncpy(char *dst, const char *src, s32 n) {
     char *d = dst;

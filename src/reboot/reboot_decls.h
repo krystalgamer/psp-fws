@@ -84,10 +84,6 @@ struct FatDirEntry {
 #define func_00001F84 strcmp
 #endif
 
-#if FW_VERSION == 100
-#define func_00002144 strncmp
-#endif
-
 typedef struct UFatUnit UFatUnit;
 /* FAT volume (unit), 1.00: 0x274 bytes, array at D_0000D608, count D_0000D604 */
 struct UFatUnit {
@@ -519,7 +515,6 @@ extern UFatUnit *D_00017340; /* unit array */
 extern UFatNode *D_00017344; /* open nodes: first */
 extern UFatNode *D_00017348; /* open nodes: last */
 extern UFatNode *D_0001734C; /* free nodes */
-#if FW_VERSION == 100
 extern s32 D_00014A28;
 extern s32 D_00014A2C;
 extern UFatUnit *D_00014EE8; /* start of the work area */
@@ -528,7 +523,6 @@ extern UFatBuf *D_00014F08; /* sector buffers: start of the array */
 extern UFatBuf *D_00014F0C; /* sector buffers: end of the array */
 extern u8 D_00015018[]; /* usbfat work area: units, nodes, buffer headers, sector data */
 extern UFatBuf *D_00017350; /* sector buffers: first of the list */
-#endif
 extern char D_000155A8[];
 extern char D_000155D4[];
 void func_00010550(LFlashDev *dev, MbrSector *mbr, s32 single);
