@@ -11,24 +11,44 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00008DB8(void)
 {
     func_00002C90(0);
     if (func_00001D54() > 0) {
-        func_0000DBB0("page_disconnecting_apnet", 200.0f);
+        func_0000DBB0("page_disconnecting_apnet", NETCONF_FADE_MS);
     } else {
         func_00001C4C(0x80110406);
-        func_0000D92C(200.0f);
+        func_0000D92C(NETCONF_FADE_MS);
     }
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
+#endif
+
+#if FW_VERSION < 150
 void func_00008E18(paf::PhWidget *w)
 {
     func_00002C90(0);
@@ -37,10 +57,12 @@ void func_00008E18(paf::PhWidget *w)
         vsh::BusyIcon_Inc();
         w->SetInterval(1, 1000.0f, func_00008EA8, 0);
     } else {
-        func_0000DBB0(D_0001D858, 200.0f);
+        func_0000DBB0(D_0001D858, NETCONF_FADE_MS);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     s32 bits = func_00004484(0xC);
@@ -50,20 +72,26 @@ void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         if (bits & 4) {
-            func_0000DBB0(D_0001D870, 200.0f);
+            func_0000DBB0(D_0001D870, NETCONF_FADE_MS);
         } else {
-            func_0000DBB0(D_0001D858, 200.0f);
+            func_0000DBB0(D_0001D858, NETCONF_FADE_MS);
         }
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008EA8);
+#endif
+
+#if FW_VERSION < 150
 void func_00008F48(void) {
     func_00002C90(0);
     if (func_00003980() > 0) {
-        func_0000DBB0((const char *) &D_0001D884, 200.0f);
+        func_0000DBB0((const char *) &D_0001D884, NETCONF_FADE_MS);
     } else {
         func_00001C4C(0x80110406);
-        func_0000D92C(200.0f);
+        func_0000D92C(NETCONF_FADE_MS);
     }
 }
 
@@ -75,10 +103,12 @@ void func_00008FA8(paf::PhWidget *w)
         vsh::BusyIcon_Inc();
         w->SetInterval(1, 1000.0f, func_00009038, 0);
     } else {
-        func_0000DBB0(D_0001D858, 200.0f);
+        func_0000DBB0(D_0001D858, NETCONF_FADE_MS);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     s32 state = func_00000CE4(9);
@@ -88,22 +118,28 @@ void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         if (state == 1) {
-            func_0000DBB0(D_0001D870, 200.0f);
+            func_0000DBB0(D_0001D870, NETCONF_FADE_MS);
         } else {
-            func_0000DBB0(D_0001D858, 200.0f);
+            func_0000DBB0(D_0001D858, NETCONF_FADE_MS);
         }
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00009038);
+#endif
+
+#if FW_VERSION < 150
 void func_000090D8(void) {
     func_000060D4();
     func_00001C4C(0);
-    func_0000D92C(200.0f);
+    func_0000D92C(NETCONF_FADE_MS);
 }
 
 void func_00009110(void) {
     func_000060D4();
     func_00001C4C(0x80110483);
-    func_0000D92C(200.0f);
+    func_0000D92C(NETCONF_FADE_MS);
 }
 #endif

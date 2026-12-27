@@ -269,7 +269,7 @@ typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
 /* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
 class OskWidget : public paf::PhWidget {
 public:
-#if FW_VERSION != 100
+#if FW_VERSION >= 150
     const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
     u8 unk008[0x1D0 - 8];
     paf::PhWidget *unk1D0;  /* +0x1D0 */
@@ -634,51 +634,51 @@ extern const char D_0000C008[];
 extern const char D_0000C010[];
 extern const char D_0000C020[];
 extern const char D_0000C02C[];
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C03C[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C050[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C064[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C070[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C07C[];
 #endif
 extern const char D_0000C08C[];
 extern const char D_0000C09C[];
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0AC[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0B8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0CC[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0D8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0E4[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C0F4[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C100[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C110[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C118[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_0000C128[];
 #endif
 extern const char D_0000C138[];
@@ -711,7 +711,7 @@ extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern OskKeyChars *D_0000F05C[6];
 extern s32 D_0000F0A0;
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 150
 class Elem_0000F0B0 {
 public:
     Elem_0000F0B0() {}
@@ -792,7 +792,7 @@ extern s8 D_0000F2A1;
 extern s32 D_0000F2A4;
 extern s8 D_0000F2A8;
 extern s8 D_0000F2A9;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_0000F2AC;
 #endif
 extern paf::PhWidget *D_0000F2B0;
@@ -837,31 +837,31 @@ extern const char D_00011894[];
 extern const char D_000118A0[];
 extern const char D_000118AC[];
 extern const char D_000118B4[];
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_000118D8[];
 extern const char D_000120F4[];
 #endif
 extern const char D_000118E8[];
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_000118F4;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_00011908;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_00011914;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_00011920;
 #endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern M2C_UNK D_00011F64;
 #endif
 extern const char D_000120FC[];
@@ -943,7 +943,7 @@ s32 func_00000338(OskInputBox *arg0, s32 arg1);
 void func_00000368(void);
 void func_0000038C(void);
 void func_000003A8(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 u8 func_000003D8(void);
 #endif
 void func_000003E4(void);
@@ -963,7 +963,7 @@ void func_000010D8(void);
 void func_000010E4(void);
 void func_00001154(void);
 void func_00001188(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00001194(void);
 #endif
 void func_00001244(void);
@@ -973,7 +973,7 @@ void func_000015B0(void);
 #ifdef __cplusplus
 void func_00001CF8(paf::PhWidget *root);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000017EC(void);
 #endif
 #if FW_VERSION < 150
@@ -1017,7 +1017,7 @@ void func_0000326C(s32 arg0);
 #ifdef __cplusplus
 void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000338C(void);
 #endif
 void func_000034C0(void);
@@ -1037,7 +1037,7 @@ void func_000040E8(s32 arg0, s32 arg1);
 void func_00004118(s32 arg0, s32 page, s32 a, s32 b, s32 c);
 s32 func_000047B8(void);
 s32 func_00004880(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000048D8(void);
 #else
 s32 func_000048D8(void);
@@ -1061,7 +1061,7 @@ s32 func_00005244(s32, s32);
 void func_00005364(void);
 void func_0000536C(void);
 void func_0000538C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000053DC(s32);
 #endif
 void func_000053E8(void);
@@ -1089,7 +1089,7 @@ M2C_UNK func_00006134(...);
 void func_00006318(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
 void func_00006344(void);
 void func_00006384(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000063F0(OskInputBox *arg0);
 #endif
 #ifdef __cplusplus
@@ -1333,7 +1333,7 @@ OskIme *scePaf_B9383A25(const void *funcs);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #ifdef __cplusplus
 /* copy len characters of the text from pos into out */
 s32 scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
@@ -1342,7 +1342,7 @@ s32 scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 #endif
 s32 scePaf_D6CDB3BB(const void *src, u16 *dst, s32 n);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void scePaf_F93D4E1F(OskIme *ime);
 #else
 M2C_UNK scePaf_F93D4E1F(s32);

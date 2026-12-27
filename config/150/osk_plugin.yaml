@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, osk_plugin]
+      - [0x669C, c, osk_plugin_0053AC]
       - [0xC0D0, c, osk_plugin_crtend]
       - [0xC128, c, osk_plugin___extendsfdf2]
       - [0xC174, c, osk_plugin_addsub_df]
@@ -87,6 +88,7 @@ segments:
       - { start: 0xDAB0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xDAB4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xDAB8, .rodata, osk_plugin]
+      - [0xE868, .rodata, osk_plugin_0053AC]
       - [0xF370, .rodata, osk_plugin_x010D44]
       - { start: 0xF388, type: prxpad, order: .rodata }
   - name: osk_plugin_seg1

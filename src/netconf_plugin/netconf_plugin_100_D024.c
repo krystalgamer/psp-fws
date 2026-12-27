@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000D024(const char *page, s32 mode) {
     if (D_000131C0 == 0 || page == 0) {
         return -1;
@@ -124,7 +124,9 @@ void func_0000D31C(f32 time)
         w->KillTimerCB(0x1000003);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 class NetconfPageIter {
 public:
     NetconfPageEntry *p;
@@ -164,7 +166,13 @@ void func_0000D3B4(NetconfFade *f, void *cb)
     }
     root->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D3B4);
+#endif
+
+#if FW_VERSION == 100
 void func_0000D5B4(NetconfFade *f, void *cb)
 {
     if (D_000131C4.count == 0) {
@@ -189,7 +197,13 @@ void func_0000D5B4(NetconfFade *f, void *cb)
         p->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D5B4);
+#endif
+
+#if FW_VERSION < 150
 void func_0000D7E0(void *arg)
 {
     if (D_000131C4.count != 0) {
@@ -328,7 +342,33 @@ void func_0000DDA8(const vec4 &color, float time) {
     D_000131E0.elapsed = 0.0f;
     func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
+
+void func_0000DEB8(void) {
+    func_0000DE28(1, 0xFFFF);
+}
+
+void func_0000DED8(void) {
+    func_0000DE28(0, 0xFFFF);
+}
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
+
+void func_0000DEB8(void) {
+    func_0000DE28(1, 0xFFFF);
+}
+
+void func_0000DED8(void) {
+    func_0000DE28(0, 0xFFFF);
+}
+#endif
+
+#if FW_VERSION == 100
 /* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
    constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
    func_0000DEB8/func_0000DED8 from .ctors/.dtors) */
