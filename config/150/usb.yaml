@@ -53,6 +53,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, usb]
+      - [0x73CC, c, usb_100_7354]
+      - [0x7594, c, usb_100_751C]
       - { start: 0x8AFC, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x8C8C, type: prxpad, order: .text }
       - { start: 0x8C90, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +67,8 @@ segments:
       - { start: 0x8DC8, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x8FC8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x9090, .rodata, usb]
+      - [0x9F98, .rodata, usb_100_7354]
+      - [0xA020, .rodata, usb_100_751C]
       - { start: 0xA8FC, type: prxpad, order: .rodata }
   - name: usb_seg1
     type: code

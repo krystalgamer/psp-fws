@@ -185,3 +185,6 @@ D_00009664_v150 = 0x00009664; // rom:0x96E4
 D_00009A20_v150 = 0x00009A20; // rom:0x9AA0
 // shared names (tools/add_version.py) end
 g_usbbdRegistered = 0x0000AE80;
+D_0000A9FC = 0x0000AA0C;
+D_0000AA3C = 0x0000AA4C;
+D_0000ACC0 = 0x0000AD00;
