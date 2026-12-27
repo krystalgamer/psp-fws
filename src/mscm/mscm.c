@@ -790,7 +790,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmRegisterCLDM(SceMScmCLDMInfo *info) {
     void *tmp;
     void *argsCopy = NULL;
@@ -885,7 +885,7 @@ err_args:
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLDM);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmUnRegisterCLDM(SceMScmCLDMInfo *info) {
     SceMScmCLDM *head;
     SceMScmCLDM *cur;

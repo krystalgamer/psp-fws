@@ -5,7 +5,7 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 __asm__(".section .rodata.cst4,\"a\",@progbits\n.previous");
 #endif
 

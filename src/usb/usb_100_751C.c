@@ -86,7 +86,7 @@ s32 func_000076B4(void) {
         sceKernelEnableIntr(0x3A);
         sceKernelEnableIntr(0x3B);
         if (g_usbbd.actState == 0x200) {
-#if FW_VERSION == 100
+#if FW_VERSION < 150
             sceSysregUsbClkEnable(1);
 #else
             sceSysregUsbClkEnable(9);

@@ -1057,7 +1057,6 @@ void func_000017AC(void) {
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 s32 sceUmdSetActivateData(s32 unit, const char *str) {
     s32 intr;
 
@@ -1069,9 +1068,6 @@ s32 sceUmdSetActivateData(s32 unit, const char *str) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdSetActivateData);
-#endif
 
 s32 sceUmdSetDeactivateData(s32 arg0, s32 arg1) {
     s32 var_v1;

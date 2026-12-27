@@ -83,7 +83,7 @@ typedef struct {
     void *fsConf;       /* 0x1C */
 } UsbStorDriverDesc;
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern void *D_00002A64;
 s32 func_00001758(u32 timeout);
 s32 func_00001908(u32 timeout);

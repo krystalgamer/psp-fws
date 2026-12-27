@@ -1086,7 +1086,7 @@ done2:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSelect);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline s32 ffs_sel(s32 mask) {
     s32 bit;
     if (mask == 0)

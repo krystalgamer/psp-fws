@@ -1350,7 +1350,7 @@ extern M2C_UNK func_00003F08;
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
 void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
 s32 func_000010E0(SceSize args, void *argp);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* LED blink patterns */
 extern u32 D_00013700[5];
 extern u32 D_00013714[5];

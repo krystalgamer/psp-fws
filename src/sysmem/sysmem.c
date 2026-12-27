@@ -1949,7 +1949,7 @@ s32 sceKernelSizeLockMemoryBlock(SceUID id) {
     resumeIntr(oldIntr);
     return 0;
 }
-#elif FW_VERSION == 100
+#elif FW_VERSION < 150
 s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryBlock *memBlock;

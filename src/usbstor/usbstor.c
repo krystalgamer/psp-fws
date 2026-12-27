@@ -127,7 +127,7 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002598);
 INCLUDE_RODATA("nonmatchings/usbstor", D_000025C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.sendReq;
@@ -173,7 +173,7 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
     }
     return sent;
 }
-#elif FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorSendData);
 #endif
 

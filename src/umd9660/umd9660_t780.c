@@ -236,7 +236,7 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
         ret = func_000036C4(drive, indata, outdata);
         break;
     case 0x1F000A3:
-#if FW_VERSION == 100
+#if FW_VERSION < 150
         umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42D, 0x438, 0x437, 0x3CB, 0x3CC));
         umd9660Assert(outlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42E, 0x439, 0x438, 0x3CC, 0x3CD));
         ret = func_00003A74(drive, *(s32 *)outdata);
@@ -1578,7 +1578,7 @@ s32 func_0000420C(void) {
     if (sceKernelDipswAll() & 0x10000) {
         return sceUmd9660_driver_F42C0AEE();
     }
-#if FW_VERSION == 100
+#if FW_VERSION < 150
     return sceUmdMan_driver_E192C10A()->unk70;
 #else
     return sceUmdMan_driver_E192C10A()->unk74;

@@ -338,7 +338,7 @@ s32 sceNetConfigGetRouteInfo(s32 *lenp, void *out) {
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #ifndef RT_ROUNDUP
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
@@ -398,7 +398,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
     struct {
         struct rt_msghdr rtm;
@@ -500,7 +500,7 @@ done:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct ifnet *_sce_pspnet_ifplookup_index(u32 index);
 
 typedef struct SceNetArpInfo {
@@ -1520,7 +1520,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 soreceive(struct socket *so, struct mbuf **paddr, struct uio *uio, struct mbuf **mp0, struct mbuf **controlp, s32 *flagsp) {
     struct mbuf *m, **mp;
     s32 flags, len, error, s, offset;

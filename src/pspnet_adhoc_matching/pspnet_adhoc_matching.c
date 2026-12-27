@@ -2566,7 +2566,7 @@ s32 _sce_pspnet_adhoc_matching_pool_maxalloc(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct AmCtx2858 {
     struct AmCtx2858 *next;
     s32 id;
@@ -2630,7 +2630,7 @@ got_id:
     D_00003DC8 = (s32)ctx;
     return id;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002858);
 #else
 void func_00003178(void *arg0) {

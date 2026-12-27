@@ -187,7 +187,7 @@ typedef struct {
     u8 hwResetVector[0x1000]; /* 0x4000, copy of 0xBFC00000 */
     s32 pllOutSelect; /* 0x5000 */
     s32 powerDownCounter; /* 0x5004 */
-#if FW_VERSION == 100
+#if FW_VERSION < 150
     ScePowerResumeInfo resumeInfo; /* 0x5008 */
 #elif FW_VERSION == 102 || FW_VERSION == 103
     u8 resumeInfo[0x78]; /* 0x5008, ScePowerResumeInfo (size word first) */

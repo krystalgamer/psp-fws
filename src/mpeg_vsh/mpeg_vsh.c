@@ -2094,7 +2094,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004694);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000047A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr){
     MpegSys *sys = mp->sys;
     SceMpegAuInfo auInfo;
@@ -2188,7 +2188,7 @@ s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_D4DD6E75);
 #endif
 
@@ -2857,7 +2857,7 @@ s32 sceMpegQueryAtracEsSize(SceMpeg *mp, s32 *esSize, s32 *outSize){
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
     s32 i;
     for (i = 0; i < count; i++) {
@@ -2878,7 +2878,7 @@ s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 

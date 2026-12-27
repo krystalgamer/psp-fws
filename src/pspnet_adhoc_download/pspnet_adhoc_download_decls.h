@@ -45,7 +45,7 @@ extern SceDlCtx *D_00002394;
 extern s32 D_000023C0;
 extern SceDlCtx *D_000023C4;
 extern s32 D_000023C8;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern SceDlCtx D_00002398;
 extern SceDlCtx D_000023D0;
 s32 func_00002150(u32 size);
@@ -76,7 +76,7 @@ extern s32 D_00002904;
 extern void *D_00003D64;
 extern s32 D_00003D90;
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 M2C_UNK D_00003BEC();
 #endif
 s32 *func_00000A9C(AdhocDlQueue *arg0);
@@ -92,7 +92,7 @@ void func_00002118(void);
 void func_000021C4(void *arg0);
 s32 module_start(void);
 s32 module_stop(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 #endif
 s32 sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);
