@@ -751,7 +751,7 @@ s32 func_00006F34(s8 *opt, SceNetDhcpLease *l)
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s8 *func_00006FC8(void *pkt, s32 len, s8 tag)
 {
     u32 overload = 0;
@@ -881,7 +881,7 @@ s32 func_000070E8(void *pkt, s32 len, enum overload area, u32 *overload)
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000070E8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 /* the first option of the given kind in one option area, or NULL */
 s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload)
 {
@@ -1020,7 +1020,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 /* type: 3 selecting, 5 renewing, 6 rebinding (the client states) */
 s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
     u16 hw[8];
@@ -1121,8 +1121,6 @@ s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
     }
     return 0x80410586;
 }
-#elif FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005678);
 #endif
 
 #if FW_VERSION < 150
@@ -1299,7 +1297,7 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000060AC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
 
 s32 func_0000643C(SceNetDhcpCtx *dc) {
@@ -1368,7 +1366,7 @@ s32 func_0000643C(SceNetDhcpCtx *dc) {
     tx->bootp->options[off] = 0xFF;
     func_00008300(dc, tx, 0, 0xFFFFFFFF);
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#elif FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000643C);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);
@@ -1538,7 +1536,7 @@ err_init:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 /* the PPPoE client thread: brings the link up, polls it and reports events (1 up, 2 down, 3 error) */
 s32 func_00006D34(SceSize args, void *argp) {
     s32 ret = 0;
@@ -1659,7 +1657,7 @@ down:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_000070FC(void) {
     struct {
         char ifname[16];

@@ -3082,9 +3082,13 @@ s32 func_0000095C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", func_0000095C);
+s32 vshKernelLoadExecBufferPlain0(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferPlain0(size, buf, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferPlain);
+s32 vshKernelLoadExecBufferPlain(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferPlain(size, buf, param);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -3334,7 +3338,9 @@ s32 vshKernelExitVSHVSH(void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelExitVSHVSH);
+s32 vshKernelExitVSHVSH(void *param) {
+    return sceKernelExitVSHVSH(param);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

@@ -4391,7 +4391,7 @@ s32 sceNetAdhoc_lib_2CA12790(SceNetAdhocStat *out) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 void ptpTerm(void) {
     SceNetAdhocPtpPcb *pcb;
     SceNetAdhocPtpPcb *child;
@@ -4419,7 +4419,7 @@ void ptpTerm(void) {
         ptpDetach(pcb->desc);
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 300
+#elif FW_VERSION >= 152 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpTerm);
 #endif
 

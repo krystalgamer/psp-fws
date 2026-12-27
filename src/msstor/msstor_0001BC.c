@@ -262,7 +262,7 @@ s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 typedef struct {
     u32 addr;
     u32 size;

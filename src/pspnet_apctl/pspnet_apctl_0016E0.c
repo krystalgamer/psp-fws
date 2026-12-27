@@ -3681,7 +3681,6 @@ u32 func_00004270(SceNetInAddrPacked *addr) {
     return __builtin_allegrex_wsbw(0xFFFFFF00);
 }
 
-#if FW_VERSION < 150
 s32 func_000042D0(SceNetDhcpCtx *dc)
 {
     SceNetInAddrPacked dns1;
@@ -3736,9 +3735,6 @@ s32 func_000042D0(SceNetDhcpCtx *dc)
     dc->curRoute = route.s_addr;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000042D0);
-#endif
 #endif
 
 #if FW_VERSION < 282
