@@ -984,7 +984,11 @@ void func_0000FD04(PfFile *fp);
 PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 s32 func_00010238(char *path, s32 attr_i, s32 rec_i);
+#if FW_VERSION == 100
+s32 func_00010A64(PfDirCursor *cur);
+#else
 s32 func_00010A64(s32);
+#endif
 void func_00010BB0(u16 *date, u16 *time);
 s32 func_00011318(s32);
 void func_000113C4(s32 arg0);

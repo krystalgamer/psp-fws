@@ -340,7 +340,301 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A8F8);
 #endif
 
 #if FW_VERSION < 260 || FW_VERSION == 271
+#if FW_VERSION == 100
+/* splits a path: the last component goes to D_00027CCC / D_00027B98, the directory part to D_000276FC, and D_00027C98 gets the 8.3 form
+   and what kind of name it is. 0, or 0x16 (EINVAL) */
+s32 func_000057CC(char *path) {
+    s32 done;
+    s32 extLen;
+    s32 hasSpace;
+    s32 i;
+    s32 driveType; /* 0 = "\dir", 1 = "A:", 2 = "A:dir", 3 = "A:\dir", 5 = "dir" */
+    s32 state; /* 0 = before a component, 1 = in the name, 2 = in the extension */
+    s32 err;
+    s32 nameLen;
+    s32 compLen;
+    s32 dotCount;
+    s32 inSjis; /* the last character was the first half of a Shift-JIS character */
+    s32 dirLen;
+    s32 len; /* length of the path, later the length of what is already in D_000276FC */
+    s32 extraLen;
+    char *src = path;
+    char *p;
+    s32 c;
+
+    D_00027C98.attr = 0;
+    len = func_00004E68((s8 *)src);
+    p = src;
+    if (len == 0) {
+        return 0x16;
+    }
+    {
+        char *q = p + len - 1;
+
+        while (len > 0) {
+            if (*q != '.') {
+                break;
+            }
+            *q = '\0';
+            q--;
+            len--;
+        }
+    }
+    func_0000793C(D_000276FC, 0, 0x104);
+    driveType = 0;
+    c = func_00004BBC(src[0]);
+    if ((u8)c == 'A' && src[1] == ':') {
+        if (src[2] == '\0') {
+            driveType = 1;
+        } else {
+            driveType = 2;
+            if (src[2] == '\\' || src[2] == '/') {
+                driveType = 3;
+                src[2] = '\\';
+            }
+        }
+        D_00019E0C = c;
+    } else {
+        D_00019E0C = D_000193F8;
+        if (src[0] != '\\' && src[0] != '/') {
+            driveType = 5;
+        }
+    }
+    func_0000793C(D_00027C98.name, ' ', 8);
+    func_0000793C(D_00027C98.ext, ' ', 3);
+    state = 0;
+    inSjis = 0;
+    err = 0;
+    nameLen = 0;
+    done = 0;
+    compLen = 0;
+    dotCount = 0;
+    extLen = 0;
+    hasSpace = 0;
+    for (i = 0; i < 0x105; i++, p++) {
+        s8 ch;
+
+        if (i == 0 && driveType != 0) {
+            if (driveType == 1) {
+                src[2] = '\\';
+                src[3] = '\0';
+                i = 3;
+                p += 2;
+            } else {
+                if (driveType == 2 || driveType == 3) {
+                    i = driveType;
+                    p += driveType;
+                }
+                state = 1;
+            }
+        }
+        ch = *p;
+        switch (ch) {
+        case ' ':
+            hasSpace = 1;
+            /* fallthrough */
+        case '.':
+            if (nameLen == 0 || compLen == dotCount) {
+                D_00027CCC[compLen] = ch;
+                nameLen++;
+                compLen++;
+            } else if (state == 0 || nameLen >= 0x100) {
+                err = 0x16;
+            } else {
+                D_00027CCC[compLen] = ch;
+                compLen++;
+                if (state == 2) {
+                    extLen = 4;
+                } else {
+                    state = 2;
+                }
+            }
+            dotCount++;
+            break;
+        case '\0':
+            if (dotCount == compLen) {
+                err = 0x16;
+                break;
+            }
+            if ((i == 1 && nameLen == 0) || ((driveType == 1 || driveType == 3) && i == 3)) {
+                D_00027C98.attr = 0x10;
+            }
+            if ((state == 1 && nameLen == 0) || (state == 2 && extLen == 0)) {
+                err = 0x16;
+            }
+            if (compLen >= 0x100) {
+                return 0x16;
+            }
+            D_00027CCC[compLen] = '\0';
+            done = 1;
+            break;
+        case '/':
+        case '\\':
+            if (inSjis == 1) {
+                goto normal_char;
+            }
+            dotCount = 0;
+            if ((state == 1 && nameLen == 0) || (state == 2 && extLen == 0)) {
+                err = 0x16;
+            }
+            nameLen = 0;
+            state = 1;
+            compLen = 0;
+            extLen = 0;
+            hasSpace = 0;
+            *p = '\\';
+            break;
+        default:
+        normal_char:
+            if (func_000060D4(ch) == -1 && inSjis != 1) {
+                err = 0x16;
+                break;
+            }
+            if (state == 1) {
+                if (ch == (s8)0xE5 && nameLen == 0) {
+                    ch = 5; /* a first byte 0xE5 marks a deleted entry */
+                }
+                D_00027CCC[compLen] = ch;
+                compLen++;
+                nameLen++;
+            }
+            if (state == 2) {
+                D_00027CCC[compLen] = ch;
+                compLen++;
+                extLen++;
+            }
+            if (inSjis != 0) {
+                inSjis = 0;
+            } else {
+                inSjis = func_0000A7C0((const u8 *)p);
+            }
+            break;
+        }
+        if (done != 0 || err != 0) {
+            break;
+        }
+    }
+    if (err != 0) {
+        return err;
+    }
+    if (compLen >= 0x100) {
+        return 0x16;
+    }
+    dirLen = i - compLen;
+    if ((s8)D_00027CCC[0] == ' ') {
+        return 0x16;
+    }
+    D_00027C98.kind = 0;
+    if (nameLen < 9 && extLen < 4 && compLen - 1 <= nameLen + extLen && hasSpace == 0) {
+        s32 flags = 0;
+
+        func_00007718(D_00027C98.name, D_00027CCC, nameLen);
+        func_00007718(D_00027C98.ext, D_00027CCC + nameLen + 1, extLen);
+        for (i = 0; i < 8; i++) {
+            if (func_0000A7C0((const u8 *)&D_00027C98.name[i]) != 0) {
+                i++;
+            } else {
+                u8 uc = D_00027C98.name[i];
+
+                if (uc < 0x7B) {
+                    s8 up = func_00004BBC((s8)uc);
+
+                    if (D_00027C98.name[i] != up) {
+                        D_00027C98.name[i] = up;
+                        flags |= 1;
+                    }
+                    if (up == '=' || up == '[' || up == ']' || up == ';' || up == '+' || up == ',') {
+                        D_00027C98.name[i] = '_';
+                        flags |= 2;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            if (func_0000A7C0((const u8 *)&D_00027C98.ext[i]) != 0) {
+                i++;
+            } else {
+                u8 uc = D_00027C98.ext[i];
+
+                if (uc < 0x7B) {
+                    s8 up = func_00004BBC((s8)uc);
+
+                    if (D_00027C98.ext[i] != up) {
+                        D_00027C98.ext[i] = up;
+                        flags |= 1;
+                    }
+                    if (up == '=' || up == '[' || up == ']' || up == ';' || up == '+' || up == ',') {
+                        D_00027C98.ext[i] = '_';
+                        flags |= 2;
+                    }
+                }
+            }
+        }
+        if (flags == 0) {
+            if (D_00027C98.name[0] != '.') {
+                func_0000793C(D_00027CCC, 0, 0xFF);
+            }
+        }
+        if (flags & 1) {
+            if (D_00027C98.name[0] != '.') {
+                D_00027C98.kind = 1;
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            if (D_00027C98.name[i] != '.') {
+                break;
+            }
+        }
+        if (i != 0) {
+            for (len = 0; i < 8; i++, len++) {
+                D_00027C98.name[len] = D_00027C98.name[i];
+            }
+        }
+    }
+    len = 0;
+    extraLen = 0;
+    if (driveType == 0) {
+        dirLen += 2;
+    } else if (driveType == 2) {
+        src += 2;
+        D_000276FC[0] = '\\';
+        len = 1;
+        extraLen = 1;
+    } else if (driveType != 5) {
+        src += 2;
+    }
+    if (driveType == 5) {
+        s32 cwdLen = func_00004E68((s8 *)D_00027804);
+
+        func_00007718(D_000276FC, D_00027804, cwdLen);
+        len = func_00004E68((s8 *)D_000276FC);
+        if (D_00019E1C == 0) {
+            if (len + dirLen + compLen + 2 >= 0x104) {
+                return 0x16;
+            }
+        }
+    } else {
+        if (D_00019E1C == 0) {
+            if (dirLen + extraLen + compLen >= 0x104) {
+                return 0x16;
+            }
+        }
+        dirLen -= 2;
+    }
+    if (D_00019E1C == 2) {
+        if (len + dirLen + 2 >= 0x104) {
+            return 0x16;
+        }
+    }
+    func_00007718(D_000276FC + len, src, dirLen);
+    func_000056FC(D_000276FC + len);
+    func_00007718(D_00027B98, D_00027CCC, 0x100);
+    func_000056FC(D_00027B98);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000057CC);
+#endif
 #endif
 
 #if FW_VERSION == 260
