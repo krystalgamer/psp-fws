@@ -102,7 +102,7 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_0000354C);
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003560);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 sceUsbstorGetString(s32 id, void *buf, s32 len);
 extern s32 sceUsbstorSendData(void *buf, s32 len, s32 timeout);
 extern s32 func_00000CC8(u8 *cmd, void *arg2);
@@ -168,7 +168,12 @@ s32 func_00000180(s32 arg0, u8 *cmd, void *arg2) {
         return (sceUsbstorSendData(p, 8, 1000000) < 0) ? -1 : 0;
     }
     case 0x2A:
+#if FW_VERSION == 100
         return func_000014CC(cmd, arg2);
+#else
+        ret = func_000014CC(cmd, arg2);
+        goto check_err;
+#endif
     case 0x5A:
         return func_000013F0(cmd, arg2);
     case 0xFC: {
@@ -202,17 +207,31 @@ s32 func_00000180(s32 arg0, u8 *cmd, void *arg2) {
             ret = func_0000137C(arg2);
             break;
         default:
+#if FW_VERSION == 100
             ret = -3;
             break;
+#else
+            return -3;
+#endif
         }
+#if FW_VERSION != 100
+check_err:
+#endif
         if (ret == -1) {
-            s32 intr = sceKernelCpuSuspendIntr();
+            s32 intr;
+#if FW_VERSION != 100
+            func_00000108();
+#endif
+            intr = sceKernelCpuSuspendIntr();
             if ((D_00001F20.flags & 0x10) && (s32)D_00001F20.unk0[0] > 0) {
                 sceKernelSetEventFlag(D_00001F20.evf, 4);
             }
             D_00001F20.flags &= ~0x1E;
             D_00001F20.status = 2;
             sceKernelCpuResumeIntr(intr);
+#if FW_VERSION != 100
+            func_0000005C();
+#endif
         }
         return ret;
     }
@@ -249,7 +268,7 @@ s32 func_00000530(u32 ev)
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000530);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern char D_00001B70[];
 extern char D_00001B90[];
 extern char D_00001BB4[];
@@ -261,6 +280,7 @@ s32 func_000005B8(void)
 {
     void *p;
 
+#if FW_VERSION == 100
     D_00001F20.flags = 0;
     D_00001F20.unk0[1] = 0;
     D_00001F20.unk0[2] = 0;
@@ -269,6 +289,20 @@ s32 func_000005B8(void)
     D_00001F02 = 0;
     D_00001F20.unk0[0] = 0;
     D_00001F20.status = 2;
+#else
+    D_00001F02 = 0;
+    D_00001F20.notifyEvf = -1;
+    D_00001F20.status = 2;
+    D_00001F20.unk0[1] = 0;
+    D_00001F20.unk0[2] = 0;
+    D_00001F20.unk0[3] = 0;
+    D_00001F20.unk0[4] = 0;
+    D_00001F20.flags = 0;
+    D_00001F20.state = 0;
+    D_00001F20.arg1 = 0;
+    D_00001F20.arg0 = 0;
+    D_00001F20.unk0[0] = 0;
+#endif
     D_00001F20.fpl = sceKernelCreateFpl("SceUsbstorBoot", 1, 0, 0x240, 1, NULL);
     if (D_00001F20.fpl < 0) {
         Kprintf(D_00001BD8, D_00001B60);
@@ -289,7 +323,11 @@ s32 func_000005B8(void)
         Kprintf(D_00001B90, D_00001B60);
         goto delfpl;
     }
+#if FW_VERSION == 100
     D_00001F20.thread = sceKernelCreateThread("SceUsbstorBoot", (void *)func_00001754, 0x29, 0x400, 0x200000, NULL);
+#else
+    D_00001F20.thread = sceKernelCreateThread("SceUsbstorBoot", (void *)func_00001754, 0x70, 0x400, 0x200000, NULL);
+#endif
     if (D_00001F20.thread <= 0) {
         Kprintf(D_00001B70, D_00001B60);
         goto delevf;
@@ -320,13 +358,17 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BB4);
 
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BD8);
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000007B0);
 #else
 s32 func_000007B0(void) {
     static const char str1[] = "%serror - cannot delete thread\n";
     static const char str2[] = "%serror - cannot delete event flag\n";
     static const char str3[] = "%serror - cannot delete fpl\n";
+#if FW_VERSION != 100
+    func_00000108();
+    func_0000005C();
+#endif
     if (sceKernelTerminateDeleteThread(D_00001F20.thread) < 0) {
         Kprintf((s32 *) str1, &D_00001B60);
     }
@@ -356,6 +398,7 @@ s32 sceUsbstorBootSetCapacity(u32 size)
     return 0;
 }
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetLoadAddr);
 #endif
@@ -921,4 +964,5 @@ void func_000030B4(s32 arg0) {
 void func_000030DC(s32 arg0) {
     sceNpDrmDecActivation(arg0, (s32) &D_00003D90);
 }
+#endif
 #endif
