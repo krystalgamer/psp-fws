@@ -84,6 +84,7 @@ modules; multi-TU modules (paf, pafmini, pspnet_apctl, …) are not supported ye
 .venv/bin/python tools/auto_decomp.py <ver> <module>   # keep only exact m2c matches (full build verified)
 .venv/bin/python tools/try_variants.py <function> <variants.py>   # score source variants
 .venv/bin/python tools/permuter_setup.py <function>  # then run tmp/permuter (decomp-permuter)
+.venv/bin/python tools/carry_cpp_tu.py <mod> <dst> <tu> [--apply]  # carry a clean C++ TU to another FW version
 ```
 
 Per-module compiler flags live in a comment in the C file: `/* compiler: 1.3.1 */`
