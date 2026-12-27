@@ -156,3 +156,4 @@ module_bootstart = 0x00000050; // type:func
 IsKernelOnlyModulePartition = 0x00000614; // type:func
 IsUserModulePartition = 0x000006BC; // type:func
 shrink_file_block = 0x00000518; // type:func
+sceKernelSuspendThread = 0x0000479C; // type:func

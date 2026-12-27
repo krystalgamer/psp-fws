@@ -2,14 +2,13 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102]: -O2 -fno-builtin -fno-rerun-loop-opt */
-/* cflags[103]: -O2 -fno-builtin */
+/* cflags[100,102,103]: -O2 -fno-builtin -fno-rerun-loop-opt */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "modulemgr_decls.h"
 #include "k1.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelRebootBeforeForUser(void *arg) {
     u8 argCopy[16];
     SceKernelThreadOptParam opt;
