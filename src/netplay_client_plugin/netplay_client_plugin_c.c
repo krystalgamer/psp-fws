@@ -4,13 +4,17 @@
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000029F8(VMap *m) {
     func_00002D4C(m);
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_00002A14
+#endif
 
+#if FW_VERSION < 201
 VMapVal &VMap::operator[](const VStr &key) {
     VMapIter it = func_00002D68(this, key);
     if (it == End()) {
@@ -19,7 +23,9 @@ VMapVal &VMap::operator[](const VStr &key) {
     }
     return it.node->kv.val;
 }
+#endif
 
+#if FW_VERSION == 100
 VStr &VStr::Assign(const char *s) {
     s32 n;
 
@@ -123,6 +129,205 @@ VStr &VStr::Assign(const char *s, s32 n) {
     this->len = 0;
     return *this;
 }
+#endif
+
+#if FW_VERSION == 152
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 150
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 103
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 102
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 100
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 152
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s) {
+    Str_00003E08 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_000047C8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00003E08(s);
+    }
+    a->count++;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00002CC4);
+
+void func_00002D4C(VMap *m) {
+    m->Clear();
+}
+
+VMapIter func_00002D68(VMap *m, const VStr &key) {
+    return VMapIter(func_000031B0(m, key));
+}
+
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
@@ -154,7 +359,276 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
+#endif
 
+#if FW_VERSION == 150
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s) {
+    Str_00003E08 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_000047C8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00003E08(s);
+    }
+    a->count++;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00002CC4);
+
+void func_00002D4C(VMap *m) {
+    m->Clear();
+}
+
+VMapIter func_00002D68(VMap *m, const VStr &key) {
+    return VMapIter(func_000031B0(m, key));
+}
+
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 103
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s) {
+    Str_00003E08 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_000047C8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00003E08(s);
+    }
+    a->count++;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00002CC4);
+
+void func_00002D4C(VMap *m) {
+    m->Clear();
+}
+
+VMapIter func_00002D68(VMap *m, const VStr &key) {
+    return VMapIter(func_000031B0(m, key));
+}
+
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 102
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s) {
+    Str_00003E08 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_000047C8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00003E08(s);
+    }
+    a->count++;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00002CC4);
+
+void func_00002D4C(VMap *m) {
+    m->Clear();
+}
+
+VMapIter func_00002D68(VMap *m, const VStr &key) {
+    return VMapIter(func_000031B0(m, key));
+}
+
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#endif
+
+#if FW_VERSION < 201
 void func_000047C8(StrArr_00003E08 *a, s32 n) {
     if (a->data == 0) {
         a->data = (Str_00003E08 *) sce_paf_private_malloc2(n * sizeof(Str_00003E08));
@@ -205,7 +679,33 @@ void VMap::Clear() {
     this->root = NULL;
     this->count = 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000031B0);
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00003280);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000031B0);
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00003280);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000031B0);
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00003280);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000031B0);
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00003280);
+#endif
+
+#if FW_VERSION == 100
 // symbol: func_000031B0
 
 VMapNode *VMap::FindNode(const VStr &key) {
@@ -273,7 +773,9 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     }
     return n;
 }
+#endif
 
+#if FW_VERSION < 201
 void *func_000034B8(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -297,4 +799,52 @@ void *func_000034B8(void **arg0) {
     }
     return var_v0;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000034F0);
+
+void func_00003664(NcpPageMgr *arg0) {
+    arg0->unk0 = 0;
+    arg0->view = 0;
+    arg0->unk8 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004C08);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000034F0);
+
+void func_00003664(NcpPageMgr *arg0) {
+    arg0->unk0 = 0;
+    arg0->view = 0;
+    arg0->unk8 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004C08);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000034F0);
+
+void func_00003664(NcpPageMgr *arg0) {
+    arg0->unk0 = 0;
+    arg0->view = 0;
+    arg0->unk8 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004C08);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000034F0);
+
+void func_00003664(NcpPageMgr *arg0) {
+    arg0->unk0 = 0;
+    arg0->view = 0;
+    arg0->unk8 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004C08);
 #endif

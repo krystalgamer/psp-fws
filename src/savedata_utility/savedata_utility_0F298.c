@@ -1,6 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[150,152,250,260,102,103]: -Os -ffunction-sections */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[250,260]: -Os -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -17,11 +17,13 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk4C = 0;
     arg0->unk40 = 0;
 }
+#endif
 
 #if FW_VERSION == 100
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
+
 void SuJobCtx::ClearItems(s32 arg1) {
     M133It t[3];
     M133N *n;
@@ -50,16 +52,19 @@ void SuJobCtx::ClearItems(s32 arg1) {
     unk3C = arg1;
     unk4C = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000166A4);
 #endif
 
+#if FW_VERSION < 250
 void func_0000F38C(void *arg0, s32 arg1) {
     ((SuUtil38_M32 *)arg0)->unk3C = arg1;
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
 {
     Class_00025160 *p = new Class_0001FC80(o->owner, c);
@@ -83,7 +88,7 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016734);
 #endif
 
@@ -91,6 +96,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016734);
 s32 func_0000F480(void) {
     return 1;
 }
+#endif
 
 #if FW_VERSION == 100
 struct Obj_16830 {
@@ -142,12 +148,13 @@ s32 Obj_16830::Seek(s32 pos) {
     self->f08 = pos;
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
+#endif
+
+#if FW_VERSION < 201
 void func_0000F5E0(Class_00025348 *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
@@ -156,7 +163,7 @@ void func_0000F5E0(Class_00025348 *o)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F5E0);
 #endif
 
@@ -168,14 +175,14 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC18);
 INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000169EC(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00016E94, (void *) arg0);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000169EC);
 #endif
 
@@ -185,6 +192,7 @@ void func_00016A44(s32 arg0, s32 arg1) {
         func_00016E94(arg1, 0, 0, arg0);
     }
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00016A78(Class_00025348 *o, s32 idx) {
@@ -212,9 +220,10 @@ s32 func_00016A78(Class_00025348 *o, s32 idx) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 #endif
 
 #if FW_VERSION == 100
@@ -244,7 +253,7 @@ s32 func_0000F7E8(Class_00025348 *o, s32 idx)
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F7E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
 {
     SuListItem *r = 0;
@@ -261,9 +270,11 @@ SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
 
 s32 func_0000F968(SuStateObj *arg0) {

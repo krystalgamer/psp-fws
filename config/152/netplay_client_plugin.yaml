@@ -55,6 +55,10 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netplay_client_plugin]
+      - [0x550, c, netplay_client_plugin_b]
+      - [0x2D74, c, netplay_client_plugin_c]
+      - [0x3A3C, c, netplay_client_plugin_003664]
+      - [0x5898, c, netplay_client_plugin_pmbase]
       - [0x58FC, c, netplay_client_plugin_crtend]
       - { start: 0x5954, type: asm, name: fini, linker_section: .fini }
       - { start: 0x5970, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -74,6 +78,8 @@ segments:
       - { start: 0x6278, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x627C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x6280, .rodata, netplay_client_plugin]
+      - [0x66EC, .rodata, netplay_client_plugin_b]
+      - [0x6A90, .rodata, netplay_client_plugin_003664]
       - [0x6D10, .rodata, netplay_client_plugin_crtend]
       - { start: 0x6D68, type: prxpad, order: .rodata }
   - name: netplay_client_plugin_seg1

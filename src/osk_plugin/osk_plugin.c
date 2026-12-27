@@ -2617,9 +2617,7 @@ void func_000013F4(s32 arg)
     }
     D_0000F178 = 0;
 }
-#endif
 
-#if FW_VERSION < 150
 extern const char D_0000C03C[];
 extern const char D_0000C050[];
 extern const char D_0000C0B8[];
@@ -2645,9 +2643,7 @@ static inline void ShowWidget(const char *name, bool show) {
         w->UpdateCameras();
     }
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_000015B0(void) {
     ShowWidget(D_0000C03C, false);
     ShowWidget(D_0000C050, false);
@@ -4105,7 +4101,7 @@ void func_00004A18(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" void func_00004AE8(u32 idx, u8 ok) {
     if (idx >= D_0000F168->dataCount) {
         return;
@@ -4133,7 +4129,7 @@ extern "C" void func_00004AE8(u32 idx, u8 ok) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004AE8);
 #endif
 
@@ -4200,7 +4196,7 @@ void func_00004DE0(s32 arg0, s32 show)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 u16 *func_00004F50(u16 *dst, const u16 *src, s32 n)
 {
     u16 *d;
@@ -4221,7 +4217,7 @@ u16 *func_00004F50(u16 *dst, const u16 *src, s32 n)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004F50);
 #endif
 
@@ -4260,7 +4256,7 @@ void func_0000503C(void)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000515C(void)
 {
     if (D_0000F334 != 0) {
@@ -4272,7 +4268,7 @@ void func_0000515C(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
 #endif
 
