@@ -189,8 +189,25 @@ typedef union {
 } SceWlanBusCmd;
 
 typedef struct {
-    u32 w[10];
+    u32 unk0;
+    u8 unk4;
+    u8 channel;                 /* 0x05 */
+    u8 ssid[32];                /* 0x06 may hold '*' */
+    u8 pad26[2];
 } SceWlanWakeUp;
+
+/* background scan request for the wake-up network (command 0x204) */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 channel;                /* 0x08 */
+    u32 anySsid;                /* 0x0C the SSID holds a '*' */
+    u8 ssid[32];                /* 0x10 */
+    u32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 unk3C;
+} SceWlanWakeScan;
 
 /* scan result entry */
 typedef struct {
@@ -1115,16 +1132,22 @@ typedef struct {
     SceWlanBytes8 unk58; /* 0x58..0x5F */
 } SceWlanBssParam;
 
+/* an enum in the original: stores to it do not alias the u32 fields */
+typedef enum {
+    SCE_WLAN_CFG_MODE_0 = 0,
+    SCE_WLAN_CFG_MODE_1 = 1
+} SceWlanCfgMode;
+
 typedef struct {
     u32 bssidLo;      /* 0x00 */
     u16 bssidHi;      /* 0x04 */
     u8 ssid[32];      /* 0x06 */
     u8 pad26[2];
-    u32 unk28;        /* 0x28 */
+    SceWlanCfgMode unk28; /* 0x28 */
     u32 unk2C;        /* 0x2C */
     u32 unk30;        /* 0x30 */
     u8 pad34[8];
-    u32 unk3C;        /* 0x3C */
+    SceWlanCfgMode unk3C; /* 0x3C */
     u8 unk40;         /* 0x40 */
     u8 pad41[7];
     u16 unk48;        /* 0x48 */

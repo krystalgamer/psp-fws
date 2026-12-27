@@ -2932,7 +2932,83 @@ INCLUDE_ASM("nonmatchings/wlan", func_000033A0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION < 103
+s32 func_00003180(SceWlanSoftc *sc, s32 mode) {
+    SceWlanMac *mac = sc->mac;
+
+    if (sceSysconGetWlanPowerStatus() == 0) {
+        func_00000330(sc);
+        return 0;
+    }
+    if (!(sc->flags & 0x80)) {
+        func_00009348(sc->mac, 1);
+    }
+    if (((sc->flags >> 14) & 1) && mode == 0) {
+        SceWlanWakeScan req;
+        s32 i;
+
+        req.unk0 = 1;
+        req.unk4 = D_0002A038.unk4 > 0;
+        req.anySsid = 0;
+        req.unk30 = 100;
+        req.unk34 = 300;
+        req.unk38 = 600;
+        req.unk3C = 10;
+        req.channel = D_0002A038.channel;
+        for (i = 0; i < 32; i++) {
+            if (D_0002A038.ssid[i] == '*') {
+                req.anySsid = 1;
+            }
+        }
+        __builtin_memcpy(req.ssid, D_0002A038.ssid, 32);
+        if (!(sc->flags & 1)) {
+            sc->flags &= ~1;
+        }
+        if (!(sc->flags & 8)) {
+            SceWlanAdhocCfg *cfg = func_0000840C(sc, sizeof(SceWlanAdhocCfg));
+            s32 ret;
+
+            memset(cfg, 0, sizeof(SceWlanAdhocCfg));
+            cfg->unk2C = 100;
+            cfg->unk3C = SCE_WLAN_CFG_MODE_1;
+            cfg->unk30 = 0;
+            cfg->unk28 = SCE_WLAN_CFG_MODE_0;
+            cfg->unk40 = req.channel;
+            cfg->unk48 = 0;
+            cfg->unk4C = 0;
+            cfg->b0 = 0;
+            cfg->b1 = 1;
+            cfg->b2 = 0;
+            cfg->b3 = 0;
+            cfg->b4 = 0;
+            cfg->b5 = 0;
+            cfg->b6 = 0;
+            cfg->b7 = 0;
+            sc->flags |= 4;
+            ret = func_0000A98C(sc->mac, 7, cfg);
+            if (ret == 0) {
+                sc->flags |= 8;
+            }
+            sc->flags &= ~4;
+            func_000067B8(sc, cfg);
+            if (ret != 0) {
+                return 0;
+            }
+        }
+        func_0000A98C(sc->mac, 0x204, &req);
+        return 0;
+    }
+    if (mode == 0 && (sc->flags & 0x80)) {
+        func_00009284(mac, 0);
+    }
+    func_00006D74(mac);
+    sc->flags &= ~0x80;
+    func_00000330(sc);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00003180);
+#endif
 #endif
 
 #if FW_VERSION == 103
