@@ -1508,7 +1508,7 @@ void func_000027EC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMgrInitSeed(MgrSeed *seed) {
     u8 *leaf = (u8 *)func_000013C8();
     u32 *key = (u32 *)func_00001420();

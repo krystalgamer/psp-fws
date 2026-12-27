@@ -398,7 +398,11 @@ s32 sceMgrMSGetLocalEKB(s32 arg0, s32 buf, s32 size);
 s32 sceMgrMSGetMediaID(s32 arg0, u64 *id);
 s32 sceMgrMSGetMediaType(s32 arg0);
 s32 sceMgrMSInit(void);
+#if FW_VERSION == 100
 s32 sceMgrMSInvalidateICV(s32 arg0);
+#else
+s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag);
+#endif
 s32 sceMgrMSMount(void);
 s32 sceMgrMSReadIBD(s32 arg0, u8 page, s32 arg2, s32 arg3);
 s32 sceMgrMSReadPoolPage(s32 arg0, u8 *buf, s32 pool);
