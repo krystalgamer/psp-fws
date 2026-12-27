@@ -26,7 +26,7 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 #if FW_VERSION >= 103
 static inline s32 i2cWaitSema(void) {
     if (D_000015B0.pollingMode == 0)
@@ -408,11 +408,11 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
 }
 #endif
 
-#if FW_VERSION > 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmit);
 #endif
 
-#if FW_VERSION > 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterReceive);
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmitReceive);
@@ -734,7 +734,7 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION <= 152
 s32 func_000011B0(s32 ev, char *name, void *param, s32 *result) {
     switch (ev) {
     case 0x4004:
@@ -754,7 +754,7 @@ s32 func_000011B0(s32 ev, char *name, void *param, s32 *result) {
     }
     return 0;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 201
+#elif FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/i2c", func_000011B0);
 #endif
 

@@ -6,7 +6,7 @@
 #include "common.h"
 #include "gpio_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 static inline s32 gpio_get_mode(u32 port) {
     if (D_00000E80.portMode & (1 << port))
         return 0;
@@ -57,7 +57,7 @@ s32 sceGpioSetPortMode(u32 port, s32 mode) {
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetPortMode);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 sceGpioGetPortMode(u32 port) {
     if (port >= 32)
         return 0x80000102;
@@ -149,7 +149,7 @@ s32 sceGpioGetIntrMode(u32 port) {
     return 3;
 }
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 module_start(void) {
     sceSysregGpioClkEnable();
     D_00000E80.unk1C = 0;
@@ -180,7 +180,7 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 sceGpioInit(void) {
     sceSysregGpioClkEnable();
     D_00000E80.unk1C = 0;
@@ -201,7 +201,7 @@ s32 sceGpioInit(void) {
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/gpio", sceGpioInit);
 #endif
 
@@ -242,7 +242,7 @@ s32 sceGpioResume(void) {
     D_00000E80.intrMode2 = *(volatile u32 *)0xBE240018;
     return 0;
 }
-#elif FW_VERSION <= 150
+#elif FW_VERSION <= 152
 s32 sceGpioResume(void) {
     sceSysregGpioClkEnable();
     D_00000E80.portMode = *(volatile u32 *)0xBE240000;
@@ -366,7 +366,7 @@ s32 sceGpioGetCapturePort(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 sceGpioSetCapturePort(u32 idx, s32 port) {
     s32 intr;
     u32 val;
@@ -400,7 +400,7 @@ s32 sceGpioSetCapturePort(u32 idx, s32 port) {
 #endif
 }
 
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 s32 sceGpioEnableTimerCapture(u32 idx) {
     s32 intr;
     u32 old;
@@ -464,7 +464,7 @@ s32 func_00000978(s32 ev) {
     }
     return 0;
 }
-#elif FW_VERSION <= 150
+#elif FW_VERSION <= 152
 s32 func_00000978(s32 ev) {
     switch (ev) {
     case 0x4002:
@@ -490,7 +490,7 @@ s32 func_00000978(s32 ev) {
 INCLUDE_ASM("nonmatchings/gpio", func_00000978);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 func_000009F8(s32 intr, s32 unused, s32 arg) {
     u32 stat = *(volatile u32 *)0xBE24001C & *(volatile u32 *)0xBE240020;
 
