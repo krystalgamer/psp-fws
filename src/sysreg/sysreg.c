@@ -1645,7 +1645,7 @@ s32 sceSysregInterruptToOther(void) {
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregInterruptToOther);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceSysregSemaTryLock(void) {
     s32 cpu;
     s32 ret;
@@ -1653,11 +1653,18 @@ s32 sceSysregSemaTryLock(void) {
     asm volatile("mfc0 %0, $22" : "=r"(cpu));
     cpu++;
     *(u32 *)0xBC100048 = cpu;
+#if FW_VERSION == 152
+    if ((*(volatile u32 *)0xBC100048 & 3) == cpu) {
+        return 0;
+    }
+    return -1;
+#else
     ret = -1;
     if ((*(volatile u32 *)0xBC100048 & 3) == cpu) {
         ret = 0;
     }
     return ret;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregSemaTryLock);

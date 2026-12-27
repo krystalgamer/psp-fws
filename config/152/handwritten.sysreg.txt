@@ -1,0 +1,2 @@
+# 1.52 sysreg: see config/100/handwritten.sysreg.txt
+sysregIntrHandler  # interrupt handler: mfc0, pinned regs (identical instructions to 1.50, +4 offset)
