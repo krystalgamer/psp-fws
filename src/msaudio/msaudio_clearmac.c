@@ -5,7 +5,7 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMgrMSWriteSeqPage(s32 id, void *buf);
 s32 sceMgrMSWriteICV(s32 id, void *icv, s32 flag);
 s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4);
@@ -16,7 +16,9 @@ s32 sceMSAudioClearMACEntry(s32 *indices, s32 count, SceMSAudioEkb *ekb) {
     s32 keyreg = -1;
     s32 ret;
     u32 ekb0;
+#if FW_VERSION == 100
     s32 isPartial;
+#endif
     s32 i;
     s32 seq;
 
@@ -40,6 +42,7 @@ s32 sceMSAudioClearMACEntry(s32 *indices, s32 count, SceMSAudioEkb *ekb) {
         ret = (s32)0x8050800D;
         goto check_err;
     }
+#if FW_VERSION == 100
     if (count == 0) {
         ret = 0;
         goto check_err;
@@ -49,6 +52,14 @@ s32 sceMSAudioClearMACEntry(s32 *indices, s32 count, SceMSAudioEkb *ekb) {
         ret = (s32)0x8050800D;
         goto check_err;
     }
+#else
+    if (count > 0 && count < 0x190) {
+        if (indices == NULL) {
+            ret = (s32)0x8050800D;
+            goto check_err;
+        }
+    }
+#endif
     ekb0 = 0;
     if (ekb != NULL && ekb->ekb != NULL && ekb->size != 0) {
         ekb0 = *ekb->ekb;
@@ -58,7 +69,11 @@ s32 sceMSAudioClearMACEntry(s32 *indices, s32 count, SceMSAudioEkb *ekb) {
         ret = func_00000000(ret);
         goto check_err;
     }
+#if FW_VERSION == 100
     if (isPartial) {
+#else
+    if (count < 0x190) {
+#endif
         u8 *macBase = D_000031B8 + 0x20;
         for (i = 0; i < count; i++) {
             s32 idx = indices[i];
