@@ -5469,6 +5469,15 @@ s32 func_00034170(s32 arg0);
 void func_000341D4(s32 *a, s32 b);
 void func_00034218(s32 arg0, s32 arg1);
 extern "C" void func_0003425C(u8 *a);
+typedef struct VideoDispState150 {
+    u8 pad0[0xC41];
+    u8 unkC41;
+    u8 padC42[0x152];
+    s32 dst[8];
+    u8 padDB4[0x48];
+    s32 src[8];
+} VideoDispState150;
+
 void func_000343FC(struct VideoDispState150 *arg0);
 void func_000345A4(s32 **arg0);
 void func_000345D0(s32 **arg0);
