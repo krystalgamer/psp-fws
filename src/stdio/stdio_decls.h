@@ -25,13 +25,19 @@ typedef __builtin_va_list va_list;
 extern char D_00000F8C[];
 extern s32 D_00001190;
 extern s32 D_00001194;
+extern s32 D_000012D0;
+extern s32 D_000012D4;
 extern s32 D_00001560;
 extern s32 D_00001564;
 extern s32 D_00001568;
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern const char D_00001298[];
+extern const char D_000012B0[];
+#endif
 
 s32 fdgetc(s32 fd);
 char *fdgets(char *s, s32 fd);
-s32 fdputc(s32, s32);
+s32 fdputc(s32 c, s32 fd);
 s32 fdputs(const char *s, s32 fd);
 void func_00000000(void *arg, s32 c);
 s32 func_00000428(s32, s32);

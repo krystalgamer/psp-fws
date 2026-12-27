@@ -2,7 +2,7 @@
  "funcs": {
   "fdgetc": "s32 fdgetc(s32 fd);",
   "fdgets": "char *fdgets(char *s, s32 fd);",
-  "fdputc": "s32 fdputc(s32, s32);",
+  "fdputc": "s32 fdputc(s32 c, s32 fd);",
   "fdputs": "s32 fdputs(const char *s, s32 fd);",
   "func_00000000": "void func_00000000(void *arg, s32 c);",
   "func_00000428": "s32 func_00000428(s32, s32);",
@@ -51,6 +51,10 @@
   "D_00000F8C": "extern char D_00000F8C[];",
   "D_00001190": "extern s32 D_00001190;",
   "D_00001194": "extern s32 D_00001194;",
+  "D_000012D0": "extern s32 D_000012D0;",
+  "D_000012D4": "extern s32 D_000012D4;",
+  "D_00001298": "#if FW_VERSION == 150 || FW_VERSION == 152\nextern const char D_00001298[];\n#endif",
+  "D_000012B0": "#if FW_VERSION == 150 || FW_VERSION == 152\nextern const char D_000012B0[];\n#endif",
   "D_00001560": "extern s32 D_00001560;",
   "D_00001564": "extern s32 D_00001564;",
   "D_00001568": "extern s32 D_00001568;"
