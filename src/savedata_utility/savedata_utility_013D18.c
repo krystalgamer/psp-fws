@@ -361,8 +361,6 @@ extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D85C);
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
@@ -371,14 +369,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D644);
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
 {
     s32 idx;
@@ -397,7 +393,9 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
         w->KillTimerCB(0xCA);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
@@ -482,7 +480,7 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
     Class_00025348 *l = (Class_00025348 *)o->unk20;
     s32 idx = -1;
@@ -568,7 +566,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 #endif
 
@@ -760,9 +758,11 @@ extern const float D_0001FB80 = 1.0f;
 extern const float D_0001FB84 = 200.0f;
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 extern const u32 D_0001FB88[2] = {0, 0};
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern const u32 D_0001FB88[3] = {0, 0, 0};
 #endif
 
@@ -1099,7 +1099,7 @@ extern "C" s32 func_0000DDA0(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DDA0);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const u32 D_0001FB88[2] = {0, 0};
 #endif
 

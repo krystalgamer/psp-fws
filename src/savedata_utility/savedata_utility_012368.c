@@ -4,6 +4,46 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012DA0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013280);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012DA0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013280);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
 
@@ -255,7 +295,9 @@ s32 func_00012950(SuRdr *p) {
     D_00025B2C.printf("%s, %d, %d\n", dir, p->count, 0x1F4);
     return 1;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00012C64(SuPair120 *p) {
     s32 ret = 1;
     if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
@@ -374,7 +416,13 @@ s32 func_00012E54(SuRdr *p, const char *dir) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0001FEF0);
+#endif
+
+#if FW_VERSION < 150
 s32 func_00012F58(s32 a, s32 b) {
     return func_00012FE8(D_00025458, "_NEW_", a, b);
 }
@@ -386,7 +434,9 @@ s32 func_00012F88(s32 a, s32 b) {
 s32 func_00012FB8(s32 a, s32 b) {
     return func_00012FE8(D_00025458, "_OWRITE_", a, b);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
     u32 t[2];
     char path[0xE0];
@@ -399,7 +449,19 @@ s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
     } while (func_000189DC(path) == 1);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012FE8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013CEC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012FE8);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00013098(const char *dir, const char *file) {
     char path[0x100];
 
@@ -409,7 +471,13 @@ s32 func_00013098(const char *dir, const char *file) {
     sce_paf_private_sprintf(path, "%s/%s/%s", D_00025458, dir, file);
     return sceIoRemove(path);
 }
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013098);
+#endif
+
+#if FW_VERSION == 100
 s32 func_000130FC(const char *name) {
     char src[0xE0];
     char dst[0xE0];
@@ -427,6 +495,20 @@ s32 func_000130FC(const char *name) {
     }
     return r;
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000130FC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013B24);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014064);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000130FC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013B24);
 #endif
 
 #if FW_VERSION < 201
@@ -486,7 +568,9 @@ s32 func_000131C8(const char *path, s32 depth) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 func_00013388(const char *a, const char *b) {
     char from[0xE0];
     char to[0xE0];
@@ -500,7 +584,9 @@ s32 func_00013388(const char *a, const char *b) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00018E3C(const char *name) {
     if (name[0] == '.') {
         return 0;
@@ -510,7 +596,13 @@ s32 func_00018E3C(const char *name) {
     }
     return name[0] == '_' ? 2 : 1;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00018E3C);
+#endif
+
+#if FW_VERSION < 150
 s32 func_00013480(void) {
     s32 temp_v0;
     s32 var_v1;
@@ -562,7 +654,9 @@ s32 func_00018FC4(void) {
     sceIoClose(fd);
     return v == 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00019048(s32 arg0, s32 arg1) {
     u8 de[0x160];
     s32 fd;
@@ -595,7 +689,29 @@ s32 func_00019048(s32 arg0, s32 arg1) {
     }
     return n;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00019048);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014124);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000142B4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00019048);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014124);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000142B4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00013714(u8 *out, s32 max, s32 skip) {
     u8 de[0x160];
     char path[0x10];
@@ -675,7 +791,25 @@ s32 func_000138D0(const char *pDirName) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000138D0);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000138D0);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
@@ -696,11 +830,21 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013970);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00013A48(s32 arg0) {
     char path[0xE0];
 
     sce_paf_private_sprintf(path, "%s/%s/%s", D_00025458, arg0, D_000254A4);
     return func_000189DC(path) == 1;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013A48);
 #endif

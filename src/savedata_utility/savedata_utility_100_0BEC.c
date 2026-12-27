@@ -405,7 +405,7 @@ extern "C" char D_00024438[], D_00024448[], D_00024458[];
 extern "C" s32 func_00016830(void *list, s32 id, void *tbl);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00001230(void *arg0, SdItem1230 *item) {
     SuPageCtx *o = D_000205B0;
     if (func_000008C0(o) == 2) return;
@@ -430,7 +430,7 @@ extern "C" void func_00001230(void *arg0, SdItem1230 *item) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001230);
 #endif
 
