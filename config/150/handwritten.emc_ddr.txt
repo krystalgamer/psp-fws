@@ -12,3 +12,4 @@ sceDdrReadDllDelay  # $8/$9 temporaries, sync
 func_00000480  # $8/$9, sync
 sceDdr_driver_7251F5AB  # ra saved in $1, `bal` call
 sceDdrWriteMaxAllocate  # `lw $0` dummy reads, unfilled `bnez; nop` slots
+func_00000390  # trapping `addi`, sync, t-regs (gcc emits addiu)
