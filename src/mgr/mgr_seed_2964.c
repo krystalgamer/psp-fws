@@ -1,10 +1,10 @@
-/* asflags[100,102,103]: -g */
+/* asflags[100,102,103,151,152]: -g */
 /* cflags: -Os */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceMgrEncryptKicv(u64 *out, void *arg1, s32 arg2) {
     u64 buf;
     s32 ret;

@@ -1,8 +1,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 150
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00008754(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     s32 p0[2];
     s32 p1[2];
@@ -248,7 +247,6 @@ s32 func_00008B04(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     }
     return ret;
 }
-#endif
 #endif
 
 /* compiler[340]: 1.9.2 */
@@ -519,7 +517,9 @@ end:
     func_0000608C();
     return ret;
 }
-#elif FW_VERSION == 102 || FW_VERSION == 103
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag) {
     s32 seg;
     s32 ret;
@@ -587,11 +587,13 @@ end:
     func_0000608C();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceMgrMSWriteSeqPage(s32 fd, u8 *buf) {
     s32 *seqBlk = g_mgrMsCtrl.info.map.seqBlk;
     s32 idx;
@@ -753,7 +755,7 @@ unlock:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteSeqPage);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 s32 sceMgrMSWritePoolPage(s32 fd, u8 *buf) {
     MgrMsMap *map = &g_mgrMsCtrl.info.map;
     s32 *poolBlk = map->poolBlk;
@@ -1145,8 +1147,7 @@ s32 sceMgrMSCompareICV(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteICV);
 
 INCLUDE_RODATA("nonmatchings/mgr_seed2", D_0000AFD8);
@@ -1246,7 +1247,7 @@ s32 sceMgrMSSetLeafID(s32 arg0, u64 *id) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_0000A1C8(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
@@ -1277,7 +1278,7 @@ s32 func_0000A1C8(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 sceMgrMSGetLocalEKB(s32 arg0, s32 buf, s32 size) {
     s32 fd;
     s32 ret = func_00006678(arg0, &fd, 5, 1);
@@ -1336,7 +1337,7 @@ s32 sceMgr_driver_D1023CC2(s32 arg0, u64 *a, u64 *b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrMSSetMAC2d(s32 arg0, u64 *mac) {
     MgrMsRegBuf buf;
     s32 fd;
@@ -1366,7 +1367,7 @@ s32 sceMgrMSSetMAC2d(s32 arg0, u64 *mac) {
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSSetMAC2d);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 s32 sceMgrMSReadIBD(s32 arg0, u8 page, s32 arg2, s32 arg3) {
     MgrMsRegParam param;
     s32 fd;
@@ -1428,5 +1429,4 @@ s32 module_stop(void) {
     func_00000AC4();
     return 0;
 }
-#endif
 #endif
