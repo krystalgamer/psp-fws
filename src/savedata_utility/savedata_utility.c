@@ -290,7 +290,7 @@ void func_000003D8(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000404(void) {
     s32 p = (s32) D_000205B0;
     if (p != 0) {
@@ -2500,9 +2500,7 @@ void func_00001E0C(struct Unk_func_00001E0C_0 *arg0, s32 arg1, s8 arg2, s8 arg3)
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001E28);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001EB4);
-#endif
 
-#if FW_VERSION >= 350
 void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
     struct Unk_Unk_func_000020F4_0_4 *temp_a0;
 
@@ -2511,20 +2509,7 @@ void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
     func_000082A4(((s32 (*)(struct Unk_Unk_func_000020F4_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00002084(struct Unk_func_00002084_0 * arg0, VWStr *arg1) {
-    struct Unk_Unk_func_000020F4_0_4 *temp_a0;
-
-    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000245CC))));
-    temp_a0 = arg0->unk4;
-    func_000082A4(((s32 (*)(struct Unk_Unk_func_000020F4_0_4 *))temp_a0->vptr->fn10)(temp_a0));
-    func_0001A860(0x20000);
-}
-#endif
-
-#if FW_VERSION >= 282
 void func_000020F4(struct Unk_func_000020F4_0 * arg0, VWStr *arg1) {
     arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_000245E4))));
 }
@@ -2591,9 +2576,7 @@ void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002D9C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002E28);
-#endif
 
-#if FW_VERSION >= 350
 void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
     struct Unk_Unk_func_00003144_0_4 *temp_a0;
 
@@ -2602,20 +2585,7 @@ void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
     func_000082A4(((s32 (*)(struct Unk_Unk_func_00003144_0_4 *))temp_a0->vptr->fn10)(temp_a0));
     func_0001A860(0x20000);
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_000030D4(struct Unk_func_000030D4_0 * arg0, VWStr *arg1) {
-    struct Unk_Unk_func_00003144_0_4 *temp_a0;
-
-    arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_00024734))));
-    temp_a0 = arg0->unk4;
-    func_000082A4(((s32 (*)(struct Unk_Unk_func_00003144_0_4 *))temp_a0->vptr->fn10)(temp_a0));
-    func_0001A860(0x20000);
-}
-#endif
-
-#if FW_VERSION >= 282
 void func_00003144(struct Unk_func_00003144_0 * arg0, VWStr *arg1) {
     arg1->Assign((const u16 *) ((s32) arg0->unk4->unk4->GetString((char const*) (&D_0002474C))));
 }
