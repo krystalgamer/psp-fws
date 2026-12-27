@@ -537,6 +537,14 @@ typedef struct {
 typedef char chk_SceWlanMlmeSync[(sizeof(SceWlanMlmeSync) == 0x7C) ? 1 : -1];
 #endif
 
+/* DMA link list item (DDR <-> WLAN) */
+typedef struct SceWlanDmaLli {
+    u32 src;                    /* 0x0 */
+    u32 dst;                    /* 0x4 */
+    u32 next;                   /* 0x8 address of the next item, 0: last */
+    u32 ctrl;                   /* 0xC */
+} SceWlanDmaLli;
+
 /* MAC/chip state (D_000191B0->mac); offsets are 1.00's, 1.50 inserts 0x3C bytes before 0x7C,
    2.01-2.71 add an op after prevEstablish and a word before unkE8 */
 struct SceWlanMac {
@@ -564,7 +572,7 @@ struct SceWlanMac {
     void *opV201;
 #endif
     s32 dmaOp;                  /* 0x0A8 */
-    void *dmaBuf;               /* 0x0AC */
+    SceWlanDmaLli *dmaBuf;      /* 0x0AC, link list of the running transfer */
     u32 unkB0;                  /* 0x0B0 */
     SceUID thread;              /* 0x0B4 */
     SceUID evfB8;               /* 0x0B8 */
@@ -1323,7 +1331,7 @@ s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2);
 s32 func_000091D4(SceWlanBus *bus, u8 *st);
 s32 func_00009500(SceWlanBus *bus, s32 ms);
 s32 func_00009810(void);
-s32 func_00009900(SceWlanMac *mac, u32 dst, u32 src, u32 ctrl, u32 attr, s32 len);
+s32 func_00009900(SceWlanMac *mac, u32 src, u32 dst, u32 ctrl, u32 attr, s32 len);
 s32 func_00009FA8(SceWlanMac *mac, s32 cmd, u16 len, void *buf);
 s32 func_0000A4C8(s32 arg0, SceWlanPkt *arg1, s32 arg2);
 #if FW_VERSION >= 150 && FW_VERSION < 201

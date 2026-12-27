@@ -1327,7 +1327,69 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006128);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsLookupDir);
+/* line of the first assert */
+#if FW_VERSION < 103
+#define LOOKUPDIR_LINE 0x147
+#elif FW_VERSION == 103
+#define LOOKUPDIR_LINE 0x146
+#else
+#define LOOKUPDIR_LINE 0x148
+#endif
+
+/* finds the path table entry of a directory; level is the depth of the last path component (root = 1) */
+IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet) {
+    char dirname[32];
+    s32 nameLen = 0;
+    s32 parent = 1;
+    s32 found = 1;
+    u32 depth;
+    s32 i = 0;
+
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsLookupDir", LOOKUPDIR_LINE);
+    lookupAssert(outRet != NULL, D_000060FC, "sceIsofsLookupDir", LOOKUPDIR_LINE + 1);
+    lookupAssert((s32)len > 0, D_000060FC, "sceIsofsLookupDir", LOOKUPDIR_LINE + 2);
+    lookupAssert(path != NULL, D_000060FC, "sceIsofsLookupDir", LOOKUPDIR_LINE + 3);
+
+    if (outRet == NULL) {
+        /* writes through the NULL pointer: reproduces the original source */
+        *outRet = 0x80010016;
+        return NULL;
+    }
+    if (unit == NULL || path == NULL || (s32)len <= 0 || level <= 0 || level >= 9) {
+        *outRet = 0x80010002;
+        return NULL;
+    }
+
+    *outRet = 0x80010002;
+    memset(dirname, 0, sizeof(dirname));
+    for (depth = 2; depth <= level; depth++) {
+        path = isofs_get_dirname(path, &nameLen, flag, outRet);
+        if (path == NULL) {
+            break;
+        }
+        if (nameLen >= 0x20) {
+            *outRet = 0x80010024;
+            return NULL;
+        }
+        memset(dirname, 0, sizeof(dirname));
+        memcpy(dirname, path, nameLen);
+        dirname[nameLen] = '\0';
+        for (i = 0; i < unit->pathTableEntryCount; i++) {
+            if (unit->paths[i].dirLevel == depth && strcmp(unit->paths[i].name, dirname) == 0 &&
+                parent == unit->paths[i].parentNum) {
+                parent = unit->paths[i].dirNum;
+                found++;
+                *outRet = 0;
+                if (found == level) {
+                    return &unit->paths[parent - 1];
+                }
+                break;
+            }
+            *outRet = 0x80010002;
+        }
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 103
