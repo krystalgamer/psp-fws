@@ -181,7 +181,7 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_00002ADC);
 INCLUDE_RODATA("nonmatchings/libupdown", D_00002B00);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000002A0(const char *line, u32 len, u8 dest)
 {
     char head[16];
@@ -206,8 +206,13 @@ s32 func_000002A0(const char *line, u32 len, u8 dest)
         hex[1] = v + 'a' - 10;
     hex[2] = '\0';
     __builtin_memcpy(target, "Dest=", 6);
+#if FW_VERSION >= 151
+    func_00002AC0(target, hex);
+    func_00002AC0(target, ";");
+#else
     func_00002660_v100(target, hex);
     func_00002660_v100(target, ";");
+#endif
     __builtin_memcpy(head, line, 8);
     head[8] = '\0';
     if (func_00002780(head, target) == 0)
@@ -216,7 +221,7 @@ s32 func_000002A0(const char *line, u32 len, u8 dest)
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_000002A0);
 #endif
 
@@ -350,8 +355,11 @@ err:
 INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 func_00002780(const char *a, const char *b);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+#define func_00000B44 func_00000B68
+#endif
 extern u32 func_00000B44(const char *s, s32 base);
 
 s32 func_000007B4(UpdKv *kv, UpdInfo *info) {
@@ -453,7 +461,7 @@ done:
 INCLUDE_ASM("nonmatchings/libupdown", func_000007B4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00000A24(UpdNode **outHead, UpdInfo *info) {
     UpdNode *head = NULL;
     UpdNode *prev = NULL;
@@ -535,11 +543,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000A24);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C1C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libupdown", func_00000B68);
-#endif
-
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 u32 func_00000B44(const char *s, s32 base) {
     u32 val = 0;
     u32 d;
@@ -563,7 +567,8 @@ u32 func_00000B44(const char *s, s32 base) {
     while ((d = func_00000C0C(*s++)) < (u32)base) {
         if (val > 0xFFFFFFFFU / (u32)base) {
         }
-        val = val * base + d;
+        val *= base;
+        val += d;
     }
     return val;
 }
@@ -606,7 +611,7 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C10);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_00000D1C(void)
 {
     s32 id;
@@ -640,7 +645,7 @@ s32 func_00000D70(const char *url)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 D_000030A0;
 extern s32 D_000030A8;
 extern volatile s32 D_000030AC;
@@ -687,10 +692,15 @@ void func_00000DF4(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000DF4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
+#if FW_VERSION >= 151
+extern void func_000018D8(void);
+extern s32 func_00001BCC(s32 *contentLen, s32 *errOut);
+#else
 extern void func_000018B4(void);
 extern s32 func_00001B4C(s32 *contentLen, s32 *errOut);
+#endif
 extern s32 sceHttpCreateTemplate(const char *agent, s32 httpver, s32 proxy);
 extern s32 sceHttpSetResolveTimeOut(s32 id, u32 timeout);
 extern s32 sceHttpSetRecvTimeOut(s32 id, u32 timeout);
@@ -699,7 +709,7 @@ extern s32 sceHttpCreateConnectionWithURL(s32 tmplId, const char *url, s32 keepa
 extern s32 sceHttpReadData(s32 reqId, void *data, u32 size);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000F24(s32 *errOut) {
     u64 contentLen = 0;
     s32 done = 0;
@@ -721,7 +731,11 @@ s32 func_00000F24(s32 *errOut) {
     sceHttpSetResolveTimeOut(D_000030A0, 3000000);
     sceHttpSetRecvTimeOut(D_000030A0, 60000000);
     sceHttpSetSendTimeOut(D_000030A0, 60000000);
+#if FW_VERSION >= 151
+    func_000018D8();
+#else
     func_000018B4();
+#endif
     if (D_00003878 == NULL) {
         ret = (s32)0x805F000C;
         goto check_abort;
@@ -744,13 +758,21 @@ s32 func_00000F24(s32 *errOut) {
         sceHttpDeleteRequest(D_000030B0);
         D_000030B0 = 0;
     }
+#if FW_VERSION >= 151
+    ret = func_00001BCC((s32 *)&contentLen, errOut);
+#else
     ret = func_00001B4C((s32 *)&contentLen, errOut);
+#endif
     if (ret < 0) {
         goto check_abort;
     }
     if (contentLen > 0xFFFFULL) {
         *errOut = 0x20000003;
+#if FW_VERSION >= 150
+        ret = (s32)0x805F0007;
+#else
         ret = (s32)0x805F0008;
+#endif
         goto check_abort;
     }
     size = (u32)contentLen;
@@ -778,6 +800,7 @@ s32 func_00000F24(s32 *errOut) {
     D_000030B0 = 0;
     sceHttpDeleteConnection(D_000030AC);
     D_000030AC = 0;
+#if FW_VERSION == 100
     ret = func_00000000((u8 *)buf, size, (u32 *)&D_000030C4);
     if (ret == (s32)0x805F0004) {
         goto free_buf;
@@ -786,6 +809,9 @@ s32 func_00000F24(s32 *errOut) {
         *errOut = 0x20000005;
         ret = (s32)0x805F0008;
     }
+#else
+    ret = func_00000000((u8 *)buf, size, (u32 *)&D_000030C4, (u32 *)errOut);
+#endif
 free_buf:
     if (buf != NULL) {
         func_000021D0((s32)buf);
@@ -794,17 +820,26 @@ check_abort:
     if (D_000030A8 == 1) {
         ret = (s32)0x805F0009;
     }
+#if FW_VERSION == 100
     if (D_0000386C < 0) {
         ret = D_0000386C;
         D_0000386C = 0;
     }
+#else
+    if (D_00003CD0 < 0) {
+        ret = D_00003CD0;
+        *errOut = D_00003CD4;
+        D_00003CD0 = 0;
+        D_00003CD4 = 0;
+    }
+#endif
     return ret;
 }
 #else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000F24);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern s32 sceHttpSetConnectTimeOut(s32 id, u32 timeout);
 extern s32 sceHttpCreateRequestWithURL(s32 connId, s32 method, const char *url, u64 contentLen);
 extern s32 sceHttpSendRequest(s32 reqId, const void *data, u32 size);
@@ -911,11 +946,132 @@ check_abort:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libupdown", func_000011D8);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+s32 func_00001DBC(u32 *out);
+#else
+s32 func_00001DB8(u32 *out);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151
+s32 func_00001188(u32 *sizeOut, s32 *errOut)
+#else
+s32 func_000011D8(u32 *sizeOut, s32 *errOut)
+#endif
+{
+    s32 statusCode = 0;
+    u64 contentLen;
+    UpdNode *node = D_000030C4;
+    s32 ret = 0;
+
+    *errOut = 0;
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+        goto check_abort;
+    }
+    if (D_000030B8 != 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    while (node != NULL) {
+        ret = sceHttpCreateConnectionWithURL(D_000030A0, node->url, 0);
+        if (ret < 0) {
+            node = node->next;
+            continue;
+        }
+        D_000030B4 = ret;
+        ret = sceHttpSetConnectTimeOut(D_000030B4, node->timeout * 1000000);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 2, node->url, 0ULL);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_000030B8 = ret;
+#if FW_VERSION >= 150
+        sceHttpDeleteHeader(D_000030B8, D_00003310);
+        sceHttpDeleteHeader(D_000030B8, D_00003320);
+#else
+        sceHttpDeleteHeader(D_000030B8, D_000032D0);
+        sceHttpDeleteHeader(D_000030B8, D_000032E0);
+#endif
+        ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+        if (ret < 0) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetStatusCode(D_000030B8, &statusCode);
+        if (ret < 0 || statusCode != 200) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetContentLength(D_000030B8, &contentLen);
+        if (ret < 0 || contentLen > 0xFFFFFFFFULL) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+#if FW_VERSION >= 150
+            ret = func_00001DBC((u32 *)&contentLen);
+#else
+            ret = func_00001DB8((u32 *)&contentLen);
+#endif
+            if (ret < 0) {
+                continue;
+            }
+        }
+        D_00003CDC = node;
+        *sizeOut = (u32)contentLen;
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+        break;
+    }
+    if (node == NULL) {
+        *errOut = ret;
+        if (ret == (s32)0x80431063) {
+            if (D_000030B8 != 0) {
+                ret = sceHttpGetNetworkErrno(D_000030B8, errOut);
+                if (ret == 0) {
+                    *errOut |= 0x10000000;
+                }
+            }
+        }
+        ret = (s32)0x805F0007;
+    }
+check_abort:
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_00003CD0 < 0) {
+        ret = D_00003CD0;
+        *errOut = D_00003CD4;
+        D_00003CD0 = 0;
+        D_00003CD4 = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001188);
 #endif
 
@@ -923,7 +1079,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001188);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001200);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00001534(void *buf, u32 size, s32 *err) {
     s32 statusCode = 0;
     s32 ret;
@@ -938,7 +1094,11 @@ s32 func_00001534(void *buf, u32 size, s32 *err) {
         goto err_cleanup;
     }
     if (D_000030B8 == 0) {
+#if FW_VERSION == 100
         ret = sceHttpCreateRequestWithURL(D_000030B4, 0, *D_00003874, 0ULL);
+#else
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 0, D_00003CDC->url, 0ULL);
+#endif
         if (ret == (s32)0x80431022) {
             ret = (s32)0x805F0001;
             goto err_cleanup;
@@ -949,6 +1109,13 @@ s32 func_00001534(void *buf, u32 size, s32 *err) {
             goto err_cleanup;
         }
         D_000030B8 = ret;
+#if FW_VERSION >= 150
+        sceHttpDeleteHeader(D_000030B8, D_00003310);
+        sceHttpDeleteHeader(D_000030B8, D_00003320);
+#elif FW_VERSION >= 102
+        sceHttpDeleteHeader(D_000030B8, D_000032D0);
+        sceHttpDeleteHeader(D_000030B8, D_000032E0);
+#endif
         ret = sceHttpSendRequest(D_000030B8, NULL, 0);
         if (ret == (s32)0x80431063) {
             ret = sceHttpGetNetworkErrno(D_000030B8, err);
@@ -1017,10 +1184,19 @@ err_cleanup:
     if (D_000030A8 == 1) {
         ret = (s32)0x805F0009;
     }
+#if FW_VERSION == 100
     if (D_0000386C < 0) {
         ret = D_0000386C;
         D_0000386C = 0;
     }
+#else
+    if (D_00003CD0 < 0) {
+        ret = D_00003CD0;
+        *err = D_00003CD4;
+        D_00003CD0 = 0;
+        D_00003CD4 = 0;
+    }
+#endif
 done:
     return ret;
 }
@@ -1028,7 +1204,7 @@ done:
 INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000017D0(void) {
     s32 ret = 0;
 
@@ -1106,11 +1282,232 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_000032D0);
 
 INCLUDE_RODATA("nonmatchings/libupdown", D_000032E0);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
+extern const char *D_00003878;
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
+void func_000018B4(void) {
+    if (D_000030D0 != NULL) {
+        D_00003878 = D_000030D0;
+        return;
+    }
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DB8);
+    switch ((s8)D_000037B8) {
+    case 1:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fu02.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fu01.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        break;
+    case 2:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fe02.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fe01.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        break;
+    case 3:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        break;
+    case 4:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        break;
+    case 5:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        break;
+    case 6:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        break;
+    case 7:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        break;
+    case 8:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        break;
+    case 9:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        break;
+    case 10:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        break;
+    case 11:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        break;
+    case 12:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        break;
+    case 13:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        break;
+    case 14:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        break;
+    case 15:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        break;
+    case 0xF6:
+        D_00003878 = "http://update-image-guid.fibre.asdfjkl.org/update/jp/psp-updatelist.txt";
+        break;
+    default:
+        D_00003878 = "http://fj01.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    }
+}
+
+s32 func_00001B4C(s32 *contentLen, s32 *errOut) {
+    s32 ret;
+    s32 statusCode = 0;
+
+    ret = sceHttpCreateRequestWithURL(D_000030AC, 0, D_00003878, 0ULL);
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    D_000030B0 = ret;
+    sceHttpDeleteHeader(D_000030B0, D_000032D0);
+    sceHttpDeleteHeader(D_000030B0, D_000032E0);
+    sceHttpSetConnectTimeOut(D_000030AC, 30000000);
+    ret = sceHttpSendRequest(D_000030B0, NULL, 0);
+    if (((ret >> 16) & 0xFFF) == 0x41 && ((ret >> 20) & 0xFF) == 4) {
+        *errOut = ret;
+        ret = 0x805F0005;
+        goto cleanup;
+    }
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret == (s32)0x8043106D) {
+        ret = 0x805F0009;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    ret = sceHttpGetStatusCode(D_000030B0, &statusCode);
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    if (statusCode != 200) {
+        *errOut = 0x20000001;
+        ret = 0x805F0008;
+        goto cleanup;
+    }
+    ret = sceHttpGetContentLength(D_000030B0, (u64 *)contentLen);
+    if (ret < 0) {
+        *errOut = 0x20000002;
+        ret = 0x805F0008;
+        goto cleanup;
+    }
+    return ret;
+
+cleanup:
+    if (D_000030B0 != 0) {
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    return ret;
+}
+
+static inline u64 upd_atou64(const u8 *s) {
+    u64 total = 0;
+    const u8 *q = s;
+    if (s != NULL) {
+        for (; *q != 0; q++) {
+            total = total * 10 + ((s8)*q - '0');
+        }
+    }
+    return total;
+}
+
+s32 func_00001FB4(s32 req, u64 *out);
+
+s32 func_00001DB8(u32 *out) {
+    s32 status;
+    s32 ret;
+
+    ret = sceHttpCreateConnectionWithURL(D_000030A0, D_000030C4->url, 0);
+    if (ret < 0)
+        goto err_ret;
+    D_000030B4 = ret;
+    ret = sceHttpSetConnectTimeOut(D_000030B4, D_000030C4->timeout * 1000000);
+    if (ret < 0)
+        goto err_conn;
+    ret = sceHttpCreateRequestWithURL(D_000030B4, 2, D_000030C4->url, 0ULL);
+    if (ret < 0)
+        goto err_conn;
+    D_000030B8 = ret;
+    sceHttpDeleteHeader(D_000030B8, D_000032D0);
+    sceHttpDeleteHeader(D_000030B8, D_000032E0);
+    sceHttpAddExtraHeader(D_000030B8, "Range", "bytes=0-1", 0);
+    ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+    if (ret < 0)
+        goto err_req;
+    ret = sceHttpGetStatusCode(D_000030B8, &status);
+    if (ret < 0)
+        goto err_req;
+    if (status == 206) {
+        ret = func_00001FB4(D_000030B8, (u64 *)out);
+        if (ret >= 0 && out[1] == 0)
+            return 0;
+    }
+err_req:
+    sceHttpDeleteRequest(D_000030B8);
+    sceHttpDeleteConnection(D_000030B4);
+    D_000030B8 = 0;
+err_clear:
+    D_000030B4 = 0;
+err_ret:
+    return -1;
+err_conn:
+    sceHttpDeleteConnection(D_000030B4);
+    goto err_clear;
+}
 
 void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     if (prev == 4 && ev == 6) {
@@ -1126,7 +1523,45 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001FB4);
+s32 func_00001FB4(s32 req, u64 *out) {
+    u8 buf[0x40];
+    char *hdr;
+    u32 hdrLen;
+    char *val;
+    u32 valLen;
+    u8 *slash;
+    s32 ret;
+
+    ret = sceHttpGetAllHeader(req, &hdr, &hdrLen);
+    if (ret < 0)
+        goto err;
+    sceParseHttpResponseHeader(hdr, hdrLen, "Content-Range", &val, &valLen);
+    if (valLen + 1 >= 0x41) {
+        ret = -1;
+        goto err;
+    }
+    memcpy(buf, val, valLen);
+    buf[valLen] = 0;
+    slash = (u8 *)strchr((char *)buf, '/');
+    if (slash == NULL) {
+        ret = -1;
+        goto err;
+    }
+    slash++;
+    if (*slash == '*') {
+        ret = -1;
+        goto err;
+    }
+    strlen((char *)slash);
+    *out = upd_atou64(slash);
+    if (*out == 0) {
+        ret = -1;
+        goto err;
+    }
+    return 0;
+err:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1139,26 +1574,255 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_00003320);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001944);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libupdown", func_000018D8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char *D_00003878;
+
+#if FW_VERSION >= 151
+void func_000018D8(void)
+#else
+void func_000018B4(void)
+#endif
+{
+    if (D_000030D0 != NULL) {
+        D_00003878 = D_000030D0;
+        return;
+    }
+
+    switch ((s8)D_000037B8) {
+    case 1:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fu02.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fu01.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        break;
+    case 2:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fe02.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fe01.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        break;
+    case 3:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        break;
+    case 4:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        break;
+    case 5:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        break;
+    case 6:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        break;
+    case 7:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        break;
+    case 8:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        break;
+    case 9:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        break;
+    case 10:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        break;
+    case 11:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        break;
+    case 12:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        break;
+    case 13:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        break;
+    case 14:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        break;
+    case 15:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        break;
+    case 0xF6:
+        D_00003878 = "http://update-image-guid.fibre.asdfjkl.org/update/jp/psp-updatelist.txt";
+        break;
+    default:
+        D_00003878 = "http://fj01.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    }
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001BCC);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char *D_00003878;
+
+#if FW_VERSION >= 151
+s32 func_00001BCC(s32 *contentLen, s32 *errOut)
+#else
+s32 func_00001B4C(s32 *contentLen, s32 *errOut)
+#endif
+{
+    s32 ret;
+    s32 statusCode = 0;
+
+    ret = sceHttpCreateRequestWithURL(D_000030AC, 0, D_00003878, 0ULL);
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    D_000030B0 = ret;
+    sceHttpDeleteHeader(D_000030B0, D_00003310);
+    sceHttpDeleteHeader(D_000030B0, D_00003320);
+    sceHttpSetConnectTimeOut(D_000030AC, 30000000);
+    ret = sceHttpSendRequest(D_000030B0, NULL, 0);
+    if (((ret >> 16) & 0xFFF) == 0x41 && ((ret >> 20) & 0xFF) == 4) {
+        *errOut = ret;
+        ret = 0x805F0005;
+        goto cleanup;
+    }
+    if (ret == (s32)0x80431022) {
+        ret = 0x805F0001;
+        goto cleanup;
+    }
+    if (ret == (s32)0x8043106D) {
+        ret = 0x805F0009;
+        goto cleanup;
+    }
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    ret = sceHttpGetStatusCode(D_000030B0, &statusCode);
+    if (ret < 0) {
+        *errOut = ret;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    if (statusCode != 200) {
+        ret = (statusCode == 404) ? 0x805F0008 : 0x805F0007;
+        *errOut = 0x20000001;
+        goto cleanup;
+    }
+    ret = sceHttpGetContentLength(D_000030B0, (u64 *)contentLen);
+    if (ret < 0) {
+        *errOut = 0x20000002;
+        ret = 0x805F0007;
+        goto cleanup;
+    }
+    return ret;
+
+cleanup:
+    if (D_000030B0 != 0) {
+        sceHttpDeleteRequest(D_000030B0);
+        D_000030B0 = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DBC);
-
 #if FW_VERSION < 201
+static inline u64 upd_atou64(const u8 *s) {
+    u64 total = 0;
+    const u8 *q = s;
+    if (s != NULL) {
+        for (; *q != 0; q++) {
+            total = total * 10 + ((s8)*q - '0');
+        }
+    }
+    return total;
+}
+
+s32 func_00001FB8(s32 req, u64 *out);
+
+s32 func_00001DBC(u32 *out) {
+    s32 status;
+    s32 ret;
+
+    ret = sceHttpCreateConnectionWithURL(D_000030A0, D_000030C4->url, 0);
+    if (ret < 0)
+        goto err_ret;
+    D_000030B4 = ret;
+    ret = sceHttpSetConnectTimeOut(D_000030B4, D_000030C4->timeout * 1000000);
+    if (ret < 0)
+        goto err_conn;
+    ret = sceHttpCreateRequestWithURL(D_000030B4, 2, D_000030C4->url, 0ULL);
+    if (ret < 0)
+        goto err_conn;
+    D_000030B8 = ret;
+    sceHttpDeleteHeader(D_000030B8, D_00003310);
+    sceHttpDeleteHeader(D_000030B8, D_00003320);
+    sceHttpAddExtraHeader(D_000030B8, "Range", "bytes=0-1", 0);
+    ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+    if (ret < 0)
+        goto err_req;
+    ret = sceHttpGetStatusCode(D_000030B8, &status);
+    if (ret < 0)
+        goto err_req;
+    if (status == 206) {
+        ret = func_00001FB8(D_000030B8, (u64 *)out);
+        if (ret >= 0 && out[1] == 0)
+            return 0;
+    }
+err_req:
+    sceHttpDeleteRequest(D_000030B8);
+    sceHttpDeleteConnection(D_000030B4);
+    D_000030B8 = 0;
+err_clear:
+    D_000030B4 = 0;
+err_ret:
+    return -1;
+err_conn:
+    sceHttpDeleteConnection(D_000030B4);
+    goto err_clear;
+}
+
 void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     if (prev == 4 && ev == 6) {
         if (err == (s32)0x80410A07) {
@@ -1172,14 +1836,56 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
         func_000017D0();
     }
 }
+
+s32 func_00001FB8(s32 req, u64 *out) {
+    u8 buf[0x40];
+    char *hdr;
+    u32 hdrLen;
+    char *val;
+    u32 valLen;
+    u8 *slash;
+    s32 ret;
+
+    ret = sceHttpGetAllHeader(req, &hdr, &hdrLen);
+    if (ret < 0)
+        goto err;
+    sceParseHttpResponseHeader(hdr, hdrLen, "Content-Range", &val, &valLen);
+    if (valLen + 1 >= 0x41) {
+        ret = -1;
+        goto err;
+    }
+    memcpy(buf, val, valLen);
+    buf[valLen] = 0;
+    slash = (u8 *)strchr((char *)buf, '/');
+    if (slash == NULL) {
+        ret = -1;
+        goto err;
+    }
+    slash++;
+    if (*slash == '*') {
+        ret = -1;
+        goto err;
+    }
+    strlen((char *)slash);
+    *out = upd_atou64(slash);
+    if (*out == 0) {
+        ret = -1;
+        goto err;
+    }
+    return 0;
+err:
+    return ret;
+}
 #else
+INCLUDE_ASM("nonmatchings/libupdown", func_00001DBC);
+
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
-#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
 #endif
+#endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
 #endif
 
@@ -1291,7 +1997,7 @@ void func_000018B4(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char *D_00003878;
 #endif
 
@@ -1375,7 +2081,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
 INCLUDE_ASM("nonmatchings/libupdown", func_00001E30);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 *func_00001F84(u32 n)
 {
     u32 i;
