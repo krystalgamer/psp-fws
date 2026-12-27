@@ -724,7 +724,7 @@ void func_00001320(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway, struct sockaddr_in *netmask, s32 flags) {
     struct {
         struct rt_msghdr rtm;
@@ -817,7 +817,7 @@ retry:
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
     u8 *cp = (u8 *)rtm + sizeof(struct rt_msghdr);
     s32 pid;
@@ -1357,7 +1357,7 @@ bad:
 }
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct uio {
     void *uio_iov;
     s32 uio_iovcnt;

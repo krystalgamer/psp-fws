@@ -1222,7 +1222,7 @@ s32 func_00001914(u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001A84(u8 *cdb) {
     u8 *buf = D_00002D20.buf[0];
     u8 cmd = cdb[2];

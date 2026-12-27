@@ -681,7 +681,7 @@ s32 func_00007BB8(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern u8 D_00007D80[];
 extern u32 D_00007D44;
 extern u32 D_00007E00[10];

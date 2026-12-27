@@ -3681,7 +3681,7 @@ u32 func_00004270(SceNetInAddrPacked *addr) {
     return __builtin_allegrex_wsbw(0xFFFFFF00);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000042D0(SceNetDhcpCtx *dc)
 {
     SceNetInAddrPacked dns1;

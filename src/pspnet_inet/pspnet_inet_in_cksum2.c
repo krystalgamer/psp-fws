@@ -1272,7 +1272,7 @@ struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
 #endif
 
 #if FW_VERSION < 151
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern struct sockaddr_in D_0002E7CC __attribute__((aligned(4)));
 void func_000161A0(struct mbuf *m, s32 srcrt);
 

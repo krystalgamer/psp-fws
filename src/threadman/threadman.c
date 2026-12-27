@@ -1068,7 +1068,6 @@ s32 func_00000B84(void)
     return 0;
 }
 
-#if FW_VERSION == 100
 /* thread state changed while a callback runs; volatile: read again after the context switch back */
 typedef struct SceSavedCallbackState {
     u32 kStackTop;
@@ -1143,9 +1142,6 @@ s32 func_00000BD8(s32 isUser, void *entry, s32 arg0, s32 arg1, s32 arg2, s32 arg
     ReturnToThread(thread->context);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
-#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1359,7 +1355,6 @@ INCLUDE_ASM("nonmatchings/threadman", func_00001260);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 /* thread level in the top bits of the attributes, with the kernel bit inverted (a higher value may not be watched) */
 static inline u32 threadLevel(SceThread *thread) {
     return (thread->attr ^ 0x80000000) & 0xF0000000;
@@ -1427,9 +1422,6 @@ s32 func_00001220(s32 mask, SceThread *thread, s32 intr) {
     cur->unk44 &= ~mask;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", func_00001220);
-#endif
 
 void func_00001430(SceThread *thread) {
     SceSysmemUidCB *cb = thread->unk48;
@@ -1453,7 +1445,6 @@ void func_00001430(SceThread *thread) {
     thread->unk48 = NULL;
 }
 
-#if FW_VERSION == 100
 /* is there an idle handler for these events? */
 s32 func_000014BC(s32 mask, SceThread *thread) {
     SceThreadCbObj *ev;
@@ -1467,9 +1458,6 @@ s32 func_000014BC(s32 mask, SceThread *thread) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", func_000014BC);
-#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -2138,7 +2126,6 @@ s32 sceKernelCheckCallback(void) {
     return ret;
 }
 
-#if FW_VERSION == 100
 s32 func_00001FC4(s32 intr) {
     SceThread *thread = g_threadmanInfo.currentThread;
     SceThreadCbObj *cur;
@@ -2184,9 +2171,6 @@ s32 func_00001FC4(s32 intr) {
     }
     return called;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", func_00001FC4);
-#endif
 #endif
 
 #if FW_VERSION < 282
@@ -5729,7 +5713,7 @@ s32 func_00006D30(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelTrySendMsgPipe(SceUID mppid, void *message, SceSize size, s32 waitMode, void *result) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;

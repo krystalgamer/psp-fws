@@ -372,7 +372,6 @@ s32 sceKernelDeleteHeap(SceUID id) {
 }
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
     SceSysmemHeapBlock *blk;
     void *ret;
@@ -428,9 +427,6 @@ void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
-#endif
 
 void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt) {
     SceSysmemUidCB *uid;
@@ -617,7 +613,6 @@ SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     return -1;
 }
 
-#if FW_VERSION == 100
 typedef struct SceSysmemHeapBlockFull {
     struct SceSysmemHeapBlockFull *next; /* 0x00 */
     struct SceSysmemHeapBlockFull *prev; /* 0x04 */
@@ -727,9 +722,6 @@ broken:
     resumeIntr(oldIntr);
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
-#endif
 #endif
 
 #if FW_VERSION < 330
@@ -2487,7 +2479,6 @@ void func_00002EC4(s32 arg0, s32 arg1) {
     temp_v0->unk8 = (s32) (temp_v0->unk8 | 1);
 }
 
-#if FW_VERSION == 100
 s32 SysMemForKernel_2F3B7611(SceUID blockId) {
     char name[30];
     s32 oldIntr = suspendIntr();
@@ -2566,9 +2557,6 @@ s32 SysMemForKernel_2F3B7611(SceUID blockId) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
-#endif
 
 #if FW_VERSION < 150
 void *func_000031E4(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
@@ -2729,7 +2717,6 @@ insert:
 INCLUDE_ASM("nonmatchings/sysmem", func_000031E4);
 #endif
 
-#if FW_VERSION == 100
 s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
     char name[32];
     s32 offset;
@@ -2816,11 +2803,7 @@ s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", _freeSysMemory);
-#endif
 
-#if FW_VERSION == 100
 void func_00003BC4(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
     SceSysmemCtlBlk *cur;
@@ -2856,9 +2839,6 @@ void func_00003BC4(SceSysmemMemoryPartition *part) {
         _freeSysMemory(MpidToCB(1), cur);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", func_00003BC4);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350

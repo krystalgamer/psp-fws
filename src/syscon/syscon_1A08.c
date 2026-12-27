@@ -632,7 +632,7 @@ void sceSysconBatteryGetChargeTime(s32 arg0) {
     func_000038C4(0x72, arg0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000038C4(s32 cmd, void *ptr) {
     SceSysconPacket pkt;
     s32 ret;

@@ -3880,7 +3880,7 @@ void ptpSocketDestroy(SceNetAdhocDesc *d) {
     adhocDescFree(d);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     u64 start = 0;
@@ -3962,7 +3962,7 @@ struct PtpPcbC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     u64 start = 0;
@@ -5527,7 +5527,7 @@ void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, co
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void ptpSendCtl(SceNetAdhocPtpPcb *pcb, u8 type) {
     u32 seq;
     struct mbuf *m;

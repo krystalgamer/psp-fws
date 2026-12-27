@@ -1451,7 +1451,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_00010888);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00006A14(const char *ifname, void *func, s32 stackSize, s32 prio, s32 a4, SceNetApctlIpParam *param) {
     struct {
         char ifname[16];
@@ -1534,7 +1534,7 @@ err_init:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* the PPPoE client thread: brings the link up, polls it and reports events (1 up, 2 down, 3 error) */
 s32 func_00006D34(SceSize args, void *argp) {
     s32 ret = 0;
@@ -1655,7 +1655,7 @@ down:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000070FC(void) {
     struct {
         char ifname[16];

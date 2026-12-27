@@ -1132,7 +1132,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001550);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
     SceNetApctlBssDesc desc;
     u8 ipaddr[16];
