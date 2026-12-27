@@ -319,5 +319,130 @@ s32 sceGeUnsetCallback(s32 cbId) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/ge_1840", _sceGeListEnQueue);
+/* TRUE if the caller may access the buffer (see geK1PtrOk) */
+static inline s32 geK1BufOk(const void *p, u32 size) {
+    if (!k1IsUserMode()) {
+        return 1;
+    }
+    return (((u32)p | ((u32)p + size)) >> 31) ^ 1;
+}
+
+/* takes the first list of the free chain, NULL if all are in use */
+static inline SceGeDisplayList *geGetFreeList(void) {
+    SceGeDisplayList *dl = g_AwQueue.free_first;
+
+    if (dl != NULL) {
+        g_AwQueue.free_first = dl->next;
+        if (dl->next != NULL) {
+            dl->next->prev = NULL;
+        }
+        dl->prev = NULL;
+        dl->next = NULL;
+    }
+    return dl;
+}
+
+/* Puts a display list at the end of the queue (and starts it if the queue is empty), or with `head` in front of the paused one.
+   The order of the checks follows uOFW's ge.c. */
+s32 _sceGeListEnQueue(void *list, void *stall, s32 cbid, SceGeListArgs *arg, s32 head) {
+    u32 oldK1 = geShiftK1();
+    SceGeContext *ctx;
+    SceGeDisplayList *dl;
+    s32 oldIntr;
+
+    if (!geK1PtrOk(list) || !geK1PtrOk(stall) || !geK1BufOk(arg, sizeof(SceGeListArgs))) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ctx = NULL;
+    if (arg != NULL) {
+        ctx = arg->ctx;
+        if (!geK1BufOk(ctx, sizeof(SceGeContext))) {
+            setK1(oldK1);
+            return 0x80000023;
+        }
+    }
+    if ((((u32)list | (u32)stall) & 3) != 0) {
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    dl = geGetFreeList();
+    if (dl == NULL) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80000022;
+    }
+    dl->list = (u32)list;
+    dl->stall = (u32)stall;
+    dl->ctx = ctx;
+    dl->cbId = cbid;
+    dl->signal = SCE_GE_DL_SIGNAL_NONE;
+    if (head == 0) {
+        SceGeQueue *queue = &g_AwQueue;
+
+        if (queue->active_first == NULL) {
+            dl->state = SCE_GE_DL_STATE_RUNNING;
+            queue->active_last = dl;
+            queue->active_first = dl;
+            sceSysregAwRegABusClockEnable();
+            if (ctx != NULL) {
+                sceGeSaveContext(ctx);
+            }
+            HW_GE_EXEC = 0;
+            HW_GE_STALLADDR = (u32)stall & 0x1FFFFFFF;
+            HW_GE_LISTADDR = (u32)list & 0x1FFFFFFF;
+            pspSync();
+            sceKernelClearEventFlag(queue->drawingEvFlagId, ~2);
+            HW_GE_EXEC = 1;
+            pspSync();
+        } else {
+            SceGeDisplayList *last = queue->active_last;
+
+            dl->state = SCE_GE_DL_STATE_QUEUED;
+            dl->prev = last;
+            last->next = dl;
+            queue->active_last = dl;
+        }
+    } else {
+        SceGeQueue *queue = &g_AwQueue;
+
+        if (queue->active_first == NULL) {
+            dl->state = SCE_GE_DL_STATE_PAUSED;
+            dl->prev = NULL;
+            dl->next = NULL;
+            queue->active_first = dl;
+            queue->active_last = dl;
+        } else {
+            SceGeDisplayList *first = queue->active_first;
+
+            if (first->state != SCE_GE_DL_STATE_PAUSED) {
+                sceKernelCpuResumeIntr(oldIntr);
+                setK1(oldK1);
+                return 0x800001FE;
+            }
+            if (first->signal == SCE_GE_DL_SIGNAL_BREAK) {
+                dl->state = SCE_GE_DL_STATE_QUEUED;
+                dl->next = first->next;
+                first->next = dl;
+                dl->prev = first;
+                if (dl->next != NULL) {
+                    dl->next->prev = dl;
+                } else {
+                    queue->active_last = dl;
+                }
+            } else {
+                dl->state = SCE_GE_DL_STATE_PAUSED;
+                dl->prev = NULL;
+                dl->next = first;
+                first->prev = dl;
+                first->state = SCE_GE_DL_STATE_QUEUED;
+                queue->active_first = dl;
+            }
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return (s32)dl;
+}
 #endif
