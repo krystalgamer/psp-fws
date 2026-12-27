@@ -1418,7 +1418,7 @@ int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out)
 	*out = 0;
 	if (rb->iPackSize != 0x800)
 		return SCE_MPEG_ERROR_INVALID_VALUE;
-	pack = func_00003674(rb);
+	pack = func_00003674(rb); /* reused below as the ring index: reproduces the original source */
 	if (num > pack)
 		num = pack;
 	size = num * rb->iPackSize;
