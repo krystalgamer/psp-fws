@@ -396,13 +396,6 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
-typedef struct {
-    void *unk0;
-    void *unk4;
-    void *unk8;
-    void *unkC;
-} SceRebootFsDesc;
-
 static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
 
 
@@ -494,8 +487,6 @@ struct SceIoDeviceTable {
 
 extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
-extern const SceRebootFsDesc D_00015528;
-extern const SceRebootFsDesc D_00015558;
 extern u16 D_0002C79C[];
 extern char D_00015B34[];
 extern char D_00015B54[];
@@ -528,6 +519,16 @@ extern UFatUnit *D_00017340; /* unit array */
 extern UFatNode *D_00017344; /* open nodes: first */
 extern UFatNode *D_00017348; /* open nodes: last */
 extern UFatNode *D_0001734C; /* free nodes */
+#if FW_VERSION == 100
+extern s32 D_00014A28;
+extern s32 D_00014A2C;
+extern UFatUnit *D_00014EE8; /* start of the work area */
+extern UFatBuf *D_00014F04; /* sector buffers: last of the list */
+extern UFatBuf *D_00014F08; /* sector buffers: start of the array */
+extern UFatBuf *D_00014F0C; /* sector buffers: end of the array */
+extern u8 D_00015018[]; /* usbfat work area: units, nodes, buffer headers, sector data */
+extern UFatBuf *D_00017350; /* sector buffers: first of the list */
+#endif
 extern char D_000155A8[];
 extern char D_000155D4[];
 void func_00010550(LFlashDev *dev, MbrSector *mbr, s32 single);
@@ -673,7 +674,7 @@ s32 func_00005E10(s32 arg0);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
 s32 func_00005F60(void);
 #endif
-s32 func_00006B24(s32 type, SceRebootFsDesc *desc);
+s32 func_00006B24(s32 argc, char **argv);
 s32 func_00007140(void);
 s32 func_000071F0(void);
 s32 func_000071F8(void);
