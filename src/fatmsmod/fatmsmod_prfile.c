@@ -868,7 +868,424 @@ void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+/* Finds the directory entry `name` (or, with flag 8, `count` free entries in a row) and stores it in `cur`.
+   When the lookup cache is usable the search starts at its position (D_0001BCE8) and wraps around to it. */
+s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
+    u8 chk[0x10];
+    char lfn[0x100];
+    u32 sector;
+    u32 idx;
+    u32 done;
+    u32 off;
+    s32 ord;
+    u32 sec;
+    u32 firstSector;
+    u32 lastSector;
+    s8 nFree;
+    s32 lfnState;
+    s8 slot;
+    u32 startClus;
+    u32 startSector;
+    u32 hitSector;
+    u32 skipSector;
+    s32 skip;
+    s32 dist;
+    s32 limit;
+    s32 useCache;
+    s32 state;
+    u32 secStart;
+    u32 clus;
+    s32 found;
+    s32 phase = 0;
+    s32 ret;
+    FatDirEnt *de;
+    u32 i, nEnts;
+    u32 nsec, n;
+    s8 c;
+
+    cur->unk34 = 0;
+    lfn[0] = '\0';
+    useCache = func_0000BCF0();
+    if (flags & 8) {
+        useCache = 0;
+    }
+    hitSector = D_0001BCE8.unk8;
+    nFree = 0;
+    firstSector = 0;
+    skip = -1;
+    dist = -1;
+    state = 0;
+    limit = -1;
+    skipSector = 0;
+    startClus = D_0001BCE8.unk0;
+    if (useCache == 1) {
+        if (startClus == 0) {
+            if ((D_000276E4->flags & 0x1000) == 0) {
+                startSector = D_0001BCC4.rootStart;
+            } else {
+                startClus = D_0002790C.rootCluster;
+                startSector = func_00007BB0(startClus);
+            }
+        } else {
+            startSector = func_00007BB0(startClus);
+        }
+    }
+    secStart = 0;
+    found = 0;
+    clus = D_000276E4->unk1C;
+    off = 0;
+    idx = 0;
+    lfnState = 0;
+    while (1) {
+        if (func_00007A88(clus, off, &sector) == -1) {
+            if ((flags & 8) && found == 2) {
+                break;
+            }
+            if (D_00019E04 != 0) {
+                return -1;
+            }
+            if (func_0000627C(flags) == -1) {
+                if (phase == 0) {
+                    return -1;
+                }
+                found = 1;
+                off = 0;
+                state = 4;
+                clus = startClus;
+                continue;
+            }
+            de = (FatDirEnt *)D_00027DD4;
+            if (count != 1) {
+                de += count - nFree - 1;
+                if (nFree == 0) {
+                    firstSector = D_00027934.sector;
+                }
+            }
+            continue;
+        }
+        if (useCache == 1) {
+            if (phase == 0 && startSector == sector) {
+                skipSector = sector;
+                clus = D_0001BCE8.unk4;
+                phase = 1;
+                if (func_0000BD30(startClus, D_0001BCE8.unk4, hitSector, &idx) == -1) {
+                    return -1;
+                }
+            } else if (phase != 2) {
+                useCache = 0;
+            }
+        }
+        nsec = D_0001BCC4.rootSectors;
+        func_0000BAF8(sector);
+        if (phase == 1) {
+            if (startClus != 0) {
+                secStart = (hitSector - D_0001BCC4.dataStart) % D_0002790C.sectorsPerCluster;
+            }
+        }
+        for (sec = secStart; (u16)sec < D_0002790C.sectorsPerCluster; sec += nsec, sector += nsec) {
+            if (useCache == 1) {
+                if (phase == 2) {
+                    if (hitSector == sector) {
+                        if (dist == 0) {
+                            return -1;
+                        }
+                    }
+                    nsec = func_00007BD4(sector);
+                    nsec = __builtin_allegrex_min(nsec, D_0001BCC4.rootSectors);
+                    if (hitSector >= sector && hitSector < sector + nsec) {
+                        if (dist == 0) {
+                            limit = idx + (hitSector - sector) * (D_0002790C.bytesPerSector >> 5);
+                        } else if (limit == -1) {
+                            limit = idx + dist + (hitSector - sector) * (D_0002790C.bytesPerSector >> 5);
+                        }
+                    }
+                }
+                if (phase != 1) {
+                    if (func_00007C30(0, 0, 0, NULL, sector, &done) == -1) {
+                        func_0000793C(&D_0001BCE8, 0, 0x214);
+                        return -1;
+                    }
+                    if (D_0001BCE8.unk0 != D_000276E4->unk1C) {
+                        D_0001BCE8.unk0 = D_000276E4->unk1C;
+                        func_00007AB4(D_0001BCE8.path, cur->path, 0x104);
+                    }
+                    func_0000BC84();
+                } else {
+                    sector = hitSector;
+                    phase = 2;
+                    secStart = 0;
+                }
+            } else {
+                /* same code as in the cached arm: written twice, the compiler merged the copies */
+                if (func_00007C30(0, 0, 0, NULL, sector, &done) == -1) {
+                    func_0000793C(&D_0001BCE8, 0, 0x214);
+                    return -1;
+                }
+                if (D_0001BCE8.unk0 != D_000276E4->unk1C) {
+                    D_0001BCE8.unk0 = D_000276E4->unk1C;
+                    func_00007AB4(D_0001BCE8.path, cur->path, 0x104);
+                }
+                func_0000BC84();
+            }
+            n = D_0002790C.sectorsPerCluster - (u16)sec;
+            if (n < nsec) {
+                nsec = n;
+            }
+            nEnts = (D_0002790C.bytesPerSector >> 5) * nsec;
+            de = (FatDirEnt *)D_00027DD4;
+            for (i = 0; i < nEnts; i++) {
+                c = de->name[0];
+                if (useCache == 1 && state == 0 && phase != 0 && skip == -1) {
+                    if (c != (s8)0xE5 && c != 0) {
+                        if (sector == skipSector) {
+                            skip = 0;
+                            dist = 0;
+                        } else if ((s8)de->attr == 0xF) {
+                            if (!(c & 0x40)) {
+                                c = skip = c & ~0x40;
+                                skip++;
+                                if ((u32)skip >= nEnts) {
+                                    skip = -1;
+                                    dist += nEnts;
+                                    i = nEnts;
+                                    idx += nEnts;
+                                    break;
+                                }
+                                i += skip;
+                                if (dist == -1) {
+                                    dist = skip;
+                                } else {
+                                    dist += skip;
+                                }
+                                de += skip;
+                                c = de->name[0];
+                                idx += skip;
+                            } else {
+                                skip = 0;
+                                if (dist == -1) {
+                                    dist = 0;
+                                }
+                            }
+                        } else if (!(flags & 4)) {
+                            skip = 0;
+                            if (dist == -1) {
+                                dist = 0;
+                            }
+                        } else {
+                            i++;
+                            skip = 1;
+                            if (dist == -1) {
+                                dist = 1;
+                            } else {
+                                dist++;
+                            }
+                            de++;
+                            c = de->name[0];
+                            idx++;
+                        }
+                    } else {
+                        skip = 0;
+                        if (dist == -1) {
+                            dist = 0;
+                        }
+                    }
+                } else if (skip == -1) {
+                    skip = 0;
+                    dist = 0;
+                }
+                if (c == (s8)0xE5 || c == 0) {
+                    lfnState = 0;
+                    if (flags & 8) {
+                        if (found != 2) {
+                            nFree++;
+                            if (nFree == 1) {
+                                firstSector = sector + i / (D_0002790C.bytesPerSector >> 5);
+                            }
+                            if (nFree == count) {
+                                found = 2;
+                                slot = (((s32)de - D_00027DD4) % D_0002790C.bytesPerSector) / 32;
+                                lastSector = sector + i / (D_0002790C.bytesPerSector >> 5);
+                            }
+                        }
+                        if (c == 0 && found == 2) {
+                            found = 1;
+                            break;
+                        }
+                        if (found == 2 && flags == 8) {
+                            found = 1;
+                            break;
+                        }
+                    } else if (c == 0) {
+                        ret = -1;
+                        if (useCache == 1 && state == 0 && phase != 0) {
+                            found = 1;
+                            i = nEnts;
+                            off = 0;
+                            state = 4;
+                            break;
+                        }
+                        ret = -1; /* set again: the shape the compiler needs, not needed by the logic */
+                        goto end;
+                    }
+                    lfn[0] = '\0';
+                } else {
+                    if (lfnState == 2) {
+                        found = 1;
+                        break;
+                    }
+                    if (flags & 1) {
+                        if ((s8)de->attr == 0xF) {
+                            if (c & 0x40) {
+                                lfnState = 1;
+                                ord = c & ~0x40;
+                                cur->unk34 = sector + i / (D_0002790C.bytesPerSector >> 5);
+                                lfn[0] = '\0';
+                                chk[0] = 0;
+                            }
+                            if (lfnState != 1) {
+                                lfnState = 0;
+                            } else {
+                                func_000070E0((u8 *)de, (u8 *)lfn, 0, (s8 *)chk);
+                                if ((c & ~0x40) == 1 && ord == 1) {
+                                    if (func_00007A5C(name, lfn) == 0 && (u8)lfn[0] != 0) {
+                                        if (flags & 8) {
+                                            return 0x11;
+                                        }
+                                        lfnState = 2;
+                                    } else {
+                                        lfnState = 0;
+                                    }
+                                }
+                                ord--;
+                            }
+                        } else {
+                            if ((flags & 2) || (count == 1 || (D_00027C98.kind == 1 || (flags & ~1) == 0))) {
+                                if (func_00007968(cur, de, 11) == 0) {
+                                    if (flags & 8) {
+                                        return 0x11;
+                                    }
+                                    if ((de->attr & 8) == 0) {
+                                        if (flags & 6) {
+                                            if ((u8)lfn[0] == 0) {
+                                                D_00027C98.kind = 2;
+                                            } else {
+                                                func_00007718(name, lfn, 0xFF);
+                                            }
+                                        }
+                                        found = 1;
+                                        break;
+                                    }
+                                } else if (found != 2) {
+                                    lfnState = 0;
+                                }
+                            } else if (found != 2) {
+                                lfnState = 0;
+                            }
+                        }
+                        if (lfnState == 0 && (s8)de->attr != 0xF) {
+                            lfn[0] = '\0';
+                            cur->unk34 = 0;
+                        }
+                    }
+                    if (found != 2) {
+                        nFree = 0;
+                    }
+                }
+                de++;
+                idx++;
+                if (D_000276E4->unk1C == 0 && idx >= D_0002790C.rootEntries && (D_000276E4->flags & 0x1000) == 0) {
+                    if (useCache == 1) {
+                        if (phase == 2) {
+                            found = 1;
+                            i = nEnts;
+                            state = 4;
+                            off = 0;
+                            break;
+                        }
+                        ret = -1;
+                        if (flags & 8) {
+                            if (found == 2) {
+                                found = 1;
+                                break;
+                            }
+                        }
+                        goto end;
+                    }
+                    ret = -1;
+                    if (flags & 8) {
+                        if (found == 2) {
+                            found = 1;
+                            break;
+                        }
+                    }
+                    goto end;
+                }
+                if (useCache == 1 && phase == 2) {
+                    if (limit != -1 && (u32)limit < idx) {
+                        return -1;
+                    }
+                }
+            }
+            if (found != 1) {
+                continue;
+            }
+            break;
+        }
+        if (i != nEnts) {
+            break;
+        }
+        if (useCache == 1) {
+            if (found == 1 && phase == 2) {
+                found = 0;
+                off = 0;
+                nFree = 0;
+                clus = startClus;
+                idx = 0;
+            } else if (D_000276E4->unk1C == 0) {
+                if (D_000276E4->flags & 0x1000) {
+                    off += D_0002790C.sectorsPerCluster;
+                } else {
+                    off = idx / (D_0002790C.bytesPerSector >> 5);
+                }
+            } else {
+                off += D_0002790C.sectorsPerCluster;
+            }
+        } else {
+            off += D_0002790C.sectorsPerCluster;
+        }
+        if ((D_000276E4->flags & 0x1000) && clus == 0) {
+            clus = D_000276E4->unk1C;
+        }
+    }
+    if (!(flags & 8)) {
+        func_00007718(cur, de, 0x20);
+        if (D_000276E4->flags & 0x1000) {
+            cur->unk2C = cur->de.clusterLo + (cur->de.clusterHi << 16);
+        } else {
+            cur->unk2C = cur->de.clusterLo;
+        }
+        sector = (u32)de - D_00027DD4;
+        cur->unk38 = D_00027934.sector + sector / D_0002790C.bytesPerSector;
+        sector %= D_0002790C.bytesPerSector;
+        cur->index = sector >> 5;
+    } else {
+        cur->unk38 = lastSector;
+        cur->index = slot;
+        cur->unk34 = firstSector;
+    }
+    cur->unk54 = 0;
+    cur->de.ctimeTenth = 0;
+    cur->de.ntres = 0;
+    cur->unk4C = 0;
+    cur->unk44 = D_000276E4->unk1C;
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

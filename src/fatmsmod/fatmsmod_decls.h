@@ -138,8 +138,10 @@ typedef struct {
     u32 unk40; /* 0x40 */
     s32 unk44; /* 0x44 */
     u8 pad48[4];
-    u32 unk4C; /* 0x4C (2.01+: 0x5C), flags: 2 = buffer dirty, 0x10 */
-    u8 pad50[8];
+    unsigned long unk4C; /* 0x4C (2.01+: 0x5C), flags: 2 = buffer dirty, 0x10 */
+    u8 pad50[4];
+    u8 unk54; /* 0x54 */
+    u8 pad55[3];
     s32 unk58; /* 0x58 */
 #if FW_VERSION < 201
     s8 unk5C; /* 0x5C */
