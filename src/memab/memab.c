@@ -73,7 +73,6 @@ int func_0000026C(u8 *buf)
 INCLUDE_ASM("nonmatchings/memab", func_0000026C);
 #endif
 
-#if FW_VERSION == 100
 s32 func_000002F8(KirkHeader *hdr, u32 keyseed, u8 *p1, u32 l1, u8 *p2, u32 l2, u8 *p3, u32 l3, u8 *p4, u32 l4, u8 *p5, u32 l5, u8 *p6, u32 l6) {
     u32 total = ((l1 + l2 + l3 + l4 + l5 + l6 + 0x1F) >> 4) << 4;
     u8 *dst;
@@ -116,9 +115,6 @@ s32 func_000002F8(KirkHeader *hdr, u32 keyseed, u8 *p1, u32 l1, u8 *p2, u32 l2, 
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memab", func_000002F8);
-#endif
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/memab", func_00000558);
@@ -175,7 +171,7 @@ int func_00000648(u8 *buf, u32 size, u64 *ctr, u64 *key)
 INCLUDE_ASM("nonmatchings/memab", func_00000648);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 352
 s32 func_00000708(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *key, u8 *tag, s32 encrypt) {
     u32 words = len >> 2;
     u8 *p = tag;
@@ -207,7 +203,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", func_00000708);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 352
 s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key, u8 *tag, s32 encrypt, s32 check) {
     u32 words = len >> 2;
     s32 ret;
@@ -368,7 +364,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth1);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 352
 int sceAdhocBBAuth2(u8 *out_plain, const u8 *in_enc, u8 *out_enc) {
     u8 buf[0x60];
     int ret = -0x109;
@@ -444,7 +440,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 352
 #define MEMCMP_STEP(ret, a, b, n) \
     do { \
         const s8 *_a = (const s8 *)(a); \
@@ -574,7 +570,7 @@ end:
 INCLUDE_ASM("nonmatchings/memab", sceAdhocBBAuth3);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 352
 int sceAdhocBBAuth4(u8 *in_out_plain, const u8 *in_enc, u8 *out_enc) {
     u8 seq_bytes[0x08];
     u8 mac_hdr[0x20];

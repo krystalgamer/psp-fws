@@ -3511,7 +3511,10 @@ s32 vshSircsSend(s32 a0, s32 a1, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshbridge", sceSircsSend);
+/* empty function at the end of .text, as sceLflashFatfmtStartFatfmt is in the other versions */
+s32 sceSircsSend(s32 a0, s32 a1, s32 a2, s32 a3) {
+
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)

@@ -1,0 +1,6 @@
+# 1.02 sysmem: same words as the functions tagged in config/100/handwritten.sysmem.txt (relocated fields aside)
+func_00008CDC  # frameless loader of $8-$15 from $24 (helper of the context code)
+suspendIntr  # mfie/mtie .word + nop padding
+resumeIntr  # mtie .word + nop padding
+resumeIntrWithSync  # sync;nop;sync + mtie .word
+func_0000C99C  # mfie .word; jr

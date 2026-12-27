@@ -924,7 +924,7 @@ INCLUDE_RODATA("nonmatchings/sysclib", D_00001EE8);
 INCLUDE_RODATA("nonmatchings/sysclib", D_00001ED0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 char *pseudo_fcvt(char *buf, s32 len, float val) {
     u8 digits[128];
     u8 expbuf[128];
@@ -988,7 +988,7 @@ char *pseudo_fcvt(char *buf, s32 len, float val) {
 INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u64 __udivmoddi4(u64 n, u64 d, u64 *rp) {
     u64 q;
     u64 x;
