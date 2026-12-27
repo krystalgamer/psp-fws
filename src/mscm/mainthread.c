@@ -201,7 +201,7 @@ out:
 INCLUDE_ASM("nonmatchings/mainthread", func_00001BA0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001D18(s32 slot) {
     u8 regs[16];
     SceMScmMediaId key;
@@ -241,14 +241,18 @@ s32 func_00001D18(s32 slot) {
         }
         ret = func_0000123C(slot, key, &idx, &info);
         if (ret == 0x80220001) {
+#if FW_VERSION == 100
             Kprintf("mscm:no more CLDM found index=%d\n", idx);
+#endif
             sceSysregMsifIoDisable(slot);
             sceMScmSetSlotPower(hc, 1);
             sceLedSetMode(0, 2, D_000069E0);
             return 0x80220001;
         }
         if (ret < 0 || idx < 0) {
+#if FW_VERSION == 100
             Kprintf("mscm:no matched CLDM found. stop CLDM search %#x\n", ret);
+#endif
             sceSysregMsifIoDisable(slot);
             sceMScmSetSlotPower(hc, 1);
             sceLedSetMode(0, 2, D_000069E0);
@@ -286,7 +290,11 @@ s32 func_00001D18(s32 slot) {
         cb->drv.hc = &D_00006F14[slot];
         ok = (cb->drv.cmd != NULL);
         if (!ok) {
+#if FW_VERSION == 100
             Kprintf("Assertion failed at %s:%s:%04d\n", "mainthread.c", "_sceMScmSelectAndLoadCLDM", 0x1CE);
+#else
+            Kprintf("Assertion failed at %s:%s:%04d\n", "mainthread.c", "_sceMScmSelectAndLoadCLDM", 0x1E2);
+#endif
             sceKernelAssert(ok, 0);
         }
         D_00006ED4[slot] = 4;
@@ -329,7 +337,7 @@ s32 func_00001D18(s32 slot) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mainthread", func_00001D18);
 #endif
 

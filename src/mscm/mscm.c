@@ -230,7 +230,7 @@ s32 func_000001E4(SceMScmHC *hc) {
 INCLUDE_ASM("nonmatchings/mscm", func_0000027C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000244(s32 ev)
 {
 	s32 slot;
@@ -241,7 +241,11 @@ s32 func_00000244(s32 ev)
 		case 0x400:
 			func_00005094(slot, 2, 0);
 			(&D_00006F0C)[slot] = 1;
+#if FW_VERSION == 100
 			sceKernelSetEventFlag(g_mediaEvf[slot], 0x80000000);
+#else
+			sceKernelSetEventFlag(g_mainEvf[slot], 0x80000000);
+#endif
 			break;
 		case 0x402:
 			if (D_00006ED4[slot] != 1)
@@ -251,9 +255,15 @@ s32 func_00000244(s32 ev)
 			func_00005094(slot, 3, 0);
 			func_00005C58(slot);
 			func_000000AC(slot);
+#if FW_VERSION == 100
 			(&D_00006F0C)[slot] = 0;
+#endif
 			break;
 		case 0x1000D:
+#if FW_VERSION != 100
+			sceKernelClearEventFlag(g_mainEvf[slot], 0);
+			sceKernelClearEventFlag(g_mediaEvf[slot], 0);
+#endif
 			func_00005C58(slot);
 			func_00000000(slot);
 			(&D_00006F0C)[slot] = 0;
@@ -270,11 +280,7 @@ s32 func_00000244(s32 ev)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mscm", func_00000244);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmStartModule(SceSize args, void *argp) {
     s32 ret = 0;
     s32 i, j;
@@ -360,6 +366,9 @@ s32 sceMScmStartModule(SceSize args, void *argp) {
         ret = 0xC0220000;
         goto err_del;
     }
+#if FW_VERSION != 100
+    func_00005C58(0);
+#endif
     func_00005094(0, 3, 1);
     sceKernelRegisterSysEventHandler(D_000069A0);
     return 0;
