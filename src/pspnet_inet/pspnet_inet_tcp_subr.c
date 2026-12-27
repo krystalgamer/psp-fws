@@ -4795,6 +4795,7 @@ void func_00028FA0(struct mbuf *m) {
     func_00029C28(m, 0);
 }
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
 
@@ -5894,4 +5895,5 @@ void sceNetInetDelArp(s32 arg0, s32 arg1) {
 void sceNetInetGetArpInfo(s32 arg0, s32 arg1) {
     sceNetConfigGetArpInfo(arg0, arg1);
 }
+#endif
 #endif
