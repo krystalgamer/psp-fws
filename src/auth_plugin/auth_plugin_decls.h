@@ -20,7 +20,7 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* the module's instances of paf::SurfaceRCPtr<paf::Surface> (explicit specializations) */
 extern "C++" {
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
