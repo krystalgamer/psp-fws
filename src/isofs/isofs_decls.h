@@ -547,6 +547,7 @@ void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 void sceKernelAssert(s32 ok, s32 lvl);
 s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
+s32 sceKernelAllocateFpl(SceUID fplId, void **data, u32 *timeout);
 SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, SceSize blocks, void *opt);
 SceUID sceKernelCreateHeap(s32 partId, SceSize size, s32 attr, const char *name);
 s32 sceKernelDeleteFpl(s32);

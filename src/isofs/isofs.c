@@ -3791,7 +3791,99 @@ INCLUDE_ASM("nonmatchings/isofs", func_00005CD4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/isofs", func_00005C50);
+extern const char D_00006318[];
+
+/* dread: "." and ".." are skipped; the next 4 KiB are read when the buffer is used up */
+s32 func_00005C50(SceIoIob *iob, SceIoDirent *dirent) {
+    u8 dot[2];
+    u32 timeout = 0;
+    void *data = NULL;
+    s32 ret;
+    IsofsUnit *unit;
+    IsofsDir *dir;
+    IsoDirectory *rec;
+
+    __builtin_memcpy(dot, D_00006318, 2);
+
+    isofsAssert(iob != NULL, D_00006200, "isofs_dread", 0x381);
+    isofsAssert(iob->i_private != NULL, D_00006200, "isofs_dread", 0x382);
+    isofsAssert(dirent != NULL, D_00006200, "isofs_dread", 0x383);
+
+    unit = sceIsofsGetFileSystem(iob->i_unit);
+    if (unit == NULL || dirent == NULL) {
+        return 0x80010016;
+    }
+    ret = sceKernelWaitSema(unit->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    if (iob == NULL || iob->i_private == NULL) {
+        ret = 0x80010016;
+        goto end;
+    }
+
+    dir = iob->i_private;
+    if (dir->dirRecLen == 0) {
+        ret = sceKernelAllocateFpl(g_isofsMgr.fplId, &data, &timeout);
+        if (ret == 0x800201A8) {
+            ret = 0x8001000C;
+        }
+        if (data == NULL) {
+            goto end;
+        }
+        dir->fplData = data;
+        if (dir->dirRecLen == 0) {
+            ret = func_00003A24(unit, dir->lbn, data);
+            if (ret != 0) {
+                goto end;
+            }
+            dir->isoDir = data;
+        }
+    }
+
+    for (;;) {
+        rec = dir->isoDir;
+        if (rec->recLen == 0 || rec->nameLen != 1 || ((u8)rec->name[0] != dot[0] && (u8)rec->name[0] != dot[1])) {
+            break;
+        }
+        rec = sceIsofsReadDirent(dir, dirent, &ret);
+        if (rec == NULL) {
+            iob->i_private = dir;
+            ret = 0;
+            goto last; /* into the arm below: reproduces the original source */
+        }
+        ret = 1;
+        dir->isoDir = rec;
+    }
+
+    rec = sceIsofsReadDirent(dir, dirent, &ret);
+    if (rec == NULL) {
+        if (ret == 0x80010002) {
+            ret = 0;
+        }
+    last:
+        dir->isoDir = NULL;
+        goto end;
+    }
+    ret = 1;
+    dir->isoDir = rec;
+    if (dir->lbnSize == 0 || dir->dirRecLen == 0 || (dir->dirRecLen & 0xFFF) != 0) {
+        goto done;
+    }
+    dir->lbn += 2;
+    memset(dir->fplData, 0, 0x1000);
+    ret = func_00003A24(unit, dir->lbn, dir->fplData);
+    if (ret != 0) {
+        goto end;
+    }
+    ret = 1;
+    dir->isoDir = dir->fplData;
+done:
+    iob->i_private = dir;
+end:
+    sceKernelSignalSema(unit->semaId, 1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
