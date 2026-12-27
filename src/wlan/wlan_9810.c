@@ -46,7 +46,57 @@ s32 func_00009818(SceWlanMac *mac)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00009900);
+/* starts a DMA transfer in 0x200-byte steps; attr 0x800: memory to device, 0x1000: device to memory */
+s32 func_00009900(SceWlanMac *mac, u32 src, u32 dst, u32 ctrl, u32 attr, s32 len) {
+    s32 n = len >> 9;
+    s32 size;
+    s32 dmaOp = mac->dmaOp;
+    s32 i;
+
+    if (len & 0x1F) {
+        n++;
+    }
+    size = n * sizeof(SceWlanDmaLli);
+    mac->dmaBuf = func_0000840C(mac->sc, size);
+    i = 0;
+
+    if (attr & 0x800) {
+        /* left with goto instead of break: reproduces the original source */
+        if (n <= 0) {
+            goto last;
+        }
+        for (;;) {
+            mac->dmaBuf[i].src = src + i * 0x200;
+            mac->dmaBuf[i].dst = dst;
+            mac->dmaBuf[i].next = (u32)&mac->dmaBuf[i + 1];
+            mac->dmaBuf[i].ctrl = ctrl | 0x80;
+            i++;
+            if (i >= n) {
+                goto last;
+            }
+        }
+    } else if (attr & 0x1000) {
+        for (i = 0; i < n; i++) {
+            mac->dmaBuf[i].dst = dst + i * 0x200;
+            mac->dmaBuf[i].src = src;
+            mac->dmaBuf[i].next = (u32)&mac->dmaBuf[i + 1];
+            mac->dmaBuf[i].ctrl = ctrl | 0x80;
+        }
+    } else {
+        return -1;
+    }
+last:
+    mac->dmaBuf[i].ctrl = ctrl | ((len - ((n - 1) << 9)) >> 2);
+    mac->dmaBuf[i].next = 0;
+    if (sceKernelDmaOpAssign(dmaOp, 0xFF, 0xFF, attr, 0) != 0) {
+        return -1;
+    }
+    if (sceKernelDmaOpSetCallback(dmaOp, func_00009810, mac) != 0) {
+        return -1;
+    }
+    sceKernelDcacheWritebackInvalidateRange(mac->dmaBuf, size);
+    return sceKernelDmaOpSetupLink(mac->dmaOp, attr, mac->dmaBuf) != 0 ? -1 : 0;
+}
 
 s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out) {
     u32 data[4];
