@@ -1,5 +1,6 @@
-/* compiler: 1.5.1 */
-/* cflags: -O2 -fshort-double -fno-builtin */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.7.1 */
+/* cflags[100,150,151,152]: -O2 -fshort-double -fno-builtin */
 /* libpng 1.2.6 (August 15, 2004), png.c; see lib/pngconf.h for the build configuration. */
 /* these four still have shared names in the other sources */
 #define png_zalloc func_0001F3EC

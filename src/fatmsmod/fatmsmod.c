@@ -2077,7 +2077,16 @@ s32 func_00001CD8(u32 attr) {
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00001CD0_v151);
+s32 func_00001CD0_v151(u32 attr) {
+    s32 mode;
+
+    mode = 0x1000;
+    if (!(attr & 0x10))
+        mode = (attr & 8) ? 0 : 0x2000;
+    if (attr & 1)
+        return mode | 0x16D;
+    return mode | 0x1FF;
+}
 #endif
 
 #if FW_VERSION < 151
