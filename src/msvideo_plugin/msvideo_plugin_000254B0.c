@@ -9,16 +9,20 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
+
 #if FW_VERSION == 100
 void func_000254B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000250C0(arg0 - 0x38, arg1, arg2, arg3);
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00064D88);
+#endif
 
+#if FW_VERSION < 201
+extern "C" void png_error(s32, s32);
+#endif
 
 #if FW_VERSION == 100
-extern "C" void png_error(s32, s32);
 extern "C" void func_000254CC(s32 a0, s32 a1, s32 a2) {
     s32 *p = *(s32 **)(a0 + 0x414);
     if ((u32)p[2] < (u32)(p[1] + a2)) {
@@ -30,12 +34,11 @@ extern "C" void func_000254CC(s32 a0, s32 a1, s32 a2) {
         p[1] = p[1] + a2;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_000254CC);
-#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00048E5C);
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 void *png_create_read_struct(const char *, void *, void *, void *);
 void *png_create_info_struct(void *);
@@ -81,7 +84,9 @@ struct PngDecodeOut {
     u32 pad4C;
     u32 bufSize;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0002554C(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
     PngReadCtx ctx;
     PngColor plte[16];
@@ -152,9 +157,13 @@ done:
 }
 
 extern const u32 D_00048EA4[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_000257D8(u16 *a0, u16 *a1);
+#endif
 
 #if FW_VERSION == 100
-extern "C" void func_000257D8(u16 *a0, u16 *a1);
 void func_000257D8(u16 *a0, u16 *a1) {
     u32 i = 0;
     do {
@@ -165,34 +174,28 @@ void func_000257D8(u16 *a0, u16 *a1) {
         *a1++ = *a0++;
     } while (i < 0x800u);
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_000257D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 D_00048EB0;
 extern "C" u8 D_0004ED40[];
 extern "C" void func_00022C60(void *a0);
+#endif
+
+#if FW_VERSION == 100
 void Class_00048EB0::InitC2() {
     func_00022C60(this);
     *(s32 *)this = (s32)&D_00048EB0;
     *(s32 *)((char *)this + 0x38) = (s32)&D_00048EB0 + 0x28;
     sce_paf_private_memset(&D_0004ED40, 0, 0x4000);
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00025828);
-#endif
 
-#if FW_VERSION == 100
 void Class_00048EB0::InitC1() {
     func_00022C60(this);
     *(s32 *)this = (s32)&D_00048EB0;
     *(s32 *)((char *)this + 0x38) = (s32)&D_00048EB0 + 0x28;
     sce_paf_private_memset(&D_0004ED40, 0, 0x4000);
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00025874);
-#endif
 #endif
 
 /* compiler[280-352]: 1.9.2 */
@@ -202,16 +205,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00025874);
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
 extern u8 D_0004ED40[];
 extern u8 D_0004ECC0[];
+#endif
 
+#if FW_VERSION == 100
 Class_00048EB0::~Class_00048EB0() {
     sce_paf_private_memset(D_0004ED40, 0, 0x4000);
     sceAudiocodecReleaseEDRAM(D_0004ECC0);
 }
-
 #endif
 
 /* compiler[280-352]: 1.9.2 */
@@ -220,7 +224,8 @@ Class_00048EB0::~Class_00048EB0() {
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-#if FW_VERSION == 100
+
+#if FW_VERSION < 201
 extern "C" {
 s32 sceAudiocodecCheckNeedMem(void *, s32);
 s32 sceAudiocodecGetEDRAM(void *, s32);
@@ -248,7 +253,9 @@ struct Mv259DC {
     MvSlot slots[4];
     s32 Method_259DC();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Mv259DC::Method_259DC() {
     s32 ret = 0;
     u8 *codec;

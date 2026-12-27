@@ -5,8 +5,11 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_00063C68[];
+#endif
+
+#if FW_VERSION == 100
 Class_00063EB0::Class_00063EB0(s32 arg1, s32 arg2)
     : Class_00062138_B(arg1, (s32) D_00063C68, 0, 0),
       unk20(arg2), unk24(0), unk28(0), unk50(0),

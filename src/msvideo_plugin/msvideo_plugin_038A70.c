@@ -5,7 +5,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct N38A70;
 struct O38A70 {
     u8 pad[0xE8];
@@ -18,7 +18,9 @@ struct N38A70 {
     O38A70 *owner;
 };
 extern "C" void func_00033DBC(N38A70 **, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00038A70(N38A70 *n) {
     N38A70 *self;
     if (n == 0) return 4;
@@ -56,7 +58,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038A70", func_00038A70);
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Entry2BD00 {
     u32 unk0;
     u32 id;
@@ -104,7 +106,9 @@ struct ObjB_2BD00 {
     u8 pad0[0x288];
     Holder2BD00 *holder;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0002BD00(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     if (pA == NULL && pB == NULL) {
         return 4;

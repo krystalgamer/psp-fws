@@ -741,7 +741,7 @@ struct Out36E8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 S36E8::Method_36E8(Out36E8 *out) {
     s32 ret = 0;
     if (out != 0 && this->fC != 0) {
@@ -766,7 +766,7 @@ s32 S36E8::Method_36E8(Out36E8 *out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000036E8);
 #endif
 

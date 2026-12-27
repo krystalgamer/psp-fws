@@ -25,7 +25,7 @@ s32 Q1FF50::Method_168FC(s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000168FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VObj169B8 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -44,7 +44,9 @@ struct Obj169B8 {
     u8 pad0[0x7AC];
     VObj169B8 *obj7AC;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000169B8(struct Obj169B8 *obj, s32 a1, s32 *out) {
     s32 ret = 1;
     if (__builtin_expect(out != 0, 1)) {
@@ -72,6 +74,8 @@ extern "C" s32 func_000169B8(struct Obj169B8 *obj, s32 a1, s32 *out) {
     }
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000169B8);
 #endif

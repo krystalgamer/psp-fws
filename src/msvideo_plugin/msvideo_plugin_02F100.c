@@ -23,10 +23,12 @@ void func_0002F218(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 D_00048EF0;
 extern "C" void func_000238C0(void *a0);
+#endif
+
+#if FW_VERSION == 100
 void Class_00048EF0::InitC2() {
     func_000238C0(this);
     *(s32 *)this = (s32)&D_00048EF0;
@@ -42,11 +44,12 @@ void Class_00048EF0::InitC1() {
     *(s32 *)((char *)this + 0x174) = 2;
     *(s32 *)((char *)this + 0x178) = 2;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F234);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -56,20 +59,17 @@ Class_00048EF0::~Class_00048EF0() {
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D2Ev);
-#endif
 
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D1Ev);
-#endif
 
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D0Ev);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 extern "C" s32 func_000383A8(s32, s32, s32 *, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
     s32 f28 = info->m28;
     s32 f24 = info->m24;
@@ -114,12 +114,15 @@ s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_00025F04);
 #endif
 
 #if FW_VERSION == 100
 /* the picture just decoded, as a VidPicture for the output side */
+
 VidPicture *MsvPlayer2::Next() {
     AvcPicture frame;
     s32 idx = m6C - m70;
@@ -177,14 +180,14 @@ VidPicture *MsvPlayer2::Next() {
     pic->unk18 = 0;
     return pic;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_02F100", D_00064E08);
-
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F364);
 
@@ -236,7 +239,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00065000D0Ev);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FDF0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_02F100", D_00064F38);
-
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000300C0);
 

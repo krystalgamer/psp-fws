@@ -44,7 +44,7 @@ s32 func_00012288(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000167C4", func_00012288);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VObj200A4 {
     virtual s32 v0();
     virtual s32 v1();
@@ -73,7 +73,9 @@ struct VObj200A4 {
     virtual s32 v24();
 };
 struct Q200A4 { u8 pad0[0x7AC]; VObj200A4 *obj; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00016880(struct Q200A4 *ctx_obj, s32 *out) {
     if (__builtin_expect(out != 0, 1)) {
         ctx_obj->obj->v23();

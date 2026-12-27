@@ -4,7 +4,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00023ED0(s32, s32);
 struct Obj33030 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -15,6 +15,9 @@ struct Obj33030 {
     u8 pad6C[0x300];
     s32 unk36C;
 };
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00033030(Obj33030 *arg0) {
     s32 msg[4];
     s32 a, b;

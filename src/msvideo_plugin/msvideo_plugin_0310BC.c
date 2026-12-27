@@ -6,6 +6,7 @@
 #if FW_VERSION == 100
 #define CLASS_00049058_DEFINED
 #endif
+
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -42,7 +43,6 @@ s32 func_00026E18(s32 *arg0) {
     return func_000330CC(*arg0) != 0;
 }
 
-#if FW_VERSION == 100
 extern "C" {
 extern char D_00065078[];
 extern char D_00065084[];
@@ -271,14 +271,9 @@ Class_00049058::~Class_00049058() {
     }
     func_000250F0((VideoStateObj *)((s32)&lock394));
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", _ZN14Class_00049058D0Ev);
 #endif
 
+#if FW_VERSION < 201
 struct S_2797C {
     u8 pad0[0x370];
     u8 sub370[0x1C];
@@ -289,7 +284,9 @@ struct S_2797C {
 };
 extern "C" s32 func_000381E8(s32, s32, s32);
 extern "C" s32 func_00038274(void *, void *, s32, s32, s32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 S_2797C::Method_2797C() {
     func_000250D4((VideoStateObj *) &this->lock394);
     if (this->p38C != 0) {
@@ -318,15 +315,18 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065078);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065084);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 void func_00033944(Class_00049058 *);
 s32 func_00029B9C(Obj29B9C *, u32);
 s32 func_0003470C(QBuf_49058 *, s32);
 s32 func_000347C4(QBuf_49058 *);
 }
+#endif
 
+#if FW_VERSION == 100
 void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
     void *item;
     u32 v2;
@@ -544,11 +544,9 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
 
 /* zero words between the switch tables and the Class_00049058 vtable data: alignment and the vtable's offset/rtti head */
 extern "C" const u32 D_0004904C_pad[3] = { 0, 0, 0 };
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj283D8 {
     u8 pad0[0x90];
     s32 f90;
@@ -561,6 +559,9 @@ struct Obj283D8 {
 };
 
 extern "C" s32 func_00034A3C(void *, const char *);
+#endif
+
+#if FW_VERSION == 100
 s32 Class_00049058::Method_283D8(const char *str) {
     func_000250D4((VideoStateObj *)&this->lock394);
     if (sce_paf_private_strlen((s32)str) == 0) {
@@ -585,9 +586,6 @@ s32 Class_00049058::Method_283D8(const char *str) {
     func_000250F0((VideoStateObj *)((s32)&this->lock394));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
-#endif
 
 s32 func_00028498(MsvPafWorker *arg0, s32 arg1) {
     s32 var_v1;
@@ -599,7 +597,9 @@ s32 func_00028498(MsvPafWorker *arg0, s32 arg1) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION < 201
 class O284B4 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -611,7 +611,9 @@ public:
      bool b391;
 };
 extern "C" s32 func_00023ED0(void *, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000284B4(O284B4 *o, s32 a, s32 c) {
     if (o->w36C == 0) return -1;
     o->b391 = 1;

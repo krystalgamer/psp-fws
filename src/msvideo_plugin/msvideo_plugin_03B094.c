@@ -4,9 +4,11 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00042330(void *, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
     s32 buf[4];
     void *o = *a0;
@@ -22,7 +24,9 @@ extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
     *a2 = buf[0];
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Track3B020 {
     u8 pad00[0xC];
     s32 unk0C;
@@ -43,7 +47,9 @@ struct Track3B020 {
     u8 padA4[0x18];
     u16 unkBC;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003B020(Track3B020 *track, TrackInfo *out) {
     s32 ret = 0x2003;
     if (track->unk0C != 0 && track->unkA0 != 0) {
@@ -82,6 +88,4 @@ extern "C" s32 func_0003B094(s32 **a0, u8 *a1, s32 *a2) {
     }
     return 0;
 }
-
-
 #endif
