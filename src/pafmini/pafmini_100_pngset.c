@@ -1,6 +1,7 @@
-/* compiler: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.7.1 */
 /* cst: unmerged */
-/* cflags: -O2 -fshort-double -fno-builtin */
+/* cflags[100,150,151,152]: -O2 -fshort-double -fno-builtin */
 /* libpng 1.2.6 (August 15, 2004), pngset.c; see lib/pngconf.h for the build configuration. */
 #include "lib/names_100.h"
 #include "lib/pngset.c"
