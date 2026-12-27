@@ -258,7 +258,8 @@
   "sprintf_putc": "void sprintf_putc(char **pp, s32 c);",
   "strchr": "char *strchr(const char *s, s32 c);",
   "strlen": "s32 strlen(const char *s);",
-  "vsprintf": "s32 vsprintf(char *buf, const char *fmt, __builtin_va_list ap);"
+  "vsprintf": "s32 vsprintf(char *buf, const char *fmt, __builtin_va_list ap);",
+  "func_0000F324": "void func_0000F324(LFlashDev *dev, MbrSector *mbr, s32 single);"
  },
  "types": {
   "00_nand_poll": "#include \"nand_poll.h\"",
@@ -269,6 +270,8 @@
   "Elf32_Rel": "typedef struct {\n    u32 r_offset; /* 0x0 */\n    u32 r_info; /* 0x4 */\n} Elf32_Rel;",
   "Elf32_Shdr": "typedef struct {\n    u32 sh_name; /* 0x0 */\n    u32 sh_type; /* 0x4 */\n    u32 sh_flags; /* 0x8 */\n    u32 sh_addr; /* 0xC */\n    u32 sh_offset; /* 0x10 */\n    u32 sh_size; /* 0x14 */\n    u32 sh_link; /* 0x18 */\n    u32 sh_info; /* 0x1C */\n    u32 sh_addralign; /* 0x20 */\n    u32 sh_entsize; /* 0x24 */\n} Elf32_Shdr;",
   "MbrPartEntry": "/* MBR partition table entry (little-endian fields, not aligned in the sector) */\ntypedef struct MbrPartEntry {\n    u8 bootFlag; /* 0x0 */\n    u8 firstChs[3]; /* 0x1 */\n    u8 type; /* 0x4 */\n    u8 lastChs[3]; /* 0x5 */\n    u8 firstLba[4]; /* 0x8 */\n    u8 nSectors[4]; /* 0xC */\n} MbrPartEntry;",
+  "MbrSector": "/* boot sector of the device: boot code or BPB, partition table, 55 AA */\ntypedef struct MbrSector {\n    u8 boot[0x1BE]; /* 0x0 */\n    MbrPartEntry part[4]; /* 0x1BE */\n    u8 sig[2]; /* 0x1FE */\n} MbrSector;",
+  "FatExtBoot": "/* extended part of a FAT boot record: at 0x24 (FAT12/16) or 0x40 (FAT32) */\ntypedef struct FatExtBoot {\n    u8 drive; /* 0x0 */\n    u8 reserved; /* 0x1 */\n    u8 signature; /* 0x2: 0x29 */\n    u8 serial[4]; /* 0x3 */\n    u8 label[11]; /* 0x7 */\n    u8 fsType[8]; /* 0x12: \"FAT12   \" etc. */\n} FatExtBoot;",
   "RebootPart": "typedef struct RebootPart {\n    u8 pad0[8];\n    s32 **iob;\n    u8 padC[0x180];\n    s32 secSize;\n    u8 pad190[0x28];\n    u8 *buf;\n} RebootPart;",
   "SceElf32Rel": "typedef struct {\n    u32 r_offset;\n    u8 r_type;\n    u8 r_sym[3];\n} SceElf32Rel;",
   "SceKernelPutchar": "typedef void (*SceKernelPutchar)(s16 *work, s32 c);",
