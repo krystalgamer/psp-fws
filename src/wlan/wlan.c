@@ -267,7 +267,7 @@ s32 func_00000330(SceWlanSoftc *sc) {
 
     if ((sc->flags & 1) || (sc->flags & 8)) {
         func_00002818(sc);
-        memset(sc->unk008, 0, sizeof(sc->unk008));
+        memset(&sc->bss, 0, sizeof(sc->bss));
         sc->flags &= ~1;
         sc->flags &= ~8;
         sc->unk254 = 0;
@@ -1282,7 +1282,7 @@ s32 func_00001118(SceSize args, void *argp) {
                     func_00006D74(mac);
                     if ((sc->flags & 1) || (sc->flags & 8)) {
                         func_00002818(sc);
-                        memset(sc->unk008, 0, sizeof(sc->unk008));
+                        memset(&sc->bss, 0, sizeof(sc->bss));
                         sc->flags &= ~1;
                         sc->flags &= ~8;
                         sc->unk254 = 0;
@@ -3255,7 +3255,958 @@ INCLUDE_ASM("nonmatchings/wlan", func_000037F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/wlan", func_000037CC);
+/* argument block of func_000037CC; what it holds depends on the command */
+typedef struct SceWlanCmdReq {
+    union {
+        u32 w[4];
+        u16 h[8];
+        u8 b[16];
+    };                          /* 0x00 */
+    union {
+        void *data;
+        s32 result;
+        u32 flag;
+    };                          /* 0x10 */
+    union {
+        void *buf;
+        u32 count;
+    };                          /* 0x14 */
+} SceWlanCmdReq;
+
+/* transmit power, HAL commands 0x105 and 0x106 */
+typedef struct {
+    u8 range;
+    u8 level;
+    u16 unk2;
+} SceWlanPower;
+
+/* BSSID and reason code, HAL commands 4 and 0xB */
+typedef struct {
+    u16 h[4];
+} SceWlanAddrReason;
+
+/* caller's code of a transmit rate and the index the MAC uses for it */
+typedef struct {
+    u8 code;
+    u32 idx;
+} SceWlanRateEnt;
+
+typedef struct {
+    SceWlanRateEnt e[5];
+} SceWlanRateMap;
+
+/* configuration block of commands 0x102 (set) and 0x103 (get) */
+typedef struct {
+    u32 mtu;                    /* 0x00 */
+    u32 fragThreshold;          /* 0x04 */
+    u32 rtsThreshold;           /* 0x08 */
+    u32 retry;                  /* 0x0C */
+    u8 power;                   /* 0x10 */
+    u8 rate;                    /* 0x11 */
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+} SceWlanConf;
+
+/* register access, HAL commands 0x20A..0x20F */
+typedef struct {
+    u16 reg;
+    u32 val;
+} SceWlanRegReq;
+
+/* argument of command 0x300 (start game mode) */
+typedef struct {
+    SceWlanEtherAddr16 bssid;   /* 0x00 */
+    SceWlanEtherAddr16 addr;    /* 0x06 */
+    u8 channel;                 /* 0x0C */
+    u8 unkD;
+    u8 ssid[32];                /* 0x0E */
+    u16 extLen;                 /* 0x2E */
+    u8 ext[0x10];               /* 0x30 */
+    u16 unk40;
+    u8 unk42;
+    u8 unk43;
+    u8 nPeers;                  /* 0x44 */
+    u8 unk45;
+    u8 unk46;
+    u8 unk47;
+    u8 unk48;
+    u8 unk49;
+    u16 unk4A;
+    u16 unk4C;
+    u16 unk4E;
+} SceWlanGameParam;
+
+/* HAL command 0x301 block */
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 nPeers;                  /* 0x02 */
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    u32 unk8;
+    u32 unkC;
+    u16 channel;                /* 0x10 */
+    u8 ssid[32];                /* 0x12 */
+    SceWlanEtherAddr16 bssid;   /* 0x32 */
+    u16 extLen;                 /* 0x38 */
+    u8 ext[0x10];               /* 0x3A */
+    u16 unk4A;
+    u16 unk4C;
+    SceWlanEtherAddr16 addr;    /* 0x4E */
+    u8 peers[16][6];            /* 0x54 */
+} SceWlanGameCfg;
+
+/* tables of this file: three times 0, 1, 2 (rate preambles), key modes, transmit rates */
+const SceWlanU32x3 D_00018CC8 = {{0, 1, 2}};
+const SceWlanU32x3 D_00018CE4 = {{0, 1, 2}};
+const SceWlanU32x4 D_00018CF0 = {{0, 1, 2, 3}};
+const SceWlanRateMap D_00018D20 = {{{0, 0}, {2, 1}, {4, 2}, {11, 3}, {22, 4}}};
+
+s32 func_0000509C(SceWlanSoftc *sc, s32 mode);
+s32 func_00005184(SceWlanSoftc *sc, s32 mode);
+void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src);
+struct SceWlanScanReq;
+s32 func_000053CC(SceWlanSoftc *sc, struct SceWlanScanReq *req);
+s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg);
+s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg);
+s32 func_00005C88(SceWlanSoftc *sc, SceWlanMsg *msg);
+s32 func_00005FA8(SceWlanSoftc *sc, SceWlanKeyReq *in);
+
+/* leave an ad-hoc network */
+static inline s32 wlanLeave(SceWlanSoftc *sc, SceWlanCmdReq *req) {
+    s32 ret = func_0000A98C(sc->mac, 8, NULL);
+
+    if (ret == 0) {
+        sc->flags &= ~8;
+    } else {
+        if (ret == -3) {
+            req->result = -0x12D;
+        } else {
+            req->result = -1;
+        }
+        ret = 0x80410D15;
+    }
+    return ret;
+}
+
+/* tell the station at addr that the connection is over */
+static inline void wlanDeauth(SceWlanSoftc *sc, void *addr, s32 reason) {
+    SceWlanAddrReason *p = func_0000840C(sc, 8);
+
+    p->h[3] = 0;
+    p->h[0] = 0;
+    p->h[1] = 0;
+    p->h[2] = 0;
+    __builtin_memcpy(p, addr, 6);
+    p->h[3] = reason;
+    func_0000A98C(sc->mac, 0xB, p);
+    func_000067B8(sc, p);
+}
+
+/* leave an access point */
+static inline s32 wlanDisassoc(SceWlanSoftc *sc, SceWlanCmdReq *req, SceWlanAddrReason *p) {
+    s32 ret;
+
+    sc->flags |= 4;
+    ret = func_0000A98C(sc->mac, 4, p);
+    if (ret != 0) {
+        if (ret == -3) {
+            req->result = -0x12D;
+        } else {
+            req->result = -1;
+        }
+        ret = 0x80410D0A;
+    } else {
+        sc->flags &= ~1;
+    }
+    sc->flags &= ~4;
+    return ret;
+}
+
+static inline s32 wlanSetPreamble(SceWlanSoftc *sc, u32 v) {
+    s32 r = func_0000A98C(sc->mac, 0x10B, &v);
+
+    if (r == 0) {
+        SceWlanU32x3 tbl = D_00018CE4;
+        sc->unk98 = tbl.r[v];
+    }
+    return r;
+}
+
+static inline void wlanSetChan(SceWlanSoftc *sc, u32 ch) {
+    func_0000A98C(sc->mac, 0x109, &ch);
+}
+
+/* caller's mode number to the driver's */
+static inline s32 wlanConvMode(u32 m, u32 *mode) {
+    switch (m) {
+    case 0:
+        *mode = 0;
+        break;
+    case 1:
+        *mode = 2;
+        break;
+    case 2:
+        *mode = 1;
+        break;
+    case 3:
+        *mode = 3;
+        break;
+    default:
+        return 0x80410D04;
+    }
+    return 0;
+}
+
+/* Command dispatcher of the driver thread. The case order is that of the original: it
+   decides the register names in the whole function. The temporaries of cases 3 and 5 are
+   declared up here because of their stack slots. */
+s32 func_000037CC(SceWlanSoftc *sc, u32 cmd, SceWlanCmdReq *req) {
+    s32 ret = 0;
+    u16 chans5;
+    u16 chans3;
+    SceWlanEtherAddr16 addr;
+    SceWlanPower pw;
+    SceWlanRegReq r;
+    union {
+        SceWlanKeyReq req;
+        u8 buf[0xA0];
+    } off;
+
+    func_0000227C(sc);
+    switch (cmd) {
+    case 2:
+        ret = func_000053CC(sc, (struct SceWlanScanReq *)req);
+        if (ret == 0) {
+            ret = func_000037A0(sc, sc->unk178);
+        } else {
+            func_00005184(sc, 0);
+            func_00000330(sc);
+        }
+        break;
+    case 0x101: {
+        u32 mode;
+
+        ret = wlanConvMode(req->w[0], &mode);
+        if (ret == 0) {
+            ret = func_00005184(sc, mode);
+        }
+        break;
+    }
+    case 5: {
+        SceWlanInfraParam *in;
+        SceWlanInfraParam *bss;
+        SceWlanBssDesc *cfg;
+        s32 i;
+
+        if (sc->flags & 2) {
+            ret = 0x80410D03;
+            break;
+        }
+        if (sc->flags & 4) {
+            ret = 0x80410D02;
+            break;
+        }
+        in = req->data;
+        chans5 = sc->unkA0 >> 8;
+        if (!func_00003AE4(&chans5, in->channel)) {
+            ret = 0x80410D04;
+            break;
+        }
+        in = req->data;
+        if (in->ssidLen > 32) {
+            ret = 0x80410D04;
+            break;
+        }
+        if (in->bssType != 2) {
+            ret = 0x80410D04;
+            break;
+        }
+        if (sc->unk17C == 1) {
+            if (func_0000509C(sc, 0) != 0) {
+                ret = 0x80410002;
+                break;
+            }
+        }
+        wlanSetChan(sc, ((SceWlanInfraParam *)req->data)->channel);
+        ret = func_0000598C(sc, (SceWlanMsg *)req);
+        if (ret != 0) {
+            ret = 0x80410D04;
+            break;
+        }
+        cfg = &sc->bss;
+        memset(cfg, 0, sizeof(SceWlanBssDesc));
+        bss = req->data;
+        __builtin_memcpy(&cfg->bssid, &bss->bssidLo, 6);
+        __builtin_memcpy(cfg->ssid, bss->ssid, 32);
+        if (bss->bssType != 2) {
+            cfg->bssType = 1;
+        } else {
+            cfg->bssType = 0;
+        }
+        cfg->cap.bits.ess = (bss->flags >> 0) & 1;
+        cfg->cap.bits.ibss = (bss->flags >> 1) & 1;
+        cfg->cap.bits.cfPollable = (bss->flags >> 2) & 1;
+        cfg->cap.bits.cfPollRequest = (bss->flags >> 3) & 1;
+        cfg->cap.bits.privacy = (bss->flags >> 4) & 1;
+        cfg->cap.bits.shortPreamble = (bss->flags >> 5) & 1;
+        cfg->cap.bits.pbcc = (bss->flags >> 6) & 1;
+        cfg->cap.bits.channelAgility = (bss->flags >> 7) & 1;
+        cfg->beaconPeriod = bss->beaconPeriod;
+        cfg->cap.bits.dtimPeriod = bss->dtimPeriod;
+        cfg->freq.w = func_00003B60(bss->channel);
+        cfg->atimWindow = bss->atimWindow;
+        for (i = 0; i < 8; i++) {
+            cfg->rates[i].basic = (u8)~bss->rates[i] >> 7;
+            cfg->rates[i].rate = bss->rates[i] & 0x7F;
+        }
+        cfg->rssi = bss->unk48;
+        break;
+    }
+    case 3: {
+        SceWlanInfraParam *in;
+        SceWlanInfraParam *bss;
+        SceWlanBssDesc *cfg;
+        s32 i;
+
+        if (sc->flags & 2) {
+            ret = 0x80410D03;
+            break;
+        }
+        if (sc->flags & 4) {
+            ret = 0x80410D02;
+            break;
+        }
+        in = req->data;
+        chans3 = sc->unkA0 >> 8;
+        if (!func_00003AE4(&chans3, in->channel)) {
+            ret = 0x80410D04;
+            break;
+        }
+        in = req->data;
+        if (in->ssidLen > 32) {
+            ret = 0x80410D04;
+            break;
+        }
+        if (in->bssType == 1) {
+            if (sc->unk17C == 0) {
+                if (func_0000509C(sc, 1) != 0) {
+                    ret = 0x80410002;
+                    break;
+                }
+            }
+            ret = func_00005688(sc, (SceWlanMsg *)req);
+        } else {
+            if (sc->unk17C == 1) {
+                if (func_0000509C(sc, 0) != 0) {
+                    ret = 0x80410002;
+                    break;
+                }
+            }
+            wlanSetChan(sc, ((SceWlanInfraParam *)req->data)->channel);
+            ret = func_00005C88(sc, (SceWlanMsg *)req);
+        }
+        if (ret == 0) {
+            cfg = &sc->bss;
+            memset(cfg, 0, sizeof(SceWlanBssDesc));
+            bss = req->data;
+            __builtin_memcpy(&cfg->bssid, &bss->bssidLo, 6);
+            __builtin_memcpy(cfg->ssid, bss->ssid, 32);
+            if (bss->bssType != 2) {
+                cfg->bssType = 1;
+            } else {
+                cfg->bssType = 0;
+            }
+            cfg->cap.bits.ess = (bss->flags >> 0) & 1;
+            cfg->cap.bits.ibss = (bss->flags >> 1) & 1;
+            cfg->cap.bits.cfPollable = (bss->flags >> 2) & 1;
+            cfg->cap.bits.cfPollRequest = (bss->flags >> 3) & 1;
+            cfg->cap.bits.privacy = (bss->flags >> 4) & 1;
+            cfg->cap.bits.shortPreamble = (bss->flags >> 5) & 1;
+            cfg->cap.bits.pbcc = (bss->flags >> 6) & 1;
+            cfg->cap.bits.channelAgility = (bss->flags >> 7) & 1;
+            cfg->beaconPeriod = bss->beaconPeriod;
+            cfg->cap.bits.dtimPeriod = bss->dtimPeriod;
+            cfg->freq.w = func_00003B60(bss->channel);
+            cfg->atimWindow = bss->atimWindow;
+            for (i = 0; i < 8; i++) {
+                cfg->rates[i].basic = (u8)~bss->rates[i] >> 7;
+                cfg->rates[i].rate = bss->rates[i] & 0x7F;
+            }
+            cfg->rssi = bss->unk48;
+        }
+        break;
+    }
+    case 4:
+        sc->flags |= 0x400;
+        if (sc->unk17C == 1) {
+            SceWlanAddrReason *p;
+
+            if (sc->flags & 0x40) {
+                u16 v[1];
+
+                v[0] = 2;
+                func_0000A98C(sc->mac, 0xC, v);
+            }
+            wlanDeauth(sc, &sc->bss.bssid, 3);
+            p = func_0000840C(sc, 8);
+            p->h[3] = 0;
+            p->h[0] = 0;
+            p->h[1] = 0;
+            p->h[2] = 0;
+            __builtin_memcpy(p->h, &sc->bss.bssid, 6);
+            p->h[3] = 1;
+            ret = wlanDisassoc(sc, req, p);
+            func_000067B8(sc, p);
+        } else {
+            ret = wlanLeave(sc, req);
+            func_000037A0(sc, sc->unk178);
+        }
+        if (ret != 0) {
+            func_00005184(sc, 0);
+        }
+        func_00002818(sc);
+        memset(&sc->bss, 0, sizeof(sc->bss));
+        func_000023EC(sc);
+        sc->flags &= ~0x400;
+        sc->unk254 = 0;
+        sc->unk256 = 0;
+        break;
+    case 0xA: {
+        __builtin_memcpy(&addr, &sc->bss.bssid, 6);
+        wlanDeauth(sc, &addr, 0);
+        break;
+    }
+    case 6:
+        ret = func_000037A0(sc, req->w[0]);
+        if (ret == 0) {
+            sc->unk178 = req->w[0];
+            if ((sc->unk178 & 3) == 3) {
+                sc->flags |= 0x80;
+            } else {
+                sc->flags &= ~0x80;
+            }
+        }
+        break;
+    case 7:
+    case 8:
+        break;
+    case 0x10D:
+    case 0x10E:
+        if (cmd == 0x10D) {
+            if (req->flag == 1) {
+                sc->flags |= 0x40;
+            } else {
+                sc->flags &= ~0x40;
+            }
+        } else {
+            req->flag = (sc->flags >> 6) & 1;
+        }
+        ret = 0;
+        break;
+    case 0x110:
+    case 0x111: {
+        if (cmd == 0x110) {
+            pw.level = req->b[0];
+            ret = func_0000A98C(sc->mac, 0x105, &pw);
+        } else {
+            ret = func_0000A98C(sc->mac, 0x106, &pw);
+        }
+        if (ret == 0) {
+            req->w[0] = pw.level;
+            req->w[1] = pw.range;
+            req->w[2] = pw.unk2;
+            sc->unkA2 = pw.level;
+            if (pw.range != 0) {
+                sc->unkA4 = pw.unk2;
+                sc->unkA3 = (pw.level << 8) / pw.range;
+            } else {
+                sc->unkA4 = 7;
+                sc->unkA3 = 0x80;
+            }
+        }
+        break;
+    }
+    case 0x210:
+    case 0x211:
+        r.reg = req->h[0];
+        r.val = req->w[1];
+        if (cmd == 0x210) {
+            func_0000A98C(sc->mac, 0x20A, &r);
+            req->w[1] = r.val;
+        } else if (cmd == 0x211) {
+            func_0000A98C(sc->mac, 0x20B, &r);
+        }
+        break;
+    case 0x212:
+    case 0x213:
+        r.reg = req->h[0];
+        r.val = req->w[1];
+        if (cmd == 0x212) {
+            func_0000A98C(sc->mac, 0x20C, &r);
+            req->w[1] = r.val;
+        } else if (cmd == 0x213) {
+            func_0000A98C(sc->mac, 0x20C, &r);
+        }
+        break;
+    case 0x214:
+    case 0x215:
+        r.reg = req->h[0];
+        r.val = req->w[1];
+        if (cmd == 0x214) {
+            func_0000A98C(sc->mac, 0x20E, &r);
+            req->w[1] = r.val;
+        } else if (cmd == 0x215) {
+            func_0000A98C(sc->mac, 0x20F, &r);
+        }
+        break;
+    case 0x10A: {
+        SceWlanKeyReq *in = req->data;
+        s32 i;
+
+        if (in->unk0 == 1) {
+            sc->keyFlag = in->unk0;
+        } else {
+            sc->keyFlag = 0;
+        }
+        if (sc->unk18C == 1) {
+            memset(&off, 0, sizeof(off));
+            off.req.mode = 0;
+            ret = func_00005FA8(sc, &off.req);
+        }
+        switch (in->mode) {
+        case 0:
+            sc->unk178 &= ~8;
+            func_000037A0(sc, sc->unk178);
+            break;
+        case 1:
+            ret = func_00005FA8(sc, in);
+            if (ret != 0)
+                break;
+            sc->unk178 |= 8;
+            func_000037A0(sc, sc->unk178);
+            break;
+        case 2:
+            ret = 0x80410D05;
+            break;
+        default:
+            sc->unk178 &= ~8;
+            func_000037A0(sc, sc->unk178);
+            ret = 0x80410D04;
+            break;
+        }
+        if (ret == 0) {
+            switch (in->mode) {
+            case 1:
+                sc->unk18C = 1;
+                break;
+            case 2:
+                sc->unk18C = 3;
+                break;
+            case 0:
+                sc->unk18C = 0;
+                break;
+            default: /* same as case 0, but needed as an arm of its own to match */
+                sc->unk18C = 0;
+                break;
+            }
+            sc->keyIndex = in->index;
+            for (i = 0; i < 4; i++) {
+                SceWlanKeyType type = D_0001377C[in->keys[i].type];
+                u8 *data = in->keys[i].data;
+                u32 len;
+
+                /* leftover: this length is replaced by the table lookup below; without the
+                   switch the loop is compiled differently */
+                switch (sc->keys[i].type) {
+                case SCE_WLAN_KEY_WEP40:
+                    len = 5;
+                    break;
+                case SCE_WLAN_KEY_WEP104:
+                    len = 13;
+                    break;
+                default:
+                    len = 0;
+                    break;
+                }
+                len = D_0001378C[type];
+                sc->keys[i].type = type;
+                memcpy(sc->keys[i].data, data, len);
+            }
+        }
+        break;
+    }
+    case 0x10B: {
+        SceWlanKeyReq *out = req->data;
+        u32 mode = sc->unk18C;
+        s32 i;
+
+        out->unk0 = sc->keyFlag != 0;
+        switch (mode) {
+        case 1:
+            out->mode = 1;
+            break;
+        case 3:
+            out->mode = 2;
+            break;
+        case 0:
+        default:
+            out->mode = 0;
+            break;
+        }
+        out->index = sc->keyIndex;
+        for (i = 0; i < 4; i++) {
+            __builtin_memset(out->keys[i].data, 0, 13);
+            switch (sc->keys[i].type) {
+            case SCE_WLAN_KEY_WEP40:
+                out->keys[i].type = sc->keys[i].type;
+                __builtin_memcpy(out->keys[i].data, sc->keys[i].data, 5);
+                break;
+            case SCE_WLAN_KEY_WEP104:
+                out->keys[i].type = sc->keys[i].type;
+                __builtin_memcpy(out->keys[i].data, sc->keys[i].data, 13);
+                break;
+            default:
+                out->keys[i].type = SCE_WLAN_KEY_NONE;
+                break;
+            }
+        }
+        break;
+    }
+    case 0x10C:
+        func_0000529C(req->data, &sc->bss);
+        break;
+    case 0x102:
+    case 0x103: {
+        SceWlanConf *conf = req->data;
+        SceWlanRateMap map = D_00018D20;
+
+        if (cmd == 0x103) {
+            __builtin_memset(conf, 0, sizeof(SceWlanConf));
+            conf->mtu = 1500;
+            conf->fragThreshold = sc->unk182;
+            conf->rtsThreshold = sc->unk180;
+            conf->retry = sc->unk184;
+            conf->power = sc->unkA3;
+            conf->rate = map.e[sc->unk9C].code;
+            conf->unk12 = sc->unk186;
+            conf->unk14 = sc->unk188;
+            conf->unk16 = sc->unk18A;
+            break;
+        }
+        if (conf->rate != map.e[sc->unk9C].code) {
+            u32 i;
+
+            for (i = 0; i < sizeof(map); i++) {
+                if (map.e[i].code == conf->rate)
+                    break;
+            }
+            if (i < sizeof(map)) {
+                u32 v = map.e[i].idx;
+
+                ret = func_0000A98C(sc->mac, 0x103, &v);
+                if (ret == 0) {
+                    sc->unk9C = v;
+                }
+            }
+        }
+        if (conf->power != sc->unkA3) {
+            *(u32 *)&pw = 0;
+            func_0000A98C(sc->mac, 0x106, &pw);
+            pw.level = conf->power / (0x100 / pw.range);
+            ret = func_0000A98C(sc->mac, 0x105, &pw);
+            if (ret == 0) {
+                sc->unkA2 = pw.level;
+                sc->unkA3 = conf->power;
+            }
+        }
+        if (conf->fragThreshold != sc->unk182) {
+            SceWlanHalReq hal;
+            u8 buf;
+
+            hal.cmd = 0x02010101;
+            hal.len = 2;
+            hal.data = &buf;
+            buf = conf->fragThreshold;
+            ret = func_0000A98C(sc->mac, 0x101, &hal);
+            if (ret == 0) {
+                sc->unk182 = conf->fragThreshold;
+            }
+        }
+        if (conf->rtsThreshold != sc->unk180) {
+            SceWlanHalReq hal;
+            u8 buf;
+
+            hal.cmd = 0x02010104;
+            hal.len = 2;
+            hal.data = &buf;
+            buf = conf->rtsThreshold;
+            ret = func_0000A98C(sc->mac, 0x101, &hal);
+            if (ret == 0) {
+                sc->unk180 = conf->rtsThreshold;
+            }
+        }
+        if (conf->retry != sc->unk184) {
+            SceWlanHalReq hal;
+            u8 buf;
+
+            hal.cmd = 0x02010102;
+            hal.len = 1;
+            hal.data = &buf;
+            buf = conf->retry;
+            ret = func_0000A98C(sc->mac, 0x101, &hal);
+            if (ret == 0) {
+                sc->unk184 = conf->retry;
+            }
+        }
+        sc->unk186 = conf->unk12;
+        sc->unk188 = conf->unk14;
+        sc->unk18A = conf->unk16;
+        break;
+    }
+    case 0x104:
+    case 0x105:
+        break;
+    case 0x108: {
+        u32 v = req->w[0];
+
+        ret = func_0000A98C(sc->mac, 0x103, &v);
+        if (ret == 0) {
+            req->w[0] = v;
+            sc->unk9C = v;
+        } else {
+            req->w[0] = 6;
+        }
+        break;
+    }
+    case 0x109: {
+        u32 v;
+
+        ret = func_0000A98C(sc->mac, 0x104, &v);
+        if (ret != 0) {
+            req->w[0] = v;
+        } else {
+            req->w[0] = 6;
+        }
+        break;
+    }
+    case 0x106: {
+        SceWlanHalReq *hal = func_0000840C(sc, sizeof(SceWlanHalReq));
+        u16 buf;
+
+        hal->cmd = 0x02010101;
+        hal->len = 2;
+        hal->data = (u8 *)&buf;
+        func_0000A98C(sc->mac, 0x102, hal);
+        *(SceWlanBytes2 *)req = *(SceWlanBytes2 *)hal->data;
+        func_000067B8(sc, hal);
+        break;
+    }
+    case 0x107: {
+        SceWlanHalReq *hal = func_0000840C(sc, sizeof(SceWlanHalReq));
+        u16 buf;
+
+        hal->cmd = 0x02010104;
+        hal->len = 2;
+        hal->data = (u8 *)&buf;
+        func_0000A98C(sc->mac, 0x102, hal);
+        *(SceWlanBytes2 *)req = *(SceWlanBytes2 *)hal->data;
+        func_000067B8(sc, hal);
+        break;
+    }
+    case 0x201:
+    case 0x202: {
+        u32 v[2];
+
+        v[0] = req->w[0] != 0;
+        if (req->w[1] == 0) {
+            v[1] = 0;
+        } else if (req->w[1] == 1) {
+            v[1] = 1;
+        } else {
+            v[1] = 0xFFFF;
+        }
+        ret = func_0000A98C(sc->mac, cmd == 0x202 ? 0x107 : 0x108, v);
+        if (ret == 0) {
+            if (cmd == 0x201) {
+                switch (v[1]) {
+                case 0:
+                    req->w[1] = 0;
+                    break;
+                case 1:
+                    req->w[1] = 1;
+                    break;
+                default:
+                    req->w[1] = 0xFF;
+                    break;
+                }
+            }
+        } else {
+            ret = 0x80410D0D;
+        }
+        break;
+    }
+    case 0x203:
+    case 0x204: {
+        SceWlanU32x3 tbl = D_00018CE4;
+        u32 i;
+        u32 cur;
+        u32 n;
+
+        if (cmd == 0x203) {
+            cur = sc->unk98;
+        } else {
+            cur = wlanSetPreamble(sc, tbl.r[req->w[0]]);
+            if (cur != 0)
+                break;
+            cur = req->w[0];
+        }
+        n = tbl.r[cur];
+        for (i = 0; i < 3; i++) {
+            if (n == tbl.r[i])
+                break;
+        }
+        req->w[0] = i;
+        break;
+    }
+    case 1: {
+        SceWlanEtherAddr16 *p = func_0000840C(sc, 0x14);
+
+        func_0000A98C(sc->mac, 0x201, p);
+        req->h[0] = p->h[0];
+        req->h[1] = p->h[1];
+        req->h[2] = p->h[2];
+        func_000067B8(sc, p);
+        break;
+    }
+    case 0x300: {
+        SceWlanGameParam *in = req->data;
+        SceWlanGameCfg *cfg = func_0000840C(sc, sizeof(SceWlanGameCfg));
+        SceWlanMac *mac = sc->mac;
+
+        memset(cfg, 0, sizeof(SceWlanGameCfg));
+        if (mac->gameStop != NULL) {
+            mac->gameStop(mac, -2);
+        }
+        sc->flags |= 0x100;
+        func_00002818(sc);
+        if (in->unk42 == 0) {
+            cfg->unk0 = 0;
+        } else {
+            cfg->unk0 = 1;
+        }
+        cfg->unk1 = in->unk43;
+        cfg->nPeers = in->nPeers;
+        cfg->unk3 = in->unkD;
+        if (in->unk45 == 0) {
+            cfg->unk4 = 1;
+        } else {
+            cfg->unk4 = 0;
+        }
+        cfg->unk5 = in->unk46;
+        cfg->unk6 = in->unk47;
+        cfg->unk7 = in->unk48;
+        cfg->unk8 = in->unk4C;
+        cfg->unkC = in->unk4E;
+        cfg->channel = in->channel;
+        __builtin_memcpy(cfg->ssid, in->ssid, 32);
+        cfg->bssid = in->bssid;
+        cfg->extLen = in->extLen;
+        if (cfg->extLen != 0) {
+            memcpy(cfg->ext, in->ext, cfg->extLen);
+        }
+        cfg->unk4A = in->unk4A;
+        cfg->unk4C = in->unk40 + 0x18;
+        cfg->addr = in->addr;
+        memcpy(cfg->peers, req->buf, in->nPeers * sizeof(cfg->peers[0]));
+        ret = func_0000A98C(sc->mac, 0x301, cfg);
+        if (ret == 0) {
+            sc->flags |= 0x800;
+            if (mac->unkE8[0] != 0) {
+                func_0000A98C(mac, 0x306, &mac->unkE8[0]);
+            }
+            if (mac->unkE8[1] != 0) {
+                func_0000A98C(mac, 0x307, &mac->unkE8[1]);
+            }
+            if (mac->unkE8[2] != 0) {
+                func_0000A98C(mac, 0x308, &mac->unkE8[2]);
+            }
+            mac->unk0E4 = in->unk4C + in->unk4E;
+        } else {
+            if (mac->gameStop != NULL) {
+                mac->gameStop(mac, 1);
+            }
+            sc->flags &= ~0x100;
+        }
+        func_000067B8(sc, cfg);
+        break;
+    }
+    case 0x301: {
+        SceWlanMac *mac = sc->mac;
+        u16 v;
+        s32 i;
+        s32 ms;
+
+        v = 1;
+        func_0000A98C(mac, 0x305, &v);
+        ms = mac->unk0E4 * 10;
+        if (ms > 500) {
+            ms = 500;
+        }
+        sceKernelDelayThread(ms * 1000);
+        ret = func_0000A98C(mac, 0x302, NULL);
+        if (ret == 0) {
+            if (mac->unkF0 != 0) {
+                pw.level = sc->unkA2;
+                func_0000A98C(mac, 0x105, &pw);
+            }
+        } else {
+            ret = 0x80410D15;
+            func_00005184(sc, 0);
+        }
+        for (i = 0; i < mac->nAddrs; i++) {
+            func_00002350(sc, (s32)mac->bss[i]);
+        }
+        func_000067B8(sc, mac->bss);
+        sc->flags &= ~0x800;
+        if (mac->gameStop != NULL) {
+            mac->gameStop(mac, 1);
+        }
+        sc->flags &= ~0x100;
+        break;
+    }
+    case 0x220: {
+        SceWlanRateTbl *p = func_0000840C(sc, 0x14);
+
+        func_0000A98C(sc->mac, 0x201, p);
+        req->w[0] = p->r[4];
+        func_000067B8(sc, p);
+        break;
+    }
+    case 0x400: {
+        SceWlanCmdReq tmp;
+
+        wlanLeave(sc, &tmp);
+        wlanLeave(sc, &tmp);
+        wlanLeave(sc, &tmp);
+        break;
+    }
+    case 9:
+    default:
+        ; /* a break here would change the compare tree of the switch */
+    }
+    if (ret < 0) {
+        sceNetSendIfEvent(&sc->ifh, 4, ret);
+    } else {
+        sceNetSendIfEvent(&sc->ifh, 3, 0);
+    }
+    func_000022A0(sc);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3381,7 +4332,7 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
     s32 i;
 
     memset(dst, 0, sizeof(SceWlanScanInfo));
-    dst->bssid = src->bssid;
+    dst->bssid = src->bssid.addr;
     for (i = 0; i < 32; i++) {
         if (src->ssid[i] == 0)
             break;
@@ -3394,8 +4345,8 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
         dst->bssType = 1;
     dst->unk3E = src->cap.b[0];
     dst->unk2C = src->beaconPeriod;
-    dst->unk30 = src->cap.b[2];
-    dst->channel = func_00003B78(src->freq);
+    dst->unk30 = src->cap.bits.dtimPeriod;
+    dst->channel = func_00003B78(src->freq.w);
     dst->unk3C = src->atimWindow;
     for (i = 0; i < 8; i++) {
         dst->rates[i] = src->rates[i].rate;
@@ -3431,7 +4382,7 @@ typedef struct SceWlanScanEnt {
     SceWlanScanInfo info;
 } SceWlanScanEnt;
 
-typedef struct {
+typedef struct SceWlanScanReq {
     u8 unk0[0x10];
     SceWlanScanParam *param;    /* 0x10 */
     u32 len;                    /* 0x14 size of buf, then of the result */
@@ -3674,35 +4625,9 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000598C);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 typedef struct {
-    u32 bssidLo;      /* 0x00 */
-    u16 bssidHi;      /* 0x04 */
-    u8 channel;       /* 0x06 */
-    u8 pad07;
-    u8 ssid[32];      /* 0x08 */
-    u32 bssType;      /* 0x28 */
-    u32 beaconPeriod; /* 0x2C */
-    u8 dtimPeriod;    /* 0x30 */
-    u8 pad31[11];
-    u16 capInfo;      /* 0x3C */
-    u16 flags;        /* 0x3E */
-    u8 rates[8];      /* 0x40 */
-    s16 unk48;        /* 0x48 */
-    u8 pad4A[6];
-    u32 unk50;        /* 0x50 */
-    u32 unk54;        /* 0x54 */
-    SceWlanBytes8 unk58; /* 0x58..0x5F */
-    u32 unk60;        /* 0x60 */
-} SceWlanInfraParam;
-
-typedef struct {
     u8 basic;
     u8 rate;
 } SceWlanRatePair;
-
-typedef union {
-    u32 w;
-    u16 h[2];
-} SceWlanFreqVal;
 
 typedef struct {
     u32 unk00;        /* 0x00 */
@@ -3764,7 +4689,7 @@ s32 func_00005C88(SceWlanSoftc *sc, SceWlanMsg *msg) {
     cfg->unk3C = in->beaconPeriod;
     cfg->unk32 = in->dtimPeriod;
     cfg->unk4C.w = func_00003B60(in->channel);
-    cfg->unk40 = in->capInfo;
+    cfg->unk40 = in->atimWindow;
     for (i = 0; i < 8; i++) {
         cfg->rates[i].basic = (u8)~in->rates[i] >> 7;
         cfg->rates[i].rate = in->rates[i] & 0x7F;
@@ -4295,7 +5220,7 @@ s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION > 100 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/wlan", D_00018CC8);
 #endif
 
@@ -4434,11 +5359,13 @@ s32 func_000083B4(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if (FW_VERSION > 100 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/wlan", D_00018CE4);
 #endif
 
+#if FW_VERSION > 100
 INCLUDE_RODATA("nonmatchings/wlan", D_00018CF0);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/wlan", D_00018D00);
@@ -4446,7 +5373,9 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018D00);
 INCLUDE_RODATA("nonmatchings/wlan", D_00018D10);
 #endif
 
+#if FW_VERSION > 100
 INCLUDE_RODATA("nonmatchings/wlan", D_00018D20);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/wlan", D_00017650);

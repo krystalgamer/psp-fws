@@ -2355,7 +2355,7 @@ s32 func_0000ED5C(u8 *p, s32 len, u8 n, u8 *rssi, SceWlanBssDesc *out) {
 
         cur->size = sizeof(SceWlanBssDesc);
         cur->unk38 = 0x24;
-        cur->bssid = *(SceWlanEtherAddr *)p;
+        cur->bssid.addr = *(SceWlanEtherAddr *)p;
         p += 6;
         if (rem < 12)
             break;
@@ -2422,7 +2422,7 @@ s32 func_0000ED5C(u8 *p, s32 len, u8 n, u8 *rssi, SceWlanBssDesc *out) {
                         }
                         break;
                     case WLAN_IE_FH:
-                        desc->freq = 16;
+                        desc->freq.w = 16;
                         desc->phyType = 0;
                         desc->hopIndex = p[5];
                         desc->hopPattern = p[4];
@@ -2430,7 +2430,7 @@ s32 func_0000ED5C(u8 *p, s32 len, u8 n, u8 *rssi, SceWlanBssDesc *out) {
                         break;
                     case WLAN_IE_DS:
                         desc->phyType = 1;
-                        desc->freq = func_00003B60(p[2]);
+                        desc->freq.w = func_00003B60(p[2]);
                         break;
                     case WLAN_IE_CF:
                         desc->cf.count = p[2];
