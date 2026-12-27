@@ -38,6 +38,7 @@ s32 func_00001FA8(s32, s32, s32, s32);
 s32 func_00002190(s32, s32, s32, s32, s32);
 s32 func_00002288(s32, s32);
 s32 module_bootstart(void);
+s32 sceKernelDipsw(s32);
 s32 sceKernelExitGame(void);
 void sceKernelExitVSHKernel(s32 arg0);
 s32 sceKernelIsToolMode();

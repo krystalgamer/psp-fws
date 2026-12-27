@@ -6,7 +6,7 @@
 #include "common.h"
 #include "gpio_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 static inline s32 gpio_get_mode(u32 port) {
     if (D_00000E80.portMode & (1 << port))
         return 0;
@@ -57,7 +57,7 @@ s32 sceGpioSetPortMode(u32 port, s32 mode) {
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetPortMode);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 sceGpioGetPortMode(u32 port) {
     if (port >= 32)
         return 0x80000102;
@@ -149,7 +149,7 @@ s32 sceGpioGetIntrMode(u32 port) {
     return 3;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 module_start(void) {
     sceSysregGpioClkEnable();
     D_00000E80.unk1C = 0;
@@ -157,6 +157,12 @@ s32 module_start(void) {
     D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
     D_00000E80.intrEnable = 0;
     *(volatile u32 *)0xBE24001C = 0;
+#if FW_VERSION >= 150
+    D_00000E80.capturePort = 0;
+    D_00000E80.timerCapture = 0;
+    *(volatile u32 *)0xBE240030 = 0;
+    *(volatile u32 *)0xBE240034 = 0;
+#endif
     sceKernelRegisterIntrHandler(4, 1, func_000009F8, NULL, &D_00000D1C);
     sceKernelEnableIntr(4);
     sceKernelRegisterSysEventHandler(&D_00000CB0);
@@ -174,7 +180,7 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 sceGpioInit(void) {
     sceSysregGpioClkEnable();
     D_00000E80.unk1C = 0;
@@ -182,6 +188,12 @@ s32 sceGpioInit(void) {
     D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
     D_00000E80.intrEnable = 0;
     *(volatile u32 *)0xBE24001C = 0;
+#if FW_VERSION >= 150
+    D_00000E80.capturePort = 0;
+    D_00000E80.timerCapture = 0;
+    *(volatile u32 *)0xBE240030 = 0;
+    *(volatile u32 *)0xBE240034 = 0;
+#endif
     sceKernelRegisterIntrHandler(4, 1, func_000009F8, NULL, &D_00000D1C);
     sceKernelEnableIntr(4);
     sceKernelRegisterSysEventHandler(&D_00000CB0);
@@ -189,7 +201,7 @@ s32 sceGpioInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/gpio", sceGpioInit);
 #endif
 
@@ -230,7 +242,7 @@ s32 sceGpioResume(void) {
     D_00000E80.intrMode2 = *(volatile u32 *)0xBE240018;
     return 0;
 }
-#elif FW_VERSION < 150
+#elif FW_VERSION <= 152
 s32 sceGpioResume(void) {
     sceSysregGpioClkEnable();
     D_00000E80.portMode = *(volatile u32 *)0xBE240000;
@@ -239,6 +251,10 @@ s32 sceGpioResume(void) {
     D_00000E80.intrMode0 = 0;
     D_00000E80.intrMode1 = 0;
     D_00000E80.intrMode2 = 0;
+#if FW_VERSION >= 150
+    D_00000E80.capturePort = 0;
+    D_00000E80.timerCapture = 0;
+#endif
     *(volatile u32 *)0xBE24001C = 0;
     return 0;
 }
@@ -350,7 +366,7 @@ s32 sceGpioGetCapturePort(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 sceGpioSetCapturePort(u32 idx, s32 port) {
     s32 intr;
     u32 val;
@@ -362,6 +378,7 @@ s32 sceGpioSetCapturePort(u32 idx, s32 port) {
     intr = sceKernelCpuSuspendIntr();
     val = D_00000E80.capturePort;
     shift = idx * 8;
+#if FW_VERSION < 150
     port = (val >> shift) & 0x1F;
     val &= (u32)~0x1F << shift;
     val |= port << shift;
@@ -369,7 +386,59 @@ s32 sceGpioSetCapturePort(u32 idx, s32 port) {
     *(volatile u32 *)0xBE240030 = val;
     sceKernelCpuResumeIntr(intr);
     return port;
+#else
+    {
+        u32 v;
+        s32 ret;
+        ret = (val >> shift) & 0x1F;
+        v = (val & ~(0x1F << shift)) | (port << shift);
+        D_00000E80.capturePort = v;
+        *(volatile u32 *)0xBE240030 = v;
+        sceKernelCpuResumeIntrWithSync(intr);
+        return ret;
+    }
+#endif
 }
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 sceGpioEnableTimerCapture(u32 idx) {
+    s32 intr;
+    u32 old;
+    u32 v;
+    s32 ret;
+
+    if (idx >= 4) {
+        return 0x80000102;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    old = D_00000E80.timerCapture;
+    v = old | (1 << idx);
+    D_00000E80.timerCapture = v;
+    ret = (old >> idx) & 1;
+    *(volatile u32 *)0xBE240034 = v;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
+
+s32 sceGpioDisableTimerCapture(u32 idx) {
+    s32 intr;
+    u32 old;
+    u32 v;
+    s32 ret;
+
+    if (idx >= 4) {
+        return 0x80000102;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    old = D_00000E80.timerCapture;
+    ret = (old >> idx) & 1;
+    v = old & ~(1 << idx);
+    D_00000E80.timerCapture = v;
+    *(volatile u32 *)0xBE240034 = v;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
+#endif
 #else
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetCapturePort);
 
@@ -395,7 +464,7 @@ s32 func_00000978(s32 ev) {
     }
     return 0;
 }
-#elif FW_VERSION < 150
+#elif FW_VERSION <= 152
 s32 func_00000978(s32 ev) {
     switch (ev) {
     case 0x4002:
@@ -408,6 +477,10 @@ s32 func_00000978(s32 ev) {
         D_00000E80.intrMode0 = 0;
         D_00000E80.intrMode1 = 0;
         D_00000E80.intrMode2 = 0;
+#if FW_VERSION >= 150
+        D_00000E80.capturePort = 0;
+        D_00000E80.timerCapture = 0;
+#endif
         *(volatile u32 *)0xBE24001C = 0;
         break;
     }
@@ -417,7 +490,7 @@ s32 func_00000978(s32 ev) {
 INCLUDE_ASM("nonmatchings/gpio", func_00000978);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000009F8(s32 intr, s32 unused, s32 arg) {
     u32 stat = *(volatile u32 *)0xBE24001C & *(volatile u32 *)0xBE240020;
 

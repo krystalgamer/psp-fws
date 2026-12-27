@@ -99,3 +99,4 @@ IntrEnableLevels = 0x0000165C; // type:func
 IntrUpdateMask = 0x00001818; // type:func
 IntrDisableLevels = 0x000015E4; // type:func
 IntrDisableAll = 0x00001764; // type:func
+D_00006AE0 = 0x00006AA0;

@@ -100,7 +100,9 @@ s32 module_reboot_before(void) {
     sceDisplayEnd();
     return 0;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 module_reboot_before(void) {
     s32 intr;
     s32 hold;
@@ -194,7 +196,9 @@ s32 module_reboot_before(void) {
     sceDisplayEnd();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/display", module_reboot_before);
 #endif
 
@@ -1366,9 +1370,15 @@ s32 func_0000118C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 extern s32 D_00002BEC;
+#endif
 
+#if FW_VERSION == 150
+extern s32 D_0000213C;
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000118C(void) {
     s32 i;
     SceUID id;
@@ -1387,6 +1397,32 @@ s32 func_0000118C(void) {
     sceSysregVblankIRQPolar(1);
     func_000023B8();
     sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_00002BEC);
+    for (i = 0; i < 16; i++)
+        sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
+    sceKernelEnableIntr(0x1E);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_0000118C(void) {
+    s32 i;
+    SceUID id;
+
+    g_Vblank.vcount = 0;
+    g_Vblank.subIntrMask = 0;
+    g_Vblank.unk8 = 0;
+    g_Vblank.unkC = 0;
+    g_Vblank.hcountPerFrame = 0;
+    g_Vblank.vblankStart = 0;
+    g_Vblank.evflg = 0;
+    id = sceKernelCreateEventFlag("SceDisplayVblank", 0x201, 0, NULL);
+    g_Vblank.evflg = id;
+    if (id < 0)
+        Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
+    sceSysregVblankIRQPolar(1);
+    func_000023B8();
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000213C);
     for (i = 0; i < 16; i++)
         sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
     sceKernelEnableIntr(0x1E);
@@ -1422,7 +1458,7 @@ s32 func_0000118C(void) {
 #endif
 
 #if FW_VERSION == 103
-extern s32 D_0000250C;
+extern s32 D_0000213C;
 
 s32 func_0000118C(void) {
     s32 i;
@@ -1440,7 +1476,7 @@ s32 func_0000118C(void) {
         Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
     sceSysregVblankIRQPolar(1);
     func_000023B8();
-    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000250C);
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000213C);
     for (i = 0; i < 16; i++)
         sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
     sceKernelEnableIntr(0x1E);

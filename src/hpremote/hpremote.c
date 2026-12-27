@@ -197,10 +197,13 @@ s32 func_00000290(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000290);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_0000030C(void) {
     s32 got;
     u16 c;
+#if FW_VERSION == 150
+    s32 intr = sceKernelCpuSuspendIntr();
+#endif
 
     while (!(*(volatile u32 *)0xBE500018 & 0x20) && HP->txCount != 0) {
         *(volatile u32 *)0xBE500000 = D_00002080.txBuf[HP->txHead];
@@ -219,6 +222,9 @@ s32 func_0000030C(void) {
     }
     if (got)
         sceKernelSetEventFlag(D_00002080.evf, 0x10);
+#if FW_VERSION == 150
+    sceKernelCpuResumeIntr(intr);
+#endif
     return 0;
 }
 #else
@@ -235,7 +241,7 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
 #define HPREMOTE_RETRY 2
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00000484(SceSize args, void *argp) {
     u8 pkt[0x40];
     u8 buf[0x40];
@@ -457,9 +463,15 @@ s32 func_00000484(SceSize args, void *argp) {
                 sceKernelCpuResumeIntr(intr);
                 if (changed & 0x300) {
                     D_00002080.connectPending = 1;
+#if FW_VERSION < 150
                     D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
                     D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+#endif
                 }
+#if FW_VERSION >= 150
+                D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
+                D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+#endif
                 if (changed & D_00002080.idleCancelKey) {
                     if (sceSysconGetHoldSwitch() == 0) {
                         sceKernelPowerTick(1);
@@ -479,7 +491,7 @@ s32 func_00000484(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION > 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
 
@@ -588,7 +600,7 @@ void func_00000B40(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -1159,7 +1171,7 @@ s32 func_00001418(u8 *data, s32 len) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 s32 func_00001658(u8 *buf, s32 len, s32 wait) {
     s32 r;
     s32 count;

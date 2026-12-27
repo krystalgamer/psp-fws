@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100,102]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,102,103,150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -136,6 +136,8 @@ VMapNode *VMap::FindNode(const Str_000010D4 &key) {
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
+
+
 
 
 // symbol: func_00001804
@@ -584,7 +586,7 @@ void func_0000230C(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 152
 DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
     DmMode cur = *m;
     DmMode prev = D_00008950;
@@ -609,7 +611,7 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
 #endif
 
@@ -617,7 +619,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002170);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000024B0(DmJob *job) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_00008A54, 0, (paf::ImageFormat) 0, 0, 0);
@@ -670,7 +672,7 @@ s32 func_000024B0(DmJob *job) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
 #endif
 
@@ -678,7 +680,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 152
 void func_000029BC(s32 b, s32 c) {
     DmJob *job;
 
@@ -699,11 +701,11 @@ void func_000029BC(s32 b, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 152
 void func_00002AA0(s32 a, s32 b, s32 c) {
     DmJob *job;
 
@@ -724,7 +726,7 @@ void func_00002AA0(s32 a, s32 b, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002AA0);
 #endif
 
@@ -999,7 +1001,7 @@ u8 func_0000449C(u8 state) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
     bool eq = false;
     if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
@@ -1011,7 +1013,9 @@ static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
 static inline bool StrNe(const Str_000059C0 &a, const u16 *s) {
     return !StrEq(a, s);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 Str_000059C0 func_0000452C(const u16 *s) {
     Str_000059C0 old;
 

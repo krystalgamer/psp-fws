@@ -152,7 +152,7 @@ void *func_00002634(void *s, int c, int n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 char * func_00002AC0(char *dest, const char *src)
 {
 	char *s1 = dest;
@@ -175,7 +175,7 @@ char * func_00002AC0(char *dest, const char *src)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 char * func_00002660_v100(char *dest, const char *src)
 {
 	char *s1 = dest;

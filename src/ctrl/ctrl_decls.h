@@ -91,7 +91,7 @@ struct D_00001D70_s {
             u32 maskApplyButtons;              /* 0xA30 */
         };
     };
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
     u32 unkA34;
     u32 unkA38;
 #else
@@ -100,12 +100,18 @@ struct D_00001D70_s {
 #endif
     union {
         struct {
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
             u32 unkA3C;
             u32 unkA40;
+#if FW_VERSION == 150 || FW_VERSION == 152
+            s32 idleUnback;
+            s32 idleBack;
+#endif
 #else
             volatile s32 unkA3C;
             volatile s32 unkA40;
+            s32 idleUnback;
+            s32 idleBack;
 #endif
         };
 #if FW_VERSION == 100
@@ -171,7 +177,7 @@ s32 func_000011FC(void);
 s32 func_00001208(void);
 s32 func_00001214(void);
 s32 func_00001220(void);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00001298(SceCtrlData *, s32, s32);
 #else
 s32 func_00001298(s32, s32, s32);

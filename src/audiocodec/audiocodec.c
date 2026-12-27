@@ -1,7 +1,6 @@
 /* cflags[201]: -O2 -frename-registers */
 /* cflags[152]: -Os -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
-/* cflags[150]: -Os -frename-registers */
+/* cflags[100,102,103,150]: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "k1_buf.h"
@@ -41,7 +40,9 @@ s32 sceAudiocodecCheckNeedMem(u32 *buf, s32 type) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceAudiocodecCheckNeedMem(u32 *buf, s32 type) {
     u32 oldK1;
     s32 ret;
@@ -81,7 +82,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecCheckNeedMem);
 #endif
 
@@ -137,7 +140,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 static inline int isCached(u32 addr) {
     s32 ret = 0;
     if (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1))
@@ -196,7 +201,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecInit);
 #endif
 
@@ -204,7 +211,7 @@ INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecInit);
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_3DD7EE1A);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 static inline int k1BufBad3(u32 addr, u32 size) {
     if (!k1IsUserMode())
         return 0;
@@ -212,7 +219,7 @@ static inline int k1BufBad3(u32 addr, u32 size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 /* ME error -> firmware error */
 static inline s32 meErrToRet(s32 r) {
     switch (r) {
@@ -288,7 +295,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceAudiocodecDecode(u32 *buf, s32 type) {
     u32 oldK1 = shiftK1();
     s32 ret;
@@ -338,7 +347,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecDecode);
 #endif
 
@@ -399,7 +410,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceAudiocodecGetInfo(u32 *buf, s32 type) {
     u32 oldK1;
     s32 ret = 0;
@@ -445,7 +458,9 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetInfo);
 #endif
 
@@ -503,7 +518,7 @@ s32 sceAudiocodecAlcExtendParameter(u32 *buf, s32 type, s32 *out) {
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecAlcExtendParameter);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetEDRAM);
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecReleaseEDRAM);
@@ -537,7 +552,7 @@ INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E74);
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E94);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/audiocodec", func_000007D4);
 
 INCLUDE_ASM("nonmatchings/audiocodec", func_000008B4);
@@ -565,7 +580,7 @@ s32 sceAudiocodecStartEntry(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 s32 module_stop(void) {
     return 0;
 }
@@ -577,7 +592,7 @@ s32 func_00000AF8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000D1C);
 
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000D94);

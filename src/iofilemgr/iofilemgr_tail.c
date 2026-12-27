@@ -12,7 +12,7 @@ static inline s32 k1BufOk(const void *p, u32 size) {
     return (((u32)p | size | ((u32)p + size)) >> 31) == 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 do_close(SceUID fd, s32 async, s32 remove)
 {
 	SceIoIob *iob;
@@ -728,7 +728,7 @@ s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
 /* 2.01+: moved after sceIoChstat, checks the user pointer itself and calls the devctl body */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceIoRename(const char *oldname, const char *newname) {
     SceIoIob *iob;
     SceIoDeviceEntry *dev1;

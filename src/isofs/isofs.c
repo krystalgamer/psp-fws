@@ -497,7 +497,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #if FW_VERSION < 201
 /* adds data read from a disc to the directory cache; frees the least used entries when it is full.
    "const" on size reproduces the original source: its stack slot is loaded before the byte store */
-
 s32 func_000005B0(const char *id, s32 kind, u32 lbn, void *memory, const u32 size) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
@@ -683,41 +682,21 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000892C);
 INCLUDE_ASM("nonmatchings/isofs", func_00000BD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/isofs", D_0000841C);
-
-INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
-
-INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
-
-INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/isofs", D_0000841C);
-
-INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
-
-INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/isofs", D_00008488);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
 
 INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
 
 INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000BAC(const char *id, u32 lbn, u32 size)
 {
     IsofsMgr *mgr = isofsGetMgr();
@@ -1267,7 +1246,6 @@ INCLUDE_ASM("nonmatchings/isofs", func_00001BBC);
 #if FW_VERSION < 152
 /* Find a free descriptor on the unit: in the second fd work area when the unit has only one work entry and
    lbn lies past its end, else in the first. */
-
 IsofsFile *isofs_alloc_vfd(IsofsUnit *unit, u32 lbn, s32 *outRet) {
     s32 i;
     IsofsFdw *fdw;
@@ -1424,7 +1402,6 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006128);
 
 #if FW_VERSION < 201
 /* finds the path table entry of a directory; level is the depth of the last path component (root = 1) */
-
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet) {
     char dirname[32];
     s32 nameLen = 0;
@@ -3006,7 +2983,7 @@ s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
 INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 /* Splits a read past the first sector into head, whole sectors and tail. */
 static inline s32 isSectorAligned(u32 n) {
     return (n & 0x7FF) == 0;
@@ -3095,11 +3072,9 @@ s32 func_00004538(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00004538);
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", func_00004538);
+
 INCLUDE_ASM("nonmatchings/isofs", func_00004728);
 #endif
 
@@ -3225,8 +3200,8 @@ static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
     return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
 }
 
-/* read the physical format information (CONT_L0.IMG) of the disc */
 
+/* read the physical format information (CONT_L0.IMG) of the disc */
 s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
     IsofsReadPlan param;
     char fname[0x20];
@@ -3883,11 +3858,13 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006318);
 INCLUDE_ASM("nonmatchings/isofs", func_00005CD4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern const char D_00006318[];
 
 /* dread: "." and ".." are skipped; the next 4 KiB are read when the buffer is used up */
+#endif
 
+#if FW_VERSION < 150
 s32 func_00005C50(SceIoIob *iob, SceIoDirent *dirent) {
     u8 dot[2];
     u32 timeout = 0;
@@ -5647,11 +5624,13 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
 s32 func_0000812C(void *cb, s32 arg, s32 flags);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00007FC0(s32 arg0) {
     D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
     D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);
@@ -5693,11 +5672,13 @@ s32 func_00007FF0(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
 s32 func_0000813C(s32 arg0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00007FF0(void) {
     sceUmdUnRegisterInsertEjectUMDCallBack(D_00009CC0);
     func_0000813C(D_00009CB0);

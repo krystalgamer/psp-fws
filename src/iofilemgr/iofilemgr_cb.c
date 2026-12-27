@@ -22,7 +22,7 @@ static inline s32 isCbAccessible(SceSysmemUidCB *cbCb) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceIoSetAsyncCallback(SceUID fd, SceUID cb, void *argp) {
     SceSysmemUidCB *cbCb;
     SceIoIob *iob;

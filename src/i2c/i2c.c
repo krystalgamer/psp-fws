@@ -6,7 +6,7 @@
 #include "common.h"
 #include "i2c_decls.h"
 
-#if FW_VERSION == 103 || FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/i2c", func_00000000);
 #endif
 
@@ -26,7 +26,15 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 152
+#if FW_VERSION >= 103
+static inline s32 i2cWaitSema(void) {
+    if (D_000015B0.pollingMode == 0)
+        return sceKernelWaitSema(D_000015B0.sema, 1, NULL);
+    return 0;
+}
+#endif
+
 s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     u32 outBits;
     s32 ret;
@@ -35,10 +43,17 @@ s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     if ((u32)size >= 16) {
         return 0x80000104;
     }
+#if FW_VERSION >= 103
+    ret = i2cWaitSema();
+    if (ret < 0) {
+        return ret;
+    }
+#else
     ret = sceKernelWaitSema(D_000015B0.sema, 1, NULL);
     if (ret < 0) {
         return ret;
     }
+#endif
     if (D_000015B0.unk8 != 0) {
         D_000015B0.unk8->txStart(addr, buf, size);
     }
@@ -61,9 +76,17 @@ s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits, NULL);
     sceKernelDisableIntr(12);
+#endif
     ret = (*(u16 *)&D_000015B0.unk14 & 0x20) ? (s32)0x803F4900 : 0;
     if (D_000015B0.unk8 != 0) {
         D_000015B0.unk8->txEnd(*(u16 *)&D_000015B0.unk14);
@@ -72,7 +95,13 @@ s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     while (*(volatile u32 *)0xBE20001C & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelSignalSema(D_000015B0.sema, 1);
+    }
+#else
     sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
     return ret;
 }
 
@@ -85,7 +114,11 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     if ((u32)(size - 1) >= 16) {
         return 0x80000104;
     }
+#if FW_VERSION >= 103
+    ret = (D_000015B0.pollingMode == 0) ? sceKernelWaitSema(D_000015B0.sema, 1, NULL) : 0;
+#else
     ret = sceKernelWaitSema(D_000015B0.sema, 1, NULL);
+#endif
     if (ret < 0) {
         return ret;
     }
@@ -108,9 +141,17 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits1, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits1, NULL);
     sceKernelDisableIntr(12);
+#endif
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
             D_000015B0.unk8->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
@@ -119,7 +160,13 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
             sceKernelDelayThread(100);
         }
+#if FW_VERSION >= 103
+        if (D_000015B0.pollingMode == 0) {
+            sceKernelSignalSema(D_000015B0.sema, 1);
+        }
+#else
         sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
         return 0x803F4900;
     }
     while (*(volatile u32 *)0xBE200008 & 0x8000) {
@@ -136,9 +183,17 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits2, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits2, NULL);
     sceKernelDisableIntr(12);
+#endif
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
             D_000015B0.unk8->rxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
@@ -147,7 +202,13 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
             sceKernelDelayThread(100);
         }
+#if FW_VERSION >= 103
+        if (D_000015B0.pollingMode == 0) {
+            sceKernelSignalSema(D_000015B0.sema, 1);
+        }
+#else
         sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
         return 0x803F4901;
     }
     for (i = 0; i < size; i++) {
@@ -160,7 +221,13 @@ s32 sceI2cMasterReceive(s32 addr, u8 *buf, s32 size) {
     while (*(volatile u32 *)0xBE20001C & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelSignalSema(D_000015B0.sema, 1);
+    }
+#else
     sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
     return ret;
 }
 
@@ -174,7 +241,11 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     if (txSize <= 0 || txSize >= 16 || rxSize <= 0 || rxSize > 16) {
         return 0x80000104;
     }
+#if FW_VERSION >= 103
+    ret = (D_000015B0.pollingMode == 0) ? sceKernelWaitSema(D_000015B0.sema, 1, NULL) : 0;
+#else
     ret = sceKernelWaitSema(D_000015B0.sema, 1, NULL);
+#endif
     if (ret < 0) {
         return ret;
     }
@@ -200,9 +271,17 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits1, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits1, NULL);
     sceKernelDisableIntr(12);
+#endif
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
             D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 0);
@@ -211,7 +290,13 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
             sceKernelDelayThread(100);
         }
+#if FW_VERSION >= 103
+        if (D_000015B0.pollingMode == 0) {
+            sceKernelSignalSema(D_000015B0.sema, 1);
+        }
+#else
         sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
         return 0x803F4900;
     }
     while (*(volatile u32 *)0xBE200008 & 0x8000) {
@@ -229,9 +314,17 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits2, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits2, NULL);
     sceKernelDisableIntr(12);
+#endif
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
             D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 1);
@@ -240,7 +333,13 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
             sceKernelDelayThread(100);
         }
+#if FW_VERSION >= 103
+        if (D_000015B0.pollingMode == 0) {
+            sceKernelSignalSema(D_000015B0.sema, 1);
+        }
+#else
         sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
         return 0x803F4900;
     }
     {
@@ -260,9 +359,17 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     while (*(volatile u32 *)0xBE200004 & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelEnableIntr(12);
+        sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits3, NULL);
+        sceKernelDisableIntr(12);
+    }
+#else
     sceKernelEnableIntr(12);
     sceKernelWaitEventFlag(D_000015B0.eventFlag, 1, 0x11, &outBits3, NULL);
     sceKernelDisableIntr(12);
+#endif
     if (*(u16 *)&D_000015B0.unk14 & 0x20) {
         if (D_000015B0.unk8 != 0) {
             D_000015B0.unk8->txRxEnd(*(u16 *)&D_000015B0.unk14, NULL, 2);
@@ -271,7 +378,13 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
         while (*(volatile u32 *)0xBE20001C & 0x8000) {
             sceKernelDelayThread(100);
         }
+#if FW_VERSION >= 103
+        if (D_000015B0.pollingMode == 0) {
+            sceKernelSignalSema(D_000015B0.sema, 1);
+        }
+#else
         sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
         return 0x803F4901;
     }
     for (i = 0; i < rxSize; i++) {
@@ -284,29 +397,35 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     while (*(volatile u32 *)0xBE20001C & 0x8000) {
         sceKernelDelayThread(100);
     }
+#if FW_VERSION >= 103
+    if (D_000015B0.pollingMode == 0) {
+        sceKernelSignalSema(D_000015B0.sema, 1);
+    }
+#else
     sceKernelSignalSema(D_000015B0.sema, 1);
+#endif
     return ret;
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmit);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterReceive);
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmitReceive);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 module_start(void) {
     D_000015B0.eventFlag = 0;
     D_000015B0.sema = 0;
-    D_000015B0.unk8 = 0;
-#if FW_VERSION >= 150
-    D_000015B0.unkC_150 = 0;
+#if FW_VERSION >= 103
+    D_000015B0.pollingMode = 0;
 #endif
+    D_000015B0.unk8 = 0;
     D_000015B0.unkC = 0;
     D_000015B0.unk10 = 0;
     D_000015B0.unk14 = 0;
@@ -338,18 +457,14 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/i2c", sceI2cInit);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceI2cInit(void) {
     D_000015B0.eventFlag = 0;
     D_000015B0.sema = 0;
-    D_000015B0.unk8 = 0;
-#if FW_VERSION >= 150
-    D_000015B0.unkC_150 = 0;
+#if FW_VERSION >= 103
+    D_000015B0.pollingMode = 0;
 #endif
+    D_000015B0.unk8 = 0;
     D_000015B0.unkC = 0;
     D_000015B0.unk10 = 0;
     D_000015B0.unk14 = 0;
@@ -619,7 +734,27 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION <= 152
+s32 func_000011B0(s32 ev, char *name, void *param, s32 *result) {
+    switch (ev) {
+    case 0x4004:
+        sceSysregIicIoDisable();
+        sceSysregIicClkDisable();
+        break;
+    case 0x400F:
+        D_00001718 = 1;
+        break;
+    case 0x10004:
+        sceSysregIicClkEnable();
+        sceSysregIicIoEnable();
+        break;
+    case 0x1000F:
+        D_00001718 = 0;
+        break;
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/i2c", func_000011B0);
 #endif
 
@@ -658,7 +793,7 @@ s32 sceI2cReset(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 func_00001264(void) {
     SceI2cState *s;
 
@@ -673,7 +808,7 @@ s32 func_00001264(void) {
 INCLUDE_ASM("nonmatchings/i2c", func_00001264);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 func_000012BC(void) {
     s32 v;
 

@@ -3,6 +3,7 @@ D_000016E0 = 0x000016BC; // rom:0x173C
 D_00001570 = 0x000016D0; // rom:0x1750
 D_000015B0 = 0x00001710;
 D_000015B8 = 0x0000171C;
+sceI2cMasterTransmit = 0x00000000; // type:func rom:0x80
 module_reboot_before = 0x00000F84; // type:func rom:0x1004
 sceI2cEnd = 0x000010A0; // type:func rom:0x1120
 sceI2cSuspend = 0x000010EC; // type:func rom:0x116C

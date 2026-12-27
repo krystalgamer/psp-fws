@@ -31,3 +31,8 @@ func_00000CB0 = 0x00000C68; // type:func rom:0xCE8
 // shared names (tools/add_version.py) end
 ExcepManCB = 0x00002300; // size:0x208
 g_nmiHandlers = 0x00002538; // size:0x28
+D_00000E00 = 0x000011C0;
+func_00000470 = 0x00000414; // type:func
+func_000004AC = 0x000004F0; // type:func
+func_000004E8 = 0x0000052C; // type:func
+func_00000570 = 0x00000514; // type:func

@@ -581,7 +581,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 static inline void BindPlugin(const char *name) {
     paf::View *view = (paf::View *) paf::View::Find(name);
 

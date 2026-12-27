@@ -663,7 +663,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00005444(SceSize args, void *argp) {
     u32 bits;
     s32 ret;
@@ -710,7 +710,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 extern void *D_00019DC0;
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
@@ -789,11 +789,11 @@ ret_err:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 310
+#if FW_VERSION >= 150 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
     s32 ret;
     s32 noTail;
@@ -865,7 +865,7 @@ ret_err:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
 #endif
 
@@ -905,7 +905,7 @@ s32 func_00005D18(s32 *flag) {
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 #define BE16(p) ((u16)(((u32)(p)[0] << 8) | (p)[1]))
 
 /* reads the volume geometry from the boot sector and asks the Memory Stick driver for the boundary the clusters are aligned to */
@@ -1037,7 +1037,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063E8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern u8 D_00019B80[];
 extern void *D_00019DC0;
 extern u8 D_0001A080[];
@@ -1102,7 +1102,7 @@ s32 func_00006240(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 #undef ALIGN4_PTR
 #endif
 
@@ -1201,7 +1201,7 @@ void func_000065E4(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 static inline s32 ms_is_inserted(void) {
     s32 val;
     s32 ret;
@@ -1219,7 +1219,9 @@ static inline SceUID ms_open(void) {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION == 102
 void func_000065E4(void) {
     SceUID fd;
 
@@ -1234,24 +1236,6 @@ void func_000065E4(void) {
 #endif
 
 #if FW_VERSION == 103
-static inline s32 ms_is_inserted(void) {
-    s32 val;
-    s32 ret;
-
-    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
-    if (ret < 0) {
-        return ret;
-    }
-    return val == 4;
-}
-
-static inline SceUID ms_open(void) {
-    if (ms_is_inserted()) {
-        return sceIoOpen(D_000241C8, 1, 0);
-    }
-    return -1;
-}
-
 void func_000065E4(void) {
     SceUID fd;
 
@@ -1799,7 +1783,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000057F0);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005868);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000048B8(SceMsStubMsg *msg) {
     s8 cmd = msg->cmd;
 
@@ -1903,10 +1887,6 @@ void func_000048B8(SceMsStubMsg *msg) {
         break;
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000048B8);
 #endif
 
 #if FW_VERSION == 282

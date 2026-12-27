@@ -5,7 +5,7 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceGeInit(void) {
     s32 i;
 
@@ -13,6 +13,9 @@ s32 sceGeInit(void) {
     sceSysregAwRegABusClockEnable();
     sceSysregAwRegBBusClockEnable();
     sceSysregAwEdramBusClockEnable();
+#if FW_VERSION >= 103
+    D_00004318 = (*(volatile u32 *)0xBD400804 ^ *(volatile u32 *)0xBD400810 ^ *(volatile u32 *)0xBD400814 ^ *(volatile u32 *)0xBD400818 ^ *(volatile u32 *)0xBD4008EC) | 0x80000000;
+#endif
     sceGeEdramInit();
     *(volatile u32 *)0xBD400400 = 4;
     *(volatile u32 *)0xBD400100 = 0;
@@ -26,6 +29,9 @@ s32 sceGeInit(void) {
     *(volatile u32 *)0xBD400124 = 0;
     *(volatile u32 *)0xBD400128 = 0;
     *(volatile u32 *)0xBD400308 = 0xE;
+#if FW_VERSION >= 102
+    func_00000E64();
+#endif
     sceKernelRegisterIntrHandler(0x19, 1, _sceGeInterrupt, NULL, &g_GeIntrOpt);
     for (i = 0; i < 16; i++) {
         sceKernelSetUserModeIntrHanlerAcceptable(0x19, i, 1);

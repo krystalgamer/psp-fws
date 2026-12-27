@@ -40,11 +40,11 @@ INCLUDE_ASM("nonmatchings/libparse_http", sceParseHttpStatusLine);
 #define HTTP_ISSPACE(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 8)
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 #define HTTP_ISSPACE(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 8)
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceParseHttpResponseHeader(const u8 *buf, SceSize len, const char *field_name, const u8 **value_out, SceSize *value_len_out) {
     s32 has_cr = 0;
     s32 at_line_start = 1;
@@ -204,7 +204,7 @@ int func_0000044C(const u8 *str, SceSize len, SceInt32 *code)
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000044C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_http", func_000004DC);
 #endif
 
@@ -214,13 +214,13 @@ static inline int http_toupper_inline(char c) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 static inline int http_toupper_inline(char c) {
     return (((const u8 *)&D_00000C41)[(s32)c] & 2) ? (c - 0x20) : c;
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 int strncmp_uc(const char *s, const char *t, SceSize n) {
     SceSize i;
     int diff = 0;

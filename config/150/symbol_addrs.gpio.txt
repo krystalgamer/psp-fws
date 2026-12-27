@@ -36,6 +36,7 @@ sceSysregGpioIoDisable = 0x00000BB8; // type:func
 // shared names (tools/add_version.py) begin
 D_00000DE4 = 0x00000DAC; // rom:0xE2C
 D_00000CB0 = 0x00000DD0; // rom:0xE50
+D_00000D1C = 0x00000E3C;
 D_00000E80 = 0x00000E50;
 D_00000D44 = 0x00000E64;
 func_00000978 = 0x0000096C; // type:func rom:0x9EC

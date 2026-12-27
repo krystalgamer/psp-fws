@@ -453,7 +453,7 @@ s32 func_0000FE34(PfDirCursor *cur) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* read count records of size bytes; returns the number of whole records read */
 #endif
 
@@ -578,7 +578,7 @@ u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     s8 drive; /* 0x0 */
     char pattern[0x100]; /* 0x1 */
@@ -839,7 +839,7 @@ s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* find first / find next: walks the directory from the saved entry index and fills *cur with the next match */
 #endif
 
@@ -1383,7 +1383,7 @@ s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* fwrite: extends the cluster chain first, then writes whole clusters and partial sectors */
 #endif
 
@@ -1901,7 +1901,7 @@ s32 func_00012788(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* rename: moves the 8.3 entry and, when the name has one, its long name entries (i == 0: old name, i == 1: new name) */
 #endif
 
@@ -2234,7 +2234,7 @@ s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) 
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* splits a file into two new files: the first gets req->count clusters (req->size1 bytes), the second the rest; the old entry is deleted */
 #endif
 

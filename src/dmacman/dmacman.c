@@ -587,7 +587,69 @@ INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupNormal);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupLink);
+#endif
 
+#if FW_VERSION == 150
+s32 sceKernelDmaOpSync(SceDmaOp *op, s32 mode, u32 timeout) {
+    s32 ret;
+    s32 err;
+    u32 to;
+
+    if (op == NULL) {
+        ret = 0x800202CF;
+        goto out;
+    }
+    if (op->flag & SCE_DMAOP_FREE) {
+        ret = 0x800202C3;
+        goto out;
+    }
+    if (!(op->flag & SCE_DMAOP_ASSIGNED)) {
+        ret = 0x800202C1;
+        goto out;
+    }
+    if (op->flag & SCE_DMAOP_QUIT) {
+        ret = 0x800202C6;
+        goto out;
+    }
+    switch (mode) {
+    case 0:
+        if (op->flag & SCE_DMAOP_DONE)
+            ret = 0;
+        else if (op->flag & SCE_DMAOP_ERROR)
+            ret = 0x800202C7;
+        else if (op->flag & SCE_DMAOP_QUEUED)
+            ret = 0x800202BE;
+        else if (op->flag & SCE_DMAOP_RUNNING)
+            ret = 0x800202C0;
+        else
+            ret = (op->ch < 0) ? 0x800202CC : 0x800202BF;
+        break;
+    case 1:
+        err = sceKernelWaitEventFlag(op->evid, 6, 0x11, NULL, NULL);
+        ret = (err == 0) ? 0 : 0x80020001;
+        break;
+    case 2:
+        to = timeout;
+        err = sceKernelWaitEventFlag(op->evid, 6, 0x10, NULL, &to);
+        if (err == 0) {
+            ret = 0;
+            break;
+        }
+        if (err == (s32)0x800201A8) {
+            _sceKernelDmaOpStop(op);
+            ret = 0x800202C2;
+            break;
+        }
+    default:
+        ret = 0x80020001;
+        break;
+    }
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSync);
 #endif
 

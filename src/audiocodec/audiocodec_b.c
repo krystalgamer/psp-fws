@@ -1,8 +1,15 @@
-/* cflags[102,103]: -O2 -frename-registers */
-/* cflags[100,150,152,201,250,260]: -O2 -frename-registers -fno-gcse */
+/* cflags[102,103,150]: -O2 -frename-registers */
+/* cflags[100,152,201,250,260]: -O2 -frename-registers -fno-gcse */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "audiocodec_decls.h"
+
+#if FW_VERSION == 150
+/* the import library is called sceMeMemory_driver here */
+#define sceMeMalloc sceMeMemory_driver_A177798D
+#define sceMeWrapper_driver_5AD660FA sceMeMemory_driver_5AD660FA
+#endif
 
 #if FW_VERSION == 100
 s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
@@ -27,7 +34,8 @@ s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
     s32 ret = 0;
     u32 oldK1;
@@ -55,7 +63,7 @@ end:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
     s32 ret = 0;
     u32 oldK1;
@@ -116,7 +124,7 @@ s32 func_000007D4(u32 *buf, s32 type) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_000007D4(u32 *buf, s32 type) {
     s32 ret;
 
@@ -183,7 +191,7 @@ s32 func_000008B4(u32 *buf, s32 type) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_000008B4(u32 *buf, s32 type) {
     s32 ret;
     u32 v;
@@ -225,7 +233,9 @@ s32 func_000008B4(u32 *buf, s32 type) {
 #if FW_VERSION < 150
 s32 func_00000A58(s32 a, s32 b);
 s32 func_00000AAC(s32 a, s32 b);
+#endif
 
+#if FW_VERSION < 152
 s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
     s32 x;
     u32 v;
@@ -258,9 +268,7 @@ s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
 end:
     return w;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000A58(s32 a, s32 b) {
     s32 ret = 0;
 
