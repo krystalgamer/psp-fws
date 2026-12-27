@@ -12,8 +12,14 @@ typedef struct {
     s32 sema;
 } SceMpegBaseCsc;
 
+typedef struct {
+    u8 pad[0x650];
+    s32 sema;
+} SceMpegBasePesBuf;
+
 extern SceMpegBaseCsc D_00002080;
 extern s32 D_000020A0;
+extern SceMpegBasePesBuf g_pesBuf;
 extern s32 D_00002710;
 extern s32 D_00002740;
 
