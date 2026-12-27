@@ -17,7 +17,6 @@ Str_000059C0::~Str_000059C0() {
 }
 
 // symbol: func_000059F0
-
 Str_000059C0 &Str_000059C0::operator=(const u16 *s) {
     s32 n;
 
@@ -45,7 +44,6 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
 }
 
 // symbol: func_00005AD8
-
 Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -62,7 +60,6 @@ Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
 }
 
 // symbol: func_00005B94
-
 Str_000059C0 &Str_000059C0::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -172,7 +169,9 @@ s32 func_00005EB0(const char *product) {
     }
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005EB0);
 #endif
 
@@ -290,7 +289,7 @@ s32 func_00005420(void) {
     s32 var_s2;
 
     var_s2 = 0;
-    if (D_000097F0 == 1) {
+    if (D_000089A8 == 1) {
         temp_v0 = sceNetAdhocctlTerm();
         var_s2 = temp_v0;
         if (temp_v0 == 0) {
@@ -298,36 +297,36 @@ s32 func_00005420(void) {
         } else {
             sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
         }
-        temp_s0 = D_00009818;
+        temp_s0 = D_000089D0;
         if (temp_s0 == 0) {
 
         } else {
             delete (paf::Module *) temp_s0;
         }
         temp_s0_2 = D_00009824;
-        D_00009818 = 0;
+        D_000089D0 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
             delete (paf::Module *) temp_s0_2;
         }
-        temp_s0_3 = D_00009820;
+        temp_s0_3 = D_000089D8;
         D_00009824 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
             delete (paf::Module *) temp_s0_3;
         }
-        temp_s0_4 = D_0000981C;
-        D_00009820 = 0;
+        temp_s0_4 = D_000089D4;
+        D_000089D8 = 0;
         if (temp_s0_4 == 0) {
-            D_0000981C = 0;
+            D_000089D4 = 0;
         } else {
             delete (paf::Module *) temp_s0_4;
-            D_0000981C = 0;
+            D_000089D4 = 0;
         }
     }
-    D_000097F0 -= 1;
+    D_000089A8 -= 1;
     return var_s2;
 }
 #endif
@@ -405,7 +404,9 @@ s32 func_00005420(void) {
     D_000089A8--;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 func_00006174(void) {
     s32 ret = 0;
 
@@ -427,11 +428,11 @@ s32 func_00006174(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000062D8(void) {
     s32 ret = 0;
 
@@ -458,7 +459,7 @@ s32 func_000062D8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000062D8);
 #endif
 
@@ -471,8 +472,9 @@ s32 func_00005838(s32 n) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct BmpHeader {
     u16 bfType;
     u32 bfSize;
@@ -540,10 +542,13 @@ s32 func_00005874(s32 path, s32 width, s32 height, const u8 *src) {
     sce_paf_private_fclose(fp);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
 #endif
 
+#if FW_VERSION < 201
 void func_000069E0(s32 arg0, paf::Image *img) {
     paf::ImageExtent sz;
     sz = img->GetSize();
@@ -554,6 +559,7 @@ void func_000069E0(s32 arg0, paf::Image *img) {
 void func_00005B4C(s32 arg0) {
     func_00005874(arg0, 0x200, 0x110, (const u8 *)0x04000000);
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
@@ -598,9 +604,10 @@ s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A6C);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A6C);
 #endif
 
 #if FW_VERSION < 150
@@ -611,7 +618,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00007D28);
 INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_000095A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00006BC4(void) {
     s32 ret;
 
@@ -640,7 +647,7 @@ s32 func_00006BC4(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BC4);
 #endif
 
@@ -909,7 +916,6 @@ void func_000060E0(s32 arg0) {
     sceIoClose(arg0);
 }
 
-#if FW_VERSION == 100
 s32 func_000060FC(void) {
     DmIoStat st;
     u32 flags;
@@ -999,9 +1005,6 @@ s32 func_000060FC(void) {
     }
     return res;
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000060FC);
-#endif
 
 void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;

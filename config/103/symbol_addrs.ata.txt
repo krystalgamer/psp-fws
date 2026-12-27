@@ -179,3 +179,5 @@ sceKernelAssert = 0x00004964; // type:func
 Kprintf = 0x0000496C; // type:func
 sceKernelCreateSema = 0x00004984; // type:func
 sceKernelCreateEventFlag = 0x000049A4; // type:func
+D_00003E44 = 0x00004DF4;
+D_0000412C = 0x000050FC;

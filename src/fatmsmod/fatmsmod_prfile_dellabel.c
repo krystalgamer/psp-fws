@@ -3,6 +3,7 @@
 #include "k1.h"
 
 /* own object (1.00): its strings are not shared with the objects around it (the prx has 66 GCC idents) */
+
 #if FW_VERSION == 100
 s32 func_0000EA3C(s8 drive) {
     u8 buf[0x20];

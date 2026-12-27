@@ -98,7 +98,6 @@ INCLUDE_ASM("nonmatchings/ctrl", func_000002F0);
 INCLUDE_ASM("nonmatchings/ctrl", func_00000300);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 func_00000294(void) {
     if (D_00001D70.unk18 != 0) {
@@ -118,12 +117,12 @@ s32 func_00000294(void) {
     sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
-#endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
+#endif
+
 #if FW_VERSION == 100
 s32 func_00000334(void) {
     if (D_00001D70.unk18 != 0) {
@@ -143,9 +142,10 @@ s32 func_00000334(void) {
     sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -156,7 +156,7 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00000418);
 INCLUDE_ASM("nonmatchings/ctrl", func_00000428);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline u32 ctrlGetGp(void) {
     u32 gp;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
@@ -170,7 +170,9 @@ static inline u32 ctrlSetGp(u32 gp) {
 }
 
 extern s32 func_00001270();
+#endif
 
+#if FW_VERSION == 100
 s32 func_000003D4(u8 *pkt) {
     u32 cmd = pkt[0xC];
     u32 oldButtons = D_00001D70.buttons;
@@ -589,7 +591,7 @@ s32 sceCtrlGetButtonIntercept(u32 mask) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetButtonIntercept);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceCtrlSetRapidFire(u32 idx, u32 uiMask, u32 uiTrigger, u32 uiTarget, u32 uiDelay, u32 uiMake, u32 uiBreak) {
     u32 k1;
     s32 intr;
@@ -749,24 +751,6 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 }
 #endif
 
-#if FW_VERSION == 102
-s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
-    s32 intr;
-    u32 gp;
-
-    if (slot >= 4)
-        return 0x80000102;
-    intr = sceKernelCpuSuspendIntr();
-    D_00001D70.specCb[slot].mask = mask;
-    D_00001D70.specCb[slot].cb = func;
-    asm volatile("move %0, $gp" : "=r"(gp));
-    D_00001D70.specCb[slot].gp = gp;
-    D_00001D70.specCb[slot].arg = arg;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_00001D70.unkA40 = arg3;
@@ -891,7 +875,7 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260 || FW_VERSION >= 350
 s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     s32 intr;
     u32 gp;
@@ -907,45 +891,7 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION >= 350
-s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
-    s32 intr;
-    u32 gp;
-
-    if (slot >= 4)
-        return 0x80000102;
-    intr = sceKernelCpuSuspendIntr();
-    D_00001D70.specCb[slot].mask = mask;
-    D_00001D70.specCb[slot].cb = func;
-    asm volatile("move %0, $gp" : "=r"(gp));
-    D_00001D70.specCb[slot].gp = gp;
-    D_00001D70.specCb[slot].arg = arg;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
-    s32 intr;
-    u32 gp;
-
-    if (slot >= 4)
-        return 0x80000102;
-    intr = sceKernelCpuSuspendIntr();
-    D_00001D70.specCb[slot].mask = mask;
-    D_00001D70.specCb[slot].cb = func;
-    asm volatile("move %0, $gp" : "=r"(gp));
-    D_00001D70.specCb[slot].gp = gp;
-    D_00001D70.specCb[slot].arg = arg;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 350
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSpecialButtonCallback);
 #endif
 
@@ -1149,9 +1095,13 @@ s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
     setK1(oldK1);
     return avail;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ctrl", func_00001298);
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_00001548(void) {
     return 0x80000003;
 }

@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -22,7 +22,6 @@ void func_0000138C(VMap *m) {
 }
 
 // symbol: func_000013A8
-
 VMapVal &VMap::operator[](const Str_000010D4 &key) {
     VMapIter it = Find(key);
     if (it == End()) {
@@ -33,7 +32,6 @@ VMapVal &VMap::operator[](const Str_000010D4 &key) {
 }
 
 // symbol: func_000011EC
-
 Str_000010D4 &Str_000010D4::operator=(const char *s) {
     s32 n;
 
@@ -64,7 +62,6 @@ void func_00001544(VMap *m) {
 }
 
 // symbol: func_000012D0
-
 VMapIter VMap::Find(const Str_000010D4 &key) {
     return VMapIter(FindNode(key));
 }
@@ -77,7 +74,6 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 }
 
 // symbol: func_0000150C
-
 Str_000010D4 &Str_000010D4::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -121,7 +117,6 @@ void VMap::Clear() {
 }
 
 // symbol: func_00001734
-
 VMapNode *VMap::FindNode(const Str_000010D4 &key) {
     VMapNode *n = root;
     VMapLess less;
@@ -142,8 +137,8 @@ static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-// symbol: func_00001804
 
+// symbol: func_00001804
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
@@ -587,19 +582,153 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026F0);
 void func_0000230C(void) {
     D_0000A2C0 = paf::DateTime::Now().month;
 }
+#endif
 
+#if FW_VERSION == 102
+DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
+    DmMode cur = *m;
+    DmMode prev = D_00008950;
+    D_00008950 = cur;
+    if (cur.mode == 0) {
+        if (prev.mode != 0 || cur.sub != prev.sub) {
+            func_00002170();
+        }
+        if (cb != NULL) {
+            cb(0, arg);
+        }
+    } else {
+        if (prev.mode == 1) {
+            if (cb != NULL) {
+                cb(0, arg);
+            }
+        } else {
+            func_000029BC((s32) cb, arg);
+        }
+    }
+    return prev;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002170);
+#endif
 
+#if FW_VERSION == 102
+s32 func_000024B0(DmJob *job) {
+    if (job->unk0) {
+        job->a = (s32) paf::Image::Open(D_00008A54, 0, (paf::ImageFormat) 0, 0, 0);
+    }
+    paf::Image *img = (paf::Image *) job->a;
+    if (img == 0) {
+        sce_paf_private_printf(D_00007374);
+        return (s32) 0x80108101;
+    }
+    paf::ImageExtent sz;
+    paf::ImageExtent ext = img->GetSize();
+    sz = ext;
+    if ((float) sz.w / 480.0f > (float) sz.h / 272.0f) {
+        if (sz.w >= 480) {
+            s32 h = sz.h * 480 / sz.w;
+            ext.w = 480;
+            ext.h = h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        } else {
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        }
+    } else {
+        if (sz.h >= 272) {
+            s32 w = sz.w * 272 / sz.h;
+            ext.h = 272;
+            ext.w = w;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        } else {
+            ext.w = sz.w;
+            ext.h = sz.h;
+            img->SetExtent(ext, (paf::OpResizeType) 0);
+        }
+    }
+    paf::ImageBuffer buf = img->ToBuffer(true);
+    if (!job->unk0) {
+        func_000069E0((s32) D_00008A54, img);
+    }
+    if (job->unk1) {
+        DmRegDir reg;
+        sceVshCommonUtil_2ACAD845(&reg, D_00007394);
+        s32 ret = sceVshCommonUtil_28B6AD3B(&reg, D_000073A8, 1);
+        if (ret != 0) {
+            sce_paf_private_printf(D_000073B4, ret);
+        }
+        sceVshCommonUtil_98E57F6D(&reg);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
+#endif
 
+#if FW_VERSION == 102
+void func_000029BC(s32 b, s32 c) {
+    DmJob *job;
+
+    D_00008950.mode = 1;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    job = new DmJob;
+    job->unk0 = 1;
+    job->b = b;
+    job->c = c;
+    job->unk1 = 0;
+    job->a = 0;
+    Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
+#endif
 
+#if FW_VERSION == 102
+void func_00002AA0(s32 a, s32 b, s32 c) {
+    DmJob *job;
+
+    D_00008950.mode = 1;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    job = new DmJob;
+    job->unk1 = 1;
+    job->a = a;
+    job->b = b;
+    job->c = c;
+    job->unk0 = 0;
+    Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002AA0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00002B90(float *r, float *g, float *b, s32 idx) {
     DmColorTable table = D_0000740C;
 

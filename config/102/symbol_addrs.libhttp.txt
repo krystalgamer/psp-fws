@@ -301,3 +301,4 @@ SSL_new = 0x0000D964; // type:func
 SSL_set_connect_state = 0x0000D984; // type:func
 SSLv3_client_method = 0x0000D9A4; // type:func
 D_0000D658 = 0x0000DED8;
+D_0000DF18 = 0x0000E7D8;

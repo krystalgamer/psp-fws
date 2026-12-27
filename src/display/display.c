@@ -212,7 +212,6 @@ INCLUDE_RODATA("nonmatchings/display", D_00003F90);
 INCLUDE_RODATA("nonmatchings/display", D_00002968);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 s32 func_00000578(void);
 
@@ -281,10 +280,13 @@ s32 sceDisplayInit(void) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", sceDisplayInit);
 #endif
 
+#if FW_VERSION < 282
 s32 sceDisplayEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_000020D0);
     sceKernelReleaseSubIntrHandler(0x1E, 0x12);
@@ -737,7 +739,6 @@ s32 sceDisplaySetMode(s32 mode, s32 width, s32 height)
 INCLUDE_ASM("nonmatchings/display", sceDisplaySetMode);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION < 271
 s32 sceDisplayGetMode(s32 *pMode, s32 *pWidth, s32 *pHeight) {
     u32 oldK1;
@@ -766,7 +767,9 @@ s32 sceDisplayGetMode(s32 *pMode, s32 *pWidth, s32 *pHeight) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/display", sceDisplayGetMode);
 #endif
 
@@ -820,9 +823,10 @@ out:
     setK1(oldK1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/display", sceDisplay_driver_63E22A26);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/display", sceDisplay_driver_63E22A26);
 #endif
 
 #if FW_VERSION < 271
@@ -1115,7 +1119,7 @@ s32 func_0000118C(void) {
 #endif
 
 #if FW_VERSION == 102
-extern s32 D_000024DC;
+extern s32 D_0000213C;
 
 s32 func_0000118C(void) {
     s32 i;
@@ -1133,7 +1137,7 @@ s32 func_0000118C(void) {
         Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
     sceSysregVblankIRQPolar(1);
     func_000023B8();
-    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_000024DC);
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000213C);
     for (i = 0; i < 16; i++)
         sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
     sceKernelEnableIntr(0x1E);
@@ -1170,9 +1174,7 @@ s32 func_0000118C(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_0000118C);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_000016C4);
 #endif
 

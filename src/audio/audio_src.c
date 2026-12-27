@@ -1,4 +1,4 @@
-/* asflags[100,102]: -g */
+/* asflags[100,102,103]: -g */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -186,7 +186,7 @@ s32 sceAudioSRCChRelease(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline u32 audioPhysAddr(u32 addr) {
     return k1IsUserMode() ? __builtin_allegrex_ins(0x40000000, addr, 0, 29) : __builtin_allegrex_ext(addr, 0, 29);
 }

@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102]: -O2 -frename-registers -fno-builtin-strlen */
+/* cflags[100,102,103]: -O2 -frename-registers -fno-builtin-strlen */
 /* cflags: -O2 -frename-registers */
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -128,7 +128,7 @@ char *func_000001A0(const unsigned char *src, char *dst, unsigned int n)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 int sceUriUnescape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in)
 {
     int ret = 0;
@@ -356,13 +356,11 @@ INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002C38);
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002798);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00001310(const unsigned char *scheme, SceUShort16 *port);
 int func_00001DA4(const char *s1, const char *s2);
 void func_000021F4(char *buf, const char *fmt, ...);
-#endif
 
-#if FW_VERSION == 100
 int sceUriBuild(char *url, SceSize *urlLenOut, SceSize urlBufSize, const SceParsedUri100 *parsedArea, u32 flags)
 {
     u16 defaultPort = 0;
@@ -527,7 +525,7 @@ int sceUriBuild(char *url, SceSize *urlLenOut, SceSize urlBufSize, const ScePars
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriBuild);
 #endif
 
@@ -786,7 +784,7 @@ loop2:
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output)
 {
     SceSize len;
@@ -826,13 +824,7 @@ int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *requ
         return req;
     }
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libparse_uri", _scheme_parse);
-#endif
-
-#if FW_VERSION < 150
 static __inline int is_host_char_inl(const SceUChar8 c)
 {
     extern M2C_UNK D_00002A19;
@@ -876,7 +868,7 @@ loop2:
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002B98);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002BAC);
 #endif
 
@@ -896,11 +888,11 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_0000124C);
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001398);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_000027B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00001310(const unsigned char *scheme, SceUShort16 *port)
 {
     char buf[128];
@@ -945,7 +937,7 @@ void func_00001310(const unsigned char *scheme, SceUShort16 *port)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001310);
 #endif
 

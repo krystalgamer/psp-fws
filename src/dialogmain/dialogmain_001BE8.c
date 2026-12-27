@@ -306,13 +306,16 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
     }
     return prev;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern "C" void sceCryptSampleData(void *, float, float, float);
 extern char D_00008A28[], D_00008A40[], D_0000734C[];
 static inline int dm_screen_w() { return 480; }
 static inline int dm_screen_h() { return 272; }
+#endif
 
+#if FW_VERSION == 100
 void func_00002170(void) {
     D_00008950.mode = 0;
     func_0000230C();
@@ -353,11 +356,7 @@ void func_00002170(void) {
     pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
     delete img;
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00002170);
-#endif
 
-#if FW_VERSION == 100
 s32 func_000024B0(DmJob *job) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_00008A54, 0, (paf::ImageFormat) 0, 0, 0);
@@ -408,15 +407,13 @@ s32 func_000024B0(DmJob *job) {
     }
     return 0;
 }
-#else
-INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007974);
+#endif
 
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000024B0);
+#if FW_VERSION < 103
+extern char D_00008A74[];
 #endif
 
 #if FW_VERSION == 100
-extern char D_00008A74[];
-
 void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
     paf::Image *img = (paf::Image *) job->a;
     paf::SurfaceRCPtr<Rc_00005B74> surf(0);
@@ -471,9 +468,6 @@ void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
     }
     delete job;
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000026A4);
-#endif
 
 void func_000029BC(s32 b, s32 c) {
     DmJob *job;
@@ -548,15 +542,18 @@ void func_00002C84(float *r, float *g, float *b, s32 idx) {
 s32 func_00002D78(void) {
     return D_00008950.mode;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern char D_00008C18[], D_00008C30[], D_00008C4C[], D_00008C70[], D_00008C8C[], D_00008CA4[], D_00008CC4[], D_00008CE0[], D_00008CFC[], D_00008D20[], D_00008D3C[];
 
 struct DmTexSet {
     u8 pad[0x60];
     paf::SurfaceRCPtr<Rc_00005B74> tex[12];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00003294(DmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008C18).ptr;
@@ -572,9 +569,6 @@ extern "C" void func_00003294(DmTexSet *arg0) {
         arg0->tex[11] = (Rc_00005B74 *) D_00008940_v100->GetTexture(D_00008D3C).ptr;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00003294);
-#endif
 
 void func_00003150(DialogSounds *arg0) {
     if (arg0 != NULL) {
@@ -823,7 +817,9 @@ u8 func_0000449C(u8 state) {
     D_0000A328[2] = state;
     return old;
 }
+#endif
 
+#if FW_VERSION < 103
 static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
     bool eq = false;
     if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
@@ -835,7 +831,9 @@ static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
 static inline bool StrNe(const Str_000059C0 &a, const u16 *s) {
     return !StrEq(a, s);
 }
+#endif
 
+#if FW_VERSION == 100
 Str_000059C0 func_0000452C(const u16 *s) {
     Str_000059C0 old;
 
@@ -1009,13 +1007,17 @@ void func_00004658(paf::View *view) {
     D_0000A288 = view;
     view->SetEventHandler(D_00007FA4);
 }
+#endif
 
+#if FW_VERSION < 103
 static inline void setWidgetCameraFlags(paf::PhWidget *w, bool flag1FE, bool flag1FF) {
     w->unk1FE = flag1FE ? 1 : 0;
     w->unk1FF = flag1FF ? 1 : 0;
     w->UpdateCameras();
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00004680(paf::View *view) {
     if (D_0000894C == 0) {
         D_0000A288->PageOpen(D_00008DAC, 0, 0);
@@ -1079,7 +1081,6 @@ void func_000049BC(void) {
 
 }
 
-#if FW_VERSION == 100
 void func_000049C4(paf::View *view) {
     D_00008940_v100 = view;
     view->SetEventHandler(D_00008998_v100);
@@ -1133,13 +1134,12 @@ void func_000049C4(paf::View *view) {
     D_00008950.sub = 0;
     D_00008964 = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000049C4);
-#endif
 
 void func_00004C64(void) {
 
 }
+#endif
 
+#if FW_VERSION < 103
 Str_000059C0 D_00008974[3];
 #endif

@@ -502,7 +502,7 @@ extern char D_0000CBE4[]; /* "lfatfs.c:%s:numThreads %d\n" */
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     char *argv[4]; /* "usbfat" and its options */
 } LfatfsInitCfg;
@@ -849,7 +849,7 @@ char *strrchr(const char *s, s32 c);
 s32 test_close(void);
 s32 ufat_dopen(SceIoIob *iob, const char *path);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000033EC(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
 u8 *func_000065DC(void);
 s32 func_00005BE4(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);

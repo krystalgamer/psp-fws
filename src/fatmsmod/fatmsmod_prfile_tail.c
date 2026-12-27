@@ -451,10 +451,13 @@ s32 func_0000FE34(PfDirCursor *cur) {
         return -1;
     return 0;
 }
+#endif
+
+#if FW_VERSION < 103
+/* read count records of size bytes; returns the number of whole records read */
+#endif
 
 #if FW_VERSION == 100
-
-/* read count records of size bytes; returns the number of whole records read */
 u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 curCl;
     u32 got;
@@ -573,11 +576,9 @@ u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     func_0000B5CC();
     return total / size;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_0000FF1C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     s8 drive; /* 0x0 */
     char pattern[0x100]; /* 0x1 */
@@ -613,7 +614,9 @@ extern char D_00027DDD[];
 extern u8 D_00027CC0;
 extern s8 D_00027FE0;
 extern char D_00027EE0[0x100];
+#endif
 
+#if FW_VERSION == 100
 s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
     s32 attr = attr_i;
     PfFindRec10238 *rec = (PfFindRec10238 *)rec_i;
@@ -834,12 +837,13 @@ s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
     func_0000B650();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010238);
+#endif
+
+#if FW_VERSION < 103
+/* find first / find next: walks the directory from the saved entry index and fills *cur with the next match */
 #endif
 
 #if FW_VERSION == 100
-/* find first / find next: walks the directory from the saved entry index and fills *cur with the next match */
 s32 func_00010A64(PfDirCursor *cur) {
     char lfnBuf[0x10];
     char shortName[0x10];
@@ -1132,11 +1136,7 @@ s32 func_00010A64(PfDirCursor *cur) {
     D_00027DD8->unk10C = D_0001BCE8.unk4;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010A64);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00011430(const char *pat, const char *str, s32 arg2){
     s8 mode = (s8)arg2;
     s32 matched = 0;
@@ -1265,9 +1265,6 @@ s32 func_00011430(const char *pat, const char *str, s32 arg2){
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00011430);
-#endif
 
 void func_000117FC(char *dst, const char *entry) {
     s32 i;
@@ -1384,8 +1381,13 @@ s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
     file->pos = newPos;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 /* fwrite: extends the cluster chain first, then writes whole clusters and partial sectors */
+#endif
+
+#if FW_VERSION == 100
 u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 clus = 0;
     u32 max;
@@ -1832,7 +1834,6 @@ s32 func_00012710(s32 mode) {
     return 0;
 }
 
-#if FW_VERSION == 100
 s32 func_00012788(void) {
     char shortName[0x10];
     char *name;
@@ -1898,12 +1899,13 @@ s32 func_00012788(void) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012788);
+#endif
+
+#if FW_VERSION < 103
+/* rename: moves the 8.3 entry and, when the name has one, its long name entries (i == 0: old name, i == 1: new name) */
 #endif
 
 #if FW_VERSION == 100
-/* rename: moves the 8.3 entry and, when the name has one, its long name entries (i == 0: old name, i == 1: new name) */
 s32 func_00012964(char *oldPath, char *newPath) {
     u8 kind;
     char savedShort[0x10];
@@ -2190,9 +2192,6 @@ s32 func_00012964(char *oldPath, char *newPath) {
     func_0000B650();
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00012964);
-#endif
 
 s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) {
     char buf[0x100];
@@ -2233,8 +2232,13 @@ s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) 
     ret = 0;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 /* splits a file into two new files: the first gets req->count clusters (req->size1 bytes), the second the rest; the old entry is deleted */
+#endif
+
+#if FW_VERSION == 100
 s32 func_0001337C(PfSplitReq *req) {
     u8 kind;
     char buf[0x110];

@@ -111,3 +111,7 @@ sceHttpAddExtraHeader = 0x0000304C; // type:func
 sceHttpGetNetworkErrno = 0x00003054; // type:func
 sceParseHttpResponseHeader = 0x00003074; // type:func
 D_00004278 = 0x000046E0;
+D_00002DE0 = 0x00003258;
+func_000018B4 = 0x000018D8; // type:func
+func_00001B4C = 0x00001BCC; // type:func
+D_00003878 = 0x00003CE0;

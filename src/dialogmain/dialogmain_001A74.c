@@ -9,7 +9,7 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
 /* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct RbNode_00001A74 {
     RbNode_00001A74 *parent;
     RbNode_00001A74 *left;
@@ -24,6 +24,9 @@ struct RbTree_00001A74 {
 };
 
 // symbol: func_00001A74
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00001A74(RbTree_00001A74 *tree, RbNode_00001A74 *x) {
     RbNode_00001A74 *xl = x->left;
     x->color = 1;

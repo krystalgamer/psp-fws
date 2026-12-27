@@ -35,7 +35,7 @@ s32 func_00001054(u8 *arg0);
 u8 *func_00001140(u8 *arg0, u32 arg1, u32 arg2, s32 arg3);
 s32 func_00001288(SceAtracCtx *arg0);
 s32 func_00002014(SceAtracCtx *arg0);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 struct AtracInfo;
 s32 func_00002044(struct AtracInfo *info, s32 a1);
 s32 func_000020B4(struct AtracInfo *info, s32 a1);
@@ -51,7 +51,7 @@ void func_00002320(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_00002348(SceAtracCtx *arg0);
 s32 func_000028A8(s32, s32, s32);
 u32 func_000028B4(s32 arg0, u32 arg1, u32 arg2);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 struct AtracInfo;
 void func_000029CC(struct AtracInfo *arg0);
 #else
@@ -63,13 +63,13 @@ s32 func_00002D84(SceAtracCtx *arg0);
 #else
 s32 func_00002D84(s32 arg0);
 #endif
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00002E3C(struct AtracInfo *info);
 #else
 s32 func_00002E3C(s32);
 #endif
 u32 func_00002FBC(u32 arg0, s32 arg1, u32 arg2, u32 arg3);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000302C(struct AtracInfo *);
 #else
 s32 func_0000302C(s32);

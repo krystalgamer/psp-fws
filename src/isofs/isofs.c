@@ -28,11 +28,11 @@ extern char D_0000841C[], D_00008424[], D_0000843C[], D_0000845C[];
 #endif
 
 #if FW_VERSION == 103
-extern char D_00008488[], D_00008490[], D_000084A8[], D_000084C8[];
-#define STR_CACHE_FMT D_000084A8
+extern char D_00008488[], D_00008424[], D_0000843C[], D_0000845C[];
+#define STR_CACHE_FMT D_0000843C
 #define STR_CACHE_C D_00008488
-#define STR_CACHE_CHECK D_00008490
-#define STR_CACHE_DELETE D_000084C8
+#define STR_CACHE_CHECK D_00008424
+#define STR_CACHE_DELETE D_0000845C
 #endif
 
 #if FW_VERSION == 150
@@ -710,11 +710,11 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/isofs", D_00008490);
+INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
 
-INCLUDE_RODATA("nonmatchings/isofs", D_000084A8);
+INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
 
-INCLUDE_RODATA("nonmatchings/isofs", D_000084C8);
+INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
 #endif
 
 #if FW_VERSION < 150
@@ -5651,17 +5651,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
 s32 func_0000812C(void *cb, s32 arg, s32 flags);
-#endif
 
-#if FW_VERSION == 103
-s32 func_00007F88(s32 arg0) {
-    D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
-    D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102
 s32 func_00007FC0(s32 arg0) {
     D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
     D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);

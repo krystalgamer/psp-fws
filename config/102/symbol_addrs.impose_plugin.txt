@@ -76,4 +76,4 @@ InputDevice_PspHprm_Lock = 0x00000FC4; // type:func
 InputDevice_PspHprm_Unlock = 0x00000FCC; // type:func
 scePowerIsSuspendRequired = 0x00000FD4; // type:func
 vshImposeChanges = 0x00000FE4; // type:func
-D_00001108 = 0x00000008;
+D_00001108 = 0x000012A8;

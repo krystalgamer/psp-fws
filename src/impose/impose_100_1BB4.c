@@ -363,6 +363,7 @@ extern u8 D_0000C8E8[];
 extern u8 D_00017988[];
 extern u8 D_00017B08[];
 extern u8 D_00017C88[];
+
 s32 func_00003BE8(void) {
     s32 i;
 
