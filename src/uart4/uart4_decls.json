@@ -7,17 +7,20 @@
   "func_0000034C": "s32 func_0000034C(u8 *buf, s32 len);",
   "func_00000398": "void func_00000398(void);",
   "func_00000458": "s32 func_00000458(void);",
+  "func_0000047C": "#if FW_VERSION == 150\nvoid func_0000047C(s32 mode);\n#endif",
   "func_00000480": "s32 func_00000480(void);",
   "func_00000504": "void func_00000504(void);",
+  "func_00000504_v150": "#if FW_VERSION == 150\nvoid func_00000504_v150(void);\n#endif",
+  "func_00000548": "#if FW_VERSION == 150\nvoid func_00000548(void);\n#endif",
   "module_bootstart": "s32 module_bootstart(void);",
-  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION == 150\nvoid sceKernelCpuResumeIntr(s32);\n#else\ns32 sceKernelCpuResumeIntr(s32);\n#endif",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDebugEchoSet": "M2C_UNK sceKernelDebugEchoSet(M2C_UNK);",
   "sceKernelRegisterDebugPutchar": "M2C_UNK sceKernelRegisterDebugPutchar(M2C_UNK *);",
   "sceKernelRegisterDebugRead": "M2C_UNK sceKernelRegisterDebugRead(M2C_UNK *);",
   "sceKernelRegisterDebugWrite": "M2C_UNK sceKernelRegisterDebugWrite(M2C_UNK *);",
-  "sceKernelRegisterResumeHandler": "s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param);",
-  "sceKernelRegisterSuspendHandler": "s32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param);",
+  "sceKernelRegisterResumeHandler": "#if FW_VERSION == 150\nvoid sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param);\n#else\ns32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param);\n#endif",
+  "sceKernelRegisterSuspendHandler": "#if FW_VERSION == 150\nvoid sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param);\n#else\ns32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param);\n#endif",
   "sceKernelUart4Init": "s32 sceKernelUart4Init(void);",
   "sceKernelUart4PostChar": "s32 sceKernelUart4PostChar(s8 c);",
   "sceKernelUart4ReceiveBytesFix": "s32 sceKernelUart4ReceiveBytesFix(s32 port, void *data, s32 len);",
@@ -31,6 +34,7 @@
   "Uart4Buf": "typedef struct {\n    s16 port;\n    s16 pos;\n    u8 data[255];\n} Uart4Buf;"
  },
  "vars": {
+  "D_000007D0": "#if FW_VERSION == 150\nextern s32 D_000007D0;\n#endif",
   "D_000007F0": "extern s32 D_000007F0;"
  }
 }
