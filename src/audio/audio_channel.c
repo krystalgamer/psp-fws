@@ -590,7 +590,7 @@ INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D7C);
 INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D88);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern const char *D_00002E00[];
 s32 audioMixerThread(SceSize args, void *argp);
 s32 audioInputThread(SceSize args, void *argp);

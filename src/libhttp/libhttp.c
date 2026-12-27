@@ -1535,56 +1535,7 @@ int sceHttpGetContentLength(int request_id, SceULong64 *content_length) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetContentLength);
-#endif
 
-#if FW_VERSION == 103
-int sceHttpGetStatusCode(int request_id, int *status_code) {
-    SceHttpReq *req;
-    SceHttpConn *conn;
-    int ret;
-
-    if (HTTP_STATE() != 1) {
-        ret = 0x80431001;
-    } else {
-        ret = GetHttpReq(request_id, &req);
-        if (ret >= 0) {
-            if (req->redirect_con != NULL) {
-                conn = req->redirect_con;
-            } else {
-                conn = req->connection;
-            }
-            ret = 0x80431065;
-            if (req->status != 0) {
-                ret = 0x80431063;
-                if (req->status != 6) {
-                    ret = 0x8043106C;
-                    if (req->status != 7) {
-                        if (req->status == 2) {
-                            ret = 0x8043106E;
-                            if (conn->pipeline_current_id != req->id) {
-                                goto out;
-                            }
-                            ret = func_00004A6C(req);
-                            if (ret < 0) {
-                                goto out;
-                            }
-                        }
-                        ret = 0;
-                        *status_code = req->res.response_code;
-                    }
-                }
-            }
-        }
-    }
-out:
-    if (req != NULL) {
-        req->reference_counter--;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
 int sceHttpGetStatusCode(int request_id, int *status_code) {
     SceHttpReq *req;
     SceHttpConn *conn;
@@ -1749,7 +1700,7 @@ int sceHttpGetAllHeader(int request_id, SceUChar8 **header, SceUInt32 *header_si
                 if (conn->pipeline_current_id != req->id) {
                     goto end;
                 }
-                ret = func_00004A6C(req);
+                ret = RecvResponseHeader(req);
                 if (ret < 0) {
                     goto end;
                 }
@@ -2176,7 +2127,7 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_000173A8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_000031D4);
+INCLUDE_ASM("nonmatchings/libhttp", SchemeToProtocol);
 #endif
 
 #if FW_VERSION < 103
@@ -2255,7 +2206,7 @@ s32 func_000031DC(SceHttpReq *arg0) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 int func_0000325C(SceHttpReq *req) {
     int ret = 0;
 
@@ -2264,20 +2215,6 @@ int func_0000325C(SceHttpReq *req) {
     }
     if (req->res.response_code >= 100 && req->res.response_code < 103) {
         ret = RecvResponseHeader(req);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-int func_0000325C(SceHttpReq *req) {
-    int ret = 0;
-
-    if (req->status == 2) {
-        return 0;
-    }
-    if (req->res.response_code >= 100 && req->res.response_code < 103) {
-        ret = func_00004A6C(req);
     }
     return ret;
 }
@@ -2293,12 +2230,19 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_0000D730);
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DFC0);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DFC8);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/libhttp", func_000032D4);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/libhttp", func_000032B0);
 #endif
 
 #if FW_VERSION == 100
 /* answers a 401 with the credentials of the template or of the password callback, then sends the request again */
+
 s32 func_000032B0(SceHttpReq *req) {
     SceHttpAuth100 auth;
     char userBuf[256];
@@ -2598,7 +2542,7 @@ int func_00003A24(SceHttpCacheEntry *entry) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_00003C2C);
+INCLUDE_ASM("nonmatchings/libhttp", func_00003AA8);
 #endif
 
 #if FW_VERSION == 100
@@ -2926,6 +2870,7 @@ void func_000042D4(void) {
 
 #if FW_VERSION == 100
 /* follows a redirect: takes over the Location URL (or the proxy of a 305) and sends the request again */
+
 s32 func_000043A0(SceHttpReq *req) {
     SceUriElement100 elem;
     SceSize size = 0;
@@ -3063,16 +3008,15 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000048D8);
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000E198);
-
-INCLUDE_ASM("nonmatchings/libhttp", func_00004A6C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", RecvResponseHeader);
 #endif
 
 #if FW_VERSION == 100
 /* reads the response header byte by byte up to the empty line, then parses the status line and the known fields */
+
 int RecvResponseHeader(SceHttpReq *req) {
     char numbuf[32];
     const unsigned char *value;
@@ -4248,7 +4192,7 @@ void __HttpI64toa(char **pStr, const SceUInt64 val) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_00006988(SceHttpReq *arg0) {
+s32 func_000031DC(SceHttpReq *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -4293,7 +4237,7 @@ s32 func_000031DC(SceHttpReq *arg0) {
             temp_v0_3 = func_000043A0(arg0);
             var_s0 = temp_v0_3;
             if (temp_v0_3 >= 0) {
-                temp_v0_4 = func_000032D4(arg0);
+                temp_v0_4 = func_000032B0(arg0);
                 var_s0 = temp_v0_4;
                 if (temp_v0_4 >= 0) {
                     func_00003668(arg0);
@@ -4626,17 +4570,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000734C);
 INCLUDE_ASM("nonmatchings/libhttp", func_000074C0);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00007520);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_0000775C);
-#endif
-
-#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/libhttp", func_00006F94);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", func_000073F4);
 #endif
 

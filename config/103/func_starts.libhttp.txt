@@ -1,8 +1,8 @@
 // function starts pinned by tools/split_tu.py
-func_000031D4 = 0x000031D4; // type:func
-func_00003C2C = 0x00003C2C; // type:func
+SchemeToProtocol = 0x000031D4; // type:func
+func_00003AA8 = 0x00003C2C; // type:func
 func_000063E0 = 0x000063E0; // type:func
-func_0000775C = 0x0000775C; // type:func
+func_00006F94 = 0x0000775C; // type:func
 sceKernelCreateVpl = 0x0000D894; // type:func
 sceKernelGetSystemTimeLow = 0x0000D8B4; // type:func
 sceNetInetSetsockopt = 0x0000D92C; // type:func

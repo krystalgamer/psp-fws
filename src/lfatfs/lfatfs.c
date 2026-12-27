@@ -231,7 +231,8 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C94C);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000658);
-#else
+#endif
+
 #if FW_VERSION == 100
 /* long name of the directory entry being read */
 extern u8 D_0000D62C[0x100];
@@ -427,9 +428,10 @@ out:
     node_detach(node);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000000);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000000);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -597,7 +599,6 @@ s32 func_00000584(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 350
 #if FW_VERSION == 100
 /* option value: an unsigned decimal number */
 static inline s32 opt_isdigit(u8 c) {
@@ -630,6 +631,7 @@ static inline SceUID create_lock(const char *name) {
 
 /* usbfat driver setup: parses the options, allocates the unit/node/buffer tables from one block
    (units, nodes, buffer headers, sector data) and registers the driver */
+
 s32 func_00000604(s32 argc, char **argv) {
     s32 nUnits = 2;
     s32 nNodes = 40;
@@ -755,9 +757,10 @@ usage:
     Kprintf(" <U>,<N> and <B> must be specified by decimal.\n");
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000604);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000604);
 #endif
 
 #if FW_VERSION < 310
@@ -836,7 +839,9 @@ void assign_thread(void) {
     D_0000D360 = -1;
     sceKernelExitDeleteThread(0);
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", assign_thread);
 #endif
 
@@ -1129,6 +1134,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00001258);
  * Returns 0: not a valid name (or the number does not fit), 1: the name is its own 8.3 name,
  * 2: 8.3 apart from the case of its letters, 3: needs a long name entry.
  */
+
 s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
     s32 kind;
     s32 len;
@@ -3075,7 +3081,9 @@ s32 UFatDclose(UFatIob *arg0) {
     }
     return r;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", UFatDclose);
 #endif
 
@@ -4207,6 +4215,7 @@ s32 func_00003580(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
 
 #if FW_VERSION == 100
 /* brings curCluster/clusterOff in line with the file position */
+
 s32 func_00003674(UFatNode *node, s32 isDir) {
     UFatUnit *unit = node->unit;
     u32 next;
@@ -4727,7 +4736,9 @@ s32 func_00003214(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
     iob->i_private = node;
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003214);
 #endif
 
@@ -4794,7 +4805,6 @@ s32 func_00004754(UFatUnit *unit) {
 }
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_00005EC4(UFatUnit *unit);
 s32 func_00007274(UFatNode *node, s32 newClus);
@@ -4856,9 +4866,10 @@ s32 func_0000372C_v100(SceIoIob *iob, const u8 *buf, s32 len){
     }
     return written;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000372C_v100);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/lfatfs", func_0000372C_v100);
 #endif
 
 #if FW_VERSION == 100
@@ -4881,11 +4892,12 @@ s32 func_00004918(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen)
     }
     return 0x80010016;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004918);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
 s32 func_00006DFC(UFatNode *node);
@@ -4931,12 +4943,15 @@ detach:
     node_detach(node);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004BA8);
 #endif
 
 #if FW_VERSION == 100
 /* mkdir */
+
 s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode) {
     u8 ent[2][0x20]; /* "." and ".." */
     UFatNode *node = NULL;
@@ -5031,9 +5046,10 @@ out:
     sync_fsinfo(unit);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00003AD8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00003AD8);
 #endif
 
 #if FW_VERSION < 152 || FW_VERSION == 282
@@ -5042,7 +5058,6 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D218);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D244);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 s32 func_00003F94(SceIoIob *iob, const char *path){
     u8 ent[0x20];
@@ -5129,7 +5144,9 @@ detach:
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003F94);
 #endif
 
@@ -5157,7 +5174,9 @@ s32 ufat_dopen(SceIoIob *iob, const char *path){
     node_detach(node);
     return 0x80010014;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_dopen);
 #endif
 
@@ -5220,7 +5239,9 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
 ret0:
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004398);
 #endif
 
@@ -5245,7 +5266,9 @@ s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat){
     node_detach(node);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004510);
 #endif
 
@@ -5335,7 +5358,9 @@ detach:
     node_detach(node);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000464C);
 #endif
 
@@ -5380,6 +5405,7 @@ static inline s32 dev_open(const char *devname, s32 flags) {
 }
 
 /* mounts a FAT volume: opens the block device and checks the boot sector and FSInfo */
+
 s32 ufat_mount(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen) {
     MountBpb bpb;
     u32 devInfo[0x11];
@@ -5679,7 +5705,9 @@ err:
     sceIoClose(unit->fd);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 #endif
 
@@ -5724,9 +5752,10 @@ s32 ufat_umount(SceIoIob *iob) {
     setK1(oldK1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -5761,7 +5790,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006768);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006600_v201);
 #endif
 
-#if FW_VERSION == 100
 #if FW_VERSION == 100
 extern UFatBuf *D_0000D61C;
 extern UFatBuf *D_0000D624;
@@ -5871,9 +5899,6 @@ s32 buf_lookup(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
         return ret;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", buf_lookup);
-#endif
 
 s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
     UFatBuf *b;
@@ -5940,10 +5965,7 @@ s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
 s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
     s32 sec;
     s32 ret;
@@ -6005,13 +6027,15 @@ s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
     }
     return func_000031E8(unit, (sec << unit->sectorShift) + ofs, buf, size);
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00005BE4);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00005BE4);
 #endif
 
 #if FW_VERSION == 100
 /* writes the cached FAT sector back, to every copy of the FAT if they are mirrored */
+
 s32 func_00005DC0(UFatUnit *unit) {
     s32 ret = 0;
     s32 sec;
@@ -6158,11 +6182,12 @@ void func_00006098(const u8 *sfn, u8 *dst) {
     }
     *dst = 0;
 }
-#elif FW_VERSION < 151
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006098);
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION == 100
 static inline void fat_date_to_psp(ScePspDateTime *dt, u32 date, u32 time, u32 tenth) {
     if (date == 0) {
@@ -6229,12 +6254,12 @@ void func_000061A8(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
     fat_date_to_psp(&stat->st_atime, (de[0x13] << 8) | de[0x12], 0, 0);
     fat_date_to_psp(&stat->st_mtime, (de[0x19] << 8) | de[0x18], (de[0x17] << 8) | de[0x16], 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_000061A8);
-#endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/lfatfs", func_000061A8);
+#endif
+
 #if FW_VERSION == 100
 extern u8 D_0000D358[8];
 extern s32 D_0000D628;
@@ -6279,7 +6304,9 @@ u8 *func_000065DC(void) {
     }
     return D_0000D358;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_000065DC);
 #endif
 
@@ -6340,12 +6367,12 @@ s32 func_00006718(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     }
     return total;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
-#endif
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
+#endif
+
 #if FW_VERSION == 100
 s32 func_00000FF8(UFatUnit *unit, s32 cluster);
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name);
@@ -6416,12 +6443,13 @@ s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParent
     *out = node;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", node_attach);
 #endif
 
 #if FW_VERSION == 100
-
 s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *ent, s32 *outCluster, s32 *outOff, const char *name) {
     UFatNode *node;
     s32 ret;
@@ -6458,9 +6486,10 @@ s32 add_direntry(UFatUnit *unit, s32 dirCluster, const void *ent, s32 *outCluste
     node_detach(node);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", add_direntry);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", add_direntry);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -6527,7 +6556,9 @@ loop:
     }
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
@@ -6580,7 +6611,9 @@ s32 create_file(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *
     node->size = 0;
     return 0;
 }
-#elif FW_VERSION < 152
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/lfatfs", create_file);
 #endif
 
@@ -6625,7 +6658,9 @@ s32 func_00007274(UFatNode *node, s32 cluster) {
     ret = func_00005BE4(unit, node->entCluster, node->entOffset, buf, 0x20);
     return (ret < 0) ? ret : 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007274);
 #endif
 
@@ -6749,7 +6784,8 @@ s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003EA4);
-#else
+#endif
+
 #if FW_VERSION == 100
 static inline void fat_put_le16(u8 *p, u16 v) {
     p[1] = v >> 8;
@@ -6815,10 +6851,13 @@ s32 func_000075C8(UFatUnit *unit, s32 cluster, u32 val) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_000075C8);
 #endif
 
+#if FW_VERSION < 282
 s32 func_000077A4(UFatNode *node, s32 grow) {
     UFatUnit *unit = node->unit;
     s32 cluster, ret;
@@ -6847,9 +6886,11 @@ s32 func_000077A4(UFatNode *node, s32 grow) {
     }
     return 0;
 }
+#endif
 
 #if FW_VERSION == 100
 /* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
+
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
     UFatUnit *unit = node->unit;
     u8 buf[0x20];
@@ -6982,9 +7023,10 @@ s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *n
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
 #endif
 
 #if FW_VERSION >= 282
@@ -7424,7 +7466,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000851C);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008794);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #if FW_VERSION == 100
 s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
     s32 ret;
@@ -7448,7 +7489,9 @@ s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
     SegmentAddFreeBlock(seg, pbn);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", EraseAndFreeBlock);
 #endif
 
@@ -7500,9 +7543,10 @@ err:
     }
     return 0x80270001;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", CreateLPTable);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", CreateLPTable);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
@@ -7705,7 +7749,6 @@ void LFlashBlockBufferWritePage(LFlashDev *dev, s32 page, u8 *data) {
 INCLUDE_ASM("nonmatchings/lfatfs", LFlashBlockBufferWritePage);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #if FW_VERSION == 100
 static inline void *lflashAlloc(u32 size) {
     void *p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
@@ -7725,9 +7768,10 @@ s32 test_open(LFlashDev *dev) {
     dev->pageSpareBuf = lflashAlloc(12);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", test_open);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", test_open);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -7866,7 +7910,9 @@ s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
     sceKernelFreeHeapMemory(dev->heapId, buf);
     return res;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
@@ -8542,7 +8588,9 @@ s32 df_close(SceIoIob *iob) {
     func_00008C9C(dev);
     return 0;
 }
-#elif FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_close);
 #endif
 
@@ -8762,7 +8810,6 @@ s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
 }
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 s32 SegmentGetFreeBlock(LFlashSegment *seg);
 s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn);
@@ -8845,9 +8892,10 @@ s32 func_00008C9C(LFlashDev *dev){
     dev->cachePbn = 0xFFFF;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008C9C);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008C9C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -9192,7 +9240,9 @@ s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
     }
     return 0;
 }
-#elif (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentCreateLpt);
 #endif
 
@@ -9251,7 +9301,9 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
     }
     return 0;
 }
-#elif FW_VERSION < 250 || FW_VERSION == 282
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentLbnConfirm);
 #endif
 
@@ -9336,7 +9388,9 @@ s32 LFlashUmount(LFlashDev *dev) {
     }
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", LFlashUmount);
 #endif
 
@@ -9419,11 +9473,12 @@ s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, voi
     iob->i_private = &dev->parts[part];
     return 0;
 }
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 extern char D_0000D798[];
 typedef struct {
@@ -9480,9 +9535,10 @@ s32 func_000097A8(void) {
     f->unk21 = func_0000AF98;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
@@ -9572,12 +9628,13 @@ s32 SegmentGetFreeBlock(LFlashSegment *seg) {
     sceKernelFreeHeapMemory(*hp, blk);
     return pbn;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentGetFreeBlock);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
-#if FW_VERSION < 152
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
 s32 df_init(SceIoDeviceEntry *de) {
     LFlashDev *dev = &D_0000EED0;
     s32 ret;
@@ -9599,9 +9656,10 @@ s32 df_init(SceIoDeviceEntry *de) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", df_init);
 #endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/lfatfs", df_init);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 250
@@ -9634,7 +9692,9 @@ s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra) {
     }
     return 0;
 }
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalPageExtraOnly);
 #endif
 
@@ -9674,6 +9734,7 @@ s32 IsBadBlock(LFlashDev *dev, s32 block) {
     sceNandUnlock();
     return ret;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
@@ -9707,9 +9768,10 @@ s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalBlock);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalBlock);
 #endif
 
 #if FW_VERSION == 201
@@ -9839,7 +9901,9 @@ s32 BootSequence(LFlashDev *dev) {
     dev->unk1B4++;
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", BootSequence);
 #endif
 
@@ -9882,7 +9946,6 @@ s32 SegmentInit(LFlashSegment *seg, s32 segno) {
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentInit);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #if FW_VERSION == 100
 s32 Initialize(LFlashDev *dev) {
     sceNandLock(0);
@@ -9941,13 +10004,13 @@ s32 Initialize(LFlashDev *dev) {
     dev->unk1B4 = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
-#endif
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 static inline u16 readLe16(const u8 *p) {
     return (p[1] << 8) | p[0];
 }
@@ -9958,6 +10021,7 @@ static inline u32 readLe32(const u8 *p) {
 
 /* Fills dev->parts from the partition table (up to 16 primary and logical partitions).
    A device without a table, or with a FAT boot sector in page 0, is one partition of type 0. */
+
 void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single) {
     MbrPartEntry table[4];
     u8 name[9];
@@ -10066,9 +10130,10 @@ void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single) {
     }
     goto whole;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000A39C);
 #endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/lfatfs", func_0000A39C);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -10139,7 +10204,6 @@ s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single) {
 }
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
     LFlashDev *dev = &D_0000EED0;
@@ -10175,7 +10239,9 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
     iob->i_fpos += len;
     return len;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_read);
 #endif
 
@@ -10215,7 +10281,9 @@ s32 df_write(SceIoIob *iob, u8 *buf, u32 len) {
     iob->i_fpos += len;
     return written;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 #endif
 
@@ -10251,9 +10319,10 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
     }
     return ofs;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
 
 #if FW_VERSION < 152
@@ -10403,7 +10472,9 @@ s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd) {
     }
     return 0;
 }
-#elif FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AF3C);
 #endif
 
@@ -10441,7 +10512,6 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E3E4);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E414);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #if FW_VERSION == 100
 extern const char D_0000D14C[];
 extern const char D_0000D27C[];
@@ -10509,9 +10579,10 @@ s32 ReadLogicalPage(LFlashDev *dev, u32 lpn, u8 *buf) {
         return ret;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", ReadLogicalPage);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", ReadLogicalPage);
 #endif
 
 #if FW_VERSION < 201
@@ -10574,11 +10645,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A7FC);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D27C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", WriteLogicalPageWithCache);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", WriteLogicalPageWithCache);
 #endif
 
@@ -10691,10 +10758,7 @@ s32 WriteLogicalPageWithCache(LFlashDev *dev, u32 lpn, u8 *buf) {
     LFlashBlockBufferWritePage(dev, lpn % dev->pagesPerBlock, buf);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 151
-#if FW_VERSION == 100
 const char *func_0000B448(const char *s, s32 *out) {
     s32 base = 10;
     s32 neg = 0;
@@ -10743,9 +10807,10 @@ const char *func_0000B448(const char *s, s32 *out) {
     *out = val;
     return p;
 }
-#else
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B448);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/lfatfs", func_0000B448);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
