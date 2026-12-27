@@ -180,9 +180,7 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_0000145C);
 
 #if FW_VERSION < 150
 // symbol: func_000001A4
-#endif
 
-#if FW_VERSION < 103
 void func_000001A4(void) {
     s32 vol;
     s32 rest;
@@ -217,8 +215,24 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000001A4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC_v102);
+void func_000003BC_v102(s32 arg0) {
+    paf::View *temp_v0;
+    ImpSysIface *temp_v0_2;
+
+    temp_v0 = paf::View::Find((const char *) &D_000013A4);
+    if (temp_v0 != 0) {
+        temp_v0_2 = (ImpSysIface *) temp_v0->GetInterface(1);
+        if (temp_v0_2 != NULL) {
+#if FW_VERSION == 102
+            temp_v0_2->opA8(arg0 != 0);
+#else
+            temp_v0_2->opA4(arg0 != 0);
 #endif
+        }
+    }
+}
+#endif
+
 
 #if FW_VERSION == 340
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003CC_v340);
@@ -268,9 +282,7 @@ void func_000003BC_v150(s32 arg0) {
 
 #if FW_VERSION < 150
 // symbol: func_000003BC
-#endif
 
-#if FW_VERSION == 100
 void func_000003BC(void) {
     s32 p8;
     s32 p10;
@@ -322,10 +334,13 @@ void func_000003BC(void) {
     w1398->unk1FF = 0;
     w1398->UpdateCameras();
     w1398->KillTimerCB(100);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    func_000003BC_v102(p8);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC);
 #endif
 
@@ -361,9 +376,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000073C);
 
 #if FW_VERSION < 150
 // symbol: func_00000770
-#endif
 
-#if FW_VERSION < 103
 void func_00000770(void) {
     paf::PhWidget *w;
 
@@ -381,9 +394,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
 
 #if FW_VERSION < 150
 // symbol: func_0000082C
-#endif
 
-#if FW_VERSION < 103
 void func_0000082C(void) {
     s32 n;
     ImposeWidget *off;
@@ -544,13 +555,15 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000B5C);
 
 #if FW_VERSION < 150
 // symbol: func_00000C04
-#endif
 
-#if FW_VERSION == 100
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     u32 pad[4];
 
+#if FW_VERSION == 102
+    sceCtrlPeekBufferPositive(pad, 1);
+#else
     sceCtrlReadBufferPositive(pad, 1);
+#endif
     if (!(pad[1] & 0x2000)) {
         w->SetInterval(100, 33.3333f, func_00000C70, arg);
     }
@@ -611,7 +624,30 @@ void func_00000D14(s32 mode, void *arg) {
     }
     func_00000CDC();
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00000D14(s32 mode, void *arg) {
+    InputDevice_PspPad_Lock();
+    InputDevice_PspHprm_Lock();
+    switch (mode) {
+    case 1:
+        D_000014CC->PageClose(D_00001444);
+        D_000014CC->PageOpen(D_00001450, 0, 0);
+        D_000014CC->PageRoot(D_00001450)->SetInterval(100, 33.3333f, func_00000C04, arg);
+        break;
+    case 2:
+        D_000014CC->PageClose(D_00001450);
+        D_000014CC->PageOpen(D_00001444, 0, 0);
+        break;
+    default:
+        return;
+    }
+    func_00000CDC();
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000D14);
 #endif
 
@@ -626,11 +662,21 @@ void func_00000E6C(paf::View *view) {
     view->SetEventHandler(D_00001144);
     view->SetInterface(1, D_00001108);
 }
-#else
-INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00000E6C(paf::View *view) {
+    D_000014CC = view;
+    D_000014D0 = 0;
+    D_000012E1 = 0;
+    view->SetEventHandler(D_000012E4);
+    view->SetInterface(1, D_00001108);
+}
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
+#else
 // symbol: func_00000ED0
 #endif
 
@@ -654,7 +700,32 @@ void func_00000ED0(void) {
     ((ImposeTimerCB) func_00000180)(w1398, NULL, 0, NULL);
     func_000006B8();
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00000ED0(void) {
+    paf::PhWidget *w1378;
+    paf::PhWidget *w1398;
+    paf::PhWidget *w1380;
+    paf::PhWidget *w138C;
+
+    vshImposeChanges();
+    D_000014CC->PageOpen(D_0000145C, 0, 0);
+    D_000014CC->PageRoot(D_0000145C)->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000980, NULL);
+    w1378 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001378);
+    w1398 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001398);
+    w1380 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001380);
+    w138C = (paf::PhWidget *) D_000014CC->FindWidget(D_0000138C);
+    w1380->vfunc6C(8, 0x20);
+    w138C->vfunc6C(8, 0x20);
+    ((ImposeTimerCB) func_0000015C)(w1378, NULL, 0, NULL);
+    ((ImposeTimerCB) func_00000180)(w1398, NULL, 0, NULL);
+    func_000006B8();
+    func_000003BC_v102(vshImposeGetParam(8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000ED0);
 #endif
 

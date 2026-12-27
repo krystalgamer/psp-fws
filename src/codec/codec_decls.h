@@ -36,6 +36,8 @@ void func_00000130(void);
 s32 func_0000017C(void);
 M2C_UNK func_000002A8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_00000924(s32, s32, s32, s32);
+s32 func_00000A64(s32 reg, s32 val);
+s32 func_00000D5C(void);
 s32 func_00000CF8(void);
 s32 func_00000E60(void);
 s32 sceCodecAudioClkoutClkDisable(void);
