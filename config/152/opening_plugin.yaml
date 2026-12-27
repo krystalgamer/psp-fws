@@ -76,7 +76,7 @@ segments:
       - { start: 0x14F8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x14FC, type: prxpad, order: .rodata }
       - [0x1500, .rodata, opening_plugin_main]
-      - [0x17D0, .rodata, opening_plugin_crtend]
+      - [0x17C8, .rodata, opening_plugin_crtend]
       - { start: 0x17E8, type: prxpad, order: .rodata }
   - name: opening_plugin_seg1
     type: code

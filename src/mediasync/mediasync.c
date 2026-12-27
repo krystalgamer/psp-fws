@@ -87,7 +87,7 @@ s32 module_start(SceSize args, void *argp) {
     }
     return 1;
 }
-#elif FW_VERSION <= 150
+#elif FW_VERSION <= 152
 s32 module_start(SceSize args, void *argp) {
     u32 apitype;
     char *filename;
@@ -252,7 +252,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00004B3C);
 INCLUDE_ASM("nonmatchings/mediasync", func_00004C40);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_00000124(void) {
     s32 ret;
     s32 res;
@@ -302,7 +302,7 @@ del_evf:
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mediasync", func_00000124);
 #endif
 
@@ -527,7 +527,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00005D78);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 func_00000298(void) {
     SceUID cb;
     SceUID cb1;
@@ -602,7 +602,7 @@ s32 func_000004DC(s32 count, s32 event) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_0000050C(s32 count, s32 event) {
     D_00000984.msEvent = event;
     if (event != 1)
@@ -610,7 +610,7 @@ s32 func_0000050C(s32 count, s32 event) {
     sceKernelSetEventFlag(D_00000984.evf, 1);
     return 0;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 201
+#elif FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mediasync", func_0000050C);
 #endif
 

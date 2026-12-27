@@ -797,6 +797,7 @@ extern SceNetApctlCtx *D_00008B34;
 extern SceNetDhcpCtx D_00008B38;
 extern SceNetApctlHandlerEntry D_00008B80[2];
 extern SceNetApctlHandlerEntry D_00008B98[1]; /* 1.50+ internal handler */
+extern SceNetApctlHandlerEntry D_00008BA4; /* 1.02/1.03 internal handler */
 extern s32 (*D_00010510[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 extern char D_00010A8C[]; /* "wlan" */
 extern u8 D_00010ADC[4]; /* DHCP magic cookie 63 82 53 63 */
@@ -863,16 +864,22 @@ s32 func_00000B68(s32 stackSize, s32 prio);
 s32 func_00000C38(SceNetApctlCtx *ctx, s32 index, s32 code, union SceNetApctlBSSDescEntry *info);
 s32 func_00000CB0(void);
 s32 func_00000D54(void *func, void *arg, s32 *id);
-s32 func_00000D60(s32, s32, s32, s32);
+s32 func_00000D60(void *func, void *arg, s32 *id, s32 type);
 s32 func_00000E28(s32 connIndex);
 s32 func_00000EC8(SceNetApctlCtx *ctx, s32 prev);
 s32 func_00000F00(s32, s32);
 s32 func_00000F18(s32, s32);
 s32 func_00000FD0(void);
 s32 func_00000FE8(SceNetApctlCtx *ctx, s32 prev);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000FF8();
+s32 func_00001038();
+s32 func_00001098();
+#else
 s32 func_00000FF8(void);
 s32 func_00001038(u32 *buflen, void *buf);
 s32 func_00001098(s32 code, void *info);
+#endif
 s32 func_000010EC(s32 *state);
 s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits);
 s32 func_000014B8(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);

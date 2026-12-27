@@ -1,7 +1,7 @@
 /* compiler[282,302,303,311,340,352]: 1.9.2 */
 /* cflags[282,302,303,311,340,352]: -O2 -frename-registers -mext */
 /* cflags[152,250]: -O2 -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags[100,102,103,152]: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "usbstorboot_decls.h"
@@ -102,7 +102,7 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_0000354C);
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003560);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern s32 sceUsbstorGetString(s32 id, void *buf, s32 len);
 extern s32 sceUsbstorSendData(void *buf, s32 len, s32 timeout);
 extern s32 func_00000CC8(u8 *cmd, void *arg2);
@@ -268,7 +268,7 @@ s32 func_00000530(u32 ev)
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000530);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern char D_00001B70[];
 extern char D_00001B90[];
 extern char D_00001BB4[];
@@ -358,7 +358,7 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BB4);
 
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BD8);
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000007B0);
 #else
 s32 func_000007B0(void) {
@@ -398,7 +398,7 @@ s32 sceUsbstorBootSetCapacity(u32 size)
     return 0;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetLoadAddr);
 #endif

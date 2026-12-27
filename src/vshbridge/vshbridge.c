@@ -5,6 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "vshbridge_decls.h"
 
 #if FW_VERSION >= 350
@@ -131,7 +132,46 @@ INCLUDE_RODATA("nonmatchings/vshbridge", D_000036AC);
 INCLUDE_ASM("nonmatchings/vshbridge", _vshVshBridgeStart);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 vshChkregGetPsCode(u8 *pscode) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)pscode | ((u32)pscode + 8)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceChkregGetPsCode(pscode);
+    setK1(oldK1);
+    return ret;
+}
+
+s32 vshCtrlReadBufferPositive(void *pad, s32 count) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    {
+        u32 sz = (u32)count << 4;
+        if (k1IsUserMode() && (s32)(((u32)pad | sz) | ((u32)pad + sz)) < 0) {
+            setK1(oldK1);
+            return 0x80000023;
+        }
+    }
+    ret = sceCtrlReadBufferPositive(pad, count);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshChkregGetPsCode);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshCtrlReadBufferPositive);
@@ -141,7 +181,25 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshCtrlReadBufferPositive);
 INCLUDE_ASM("nonmatchings/vshbridge", vshCtrlGetSamplingMode);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 vshRtcSetCurrentTick(u64 *tick) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)tick | ((u32)tick + 8)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceRtcSetCurrentTick(tick);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshRtcSetCurrentTick);
 #endif
 
@@ -151,7 +209,43 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshRtcSetAlarmTick);
 INCLUDE_ASM("nonmatchings/vshbridge", vshRtcGetAlarmTick);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 vshIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (!k1DynBufOk(indata, inlen) || !k1DynBufOk(outdata, outlen)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceIoDevctl(dev, cmd, indata, inlen, outdata, outlen);
+    setK1(oldK1);
+    return ret;
+}
+
+s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | len | ((u32)buf + len)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceIdStorageLookup(key, offset, buf, len);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshIoDevctl);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshIdStorageLookup);
@@ -161,7 +255,43 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshIdStorageLookup);
 INCLUDE_ASM("nonmatchings/vshbridge", vshIoIoctl);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 vshVaudioOutputBlocking(s32 vol, void *buf) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)buf < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceVaudioOutputBlocking(vol, buf);
+    setK1(oldK1);
+    return ret;
+}
+
+s32 vshAudioSRCOutputBlocking(s32 vol, void *buf) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)buf < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceAudioSRCOutputBlocking(vol, buf);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshVaudioOutputBlocking);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCOutputBlocking);
@@ -177,7 +307,33 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelSetParamSfo);
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_C81D3C54);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 vshLflashFatfmtStartFatfmt(s32 argc, char **argv) {
+    u32 oldK1;
+    s32 ret;
+    s32 i;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)argv < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    for (i = 0; i < argc; i++) {
+        u32 p = (u32)argv[i];
+        if (k1IsUserMode() && ((p >> 31) ^ 1) == 0) {
+            setK1(oldK1);
+            return 0x80000023;
+        }
+    }
+    ret = sceLflashFatfmtStartFatfmt(argc, argv);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshLflashFatfmtStartFatfmt);
 #endif
 
@@ -3536,7 +3692,11 @@ void vshLflashFatfmtStartFatfmt(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION == 152
+s32 sceLflashFatfmtStartFatfmt(s32 argc, char **argv) {
+
+}
+#elif FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 201
 void sceLflashFatfmtStartFatfmt(void) {
 
 }

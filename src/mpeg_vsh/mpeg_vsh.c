@@ -197,12 +197,6 @@ err:
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRegistStream);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00007A30);
-
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_0000033C);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_000096DC);
 #endif
@@ -223,11 +217,11 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000AD4);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000B80);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00007A30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 const char D_00007A68[] = "SceMpegLibmpeg";
 const char D_00007A78[] = "SceMpegDmacpDemuxCh";
 const char D_00007A8C[] = "SceMpegAvc";
@@ -335,12 +329,8 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryMemSize);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000500);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
-#if FW_VERSION == 100
+#if FW_VERSION < 271
+#if FW_VERSION < 150
 static const char mpegSemaName[] = "SceMpegMpegData";
 static const char mpegMagic[8] = "LIBMPEG";
 
@@ -735,13 +725,7 @@ s32 sceMpegAvcDecodeDetail(SceMpeg *mp, int *detail){
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000D20);
-
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000F14);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct AvcCscParam {
     u32 height;
     u32 width;
@@ -792,6 +776,11 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
         for (i = 0; i < *piInit; i++) {
             AvcCscParam csc;
             void *dst = ppBuffer[i];
+#if FW_VERSION >= 102
+            if (dst == NULL) {
+                return 0x806101FE;
+            }
+#endif
             csc.height = vinfo[3] >> 4;
             csc.width = vinfo[2] >> 4;
             csc.unk8 = 0;
@@ -806,7 +795,11 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
             csc.bufs[7] = (void *)vbufs[7];
             ret = sceMpegBaseCscAvc(dst, 0, iFrameWidth, &csc);
             if (ret != 0) {
+#if FW_VERSION >= 102
+                break;
+#else
                 return ret;
+#endif
             }
         }
     }
@@ -818,7 +811,7 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 	void **bufs = (void **)_bufs;
 	MpegSys *sys;
@@ -843,6 +836,11 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 	if (sys->mode != 3) {
 		for (i = 0; i < *num; i++) {
 			void *dst = bufs[i];
+#if FW_VERSION >= 102
+			if (dst == NULL) {
+				return 0x806101FE;
+			}
+#endif
 			param.width = (unsigned int)info->unkC >> 4;
 			param.height = (unsigned int)info->unk8 >> 4;
 			param.unk8 = 0;
@@ -857,7 +855,11 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 			param.buf[7] = (void *)buf694->bufs.p[7];
 			ret = sceMpegBaseCscAvc(dst, 0, width, &param);
 			if (ret != 0) {
+#if FW_VERSION >= 102
+				break;
+#else
 				return ret;
+#endif
 			}
 		}
 	}
@@ -1033,7 +1035,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001D60);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E54);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B68);
 #endif
 
@@ -1065,15 +1067,11 @@ INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B88);
 
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B98);
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001168);
-#endif
-
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E8C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 150
 s32 sceMpegQueryStreamOffset(void *arg0, u8 *buf, u32 *offset) {
     u8 *ctx = *(u8 **)arg0;
     s32 ret;
@@ -2349,7 +2347,50 @@ s32 sceMpegGetAtracAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, void *_p3)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAtracAu);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000050D8(SceMpegRingbuffer *rb, u32 p1, u32 p2) {
+    u32 pktSize = rb->iPackSize;
+    u32 base = (u32)rb->pBuf;
+    u32 end = base + pktSize * rb->iPackNum;
+    u32 readPtr = base + pktSize * rb->iRead;
+    u32 writePtr = base + pktSize * rb->iWrite;
+
+    if (p1 < base || p1 > end || p2 < base || p2 > end) {
+        return 0x80618007;
+    }
+    if (writePtr < readPtr) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if ((p1 >= base && p1 <= readPtr) && (p2 >= base && p2 <= readPtr)) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if ((p1 >= writePtr && p1 <= end) && (p2 >= writePtr && p2 <= end)) {
+        if (p1 < p2) {
+            return 1;
+        }
+        if (p1 == p2) {
+            return 2;
+        }
+        return 3;
+    }
+    if (p1 < p2) {
+        return 3;
+    }
+    return 1;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000050D8);
 #endif
 
@@ -2518,9 +2559,160 @@ s32 func_00004D20(MvRingBuf *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004D2C);
+void func_00005250(AuNode *node);
+extern const u8 D_00007C04[];
+extern s32 sceMpegBasePESpacketCopy(AuNode *nodes);
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00005250);
+typedef struct PesNode {
+    s32 addr;
+    s32 unk4;
+    s32 next;
+    s32 size;
+} PesNode;
+
+s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
+    SceMpegAuInfo auInfo;
+    s32 count;
+    s32 ret;
+    s32 esBuf;
+    s32 consumed;
+    s32 maxPkts;
+    StreamEntry *e;
+    PesNode *nodes;
+    PesNode *end;
+    s32 rem;
+    s32 copied;
+    s32 i;
+
+    ret = 0x80618001;
+    e = func_00001310(stream->id, mp->sys, 1);
+    if (e == (void *)-1) {
+        return 0x806101FE;
+    }
+    nodes = (PesNode *)((AuList *)func_00005704((void **)mp))->nodes;
+    maxPkts = e->num;
+    rem = stream->unk24;
+    if (maxPkts >= 100) {
+        maxPkts = 99;
+    }
+    copied = 0;
+    consumed = 0;
+    i = 0;
+    while (i < maxPkts && rem > 0) {
+        s32 src;
+        s32 chunk;
+        s32 dst;
+        s32 off;
+        PesNode *cur;
+
+        func_000022B4(e, i, 1, &auInfo, &count);
+        off = stream->unk1C;
+        src = (s32)auInfo.data + stream->unk14 + off;
+        esBuf = func_00005A28(mp, (int)au->pEsBuf);
+        chunk = auInfo.size - (stream->unk14 + off);
+        dst = esBuf + au->iEsSize + copied;
+        rem -= chunk;
+        copied += chunk;
+        if (rem <= 0) {
+            if (rem == 0) {
+                stream->unk1C = 0;
+                consumed++;
+            } else {
+                chunk -= abs(rem);
+                copied -= abs(rem);
+                stream->unk1C = chunk + off;
+            }
+            if (consumed > 0 || stream->unk20 > 0 || stream->unk34 == 1) {
+                stream->unk34 = 0;
+                stream->unk18 |= 1;
+            }
+        }
+        cur = &nodes[i];
+        cur->addr = src;
+        cur->unk4 = dst;
+        cur->next = (s32)&nodes[i + 1];
+        if ((u32)chunk >= 0x1000) {
+            cur->size = 0;
+            ret = 0x80618007;
+            goto finish;
+        }
+        cur->size = chunk;
+        if (rem <= 0) {
+            i++;
+            if (stream->unk28 != 0) {
+                if (copied % stream->unk28 != 0) {
+                    PesNode *padNode = &nodes[i];
+                    s32 pad = stream->unk28 - (copied % stream->unk28);
+                    padNode->addr = (s32)D_00007C04;
+                    padNode->unk4 = dst + chunk;
+                    padNode->next = (s32)&nodes[i + 1];
+                    if ((u32)pad >= 0x1000) {
+                        padNode->size = 0;
+                    } else {
+                        padNode->size = pad;
+                    }
+                    i++;
+                    copied += stream->unk28 - (copied % stream->unk28);
+                }
+            }
+            ret = 0;
+            stream->unk2C = 0;
+            break;
+        }
+        i++;
+        consumed++;
+        stream->unk1C = 0;
+    }
+    if (i >= maxPkts && rem > 0) {
+        stream->unk24 = rem;
+        stream->unk20 += consumed;
+        stream->unk2C = copied;
+    } else {
+        stream->unk20 = 0;
+    }
+    end = &nodes[i];
+    end[-1].next = 0;
+    {
+        s32 chk = func_000051E4(mp, au->iEsSize + copied, kind);
+        if (chk != 0) {
+            ret = chk;
+            goto finish;
+        }
+        if ((stream->unk30 & 1) == 0) {
+            if ((stream->unk30 & 2) == 0 || stream->unk30 < 0) {
+                s32 copyRet;
+                func_00005250((AuNode *)nodes);
+                {
+                    s32 total = au->iEsSize + copied;
+                    s32 ok = (__builtin_allegrex_ext((u32)esBuf, 0, 29) <= 0x1FFFFF);
+                    if (!ok) {
+                        sceKernelDcacheWritebackInvalidateRange((void *)esBuf, total);
+                    }
+                }
+                copyRet = sceMpegBasePESpacketCopy((AuNode *)nodes);
+                if (copyRet != 0) {
+                    ret = copyRet;
+                }
+            }
+        }
+    }
+finish:
+    func_0000237C((MpegList *)e, consumed, &count);
+    ((s32 (*)(SceMpeg *))func_00005724)(mp);
+    au->iEsSize += copied;
+    return ret;
+}
+
+void func_00005250(AuNode *node) {
+    s32 i;
+
+    for (i = 0; i < 100; i++) {
+        sceKernelDcacheWritebackInvalidateRange((void *)node->addr, node->size & 0xFFF);
+        if (node->next == NULL)
+            break;
+        node = node->next;
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -3256,7 +3448,7 @@ s32 func_0000572C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
     SceMpeg *mp = arg0;
     MpegStream *stream = arg1;
@@ -3289,6 +3481,12 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
     }
     n = avc->num;
     for (i = 0; i < n; i++) {
+#if FW_VERSION >= 102
+        func_000022B4(avc, 0, 1, &info, &count);
+        if (val != 0xFFFF0000 && func_000050D8(sys->rb, val, (u32)info.data) == 1) {
+            break;
+        }
+#else
         u32 cur;
         func_000022B4(avc, 0, 1, &info, &count);
         cur = (u32)info.data;
@@ -3297,6 +3495,7 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
                 ret = 0x80618007;
             break;
         }
+#endif
         func_0000237C((MpegList *)avc, 1, &count);
     }
     stream->unk10 = 0x7FFF;
@@ -3306,9 +3505,7 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
-#elif FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
