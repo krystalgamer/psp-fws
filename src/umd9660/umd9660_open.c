@@ -5,15 +5,15 @@
 #include "umd9660_decls.h"
 #include "umd9660_int.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION <= 103
 s32 umd9660_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
     SceUmd9660Mgr *mgr = func_000026E4();
     SceUmd9660Drive *drive;
     SceUmd9660File *file;
     char name[0x20];
     s32 ret;
-    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_open", UMD9660_V(0x2A7, 690, 690, 0x2A7, 0x2A7));
-    umd9660Assert(path != NULL, D_00005AFC, "umd9660_open", UMD9660_V(0x2A8, 691, 691, 0x2A8, 0x2A8));
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_open", UMD9660_V(0x2A7, 690, 689, 0x2A7, 0x2A7));
+    umd9660Assert(path != NULL, D_00005AFC, "umd9660_open", UMD9660_V(0x2A8, 691, 690, 0x2A8, 0x2A8));
     if (iob->i_unit >= 8) {
         return 0x8001B002;
     }
