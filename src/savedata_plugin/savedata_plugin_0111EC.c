@@ -220,9 +220,7 @@ void func_00013A3C(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
         ((void (*)(s32, void *, void *)) func_0000B090)(o->unk14, w, e);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 struct C11840_1C {
     virtual void v0();
     virtual void v1();
@@ -262,7 +260,9 @@ extern "C" void func_00013428(void *, s32, s32);
 extern "C" void func_00011A84(SuStateObj *);
 extern "C" s32 func_00011AD4(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     func_0001130C(&obj->f04, D_00021330);
     obj->f38 = 0;

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
     extern s32 D_00021CAC;
     extern s32 D_00021CB0;
@@ -13,7 +13,9 @@ extern "C" {
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
     void func_00006688(s32, void *, s32, u32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000062DC(paf::PhWidget *w, s32 a1, u8 *ctx) {
     if (ctx == 0) {
         return;

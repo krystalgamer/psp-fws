@@ -4,8 +4,11 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 a);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *obj) {
     SuListPage *l = obj->pageMgr;
     SdPreviewLoader *x = l->unk50;

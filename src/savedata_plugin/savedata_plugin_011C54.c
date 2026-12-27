@@ -22,9 +22,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000212C0_2D0Ev);
 #if FW_VERSION < 250 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226A0);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226B8);
-
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226C0);
 #endif
@@ -50,10 +48,7 @@ s32 func_0000F758(SuStateObj *arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
 s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max)
 {
     s32 ret = 0;
@@ -73,10 +68,13 @@ s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max)
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F7C0);
 #endif
 
+#if FW_VERSION < 282
 void func_0000F844(SuStateObj *arg0, s32 arg1) {
     arg0->unk10 = arg1;
 }
@@ -169,15 +167,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FA34);
 #endif
 
 #if FW_VERSION == 100
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021210);
 #endif
 
 #if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
-#endif
-
-#if FW_VERSION < 271
 #endif
 
 #if FW_VERSION == 100
@@ -228,8 +222,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000121DC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000FCFC(s32, SdPreviewLoader *, s32, s32);
+#endif
+
+#if FW_VERSION == 100
 s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
@@ -249,7 +246,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012170);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 class SuJobWnd {
 public:
     virtual ~SuJobWnd();
@@ -261,6 +257,9 @@ public:
     s32 unkA28;
 };
 extern "C" s32 func_0000D894(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     s32 r;
     if (Job_isCanceled(job) != 0) {
@@ -284,7 +283,9 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     func_0000F644((SdSaveParam *)(obj->unk1C));
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FC20);
 #endif
 
@@ -316,9 +317,10 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
 bad:
     func_0000C9A4((SuStateObj *) loader, 0x10);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FCFC);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FCFC);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -329,7 +331,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010DBC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 func_0000FDE4(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
@@ -355,12 +356,11 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
     func_0000E554((struct SdMgrE554 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FED4);
 #endif
 
@@ -435,11 +435,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000102C4);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126B0);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126DC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
     arg0->unk3C = arg1;
 }
@@ -451,11 +451,11 @@ void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001276C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000104AC(void) {
     return 1;
 }
@@ -467,23 +467,15 @@ s32 func_00012860(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012868);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001060C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021238);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021258);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021270);
-#endif
-
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012A24);
 
 void func_00012A7C(s32 arg0, s32 arg1) {
@@ -495,7 +487,7 @@ void func_00012A7C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012AB0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010814);
 #endif
 
@@ -503,20 +495,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010814);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012BF4);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012CB4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012D18);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00010994(SuStateObj *arg0) {
     return arg0->unk10;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001099C);
 #endif
 
 #if FW_VERSION >= 282
@@ -525,7 +513,7 @@ s32 func_00012D8C(struct Unk_func_00012D8C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012D94);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012ECC);
@@ -534,34 +522,24 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012ECC);
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226B8_v271);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D8);
-
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000227B8);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000212C0);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 271
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00022738);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012EF8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011728);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011D6C);
 #endif
 
@@ -569,7 +547,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011D6C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012F84);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
@@ -579,7 +557,7 @@ VList::VList(const VAlloc &) : count(0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00010BE0(void **arg0) {
     VListNode *temp_s0;
     VListNode *var_a0;
@@ -598,25 +576,7 @@ void func_00010BE0(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-#if FW_VERSION == 100
-void VList::Clear() {
-    VListNode *n = head->next;
-    while (n != head) {
-        VListNode *next = n->next;
-        sce_paf_private_free2(n);
-        n = next;
-    }
-    head->next = head;
-    count = 0;
-    head->prev = head;
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010C38);
-#endif
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000112B4);
 #endif
 
 #if FW_VERSION >= 350

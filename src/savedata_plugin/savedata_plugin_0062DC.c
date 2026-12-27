@@ -9,7 +9,7 @@ Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
                           const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
     extern s32 D_00021CAC;
     extern s32 D_00021CB0;
@@ -22,6 +22,9 @@ extern "C" {
 extern const float D_00020ECC;
 extern const float D_00020ED0;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
+#endif
+
+#if FW_VERSION == 100
 void func_00006504(SuPageCtx *obj) {
     void *l;
     s32 idx;
@@ -47,7 +50,9 @@ void func_00006504(SuPageCtx *obj) {
     }
     func_00001E10(1);
 }
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ECC);
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED0);
 
 void func_000065FC(s32 arg0) {
@@ -58,7 +63,6 @@ s32 func_00006608(void) {
     return D_00021CA8;
 }
 
-#if FW_VERSION == 100
 s32 SuPageCtx::HandleJob(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
@@ -77,11 +81,7 @@ s32 SuPageCtx::HandleJob(s32 job) {
     r = (SuListItem *)func_00012CB4(l, idx);
     return ((Sd0B124 *)r->entry)->Method_B124((s32)this->unk58, 0x800000);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
-#endif
 
-#if FW_VERSION == 100
 namespace vsh {
 void BusyIcon_Dec();
 }
@@ -183,11 +183,7 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
         func_0000D7B0(self->f2C, root->f1D0, (s32) &s, 5, (s32) func_00007B18, 5, 0, (s32) self);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
-#endif
 
-#if FW_VERSION == 100
 /* a wide string that starts empty or from a text */
 struct WStrPl {
     Str_000020C4 s;
@@ -218,6 +214,7 @@ extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
 extern M2C_UNK D_00022200;
 
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
+
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -248,11 +245,7 @@ extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
         func_000080E0(ctx, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
-#endif
 
-#if FW_VERSION == 100
 s32 SuPageCtx::HandleJob7CB4(s32 job) {
     s32 idx;
     Class_000227B8Ex *l;
@@ -271,11 +264,7 @@ s32 SuPageCtx::HandleJob7CB4(s32 job) {
     r = func_00012CB4(l, idx);
     return func_00009680((SdSaveParam *)r->entry);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
-#endif
 
-#if FW_VERSION == 100
 namespace vsh {
 void BusyIcon_Dec();
 }
@@ -332,11 +321,9 @@ extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
         func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sub38_6B8C {
     u8 pad00[0x330];
     s32 f330;
@@ -381,6 +368,9 @@ struct Wrap6B8C {
 extern "C" void func_0001130C(void *, const char *);
 
 extern "C" s32 func_00006B8C(Obj6B8C *, s32);
+#endif
+
+#if FW_VERSION == 100
 s32 Obj6B8C::Method_6B8C(s32 job) {
     if (this == 0) {
         return -1;
@@ -415,9 +405,6 @@ s32 Obj6B8C::Method_6B8C(s32 job) {
     }
     return func_000096D8((SdSaveParam *)(e));
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
-#endif
 
 s32 SuPageCtx::HandleJob6CD4(s32 job) {
     s32 idx;
@@ -441,7 +428,6 @@ s32 SuPageCtx::HandleJob6CD4(s32 job) {
     return func_000096D8((SdSaveParam *)r2->entry);
 }
 
-#if FW_VERSION == 100
 namespace vsh { void BusyIcon_Dec(); void BusyIcon_Inc(); }
 extern M2C_UNK D_00020DB4;
 extern M2C_UNK D_0002221C;
@@ -576,11 +562,6 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
         break;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
-#endif
-
-#if FW_VERSION == 100
 
 extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
     if (arg1 == 0) {
@@ -642,11 +623,6 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007050);
-#endif
-
-#if FW_VERSION == 100
 
 extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
     if (arg1 == 0) {
@@ -697,14 +673,15 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00006CD4(SuPageCtx *, s32);
 
 /* answer of the retry dialog: show the progress text and start the job again, or go back */
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -731,11 +708,9 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
         func_000081E4(ctx, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sub38_76E0 {
     u8 pad0[0x330];
     s32 unk330;
@@ -764,7 +739,9 @@ struct Obj76E0 {
 };
 
 extern "C" void func_000080E0(SuPageCtx *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     if (a1 == 0) {
         return;
@@ -781,9 +758,6 @@ extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
         func_0000BDF0((SuJobCtx *)a1->unk18, (void (*)(void *, void *))&func_000077F8, a1, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000076E0);
-#endif
 
 void func_00007798(s32 arg0, SuStateObj *arg1) {
     if (arg1 != NULL) {
@@ -795,9 +769,13 @@ void func_00007798(s32 arg0, SuStateObj *arg1) {
         func_0000BDF0((SuJobCtx *)arg1->unk18, (s32) &func_000077F8, (s32) arg1, 0);
     }
 }
+#endif
+
+#if FW_VERSION < 201
+extern M2C_UNK D_00022254;
+#endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_00022254;
 void func_000077F8(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         func_00010104(3, 1);
@@ -816,9 +794,6 @@ void func_000077F8(SuPageCtx *arg0) {
         func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000077F8);
-#endif
 
 void func_00008C2C(void *arg0, void *arg1) {
     func_000081E4((SuPageCtx *)(arg1), 0);
@@ -846,14 +821,15 @@ void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
     Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
-
-#if FW_VERSION == 100
-#if FW_VERSION != 100
-extern "C" void func_000072F0(void);
 #endif
+
+#if FW_VERSION < 201
 struct M133S { Str_000020C4 s; s32 pad[6]; };
 extern s32 D_00022294;
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     M133S sp;
     s32 w;
@@ -877,15 +853,13 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_00022294, -1), &sp.s, h, w);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, (s32) arg1);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
+#endif
+
+#if FW_VERSION < 201
+extern s32 D_000222B4;
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION != 100
-extern "C" void func_00007050(void);
-#endif
-extern s32 D_000222B4;
 s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     M133S sp;
     s32 w;
@@ -909,17 +883,18 @@ s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_000222B4, -1), &sp.s, h, w);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1);
 extern "C" void func_000092F0(s32 a0, struct Obj6A64 *self, s32 a2, u32 code);
 extern "C" s32 func_00009838(void *);
 extern M2C_UNK D_000222D4;
 
 /* answer of the overwrite-ask dialog: check the medium, then show the progress text and start the job */
+#endif
+
+#if FW_VERSION == 100
 void func_00007C24(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -971,11 +946,13 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
         func_000081E4(ctx, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 #endif
 
+#if FW_VERSION < 201
 extern "C" SuListItem *func_00012D18(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
     if (arg0 == NULL) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
@@ -988,15 +965,18 @@ extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Root92F0 {
     u8 pad00[0x1D0];
     s32 f1D0;
 };
 
 extern M2C_UNK D_000222F4;
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
     if (self == 0) {
@@ -1033,11 +1013,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
         func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
-#endif
 
-#if FW_VERSION == 100
 void func_00009438(void * arg0, SuPageCtx *arg1) {
     if (arg1 != NULL) {
         func_00010104(2, 1);
@@ -1045,12 +1021,14 @@ void func_00009438(void * arg0, SuPageCtx *arg1) {
         func_000081E4((SuPageCtx *)(arg1), 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
 #endif
 
+#if FW_VERSION < 201
 extern const float D_00020ED4;
 extern const float D_00020ED8;
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     void **v;
     void *l;
@@ -1076,7 +1054,9 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     }
     func_00001E10(1);
 }
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED4);
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED8);
 
 void func_000081E4(SuPageCtx *arg0, s32 arg1) {
@@ -1101,16 +1081,26 @@ void func_000081E4(SuPageCtx *arg0, s32 arg1) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000097D4(s32 arg0, VWStr *arg1, s32 arg2) {
     u16 sp10[8];
     sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
     Str_000020C4 sp20 = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, 0, 0, 0, 0, 0, 0, 0, 0);
     *arg1 = *(VWStr *) &sp20;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3) {
     u16 sp10[8];
     u16 sp20[8];

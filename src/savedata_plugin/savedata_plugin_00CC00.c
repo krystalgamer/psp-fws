@@ -78,7 +78,7 @@ s32 func_0000CD7C(SdPreviewLoader *o, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CD7C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -113,19 +113,7 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     }
     func_0000C9A4((SuStateObj *)(arg1), 0x10);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F7A0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CDFC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F7A0);
-#endif
-
-#if FW_VERSION == 100
 s32 SdPreviewLoader::ClearSlot(s32 unused) {
     void *p;
     s32 t = this->nextIndex;
@@ -144,7 +132,9 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
     func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000CFC4(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         arg0->KillTimerCB(0x65);
@@ -275,7 +265,7 @@ s32 func_0000FBF8(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00011274(EntArr *, Ent16 *);
 
 struct Ent16_FA70 {
@@ -296,7 +286,9 @@ struct Sd_FA70 {
     Vec_FA70 arr;
     s32 Add(s32 id, const char *str);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Sd_FA70::Add(s32 id, const char *str) {
     Sd_FA70 *self = this;
     if (id >= 9) {

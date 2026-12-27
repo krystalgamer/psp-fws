@@ -182,7 +182,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012210);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013428);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00011004(Class_00022B58 *arg0) {
     arg0->unk4->PageCloseAll();
     return 0;
@@ -192,21 +192,7 @@ s32 func_00011024(void) {
     func_00018D78();
     return 0;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001227C);
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011044);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000110B0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00011110(Class_00022B58 *arg0) {
     VStrArray *temp_s1;
 
@@ -224,12 +210,6 @@ void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk30 = arg2;
     func_00018DC4((s32) arg0, arg1);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001351C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011D98);
 #endif
 
 #if FW_VERSION >= 282
@@ -262,12 +242,8 @@ void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001351C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000111A4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
