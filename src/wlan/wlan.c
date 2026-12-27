@@ -2932,7 +2932,83 @@ INCLUDE_ASM("nonmatchings/wlan", func_000033A0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION < 103
+s32 func_00003180(SceWlanSoftc *sc, s32 mode) {
+    SceWlanMac *mac = sc->mac;
+
+    if (sceSysconGetWlanPowerStatus() == 0) {
+        func_00000330(sc);
+        return 0;
+    }
+    if (!(sc->flags & 0x80)) {
+        func_00009348(sc->mac, 1);
+    }
+    if (((sc->flags >> 14) & 1) && mode == 0) {
+        SceWlanWakeScan req;
+        s32 i;
+
+        req.unk0 = 1;
+        req.unk4 = D_0002A038.unk4 > 0;
+        req.anySsid = 0;
+        req.unk30 = 100;
+        req.unk34 = 300;
+        req.unk38 = 600;
+        req.unk3C = 10;
+        req.channel = D_0002A038.channel;
+        for (i = 0; i < 32; i++) {
+            if (D_0002A038.ssid[i] == '*') {
+                req.anySsid = 1;
+            }
+        }
+        __builtin_memcpy(req.ssid, D_0002A038.ssid, 32);
+        if (!(sc->flags & 1)) {
+            sc->flags &= ~1;
+        }
+        if (!(sc->flags & 8)) {
+            SceWlanAdhocCfg *cfg = func_0000840C(sc, sizeof(SceWlanAdhocCfg));
+            s32 ret;
+
+            memset(cfg, 0, sizeof(SceWlanAdhocCfg));
+            cfg->unk2C = 100;
+            cfg->unk3C = SCE_WLAN_CFG_MODE_1;
+            cfg->unk30 = 0;
+            cfg->unk28 = SCE_WLAN_CFG_MODE_0;
+            cfg->unk40 = req.channel;
+            cfg->unk48 = 0;
+            cfg->unk4C = 0;
+            cfg->b0 = 0;
+            cfg->b1 = 1;
+            cfg->b2 = 0;
+            cfg->b3 = 0;
+            cfg->b4 = 0;
+            cfg->b5 = 0;
+            cfg->b6 = 0;
+            cfg->b7 = 0;
+            sc->flags |= 4;
+            ret = func_0000A98C(sc->mac, 7, cfg);
+            if (ret == 0) {
+                sc->flags |= 8;
+            }
+            sc->flags &= ~4;
+            func_000067B8(sc, cfg);
+            if (ret != 0) {
+                return 0;
+            }
+        }
+        func_0000A98C(sc->mac, 0x204, &req);
+        return 0;
+    }
+    if (mode == 0 && (sc->flags & 0x80)) {
+        func_00009284(mac, 0);
+    }
+    func_00006D74(mac);
+    sc->flags &= ~0x80;
+    func_00000330(sc);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_00003180);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3312,15 +3388,15 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
         dst->ssid[i] = src->ssid[i];
     }
     dst->ssidLen = i;
-    if (src->unk5C == 0)
+    if (src->bssType == 0)
         dst->bssType = 2;
     else
         dst->bssType = 1;
-    dst->unk3E = src->unk30;
-    dst->unk2C = src->unk3C;
-    dst->unk30 = src->unk32;
-    dst->channel = func_00003B78(src->unk4C);
-    dst->unk3C = src->unk40;
+    dst->unk3E = src->cap.b[0];
+    dst->unk2C = src->beaconPeriod;
+    dst->unk30 = src->cap.b[2];
+    dst->channel = func_00003B78(src->freq);
+    dst->unk3C = src->atimWindow;
     for (i = 0; i < 8; i++) {
         dst->rates[i] = src->rates[i].rate;
         dst->rates[i] |= (src->rates[i].basic == 0) << 7;
@@ -3330,7 +3406,7 @@ void func_0000529C(SceWlanScanInfo *dst, SceWlanBssDesc *src) {
     dst->unk4A[2] = src->unk80[2];
     dst->unk4A[3] = src->unk80[3];
     dst->unk4A[4] = src->unk80[4];
-    dst->rssi = src->rssi;
+    dst->rssi = (s8)src->rssi;
     dst->rssi = func_0000321C(dst->rssi);
 }
 
@@ -3427,7 +3503,7 @@ s32 func_000053CC(SceWlanSoftc *sc, SceWlanScanReq *req) {
     ret = wlanHalCmdBusy(sc, 2, 2, cmd);
     if (ret == 0) {
         for (i = 0, n = 0; i < cmd->count && n < req->len / sizeof(SceWlanScanEnt); i++) {
-            if (cmd->results[i].valid == 1) {
+            if (cmd->results[i].phyType == 1) {
                 func_0000529C(&req->buf[n].info, &cmd->results[i]);
                 req->buf[n].next = &req->buf[n + 1];
                 n++;

@@ -189,13 +189,30 @@ typedef union {
 } SceWlanBusCmd;
 
 typedef struct {
-    u32 w[10];
+    u32 unk0;
+    u8 unk4;
+    u8 channel;                 /* 0x05 */
+    u8 ssid[32];                /* 0x06 may hold '*' */
+    u8 pad26[2];
 } SceWlanWakeUp;
+
+/* background scan request for the wake-up network (command 0x204) */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 channel;                /* 0x08 */
+    u32 anySsid;                /* 0x0C the SSID holds a '*' */
+    u8 ssid[32];                /* 0x10 */
+    u32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 unk3C;
+} SceWlanWakeScan;
 
 /* scan result entry */
 typedef struct {
     u8 bssid[6];                /* 0x00 */
-    u8 unk6[2];
+    u16 len;                    /* 0x06 length of the element part of info */
     u32 flags;                  /* 0x08 bit 0: new */
     u8 *info;                   /* 0x0C */
 } SceWlanBssEnt;
@@ -246,33 +263,82 @@ typedef struct SceWlanRingEnt {
     struct SceWlanRingEnt *next;    /* 0x04 */
 } SceWlanRingEnt;
 
-/* BSS descriptor kept by the driver (source of func_0000529C) */
 typedef struct {
-    u32 unk0;
+    u8 b[8];
+} SceWlanBytes8;
+
+/* capability information of a beacon (IEEE 802.11 bit order) */
+typedef struct {
+    u16 ess:1;
+    u16 ibss:1;
+    u16 cfPollable:1;
+    u16 cfPollRequest:1;
+    u16 privacy:1;
+    u16 shortPreamble:1;
+    u16 pbcc:1;
+    u16 channelAgility:1;
+    u16 unk8:2;
+    u16 shortSlotTime:1;
+    u16 unkB:1;
+    u16 unkC:1;
+    u16 dsssOfdm:1;
+    u16 unkE:2;
+} SceWlanCapInfo;
+
+/* the same bits as the driver keeps them (without the reserved ones) */
+typedef struct {
+    u32 ess:1;
+    u32 ibss:1;
+    u32 cfPollable:1;
+    u32 cfPollRequest:1;
+    u32 privacy:1;
+    u32 shortPreamble:1;
+    u32 pbcc:1;
+    u32 channelAgility:1;
+    u32 shortSlotTime:1;
+    u32 unkB:1;
+    u32 dsssOfdm:1;
+    u32 unk11:21;
+} SceWlanBssCap;
+
+/* BSS descriptor kept by the driver (filled by func_0000ED5C, source of func_0000529C) */
+typedef struct {
+    u32 size;                   /* 0x00 */
     SceWlanEtherAddr bssid;     /* 0x04 */
     u8 unkA[2];
     u8 ssid[32];                /* 0x0C */
-    s8 rssi;                    /* 0x2C */
-    u8 unk2D[3];
-    u8 unk30;                   /* 0x30 */
-    u8 unk31;
-    u8 unk32;                   /* 0x32 */
-    u8 unk33;
-    s32 valid;                  /* 0x34 */
-    u8 unk38[4];
-    u32 unk3C;                  /* 0x3C */
-    u16 unk40;                  /* 0x40 */
-    u8 unk42[10];
-    u32 unk4C;                  /* 0x4C */
-    u8 unk50[12];
-    u32 unk5C;                  /* 0x5C */
+    u32 rssi;                   /* 0x2C */
+    union {
+        SceWlanBssCap bits;
+        u32 word;
+        u8 b[4];
+    } cap;                      /* 0x30 */
+    u32 phyType;                /* 0x34 0: frequency hopping, 1: direct sequence */
+    u32 unk38;
+    u32 beaconPeriod;           /* 0x3C */
+    u32 atimWindow;             /* 0x40 */
+    struct {
+        u8 count:8;             /* bit-fields: only these reproduce the loads around the stores */
+        u8 period:8;
+        u16 maxDuration;
+        u16 remaining;
+    } cf;                       /* 0x44 */
+    u8 unk4A[2];
+    u32 freq;                   /* 0x4C */
+    u32 hopIndex;               /* 0x50 */
+    u32 hopPattern;             /* 0x54 */
+    u32 dwellTime;              /* 0x58 */
+    u32 bssType;                /* 0x5C 0: IBSS, 1: infrastructure */
     struct {
         u8 basic;
         u8 rate;
     } rates[8];                 /* 0x60 */
-    u8 unk70[0x10];
-    u8 unk80[5];                /* 0x80 */
+    SceWlanBytes8 timestamp;    /* 0x70 */
+    u8 unk78[8];
+    u8 unk80[5];                /* 0x80 from the vendor element */
+    u8 unk85[3];
 } SceWlanBssDesc;
+typedef char chk_SceWlanBssDesc[(sizeof(SceWlanBssDesc) == 0x88) ? 1 : -1];
 
 /* scan result as returned to the caller (0x50 bytes) */
 typedef struct {
@@ -580,12 +646,13 @@ struct SceWlanMac {
     SceWlanSoftc *sc;           /* 0x0C0 */
     u8 *txBuf;                  /* 0x0C4 */
     u8 *rxBuf;                  /* 0x0C8 */
-    u8 unk0CC[0xCE - 0xCC];
+    s16 unk0CC;                 /* 0x0CC */
     s16 nAddrs;                 /* 0x0CE */
     s16 txLen;                  /* 0x0D0 */
     s16 unkD2;                  /* 0x0D2 */
     SceWlanEtherAddr txDst;     /* 0x0D4 */
-    u8 unk0DA[0xE0 - 0xDA];
+    u8 unk0DA[2];
+    u32 unk0DC;                 /* 0x0DC */
     SceWlanBssEnt **bss;        /* 0x0E0 */
     u8 unk0E4[4];
 #if FW_VERSION >= 201
@@ -1086,11 +1153,10 @@ typedef struct {
 } WlanScanParam06;
 
 extern const u8 D_00018FFC[3];
+extern const u8 D_00019004[4];
+extern const u8 D_0001900C[4];
 extern const u8 D_00019000[2];
 
-typedef struct {
-    u8 b[8];
-} SceWlanBytes8;
 
 typedef struct {
     u16 h[4];
@@ -1115,16 +1181,22 @@ typedef struct {
     SceWlanBytes8 unk58; /* 0x58..0x5F */
 } SceWlanBssParam;
 
+/* an enum in the original: stores to it do not alias the u32 fields */
+typedef enum {
+    SCE_WLAN_CFG_MODE_0 = 0,
+    SCE_WLAN_CFG_MODE_1 = 1
+} SceWlanCfgMode;
+
 typedef struct {
     u32 bssidLo;      /* 0x00 */
     u16 bssidHi;      /* 0x04 */
     u8 ssid[32];      /* 0x06 */
     u8 pad26[2];
-    u32 unk28;        /* 0x28 */
+    SceWlanCfgMode unk28; /* 0x28 */
     u32 unk2C;        /* 0x2C */
     u32 unk30;        /* 0x30 */
     u8 pad34[8];
-    u32 unk3C;        /* 0x3C */
+    SceWlanCfgMode unk3C; /* 0x3C */
     u8 unk40;         /* 0x40 */
     u8 pad41[7];
     u16 unk48;        /* 0x48 */
@@ -1180,6 +1252,7 @@ extern const SceWlanU32x4 D_00018CF0;
 extern char D_00018DE4[];
 extern const u16 D_00018FEC[8];
 extern const SceWlanKeyVal D_000190C4[5];
+extern const SceWlanU32x3 D_000190EC;
 extern const SceWlanRateTbl D_000190F8;
 #if FW_VERSION < 282
 extern SceWlanSoftc *D_000191B0;
