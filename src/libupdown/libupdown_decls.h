@@ -57,8 +57,9 @@ extern s32 D_000037C1;
 extern s32 D_00003854;
 extern M2C_UNK D_00003A98;
 extern s32 D_00003AC0;
-extern s32 D_00003CD0;
-extern s32 D_00003CD4;
+extern volatile s32 D_00003CD0;
+extern volatile s32 D_00003CD4;
+extern UpdNode *D_00003CDC;
 extern s32 D_00004278;
 extern s32 D_00004718;
 

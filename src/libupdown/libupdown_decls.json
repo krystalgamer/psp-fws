@@ -54,8 +54,9 @@
   "D_00003854": "extern s32 D_00003854;",
   "D_00003A98": "extern M2C_UNK D_00003A98;",
   "D_00003AC0": "extern s32 D_00003AC0;",
-  "D_00003CD0": "extern s32 D_00003CD0;",
-  "D_00003CD4": "extern s32 D_00003CD4;",
+  "D_00003CD0": "extern volatile s32 D_00003CD0;",
+  "D_00003CD4": "extern volatile s32 D_00003CD4;",
+  "D_00003CDC": "extern UpdNode *D_00003CDC;",
   "D_00004278": "extern s32 D_00004278;",
   "D_00004718": "extern s32 D_00004718;"
  }
