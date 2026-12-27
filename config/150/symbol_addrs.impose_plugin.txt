@@ -72,4 +72,6 @@ func_00001054 = 0x00000EE8; // type:func rom:0xF68
 func_00001078 = 0x00000F0C; // type:func rom:0xF8C
 func_00000DE8 = 0x00000F64; // type:func rom:0xFE4
 func_000003BC_v150 = 0x000003BC; // type:func rom:0x43C
+D_000012E1 = 0x00001341;
+D_000012E4 = 0x00001344;
 // shared names (tools/add_version.py) end
