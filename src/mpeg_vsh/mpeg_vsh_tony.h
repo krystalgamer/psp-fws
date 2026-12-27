@@ -366,14 +366,26 @@ typedef struct {
 } StreamID;
 
 extern const StreamID D_00009CC4[];
+extern const u8 D_00009BC8[];	/* PES header: size in bits of the optional fields selected by the four flags after ESCR_flag */
 
 int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out);
 int func_00003B90(SceMpegRingbuffer *rb, int num, int avail);
 int func_000036DC(SceMpegRingbuffer *rb, int num);
 void func_00003794(SceMpegRingbuffer *rb, int *pos, int addr);
 
+/* one PES packet in the ring buffer (func_00002040); time stamps are -1 when absent */
 typedef struct SceMpegAuInfo {
-	int unk[11];
+	u32 streamId;	/* stream id << 24 | sub stream header (private stream 1, padding) */
+	u32 packetSize;	/* PES_packet_length */
+	u32 scrambling;	/* PES_scrambling_control */
+	u32 ptsMSB;
+	u32 pts;
+	u32 dtsMSB;
+	u32 dts;
+	u8 *data;	/* 0x1C: payload */
+	s32 size;	/* 0x20: payload size */
+	u8 *packet;	/* 0x24: start code of the packet */
+	u32 unk28;
 } SceMpegAuInfo;
 
 typedef struct AuNode2 {
@@ -395,7 +407,7 @@ int func_000048BC(SceMpegRingbuffer *rb, unsigned char *a, unsigned char *b);
 typedef struct BitReader {
 	unsigned int bits;
 	int pos;
-	int unk8;
+	unsigned char *base;
 	unsigned char *p;
 	int avail;
 	unsigned char *start;
@@ -424,6 +436,7 @@ static __inline__ void BitFill(BitReader *br, int n)
 
 int func_000019B0(BitReader *br, PackHeader *ph);
 int func_00001F38(BitReader *br, SceMpegAuInfo *info);
+int func_00002040_v100(BitReader *br, SceMpegAuInfo *info);
 
 int func_00004D30(SceMpeg *mp, MpegStream *stream, int type, SceMpegAu *au);
 #endif
