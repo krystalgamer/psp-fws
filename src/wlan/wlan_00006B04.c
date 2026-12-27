@@ -276,8 +276,8 @@ s32 func_000071F8(SceSize args, void *argp) {
     mac->modeStop = NULL;
     mac->reset = NULL;
     mac->op88 = NULL;
-    mac->unk8C[0] = 0;
-    mac->unk8C[1] = 0;
+    mac->txSend = NULL;
+    mac->rxRecv = NULL;
     mac->regWrite = NULL;
     mac->gpSend = NULL;
     mac->gpRecv = NULL;

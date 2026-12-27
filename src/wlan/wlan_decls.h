@@ -553,7 +553,8 @@ struct SceWlanMac {
     void (*modeStop)(SceWlanMac *);  /* 0x080 */
     s32 (*reset)(SceWlanMac *); /* 0x084 */
     s32 (*op88)(SceWlanMac *);  /* 0x088 */
-    u32 unk8C[2];               /* 0x08C */
+    s32 (*txSend)(SceWlanMac *, void *, u32);                   /* 0x08C */
+    s32 (*rxRecv)(SceWlanMac *, void *, u32, s16 *);            /* 0x090 returns the frame length */
     s32 (*regWrite)(SceWlanMac *, s32, void *);  /* 0x094 */
     s32 (*gpSend)(SceWlanMac *, s32, void *, u32);              /* 0x098 */
     s32 (*gpRecv)(SceWlanMac *, s32, void *, u32, s32 *);       /* 0x09C */
@@ -1222,6 +1223,11 @@ extern M2C_UNK func_00003F08;
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
 void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
 s32 func_000010E0(SceSize args, void *argp);
+#if FW_VERSION == 100
+/* LED blink patterns */
+extern u32 D_00013700[5];
+extern u32 D_00013714[5];
+#endif
 s32 func_00001118(SceSize args, void *argp);
 void func_00001B5C(s32 sw, SceWlanSoftc *sc);
 void func_00002188(SceWlanSoftc250 *arg0);
