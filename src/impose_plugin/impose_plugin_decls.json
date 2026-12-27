@@ -1,9 +1,9 @@
 {
   "funcs": {
-    "InputDevice_PspHprm_Lock": "M2C_UNK InputDevice_PspHprm_Lock();",
-    "InputDevice_PspHprm_Unlock": "M2C_UNK InputDevice_PspHprm_Unlock();",
-    "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
-    "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
+    "InputDevice_PspHprm_Lock": "void InputDevice_PspHprm_Lock(void);",
+    "InputDevice_PspHprm_Unlock": "void InputDevice_PspHprm_Unlock(void);",
+    "InputDevice_PspPad_Lock": "void InputDevice_PspPad_Lock(void);",
+    "InputDevice_PspPad_Unlock": "void InputDevice_PspPad_Unlock(void);",
     "PhiPostSystemEvent": "M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);",
     "_ZN3paf8PhWidget13UpdateCamerasEv": "M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv();",
     "func_00000000": "M2C_UNK func_00000000();",

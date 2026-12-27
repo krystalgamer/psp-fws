@@ -91,10 +91,10 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-M2C_UNK InputDevice_PspHprm_Lock(...);
-M2C_UNK InputDevice_PspHprm_Unlock(...);
-M2C_UNK InputDevice_PspPad_Lock(...);
-M2C_UNK InputDevice_PspPad_Unlock(...);
+void InputDevice_PspHprm_Lock(void);
+void InputDevice_PspHprm_Unlock(void);
+void InputDevice_PspPad_Lock(void);
+void InputDevice_PspPad_Unlock(void);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
