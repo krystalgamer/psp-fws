@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* 1.50-1.52 form follows artart78/psp-fw-matching dmacman_150.c */
+/* cflags[100,102,103]: -O2 -g */
 /* cflags[150]: -O2 -g -frename-registers */
 /* cflags[152]: -O2 -g -frename-registers -mext */
 /* cflags[201-352]: -O2 -frename-registers */
@@ -1959,6 +1960,565 @@ INCLUDE_ASM("nonmatchings/dmacman", func_00001B08);
 INCLUDE_ASM("nonmatchings/dmacman", func_00001B88);
 
 INCLUDE_ASM("nonmatchings/dmacman", func_00001BA8);
+#endif
+
+
+#if FW_VERSION < 150
+static inline SceDmaLLI *kuncached_lli(u32 addr) {
+    return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
+}
+#endif
+
+
+#if FW_VERSION < 150
+s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *cookie)
+{
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    if (op->flag & SCE_DMAOP_RUNNING)
+        return 0x800202C0;
+    if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+        return 0x800202C4;
+    op->callback = callback;
+    op->cookie = cookie;
+    return 0;
+}
+
+s32 sceKernelDmaOpSetupMemcpy(SceDmaOp *op, u32 dst, u32 src, u32 size)
+{
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    if (op->flag & SCE_DMAOP_RUNNING)
+        return 0x800202C0;
+    if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+        return 0x800202C4;
+    if (size >= 0x1000)
+        return 0x800202CE;
+    op->srcAddr = src;
+    op->dstAddr = dst;
+    op->lli = 0;
+    op->control = size | 0x8C4BF000;
+    op->config |= 0xC001;
+    return 0;
+}
+
+s32 sceKernelDmaOpSetupNormal(SceDmaOp *op, u32 config, u32 dst, u32 src, u32 control)
+{
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    if (op->flag & SCE_DMAOP_RUNNING)
+        return 0x800202C0;
+    if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+        return 0x800202C4;
+    op->srcAddr = src;
+    op->dstAddr = dst;
+    op->lli = 0;
+    op->control = control | 0x80000000;
+    op->config |= config | 0xC001;
+    return 0;
+}
+
+s32 sceKernelDmaOpSetupLink(SceDmaOp *op, u32 config, SceDmaLLI *lli)
+{
+    SceDmaLLI *l;
+
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    if (op->flag & SCE_DMAOP_RUNNING)
+        return 0x800202C0;
+    if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+        return 0x800202C4;
+    lli = (SceDmaLLI *)((u32)lli & ~3);
+    l = kuncached_lli((u32)lli);
+    op->headLLI = lli;
+    op->srcAddr = l->srcAddr;
+    op->dstAddr = l->dstAddr;
+    op->lli = l->next;
+    op->control = l->control;
+    op->config |= config | 0xC001;
+    while (l->next != 0)
+        l = kuncached_lli(l->next);
+    op->endLLI = l;
+    l->control |= 0x80000000;
+    op->unk3C = 0;
+    return 0;
+}
+
+s32 sceKernelDmaOpSync(SceDmaOp *op, s32 mode, u32 timeout) {
+    s32 ret;
+    s32 err;
+    u32 to;
+
+    if (op == NULL) {
+        ret = 0x800202CF;
+        goto out;
+    }
+    if (op->flag & SCE_DMAOP_FREE) {
+        ret = 0x800202C3;
+        goto out;
+    }
+    if (!(op->flag & SCE_DMAOP_ASSIGNED)) {
+        ret = 0x800202C1;
+        goto out;
+    }
+    if (op->flag & SCE_DMAOP_QUIT) {
+        ret = 0x800202C6;
+        goto out;
+    }
+    switch (mode) {
+    case 0:
+        if (op->flag & SCE_DMAOP_DONE)
+            ret = 0;
+        else if (op->flag & SCE_DMAOP_ERROR)
+            ret = 0x800202C7;
+        else if (op->flag & SCE_DMAOP_QUEUED)
+            ret = 0x800202BE;
+        else if (op->flag & SCE_DMAOP_RUNNING)
+            ret = 0x800202C0;
+        else
+            ret = (op->ch < 0) ? 0x800202CC : 0x800202BF;
+        break;
+    case 1:
+        err = sceKernelWaitEventFlag(op->evid, 6, 0x11, NULL, NULL);
+        ret = (err == 0) ? 0 : 0x80020001;
+        break;
+    case 2:
+        to = timeout;
+        err = sceKernelWaitEventFlag(op->evid, 6, 0x10, NULL, &to);
+        if (err == 0) {
+            ret = 0;
+            break;
+        }
+        if (err == (s32)0x800201A8) {
+            _sceKernelDmaOpStop(op);
+            ret = 0x800202C2;
+            break;
+        }
+    default:
+        ret = 0x80020001;
+        break;
+    }
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 100
+#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+
+void _sceKernelDmaOpStop(SceDmaOp *op)
+{
+    s32 ch = op->ch % 8;
+    s32 dmac = op->ch / 8;
+    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
+    u32 tc, err;
+
+    chRegs->config &= ~1;
+    op->flag = SCE_DMAOP_QUIT;
+    tc = DMAC_REGS(dmac)->intTCStatus;
+    err = DMAC_REGS(dmac)->intErrorStatus;
+    if (!(tc & (1 << ch)) && !(err & (1 << ch)))
+        g_dmaCh.op[op->ch] = NULL;
+}
+
+#undef DMAC_REGS
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
+#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void _sceKernelDmaOpStop(SceDmaOp *op)
+{
+    s32 ch = op->ch % 8;
+    s32 dmac = op->ch / 8;
+    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
+    u32 tc, err;
+
+    chRegs->config &= ~1;
+    op->flag = SCE_DMAOP_QUIT;
+    tc = DMAC_REGS(dmac)->intTCStatus;
+    err = DMAC_REGS(dmac)->intErrorStatus;
+    if (!(tc & (1 << ch)) && !(err & (1 << ch)))
+        g_dmaCh.op[op->ch] = NULL;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 sceKernelDmaOpQuit(SceDmaOp *op)
+{
+    s32 ret;
+    s32 intr;
+
+    ret = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (op == NULL)
+        ret = 0x800202CF;
+    else if (op->flag & SCE_DMAOP_FREE)
+        ret = 0x800202C3;
+    else if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        ret = 0x800202C1;
+    else if (op->flag & SCE_DMAOP_DONE)
+        ret = 0x800202BF;
+    else if (op->flag & SCE_DMAOP_QUEUED)
+        ret = 0x800202BE;
+    else if (op->flag & SCE_DMAOP_ERROR)
+        ret = 0x800202C7;
+    else if (op->flag & SCE_DMAOP_QUIT)
+        ret = 0x800202C6;
+#if FW_VERSION >= 201
+    else if (!(op->flag & SCE_DMAOP_RUNNING))
+        ret = 0x80020001;
+    else
+        _sceKernelDmaOpStop(op);
+#else
+    else if (op->ch < 0 || op->ch >= 16 || !(op->flag & SCE_DMAOP_RUNNING))
+        ret = 0x80020001;
+    else {
+        _sceKernelDmaOpStop(op);
+        op->ch = -1;
+    }
+#endif
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 100
+
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
+
+#endif
+
+#if FW_VERSION < 150
+s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
+    SceDmaLLI *tail;
+    s32 intr;
+    s32 ret;
+
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+        return 0x800202C4;
+
+    tail = kuncached_lli((u32)lliHead);
+    while (tail->next != 0) {
+        tail = kuncached_lli(tail->next);
+    }
+    tail->control |= 0x80000000;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (op->flag & SCE_DMAOP_QUEUED) {
+        op->endLLI->next = (u32)lliHead;
+        op->endLLI = tail;
+        ret = 0;
+    } else if (op->ch >= 0 && op->ch < 16 && (op->flag & SCE_DMAOP_RUNNING)) {
+        SceDmacChRegs *chRegs = (SceDmacChRegs *)((op->ch % 8) * 0x20 + ((op->ch / 8 == 0) ? 0xBC900100 : 0xBCA00100));
+        chRegs->config |= 0x40000;
+        ret = 0;
+        if (chRegs->lli == 0) {
+            while (chRegs->config & 0x20000) {}
+            if ((chRegs->control & 0xFFF) != 0) {
+                chRegs->config &= ~1;
+                chRegs->lli = (u32)lliHead;
+                chRegs->config |= 1;
+            } else {
+                ret = 0x800202C4;
+            }
+        } else {
+            op->endLLI->next = (u32)lliHead;
+            op->endLLI = tail;
+        }
+        chRegs->config &= ~0x40000;
+    } else {
+        ret = 0x80020001;
+    }
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
+
+s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
+    SceDmaOp *op;
+    u32 count;
+    s32 i;
+
+    op = *ops;
+    count = 0;
+    i = 0;
+    do {
+        count += (((op->chMask1 << 8) | op->chMask0) >> i) & 1;
+        i++;
+    } while (i < 16);
+    return count >= n;
+}
+
+s32 sceKernelDmaOpAssignMultiple(SceDmaOp **ops, u32 size) {
+    s32 intr;
+    u32 i;
+    if (size - 2 >= 15)
+        return 0x800202BD;
+    if (!_sceKernelDmaOpChCheck(ops, size))
+        return 0x800202BD;
+    for (i = 0; i < size - 1; i++) {
+        SceDmaOp *op = ops[i];
+        if (op == NULL)
+            return 0x800202CF;
+        if (op->flag & SCE_DMAOP_FREE)
+            return 0x800202C3;
+        if (!(op->flag & SCE_DMAOP_ASSIGNED))
+            return 0x800202C1;
+        if (op->flag & SCE_DMAOP_QUEUED)
+            return 0x800202BE;
+        if (op->flag & SCE_DMAOP_RUNNING)
+            return 0x800202C0;
+        if (op->flag & (SCE_DMAOP_ERROR | SCE_DMAOP_QUIT | SCE_DMAOP_DONE))
+            return 0x800202C4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < size - 1; i++) {
+        ops[i]->child = ops[i + 1];
+        ops[i + 1]->parent = ops[i];
+        ops[i]->next = NULL;
+        ops[i]->prev = NULL;
+    }
+    for (i = 1; i < size; i++) {
+        ((s32 *)&ops[i]->chMask0)[0] = ((s32 *)&ops[0]->chMask0)[0];
+        ((s32 *)&ops[i]->chMask0)[1] = ((s32 *)&ops[0]->chMask0)[1];
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 sceKernelDmaOnDebugMode(void) {
+    return 0;
+}
+
+s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
+{
+    if (op == NULL)
+        return 0x800202CF;
+    if (op->flag & SCE_DMAOP_FREE)
+        return 0x800202C3;
+    if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        return 0x800202C1;
+    return 0;
+}
+#endif
+
+
+
+
+#if FW_VERSION < 150
+#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+
+s32 _sceKernelDmaInterrupt(s32 intrNo, s32 dmac) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 tc = DMAC_REGS(dmac)->intTCStatus;
+    u32 status = DMAC_REGS(dmac)->intErrorStatus;
+    s32 i;
+
+    status |= tc;
+    for (i = 0; i < 8; i++) {
+        s32 bit = 1 << i;
+        if (!(status & bit))
+            continue;
+        {
+            s32 ch = dmac * 8 + i;
+            SceDmaOp *op = g_dmaCh.op[ch];
+            if (op == NULL) {
+                Kprintf("dmacman.c:%s:Fatal error: Stray interrupt occurred\n", "_sceKernelDmaInterrupt");
+            } else {
+                SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (i << 5));
+
+                op->srcAddr = chRegs->srcAddr;
+                op->dstAddr = chRegs->dstAddr;
+                op->lli = chRegs->lli;
+                op->control = chRegs->control;
+                op->config = chRegs->config;
+                if (tc & bit) {
+                    if (chRegs->lli == 0 && !(chRegs->config & 1)) {
+                        op->flag |= SCE_DMAOP_DONE;
+                        g_dmaCh.op[ch] = NULL;
+                        op->flag &= ~SCE_DMAOP_RUNNING;
+                        if (op->evid > 0)
+                            sceKernelSetEventFlag(op->evid, 2);
+                    }
+                    DMAC_REGS(dmac)->intTCClear = bit;
+                    bit = 0;
+                } else {
+                    if (chRegs->lli == 0 || !(chRegs->config & 1))
+                        _sceKernelDmaOpStop(op);
+                    op->flag |= SCE_DMAOP_ERROR;
+                    g_dmaCh.op[ch] = NULL;
+                    op->flag &= ~SCE_DMAOP_RUNNING;
+                    if (op->evid > 0)
+                        sceKernelSetEventFlag(op->evid, 4);
+                    DMAC_REGS(dmac)->intErrClr = bit;
+                    bit = -1;
+                }
+                if (op->callback != NULL && op->callback(op, bit, ch, op->cookie) == 1) {
+                    if (op->headLLI != NULL) {
+                        op->lli = (u32)op->headLLI;
+                        op->srcAddr = op->headLLI->srcAddr;
+                        op->dstAddr = op->headLLI->dstAddr;
+                        op->control = op->headLLI->control;
+                    }
+                    _sceKernelDmaOpQueue(op);
+                }
+            }
+        }
+    }
+    if (g_dmaQueueHead == NULL)
+        _sceKernelDmaSchedule();
+    sceKernelCpuResumeIntr(intr);
+    return -1;
+}
+
+#undef DMAC_REGS
+
+static inline s32 ctz32(u32 v) {
+    s32 r;
+    __asm__ __volatile__("bitrev %0, %1\n\tclz %0, %0" : "=r"(r) : "r"(v));
+    return r;
+}
+
+s32 _sceKernelDmaSchedule(void) {
+    u32 avail[2];
+    s32 dmac, ch;
+    SceDmaOp *op;
+
+    for (dmac = 0; dmac < 2; dmac++) {
+        avail[dmac] = 0;
+        for (ch = 0; ch < 8; ch++) {
+            if (g_dmaCh.op[dmac * 8 + ch] == NULL)
+                avail[dmac] |= 1 << ch;
+        }
+        avail[dmac] &= ~g_dmaCh.excluded[dmac];
+    }
+    if ((avail[0] | avail[1]) == 0)
+        return 0;
+
+    op = g_dmaQueueHead;
+    while (op != NULL) {
+        SceDmaOp *cur;
+again:
+        if (op->child != NULL && op->parent == NULL) {
+            u32 mask = ((op->chMask1 << 8) | op->chMask0) & ((avail[1] << 8) | avail[0]);
+            s32 chIdx = 0;
+            s32 availCnt = 0;
+            s32 needed = 1;
+            s32 i;
+            SceDmaOp *c;
+
+            for (i = 0; i < 16; i++) {
+                if (mask & (1 << i))
+                    availCnt++;
+            }
+            for (c = op; c->child != NULL; c = c->child) {
+                needed++;
+            }
+            if (availCnt >= needed) {
+                for (cur = op; cur != NULL; cur = cur->child) {
+                    for (; chIdx < 16; chIdx++) {
+                        if (mask & (1 << chIdx)) {
+                            cur->ch = chIdx;
+                            mask &= ~(1 << chIdx);
+                            { s32 c = cur->ch % 8; avail[cur->ch / 8] &= ~(1 << c); }
+                            g_dmaCh.op[cur->ch] = cur;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                SceDmaOp *next = op->next;
+                if (next == NULL)
+                    break;
+                next->prev = op->prev;
+                op->prev = next;
+                op->next = next->next;
+                if (next->prev != NULL)
+                    next->prev->next = next;
+                else
+                    g_dmaQueueHead = next;
+                if (next->next != NULL)
+                    op->next->prev = op;
+                else
+                    g_dmaQueueTail = op;
+                next->next = op;
+                op = next;
+                goto again;
+            }
+        }
+        cur = op;
+        do {
+            SceDmacChRegs *chRegs = NULL;
+            if (cur->child != NULL || cur->parent != NULL) {
+                { s32 c = cur->ch % 8; s32 d = cur->ch / 8; chRegs = (SceDmacChRegs *)(((d == 0) ? 0xBC900100 : 0xBCA00100) + (c << 5)); }
+            } else {
+                for (dmac = 0; dmac < 2; dmac++) {
+                    ch = (&cur->chMask0)[dmac] & avail[dmac];
+                    if (ch != 0) {
+                        s32 bit = ctz32(ch);
+                        avail[dmac] &= ~(1 << bit);
+                        cur->ch = dmac * 8 + bit;
+                        g_dmaCh.op[cur->ch] = cur;
+                        chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (bit << 5));
+                        break;
+                    }
+                }
+            }
+            if (chRegs == NULL)
+                break;
+            chRegs->srcAddr = cur->srcAddr;
+            chRegs->dstAddr = cur->dstAddr;
+            chRegs->lli = cur->lli;
+            chRegs->control = cur->control;
+            cur->flag |= SCE_DMAOP_RUNNING;
+            chRegs->config = cur->config;
+            if (cur->parent == NULL) {
+                cur->flag &= ~SCE_DMAOP_QUEUED;
+                if (g_dmaQueueTail == cur)
+                    g_dmaQueueTail = cur->prev;
+                if (__builtin_expect(g_dmaQueueHead == cur, 0))
+                    g_dmaQueueHead = cur->next;
+                if (cur->prev != NULL) {
+                    cur->prev->next = cur->next;
+                    cur->prev = NULL;
+                }
+                if (cur->next != NULL) {
+                    cur->next->prev = cur->prev;
+                    cur->next = NULL;
+                }
+            }
+            cur = cur->child;
+        } while (cur != NULL);
+        op = op->next;
+    }
+    return 0;
+}
 #endif
 
 #endif
