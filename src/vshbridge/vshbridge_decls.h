@@ -83,7 +83,11 @@ s32 sceKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt);
 s32 sceKernelSetEventFlag(void);
 s32 sceKernelSetParamSfo(s32 a0, s32 a1, s32 a2);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
+#if FW_VERSION == 152
+s32 sceLflashFatfmtStartFatfmt(s32 argc, char **argv);
+#else
 void sceLflashFatfmtStartFatfmt(void);
+#endif
 s32 sceMSAudioAuth(s32 a0);
 s32 sceMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2);
 s32 sceMSAudioCheckICV(s32 a0);
@@ -221,7 +225,11 @@ s32 vshKernelLoadExecVSHMs3(const char *file, void *param);
 s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt);
 s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt);
 s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt);
+#if FW_VERSION < 152
 void vshLflashFatfmtStartFatfmt(void);
+#else
+s32 vshLflashFatfmtStartFatfmt(s32 argc, char **argv);
+#endif
 s32 vshMSAudioAuth(s32 a0);
 s32 vshMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2);
 s32 vshMSAudioCheckICV(s32 a0);
