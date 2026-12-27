@@ -4,41 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceIsofsMgr {
-    u8 pad0[0xC];
-    s32 maxHandles;
-    u8 pad10[8];
-    s32 unk18;
-    s32 heapId;
-    s32 fplId;
-    u8 pad24[0x1C];
-    s32 partHeapId;
-    u8 pad44[0xC];
-    u8 unk50;
-    u8 pad51[7];
-    s32 semaId;
-    u8 pad5C[0x34];
-    s32 buf90;
-    s32 buf94;
-    s32 buf98;
-    s32 buf9C;
-    s32 unkA0;
-    u8 padA4[8];
-    s32 unkAC;
-    u8 padB0[0x7E0];
-    s32 buf890;
-    s32 buf894;
-    s32 buf898;
-    u8 pad89C[0x10];
-    s32 unk8AC;
-} SceIsofsMgr;
-
-typedef struct SceIsofsNode {
-    u8 pad0[8];
-    void *buf;
-} SceIsofsNode;
-
-
 struct D_00007608_s {
     u8 pad0[0x1C];
     volatile s32 unk1C;
@@ -134,8 +99,6 @@ typedef union {
     };
     u8 raw[0x38]; /* the record */
 } IsofsPath;
-typedef char chk_IsofsPath[(sizeof(IsofsPath) == 0x38) ? 1 : -1];
-
 /* open directory (iob->i_private for dopen) (0x18) */
 typedef struct {
     IsoDirectory *isoDir; /* 0x0 */
@@ -145,7 +108,18 @@ typedef struct {
     u32 dirRecLen; /* 0x10 */
     u32 lbn; /* 0x14 */
 } IsofsDir;
-typedef char chk_IsofsDir[(sizeof(IsofsDir) == 0x18) ? 1 : -1];
+
+/* physical format information of the disc (CONT_L0.IMG) */
+typedef struct {
+    u8 bookType; /* 0x0 */
+    u8 partVersion; /* 0x1 */
+    u8 trackPath; /* 0x2, 1 = opposite track path */
+    u8 density; /* 0x3 */
+    u16 numLayers; /* 0x4 */
+    u16 regions; /* 0x6 */
+    u32 lastSector; /* 0x8 */
+    u32 startSector; /* 0xC */
+} IsofsDvdInfo;
 
 typedef s64 SceOff;
 typedef int SceMode;
@@ -178,13 +152,6 @@ typedef struct {
     ScePspDateTime st_mtime; /* 0x30 */
     u32 st_private[6]; /* 0x40 */
 } SceIoStat;
-
-typedef struct SceIoDirent {
-    SceIoStat d_stat;
-    char d_name[256];
-    void *d_private;
-    s32 dummy;
-} SceIoDirent;
 typedef struct IsofsFdw IsofsFdw;
 typedef struct IsofsUnit IsofsUnit;
 typedef struct IsofsFile IsofsFile;
@@ -233,32 +200,6 @@ struct IsofsFile {
 };
 typedef char chk_IsofsFile[(sizeof(IsofsFile) == 0x80) ? 1 : -1];
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 lbn; /* 0x8 */
-    u32 numSectors; /* 0xC */
-    u32 totalSize; /* 0x10 */
-    u32 midSize; /* 0x14 */
-    u32 headSize; /* 0x18 */
-    u32 tailSize; /* 0x1C */
-#if FW_VERSION >= 150
-    u32 unk20;
-#endif
-} IsofsReadPlan;
-
-/* physical format information of the disc (CONT_L0.IMG) */
-typedef struct {
-    u8 bookType; /* 0x0 */
-    u8 partVersion; /* 0x1 */
-    u8 trackPath; /* 0x2, 1 = opposite track path */
-    u8 density; /* 0x3 */
-    u16 numLayers; /* 0x4 */
-    u16 regions; /* 0x6 */
-    u32 lastSector; /* 0x8 */
-    u32 startSector; /* 0xC */
-} IsofsDvdInfo;
-
 /* global manager (1.00: 0x30) */
 typedef struct {
     s32 maxUnits0; /* 0x0, setup arg 0 */
@@ -275,6 +216,20 @@ typedef struct {
     s32 driveType; /* 0x2C */
 } IsofsMgr;
 typedef char chk_IsofsMgr[(sizeof(IsofsMgr) == 0x30) ? 1 : -1];
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 lbn; /* 0x8 */
+    u32 numSectors; /* 0xC */
+    u32 totalSize; /* 0x10 */
+    u32 midSize; /* 0x14 */
+    u32 headSize; /* 0x18 */
+    u32 tailSize; /* 0x1C */
+#if FW_VERSION >= 150
+    u32 unk20;
+#endif
+} IsofsReadPlan;
 
 /* one mounted ISO9660 unit ("layer", sceIsofsLb*) (1.00: 0xA4) */
 struct IsofsUnit {
@@ -313,6 +268,47 @@ struct IsofsUnit {
 };
 typedef char chk_IsofsUnit[(sizeof(IsofsUnit) == 0xA4) ? 1 : -1];
 
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
+
+typedef struct SceIsofsMgr {
+    u8 pad0[0xC];
+    s32 maxHandles;
+    u8 pad10[8];
+    s32 unk18;
+    s32 heapId;
+    s32 fplId;
+    u8 pad24[0x1C];
+    s32 partHeapId;
+    u8 pad44[0xC];
+    u8 unk50;
+    u8 pad51[7];
+    s32 semaId;
+    u8 pad5C[0x34];
+    s32 buf90;
+    s32 buf94;
+    s32 buf98;
+    s32 buf9C;
+    s32 unkA0;
+    u8 padA4[8];
+    s32 unkAC;
+    u8 padB0[0x7E0];
+    s32 buf890;
+    s32 buf894;
+    s32 buf898;
+    u8 pad89C[0x10];
+    s32 unk8AC;
+} SceIsofsMgr;
+
+typedef struct SceIsofsNode {
+    u8 pad0[8];
+    void *buf;
+} SceIsofsNode;
+
 struct Unk_func_00000440_0 {
     u8 pad0[0x40];
     s32 unk40;
@@ -350,6 +346,10 @@ struct Unk_func_00003BB4_temp_v0 {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 #endif
 
+typedef char chk_IsofsDir[(sizeof(IsofsDir) == 0x18) ? 1 : -1];
+
+typedef char chk_IsofsPath[(sizeof(IsofsPath) == 0x38) ? 1 : -1];
+
 extern s32 D_00005A00;
 extern s32 D_00005A04;
 extern char D_00005F30[];
@@ -381,7 +381,10 @@ extern char D_00008750[];
 extern char D_00008770[];
 extern char D_0000885C[];
 extern u8 D_000089F8[]; /* SceIoDrv "umd" (1.00) */
+extern u8 D_00008A38[];
+extern u8 D_00008A78[];
 extern s32 D_00008A90;
+extern u8 D_00008AC0[];
 extern u8 D_00008E18[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00008E78[]; /* SceIoDrv "umd" */
@@ -391,27 +394,23 @@ extern s32 D_00009AC0;
 extern u8 *D_00009AD0;
 extern u8 *D_00009B00;
 extern u8 *D_00009B40;
+extern u8 *D_00009B50;
 extern s32 D_00009B80;
 extern s32 D_00009BC0;
 extern s32 D_00009C00;
+extern s32 D_00009C6C;
 extern s32 D_00009C70;
 extern IsofsDvdInfo D_00009C80;
 extern u8 D_00009C81;
 extern u8 D_00009C82;
-extern s32 D_00009C6C;
 extern u8 D_00009C83;
 extern u8 D_00009C84;
 extern u16 D_00009C86;
 extern s32 D_00009C8C;
+extern IsofsDvdInfo D_00009D10;
 extern s32 func_00004614;
 extern M2C_UNK func_000048CC;
 s32 func_000073FC(s32 status, IsofsUnit *unit);
-s32 sceBLKStartFeatures(const char *dev, s32 unitNum, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-s32 sceBLKGetUnitNum(const char *dev);
-IsofsBlkDevData *sceBLKGetDeviceData(const char *dev, s32 unitNum, s32 *outRet);
-s32 sceBLKStart(const char *dev, s32 unitNum, void *inBuf, s32 inSize, void *outBuf, s32 outSize);
-s32 isofs_get_pvd(void *blkDev, const char *dev, s32 unitNum, u32 *req);
-s32 sceUmdSetDriveStatus(s32 status);
 extern IsofsCacheEntry *g_isofsCache;
 extern IsofsMgr g_isofsMgr;
 extern IsofsUnit *g_isofsUnits;
@@ -507,6 +506,7 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
 s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 isofs_exit(void *entry);
 s32 isofs_get_direc_count(s8 *table, s32 size, s32 *outRet);
+s32 isofs_get_pvd(void *blkDev, const char *dev, s32 unitNum, u32 *req);
 s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2);
 s32 isofs_getstat(SceIoIob *iob, char *path, SceIoStat *stat);
 IsofsFile *isofs_init_fd(IsofsFile *file, IsoDirectory *dir, SceIoIob *iob, s32 *outRet);
@@ -526,10 +526,13 @@ s32 look_ctype_table(s32 c);
 s32 memcmp(const void *a, const void *b, SceSize n);
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
+IsofsBlkDevData *sceBLKGetDeviceData(const char *dev, s32 unitNum, s32 *outRet);
+s32 sceBLKGetUnitNum(const char *dev);
 s32 sceBLKInvalidateDeviceName(const char *name);
+s32 sceBLKStart(const char *dev, s32 unitNum, void *inBuf, s32 inSize, void *outBuf, s32 outSize);
+s32 sceBLKStartFeatures(const char *dev, s32 unitNum, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize);
-IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet);
 IsofsFile *sceIsofsFileAllocNfile(IsofsUnit *unit, SceIoIob *iob, IsoDirectory *dir, s32 *outRet);
 IsofsFile *sceIsofsFileAllocVfile(IsofsUnit *unit, SceIoIob *iob, u32 lbn, u32 size, s32 *outRet);
 s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount);
@@ -540,14 +543,14 @@ s32 sceIsofsLbInit(IsofsUnit *unit, s32 count, s32 filesCount);
 void sceIsofsLbTerm(IsofsUnit *unit);
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet);
 IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *outRet);
-extern u8 D_00008AC0[];
+IsoDirectory *sceIsofsReadDirent(IsofsDir *dir, SceIoDirent *dirent, s32 *outRet);
 s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, IsofsReadPlan *plan);
 void sceIsofsSbTerm(IsofsFd *fd);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
+s32 sceKernelAllocateFpl(SceUID fplId, void **data, u32 *timeout);
 void sceKernelAssert(s32 ok, s32 lvl);
 s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
-s32 sceKernelAllocateFpl(SceUID fplId, void **data, u32 *timeout);
 SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, SceSize blocks, void *opt);
 SceUID sceKernelCreateHeap(s32 partId, SceSize size, s32 attr, const char *name);
 s32 sceKernelDeleteFpl(s32);
@@ -563,6 +566,7 @@ M2C_UNK sceUmd9660_driver_DB1AC979(s32);
 s32 sceUmdManRegisterInsertEjectUMDCallBack(M2C_UNK, M2C_UNK *, s32);
 M2C_UNK sceUmdManUnRegisterInsertEjectUMDCallBack(M2C_UNK);
 s32 sceUmdRegisterInsertEjectUMDCallBack(M2C_UNK *, s32);
+s32 sceUmdSetDriveStatus(s32 status);
 M2C_UNK sceUmdUnRegisterInsertEjectUMDCallBack(s32);
 char *strchr(const char *s, s32 c);
 s32 strcmp(const char *a, const char *b);
