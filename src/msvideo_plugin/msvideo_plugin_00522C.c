@@ -9714,14 +9714,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012270);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000109E4);
-
 struct VObj76C_10E3C {
     virtual void v0();
     virtual void v4();
-    virtual void v8();
+    virtual s32 v8(s32, s32, s32, s32, s32, s32, s32, s32);
     virtual s32 v0C(s32, s32, s32, s32, s32, s32, s32, s32, bool);
-    virtual void v10();
+    virtual s32 v10();
     virtual void v14();
     virtual void v18();
     virtual void v1C(s32, s32);
@@ -9740,6 +9738,15 @@ struct Sub40_10E3C {
     s32 GetState() const { return state; }
     s32 GetFE8() const { return fE8; }
 };
+/* play state kept with a saved position; the same values as the player's own state field */
+enum PlayState_10E3C { PLAY_STATE_10E3C_PLAY = 0, PLAY_STATE_10E3C_PAUSE = 2 };
+/* where playback stopped, for resuming it (0x34 bytes) */
+struct SavedPlay_10E3C {
+    s32 title; /* 0x0 */
+    PlayState_10E3C state; /* 0x4 */
+    S40 param; /* 0x8, w[9] = position */
+    bool valid; /* 0x30 */
+};
 struct PlayObj10E3C {
     u8 pad0[0x40];
     Sub40_10E3C sub40;
@@ -9751,8 +9758,9 @@ struct PlayObj10E3C {
     VObj7AC_10E3C *v7ac;
     u8 pad7B0[0x8];
     volatile s32 f7B8;
-    u8 pad7BC[0x58];
-    u8 f814;
+    u8 pad7BC[0x28];
+    SavedPlay_10E3C saved;
+    s32 StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param);
     s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
 extern "C" s32 func_00012994(s32);
@@ -9762,6 +9770,128 @@ extern "C" void func_00021B08(void *);
 extern "C" s32 func_0002715C(s32, s32);
 extern "C" void func_00027090(void *, s32);
 extern "C" void func_000228E0(void *, s32);
+
+/* starts playback of a title at a position; startMode 3 resumes at the saved position */
+s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+    if (title == 0) {
+        return 1;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    /* case 3 stands before 1 and 2: reproduces the original source */
+    case 3:
+        if (self->saved.valid) {
+            param = self->saved.param;
+            title = self->saved.title;
+            pos = self->saved.param.w[9];
+            playMode = self->saved.state == PLAY_STATE_10E3C_PLAY;
+        }
+        self->saved.valid = false;
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (pos == -1) {
+        if (title != curTitle || curState == 3) {
+            pos = 0;
+        } else {
+            func_0001FFF4((struct O1FFF4 *) sub40, &pos);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        self->v76c->v10();
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v8(title, pos, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7]) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    }
+    return 0;
+}
 
 s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
@@ -9775,7 +9905,7 @@ s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode,
         func_00012994((s32) self);
         break;
     case 2:
-        self->f814 = 0;
+        self->saved.valid = false;
         break;
     }
     Sub40_10E3C *sub40 = &self->sub40;

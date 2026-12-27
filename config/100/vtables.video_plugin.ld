@@ -148,6 +148,7 @@ func_00018A64 = _ZN8Obj18908C1EPhiS0_ii;
 func_00018C14 = _ZN8Obj192007GetPropEPKiPv;
 func_00018EA8 = _ZN8Obj192007SetPropEPKiPK9PSJSValue;
 func_00019200 = _ZN8Obj192007DelPropEPKi;
+func_0001E584 = _ZN12PlayObj1E9DC11StartPlayAtEiiii3S40;
 func_0001E9DC = _ZN12PlayObj1E9DC9StartPlayEiiii3S40;
 func_0001EDBC = _ZN16ChapterSelf1EDBC11PrevChapterEv;
 func_0001EF3C = _ZN16ChapterSelf1EDBC11NextChapterEv;
