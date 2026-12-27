@@ -155,7 +155,34 @@ fail:
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAudioInputBlocking(u32 sampleCount, s32 freq, void *buf) {
+    s32 ret = audioInput(sampleCount, freq, buf);
+    if (ret < 0)
+        return ret;
+    if (!g_audio.inputIsWaiting) {
+        s32 oldIntr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 1;
+        sceKernelCpuResumeIntr(oldIntr);
+        do {
+            u32 oldK1 = pspShiftK1();
+            ret = sceKernelWaitEventFlag(g_audio.evFlagId[2], 2, 0x20, NULL, NULL);
+            setK1(oldK1);
+            if (ret < 0)
+                goto err;
+        } while (g_audio.inputCurSampleCnt != 0);
+        oldIntr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 0;
+        sceKernelCpuResumeIntr(oldIntr);
+    }
+    if (ret >= 0)
+        return sampleCount;
+err:
+    return ret;
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/audio_input", sceAudioInputBlocking);
 #endif
 
