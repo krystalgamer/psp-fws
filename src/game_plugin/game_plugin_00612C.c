@@ -89,8 +89,9 @@ VListItem *Class_00011F38::Find(s32 id)
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 union VListIterU_744C {
     VListNode *p;
     unsigned char b[4];
@@ -98,7 +99,9 @@ union VListIterU_744C {
 struct Poly744C {
     virtual ~Poly744C();
 };
+#endif
 
+#if FW_VERSION == 100
 void Class_00011F38::Reset() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
         Poly744C *p = (Poly744C *)((VListIterU_744C *)&it)->p->value;
@@ -110,9 +113,6 @@ void Class_00011F38::Reset() {
     unk0C = -1;
     unk04 = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/game_plugin_00612C", func_0000744C);
-#endif
 
 void Class_00011F38::CancelJobs()
 {

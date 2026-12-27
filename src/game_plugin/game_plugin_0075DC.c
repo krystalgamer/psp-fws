@@ -65,7 +65,7 @@ void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000076A0(void)
 {
     func_00006768();
@@ -81,7 +81,6 @@ void func_000076CC(void) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011F38);
-
 
 #if FW_VERSION == 100
 s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
@@ -128,45 +127,29 @@ s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     D_000116C8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(s32, paf::PhWidget *)) cb, a4, 0, arg);
     return D_000116C8;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006790);
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FE4);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FF4);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_0001100C);
-#endif
-#endif
 
-#if FW_VERSION == 100
-#if FW_VERSION != 100
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011034);
-#endif
-#endif
-
-#if FW_VERSION < 250
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011058);
-#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000076E8);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012038);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012050);
 #endif
 
@@ -216,10 +199,8 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011894);
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011914);
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110B8);
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -244,13 +225,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000124E8);
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012508);
 #endif
 
-#if FW_VERSION == 100
-#if FW_VERSION != 100
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110D8);
-#endif
-#endif
-
-#if FW_VERSION < 271
 #if FW_VERSION == 100
 s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
 {
@@ -281,16 +255,17 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     D_000116C8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(s32, paf::PhWidget *)) cb, a4, 0, arg);
     return D_000116C8;
 }
-#else
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007BFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00006B24(bool on, float t)
 {
     GameFadeIface *f = D_0001158C;
@@ -300,13 +275,7 @@ void func_00006B24(bool on, float t)
         f->unk2C(on, t);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
-#endif
-
-#if FW_VERSION < 201
 void func_00006B84(float t) {
     func_00006B24(false, t);
 }
@@ -343,8 +312,11 @@ void func_00006BE4(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* loads the image file `path` into a new surface */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path)
 {
     s32 ret;
@@ -443,8 +415,13 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00019BD0);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CCA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
-#elif FW_VERSION == 100
+#endif
+
+#if FW_VERSION < 201
 /* loads the image in `buf` into a new surface */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
 {
     paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
@@ -504,11 +481,13 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007AF4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00007ED0(paf::PhMenuList *list, void *arg, s32 item)
 {
     u8 work[0x10];
@@ -586,7 +565,7 @@ void func_000080FC(Class_00012158 *mgr)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008120(Class_00012158 *mgr)
 {
     mgr->view->PageOpen("main", 0, 0);

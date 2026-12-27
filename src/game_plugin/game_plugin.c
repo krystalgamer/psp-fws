@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
@@ -45,7 +45,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 void sceVshCommonUtil_5A3449D5(void *);
 s32 func_000078EC(s32);
@@ -114,7 +114,9 @@ struct PageCb015C {
     s32 unk60;
     s32 (*fn64)(void);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0000015C(s32 *out) {
     sceVshCommonUtil_5A3449D5(&D_000115CC);
     if (D_000115D4 != 0) {
