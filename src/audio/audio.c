@@ -81,6 +81,7 @@ INCLUDE_ASM("nonmatchings/audio", dmaUpdate);
 #define CLIP16(x) __builtin_allegrex_max(__builtin_allegrex_min(x, 0x7FFF), -0x8000)
 
 
+
 /* mixes 64 stereo samples of the 8 PCM channels into the half of the output buffer the DMA is not reading */
 s32 audioMixerThread(SceSize args, void *argp) {
     s32 mixBuf[128];

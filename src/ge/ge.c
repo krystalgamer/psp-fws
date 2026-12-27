@@ -149,6 +149,7 @@ s32 sceGeGetReg(s32 regId) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 /* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
+
 s32 sceGeGetReg(s32 regId) {
     u32 oldK1;
     s32 oldIntr;
@@ -1356,26 +1357,7 @@ s32 sceGeSetCallback(SceGeCallbackData *cb) {
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
-#if FW_VERSION == 103
-s32 func_000023F0(void) {
-    s32 i;
-
-    for (i = 0; i < 64; i++) {
-        g_AwQueue.lists[i].next = &g_AwQueue.lists[i + 1];
-        g_AwQueue.lists[i].prev = &g_AwQueue.lists[i - 1];
-    }
-    g_AwQueue.active_first = NULL;
-    g_AwQueue.free_first = &g_AwQueue.lists[0];
-    g_AwQueue.free_last = &g_AwQueue.lists[63];
-    g_AwQueue.lists[0].prev = NULL;
-    g_AwQueue.lists[63].next = NULL;
-    g_AwQueue.stackOff = 0;
-    g_AwQueue.drawingEvFlagId = sceKernelCreateEventFlag("SceGeQueue", 0x201, 2, NULL);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 _sceGeQueueInit(void) {
     s32 i;
 
@@ -1392,9 +1374,7 @@ s32 _sceGeQueueInit(void) {
     g_AwQueue.drawingEvFlagId = sceKernelCreateEventFlag("SceGeQueue", 0x201, 2, NULL);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 _sceGeQueueEnd(void) {
     sceKernelDeleteEventFlag(g_AwQueue.drawingEvFlagId);
     return 0;

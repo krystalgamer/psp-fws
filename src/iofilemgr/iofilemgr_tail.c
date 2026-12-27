@@ -722,9 +722,13 @@ s32 sceIoGetstat(const char *file, SceIoStat *stat) {
 s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
     return xx_stat(file, stat, bits, 0);
 }
+#endif
 
+#if FW_VERSION < 150
 /* 2.01+: moved after sceIoChstat, checks the user pointer itself and calls the devctl body */
+#endif
 
+#if FW_VERSION == 100
 s32 sceIoRename(const char *oldname, const char *newname) {
     SceIoIob *iob;
     SceIoDeviceEntry *dev1;

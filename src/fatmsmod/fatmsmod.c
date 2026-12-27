@@ -33,13 +33,16 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v152);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v151);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode);
 s32 func_0000152C(SceIoIob *iob, const char *name);
 s32 func_000022B8(SceIoIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata);
 s32 df_umount(SceIoIob *iob);
 
 /* fills in the driver record and its function table */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00007AEC(void) {
     memset(D_00019978, 0, 4); /* only the first word is cleared */
     memset(D_000199B8, 0, 4);
@@ -74,7 +77,9 @@ s32 func_00007AEC(void) {
     D_000199F8.df_cancel = func_00002B48;
     return 0;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00007AEC);
 #endif
 
@@ -150,7 +155,6 @@ s32 func_00000020(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 /* 2.01+ delete one driver instead of two */
-
 void func_000004B8(void) {
 #if FW_VERSION >= 201
     sceIoDelDrv((const char *)D_0002BD1C);
@@ -1407,7 +1411,7 @@ s32 prErr(s32 err) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern char D_00023BAC[];
 s32 stub_pf_errnum(void);
 
@@ -1551,7 +1555,9 @@ err_inval:
     free_heap(heapPriv, priv);
     return 0x80010016;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #endif
 
@@ -1715,8 +1721,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000CE4);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000E00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* seek in an open file (only 32-bit offsets) */
+
 SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence) {
     FatmsPrivate *priv;
     PfFile *fp;
@@ -1913,7 +1920,7 @@ char *func_00001A18(char *s) {
     return s + strlen(s) - 1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000152C(SceIoIob *iob, const char *name) {
     PfStat unused;
     SceUID heap;
@@ -1996,7 +2003,9 @@ s32 func_0000152C(SceIoIob *iob, const char *name) {
     priv->unk4 = 0;
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000152C);
 #endif
 
@@ -2489,6 +2498,7 @@ s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
 s32 func_00001F98() { /* no prototype: 1.50 func_00003908 passes arguments */
     return 0x80020325;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 mode) {
@@ -2557,9 +2567,10 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
     func_00003A34(0, 0x1020);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2568,7 +2579,6 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00002778);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00002874);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 df_umount(SceIoIob *iob) {
     s32 intr;
@@ -2596,11 +2606,13 @@ s32 df_umount(SceIoIob *iob) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/fatmsmod", df_umount);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u8 pad[0x16];
     u16 attr;
@@ -2641,7 +2653,9 @@ static inline s32 k1PtrOk(const void *p) {
     }
     return (s32)p >= 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000022B8(SceIoIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata) {
     s32 heapId;
     FatmsUidCb *uidCb;
@@ -2807,9 +2821,10 @@ s32 func_000022B8(SceIoIob *iob, const char *devname, s32 cmd, void *indata, u32
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000022B8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/fatmsmod", func_000022B8);
 #endif
 
 #if FW_VERSION >= 282

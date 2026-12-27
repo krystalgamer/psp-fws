@@ -3,8 +3,12 @@
 #include "k1.h"
 
 /* own object (1.00): its strings are not shared with the objects around it (the prx has 66 GCC idents) */
-#if FW_VERSION == 100
+
+#if FW_VERSION < 103
 /* sets the volume label: checks the name, then writes the entry over the old label or into the first free one (FAT32: extends the root directory) */
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000EC18(s8 drive, char *label) {
     FatDirEnt de;
     char name[12] = "           ";

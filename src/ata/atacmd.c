@@ -856,7 +856,7 @@ s32 func_00003378(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u3
 /* zero padding after the function name string */
 const char D_000050F4[4] = "";
 const char D_000050F8[4] = "";
-const char D_000050FC[4] = "";
+const char D_0000412C[4] = "";
 #endif
 
 #if FW_VERSION == 102

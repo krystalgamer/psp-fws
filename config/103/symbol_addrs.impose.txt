@@ -168,3 +168,5 @@ sceRtcGetCurrentClockLocalTime = 0x00004FA8; // type:func
 sceKernelRegisterSysEventHandler = 0x00004FB0; // type:func
 sceVaudioSetEffectType = 0x00004FC0; // type:func
 scePowerIsBatteryCharging = 0x00004F38; // type:func
+D_00005394 = 0x00005470;
+D_00005508 = 0x000055E4;

@@ -213,4 +213,3 @@ sceSysreg_driver_7BDF0556 = 0x000061E8; // type:func
 g_irqMissCount = 0x00006A44; // rom:0x6AC4
 g_notifyCb = 0x0000726C;
 g_notifyEvf = 0x000071E8;
-D_000069E0 = 0x00000040;

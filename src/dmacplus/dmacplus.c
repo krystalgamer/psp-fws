@@ -411,7 +411,7 @@ s32 sceDmacplusLcdcResume(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcResume);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline s32 lcdcIsValidSeg(u32 addr) {
     return (0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1;
 }
@@ -429,7 +429,7 @@ static inline s32 lcdcIsScratchpad(u32 addr) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 static inline s32 lcdcIsValidSeg(u32 addr) {
     return (0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1;
 }
@@ -643,13 +643,13 @@ s32 func_00000D18(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline u32 avcAddr(u32 addr) {
     return __builtin_allegrex_ins(((addr >> 31) ^ 1) << 30, addr, 0, 29);
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 static inline u32 avcAddr(u32 addr) {
     return __builtin_allegrex_ins(((addr >> 31) ^ 1) << 30, addr, 0, 29);
 }
@@ -912,7 +912,7 @@ s32 sceDmacplusAvcResume(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcResume);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     u16 unk00;
     u16 unk02;

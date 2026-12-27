@@ -229,7 +229,22 @@ void sceClockgenLeptonClkDisable(void) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/clockgen", func_0000047C);
+/* sysevent handler */
+s32 func_0000047C(s32 ev) {
+    switch (ev) {
+    case 0x400:
+        break;
+    case 0x100000:
+        func_000006C0(1, (u8)((volatile ClockgenContext *)&D_00000930)->curReg[1]);
+        func_000006C0(2, (u8)((volatile ClockgenContext *)&D_00000930)->curReg[2]);
+        sceKernelSignalSema(D_00000930.mutex, 1);
+        break;
+    case 0x10000:
+        sceKernelPollSema(D_00000930.mutex, 1);
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

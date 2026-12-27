@@ -98,3 +98,5 @@ sceKernelCreateThread = 0x00002A4C; // type:func
 sceKernelStartThread = 0x00002A54; // type:func
 sceKernelDcacheWritebackInvalidateRange = 0x00002A6C; // type:func
 sceKernelRegisterSysEventHandler = 0x00002AB4; // type:func
+D_00002F38 = 0x00002FB8;
+D_00002F48 = 0x00002FC8;

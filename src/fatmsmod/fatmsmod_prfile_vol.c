@@ -100,8 +100,13 @@ s32 func_00018570(s8 drive) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 /* mkdir: creates the directory, writes its "." and ".." entries, then enters it in the parent */
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000DCF4(const char *path) {
     s8 kind;
     char pathBuf[0x104];
@@ -285,7 +290,6 @@ err_unlock:
     func_0000B650();
     return -1;
 }
-
 
 s32 func_0000E318(PfDrive **drives) {
     s32 i;
@@ -541,5 +545,4 @@ s32 func_0000E5F8(const char *path) {
     func_0000B650();
     return ret;
 }
-
 #endif

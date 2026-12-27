@@ -302,7 +302,9 @@ void func_0000024C(void) {
     InputDevice_PspPad_SetKeyAssign(D_00008904->buttonSwap != 0);
     InputDevice_PspPad_SetDigitalHandler(func_0000010C);
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 #endif
 
@@ -523,11 +525,13 @@ void func_000006D4(paf::View *view) {
     }
     }
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000006D4);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 103
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006FF0);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007004);
@@ -547,19 +551,19 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00007098);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070A8);
 #endif
 
-#if (FW_VERSION > 100 && FW_VERSION < 103) || FW_VERSION == 150
+#if FW_VERSION == 102 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070B4);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 103
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070DC);
 #endif
 
-#if (FW_VERSION > 100 && FW_VERSION < 103) || FW_VERSION == 150
+#if FW_VERSION == 102 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000070F0);
 #endif
 
-#if (FW_VERSION > 100 && FW_VERSION < 103) || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007108);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007134);
@@ -577,8 +581,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline void BindPlugin(const char *name) {
     paf::View *view = (paf::View *) paf::View::Find(name);
 
@@ -594,7 +597,9 @@ static inline void BindPlugin(const char *name) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00000D68(void) {
     D_00008908_v100 = 1;
     switch (D_00008900) {
@@ -617,10 +622,13 @@ void func_00000D68(void) {
         break;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000D68);
 #endif
 
+#if FW_VERSION < 282
 void func_00000E78(void) {
     func_00006BC4();
 }

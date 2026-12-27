@@ -1070,9 +1070,9 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_000032D0);
 
 INCLUDE_RODATA("nonmatchings/libupdown", D_000032E0);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_000018D8);
+INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001BCC);
+INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DB8);
 

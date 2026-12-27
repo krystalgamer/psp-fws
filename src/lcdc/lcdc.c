@@ -23,9 +23,7 @@ INCLUDE_RODATA("nonmatchings/lcdc", D_00000ED8);
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInit);
-#endif
-
-#if FW_VERSION < 103
+#else
 typedef struct {
     s32 mode;
     u8 clkA;
@@ -45,7 +43,9 @@ typedef struct {
     s32 pixelFormat;
     SceLcdcMode100 cur;
 } SceLcdc100;
+#endif
 
+#if FW_VERSION < 150
 s32 sceLcdcResume(void) {
     SceLcdc100 *p = (SceLcdc100 *)&D_00000C70;
 
@@ -247,7 +247,41 @@ s32 module_start(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/lcdc", module_start);
+/* 1.02+: the display is already on, the current mode is read back from the hardware */
+s32 module_start(void) {
+    SceLcdc100 *p = (SceLcdc100 *)&D_00000C70;
+
+    D_00000C70.enabled = 1;
+    D_00000C70.unk4 = 0;
+    D_00000C70.unk8 = 0;
+    D_00000C70.unkC = 0;
+    D_00000C70.unk10 = 0;
+    D_00000C70.unk14 = 0;
+    D_00000C70.w18 = 0;
+    D_00000C70.unk1C = 0;
+    D_00000C70.unk20 = 0;
+    D_00000C70.w24 = 0;
+    D_00000C70.w28 = 0;
+    sceSysregLcdcClkEnable();
+    sceSysregLcdcIoEnable();
+    p->cur.unk6 = *(volatile u32 *)0xBE140004;
+    p->pixelFormat = *(volatile u32 *)0xBE140008;
+    p->cur.h1 = *(volatile u32 *)0xBE140010;
+    p->cur.h0 = *(volatile u32 *)0xBE140014;
+    p->cur.h2 = *(volatile u32 *)0xBE140018;
+    p->cur.width = *(volatile u32 *)0xBE14001C;
+    p->cur.v1 = *(volatile u32 *)0xBE140020;
+    p->cur.v0 = *(volatile u32 *)0xBE140024;
+    p->cur.v2 = *(volatile u32 *)0xBE140028;
+    p->cur.height = *(volatile u32 *)0xBE14002C;
+    p->cur.height = *(volatile u32 *)0xBE140040 * 2 + *(volatile u32 *)0xBE14004C;
+    p->cur.width = *(volatile u32 *)0xBE140044 * 2 + *(volatile u32 *)0xBE140048;
+    p->width = *(volatile u32 *)0xBE140048;
+    p->height = *(volatile u32 *)0xBE14004C;
+    *(volatile u32 *)0xBE140000 |= 3;
+    sceKernelRegisterSysEventHandler(&D_00000C30);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 271
@@ -289,7 +323,40 @@ s32 sceLcdcInit(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInit);
+s32 sceLcdcInit(void) {
+    SceLcdc100 *p = (SceLcdc100 *)&D_00000C70;
+
+    D_00000C70.enabled = 1;
+    D_00000C70.unk4 = 0;
+    D_00000C70.unk8 = 0;
+    D_00000C70.unkC = 0;
+    D_00000C70.unk10 = 0;
+    D_00000C70.unk14 = 0;
+    D_00000C70.w18 = 0;
+    D_00000C70.unk1C = 0;
+    D_00000C70.unk20 = 0;
+    D_00000C70.w24 = 0;
+    D_00000C70.w28 = 0;
+    sceSysregLcdcClkEnable();
+    sceSysregLcdcIoEnable();
+    p->cur.unk6 = *(volatile u32 *)0xBE140004;
+    p->pixelFormat = *(volatile u32 *)0xBE140008;
+    p->cur.h1 = *(volatile u32 *)0xBE140010;
+    p->cur.h0 = *(volatile u32 *)0xBE140014;
+    p->cur.h2 = *(volatile u32 *)0xBE140018;
+    p->cur.width = *(volatile u32 *)0xBE14001C;
+    p->cur.v1 = *(volatile u32 *)0xBE140020;
+    p->cur.v0 = *(volatile u32 *)0xBE140024;
+    p->cur.v2 = *(volatile u32 *)0xBE140028;
+    p->cur.height = *(volatile u32 *)0xBE14002C;
+    p->cur.height = *(volatile u32 *)0xBE140040 * 2 + *(volatile u32 *)0xBE14004C;
+    p->cur.width = *(volatile u32 *)0xBE140044 * 2 + *(volatile u32 *)0xBE140048;
+    p->width = *(volatile u32 *)0xBE140048;
+    p->height = *(volatile u32 *)0xBE14004C;
+    *(volatile u32 *)0xBE140000 |= 3;
+    sceKernelRegisterSysEventHandler(&D_00000C30);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -398,7 +465,7 @@ float sceLcdcGetPixelClockFreq(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetPixelClockFreq);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline float lcdc_get_pclk(void) {
     float r;
 
@@ -422,7 +489,7 @@ static inline float lcdc_get_pclk(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline float lcdc_get_pclk(void) {
     float r;
 
