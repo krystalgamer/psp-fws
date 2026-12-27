@@ -87,6 +87,57 @@ s32 module_start(SceSize args, void *argp) {
     }
     return 1;
 }
+#elif FW_VERSION < 150
+s32 module_start(SceSize args, void *argp) {
+    u32 apitype;
+    char *filename;
+    s32 mode = 0;
+    s32 ret;
+
+    sceLfatfsWaitReady();
+    apitype = sceKernelInitApitype();
+    filename = sceKernelInitFileName();
+
+    switch (apitype) {
+    case 0x110:
+    case 0x120:
+    case 0x121:
+#if FW_VERSION >= 103
+    case 0x122:
+#endif
+        if (filename != NULL && strncmp(filename, "disc", 4) == 0)
+            mode = 1;
+        break;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        if (filename != NULL && strncmp(filename, "ms", 2) == 0)
+            mode = 2;
+        break;
+    }
+
+    if (mode == 1) {
+        ret = func_00000124();
+    } else if (mode == 2) {
+        ret = func_00000298();
+    } else {
+        return 1;
+    }
+
+    if (ret < 0) {
+        SceUID chunk = sceKernelGetChunk(0);
+        SceMediaSyncParam *param;
+        if (chunk != 0) {
+            param = sceKernelGetBlockHeadAddr(chunk);
+            param->err = ret;
+        } else {
+            param = &D_00000984.param;
+            param->size = 0x20;
+            param->err = ret;
+        }
+    }
+    return 1;
+}
 #else
 INCLUDE_ASM("nonmatchings/mediasync", module_start);
 #endif
@@ -465,7 +516,48 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00005D78);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_00000298(void) {
+    SceUID cb;
+    SceUID cb1;
+    u32 outBits;
+    u32 timeout;
+    SceUID cb2;
+    s32 ret;
+    s32 res;
+
+    timeout = 10000000;
+    D_00000984.evf = sceKernelCreateEventFlag("SceMediaSyncEvMs", 0, 0, 0);
+    if (D_00000984.evf < 0) {
+        Kprintf(D_000008D4, "WaitMs", ret);
+        goto del_evf;
+    }
+    cb = sceKernelCreateCallback("SceMediaSyncMs", func_000004DC, NULL);
+    cb1 = cb;
+    ret = sceIoDevctl("fatms0:", 0x2415821, &cb1, 4, NULL, 0);
+    if (ret < 0) {
+        Kprintf(D_00000894, "WaitMs", ret);
+    } else {
+        ret = sceKernelWaitEventFlagCB(D_00000984.evf, 1, 0x11, &outBits, &timeout);
+        if (ret >= 0 && D_00000984.msEvent != 1)
+            ret = 10000000;
+    }
+    cb2 = cb;
+    res = sceIoDevctl("fatms0:", 0x2415822, &cb2, 4, NULL, 0);
+    if (res < 0)
+        Kprintf(D_00006E10, "WaitMs", res);
+    res = sceKernelDeleteCallback(cb);
+    if (res < 0)
+        Kprintf("mediasync.c:%s:sceKernelDeleteCallback failed 0x%08x\n", "WaitMs", res);
+del_evf:
+    res = sceKernelDeleteEventFlag(D_00000984.evf);
+    if (res < 0)
+        Kprintf(D_00006E38, "WaitMs", res);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mediasync", func_00000298);
+#endif
 
 s32 func_00000454(s32 stat) {
     if (stat & 2)
@@ -486,7 +578,13 @@ s32 func_00000454(s32 stat) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediasync", func_000004DC);
+s32 func_000004DC(s32 count, s32 event) {
+    D_00000984.msEvent = event;
+    if (event != 1)
+        Kprintf("mediasync.c:%s:EVENT, arg=0x%08x\n", "MsCallback", event);
+    sceKernelSetEventFlag(D_00000984.evf, 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
