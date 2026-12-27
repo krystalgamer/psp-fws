@@ -108,6 +108,9 @@ typedef struct {
     u32 unkC;
     void *unk10;
     u32 unk14;
+#if FW_VERSION != 100
+    u32 unk18;
+#endif
 } SceVshChunk;
 
 typedef struct {
