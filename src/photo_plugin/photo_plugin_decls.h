@@ -1026,7 +1026,7 @@ public:
     s32 unk2C;
     s32 unk30;
     s32 unk34;
-    s32 unk38;
+    void *unk38;                /* the scan job (NULL: none) */
 };
 #endif
 
@@ -2032,6 +2032,7 @@ typedef char chk_Class_00024FE0[(sizeof(Class_00024FE0) == 0x54) ? 1 : -1];
 class Class_00023FE0_v100 : public Class_00024FE0 {
 public:
     Class_00023FE0_v100(Class_00024FE0 *c, s32 x);
+    Class_00023FE0_v100(Str_0000389C path, s32 x) : Class_00024FE0(Str_0000389C((const char *) 0), x), child(0), name(path) {}
     virtual ~Class_00023FE0_v100();
     Class_00024FE0 *child;      /* +0x54 */
     Str_0000389C name;          /* +0x58 */
@@ -3906,6 +3907,7 @@ extern void *D_00024738;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern char D_00024E80[];
+extern char D_00024E88[];
 extern M2C_UNK D_00024E8C;
 extern char D_00024E98[];
 extern s32 D_00024EC8;

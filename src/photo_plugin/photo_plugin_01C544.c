@@ -234,6 +234,11 @@ s32 func_0001E80C(void) {
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
 
+/* the scan runs in a job (NULL: none) that can be canceled */
+static inline bool PhJobCanceled(void *job) {
+    return job != NULL && Job_isCanceled(job) != 0;
+}
+
 struct PhScanCtx {
     u8 unk0[0x1C];
     Str_0000389C path;
@@ -249,7 +254,7 @@ void PhScanCtx::Scan() {
     PhRootDir *root = new PhRootDir(self->path);
     PhDcimDir *dcim = root->dcim;
 
-    if (self->job != NULL && Job_isCanceled(self->job) != 0) {
+    if (PhJobCanceled(self->job)) {
         delete dcim;
         delete root;
         return;
@@ -259,7 +264,7 @@ void PhScanCtx::Scan() {
     for (u32 i = 0; i < folders.Size(); i++) {
         Arr_0001F994 files(folders.At(i)->files);
         for (u32 j = 0; j < files.Size(); j++) {
-            if (__builtin_expect(self->job != NULL, 1) && Job_isCanceled(self->job) != 0) {
+            if (PhJobCanceled(self->job)) {
                 delete dcim;
                 delete root;
                 return;

@@ -2522,7 +2522,74 @@ Class_00024F70::~Class_00024F70() {
     this->items2.Clear();
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019BC0);
+static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
+    Str_0000389C r(a);
+    return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
+}
+
+static inline Str_0000389C PhStrCat(const Str_0000389C &a, const Str_0000389C &b) {
+    return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
+}
+
+static inline bool operator==(const Str_0000389C &a, const char *b) {
+    return PhStrEq(a.buf, b);
+}
+
+static inline bool operator!=(const Str_0000389C &a, const char *b) {
+    return !(a == b);
+}
+
+/* the scan runs in a job (NULL: none) that can be canceled */
+static inline bool PhJobCanceled(void *job) {
+    return job != NULL && Job_isCanceled(job) != 0;
+}
+
+extern Str_0000389C D_000248DC;     /* the photo folder below the root path */
+
+/* list the photo folder: first its subfolders, then its JPG files */
+void Class_00024F70::ScanDir() {
+    PhIoDirent dent;
+    PhIoStat st;
+    PhIoDirent *pd = &dent;
+    Str_0000389C dir = PhStrCat(Str_0000389C(name2), D_000248DC);
+    u8 priv[0x110];
+    s32 fd;
+
+    dent.d_private = priv;
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            Str_0000389C name(pd->d_name);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PhJobCanceled(unk38)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x1000) != 0 && name != D_00023F40 && name != D_00024E88) {
+                items.PushBack((s32) new Class_00024EF0(full, (s32) this));
+            }
+        }
+        sceIoDclose(fd);
+    }
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            Str_0000389C name(pd->d_name);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PhJobCanceled(unk38)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x2000) != 0 && sce_paf_private_strncmp(pd->d_name + name.len - 3, D_00023F44, 3) == 0) {
+                items2.PushBack((s32) new Class_00023FE0_v100(full, (s32) this));
+            }
+        }
+        sceIoDclose(fd);
+    }
+    unk28 = 2;
+}
 
 s32 func_0001C51C(PhTwoLists *o, u32 i) {
     if (i < o->Count()) {
