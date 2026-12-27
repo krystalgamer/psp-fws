@@ -494,8 +494,14 @@ void scePower_D6D016EF(s32 arg0);
 void scePower_driver_545A7F3C(s32 arg0, s32 arg1, s32 arg2);
 s32 scePower_driver_680860E3(void);
 void scePower_driver_A4E93389(s32 arg0, s32 arg1, s32 arg2);
+extern const float D_000040A0;
+extern const float D_000040A4;
 s32 scePower_driver_CA3D34C1(s32 arg0);
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 scePower_driver_D6D016EF(s32 arg0);
+#else
 void scePower_driver_D6D016EF(s32 arg0);
+#endif
 void scePower_driver_EBD177D6(s32 arg0, s32 arg1, s32 arg2);
 s32 scePower_driver_F06B96D4(s32 arg0);
 u32 sceSysconIsLowBattery(void);

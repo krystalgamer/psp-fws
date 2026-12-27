@@ -40,7 +40,38 @@ s32 _scePowerFreqInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 _scePowerFreqInit(void) {
+    u32 fuse;
+
+    memset(&g_PowerFreq, 0, sizeof(ScePowerFrequency));
+    g_PowerFreq.scBusClockLowerLimit = 37;
+    g_PowerFreq.scBusClockUpperLimit = 166;
+    g_PowerFreq.scCpuClockLowerLimit = 1;
+    g_PowerFreq.scCpuClockUpperLimit = 333;
+    g_PowerFreq.pllClockFrequencyInt = 222;
+    g_PowerFreq.pllClockFrequencyFloat = D_000040A0;
+    g_PowerFreq.pllClockLowerLimit = 1;
+    g_PowerFreq.pllClockUpperLimit = 333;
+    g_PowerFreq.cpuClockFrequencyInt = 222;
+    g_PowerFreq.cpuClockFrequencyFloat = D_000040A0;
+    g_PowerFreq.busClockFrequencyInt = 111;
+    g_PowerFreq.busClockFrequencyFloat = D_000040A4;
+    g_PowerFreq.pllOutSelect = 3;
+    g_PowerFreq.isTachyonMaxVoltage = 0;
+    if (sceSysregGetTachyonVersion() < 0x140000) {
+        g_PowerFreq.tachyonDefaultVoltage = 0x400;
+        g_PowerFreq.tachyonMaxVoltage = 0;
+    } else {
+        fuse = sceSysregGetFuseConfig();
+        g_PowerFreq.tachyonMaxVoltage = ~fuse & 0x700;
+        g_PowerFreq.tachyonDefaultVoltage = 0xB00 - ((fuse & 0x3800) >> 3);
+    }
+    scePowerSetGeEdramRefreshMode(1);
+    g_PowerFreq.semaId = sceKernelCreateSema("ScePowerClock", 1, 1, 1, NULL);
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/power_freq", _scePowerFreqInit);
 #endif
 
@@ -182,7 +213,7 @@ INCLUDE_RODATA("nonmatchings/power_freq", D_00006244);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/power_freq", func_000032EC);
-#elif FW_VERSION == 100
+#elif FW_VERSION < 150
 s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     u32 pllSelect;
     u32 oldK1;
@@ -274,7 +305,11 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
         setK1(oldK1);
         return ret;
     }
+#if FW_VERSION == 100
     scePower_driver_CA3D34C1(0);
+#else
+    scePower_driver_D6D016EF(0);
+#endif
     if ((u32)g_PowerFreq.pllOutSelect != pllSelect) {
         param[0] = 8;
         param[1] = pllFreq;
@@ -283,7 +318,11 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
         ret = sceKernelSysEventDispatch(0x1000000, 0x1000000, "query", param, &result, 1, &breakHandler);
         if (ret < 0) {
             sceKernelSysEventDispatch(0x1000000, 0x1000001, "cancel", param, NULL, 0, NULL);
+#if FW_VERSION == 100
             scePowerUnlockForKernel(0);
+#else
+            scePower_driver_CA3D34C1(0);
+#endif
             sceKernelSignalSema(g_PowerFreq.semaId, 1);
             setK1(oldK1);
             return ret;
@@ -299,7 +338,12 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
         sceKernelSysEventDispatch(0x1000000, 0x1000010, "phase0", param, NULL, 0, NULL);
         sceDdrChangePllClock(pllSelect);
         g_PowerFreq.pllOutSelect = pllSelect;
+#if FW_VERSION == 100
         g_PowerFreq.pllClockFrequencyInt = sceSysregPllGetFrequency();
+#else
+        g_PowerFreq.pllClockFrequencyFloat = sceSysregPllGetFrequency();
+        g_PowerFreq.pllClockFrequencyInt = g_PowerFreq.pllClockFrequencyFloat;
+#endif
         sceKernelSysEventDispatch(0x1000000, 0x1000011, "phase1", param, NULL, 0, NULL);
         sceKernelCpuResumeIntr(intr);
         sceKernelSysEventDispatch(0x1000000, 0x1000020, "end", param, NULL, 0, NULL);
@@ -310,7 +354,12 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     }
     if ((s32)(pllSelect / 2) == busFreq) {
         sceClkcSetBusGear(511, 511);
+#if FW_VERSION == 100
         g_PowerFreq.busClockFrequencyInt = sceClkcGetBusFrequency();
+#else
+        g_PowerFreq.busClockFrequencyFloat = sceClkcGetBusFrequency();
+        g_PowerFreq.busClockFrequencyInt = g_PowerFreq.busClockFrequencyFloat;
+#endif
         scePowerSetGeEdramRefreshMode(scePowerGetGeEdramRefreshMode());
         ops = (s32 (**)(void))sceKernelSm1ReferOperations();
         if (ops != NULL) {
@@ -320,7 +369,11 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
         scePowerSetBusClockFrequency(busFreq);
     }
     scePowerSetCpuClockFrequency(cpuFreq);
+#if FW_VERSION == 100
     scePowerUnlockForKernel(0);
+#else
+    scePower_driver_CA3D34C1(0);
+#endif
     sceKernelSignalSema(g_PowerFreq.semaId, 1);
     setK1(oldK1);
     return 0;
@@ -1146,7 +1199,26 @@ INCLUDE_ASM("nonmatchings/power_freq", scePowerBatteryEnableUsbCharging);
 INCLUDE_ASM("nonmatchings/power_freq", scePowerBatteryDisableUsbCharging);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 scePowerGetBatteryChargingStatus(void) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (g_Battery.batteryAvailabilityStatus == 0) {
+        ret = 0x802B0100;
+    } else if (g_Battery.batteryAvailabilityStatus == 1) {
+        ret = 0x802B0101;
+    } else if (!sceSysconIsAcSupplied()) {
+        ret = 0;
+    } else if (g_Battery.batteryForbidChargingNetCounter != 0) {
+        ret = 2;
+    } else {
+        ret = __builtin_allegrex_ext(g_Battery.powerSupplyStatus, 7, 1);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION > 103
 INCLUDE_ASM("nonmatchings/power_freq", scePowerGetBatteryChargingStatus);
 #endif
 

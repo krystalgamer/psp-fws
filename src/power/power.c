@@ -193,7 +193,16 @@ INCLUDE_ASM("nonmatchings/power", func_00000994);
 INCLUDE_ASM("nonmatchings/power", func_00000A3C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 scePowerGetBacklightMaximum(void) {
+    s32 max = scePowerIsPowerOnline() ? 4 : 3;
+    if (g_Power.backlightMaximumWlanActive != 0 && g_Power.wlanActivity != 0) {
+        if (max > g_Power.backlightMaximumWlanActive)
+            max = g_Power.backlightMaximumWlanActive;
+    }
+    return max;
+}
+#elif FW_VERSION > 103
 INCLUDE_ASM("nonmatchings/power", scePowerGetBacklightMaximum);
 #endif
 
@@ -603,7 +612,7 @@ INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 s32 _scePowerOffThread(SceSize args, void *argp) {
     u32 outBits;
     u32 timeout;
@@ -650,6 +659,9 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
         g_PowerSwitch.powerLockForUserShouldForceWait = 1;
         sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x40000);
         sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x20000);
+#if FW_VERSION >= 102
+        if (!g_PowerSwitch.isRebootPowerLockExist) {
+#endif
         if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
             g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
             _scePowerSuspendOperation(0);
@@ -663,11 +675,20 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
             }
             g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
             g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
+#if FW_VERSION == 100
             _scePowerNotifyCallback(0, 0, 0x40000);
+#endif
         }
+#if FW_VERSION >= 102
+        }
+#endif
         sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x20000);
         sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
+#if FW_VERSION >= 102
+        g_PowerSwitchV.powerLockForUserShouldForceWait = 0;
+#else
         g_PowerSwitch.powerLockForUserShouldForceWait = 0;
+#endif
     }
     return 0;
 }
@@ -1042,7 +1063,17 @@ s32 scePowerGetPowerSwMode(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/power", scePowerRebootStart);
+s32 scePowerRebootStart(void) {
+    s32 intr;
+
+    g_PowerSwitch.isRebootPowerLockExist = 1;
+    scePowerWaitRequestCompletion();
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x10000);
+    sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1095,9 +1126,15 @@ void scePower_D6D016EF(s32 arg0) {
     setK1(temp_s0);
 }
 
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 scePower_driver_D6D016EF(s32 arg0) {
+    return _scePowerLock(arg0, 0);
+}
+#else
 void scePower_driver_D6D016EF(s32 arg0) {
     _scePowerLock(arg0, 0);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1277,10 +1314,67 @@ s32 scePowerSetWakeupCondition(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerLock);
 
 INCLUDE_ASM("nonmatchings/power", _scePowerUnlock);
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 _scePowerLock(s32 lockType, s32 isUserLock) {
+    s32 intr;
+    u32 forceWait;
+    s32 ret;
+
+    if (lockType != 0)
+        return 0x80000107;
+    if (g_PowerSwitch.isRebootPowerLockExist != 0)
+        return 0;
+    intr = sceKernelCpuSuspendIntr();
+    forceWait = g_PowerSwitch.powerLockForUserShouldForceWait;
+    if (forceWait == 0 && g_PowerSwitch.numPowerLocksUser == 0 && g_PowerSwitch.numPowerLocksKernel == 0) {
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x10000);
+    }
+    if (isUserLock) {
+        g_PowerSwitch.numPowerLocksUser++;
+        sceKernelCpuResumeIntr(intr);
+        if (forceWait != 0) {
+            ret = sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x40000, 1, NULL, NULL);
+        } else {
+            ret = 0;
+        }
+    } else {
+        g_PowerSwitch.numPowerLocksKernel++;
+        sceKernelCpuResumeIntr(intr);
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 _scePowerUnlock(s32 lockType, s32 isUserLock) {
+    s32 intr;
+    s32 count;
+
+    if (g_PowerSwitch.isRebootPowerLockExist != 0)
+        return 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (isUserLock) {
+        count = g_PowerSwitch.numPowerLocksUser;
+        if (count > 0) {
+            g_PowerSwitch.numPowerLocksUser = --count;
+        }
+    } else {
+        count = g_PowerSwitch.numPowerLocksKernel;
+        if (count > 0) {
+            g_PowerSwitch.numPowerLocksKernel = --count;
+        }
+    }
+    if (g_PowerSwitch.powerLockForUserShouldForceWait == 0 && g_PowerSwitch.numPowerLocksUser == 0 && g_PowerSwitch.numPowerLocksKernel == 0) {
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x10000);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return count;
+}
 #endif
 
 #if FW_VERSION == 100
