@@ -19,9 +19,7 @@ struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
-#endif
 
-#if FW_VERSION == 100
 SuMem_00012980::~SuMem_00012980() {
     if (this->data != 0) {
         s32 i = this->count - 1;
@@ -35,13 +33,7 @@ SuMem_00012980::~SuMem_00012980() {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14SuMem_00012980D1Ev);
-#endif
-
-#if FW_VERSION < 201
 SuMem_00012A5C::SuMem_00012A5C(const VAlloc_00012A5C &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
@@ -400,13 +392,7 @@ Class_00025160::Class_00025160(s32 owner) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14Class_00025160C2Ei);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C390);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14Class_00025160C2Ei);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C390);
@@ -519,26 +505,14 @@ void func_0000BA5C(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C560);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 Class_00025148::Class_00025148(s32 owner) : Class_00025160(owner) {
     Init();
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14Class_00025148C1Ei);
-#endif
-
-#if FW_VERSION < 201
 Class_00025148::~Class_00025148() {
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C658);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void Class_00025148::Init() {
     unk18 = 0;
     unk1C = 0;

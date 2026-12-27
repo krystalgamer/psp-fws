@@ -1610,22 +1610,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F50);
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F60);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002C684);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B2E8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B36C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D0Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B524);
 #endif
 
 #if FW_VERSION == 150
@@ -1640,22 +1624,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F50);
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F60);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002C684);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B2E8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B36C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D0Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B524);
 #endif
 
 #if FW_VERSION == 103
@@ -1670,22 +1638,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F50);
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F60);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002C684);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B2E8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B36C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", _ZN14Class_00043F98D0Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B524);
 #endif
 
 #if FW_VERSION == 100

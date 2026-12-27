@@ -500,7 +500,7 @@ void func_000121F0(VArr121F0 *a, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00025138::Class_00025138(s32 arg1) {
     unk4 = arg1;
     unk38 = 0;
@@ -508,11 +508,11 @@ Class_00025138::Class_00025138(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A6A4);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012268);
 #endif
 

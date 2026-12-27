@@ -946,16 +946,16 @@ VWStr &VWStr::operator=(const VWStr &o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_0001F908::Class_0001F908() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C5C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C8C);
 #endif
 
@@ -1238,9 +1238,7 @@ s32 func_000064D0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out) {
     *out = r - q;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000065A0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
     u32 v = 0;
     u32 c = 0;
@@ -1257,13 +1255,7 @@ s32 func_000065A0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
     *out = (m + n - 1) / n - c;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000065A0);
-#endif
-
-#if FW_VERSION < 150
 s32 func_00006650(void *a, s32 *b, s32 c) {
     s32 r = 0x80103008;
     if (b) {
@@ -2224,7 +2216,7 @@ void SuC7B0Self::LoadIcon(SuC7B0Item *item) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     SuPageCtx *q;
     paf::PhXmList *p;
@@ -2256,7 +2248,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
 #endif
 

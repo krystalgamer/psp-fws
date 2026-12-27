@@ -305,14 +305,14 @@ s32 func_0000EDB8(SdPreviewLoader *o) {
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EDB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00025348::Class_00025348() : unk18(0) {
     func_0000F298((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EEA8);
 #endif
 
@@ -320,9 +320,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EEA8);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000161D4);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016390);
+#endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000163E0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0001644C);
@@ -342,7 +344,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D2Ev);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00025348::~Class_00025348() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
         UnkPolyObj *p = (UnkPolyObj *) *it;
@@ -359,7 +361,7 @@ Class_00025348::~Class_00025348() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D2Ev);
 #endif
 
@@ -371,7 +373,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D1Ev);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D1Ev);
 #endif
 
@@ -383,7 +385,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D0Ev);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D0Ev);
 #endif
 
