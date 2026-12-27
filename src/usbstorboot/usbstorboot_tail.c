@@ -4,7 +4,7 @@
 #include "k1.h"
 #include "usbstorboot_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 sceUsbstorBootGetDataSize(u32 *size)
 {
     u32 k1 = shiftK1();

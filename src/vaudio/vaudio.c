@@ -7,7 +7,7 @@
 #include "k1.h"
 #include "vaudio_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 static inline int k1BufBad(const void *buf, s32 size) {
     if (!k1IsUserMode())
         return 0;
@@ -80,7 +80,7 @@ s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     return ret;
 }
 #else
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     u32 oldK1 = shiftK1();
     s32 bytes = D_00000990.samples * D_00000990.channels * 2;
@@ -104,7 +104,7 @@ s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
     outbuf = (u8 *)D_00000990.work + ((s8)D_00000990.unk11 << 13);
 
     if (D_00000990.effect != 0) {
-#if FW_VERSION == 150
+#if FW_VERSION >= 150
         ret = scePEQ_ED13C3B5((u8 *)D_00000990.work + 0x4000, buf, outbuf);
 #else
         ret = scePeqProc((u8 *)D_00000990.work + 0x4000, buf, outbuf);
@@ -248,7 +248,7 @@ s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
     u32 oldK1;
     s32 ret;
@@ -287,7 +287,7 @@ s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 310
+#if FW_VERSION > 152 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChReserve);
 #endif
 

@@ -2,13 +2,13 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102]: -O2 -frename-registers -mulsw -mext */
-/* cflags[103,150,151,152,201,250,260]: -O2 -frename-registers -mulsw */
+/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw -mext */
+/* cflags[151,152,201,250,260]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION <= 102
+#if FW_VERSION <= 150
 s32 func_00000360(s32, void *);
 
 s32 sceSysconInit(void) {
@@ -25,7 +25,11 @@ s32 sceSysconInit(void) {
     spi->unk4 = 4;
     spi->unk14 = 0;
     spi->unk24 = 0;
+#if FW_VERSION >= 103
+    memset(&D_00004600, 0, 0x130);
+#else
     memset(&D_00004600, 0, 0x128);
+#endif
     D_00004600.busy = 0;
     D_00004600.unk38 = 0xFF;
     D_00004600.unk39 = 0xFF;
@@ -74,7 +78,7 @@ s32 sceSysconInit(void) {
 INCLUDE_ASM("nonmatchings/syscon", sceSysconInit);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION > 150
 #if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", func_00000204);
 #endif

@@ -14,7 +14,26 @@
 /* 2.70+: nonzero if the caller is a user and p is a kernel address */
 #define K1_BAD_ADDR(p) ((-k1IsUserMode() & (u32)(p)) >> 31)
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
+#if FW_VERSION == 152
+s32 func_00001E10(pspTime *date, s64 time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && (s32)date < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    tick = time * 1000000 + 62135596800000000ULL;
+    sceRtcSetTick(date, &tick);
+    setK1(oldK1);
+    return 0;
+}
+
+s32 sceRtcSetTime_t(pspTime *date, u32 time) {
+    return func_00001E10(date, time);
+}
+#else
 s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     u64 tick;
     u32 oldK1 = shiftK1();
@@ -28,6 +47,7 @@ s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     setK1(oldK1);
     return 0;
 }
+#endif
 
 s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
     u32 oldK1 = shiftK1();
@@ -663,7 +683,7 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
     return 0;
 }
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 extern const char D_000044F4[];
 extern const char D_0000450C[];
 

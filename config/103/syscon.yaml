@@ -54,6 +54,9 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, syscon]
+      - [0x284, c, syscon_0204]
+      - [0x43C, c, syscon_0360]
+      - [0xAAC, c, syscon_09D0]
       - [0x15B4, c, syscon_13D0]
       - [0x1BEC, c, syscon_1A08]
       - { start: 0x328C, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -67,7 +70,7 @@ segments:
       - { start: 0x3460, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x3494, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x3908, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x3984, .rodata, syscon]
+      - [0x3984, .rodata, syscon_09D0]
       - [0x39B8, .rodata, syscon_1A08]
   - name: syscon_seg1
     type: code
