@@ -838,7 +838,303 @@ s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010238);
 #endif
 
+#if FW_VERSION == 100
+/* find first / find next: walks the directory from the saved entry index and fills *cur with the next match */
+s32 func_00010A64(PfDirCursor *cur) {
+    char lfnBuf[0x10];
+    char shortName[0x10];
+    u32 clus;
+    u32 n;
+    s32 state;
+    s32 lfnSeq;
+    s32 lfnState;
+    u32 secIdx;
+    u32 numSectors;
+    u32 count;
+    u32 step;
+    u32 perClus;
+    u32 perSec;
+    u32 off;
+    s32 wrapped;
+    u32 idx;
+    u32 sector;
+    u32 secInClus;
+    u32 first;
+    u32 j;
+    u32 numEnt;
+    FatDirEnt *ent;
+    s32 skip;
+    s8 c;
+    s32 t;
+
+    skip = -1;
+    D_00027EE0[0] = '\0';
+    perSec = D_0002790C.bytesPerSector >> 5;
+    perClus = D_0002790C.sectorsPerCluster * perSec;
+    idx = D_00027DD8->unk108;
+    secInClus = idx / perSec;
+    wrapped = 0;
+    state = 0;
+    count = 0;
+    lfnState = 0;
+    while (1) {
+        step = D_0001BCC4.rootSectors;
+        if (D_0001BCE8.unk4 == 0 && (D_000276E4->flags & 0x1000)) {
+            if (D_0002790C.rootCluster == 0) {
+                D_00019E04 = 0xD;
+                return -1;
+            }
+            D_0001BCE8.unk4 = D_0002790C.rootCluster;
+        }
+        if (D_0001BCE8.unk4 != 0) {
+            if (idx % perClus == 0 && idx != 0) {
+                if ((s8)D_00027DD8->unk115 == 0) {
+                    if (func_00008EFC(D_0001BCE8.unk4, 1, &clus) == -1) {
+                        return -1;
+                    }
+                    if (D_0001BCC4.clusterCount <= clus) {
+                        if (D_00027DD8->unk104 == 0) {
+                            return -1;
+                        }
+                        clus = D_0001BCE8.unk0;
+                        idx = 0;
+                        D_00027DD8->unk108 = 0;
+                        count = 0;
+                        lfnState = 0;
+                        if (wrapped == 1) {
+                            wrapped = 4;
+                        } else if (wrapped == 4) {
+                            return -1;
+                        }
+                    }
+                    D_0001BCE8.unk4 = clus;
+                }
+            }
+            sector = func_00007BB0(D_0001BCE8.unk4);
+            secInClus = idx % perClus / perSec;
+            numSectors = D_0002790C.sectorsPerCluster;
+            sector += secInClus;
+        } else {
+            if (idx >= D_0002790C.rootEntries) {
+                return -1;
+            }
+            sector = D_0001BCC4.rootStart;
+            sector += idx / perSec;
+            numSectors = D_0001BCC4.dataStart - sector;
+            count = idx;
+            secInClus = 0;
+        }
+        first = idx % perSec;
+        n = func_00007BD4(D_00027800->sector);
+        if (n > step) {
+            n = step;
+        }
+        if (D_00027800->sector < sector && sector < D_00027800->sector + n) {
+            off = sector - D_00027800->sector;
+            step = n;
+            first += off * perSec;
+        } else {
+            n = func_00007BD4(sector);
+            off = 0;
+            if (n < step) {
+                step = n;
+            }
+        }
+        for (secIdx = secInClus; secIdx < numSectors; secIdx += step) {
+            if (D_00027FE0 == 1) {
+                if (idx + 1 == D_00027DD8->unk104) {
+                    return -1;
+                }
+            }
+            if (func_00007C30(0, 0, 0, 0, sector, &n) == -1) {
+                func_0000793C(&D_0001BCE8, 0, 0x214);
+                return -1;
+            }
+            func_0000BC84();
+            func_00007AB4(D_0001BCE8.path, D_00027DD8->path, 0x104);
+            n = func_00007BD4(D_00027800->sector);
+            if (n < step) {
+                step = n;
+            }
+            numEnt = (D_0002790C.bytesPerSector >> 5) * step - first;
+            ent = (FatDirEnt *)D_00027DD4 + first;
+            for (j = 0; j < numEnt; j++) {
+                idx++;
+                if (D_00027FE0 == 1) {
+                    if (idx == D_00027DD8->unk104) {
+                        return -1;
+                    }
+                    if ((s8)D_00027DD8->unk115 == 1) {
+                        D_00027DD8->unk104++;
+                        D_00027DD8->unk115 = 0;
+                    }
+                } else {
+                    D_00027DD8->unk115 = 0;
+                }
+                c = ent->name[0];
+                if (D_00027FE0 == 1 && (s8)D_00027DD8->unk117 == 1 && wrapped == 0) {
+                    if (skip == -1) {
+                        if (c != (char)0xE5 && c != 0 && D_00027DD8->unk104 != 0) {
+                            if ((s8)ent->attr == 0xF) {
+                                if (!(c & 0x40)) {
+                                    skip = c & ~0x40;
+                                    skip++;
+                                    if ((u32)skip < numEnt) {
+                                        ent += skip;
+                                        c = ent->name[0];
+                                        count += skip;
+                                        j += skip;
+                                        idx += skip;
+                                        D_00027DD8->unk104 += skip;
+                                    } else {
+                                        skip = -1;
+                                        j = numEnt;
+                                        count += numEnt;
+                                        idx += numEnt;
+                                        break;
+                                    }
+                                } else {
+                                    skip = 0;
+                                }
+                            } else {
+                                ent++;
+                                c = ent->name[0];
+                                count++;
+                                D_00027DD8->unk104++;
+                                j++;
+                                skip = 1;
+                                idx++;
+                            }
+                        } else {
+                            skip = 0;
+                        }
+                    }
+                } else if (skip == -1) {
+                    skip = 0;
+                }
+                if (wrapped == 0) {
+                    wrapped = 1;
+                }
+                if (c != (char)0xE5) {
+                    if (c == 0) {
+                        state = 2;
+                        if (D_00027DD8->unk104 == 0) {
+                            goto fail; /* shares the return at the end of the loop */
+                        }
+                        break;
+                    }
+                    if (D_00027DD8->unk108 < idx) {
+                        if ((s8)ent->attr == 0xF) {
+                            if (c & 0x40) {
+                                lfnState = 1;
+                                lfnSeq = c & ~0x40;
+                                cur->unk34 = sector + j / (D_0002790C.bytesPerSector >> 5);
+                                lfnBuf[0] = '\0';
+                                D_00027EE0[0] = '\0';
+                            }
+                            if (lfnState == 1) {
+                                func_000070E0(ent, D_00027EE0, 1, lfnBuf);
+                                if ((c & ~0x40) == 1 && lfnSeq == 1) {
+                                    lfnState = 2;
+                                }
+                                lfnSeq--;
+                            }
+                        } else {
+                            if (lfnState != 2) {
+                                D_00027EE0[0] = '\0';
+                                lfnState = 0;
+                            }
+                            func_000117FC(shortName, (const char *)ent);
+                            if (D_00027EE0[0] != '\0') {
+                                t = func_00011430(D_00027DD8->pattern, D_00027EE0, 0);
+                                if (t != 0) {
+                                    t = func_00011430(D_00027DD8->pattern, shortName, 1);
+                                }
+                            } else {
+                                t = func_00011430(D_00027DD8->pattern, shortName, 1);
+                            }
+                            if (t == 0) {
+                                if ((s8)(ent->attr & D_00027DD8->attrMask & ~0x20) != 0 || (s8)ent->attr == 0x20 || (s8)D_00027DD8->attrMask < 0 || (s8)ent->attr == (s8)D_00027DD8->attrMask) {
+                                    state = 1;
+                                    break;
+                                }
+                            }
+                            D_00027EE0[0] = '\0';
+                            lfnState = 0;
+                        }
+                    }
+                }
+                ent++;
+                count++;
+                if (D_0001BCE8.unk4 == 0 && count >= D_0002790C.rootEntries && !(D_000276E4->flags & 0x1000)) {
+                    state = 2;
+                    if (D_00027DD8->unk104 == 0) {
+                    fail:
+                        return -1;
+                    }
+                    break;
+                }
+            }
+            if (state == 1) {
+                break;
+            }
+            sector += step - off;
+            off = 0;
+            first = 0;
+            if (state == 2) {
+                count = 0;
+                idx = 0;
+                D_00027DD8->unk108 = 0;
+                lfnState = 0;
+                secIdx = 0;
+                if (wrapped == 1) {
+                    wrapped = 4;
+                    /* Redundant: secIdx is 0 here. The compiler drops this test only after register allocation, and the registers
+                       after it show that a test of a stack variable without visible effect stood here (1.00 to 1.50). Which
+                       variable it tested is inferred. */
+                    if (secIdx >= numSectors) {
+                        secIdx = 0;
+                    }
+                } else if (wrapped == 4) {
+                    return -1;
+                }
+                if (D_0001BCE8.unk0 == 0) {
+                    D_0001BCE8.unk4 = 0;
+                    if (D_000276E4->flags & 0x1000) {
+                        sector = func_00007BB0(D_0002790C.rootCluster);
+                    } else {
+                        sector = D_0001BCC4.rootStart;
+                    }
+                } else {
+                    D_0001BCE8.unk4 = D_0001BCE8.unk0;
+                    sector = func_00007BB0(D_0001BCE8.unk0);
+                }
+                step = D_0001BCC4.rootSectors;
+                state = 0;
+                j = numEnt;
+            }
+        }
+        if (j != numEnt) {
+            break;
+        }
+    }
+    func_00007718(cur, ent, 0x20);
+    sector = (u32)ent - D_00027DD4;
+    D_00027934.unk38 = D_00027934.sector + sector / D_0002790C.bytesPerSector;
+    D_00027934.index = (sector % D_0002790C.bytesPerSector) >> 5;
+    if (D_000276E4->flags & 0x1000) {
+        cur->unk2C = cur->de.clusterLo + (cur->de.clusterHi << 16);
+    } else {
+        cur->unk2C = cur->de.clusterLo;
+    }
+    D_00027DD8->drive = D_000193F8;
+    D_00027DD8->unk108 = idx;
+    D_00027DD8->unk10C = D_0001BCE8.unk4;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_tail", func_00010A64);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00011430(const char *pat, const char *str, s32 arg2){
