@@ -193,7 +193,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelIfaddr);
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000014DC(char **bufp, u32 *lenp);
 
 s32 sceNetConfigFlushRoute(const char *ifname) {
@@ -251,7 +251,7 @@ done:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushRoute);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #ifndef RT_ROUNDUP
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
@@ -444,7 +444,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelArp);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceNetConfigFlushArp(const char *ifname) {
     char *buf = NULL;
     u32 needed;
@@ -1216,7 +1216,7 @@ void pffasttimo(void *arg) {
     _sce_pspnet_callout_reset(D_0002CC50, 100 / 5, pffasttimo, NULL);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 socreate(s32 dom, struct socket **aso, s32 type, s32 proto) {
     struct protosw *prp;
     struct socket *so;
@@ -1828,7 +1828,7 @@ void sorflush(struct socket *so) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct linger {
     s32 l_onoff;
     s32 l_linger;

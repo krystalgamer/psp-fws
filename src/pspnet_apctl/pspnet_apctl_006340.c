@@ -751,7 +751,7 @@ s32 func_00006F34(s8 *opt, SceNetDhcpLease *l)
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s8 *func_00006FC8(void *pkt, s32 len, s8 tag)
 {
     u32 overload = 0;
@@ -1020,7 +1020,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* type: 3 selecting, 5 renewing, 6 rebinding (the client states) */
 s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
     u16 hw[8];
@@ -1121,11 +1121,11 @@ s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
     }
     return 0x80410586;
 }
-#elif FW_VERSION < 151
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005678);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* arpans: the offered address answered an ARP probe */
 s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arpans) {
     char msg[0x100];
@@ -1211,7 +1211,7 @@ s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arpans) {
     func_00008300(dc, tx, 0, dc->rx.ip->src);
     return 0;
 }
-#elif FW_VERSION < 151
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
@@ -1299,7 +1299,7 @@ s32 func_000060AC(SceNetDhcpCtx *dc) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000060AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
 
 s32 func_0000643C(SceNetDhcpCtx *dc) {
@@ -1368,7 +1368,7 @@ s32 func_0000643C(SceNetDhcpCtx *dc) {
     tx->bootp->options[off] = 0xFF;
     func_00008300(dc, tx, 0, 0xFFFFFFFF);
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000643C);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);

@@ -672,7 +672,7 @@ s32 func_00000EE8(s32 id, void *mac) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 static inline u32 mgrGetBe32(u8 *p) {
     return (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
 }
@@ -741,7 +741,7 @@ s32 func_00000FE8(void) {
 INCLUDE_ASM("nonmatchings/mgr", func_00000FE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00001308(void) {
     s32 ret;
 
@@ -920,7 +920,7 @@ s32 sceMgrGetDefaultEKB(void *buf, u32 size) {
 INCLUDE_ASM("nonmatchings/mgr", sceMgrGetDefaultEKB);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 #define MGR_GET_BIT(p, idx) (((p)[(idx) >> 3] >> (7 - ((idx) & 7))) & 1)
 
 s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, s32 *count, s32 *depth) {

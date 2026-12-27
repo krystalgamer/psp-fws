@@ -73,7 +73,7 @@ s32 _scePowerSysEventHandler(s32 eventId, char *eventName, void *param, s32 *res
 INCLUDE_ASM("nonmatchings/power", _scePowerSysEventHandler);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -1523,7 +1523,7 @@ s32 scePowerSetIdleCallback(u32 slot, u32 attr, u32 dueTime, s32 (*callback)(s32
 INCLUDE_ASM("nonmatchings/power", scePowerSetIdleCallback);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline u32 powerGetGp(void) {
     u32 gp;
     __asm__ __volatile__("move %0, $gp" : "=r"(gp));
@@ -1572,7 +1572,7 @@ s32 _scePowerVblankInterrupt(s32 subIntNm, void *arg) {
     powerSetGp(oldGp);
     return -1;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
 #else
 INCLUDE_ASM("nonmatchings/power", func_00002C78);

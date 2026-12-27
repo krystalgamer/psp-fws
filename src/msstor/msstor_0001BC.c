@@ -63,7 +63,7 @@ void func_00000518(MsstorDev *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000548(SceMSstorDev *dev) {
     u8 reg[8];
     s32 ret;
@@ -153,7 +153,7 @@ s32 func_000006DC(SceMSstorDev *dev, s32 cmd, u32 addr, u16 count, s32 timeout) 
     return func_00000784(dev, timeout, &regs[1]);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000784(SceMSstorDev *dev, s32 timeout, u8 *intr) {
     u8 val;
     s32 ret;
@@ -262,7 +262,7 @@ s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct {
     u32 addr;
     u32 size;
@@ -573,7 +573,7 @@ s32 func_00001474(SceMSstorDev *dev) {
     return func_000006DC(dev, 0x11, 0, 0, 1000);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000149C(SceMSstorDev *dev) {
     s32 i;
     s32 ret;

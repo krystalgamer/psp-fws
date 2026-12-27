@@ -196,7 +196,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B798);
 INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #define dst info.rti_info[0]
 #define gate info.rti_info[1]
 #define netmask info.rti_info[2]

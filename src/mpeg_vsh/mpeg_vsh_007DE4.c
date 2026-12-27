@@ -110,7 +110,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00008820);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000088AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int func_00008958(AudioCtx *ctx, int edram, unsigned int size, AudioParam2 *p2, AudioParam4 *p4) {
     int ret;
 

@@ -10,7 +10,7 @@
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211InfraScanJoinRequest);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceNetConfig80211ScanJoinRequest(const char *name, const void *ssid, s32 ssidLen, const void *wepKey, s32 wepKeyLen, s32 powerSave, s32 bssType) {
     struct SceNet80211ScanParam scanParam;
     struct SceNet80211Auth auth;
@@ -431,7 +431,7 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_0000A15C);
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A1A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct SceNetIfreq80211Info {
     char ifr_name[IFNAMSIZ];
     u8 unk10;
@@ -1093,8 +1093,7 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000198C);
 INCLUDE_ASM("nonmatchings/pspnet", func_0000195C);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct SceNetIfUnk110 {
     TAILQ_ENTRY(SceNetIfUnk110) entry;
 };
@@ -1200,9 +1199,8 @@ after_pppoe:
         _sce_pspnet_splunlock(s);
     }
 }
-#else
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet", netintr_thread);
-#endif
 #endif
 
 #if FW_VERSION >= 282

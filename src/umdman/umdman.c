@@ -99,7 +99,7 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000F570);
 INCLUDE_ASM("nonmatchings/umdman", func_000003B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000001C8(void) {
     s32 i;
 
@@ -120,9 +120,6 @@ void func_000001C8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
-#endif
 
 #if FW_VERSION == 100
 s32 func_00000270(void) {
@@ -251,7 +248,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_000003B8);
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManActivate);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline s32 createUmdSync(SceUmdDrive *drive) {
     s32 id;
 
@@ -292,7 +289,7 @@ SceUmdDrive *sceUmdManStart(s32 driveNo) {
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManStart);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void sceUmdManStop(s32 mode) {
     u32 stat;
     s32 i;
@@ -1102,7 +1099,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001910);
 INCLUDE_ASM("nonmatchings/umdman", func_0000191C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001564(SceUmdDrive *drive) {
     SceUmdModeParam param;
     u8 buf[0x20];
@@ -1150,9 +1147,6 @@ s32 func_00001564(SceUmdDrive *drive) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00001564);
-#endif
 
 #if FW_VERSION == 100
 s32 func_000016C0(SceUmdDrive *drive) {

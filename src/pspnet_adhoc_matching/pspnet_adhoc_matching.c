@@ -37,7 +37,7 @@ int sceNetAdhocMatchingInit(u32 poolsize)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct AmCtxCreate {
     u8 pad0[0xC];
     s32 mode;
@@ -254,7 +254,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_matching", D_00004774);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_matching", D_00004784);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct AmCtxSel {
     u8 pad0[8];
     s32 running;
@@ -651,7 +651,7 @@ void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct AmCtxEv {
     u8 pad0[4];
     s32 id;
@@ -987,7 +987,7 @@ void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
 }
 #undef AM_CALL_CB_OPT
 #undef AM_CALL_CB
-#elif FW_VERSION < 201
+#elif FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
@@ -1409,7 +1409,7 @@ void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct AmCtxIn {
     u8 pad0[0xC];
     s32 mode;

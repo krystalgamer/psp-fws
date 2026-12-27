@@ -61,7 +61,7 @@ INCLUDE_ASM("nonmatchings/rtc", func_00000000_v300);
 INCLUDE_ASM("nonmatchings/rtc", alarmCallback);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSynchronize(void) {
     pspTime date;
     u64 scratch;
@@ -246,7 +246,7 @@ s32 sceRtcSetCurrentTick(const u64 *tick) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentTick);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSetCurrentSecureTick(const u64 *tick) {
     u32 oldK1;
     u64 sysTime, curClock;
@@ -747,7 +747,7 @@ end:
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
     u32 oldK1 = shiftK1();
     u32 y;
@@ -848,7 +848,7 @@ s32 sceRtcGetTime_t(const pspTime *date, u32 *time) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSetTick(pspTime *date, const u64 *tick) {
     u32 oldK1 = shiftK1();
     u64 t;
@@ -922,7 +922,7 @@ s32 sceRtcSetTick(pspTime *date, const u64 *tick) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcGetTick(const pspTime *date, u64 *tick) {
     u32 oldK1 = shiftK1();
     s32 leap;

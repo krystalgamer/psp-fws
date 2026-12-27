@@ -87,7 +87,7 @@ s32 sceMSstorRegisterCLDMSelf(char *path) {
     return sceMScmRegisterCLDM(&D_00009A28);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00007928(SceMSstorDev *dev, u32 lba, s32 count, void *buf) {
     s32 state;
     s32 ret;

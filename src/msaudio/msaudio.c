@@ -6,7 +6,7 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00000000(s32 err) {
     s32 ret;
 
@@ -460,7 +460,7 @@ s32 func_00001A58(void)
 INCLUDE_ASM("nonmatchings/msaudio", func_00001A58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00001ACC(s32 *out)
 {
     s32 i;
@@ -617,7 +617,7 @@ M2C_UNK sceMSAudioEnd(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceMSAudioAuth(u32 *out) {
     s32 ret;
     u8 *buf;
@@ -724,7 +724,7 @@ s32 sceMSAudioGetMediaType(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
     s32 keyreg = -1;
     s32 ret;
@@ -789,7 +789,7 @@ done:
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceMSAudioCheckICVn(u32 a0, s32 a1, u32 *a2) {
     s32 ret;
 
@@ -857,7 +857,7 @@ s32 func_000026B0(struct Unk_func_000026B0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 typedef struct {
     u32 w[20];
 } SceMSAudioTrackHdr;
@@ -1065,7 +1065,7 @@ s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInitFringe);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceMSAudioDecryptFringe(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5) {
     extern u32 D_00003050[2];
     u8 mediaId[16];
@@ -1137,7 +1137,7 @@ s32 sceMSAudioEndFringe(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 sceMSAudioDecryptTrack(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5, void *a6) {
     u8 mediaId[16];
     s32 ret;

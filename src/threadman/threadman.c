@@ -650,7 +650,7 @@ void func_0000072C(SceThread *thread, s32 isIntr, s32 intr) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline void tmSetSwIntr(void) {
     u32 cause;
     __asm__ __volatile__("mfc0 %0, $13\n\tori %0, %0, 0x200\n\tmtc0 %0, $13" : "=&r"(cause));
@@ -687,7 +687,7 @@ void func_000007F4(s32 release, s32 saveNow) {
         tmProfilerCtrl(1);
     }
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000007F4);
 #endif
 
@@ -1148,7 +1148,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelRegisterThreadEventHandler(const char *name, SceUID thid, s32 mask, void *handler, void *common) {
     SceSysmemUidCB *uid;
     SceSysmemUidCB *evUid;
@@ -1476,7 +1476,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_000014BC);
 INCLUDE_ASM("nonmatchings/threadman", func_0000114C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelReferThreadEventHandlerStatus(SceUID uid, SceKernelThreadEventHandlerInfo *info) {
     SceKernelThreadEventHandlerInfo *tmp;
     SceSysmemUidCB *cb;
@@ -1543,7 +1543,7 @@ s32 sceKernelReferThreadEventHandlerStatus(SceUID uid, SceKernelThreadEventHandl
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadEventHandlerStatus);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateCallback(const char *name, void *func, void *arg) {
     SceThread *curThread = g_threadmanInfo.currentThread;
     SceSysmemUidCB *uid;
@@ -2239,7 +2239,7 @@ void func_0000233C(SceThread *thread) {
 INCLUDE_ASM("nonmatchings/threadman", func_0000233C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelReferCallbackStatus(SceUID cbid, SceKernelCallbackInfo *info) {
     SceKernelCallbackInfo *tmp;
     SceSysmemUidCB *cb;
@@ -2294,8 +2294,6 @@ s32 sceKernelReferCallbackStatus(SceUID cbid, SceKernelCallbackInfo *info) {
     setK1(oldK1);
     return 0;
 }
-#elif FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", sceKernelReferCallbackStatus);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -3358,7 +3356,7 @@ void func_00003CF8(struct Unk_func_00003CF8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, void *opt) {
     SceSysmemUidCB *uid;
     SceSema *sema;
@@ -4093,7 +4091,7 @@ s32 func_000048B0(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, void *opt) {
     SceSysmemUidCB *uid;
     SceEventFlag *evf;
@@ -4234,7 +4232,7 @@ s32 sceKernelDeleteEventFlag(SceUID evid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteEventFlag);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelSetEventFlag(SceUID evid, u32 bits)
 {
     SceSysmemUidCB *uid;
@@ -4504,7 +4502,7 @@ s32 func_00004FD4(SceUID evid, u32 bits, u32 mode, u32 *outBits, s32 *timeout) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceKernelPollEventFlag(SceUID evid, u32 bits, u32 waitMode, u32 *outBits) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -4808,7 +4806,7 @@ s32 func_000059D4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt) {
     SceSysmemUidCB *uid;
     SceMbx *mbx;
@@ -4860,7 +4858,7 @@ err_intr:
     setK1(oldK1);
     return 0x80020064;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateMbx);
 #endif
 
@@ -5403,7 +5401,7 @@ s32 func_000068C0(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateMsgPipe(const char *name, s32 part, u32 attr, s32 size, void *opt) {
     SceSysmemPartitionInfo info;
     SceSysmemUidCB *uid;
@@ -5492,7 +5490,7 @@ err_intr:
     setK1(oldK1);
     return 0x80020064;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateMsgPipe);
 #endif
 

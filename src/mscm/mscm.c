@@ -961,7 +961,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLDM);
 INCLUDE_ASM("nonmatchings/mscm", func_000015C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out) {
     SceMScmMediaId id;
     SceMScmCLDMInfo *info;
@@ -1004,7 +1004,7 @@ s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm", func_0000123C);
 #endif
 

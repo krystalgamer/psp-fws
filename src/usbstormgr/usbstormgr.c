@@ -7,7 +7,7 @@
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00000000(s32 err, u8 *sense){
 
     switch (err) {
@@ -1792,7 +1792,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FE8);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CD8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00002F1C(void *arg0, u8 *sense) {
     u8 mediaId[16];
     u64 buf1;
@@ -1840,7 +1840,7 @@ s32 func_00002F1C(void *arg0, u8 *sense) {
     }
     return ret;
 }
-#elif FW_VERSION < 152
+#elif FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002F1C);
 #endif
 

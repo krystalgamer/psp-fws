@@ -86,3 +86,6 @@ scePaf_BB3CBD19 = 0x00000D54; // type:func
 _ZN3paf4View12SetInterfaceEiPv = 0x00000D64; // type:func
 sceVshCommonGui_1A6F3382 = 0x00000D8C; // type:func
 sceVshCommonUtil_7EEFA381 = 0x00000DBC; // type:func
+D_000012A8_v100 = 0x00001298;
+D_00001310 = 0x00001300;
+D_00001314 = 0x00001304;

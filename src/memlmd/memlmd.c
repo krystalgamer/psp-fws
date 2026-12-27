@@ -465,7 +465,7 @@ release:
     return 1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_000015E8(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all) {
     s32 ret;
 

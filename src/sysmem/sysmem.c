@@ -127,7 +127,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000F390);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DA30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #define SYSMEM_DBG_LED(val) do { \
     u32 _cpuId; \
     __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
@@ -162,10 +162,6 @@ s32 _CreateHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHea
     SYSMEM_DBG_LED(0x01010025);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", _CreateHeap);
 #endif
 
 #if FW_VERSION < 201
@@ -1160,7 +1156,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00001458);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 _DeleteMemoryPartition(SceSysmemMemoryPartition *part) {
     SceSysmemMemoryPartition *cur;
 
@@ -1186,10 +1182,6 @@ s32 _DeleteMemoryPartition(SceSysmemMemoryPartition *part) {
     cur->next = part->next;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", _DeleteMemoryPartition);
 #endif
 
 #if FW_VERSION < 150
@@ -2299,7 +2291,7 @@ s32 sceKernelFreePartitionMemory(SceUID id) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* the 1.00 export is the permission-checking variant (1.50's func_000038C0) */
 
 s32 sceKernelFreePartitionMemory(SceUID id) {
@@ -2328,10 +2320,6 @@ out:
     setK1(oldK1);
     return res;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelFreePartitionMemory);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2391,7 +2379,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000E5E0);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000E620);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 u32 sceKernelQueryBlockSize(void *addr) {
     SceSysmemMemoryPartition *part;
     SceSysmemSeg *seg;

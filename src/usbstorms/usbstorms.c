@@ -1565,7 +1565,7 @@ void func_00002138(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 sceIoIoctl(s32 fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 
 s32 func_00002220(void) {
@@ -1665,7 +1665,7 @@ s32 func_00002220(void) {
     }
     return 0;
 }
-#elif FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00002220);
 #else
 INCLUDE_ASM("nonmatchings/usbstorms", func_000028E8);

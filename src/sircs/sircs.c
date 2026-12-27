@@ -11,7 +11,7 @@
 INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceSircsSend(u8 *data, s32 count) {
     u32 buf[44];
     u32 outBits;
@@ -426,7 +426,7 @@ s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
     s32 ret = 0;
 
@@ -1032,7 +1032,7 @@ s32 func_00001BC8(s32 ev) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001C34(void) {
     s32 ret = 0;
 

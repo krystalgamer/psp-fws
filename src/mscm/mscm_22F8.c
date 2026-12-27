@@ -772,7 +772,7 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     u32 word;
     u32 start;
@@ -883,7 +883,7 @@ s32 func_00003020(u32 addr, u32 size, s32 wb) {
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00003624);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 static inline u32 mscmToDmaAddr(void *p) {
     u32 a = (u32)p;
     return __builtin_allegrex_ins((((a >> 31) ^ 1) << 30), a, 0, 29);
@@ -1095,7 +1095,7 @@ again:
 INCLUDE_ASM("nonmatchings/mscm_22F8", sceMScmWaitAndEndDMA);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmStartWriteDataDMA(SceMScmHCDesc *hc, void *buf0, s32 size0, void *buf1, s32 size1, u32 flags, s32 burst, u32 timeout) {
     u32 dst[2];
     u32 src[2];
@@ -1737,7 +1737,7 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
     u32 pattern = 4;
     s32 ret;
@@ -2293,7 +2293,7 @@ u32 func_00004E94(s32 index) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00004F60(s32 arg0) {
     s32 ret = 0;
     s32 r;
@@ -2322,7 +2322,7 @@ s32 func_00004F60(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00004F60);
 #endif
 

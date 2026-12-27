@@ -329,7 +329,7 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
 INCLUDE_ASM("nonmatchings/power_freq", scePowerSetClockFrequency);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 scePowerSetGeEdramRefreshMode(s32 mode) {
     s32 intr;
     s32 a3 = 6;

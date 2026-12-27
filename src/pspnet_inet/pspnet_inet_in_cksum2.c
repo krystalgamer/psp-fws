@@ -861,7 +861,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000145F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct ipq_100 {
     struct { struct ipq_100 *le_next; struct ipq_100 **le_prev; } ipq_q;
     u8 ipq_ttl;
@@ -1055,7 +1055,7 @@ bad:
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_input);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 struct ipq_reass {
     struct { struct ipq_reass *le_next; u8 *le_prev; } ipq_q;
     u8 ipq_ttl;
@@ -1538,7 +1538,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", save_rte);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015888);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000161A0(struct mbuf *m, s32 srcrt) {
     struct ip *ip = mtod(m, struct ip *);
     struct sockaddr_in *sin;
@@ -1642,7 +1642,7 @@ void func_000161A0(struct mbuf *m, s32 srcrt) {
     }
     icmp_error(mcopy, type, code, dest, destifp);
 }
-#elif FW_VERSION < 151
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161A0);
 #endif
 
@@ -1894,8 +1894,7 @@ void ip_stripoptions(struct mbuf *m, struct mbuf *mopt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_stripoptions);
 #endif
 
-#if FW_VERSION == 100
-
+#if FW_VERSION < 150
 struct ip_bf {
     u8 ip_hl:4, ip_v:4;
     u8 ip_tos;
@@ -3475,8 +3474,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
-#if FW_VERSION < 151
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000192B8(struct mbuf *m, ...) {
     struct icmp *icp;
     struct ip *ip;
@@ -3672,9 +3670,8 @@ raw:
 freeit:
     sceNetMFreem(m);
 }
-#else
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
-#endif
 #endif
 
 #if FW_VERSION < 271
@@ -4157,8 +4154,7 @@ void icmp_mtudisc_timeout(struct rtentry *rt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
-#if FW_VERSION < 151
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #define IN_LOCAL_GROUP_100(i) (((u32)(i) & __builtin_allegrex_wsbw(0xffffff00)) == __builtin_allegrex_wsbw(0xe0000000))
 #define INADDR_ALLHOSTS_100 __builtin_allegrex_wsbw(0xe0000001)
 #define IN_CLASSA_NET_100 __builtin_allegrex_wsbw(0xff000000)
@@ -4380,9 +4376,8 @@ void func_0001A5A4(struct mbuf *m, ...) {
 
     rip_input(m, iphlen, proto);
 }
-#else
+#elif FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001A5A4);
-#endif
 #endif
 
 #if FW_VERSION >= 282

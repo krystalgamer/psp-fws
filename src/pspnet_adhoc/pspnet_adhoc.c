@@ -225,7 +225,7 @@ void adhocNetIntr(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void adhocEtherInput(struct ifnet *ifp, struct mbuf *m) {
     if (ADHOC_MEMCMP(m->m_data, LLADDR(ifp->if_sadl), 6) == 0) {
         if (IF_QFULL(&g_adhocIntrq))
@@ -1457,7 +1457,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpOutput);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf, s32 *len, u32 timeout, s32 nonblock, SceNetAdhocPdpRfInfo *rfinfo) {
     SceNetAdhocPdpPcb *pcb = (SceNetAdhocPdpPcb *)d->pcb;
     u64 start = 0;
@@ -1556,7 +1556,7 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
     sceNetMFreem(m);
     return 0;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpRecvWait);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00001600);
@@ -4071,7 +4071,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003BE8);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003D9C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     s32 err = 0;
@@ -4395,7 +4395,7 @@ s32 sceNetAdhoc_lib_2CA12790(SceNetAdhocStat *out) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void ptpTerm(void) {
     SceNetAdhocPtpPcb *pcb;
     SceNetAdhocPtpPcb *child;
@@ -4423,7 +4423,7 @@ void ptpTerm(void) {
         ptpDetach(pcb->desc);
     }
 }
-#elif FW_VERSION < 300
+#elif FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpTerm);
 #endif
 
@@ -5461,7 +5461,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpInput);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrameL);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, const SceNetEtherAddr *paddr, u16 pport, u8 type, u32 seq, struct mbuf *data) {
     u16 shortval;
     u32 intval;
@@ -5524,8 +5524,6 @@ void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, co
         adhocEtherInput(ifp, m);
     }
 }
-#elif FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrame);
 #endif
 
 #if FW_VERSION < 282

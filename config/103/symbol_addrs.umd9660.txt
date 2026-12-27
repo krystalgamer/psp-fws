@@ -210,3 +210,6 @@ umd9660_read = 0x000001BC; // type:func
 umd9660_exec_devctl = 0x00000AAC; // type:func
 umd9660_lseek = 0x00000000; // type:func
 func_00004114 = 0x00004690; // type:func
+D_00005AD0 = 0x00006128;
+D_00008310 = 0x00008390;
+D_00008340 = 0x000083AC; // size:0x74
