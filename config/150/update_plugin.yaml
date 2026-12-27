@@ -55,6 +55,8 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, update_plugin]
+      - [0x2A4C, c, update_plugin_b]
+      - [0x3568, c, update_plugin_00439C]
       - [0x5140, c, update_plugin_crtend]
       - { start: 0x5198, type: asm, name: fini, linker_section: .fini }
       - { start: 0x51B4, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -74,6 +76,7 @@ segments:
       - { start: 0x59C4, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x59C8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x59CC, .rodata, update_plugin]
+      - [0x61C8, .rodata, update_plugin_00439C]
   - name: update_plugin_seg1
     type: code
     start: 0x6310
