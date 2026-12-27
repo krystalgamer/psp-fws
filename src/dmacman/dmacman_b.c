@@ -1,10 +1,11 @@
+/* cflags[150,152]: -O2 -frename-registers -fno-gcse */
 /* cflags: -O2 -fno-gcse */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
 #include "dmacman_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *cookie)
 {
     if (op == NULL)
@@ -174,7 +175,7 @@ void _sceKernelDmaOpStop(SceDmaOp *op)
 #undef DMAC_REGS
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 #define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
 #endif
 
@@ -193,9 +194,26 @@ void _sceKernelDmaOpStop(SceDmaOp *op)
     if (!(tc & (1 << ch)) && !(err & (1 << ch)))
         g_dmaCh.op[op->ch] = NULL;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+void _sceKernelDmaOpStop(SceDmaOp *op)
+{
+    u32 ch = op->ch & 7;
+    u32 dmac = (u32)op->ch >> 3;
+    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
+    u32 tc, err;
+
+    chRegs->config &= ~1;
+    op->flag = SCE_DMAOP_QUIT;
+    tc = DMAC_REGS(dmac)->intTCStatus;
+    err = DMAC_REGS(dmac)->intErrorStatus;
+    if (!(((tc | err) >> ch) & 1)) {
+        g_dmaCh.op[op->ch] = NULL;
+        g_dmaCh.unk48 &= ~(1 << op->ch);
+    }
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceKernelDmaOpQuit(SceDmaOp *op)
 {
     s32 ret;
@@ -241,13 +259,13 @@ static inline SceDmaLLI *kuncached_lli(u32 addr) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 static inline SceDmaLLI *kuncached_lli(u32 addr) {
     return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
     SceDmaLLI *tail;
     s32 intr;
@@ -273,6 +291,32 @@ s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
         op->endLLI->next = (u32)lliHead;
         op->endLLI = tail;
         ret = 0;
+#if FW_VERSION >= 150
+    } else if ((u32)op->ch < 16 && (op->flag & SCE_DMAOP_RUNNING)) {
+        SceDmacChRegs *chRegs = (SceDmacChRegs *)(((u32)op->ch % 8) * 0x20 + (((u32)op->ch / 8 == 0) ? 0xBC900100 : 0xBCA00100));
+        u32 cfg = chRegs->config | 0x40000;
+        chRegs->config = cfg;
+        ret = 0;
+        if (chRegs->lli == 0) {
+            u32 flow = cfg & 0x01003800;
+            if (flow == 0x01000000 || flow == 0x01001000 || flow == 0x01003000) {
+                ret = 0x800202BC;
+            } else {
+                while (chRegs->config & 0x20000) {}
+                if ((chRegs->control & 0xFFF) != 0) {
+                    chRegs->config &= ~1;
+                    chRegs->lli = (u32)lliHead;
+                    chRegs->config |= 1;
+                } else {
+                    ret = 0x800202C4;
+                }
+            }
+        } else {
+            op->endLLI->next = (u32)lliHead;
+            op->endLLI = tail;
+        }
+        chRegs->config &= ~0x40000;
+#else
     } else if (op->ch >= 0 && op->ch < 16 && (op->flag & SCE_DMAOP_RUNNING)) {
         SceDmacChRegs *chRegs = (SceDmacChRegs *)((op->ch % 8) * 0x20 + ((op->ch / 8 == 0) ? 0xBC900100 : 0xBCA00100));
         chRegs->config |= 0x40000;
@@ -291,6 +335,7 @@ s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
             op->endLLI = tail;
         }
         chRegs->config &= ~0x40000;
+#endif
     } else {
         ret = 0x80020001;
     }
@@ -298,6 +343,7 @@ s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
     return ret;
 }
 
+#if FW_VERSION < 150
 s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
     SceDmaOp *op;
     u32 count;
@@ -312,16 +358,31 @@ s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
     } while (i < 16);
     return count >= n;
 }
+#else
+static inline s32 _sceKernelDmaOpChCheck150(SceDmaOp **ops, s32 n) {
+    SceDmaOp *op = *ops;
+    s32 i;
+
+    for (i = 0; i < 16; i++)
+        n -= ((s32)op->chMask >> i) & 1;
+    return n >= 0;
+}
+#endif
 
 s32 sceKernelDmaOpAssignMultiple(SceDmaOp **ops, u32 size) {
     s32 intr;
     u32 i;
     u32 n;
 
+#if FW_VERSION >= 150
+    if (size - 2 >= 15 || !_sceKernelDmaOpChCheck150(ops, size))
+        return 0x800202BD;
+#else
     if (size - 2 >= 15)
         return 0x800202BD;
     if (!_sceKernelDmaOpChCheck(ops, size))
         return 0x800202BD;
+#endif
     n = size - 1;
     for (i = 0; i < n; i++) {
         SceDmaOp *op = ops[i];
@@ -346,13 +407,18 @@ s32 sceKernelDmaOpAssignMultiple(SceDmaOp **ops, u32 size) {
         ops[i]->prev = NULL;
     }
     for (i = 1; i < size; i++) {
+#if FW_VERSION >= 150
+        ops[i]->chMask = ops[0]->chMask;
+#else
         ((s32 *)&ops[i]->chMask0)[0] = ((s32 *)&ops[0]->chMask0)[0];
         ((s32 *)&ops[i]->chMask0)[1] = ((s32 *)&ops[0]->chMask0)[1];
+#endif
     }
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
 
+#if FW_VERSION < 150
 s32 sceKernelDmaOnDebugMode(void) {
     return 0;
 }
@@ -367,5 +433,6 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
         return 0x800202C1;
     return 0;
 }
+#endif
 #endif
 
