@@ -329,7 +329,6 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
 INCLUDE_ASM("nonmatchings/power_freq", scePowerSetClockFrequency);
 #endif
 
-#if FW_VERSION < 150
 s32 scePowerSetGeEdramRefreshMode(s32 mode) {
     s32 intr;
     s32 a3 = 6;
@@ -365,9 +364,6 @@ s32 scePowerSetGeEdramRefreshMode(s32 mode) {
     D_0000B3A4 = mode;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power_freq", scePowerSetGeEdramRefreshMode);
-#endif
 
 s32 scePowerGetGeEdramRefreshMode(void) {
     return D_0000B3A4;

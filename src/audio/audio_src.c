@@ -1,4 +1,4 @@
-/* asflags[100]: -g */
+/* asflags[100,102]: -g */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -26,7 +26,7 @@ s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/audio_src", audioSRCOutputDmaCb);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 sceAudioSRCChReserve(s32 sampleCount, s32 freq, s32 channels) {
     s32 intr;
     u32 hwFreq;
@@ -186,7 +186,7 @@ s32 sceAudioSRCChRelease(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline u32 audioPhysAddr(u32 addr) {
     return k1IsUserMode() ? __builtin_allegrex_ins(0x40000000, addr, 0, 29) : __builtin_allegrex_ext(addr, 0, 29);
 }

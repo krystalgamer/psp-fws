@@ -2754,7 +2754,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003A74);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000044B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
 {
     if (limit == 0) {
@@ -2773,7 +2773,9 @@ static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
 int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *out_slot);
 s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len);
 s32 func_00005640(struct gm_request *req, u64 start, s32 sock, char *buf, s32 len);
+#endif
 
+#if FW_VERSION == 100
 int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req)
 {
 	unsigned char channel;
@@ -3467,7 +3469,7 @@ void func_000047F4(struct adhocctl_ctx *p, u8 *info)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len)
 {
     u16 port;
@@ -3562,8 +3564,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
 #endif
 
-#if FW_VERSION == 100
-
+#if FW_VERSION < 103
 s32 func_00005640(struct gm_request *req, u64 start, s32 sock, char *buf, s32 len)
 {
     u32 timeout;

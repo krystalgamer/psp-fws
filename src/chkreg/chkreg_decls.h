@@ -17,7 +17,7 @@ extern s32 g_numUMDRegionCodeInfoEntries;
 extern u8 *g_pIdStorageUMDConfig;
 extern s32 g_semaId;
 
-s32 _sceChkregCheckRegion(u32, u32);
+s32 _sceChkregCheckRegion(u32 flags, u32 regionCode);
 s32 _sceChkregLookupConsoleIdCertificate(void);
 s32 _sceChkregLookupUMDRegionCodeInfo(void);
 s32 _sceChkregVerifyConsoleIdCertificate(void);

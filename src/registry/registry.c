@@ -3,8 +3,8 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
 /* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
-/* cflags[100]: -O2 -fno-thread-jumps -fno-delete-null-pointer-checks -fno-cse-skip-blocks */
-/* cflags[101-303]: -O2 -fno-thread-jumps */
+/* cflags[100,102]: -O2 -fno-thread-jumps -fno-delete-null-pointer-checks -fno-cse-skip-blocks */
+/* cflags[103,150,152,201,250,260,271,282,300,301,302,303]: -O2 -fno-thread-jumps */
 #include "common.h"
 #include "k1.h"
 #include "registry_decls.h"
@@ -2380,8 +2380,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00003594);
 INCLUDE_ASM("nonmatchings/registry", func_000034D0);
 #endif
 
-#if FW_VERSION < 152
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000377C(SceRegIndexEntry *cat, s32 block) {
     u8 *buf;
     s32 written;
@@ -2404,9 +2403,8 @@ cleanup:
 end:
     return;
 }
-#else
+#elif FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_0000377C);
-#endif
 #endif
 
 #if FW_VERSION >= 282

@@ -87,7 +87,3 @@ _ZNK3paf4View8ArgumentcviEv = 0x00000D6C; // type:func
 _ZN3paf4View4FindEPKc = 0x00000D74; // type:func
 _ZNK3paf4View12GetInterfaceEi = 0x00000D7C; // type:func
 _ZN3paf4View12SetInterfaceEiPv = 0x00000D94; // type:func
-D_000012A8_v100 = 0x000012F8;
-D_000012CC = 0x0000131C;
-D_00001310 = 0x00001300;
-D_00001314 = 0x00001364;

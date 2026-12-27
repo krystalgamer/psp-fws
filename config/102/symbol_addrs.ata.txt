@@ -173,3 +173,5 @@ Kprintf = 0x0000499C; // type:func
 sceKernelDelayThread = 0x000049AC; // type:func
 sceKernelCreateSema = 0x000049B4; // type:func
 sceKernelCreateEventFlag = 0x000049D4; // type:func
+D_00003E44 = 0x00004E24;
+D_0000412C = 0x0000514C;

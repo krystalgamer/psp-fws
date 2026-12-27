@@ -206,7 +206,7 @@ s32 sceAudioChReserve(s32 channel, s32 sampleCount, s32 format) {
 INCLUDE_ASM("nonmatchings/audio_channel", sceAudioChReserve);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceAudioOneshotOutput(s32 ch, s32 sampleCount, s32 format, s32 leftVol, s32 rightVol, void *buf) {
     u32 oldK1 = shiftK1Noreorder();
     s32 oldIntr = sceKernelCpuSuspendIntr();
@@ -590,14 +590,16 @@ INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D7C);
 INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern const char *D_00002E00[];
 s32 audioMixerThread(SceSize args, void *argp);
 s32 audioInputThread(SceSize args, void *argp);
 s32 audioIntrHandler(void);
 
 #define AUDIO_PHYS(x) __builtin_allegrex_ext((u32)(x), 0, 29)
+#endif
 
+#if FW_VERSION == 100
 s32 sceAudioInit(void) {
     s32 i;
     SceUID thid;

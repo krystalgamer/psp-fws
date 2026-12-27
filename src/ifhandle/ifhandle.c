@@ -312,7 +312,7 @@ again:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfDequeue);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void sceNetIfEnqueue(SceNetIfHandle *h, struct mbuf *m)
 {
 	unsigned char *eh;
@@ -984,7 +984,7 @@ int sceNetGetMallocStatInternal(int *stat)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetMallocStatInternal);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline void *netMallocInner(u32 size) {
     struct {
         int size;
@@ -1115,7 +1115,7 @@ struct mbuf *sceNetMFree(struct mbuf *m)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFree);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void sceNetMFreem(struct mbuf *m)
 {
 	struct mbuf *n;
@@ -1260,7 +1260,7 @@ INCLUDE_RODATA("nonmatchings/ifhandle", D_00003470);
 INCLUDE_RODATA("nonmatchings/ifhandle", D_0000347C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern char D_00003470[];
 extern char D_0000347C[];
 
@@ -1309,7 +1309,7 @@ void sceNetMCopydata(struct mbuf *m, int off, int len, char *cp)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void sceNetMAdj(struct mbuf *mp, int req_len)
 {
 	int len = req_len;
@@ -1513,7 +1513,7 @@ extpacket:
 INCLUDE_ASM("nonmatchings/ifhandle", func_00001E90);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline unsigned int ifh_umin(unsigned int a, unsigned int b)
 {
 	return a < b ? a : b;
@@ -1694,7 +1694,7 @@ struct mbuf *sceNetMDup(struct mbuf *m, int off, int len, int wait)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMDup);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void sceNetMCat(struct mbuf *m, struct mbuf *n)
 {
 	u32 oldK1 = shiftK1Noreorder();
@@ -1781,7 +1781,7 @@ s32 sceNetIfhandle_driver_62B20015(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct mbuf *func_00002690(struct mbuf *m, int off0, int len, int wait, int deep)
 {
 	struct mbuf *n, **np;

@@ -355,7 +355,7 @@ s32 func_000006B4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/dmacplus", func_000006B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusLcdcInit(void) {
     SceDmacplusLcdcState *lcdc = (SceDmacplusLcdcState *)&D_00002F40;
     s32 intr;
@@ -389,7 +389,7 @@ s32 sceDmacplusLcdcInit(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusLcdcResume(void) {
     *(volatile u32 *)0xBC800110 = 2;
     *(volatile u32 *)0xBC800108 = (*(SceDmacplusLcdcState *)&D_00002F40).width;
@@ -411,7 +411,7 @@ s32 sceDmacplusLcdcResume(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcResume);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline s32 lcdcIsValidSeg(u32 addr) {
     return (0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1;
 }
@@ -427,7 +427,27 @@ static inline s32 lcdcIsRam(u32 addr) {
 static inline s32 lcdcIsScratchpad(u32 addr) {
     return __builtin_allegrex_ext(addr, 14, 15) == 4 && lcdcIsValidSeg(addr);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
+static inline s32 lcdcIsValidSeg(u32 addr) {
+    return (0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1;
+}
+
+static inline s32 lcdcIsVram(u32 addr) {
+    return __builtin_allegrex_ext(addr, 23, 6) == 8 && lcdcIsValidSeg(addr);
+}
+
+static inline s32 lcdcIsRam(u32 addr) {
+    return __builtin_allegrex_ext(addr, 27, 2) == 1 && lcdcIsValidSeg(addr);
+}
+
+static inline s32 lcdcIsScratchpad(u32 addr) {
+    return __builtin_allegrex_ext(addr, 14, 15) == 4 && lcdcIsValidSeg(addr);
+}
+#endif
+
+#if FW_VERSION < 250
 s32 sceDmacplusLcdcSetBaseAddr(void *addr) {
     u32 a = (u32)addr;
     s32 intr;
@@ -527,7 +547,7 @@ s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusLcdcEnable(void) {
     s32 prev = (*(SceDmacplusLcdcState *)&D_00002F40).enabled;
     s32 intr;
@@ -623,11 +643,19 @@ s32 func_00000D18(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline u32 avcAddr(u32 addr) {
     return __builtin_allegrex_ins(((addr >> 31) ^ 1) << 30, addr, 0, 29);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
+static inline u32 avcAddr(u32 addr) {
+    return __builtin_allegrex_ins(((addr >> 31) ^ 1) << 30, addr, 0, 29);
+}
+#endif
+
+#if FW_VERSION < 260
 s32 sceDmacplusAvcDoAVCdec(void *arg0, void *arg1, u32 *arg2) {
     s32 intr;
     u32 a0, a1, a2, a3, a4, a5, a6, a7, a8, a9;
@@ -671,7 +699,11 @@ s32 sceDmacplusAvcDoAVCdec(void *arg0, void *arg1, u32 *arg2) {
     sceKernelCpuResumeIntrWithSync(intr);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcDoAVCdec);
+#endif
 
+#if FW_VERSION < 260
 s32 sceDmacplusAvcDoVME(void *arg0, void *arg1, u32 *arg2) {
     s32 intr;
     u32 a0, a1, a2, a3, a4, a5, a6, a7;
@@ -712,12 +744,10 @@ s32 sceDmacplusAvcDoVME(void *arg0, void *arg1, u32 *arg2) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcDoAVCdec);
-
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcDoVME);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusAvcSync(s32 mode, u32 *out) {
     u32 bits;
     s32 ret;
@@ -882,7 +912,7 @@ s32 sceDmacplusAvcResume(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcResume);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u16 unk00;
     u16 unk02;
@@ -1027,7 +1057,7 @@ s32 sceDmacplusSc2MeLLI(u32 *lli) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeLLI);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusSc2MeSync(s32 mode, u32 *out) {
     u32 bits;
     s32 ret;
@@ -1222,7 +1252,7 @@ err:
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScNormal16);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 sceDmacplusMe2ScSync(s32 mode, u32 *out) {
     u32 bits;
     s32 ret;
@@ -1256,11 +1286,11 @@ s32 sceDmacplusMe2ScSync(s32 mode, u32 *out) {
 }
 #else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScSync);
+
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScInit);
 #endif
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScInit);
-#else
+#if FW_VERSION < 260
 s32 sceDmacplusMe2ScInit(void) {
     s32 temp_v0;
 
@@ -1475,7 +1505,6 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Memcpy);
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128TryMemcpy);
 #endif
 
-#if FW_VERSION == 100
 s32 sceDmacplusSc128LLI(void *lli) {
     u32 *p;
     s32 ret;
@@ -1498,9 +1527,6 @@ s32 sceDmacplusSc128LLI(void *lli) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128LLI);
-#endif
 
 #if FW_VERSION < 282
 s32 sceDmacplusSc128Init(void) {

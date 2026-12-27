@@ -1,0 +1,2 @@
+// function starts pinned by tools/split_tu.py
+func_00002CC8 = 0x00002CC8; // type:func

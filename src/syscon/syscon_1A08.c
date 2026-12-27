@@ -632,7 +632,6 @@ void sceSysconBatteryGetChargeTime(s32 arg0) {
     func_000038C4(0x72, arg0);
 }
 
-#if FW_VERSION < 150
 s32 func_000038C4(s32 cmd, void *ptr) {
     SceSysconPacket pkt;
     s32 ret;
@@ -655,9 +654,6 @@ s32 func_000038C4(s32 cmd, void *ptr) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon_1A08", func_000038C4);
-#endif
 #endif
 
 #if FW_VERSION < 201

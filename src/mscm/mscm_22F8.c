@@ -772,7 +772,7 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     u32 word;
     u32 start;
@@ -1737,7 +1737,6 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION < 150
 s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
     u32 pattern = 4;
     s32 ret;
@@ -1763,9 +1762,6 @@ s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
         return (s32)0x80220080;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm_22F8", sceMScmTPCGetInt);
-#endif
 
 #if FW_VERSION < 250
 s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {

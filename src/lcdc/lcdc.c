@@ -25,7 +25,7 @@ INCLUDE_RODATA("nonmatchings/lcdc", D_00000ED8);
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     s32 mode;
     u8 clkA;
@@ -398,7 +398,7 @@ float sceLcdcGetPixelClockFreq(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetPixelClockFreq);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline float lcdc_get_pclk(void) {
     float r;
 
@@ -420,14 +420,44 @@ static inline float lcdc_get_pclk(void) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+static inline float lcdc_get_pclk(void) {
+    float r;
+
+    switch ((D_00000C70.cur.clkA << 2) | D_00000C70.cur.clkB) {
+    case 0:
+        r = 9000000.0f;
+        break;
+    case 1:
+        r = 27000000.0f;
+        break;
+    case 2:
+        r = 13500000.0f;
+        break;
+    case 5:
+        r = 25175000.0f;
+        break;
+    default:
+        return 0.0f;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION < 201
 float sceLcdcGetHsyncFreq(void) {
     float clk = lcdc_get_pclk();
     s32 h = D_00000C70.cur.hTiming[0] + D_00000C70.cur.hTiming[1] + D_00000C70.cur.hTiming[2] + D_00000C70.cur.width;
 
     return clk / (float)h;
 }
+#else
+INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetHsyncFreq);
+#endif
 
+#if FW_VERSION < 201
 float sceLcdcGetVsyncFreq(void) {
     float clk = lcdc_get_pclk();
     s32 h = D_00000C70.cur.hTiming[0] + D_00000C70.cur.hTiming[1] + D_00000C70.cur.hTiming[2] + D_00000C70.cur.width;
@@ -436,8 +466,6 @@ float sceLcdcGetVsyncFreq(void) {
     return clk / (float)(h * v);
 }
 #else
-INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetHsyncFreq);
-
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetVsyncFreq);
 #endif
 

@@ -582,7 +582,49 @@ s32 func_00000700(void) {
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION == 103
+s32 func_00000700(void) {
+    static const char str2[] = "%serror - cannot delete thread for command\n";
+    static const char str1[] = "%serror - cannot delete thread for medium\n";
+    static const char str3[] = "%serror - cannot unregister MSCM notification\n";
+    static const char str4[] = "%serror - cannot delete event flag for command\n";
+    static const char str5[] = "%serror - cannot delete event flag for MSCM notification\n";
+    static const char str6[] = "%serror - cannot delete semaphore\n";
+    static const char str7[] = "%serror - cannot delete fpl\n";
+    if (sceKernelTerminateDeleteThread(D_00002D20.unk3C) < 0) {
+        Kprintf((s32 *) str2, &D_00003460);
+    }
+    if (sceKernelTerminateDeleteThread(D_00002D20.unk38) >= 0) {
+
+    } else {
+        Kprintf((s32 *) str1, &D_00003460);
+    }
+    if (D_00002D20.unkC > 0) {
+        sceIoClose(D_00002D20.unkC);
+    }
+    D_00002D20.unkC = -1;
+    if (sceIoDevctl(&D_00003430, 0x0201D803, &D_00002D20.unk8, 4U, NULL, 0U) < 0) {
+        Kprintf((s32 *) str3, &D_00003460);
+    }
+    if (sceKernelDeleteEventFlag(D_00002D20.unk44) < 0) {
+        Kprintf((s32 *) str4, &D_00003460);
+    }
+    if (sceKernelDeleteEventFlag(D_00002D20.unk40) < 0) {
+        Kprintf((s32 *) str5, &D_00003460);
+    }
+    if (sceKernelDeleteSema(D_00002D20.unk48) < 0) {
+        Kprintf((s32 *) str6, &D_00003460);
+    }
+    if (sceKernelDeleteFpl(D_00002D20.unk4C) >= 0) {
+
+    } else {
+        Kprintf((s32 *) str7, &D_00003460);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000700);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1222,7 +1264,7 @@ s32 func_00001914(u8 *cdb) {
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00001A84(u8 *cdb) {
     u8 *buf = D_00002D20.buf[0];
     u8 cmd = cdb[2];
@@ -1280,7 +1322,41 @@ s32 func_00001B54(u8 *cdb) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usbstorms", func_00002138);
+void func_00002138(void) {
+    if (D_00002D20.unk4 == 2) {
+        if (D_00002D20.unk18 & 0x20) {
+            D_00002D20.unk2C = 0x40;
+            D_00002D20.unk30 = 0x80;
+        } else {
+            D_00002D20.unk2C = 0x20;
+            D_00002D20.unk30 = 0x80;
+        }
+    } else {
+        if (D_00002D20.unk18 & 0x20) {
+            D_00002D20.unk2C = 0x10;
+            D_00002D20.unk30 = 0x80;
+        } else {
+            D_00002D20.unk2C = 0x10;
+            D_00002D20.unk30 = 0x20;
+        }
+    }
+    if ((u32)D_00002D20.unk2C > 0x80) {
+        D_00002D20.unk2C = 0x80;
+    }
+    if ((u32)D_00002D20.unk30 > 0x80) {
+        D_00002D20.unk30 = 0x80;
+    }
+    if ((u32)D_00002D20.unk2C > 0x40) {
+        D_00002D20.unk34 &= ~1;
+    } else {
+        D_00002D20.unk34 |= 1;
+    }
+    if ((u32)D_00002D20.unk30 > 0x40) {
+        D_00002D20.unk34 &= ~2;
+    } else {
+        D_00002D20.unk34 |= 2;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1565,7 +1641,7 @@ void func_00002138(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 sceIoIoctl(s32 fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 
 s32 func_00002220(void) {
@@ -1665,8 +1741,6 @@ s32 func_00002220(void) {
     }
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstorms", func_00002220);
 #else
 INCLUDE_ASM("nonmatchings/usbstorms", func_000028E8);
 #endif

@@ -296,7 +296,7 @@ s32 sceNetResolverDelete(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000003FC(void *buf, u32 buflen, s32 *rid)
 {
     struct _sce_pspnet_resolver_ctx_list *ctx;
@@ -342,7 +342,7 @@ got_rid:
         sceNetFreeInternal(ctx);
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000003FC);
 #endif
 

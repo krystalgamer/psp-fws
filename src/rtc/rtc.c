@@ -61,7 +61,7 @@ INCLUDE_ASM("nonmatchings/rtc", func_00000000_v300);
 INCLUDE_ASM("nonmatchings/rtc", alarmCallback);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 260
 s32 sceRtcSynchronize(void) {
     pspTime date;
     u64 scratch;
@@ -246,7 +246,7 @@ s32 sceRtcSetCurrentTick(const u64 *tick) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentTick);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 260
 s32 sceRtcSetCurrentSecureTick(const u64 *tick) {
     u32 oldK1;
     u64 sysTime, curClock;
@@ -747,7 +747,7 @@ end:
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
     u32 oldK1 = shiftK1();
     u32 y;
@@ -848,7 +848,7 @@ s32 sceRtcGetTime_t(const pspTime *date, u32 *time) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 270
 s32 sceRtcSetTick(pspTime *date, const u64 *tick) {
     u32 oldK1 = shiftK1();
     u64 t;
@@ -922,7 +922,7 @@ s32 sceRtcSetTick(pspTime *date, const u64 *tick) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 270
 s32 sceRtcGetTick(const pspTime *date, u64 *tick) {
     u32 oldK1 = shiftK1();
     s32 leap;
@@ -1055,7 +1055,38 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
     return 0;
 }
 #else
+#if FW_VERSION < 270
+s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
+    u32 oldK1 = shiftK1Noreorder();
+    u16 date;
+    u16 time;
+    u16 sec, min, hr, day, mon, yr;
+
+    if (k1IsUserMode() && (s32)t < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    date = dosTime >> 16;
+    time = dosTime & 0xFFFF;
+    sec = (time << 1) & 0x3E;
+    min = __builtin_allegrex_ext(time, 5, 6);
+    hr = time >> 11;
+    day = date & 0x1F;
+    mon = __builtin_allegrex_ext(date, 5, 4);
+    yr = (date >> 9) + 1980;
+    t->year = yr;
+    t->seconds = sec;
+    t->minutes = min;
+    t->hour = hr;
+    t->day = day;
+    t->month = mon;
+    t->microseconds = 0;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetDosTime);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetWin32FileTime);
 #endif
@@ -1171,7 +1202,99 @@ s32 sceRtcCompareTick(const u64 *tick1, const u64 *tick2) {
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcParseDateTime);
 
+#if FW_VERSION < 270
+s32 sceRtcParseRFC3339(u64 *destTick, const char *dateString) {
+    pspTime dt;
+    u32 oldK1 = shiftK1();
+    s32 tz;
+    char c;
+
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && (s32)dateString < 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    dt.year = parseDigits4(dateString);
+    if (dateString[4] != '-') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.month = parseDigits2(dateString + 5);
+    if (dateString[7] != '-') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.day = parseDigits2(dateString + 8);
+    if (dateString[10] != 'T' && dateString[10] != 't') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.hour = parseDigits2(dateString + 11);
+    if (dateString[13] != ':') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.minutes = parseDigits2(dateString + 14);
+    if (dateString[16] != ':') {
+        setK1(oldK1);
+        return -1;
+    }
+    dt.seconds = parseDigits2(dateString + 17);
+    dateString += 19;
+    if (*dateString == '.') {
+        u32 us = 0;
+        s32 scale = 100000;
+        dateString++;
+        for (;;) {
+            s32 d = *dateString - '0';
+            if ((u8)d >= 10) {
+                break;
+            }
+            us += d * scale;
+            if (scale == 100000) {
+                scale = 10000;
+            } else if (scale == 10000) {
+                scale = 1000;
+            } else if (scale == 1000) {
+                scale = 100;
+            } else if (scale == 100) {
+                scale = 10;
+            } else if (scale == 10) {
+                scale = 1;
+            } else {
+                scale = 0;
+            }
+            dateString++;
+        }
+        dt.microseconds = us;
+    } else {
+        dt.microseconds = 0;
+    }
+    c = *dateString++;
+    if (c == 'Z' || c == 'z') {
+        tz = 0;
+    } else if (c == '+' || c == '-') {
+        s32 h = parseDigits2(dateString);
+        s32 m = parseDigits2(dateString + 3);
+        if (h < 0 || dateString[2] != ':' || m < 0) {
+            setK1(oldK1);
+            return -1;
+        }
+        tz = h * 60 + m;
+        if (c == '-') {
+            tz = -tz;
+        }
+    } else {
+        setK1(oldK1);
+        return -1;
+    }
+    sceRtcGetTick(&dt, destTick);
+    sceRtcTickAddMinutes(destTick, destTick, -tz);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcParseRFC3339);
+#endif
 #endif
 
 #if FW_VERSION >= 350

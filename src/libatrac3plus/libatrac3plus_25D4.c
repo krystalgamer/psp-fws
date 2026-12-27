@@ -1,9 +1,7 @@
-/* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
-/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -gstabs -fno-strict-aliasing */
-/* cflags: -O2 -frename-registers */
+/* compiler[271,282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+/* cflags[271,282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[100,102]: -O2 -frename-registers -gstabs -fno-strict-aliasing */
+/* cflags[103,150,152,201,250,260]: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
 
@@ -13,7 +11,7 @@
 
 #include "libatrac3plus_tony.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_000025D4(AtracInfo *info, int skip, WaveFmt *fmt) {
     int r = func_000022C4(&info->codec);
     int s = skip;
@@ -22,7 +20,13 @@ void func_000025D4(AtracInfo *info, int skip, WaveFmt *fmt) {
     info->channel = fmt->nChannels;
     info->sampleSize = fmt->nBlockAlign;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/libatrac3plus_25D4", func_000025D4);
+#endif
+
+#if FW_VERSION < 103
 void func_00002628(AtracInfo *info, unsigned int endSample, unsigned int dataSize, int skip0, int loopStart, int loopEnd) {
     int delay = func_000022C4(&info->codec);
     int frame = func_000022A4(&info->codec);
@@ -43,7 +47,13 @@ void func_00002628(AtracInfo *info, unsigned int endSample, unsigned int dataSiz
         info->unk1C = loopEnd + delay;
     }
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/libatrac3plus_25D4", func_00002628);
+#endif
+
+#if FW_VERSION < 150
 void func_00002714(AtracInfo *info, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5)
 {
 	info->unk28 = a5;

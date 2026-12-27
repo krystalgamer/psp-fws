@@ -93,9 +93,7 @@ s32 sceKernelDmaOpSetupLink(SceDmaOp *op, u32 config, SceDmaLLI *lli)
     op->unk3C = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 sceKernelDmaOpSync(SceDmaOp *op, s32 mode, u32 timeout) {
     s32 ret;
     s32 err;
@@ -155,10 +153,6 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman_b", sceKernelDmaOpSync);
-#endif
-
 #if FW_VERSION == 100
 #define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
 
@@ -181,7 +175,22 @@ void _sceKernelDmaOpStop(SceDmaOp *op)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman_b", _sceKernelDmaOpStop);
+#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+
+void _sceKernelDmaOpStop(SceDmaOp *op)
+{
+    s32 ch = op->ch % 8;
+    s32 dmac = op->ch / 8;
+    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
+    u32 tc, err;
+
+    chRegs->config &= ~1;
+    op->flag = SCE_DMAOP_QUIT;
+    tc = DMAC_REGS(dmac)->intTCStatus;
+    err = DMAC_REGS(dmac)->intErrorStatus;
+    if (!(tc & (1 << ch)) && !(err & (1 << ch)))
+        g_dmaCh.op[op->ch] = NULL;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -228,7 +237,15 @@ s32 sceKernelDmaOpQuit(SceDmaOp *op)
 static inline SceDmaLLI *kuncached_lli(u32 addr) {
     return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+static inline SceDmaLLI *kuncached_lli(u32 addr) {
+    return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
     SceDmaLLI *tail;
     s32 intr;
@@ -278,13 +295,7 @@ s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
     sceKernelCpuResumeIntrWithSync(intr);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman_b", sceKernelDmaOpConcatenate);
-#endif
-
-#if FW_VERSION < 150
 s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
     SceDmaOp *op;
     u32 count;
@@ -299,9 +310,7 @@ s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
     } while (i < 16);
     return count >= n;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 sceKernelDmaOpAssignMultiple(SceDmaOp **ops, u32 size) {
     s32 intr;
     u32 i;
@@ -341,13 +350,7 @@ s32 sceKernelDmaOpAssignMultiple(SceDmaOp **ops, u32 size) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman_b", sceKernelDmaOpAssignMultiple);
-#endif
-
-#if FW_VERSION < 150
 s32 sceKernelDmaOnDebugMode(void) {
     return 0;
 }

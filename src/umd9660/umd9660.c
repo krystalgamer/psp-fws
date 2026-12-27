@@ -726,7 +726,40 @@ s32 func_00001E24(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
+    SceOff base;
+    SceOff pos;
+
+    umd9660Assert(file != NULL, D_00005AFC, "umd9660_set_lseek", 0x17E);
+    if (file == NULL) {
+        return 0x80010016;
+    }
+    switch (whence) {
+    case 0:
+        base = 0;
+        pos = ofs;
+        break;
+    case 1:
+        base = file->pos;
+        pos = base + ofs;
+        break;
+    case 2:
+        base = file->numSectors;
+        pos = base + ofs;
+        break;
+    default:
+        return 0x80010016;
+    }
+    if (((base + ofs) > (SceOff)file->numSectors) | (pos < 0)) {
+        return 0x8001B003;
+    }
+    file->pos = pos;
+    return pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", umd9660_set_lseek);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -946,7 +979,29 @@ s32 func_00002778(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660", func_0000281C);
+s32 func_0000281C(s32 *list, s32 *count) {
+    s32 ret = 0;
+    s32 n = 0;
+    s32 i;
+
+    sceKernelWaitSema(D_00005D90.semaId, 1, NULL);
+    if (D_00007000 == NULL) {
+        *count = 0;
+        *list = 0;
+        sceKernelSignalSema(D_00005D90.semaId, 1);
+        return (s32)0x80010016;
+    }
+    for (i = 0; i < D_00005D90.maxFiles; i++) {
+        if (D_00007000[i].iob != NULL || D_00007000[i].drive != NULL) {
+            list[n] = i;
+            n++;
+            *count = n;
+            ret = (s32)0x80010016;
+        }
+    }
+    sceKernelSignalSema(D_00005D90.semaId, 1);
+    return ret;
+}
 
 SceUmd9660File *func_00002910(SceIoIob *iob) {
     s32 i;
@@ -962,7 +1017,26 @@ SceUmd9660File *func_00002910(SceIoIob *iob) {
     return NULL;
 }
 
+#if FW_VERSION < 150
+s32 func_00002974(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param)
+{
+    u32 addr = (u32)buf;
+    s32 ok;
+
+    if (size == 0)
+        return 0x8001B003;
+    ok = 0;
+    if (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1))
+        ok = 1;
+    if (ok != 1)
+        return 0x8001B001;
+    if ((addr & 3) != 0)
+        return 0x8001000E;
+    return func_000029FC(drive, buf, size, 1, param);
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00002974);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1436,7 +1510,56 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003D78);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umd9660", func_00003690);
+s32 func_00003690(void *drive, u8 *buf, void *cmdArg) {
+    struct {
+        u8 unk0;
+        u8 unk1;
+        u16 unk2;
+        u16 unk4;
+    } *cmd = cmdArg;
+    s32 ret;
+
+    if (drive == NULL || cmd == NULL) {
+        return 0x80010016;
+    }
+    memset(buf, 0, 0x3F);
+    cmd->unk0 = 8;
+    cmd->unk4 = 0x1C;
+    cmd->unk1 = 0x1A;
+    for (;;) {
+        ret = sceUmdExecModSenseCmd(drive, cmd, buf);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        if (sceUmdExecReqSenseCmd(drive, (u8 *)drive + 0x28, 0x12) == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        sceKernelDelayThread(1000);
+    }
+    buf[0xF] = 6;
+    buf[0x17] = 4;
+    buf[0x1B] = 4;
+    cmd->unk0 = 0x11;
+    cmd->unk4 = 0x1C;
+    cmd->unk1 = 0;
+    for (;;) {
+        ret = sceUmdExecModSelectCmd(drive, cmd, buf);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        if (sceUmdExecReqSenseCmd(drive, (u8 *)drive + 0x28, 0x12) == (s32)0x80211017) {
+            sceAtaDoSoftResetBit();
+        }
+        sceKernelDelayThread(1000);
+    }
+    return 0;
+}
 
 s32 func_00003818(SceUmd9660Drive *drive, SceUmd9660PrefetchArg *arg) {
     SceUmdDrive *umd;
@@ -1496,7 +1619,38 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umd9660", func_0000397C);
+s32 func_0000397C(SceUmd9660Drive *drive, u32 *out) {
+    struct {
+        u16 a;
+        u16 b;
+        u16 len;
+        u8 mode;
+    } cmd;
+    u8 buf[0x10];
+    SceUmdDrive *umd;
+
+    if (drive == NULL || out == NULL) {
+        return 0x80010016;
+    }
+    if (sceKernelDipswAll() & 0x10000) {
+        return 0;
+    }
+    cmd.mode = 2;
+    cmd.len = 0xA;
+    umd = drive->umdDrive;
+    cmd.a = 0;
+    cmd.b = 0;
+    for (;;) {
+        if (sceUmdExecReportCacheCmd(umd, &cmd, buf) == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    out[0] = (buf[4] << 8) | buf[5];
+    out[1] = (buf[6] << 8) | buf[7];
+    out[2] = (buf[8] << 8) | buf[9];
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umd9660", func_00003A74);
 
@@ -1661,7 +1815,114 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000037AC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
+    u8 sense[0x12];
+    SceUmdDrive *umd;
+    u32 dipsw;
+    s32 ret;
+    s32 kind;
+
+    if (drive == NULL || out == NULL) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    dipsw = sceKernelDipswAll();
+    do {
+        sceUmdManCheckDeviceReady(umd);
+        ret = sceUmdExecReqSenseCmd(umd, sense, 0x12);
+    } while (ret != 0);
+    ret = sceAta_driver_BE07B3A7((u8 *)umd + 0x28);
+    if (ret == (s32)0x80210001) {
+        kind = 1;
+    } else if (ret == (s32)0x802110A0) {
+        kind = 2;
+    } else if (ret == (s32)0x802110A1) {
+        kind = 3;
+    } else if (ret == (s32)0xC0210005) {
+        kind = 4;
+    } else {
+        kind = 10;
+    }
+    out->f0 = 1;
+    out->f4 = 1;
+    out->fC = 1;
+    out->f8 = 1;
+    switch (kind) {
+    case 2:
+        out->f4 = 1;
+        out->fC = 1;
+        out->f0 = 1;
+        break;
+    case 1:
+        out->f0 = 1;
+        out->f4 = 1;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    case 3:
+        out->f0 = 2;
+        out->f4 = 1;
+        out->fC = 0;
+        out->f8 = 1;
+        break;
+    case 4:
+        out->f0 = 0x80;
+        out->f4 = 1;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    default:
+        out->f0 = 0;
+        out->f4 = 0;
+        if (dipsw & 0x10000) {
+            out->fC = 0;
+            out->f8 = 0;
+        } else {
+            if (umd->unk10 == 0x10) {
+                out->f8 = 0;
+            } else {
+                out->f8 = 1;
+            }
+            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+                out->fC = 1;
+            } else {
+                out->fC = 0;
+            }
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
+#endif
 #endif
 
 #if FW_VERSION == 103

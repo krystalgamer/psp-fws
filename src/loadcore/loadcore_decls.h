@@ -363,7 +363,7 @@ s32 func_00000488(s32 numEntries);
 SceSysCallEntryTable *func_00000570(u32 addr);
 void func_00000674(s32 arg0, s32 arg1);
 void func_00000690(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #else
 s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);
@@ -389,7 +389,7 @@ void func_00000B98(SceStubLibrary *stub, SceStubLibraryEntryTable *ent);
 SceUID func_00000C08(void);
 void func_00000CC0(SceStubLibrary *stub);
 s32 func_00000EF4(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000014F8(SceResidentLibraryEntryTable *, s32);
 #else
 s32 func_000014F8(s32, s32);

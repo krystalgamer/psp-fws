@@ -1,13 +1,13 @@
 /* compiler[340]: 1.9.2 */
 /* cflags[340]: -O2 -mext */
-/* cflags[102,103]: -Os */
-/* cflags[100]: -Os -g */
+/* cflags[103]: -Os */
+/* cflags[100,102]: -Os -g */
 /* cflags[151,152]: -Os */
 #include "common.h"
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00000000(s32 err, u8 *sense){
 
     switch (err) {
@@ -563,7 +563,45 @@ s32 func_00000968(u8 *cmd, u8 *sense)
     return ret;
 }
 #else
+#if FW_VERSION == 102
+s32 func_00000968(u8 *cmd, u8 *sense)
+{
+    s32 ret;
+
+    switch (cmd[0xA] & 0x3F) {
+    case 0x22:
+        ret = func_00001088(cmd, sense);
+        break;
+    case 0x23:
+        return func_000012B4(cmd, sense);
+    case 0x24:
+        return func_00002038(cmd, sense);
+    case 0x26:
+        return func_00002370(cmd, sense);
+    case 0x28:
+        return func_00002638(cmd, sense);
+    case 0x3F:
+        return func_00000F68((void *)cmd, (void *)sense);
+    case 0x31:
+        return func_000028E8(cmd, sense);
+    case 0x33:
+        return func_00002BF0(cmd, sense);
+    case 0x35:
+        return func_00002E74(cmd, sense);
+    case 0x37:
+        return func_0000318C(cmd, sense);
+    default:
+        sense[1] = 5;
+        sense[2] = 0x24;
+        ret = -1;
+        sense[3] = 0;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000968);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1568,7 +1606,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002638);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002A08);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct {
     u8 unk0[0x18];
     u8 kc[8];       /* 0x18 */
@@ -1592,7 +1630,9 @@ s32 sceMgrFreeKeyReg(s32);
 s32 sceMgr_driver_016A843B(s32, void *, void *);
 s32 sceMgrDecryptKcWithKse(s32, void *);
 s32 sceMgrEncryptKc(void *, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00002948(void *arg0, u8 *sense) {
     u64 tmp;
     UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
@@ -1690,7 +1730,7 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000028E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern u64 D_00004B28;
 s32 sceMgrMSSetLeafID(s32 ms, void *leaf);
 s32 sceMgrMSGetLocalEKB(s32 ms, void *buf, s32 size);

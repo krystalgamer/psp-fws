@@ -26,7 +26,7 @@ s32 sceI2cSetClock(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceI2cMasterTransmit(s32 addr, u8 *buf, s32 size) {
     u32 outBits;
     s32 ret;
@@ -287,11 +287,13 @@ s32 sceI2cMasterTransmitReceive(s32 txAddr, u8 *txBuf, s32 txSize, s32 rxAddr, u
     sceKernelSignalSema(D_000015B0.sema, 1);
     return ret;
 }
-#else
-#if FW_VERSION != 103
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmit);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterReceive);
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmitReceive);
@@ -585,11 +587,7 @@ s32 sceI2cSetDebugHandlers(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/i2c", sceI2cSetPollingMode);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 sceI2cSetPollingMode(s32 arg0) {
     D_00001718 = arg0;
     return 0;

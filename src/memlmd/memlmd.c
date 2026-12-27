@@ -489,7 +489,6 @@ release:
     return 1;
 }
 
-#if FW_VERSION < 152
 s32 func_000015E8(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all) {
     s32 ret;
 
@@ -537,9 +536,6 @@ done:
     asm volatile("sync");
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
-#endif
 
 #if FW_VERSION < 352
 s32 func_00001760(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all)

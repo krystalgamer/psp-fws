@@ -617,7 +617,7 @@ char *func_00006E74(char *s1, const char *s2, char **lasts)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static inline s32 parseDigit(char c) {
     if (func_00007398(c) & 4) {
         return c - '0';
@@ -677,11 +677,11 @@ long func_00006F48(const char *s, char **endptr, int base) {
     }
     return acc * sign;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 271
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 u32 func_00007118(const char *s, const char **endptr, u32 base) {
     u32 acc = 0;
     char c;
@@ -737,8 +737,6 @@ u32 func_00007118(const char *s, const char **endptr, u32 base) {
     }
     return acc;
 }
-#elif FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007118);
 #endif
 #if FW_VERSION < 152
 

@@ -327,7 +327,7 @@ void func_00001BBC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 func_000047C8(SceMSstorDev *dev, void *buf);
 
 s32 func_00001BF0(SceMSstorDev *dev) {
@@ -634,7 +634,7 @@ s32 func_000026A8(SceMSstorDev *dev) {
     return func_000008B8(dev, 0xC3, 1);
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 func_000047C8(SceMSstorDev *dev, void *buf);
 s32 func_000048D4(SceMSstorDev *dev, void *buf);
 
@@ -1067,7 +1067,7 @@ s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg) {
     return -13;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 func_000032A4(SceMSstorDev *dev) {
     u8 extra[16];
     u16 segEnd;

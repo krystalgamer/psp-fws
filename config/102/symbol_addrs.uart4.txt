@@ -23,3 +23,4 @@ sceKernelDebugEchoSet = 0x000005EC; // type:func rom:0x66C
 sceKernelRegisterSuspendHandler = 0x000005F4; // type:func rom:0x674
 sceKernelRegisterResumeHandler = 0x000005FC; // type:func rom:0x67C
 // shared names (tools/add_version.py) end
+D_00000784 = 0x00000774;

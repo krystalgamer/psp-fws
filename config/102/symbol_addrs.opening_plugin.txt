@@ -135,3 +135,6 @@ File_AllocLoad = 0x00001210; // type:func
 _ZN3paf8DateTime3NowEv = 0x00001220; // type:func
 _ZN3paf12MiconPointeeD1Ev = 0x0000101C; // type:func
 _ZN3paf12MiconPointeeD0Ev = 0x0000102C; // type:func
+D_00001764 = 0x00000124;
+D_00001768 = 0x00000128;
+D_0000176C = 0x0000012C;

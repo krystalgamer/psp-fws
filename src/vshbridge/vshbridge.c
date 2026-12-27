@@ -3354,7 +3354,9 @@ s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHPlain);
+s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHPlain(size, buf, param);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -3491,7 +3493,9 @@ s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHFromHost);
+s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHFromHost(size, buf, param);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

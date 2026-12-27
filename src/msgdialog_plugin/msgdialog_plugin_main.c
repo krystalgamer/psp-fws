@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,102]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -62,7 +62,7 @@ s32 func_000001E4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 u8 func_00000238(void) {
     return D_00001A68;
 }
@@ -108,9 +108,11 @@ INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012D4);
 
 INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012F0);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000244
+#endif
 
+#if FW_VERSION == 100
 void func_00000244(paf::View *view) {
     paf::View *sys;
     SysPluginIface *iface;
@@ -132,8 +134,11 @@ void func_00000244(paf::View *view) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000244);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_000002E8
+#endif
+
+#if FW_VERSION == 100
 void func_000002E8(paf::View *view) {
     s32 param;
 
@@ -192,7 +197,7 @@ Str_00000414::~Str_00000414() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size) {
     u16 *d;
     const char *s;
@@ -218,7 +223,7 @@ s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000444);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000004C4(s32 a, s32 b) {
     s32 ret;
 
@@ -238,7 +243,7 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000530);
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000006A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000009E0(s32 code, s32 out) {
     MsgErrCodes codes = D_00001324;
     MsgErrMsgs msgs = D_000017B4;
@@ -264,7 +269,7 @@ s32 func_000009E0(s32 code, s32 out) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000009E0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000005F4(s32 code, s32 out) {
     MsgNetErrMsgs msgs = D_000019AC;
 
@@ -310,7 +315,7 @@ s32 func_000005F4(s32 code, s32 out) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000005F4);
 #endif
 
@@ -642,9 +647,11 @@ void func_00000C0C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000C58
+#endif
 
+#if FW_VERSION == 100
 void MsgDialogPlugin::Show() {
     char buf[0x100];
     Str_00000E88 str;

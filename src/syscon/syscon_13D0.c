@@ -126,7 +126,6 @@ s8 sceSysconGetWlanLedCtrl(void) {
     return (s8) D_00004600.unk44;
 }
 
-#if FW_VERSION < 150
 s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
     u32 gp;
     s32 intr = sceKernelCpuSuspendIntr();
@@ -138,9 +137,6 @@ s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001CA0);
-#endif
 
 #if FW_VERSION < 150
 s32 sceGpioPortRead(void);

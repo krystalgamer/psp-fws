@@ -225,7 +225,6 @@ void adhocNetIntr(void) {
 }
 #endif
 
-#if FW_VERSION < 150
 void adhocEtherInput(struct ifnet *ifp, struct mbuf *m) {
     if (ADHOC_MEMCMP(m->m_data, LLADDR(ifp->if_sadl), 6) == 0) {
         if (IF_QFULL(&g_adhocIntrq))
@@ -245,9 +244,6 @@ drop:
     IF_DROP(&g_adhocIntrq);
     sceNetMFreem(m);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", adhocEtherInput);
-#endif
 
 s32 adhocGetIntrq(s32 a0, s32 a1, struct ifqueue **out) {
     *out = &g_adhocIntrq;

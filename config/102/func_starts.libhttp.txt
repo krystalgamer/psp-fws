@@ -1,13 +1,13 @@
 // function starts pinned by tools/split_tu.py
 func_000032D4 = 0x000032D4; // type:func
 func_000048D8 = 0x000048D8; // type:func
-func_00004A6C = 0x00004A6C; // type:func
+RecvResponseHeader = 0x00004A6C; // type:func
 func_000062E8 = 0x000062E8; // type:func
-func_00006988 = 0x00006988; // type:func
+func_000031DC = 0x00006988; // type:func
 func_0000734C = 0x0000734C; // type:func
 func_000074C0 = 0x000074C0; // type:func
 func_00007520 = 0x00007520; // type:func
-func_00007B1C = 0x00007B1C; // type:func
+_try_connect = 0x00007B1C; // type:func
 func_0000B944 = 0x0000B944; // type:func
 sceKernelCreateVpl = 0x0000D6FC; // type:func
 sceKernelGetSystemTimeLow = 0x0000D71C; // type:func

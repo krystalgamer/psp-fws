@@ -8,9 +8,7 @@
 #if FW_VERSION < 201
 /* libmt19937 ident (not NUL-terminated) */
 const char D_00003798[24] = "Lib-PSP libmt19937  ....";
-#endif
 
-#if FW_VERSION < 201
 s32 func_00002660(UpdMt *mt, u32 seed)
 {
     s32 i;
@@ -30,14 +28,18 @@ s32 func_00002660(UpdMt *mt, u32 seed)
 #endif
 
 /* padding before func_000026F0 (16-byte aligned in the original object) */
-#if FW_VERSION == 102 || FW_VERSION == 151 || FW_VERSION == 152
+
+#if FW_VERSION == 102 || (FW_VERSION >= 151 && FW_VERSION < 201)
 __asm__(".word 0, 0, 0");
-#elif FW_VERSION == 103
-__asm__(".word 0, 0");
-#elif FW_VERSION == 150
-__asm__(".word 0");
 #endif
 
+#if FW_VERSION == 103
+__asm__(".word 0, 0");
+#endif
+
+#if FW_VERSION == 150
+__asm__(".word 0");
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libupdown_mt", func_000026F0);

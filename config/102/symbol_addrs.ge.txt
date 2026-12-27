@@ -76,3 +76,4 @@ sceSysregAwRegBBusClockEnable = 0x00002958; // type:func
 sceSysregAwRegBBusClockDisable = 0x00002960; // type:func
 sceSysregAwEdramBusClockEnable = 0x00002968; // type:func
 sceSysregAwEdramBusClockDisable = 0x00002970; // type:func
+_sceGeQueueInit = 0x000023F0; // type:func
