@@ -2039,7 +2039,162 @@ s32 func_000095BC(u32 cl, u32 n, u32 *last, u32 *added) {
     return ret;
 }
 
+#if FW_VERSION == 100
+/* allocates up to n clusters behind cluster cl in whole groups of `align` clusters (the erase unit of the medium): first the rest of the
+   group cl is in, then every group that is completely free; the last cluster and the number of clusters are returned */
+s32 func_000096A8(u32 cl, u32 n, u32 *last, u32 *added) {
+    u32 off;
+    u32 sector;
+    u32 cacheBytes;
+    u8 *fatBuf;
+    u16 minCl;
+    u32 maxCl;
+    u32 startCl;
+    u32 cnt;
+    s32 ret;
+    u32 next;
+    u32 cur;
+    u32 c;
+    u32 fatSector;
+    u32 entrySize;
+    u16 align;
+    u16 i;
+    u32 v;
+    u8 *p;
+
+    ret = 0;
+    cur = cl;
+    next = cl + 1;
+    align = D_0002790C.unk18;
+    if (D_0002790C.unk20 != 0xFFFF && D_0002790C.unk24 != 0xFFFFFFFF) {
+        minCl = D_0002790C.unk20;
+        maxCl = D_0002790C.unk24;
+    } else {
+        minCl = D_0002790C.unk18;
+        maxCl = D_0001BCC4.clusterCount / align * align;
+    }
+    if (next >= maxCl || next < minCl) {
+        next = minCl;
+    }
+    startCl = cl / align * align;
+    if (startCl >= maxCl || startCl < minCl) {
+        startCl = minCl;
+    }
+
+    cacheBytes = D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector;
+    off = cacheBytes;
+    fatBuf = D_000276E4->fatBuf;
+    entrySize = (D_000276E4->flags & 0x1000) ? 4 : 2;
+
+    cnt = 0;
+    while (1) {
+        if (next % align == 0) {
+            break;
+        }
+        if (D_00027800->unk40 == 0) {
+            next = (next / align + 1) * align;
+            if (next >= maxCl) {
+                next = minCl;
+            }
+            break;
+        }
+        if (off >= cacheBytes) {
+            if (func_00008314(next, &off, &sector) == -1) {
+                return -1;
+            }
+        }
+        if (D_000276E4->flags & 0x1000) {
+            v = *(u32 *)(fatBuf + off);
+        } else {
+            v = *(u16 *)(fatBuf + off);
+        }
+        if (v != 0) {
+            break;
+        }
+        if (func_00008954(next, 0x0FFFFFFF) == -1) {
+            return -1;
+        }
+        if (func_00008954(cur, next) == -1) {
+            return -1;
+        }
+        cur = next;
+        cnt++;
+        if (cnt == n) {
+            D_00027800->unk40 = next / align * align;
+            *last = next;
+            *added = cnt;
+            return 0;
+        }
+        off += entrySize;
+        next++;
+        if (next >= maxCl || next < minCl) {
+            break;
+        }
+    }
+
+    while (1) {
+        if (off >= cacheBytes) {
+            ret = func_00008314(next, &off, &sector);
+            if (ret == -1) {
+                goto end;
+            }
+        }
+        p = (u8 *)(off + (u32)fatBuf); /* added as integers: fatBuf + off swaps the operands */
+        for (i = 0;; p += entrySize) {
+            v = (D_000276E4->flags & 0x1000) ? *(u32 *)p : *(u16 *)p;
+            if (v != 0) {
+                break;
+            }
+            i++;
+            if (i == align) {
+                c = next;
+                while (i != 0) {
+                    if (func_00008954(c, 0x0FFFFFFF) == -1) {
+                        return -1;
+                    }
+                    fatSector = D_000276E4->fatBufSector;
+                    if (func_00008954(cur, c) == -1) {
+                        return -1;
+                    }
+                    if (fatSector != D_000276E4->fatBufSector) {
+                        off = cacheBytes; /* the FAT buffer now holds other sectors */
+                    }
+                    cnt++;
+                    if (cnt == n) {
+                        D_00027800->unk40 = next;
+                        *last = c;
+                        *added = cnt;
+                        return 0;
+                    }
+                    cur = c;
+                    c++;
+                    i--;
+                }
+                D_00027800->unk40 = next;
+                break;
+            }
+        }
+        off += align * entrySize;
+        next += align;
+        if (next >= maxCl) {
+            off = cacheBytes;
+            next = minCl;
+        }
+        if (startCl == next) {
+            break;
+        }
+    }
+    *added = cnt;
+    *last = cur;
+    if (cnt != n) {
+        D_00019E04 = 0x1C;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000096A8);
+#endif
 #endif
 
 #if FW_VERSION == 100

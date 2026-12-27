@@ -833,7 +833,7 @@ s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
 s32 func_00006240(void);
 s32 func_0000635C(void);
-s32 func_00006414(PfDirCursor *cur, char *name, s32 a2, s32 a3);
+s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count);
 void func_000065E4(void);
 s32 func_00006724(void);
 s32 func_0000676C(void);
@@ -847,6 +847,9 @@ s32 func_00006960(void);
 s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
 void func_000072F0(PfDirCursor *cur);
+#if FW_VERSION == 100
+void func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done);
+#endif
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
 s32 func_000076F4(const u8 *src, u8 *ent);
@@ -944,6 +947,9 @@ s32 func_0000BBAC(const char *a, const char *b);
 void func_0000BC38(s32 a0, const char *path);
 void func_0000BC84(void);
 s32 func_0000BCF0(void);
+#if FW_VERSION == 100
+s32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffset);
+#endif
 u32 func_0000C03C(u32 x);
 s32 func_0000C108(s32 drv);
 s32 func_0000C120(s8 *path);
