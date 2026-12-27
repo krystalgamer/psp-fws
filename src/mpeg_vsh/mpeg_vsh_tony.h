@@ -310,7 +310,7 @@ typedef struct MpegSys {
 	char version[4];
 	int unkC;
 	SceMpegRingbuffer *rb;
-	void *pack;
+	struct MpegPackNode *pack;	/* one entry per packet of the ring buffer */
 	StreamEntry *streams;
 	StreamEntry64 *streams64;
 	void *unk20;
@@ -394,6 +394,11 @@ typedef struct AuNode2 {
 	SceMpegAuInfo info;
 } AuNode2;
 
+/* the access units of one packet of the ring buffer */
+typedef struct MpegPackNode {
+	AuNode2 node[2];
+} MpegPackNode;
+
 int func_00002040(void *addr);
 int func_000022B4(StreamEntry *l, int start, int count, SceMpegAuInfo *dst, int *out);
 int func_00001474(StreamEntry *l, int count, int *out);
@@ -420,6 +425,12 @@ void func_00003A8C(BitReader *br, int n);
 typedef struct PackHeader {
 	int unk[6];
 } PackHeader;
+
+/* one packet as the parser fills it: the header, then the access unit */
+typedef struct MpegPacket {
+	PackHeader ph;
+	SceMpegAuInfo info;
+} MpegPacket;
 
 static __inline__ void BitFill(BitReader *br, int n)
 {

@@ -1370,7 +1370,115 @@ s32 func_000035FC(void) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150
+static __inline__ void BitInit(BitReader *br, unsigned char *p, unsigned char *start, int size)
+{
+	br->bits = 0;
+	br->pos = 0;
+	br->base = p;
+	br->p = p;
+	br->avail = 0;
+	br->start = start;
+	br->end = start + size;
+	br->unk1C = size;
+	BitFill(br, 0);
+}
+
+/* a start code other than pack header and end of stream */
+static __inline__ int IsPacketStart(unsigned int bits)
+{
+	if ((bits >> 8) != 1)
+		return 0;
+	if (bits == 0x1BA)
+		return 0;
+	if (bits == 0x1B9)
+		return 0;
+	return 1;
+}
+
+/* parses up to num packets of the ring buffer; *out = packets done */
+int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out)
+{
+	MpegSys *sys = mp->sys;
+	BitReader br;
+	MpegPacket pkt;
+	BitReader *pr;
+	MpegPacket *pp;
+	StreamEntry *e;
+	AuNode2 *node;
+	int bits;
+	int size;
+	int ret;
+	int pack;
+	int i;
+
+	ret = func_00001FC8(mp);
+	if (ret != 0)
+		return ret;
+	*out = 0;
+	if (rb->iPackSize != 0x800)
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	pack = func_00003674(rb);
+	if (num > pack)
+		num = pack;
+	size = num * rb->iPackSize;
+	if (size == 0)
+		return 0;
+	func_000079D8(sys->sema);
+	BitInit(&br, (unsigned char *)rb->pBuf + rb->iRead * rb->iPackSize, rb->pBuf, rb->iPackNum * rb->iPackSize);
+	bits = size * 8;
+	pr = &br;
+	do {
+		if (pr->bits == 0x1BA)
+			func_000019B0(pr, &pkt.ph);
+		pp = &pkt;
+		for (i = 0; IsPacketStart(pr->bits) && pr->pos < bits; i++) {
+			if (func_00002040_v100(pr, &pp->info) < 0) {
+				func_00007A68(sys->sema);
+				return 0x80618007;
+			}
+			if (pr->pos <= bits) {
+				e = func_00001310(pp->info.streamId, sys, 1);
+				if (e != (StreamEntry *)-1 && e->stream != (MpegStream *)-1) {
+					pack = rb->iRead + *out * rb->iPackSize / rb->iPackSize;
+					if (pack >= rb->iPackNum)
+						pack -= rb->iPackNum;
+					node = sys->pack[pack].node;
+					if (i >= 2) {
+						func_00007A68(sys->sema);
+						return 0x80618007;
+					}
+					node += i;
+					node->prev = e->tail;
+					node->next = (AuNode2 *)-1;
+					if (e->tail != (AuNode2 *)-1)
+						e->tail->next = node;
+					e->tail = node;
+					__builtin_memcpy(&node->info, &pp->info, sizeof(SceMpegAuInfo));
+					if (e->head == (AuNode2 *)-1)
+						e->head = e->tail;
+					e->num++;
+				}
+				*out = ((unsigned int)pr->pos >> 3) / rb->iPackSize;
+			}
+		}
+		if (pr->pos >= bits) {
+			if (((unsigned int)pr->pos >> 3) % rb->iPackSize != 0) {
+				func_00007A68(sys->sema);
+				return 0x80618007;
+			}
+			func_00007A68(sys->sema);
+			return 0;
+		}
+	} while (pr->bits == 0x1BA);
+	func_00007A68(sys->sema);
+	if (((unsigned int)pr->pos >> 3) % rb->iPackSize != 0)
+		return 0x80618007;
+	return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000015FC);
 #endif
 
