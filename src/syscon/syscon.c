@@ -2,13 +2,13 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw -mext */
-/* cflags[151,152,201,250,260]: -O2 -frename-registers -mulsw */
+/* cflags[100,102,103,150,151,152]: -O2 -frename-registers -mulsw -mext */
+/* cflags[201,250,260]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 s32 func_00000360(s32, void *);
 
 s32 sceSysconInit(void) {
@@ -78,8 +78,7 @@ s32 sceSysconInit(void) {
 INCLUDE_ASM("nonmatchings/syscon", sceSysconInit);
 #endif
 
-#if FW_VERSION > 150
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", func_00000204);
 #endif
 
@@ -151,15 +150,11 @@ INCLUDE_RODATA("nonmatchings/syscon", D_000044B0);
 INCLUDE_RODATA("nonmatchings/syscon", D_000044B8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", func_00000360);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExec);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 
 s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
@@ -197,7 +192,7 @@ s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
 INCLUDE_ASM("nonmatchings/syscon", func_00000350);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/syscon", D_0000453C);
 #endif
 
@@ -225,7 +220,7 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdCancel);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdSync);
 
 s32 func_00001444(s32 *ptr, s32 cmd) {
@@ -254,24 +249,7 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 module_reboot_before(void) {
-    D_00004600.unk30 = 1;
-    if (sceSysconCmdSync(0, 1) != 0) {
-        Kprintf("Syscon Cmd remained\n");
-        while (sceSysconCmdSync(0, 1) != 0)
-            sceKernelDelayThread(1000);
-    }
-    while (D_00004600.unk0 != 0)
-        sceKernelDelayThread(100000);
-    sceKernelUnregisterSysEventHandler(&D_000045C0);
-    sceKernelDisableSubIntr(4, 4);
-    sceKernelReleaseSubIntrHandler(4, 4);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 151 && FW_VERSION < 350
 s32 module_reboot_before(void) {
     D_00004600.unk30 = 1;
     if (sceSysconCmdSync(0, 1) != 0) {
@@ -292,7 +270,7 @@ s32 module_reboot_before(void) {
 INCLUDE_ASM("nonmatchings/syscon", module_reboot_before);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 151 && FW_VERSION < 350
 s32 sceSysconEnd(void) {
     while (D_00004600.unk0 != 0)
         sceKernelDelayThread(100000);
@@ -305,48 +283,7 @@ s32 sceSysconEnd(void) {
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/syscon", sceSysconEnd);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00001120(void) {
-    sceKernelDisableSubIntr(4, 4);
-    return 0;
-}
-
-s32 sceSysconResume(s32 *arg0)
-{
-    volatile u32 *spi;
-
-    sceSysregSpiClkSelect(0, 1);
-    sceSysregSpiClkEnable(0);
-    sceSysregSpiIoEnable(0);
-    spi = (volatile u32 *)0xBE580000;
-    spi[0] = 0xCF;
-    spi[1] = 4;
-    spi[5] = 0;
-    spi[9] = 0;
-    sceGpioSetPortMode(3, 0);
-    sceGpioSetPortMode(4, 1);
-    sceGpioSetIntrMode(4, 3);
-    sceKernelEnableSubIntr(4, 4);
-    D_00004600.unk28 = sceKernelGetSystemTimeLow();
-    D_00004600.unk3C = 0;
-    D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);
-    D_00004600.unk3E = __builtin_allegrex_ext(arg0[6], 1, 1);
-    D_00004600.unk3F = 1;
-    D_00004600.unk40 = 1;
-    D_00004600.unk41 = 1;
-    D_00004600.unk42 = 1;
-    D_00004600.unk43 = __builtin_allegrex_ext(arg0[6], 2, 1);
-    D_00004600.unk38 = __builtin_allegrex_ext(arg0[8], 15, 1);
-    D_00004600.unk39 = __builtin_allegrex_ext(~arg0[8], 14, 1);
-    D_00004600.unk3A = __builtin_allegrex_ext(~arg0[8], 13, 1);
-    D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 350
 s32 func_000016C0(s32 *arg0, s32 *arg1) {
     if (arg0 != NULL) {
         *arg0 = D_00004628;
@@ -358,15 +295,14 @@ s32 func_000016C0(s32 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 s32 sceSysconSuspend(void) {
     sceKernelDisableSubIntr(4, 4);
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 300
-#if FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 s32 sceSysconResume(s32 *arg0)
 {
     volatile u32 *spi;
@@ -398,9 +334,10 @@ s32 sceSysconResume(s32 *arg0)
     D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon", sceSysconResume);
 #endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/syscon", sceSysconResume);
 #endif
 
 #if FW_VERSION >= 310
@@ -410,7 +347,7 @@ s32 sceSysconSetDebugHandlers(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
+#if FW_VERSION >= 151 && FW_VERSION < 310
 s32 sceSysconSetDebugHandlers(s32 arg0) {
     D_00004600.unk24 = arg0;
     return 0;
@@ -424,7 +361,7 @@ s32 sceSysconSetPollingMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 sceSysconSetPollingMode(s32 arg0) {
     M2C_VFIELD(&D_00004600, s32, 0x128) = arg0;
     return 0;
@@ -438,7 +375,7 @@ s32 sceSysconSetAffirmativeRertyMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 s32 _sceSysconGetBaryonVersion(void) {
     return M2C_VFIELD(&D_00004600, s32, 0x108);
 }
@@ -483,7 +420,7 @@ s32 _sceSysconGetBaryonVersion(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 u64 _sceSysconGetBaryonTimeStamp(void) {
     return D_00004600.unk120;
 }
@@ -513,7 +450,7 @@ void sceSysconSetGSensorCallback(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 void sceSysconSetLowBatteryCallback(s32 arg0, s32 arg1) {
     func_00001CA0(arg0, arg1, 0);
 }
@@ -545,7 +482,7 @@ s32 sceSysconSetHRWakeupCallback(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 void sceSysconSetWlanSwitchCallback(s32 arg0, s32 arg1) {
     func_00001CA0(arg0, arg1, 5);
 }
@@ -573,7 +510,7 @@ void sceSysconSetBtPowerCallback(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 void sceSysconSetHoldSwitchCallback(s32 arg0, s32 arg1) {
     func_00001CA0(arg0, arg1, 6);
 }
@@ -627,7 +564,7 @@ s32 sceSysconGetBaryonStatus(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 s32 sceSysconGetBaryonStatus(void) {
     return D_00004600.unk45 & 0xFF;
 }
@@ -1321,35 +1258,11 @@ s32 sceSysconGetPowerSupplyStatus(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 271
-s32 sceSysconGetWakeUpFactor(s32 *arg0) {
-    return func_00001444(arg0, 0xE);
-}
-
-s32 sceSysconGetWakeUpReq(s32 *arg0) {
-    return func_00001444(arg0, 0xF);
-}
-
-s32 sceSysconReadClock(s32 *arg0) {
-    return func_00001444(arg0, 9);
-}
-
-s32 sceSysconWriteClock(u32 arg0) {
-    return func_0000193C(arg0, 0x20, 6);
-}
-
-s32 sceSysconReadAlarm(s32 *arg0) {
-    return func_00001444(arg0, 0xA);
-}
-
-s32 sceSysconWriteAlarm(u32 arg0) {
-    return func_0000193C(arg0, 0x22, 6);
-}
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconGetFallingDetectTime);
+#endif
 
+#if FW_VERSION >= 271
 s32 sceSysconGetWakeUpFactor(s32 *arg0) {
     return func_00001444(arg0, 0xE);
 }
@@ -1369,7 +1282,7 @@ s32 sceSysconGetVideoCable(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 271
 s32 sceSysconReadClock(s32 *arg0) {
     return func_00001444(arg0, 9);
 }
@@ -1385,7 +1298,9 @@ s32 sceSysconReadAlarm(s32 *arg0) {
 s32 sceSysconWriteAlarm(u32 arg0) {
     return func_0000193C(arg0, 0x22, 6);
 }
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconSetUSBStatus);
 #endif
 
@@ -1935,5 +1850,4 @@ INCLUDE_ASM("nonmatchings/syscon", func_00003BC4);
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/syscon", func_00003D18);
-#endif
 #endif

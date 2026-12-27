@@ -1,5 +1,5 @@
 /* cflags: -O2 -frename-registers -mulsw */
-/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw -fno-math-errno */
+/* cflags[100,102,103,150,151,152]: -O2 -frename-registers -mulsw -fno-math-errno */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -112,7 +112,7 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 #if FW_VERSION < 150
 s32 func_00001CF8(u32 arg0) {
 #else
@@ -175,7 +175,7 @@ s32 sceSysconPowerSuspend(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconPowerSuspend);
 #endif
 
@@ -728,7 +728,9 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
     *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
     return 0;
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 

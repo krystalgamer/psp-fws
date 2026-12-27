@@ -233,7 +233,7 @@ namespace paf {
     int Sleep(int);
 }
 }
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -356,7 +356,7 @@ enum Locale {};
 namespace vsh {
     const wchar_t *GetString_Enter(Locale l);
     const wchar_t *GetString_Back(Locale l);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     Str_00000B48 SetButtonNavigationString_Enter(const wchar_t *s);
     Str_00000B48 SetButtonNavigationString_Back(const wchar_t *s);
 #endif
@@ -423,7 +423,7 @@ public:
 
 #ifdef __cplusplus
 /* func_0000EAF0 (1.00) with the three arguments the list callbacks pass */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags);
 #endif
 /* func_0000DFD8 for the callers that leave the time in $f12 as it is */
@@ -805,7 +805,7 @@ struct VMap {
 
 #ifdef __cplusplus
 /* a list's page widget: +0x04 is its resource page id (1.00) */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 typedef paf::PhWidget SysconfPageWidget;
 #else
 class SysconfPageWidget : public paf::PhWidget {
@@ -1249,10 +1249,8 @@ s32 func_000008E0(void);
 void func_00000900(void **arg0, void *arg1);
 s32 func_0000091C(void);
 s32 func_00000A34(s32 arg);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000A60(s32 key, s32 type, s32 size, void *buf);
-#elif FW_VERSION >= 151 && FW_VERSION < 201
-void func_00000A60(s32 key, s32 type, s32 size, void *buf);
 #else
 void func_00000A60(s32 arg0);
 #endif
@@ -1517,7 +1515,7 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err);
 void func_00009264(s32 result, paf::PhXmList *w);
 #endif
 void func_0000930C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #ifdef __cplusplus
 void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
@@ -1677,7 +1675,7 @@ void func_0000D3BC(void);
 void func_0000D3C8(s32 job, s32 err);
 void func_0000D3F4(void);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg);
 #else
 void func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), s32 arg);
@@ -1744,7 +1742,7 @@ const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx);
 #ifdef __cplusplus
 s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);
 #endif
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 s32 func_0000EAF0(s32, s32, s32, s32);
 #endif
 void func_0000EBEC(...);
@@ -1847,7 +1845,7 @@ void func_000164D4(paf::PhXmList *list);
 #endif
 #ifdef __cplusplus
 /* 1.00 callers see it void (v0 stays free); the later -Os callers schedule as for an int return */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00016A7C(paf::PhXmList *list, s32 a);
 #else
 s32 func_00016A7C(paf::PhXmList *list, s32 a);
