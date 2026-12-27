@@ -41,12 +41,12 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
                 func_00007A68(sys->sema);
                 return 0x80618004;
             }
-            if ((u32)info.unk[8] > 0x800) {
+            if ((u32)info.size > 0x800) {
                 func_00007A68(sys->sema);
                 return 0x80618007;
             }
             dst = out + 2;
-            memcpy(dst, (void *)info.unk[7], info.unk[8]);
+            memcpy(dst, info.data, info.size);
             out[0] = 0;
             out[1] = 0;
         } else {
@@ -61,12 +61,12 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
             func_00007A68(sys->sema);
             return 0x80618004;
         }
-        if ((u32)info.unk[8] > 0x800) {
+        if ((u32)info.size > 0x800) {
             func_00007A68(sys->sema);
             return 0x80618007;
         }
         dst = out + 2;
-        memcpy(dst, (void *)info.unk[7], info.unk[8]);
+        memcpy(dst, info.data, info.size);
         out[0] = 0;
         out[1] = 0;
     }

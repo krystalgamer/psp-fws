@@ -495,7 +495,79 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
+/* adds data read from a disc to the directory cache; frees the least used entries when it is full.
+   "const" on size reproduces the original source: its stack slot is loaded before the byte store */
+s32 func_000005B0(const char *id, s32 kind, u32 lbn, void *memory, const u32 size) {
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 numFree = 0;
+    s32 minRef = 1000;
+    u32 cacheLbn = lbn;
+    IsofsCacheEntry *old;
+    IsofsCacheEntry *e;
+
+    if (mgr->driveType == 2) {
+        cacheLbn = func_0000506C(lbn);
+    }
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].used == 0) {
+            memcpy(g_isofsCache[i].umdId, id, strlen(id));
+            g_isofsCache[i].unk21 = kind;
+            g_isofsCache[i].memory = memory;
+            g_isofsCache[i].refCount++;
+            g_isofsCache[i].size = size;
+            g_isofsCache[i].lbn = cacheLbn;
+            g_isofsCache[i].used = 1;
+            return 0;
+        }
+    }
+
+    for (i = 0; i < 16; i++) {
+        old = NULL;
+        for (j = 0; j < 16; j++) {
+            if (g_isofsCache[j].used == 1 && g_isofsCache[j].refCount < minRef) {
+                minRef = g_isofsCache[j].refCount;
+            }
+        }
+        if (g_isofsCache[i].used == 1) {
+            for (e = g_isofsCache, k = 0; k < 16; k++, e++) {
+                if (e->used == 1 && e->refCount <= minRef) {
+                    old = e;
+                    break;
+                }
+            }
+            if (old != NULL) {
+                SysMemForKernel_7B749390(mgr->fplId, old->memory);
+                old->memory = NULL;
+                old->used = 0;
+                old->size = 0;
+                old->lbn = 0;
+            }
+        } else {
+            numFree++;
+            if (numFree < 4) {
+                continue;
+            }
+            break;
+        }
+    }
+
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].used == 0) {
+            g_isofsCache[i].unk21 = kind;
+            g_isofsCache[i].refCount++;
+            g_isofsCache[i].memory = memory;
+            g_isofsCache[i].size = size;
+            g_isofsCache[i].lbn = lbn;
+            g_isofsCache[i].used = 1;
+            memcpy(g_isofsCache[i].umdId, id, strlen(id));
+            return 0;
+        }
+    }
+    return 0x80010002;
+}
 
 s32 func_0000083C(const char *id, u32 lbn, u32 size)
 {
