@@ -1,4 +1,8 @@
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1119,16 +1123,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000CA0);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DB4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0001F5F8_2::Class_0001F5F8_2() {
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000056C);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000059C);
-
 Class_0001F5F8::~Class_0001F5F8() {
 }
 #endif
@@ -1450,7 +1450,7 @@ u32 func_00000CE4(s32 arg0, SuStateObj *arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out) {
     s32 tmp = 0;
     s32 r = func_00012000((const char *) a, type, &tmp);
@@ -1468,11 +1468,11 @@ s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000D2C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out) {
     s32 tmp = 0;
     u32 q = 0;
@@ -1494,11 +1494,7 @@ s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DE0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000EB0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
     u32 v = 0;
     u32 c = 0;
@@ -1515,10 +1511,6 @@ s32 func_00000EB0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
     *out = (m + n - 1) / n - c;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000EB0);
 #endif
 
 #if FW_VERSION < 201
@@ -1843,9 +1835,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001BF4);
 void func_0000187C(s32 arg0) {
     func_00001EC8(arg0, 0x8010300B);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000189C(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
@@ -1881,13 +1871,7 @@ get_flag:
     *out = func_00001414((s32) o);
     goto check;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000189C);
-#endif
-
-#if FW_VERSION < 150
 VStr &VStr::Assign(const char *s) {
     s32 n;
 
@@ -3449,20 +3433,16 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
-#endif
 
-#if FW_VERSION == 100
 Class_0001F988_2::Class_0001F988_2(s32 arg1, s32 arg2) : Class_0001FE30(arg1, arg2) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C20);
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C50);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C50);
-
 Class_0001F988::~Class_0001F988() {
 }
 #endif
@@ -3670,9 +3650,7 @@ void Arr_00004210::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 100
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -3690,8 +3668,6 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004264);
-
 Class_0001FA18_2::Class_0001FA18_2(s32 arg1, s32 arg2) : Class_000200B8(arg1, arg2) {
 }
 #endif

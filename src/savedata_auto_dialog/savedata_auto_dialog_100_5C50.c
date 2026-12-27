@@ -384,7 +384,7 @@ extern const float D_0001FB60;
 struct SdXm6360 { u8 pad0[0x20]; void *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00006360(paf::PhWidget *w) {
     SuPageCtx *o = D_00020A20;
     paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
@@ -399,13 +399,7 @@ extern "C" void func_00006360(paf::PhWidget *w) {
     paf::PhXmList *z = o->list;
     z->ShowFade(D_0001FB60, 1, 0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006360);
-#endif
-
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FB60);
 #endif
 
