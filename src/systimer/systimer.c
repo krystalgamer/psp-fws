@@ -7,7 +7,7 @@
 #include "common.h"
 #include "systimer_decls.h"
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 static inline void _initTimer(SceSTimerInfo *timer) {
     timer->regadr->timerData = 0x80000000;
     timer->regadr->prsclNumerator = -1;
@@ -44,7 +44,7 @@ s32 sceSTimerAlloc(void) {
     sceKernelCpuResumeIntr(oldIntr);
     return ret;
 }
-#elif FW_VERSION > 150
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/systimer", sceSTimerAlloc);
 #endif
 
@@ -146,7 +146,7 @@ s32 module_bootstart(void) {
     sceKernelCpuResumeIntr(oldIntr);
     return 0;
 }
-#elif FW_VERSION == 150
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_00000878(void);
 s32 func_000008F0(void);
 
@@ -269,7 +269,7 @@ s32 sceSTimerFree(s32 timerId) {
     sceKernelCpuResumeIntr(oldIntr);
     return 0;
 }
-#elif FW_VERSION == 150
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
 s32 sceSTimerFree(s32 timerId) {
     SceSTimerInfo *timer;
     s32 oldIntr;
@@ -475,7 +475,7 @@ s32 sceSTimerSetTMCY(s32 timerId, u32 cycle) {
 INCLUDE_ASM("nonmatchings/systimer", sceSTimerSetTMCY);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_00000878(void) {
     s32 i;
 
@@ -490,11 +490,11 @@ s32 func_00000878(void) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/systimer", func_00000878);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_000008F0(void) {
     s32 i;
 
@@ -510,7 +510,7 @@ s32 func_000008F0(void) {
     }
     return 0;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 282
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/systimer", func_000008F0);
 #endif
 
