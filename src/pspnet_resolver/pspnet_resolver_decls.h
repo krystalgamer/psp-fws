@@ -139,9 +139,11 @@ int func_000007D4(struct _sce_pspnet_resolver_ctx_list *ctx, int type, const cha
 int func_00000DE8(void);
 s32 func_00000E2C(void);
 int func_00000E34(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id);
+int func_00000E40(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id);
 s32 func_00000F64(void);
 s32 func_00000FA8(void);
 int func_0000104C(struct _sce_pspnet_resolver_ctx_list *entry, const char *buf, size_t buflen, const struct SceNetInetInAddr *server, u_int timeout);
+int func_000011D0(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
 int func_00001210(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
 int func_00001380(const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, u_int16_t qdcount);
 int func_000016D4(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border);

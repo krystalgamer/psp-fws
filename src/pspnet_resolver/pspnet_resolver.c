@@ -1000,7 +1000,173 @@ out:
 	return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000007D4);
+static inline int i8toa(SceUChar8 num8, char *ptr)
+{
+	unsigned int i, j;
+	SceUChar8 n, m;
+
+	for (j = 0, i = 0, m = 100; j < 3; j++, num8 %= m, m /= 10) {
+		n = num8 / m;
+		if (i == 0 && n == 0)
+			continue;
+		ptr[i++] = n + '0';
+	}
+	if (i == 0)
+		ptr[i++] = '0';
+	ptr[i] = '\0';
+	return i;
+}
+
+/* the PTR query name "d.c.b.a.in-addr.arpa" */
+static inline int create_query_string(char *ptr, SceUChar8 num1, SceUChar8 num2, SceUChar8 num3, SceUChar8 num4)
+{
+	unsigned int len, i;
+
+	i = i8toa(num1, ptr);
+	ptr += i;
+	*ptr++ = '.';
+	len = i + 1;
+	i = i8toa(num2, ptr);
+	ptr += i;
+	*ptr++ = '.';
+	len += i + 1;
+	i = i8toa(num3, ptr);
+	ptr += i;
+	*ptr++ = '.';
+	len += i + 1;
+	i = i8toa(num4, ptr);
+	ptr += i;
+	*ptr++ = '.';
+	len += i + 1;
+	func_00001F34(ptr, "in-addr.arpa", sizeof("in-addr.arpa"));
+	len += sizeof("in-addr.arpa");
+	return len;
+}
+
+static inline int get_answer(struct _sce_pspnet_resolver_ctx_list *entry, const char *buf, size_t buflen, const char *qname, const char *qname_border, u_int16_t id, struct SceNetInetInAddr *response, char *hostname, size_t hostname_len, int *tryagain)
+{
+	int ret;
+	const char *ptr;
+	const char *border;
+	u_int16_t qdcount;
+	u_int16_t ancount;
+
+	ptr = buf;
+	border = buf + buflen;
+	ret = func_000011D0(&ptr, border, id, &qdcount, &ancount, tryagain);
+	if (ret < 0)
+		goto out;
+	ret = func_00001380(&ptr, border, buf, qname, qname_border, qdcount);
+	if (ret < 0)
+		goto out;
+	ret = func_00001470(entry, &ptr, border, buf, qname, qname_border, response, hostname, hostname_len, ancount);
+out:
+	if (ret == 0x8041040D) {
+		if (ptr >= (char *)entry->buf + entry->buflen)
+			ret = 0x8041040C;
+	}
+	return ret;
+}
+
+static inline int do_transaction(struct _sce_pspnet_resolver_ctx_list *entry, char *buf, size_t buflen, const char *qname, const char *qname_border, struct SceNetInetInAddr *dns_server, struct SceNetInetInAddr *addr, char *hostname, size_t hostname_len, int timeout, u_int16_t id, int *tryagain)
+{
+	int ret;
+
+	ret = func_0000104C(entry, buf, buflen, dns_server, timeout);
+	if (ret < 0) {
+		if (ret != 0x8041040E)
+			*tryagain = 1;
+		goto out;
+	}
+	buflen = entry->buflen - (buf - (char *)entry->buf);
+	ret = func_000011E8(entry, buf, &buflen);
+	if (ret < 0) {
+		if (ret != 0x8041040E)
+			*tryagain = 1;
+		goto out;
+	}
+	ret = get_answer(entry, buf, buflen, qname, qname_border, id, addr, hostname, hostname_len, tryagain);
+out:
+	sceNetInetClose(entry->sockid);
+	entry->sockid = 0;
+	return ret;
+}
+int func_000007D4(struct _sce_pspnet_resolver_ctx_list *entry, int flag, const char *hostname, size_t hostname_len, void *addr, u_int timeout, int retry)
+{
+	int ret;
+	int n;
+	int i;
+	int tryagain = 0;
+	int oldstat;
+	u_int16_t id;
+	char *buf, *qname, *qname_border;
+	size_t buflen = entry->buflen;
+	size_t l;
+	struct SceNetInetInAddr dns_server[2];
+
+	ret = sceNetConfigGetDNS(&dns_server[0], &dns_server[1]);
+	if (ret < 0)
+		goto out;
+	if (dns_server[0].s_addr == 0xFFFFFFFF) {
+		ret = 0x80410402;
+		goto out;
+	}
+
+	switch (flag) {
+	case _SCE_PSPNET_RESOLVER_NTOA:
+		l = func_00002018(hostname);
+		if (hostname[l - 1] == '.') {
+			if (l >= buflen) {
+				ret = 0x8041040C;
+				goto out;
+			}
+			qname = entry->buf;
+			func_00001F34(qname, hostname, l - 1);
+			qname[l - 1] = '\0';
+			buf = qname + l;
+			buflen -= l;
+		} else {
+			buf = entry->buf;
+			qname = (char *)hostname;
+			l++;
+		}
+		qname_border = qname + l;
+		break;
+	case _SCE_PSPNET_RESOLVER_ATON:
+		l = sizeof("255.255.255.255.in-addr.arpa");
+		if (l >= buflen) {
+			ret = 0x8041040C;
+			goto out;
+		}
+		l = create_query_string(entry->buf, ((u_int8_t *)addr)[3], ((u_int8_t *)addr)[2], ((u_int8_t *)addr)[1], ((u_int8_t *)addr)[0]);
+		buf = (char *)entry->buf + l;
+		qname = entry->buf;
+		qname_border = buf;
+		buflen -= l;
+		break;
+	default:
+		ret = 0x80410417;
+		goto out;
+	}
+
+	ret = func_00000E40(flag, qname, buf, &buflen, &id);
+	if (ret < 0)
+		goto out;
+	for (i = 0; i < retry; i++) {
+		for (n = 0; dns_server[n].s_addr != 0; n++) {
+			tryagain = 0;
+			ret = do_transaction(entry, buf, buflen, qname, qname_border, &dns_server[n], addr, (char *)hostname, hostname_len, timeout, id, &tryagain);
+			if (tryagain <= 0)
+				goto out;
+		}
+	}
+out:
+	oldstat = sceKernelCpuSuspendIntr();
+	entry->resolving = 0;
+	entry->stopped = 0;
+	sceKernelCpuResumeIntr(oldstat);
+	return ret;
+}
 #endif
 #endif
 
@@ -1355,7 +1521,52 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000131C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000011D0);
+int func_000011D0(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain)
+{
+    struct _sce_pspnet_resolver_dns_header hdr;
+    const char *p = *top_ptr;
+    const char *next = p + sizeof(hdr);
+    int ret = 0;
+
+    if (border < next) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    __builtin_memcpy(&hdr, p, sizeof(hdr));
+
+    if (hdr.id != id) {
+        *tryagain = 1;
+        ret = 0x80410410;
+        goto end;
+    }
+    if (hdr.qr != 1 || hdr.opcode != 0) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    if ((u16)__builtin_allegrex_wsbh(hdr.qdcount) != 1) {
+        ret = 0x8041040D;
+        goto end;
+    }
+    if (hdr.tc != 0) {
+        ret = 0x8041040B;
+        goto end;
+    }
+    if (hdr.rcode != 0) {
+        switch (hdr.rcode) {
+        case 1: ret = 0x80410412; goto end;
+        case 2: *tryagain = 1; ret = 0x80410413; goto end;
+        case 3: ret = 0x80410414; goto end;
+        case 4: ret = 0x80410415; goto end;
+        case 5: ret = 0x80410416; goto end;
+        default: ret = 0x8041040D; goto end;
+        }
+    }
+    *qdcount = 1;
+    *ancount = __builtin_allegrex_wsbh(hdr.ancount);
+end:
+    *top_ptr = next;
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
