@@ -243,6 +243,7 @@ s32 sceGeRegisterLogHandler(s32 arg0);
 s32 sceGeRestoreContext(SceGeContext *ctx);
 s32 sceGeSaveContext(SceGeContext *ctx);
 s32 sceGeSetGeometryClock(s32 arg0);
+void sceKernelDcacheWritebackInvalidateAll(void);
 s32 sceKernelDeleteEventFlag(s32);
 
 #endif

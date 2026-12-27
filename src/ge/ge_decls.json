@@ -42,6 +42,7 @@
   "sceGeRestoreContext": "s32 sceGeRestoreContext(SceGeContext *ctx);",
   "sceGeSaveContext": "s32 sceGeSaveContext(SceGeContext *ctx);",
   "sceGeSetGeometryClock": "s32 sceGeSetGeometryClock(s32 arg0);",
+  "sceKernelDcacheWritebackInvalidateAll": "void sceKernelDcacheWritebackInvalidateAll(void);",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(s32);"
  },
  "types": {
