@@ -16,6 +16,7 @@ namespace vsh {
     int GetString_Back();
     int GetString_Enter();
     int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
 }
 }
 enum Locale {};
@@ -35,13 +36,18 @@ namespace vsh {
 
 /* the caller's message dialog parameters (D_00001310) */
 typedef struct MsgDialogParam {
-    u8 unk0[0x1C];
+    s32 size;
+    u8 unk4[0x18];
     s32 state;                  /* 0x1C */
     u8 unk20[0x10];
     s32 result;
     s32 mode;
     s32 errorValue;
     char msg[512];
+#if FW_VERSION >= 150
+    s32 options;                /* 0x23C */
+    s32 buttonPressed;          /* 0x240 */
+#endif
 } MsgDialogParam;
 typedef struct MsgDialogPlugin {
     u8 unk0[0x1D0];
@@ -134,6 +140,9 @@ extern u8 D_000012CC[];
 extern const char D_000012F0[];
 extern MsgDialogParam *D_00001310;
 extern s32 D_00001314;
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern s32 D_0000150C;
+#endif
 extern const MsgErrCodes D_00001324;
 extern const MsgErrMsgs D_000017B4;
 extern const MsgNetErrMsgs D_000019AC;
@@ -169,6 +178,8 @@ s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);
 s32 func_000004C4(s32 a, s32 b);
 s32 func_000005F4(s32 code, s32 out);
 void func_00000998(void);
+void func_00000984(s32 arg0, s32 arg1);
+void func_000009B4(s32 button, s32 arg1);
 s32 func_000009E0(s32 code, s32 out);
 void func_00000ADC(s32 arg0, s32 arg1);
 #ifdef __cplusplus

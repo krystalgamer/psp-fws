@@ -5,7 +5,7 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceMSAudioCalculateICVn(void)
 {
     s32 ret = 0x80508004;
@@ -39,10 +39,14 @@ s32 sceMSAudioGetInitialEKB(void *a, void *b)
         return 0x8050800D;
     return sceMgrGetInitialEKB(a, b);
 }
+#endif
 
+#if FW_VERSION < 201
 extern u8 D_000031B8[];
 s32 func_00005780(s32, u8 *, u8 *, void *);
+#endif
 
+#if FW_VERSION < 151
 s32 sceMSAudioFormatICV(void)
 {
     MsaudioState *st = &D_00003080;
@@ -69,9 +73,13 @@ s32 sceMSAudioFormatICV(void)
         D_00003088 = 1;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 extern u8 D_000041B8[];
+#endif
 
+#if FW_VERSION < 151
 s32 sceMSAudioGetICVInfo(u32 *out) {
     MsaudioState *st = &D_00003080;
     u8 *base;
@@ -355,9 +363,13 @@ out:
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 extern u32 D_00008060;
+#endif
 
+#if FW_VERSION < 151
 s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
     u32 mac[2];
     s32 flag = 0;

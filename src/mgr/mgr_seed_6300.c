@@ -4,7 +4,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00006300(s32 arg0) {
     u8 buf[2];
     s32 ret = func_00006134(arg0, 1, buf, 2);
@@ -270,7 +270,6 @@ end:
     return func_00005834(ret);
 }
 
-#if FW_VERSION < 150
 s32 func_00006B3C(s32 fd) {
     s32 out[8];
     u8 buf[0x10];
@@ -299,9 +298,6 @@ retry_loop:
     }
     return out[0];
 }
-#else
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00006B3C);
-#endif
 
 s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
     return func_00005834(sceIoIoctl(fd, (mode == 0) ? 0x2125803 : 0x213D020, &mode, 4, (mode != 0) ? buf : buf + 0x1A0, 0x200));
@@ -885,9 +881,13 @@ bad:
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 extern u32 D_0000B67C;
+#endif
 
+#if FW_VERSION < 151
 s32 func_00007C84(s32 fd, s32 blk, s32 *blocks, u8 *buf) {
     u8 extra[16];
     s32 tmpBlk;

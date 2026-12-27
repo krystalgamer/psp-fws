@@ -2,8 +2,7 @@
 /* cflags[150]: -O2 -fexceptions -fnon-call-exceptions */
 /* libgcc _umoddi3.o: gcc libgcc2.c with -DL_umoddi3, preprocessed like the 1.5.1 libgcc build (psp-compiler-ground tony_libs/pspnet unit) */
 
-#if FW_VERSION == 150
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct rtx_def;
 typedef struct rtx_def *rtx;
 struct rtvec_def;

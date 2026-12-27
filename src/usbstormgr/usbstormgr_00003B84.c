@@ -4,7 +4,7 @@
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceKernelCreateFpl(const char *name, s32 part, s32 attr, u32 size, u32 blocks, void *opt);
 s32 sceKernelTryAllocateFpl(s32 fpl, void **data);
 s32 sceMgrInit(void);

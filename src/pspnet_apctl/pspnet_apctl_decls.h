@@ -186,7 +186,7 @@ union SceNetApctlInfo {
 #define func_000077C8 strchr
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 201
 #define func_000075BC strcmp
 #endif
 
@@ -198,7 +198,7 @@ union SceNetApctlInfo {
 #define func_00007830 strlen
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 201
 #define func_000076B4 strncmp
 #endif
 
@@ -899,7 +899,7 @@ s32 func_00001D64(SceNetApctlCtx *ctx, s32 prev);
 void func_00001D84(SceNetApctlCtx *ctx);
 void func_00001DB8(SceNetApctlCtx *ctx);
 void func_00001DE8(SceNetApctlCtx *ctx);
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 void func_00001E14(s32 arg0, s32 arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *arg4, SceNetInAddrPacked *arg5, SceNetInAddrPacked *arg6);
 #endif
 s32 func_00001E20(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2);

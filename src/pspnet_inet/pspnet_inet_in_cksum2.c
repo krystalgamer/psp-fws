@@ -853,7 +853,9 @@ void ip_init(void) {
         ip_mtudisc_timeout_q = (struct rttimer_queue *)func_0000D188(ip_mtudisc_timeout);
     }
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 #endif
 
@@ -861,7 +863,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000145F4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct ipq_100 {
     struct { struct ipq_100 *le_next; struct ipq_100 **le_prev; } ipq_q;
     u8 ipq_ttl;
@@ -1055,7 +1057,7 @@ bad:
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_input);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct ipq_reass {
     struct { struct ipq_reass *le_next; u8 *le_prev; } ipq_q;
     u8 ipq_ttl;
@@ -1247,9 +1249,15 @@ void ip_freef(struct Unk_func_00015654_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015278);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015ADC);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
     struct sockaddr_in *sin;
 
@@ -1271,7 +1279,7 @@ struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern struct sockaddr_in D_0002E7CC __attribute__((aligned(4)));
 void func_000161A0(struct mbuf *m, s32 srcrt);
 
@@ -1282,7 +1290,9 @@ struct ip_timestamp_15adc {
     u32 ipt_flg:4,
         ipt_oflw:4;
 } __attribute__((packed));
+#endif
 
+#if FW_VERSION < 151
 s32 func_00015ADC(struct mbuf *m) {
     struct ip *ip = mtod(m, struct ip *);
     u8 *cp, *cp0;
@@ -1530,11 +1540,11 @@ void save_rte(u8 *option, struct in_addr dst) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", save_rte);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015888);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_000161A0(struct mbuf *m, s32 srcrt) {
     struct ip *ip = mtod(m, struct ip *);
     struct sockaddr_in *sin;
@@ -1888,7 +1898,7 @@ void ip_stripoptions(struct mbuf *m, struct mbuf *mopt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_stripoptions);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct ip_bf {
     u8 ip_hl:4, ip_v:4;
     u8 ip_tos;
@@ -1900,7 +1910,9 @@ struct ip_bf {
     u16 ip_sum;
     struct in_addr ip_src, ip_dst;
 } __attribute__((packed));
+#endif
 
+#if FW_VERSION < 151
 s32 ip_output(struct mbuf *m0, ...) {
     struct ip *ip, *mhip;
     struct ifnet *ifp;
@@ -3889,7 +3901,7 @@ s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u3
     return error;
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
     struct SceNetInetKeyNode *mc;
     struct sockaddr *dst = (struct sockaddr *)&D_0002E834;
@@ -3954,7 +3966,7 @@ void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION == 201
 void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
     struct SceNetInetKeyNode *mc;
     struct sockaddr *dst = (struct sockaddr *)&D_0002E834;
@@ -4146,7 +4158,7 @@ void icmp_mtudisc_timeout(struct rtentry *rt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 #define IN_LOCAL_GROUP_100(i) (((u32)(i) & __builtin_allegrex_wsbw(0xffffff00)) == __builtin_allegrex_wsbw(0xe0000000))
 #define INADDR_ALLHOSTS_100 __builtin_allegrex_wsbw(0xe0000001)
 #define IN_CLASSA_NET_100 __builtin_allegrex_wsbw(0xff000000)
@@ -4166,7 +4178,9 @@ static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
     rti_head = rti;
     return rti;
 }
+#endif
 
+#if FW_VERSION < 151
 void func_0001A5A4(struct mbuf *m, ...) {
     s32 proto;
     s32 iphlen;
