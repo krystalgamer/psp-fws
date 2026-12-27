@@ -1910,7 +1910,8 @@
     "Out1FC64": "struct Out1FC64 { s32 f0, f4, f8, fC; long f10; long f14; s32 f18, f1C, f20, f24; };",
     "Out20308": "struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };",
     "PanelRow": "struct PanelRow { s32 lo; s32 hi; };",
-    "PanelNav": "struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };"
+    "PanelNav": "struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };",
+    "VideoDispState150": "typedef struct VideoDispState150 {\n    u8 pad0[0xC41];\n    u8 unkC41;\n    u8 padC42[0x152];\n    s32 dst[8];\n    u8 padDB4[0x48];\n    s32 src[8];\n} VideoDispState150;"
   },
   "vars": {
     "D_000022F8": "extern M2C_UNK D_000022F8;",
