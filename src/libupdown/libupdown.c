@@ -33,6 +33,46 @@ s32 func_00000000(u8 *buf, u32 len, u32 *out) {
     }
     return ret;
 }
+#elif FW_VERSION < 201
+s32 func_00000000(u8 *buf, u32 len, u32 *out, u32 *errCode) {
+    s32 ret = 0;
+    u32 pos = 0;
+    s32 found = 0;
+    s32 seen = 0;
+
+    *out = 0;
+    while (pos < len && found != 1) {
+        pos += func_00000480(buf + pos, len - pos);
+        ret = func_000002A0(buf + pos, len - pos, D_00003090);
+        if (ret == 1) {
+            seen = 1;
+            ret = func_00000250(buf + pos, len - pos, out);
+            if (__builtin_expect(ret == 0, 1)) {
+                found = 1;
+            } else if (ret == (s32)0x805F0004) {
+                goto out;
+            }
+        }
+        pos += func_000004F8(buf + pos, len - pos);
+    }
+    if (seen != 1) {
+#if FW_VERSION >= 150
+        ret = 0x805F0007;
+#else
+        ret = 0x805F0008;
+#endif
+        *errCode = 0x20000006;
+    } else if (found != 1) {
+        *errCode = 0x20000005;
+#if FW_VERSION >= 150
+        ret = 0x805F0007;
+#else
+        ret = 0x805F0008;
+#endif
+    }
+out:
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000000);
 #endif
@@ -231,7 +271,7 @@ M2C_UNK func_00000564(s32 v)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000564);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000574(const u8 *buf, u32 len, UpdKv **out) {
     s32 first = 1;
     UpdKv *head = NULL;
@@ -1072,7 +1112,19 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DB8);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
+void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
+    if (prev == 4 && ev == 6) {
+        if (err == (s32)0x80410A07) {
+            D_00003CD0 = 0x805F000E;
+        } else if (err == (s32)0x80410A06) {
+            D_00003CD0 = 0x805F000F;
+        } else {
+            D_00003CD0 = 0x805F0007;
+            D_00003CD4 = err;
+        }
+        func_000017D0();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001FB4);
 #endif
@@ -1106,7 +1158,23 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DBC);
 
+#if FW_VERSION < 201
+void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
+    if (prev == 4 && ev == 6) {
+        if (err == (s32)0x80410A07) {
+            D_00003CD0 = 0x805F000E;
+        } else if (err == (s32)0x80410A06) {
+            D_00003CD0 = 0x805F000F;
+        } else {
+            D_00003CD0 = 0x805F0007;
+            D_00003CD4 = err;
+        }
+        func_000017D0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
 #endif
@@ -1475,7 +1543,7 @@ end:
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadEnd);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 s32 sceUpdateDownloadConnectServer(void *a0, void *a1)
 {
     s32 ret;
@@ -1491,9 +1559,17 @@ s32 sceUpdateDownloadConnectServer(void *a0, void *a1)
     ret = func_00000F24(a1);
     if (ret < 0)
         goto err;
+#if FW_VERSION >= 151
+    ret = func_00001188(a0, a1);
+#else
     ret = func_000011D8(a0, a1);
-    if (ret >= 0)
+#endif
+    if (ret >= 0) {
+#if FW_VERSION >= 103
+        D_00004718 = 1;
+#endif
         return 0;
+    }
 err:
     if ((u32)(ret - 0x805F0007) < 2) {
         if (func_000018A0() == 1)

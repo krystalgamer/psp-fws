@@ -53,6 +53,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, dmacman]
+      - [0x7C8, c, dmacman_b]
+      - [0x1194, c, dmacman_15A8]
       - { start: 0x1C28, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x1CA0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x1CA4, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -63,7 +65,7 @@ segments:
       - { start: 0x1D34, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x1D68, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x1EB0, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x1EEC, .rodata, dmacman]
+      - [0x1EEC, .rodata, dmacman_15A8]
       - { start: 0x1F4C, type: prxpad, order: .rodata }
   - name: dmacman_seg1
     type: code

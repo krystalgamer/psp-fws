@@ -6,6 +6,10 @@
 #include "ge_decls.h"
 #include "k1.h"
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void sceKernelCpuResumeIntr(s32);
+#endif
+
 #if FW_VERSION < 201
 #if FW_VERSION >= 103
 s32 sceGeListDeQueue(s32 qid) {
@@ -262,7 +266,6 @@ s32 sceGeContinue(void) {
     return ret;
 }
 
-#if FW_VERSION < 150
 s32 sceGeSetCallback(SceGeCallbackData *cb) {
     u32 oldK1 = geShiftK1();
     s32 oldIntr;
@@ -293,9 +296,6 @@ s32 sceGeSetCallback(SceGeCallbackData *cb) {
     setK1(oldK1);
     return i;
 }
-#else
-INCLUDE_ASM("nonmatchings/ge_1840", sceGeSetCallback);
-#endif
 
 s32 _sceGeQueueInit(void) {
     s32 i;
