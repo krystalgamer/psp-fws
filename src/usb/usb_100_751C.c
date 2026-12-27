@@ -5,7 +5,7 @@
 #include "k1.h"
 #include "usb_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 s32 func_0000751C(void) {
     s32 temp_v0;
 
@@ -49,8 +49,15 @@ s32 func_0000760C(void)
 
     if (g_usbbd.unkE4 == 0x20)
         return 0;
+#if FW_VERSION >= 102
+    g_usbbd.unkE4 = 0x20;
+#endif
     if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
+#if FW_VERSION == 100
         func_00005914();
+#else
+        func_000034D8();
+#endif
     if (g_usbbd.connState == 2) {
         for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
             if (drv->detach != NULL)
@@ -66,8 +73,12 @@ s32 func_0000760C(void)
     sceKernelDisableIntr(0x3A);
     sceSysregUsbIoDisable();
     sceSysregUsbBusClockDisable();
+#if FW_VERSION == 100
     sceSysregUsbClkDisable(1);
     g_usbbd.unkE4 = 0x20;
+#else
+    sceSysregUsbClkDisable(9);
+#endif
     g_usbbd.cableState = 0x10;
     func_00000688();
     return 0;
@@ -75,6 +86,9 @@ s32 func_0000760C(void)
 
 s32 func_000076B4(void) {
     if (g_usbbd.unkE4 != 0x10) {
+#if FW_VERSION >= 150
+        *(volatile u32 *)0xBC000050 |= 0x20000;
+#endif
         sceSysregUsbAcquireIntr(sceSysregUsbQueryIntr());
         __asm__ __volatile__("sync");
         sceSysregUsbIoEnable();
@@ -86,7 +100,7 @@ s32 func_000076B4(void) {
         sceKernelEnableIntr(0x3A);
         sceKernelEnableIntr(0x3B);
         if (g_usbbd.actState == 0x200) {
-#if FW_VERSION < 150
+#if FW_VERSION == 100
             sceSysregUsbClkEnable(1);
 #else
             sceSysregUsbClkEnable(9);
@@ -106,7 +120,7 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A48C);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A4C0);
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 static inline s32 k1RangeOk(const void *p, u32 sz) {
     if (!k1IsUserMode()) {
         return 1;
@@ -231,7 +245,7 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5A4);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5D4);
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 150
 s32 sceUsbStop(const char *driverName, s32 size, void *args) {
     u32 timeout = 1000000;
     u32 oldK1;

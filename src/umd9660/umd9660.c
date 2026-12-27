@@ -139,7 +139,7 @@ s32 umd9660_close(SceIoIob *iob) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 s32 umd9660_read(SceIoIob *iob, void *buf, SceSize cnt) {
     SceUmd9660File *file = iob->i_private;
     SceUmdLbnParam param;
@@ -165,7 +165,15 @@ s32 umd9660_read(SceIoIob *iob, void *buf, SceSize cnt) {
     }
     param.unk0 = 0;
     param.cmd = 0;
+#if FW_VERSION == 102
+    if (sceKernelDipswAll() & 0x10000) {
+        param.lbn = func_00005420(file->pos);
+    } else {
+        param.lbn = file->pos;
+    }
+#else
     param.lbn = file->pos;
+#endif
     param.lbnSize = cnt;
     param.size = cnt << 11;
     param.byteSizeMiddle = cnt << 11;
@@ -182,7 +190,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umd9660", umd9660_read);
 #endif
 
@@ -209,6 +217,7 @@ s32 umd9660_exit(void *dev) {
 }
 #endif
 
+#if FW_VERSION != 102
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umd9660", umd9660_open);
 #endif
@@ -3280,4 +3289,5 @@ s32 func_000053B8(void) {
 }
 
 INCLUDE_ASM("nonmatchings/umd9660", func_000053C4);
+#endif
 #endif
