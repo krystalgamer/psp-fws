@@ -1,1 +1,2 @@
+# 1.02 sysreg: same words as the functions tagged in config/100/handwritten.sysreg.txt (relocated fields aside)
 sysregIntrHandler  # interrupt handler: mfc0, pinned regs

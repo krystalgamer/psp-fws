@@ -86,7 +86,7 @@ s32 func_000076B4(void) {
         sceKernelEnableIntr(0x3A);
         sceKernelEnableIntr(0x3B);
         if (g_usbbd.actState == 0x200) {
-#if FW_VERSION == 100
+#if FW_VERSION < 150
             sceSysregUsbClkEnable(1);
 #else
             sceSysregUsbClkEnable(9);
@@ -105,9 +105,8 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A46C);
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A48C);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A4C0);
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 static inline s32 k1RangeOk(const void *p, u32 sz) {
     if (!k1IsUserMode()) {
         return 1;
@@ -122,9 +121,7 @@ extern char D_0000A050[];
 extern char D_0000A500[];
 extern char D_0000A578[];
 s32 func_00008634(SceUsbdDriver *drv);
-#endif
 
-#if FW_VERSION == 100
 s32 sceUsbStart(const char *driverName, s32 size, void *args) {
     u32 timeout = 1000000;
     u32 oldK1;
@@ -218,6 +215,9 @@ out:
     setK1(oldK1);
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStart);
+#endif
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A024);
 
@@ -231,6 +231,7 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5A4);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5D4);
 
+#if FW_VERSION == 100
 s32 sceUsbStop(const char *driverName, s32 size, void *args) {
     u32 timeout = 1000000;
     u32 oldK1;
@@ -317,9 +318,10 @@ out:
     setK1(oldK1);
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStop);
 #endif
 
-#if FW_VERSION < 103
 typedef struct SceUsbDrvList {
     u32 size;
     char name[32];
@@ -329,9 +331,7 @@ typedef struct SceUsbDrvList {
 } SceUsbDrvList;
 
 extern char D_0000A6B0[];
-#endif
 
-#if FW_VERSION == 100
 s32 sceUsbGetDrvList(u32 flag, SceUsbDrvList *list, s32 cnt) {
     u32 timeout = 1000000;
     u32 oldK1;

@@ -281,3 +281,4 @@ sceKernelCreateSema = 0x00008EE8; // type:func
 sceKernelCreateEventFlag = 0x00008F10; // type:func
 sceKernelSuspendDispatchThread = 0x00008F40; // type:func
 sceKernelResumeDispatchThread = 0x00008F48; // type:func
+D_00009BE4 = 0x00009C04;

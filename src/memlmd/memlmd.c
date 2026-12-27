@@ -79,7 +79,7 @@ INCLUDE_ASM("nonmatchings/memlmd", func_000000A8);
 INCLUDE_ASM("nonmatchings/memlmd", func_0000006C_v152);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern const char D_00001F44[];
 extern const char D_00002134[];
 extern const u8 D_000012B4[];
@@ -262,7 +262,8 @@ void memlmd_6A811217(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
+#if FW_VERSION < 150
 void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize) {
     func_0000006C(buf, size, newsize, 0);
 }
@@ -270,9 +271,7 @@ void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize) {
 void sceUtilsGetLoadModuleABLengthByPolling(u8 *buf, u32 size, u32 *newsize) {
     func_0000006C(buf, size, newsize, 1);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#else
 void sceUtilsGetLoadModuleABLength(s32 arg0, s32 arg1, s32 arg2) {
     func_0000006C(arg0, arg1, arg2, 0);
 }
@@ -280,6 +279,7 @@ void sceUtilsGetLoadModuleABLength(s32 arg0, s32 arg1, s32 arg2) {
 void sceUtilsGetLoadModuleABLengthByPolling(s32 arg0, s32 arg1, s32 arg2) {
     func_0000006C(arg0, arg1, arg2, 1);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 352
@@ -385,17 +385,41 @@ s32 func_00001270(void)
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/memlmd", func_00001270);
+s32 func_00001270(void)
+{
+    sceKernelDisableIntr(0x18);
+    if (D_0000305C.unk0 == 1) {
+        while (!(*(volatile u32 *)0xBDE0001C & 0x33))
+            ;
+        D_0000305C.status = *(volatile u32 *)0xBDE00014;
+        D_0000305C.result = *(volatile u32 *)0xBDE0001C;
+        D_0000305C.unk0 = 0;
+        *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
+        asm volatile("sync");
+        sceKernelSetEventFlag(D_0000305C.evf, 1);
+    }
+    if (*(volatile u32 *)0xBC100050 & 0x80) {
+        D_0000305C.unk14 = 1;
+    } else {
+        D_0000305C.unk14 = 0;
+    }
+    func_00001218(0x80, 0);
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_0000133C(void) {
     func_00001218(0x80, 1);
     *(volatile u32 *)0xBDE00008 = 1;
     do {
     } while (1 == *(volatile u32 *)0xBDE00008);
     sceKernelEnableIntr(0x18);
+#if FW_VERSION == 100
     func_000015E8(D_00003040, 0, D_00003040, 0, 0xF, 1);
+#else
+    func_000015E8(D_00003040, 0x1C, D_00003040, 0x1C, 0xF, 0);
+#endif
     if (D_00001670 != 1)
         func_00001218(0x80, 0);
     return 0;

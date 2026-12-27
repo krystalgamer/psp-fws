@@ -87,7 +87,7 @@ s32 sceMSstorRegisterCLDMSelf(char *path) {
     return sceMScmRegisterCLDM(&D_00009A28);
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00007928(SceMSstorDev *dev, u32 lba, s32 count, void *buf) {
     s32 state;
     s32 ret;
@@ -265,7 +265,9 @@ end:
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007F38);
-#else
+#endif
+
+#if FW_VERSION < 201
 /* Build the logical -> physical table and the free block lists: read the extra data of every block after the
  * boot block (0x200 blocks per segment, skipping the initial bad blocks), resolve duplicates, erase the rest. */
 s32 func_000080E4(SceMSstorDev *dev) {
@@ -516,9 +518,7 @@ s32 func_000080E4(SceMSstorDev *dev) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 201
+#else
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 #endif
 

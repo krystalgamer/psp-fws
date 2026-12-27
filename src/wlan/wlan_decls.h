@@ -267,6 +267,33 @@ typedef struct {
     u8 b[8];
 } SceWlanBytes8;
 
+typedef union {
+    u32 w;
+    u16 h[2];
+} SceWlanFreqVal;
+
+/* parameters of the connect / create requests (commands 3 and 5 of func_000037CC) */
+typedef struct {
+    u32 bssidLo;      /* 0x00 */
+    u16 bssidHi;      /* 0x04 */
+    u8 channel;       /* 0x06 */
+    u8 ssidLen;       /* 0x07 */
+    u8 ssid[32];      /* 0x08 */
+    u32 bssType;      /* 0x28 */
+    u32 beaconPeriod; /* 0x2C */
+    u8 dtimPeriod;    /* 0x30 */
+    u8 pad31[11];
+    u16 atimWindow;   /* 0x3C */
+    u16 flags;        /* 0x3E capability bits */
+    u8 rates[8];      /* 0x40 */
+    s16 unk48;        /* 0x48 */
+    u8 pad4A[6];
+    u32 unk50;        /* 0x50 */
+    u32 unk54;        /* 0x54 */
+    SceWlanBytes8 unk58; /* 0x58..0x5F */
+    u32 unk60;        /* 0x60 */
+} SceWlanInfraParam;
+
 /* capability information of a beacon (IEEE 802.11 bit order) */
 typedef struct {
     u16 ess:1;
@@ -285,7 +312,7 @@ typedef struct {
     u16 unkE:2;
 } SceWlanCapInfo;
 
-/* the same bits as the driver keeps them (without the reserved ones) */
+/* the same bits as the driver keeps them (without the reserved ones), and the DTIM period */
 typedef struct {
     u32 ess:1;
     u32 ibss:1;
@@ -298,14 +325,21 @@ typedef struct {
     u32 shortSlotTime:1;
     u32 unkB:1;
     u32 dsssOfdm:1;
-    u32 unk11:21;
+    u32 unk11:5;
+    u8 dtimPeriod;              /* 0x02 */
+    u8 unk3;
 } SceWlanBssCap;
 
 /* BSS descriptor kept by the driver (filled by func_0000ED5C, source of func_0000529C) */
 typedef struct {
     u32 size;                   /* 0x00 */
-    SceWlanEtherAddr bssid;     /* 0x04 */
-    u8 unkA[2];
+    union {
+        SceWlanEtherAddr addr;
+        struct {
+            u32 lo;
+            u16 hi;
+        } w;
+    } bssid;                    /* 0x04 */
     u8 ssid[32];                /* 0x0C */
     u32 rssi;                   /* 0x2C */
     union {
@@ -324,7 +358,7 @@ typedef struct {
         u16 remaining;
     } cf;                       /* 0x44 */
     u8 unk4A[2];
-    u32 freq;                   /* 0x4C */
+    SceWlanFreqVal freq;        /* 0x4C */
     u32 hopIndex;               /* 0x50 */
     u32 hopPattern;             /* 0x54 */
     u32 dwellTime;              /* 0x58 */
@@ -386,16 +420,24 @@ typedef struct SceWlanIfReq {
     } u;                            /* 0x10 */
 } SceWlanIfReq;
 
+/* key kind; that it is an enum is inferred from code generation (stores to it do not alias
+   the u32 key length table), the names are placeholders */
+typedef enum {
+    SCE_WLAN_KEY_NONE = 0,
+    SCE_WLAN_KEY_WEP40 = 1,
+    SCE_WLAN_KEY_WEP104 = 2
+} SceWlanKeyType;
+
 /* WEP-style key slot */
 typedef struct {
-    u32 type;                   /* 0x00 index into the key length table */
+    SceWlanKeyType type;        /* 0x00 index into the key length table */
     u8 data[0x10];              /* 0x04 */
 } SceWlanKey;
 
 /* key setup request from the caller (func_00005FA8) */
 typedef struct {
     u32 unk0;
-    u32 mode;                   /* 0x04 0: off, 1: set keys, 2: no-op */
+    s32 mode;                   /* 0x04 0: off, 1: set keys, 2: no-op */
     u32 index;                  /* 0x08 */
     SceWlanKey keys[4];         /* 0x0C */
 } SceWlanKeyReq;
@@ -654,7 +696,7 @@ struct SceWlanMac {
     u8 unk0DA[2];
     u32 unk0DC;                 /* 0x0DC */
     SceWlanBssEnt **bss;        /* 0x0E0 */
-    u8 unk0E4[4];
+    s32 unk0E4;
 #if FW_VERSION >= 201
     u32 unkV201;
 #endif
@@ -685,9 +727,9 @@ struct SceWlanSoftc {
     u32 flags;                  /* 0x000 0x800: game mode, 0x200: MAC address valid, 0x2000: ... */
     u32 unk004;
 #if FW_VERSION < 201
-    u8 unk008[0x88];            /* 0x008 cleared on power-down */
+    SceWlanBssDesc bss;         /* 0x008 current BSS, cleared on power-down */
 #else
-    u8 unk008[0x98];
+    u8 bss[0x98];
 #endif
     u32 unk90;                  /* 0x090 */
     u32 unk94;                  /* 0x094 */
@@ -714,7 +756,10 @@ struct SceWlanSoftc {
     u16 unk18A;                 /* 0x18A */
 #if FW_VERSION < 201
     u32 unk18C;                 /* 0x18C */
-    u8 unk190[0x228 - 0x190];
+    u8 unk190[0x40];
+    u32 keyFlag;                /* 0x1D0 */
+    u32 keyIndex;               /* 0x1D4 */
+    SceWlanKey keys[4];         /* 0x1D8 */
 #else
     u8 unk18C[0x60];
 #endif
@@ -1233,6 +1278,7 @@ typedef struct {
 
 extern const SceWlanU32x3 D_00018CE4;
 extern u8 D_0001373C[];
+extern SceWlanKeyType D_0001377C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;
 extern s32 (*D_000137D0[0x50])(SceWlanMac *, u8 *, s32, s32);
@@ -1304,7 +1350,7 @@ extern M2C_UNK func_00003F08;
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
 void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
 s32 func_000010E0(SceSize args, void *argp);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* LED blink patterns */
 extern u32 D_00013700[5];
 extern u32 D_00013714[5];

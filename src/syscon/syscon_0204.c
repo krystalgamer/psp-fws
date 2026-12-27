@@ -44,4 +44,5 @@ s32 func_00000204(s32 ev, char *name, void *param) {
     }
     return 0;
 }
+
 #endif

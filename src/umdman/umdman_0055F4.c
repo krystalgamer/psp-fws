@@ -5,7 +5,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* compiler[150]: 1.5.1 */
-/* cflags[100,102]: -O2 -frename-registers -g */
+/* cflags[100]: -O2 -frename-registers -g */
 /* cflags: -O2 -frename-registers */
 /* 1.00 only: own object, its .rodata starts at 0xD780 after a gap up to the next 64-byte boundary
    (all .rodata in this module is 64-byte aligned per object; the prx has 8 GCC idents).
@@ -14,7 +14,7 @@
 #include "common.h"
 #include "umdman_decls.h"
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 /* DMA lists of the first two SPK commands */
 typedef struct {
     u32 *addr0[6];              /* 0x00 */
@@ -41,9 +41,6 @@ static inline s32 spkCreateSync(void) {
 }
 
 /* brings up the SPK interface unless it is already running */
-#endif
-
-#if FW_VERSION == 100
 s32 func_000055F4(s32 mode) {
     SceUmdManSpkInit st;
     u32 running;
@@ -104,13 +101,8 @@ s32 func_000055F4(s32 mode) {
         ret = func_000081EC(&st);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 103
 /* size of the UMD drive table in idstorage (header 0xC0 + count * 20), rounded up to whole 512-byte leaves */
-#endif
-
-#if FW_VERSION == 100
 s32 func_000057C0(void) {
     s32 count = 0;
     s32 ret;
@@ -130,13 +122,8 @@ s32 func_000057C0(void) {
     leaves = size >> 9;
     return leaves << 9;
 }
-#endif
 
-#if FW_VERSION < 103
 /* load the UMD drive table (size bytes, idstorage leaves 0x102...) into D_0000EC80 */
-#endif
-
-#if FW_VERSION == 100
 s32 func_00005828(u32 size) {
     s32 leaves;
     s32 i;
@@ -531,13 +518,8 @@ s32 func_000091F8(SceUmdSpkParam *param) {
     __asm__ volatile("sync");
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
 /* collects the key pointers and lengths for command 9 from the disc's and the drive's key tables */
-#endif
-
-#if FW_VERSION == 100
 s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out) {
     s32 ret;
     u32 n;
@@ -1102,6 +1084,7 @@ void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
 
+#if FW_VERSION == 100
 s32 func_00007CF4(s32 arg0) {
     u32 *p1 = (u32 *)func_00006D6C();
     u32 *p2 = (u32 *)func_0000995C();
@@ -1135,6 +1118,9 @@ s32 func_00007CF4(s32 arg0) {
     }
     return func_000081EC(&st);
 }
+#else
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007CF4);
+#endif
 
 s32 func_00007DC0(s32 arg0) {
     sceSysregAtaBusClockEnable();
@@ -1183,16 +1169,11 @@ s32 func_00007F24(u32 *stat, u32 *out) {
     }
     return 0x80211006;
 }
-#endif
 
-#if FW_VERSION < 103
 /* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
    depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
    the fixed-timeout commands jump to it. The 30-second alarm call is written twice, once per failing condition: reproduces
    the original source. */
-#endif
-
-#if FW_VERSION == 100
 s32 func_0000A630(s32 cmd, s32 a2) {
     u32 unk;
     u32 outBits;
@@ -1352,14 +1333,9 @@ s32 func_00008410(s32 n, struct UmdManBuf8410 *out)
     out->unk1C = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
 /* Does the table entry match ref? The sign bit of the high word marks a valid entry; the low word holds a
    block address in bits 4-27 and, overlapping it, a 16-bit value compared with the high word of ref. */
-#endif
-
-#if FW_VERSION == 100
 s32 func_000084A0(UmdLbaKey entry, UmdLbaKey ref) {
     UmdLbaKey key;
     UmdLbaKey mask = entry; /* only the low word is replaced and used: reproduces the original source */
@@ -1705,6 +1681,7 @@ M2C_UNK *func_0000B634(void) {
     return &D_0000FCC0;
 }
 
+#if FW_VERSION == 100
 s32 sceUmdManPowerOnOff(s32 on, s32 b) {
     s32 prio;
     SceUID thid;
@@ -1757,6 +1734,9 @@ s32 sceUmdManPowerOnOff(s32 on, s32 b) {
     sceKernelChangeThreadPriority(thid, prio);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManPowerOnOff);
+#endif
 
 s32 sceUmdManGetPowerStat(s32 id) {
     SceUmdEventCmd cmd;

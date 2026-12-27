@@ -14,7 +14,7 @@
 /* 2.70+: nonzero if the caller is a user and p is a kernel address */
 #define K1_BAD_ADDR(p) ((-k1IsUserMode() & (u32)(p)) >> 31)
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     u64 tick;
     u32 oldK1 = shiftK1();
@@ -74,14 +74,9 @@ s32 sceRtcCompareTick(const u64 *tick1, const u64 *tick2) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
 /* RFC 1123 ("Sun, 06 Nov 1994 08:49:37 GMT"), RFC 850 ("Sunday, 06-Nov-94 08:49:37 GMT") or
    asctime ("Sun Nov  6 08:49:37 1994"); a string that starts with 4 digits is passed on as RFC 3339 */
-#endif
-
-#if FW_VERSION == 100
 s32 sceRtcParseDateTime(u64 *destTick, const char *dateString) {
     pspTime date;
     s32 tz = 0;
@@ -667,14 +662,11 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
     *buf = '\0';
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern const char D_000044F4[];
 extern const char D_0000450C[];
-#endif
 
-#if FW_VERSION == 100
 s32 sceRtcFormatRFC2822(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes) {
     pspTime t;
     u64 tick;
@@ -734,6 +726,9 @@ s32 sceRtcFormatRFC2822(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes
     setK1(oldK1);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/rtc_1CFC", sceRtcFormatRFC2822);
+#endif
 
 s32 sceRtcFormatRFC3339(char *pszDateTime, const u64 *pUtc, s32 iTimeZoneMinutes) {
     pspTime t;

@@ -1,4 +1,4 @@
-/* cflags[100,102]: -O2 -frename-registers -fno-if-conversion -fno-crossjumping */
+/* cflags[100]: -O2 -frename-registers -fno-if-conversion -fno-crossjumping */
 /* cflags: -O2 -frename-registers -fno-if-conversion */
 /* compiler[340]: 1.9.2 */
 #include "common.h"

@@ -575,9 +575,8 @@ done:
     _sce_pspnet_splunlock(s);
     return error;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 union mbuf_pkthdr_bpf {
     struct {
         struct ifnet *rcvif;
@@ -587,9 +586,7 @@ union mbuf_pkthdr_bpf {
     char databuf[16];
 };
 #define MPKTHDR_BPF(m) (((union mbuf_pkthdr_bpf *)&(m)->m_pkthdr)->pkthdr)
-#endif
 
-#if FW_VERSION == 100
 s32 bpfwrite(s32 minor, struct uio *uio) {
     struct bpf_d *d = &D_0000BC14[minor];
     struct ifnet *ifp;
@@ -658,13 +655,11 @@ bad:
     sceNetMFreem(m);
     return error;
 }
-#endif
-
-#if FW_VERSION < 103
 #undef MPKTHDR_BPF
+#else
+INCLUDE_ASM("nonmatchings/pspnet_bpf", bpfwrite);
 #endif
 
-#if FW_VERSION == 100
 s32 bpfioctl(s32 minor, u32 cmd, void *addr) {
     struct bpf_d *d = &D_0000BC14[minor];
     s32 s, error = 0;
@@ -1002,16 +997,12 @@ void bpfattach(struct bpf_if **driverp, struct ifnet *ifp, u32 dlt, u32 hdrlen) 
     *bp->bif_driverp = NULL;
     bp->bif_hdrlen = BPF_WORDALIGN(hdrlen + SIZEOF_BPF_HDR) - hdrlen;
 }
-#endif
 
-#if FW_VERSION < 103
 /* the inlined body keeps the scheduler from moving code across the call (bpf_mcpy, all versions) */
 static __inline void *net_memcpy(void *dst, const void *src, u32 len) {
     return sceNetMemcpy(dst, (u8 *)src, len);
 }
-#endif
 
-#if FW_VERSION == 100
 u8 *bpf_mcpy(u8 *dst_arg, void *src_arg, u32 len) {
     SceNetMbuf *m = src_arg;
     u8 *dst = dst_arg;
@@ -1840,9 +1831,8 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
     D_0000B3A4 = NULL;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 struct SceNetIfEvData {
     u32 unk0;
     u32 unk4;
@@ -1863,9 +1853,7 @@ struct SceNetIfnetExt {
 struct SceNetIfDataFull {
     u32 w[0x78 / 4];
 };
-#endif
 
-#if FW_VERSION == 100
 s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
     struct ifnet *ifp;
     struct ifreq *ifr = (struct ifreq *)data;
@@ -2019,9 +2007,11 @@ s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
     }
     return error;
 }
+#else
+INCLUDE_ASM("nonmatchings/pspnet_bpf", func_000064CC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
     s32 handled;
 
@@ -2038,9 +2028,7 @@ static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *ad
     sceNetBcopy(addrlo, addrhi, 6);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00006654(struct ifreq *ifr, struct ethercom *ec) {
     struct ether_multi *enm;
     u8 addrlo[6];
@@ -2120,6 +2108,11 @@ s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
     _sce_pspnet_splunlock(s);
     return 0x7E;
 }
+#else
+INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006654);
+
+INCLUDE_ASM("nonmatchings/pspnet_bpf", func_00006844);
+#endif
 
 char *func_000069D4(const u8 *ap)
 {
@@ -2268,17 +2261,14 @@ s32 _sce_pspnet_stop_of_adhoc_module_in_if_ethersubr_core(void) {
     D_0000B0CC = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 struct ether_header {
     u8 ether_dhost[6];
     u8 ether_shost[6];
     u16 ether_type;
 } __attribute__((packed));
-#endif
 
-#if FW_VERSION == 100
 void ether_input(struct ifnet *ifp, struct mbuf *m) {
     struct ifqueue *inq = NULL;
     s32 isr = 0;
@@ -2359,6 +2349,9 @@ void ether_input(struct ifnet *ifp, struct mbuf *m) {
     }
     _sce_pspnet_splunlock(s);
 }
+#else
+INCLUDE_ASM("nonmatchings/pspnet_bpf", ether_input);
+#endif
 
 s32 func_00007020(void *a0, void *a1, void *a2, void *a3) {
     if (D_0000B3D4 > 0)
@@ -2550,9 +2543,7 @@ s32 func_00007778(void) {
     sceNetIfhandle_lib_29ED84C5();
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
 static __inline__ void pspnet_rnd521_refresh(void)
 {
 	int i;
@@ -2562,9 +2553,7 @@ static __inline__ void pspnet_rnd521_refresh(void)
 	for (i = 32; i < 521; i++)
 		D_0000B3E4[i] ^= D_0000B3E4[i - 32];
 }
-#endif
 
-#if FW_VERSION == 100
 void func_000076D8(unsigned int seed)
 {
 	int i, j;
@@ -2645,9 +2634,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_bpf", D_00009D5C);
 void sceNetEtherNtostr(const u8 *mac, char *buf) {
     sceNetSprintf(buf, "%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
 }
-#endif
 
-#if FW_VERSION < 103
 static __inline s32 xdigit_value(char c) {
     if (c >= '0' && c <= '9')
         return c - '0';
@@ -2658,9 +2645,7 @@ static __inline s32 xdigit_value(char c) {
     else
         return 9999999;
 }
-#endif
 
-#if FW_VERSION == 100
 void sceNetEtherStrton(const char *str, u8 *mac) {
     char buf[3];
     s32 val;
@@ -2928,15 +2913,11 @@ s32 sceNetSprintf(char *buf, const char *fmt, ...) {
     va_end(ap);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 103
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
 #define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
-#endif
 
-#if FW_VERSION == 100
 s32 func_000080A0(void (*putc)(char **pp, s32 c), char **pp, const char *fmt_arg, va_list ap) {
     char numbuf[21];
     s32 count;
@@ -3197,15 +3178,10 @@ done:
     putc(pp, 0x201);
     return count;
 }
-#endif
-
-#if FW_VERSION < 103
 #undef va_arg
 #undef UARG
 #undef SARG
-#endif
 
-#if FW_VERSION == 100
 void func_000087C8(char **pp, s32 c) {
     if (c < 256) {
         *(*pp)++ = c;

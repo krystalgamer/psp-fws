@@ -35,7 +35,9 @@ namespace vsh {
 
 /* the caller's message dialog parameters (D_00001310) */
 typedef struct MsgDialogParam {
-    u8 unk0[0x30];
+    u8 unk0[0x1C];
+    s32 state;                  /* 0x1C */
+    u8 unk20[0x10];
     s32 result;
     s32 mode;
     s32 errorValue;

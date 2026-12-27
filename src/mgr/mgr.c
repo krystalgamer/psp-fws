@@ -672,7 +672,7 @@ s32 func_00000EE8(s32 id, void *mac) {
     return 0;
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 static inline u32 mgrGetBe32(u8 *p) {
     return (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
 }
@@ -741,7 +741,7 @@ s32 func_00000FE8(void) {
 INCLUDE_ASM("nonmatchings/mgr", func_00000FE8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 s32 func_00001308(void) {
     s32 ret;
 
@@ -920,11 +920,9 @@ s32 sceMgrGetDefaultEKB(void *buf, u32 size) {
 INCLUDE_ASM("nonmatchings/mgr", sceMgrGetDefaultEKB);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 #define MGR_GET_BIT(p, idx) (((p)[(idx) >> 3] >> (7 - ((idx) & 7))) & 1)
-#endif
 
-#if FW_VERSION == 100
 s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, s32 *count, s32 *depth) {
     s32 maxCount = *count;
     s32 nodeIdx = 0;
@@ -1011,13 +1009,8 @@ s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, 
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION < 103
 #undef MGR_GET_BIT
-#endif
-
-#if FW_VERSION >= 102
+#else
 INCLUDE_ASM("nonmatchings/mgr", func_000015A4);
 #endif
 
@@ -1552,6 +1545,7 @@ end:
     return ret;
 }
 
+#if FW_VERSION < 340
 s32 sceMgrRandom(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s2;
@@ -1564,6 +1558,20 @@ s32 sceMgrRandom(s32 arg0, s32 arg1) {
     }
     return var_s2;
 }
+#else
+s32 sceMgrRandom(s32 arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_v0 = sceMgrLock();
+    var_s2 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_s2 = func_00002934(arg0, arg1);
+        sceMgrUnLock();
+    }
+    return var_s2;
+}
+#endif
 
 s32 func_00002934(u64 *out, u64 *seed) {
     s32 ret;
@@ -1584,6 +1592,7 @@ s32 func_00002934(u64 *out, u64 *seed) {
     return ret;
 }
 
+#if FW_VERSION < 340
 s32 sceMgrCreateKc(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -1612,6 +1621,36 @@ s32 sceMgrCreateKc(s32 arg0, s32 arg1) {
     }
     return var_s1;
 }
+#else
+s32 sceMgrCreateKc(s32 arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 var_s1;
+
+    temp_v0 = sceMgrLock();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_00000424(arg0, -1, -1);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            func_000002EC(arg1);
+            temp_v0_3 = func_000006CC(0x1210);
+            var_s1 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                temp_v0_4 = func_000006CC(0x1202);
+                var_s1 = temp_v0_4;
+                if (temp_v0_4 >= 0) {
+                    func_00000310(arg1);
+                }
+            }
+        }
+        sceMgrUnLock();
+    }
+    return var_s1;
+}
+#endif
 
 s32 sceMgrEncryptKcWithKse(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -1696,4 +1735,5 @@ s32 sceMgrDecryptKc(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_s2;
 }
+
 #endif

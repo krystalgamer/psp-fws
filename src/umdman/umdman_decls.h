@@ -33,7 +33,7 @@ typedef struct {
     u32 unk0;
     u32 driveStat;  /* 0x4 */
     u32 unk8;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
     volatile u32 unkC;       /* 0xC: PIO data pointer */
 #else
     u32 unkC;       /* 0xC: PIO data pointer */
@@ -601,7 +601,7 @@ s32 func_0000834C(void);
 s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
 s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000084A0(); /* (UmdLbaKey, UmdLbaKey), but func_00008374 passes the second key as two ints: the old-style declaration hides the mismatch, reproduces the original source */
 #else
 s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);

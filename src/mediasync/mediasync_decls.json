@@ -5,6 +5,7 @@
   "func_00000298": "s32 func_00000298(void);",
   "func_00000454": "s32 func_00000454(s32 stat);",
   "func_000004CC": "s32 func_000004CC(void);",
+    "func_000004DC": "s32 func_000004DC(s32 count, s32 event);",
   "func_000005BC": "s32 func_000005BC(s32 mode, const char *drive);",
   "sceIoDevctl": "s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);",
   "sceKernelCreateCallback": "SceUID sceKernelCreateCallback(const char *name, void *func, void *arg);",
@@ -28,8 +29,8 @@
   "strncmp": "s32 strncmp(const char *, const char *, u32);"
  },
  "types": {
-  "SceMediaSyncParam": "typedef struct {\n    SceSize size;\n    s32 unk4[3];\n    s32 err;\n    s32 unk14[3];\n} SceMediaSyncParam;",
-  "SceMediaSyncUmd": "typedef struct {\n    s32 err;\n    SceUID evf;\n} SceMediaSyncUmd;"
+  "SceMediaSyncParam": "typedef struct {\n    SceSize size;\n#if FW_VERSION == 100\n    s32 unk4[3];\n    s32 err;            /* 0x10 */\n    s32 unk14[3];\n#else\n    s32 unk4[4];\n    s32 err;            /* 0x14 */\n    s32 unk18[2];\n#endif\n} SceMediaSyncParam;",
+  "SceMediaSyncUmd": "typedef struct {\n    s32 err;                    /* 0x00 */\n    SceUID evf;                 /* 0x04 */\n#if FW_VERSION != 100\n    SceMediaSyncParam param;    /* 0x08 */\n    s32 msEvent;                /* 0x28 argument of the last memory stick callback */\n#endif\n} SceMediaSyncUmd;"
  },
  "vars": {
   "D_00000858": "extern char D_00000858[];",

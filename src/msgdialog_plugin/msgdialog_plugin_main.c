@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100,102]: -O2 -ffunction-sections */
+/* cflags[100,102,103]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -44,7 +44,15 @@ void func_0000015C(void) {
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION == 102
+void func_000001AC(void) {
+    D_00001A5C->PageCloseAll();
+    D_00001310->state = 2;
+    D_00001A68 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000001AC);
+#endif
 #else
 void func_000001AC(void) {
     D_00001A5C->PageCloseAll();
@@ -62,7 +70,7 @@ s32 func_000001E4(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 u8 func_00000238(void) {
     return D_00001A68;
 }
@@ -112,7 +120,7 @@ INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012F0);
 // symbol: func_00000244
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00000244(paf::View *view) {
     paf::View *sys;
     SysPluginIface *iface;
@@ -159,7 +167,28 @@ void func_000002E8(paf::View *view) {
     }
 }
 #else
+#if FW_VERSION == 102
+void func_000002E8(paf::View *view) {
+    s32 param;
+
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_00000414 &s = *(Str_00000414 *) arg.str;
+        s.~Str_00000414();
+    }
+    D_00001310 = (MsgDialogParam *) param;
+    if (param != 0) {
+        D_00001A68 = 1;
+    } else {
+        D_00001A68 = 0;
+        D_00001A5C->PageOpen(D_000012F0, 0, 0);
+        D_00001A5C->PageActivate(D_000012F0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000002E8);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -197,7 +226,7 @@ Str_00000414::~Str_00000414() {
     }
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size) {
     u16 *d;
     const char *s;
@@ -223,7 +252,7 @@ s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000444);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000004C4(s32 a, s32 b) {
     s32 ret;
 
@@ -243,7 +272,7 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000530);
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000006A4);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000009E0(s32 code, s32 out) {
     MsgErrCodes codes = D_00001324;
     MsgErrMsgs msgs = D_000017B4;
@@ -651,7 +680,7 @@ void func_00000C0C(void) {
 // symbol: func_00000C58
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void MsgDialogPlugin::Show() {
     char buf[0x100];
     Str_00000E88 str;
@@ -668,7 +697,11 @@ void MsgDialogPlugin::Show() {
         }
         func_00000B68((VWStr *) &str, scePaf_BB3CBD19((s32) D_00001A5C, buf, -1));
         sceVshCommonUtil_7EEFA381(&str, D_00001310->errorValue);
+#if FW_VERSION == 100
         sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 1, 0, this);
+#else
+        sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 7, 0, this);
+#endif
         vsh::ShowButtonNavigation_Back(1);
         break;
     case 1:
@@ -678,7 +711,11 @@ void MsgDialogPlugin::Show() {
             break;
         }
         func_00000B68((VWStr *) &str, (s32) wbuf);
+#if FW_VERSION == 100
         sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 1, 0, this);
+#else
+        sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 7, 0, this);
+#endif
         vsh::ShowButtonNavigation_Back(1);
         break;
     default:

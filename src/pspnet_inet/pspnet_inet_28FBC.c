@@ -2,16 +2,14 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102]: -O2 -frename-registers -fno-strict-aliasing */
+/* cflags[100]: -O2 -frename-registers -fno-strict-aliasing */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 103
-#include "pspnet_inet_pppoe.h"
-#endif
-
 #if FW_VERSION == 100
+#include "pspnet_inet_pppoe.h"
+
 void func_00028FBC(struct mbuf *m) {
     u8 *p;
     u16 session;
@@ -59,4 +57,5 @@ void func_00028FBC(struct mbuf *m) {
 drop:
     sceNetMFreem(m);
 }
+
 #endif

@@ -4,7 +4,30 @@
 #include "peq_decls.h"
 
 #if FW_VERSION >= 102
+#if FW_VERSION < 201
+s32 scePeqProc(s32 *buf, void *in, void *out) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    if ((k1IsUserMode() && IS_USER_ADDR((u32)in | ((u32)in + 0x4000)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)out | ((u32)out + 0x4000)) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if ((0xD3 >> __builtin_allegrex_ext((u32)in, 29, 3)) & 1) {
+        sceKernelDcacheWritebackRange(in, buf[0] * buf[1]);
+    }
+    if ((0xD3 >> __builtin_allegrex_ext((u32)out, 29, 3)) & 1) {
+        sceKernelDcacheInvalidateRange(out, buf[0] * buf[2]);
+    }
+    ret = sceMeCore_driver_3D5F109C(0x122, buf + 4, in, out);
+    ret = func_00000238(ret);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/peq", scePeqProc);
+#endif
 #endif
 
 s32 scePeqEntry(void) {

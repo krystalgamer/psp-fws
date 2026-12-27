@@ -7,7 +7,7 @@
 #include "k1.h"
 #include "usb_decls.h"
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000305C(void);
 extern char D_000095E4[];
 extern char D_00009630[];
@@ -120,13 +120,9 @@ out:
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivate);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivateWithCharging);
 
 INCLUDE_ASM("nonmatchings/usb", func_00000090);
@@ -222,7 +218,7 @@ out:
 INCLUDE_ASM("nonmatchings/usb", sceUsbDeactivate);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
     u32 oldK1;
     s32 ret;
@@ -277,7 +273,7 @@ s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", sceUsbWaitState);
 #endif
 
@@ -285,7 +281,7 @@ INCLUDE_ASM("nonmatchings/usb", sceUsbWaitState);
 INCLUDE_ASM("nonmatchings/usb", sceUsbRestart);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000005E4(void *dst, const void *src, s32 size)
 {
     if ((((u32)dst | (u32)src) & 3) == 0) {
@@ -425,7 +421,7 @@ end:
     return ret;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000073C(void) {
     s32 map[8];
     SceUsbdDriver *drv;
@@ -504,13 +500,9 @@ s32 func_0000073C(void) {
     } while (sorted->link != NULL);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 300
+#elif FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/usb", func_0000077C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 300
+#else
 INCLUDE_ASM("nonmatchings/usb", func_0000073C);
 #endif
 
@@ -571,7 +563,7 @@ s32 func_00000A38(s32 arg0) {
 INCLUDE_ASM("nonmatchings/usb", func_00000A38);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 extern u8 D_0000A9FC[];
 
 typedef struct UsbbdStrBuf0C90 {
@@ -579,9 +571,7 @@ typedef struct UsbbdStrBuf0C90 {
     u8 data[0x40];
     u8 pad[0xC];
 } UsbbdStrBuf0C90;
-#endif
 
-#if FW_VERSION == 100
 s32 func_00000C90(s32 pid, s32 *strCounts) {
     UsbbdStrBuf0C90 str1;
     UsbbdStrBuf0C90 str2;
@@ -734,9 +724,7 @@ s32 func_00000C90(s32 pid, s32 *strCounts) {
     sceKernelDcacheWritebackRange(g_usbbd.unk104, size);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00000C90);
 #endif
 
@@ -744,10 +732,9 @@ INCLUDE_ASM("nonmatchings/usb", func_00000C90);
 INCLUDE_ASM("nonmatchings/usb", func_00000B14);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 200
 /* merges the configurations of all started drivers into one (speed 1: full speed, 2: high speed). The interface, alternate
    setting and endpoint tables of the drivers are copied one after another and their numbers are shifted. */
-
 UsbbdDescRef *func_00000EE0(s32 speed, s32 *numStrings) {
     s32 numIf[9]; /* per driver; [8] is the sum of all drivers (the same below) */
     s32 numAlt[9];
@@ -925,10 +912,9 @@ UsbbdDescRef *func_00000EE0(s32 speed, s32 *numStrings) {
 INCLUDE_ASM("nonmatchings/usb", func_00000EE0);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 151
 /* Look for product id pid in the id storage list that starts at leaf 0x41 (header, count, then 0x44-byte entries of an id
    and its strings, which may cross a leaf border): 0 no list, 0x80 found (entry in strBuf), 0x40 not found. */
-
 s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
     s32 count;
     u16 key;
@@ -973,13 +959,9 @@ s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
         return 0x40;
     return 0x80;
 }
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_000017B8);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/usb", func_000014DC);
 
 INCLUDE_ASM("nonmatchings/usb", func_000016C0);
@@ -1099,7 +1081,7 @@ s32 func_00001AD0(void) {
 INCLUDE_ASM("nonmatchings/usb", func_00001AD0);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001B54(void) {
     SceUsbdDriver *drv = g_usbbd.drivers;
     s32 recip = g_usbbd.setup.bmRequestType & 0x1F;
@@ -1242,7 +1224,6 @@ s32 func_00001E20(s32 ifnum, s32 alt, UsbbdConfig *cfg) {
 
 #if FW_VERSION < 152
 /* GET_DESCRIPTOR request on endpoint 0 */
-
 s32 func_00001FC4(void) {
     SceUsbdDeviceReq *req = &g_usbbd.ep0Req;
     s32 ret = -1;
@@ -2060,11 +2041,9 @@ INCLUDE_ASM("nonmatchings/usb", func_00003164);
 INCLUDE_ASM("nonmatchings/usb", func_000030D4);
 #endif
 
-#if FW_VERSION < 103
-/* create the software FIFO pool and give every endpoint its buffers */
-#endif
-
+#if FW_VERSION < 152
 #if FW_VERSION == 100
+/* create the software FIFO pool and give every endpoint its buffers */
 s32 func_0000305C(void) {
     u32 count = 1;
     u32 ptr;
@@ -2116,10 +2095,9 @@ s32 func_0000305C(void) {
     sceSysregUsbBusClockEnable();
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#else
 INCLUDE_ASM("nonmatchings/usb", func_0000305C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2182,7 +2160,7 @@ s32 func_000033F8(void) {
 INCLUDE_RODATA("nonmatchings/usb", D_00009D20);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdDescRef *cfgPtr) {
     u32 rxTotal, txTotal;
     UsbbdConfig *cfg;
@@ -2254,25 +2232,8 @@ s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdDescRef *cfgPtr) {
 INCLUDE_ASM("nonmatchings/usb", func_00003490);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000034D8(void) {
-    if (g_usbbdHw.alarm > 0) {
-        sceKernelCancelAlarm(g_usbbdHw.alarm);
-        g_usbbdHw.alarm = -1;
-    }
-    sceKernelDisableIntr(0x1A);
-    sceKernelDisableIntr(0x39);
-    sceKernelDisableIntr(0x38);
-    if (g_usbbd.cableState == 0x20) {
-        *(volatile u32 *)0xBD800404 |= 0x400;
-    }
-    sceSysreg_driver_A46E9CA8();
-    sceSysregUsbResetEnable();
-}
-#endif
-
-#if FW_VERSION == 102
-void func_00005914(void) {
     if (g_usbbdHw.alarm > 0) {
         sceKernelCancelAlarm(g_usbbdHw.alarm);
         g_usbbdHw.alarm = -1;
@@ -2342,7 +2303,7 @@ s32 func_00003734(SceUsbdDeviceRequest *req) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000037C4(UsbbdEndpointDesc *desc) {
     u32 ep = desc->bEndpointAddress & 0xF;
     UsbbdEpRec *rec = &g_usbbd.eps[ep];
@@ -2415,7 +2376,7 @@ typedef struct {
 } UsbbdHwEpBf;
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00003A10(s32 ep) {
     UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
     s32 intr;
@@ -2473,7 +2434,7 @@ s32 func_00003A10(s32 ep) {
 INCLUDE_ASM("nonmatchings/usb", func_00003A10);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00003C34(s32 ep) {
     UsbbdHwEp *hw = &g_usbbdHw.eps[ep];
     s32 intr;
@@ -2539,7 +2500,7 @@ void func_00003E5C(void) {
     }
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00003DA0(s32 epNum);
 
 void func_00003EB8(s32 ep) {
@@ -2584,7 +2545,7 @@ void func_00003EB8(s32 ep) {
 INCLUDE_ASM("nonmatchings/usb", func_00003EB8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00003DA0(s32 epNum)
 {
     UsbbdHwEp *ep;
@@ -2607,11 +2568,11 @@ void func_00003DA0(s32 epNum)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     u32 ctrl;
     u32 pad[7];
@@ -2648,9 +2609,7 @@ void func_00004100(s32 ep) {
     }
     e->b0 = 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
 #endif
 
@@ -2680,7 +2639,7 @@ void func_000041FC(s32 n) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     u8 *buf;
     u32 size;
@@ -2757,7 +2716,7 @@ s32 func_00004258(s32 ep) {
 INCLUDE_ASM("nonmatchings/usb", func_00004258);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00004280(s32 ep, s32 arg1) {
     UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
     s32 ret1;
@@ -2839,13 +2798,11 @@ s32 func_00004280(s32 ep, s32 arg1) {
     }
     return ret2 | ret1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004280);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000044AC(UsbbdHwEp *hw) {
     UsbbdEpRec *rec = hw->rec;
     SceUsbdEndpoint *ep = rec->endpoint;
@@ -2898,13 +2855,9 @@ s32 func_000044AC(UsbbdHwEp *hw) {
         return rem;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_000044AC);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00004510);
 
 INCLUDE_ASM("nonmatchings/usb", func_00004714);
@@ -2954,13 +2907,11 @@ INCLUDE_ASM("nonmatchings/usb", func_000048A4);
 INCLUDE_ASM("nonmatchings/usb", func_00004908);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern s32 func_00004F58(UsbbdHwEpBf *arg);
 extern s32 func_0000526C(s32 ep);
 extern s32 func_00005400(s32 ep);
-#endif
 
-#if FW_VERSION == 100
 void func_000047AC(void) {
     u32 epIntr = *(volatile u32 *)0xBD800414;
     u32 epMask = *(volatile u32 *)0xBD800418;
@@ -3067,9 +3018,7 @@ void func_000047AC(void) {
         func_000061EC();
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", func_000047AC);
 #endif
 
@@ -3100,7 +3049,7 @@ s32 func_00004E94(UsbbdHwEp *ep) {
     return 0;
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00004F58(UsbbdHwEpBf *hw) {
     s32 n = hw->rec->endpoint->busEndpointNumber;
     u32 sts = *(volatile u32 *)(0xBD800204 + n * 32);
@@ -3130,7 +3079,7 @@ s32 func_00004F58(UsbbdHwEpBf *hw) {
 INCLUDE_ASM("nonmatchings/usb", func_00004F58);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     UsbbdEpRec *rec;
     u32 maxPacketSize;
@@ -3196,7 +3145,7 @@ u32 func_00005084(void *arg) {
 INCLUDE_ASM("nonmatchings/usb", func_00005084);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern const char D_00009FE8[];
 
 s32 func_0000526C(s32 ep) {
@@ -3238,7 +3187,7 @@ done:
 INCLUDE_ASM("nonmatchings/usb", func_0000526C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern s32 func_00006694(UsbbdHwEpBf *hw);
 extern void func_00005E7C(void);
 extern s32 func_00005F58(void);
@@ -3325,7 +3274,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00005400);
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 extern UsbbdDmaDesc D_0000ACC0[];
 extern s32 func_00006B4C(void);
 extern s32 func_00007188(void);
@@ -3338,9 +3287,7 @@ extern s32 sceSysregUsbIoEnable(void);
 extern s32 sceSysregUsbGetConnectStatus(void);
 extern s32 sceKernelPowerLock(s32 lockType);
 extern s32 sceKernelPowerUnlock(s32 lockType);
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000574C(void) {
     s32 i, j;
     s32 ret;
@@ -3672,9 +3619,8 @@ s32 func_00005CC8(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 200
 /* sets the bus speed: programs EP0 and one descriptor register (0xBD800504 + n * 4) per endpoint of every alternate setting */
-
 s32 func_00005CD0(s32 speed) {
     UsbbdDevDesc0C90 *desc;
     UsbbdDescRef *ref;
@@ -3764,9 +3710,8 @@ INCLUDE_ASM("nonmatchings/usb", func_00005CD0);
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* fetch the setup packet of a finished descriptor and hand the descriptor back to the hardware */
-
 s32 func_00005F58(void) {
     UsbbdDmaDesc *desc = (UsbbdDmaDesc *)g_usbbdHw.unk22C;
     u32 status = *(u32 *)desc;
@@ -3797,7 +3742,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00005F58);
 INCLUDE_ASM("nonmatchings/usb", func_00005F00);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00005E7C(void) {
     s32 i;
     UsbbdHwEpBf *ep;
@@ -3876,9 +3821,7 @@ void func_00005E7C(void) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00005E7C);
 #endif
 
@@ -3923,7 +3866,6 @@ INCLUDE_ASM("nonmatchings/usb", func_00006334);
 #if FW_VERSION < 152
 /* start the DMA transfer of an endpoint's current request (KickDMASend, the IN counterpart of func_000044AC).
    Returns the number of bytes, -1 if there is nothing to send or a transfer is running. */
-
 s32 func_000062BC(UsbbdHwEpBf *hw) {
     UsbbdHwEpBf *ep = hw;
     UsbbdEpRec *rec = ep->rec;
@@ -3976,7 +3918,7 @@ out:
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00006414(UsbbdHwEp *hw) {
     UsbbdEpRec *rec = hw->rec;
     UsbbdDmaDesc *desc = (UsbbdDmaDesc *)hw->unk10;
@@ -4184,9 +4126,7 @@ s32 func_00006694(UsbbdHwEpBf *hw) {
     func_000044AC((UsbbdHwEp *)hw);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00006414);
 
 INCLUDE_ASM("nonmatchings/usb", func_00006694);
@@ -4196,11 +4136,9 @@ INCLUDE_ASM("nonmatchings/usb", func_00006694);
 INCLUDE_ASM("nonmatchings/usb", func_00006B6C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern void func_00007354(void);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00006B4C(void) {
     u32 sts = *(volatile u32 *)0xBD80040C;
 
@@ -4349,9 +4287,7 @@ s32 func_00006B4C(void) {
     func_000047AC();
     return -1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usb", func_00006B4C);
 #endif
 
@@ -4683,7 +4619,7 @@ s32 func_000075BC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_0000760C(void)
 {
     SceUsbdDriver *drv;
@@ -4694,39 +4630,6 @@ s32 func_0000760C(void)
     g_usbbd.unkE4 = 0x20;
     if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
         func_000034D8();
-    if (g_usbbd.connState == 2) {
-        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
-            if (drv->detach != NULL)
-                drv->detach();
-        }
-        for (i = 0; i < g_usbbd.numEndpoints; i++)
-            func_000026E8(i);
-        g_usbbd.connState = 1;
-    }
-    if (g_usbbd.unkFC != NULL)
-        g_usbbd.speed = 2;
-    sceKernelDisableIntr(0x3B);
-    sceKernelDisableIntr(0x3A);
-    sceSysregUsbIoDisable();
-    sceSysregUsbBusClockDisable();
-    sceSysregUsbClkDisable(9);
-    g_usbbd.cableState = 0x10;
-    func_00000688();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 func_0000760C(void)
-{
-    SceUsbdDriver *drv;
-    s32 i;
-
-    if (g_usbbd.unkE4 == 0x20)
-        return 0;
-    g_usbbd.unkE4 = 0x20;
-    if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
-        func_00005914();
     if (g_usbbd.connState == 2) {
         for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
             if (drv->detach != NULL)

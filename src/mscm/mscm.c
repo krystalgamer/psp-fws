@@ -1,4 +1,4 @@
-/* cflags[100,102]: -Os -fno-builtin-strlen */
+/* cflags[100]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
@@ -6,7 +6,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
-/* cflags[100,103]: -Os */
+/* cflags[100,102,103]: -Os */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "mscm_decls.h"
@@ -230,7 +230,7 @@ s32 func_000001E4(SceMScmHC *hc) {
 INCLUDE_ASM("nonmatchings/mscm", func_0000027C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000244(s32 ev)
 {
 	s32 slot;
@@ -241,7 +241,11 @@ s32 func_00000244(s32 ev)
 		case 0x400:
 			func_00005094(slot, 2, 0);
 			(&D_00006F0C)[slot] = 1;
+#if FW_VERSION == 100
 			sceKernelSetEventFlag(g_mediaEvf[slot], 0x80000000);
+#else
+			sceKernelSetEventFlag(g_mainEvf[slot], 0x80000000);
+#endif
 			break;
 		case 0x402:
 			if (D_00006ED4[slot] != 1)
@@ -251,9 +255,15 @@ s32 func_00000244(s32 ev)
 			func_00005094(slot, 3, 0);
 			func_00005C58(slot);
 			func_000000AC(slot);
+#if FW_VERSION == 100
 			(&D_00006F0C)[slot] = 0;
+#endif
 			break;
 		case 0x1000D:
+#if FW_VERSION != 100
+			sceKernelClearEventFlag(g_mainEvf[slot], 0);
+			sceKernelClearEventFlag(g_mediaEvf[slot], 0);
+#endif
 			func_00005C58(slot);
 			func_00000000(slot);
 			(&D_00006F0C)[slot] = 0;
@@ -270,11 +280,7 @@ s32 func_00000244(s32 ev)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mscm", func_00000244);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceMScmStartModule(SceSize args, void *argp) {
     s32 ret = 0;
     s32 i, j;
@@ -360,6 +366,9 @@ s32 sceMScmStartModule(SceSize args, void *argp) {
         ret = 0xC0220000;
         goto err_del;
     }
+#if FW_VERSION != 100
+    func_00005C58(0);
+#endif
     func_00005094(0, 3, 1);
     sceKernelRegisterSysEventHandler(D_000069A0);
     return 0;
@@ -790,7 +799,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceMScmRegisterCLDM(SceMScmCLDMInfo *info) {
     void *tmp;
     void *argsCopy = NULL;
@@ -885,7 +894,7 @@ err_args:
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLDM);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceMScmUnRegisterCLDM(SceMScmCLDMInfo *info) {
     SceMScmCLDM *head;
     SceMScmCLDM *cur;
@@ -959,7 +968,9 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLDM);
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", func_000015C8);
-#else
+#endif
+
+#if FW_VERSION < 250
 s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out) {
     SceMScmMediaId id;
     SceMScmCLDMInfo *info;
@@ -1000,7 +1011,9 @@ s32 func_0000123C(s32 slot, SceMScmMediaId key, s32 *pidx, SceMScmCLDMInfo **out
     }
     return 0x80220084;
 }
+#endif
 
+#if FW_VERSION < 250
 s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
     s32 count;
     s32 i;
@@ -1122,6 +1135,8 @@ end:
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/mscm", D_0000716C);
+
+INCLUDE_ASM("nonmatchings/mscm", sceMScmQueryMSCMStatus);
 #endif
 
 #if FW_VERSION < 250
@@ -1130,6 +1145,21 @@ s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
     s32 ret;
 
     ret = _sceMScmGetCLDMHelper(slot, n, &info);
+    if (ret >= 0) {
+        if (out != NULL) {
+            *out = *info;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
+    SceMScmCLDMInfo *info;
+    s32 ret;
+
+    ret = func_00001804(slot, n, &info);
     if (ret >= 0) {
         if (out != NULL) {
             *out = *info;
@@ -1177,11 +1207,13 @@ s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmQueryMSCMStatus);
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 282
 s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
     SceMScmCLDMInfo *info;
     s32 ret;

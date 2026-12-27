@@ -9,7 +9,6 @@
 #if FW_VERSION < 201
 #define ADDCARRY(x)  (x > 65535 ? x -= 65535 : x)
 #define REDUCE {l_util.l = sum; sum = l_util.s[0] + l_util.s[1]; ADDCARRY(sum);}
-
 s32 in4_cksum(struct mbuf *m, u8 nxt, s32 off, s32 len)
 {
 	u16 *w;
