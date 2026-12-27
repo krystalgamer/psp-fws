@@ -105,6 +105,7 @@ _ZN10PSJSObject7DelAttrEi = 0x0002C61C; // type:func
 _ZN10PSJSObjectnwEj = 0x0002CD2C; // type:func
 _ZN10PSJSObjectdlEPv = 0x0002CD48; // type:func
 _ZN15psjsstring_impl6DecRefEv = 0x0002FD10; // type:func
+_ZN10psjsstringC2EPKt = 0x0002FD58; // type:func
 _ZN10psjsstringC1EPKt = 0x0002FE04; // type:func
 _Z11PSJS_Mallocj = 0x00030CEC; // type:func
 _Z9PSJS_FreePv = 0x00030D08; // type:func

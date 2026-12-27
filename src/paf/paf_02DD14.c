@@ -31,7 +31,7 @@ INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject11ToPrimitiveE15ToPrimiti
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
 #else
 int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
