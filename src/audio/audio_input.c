@@ -9,7 +9,32 @@
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/audio_input", func_000020A4);
 
-INCLUDE_ASM("nonmatchings/audio_input", func_000022E8);
+s32 func_000022E8(s32 samples, s32 freq, void *buf) {
+    s32 ret;
+
+    ret = func_00002704(samples, freq, buf);
+    if (ret < 0)
+        return ret;
+    if (g_audio.inputIsWaiting == 0) {
+        s32 intr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 1;
+        sceKernelCpuResumeIntr(intr);
+        do {
+            u32 oldK1 = pspShiftK1();
+            ret = sceKernelWaitEventFlag(g_audio.evFlagId[2], 2, 0x20, NULL, NULL);
+            setK1(oldK1);
+            if (ret < 0)
+                goto fail;
+        } while (g_audio.inputCurSampleCnt != 0);
+        intr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 0;
+        sceKernelCpuResumeIntr(intr);
+    }
+    if (ret >= 0)
+        return samples;
+fail:
+    return ret;
+}
 
 s32 func_000023C8(s32 arg0, s32 arg1, void *arg2) {
     s32 intr;
@@ -293,9 +318,84 @@ s32 func_00002548(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/audio_input", func_000025C8);
+s32 func_000025C8(void) {
+    s32 ret;
+    s32 i;
+    u32 *p;
 
-INCLUDE_ASM("nonmatchings/audio_input", func_00002704);
+    g_audio.flags |= 4;
+    sceKernelDmaOpQuit(g_audio.dmaPtr[2]);
+    ret = sceKernelDmaOpAssign(g_audio.dmaPtr[2], 0xFF, 0xFF, 0xD00F, 0);
+    if (ret != 0)
+        return ret;
+    ret = sceKernelDmaOpSetCallback(g_audio.dmaPtr[2], audioInputDmaCb, 0);
+    if (ret != 0)
+        return ret;
+    i = 0;
+    p = &g_audio.dmaLink[8].next;
+    for (; i < 3; i++) {
+        u32 *q = (u32 *)((i << 4) + (u32)p);
+        *(u32 *)__builtin_allegrex_ins(0xA0000000, (u32)q, 0, 29) = __builtin_allegrex_ext((u32)&g_audio.dmaLink[9 + i], 0, 29);
+    }
+    *(u32 *)__builtin_allegrex_ins(0xA0000000, (u32)(p + 12), 0, 29) = 0;
+    ret = sceKernelDmaOpSetupLink(g_audio.dmaPtr[2], 0xD00F, p - 2);
+    if (ret != 0)
+        return ret;
+    HW(0xBE000024) = (s8)(g_audio.flags & ~4);
+    HW(0xBE00002C) = 4;
+    HW(0xBE000020) = 4;
+    pspSync();
+    ret = sceKernelDmaOpEnQueue(g_audio.dmaPtr[2]);
+    HW(0xBE000008) = (s8)g_audio.flags;
+    HW(0xBE000004) = (s8)g_audio.flags;
+    HW(0xBE000024) = (s8)g_audio.flags;
+    pspSync();
+    return ret;
+}
+
+s32 func_00002704(s32 sampleCount, s32 freq, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    u32 size;
+    s32 ret = 0;
+
+    oldK1 = pspShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (sampleCount <= 0 || (sampleCount & 0x3F) != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260006;
+    }
+    if (freq != 44100 && freq != 22050 && freq != 11025) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x8026000A;
+    }
+    if (g_audio.inputCurSampleCnt != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260010;
+    }
+    size = sampleCount * 2;
+    if (k1IsUserMode() && (s32)((u32)buf | size | ((u32)buf + size)) < 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    g_audio.inputBuf = buf;
+    g_audio.inputOrigSampleCnt = sampleCount;
+    g_audio.inputCurSampleCnt = sampleCount;
+    g_audio.inputHwFreq = (44100 / freq) * 2;
+    if ((g_audio.flags & 4) == 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        sceCodecInputEnable(g_audio.unkInput0, g_audio.inputGain, g_audio.unkInput2);
+        oldIntr = sceKernelCpuSuspendIntr();
+        ret = func_000025C8();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 260
