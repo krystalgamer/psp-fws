@@ -323,21 +323,21 @@ s32 func_00000488(const char *path, u8 *buf, s32 max) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/init", D_00002008);
+static inline void PowerUnlock(void) {
+    s32 ret = sceKernelPowerUnlock(0);
 
-INCLUDE_RODATA("nonmatchings/init", D_00002038);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelPowerUnlock failed 0x%08x\n", "PowerUnlock", ret);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/init", func_00000248);
-#endif
 
-#if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/init", D_00002010);
 #endif
 
 #if FW_VERSION < 150
-extern char D_00002010[];
 extern u32 D_00002634;
 #endif
 
@@ -370,7 +370,7 @@ s32 func_00000598(SceKernelBootParam *bi) {
     else
         ret = sceKernelStartModule(modid, 0, NULL, &status, NULL);
     if (ret < 0) {
-        Kprintf(D_00002010, "load_start_anchor", ret);
+        Kprintf("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "load_start_anchor", ret);
         func_0000013C(ret);
     }
     return 0;
@@ -378,7 +378,22 @@ s32 func_00000598(SceKernelBootParam *bi) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_00000598);
+s32 func_00000598(const char *path) {
+    s32 modid;
+    s32 status;
+    s32 ret;
+
+    modid = sceKernelLoadModule(path, 0, NULL);
+    PowerUnlock();
+    if (modid < 0) {
+        Kprintf("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "load_start_anchor", modid);
+    } else {
+        ret = sceKernelStartModule(modid, 0, NULL, &status, NULL);
+        if (ret < 0)
+            Kprintf("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "load_start_anchor", ret);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -389,9 +404,7 @@ s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption *opt);
 s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelStopModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelUnloadModule(s32 modid);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u32 argsize, void *argp) {
     SceKernelLMOption lmopt;
     s32 status;
@@ -404,8 +417,13 @@ s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u
     }
     lmopt.position = 0;
     lmopt.access = 1;
+#if FW_VERSION == 100
     if (type == 2 && arg0[9] != -1) {
         ret = func_00000598(arg0);
+#else
+    if (type == 2 && arg0[9] == -1) {
+        ret = func_00000598(path);
+#endif
     } else {
         if (flag == 0) {
             fd = sceIoOpen(path, 1, 0xABCD);
@@ -425,7 +443,11 @@ s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u
             }
             modid = sceKernelLoadModuleByID(fd, 0, &lmopt);
             sceIoClose(fd);
+#if FW_VERSION == 100
             if (__builtin_expect(modid < 0, 0)) {
+#else
+            if (modid < 0) {
+#endif
                 Kprintf("init.c:%s:error result=0x%08x [%s]\n", "load_start", modid, path);
                 return 0;
             }
@@ -449,10 +471,6 @@ s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_00000720);
 #endif
 
 #if FW_VERSION < 152
@@ -479,9 +497,7 @@ INCLUDE_ASM("nonmatchings/init", func_00001088);
 extern s32 D_000024B0;
 extern char D_00002184[];
 extern char D_0000213C[];
-#endif
 
-#if FW_VERSION < 103
 s32 func_00000908(SceKernelBootParam *bi) {
     u32 i;
     s32 ret;
@@ -514,13 +530,7 @@ s32 func_00000908(SceKernelBootParam *bi) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/init", func_00000908);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/init", D_00002184);
 
 extern char D_0000213C[];
@@ -585,9 +595,7 @@ extern u32 D_000025F8;
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelCheckPspConfig(void *buf, s32 size);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00000C18(SceKernelBootParam *bootInfo) {
     u32 argVal;
     s32 blockId;
@@ -728,30 +736,12 @@ alloc_failed:
     Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "InitConfig", blockId);
     return blockId;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_00000C18);
-
-INCLUDE_RODATA("nonmatchings/init", D_00002248_v100);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/init", D_0000226C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/init", D_00002260);
-#endif
-
-#if FW_VERSION < 150
 SceUID sceKernelAllocPartitionMemory(s32 pid, const char *name, s32 type, u32 size, void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelQueryBlockSize(void *addr);
 void *memmove(void *dst, const void *src, u32 n);
-#endif
 
-#if FW_VERSION == 100
 void func_00001008(SceKernelBootParam *info) {
     u32 i;
     SceUID id;
@@ -790,8 +780,13 @@ void func_00001008(SceKernelBootParam *info) {
                     prot->attr |= 0x10000;
                     addr->blockSize = sceKernelQueryBlockSize(addr);
                     addr->headerSize = 0x20;
+#if FW_VERSION == 100
                     addr->unk10 = 0;
+#endif
                     addr->unk14 = 0;
+#if FW_VERSION != 100
+                    addr->unk18 = 0;
+#endif
                     sceKernelRegisterChunk(0, id);
                 } else {
                     Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
@@ -824,17 +819,14 @@ void func_00001008(SceKernelBootParam *info) {
             addr->unkC = 0;
             addr->unk10 = 0;
             addr->unk14 = 0;
+#if FW_VERSION != 100
+            addr->unk18 = 0;
+#endif
             sceKernelRegisterChunk(0, id);
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_00001008);
-#endif
-
-#if FW_VERSION < 150
 s32 func_000012D0(InitModInfo *mod) {
     SceSysmemPartitionInfo info;
 
@@ -859,13 +851,10 @@ s32 func_00001328(void)
     return ret;
 }
 
-extern char D_00002010[];
 extern s32 D_00002648;
 
 extern SceInitBootMod D_00002624;
-#endif
 
-#if FW_VERSION == 100
 void func_00001404(SceSize args, void *argp) {
     SceSysmemPartitionInfo partInfo;
     s32 modStatus;
@@ -886,7 +875,7 @@ void func_00001404(SceSize args, void *argp) {
     threadId = ((SceInitThreadArgs *)argp)->initThreadId;
     bootInfo = ((SceInitThreadArgs *)argp)->bootInfo;
     sceKernelWaitThreadEnd(threadId, NULL);
-    printf("devkit version 0x%08x\n", 0x00100000);
+    printf("devkit version 0x%08x\n", FW_VERSION == 100 ? 0x00100000 : FW_VERSION == 102 ? 0x01000200 : 0x01000300);
     if (bootInfo->buildVersion != 0) {
         printf("build version 0x%08x\n", bootInfo->buildVersion);
     }
@@ -895,12 +884,28 @@ void func_00001404(SceSize args, void *argp) {
         partInfo.size = sizeof(SceSysmemPartitionInfo);
         sceKernelQueryMemoryPartitionInfo(5, &partInfo);
         func_00001008(bootInfo);
+#if FW_VERSION < 103
         if (bootInfo->bootMode == 1 || bootInfo->bootMode == 2) {
             mod = &bootInfo->modules[bootInfo->numModules - 1];
             D_00002620 = mod->bootData;
         } else {
             D_00002620 = 0;
         }
+#else
+        switch (bootInfo->bootMode) {
+        case 0:
+            D_00002620 = 0x220;
+            break;
+        case 1:
+        case 2:
+            mod = &bootInfo->modules[bootInfo->numModules - 1];
+            D_00002620 = mod->bootData;
+            break;
+        default:
+            D_00002620 = 0;
+            break;
+        }
+#endif
         for (i = bootInfo->loadedModules; i < bootInfo->numModules; i++) {
             if (bootInfo->modules[i].attr & 1) {
                 curMod = i;
@@ -970,18 +975,29 @@ void func_00001404(SceSize args, void *argp) {
                     func_0000013C(modId);
                 }
             } else if (mod->attr & 4) {
+#if FW_VERSION < 103
                 modId = sceKernelLoadModule(mod->buf, 0, NULL);
+#else
+                modId = sceKernelLoadModuleWithApitype(mod->buf, 0, 0x50, NULL);
+#endif
             } else {
+#if FW_VERSION < 103
                 modId = sceKernelLoadModuleBuffer(mod->buf, 0, NULL);
+#else
+                modId = sceKernelLoadModuleBufferWithApitype(mod->buf, 0, 0x50, NULL);
+#endif
             }
             if (mod->attr & 2) {
                 res = func_00001328();
                 if (res < 0) {
                     Kprintf("init.c:%s:ClearFreeBlock failed 0x%08x\n", "InitThreadEntry", res);
                 }
+#if FW_VERSION != 100
+                PowerUnlock();
+#endif
             }
             if (modId < 0) {
-                Kprintf(D_00002010, "InitThreadEntry", modId);
+                Kprintf("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "InitThreadEntry", modId);
             } else {
                 if (mod->argPartId != 0 && mod->argSize != 0) {
                     modId = sceKernelStartModule(modId, mod->argSize, (void *)sceKernelGetBlockHeadAddr(mod->argPartId), &modStatus, NULL);
@@ -1031,20 +1047,14 @@ done_modules:
     sceKernelExitDeleteThread(0);
     return;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_00001404);
-
-INCLUDE_ASM("nonmatchings/init", func_00001968);
-#endif
-
-#if FW_VERSION < 150
 void func_00001404(SceSize args, void *argp);
-#endif
 
 #if FW_VERSION == 100
 s32 module_bootstart(SceSize args, void *argp) {
+#else
+s32 func_00001968(SceSize args, void *argp) {
+#endif
     SceInitGlobal *g = (SceInitGlobal *)&D_00002620;
     s32 thid;
     s32 ret;
@@ -1090,13 +1100,28 @@ s32 sceKernelInitApitype(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 350
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/init", sceKernelBootFrom);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00001AC4(void) {
-    return 0x40;
+/* PSP_BOOT_DISC / PSP_BOOT_MS / PSP_BOOT_FLASH3 */
+s32 sceKernelBootFrom(void) {
+    switch (D_00002620) {
+    case 0x110:
+    case 0x120:
+    case 0x121:
+        return 0x20;
+    case 0x130:
+    case 0x131:
+        return 0x30;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        return 0x40;
+    default:
+        return 0;
+    }
 }
 #endif
 

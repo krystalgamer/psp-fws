@@ -7,13 +7,16 @@
 #include "k1.h"
 #include "ctrl_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceCtrlInit(void) {
     s32 id;
 
-    memset(&D_00001D70, 0, 0xABC);
+    memset(&D_00001D70, 0, FW_VERSION == 100 ? 0xABC : FW_VERSION == 102 ? 0xAC4 : 0xAC8);
     D_00001D70.lx = 0x80;
     D_00001D70.ly = 0x80;
+#if FW_VERSION != 100
+    D_00001D70.unk18 = -1;
+#endif
     D_00001D70.unk4 = sceKernelCreateEventFlag(D_00001D20, 1, 0, 0);
     id = sceSTimerAlloc();
     if (id < 0)
@@ -22,10 +25,19 @@ s32 sceCtrlInit(void) {
     sceSTimerSetPrscl(id, 1, 0x30);
     D_00001D70.unk10 = -1;
     sceKernelRegisterSysEventHandler(D_000018E0);
+#if FW_VERSION == 100
     D_00001D70.unkA38 = 0x10E0000;
     D_00001D70.maskSupportButtons = 0x2F3F9;
     D_00001D70.unkA34 = 0x1FFF3F9;
     D_00001D70.maskApplyButtons = 0;
+#else
+    D_00001D70.maskSupportButtons = 0x2F3F9;
+    D_00001D70.unkA34 = 0x1FFF3F9;
+    D_00001D70.unkA38 = 0xF1F3F9;
+    D_00001D70.unkA3C = 0x10E0000;
+    D_00001D70.maskApplyButtons = 0;
+    D_00001D70.unkA40 = 0;
+#endif
     sceKernelRegisterSubIntrHandler(0x1E, 0x13, func_00000294, 0);
     sceKernelEnableSubIntr(0x1E, 0x13);
     return 0;
@@ -86,6 +98,39 @@ s32 func_000001C0(s32 ev) {
     }
     return 0;
 }
+#elif FW_VERSION < 150
+s32 func_000001C0(s32 ev) {
+    switch (ev) {
+    case 0x400:
+#if FW_VERSION == 102
+        D_00001D70.unk18 = 30;
+#else
+        D_00001D70.unk18 = D_00001D70.unk1C_v150;
+#endif
+        break;
+    case 0x402:
+        if (D_00001D70.unk14 != 0 && D_00001D70.unk18 != 0)
+            return 0x80000021;
+        break;
+    case 0x400C:
+        if (D_00001D70.samplingCycle == 0)
+            sceKernelDisableSubIntr(0x1E, 0x13);
+        else
+            sceSTimerStopCount(D_00001D70.timerID);
+        break;
+    case 0x1000C:
+        D_00001D70.unk10 = -1;
+        if (D_00001D70.samplingCycle == 0) {
+            sceKernelEnableSubIntr(0x1E, 0x13);
+        } else {
+            sceSTimerStartCount(D_00001D70.timerID);
+            sceSTimerSetHandler(D_00001D70.timerID, D_00001D70.samplingCycle, func_00000334, 0);
+        }
+        D_00001D70.unk18 = -1;
+        break;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
 #endif
@@ -119,7 +164,28 @@ s32 func_00000294(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000294(void) {
+    if (D_00001D70.samplingCycle == 0 && !(D_00001D70.unk14 & 1)) {
+        D_00001D70.unk14 |= 1;
+        if (D_00001D70.unk18 == 0) {
+            sceKernelSetAlarm(700, func_00001220, NULL);
+        } else {
+            if (D_00001D70.unk18 > 0)
+                D_00001D70.unk18--;
+            if (D_00001D70.samplingMode == 0)
+                D_00001D70.unk28 = 7;
+            else
+                D_00001D70.unk28 = 8;
+            D_00001D70.unk29 = 2;
+            sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_00000418, NULL);
+        }
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
 #endif
 
@@ -144,19 +210,36 @@ s32 func_00000334(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000334(void) {
+    if (D_00001D70.samplingCycle != 0 && !(D_00001D70.unk14 & 1)) {
+        D_00001D70.unk14 |= 1;
+        if (D_00001D70.unk18 == 0) {
+            sceKernelSetAlarm(700, func_00001220, NULL);
+        } else {
+            if (D_00001D70.unk18 > 0)
+                D_00001D70.unk18--;
+            if (D_00001D70.samplingMode == 0)
+                D_00001D70.unk28 = 7;
+            else
+                D_00001D70.unk28 = 8;
+            D_00001D70.unk29 = 2;
+            sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_00000418, NULL);
+        }
+    }
+    return -1;
+}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ctrl", func_00000418);
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/ctrl", func_00000428);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline u32 ctrlGetGp(void) {
     u32 gp;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
@@ -172,14 +255,22 @@ static inline u32 ctrlSetGp(u32 gp) {
 extern s32 func_00001270();
 #endif
 
+#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_000003D4(u8 *pkt) {
+#else
+s32 func_00000418(u8 *pkt) {
+#endif
     u32 cmd = pkt[0xC];
     u32 oldButtons = D_00001D70.buttons;
     u32 buttons;
     u8 lx, ly;
     u32 diff;
+#if FW_VERSION == 100
     u32 idleMask;
+#else
+    u32 changed, held;
+#endif
     u32 oldGp;
     s32 i;
 
@@ -221,15 +312,31 @@ s32 func_000003D4(u8 *pkt) {
     D_00001D70.ly = ly;
     func_00000804(buttons, lx, ly);
     diff = buttons ^ oldButtons;
+#if FW_VERSION == 100
     idleMask = (buttons & 0x20000) ? D_00001D70.unkA38 : D_00001D70.unkA34;
     if (diff & idleMask) {
+#else
+    /* 1.02: buttons that keep the unit awake when they change, and while they are held */
+    if (buttons & 0x20000) {
+        changed = diff & D_00001D70.unkA3C;
+        held = buttons & D_00001D70.unkA40;
+    } else {
+        changed = diff & D_00001D70.unkA34;
+        held = buttons & D_00001D70.unkA38;
+    }
+    if (changed | held) {
+#endif
         sceKernelPowerTick(0);
     }
     oldGp = ctrlGetGp();
     for (i = 0; i < 4; i++) {
         if ((diff & D_00001D70.specCb[i].mask) && D_00001D70.specCb[i].cb != NULL) {
             ctrlSetGp(D_00001D70.specCb[i].gp);
+#if FW_VERSION == 100
             D_00001D70.specCb[i].cb(buttons, D_00001D70.specCb[i].arg);
+#else
+            D_00001D70.specCb[i].cb(buttons, oldButtons, D_00001D70.specCb[i].arg);
+#endif
         }
     }
     ctrlSetGp(oldGp);
@@ -729,10 +836,10 @@ s32 sceCtrlReadBufferNegative(void *arg0, s32 arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001190(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_00001D70.unkA40 = arg3;
     D_00001D70.unkA34 = arg0;
     D_00001D70.unkA38 = arg1;
     D_00001D70.unkA3C = arg2;
+    D_00001D70.unkA40 = arg3;
     return 0;
 }
 #endif
@@ -1013,7 +1120,7 @@ s32 func_00001270(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
     u32 oldK1;
     SceCtrlBuf *buf;
@@ -1097,7 +1204,7 @@ s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ctrl", func_00001298);
 #endif
 

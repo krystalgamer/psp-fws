@@ -40,7 +40,11 @@ typedef struct {
 
 typedef struct {
     u32 mask;
+#if FW_VERSION == 100
     void (*cb)(u32 buttons, void *arg);
+#else
+    void (*cb)(u32 buttons, u32 oldButtons, void *arg);
+#endif
     u32 gp;
     void *arg;
 } SceCtrlSpecCb;
@@ -87,7 +91,7 @@ struct D_00001D70_s {
             u32 maskApplyButtons;              /* 0xA30 */
         };
     };
-#if FW_VERSION == 100
+#if FW_VERSION < 150
     u32 unkA34;
     u32 unkA38;
 #else
@@ -96,8 +100,13 @@ struct D_00001D70_s {
 #endif
     union {
         struct {
+#if FW_VERSION < 150
+            u32 unkA3C;
+            u32 unkA40;
+#else
             volatile s32 unkA3C;
             volatile s32 unkA40;
+#endif
         };
 #if FW_VERSION == 100
         SceCtrlSpecCb specCb[4];
@@ -154,6 +163,7 @@ extern M2C_UNK func_00000334;
 
 s32 func_00000294();
 s32 func_000003D4();
+s32 func_00000418();
 s32 func_00000804(s32 buttons, u8 lx, u8 ly);
 s32 func_000011E4(void);
 s32 func_000011F0(void);
@@ -161,7 +171,7 @@ s32 func_000011FC(void);
 s32 func_00001208(void);
 s32 func_00001214(void);
 s32 func_00001220(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001298(SceCtrlData *, s32, s32);
 #else
 s32 func_00001298(s32, s32, s32);
