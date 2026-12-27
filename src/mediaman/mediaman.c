@@ -19,7 +19,27 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v103);
 INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v102);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 func_00000000(s32 *out) {
+    u32 oldGp;
+    s32 ret;
+    s32 *arg;
+    s32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    if (g_mediaMan.infoCb == NULL)
+        return 0x80010016;
+    oldGp = pspSetGpMem(g_mediaMan.infoGp);
+    ret = g_mediaMan.infoCb(g_mediaMan.infoDiscInfo);
+    arg = (s32 *)g_mediaMan.infoDiscInfo;
+    pspSetGp(oldGp);
+    v = arg[1];
+    out[0] = 8;
+    out[1] = v;
+    return ret;
+}
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
 #endif
 
@@ -83,7 +103,34 @@ INCLUDE_RODATA("nonmatchings/mediaman", D_00001328_v351);
 INCLUDE_RODATA("nonmatchings/mediaman", D_00001328_v350);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 func_00000090(s32 unit, const char *drive) {
+    s32 opt = 1;
+    s32 ret;
+
+    if (strcmp(D_00000FE0, drive) != 0) {
+        if (D_00000FD0 != 0) {
+            return 0x80010010;
+        }
+        ret = sceIoAssign(drive, "umd0:", "isofs0:", 1, &opt, 4);
+        if (ret != 0) {
+            D_00000FD0 = 0;
+            return ret;
+        }
+    }
+    ret = func_00000264(unit);
+    if (ret == 0) {
+        memcpy(D_00000FE0, drive, strlen(drive));
+        D_00000FE0[strlen(drive)] = '\0';
+        D_00000FD0 = 2;
+        return 0;
+    }
+    D_00000FD0 = 0;
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00000090);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
@@ -1325,10 +1372,45 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterReplaceCallBack);
 INCLUDE_ASM("nonmatchings/mediaman", func_0000090C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+s32 sceUmdActivate(s32 unit, const char *drive) {
+    u32 oldK1;
+    s32 ret;
+
+    if ((u32)(unit - 1) >= 2)
+        return 0x80010016;
+    if (unit == 2 && drive == NULL)
+        return 0x80010016;
+    oldK1 = shiftK1Noreorder();
+    ret = func_00000090(unit, drive);
+    sceUmdSetErrorStatus(ret);
+    setK1(oldK1);
+    return 0;
+}
+
+s32 sceUmdDeactivate(u32 unit, const char *drive) {
+    u32 oldK1;
+    s32 ret;
+
+    if (unit >= 3)
+        return 0x80010016;
+    if (unit == 2 && drive == NULL)
+        return 0x80010016;
+    oldK1 = shiftK1Noreorder();
+    ret = func_0000018C(unit, drive);
+    sceUmdSetErrorStatus(ret);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION > 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 
 s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     u32 oldK1;
