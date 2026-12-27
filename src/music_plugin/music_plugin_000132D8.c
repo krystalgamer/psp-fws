@@ -1,5 +1,4 @@
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -9,7 +8,7 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct LN132D8 {
     LN132D8 *next;
     LN132D8 *prev;
@@ -19,7 +18,9 @@ struct LH132D8 {
     LN132D8 *head;
     s32 count;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000132D8(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->next;
@@ -29,7 +30,13 @@ extern "C" void func_000132D8(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000132D8);
+#endif
+
+#if FW_VERSION < 201
 void func_00013334(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -51,7 +58,9 @@ void func_00013334(MusicMainList *arg0) {
     temp_v0 = (MusicMainListNode *)arg0->head;
     temp_v0->prev = temp_v0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00013390(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -61,7 +70,13 @@ extern "C" void func_00013390(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013390);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
     s32 *q = (s32 *)((u8 *)n + 8);
@@ -74,7 +89,9 @@ extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
     arg0->head->next->prev = n;
     arg0->head->next = n;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0001346C(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -84,7 +101,13 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001346C);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
     s32 *q = (s32 *)((u8 *)n + 8);
@@ -134,7 +157,13 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
         this->ptr->refCount++;
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0000150C);
+#endif
+
+#if FW_VERSION == 100
 void *VWStr178::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -150,9 +179,13 @@ void *VWStr178::Assign(const u16 *s, s32 n) {
     len = 0;
     return this;
 }
+#endif
 
+#if FW_VERSION < 201
 struct VStr178 { char *buf; s32 len; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_000015C0(struct VStr178 *obj, const char *s, s32 n) {
     if (obj->buf != &PRX_ZERO) {
         sce_paf_private_free2(obj->buf);
@@ -168,9 +201,16 @@ extern "C" void *func_000015C0(struct VStr178 *obj, const char *s, s32 n) {
     obj->len = 0;
     return obj;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000015C0);
+#endif
+
+#if FW_VERSION < 201
 struct VArrE13794 { s32 v; ~VArrE13794() {} };
 struct VArr13794 { VArrE13794 *data; s32 count; s32 capacity; };
+
 void func_00013794(VArr13794 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE13794 *) sce_paf_private_malloc2(n * 4);
@@ -196,7 +236,9 @@ void func_00013794(VArr13794 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
     ListNodeC *p = arg0;
     for (;;) {
@@ -208,7 +250,13 @@ extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
     }
     return p;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013858);
+#endif
+
+#if FW_VERSION < 201
 void func_00013878(MusicList *arg0) {
     MusicListNode *node;
 
@@ -299,7 +347,6 @@ void func_00013A34(s32 arg0, s32 arg1, s32 arg2) {
     D_00061FB8 = arg2;
 }
 
-#if FW_VERSION == 100
 struct Val13A50 {
     virtual ~Val13A50();
     u8 pad4[0xC];
@@ -310,6 +357,9 @@ extern "C" {
 s32 func_00013BB0(s32, s32);
 s32 func_00013D08(s32, s32);
 }
+#endif
+
+#if FW_VERSION < 150
 extern "C" s32 func_00013A50(u8 *arg0) {
     s32 r = 0x14;
     if (arg0 == 0) {
@@ -350,10 +400,13 @@ extern "C" s32 func_00013A50(u8 *arg0) {
     }
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013A50);
 #endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00013BB0(s32 arg0, s32 arg1) {
     s32 r;
     switch (arg0) {
@@ -439,7 +492,27 @@ extern "C" s32 func_00013D08(s32 arg0, s32 arg1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000153A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000153DC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015484);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000154B8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001554C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015580);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00013EA0(s32 arg0) {
     s32 r;
     if (arg0 == 0) {
@@ -478,7 +551,9 @@ extern "C" s32 func_00013EA0(s32 arg0) {
     }
     return 3;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00014020(void *arg0) {
     s32 var_v0;
     MusicMainObj *temp_a0;
@@ -493,7 +568,6 @@ s32 func_00014020(void *arg0) {
     return var_v0;
 }
 
-#if FW_VERSION == 100
 extern "C" void *func_0001403C(s32 arg0) {
     s32 i;
     for (i = 0; i < func_00019800((MusicMainObj *)(D_00061FB0)); i++) {
@@ -502,10 +576,21 @@ extern "C" void *func_0001403C(s32 arg0) {
     }
     return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001403C);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015600);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000156DC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015788);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_000140C0(u32 arg0) {
     s32 r = 0;
     switch (arg0) {
@@ -516,7 +601,9 @@ extern "C" s32 func_000140C0(u32 arg0) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000140FC(s32 arg0, s32 arg1) {
     s32 t = func_0001C370((struct Obj1C1A0 *)D_00061FB8);
     if (__builtin_expect(t != 0, 1)) {
@@ -552,7 +639,9 @@ s32 func_000141BC(s32 arg0) {
     }
     return var_a1;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_000141F0(s32 arg0) {
     s8 *temp_v0;
     s8 *var_v1;
@@ -564,7 +653,18 @@ s32 func_000141F0(s32 arg0) {
     }
     return (s32) var_v1;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_000141F0(s32 arg0) {
+    s8 *temp_v0;
+
+    temp_v0 = sce_paf_private_strrchr(arg0, 0x2E);
+    return (temp_v0 == NULL) ? 0 : (temp_v0 + 1);
+}
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_toupper(s32);
 
 extern "C" s32 func_0001421C(s32 a0, const char *ext) {
@@ -591,8 +691,10 @@ extern "C" s32 func_0001421C(s32 a0, const char *ext) {
     return 0;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 sceIoDevctl(const char *, u32, void *, s32, void *, s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00014300(void) {
     s32 val0;
     s32 val4;
@@ -631,11 +733,19 @@ extern "C" s32 func_00014300(void) {
     }
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014300);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015984);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014300);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct LMOpt14448 {
     s32 size;
     s32 mpidtext;
@@ -652,7 +762,9 @@ s32 vshMeRpcUnlock(void);
 s32 sceKernelLoadModuleByID(s32, s32, LMOpt14448 *);
 s32 sceKernelStartModule(s32, s32, void *, s32 *, void *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014448(void) {
     s32 ret = (s32) 0x80004005;
     s32 fd = sceIoOpen("flash0:/kd/mebooter_audio.prx", 1, 0);
@@ -676,10 +788,13 @@ extern "C" s32 func_00014448(void) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014448);
 #endif
 
+#if FW_VERSION < 201
 void func_0001450C(void) {
     D_00061FBC = ((s32) vsh::FixedAlloc::Instance()->Lock((char const*) (D_00061588)));
 }
@@ -687,7 +802,13 @@ void func_0001450C(void) {
 void func_00014540(void) {
     vsh::FixedAlloc::Instance()->Unlock((char const*) (D_00061588));
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015AA8);
+#endif
+
+#if FW_VERSION < 152
 s32 func_0001456C(void) {
     s32 var_v0;
 
@@ -697,7 +818,9 @@ s32 func_0001456C(void) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00014588(void) {
     s32 var_v0;
 
@@ -727,29 +850,108 @@ s32 func_000145CC(void) {
     }
     return (s32)p;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00015B1C(void) {
+    char *base = *(char **)&D_00061FBC;
+    char *p = NULL;
+
+    if (base != NULL) {
+        p = base + 0x725800;
+    }
+    return (s32)p;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_00015C0C(void) {
+    char *base = *(char **)&D_00061FBC;
+    char *p = NULL;
+
+    if (base != NULL) {
+        p = base + 0x725800;
+    }
+    return (s32)p;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015CB8);
+#endif
+
+#if FW_VERSION < 150
 s32 func_000145F0(paf::PhWidget *arg0, const char *arg1) {
     if ((const char *) D_0006158C == arg1) {
         return 1;
     }
     return arg0->IsInherit(arg1);
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0001461C(void) {
+#if FW_VERSION == 150
+    return D_00061FB8;
+#else
     return D_0006158C;
+#endif
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_00015B4C(void) {
+    return Job_isCanceled() != 0;
 }
 
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015B6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015CF4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015E7C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015F3C);
+#endif
+
+#if FW_VERSION == 150
+s32 func_00015C3C(s32 arg0) {
+    return Job_isCanceled() != 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015C5C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015DE4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015F6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001602C);
+#endif
+
+#if FW_VERSION < 150
 s32 func_00014628(void) {
     return D_0006158C;
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
 
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014634);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
+#endif
+
 #if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
+
 Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear) {
     unk334 = 0.0f;
@@ -780,21 +982,25 @@ Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     unk33C->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     unk33C->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014634);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
 #endif
 
+#if FW_VERSION < 150
 Class_0005CDA0::~Class_0005CDA0() {
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
+#endif
+
+#if FW_VERSION < 201
 struct Obj15488;
 struct Ev15488;
 extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
 extern "C" void func_00015488(Obj15488 *, Ev15488 *, s32, paf::PhLabelText *);
+#endif
 
+#if FW_VERSION == 100
 void Class_0005CDA0::Method_14D7C() {
     if (this->unk330 != 0) {
         paf::PhLabelText *l1 = this->unk338;
@@ -827,10 +1033,9 @@ void Class_0005CDA0::Method_14D7C() {
     }
     this->paf::PhWidget::UpdateState();
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
 #endif
 
+#if FW_VERSION < 150
 int Class_0005CDA0::SetStyle(int id, int style, bool value) {
     switch (id) {
     case 1:
@@ -870,9 +1075,10 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
     }
     return paf::PhWidget::SetStyle(id, style, value);
 }
+#endif
 
-#if FW_VERSION == 100
-extern u16 D_0005CD2C[];
+#if FW_VERSION < 201
+extern const u16 D_0005CD2C[];
 extern "C" char PRX_ZERO;
 extern "C" s32 scePaf_DB230BE1(void *, const void *, s32);
 extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
@@ -959,7 +1165,9 @@ struct Label1519C {
     virtual void SetLabel(const Str1519C &, s32);
     virtual void GetLabel(Str1519C &, s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
     Str1519C cur;
     if (a2 == 1) {
@@ -1003,11 +1211,13 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
     }
     return scePaf_DB230BE1(obj, str, a2);
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj15488 {
     u8 pad[0x334];
     float f334;
@@ -1016,7 +1226,9 @@ struct Ev15488 {
     u8 pad[0x10];
     float f10;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00015488(Obj15488 *a0, Ev15488 *a1, s32 a2, paf::PhLabelText *lbl) {
     float t = a1->f10;
     if (t < 1.0f) {
@@ -1027,22 +1239,36 @@ extern "C" void func_00015488(Obj15488 *a0, Ev15488 *a1, s32 a2, paf::PhLabelTex
         lbl->SetAnim(0x1000002, 200.0f, 200.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015488);
 #endif
 
+#if FW_VERSION < 150
 s32 func_00015560(MusicMainObj *arg0) {
     return arg0->unk1D4;
 }
+#endif
 
+#if FW_VERSION == 100
 vec4 clamp4(const vec4 &, float, float);
 extern const float D_0005CD94[];
+
 extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
     *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015568);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD94);
+#endif
 
+#if FW_VERSION < 150
 s32 func_000155BC(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
@@ -1051,7 +1277,19 @@ s32 func_000155BC(MusicMainObj *arg0, s32 arg1) {
 s32 func_000155C8(void) {
     return Job_isCanceled() != 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000155E8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015720);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000171C8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00017288);
+#endif
+
+#if FW_VERSION < 201
 extern s32 D_0005CE78;
 
 struct VAlloc155E8 { u8 pad[0x10]; };
@@ -1114,7 +1352,9 @@ static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32
         self->pool2_sz = 0;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void Obj155E8::Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4) {
     init_155E8(this, a1, a2, a3, a4);
 }
@@ -1122,7 +1362,9 @@ void Obj155E8::Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4) {
 void Obj155E8::Method_15720(s32 a1, s32 a2, s32 a3, s32 a4) {
     init_155E8(this, a1, a2, a3, a4);
 }
+#endif
 
+#if FW_VERSION < 201
 struct RbIt34 {
     s32 n;
     RbIt34() {}
@@ -1143,6 +1385,9 @@ static inline MusicListIter lend(MusicList *l) {
     return r;
 }
 extern "C" void func_00018340(void *, RbIt34 *, RbIt34 *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00015858(MusicList *l) {
     func_000182AC(l, lbegin(l), lend(l));
     RbIt34 a;
@@ -1187,10 +1432,53 @@ s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00016CEC(arg0, arg1);
     return (*(s32 (***)(s32, s32, s32, s32))arg1)[3](arg1, arg2, arg3, arg4);
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015A00);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001607C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016154);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000161A0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000161EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015A00);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001616C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016244);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016290);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000162DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015A00);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000173C8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000174A0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000174EC);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00017F9C(arg0, arg1 + 0x24, func_00015A00(arg1, arg2, 2, arg3, 0), arg4);
     return arg0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const u16 D_0005CD2C[2] = { 0, 0 };
 #endif

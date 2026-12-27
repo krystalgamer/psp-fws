@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 VStr *VStr::Method_3F9D8(const VStr *o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);

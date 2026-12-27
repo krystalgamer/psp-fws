@@ -22,7 +22,9 @@ s32 func_00051C0C(MusicMainObj *arg0) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION < 201
 struct AudioBufVObj {
     virtual void v0();
     virtual void v1();
@@ -54,6 +56,9 @@ struct AudioBufQueue {
     s32 Method_51FE4(void **out);
     s32 Method_520D8(AudioBufElem *ptr);
 };
+#endif
+
+#if FW_VERSION == 100
 void AudioBufQueue::Method_51C58() {
     func_0002DC5C(&this->lock2C);
     *(volatile s32 *) &this->f28 = -1;
@@ -154,9 +159,13 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     this->f28 = (s32) ptr->ts;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern const u32 D_00060CE0[2] = { 0, 0 };
+#endif
 
+#if FW_VERSION == 100
 s32 AudioBufQueue::Method_51FE4(void **out) {
     if (this->f0C == 0 || this->f10 == 0) {
         return 4;
@@ -271,7 +280,9 @@ void func_00052420(void) {
 void func_00052428(s32 arg0) {
 
 }
+#endif
 
+#if FW_VERSION < 201
 struct Msg52430 {
     void *a;
     void *b;
@@ -286,6 +297,9 @@ struct Ring52430 {
     s32 Method_52430(Msg52430 msg);
     s32 Method_52538(Msg52430 *out);
 };
+#endif
+
+#if FW_VERSION == 100
 s32 Ring52430::Method_52430(Msg52430 msg) {
     if (this->tail < 0) {
         return 0x42;
@@ -339,12 +353,16 @@ s32 Ring52430::Method_52538(Msg52430 *out) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern char D_00060DB0[];
 extern char D_00060DD4[];
 extern char D_00060DF8[];
 extern char D_00060E20[];
+#endif
 
+#if FW_VERSION == 100
 Class_00060EB8::Class_00060EB8()
     : unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),
@@ -355,7 +373,9 @@ Class_00060EB8::Class_00060EB8()
       unk150(0), unk154(-1) {
     s32 unused[2];
 }
+#endif
 
+#if FW_VERSION < 201
 extern char D_00060E48[];
 extern u16 D_00061CBE, D_00061CC4, D_00061CC8, D_00061CCA, D_00061CCC, D_00061CD0;
 extern "C" void func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
@@ -369,7 +389,9 @@ struct VObj52868 {
     virtual void v5();
     virtual void v6(Class_00061220 *);
 };
+#endif
 
+#if FW_VERSION == 100
 Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
     : unk8(a2), unkC(a3), unk10(a4), unk14(a5), unk18((s32) a5), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),

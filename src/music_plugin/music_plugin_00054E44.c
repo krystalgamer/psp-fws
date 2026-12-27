@@ -3,8 +3,11 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00054E44(u8 *arg0) {
     if (arg0[0x4132] != 0) {
         if (sceAudiocodecReleaseEDRAM(*(void **)(arg0 + 0x44)) < 0) return -1;
@@ -13,8 +16,9 @@ extern "C" s32 func_00054E44(u8 *arg0) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
+#endif
 
-
+#if FW_VERSION < 201
 extern "C" s32 sceAudiocodecDecode(void *buf, s32 codec);
 
 /* sceAudiocodec context: codec[6] = src, codec[8] = dst, codec[9] = decoded size, codec[10] = src size */
@@ -37,7 +41,9 @@ struct Decoder_54E84 {
     u32 codec; /* 64-byte aligned sceAudiocodec context */
     s32 Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
     u16 n;
     u32 *ctx;

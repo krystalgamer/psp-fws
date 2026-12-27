@@ -3,12 +3,14 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00023778(s32, s8 *);
 extern "C" s32 func_000248FC(s32);
 
 extern "C" s32 func_0002476C(void);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
     SceIoStat st;
     s32 r;
@@ -39,9 +41,13 @@ void func_00023BFC(s32 arg0) {
 s32 func_00023C28(s32 arg0) {
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceIoWrite(s32, const void *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
     s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
     s32 r = (s32)l;

@@ -5,7 +5,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_0002126C(void) {
     s32 r = func_00021A28();
     if (r == 0x961E) {
@@ -24,7 +24,13 @@ extern "C" s32 func_0002126C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0002126C", func_0002126C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0002126C", func_00022804);
+#endif
+
+#if FW_VERSION < 152
 extern "C" void func_00021318(void) {
     if (!func_000219FC()) {
         func_00027140();
@@ -32,7 +38,7 @@ extern "C" void func_00021318(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002134C(s32 *arg0) {
     s32 r = func_000219FC();
     if (r == 0) {
@@ -48,5 +54,4 @@ extern "C" s32 func_0002134C(s32 *arg0) {
     }
     return r;
 }
-
 #endif

@@ -4,9 +4,11 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000130D8(s32 *, s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 *func_00015ACC(s32 *arg0, s32 arg1, s32 arg2) {
     s32 sp = arg2;
     func_00016CEC(arg1, arg2);

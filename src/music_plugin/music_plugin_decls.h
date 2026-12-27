@@ -260,7 +260,7 @@ public:
     void SetOtherLabelAlpha(float, float, float);
     void UpdateItem(int);
     void UpdateItems();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 itemCount;
     s32 unk334;
     s32 unk338;
@@ -274,7 +274,7 @@ public:
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear);
 #endif
     virtual ~Class_0005CDA0();
@@ -406,7 +406,7 @@ public:
     Class_0005D078 *unkA4;
     Class_0005DFA0();
     virtual ~Class_0005DFA0();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 Method_2B790(s32 flags);
 #endif
 };
@@ -422,7 +422,7 @@ public:
 
     s32 unk4;
     s32 unk8;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     u8 padC[0x410 - 0xC];
 #endif
 };
@@ -470,7 +470,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class Elem24 {
 public:
     char pad[0x20];
@@ -545,7 +545,7 @@ public:
 /* vtable _ZTV14Class_0005E098 is data (vptr = label - 8 + 8) */
 class Class_0005E098 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005E098(const char *name);
     Class_0005E098(const Class_0005E098 &o);
 #endif
@@ -605,7 +605,7 @@ public:
     u32 unk18;
     Class_0005E548();
     Class_0005E548(s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005E548(const Class_0005E548 &o);
 #endif
     virtual ~Class_0005E548();
@@ -658,7 +658,7 @@ public:
     s32 unk7C;
     Class_0005E500_2();
     virtual ~Class_0005E500_2();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 Method_31164();
 #endif
 };
@@ -831,7 +831,7 @@ public:
 /* vtable _ZTV17Class_0005E528_b2 is data (vptr = label - 8 + 8) */
 class Class_0005E528_b2 : public Class_0005F628 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 unkC;
     s64 unk10;
     Class_0005E528_b2(s64 val);
@@ -1025,7 +1025,7 @@ class Class_0005CFA0 {
 public:
     u8 buf[0x404];
     char *unk408;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005CFA0(s32);
     const char *GetName();
 #endif
@@ -1392,7 +1392,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_00060CE8_2 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct RingEntry51918 {
     u8 *f00;
     s32 f04;
@@ -1498,7 +1498,7 @@ public:
 /* vtable _ZTV14Class_00060C48 is data (vptr = label - 8 + 8) */
 class Class_00060C48 : public Class_00060BC0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_00060C48();
     Class_00060C48(s32);
 #endif
@@ -1518,7 +1518,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* reads the frames of an MP3 file; the results of all calls are 0 on failure, with the reason in *err */
 class Mp3Reader {
 public:
@@ -1535,7 +1535,7 @@ public:
 /* vtable _ZTV14Class_0005FB00 is data (vptr = label - 8 + 8) */
 class Class_0005FB00 : public Class_00060C48 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005FB00();
     Class_0005FB00(s32 arg);
 #endif
@@ -1591,7 +1591,7 @@ struct MuStr5FCC0 {
 /* vtable _ZTV14Class_0005FCC0 is data (vptr = label - 8 + 8) */
 class Class_0005FCC0 : public Class_00060C48 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005FCC0();
     Class_0005FCC0(s32 arg);
 #endif
@@ -1631,11 +1631,11 @@ public:
 /* vtable _ZTV14Class_0005FA90 is data (vptr = label - 8 + 8) */
 class Class_0005FA90 : public Class_00060D88 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005FA90(s32 prio);
 #endif
     virtual ~Class_0005FA90();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005E088 evf;
     Class_0005E098 sema;
     s32 thid;
@@ -1653,11 +1653,11 @@ public:
 /* vtable _ZTV14Class_0005FC48 is data (vptr = label - 8 + 8) */
 class Class_0005FC48 : public Class_00060D88 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005FC48(s32 prio);
 #endif
     virtual ~Class_0005FC48();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0005E088 evf;
     Class_0005E098 sema;
     s32 thid;
@@ -2108,7 +2108,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062E20 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct SemaBox {
     int id;
 };
@@ -2136,7 +2136,7 @@ public:
 /* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */
 class Class_0005DE90 : public Class_00062E20 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     /* position and entry size of the tables of the disc's track lists */
     s32 chdbPos;
     s32 chdbSize;
@@ -2163,7 +2163,7 @@ public:
 class Class_00062130_b3 : public Class_00062E20 {
 public:
     virtual ~Class_00062130_b3();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 Method_32768(s32 flags);
 #endif
 };
@@ -5009,7 +5009,7 @@ extern M2C_UNK D_0005E0B8;
 extern M2C_UNK D_0005E500;
 extern s32 D_0005E528;
 extern s32 D_0005E538;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_0005E558;
 #endif
 extern M2C_UNK D_0005E5A8;
@@ -5103,59 +5103,59 @@ extern s32 D_000618BC;
 extern MusicKObj10 D_000618CC[];
 extern MusicKObj14 D_0006190C[];
 extern MusicKObj18 D_00061984[];
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C58;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C59;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C5A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C5B;
 #endif
 extern u8 D_00061C5C;
 extern s32 D_00061C60;
 extern s32 D_00061C64;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C6C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C70;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C74;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C78;
 #endif
 extern u32 D_00061C7C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C80;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C81;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C82;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00061C83;
 #endif
 extern u8 D_00061C84;
 extern s32 D_00061C88;
 extern s32 D_00061C8C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C94;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C98;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061C9C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u32 D_00061CA0;
 #endif
 extern u32 D_00061CA4;
@@ -5206,7 +5206,7 @@ extern M2C_UNK D_00062130;
 extern M2C_UNK D_00062628;
 extern M2C_UNK D_00062798;
 extern M2C_UNK D_000627B8;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_00062BD8;
 #endif
 extern s32 D_00062BDC;
@@ -5317,7 +5317,7 @@ extern s32 D_00062D70;
 extern s32 D_00062D74;
 extern s32 D_00062D78;
 extern s32 D_00062D7C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Codec2EB08 {
     u8 pad0[0x10];
     u32 unk10;
@@ -5337,7 +5337,7 @@ extern Codec2EB08 D_00062D80[2];
 extern M2C_UNK D_00062E20;
 extern s32 D_00062E80;
 extern s32 D_00062F1C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 typedef struct MusicReadCtx {
     char path[0x100];
     u8 eof;
@@ -5348,7 +5348,7 @@ typedef struct MusicReadCtx {
 } MusicReadCtx;
 extern MusicReadCtx D_00062F20;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 typedef struct MusicCodecOps {
     s32 (*play)(s32, s32, s32, s32, s32, void *, void *, void *);
     s32 (*fn04)(s32);
@@ -5549,60 +5549,60 @@ extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *,  int, MusicMainOb
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 
 s32 Job_isCanceled(...);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 s32 _ZN14Class_0005F880D0Ev(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 s32 _ZN14Class_00060968D0Ev(s32);
 s32 _ZN14Class_00060B50D0Ev(s32);
 s32 _ZN14Class_00060BC0D0Ev(s32);
 s32 _ZN14Class_00060EB8D0Ev(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 s32 _ZN16Class_000609C0_2D0Ev(s32);
 s32 _ZN16Class_000609C0_3D0Ev(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 s32 _ZN17Class_00060EF0_b2D0Ev(s32);
 s32 _ZN17Class_00060FB8_b2D0Ev(s32);
@@ -5666,7 +5666,7 @@ void func_000076D0(paf::PhWidget *arg0);
 void func_00007254(void *arg0);
 void func_000076D0(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00007BC8(s32 *arg0);
 #endif
 s32 func_000091FC(s32);
@@ -5815,7 +5815,7 @@ void *func_00019974(MusicMainListNode **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
 void func_00019ADC(VecHeader *arg0);
 void func_00019D4C(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00019D84(void *arg0);
 #endif
 void func_00019DBC(s32 **arg0);
@@ -6099,7 +6099,7 @@ s32 func_0002439C(s32, s32, s32);
 s32 func_000246F4(u32 arg0);
 s32 func_00024710(void);
 s32 func_00024734(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000247A8(void);
 #endif
 s32 func_0002486C(void);
@@ -6115,7 +6115,7 @@ void func_00024DE4(void);
 void func_00024DEC(void);
 void func_00024DF4(void);
 const char *func_00024EF4(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000398E8(s32, s32, s32, s32);
 #endif
 const char *func_00024F00(void);
@@ -6133,7 +6133,7 @@ s32 func_00025EB0(void);
 s32 func_00025EBC(s32 arg0);
 s32 func_000261F8(s32, s32);
 s32 func_000262A0(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000263EC(s32);
 #endif
 s32 func_00026400(s32);
@@ -6151,16 +6151,16 @@ s32 func_00026870(s32, s32);
 struct Obj26A6C;
 s32 func_00026A6C(struct Obj26A6C *, s32);
 s32 func_00026AC8(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0002711C(s32 arg0);
 #endif
 void func_00027134(s32 arg0);
 s32 func_00027140(void);
 void func_0002714C(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002716C(const u8 *, s32 *, u8 *);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000277EC(s32, s32, s32);
 #endif
 u8 func_00027814(u8 arg0);
@@ -6169,7 +6169,7 @@ s32 func_00027B58(s32 arg0);
 s32 func_000283DC(s32, s32, s32, s32, s32, s32, s32);
 void func_000288E4(s32, MusicStreamState *);
 s32 func_00028D34(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct MusicOmaParser;
 void func_00029198(struct MusicOmaParser *arg0, u8 *arg1);
 #endif
@@ -6225,13 +6225,13 @@ s32 func_0002C7F0(s32);
 void func_0002C818(s32 **arg0);
 void func_0002C840(s32 **arg0);
 s32 func_0002C894(MusicMainObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002C8DC(void *arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0002C924(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0002C95C(void *arg0);
 #endif
 void func_0002C994(s32 **arg0);
@@ -6321,14 +6321,14 @@ s32 func_0002E638(void);
 M2C_UNK func_0002E724(...);
 s32 func_0002E79C(void);
 void func_0002E898(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002E8B4(void);
 #endif
 s32 func_0002E934(s32 arg0);
 s32 func_0002E968(void);
 s32 func_0002E970(MusicMainObj *arg0);
 s32 func_0002E9F0(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002ED6C(void);
 #endif
 #if FW_VERSION == 100
@@ -6348,12 +6348,12 @@ s32 func_0002F8D0(s32 arg0);
 s32 func_0002F904(void);
 s32 func_0002F9C0(void);
 void func_0002FABC(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002FAD8(void);
 #endif
 s32 func_0002FB90(s32 arg0);
 s32 func_0002FBC4(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0002FF3C(MusicMainObj *arg0);
 #endif
 s32 func_0002FFB4(s32 arg0);
@@ -6368,21 +6368,21 @@ s32 func_00031E1C(void);
 void func_00031ED4(s32 **arg0);
 void func_00031EFC(s32 **arg0);
 void func_00031F24(s32 **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00031F5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00031FB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #endif
 s32 func_0003200C(s32);
 void func_00032034(s32 **arg0);
 void func_0003205C(s32 **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00032094(s32, s32, s32, s32);
 #endif
 s32 func_0003234C(s32);
 void func_0003245C(MusicMainObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0003249C(MusicMainObj *arg0);
 #endif
 s32 func_000324DC(s32);
@@ -6455,7 +6455,7 @@ void func_00036934(s32 **arg0);
 void func_00036944(s32 **arg0);
 s32 func_000369C0(s32 code, MusicCmd *cmd, MusicRpcRes *res);
 s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000370F0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 #if FW_VERSION == 100
@@ -6463,45 +6463,45 @@ s32 func_00037354(MusicCmd *, s32, s32 *, s32 *);
 #else
 s32 func_00037354(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000374D4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 s32 func_000374F0(s32, s32);
 s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 s32 func_000376FC(MusicMainObj *arg0, s32 arg1, s32 * arg2, M2C_UNK arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00037984(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000379E4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 s32 func_00037BC0(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_00037BE8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00038688(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00038744(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000387C4(MusicMainObj *arg0, s32 arg1, s32 * arg2, s32 arg3);
 #endif
 s32 func_00038A3C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 void func_00038C7C(MusicCmd *cmd);
 s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00038D18(s32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00038D48(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00038EFC(void);
 #endif
 void func_00038F5C(s32 *, s32);
@@ -6510,7 +6510,7 @@ s32 func_00039210(s32 arg0);
 s32 func_000396B4(s32 *, M2C_UNK);
 s32 func_000396B8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_00039764(M2C_UNK, M2C_UNK, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000397EC(s32, s32, s32, s32 *, s32);
 #endif
 void func_00039980(s32 arg0, s32 *arg1, s32 *arg2);
@@ -6570,7 +6570,7 @@ void func_0003EEDC(MusicPluginVt **arg0, s32 arg1, s32 arg2);
 s32 func_0003F0D4(s32);
 s32 func_0003F128(s32);
 void func_0003F170(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0003F188(void *arg0);
 #endif
 void func_0003F1A0(s32 **arg0);
@@ -6626,10 +6626,10 @@ s32 func_0004161C(u32 arg0);
 s32 func_00041634(s32);
 s32 func_000416E0(s32);
 s32 func_00041A1C(u32 hdrA, u32 hdrB);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004178C(u32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00041800(s32 arg0);
 #endif
 s32 func_00041948(void);
@@ -6670,16 +6670,16 @@ s32 func_00042288(s32 arg0, s32 *arg1);
 void func_000422C8(MusicWorkerLoop *arg0);
 s32 func_000422E0(void);
 void func_000424F4(s32 arg);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00042528(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00042594(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00042600(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004266C(s32 arg0, s32 arg1);
 #endif
 void func_000426D8(s32 arg0, s32 arg1, s32 arg2);
@@ -6713,16 +6713,16 @@ void func_000447F8(s32 arg0);
 void func_00044814(s32 arg0);
 s32 func_00044C68(s32 arg0, s32 *arg1);
 void func_00044CA8(MusicWorkerLoop *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00044F18(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00044F84(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00044FF0(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004505C(s32 arg0, s32 arg1);
 #endif
 void func_000450C8(s32 arg0, s32 arg1, s32 arg2);
@@ -6791,10 +6791,10 @@ void func_00048C68(s32 **arg0);
 void func_00048C78(s32 **arg0);
 void func_00048CA0(void *arg0);
 void func_00048CBC(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00048CD8(void *arg0, s32 arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00048CF4(void *arg0, s32 arg1);
 #endif
 void func_00048D10(s32 **arg0);
@@ -6809,16 +6809,16 @@ void func_00048FC8(s32 **arg0);
 void func_00048FD8(s32 **arg0);
 s32 func_00049258(void);
 void *func_000492F0(u8 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049320(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049340(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049360(void *arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049380(void *arg0, s32 arg1, s32 arg2);
 #endif
 void func_000493A0(s32 **arg0);
@@ -6826,13 +6826,13 @@ void func_000493B0(s32 **arg0);
 void func_000493C0(s32 **arg0);
 s32 func_000493E8(s32 arg0);
 s32 func_000493F0(MusicMainObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049928(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049950(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00049978(M2C_UNK **arg0);
 #endif
 s32 func_000499B4(MusicMainObj *arg0);
@@ -6965,7 +6965,7 @@ void func_00050708(char *arg0, s32 arg1);
 void func_00050708(void *arg0);
 #endif
 void func_000515B8(s32 *arg0);
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 s32 func_0002DAEC(s32 *arg0, const char *arg1);
 s32 func_0002DB38(s32 *arg0, const char *arg1);
 #endif
@@ -6992,21 +6992,21 @@ void func_0004BA14(MusicFlags *arg0);
 #endif
 void func_0004BA38(MusicFlags *arg0);
 void func_0004BA5C(MusicFlags *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004BAEC(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004BB3C(void *arg0);
 #endif
 void func_0004BB8C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0004BC00(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004BC74(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004BC9C(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004BCC4(s32 **arg0);
 #endif
 s32 func_0004BD00(s32 arg0);
@@ -7091,6 +7091,7 @@ void func_0004FEF0(s32 **arg0);
 void func_0004FF00(s32 **arg0);
 void func_0004FF10(s32 **arg0);
 void func_0004FF20(s32 **arg0);
+void func_0004FFF8(void *);
 s32 func_0005011C(s32);
 s32 func_00050170(s32);
 void func_000501CC(MusicMainObj *arg0, s32 arg1);
@@ -7203,7 +7204,7 @@ void func_00055D48(s32 arg0);
 s32 func_00055FF4(s32);
 void func_00056128(s32 arg0);
 void func_00056160(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 struct Self56128;
 s32 func_0005620C(struct Self56128 *);
@@ -7219,13 +7220,13 @@ void func_00056A68(void);
 void func_00056A88(void);
 void func_00056AA8(void *arg0);
 void func_00056ADC(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00056B10(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00056B38(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00056B60(s32 **arg0);
 #endif
 void func_00056B9C(VecHeader *arg0);

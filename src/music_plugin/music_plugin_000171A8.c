@@ -9,14 +9,16 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj_171A8 {
     void **vt;
     s32 w4;
 };
 extern "C" s32 func_00017CA0(void);
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000171A8(s32 arg0, struct Obj_171A8 *arg1, s32 arg2_raw) {
     u8 arg2 = (u8) arg2_raw;
     if (arg1 == 0) {
@@ -39,9 +41,13 @@ extern "C" s32 func_000171A8(s32 arg0, struct Obj_171A8 *arg1, s32 arg2_raw) {
         return ((s32 (*)(Obj_171A8 *)) arg1->vt[6])(arg1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00017058(s32 arg0, MusicPluginVt **arg1);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
     if (arg2 == 0 && func_00017058(arg0, (MusicPluginVt **)arg1) != 0) return 0x80004005;
     return ((s32 (*)(s32 *))(*(s32 **)arg1)[6])(arg1);
@@ -52,7 +58,9 @@ s32 func_000172D0(u8 *arg0, s32 arg1) {
     func_000186A0(out, arg0 + 0xC, &arg1);
     return out[0] != 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Node1744C {
     Node1744C *prev;
     Node1744C *next;
@@ -86,7 +94,9 @@ struct S_174E0 {
     s32 Evict(s32 limit, u8 flag);
     s32 Erase(Iter1744C *it);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 S_174E0::Evict(s32 limit, u8 flag) {
     s32 total = 0;
     Iter1744C it = this->begin();
