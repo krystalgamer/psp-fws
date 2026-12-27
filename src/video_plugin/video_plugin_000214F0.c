@@ -9151,7 +9151,7 @@ s32 func_00034BB8(s32 arg0) {
     var_v0 = D_00046378;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
-        #if FW_VERSION < 201
+#if FW_VERSION < 201
         new ((void *) (temp_v0)) Class_00044E20((s32) (arg0));
 #else
         func_00034C5C((s32 *) temp_v0, arg0);
