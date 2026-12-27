@@ -581,7 +581,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline void BindPlugin(const char *name) {
     paf::View *view = (paf::View *) paf::View::Find(name);
 
@@ -597,7 +597,9 @@ static inline void BindPlugin(const char *name) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00000D68(void) {
     D_00008908_v100 = 1;
     switch (D_00008900) {

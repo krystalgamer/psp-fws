@@ -17,7 +17,6 @@ Str_000059C0::~Str_000059C0() {
 }
 
 // symbol: func_000059F0
-
 Str_000059C0 &Str_000059C0::operator=(const u16 *s) {
     s32 n;
 
@@ -45,7 +44,6 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
 }
 
 // symbol: func_00005AD8
-
 Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -62,7 +60,6 @@ Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
 }
 
 // symbol: func_00005B94
-
 Str_000059C0 &Str_000059C0::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -407,7 +404,9 @@ s32 func_00005420(void) {
     D_000089A8--;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 func_00006174(void) {
     s32 ret = 0;
 
@@ -429,11 +428,11 @@ s32 func_00006174(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000062D8(void) {
     s32 ret = 0;
 
@@ -460,7 +459,7 @@ s32 func_000062D8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000062D8);
 #endif
 
@@ -475,7 +474,7 @@ s32 func_00005838(s32 n) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct BmpHeader {
     u16 bfType;
     u32 bfSize;
@@ -545,7 +544,7 @@ s32 func_00005874(s32 path, s32 width, s32 height, const u8 *src) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
 #endif
 
@@ -619,7 +618,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00007D28);
 INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_000095A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00006BC4(void) {
     s32 ret;
 
@@ -648,7 +647,7 @@ s32 func_00006BC4(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BC4);
 #endif
 

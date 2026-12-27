@@ -3983,7 +3983,6 @@ s32 func_00003580(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
 
 #if FW_VERSION < 103
 /* brings curCluster/clusterOff in line with the file position */
-
 s32 func_00003674(UFatNode *node, s32 isDir) {
     UFatUnit *unit = node->unit;
     u32 next;
@@ -4816,7 +4815,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00004BA8);
 
 #if FW_VERSION < 103
 /* mkdir */
-
 s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode) {
     u8 ent[2][0x20]; /* "." and ".." */
     UFatNode *node = NULL;
@@ -5273,8 +5271,8 @@ static inline s32 dev_open(const char *devname, s32 flags) {
     return sceIoOpen(devname, flags, perm);
 }
 
-/* mounts a FAT volume: opens the block device and checks the boot sector and FSInfo */
 
+/* mounts a FAT volume: opens the block device and checks the boot sector and FSInfo */
 s32 ufat_mount(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen) {
     MountBpb bpb;
     u32 devInfo[0x11];
@@ -5582,9 +5580,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 
 #if FW_VERSION < 103
 extern UFatBuf *D_0000D618;
-#endif
 
-#if FW_VERSION == 100
 s32 ufat_umount(SceIoIob *iob) {
     u32 oldK1 = shiftK1Noreorder();
     s32 unitNum;
@@ -5625,7 +5621,7 @@ s32 ufat_umount(SceIoIob *iob) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
 #endif
 
@@ -6775,7 +6771,6 @@ s32 func_000077A4(UFatNode *node, s32 grow) {
 
 #if FW_VERSION < 103
 /* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
-
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
     UFatUnit *unit = node->unit;
     u8 buf[0x20];
@@ -7345,7 +7340,32 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C56C);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008424);
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 103
+s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
+    s32 ret;
+    s32 ok = (pbn >= seg->firstPbn && pbn < seg->maxPbn);
+
+    if (!ok) {
+        Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
+                "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
+        lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", FW_VERSION == 102 ? 0x6FF : 0x6F2);
+        return 0x80270001;
+    }
+    sceNandLock(1);
+    {
+        u32 ppb = dev->pagesPerBlock;
+        ret = sceNandEraseBlock(pbn * ppb + (ppb << 6));
+    }
+    sceNandUnlock();
+    if (ret < 0) {
+        return ret;
+    }
+    SegmentAddFreeBlock(seg, pbn);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", EraseAndFreeBlock);
 #endif
 
@@ -7362,29 +7382,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008794);
 #endif
 
 #if FW_VERSION == 100
-s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
-    s32 ret;
-    s32 ok = (pbn >= seg->firstPbn && pbn < seg->maxPbn);
-
-    if (!ok) {
-        Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
-                "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
-        lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", 0x6F2);
-        return 0x80270001;
-    }
-    sceNandLock(1);
-    {
-        u32 ppb = dev->pagesPerBlock;
-        ret = sceNandEraseBlock(pbn * ppb + (ppb << 6));
-    }
-    sceNandUnlock();
-    if (ret < 0) {
-        return ret;
-    }
-    SegmentAddFreeBlock(seg, pbn);
-    return 0;
-}
-
 s32 CreateLPTable(LFlashDev *dev) {
     LFlashSegment *seg;
     LFlashSegment *segs;
@@ -8731,9 +8728,7 @@ static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00008C9C(LFlashDev *dev){
     u8 extra[0x10];
     LFlashSegment *seg;
@@ -8789,12 +8784,16 @@ s32 func_00008C9C(LFlashDev *dev){
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008C9C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/lfatfs", func_000092DC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/lfatfs", SegmentCreateLpt);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -9885,7 +9884,7 @@ s32 SegmentInit(LFlashSegment *seg, s32 segno) {
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 Initialize(LFlashDev *dev) {
     sceNandLock(0);
     sceNandReadStatus();
@@ -9921,7 +9920,7 @@ s32 Initialize(LFlashDev *dev) {
         dev->pageShift = 16;
         break;
     default:
-        lflashAssert(0, D_0000C56C, "Initialize", 0x883);
+        lflashAssert(0, D_0000C56C, "Initialize", FW_VERSION == 102 ? 0x890 : 0x883);
         break;
     }
 
@@ -9945,7 +9944,7 @@ s32 Initialize(LFlashDev *dev) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
 #endif
 
@@ -9958,9 +9957,9 @@ static inline u32 readLe32(const u8 *p) {
     return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
 }
 
+
 /* Fills dev->parts from the partition table (up to 16 primary and logical partitions).
    A device without a table, or with a FAT boot sector in page 0, is one partition of type 0. */
-
 void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single) {
     MbrPartEntry table[4];
     u8 name[9];
@@ -10226,7 +10225,7 @@ s32 df_write(SceIoIob *iob, u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
     LFlashDev *dev = &D_0000EED0;
     s32 ret;
@@ -10243,12 +10242,12 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
             iob->i_fpos += ofs;
             break;
         case 2:
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", 0xDBE);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCB : 0xDBE);
             sceKernelAssert(0, 0);
             break;
         default:
             Kprintf("lflash.c:%s:whence:INVALID Value\n", "df_lseek");
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", 0xDC2);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCF : 0xDC2);
             sceKernelAssert(0, 0);
             break;
     }
@@ -10260,7 +10259,7 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
 

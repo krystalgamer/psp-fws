@@ -5,7 +5,7 @@
 #include "k1.h"
 #include "iofilemgr_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* gcse would thread the access flag away; the original keeps it as a value */
 static inline s32 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -20,7 +20,9 @@ static inline s32 isCbAccessible(SceSysmemUidCB *cbCb) {
     }
     return ok;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceIoSetAsyncCallback(SceUID fd, SceUID cb, void *argp) {
     SceSysmemUidCB *cbCb;
     SceIoIob *iob;

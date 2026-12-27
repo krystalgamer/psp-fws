@@ -182,7 +182,7 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_0000145C);
 // symbol: func_000001A4
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_000001A4(void) {
     s32 vol;
     s32 rest;
@@ -363,7 +363,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000073C);
 // symbol: func_00000770
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00000770(void) {
     paf::PhWidget *w;
 
@@ -383,7 +383,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
 // symbol: func_0000082C
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000082C(void) {
     s32 n;
     ImposeWidget *off;
@@ -410,7 +410,6 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
 
 #if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
 /* the flags word is an import resolved by the loader (relocation to address 0, like PRX_ZERO) */
-
 void func_000008DC(void) {
     if (vshImposeGetParam(0x40000000) == 0) {
         *(u32 *) &PRX_ZERO &= ~0x1000;
@@ -562,7 +561,6 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C04);
 
 #if FW_VERSION < 150
 // symbol: func_00000C70
-
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     u32 pad[4];
     void (*fn)(paf::View *) = (void (*)(paf::View *)) arg;

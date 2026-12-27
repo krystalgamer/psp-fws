@@ -291,3 +291,4 @@ LbnToPbn = 0x00008358; // type:func
 SegmentAddFreeBlock = 0x00008F74; // type:func
 CreateLPTable = 0x0000851C; // type:func
 test_open = 0x000087F8; // type:func
+SegmentCreateLpt = 0x000092DC; // type:func

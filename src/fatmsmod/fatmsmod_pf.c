@@ -663,7 +663,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00005444(SceSize args, void *argp) {
     u32 bits;
     s32 ret;
@@ -714,9 +714,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 extern void *D_00019DC0;
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00005614(u8 *buf, s32 sector, s32 count) {
     s32 ret;
     s32 noTail;
@@ -791,11 +789,11 @@ ret_err:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
+#if FW_VERSION >= 103 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
     s32 ret;
     s32 noTail;
@@ -867,7 +865,7 @@ ret_err:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
 #endif
 
@@ -1801,7 +1799,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000057F0);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005868);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_000048B8(SceMsStubMsg *msg) {
     s8 cmd = msg->cmd;
 
@@ -1907,7 +1905,7 @@ void func_000048B8(SceMsStubMsg *msg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000048B8);
 #endif
 

@@ -240,7 +240,7 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000060D4);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00000D04);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoChangeAsyncPriority);
 #endif
 
@@ -915,15 +915,13 @@ void module_reboot_before(void) {
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000447C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/iofilemgr", s_iofilemgr_c);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000449C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000449C);
+
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004B38);
 #endif
 
@@ -946,9 +944,7 @@ s32 terminate_iofm(s32 arg) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 static const char func_async_loop[] = "async_loop";
 
 s32 async_loop(SceSize args, void *argp) {
@@ -1022,13 +1018,7 @@ s32 async_loop(SceSize args, void *argp) {
     sceKernelAssert(0, 0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", async_loop);
-#endif
-
-#if FW_VERSION == 100
 s32 create_async_thread(SceIoIob *iob) {
     s32 prio;
     s32 ret;
@@ -1073,13 +1063,7 @@ s32 create_async_thread(SceIoIob *iob) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", create_async_thread);
-#endif
-
-#if FW_VERSION < 150
 s32 start_async(SceIoIob *iob, s32 cmd) {
     s32 ret;
     char **ktls;
@@ -1196,7 +1180,7 @@ s32 sceIoGetAsyncStat(SceUID fd, s32 poll, s64 *res) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceIoChangeAsyncPriority(SceUID fd, s32 prio) {
     SceIoIob *iob;
     s32 ret;
@@ -1237,10 +1221,6 @@ s32 sceIoChangeAsyncPriority(SceUID fd, s32 prio) {
     setK1(oldK1);
     return 0;
 }
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoChangeAsyncPriority);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -1417,7 +1397,48 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_00005130);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", open_main);
+s32 open_main(SceIoIob *iob) {
+    SceIoDeviceEntry *dev;
+    SceIoDeviceTable *dp;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    s32 dtype;
+
+    ret = (s32)alloc_pathbuf();
+    buf = (char *)ret;
+    if (ret == 0) {
+        Kprintf(D_00005130, "open_main");
+        return 0x80020190;
+    }
+    path = (char *)ret;
+    dtype = parsefile((const char *)iob->asyncArgs[0], &dev, &unit, &path);
+    if (dtype < 0) {
+        ret = dtype;
+        goto out;
+    }
+    iob->d_type = dtype;
+    iob->i_unit = unit;
+    iob->i_flgs = iob->asyncArgs[1];
+    iob->i_de = dev;
+    ret = 0x80020325;
+    dp = dev->d_dp;
+    if (dp->dt_func->df_open != NULL) {
+        if (iob->asyncArgs[1] & 0x2000000) {
+            iob_power_lock(iob);
+        }
+        ret = dp->dt_func->df_open(iob, path, iob->asyncArgs[1], iob->asyncArgs[2]);
+        if (ret >= 0) {
+            ret = iob->fd;
+        }
+    }
+out:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -1436,7 +1457,42 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_000001E4);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00000364);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd) {
+    SceIoIob *iob;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)file < 0) {
+        Kprintf(D_00005118, "sceIoReopen", file);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = do_close(fd, 0, 0);
+    if (ret < 0) {
+        Kprintf("iofilemgr.c:%s:CANNOT Close old fd %d, retval:0x%x\n", "sceIoReopen", fd, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    ret = validate_fd(fd, 0, 2, 3, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    iob_power_unlock(iob);
+    iob->asyncArgs[0] = (s32)file;
+    iob->asyncArgs[1] = flags;
+    iob->asyncArgs[2] = mode;
+    ret = open_main(iob);
+    if (ret < 0) {
+        free_iob(iob);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
 #endif
 
@@ -1640,9 +1696,64 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000046F0);
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000472C);
 
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004758);
+
+SceUID sceIoDopen(const char *dirname) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)dirname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer: %x\n", "sceIoDopen", dirname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "sceIoDopen");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        goto out_buf;
+    }
+    path = buf;
+    {
+        SceIoIob *p = iob;
+        s32 dtype = parsefile(dirname, &dev, &unit, &path);
+        if (dtype < 0) {
+            ret = dtype;
+            goto out_iob;
+        }
+        p->d_type = dtype;
+        p->i_de = dev;
+        p->i_unit = unit;
+        p->i_flgs = 0x1000008;
+        ret = 0x80020325;
+        if (dev->d_dp->dt_func->df_dopen != NULL) {
+            ret = dev->d_dp->dt_func->df_dopen(p, path);
+            if (ret >= 0) {
+                ret = iob->fd;
+                goto out_buf;
+            }
+        }
+    }
+out_iob:
+    free_iob(iob);
+out_buf:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDopen);
 #endif
 
@@ -1707,12 +1818,150 @@ free:
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDclose);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoRemove(const char *file) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)file < 0) {
+        Kprintf(D_00005118, "sceIoRemove", file);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "sceIoRemove");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret >= 0) {
+        SceIoIob *p = iob;
+        s32 res;
+        path = buf;
+        res = parsefile(file, &dev, &unit, &path);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        p->i_de = dev;
+        p->i_unit = unit;
+        p->i_flgs = 0x1000000;
+        if (dev->d_dp->dt_func->df_remove != NULL) {
+            res = dev->d_dp->dt_func->df_remove(p, path);
+        set_ret:
+            ret = res;
+        } else {
+            ret = 0x80020325;
+        }
+        free_iob(iob);
+    }
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoRemove);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", xx_dir);
+s32 xx_dir(const char *path, SceMode mode, s32 action) {
+    char str[32];
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *dirName;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)path < 0) {
+        Kprintf(D_00005118, "xx_dir", path);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "xx_dir");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret >= 0) {
+        SceIoIob *p = iob;
+        s32 res;
+        dirName = buf;
+        res = parsefile(path, &dev, &unit, &dirName);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        p->i_flgs = 0x1000000;
+        p->i_unit = unit;
+        p->i_de = dev;
+        switch (action) {
+        case 1:
+            if (dev->d_dp->dt_func->df_mkdir != NULL) {
+                ret = dev->d_dp->dt_func->df_mkdir(p, dirName, mode);
+            } else {
+                ret = 0x80020325;
+            }
+            break;
+        case 0: {
+            char **ktls;
+            s32 len;
+            char *curPath;
+            sprintf(str, "%s%d:", dev->d_dp->dt_string, unit);
+            ktls = (char **)sceKernelGetKTLS(g_ktls);
+            if (ktls == NULL) {
+                ret = 0x80020190;
+                break;
+            }
+            if (*ktls != NULL) {
+                sceKernelFreeHeapMemory(g_heap, *ktls);
+            }
+            len = strlen(str) + strlen(dirName) + 1;
+            curPath = (char *)sceKernelAllocHeapMemory(g_heap, len);
+            *ktls = curPath;
+            if (curPath == NULL) {
+                ret = 0x80020190;
+                break;
+            }
+            strcpy(curPath, str);
+            strcat(*ktls, dirName);
+            ret = 0;
+            break;
+        }
+        case 2:
+            if (dev->d_dp->dt_func->df_rmdir != NULL) {
+                res = dev->d_dp->dt_func->df_rmdir(p, dirName);
+            set_ret:
+                ret = res;
+            } else {
+                ret = 0x80020325;
+            }
+            break;
+        default:
+            ret = 0x80020325;
+            break;
+        }
+        free_iob(iob);
+    }
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -1739,7 +1988,77 @@ s32 sceIoSync(const char *device, u32 unk) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", xx_stat);
+s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 isGet) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)file < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer path: 0x%x\n", "xx_stat", file);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)stat < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer buf: 0x%x\n", "xx_stat", stat);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "xx_stat");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        goto out_buf;
+    }
+    {
+        SceIoIob *p = iob;
+        s32 res;
+        path = buf;
+        res = parsefile(file, &dev, &unit, &path);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        p->i_unit = unit;
+        p->i_flgs = 0x1000000;
+        p->i_de = dev;
+        switch (isGet) {
+        case 0:
+            if (dev->d_dp->dt_func->df_chstat != NULL) {
+                res = dev->d_dp->dt_func->df_chstat(p, path, stat, bits);
+                goto set_ret;
+            }
+            ret = 0x80020325;
+            break;
+        case 1:
+            if (dev->d_dp->dt_func->df_getstat != NULL) {
+                res = dev->d_dp->dt_func->df_getstat(p, path, stat);
+            set_ret:
+                ret = res;
+            } else {
+                ret = 0x80020325;
+            }
+            break;
+        default:
+            ret = 0x80020325;
+            break;
+        }
+        free_iob(iob);
+    }
+out_buf:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -1790,9 +2109,163 @@ s32 sceIoSync(const char *device, u32 unk) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 350)
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoRename);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoRename(const char *oldname, const char *newname) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev1;
+    s32 unit1;
+    char *path1;
+    SceIoDeviceEntry *dev2;
+    s32 unit2;
+    char *path2;
+    char *buf1;
+    char *buf2;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
 
+    if (k1IsUserMode() && (s32)oldname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer oldname: 0x%x\n", "sceIoRename", oldname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)newname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer newname: 0x%x\n", "sceIoRename", newname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf1 = alloc_pathbuf();
+    if (buf1 == NULL) {
+        Kprintf(D_00005130, "sceIoRename");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    buf2 = alloc_pathbuf();
+    if (buf2 == NULL) {
+        free_pathbuf(buf1);
+        Kprintf(D_00005130, "sceIoRename");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret >= 0) {
+        SceIoIob *p = iob;
+        const char *newp;
+        s32 res;
+        path1 = buf1;
+        res = parsefile(oldname, &dev1, &unit1, &path1);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        if (strchr(newname, ':') != NULL) {
+            path2 = buf2;
+            res = parsefile(newname, &dev2, &unit2, &path2);
+            if (res < 0) {
+                goto set_ret;
+            }
+            if (dev2 != dev1) {
+                goto err_xdev;
+            }
+            if (unit2 == unit1) {
+                newp = path2;
+            } else {
+            err_xdev:
+                ret = 0x80020322;
+                goto out_iob;
+            }
+        } else {
+            newp = newname;
+        }
+        p->i_unit = unit1;
+        p->i_flgs = 0x1000000;
+        p->i_de = dev1;
+        if (dev1->d_dp->dt_func->df_rename != NULL) {
+            res = dev1->d_dp->dt_func->df_rename(p, path1, (char *)newp);
+        set_ret:
+            ret = res;
+        } else {
+            ret = 0x80020325;
+        }
+    out_iob:
+        free_iob(iob);
+    }
+    if (buf1 != NULL) {
+        free_pathbuf(buf1);
+    }
+    if (buf2 != NULL) {
+        free_pathbuf(buf2);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/iofilemgr", sceIoRename);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *de;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)((u32)indata | inlen | ((u32)indata + inlen)) < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer and size, arg: 0x%x %d\n", "sceIoDevctl", indata, inlen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)outdata | outlen | ((u32)outdata + outlen)) < 0) {
+        Kprintf(D_000046F0, "sceIoDevctl", outdata, outlen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (((s32)cmd >> 15) & 1)) {
+        Kprintf(D_0000472C, "sceIoDevctl");
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "sceIoDevctl");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret >= 0) {
+        SceIoIob *p = iob;
+        s32 res;
+        path = buf;
+        res = parsefile(dev, &de, &unit, &path);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        p->i_de = de;
+        p->i_unit = unit;
+        p->i_flgs = 0x1000000;
+        if (de->d_dp->dt_func->df_devctl != NULL) {
+            res = de->d_dp->dt_func->df_devctl(p, path, cmd, indata, inlen, outdata, outlen);
+        set_ret:
+            ret = res;
+        } else {
+            ret = 0x80020325;
+        }
+        free_iob(iob);
+    }
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDevctl);
 #endif
 
@@ -1869,9 +2342,203 @@ s32 sceIoGetDevType(SceUID fd) {
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetDevType);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAssign);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoAssign(const char *aliasname, const char *physdevname, const char *fsdevname, s32 mode, void *argp, s32 arglen) {
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    SceIoIob *iob;
+    SceIoAlias *alias;
+    const char *curDev;
+    char *colon;
+    s32 fsset;
+    s32 attr;
+    s32 ret;
+    s32 tmp;
+    u32 oldK1;
 
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)aliasname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer aliasname: 0x%x\n", "sceIoAssign", aliasname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)physdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer physdevname: 0x%x\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)fsdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer fsdevname: 0x%x\n", "sceIoAssign", fsdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)argp | (u32)arglen | ((u32)argp + (u32)arglen)) < 0) {
+        Kprintf(D_0000466C, "sceIoAssign", argp, arglen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (aliasname == NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname != NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname == NULL) {
+        physdevname = "dummy_drv_iofile:";
+    }
+    alias = parse_alias(aliasname);
+    if (alias != NULL) {
+        setK1(oldK1);
+        return 0x80020326;
+    }
+    curDev = physdevname;
+    attr = 0x20;
+    fsset = 0;
+    if (fsdevname != NULL) {
+        attr = 0x10;
+        curDev = fsdevname;
+        fsset = 1;
+    }
+    if (parsedev(curDev, &dev, &unit) == NULL) {
+        Kprintf("iofilemgr.c:%s:No such FS(device) name:%s\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    alias = alloc_alias_tbl();
+    if (alias == NULL) {
+        setK1(oldK1);
+        return 0x80020320;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return ret;
+    }
+    iob->i_de = dev;
+    tmp = unit;
+    iob->i_unit = tmp;
+    tmp = 0x1000000;
+    iob->i_flgs = tmp;
+    if (fsset) {
+        if (dev->d_dp->dt_func->df_mount == NULL) {
+            ret = 0x80020325;
+        } else {
+            ret = dev->d_dp->dt_func->df_mount(iob, fsdevname, physdevname, mode, argp, arglen);
+        }
+        if (ret < 0) {
+            Kprintf("iofilemgr.c:%s:df_mount():err:0x%x\n", "sceIoAssign", ret);
+            free_iob(iob);
+            free_alias_tbl(alias);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    alias->attr = attr;
+    alias->dev = dev;
+    alias->i_unit = unit;
+    while (*aliasname == ' ') {
+        aliasname++;
+    }
+    colon = strchr(aliasname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        free_iob(iob);
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    strncpy(alias->alias, aliasname, colon - aliasname);
+    alias->alias[colon - aliasname] = '\0';
+    strcpy(alias->blockDev, curDev);
+    while (*physdevname == ' ') {
+        physdevname++;
+    }
+    colon = strchr(physdevname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        free_iob(iob);
+        free_alias_tbl(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    colon--;
+    while ((look_ctype_table(*colon) & 4) == 0) {
+        colon--;
+    }
+    strncpy(alias->fs, physdevname, colon - physdevname);
+    alias->fs[colon - physdevname] = '\0';
+    add_alias_tbl(alias);
+    free_iob(iob);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAssign);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoUnassign(const char *dev) {
+    SceIoIob *iob;
+    SceIoAlias *alias;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)dev < 0) {
+        Kprintf(D_00005118, "sceIoUnassign", dev);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    alias = parse_alias(dev);
+    if (alias == NULL) {
+        Kprintf("iofilemgr.c:%s:No such alias name:%s\n", "sceIoUnassign", dev);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    {
+        SceIoIob *p = iob;
+        p->i_flgs = 0;
+        p->i_unit = alias->i_unit;
+        p->i_flgs |= 0x1000000;
+        p->i_de = alias->dev;
+        if (alias->attr == 0x10) {
+            if (alias->dev->d_dp->dt_func->df_umount != NULL) {
+                ret = alias->dev->d_dp->dt_func->df_umount(p, alias->blockDev);
+                if (ret >= 0)
+                    goto do_delete;
+            } else {
+                ret = 0x80020325;
+            }
+            Kprintf("iofilemgr.c:%s:df_umount() Fail!!\n", "sceIoUnassign");
+            free_iob(iob);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+do_delete:
+    if (delete_alias_tbl(alias) != 0) {
+        Kprintf("iofilemgr.c:%s:free_alias_tbl() Fail!!\n", "sceIoUnassign");
+        free_iob(iob);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    free_alias_tbl(alias);
+    free_iob(iob);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoUnassign);
 #endif
 
@@ -1948,9 +2615,63 @@ u32 func_00002BAC(s32 arg0, void *arg1, u32 arg2) {
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00002E64);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoChangeThreadCwd);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceIoChangeThreadCwd(SceUID thid, const char *dir) {
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    char **ktls;
+    char *newCwd;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
 
+    if (k1IsUserMode() && (s32)dir < 0) {
+        Kprintf(D_00005118, "sceIoChangeThreadCwd", dir);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "sceIoChangeThreadCwd");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    path = buf;
+    ret = parsefile(dir, &dev, &unit, &path);
+    if (ret < 0) {
+        goto out;
+    }
+    ktls = (char **)sceKernelGetThreadKTLS(g_ktls, thid, 1);
+    if (ktls == NULL) {
+        ret = 0x80020190;
+        goto out;
+    }
+    if (*ktls != NULL) {
+        sceKernelFreeHeapMemory(g_heap, *ktls);
+    }
+    newCwd = (char *)sceKernelAllocHeapMemory(g_heap, strlen(path) + 1);
+    *ktls = newCwd;
+    if (newCwd == NULL) {
+        ret = 0x80020190;
+        goto out;
+    }
+    strcpy(newCwd, path);
+    ret = 0;
+out:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/iofilemgr", sceIoChangeThreadCwd);
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 s32 sceIoCancel(SceUID fd) {
     SceIoIob *iob;
     u32 oldK1;

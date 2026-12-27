@@ -1414,9 +1414,7 @@ s32 prErr(s32 err) {
 #if FW_VERSION < 103
 extern char D_00023BAC[];
 s32 stub_pf_errnum(void);
-#endif
 
-#if FW_VERSION == 100
 s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
     char modeStr[16];
     SceUID heapPath, heapPriv, heapInfo;
@@ -1559,7 +1557,7 @@ err_inval:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #endif
 
@@ -1725,9 +1723,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000E00);
 
 #if FW_VERSION < 103
 /* seek in an open file (only 32-bit offsets) */
-#endif
 
-#if FW_VERSION == 100
 SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence) {
     FatmsPrivate *priv;
     PfFile *fp;
@@ -1924,7 +1920,7 @@ char *func_00001A18(char *s) {
     return s + strlen(s) - 1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000152C(SceIoIob *iob, const char *name) {
     PfStat unused;
     SceUID heap;
@@ -2009,7 +2005,7 @@ s32 func_0000152C(SceIoIob *iob, const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000152C);
 #endif
 

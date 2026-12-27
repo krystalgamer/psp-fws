@@ -148,7 +148,7 @@ struct SceIoDeviceTable {
 };
 
 extern char D_0000447C[];
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern char s_iofilemgr_c[];
 #define IOFILEMGR_SRC_FILE s_iofilemgr_c
 #else
