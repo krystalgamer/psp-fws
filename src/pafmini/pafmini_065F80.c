@@ -3,9 +3,11 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
 #if FW_VERSION == 100
 #define PAF_PHEVENT_INLINE_DTOR 1
 #endif
+
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -53,6 +55,7 @@ struct App_65FC4 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
+
 paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_65FC4(this)) {
     flags |= 0x100;
@@ -63,7 +66,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00065FC4);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DD48);
 #endif
 
@@ -93,7 +96,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8D50);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8E20);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8E30);
-
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8F04);
 
@@ -129,6 +131,7 @@ static inline paf::PhAppear *mkApp_66220(W_66220 *self, paf::PhAppear *appear) {
     }
     return appear;
 }
+
 Class_000D8F40::Class_000D8F40(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, mkApp_66220((W_66220 *) this, appear)),
       f330(0), f334(100.0f), f338(0), f33C(0), f340(0), f344(250.0f) {
@@ -140,7 +143,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066220);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000662FC);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DF64);
 #endif
 
@@ -280,6 +283,7 @@ struct Ev_66980 {
     u8 pad0[0x10];
     float t;
 };
+
 extern "C" void func_00066980(PhBar_66980 *arg0, Ev_66980 *arg1) {
     float t = arg1->t;
     if (t < D_000D8F2C) {
@@ -315,12 +319,6 @@ const char *paf::PhScene::WidgetType() {
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8F2C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8F40);
-
-#if FW_VERSION == 282
-#endif
-
-#if FW_VERSION < 250
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9010);
 
@@ -376,6 +374,7 @@ public:
     Sub_Scene550 sub550;
     PhScene_Ctor(void *p, void *a);
 };
+
 PhScene_Ctor::PhScene_Ctor(void *p, void *a)
     : PhWidget_SceneBas((void *) D_000E1784, 0), unk330(1), unk334(0), sub550() {
     unk1D0 = this;
@@ -413,6 +412,7 @@ public:
     S_00067304 f550;
     virtual ~Class_000D9050();
 };
+
 Class_000D9050::~Class_000D9050() {
     func_0003F754((s32)this);
     if (parent != 0) {
@@ -567,6 +567,7 @@ struct Obj67 {
     s32 Fn_00067120(void *a1);
 };
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1);
+
 extern "C" s32 func_000670A8(Obj67 *a0, s32 a1) {
     if (a1 < a0->vec.size()) {
         if (a1 >= 0) {
@@ -623,6 +624,7 @@ struct Obj671E0 {
 
     void Fn_000671E0();
 };
+
 void Obj671E0::Fn_000671E0() {
     for (Iter671E0 it = this->begin(); it != this->end(); it++) {
         (*it)->f480 = true;
@@ -632,7 +634,6 @@ void Obj671E0::Fn_000671E0() {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000671E0);
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 extern "C" s32 func_0007E9F8(s32 arg0) {
     char buf[sizeof(paf::PhEvent)];
@@ -640,14 +641,16 @@ extern "C" s32 func_0007E9F8(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80003, e);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
 #endif
 
 #if FW_VERSION == 100
 struct Ev67230 { u32 f0; u16 f4; u16 f6; u8 f8; };
 extern "C" s32 func_00067230(void *a0, Ev67230 *a1);
+
 extern "C" s32 func_00067230(void *a0, Ev67230 *a1) {
     ((paf::PhHandler *)a0)->HandleKeycodeEvent((paf::PhEvent *)a1);
     if (a1->f4 == 0x11) {
@@ -694,6 +697,7 @@ void func_000672F4(struct Unk_func_000672F4_0 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" void func_00067304(S_00067304 *t);
+
 extern "C" void func_00067304(S_00067304 *t) {
     void *p = t->p;
     if (p) {
@@ -713,6 +717,7 @@ struct It_7344 { void **p; It_7344(void **q) : p(q) {} It_7344(const It_7344 &o)
 struct V_000674A4 { void **d; int n; int cap; };
 extern "C" void func_000674A4(V_000674A4 *, int);
 extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last);
+
 extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last) {
     typedef void *T;
     It_7344 b(a->d);
@@ -740,6 +745,7 @@ struct E_7430 { void *a; };
 struct V_7430 : public V_000674A4 {
     void Fn_00067430(E_7430 *x);
 };
+
 void V_7430::Fn_00067430(E_7430 *x) {
     if (__builtin_expect(this->cap < this->n + 1, 1)) func_000674A4(this, this->cap + 10);
     E_7430 *p = (E_7430 *)this->d + this->n;
@@ -829,6 +835,7 @@ static inline paf::PhAppear *mkApp_675A8(void *self, paf::PhAppear *appear) {
     }
     return appear;
 }
+
 Class_000D9150::Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, mkApp_675A8(this, appear)) {
     this->flags |= 0x100;
@@ -852,20 +859,15 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScrollC1EPNS_8PhWidgetEPNS_
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000676A8);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EE78);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EF24);
-#endif
 #endif
 
 Class_000D9150::~Class_000D9150() {
 }
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 int paf::PhScroll::SetMaxValue(float max) {
     float f = max;
@@ -927,14 +929,17 @@ int paf::PhScroll::SetValue(float v) {
     this->UpdateArrows();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F134);
 #endif
-#else
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll11SetMaxValueEf);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll16SetVisibleAmountEf);
@@ -945,6 +950,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 #if FW_VERSION == 100
 struct Ev_66980;
 extern "C" void func_00067BEC(paf::PhScroll *, Ev_66980 *);
+
 int paf::PhScroll::SetValue(int easing, float v, float duration) {
     if (duration < 0.0f) {
         return -1;
@@ -1019,6 +1025,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 #if FW_VERSION == 100
 extern const float D_000D913C;
+
 extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
     float t = arg1->t;
     if (t < D_000D913C) {
@@ -1031,13 +1038,7 @@ extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D913C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9150);
-#else
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1055,13 +1056,15 @@ s32 func_00067C78(void) {
 const char *paf::PhSpin::WidgetType() {
     return (const char *) D_000E1280;
 }
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D913C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9150);
 
-
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9220);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5AD0);
@@ -1077,19 +1080,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5BAC);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5BD0);
 #endif
 
-#if FW_VERSION != 100 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_00106278);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_00106278);
+
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000F3B30);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000F3B54);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000F3B78);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_00106354);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_00106378);
@@ -1109,17 +1108,21 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D92F8);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9318);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067C90);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067FB0);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D2Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D1Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D0Ev);
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000682D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068440);
@@ -1127,6 +1130,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068440);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000685B0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068728);
 
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1) {
@@ -1144,10 +1148,13 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068B64);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068DC4);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000805DC);
-#else
+#endif
+
+#if FW_VERSION == 282
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {
     bool temp_s0;
 
@@ -1161,6 +1168,7 @@ s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068EE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F38);
@@ -1170,6 +1178,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F88);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068FD4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069010);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080848);
@@ -1185,7 +1194,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008088C);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080894);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069124);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008095C);
@@ -1201,7 +1212,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000809A0);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000809A8);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069238);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080A6C);
@@ -1217,7 +1230,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080AAC);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080AB4);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069340);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080B78);
@@ -1233,10 +1248,11 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080BBC);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080BC4);
 #endif
 
-
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069454);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080C8C);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080CBC);
@@ -1250,7 +1266,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D00);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D14);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695A0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006956C);
@@ -1260,6 +1278,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006956C);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695E8);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
 
 int paf::PhSpin::SetMaxSelected(int n) {
@@ -1284,22 +1303,10 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetSelectedEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetAnimTimeEf);
-#else
-s32 paf::PhSpin::SetAnimTime(float cxxp1) {
-    s32 var_v0;
-
-    var_v0 = -1;
-    if (!(cxxp1 <= 0.0f)) {
-        unk358 = cxxp1;
-        var_v0 = 0;
-    }
-    return var_v0;
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000698E4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069934);
@@ -1319,7 +1326,9 @@ s32 func_0006996C(struct Unk_func_0006996C_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006998C);
+#endif
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000F3C70);
@@ -1345,8 +1354,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000F3D10);
 #endif
 
-
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069BB8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069C58);
@@ -1374,6 +1384,7 @@ void func_00069CF8(void) {
 }
 #endif
 
+#if FW_VERSION >= 151
 s32 func_00069D18(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1392,13 +1403,12 @@ const char *paf::PhText::WidgetType() {
     return (const char *) D_000E1284;
 }
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069D5C);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069E74);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
@@ -1406,16 +1416,19 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9470);
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeEfff);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeERK4vec4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFontStyleERKNS_11PhFontStyleE);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
+#if FW_VERSION >= 151
 void func_0006A0D0(struct Unk_func_0006A0D0_0 *arg0, s32 arg1, bool arg2) {
     arg0->unk334 = 1;
     ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), arg2);
@@ -1454,8 +1467,9 @@ s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 
     }
     return var_v1;
 }
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 void paf::PhText::SetFirstLine(float line) {
     s32 sb;
 
@@ -1465,20 +1479,27 @@ void paf::PhText::SetFirstLine(float line) {
         func_0007F134((u8 *)sb, line);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFirstLineEf);
 #endif
 
+#if FW_VERSION >= 151
 void paf::PhText::GetFirstLine() const {
     func_00078438(((s32) this->appear));
 }
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetColumnOffsetEf);
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008189C);
 #endif
 
+#if FW_VERSION >= 151
 s32 paf::PhText::GetTextLength() const {
     s32 temp_v0;
     s32 var_v1;
