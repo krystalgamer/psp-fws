@@ -3535,7 +3535,7 @@ extern "C" s32 func_00006614(SuPageCtx *, s32);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3);
 #else
 extern "C" void func_0000CDFC(void);

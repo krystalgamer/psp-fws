@@ -906,7 +906,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B1C0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
     u8 buf[0x30];
     s32 r;
@@ -934,11 +934,9 @@ s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
+
 s32 func_0000B50C(void *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
@@ -2173,7 +2171,7 @@ void func_0000E768(struct Unk_func_0000E768_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -2190,7 +2188,7 @@ void func_0000E83C(SuVec *obj) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 Arr_0000E88C::Arr_0000E88C(const VAlloc_0000E88C &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -2222,7 +2220,7 @@ void Arr_0000E88C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E930);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000E9B8(SuList *l) {
     SuListNode *n;
 
@@ -2238,7 +2236,7 @@ void func_0000E9B8(SuList *l) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E9B8);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 282) || FW_VERSION >= 350
+#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 350
 void func_0000E9F4(void **arg0) {
     VListNode *temp_s0;
     VListNode *var_a0;
@@ -2278,7 +2276,7 @@ void func_0000E9F4(void **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 void func_0000EA4C(VList *list) {
     VListNode *temp_v0;
     VListNode *var_v1;
@@ -2330,7 +2328,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F424);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CF20);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 void func_0000C3F4(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
@@ -2350,27 +2348,11 @@ void func_0000C3F4(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EBA4);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ECAC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void ***func_0000CB0C(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -2418,7 +2400,7 @@ void ***func_0000ED50(void ***arg0, struct Unk_func_0000ED50_1 *arg1, void **arg
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EDB8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EE4C);
@@ -2430,11 +2412,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EF5C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F8D4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C760);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000C844(void) {
     sce_paf_private_malloc();
 }
@@ -2447,15 +2429,9 @@ void func_0000C87C(void) {
     sce_paf_private_free();
 }
 
-#if FW_VERSION < 201
-void func_0000C898(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
-    ((void (*)(void *, s32, s32, s32 (*)(const char *, const char *)))sce_paf_private_qsort)(base, n, size, cmp);
-}
-#else
 void func_0000C898(s32 arg0) {
     sce_paf_private_qsort();
 }
-#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -2478,7 +2454,7 @@ void func_0000F184(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 250
+#if FW_VERSION >= 250
 Class_00022578::Class_00022578(s32 arg1) {
     func_0000F280(this);
     this->owner = (SuPageCtx *) arg1;
@@ -2499,7 +2475,7 @@ void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 Class_00022578::~Class_00022578() {
 }
 
@@ -2509,7 +2485,7 @@ void func_0000F280(Class_00022578 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
     arg0->unk08 = arg1;
 }
@@ -2521,24 +2497,7 @@ void func_0000F290(struct Unk_func_0000F290_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk8 & 0x19) {
-        arg0->unk10 = arg1;
-        arg0->unk14 = -1;
-        if ((arg2 & 0xFF) != 1) {
-
-        } else {
-            func_0000F280(arg0);
-        }
-    } else {
-        arg0->unk14 = arg1;
-        func_0000F3D4((SuStateObj *)((s32) arg0));
-    }
-}
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F298);
 #endif
 
@@ -2556,25 +2515,13 @@ s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
-    if (((arg0->unk08 & 0x18) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
-    }
-    return var_v1;
-}
-#endif
-
 #if FW_VERSION == 271
 s32 func_0000CA2C(SuStateObj *arg0) {
     return __builtin_allegrex_ext(arg0->unk08, 4, 1);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_0000CA2C(SuStateObj *arg0) {
     return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
@@ -2584,15 +2531,7 @@ s32 func_0000CA2C(SuStateObj *arg0) {
 s32 func_0000CA3C(SuStateObj *arg0) {
     return (arg0->unk08 & 0xD8) != 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_0000CA3C(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x18) != 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -2604,7 +2543,7 @@ s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 func_0000CA78(SuStateObj *arg0) {
     return (arg0->unk08 & 0x19) == 0;
 }
@@ -2642,28 +2581,9 @@ s32 func_0000F3A8(struct Unk_func_0000F3A8_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_0000F3D4(SuStateObj *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk0C;
-    if (temp_v0 != 0) {
-        Job_Cancel(0, temp_v0);
-        arg0->unk08 = 1;
-        arg0->unk0C = 0;
-    }
-}
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F3D4);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CAD0);
-#endif
-
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F44C);
 
 Class_00022560::~Class_00022560() {
@@ -2677,15 +2597,9 @@ void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F518);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CC00);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D36C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD4C);
 #endif
 
@@ -2701,12 +2615,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D9B0_v201);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DA64);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CD7C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CDFC);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F544);
 
@@ -2717,7 +2625,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F5F8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F68C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F7A0);
 #endif
 
@@ -2725,17 +2633,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F7A0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC50);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CFC4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D028);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F88C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F968);
 
 Class_000226B8::~Class_000226B8() {
@@ -2757,21 +2659,9 @@ Class_000226A0::Class_000226A0(s32 arg1) {
 
 Class_000226A0::~Class_000226A0() {
 }
-#endif
 
-#if FW_VERSION == 102
-s32 func_0000FBF8(SuStateObj *arg0) {
-    arg0->unk08 = -1;
-    arg0->unk0C = 0;
-    return -1;
-}
-#endif
-
-#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FBF8);
-#endif
 
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FC10);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FD8C);
@@ -2791,7 +2681,7 @@ void func_0000D6C8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000D6C8(void) {
     { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
     { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
@@ -2809,7 +2699,7 @@ void func_0001009C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010104);
 #endif
 
@@ -2819,25 +2709,7 @@ void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     obj->unk0C = arg3;
     obj->unk10 = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000D850((s32)obj);
-    obj->unk0C = arg3;
-    obj->unk10 = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000D850(arg0);
-    arg0->unk08 = arg3;
-    arg0->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_0000D850(SpDlg103 *arg0) {
     vsh::MessageDialog *var_v0;
 
@@ -2868,7 +2740,7 @@ void func_00010224(struct Unk_func_00010184_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 void func_00010260(void *arg0) {
     ((SpDlg103 *)arg0)->unk0C = 0;
 }
@@ -2880,7 +2752,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010B00);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010B84);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
     ((SpPageFlags *)arg0)->unk1C = 1;
@@ -2888,13 +2760,7 @@ void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D894);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB9C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022560);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022578);
@@ -2904,7 +2770,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022578);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022548);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E950);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000226C4);
@@ -2914,41 +2780,21 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000226C8);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000226CC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E9D0);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EA70);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ED90);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC30);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E0B4);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E180);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F504);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EF64);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F588);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F6B8);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210C4);
 #endif
 
@@ -2956,15 +2802,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210C4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021608);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002258C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021DCC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022710);
 #endif
 
@@ -2972,7 +2814,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022710);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010CAC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210E4);
 #endif
 
@@ -2980,46 +2822,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210E4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00023164);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210EC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000210FC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021110);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021124);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021138);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002114C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021160);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021168);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021170);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021184);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002119C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000211BC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E180);
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010268);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E364);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EB50);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E6A0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -3065,32 +2869,12 @@ void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FA5C);
-#endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FC00);
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FC10_v150);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FE54);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E8B8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EAD0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F778);
 #endif
 
 #if FW_VERSION >= 282
@@ -3181,11 +2965,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000109CC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010C10);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010C74);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EDCC);
 #endif
 
@@ -3227,7 +3011,7 @@ Str_00011150::~Str_00011150() {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -3244,9 +3028,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001130C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FF78);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p) : ptr(p) {
     AddRef();
 }
@@ -3263,7 +3045,7 @@ template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::oper
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
     s32 newLen = this->len + n;
@@ -3278,9 +3060,7 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     this->len = newLen;
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 282
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p) : ptr(p) {
     AddRef();
 }
@@ -3303,9 +3083,7 @@ VStr &VStr::operator=(const VStr &o) {
     }
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011554);
 #endif
 
@@ -3317,7 +3095,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011F64);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001166C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
@@ -3329,7 +3107,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011738);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011770);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 Class_000226D0::~Class_000226D0() {
     func_0000F480((SdSaveParam *)(this));
 }
@@ -3348,7 +3126,7 @@ void func_00011834(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_00011834(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
@@ -3356,15 +3134,7 @@ void func_00011834(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
-void func_00011834(SdSaveParam *arg0) {
-    arg0->unkA44 = 0;
-    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
-    func_0001186C((SdSaveEntry *) arg0);
-}
-#endif
-
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001186C);
 #endif
 
@@ -3376,7 +3146,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000118F4);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001195C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0000F480(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -3386,23 +3156,7 @@ void func_0000F480(SdSaveParam *arg0) {
         arg0->unkA34 = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 102
-void func_0000F480(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA44;
-    if (temp_v0 != 0) {
-        func_0001646C(temp_v0);
-        arg0->unkA44 = 0;
-    }
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FA3C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F4BC);
 #endif
 
@@ -3410,7 +3164,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F4BC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000104BC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F54C);
 #endif
 
@@ -3424,13 +3178,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000118BC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001196C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000119D4);
-#endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000119F0);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000F644(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -3440,20 +3192,6 @@ void func_0000F644(SdSaveParam *arg0) {
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-void func_0000F644(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA30;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        ((SpSaveA40 *)arg0)->unkA30 = 0;
-        arg0->unkA34 = 0;
-        arg0->unkA38 = 0;
     }
 }
 #endif
@@ -3472,7 +3210,7 @@ void func_00011AA0(struct Unk_func_00011AA0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011AE4);
 #endif
 

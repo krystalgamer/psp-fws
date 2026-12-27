@@ -923,3 +923,4 @@ _ZN16Class_000212C0_2D0Ev = 0x00010C40; // type:func
 _ZN14Class_00021CA0D2Ev = 0x000003B8; // type:func
 _ZN14Class_00021CA0D1Ev = 0x00000498; // type:func
 _ZN14Class_00021CA0D0Ev = 0x00000578; // type:func
+D_00020738 = 0x00021C70;
