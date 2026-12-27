@@ -149,7 +149,102 @@ s32 sceRtcSynchronize(void) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSynchronize);
 #endif
 
+#if FW_VERSION < 260
+s32 sceRtcSetCurrentTick(const u64 *tick) {
+    u8 pad[8];
+    u8 securePad[8];
+    u32 clock;
+    s32 intr;
+    s32 ret;
+    u64 sysTime;
+    u64 val;
+    u32 oldK1;
+
+    if (tick == NULL) {
+        return 0x80000103;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)tick < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceKernelPowerLock(0);
+    intr = sceKernelCpuSuspendIntr();
+    sysTime = sceKernelGetSystemTimeWide();
+    g_rtc.sysTimeAtSync = sysTime;
+    g_rtc.tickOffset = *tick - sysTime;
+    if (g_rtc.secureTickValid != 0) {
+        g_rtc.secureBaseTick += g_rtc.clockUs;
+    }
+    g_rtc.clockUs = 0;
+    g_rtc.baseTick = *tick;
+    g_rtc.tickValid = 1;
+    sceKernelCpuResumeIntr(intr);
+
+    /* restart the syscon clock at 0 and keep the time it had counted */
+    sceSysconReadClock(&clock);
+    ret = sceSysconWriteClock(0);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+    g_rtc.clockAdjust += clock;
+    sceSysconWriteScratchPad(8, &g_rtc.clockAdjust, 4);
+
+    ret = sceSysconReadScratchPad(0x10, pad, 8);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+    val = *tick >> 19;
+    pad[0] = val;
+    pad[1] = val >> 8;
+    pad[2] = val >> 16;
+    pad[3] = val >> 24;
+    pad[4] = val >> 32;
+    ret = sceSysconWriteScratchPad(0x10, pad, 8);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+
+    if (g_rtc.secureTickValid != 0) {
+        ret = sceSysconReadScratchPad(0x18, securePad, 8);
+        if (ret < 0) {
+            sceKernelPowerUnlock(0);
+            setK1(oldK1);
+            return ret;
+        }
+        val = g_rtc.secureBaseTick >> 19;
+        securePad[0] = val;
+        securePad[1] = val >> 8;
+        securePad[2] = val >> 16;
+        securePad[3] = val >> 24;
+        securePad[4] = val >> 32;
+        ret = sceSysconWriteScratchPad(0x18, securePad, 8);
+        if (ret < 0) {
+            sceKernelPowerUnlock(0);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+
+    ret = sceRtcSetAlarmTick(&g_rtc.alarmTick);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        setK1(oldK1);
+        return ret;
+    }
+    sceKernelPowerUnlock(0);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetCurrentTick);
+#endif
 
 #if FW_VERSION == 100
 s32 sceRtcSetCurrentSecureTick(const u64 *tick) {
