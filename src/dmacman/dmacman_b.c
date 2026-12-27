@@ -369,8 +369,3 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman_b", _sceKernelDmaInterrupt);
-
-INCLUDE_ASM("nonmatchings/dmacman_b", _sceKernelDmaSchedule);
-#endif
