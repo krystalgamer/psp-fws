@@ -114,3 +114,4 @@ func_00002C9C = 0x00001D6C; // type:func rom:0x1DEC
 func_00002CC0 = 0x00001D90; // type:func rom:0x1E10
 func_00002CF8 = 0x00001DC8; // type:func rom:0x1E48
 // shared names (tools/add_version.py) end
+D_0000213C = 0x00002BEC;

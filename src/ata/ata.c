@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102]: -O2 -frename-registers -gstabs */
+/* cflags[100,102,103]: -O2 -frename-registers -gstabs */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "ata_decls.h"
@@ -514,7 +514,7 @@ s32 sceAtaWaitBusBusy2(void) {
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy2);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceAtaSelectDevice(s8 dev) {
     s32 ret;
 

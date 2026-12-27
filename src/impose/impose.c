@@ -277,134 +277,7 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeSetStatus);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00000750);
-#endif
 
-#if FW_VERSION == 103
-s32 func_00000840(s32 param, s32 value)
-{
-    s32 ret = 0;
-    s32 max;
-
-    switch (param) {
-    case 1:
-        if ((u32)value >= 31) {
-            ret = 0x800001FE;
-            break;
-        }
-        max = (G_IMPOSE->unk28 != 0) ? 20 : 30;
-        G_IMPOSE->unk1C = value;
-        if (max < value)
-            G_IMPOSE->unk1C = max;
-        if (G_IMPOSE->unk58 & 2) {
-            G_IMPOSE->unk58 |= 0x2000;
-            G_IMPOSE->unkA4 = 0;
-        }
-        func_00000000(4);
-        func_000025F0(3);
-        break;
-    case 2:
-        if ((u32)value >= 5) {
-            ret = 0x800001FE;
-            break;
-        }
-        if (value == 4) {
-            if ((u32)G_IMPOSE->brightLevel >= 4) {
-                if (G_IMPOSE->unk44 != 0)
-                    G_IMPOSE->brightLevel = 3;
-                else
-                    G_IMPOSE->brightLevel = 2;
-            }
-            G_IMPOSE->brightness = 0;
-            sceDisplaySetBrightness(0, 0);
-        } else {
-            G_IMPOSE->unk84 = 1;
-            G_IMPOSE->brightLevel = value;
-            G_IMPOSE->brightness = 0;
-            func_00000120(0);
-        }
-        func_000025F0(7);
-        break;
-    case 4:
-        if ((u32)value >= 5) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk2C = value;
-        func_00000000(0x40);
-        func_000025F0(6);
-        break;
-    case 8:
-        if ((u32)value >= 2) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk20 = value;
-        G_IMPOSE->unk70 |= 9;
-        func_00000000(4);
-        func_000025F0(4);
-        break;
-    case 0x10:
-        if ((u32)value >= 2) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk28 = value;
-        if (value != 0 && G_IMPOSE->unk1C >= 21) {
-            G_IMPOSE->unk1C = 20;
-            G_IMPOSE->unk70 |= 1;
-        }
-        G_IMPOSE->unk70 |= 0x10;
-        func_00000000(4);
-        break;
-    case 0x20:
-        if ((u32)value >= 2) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk38 = value;
-        G_IMPOSE->unk70 |= 0x20;
-        break;
-    case 0x40:
-        if ((u32)value >= 3) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk3C = value;
-        G_IMPOSE->unk70 |= 0x40;
-        break;
-    case 0x80:
-        if ((u32)value >= 2) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk18 = value;
-        G_IMPOSE->unk70 |= 0x80;
-        break;
-    case 0x100:
-        if ((u32)value >= 901) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk50 = value;
-        func_00002208(1, 1);
-        break;
-    case 0x200:
-        if ((u32)value >= 601) {
-            ret = 0x800001FE;
-            break;
-        }
-        G_IMPOSE->unk54 = value;
-        func_00002208(2, 1);
-        break;
-    default:
-        ret = 0x80000107;
-        break;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
 s32 func_00000840(s32 param, s32 value)
 {
     s32 ret = 0;
@@ -527,9 +400,7 @@ s32 func_00000840(s32 param, s32 value)
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
 #endif
 
@@ -2535,7 +2406,7 @@ void func_00002160(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00002288);
+INCLUDE_ASM("nonmatchings/impose", func_00001E78);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2659,11 +2530,7 @@ void func_00001E78(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00002208);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00001EC0);
 #endif
 

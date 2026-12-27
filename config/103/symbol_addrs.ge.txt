@@ -81,3 +81,5 @@ sceKernelEnableIntr = 0x00002B0C; // type:func
 sceKernelCreateEventFlag = 0x00002B54; // type:func
 sceKernelRegisterSysEventHandler = 0x00002B8C; // type:func
 D_00002D94 = 0x00002FFC;
+D_00002DF0 = 0x00003060;
+D_00004098 = 0x00004308;

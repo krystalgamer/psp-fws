@@ -597,7 +597,7 @@ extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
 extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern PfGeometry *D_0001B084; /* geometry of the mounted medium, D_0001BC94 aligned to 4 */
 extern PfDrive *D_0001B088[2];
 #else
@@ -669,7 +669,7 @@ extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 extern char D_00019978[0x40]; /* its device name */
 extern char D_000199B8[0x40]; /* its description */
 extern SceIoDeviceFunction D_000199F8; /* its functions */
@@ -741,7 +741,7 @@ void func_000004B8(void);
 s32 func_0000058C(FatmsPrivate *priv);
 M2C_UNK func_00000CE4();
 M2C_UNK func_00000E00();
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence);
 #else
 M2C_UNK func_00000EF8();
@@ -752,7 +752,7 @@ s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);
 #else
 s32 func_00001FA4(s32);
@@ -784,7 +784,7 @@ s32 func_000039E8(void);
 s32 func_00003A34(s32 unit, s32 stat);
 s32 func_00003A50(s32 unit, s32 arg);
 s32 func_00003CD8(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000041D0(void);
 #endif
 s32 func_00004544(s32 unit); /* close the block device */
@@ -810,7 +810,7 @@ s32 func_00004D24(s32 a0, s32 a1, s32 a2);
 s32 func_00004DAC(s32 a0, s32 a1);
 s32 func_00004E68(s8 *arg0);
 s32 func_00004F40(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00004FAC(void);
 #endif
 s32 func_00004FD4(s32 a0, s32 a1, s32 a2);
@@ -849,7 +849,7 @@ s32 func_00006960(void);
 s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
 void func_000072F0(PfDirCursor *cur);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done);
 #endif
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
@@ -911,14 +911,14 @@ s32 func_0000A8F8(s32);
 void func_0000A90C(u8 *buf, s32 len);
 s32 func_0000A99C(PfDirCursor *cur);
 s32 func_0000AAC4(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_0000AB38(PfGeometry *g, PfVolume *vol);
 #endif
 s32 func_0000ABF8(PfFile *fp);
 s32 func_0000ACF8(void);
 s32 func_0000AD4C(void);
 s32 func_0000AE30(); /* 1.00: (const char *path) select the drive/dir of a path */
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000AFD0(u32 *outSec);
 #endif
 s32 func_0000B1D8(PfFile *file, s32 openFlag);
@@ -949,7 +949,7 @@ s32 func_0000BBAC(const char *a, const char *b);
 void func_0000BC38(s32 a0, const char *path);
 void func_0000BC84(void);
 s32 func_0000BCF0(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffset);
 #endif
 u32 func_0000C03C(u32 x);
@@ -986,7 +986,7 @@ void func_0000FD04(PfFile *fp);
 PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 s32 func_00010238(char *path, s32 attr_i, s32 rec_i);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00010A64(PfDirCursor *cur);
 #else
 s32 func_00010A64(s32);
@@ -999,7 +999,7 @@ void func_000117FC(char *dst, const char *entry);
 s32 func_000118E4(const char *s);
 s32 func_00012280(void);
 void func_000122FC(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00012480(const char *path);
 #else
 s32 func_00012480(s32);

@@ -127,7 +127,9 @@ s32 func_00000214(char **path)
         return func_00000AD0(path);
     return func_00000C18(path);
 }
+#endif
 
+#if FW_VERSION < 151
 typedef struct {
     void *path;
     void *buf;
@@ -156,7 +158,9 @@ typedef struct {
 extern char D_00003164[];
 extern SceBtcnfEntry100 D_00003364;
 extern u32 D_00003050;
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000280(SceLoadExecBoot100 *param, SceBtcnfEntry100 *info) {
     u32 next_addr = 0;
     char *p;
@@ -297,12 +301,16 @@ s32 func_000005F0(SceBtcnfEntry100 *info, const char *key, char *out1, char *out
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 151
 extern char D_00003370[];
 extern char D_00003064[];
 s32 func_00000280(SceLoadExecBoot100 *ctx, SceBtcnfEntry100 *file);
 s32 func_000005F0(SceBtcnfEntry100 *file, const char *name, char *conf, char *path);
+#endif
 
+#if FW_VERSION < 150
 s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
 {
     char *file[4];
@@ -374,7 +382,7 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000B0C);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000BD8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern u32 D_00003040;
 typedef struct {
     char *path;
@@ -417,15 +425,19 @@ close:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002974);
+#endif
 
+#if FW_VERSION < 151
 extern const char D_00002974[];
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000A68(void)
 {
     s32 ret = sceIoAssign(D_00002974, "lflash0:0,0", "flashfat0:", 0, NULL, 0);
@@ -438,11 +450,15 @@ s32 func_00000A68(void)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 151
 extern s32 D_0000305C;
 extern u32 D_00003044;
 extern char D_00003470[];
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000C18(LoadExecFile *f)
 {
     s32 fd;
@@ -518,7 +534,7 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000D28);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/loadexec", D_00002C60);
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002974);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002C68);
 
@@ -694,14 +710,16 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001014);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000FCC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern char D_00002AF4[];
 extern char D_00002B00[];
 extern char D_00002B18[];
 extern char D_00002B48[];
 extern char D_00002B54[];
 extern char D_00002B88[];
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000DAC(void)
 {
     struct {
@@ -750,7 +768,9 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002B48);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B54);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B88);
+#endif
 
+#if FW_VERSION < 151
 typedef struct {
     u32 size;
     u32 unk4;
@@ -929,11 +949,14 @@ s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a);
 
 
 /* 1.02: LoadExecBody only copies its strings; everything else happens here */
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000EB0(u32 apiType, LoadExecOpt *opt, u32 bufSize, void *bufOrPath, u32 unk10) {
     SceMemBlockInfo100 info;
     s32 mpid;
@@ -1370,7 +1393,7 @@ do_exec:
 #define LOADEXEC_BODY func_00001350
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 #define LOADEXEC_BODY func_00001568
 #endif
 
@@ -1538,10 +1561,12 @@ INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_D1FB50DC);
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_2AC9954B);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern u8 D_00002E60[];
 extern u8 D_00002E74[];
+#endif
 
+#if FW_VERSION < 150
 s32 LoadExecForKernel_2AC9954B(s32 unused)
 {
     struct {
@@ -1598,8 +1623,14 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002EA4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002DC4);
+#endif
 
+#if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002DC8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E74);
 #endif
 
 #if FW_VERSION < 152
@@ -1811,13 +1842,13 @@ s32 sceKernelLoadExecVSHDiscDebug(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void sceKernelLoadExecBufferVSHUsbWlan(s32 arg0, s32 arg1, s32 arg2) {
     func_00001B64(0x130, arg0, arg1, arg2, 0x10000);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void sceKernelLoadExecBufferVSHUsbWlan(s32 arg0, s32 arg1, s32 arg2) {
     func_00001D6C(0x130, arg0, arg1, arg2, 0x10000);
 }
@@ -1977,13 +2008,13 @@ s32 sceKernelExitVSHVSH(LoadExecOpt *opt)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
     func_00001B64(0x100, arg0, arg1, arg2, 0x10000);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
     func_00001D6C(0x100, arg0, arg1, arg2, 0x10000);
 }
@@ -2018,9 +2049,11 @@ s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 extern u8 D_00002E48[];
+#endif
 
+#if FW_VERSION < 150
 void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
 {
     struct {
@@ -2121,9 +2154,15 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002E24);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002F20);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002E54);
 #endif
 
@@ -2339,9 +2378,15 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001934);
 INCLUDE_ASM("nonmatchings/loadexec", func_00001D6C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/loadexec", func_00001A1C);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/loadexec", func_0000162C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", func_00001934);
 #endif
 
@@ -2363,9 +2408,15 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00002284);
 INCLUDE_ASM("nonmatchings/loadexec", func_000022D8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/loadexec", func_00001D6C);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/loadexec", func_00001B64);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", func_00001FF0);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00002138);

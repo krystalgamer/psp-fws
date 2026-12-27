@@ -30,7 +30,7 @@ static inline s32 codecWriteReg(u8 *buf, s32 reg, s32 val) {
     return ret;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 /* the same write with one exit per case */
 static inline s32 codecWriteRegCased(u8 *buf, s32 reg, s32 val) {
     s32 ret;
@@ -93,9 +93,7 @@ s32 func_00000000(s32 hp, s32 sp) {
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/codec", func_00000000);
-#endif
 
-#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/codec", func_0000004C);
 #endif
 
@@ -232,7 +230,9 @@ s32 sceCodecSetHeadphoneVolume(s32 vol) {
     sceKernelSignalSema(D_00001280.sema, 1);
     return ret;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceCodecSetHeadphoneVolume(s32 vol) {
     s32 ret;
     u8 buf[2];
@@ -256,7 +256,9 @@ s32 sceCodecSetHeadphoneVolume(s32 vol) {
     sceKernelSignalSema(D_00001280.sema, 1);
     return ret;
 }
-#elif FW_VERSION != 271
+#endif
+
+#if (FW_VERSION >= 152 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetHeadphoneVolume);
 #endif
 
@@ -291,7 +293,7 @@ s32 sceCodecSetSpeakerVolume(s32 vol) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceCodecSetSpeakerVolume(s32 vol) {
     s32 ret;
     u8 buf[2];
@@ -317,7 +319,7 @@ s32 sceCodecSetSpeakerVolume(s32 vol) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+#if (FW_VERSION >= 152 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetSpeakerVolume);
 #endif
 
@@ -329,7 +331,6 @@ s32 sceCodecOutputDisable(void) {
 }
 #endif
 
-#if FW_VERSION != 271
 #if FW_VERSION < 260
 s32 sceCodecSetFrequency(s32 freq) {
     s32 ret;
@@ -355,9 +356,10 @@ s32 sceCodecSetFrequency(s32 freq) {
     sceKernelSignalSema(D_00001280.sema, 1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/codec", sceCodecSetFrequency);
 #endif
+
+#if FW_VERSION == 260 || FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/codec", sceCodecSetFrequency);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -388,11 +390,11 @@ s32 sceCodecInputEnable(void) {
     sceKernelSignalSema(D_00001280.sema, 1);
     return 0;
 }
-#elif (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
+
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_3064C53D);
 #endif
 
@@ -794,7 +796,6 @@ INCLUDE_RODATA("nonmatchings/codec", D_00001238);
 INCLUDE_ASM("nonmatchings/codec", func_00000B70);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 #if FW_VERSION == 100
 s32 func_00000924(s32 hp, s32 sp, s32 in, s32 init) {
     u8 buf[2];
@@ -879,12 +880,11 @@ out:
     D_00001280.unk5A = state;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/codec", func_00000924);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/codec", func_00000924);
+
 INCLUDE_ASM("nonmatchings/codec", func_00000EC4);
 #endif
 

@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103]: -O2 -frename-registers -gstabs */
+/* cflags[100,102,103,150]: -O2 -frename-registers -gstabs */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
@@ -973,7 +973,7 @@ void func_000016A4(AtracCtx *ctx, int codec)
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000016A4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 extern Guid D_000038A4;
 unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size);
 #endif
@@ -1402,9 +1402,7 @@ u32 func_000021E4(SceAtracCtx *arg0) {
         var_a0 = 0x400;
     }
     return (u32) arg0->dataOffset % var_a0; }
-#endif
 
-#if FW_VERSION < 150
 int func_00002218(AtracInfo *info) {
     int ret = 0;
     unsigned int frameSize = 0x800;
@@ -1424,7 +1422,7 @@ int func_00002218(AtracInfo *info) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002218);
 #endif
 
@@ -1577,7 +1575,7 @@ int func_00002390(AtracInfo *info, unsigned char *buf, unsigned int bufSize, uns
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002390);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g)
 {
 	int ret;
@@ -1595,7 +1593,7 @@ int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned in
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000024A0);
 #endif
 

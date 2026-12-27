@@ -930,7 +930,7 @@ void func_00000F4C(void);
 s32 func_00000F78(u32 args, void *argp);
 s32 func_00001024(s32 a, s32 b);
 void func_00001104(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 void func_0000113C(void);
 #endif
 void func_00001158(void);
@@ -1114,14 +1114,14 @@ s32 func_00005F74(s32 a, s32 event);
 s32 func_00005FF8(s32 count, s32 status, void *arg);
 s32 func_0000602C(void);
 s32 func_00006034(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 void func_000060E0(s32 arg0);
 #endif
 s32 func_000060FC(void);
 s32 func_00006164(void);
 s32 func_00006174(void);
 s32 func_000062D8(void);
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 void func_000062D8_h(DmUmdCheckFunc func);
 #endif
 void func_000062E4(void);
@@ -1241,7 +1241,7 @@ void sce_paf_private_mtrim(void);
 void sce_paf_private_mtrim2(void);
 int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 M2C_UNK sce_paf_private_sinf();
 #endif
 int sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);

@@ -102,7 +102,7 @@ s32 func_00018570(s8 drive) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* mkdir: creates the directory, writes its "." and ".." entries, then enters it in the parent */
 #endif
 

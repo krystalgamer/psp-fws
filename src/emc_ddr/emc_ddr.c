@@ -70,7 +70,7 @@ INCLUDE_ASM("nonmatchings/emc_ddr", sceDdr_driver_6955346C);
 
 INCLUDE_ASM("nonmatchings/emc_ddr", func_00000480);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceDdrChangePllClock(s32 mode) {
     s32 intr;
     s32 cur;

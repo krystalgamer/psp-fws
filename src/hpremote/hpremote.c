@@ -588,7 +588,7 @@ void func_00000B40(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -1159,7 +1159,7 @@ s32 func_00001418(u8 *data, s32 len) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 s32 func_00001658(u8 *buf, s32 len, s32 wait) {
     s32 r;
     s32 count;

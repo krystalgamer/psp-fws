@@ -78,6 +78,7 @@ static inline s32 ctz32(u32 v) {
     __asm__ __volatile__("bitrev %0, %1\n\tclz %0, %0" : "=r"(r) : "r"(v));
     return r;
 }
+
 s32 _sceKernelDmaSchedule(void) {
     u32 avail[2];
     s32 dmac, ch;

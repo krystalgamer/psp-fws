@@ -474,7 +474,7 @@ s32 func_00005838(s32 n) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 struct BmpHeader {
     u16 bfType;
     u32 bfSize;
@@ -544,7 +544,7 @@ s32 func_00005874(s32 path, s32 width, s32 height, const u8 *src) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
 #endif
 
@@ -669,7 +669,7 @@ s32 func_00005DFC(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00005E08(s32 arg0) {
     if (arg0 != D_00008A00) {
         PhiPostSystemEvent(0x401, arg0, D_00008A00);
@@ -678,10 +678,6 @@ s32 func_00005E08(s32 arg0) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005E08);
 #endif
 
 #if FW_VERSION == 100

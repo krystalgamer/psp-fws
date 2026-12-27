@@ -1,5 +1,5 @@
-/* cflags[102,103]: -O2 -frename-registers */
-/* cflags[100,150,152,201,250,260]: -O2 -frename-registers -fno-gcse */
+/* cflags[102,103,150]: -O2 -frename-registers */
+/* cflags[100,152,201,250,260]: -O2 -frename-registers -fno-gcse */
 #include "common.h"
 #include "k1.h"
 #include "audiocodec_decls.h"
@@ -222,10 +222,12 @@ s32 func_000008B4(u32 *buf, s32 type) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00000A58(s32 a, s32 b);
 s32 func_00000AAC(s32 a, s32 b);
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
     s32 x;
     u32 v;
@@ -258,9 +260,7 @@ s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
 end:
     return w;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000A58(s32 a, s32 b) {
     s32 ret = 0;
 

@@ -98,7 +98,9 @@ s32 func_000001C0(s32 ev) {
     }
     return 0;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000001C0(s32 ev) {
     switch (ev) {
     case 0x400:
@@ -131,7 +133,9 @@ s32 func_000001C0(s32 ev) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
 #endif
 
@@ -255,22 +259,31 @@ static inline u32 ctrlSetGp(u32 gp) {
 extern s32 func_00001270();
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_000003D4(u8 *pkt) {
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000418(u8 *pkt) {
 #endif
+
+#if FW_VERSION < 150
     u32 cmd = pkt[0xC];
     u32 oldButtons = D_00001D70.buttons;
     u32 buttons;
     u8 lx, ly;
     u32 diff;
+#endif
+
 #if FW_VERSION == 100
     u32 idleMask;
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
     u32 changed, held;
 #endif
+
+#if FW_VERSION < 150
     u32 oldGp;
     s32 i;
 
@@ -312,6 +325,7 @@ s32 func_00000418(u8 *pkt) {
     D_00001D70.ly = ly;
     func_00000804(buttons, lx, ly);
     diff = buttons ^ oldButtons;
+
 #if FW_VERSION == 100
     idleMask = (buttons & 0x20000) ? D_00001D70.unkA38 : D_00001D70.unkA34;
     if (diff & idleMask) {
@@ -328,6 +342,7 @@ s32 func_00000418(u8 *pkt) {
 #endif
         sceKernelPowerTick(0);
     }
+
     oldGp = ctrlGetGp();
     for (i = 0; i < 4; i++) {
         if ((diff & D_00001D70.specCb[i].mask) && D_00001D70.specCb[i].cb != NULL) {
@@ -698,7 +713,7 @@ s32 sceCtrlGetButtonIntercept(u32 mask) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetButtonIntercept);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceCtrlSetRapidFire(u32 idx, u32 uiMask, u32 uiTrigger, u32 uiTarget, u32 uiDelay, u32 uiMake, u32 uiBreak) {
     u32 k1;
     s32 intr;

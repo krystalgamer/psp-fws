@@ -9,7 +9,7 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
 /* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef();
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 struct RbNode_00001A74 {
     RbNode_00001A74 *parent;
     RbNode_00001A74 *left;

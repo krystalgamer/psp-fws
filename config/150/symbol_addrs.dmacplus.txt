@@ -103,3 +103,4 @@ func_00002148 = 0x000020F4; // type:func rom:0x2174
 func_00002198 = 0x000021B8; // type:func rom:0x2238
 func_00002250 = 0x000021FC; // type:func rom:0x227C
 // shared names (tools/add_version.py) end
+D_00003FAC = 0x00003FEC;

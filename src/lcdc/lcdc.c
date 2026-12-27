@@ -45,7 +45,7 @@ typedef struct {
 } SceLcdc100;
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceLcdcResume(void) {
     SceLcdc100 *p = (SceLcdc100 *)&D_00000C70;
 
@@ -465,7 +465,7 @@ float sceLcdcGetPixelClockFreq(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetPixelClockFreq);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 static inline float lcdc_get_pclk(void) {
     float r;
 
@@ -489,7 +489,7 @@ static inline float lcdc_get_pclk(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 static inline float lcdc_get_pclk(void) {
     float r;
 

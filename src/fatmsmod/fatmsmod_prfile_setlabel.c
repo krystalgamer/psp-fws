@@ -4,7 +4,7 @@
 
 /* own object (1.00): its strings are not shared with the objects around it (the prx has 66 GCC idents) */
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* sets the volume label: checks the name, then writes the entry over the old label or into the first free one (FAT32: extends the root directory) */
 #endif
 

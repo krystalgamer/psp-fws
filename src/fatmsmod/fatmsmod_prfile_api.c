@@ -9,7 +9,7 @@
 /* own object from here on: func_00007BB0 (fatmsmod_prfile.c) is not known to be a pure function in func_0000C3C0, and
    its "\\" literal is not shared with the objects around it (the 1.00 prx has 66 GCC idents) */
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* counts the used and free slots of the root directory: FAT32 gives the number of deleted and never-used entries plus the
    room the free clusters can still add, FAT16 only the free entries of the fixed root directory */
 
@@ -137,7 +137,7 @@ s32 func_0000C3C0(u32 *count) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000C3C0);
 #endif
 
@@ -363,7 +363,7 @@ s32 func_0000CC88(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* Formats a drive: the driver formats the medium, then the FATs, the root directory and FSInfo are written. */
 #endif
 
@@ -808,7 +808,7 @@ s32 func_0000E5E8(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000E5F8(const char *path) {
     char pathBuf[0x110];
     u32 cluster;
@@ -973,7 +973,7 @@ s32 func_0000E5F8(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000E5F8);
 #endif
 
@@ -1440,7 +1440,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001C468);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001C594);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 PfFile *func_0000F95C(const char *path, const char *mode) {
     char buf[0x104];
     s32 flags = 0;
@@ -1592,7 +1592,7 @@ after_open:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F95C);
 #endif
 
@@ -1662,7 +1662,7 @@ s32 func_0000FE34(PfDirCursor *cur) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 curCl;
     u32 got;
@@ -1783,7 +1783,7 @@ u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000FF1C);
 #endif
 
@@ -1831,7 +1831,7 @@ void func_0001EE2C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00011430(const char *pat, const char *str, s32 arg2){
     s8 mode = (s8)arg2;
     s32 matched = 0;
@@ -1962,7 +1962,7 @@ s32 func_00011430(const char *pat, const char *str, s32 arg2){
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011430);
 #endif
 
@@ -1978,7 +1978,7 @@ void func_0001F448(s32 arg0, s32 arg1, s8 arg2) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000117FC(char *dst, const char *entry) {
     s32 i;
     s32 spaceStart = -1;
@@ -2008,7 +2008,7 @@ void func_000117FC(char *dst, const char *entry) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_000117FC);
 #endif
 
@@ -2047,7 +2047,7 @@ void func_0001F5E8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
     s32 i;
     u32 newPos;
@@ -2122,7 +2122,7 @@ s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 #endif
 
@@ -2130,7 +2130,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011AB4);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00012480(const char *path) {
     u8 flagsBuf[0x10];
     char pathBuf[0x110];
@@ -2218,7 +2218,7 @@ s32 func_00012480(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012480);
 #endif
 
@@ -2261,7 +2261,7 @@ s32 func_00012710(s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00012788(void) {
     char shortName[0x10];
     char *name;
@@ -2329,7 +2329,7 @@ s32 func_00012788(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012788);
 #endif
 
@@ -2345,7 +2345,7 @@ void func_00020DC8(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00012964(char *oldPath, char *newPath) {
     u8 kind;
     char savedShort[0x10];
@@ -2634,7 +2634,7 @@ s32 func_00012964(char *oldPath, char *newPath) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012964);
 #endif
 
@@ -2747,7 +2747,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_0001AEEC);
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_0001AFEC);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
     func_0000A128();
     if (st->drive != (s8)D_000193F8) {
@@ -2863,7 +2863,7 @@ s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00013EE0);
 #endif
 

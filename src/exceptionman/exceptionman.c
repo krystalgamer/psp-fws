@@ -9,9 +9,11 @@
 #include "common.h"
 #include "exceptionman_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 extern char excVecEnd[];
+#endif
 
+#if FW_VERSION < 150
 s32 module_bootstart(void) {
     s32 intr = func_00000A80();
     s32 i;
@@ -45,9 +47,7 @@ s32 module_bootstart(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/exceptionman", module_bootstart);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
 
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
@@ -55,12 +55,28 @@ INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandle
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseExceptionHandler);
 
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseDefaultExceptionHandler);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000414);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/exceptionman", func_00000470);
+#endif
+
+#if FW_VERSION == 152
 SceExceptionHandler *func_000004F0(void)
+{
+    SceExceptionHandler *ex = ExcepManCB.curPool;
+    if (ex != NULL)
+        ExcepManCB.curPool = ex->next;
+    return ex;
+}
+#endif
+
+#if FW_VERSION == 150
+SceExceptionHandler *func_000004AC(void)
 {
     SceExceptionHandler *ex = ExcepManCB.curPool;
     if (ex != NULL)
@@ -73,8 +89,16 @@ SceExceptionHandler *func_000004F0(void)
 INCLUDE_ASM("nonmatchings/exceptionman", func_000004F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 void func_00000514(SceExceptionHandler *ex)
+{
+    ex->next = ExcepManCB.curPool;
+    ExcepManCB.curPool = ex;
+}
+#endif
+
+#if FW_VERSION == 150
+void func_00000570(SceExceptionHandler *ex)
 {
     ex->next = ExcepManCB.curPool;
     ExcepManCB.curPool = ex;
@@ -85,8 +109,25 @@ void func_00000514(SceExceptionHandler *ex)
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000514);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_0000052C);
+#endif
+
+#if FW_VERSION == 150
+void func_000004E8(void) {
+    SceExceptions *cb = &ExcepManCB;
+    SceExceptionHandler *pool;
+    s32 i;
+    SceExceptionHandler *ex;
+
+    pool = cb->curPool = cb->pool;
+    ex = pool;
+    for (i = 0; i < 31; i++) {
+        ex->next = ex + 1;
+        ex++;
+    }
+    pool[31].next = NULL;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -116,8 +157,7 @@ void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
-#if FW_VERSION < 282
+#if FW_VERSION < 150
 s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func) {
     s32 intr = func_00000A80();
     SceExceptionHandler *ex;
@@ -157,11 +197,7 @@ found:
     func_00000AAC(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
-#endif
 
-#if FW_VERSION < 282
 s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
     s32 intr = func_00000A80();
     SceExceptions *cb;
@@ -181,11 +217,7 @@ s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
     func_00000AAC(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
-#endif
 
-#if FW_VERSION < 282
 s32 sceKernelReleaseExceptionHandler(s32 n, SceExceptionHandler *func) {
     s32 intr = func_00000A80();
     SceExceptionHandler *prev;
@@ -229,12 +261,7 @@ notfound:
     func_00000AAC(intr);
     return 0x80020033;
 }
-#else
-INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseExceptionHandler);
-#endif
-#endif
 
-#if FW_VERSION < 150
 s32 sceKernelGetActiveDefaultExceptionHandler(void)
 {
     if ((void *)ExcepManCB.defaultHdlr != (void *)func_000006F8)
@@ -275,13 +302,7 @@ s32 sceKernelReleaseDefaultExceptionHandler(SceExceptionHandler *func) {
     func_00000AAC(intr);
     return 0x80020033;
 }
-#endif
 
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseDefaultExceptionHandler);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000470);
 #endif
 
@@ -315,8 +336,7 @@ void func_00000570(SceExceptionHandler *ex)
 INCLUDE_ASM("nonmatchings/exceptionman", func_000004D0);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
-#if FW_VERSION < 282
+#if FW_VERSION < 150
 void func_000004E8(void) {
     SceExceptions *cb = &ExcepManCB;
     SceExceptionHandler *pool;
@@ -331,9 +351,10 @@ void func_000004E8(void) {
     }
     pool[31].next = NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/exceptionman", func_000004E8);
 #endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/exceptionman", func_000004E8);
 #endif
 
 #if FW_VERSION == 282

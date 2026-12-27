@@ -308,7 +308,7 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 extern "C" void sceCryptSampleData(void *, float, float, float);
 extern char D_00008A28[], D_00008A40[], D_0000734C[];
 static inline int dm_screen_w() { return 480; }
@@ -409,7 +409,7 @@ s32 func_000024B0(DmJob *job) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 extern char D_00008A74[];
 #endif
 
@@ -544,7 +544,7 @@ s32 func_00002D78(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 extern char D_00008C18[], D_00008C30[], D_00008C4C[], D_00008C70[], D_00008C8C[], D_00008CA4[], D_00008CC4[], D_00008CE0[], D_00008CFC[], D_00008D20[], D_00008D3C[];
 
 struct DmTexSet {
@@ -819,7 +819,7 @@ u8 func_0000449C(u8 state) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
     bool eq = false;
     if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
@@ -1009,7 +1009,7 @@ void func_00004658(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 static inline void setWidgetCameraFlags(paf::PhWidget *w, bool flag1FE, bool flag1FF) {
     w->unk1FE = flag1FE ? 1 : 0;
     w->unk1FF = flag1FF ? 1 : 0;
@@ -1140,6 +1140,6 @@ void func_00004C64(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
 Str_000059C0 D_00008974[3];
 #endif

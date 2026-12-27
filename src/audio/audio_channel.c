@@ -713,7 +713,7 @@ s32 sceAudioSetVolumeOffset(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/audio_channel", func_00001704);
+INCLUDE_ASM("nonmatchings/audio_channel", audioIntrHandler);
 #endif
 
 #if FW_VERSION >= 201

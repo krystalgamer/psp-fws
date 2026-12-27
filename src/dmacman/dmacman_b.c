@@ -174,9 +174,11 @@ void _sceKernelDmaOpStop(SceDmaOp *op)
 #undef DMAC_REGS
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 #define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void _sceKernelDmaOpStop(SceDmaOp *op)
 {
     s32 ch = op->ch % 8;
@@ -239,7 +241,7 @@ static inline SceDmaLLI *kuncached_lli(u32 addr) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 static inline SceDmaLLI *kuncached_lli(u32 addr) {
     return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
 }
