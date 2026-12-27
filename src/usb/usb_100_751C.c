@@ -611,32 +611,9 @@ s32 sceUsbbdUnregister(SceUsbdDriver *drv) {
     return ret;
 }
 
-typedef struct UsbInterface8634 {
-    void *unk0;
-    void *unk4;
-    s32 num;
-} UsbInterface8634;
-
-typedef struct UsbEndpointDesc8634 {
-    u8 bLength;
-    u8 bDescriptorType;
-    u8 bEndpointAddress;
-    u8 bmAttributes;
-    u16 wMaxPacketSize;
-    u8 bInterval;
-    u8 pad7[9];
-} UsbEndpointDesc8634;
-
-typedef struct UsbConfig8634 {
-    u8 *confdesc;
-    UsbInterface8634 *interfaces;
-    void *interdesc;
-    UsbEndpointDesc8634 *endpdesc;
-} UsbConfig8634;
-
 s32 func_00008634(SceUsbdDriver *drv) {
-    UsbConfig8634 *cfg;
-    UsbEndpointDesc8634 *ep;
+    UsbbdDescRef *cfg;
+    UsbbdEndpointDesc *ep;
     s32 i;
 
     if (drv->descriptor == NULL) {
@@ -651,7 +628,7 @@ s32 func_00008634(SceUsbdDriver *drv) {
         return -1;
     }
     cfg = drv->config;
-    if (cfg->confdesc == NULL) {
+    if (cfg->desc == NULL) {
         Kprintf("usbbd ERROR : no configuration descriptor\n");
         return -1;
     }
@@ -659,18 +636,18 @@ s32 func_00008634(SceUsbdDriver *drv) {
         Kprintf("usbbd ERROR : no interface\n");
         return -1;
     }
-    for (i = 0; i < cfg->confdesc[4]; i++) {
-        if (cfg->interfaces[i].num >= 3) {
-            Kprintf("usbbd ERROR : number of alternate settings %d is too many\n", cfg->interfaces[i].num);
+    for (i = 0; i < cfg->desc->bNumInterfaces; i++) {
+        if (cfg->interfaces[i].numSettings >= 3) {
+            Kprintf("usbbd ERROR : number of alternate settings %d is too many\n", cfg->interfaces[i].numSettings);
             return -1;
         }
     }
-    if (cfg->interdesc == NULL) {
+    if (cfg->settings == NULL) {
         Kprintf("usbbd ERROR : no interface descriptor\n");
         return -1;
     }
-    if (cfg->endpdesc != NULL) {
-        for (ep = cfg->endpdesc; ep->bLength != 0; ep++) {
+    if (cfg->endpoints != NULL) {
+        for (ep = cfg->endpoints; ep->bLength != 0; ep++) {
             if (func_000088B0(ep->bEndpointAddress & 0xF, ep->bmAttributes & 3, ep->wMaxPacketSize, 1) != 0) {
                 return -1;
             }
@@ -684,7 +661,7 @@ s32 func_00008634(SceUsbdDriver *drv) {
             return -1;
         }
         cfg = drv->configHi;
-        if (cfg->confdesc == NULL) {
+        if (cfg->desc == NULL) {
             Kprintf("usbbd ERROR : no configuration descriptor for high speed\n");
             return -1;
         }
@@ -692,18 +669,18 @@ s32 func_00008634(SceUsbdDriver *drv) {
             Kprintf("usbbd ERROR : no interface for high speed\n");
             return -1;
         }
-        for (i = 0; i < cfg->confdesc[4]; i++) {
-            if (cfg->interfaces[i].num >= 3) {
-                Kprintf("usbbd ERROR : number of alternate settings for high speed %d is too many\n", cfg->interfaces[i].num);
+        for (i = 0; i < cfg->desc->bNumInterfaces; i++) {
+            if (cfg->interfaces[i].numSettings >= 3) {
+                Kprintf("usbbd ERROR : number of alternate settings for high speed %d is too many\n", cfg->interfaces[i].numSettings);
                 return -1;
             }
         }
-        if (cfg->interdesc == NULL) {
+        if (cfg->settings == NULL) {
             Kprintf("usbbd ERROR : no interface descriptor\n");
             return -1;
         }
-        if (cfg->endpdesc != NULL) {
-            for (ep = cfg->endpdesc; ep->bLength != 0; ep++) {
+        if (cfg->endpoints != NULL) {
+            for (ep = cfg->endpoints; ep->bLength != 0; ep++) {
                 u8 addr = ep->bEndpointAddress;
                 s32 type = ep->bmAttributes & 3;
                 if (func_000088B0(addr & 0xF, type, ep->wMaxPacketSize, 2) != 0) {

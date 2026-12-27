@@ -532,19 +532,19 @@ INCLUDE_ASM("nonmatchings/usb", func_00000AF4);
 
 #if FW_VERSION < 282
 s32 func_00000A38(s32 arg0) {
-    u8 buf[0x30];
+    s32 numStrings[9]; /* per driver */
 
-    if (func_00000C90(arg0, buf) < 0) {
+    if (func_00000C90(arg0, numStrings) < 0) {
         return -1;
     }
-    g_usbbd.unk108 = func_00000EE0(1, buf);
+    g_usbbd.unk108 = func_00000EE0(1, numStrings);
     if (g_usbbd.unk108 == NULL) {
         if (sceKernelDeleteFpl(g_usbbd.unk174) < 0) {
             Kprintf(D_00009550);
         }
     }
     if (g_usbbd.unkFC != NULL) {
-        g_usbbd.unk100 = func_00000EE0(2, buf);
+        g_usbbd.unk100 = func_00000EE0(2, numStrings);
         if (g_usbbd.unk100 == NULL) {
             if (sceKernelDeleteFpl(g_usbbd.unk178) < 0) {
                 Kprintf(D_00009584);
@@ -732,7 +732,185 @@ INCLUDE_ASM("nonmatchings/usb", func_00000C90);
 INCLUDE_ASM("nonmatchings/usb", func_00000B14);
 #endif
 
+#if FW_VERSION < 200
+/* merges the configurations of all started drivers into one (speed 1: full speed, 2: high speed). The interface, alternate
+   setting and endpoint tables of the drivers are copied one after another and their numbers are shifted. */
+UsbbdDescRef *func_00000EE0(s32 speed, s32 *numStrings) {
+    s32 numIf[9]; /* per driver; [8] is the sum of all drivers (the same below) */
+    s32 numAlt[9];
+    s32 numEp[9];
+    void *data;
+    UsbbdDescRef *ref;
+    UsbbdDescRef *cfg;
+    SceUsbdDriver *drv;
+    s32 firstIf;
+    s32 firstEp;
+    s32 firstString;
+    UsbbdConfig *desc;
+    UsbbdInterface *intf0;
+    UsbbdAltSetting *alt0;
+    UsbbdInterface *intf;
+    UsbbdAltSetting *alt;
+    UsbbdAltSetting *srcAlt;
+    UsbbdEndpointDesc *ep;
+    UsbbdEndpointDesc *srcEp;
+    SceUID *fpl;
+    s32 total;
+    s32 size;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 l;
+    s32 fplSize;
+    s32 num;
+    s32 ret;
+
+    data = NULL;
+    i = 0;
+    total = 0;
+    numIf[8] = 0;
+    numAlt[8] = 0;
+    numEp[8] = 0;
+    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+        if (speed == 1) {
+            cfg = drv->config;
+        } else {
+            cfg = drv->configHi;
+        }
+        intf = cfg->interfaces;
+        total += cfg->desc->wTotalLength;
+        numIf[i] = cfg->desc->bNumInterfaces;
+        numAlt[i] = 0;
+        for (j = 0; j < numIf[i]; j++) {
+            numAlt[i] += intf->numSettings;
+            intf++;
+        }
+        numEp[i] = drv->numEndpoints - 1;
+        num = numIf[i];
+        numIf[8] += num;
+        numAlt[8] += numAlt[i];
+        numEp[8] += numEp[i];
+        i++;
+    }
+    /* the merged configuration has one configuration descriptor (9 bytes) instead of one per driver */
+    size = total - i * 9;
+    total = size + 9;
+    /* total already counts every raw descriptor (9 bytes per alternate setting, 7 per endpoint);
+       both parsed tables end with one more entry whose bLength is 0 */
+    fplSize = size + sizeof(UsbbdDescRef) + sizeof(UsbbdConfig);
+    fplSize += numIf[8] * sizeof(UsbbdInterface);
+    fplSize = fplSize + numAlt[8] * (sizeof(UsbbdAltSetting) - 9) + sizeof(UsbbdAltSetting) + numEp[8] * (sizeof(UsbbdEndpointDesc) - 7) + sizeof(UsbbdEndpointDesc);
+    fpl = (speed == 1) ? &g_usbbd.unk178 : &g_usbbd.unk17C;
+    *fpl = sceKernelCreateFpl("SceUsbConfig", 1, 0x100, fplSize, 1, NULL);
+    if (*fpl < 0) {
+        Kprintf("usbbd ERROR : cannot create FPL to EP0 buffer\n");
+        return NULL;
+    }
+    ret = sceKernelTryAllocateFpl(*fpl, &data);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : cannot allocate memory to EP0 buffer\n");
+        if (sceKernelDeleteFpl(*fpl) < 0) {
+            Kprintf("usbbd ERROR : cannot delete FPL for config\n");
+        }
+        return NULL;
+    }
+    ref = data;
+    desc = (UsbbdConfig *)(ref + 1);
+    intf0 = (UsbbdInterface *)(desc + 1);
+    alt0 = (UsbbdAltSetting *)(intf0 + numIf[8]);
+    ref->desc = desc;
+    ref->interfaces = intf0;
+    ref->settings = alt0;
+    intf = intf0;
+    data = alt0 + numAlt[8] + 1;
+    alt = alt0;
+    if (numEp[8] != 0) {
+        ref->endpoints = data;
+        data = (UsbbdEndpointDesc *)data + numEp[8] + 1;
+    } else {
+        ref->endpoints = NULL;
+    }
+    ep = ref->endpoints;
+    if (speed == 1) {
+        func_000005E4(desc, g_usbbd.drivers->config->desc, sizeof(UsbbdConfig));
+    } else {
+        func_000005E4(desc, g_usbbd.drivers->configHi->desc, sizeof(UsbbdConfig));
+    }
+    desc->iConfiguration = 0;
+    desc->bNumInterfaces = numIf[8];
+    desc->bMaxPower = 1;
+    desc->interfaces = intf0;
+    firstIf = 0;
+    desc->wTotalLength = total;
+    firstEp = 0;
+    desc->bmAttributes = 0xC0;
+    firstString = g_usbbd.unk12C;
+    i = 0;
+    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+        if (speed == 1) {
+            cfg = drv->config;
+        } else {
+            cfg = drv->configHi;
+        }
+        func_000005E4(intf, cfg->interfaces, numIf[i] * sizeof(UsbbdInterface));
+        func_000005E4(alt, cfg->settings, numAlt[i] * sizeof(UsbbdAltSetting));
+        if (numEp[i] != 0) {
+            func_000005E4(ep, cfg->endpoints, numEp[i] * sizeof(UsbbdEndpointDesc));
+        }
+        for (j = 0; j < numIf[i]; j++) {
+            intf->settings = alt;
+            srcAlt = cfg->interfaces[j].settings;
+            for (k = 0; k < intf->numSettings; k++) {
+                alt->bInterfaceNumber += firstIf;
+                if (alt->iInterface != 0) {
+                    alt->iInterface += firstString;
+                }
+                if (alt->extraLength != 0) {
+                    alt->extra = data;
+                    func_000005E4(data, srcAlt->extra, alt->extraLength);
+                    data = (u8 *)data + alt->extraLength;
+                }
+                if (alt->bNumEndpoints != 0) {
+                    alt->endpoints = ep;
+                    srcEp = srcAlt->endpoints;
+                    for (l = 0; l < alt->bNumEndpoints; l++) {
+                        if (i != 0) {
+                            s32 epNum = ep->bEndpointAddress & 0xF;
+                            s32 dir = ep->bEndpointAddress & 0x80;
+
+                            ep->bEndpointAddress = dir | (epNum + firstEp);
+                        }
+                        if (ep->extraLength != 0) {
+                            ep->extra = data;
+                            func_000005E4(data, srcEp->extra, ep->extraLength);
+                            data = (u8 *)data + ep->extraLength;
+                        }
+                        ep++;
+                        srcEp++;
+                    }
+                }
+                alt++;
+                srcAlt++;
+            }
+            intf++;
+        }
+        if (drv->configure != NULL) {
+            drv->configure(speed, firstString, intf - numIf[i]);
+        }
+        firstIf += numIf[i];
+        firstEp += numEp[i];
+        firstString += numStrings[i];
+        i++;
+    }
+    alt->bLength = 0;
+    if (numEp[8] != 0) {
+        ep->bLength = 0;
+    }
+    return ref;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00000EE0);
+#endif
 
 #if FW_VERSION < 151
 /* Look for product id pid in the id storage list that starts at leaf 0x41 (header, count, then 0x44-byte entries of an id
@@ -1983,7 +2161,7 @@ INCLUDE_RODATA("nonmatchings/usb", D_00009D20);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdConfig **cfgPtr) {
+s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdDescRef *cfgPtr) {
     u32 rxTotal, txTotal;
     UsbbdConfig *cfg;
     UsbbdInterface *iface;
@@ -1995,7 +2173,7 @@ s32 func_00003490(SceUsbdDriver *drv, u8 *desc, UsbbdConfig **cfgPtr) {
         g_usbbdHw.unk168[0].unk4 = txTotal;
     }
 
-    cfg = *cfgPtr;
+    cfg = cfgPtr->desc;
     iface = cfg->interfaces;
     for (i = 0; i < cfg->bNumInterfaces; i++, iface++) {
         UsbbdAltSetting *alt = iface->settings;

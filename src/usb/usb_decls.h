@@ -49,21 +49,24 @@ typedef struct UsbbdDevDesc0C90 {
     u8 bNumConfigurations;
 } UsbbdDevDesc0C90;
 
+struct UsbbdDescRef;
+struct UsbbdInterface;
 typedef struct SceUsbdDriver {
     const char *name;
     s32 numEndpoints;
     SceUsbdEndpoint *endpoints;
     SceUsbdInterface *interface;
     UsbbdDevDesc0C90 *descriptorHi;
-    void *configHi;
+    struct UsbbdDescRef *configHi;
     UsbbdDevDesc0C90 *descriptor;
-    void *config;
+    struct UsbbdDescRef *config;
     void *stringDescriptor;
     s32 (*processRequest)(s32, s32, SceUsbdDeviceRequest *);
     s32 (*chFunc)(s32, s32, s32);
     s32 (*attach)(s32 speed);
     s32 (*detach)(void);
-    s32 unk34;
+    /* tells the driver where its interfaces are in the merged configuration */
+    void (*configure)(s32 speed, s32 firstString, struct UsbbdInterface *interfaces);
     s32 (*start)(s32, void *);
     s32 (*stop)(s32, void *);
     struct SceUsbdDriver *link;
@@ -95,8 +98,15 @@ typedef struct UsbbdEpRec {
 } UsbbdEpRec;
 
 struct UsbbdConfig;
+struct UsbbdInterface;
+struct UsbbdAltSetting;
+struct UsbbdEndpointDesc;
+/* a parsed configuration: the driver's own tables (SceUsbdDriver.config / configHi) or the merged copy of the bus driver */
 typedef struct UsbbdDescRef {
     struct UsbbdConfig *desc;
+    struct UsbbdInterface *interfaces; /* of every interface, one table */
+    struct UsbbdAltSetting *settings;
+    struct UsbbdEndpointDesc *endpoints;
 } UsbbdDescRef;
 
 /* bus driver state (.data) */
@@ -232,7 +242,10 @@ typedef struct UsbbdConfig {
     u8 bMaxPower;
     u8 pad9[3];
     UsbbdInterface *interfaces;
+    void *extra;
+    s32 extraLength;
 } UsbbdConfig;
+typedef char chk_UsbbdConfig[(sizeof(UsbbdConfig) == 0x18) ? 1 : -1];
 
 #define USBBD_ALIGN64(x) ((((x) - 1) | 0x3F) + 1)
 static inline u32 usbbdAlign64(u32 x) {
@@ -315,7 +328,7 @@ void func_00000688(void);
 s32 func_000006D4(void);
 void func_000009AC(void);
 s32 func_00000A38(s32 arg0);
-UsbbdDescRef *func_00000EE0(s32 speed, void *buf);
+UsbbdDescRef *func_00000EE0(s32 speed, s32 *numStrings);
 s32 func_00001790(void);
 void func_0000192C(u8 *src, u8 *dst);
 void func_00001984(UsbbdConfig *cfg, u8 *out);
