@@ -47,6 +47,10 @@ typedef struct UpdInfo {
 } UpdInfo;
 
 extern UpdMt D_000030D4;
+extern const char D_000032D0[];
+extern const char D_000032E0[];
+extern const char D_00003310[];
+extern const char D_00003320[];
 extern u8 D_000037B8;
 extern const char D_000037C0[];
 extern s32 D_000037C1;

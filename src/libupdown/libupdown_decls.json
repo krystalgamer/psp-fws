@@ -44,6 +44,10 @@
  },
  "vars": {
   "D_000030D4": "extern UpdMt D_000030D4;",
+  "D_000032D0": "extern const char D_000032D0[];",
+  "D_000032E0": "extern const char D_000032E0[];",
+  "D_00003310": "extern const char D_00003310[];",
+  "D_00003320": "extern const char D_00003320[];",
   "D_000037B8": "extern u8 D_000037B8;",
   "D_000037C0": "extern const char D_000037C0[];",
   "D_000037C1": "extern s32 D_000037C1;",

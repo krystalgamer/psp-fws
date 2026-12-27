@@ -1110,7 +1110,60 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DB8);
+static inline u64 upd_atou64(const u8 *s) {
+    u64 total = 0;
+    const u8 *q = s;
+    if (s != NULL) {
+        for (; *q != 0; q++) {
+            total = total * 10 + ((s8)*q - '0');
+        }
+    }
+    return total;
+}
+
+s32 func_00001FB4(s32 req, u64 *out);
+
+s32 func_00001DB8(u32 *out) {
+    s32 status;
+    s32 ret;
+
+    ret = sceHttpCreateConnectionWithURL(D_000030A0, D_000030C4->url, 0);
+    if (ret < 0)
+        goto err_ret;
+    D_000030B4 = ret;
+    ret = sceHttpSetConnectTimeOut(D_000030B4, D_000030C4->timeout * 1000000);
+    if (ret < 0)
+        goto err_conn;
+    ret = sceHttpCreateRequestWithURL(D_000030B4, 2, D_000030C4->url, 0ULL);
+    if (ret < 0)
+        goto err_conn;
+    D_000030B8 = ret;
+    sceHttpDeleteHeader(D_000030B8, D_000032D0);
+    sceHttpDeleteHeader(D_000030B8, D_000032E0);
+    sceHttpAddExtraHeader(D_000030B8, "Range", "bytes=0-1", 0);
+    ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+    if (ret < 0)
+        goto err_req;
+    ret = sceHttpGetStatusCode(D_000030B8, &status);
+    if (ret < 0)
+        goto err_req;
+    if (status == 206) {
+        ret = func_00001FB4(D_000030B8, (u64 *)out);
+        if (ret >= 0 && out[1] == 0)
+            return 0;
+    }
+err_req:
+    sceHttpDeleteRequest(D_000030B8);
+    sceHttpDeleteConnection(D_000030B4);
+    D_000030B8 = 0;
+err_clear:
+    D_000030B4 = 0;
+err_ret:
+    return -1;
+err_conn:
+    sceHttpDeleteConnection(D_000030B4);
+    goto err_clear;
+}
 
 void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     if (prev == 4 && ev == 6) {
@@ -1126,7 +1179,45 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00001FB4);
+s32 func_00001FB4(s32 req, u64 *out) {
+    u8 buf[0x40];
+    char *hdr;
+    u32 hdrLen;
+    char *val;
+    u32 valLen;
+    u8 *slash;
+    s32 ret;
+
+    ret = sceHttpGetAllHeader(req, &hdr, &hdrLen);
+    if (ret < 0)
+        goto err;
+    sceParseHttpResponseHeader(hdr, hdrLen, "Content-Range", &val, &valLen);
+    if (valLen + 1 >= 0x41) {
+        ret = -1;
+        goto err;
+    }
+    memcpy(buf, val, valLen);
+    buf[valLen] = 0;
+    slash = (u8 *)strchr((char *)buf, '/');
+    if (slash == NULL) {
+        ret = -1;
+        goto err;
+    }
+    slash++;
+    if (*slash == '*') {
+        ret = -1;
+        goto err;
+    }
+    strlen((char *)slash);
+    *out = upd_atou64(slash);
+    if (*out == 0) {
+        ret = -1;
+        goto err;
+    }
+    return 0;
+err:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1156,9 +1247,66 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001B4C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DBC);
-
 #if FW_VERSION < 201
+extern s32 D_000030A0;
+extern volatile s32 D_000030B4;
+extern volatile s32 D_000030B8;
+extern UpdNode *D_000030C4;
+static inline u64 upd_atou64(const u8 *s) {
+    u64 total = 0;
+    const u8 *q = s;
+    if (s != NULL) {
+        for (; *q != 0; q++) {
+            total = total * 10 + ((s8)*q - '0');
+        }
+    }
+    return total;
+}
+
+s32 func_00001FB8(s32 req, u64 *out);
+
+s32 func_00001DBC(u32 *out) {
+    s32 status;
+    s32 ret;
+
+    ret = sceHttpCreateConnectionWithURL(D_000030A0, D_000030C4->url, 0);
+    if (ret < 0)
+        goto err_ret;
+    D_000030B4 = ret;
+    ret = sceHttpSetConnectTimeOut(D_000030B4, D_000030C4->timeout * 1000000);
+    if (ret < 0)
+        goto err_conn;
+    ret = sceHttpCreateRequestWithURL(D_000030B4, 2, D_000030C4->url, 0ULL);
+    if (ret < 0)
+        goto err_conn;
+    D_000030B8 = ret;
+    sceHttpDeleteHeader(D_000030B8, D_00003310);
+    sceHttpDeleteHeader(D_000030B8, D_00003320);
+    sceHttpAddExtraHeader(D_000030B8, "Range", "bytes=0-1", 0);
+    ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+    if (ret < 0)
+        goto err_req;
+    ret = sceHttpGetStatusCode(D_000030B8, &status);
+    if (ret < 0)
+        goto err_req;
+    if (status == 206) {
+        ret = func_00001FB8(D_000030B8, (u64 *)out);
+        if (ret >= 0 && out[1] == 0)
+            return 0;
+    }
+err_req:
+    sceHttpDeleteRequest(D_000030B8);
+    sceHttpDeleteConnection(D_000030B4);
+    D_000030B8 = 0;
+err_clear:
+    D_000030B4 = 0;
+err_ret:
+    return -1;
+err_conn:
+    sceHttpDeleteConnection(D_000030B4);
+    goto err_clear;
+}
+
 void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
     if (prev == 4 && ev == 6) {
         if (err == (s32)0x80410A07) {
@@ -1172,11 +1320,53 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err) {
         func_000017D0();
     }
 }
+
+s32 func_00001FB8(s32 req, u64 *out) {
+    u8 buf[0x40];
+    char *hdr;
+    u32 hdrLen;
+    char *val;
+    u32 valLen;
+    u8 *slash;
+    s32 ret;
+
+    ret = sceHttpGetAllHeader(req, &hdr, &hdrLen);
+    if (ret < 0)
+        goto err;
+    sceParseHttpResponseHeader(hdr, hdrLen, "Content-Range", &val, &valLen);
+    if (valLen + 1 >= 0x41) {
+        ret = -1;
+        goto err;
+    }
+    memcpy(buf, val, valLen);
+    buf[valLen] = 0;
+    slash = (u8 *)strchr((char *)buf, '/');
+    if (slash == NULL) {
+        ret = -1;
+        goto err;
+    }
+    slash++;
+    if (*slash == '*') {
+        ret = -1;
+        goto err;
+    }
+    strlen((char *)slash);
+    *out = upd_atou64(slash);
+    if (*out == 0) {
+        ret = -1;
+        goto err;
+    }
+    return 0;
+err:
+    return ret;
+}
 #else
+INCLUDE_ASM("nonmatchings/libupdown", func_00001DBC);
+
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
-#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00001FB8);
+#endif
 #endif
 
 #if FW_VERSION < 151
