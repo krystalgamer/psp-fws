@@ -325,7 +325,65 @@ s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001250);
+s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits) {
+    s32 type;
+    s32 arg;
+    s32 n = 0;
+    s32 ret;
+
+    for (;;) {
+        ret = sceNetConfigGetIfEvent(ctx, &type, &arg);
+        if (ret == 0x80410184) {
+            ret = 0;
+            break;
+        }
+        if (ret < 0) {
+            break;
+        }
+        switch (type) {
+        case 4:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A06;
+            break;
+        case 5:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A07;
+            break;
+        case 6:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A08;
+            break;
+        case 7:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A0A;
+            ctx->linkUp = 1;
+            {
+                s32 st = ctx->state;
+                sceKernelWaitSema(ctx->sema, 1, NULL);
+                if (D_00008BA4.func == NULL) {
+                    sceKernelSignalSema(ctx->sema, 1);
+                } else {
+                    D_00008BA4.func(st, st, 7, 0, D_00008BA4.arg);
+                    sceKernelSignalSema(ctx->sema, 1);
+                }
+            }
+            break;
+        case 8:
+            ctx->linkUp = 0;
+        default:
+            *bits &= ~0x20;
+            break;
+        }
+    }
+    if (n == 0) {
+        *bits &= ~0x20;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1072,7 +1130,64 @@ end:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001C54);
+static inline s32 parseStatic102(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
+    s32 ret;
+
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.ip, ip);
+    if (ret <= 0) {
+        ret = 0x80410A03;
+        goto end;
+    }
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.netmask, mask);
+    if (ret <= 0) {
+        ret = 0x80410A03;
+        goto end;
+    }
+    bcast->s_addr = (ip->s_addr & mask->s_addr) | ~mask->s_addr;
+    sceNetInetInetPton(2, ctx->conf.addr.s.route, route);
+    dns1->s_addr = 0;
+    dns2->s_addr = 0;
+    ret = sceNetInetInetAton(ctx->conf.primaryDns, dns1);
+    if (dns1->s_addr != 0) {
+        ret = sceNetInetInetAton(ctx->conf.secondaryDns, dns2);
+    }
+end:
+    return ret;
+}
+
+s32 func_00001C54(SceNetApctlCtx *ctx) {
+    u32 ip[4];
+    u32 bcast[4];
+    u32 mask[4];
+    u32 route[4];
+    u32 dns1[4];
+    u32 dns2[4];
+    s32 ret;
+
+    ret = apctlResetDns();
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = parseStatic102(ctx, (SceNetInAddrPacked *)ip, (SceNetInAddrPacked *)bcast, (SceNetInAddrPacked *)mask, (SceNetInAddrPacked *)route, (SceNetInAddrPacked *)dns1, (SceNetInAddrPacked *)dns2);
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetConfigSetIfaddr(ctx, ip, bcast, mask);
+    if (ret < 0) {
+        goto fail;
+    }
+    sceNetConfigSetDefaultRoute(route);
+    ret = sceNetConfigSetDNS(dns1, dns2);
+    if (ret >= 0) {
+        goto end;
+    }
+fail:
+    if (sceNetConfigDelIfaddr(ctx) >= 0) {
+        apctlResetDns();
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1907,7 +2022,7 @@ timeout:
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00002818(SceNetDhcpCtx *dc) {
     s32 ret;
     s32 i;
@@ -1952,9 +2067,11 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
         }
     }
     now = sceNetGetSystemClockSec();
+#if FW_VERSION == 100
     if (now < 0) {
         return 0x80410586;
     }
+#endif
     if (now < dc->unkF98 + dc->lease->unk3E4) {
         ret = func_00005678(dc, 5);
         if (ret < 0) {
@@ -1992,7 +2109,110 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002818);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002BA4);
+s32 func_00002BA4(SceNetDhcpCtx *dc, s32 prev) {
+    u8 msg[0x100];
+    s32 now;
+    u32 wait;
+    s32 n;
+    s32 ret;
+    u8 *p;
+    u8 *q;
+    s8 *opt;
+
+    if (prev == 4) {
+        dc->interval = dc->initInterval;
+    } else {
+        dc->interval += (u32)sceNetRand() % (u32)(dc->interval * 2);
+        if (dc->maxInterval < dc->interval) {
+            dc->interval = dc->maxInterval / 2 + (u32)sceNetRand() % (u32)dc->maxInterval;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (now >= dc->unkF98 + dc->lease->unk3E4) {
+        return 6;
+    }
+    wait = dc->unkF98 + dc->lease->unk3E4 - now;
+    if (wait > dc->interval) {
+        wait = dc->interval;
+    }
+    for (; wait > 0; wait--) {
+        n = sceNetBpfRead(dc->bpf, dc->rxBuf, dc->rxLen);
+        if (n < 0) {
+            return 0x80410582;
+        }
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, 5, 0);
+        }
+        for (p = dc->rxBuf; n > 0; n -= p - q) {
+            u32 hl = *(u16 *)(p + 0x10);
+
+            q = p;
+            dc->rx.ether = p + hl;
+            dc->rx.ip = dc->rx.ether + 14;
+            dc->rx.udp = (SceNetDhcpUdpHdr *)(p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 14);
+            dc->rx.bootp = p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 22;
+            if (func_00003CD0(dc) == 0) {
+                opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 53);
+                if (opt != NULL) {
+                    if (opt[2] == 6) {
+                        func_00007504(msg, 0, sizeof(msg));
+                        opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 56);
+                        if (opt != NULL) {
+                            func_0000708C((u8 *)opt + 2, msg, opt[1]);
+                        }
+                        func_00005290(dc->lease);
+                        dc->lease = NULL;
+                        return 0x80410505;
+                    }
+                    if (opt[2] == 5) {
+                        if (func_00006870(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8) == 0) {
+                            ret = func_00004AEC(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, dc->lease);
+                            if (ret < 0) {
+                                return ret;
+                            }
+                            dc->unkF98 = sceNetGetSystemClockSec();
+                            func_000045B8(dc, &dc->lease->yiaddr);
+                            if (dc->callback != NULL) {
+                                dc->callback(2, 0);
+                            }
+                            if (dc->sock >= 0) {
+                                sceNetInetClose(dc->sock);
+                                dc->sock = -1;
+                            }
+                            return 4;
+                        }
+                    }
+                }
+            }
+            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (now >= dc->unkF98 + dc->lease->unk3E4) {
+        ret = func_00005678(dc, 6);
+        if (ret < 0) {
+            return ret;
+        }
+        if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen) {
+            return 0x80410582;
+        }
+        return 6;
+    }
+    if (dc->lease->unk3E8 == 0) {
+        return 0x80410502;
+    }
+    dc->sock = func_00006050(dc->sock);
+    if (dc->sock < 0) {
+        return dc->sock;
+    }
+    ret = func_00004704(dc->sock, (SceNetInAddrPacked *)&dc->lease->unk3E8, dc->tx.bootp);
+    if (ret < 0) {
+        sceNetInetClose(dc->sock);
+        dc->sock = -1;
+        return ret;
+    }
+    return 5;
+}
 
 s32 func_00002FC0(SceNetDhcpCtx *dc, s32 prev) {
     u8 msg[0x100];
