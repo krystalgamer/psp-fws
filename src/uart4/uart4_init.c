@@ -1,4 +1,4 @@
-/* cflags[150]: -O2 -frename-registers -gstabs */
+/* cflags[150,152]: -O2 -frename-registers -gstabs */
 /* cflags: -O2 -gstabs */
 #include "common.h"
 #include "uart4_decls.h"
@@ -28,7 +28,7 @@ s32 sceKernelUart4Init(void)
     }
     return 0;
 }
-#elif FW_VERSION == 150
+#elif FW_VERSION == 150 || FW_VERSION == 152
 static inline s32 _setBps(s32 bps) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     u32 div = 96000000 / bps;
@@ -56,7 +56,11 @@ s32 sceKernelUart4Init(void) {
         hw[12] |= 0x301;
         func_0000047C(4);
         intr2 = sceKernelCpuSuspendIntr(); hw[17] |= 0x7FF; sceKernelCpuResumeIntr(intr2);
+#if FW_VERSION == 152
+        sceKernelRegisterSuspendHandler(0x1C, func_00000504_v152, 0);
+#else
         sceKernelRegisterSuspendHandler(0x1C, func_00000504_v150, 0);
+#endif
         sceKernelRegisterResumeHandler(0x1C, func_00000548, 0);
         sceKernelCpuResumeIntr(intr);
         D_000007D0++;
