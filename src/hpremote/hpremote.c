@@ -197,11 +197,11 @@ s32 func_00000290(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000290);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_0000030C(void) {
     s32 got;
     u16 c;
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
     s32 intr = sceKernelCpuSuspendIntr();
 #endif
 
@@ -222,7 +222,7 @@ s32 func_0000030C(void) {
     }
     if (got)
         sceKernelSetEventFlag(D_00002080.evf, 0x10);
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
     sceKernelCpuResumeIntr(intr);
 #endif
     return 0;
@@ -241,7 +241,7 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
 #define HPREMOTE_RETRY 2
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 func_00000484(SceSize args, void *argp) {
     u8 pkt[0x40];
     u8 buf[0x40];
@@ -491,7 +491,7 @@ s32 func_00000484(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 350
+#if FW_VERSION > 152 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
 
@@ -1171,7 +1171,7 @@ s32 func_00001418(u8 *data, s32 len) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_00001658(u8 *buf, s32 len, s32 wait) {
     s32 r;
     s32 count;

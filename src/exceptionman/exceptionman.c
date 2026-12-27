@@ -9,19 +9,34 @@
 #include "common.h"
 #include "exceptionman_decls.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 extern char excVecEnd[];
 #endif
 
 #if FW_VERSION < 150
 #define DEFAULT_EXC_HDLR func_000006F8
-#else
+#define EXC_INIT_POOL func_000004E8
+#elif FW_VERSION == 150
 #define DEFAULT_EXC_HDLR (&func_00000A28)
+#define EXC_INIT_POOL func_000004E8
+#define EXC_ALLOC func_000004AC
+#define EXC_FREE func_00000570
+#define EXC_REBUILD func_00000470
 extern char func_00000A18[];
 extern char excVec2End[];
+#elif FW_VERSION == 152
+#define DEFAULT_EXC_HDLR (&func_00000A28)
+#define EXC_INIT_POOL func_0000052C
+#define EXC_ALLOC func_000004F0
+#define EXC_FREE func_00000514
+#define EXC_REBUILD func_00000414
+extern char func_00000A18[];
+extern char excVec2End[];
+extern void func_00000414(void);
+extern void func_0000052C(void);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 module_bootstart(void) {
     s32 intr = func_00000A80();
     s32 i;
@@ -33,10 +48,10 @@ s32 module_bootstart(void) {
     for (i = 0; i < 32; i++)
         ExcepManCB.hdlr2[i] = NULL;
     ExcepManCB.defaultHdlr = NULL;
-    func_000004E8();
+    EXC_INIT_POOL();
     asm volatile("ctc0 $0, $25");
     func_000005C0(&ExcepManCB);
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
     dst = (u32 *)0xBFC01000;
     src = (u32 *)func_00000A18;
     end = (u32 *)excVec2End;
@@ -60,7 +75,7 @@ s32 module_bootstart(void) {
     func_00000AAC(intr);
     return 0;
 }
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func) {
     s32 intr = func_00000A80();
     SceExceptionHandler *ex;
@@ -77,7 +92,7 @@ s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandl
         return 0x80020032;
     }
     prio &= 3;
-    ex = func_000004AC();
+    ex = EXC_ALLOC();
     ex->cb = ((u32)func & ~3) | prio;
     prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
     cur = prev->next;
@@ -96,7 +111,7 @@ s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandl
 found:
     ex->next = cur;
     prev->next = ex;
-    func_00000470();
+    EXC_REBUILD();
     func_00000AAC(intr);
     return 0;
 }
@@ -116,7 +131,7 @@ s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
     cb = &ExcepManCB;
     func->next = cb->defaultHdlr;
     cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
-    func_00000470();
+    EXC_REBUILD();
     func_00000AAC(intr);
     return 0;
 }
@@ -155,8 +170,8 @@ found:
         h->next = NULL;
         prev->next = next2;
     }
-    func_00000570(ex);
-    func_00000470();
+    EXC_FREE(ex);
+    EXC_REBUILD();
     func_00000AAC(intr);
     return 0;
 }
@@ -179,7 +194,7 @@ s32 sceKernelReleaseDefaultExceptionHandler(SceExceptionHandler *func) {
 found:
     ex->next = ((SceExceptionHandler *)(actual - 8))->next;
     ((SceExceptionHandler *)(actual - 8))->next = NULL;
-    func_00000470();
+    EXC_REBUILD();
     func_00000AAC(intr);
     return 0;
 }
@@ -248,7 +263,24 @@ void func_00000570(SceExceptionHandler *ex)
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000514);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_0000052C(void) {
+    SceExceptions *cb = &ExcepManCB;
+    SceExceptionHandler *pool;
+    s32 i;
+    SceExceptionHandler *ex;
+
+    pool = cb->curPool = cb->pool;
+    ex = pool;
+    for (i = 0; i < 31; i++) {
+        ex->next = ex + 1;
+        ex++;
+    }
+    pool[31].next = NULL;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_0000052C);
 #endif
 
