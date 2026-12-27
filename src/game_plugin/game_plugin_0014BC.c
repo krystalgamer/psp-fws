@@ -16,9 +16,11 @@ template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_000115CC;  /* the parental lock level */
+#endif
 
+#if FW_VERSION == 100
 s32 func_000014BC(GameLoadJob *job, s32 jobId)
 {
     s32 type;
@@ -66,10 +68,15 @@ s32 func_000014BC(GameLoadJob *job, s32 jobId)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 /* completion of an entry's data job: show its icon, or the broken data / parental lock pictures.
    The game shadow and focus are set up in both arms: the compiler merges them, and a shared
    tail in the source (goto or inline) gives other registers */
+#endif
+
+#if FW_VERSION == 100
 void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 {
     if (canceled == 0) {
@@ -128,9 +135,14 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
     D_0001167C--;
     vsh::BusyIcon_Dec();
 }
+#endif
 
+#if FW_VERSION < 201
 /* the icon job: loads an entry's pictures, and its icon and movie if they fit in 0x7D000 bytes (the icon alone if not).
    The icon-only case is written once per failing condition; gcc merges the two copies */
+#endif
+
+#if FW_VERSION == 100
 s32 func_00001CC8(GameListEntry *e, s32 jobId)
 {
     u32 tex0Size;
@@ -249,9 +261,14 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A30);
 INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A3C);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A4C);
+#endif
 
+#if FW_VERSION < 201
 /* completion of an entry's icon job: hand the loaded icon and pictures to the GUI.
    `v` is reused for the entry's type and for what the job loaded */
+#endif
+
+#if FW_VERSION == 100
 void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 {
     s32 v;

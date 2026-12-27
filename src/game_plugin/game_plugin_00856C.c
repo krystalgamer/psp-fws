@@ -35,9 +35,8 @@ s32 func_000085FC(void *p) {
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012158);
 
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007FD4);
+INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000799C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -169,7 +168,7 @@ err:
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000861C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000896C(void)
 {
     SceIoStat st;
@@ -183,7 +182,7 @@ s32 func_0000896C(void)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000896C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000089A0(void)
 {
     SceIoStat st;
@@ -215,7 +214,7 @@ s32 func_000089DC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000089E4(void)
 {
     s32 ret;
@@ -256,7 +255,7 @@ s32 func_00008EB0(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00007E08(void)
 {
     s32 i;
@@ -277,10 +276,6 @@ s32 func_00007E08(void)
     D_000116D0 = -1;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007E08);
 #endif
 
 #if FW_VERSION >= 350
@@ -327,9 +322,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008E14);
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008FDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00007EE4(s32 *outCount) {
     SceIoDirent dir;
     s32 ret = (s32)0x801085FE;
@@ -436,9 +433,11 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A2C);
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A34);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0000968C(s32, u32, u32, s32 *, s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
     SceIoStat st;
     s32 sfoHandle;
@@ -494,7 +493,9 @@ err:
     }
     return ret;
 }
-#elif FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008284);
 #endif
 
@@ -534,7 +535,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012258);
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012264);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000090C0(s32 idx, s32 kind, u32 *size)
 {
     s32 ret = func_00008940(idx);
@@ -575,8 +576,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009158);
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000092B0);
 #endif
 
-#if FW_VERSION < 271
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00008578(s32 idx, s32 kind, u32 size, void **out)
 {
     void *buf;
@@ -622,9 +622,10 @@ fail:
     *out = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008578);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008578);
 #endif
 
 #if FW_VERSION >= 282
@@ -633,7 +634,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000091D4);
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000932C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000093B4(s32 idx, void **out)
 {
     s32 ret = func_00008940(idx);
@@ -649,7 +650,7 @@ s32 func_000093B4(s32 idx, void **out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000093B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00009418(s32 idx, GameItemDetail *out)
 {
     s32 ret = func_00008940(idx);
@@ -693,7 +694,7 @@ err:
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000094D4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00009574(s32 idx, s32 *out)
 {
     s32 ret = func_00008940(idx);
@@ -709,7 +710,7 @@ s32 func_00009574(s32 idx, s32 *out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009574);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000095DC(s32 mode)
 {
     if (D_000116D8_v100 == 0) {
