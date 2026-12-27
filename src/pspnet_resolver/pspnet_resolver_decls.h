@@ -4,8 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-
-
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 struct SceKernelSysClock;
 struct SceNetInetInAddr;
@@ -85,6 +83,22 @@ struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_r
 
 struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
 
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
 /* _sce_pspnet_resolver_get_resolver_ctx as inlined into _sce_pspnet_resolver_delete_ctx (1.00) */
 extern s32 D_00001F78;
 static __inline__ __attribute__((always_inline)) struct _sce_pspnet_resolver_ctx_list *get_ctx_inline(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)
@@ -119,28 +133,28 @@ s32 func_000005B0(void);
 int func_0000060C(int rid);
 s32 func_0000065C(void);
 s32 func_000006B0(void);
+int func_000006E0(const char *s1, const char *s2, size_t len);
 s32 func_0000070C(s32);
 int func_000007D4(struct _sce_pspnet_resolver_ctx_list *ctx, int type, const char *name, size_t namelen, void *addr, u_int timeout, int retry);
 int func_00000DE8(void);
 s32 func_00000E2C(void);
+int func_00000E34(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id);
 s32 func_00000F64(void);
 s32 func_00000FA8(void);
-int func_000011E8(struct _sce_pspnet_resolver_ctx_list *entry, char *buf, size_t *buflen);
-int func_00001470(struct _sce_pspnet_resolver_ctx_list *entry, const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, void *out_addr, char *out_name, size_t out_len, u_int16_t ancount);
+int func_0000104C(struct _sce_pspnet_resolver_ctx_list *entry, const char *buf, size_t buflen, const struct SceNetInetInAddr *server, u_int timeout);
+int func_00001210(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
+int func_00001380(const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, u_int16_t qdcount);
+int func_000016D4(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border);
 M2C_UNK *func_00001BC0(void);
 void *func_00001C04(void *dst, const void *src, s32 n);
 u8 *func_00001CB8(u8 *arg0, u8 *arg1, s32 arg2);
 void func_00001D58(const void *src, void *dst, s32 n);
-char *func_00001F34(char *dst, const char *src, s32 n);
-int func_00002018(const char *s);
 u8 *func_00001FE0(u8 *arg0, u8 *arg1);
 int get_domain_name(const char *src, const char *src_border, char *dst, char **dst_border, const char *buf_top, const char *buf_border);
 s32 module_start(void);
 s32 module_stop(void);
 int parse_dns_header(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
 s32 sceKernelCheckThreadStack(void);
-int sceNetConfigGetDNS(struct SceNetInetInAddr *primary, struct SceNetInetInAddr *secondary);
-int sceNetInetClose(int s);
 int sceNetInetGetErrno(void);
 int sceNetInetRecvfrom(int s, void *buf, int len, int flags, void *from, int *fromlen);
 int sceNetResolverCreate(int *rid, void *buf, size_t buflen);
