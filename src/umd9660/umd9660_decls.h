@@ -115,18 +115,23 @@ typedef struct {
 } SceUmd9660File;
 typedef char chk_SceUmd9660File[(sizeof(SceUmd9660File) == 0x60) ? 1 : -1];
 
-/* func_00003370 result (0x24 bytes): UMD structure / media info / capacity */
+/* func_00003370 result (1.00: 0x24 bytes, 1.02+: 0x28 bytes): UMD structure / media info / capacity */
 typedef struct {
     u8 unk0; /* 0x00: structure byte 4 & 0xF */
     u8 unk1; /* 0x01: structure byte 4 >> 4 */
     u8 unk2; /* 0x02: (structure byte 6 >> 4) & 1 */
     u8 unk3; /* 0x03: structure byte 7 */
+#if FW_VERSION == 100
     u8 pad4[2];
     u16 unk6; /* 0x06: media info */
+#else
+    u32 unk4; /* 0x04 */
+    u32 unk6; /* 0x08: media info */
+#endif
     u8 pad8[0x10];
-    u32 unk18; /* 0x18: structure word 0x10 */
+    u32 unk18; /* 0x18 (1.02+: 0x1C): structure word 0x10 */
     u8 pad1C[4];
-    u32 unk20; /* 0x20: capacity */
+    u32 unk20; /* 0x20 (1.02+: 0x24): capacity */
 } SceUmd9660MediaInfo;
 
 /* g_umd9660Mgr */
@@ -281,18 +286,26 @@ struct Unk_ret_sceUmdMan_driver_E192C10A {
     s32 unk74; /* 0x74 */
 };
 
-/* DVD-ROM image layout (1.00; the leading 0x64 bytes are never touched) */
+/* DVD-ROM image layout (1.00: 0x74, 1.02+: 0x78; the leading 0x64 bytes are never touched) */
 typedef struct {
     u8 pad0[0x64];
     u8 bookType;        /* 0x64: structure byte 0 & 0xF */
     u8 partVersion;     /* 0x65 */
     u8 trackPath;       /* 0x66: 1 = opposite track path */
     u8 density;         /* 0x67 */
+#if FW_VERSION == 100
     u8 regions;         /* 0x68 */
     u8 numLayers;       /* 0x69: layers - 1 */
     u8 pad6A[2];
     u32 layer0End;      /* 0x6C */
     u32 lastSector;     /* 0x70 */
+#else
+    u8 numLayers;       /* 0x68: layers - 1 */
+    u8 pad69[3];
+    u32 regions;        /* 0x6C */
+    u32 layer0End;      /* 0x70 */
+    u32 lastSector;     /* 0x74 */
+#endif
 } SceUmd9660DvdInfo;
 
 extern char D_00005A70[];
@@ -481,6 +494,7 @@ u8 func_000053D8(void);
 u8 func_000053E4(void);
 u8 func_000053F0(void);
 u32 func_00005420(u32 lbn);
+s32 func_00005498(void);
 s32 func_00005674(SceUmdDrive *umd, SceUmdCdSpeedCmd *cmd);
 s32 func_00005988(s32 unit);
 void func_00005B20(s32 arg0);
