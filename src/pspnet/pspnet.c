@@ -1896,7 +1896,69 @@ s32 sceNetThreadAbort(SceUID thid) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION <= 150
+s32 sceNetBpfPoll(s32 minor, s32 events, s32 timeout) {
+    struct SceNetThreadInfo *ti;
+    s32 ret = 0;
+    s32 error;
+    u64 startTime = 0;
+    u32 totalUsec;
+    u32 remainUsec;
+
+    ti = _sce_pspnet_thread_enter();
+    if (ti == NULL) {
+        return -1;
+    }
+
+    if (timeout != -1) {
+        if (timeout > 4294967) {
+            error = 22;
+            goto set_ret;
+        }
+        totalUsec = timeout * 1000;
+    } else {
+        totalUsec = 0;
+    }
+
+    remainUsec = totalUsec;
+loop:
+    {
+        s32 spl = _sce_pspnet_spllock();
+        error = bpfpoll(minor, events, ti);
+        if (error != 0) {
+            _sce_pspnet_splunlock(spl);
+            goto done;
+        }
+        if (timeout != -1) {
+            u64 now;
+            if (startTime == 0) {
+                startTime = sceKernelGetSystemTimeWide();
+            }
+            now = sceKernelGetSystemTimeWide();
+            if ((u64)(now - startTime) >= (u64)totalUsec) {
+                _sce_pspnet_splunlock(spl);
+                goto done;
+            }
+            remainUsec = totalUsec - (u32)(now - startTime);
+        }
+        error = _sce_pspnet_tsleep_usec(&D_0000B91C, remainUsec);
+        _sce_pspnet_splunlock(spl);
+    }
+    if (error == 0) goto loop;
+done:
+
+    if (error > 0) {
+set_ret:
+        ret = error;
+        error = 0;
+    }
+
+    if (_sce_pspnet_thread_leave(ti, error) < 0) {
+        return -1;
+    }
+    return ret;
+}
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/pspnet", sceNetBpfPoll);
 #endif
 
@@ -2226,7 +2288,7 @@ void _sce_pspnet_callout_reset(struct callout *c, u32 ticks, void (*func)(void *
     }
 }
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 callout_thread(SceSize args, void *argp) {
     s32 spl;
 loop:
@@ -2909,7 +2971,7 @@ void _sce_pspnet_microtime(struct timeval *tv) {
     tv->tv_usec = t % 1000000;
 }
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 _sce_pspnet_uiomove(u8 *cp, s32 n, struct uio *uio){
     struct iovec *iov;
     u32 cnt;
@@ -3055,7 +3117,89 @@ INCLUDE_ASM("nonmatchings/pspnet", bpfread);
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION <= 150
+union mbuf_pkthdr_bpf {
+    struct {
+        struct ifnet *rcvif;
+        s32 len;
+        void *aux;
+    } pkthdr;
+    char databuf[16];
+};
+#define MPKTHDR_BPF(m) (((union mbuf_pkthdr_bpf *)&(m)->m_pkthdr)->pkthdr)
+
+s32 bpfwrite(s32 minor, struct uio *uio) {
+    struct bpf_d *d = &D_0000BC14[minor];
+    struct ifnet *ifp;
+    struct mbuf *m;
+    s32 error, s;
+    u32 len;
+
+    if (d->bd_bif == NULL) {
+        return 6;
+    }
+    ifp = d->bd_bif->bif_ifp;
+    len = uio->uio_resid;
+    if (len == 0) {
+        return 0;
+    }
+    m = sceNetMallocInternal(0x100);
+    if (m == NULL) {
+        return 0x69;
+    }
+    m->m_type = 1;
+    m->m_data = (u8 *)&m->m_ext;
+    m->m_flags = M_PKTHDR;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    MPKTHDR_BPF(m).aux = NULL;
+    MPKTHDR_BPF(m).rcvif = NULL;
+    MPKTHDR_BPF(m).len = len;
+    if (len > 0xD0) {
+        m->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES);
+        if (m->m_ext.ext_buf == NULL) {
+            m->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES);
+        }
+        if (m->m_ext.ext_buf != NULL) {
+            m->m_data = m->m_ext.ext_buf;
+            m->m_flags |= (M_EXT | 8);
+            m->m_ext.ext_size = MCLBYTES;
+            m->m_ext.ext_free = NULL;
+            m->m_ext.ext_arg = NULL;
+            m->m_ext.ext_prevref = m;
+            m->m_ext.ext_nextref = m;
+        }
+        if (!(m->m_flags & M_EXT)) {
+            error = 0x69;
+            goto bad;
+        }
+    }
+    error = _sce_pspnet_uiomove(m->m_data, len, uio);
+    if (error != 0) {
+        goto bad;
+    }
+    m->m_len = len;
+    s = _sce_pspnet_spllock();
+    if (IF_QFULL(&ifp->if_snd)) {
+        error = 0x69;
+        _sce_pspnet_splunlock(s);
+        goto bad;
+    }
+    ifp->if_obytes += MPKTHDR_BPF(m).len;
+    IF_ENQUEUE(&ifp->if_snd, m);
+    if (!(ifp->if_flags & IFF_OACTIVE)) {
+        (*ifp->if_start)(ifp);
+    }
+    _sce_pspnet_splunlock(s);
+    return 0;
+bad:
+    sceNetMFreem(m);
+    return error;
+}
+#undef MPKTHDR_BPF
+#else
 INCLUDE_ASM("nonmatchings/pspnet", bpfwrite);
+#endif
 
 s32 bpfioctl(s32 minor, u32 cmd, void *addr) {
     struct bpf_d *d = &D_0000BC14[minor];
@@ -4054,7 +4198,7 @@ void func_00005744(struct Unk_func_00005744_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION <= 150
 s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p) {
     struct ifnet *ifp;
     s32 ret = 0;
@@ -4147,7 +4291,7 @@ INCLUDE_ASM("nonmatchings/pspnet", func_00005AD4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION == 102
+#if FW_VERSION <= 150
 void ifinit(void) {
     struct ifnet *ifp;
     s32 s;
@@ -4183,7 +4327,7 @@ INCLUDE_ASM("nonmatchings/pspnet", ifinit);
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 271)
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 _sce_pspnet_if_nulloutput(void) {
     return 6;
 }
@@ -4528,7 +4672,181 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
     return 0;
 }
 
+#if FW_VERSION <= 150
+struct SceNetIfEvData {
+    u32 unk0;
+    u32 unk4;
+};
+struct SceNetIfEv {
+    TAILQ_ENTRY(SceNetIfEv) entry;
+    struct SceNetIfEvData data;
+};
+TAILQ_HEAD(SceNetIfEvHead, SceNetIfEv);
+
+struct SceNetIfnetExt {
+    struct ifnet ifp;
+    struct SceNetIfEvHead events; /* 0x110 */
+    u32 cb0;                      /* 0x118 */
+    u32 cb1;                      /* 0x11C */
+};
+
+struct SceNetIfDataFull {
+    u32 w[0x78 / 4];
+};
+
+s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
+    struct ifnet *ifp;
+    struct ifreq *ifr = data;
+    s32 error = 0;
+
+    ifp = ifunit_inline(ifr->ifr_name);
+    if (ifp == NULL) {
+        return 6;
+    }
+    {
+        s32 s = _sce_pspnet_spllock();
+        ifp->if_sce_unk108 = 0;
+        _sce_pspnet_splunlock(s);
+    }
+    if (D_0000B3AC > 0) {
+        s32 handled = 0;
+        s32 ret = ((s32 (*)())D_0000B39C)(cmd, data, data, &handled);
+        if (handled > 0) {
+            return ret;
+        }
+    }
+    switch (cmd) {
+    case 0xC0206911: /* SIOCGIFFLAGS */
+        *(s16 *)&ifr->ifr_addr = ifp->if_flags;
+        break;
+    case 0xC0206917: /* SIOCGIFMETRIC */
+        *(s32 *)&ifr->ifr_addr = ifp->if_data.ifi_metric;
+        break;
+    case 0xC020697E: /* SIOCGIFMTU */
+        *(s32 *)&ifr->ifr_addr = ifp->if_data.ifi_mtu;
+        break;
+    case 0x80206910: /* SIOCSIFFLAGS */
+        if ((ifp->if_flags & IFF_UP) && ((*(u16 *)&ifr->ifr_addr & IFF_UP) == 0)) {
+            s32 s = _sce_pspnet_spllock();
+            _sce_pspnet_if_down(ifp);
+            _sce_pspnet_splunlock(s);
+        }
+        if ((*(u16 *)&ifr->ifr_addr & IFF_UP) && ((ifp->if_flags & IFF_UP) == 0)) {
+            s32 s = _sce_pspnet_spllock();
+            ifp->if_flags |= IFF_UP;
+            if (D_0000B3AC > 0) {
+                D_0000B398(ifp);
+            }
+            _sce_pspnet_splunlock(s);
+        }
+        ifp->if_flags = (ifp->if_flags & ~0x71AD) | (*(u16 *)&ifr->ifr_addr & 0x71AD);
+        if (ifp->if_ioctl != NULL) {
+            (*ifp->if_ioctl)(ifp, cmd, data);
+        }
+        break;
+    case 0x80206918: /* SIOCSIFMETRIC */
+        ifp->if_data.ifi_metric = *(s32 *)&ifr->ifr_addr;
+        break;
+    case 0x8020697F: /* SIOCSIFMTU */
+        if (ifp->if_ioctl == NULL) {
+            return 0x5F;
+        }
+        error = (*ifp->if_ioctl)(ifp, 0x8020697F, data);
+        break;
+    case 0x80206931:
+    case 0x80206932:
+    case 0xC0206935:
+    case 0xC0286936:
+    case 0x80406946:
+    case 0xC0206947:
+    case 0xC0206948:
+    case 0x80206949:
+        if (ifp->if_ioctl == NULL) {
+            return 0x5F;
+        }
+        error = (*ifp->if_ioctl)(ifp, cmd, data);
+        break;
+    case 0xC020693B:
+        **(struct SceNetIfDataFull **)&ifr->ifr_addr = *(struct SceNetIfDataFull *)&ifp->if_data;
+        break;
+    case 0xC020693D: {
+        struct SceNetIfEvData *out = *(struct SceNetIfEvData **)&ifr->ifr_addr;
+        s32 intr = sceKernelCpuSuspendIntr();
+        struct SceNetIfEv *e = ((struct SceNetIfnetExt *)ifp)->events.tqh_first;
+        if (e == NULL) {
+            sceKernelCpuResumeIntr(intr);
+            return 2;
+        }
+        if (e->entry.tqe_next != NULL) {
+            e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
+        } else {
+            ((struct SceNetIfnetExt *)ifp)->events.tqh_last = e->entry.tqe_prev;
+        }
+        *e->entry.tqe_prev = e->entry.tqe_next;
+        sceKernelCpuResumeIntr(intr);
+        {
+            u32 a = e->data.unk0;
+            u32 b = e->data.unk4;
+            out->unk0 = a;
+            out->unk4 = b;
+        }
+        sceNetFreeInternal(e);
+        break;
+    }
+    case 0x8020693E: {
+        u32 *in = *(u32 **)&ifr->ifr_addr;
+        s32 intr = sceKernelCpuSuspendIntr();
+        ((struct SceNetIfnetExt *)ifp)->cb0 = in[0];
+        ((struct SceNetIfnetExt *)ifp)->cb1 = in[1];
+        if (((struct SceNetIfnetExt *)ifp)->cb0 == 0 || ((struct SceNetIfnetExt *)ifp)->cb1 == 0) {
+            struct SceNetIfEv *e;
+            while (1) {
+                e = ((struct SceNetIfnetExt *)ifp)->events.tqh_first;
+                if (e == NULL) {
+                    break;
+                }
+                if (e->entry.tqe_next != NULL) {
+                    e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
+                } else {
+                    ((struct SceNetIfnetExt *)ifp)->events.tqh_last = e->entry.tqe_prev;
+                }
+                *e->entry.tqe_prev = e->entry.tqe_next;
+                sceNetFreeInternal(e);
+            }
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+    case 0xC020693E: {
+        u32 *out = *(u32 **)&ifr->ifr_addr;
+        out[0] = ((struct SceNetIfnetExt *)ifp)->cb0;
+        out[1] = ((struct SceNetIfnetExt *)ifp)->cb1;
+        break;
+    }
+    case 0x8020690C: /* SIOCSIFADDR */
+    default:
+        if (so != NULL && D_0000B3AC > 0) {
+            s32 handled = 0;
+            s32 ret = ((s32 (*)())D_0000B3A0)(so, &handled);
+            if (handled > 0) {
+                return ret;
+            }
+        }
+        if (so != NULL && D_0000B3AC > 0) {
+            error = ((s32 (*)())D_0000B3A4)(so, cmd, data, ifp);
+        } else {
+            if (ifp->if_ioctl == NULL) {
+                return 0x5F;
+            }
+            error = (*ifp->if_ioctl)(ifp, cmd, data);
+        }
+        break;
+    }
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", func_000064CC);
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -4536,7 +4854,67 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000662C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet", func_00006654);
+static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
+    s32 handled;
+
+    if (D_0000B3D4 > 0) {
+        s32 error;
+        handled = 0;
+        error = D_0000B3CC(sa, addrlo, addrhi, &handled);
+        if (handled > 0)
+            return error;
+    }
+    if (sa->sa_family != 0)
+        return 0x6A;
+    sceNetBcopy(sa->sa_data, addrlo, 6);
+    sceNetBcopy(addrlo, addrhi, 6);
+    return 0;
+}
+
+s32 func_00006654(struct ifreq *ifr, struct ethercom *ec) {
+    struct ether_multi *enm;
+    u8 addrlo[6];
+    u8 addrhi[6];
+    s32 s = _sce_pspnet_spllock();
+    s32 error;
+
+    error = ether_multiaddr_in(&ifr->ifr_addr, addrlo, addrhi);
+    if (error != 0) {
+        _sce_pspnet_splunlock(s);
+        return error;
+    }
+    if ((addrlo[0] & 1) == 0 || (addrhi[0] & 1) == 0) {
+        _sce_pspnet_splunlock(s);
+        return 0x16;
+    }
+    for (enm = ec->ec_multiaddrs.lh_first;
+         enm != NULL &&
+         (func_00007D20(enm->enm_addrlo, addrlo, 6) != 0 ||
+          func_00007D20(enm->enm_addrhi, addrhi, 6) != 0);
+         enm = enm->enm_list.le_next)
+        ;
+    if (enm != NULL) {
+        enm->enm_refcount++;
+        _sce_pspnet_splunlock(s);
+        return 0;
+    }
+    enm = sceNetMallocInternal(sizeof(*enm));
+    if (enm == NULL) {
+        _sce_pspnet_splunlock(s);
+        return 0x69;
+    }
+    sceNetBcopy(addrlo, enm->enm_addrlo, 6);
+    sceNetBcopy(addrhi, enm->enm_addrhi, 6);
+    enm->enm_ec = ec;
+    enm->enm_refcount = 1;
+    if ((enm->enm_list.le_next = ec->ec_multiaddrs.lh_first) != NULL)
+        ec->ec_multiaddrs.lh_first->enm_list.le_prev = &enm->enm_list.le_next;
+    ec->ec_multiaddrs.lh_first = enm;
+    enm->enm_list.le_prev = &ec->ec_multiaddrs.lh_first;
+    ec->ec_multicnt++;
+    _sce_pspnet_splunlock(s);
+    return 0x7E;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -4544,7 +4922,40 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000681C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet", func_00006844);
+s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
+    struct ether_multi *enm;
+    u8 addrlo[6];
+    u8 addrhi[6];
+    s32 s = _sce_pspnet_spllock();
+    s32 error;
+
+    error = ether_multiaddr_in(&ifr->ifr_addr, addrlo, addrhi);
+    if (error != 0) {
+        _sce_pspnet_splunlock(s);
+        return error;
+    }
+    for (enm = ec->ec_multiaddrs.lh_first;
+         enm != NULL &&
+         (func_00007D20(enm->enm_addrlo, addrlo, 6) != 0 ||
+          func_00007D20(enm->enm_addrhi, addrhi, 6) != 0);
+         enm = enm->enm_list.le_next)
+        ;
+    if (enm == NULL) {
+        _sce_pspnet_splunlock(s);
+        return 6;
+    }
+    if (--enm->enm_refcount != 0) {
+        _sce_pspnet_splunlock(s);
+        return 0;
+    }
+    if (enm->enm_list.le_next != NULL)
+        enm->enm_list.le_next->enm_list.le_prev = enm->enm_list.le_prev;
+    *enm->enm_list.le_prev = enm->enm_list.le_next;
+    sceNetFreeInternal(enm);
+    ec->ec_multicnt--;
+    _sce_pspnet_splunlock(s);
+    return 0x7E;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -4791,7 +5202,96 @@ s32 _sce_pspnet_stop_of_adhoc_module_in_if_ethersubr_core(void) {
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION <= 150
+struct ether_header {
+    u8 ether_dhost[6];
+    u8 ether_shost[6];
+    u16 ether_type;
+} __attribute__((packed));
+
+void ether_input(struct ifnet *ifp, struct mbuf *m) {
+    struct ifqueue *inq = NULL;
+    s32 isr = 0;
+    struct ether_header *eh;
+    u16 etype;
+    s32 s;
+
+    if ((ifp->if_flags & IFF_UP) == 0) {
+        sceNetMFreem(m);
+        return;
+    }
+    eh = (struct ether_header *)m->m_data;
+    etype = __builtin_allegrex_wsbh(eh->ether_type);
+    if ((u64)(s64)m->m_pkthdr.len >
+        ifp->if_mtu + 14 +
+        ((m->m_flags & 0x1000) ? 4ULL : 0ULL) +
+        ((etype == 0x8100) ? 4ULL : 0ULL)) {
+        sceNetMFreem(m);
+        return;
+    }
+    ifp->if_ibytes += m->m_pkthdr.len;
+    if (eh->ether_dhost[0] & 1) {
+        ifp->if_imcasts++;
+    } else if (ifp->if_flags & 0x100) {
+        if (sceNetMemcmp(LLADDR(ifp->if_sadl), eh->ether_dhost, 6) != 0) {
+            sceNetMFreem(m);
+            return;
+        }
+    }
+    if (etype == 0x88C8) {
+        s = _sce_pspnet_spllock();
+        if (D_0000B0D4 > 0) {
+            if (((s32 (*)(struct ifnet *, struct mbuf *, struct ifqueue **))D_0000B0CC)(ifp, m, &inq) < 0) {
+                _sce_pspnet_splunlock(s);
+                return;
+            }
+            if (IF_QFULL(inq)) {
+                inq->ifq_drops++;
+                sceNetMFreem(m);
+            } else {
+                IF_ENQUEUE(inq, m);
+            }
+            _sce_pspnet_splunlock(s);
+            _sce_pspnet_schednetintr(0x1D);
+            return;
+        }
+        _sce_pspnet_splunlock(s);
+    }
+    if (D_0000B3D4 > 0) {
+        s32 handled = 0;
+        ((void (*)(struct ifnet *, struct mbuf *, u16, s32 *))D_0000B3C4)(ifp, m, etype, &handled);
+        if (handled > 0) {
+            return;
+        }
+    }
+    sceNetMAdj(m, 14);
+    if (m->m_flags & 0x1000) {
+        sceNetMAdj(m, -4);
+    }
+    if (D_0000B3D4 > 0) {
+        s32 handled2 = 0;
+        ((void (*)(struct ifnet *, struct mbuf *, u16, struct ether_header *, struct ifqueue **, s32 *, s32 *))D_0000B3C8)(ifp, m, etype, eh, &inq, &isr, &handled2);
+        if (handled2 > 0) {
+            return;
+        }
+    }
+    if (inq == NULL) {
+        sceNetMFreem(m);
+        return;
+    }
+    s = _sce_pspnet_spllock();
+    if (IF_QFULL(inq)) {
+        inq->ifq_drops++;
+        sceNetMFreem(m);
+    } else {
+        IF_ENQUEUE(inq, m);
+        _sce_pspnet_schednetintr(isr);
+    }
+    _sce_pspnet_splunlock(s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", ether_input);
+#endif
 
 s32 func_00007020(void *a0, void *a1, void *a2, void *a3) {
     if (D_0000B3D4 > 0)
