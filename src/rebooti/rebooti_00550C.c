@@ -256,11 +256,125 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013628);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013634);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005AF8);
+/* option value: an unsigned decimal number */
+static inline s32 opt_isdigit(u8 c) {
+    return c >= '0' && c <= '9';
+}
+
+static inline s32 opt_atoi(const char *p, s32 *out) {
+    s32 n = 0;
+
+    for (; *p != '\0'; p++) {
+        /* scaled before the digit test: reproduces the original source */
+        n *= 10;
+        if (!opt_isdigit(*p)) {
+            return -1;
+        }
+        n += *p - '0';
+    }
+    *out = n;
+    return 0;
+}
+
+/* usbfat driver setup: parses the options, builds the unit/node/buffer tables in the static work area
+   (units, nodes, buffer headers, sector data) */
+s32 func_00005AF8(s32 argc, char **argv) {
+    s32 nUnits = 2;
+    s32 nNodes = 16;
+    s32 nBufs = 4;
+    void *mem;
+    s32 i;
+    s32 j;
+    s32 n;
+    UFatUnit *unit;
+    UFatNode *node;
+    UFatBuf *buf;
+    UFatBuf *first;
+    UFatBuf *prev;
+    u8 *data;
+
+    for (argc--, argv++; argc > 0; argc--, argv++) {
+        if (strncmp("-unit=", *argv, 6) == 0) {
+            if (opt_atoi(*argv + 6, &nUnits) < 0) {
+                return 1;
+            }
+        } else if (strncmp("-node=", *argv, 6) == 0) {
+            if (opt_atoi(*argv + 6, &nNodes) < 0) {
+                return 1;
+            }
+        } else if (strncmp("-buf=", *argv, 5) == 0) {
+            if (opt_atoi(*argv + 5, &nBufs) < 0) {
+                return 1;
+            }
+        } else if (**argv != '\0') {
+            goto usage; /* into the else arm below: reproduces the original source */
+        }
+    }
+    if (nUnits >= 2 && nNodes >= 16 && nBufs >= 4) {
+        D_00014FA8 = D_00014FAC = 1;
+        mem = D_00015598;
+        if (mem == NULL) {
+            return 1;
+        }
+    } else {
+    usage:
+        Kprintf("Usage: usbfat [<option>...]\n");
+        Kprintf("  <option>:\n");
+        Kprintf("    -unit=<U>    # %d <= <U>\n", 2);
+        Kprintf("    -node=<N>    # %d <= <N>\n", 16);
+        Kprintf("    -buf=<B>     # %d <= <B>\n", 4);
+        Kprintf("  This driver manages up to <U> drive(s) simultaneously.\n");
+        Kprintf("    (allocate %d bytes per unit. default: <U>=%d)\n", sizeof(UFatUnit), 2);
+        Kprintf("  This driver manages up to <N> node(s) simultaneously.\n");
+        Kprintf("    (allocate %d bytes per node. default: <N>=%d)\n", sizeof(UFatNode), 16);
+        Kprintf("  The number of disk buffer entries is <B>.\n");
+        Kprintf("    (allocate %d bytes per entry. default: <B>=%d)\n", sizeof(UFatBuf) + 0x200, 4);
+        Kprintf(" <U>,<N> and <B> must be specified by decimal.\n");
+        return 1;
+    }
+    D_0001546C = i = nUnits;
+    D_00015468 = mem;
+    D_00015470 = unit = mem;
+    for (; i-- > 0; unit++) {
+        unit->flags = 0;
+    }
+    /* mem is written back after every table: reproduces the original source */
+    mem = unit;
+    D_0001547C = node = mem;
+    for (j = nNodes; j-- > 0; node++) {
+        node->next = j != 0 ? node + 1 : NULL;
+    }
+    mem = node;
+    first = mem;
+    /* the counter is set ahead of the loop: reproduces the original source */
+    n = nBufs;
+    buf = mem;
+    data = (u8 *)(buf + nBufs);
+    for (; n-- > 0; buf++) {
+        if (n == 0) {
+            D_00015484 = buf;
+        }
+        buf->next = n != 0 ? buf + 1 : NULL;
+        prev = buf - 1;
+        if (buf == first) {
+            D_00015480 = buf;
+            prev = NULL;
+        }
+        buf->prev = prev;
+        buf->flags = 0;
+        buf->sector = -1;
+        buf->data = data;
+        data += 0x200;
+    }
+    D_00015488 = D_00015480;
+    D_0001548C = D_00015484 + 1;
+    mem = data;
+    return 0;
+}
 
 s32 func_00005EE0(void)
 {
-    SceRebootFsDesc desc = D_0001388C;
+    char *argv[] = {"fatfs", "-unit=16", "-node=16", "-buf=4"};
     s32 ret;
 
     if (D_00015494 & 1)
@@ -268,22 +382,12 @@ s32 func_00005EE0(void)
     ret = func_0000CF24();
     if (ret != 0)
         return ret;
-    ret = func_00005AF8(4, &desc);
+    ret = func_00005AF8(4, argv);
     if (ret != 0)
         return ret;
     D_00015494 |= 1;
     return 0;
 }
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013864);
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001386C);
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013878);
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013884);
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001388C);
 
 s32 func_00005F78(s32 unit)
 {
@@ -348,13 +452,9 @@ s32 func_00006114(void) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138B4);
-
-INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138BC);
-
 s32 func_0000611C(void)
 {
-    SceRebootFsDesc desc = D_000138BC;
+    char *argv[] = {"fatfs", "-unit=16", "-node=4", "-buf=4"};
     s32 ret;
 
     ret = func_0000CE94();
@@ -362,7 +462,7 @@ s32 func_0000611C(void)
         Kprintf("lfatfs.c:%s:register failed\n", "sceLfatfsEntry");
         return ret;
     }
-    ret = func_00005AF8(2, &desc);
+    ret = func_00005AF8(2, argv);
     if (ret < 0) {
         Kprintf("fatfs failed\n");
         return ret;
@@ -1251,7 +1351,6 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00007428);
 #endif
 
 #if FW_VERSION == 100
-extern UFatBuf *D_00015480;
 
 s32 func_00007D00(SceIoIob *iob) {
     u32 oldK1 = shiftK1Noreorder();
@@ -2505,8 +2604,6 @@ s32 func_0000A7A8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
 }
 
 #if FW_VERSION == 100
-extern UFatBuf *D_00015484;
-extern UFatBuf *D_0001548C;
 
 static inline void buf_move_to_head(UFatBuf *b) {
     if (b->prev != NULL) {
