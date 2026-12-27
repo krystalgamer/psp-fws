@@ -36,3 +36,11 @@ func_00001958  # adds live $t0-$t3 to the context, restores $ra from $at
 func_00001E10  # libmt19937 genrand, byte-identical to libupdown func_000026F0 (PC-relative b, hand-coded nor for 0x7FFFFFFF)
 func_00002250  # = loadcore func_00005C80: branches into the middle of sceKernelDeflateDecompress, rotrv
 func_00002384  # = loadcore func_00005DB4: one-instruction fragment (addiu $s5,$s5,1)
+func_00001990  # SHA-1 block transform: state in $s0-$s4, nop padding of branch targets
+func_00001A08  # SHA-1 round loop: state in $s0-$s4, nop padding of branch targets
+func_00001B70  # SHA-1 helper: same convention, lbu into $at, wsbw, nop-aligned loops
+sceKernelDeflateDecompress  # = loadcore func_000059B0: rotrv/ext/bitrev/min/max, registers shared with the fragments below
+func_0000226C  # = loadcore func_00005C9C: shares labels and live registers
+func_000022F8  # = loadcore func_00005D28: bitrev, mid-function entry labels
+func_00002388  # = loadcore func_00005DB8: min, rotrv, jumps into func_000022F8
+func_000024A0  # = loadcore func_00005ED0: min/max table build
