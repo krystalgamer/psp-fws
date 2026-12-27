@@ -8,6 +8,10 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
+/* no result, inferred from code generation: with one, the argument order in func_00011A08
+   is another */
+void memcpy(void *dst, const void *src, u32 n);
+
 s32 func_00016010(u16 key) {
     u32 i;
 
@@ -126,7 +130,159 @@ INCLUDE_ASM("nonmatchings/wlan_00011788", func_000143E4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan_00011788", func_00011A08);
+void func_0000B194(u8 *p, s32 len);
+
+/* 802.11 chip firmware (D_0001404C) and the helper that loads it (D_00013910) */
+extern const u8 D_00013910[0x73C];
+#if FW_VERSION == 100
+extern const u8 D_0001404C[0x15FDC];
+#else
+extern const u8 D_0001404C[0x15FD8];
+#endif
+
+/* Download the helper and the firmware into the chip and wait until the firmware runs. */
+s32 func_00011A08(SceWlanMac *mac) {
+    u8 chipId[0x10];
+    u32 cmdBuf[4];
+    u8 reg20;
+    u16 reg22;
+    u8 reg24;
+    u16 chunkReq;               /* bytes the helper asks for; bit 0: send the last block again */
+    s32 magic;
+    s32 ret = 0;
+    const u8 *fw;
+    u32 fwSize;
+    const u8 *helper;
+    s32 helperSize;
+    s32 chunk = 0x600;
+    s32 off;
+    u32 fwOff;
+    void *buf;
+    s32 tries;
+
+    sceKernelWaitSema(mac->sync->buf->sema, 1, NULL);
+    func_000090E8(mac, 0x22, chipId);
+    if (chipId[0] != 0x24)
+        return -1;
+    fw = D_0001404C;
+    fwSize = sizeof(D_0001404C);
+    helper = D_00013910;
+    helperSize = sizeof(D_00013910);
+    if (mac->flags & 0x20) {
+        func_00009348(mac, 0);
+    }
+    if (helper != NULL) {
+        off = 0;
+        do {
+            s32 rem = helperSize - off;
+
+            if (rem < chunk) {
+                chunk = rem;
+            }
+            buf = func_0000840C(mac->sc, chunk);
+            memcpy(buf, helper + off, chunk);
+            func_0000B194(buf, chunk);
+            if (func_0000C488(mac, buf, chunk) != 0) {
+                ret = -1;
+                break;
+            }
+            off += chunk;
+            func_000067B8(mac->sc, buf);
+            sceKernelDelayThread(20000);
+        } while (off < (s32)sizeof(D_00013910));
+        if (ret < 0)
+            goto unlock;
+        reg22 = 0;
+        cmdBuf[0] = 0;
+        cmdBuf[1] = 0;
+        cmdBuf[2] = 0;
+        cmdBuf[3] = 0;
+        func_000068B4(mac, 1);
+        func_0000AF9C(mac, 0x44, &reg22);
+        {
+            SceWlanMlmeSync *sync = mac->sync;
+            u32 timeout = 10000;
+            u32 bits;
+
+            if (sceKernelWaitEventFlag(sync->evf34, 4, 1, &bits, (timeout != 0) ? &timeout : NULL) != 0) {
+                func_000090E8(mac, 0x54, &reg24);
+                while (!(reg24 & 4)) {
+                    reg24 = 4;
+                    func_00009160(mac, 0x56, &reg24);
+                    if (func_0000AE60(mac, 10) == -1)
+                        goto checkRet;
+                    if (func_0000ACEC(mac) != 0) {
+                        func_000090E8(mac, 0x54, &reg24);
+                    }
+                }
+                reg24 = (u8)~4;
+                func_00009160(mac, 0x54, &reg24);
+            }
+            sceKernelClearEventFlag(sync->evf34, ~4);
+        }
+        if (func_0000A294(mac, 0x100, 0x10, cmdBuf) >= 0) {
+            reg20 = 8;
+            func_00009160(mac, 0x56, &reg20);
+            func_000068B4(mac, 3);
+        }
+checkRet:
+        if (ret < 0)
+            goto unlock;
+    }
+    tries = 10000;
+    do {
+        func_00008914(mac, 0x4C, &chunkReq);
+        sceKernelDelayThread(20000);
+        if (chunkReq != 0)
+            break;
+    } while (--tries != 0);
+    if (tries == 0) {
+        ret = -1;
+    } else {
+        chunkReq &= ~1;
+        fwOff = 0;
+        while (fwOff < fwSize) {
+            u32 len = chunkReq;
+            u32 rem = fwSize - fwOff;
+
+            if (rem < len) {
+                len = rem;
+            }
+            buf = func_0000840C(mac->sc, len);
+            memset(buf, 0, len);
+            memcpy(buf, fw + fwOff, len);
+            func_0000B194(buf, len);
+            if (func_0000C488(mac, buf, len) != 0) {
+                ret = -1;
+                goto unlock;
+            }
+            func_000067B8(mac->sc, buf);
+            sceKernelDelayThread(1200);
+            func_00008914(mac, 0x4C, &chunkReq);
+            if (chunkReq == 0)
+                break;
+            if (chunkReq & 1) {
+                chunkReq &= ~1;
+                len = 0;
+            }
+            fwOff += len;
+        }
+    }
+    if (ret < 0)
+        goto unlock;
+    for (tries = 0; tries < 0x100; tries++) {
+        func_00008A10(mac, 0x4A, &magic);
+        if (magic == 0x46554755) /* "UGUF" */
+            break;
+        sceKernelDelayThread(20000);
+    }
+    if (tries >= 0x100) {
+        ret = -1;
+    }
+unlock:
+    sceKernelSignalSema(mac->sync->buf->sema, 1);
+    return ret;
+}
 
 s32 func_00011E2C(SceWlanMac *mac) {
     SceWlanMlmeSync *sync = mac->sync;
