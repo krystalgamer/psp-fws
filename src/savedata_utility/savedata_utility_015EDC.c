@@ -9,6 +9,7 @@ extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
 struct M66It { char **p; int x[3]; };
+
 extern "C" void func_00015EDC(Class_000202C8 *s) {
     VStrArray *a = &s->unk20;
     sce_paf_private_printf(D_000218B0, a->count);
@@ -24,13 +25,58 @@ extern "C" void func_00015EDC(Class_000202C8 *s) {
     }
     sce_paf_private_printf(D_000218D8);
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_015EDC", func_00015EDC);
+
+void func_00015F80(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_015EDC", func_00015EDC);
+
+void func_00015F80(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_015EDC", func_00015EDC);
+
+void func_00015F80(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+}
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_015EDC", func_00015EDC);
+
+void func_00015F80(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+}
+#endif
+
+#if FW_VERSION == 100
 extern const char D_000218A8_v100[8] = "\t%s\n";
 extern const char D_000218B0[0x28] = "----- dump [%d] -----------------V--\n";
 extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
 
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
+#endif
 
+#if FW_VERSION < 201
 void func_00015F90(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk08 >= arg1) {
 
@@ -68,8 +114,13 @@ void func_00016058(SuStateObj *arg0) {
         func_000160CC((s32) arg0, temp_v0 - 0xA);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_000160CC
+#endif
+
+#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (this->data == 0) {
         this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(SuMem_00000464));

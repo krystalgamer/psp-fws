@@ -196,7 +196,7 @@
     "func_000023E4": "void func_000023E4(s32 arg0, void *arg1);",
     "func_00002454": "s32 func_00002454(void *self);",
     "func_000024F0": "s32 func_000024F0(void *self, s32 a, s32 b);",
-    "func_000026C0": "s32 func_000026C0(void *self);",
+    "func_000026C0": "s32 func_000026C0(SuPageCtx *arg0);",
     "func_000026EC": "void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);",
     "func_00002738": "s32 func_00002738(s32);",
     "func_00002854": "void func_00002854(M2C_UNK **arg0, s32 arg1);",

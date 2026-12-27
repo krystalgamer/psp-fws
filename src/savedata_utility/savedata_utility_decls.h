@@ -1259,7 +1259,11 @@ typedef struct SuTable10 {
     SuEntry34 *buf;
     SuEntry34 *items;
 #ifdef __cplusplus
+#if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
+#else
+    s32 Load(s32 x, s32 n0, s32 a3 = 0, s32 a4 = 0);
+#endif
     s32 Method_8FEC(s32 n);
 #endif
 } SuTable10;
@@ -2779,6 +2783,7 @@ void func_00002224(M2C_UNK **arg0, s32 arg1);
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b);
 void func_000023E4(s32 arg0, SuPageCtx *arg1);
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b);
+s32 func_000026C0(SuPageCtx *arg0);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(struct Sd2738 *o);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
@@ -3094,7 +3099,7 @@ void func_0000C7B0(struct SuC7B0Self *arg0, struct SuC7B0Item *job);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(SdPreviewLoader *o, s32 job);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
