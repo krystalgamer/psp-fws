@@ -144,6 +144,7 @@ public:
     u8 pad0[0x4];
     s32 unk4;
     int Lock(char const*);
+    int Unlock(char const*);
 };
 }
 #if FW_VERSION > 103
@@ -1870,6 +1871,8 @@ struct PhJobVecIt {
     s32 *p;
     PhJobVecIt(s32 *q) : p(q) {}
     PhJobVecIt(const PhJobVecIt &o) : p(o.p) {}
+    ~PhJobVecIt() {}
+    bool operator==(const PhJobVecIt &o) const { return p == o.p; }
     bool operator!=(const PhJobVecIt &o) const { return p != o.p; }
     PhJobVecIt &operator++() { ++p; return *this; }
     PhJobVecIt &operator+=(s32 n) { p += n; return *this; }
@@ -4049,6 +4052,7 @@ void func_00025028(s32 status, struct Image25028 *img, struct Self25028 *obj);
 extern M2C_UNK func_00026590;
 
 s32 Heap_Create(M2C_UNK, s32, s32);
+s32 Heap_Destroy(void *p);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
