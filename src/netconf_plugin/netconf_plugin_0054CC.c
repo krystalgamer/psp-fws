@@ -24,6 +24,30 @@ void func_00008DB8(void)
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008DB8);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D8A0);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D8A0);
+#endif
+
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
 
@@ -62,6 +86,10 @@ void func_00008E18(paf::PhWidget *w)
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008E18);
+#endif
+
 #if FW_VERSION == 100
 void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
@@ -80,12 +108,12 @@ void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008EA8);
 #endif
 
 #if FW_VERSION < 150
-void func_00008F48(void) {
+extern "C" void func_00008F48(void) {
     func_00002C90(0);
     if (func_00003980() > 0) {
         func_0000DBB0((const char *) &D_0001D884, NETCONF_FADE_MS);
@@ -94,7 +122,13 @@ void func_00008F48(void) {
         func_0000D92C(NETCONF_FADE_MS);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008F48);
+#endif
+
+#if FW_VERSION < 201
 void func_00008FA8(paf::PhWidget *w)
 {
     func_00002C90(0);
@@ -126,11 +160,11 @@ void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00009038);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000090D8(void) {
     func_000060D4();
     func_00001C4C(0);
