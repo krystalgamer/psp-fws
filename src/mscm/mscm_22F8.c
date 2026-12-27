@@ -1,4 +1,4 @@
-/* cflags[100]: -Os -fno-builtin-strlen */
+/* cflags[100,102]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
@@ -6,7 +6,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
-/* cflags[100,102,103]: -Os */
+/* cflags[100,103]: -Os */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "mscm_decls.h"
@@ -772,7 +772,7 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     u32 word;
     u32 start;
@@ -883,7 +883,7 @@ s32 func_00003020(u32 addr, u32 size, s32 wb) {
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00003624);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline u32 mscmToDmaAddr(void *p) {
     u32 a = (u32)p;
     return __builtin_allegrex_ins((((a >> 31) ^ 1) << 30), a, 0, 29);
@@ -892,7 +892,9 @@ static inline u32 mscmToDmaAddr(void *p) {
 static inline u32 mscmToPhys(u32 a) {
     return __builtin_allegrex_ext(a, 0, 29);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceMScmStartReadDataDMA(SceMScmHCDesc *hc, void *buf0, s32 size0, void *buf1, s32 size1, u32 flags, s32 burst, u32 timeout) {
     u32 dst[2];
     u32 src[2];
@@ -1737,7 +1739,6 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 100
 s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
     u32 pattern = 4;
     s32 ret;
@@ -1763,9 +1764,6 @@ s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout) {
         return (s32)0x80220080;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm_22F8", sceMScmTPCGetInt);
-#endif
 
 #if FW_VERSION < 250
 s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
@@ -2051,12 +2049,12 @@ INCLUDE_ASM("nonmatchings/mscm_22F8", func_00005734);
 INCLUDE_RODATA("nonmatchings/mscm_22F8", D_000068A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* intr.c is its own object: its assert format is not merged with init.c's */
 static const char intrAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 /* intr.c is its own object: its assert format is not merged with init.c's */
 static const char intrAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
 #endif
@@ -2740,7 +2738,7 @@ INCLUDE_ASM("nonmatchings/mscm_22F8", func_00006630);
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_000057F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 #include "k1_buf.h"
 
 typedef struct {
@@ -2779,7 +2777,9 @@ static inline s32 mscmCheckUid(SceUID uid) {
         return 0;
     return mscmUidOk(cb);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata, u32 inlen, void *outdata, u32 outlen) {
     s32 unit;
     s32 i;

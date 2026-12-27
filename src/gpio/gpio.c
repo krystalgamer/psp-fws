@@ -338,7 +338,7 @@ s32 sceGpioGetCapturePort(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceGpioSetCapturePort(u32 idx, s32 port) {
     s32 intr;
     u32 val;
@@ -360,9 +360,7 @@ s32 sceGpioSetCapturePort(u32 idx, s32 port) {
 }
 #else
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetCapturePort);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/gpio", sceGpioEnableTimerCapture);
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioDisableTimerCapture);
@@ -389,7 +387,7 @@ s32 func_00000978(s32 ev) {
 INCLUDE_ASM("nonmatchings/gpio", func_00000978);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000009F8(s32 intr, s32 unused, s32 arg) {
     u32 stat = *(volatile u32 *)0xBE24001C & *(volatile u32 *)0xBE240020;
 

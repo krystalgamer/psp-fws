@@ -200,3 +200,4 @@ sceNetConfig80211GetBssDesc = 0x00007A1C; // type:func
 sceNetConfigGetEtherAddr = 0x00007A24; // type:func
 sceNetRand = 0x00007A2C; // type:func
 sceUtilityCheckNetParam = 0x00007A44; // type:func
+D_00007D94 = 0x00007DE8;

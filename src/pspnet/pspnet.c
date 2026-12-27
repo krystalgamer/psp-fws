@@ -10,7 +10,7 @@
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211InfraScanJoinRequest);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceNetConfig80211ScanJoinRequest(const char *name, const void *ssid, s32 ssidLen, const void *wepKey, s32 wepKeyLen, s32 powerSave, s32 bssType) {
     struct SceNet80211ScanParam scanParam;
     struct SceNet80211Auth auth;
@@ -431,7 +431,7 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_0000A15C);
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A1A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 typedef struct SceNetIfreq80211Info {
     char ifr_name[IFNAMSIZ];
     u8 unk10;
@@ -1093,8 +1093,7 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000198C);
 INCLUDE_ASM("nonmatchings/pspnet", func_0000195C);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 struct SceNetIfUnk110 {
     TAILQ_ENTRY(SceNetIfUnk110) entry;
 };
@@ -1200,9 +1199,10 @@ after_pppoe:
         _sce_pspnet_splunlock(s);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet", netintr_thread);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet", netintr_thread);
 #endif
 
 #if FW_VERSION >= 282
@@ -2227,9 +2227,43 @@ void _sce_pspnet_callout_reset(struct callout *c, u32 ticks, void (*func)(void *
         _sce_pspnet_callout_reset_usec(c, t * 10000, func, arg);
     }
 }
+#endif
 
+#if FW_VERSION == 102
+s32 callout_thread(SceSize args, void *argp) {
+    s32 spl;
+loop:
+    sceKernelWaitSema(D_0000A86C, 1, NULL);
+    spl = _sce_pspnet_spllock();
+    for (;;) {
+        s32 intr = sceKernelCpuSuspendIntr();
+        struct callout *c = D_0000AF4C.tqh_first;
+        void (*fn)(void *);
+        void *arg;
+        if (c == NULL) {
+            sceKernelCpuResumeIntr(intr);
+            break;
+        }
+        TAILQ_REMOVE(&D_0000AF4C, c, c_qlink);
+        c->c_flags &= ~CALLOUT_PENDING;
+        c->c_qlink.tqe_prev = NULL;
+        arg = c->c_arg;
+        fn = c->c_func;
+        c->c_func = NULL;
+        c->c_qlink.tqe_next = NULL;
+        sceKernelCpuResumeIntr(intr);
+        fn(arg);
+    }
+    _sce_pspnet_splunlock(spl);
+    goto loop;
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/pspnet", callout_thread);
+#endif
 
+#if FW_VERSION >= 102
 u32 callout_alarm(void *common) {
     struct callout *c = common;
 
@@ -2880,9 +2914,45 @@ void _sce_pspnet_microtime(struct timeval *tv) {
     tv->tv_sec = t / 1000000;
     tv->tv_usec = t % 1000000;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 _sce_pspnet_uiomove(u8 *cp, s32 n, struct uio *uio){
+    struct iovec *iov;
+    u32 cnt;
+
+    while (n > 0 && uio->uio_resid != 0) {
+        iov = uio->uio_iov;
+        cnt = iov->iov_len;
+        if (cnt == 0) {
+            uio->uio_iov++;
+            uio->uio_iovcnt--;
+            continue;
+        }
+        if (cnt > (u32)n) {
+            cnt = n;
+        }
+        if (uio->uio_rw == UIO_READ) {
+            sceNetBcopy(cp, iov->iov_base, cnt);
+        } else {
+            sceNetBcopy(iov->iov_base, cp, cnt);
+        }
+        iov->iov_base = (u8 *)iov->iov_base + cnt;
+        iov->iov_len -= cnt;
+        uio->uio_offset += cnt;
+        uio->uio_resid -= cnt;
+        cp += cnt;
+        n -= cnt;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_uiomove);
+#endif
 
+#if FW_VERSION >= 102
 void *_sce_pspnet_hashinit(s32 elements, u32 *hashmask) {
     s32 hashsize;
     void **hashtbl;
@@ -3344,9 +3414,7 @@ void bpfattach(struct bpf_if **driverp, struct ifnet *ifp, u32 dlt, u32 hdrlen) 
     *bp->bif_driverp = NULL;
     bp->bif_hdrlen = BPF_WORDALIGN(hdrlen + SIZEOF_BPF_HDR) - hdrlen;
 }
-#endif
 
-#if FW_VERSION >= 102
 /* the inlined body keeps the scheduler from moving code across the call (bpf_mcpy, all versions) */
 static __inline void *net_memcpy(void *dst, const void *src, u32 len) {
     return sceNetMemcpy(dst, (u8 *)src, len);
@@ -3366,9 +3434,7 @@ u8 *bpf_mcpy(u8 *dst_arg, void *src_arg, u32 len) {
     }
     return dst_arg;
 }
-#endif
 
-#if FW_VERSION >= 102
 void catchpacket(struct bpf_d *d, u8 *pkt, u32 pktlen, u32 snaplen, u8 *(*cpfn)()) {
     struct bpf_hdr *hp;
     s32 totlen, curlen;
@@ -3993,9 +4059,53 @@ void func_00005744(struct Unk_func_00005744_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_ifioctl);
+#if FW_VERSION == 102
+s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p) {
+    struct ifnet *ifp;
+    s32 ret = 0;
+    s32 err;
 
+    ifp = ifunit_inline((const char *)data);
+    if (ifp == NULL) {
+        return 0x80410180;
+    }
+    if (p > 0) {
+        sceNetIfhandleWaitSema(ifp->if_sce_sema104, 1, 0);
+    } else {
+        if (sceNetIfhandlePollSema(ifp->if_sce_sema104, 1) < 0) {
+            return 0x80410181;
+        }
+    }
+    ifp->if_sce_unk10C = 0;
+    err = func_000064CC(so, cmd, data);
+    if (err != 0) {
+        if (err == 0x7D) {
+            ret = 0x80410183;
+        } else {
+            ret = (err == 2) ? 0x80410184 : 0x80410182;
+        }
+        goto after_err;
+    }
+    if (p > 0) {
+        while (ifp->if_sce_unk108 > 0) {
+            sceNetIfhandleWaitSema(ifp->if_sce_sema100, 1, 0);
+            ifp->if_sce_unk108--;
+        }
+        ret = ifp->if_sce_unk10C;
+    }
+after_err:
+    if ((p > 0) | (err != 0)) {
+        sceNetIfhandleSignalSema(ifp->if_sce_sema104, 1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103
+INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_ifioctl);
+#endif
+
+#if FW_VERSION >= 102
 s32 ifconf(u32 cmd, struct ifconf *ifc){
     struct ifnet *ifp;
     struct ifaddr *ifa;
@@ -4044,18 +4154,50 @@ s32 ifconf(u32 cmd, struct ifconf *ifc){
 INCLUDE_ASM("nonmatchings/pspnet", func_00005AD4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+void ifinit(void) {
+    struct ifnet *ifp;
+    s32 s;
+
+    D_0000B0B0 = 0;
+    if (D_0000B3AC > 0) {
+        D_0000B378();
+    }
+    TAILQ_INIT(&D_0000BE54);
+    __builtin_memset(D_0000BB44, 0, sizeof(D_0000BB44));
+    __builtin_memset(D_0000BB24, 0, sizeof(D_0000BB24));
+    D_0000B0B8 = D_0000BB44;
+    D_0000B3B8 = D_0000BB24;
+    if (D_0000B0AC > 0) {
+        D_0000B0A4();
+    }
+    _sce_pspnet_callout_init(&D_0000BE5C);
+    s = _sce_pspnet_spllock();
+    for (ifp = TAILQ_FIRST(&D_0000BE54); ifp != NULL; ifp = TAILQ_NEXT(ifp, if_list)) {
+        if (ifp->if_timer == 0 || --ifp->if_timer) {
+            continue;
+        }
+        if (ifp->if_watchdog) {
+            (*ifp->if_watchdog)(ifp);
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    _sce_pspnet_callout_reset(&D_0000BE5C, 100, if_slowtimo, NULL);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet", ifinit);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 271)
-INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_if_nulloutput);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 271
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 271
 s32 _sce_pspnet_if_nulloutput(void) {
     return 6;
 }
+#endif
+
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_if_nulloutput);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -5714,6 +5856,7 @@ done:
     putc(pp, 0x201);
     return count;
 }
+
 #undef va_arg
 #undef UARG
 #undef SARG
@@ -6157,9 +6300,7 @@ char *sceNetStrrchr(const char *s, s32 c) {
 INCLUDE_ASM("nonmatchings/pspnet", __udivdi3);
 
 INCLUDE_ASM("nonmatchings/pspnet", __umoddi3);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A574);
 #endif
 

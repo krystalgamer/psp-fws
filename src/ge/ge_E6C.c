@@ -1,4 +1,4 @@
-/* asflags[100]: -g */
+/* asflags[100,102]: -g */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -105,11 +105,15 @@ s32 _sceGeEdramResume(void)
     sceKernelDcacheWritebackAll();
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 static inline void edramDelay(s32 n) {
     __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceGeEdramInit(void) {
     edramDelay(55);
     *(volatile u32 *)0xBD500010 = 1;

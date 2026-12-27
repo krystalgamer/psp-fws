@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -mulsw */
+/* cflags[100,102]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -182,7 +182,9 @@ INCLUDE_RODATA("nonmatchings/power_freq", D_00006244);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/power_freq", func_000032EC);
-#elif FW_VERSION == 100
+#endif
+
+#if FW_VERSION == 100
 s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     u32 pllSelect;
     u32 oldK1;
@@ -325,11 +327,12 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power_freq", scePowerSetClockFrequency);
 #endif
 
-#if FW_VERSION == 100
 s32 scePowerSetGeEdramRefreshMode(s32 mode) {
     s32 intr;
     s32 a3 = 6;
@@ -365,9 +368,6 @@ s32 scePowerSetGeEdramRefreshMode(s32 mode) {
     D_0000B3A4 = mode;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power_freq", scePowerSetGeEdramRefreshMode);
-#endif
 
 s32 scePowerGetGeEdramRefreshMode(void) {
     return D_0000B3A4;
@@ -793,7 +793,7 @@ s32 scePowerGetBusClockFrequency(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline void _scePowerClearBatteryInfo(void) {
     if (g_Battery.batteryAvailabilityStatus != 0) {
         g_Battery.batteryAvailabilityStatus = 0;
@@ -809,7 +809,9 @@ static inline void _scePowerClearBatteryInfo(void) {
         _scePowerNotifyCallback(0x80, 0, 0);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 _scePowerBatteryThread(SceSize args, void *argp) {
     u32 bits;
     u32 timeout;
@@ -1026,7 +1028,9 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
     }
     return 0;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryThread);
 #endif
 

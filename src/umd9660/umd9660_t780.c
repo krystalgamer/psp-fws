@@ -93,9 +93,13 @@ s32 umd9660_init(void *dev) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 /* the devctl helpers have other auto names in these versions */
+#endif
 
+#if FW_VERSION == 100
 s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     SceUmd9660Drive *drive;
     SceUmd9660DevctlArgs args;
@@ -292,7 +296,9 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
 #undef func_000022E8
 #undef func_000023E4
 #undef func_00003818
@@ -303,7 +309,9 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
 #undef func_00003C8C
 #undef func_00003E54
 #undef func_000042A8
+#endif
 
+#if FW_VERSION == 100
 s32 func_00001D6C(void) {
     return 0x8001B000;
 }
@@ -382,13 +390,17 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     file->pos = pos;
     return pos;
 }
+#endif
 
+#if FW_VERSION < 103
 static inline void *pspGetGp(void) {
     void *gp;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
     return gp;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceUmd9660Init(void) {
     s32 i;
     s32 ret;
@@ -466,7 +478,6 @@ s32 sceUmd9660Init(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 void func_000022E8(void) {
     union {
         SceUmd9660DiscInfo d;
@@ -503,9 +514,6 @@ void func_000022E8(void) {
         drv->disc.maxLbn = disc.d.maxLbn;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_000022E8);
-#endif
 
 INCLUDE_RODATA("nonmatchings/umd9660_t780", D_00005B30);
 
@@ -806,8 +814,9 @@ end:
     return ret;
 #endif
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern u8 D_00007300[];
 extern u8 D_00007B00[];
 
@@ -824,7 +833,9 @@ typedef struct {
     s32 arg1;
     s32 arg2;
 } UmdRetryReq;
+#endif
 
+#if FW_VERSION == 100
 s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mode) {
     UmdRead10Param r10;
     UmdRetryReq req;
@@ -922,9 +933,6 @@ s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mo
     }
     return 0xC0210004;
 }
-#else
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00002C08);
-#endif
 
 s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 {
@@ -944,10 +952,14 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
         return func_00003120(param, buf, mode);
     return func_00002FCC(param, buf, mode);
 }
+#endif
 
+#if FW_VERSION < 103
 extern u8 D_00007300[];
 extern u8 D_00007B00[];
+#endif
 
+#if FW_VERSION == 100
 s32 func_00002FCC(SceUmdLbnParam *param, u8 *dst, s32 mode) {
     if (param == NULL || dst == NULL || mode >= 8) {
         return 0x80010016;
@@ -1352,7 +1364,6 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 	return 0x20;
 }
 
-#if FW_VERSION == 100
 s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
     u8 sense[0x12];
     SceUmdDrive *umd;
@@ -1457,9 +1468,6 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/umd9660_t780", func_00003C8C);
-#endif
 
 s32 func_00003E54(SceUmd9660Drive *drive, void *buf) {
     SceUmdDrive *umd;
@@ -1853,14 +1861,18 @@ s32 sceUmd9660ReadRootDir4DVD(const char *name, SceUmdLbnParam *param) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 extern u8 *D_00008300; /* DVD structure buffer (0x800 bytes) */
 
 /* 24-bit big-endian sector number of the DVD physical format information */
 static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
     return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 dvd_get_controlimg_lbn(const char *name) {
     SceUmdLbnParam param;
     char fname[0x20];

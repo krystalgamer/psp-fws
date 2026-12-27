@@ -126,7 +126,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecOpen);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecInit(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -177,11 +177,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecInit);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecDecode(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -240,11 +240,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDecode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecStop(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -295,11 +295,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecStop);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecDelete(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -347,11 +347,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDelete);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecSetMemory(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -397,7 +397,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecSetMemory);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecScanHeader(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -445,7 +445,7 @@ end:
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecScanHeader);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceVideocodecGetVersion(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;

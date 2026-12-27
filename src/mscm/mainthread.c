@@ -1,4 +1,4 @@
-/* cflags[100]: -Os -fno-builtin-strlen */
+/* cflags[100,102]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
@@ -6,7 +6,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
-/* cflags[100,102,103]: -Os */
+/* cflags[100,103]: -Os */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "mscm_decls.h"
@@ -25,9 +25,7 @@ INCLUDE_ASM("nonmatchings/mainthread", func_00001BF8);
 INCLUDE_ASM("nonmatchings/mainthread", func_00001F10);
 
 INCLUDE_ASM("nonmatchings/mainthread", func_00002114);
-#endif
-
-#if FW_VERSION < 250
+#else
 s32 func_0000179C(SceSize args, void *argp) {
     s32 index = ((SceMScmHC *)argp)->index;
     SceUID evf = D_00006F14[index].evf;
@@ -334,7 +332,6 @@ INCLUDE_ASM("nonmatchings/mainthread", func_00001D18);
 #endif
 
 #if FW_VERSION < 250
-
 s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5) {
     s32 temp_s0;
     s32 temp_v0;

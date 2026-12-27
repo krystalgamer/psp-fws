@@ -1,8 +1,8 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100,102]: -O2 -fno-merge-constants */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
-/* cflags[100,102,103]: -Os */
+/* cflags[100,103]: -Os */
 #include "common.h"
 #include "impose_plugin_decls.h"
 
@@ -178,9 +178,11 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001450);
 
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_0000145C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_000001A4
+#endif
 
+#if FW_VERSION == 100
 void func_000001A4(void) {
     s32 vol;
     s32 rest;
@@ -264,9 +266,11 @@ void func_000003BC_v150(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_000003BC
+#endif
 
+#if FW_VERSION == 100
 void func_000003BC(void) {
     s32 p8;
     s32 p10;
@@ -325,7 +329,7 @@ void func_000003BC(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_000006B8(void) {
     s32 a = vshImposeGetParam(0x10);
     s32 b = vshImposeGetParam(0x8);
@@ -347,7 +351,6 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000006B8);
 
 #if FW_VERSION < 350
 // symbol: func_0000073C
-
 void func_0000073C(paf::PhWidget *w) {
     D_000014D0 = 0;
     D_000014CC->PlayAnimSequence(w, D_000013EC);
@@ -356,9 +359,11 @@ void func_0000073C(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000073C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000770
+#endif
 
+#if FW_VERSION == 100
 void func_00000770(void) {
     paf::PhWidget *w;
 
@@ -374,9 +379,11 @@ void func_00000770(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_0000082C
+#endif
 
+#if FW_VERSION == 100
 void func_0000082C(void) {
     s32 n;
     ImposeWidget *off;
@@ -401,7 +408,7 @@ void func_0000082C(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION < 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
 /* the flags word is an import resolved by the loader (relocation to address 0, like PRX_ZERO) */
 
 void func_000008DC(void) {
@@ -413,7 +420,7 @@ void func_000008DC(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION == 271
+#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000008DC);
 #endif
 
@@ -536,9 +543,11 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000A2C);
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000B5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000C04
+#endif
 
+#if FW_VERSION == 100
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     u32 pad[4];
 
@@ -551,7 +560,7 @@ void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000C70
 
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
@@ -583,9 +592,11 @@ void func_00000CDC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000D14
+#endif
 
+#if FW_VERSION == 100
 void func_00000D14(s32 mode, void *arg) {
     switch (mode) {
     case 0:
@@ -621,8 +632,11 @@ void func_00000E6C(paf::View *view) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00000ED0
+#endif
+
+#if FW_VERSION == 100
 void func_00000ED0(void) {
     paf::PhWidget *w1378;
     paf::PhWidget *w1398;

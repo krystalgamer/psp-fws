@@ -81,6 +81,7 @@ void func_000001FC(s32 connected, s32 arg1);
 void func_000013AC(s32 v);
 s32 func_00000484(SceSize args, void *argp);
 extern char D_00001FD8[];
+
 s32 sceHprmInit(void)
 {
     s32 i;
@@ -226,7 +227,8 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000030C);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
-#else
+#endif
+
 #if FW_VERSION == 100
 s32 func_00000484(SceSize args, void *argp) {
     u8 pkt[0x40];
@@ -469,9 +471,10 @@ s32 func_00000484(SceSize args, void *argp) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
 
 #if FW_VERSION < 282
@@ -579,7 +582,7 @@ void func_00000B40(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -596,6 +599,7 @@ static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
 }
 
 /* 1.00 returns SCE_ERROR_PRIV_REQUIRED even after registering */
+
 s32 sceHprmRegisterCallback(s32 slot, SceUID cb) {
     SceSysmemUidCB *cbCb;
     s32 intr;
@@ -1072,7 +1076,7 @@ s32 func_000013F0(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001720);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 201
 s32 func_00001418(u8 *data, s32 len) {
     u8 buf[0x40];
     s32 pos;
@@ -1149,7 +1153,7 @@ s32 func_00001418(u8 *data, s32 len) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00001658(u8 *buf, s32 len, s32 wait) {
     s32 r;
     s32 count;

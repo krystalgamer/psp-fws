@@ -1,5 +1,5 @@
 /* cflags: -O2 -frename-registers */
-/* asflags[100]: -g */
+/* asflags[100,102]: -g */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -318,7 +318,9 @@ s32 sceGeUnsetCallback(s32 cbId) {
     setK1(oldK1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 103
 /* TRUE if the caller may access the buffer (see geK1PtrOk) */
 static inline s32 geK1BufOk(const void *p, u32 size) {
     if (!k1IsUserMode()) {
@@ -344,6 +346,9 @@ static inline SceGeDisplayList *geGetFreeList(void) {
 
 /* Puts a display list at the end of the queue (and starts it if the queue is empty), or with `head` in front of the paused one.
    The order of the checks follows uOFW's ge.c. */
+#endif
+
+#if FW_VERSION == 100
 s32 _sceGeListEnQueue(void *list, void *stall, s32 cbid, SceGeListArgs *arg, s32 head) {
     u32 oldK1 = geShiftK1();
     SceGeContext *ctx;

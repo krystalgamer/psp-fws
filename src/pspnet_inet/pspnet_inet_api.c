@@ -350,7 +350,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 enum uio_rw {
     UIO_READ = 0,
     UIO_WRITE = 1,
@@ -545,7 +545,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize) {
     struct uio auio;
     struct mbuf *from = NULL;
@@ -731,7 +731,7 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceNetInetGetsockopt(s32 s, s32 level, s32 name, void *val, u32 *avalsize) {
     struct SceNetInetWaiter *w;
     struct socket *so;
@@ -786,7 +786,7 @@ s32 sceNetInetGetsockopt(s32 s, s32 level, s32 name, void *val, u32 *avalsize) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceNetInetGetsockname(s32 s, struct sockaddr *asa, u32 *alen) {
     struct SceNetInetWaiter *w;
     struct socket *so;
@@ -979,7 +979,7 @@ s32 sockargs(struct mbuf **mp, const void *buf, u32 buflen, s32 type) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceNetInetSelect(s32 nd, void *in, void *ou, void *ex, struct timeval *tv) {
     u32 ibits[6 * 8];
     u8 *bits;
@@ -1086,7 +1086,7 @@ done2:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSelect);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 static inline s32 ffs_sel(s32 mask) {
     s32 bit;
     if (mask == 0)
@@ -1261,7 +1261,7 @@ void func_00007E78(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n)
     poll_waiter(w, fds, n, 1);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 _sce_pspnet_ioctl_wait(s32 s, u32 com, void *data) {
     u8 stkbuf[128];
     struct SceNetInetWaiter *w;
@@ -1377,11 +1377,11 @@ out:
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInet_lib_B3FF98EB);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
-#else
+#if FW_VERSION < 201
 s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
     struct SceNetInetWaiter *w;
     struct socket *so;
@@ -2395,6 +2395,7 @@ struct ether_header {
     (ifq)->ifq_len++; \
 }
 #define senderr(e) { error = (e); goto bad; }
+
 
 /* ether_output (NetBSD 1.5 if_ethersubr.c): puts the Ethernet header in front of the packet and queues it.
    SCE: a rejecting route (RTF_REJECT) uses the uptime clock */

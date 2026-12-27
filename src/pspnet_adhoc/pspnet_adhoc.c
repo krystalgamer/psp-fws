@@ -225,7 +225,6 @@ void adhocNetIntr(void) {
 }
 #endif
 
-#if FW_VERSION == 100
 void adhocEtherInput(struct ifnet *ifp, struct mbuf *m) {
     if (ADHOC_MEMCMP(m->m_data, LLADDR(ifp->if_sadl), 6) == 0) {
         if (IF_QFULL(&g_adhocIntrq))
@@ -245,9 +244,6 @@ drop:
     IF_DROP(&g_adhocIntrq);
     sceNetMFreem(m);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", adhocEtherInput);
-#endif
 
 s32 adhocGetIntrq(s32 a0, s32 a1, struct ifqueue **out) {
     *out = &g_adhocIntrq;
@@ -1281,6 +1277,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_000016B4);
 static __inline u16 ntohs_adhoc(u16 x) {
     return (u16)__builtin_allegrex_wsbh(x);
 }
+#endif
 
 #if FW_VERSION < 150
 s32 pdpOutput(SceNetAdhocDesc *d, const SceNetEtherAddr *daddr, u16 dport, const void *data, s32 len, u32 timeout, s32 nonblock) {
@@ -1452,12 +1449,13 @@ out:
     }
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpOutput);
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpOutput);
+#endif
+
+#if FW_VERSION < 103
 s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf, s32 *len, u32 timeout, s32 nonblock, SceNetAdhocPdpRfInfo *rfinfo) {
     SceNetAdhocPdpPcb *pcb = (SceNetAdhocPdpPcb *)d->pcb;
     u64 start = 0;
@@ -1556,9 +1554,13 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
     sceNetMFreem(m);
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpRecvWait);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00001600);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00001C28);
@@ -1918,7 +1920,6 @@ void pdpFlush(SceNetAdhocPdpPcb *pcb) {
     }
 }
 
-#if FW_VERSION < 282
 #if FW_VERSION < 150
 /* the PDP socket bound to addr:port */
 static __inline SceNetAdhocPdpPcb *pdpLookup(const void *addr, u16 port) {
@@ -2069,10 +2070,13 @@ drop:
     }
     _sce_pspnet_callout_reset_usec(e->callout, 1000000, pdpQentFree, e);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpInput);
 #endif
-#else
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_000022FC);
 #endif
 
@@ -2165,123 +2169,7 @@ s32 pdpAttach(SceNetAdhocDesc *d) {
     return 0;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-static __inline SceNetAdhocPdpPcb *pdp_lookup(const SceNetEtherAddr *addr, u16 port) {
-    SceNetAdhocPdpPcb *p;
-
-    for (p = g_pdpList.first; p != NULL; p = p->next) {
-        if (ADHOC_MEMCMP(&p->laddr, addr, 6) == 0 && p->lport == port)
-            break;
-    }
-    return p;
-}
-
-static __inline u16 pdp_alloc_port(const SceNetEtherAddr *addr) {
-    u16 port;
-    SceNetAdhocPdpPcb *p;
-
-    port = (g_pdpLastPort == 0x7FFF) ? 0x4000 : g_pdpLastPort + 1;
-    for (; port != g_pdpLastPort; port = (port == 0x7FFF) ? 0x4000 : port + 1) {
-        p = pdp_lookup(addr, port);
-        if (p == NULL) {
-            g_pdpLastPort = port;
-            return port;
-        }
-    }
-    return 0;
-}
-
-s32 pdpBind(SceNetAdhocPdpPcb *pcb, const SceNetEtherAddr *addr, u16 port) {
-    struct ifnet *ifp;
-    SceNetAdhocDesc *d;
-    u16 lport;
-
-    ifp = _sce_pspnet_ifplookup_lladdr(addr);
-    if (ifp == NULL)
-        return 0x80410702;
-    if (port == 0) {
-        lport = pdp_alloc_port(addr);
-        if (lport == 0)
-            return 0x80410710;
-    } else {
-        if (port == 0xFFFF)
-            return 0x80410703;
-        if (pdp_lookup(addr, port) != NULL)
-            return 0x8041070A;
-        lport = port;
-    }
-#if FW_VERSION < 150
-    pcb->ifp = ifp;
-#endif
-    ADHOC_COPY(&pcb->laddr, addr, sizeof(pcb->laddr));
-    pcb->lport = lport;
-    d = pcb->desc;
-    d->sndchan = &ifp->if_snd;
-    d->rcvchan = &pcb->rcvq_first;
-    d->selchan = &g_adhocSelChan;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-static __inline SceNetAdhocPdpPcb *pdp_lookup(const SceNetEtherAddr *addr, u16 port) {
-    SceNetAdhocPdpPcb *p;
-
-    for (p = g_pdpList.first; p != NULL; p = p->next) {
-        if (ADHOC_MEMCMP(&p->laddr, addr, 6) == 0 && p->lport == port)
-            break;
-    }
-    return p;
-}
-
-static __inline u16 pdp_alloc_port(const SceNetEtherAddr *addr) {
-    u16 port;
-    SceNetAdhocPdpPcb *p;
-
-    port = (g_pdpLastPort == 0x7FFF) ? 0x4000 : g_pdpLastPort + 1;
-    for (; port != g_pdpLastPort; port = (port == 0x7FFF) ? 0x4000 : port + 1) {
-        p = pdp_lookup(addr, port);
-        if (p == NULL) {
-            g_pdpLastPort = port;
-            return port;
-        }
-    }
-    return 0;
-}
-
-s32 pdpBind(SceNetAdhocPdpPcb *pcb, const SceNetEtherAddr *addr, u16 port) {
-    struct ifnet *ifp;
-    SceNetAdhocDesc *d;
-    u16 lport;
-
-    ifp = _sce_pspnet_ifplookup_lladdr(addr);
-    if (ifp == NULL)
-        return 0x80410702;
-    if (port == 0) {
-        lport = pdp_alloc_port(addr);
-        if (lport == 0)
-            return 0x80410710;
-    } else {
-        if (port == 0xFFFF)
-            return 0x80410703;
-        if (pdp_lookup(addr, port) != NULL)
-            return 0x8041070A;
-        lport = port;
-    }
-#if FW_VERSION < 150
-    pcb->ifp = ifp;
-#endif
-    ADHOC_COPY(&pcb->laddr, addr, sizeof(pcb->laddr));
-    pcb->lport = lport;
-    d = pcb->desc;
-    d->sndchan = &ifp->if_snd;
-    d->rcvchan = &pcb->rcvq_first;
-    d->selchan = &g_adhocSelChan;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 282
+#if FW_VERSION >= 150
 static __inline SceNetAdhocPdpPcb *pdp_lookup(const SceNetEtherAddr *addr, u16 port) {
     SceNetAdhocPdpPcb *p;
 
@@ -3879,8 +3767,9 @@ void ptpSocketDestroy(SceNetAdhocDesc *d) {
     ptpDetach(d);
     adhocDescFree(d);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     u64 start = 0;
@@ -3948,7 +3837,9 @@ s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpConnectWait);
 #endif
 
@@ -3962,7 +3853,7 @@ struct PtpPcbC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     u64 start = 0;
@@ -4054,9 +3945,10 @@ s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 time
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpAcceptWait);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpAcceptWait);
 #endif
 
 #if FW_VERSION >= 282
@@ -4071,7 +3963,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003BE8);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00003D9C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     s32 err = 0;
@@ -4395,7 +4287,7 @@ s32 sceNetAdhoc_lib_2CA12790(SceNetAdhocStat *out) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void ptpTerm(void) {
     SceNetAdhocPtpPcb *pcb;
     SceNetAdhocPtpPcb *child;
@@ -4423,7 +4315,9 @@ void ptpTerm(void) {
         ptpDetach(pcb->desc);
     }
 }
-#elif FW_VERSION < 300
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpTerm);
 #endif
 
@@ -4450,66 +4344,9 @@ s32 ptpAttach(SceNetAdhocDesc *d) {
     d->pcb = pcb;
     return 0;
 }
-#else
-static __inline SceNetAdhocPtpPcb *ptp_lookup1(const SceNetEtherAddr *addr, u16 port) {
-    SceNetAdhocPtpPcb *p;
-
-    for (p = g_ptpList.first; p != NULL; p = p->next) {
-        if (ADHOC_MEMCMP(&p->laddr, addr, 6) == 0 && p->lport == port)
-            break;
-    }
-    return p;
-}
-
-static __inline u16 ptp_alloc_port1(const SceNetEtherAddr *addr) {
-    u16 port;
-    SceNetAdhocPtpPcb *p;
-
-    port = (g_ptpLastPort == 0x7FFF) ? 0x4000 : g_ptpLastPort + 1;
-    for (; port != g_ptpLastPort; port = (port == 0x7FFF) ? 0x4000 : port + 1) {
-        p = ptp_lookup1(addr, port);
-        if (p == NULL) {
-            g_ptpLastPort = port;
-            return port;
-        }
-    }
-    return 0;
-}
-
-s32 ptpBind(SceNetAdhocPtpPcb *pcb, const SceNetEtherAddr *addr, u16 port) {
-    struct ifnet *ifp;
-    SceNetAdhocDesc *d;
-    u16 lport;
-
-    ifp = _sce_pspnet_ifplookup_lladdr(addr);
-    if (ifp == NULL)
-        return 0x80410702;
-    if (port == 0) {
-        lport = ptp_alloc_port1(addr);
-        if (lport == 0)
-            return 0x80410710;
-    } else {
-        if (port == 0xFFFF)
-            return 0x80410703;
-        if (ptp_lookup1(addr, port) != NULL)
-            return 0x8041070A;
-        lport = port;
-    }
-#if FW_VERSION < 150
-    pcb->ifp = ifp;
-#endif
-    __builtin_memcpy(&pcb->laddr, addr, sizeof(pcb->laddr));
-    pcb->lport = lport;
-    d = pcb->desc;
-    pcb->mss = 0x5A4;
-    d->sndchan = &pcb->snd;
-    d->rcvchan = &pcb->rcv;
-    d->selchan = &g_adhocSelChan;
-    return 0;
-}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION < 201
 static __inline SceNetAdhocPtpPcb *ptp_lookup1(const SceNetEtherAddr *addr, u16 port) {
     SceNetAdhocPtpPcb *p;
 
@@ -5175,7 +5012,6 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc", D_000078A4);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc", D_000078AC);
 
-#if FW_VERSION < 282
 #if FW_VERSION < 150
 void ptpInput(struct mbuf *m) {
     SceNetAdhocPtpPcb *pcb;
@@ -5452,16 +5288,15 @@ drop:
     if (m != NULL)
         sceNetMFreem(m);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpInput);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpInput);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrameL);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, const SceNetEtherAddr *paddr, u16 pport, u8 type, u32 seq, struct mbuf *data) {
     u16 shortval;
     u32 intval;
@@ -5524,12 +5359,13 @@ void ptpSendFrame(struct ifnet *ifp, const SceNetEtherAddr *laddr, u16 lport, co
         adhocEtherInput(ifp, m);
     }
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendFrame);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void ptpSendCtl(SceNetAdhocPtpPcb *pcb, u8 type) {
     u32 seq;
     struct mbuf *m;
@@ -5584,10 +5420,13 @@ void ptpSendCtl(SceNetAdhocPtpPcb *pcb, u8 type) {
         sceNetMFreem(m);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", ptpSendCtl);
 #endif
 
+#if FW_VERSION < 282
 void ptpOutput(SceNetAdhocPtpPcb *pcb, s32 rexmt) {
     struct mbuf *m;
     u32 seq;
@@ -6047,7 +5886,6 @@ end:
 
 #if FW_VERSION >= 201
 /* 2.01+: the master delete has gameModeDelete's body inlined */
-
 static __inline s32 gameModeDeleteInl(s32 id) {
     SceNetAdhocGameMode *gm;
 
@@ -6211,7 +6049,6 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocGameModeDeleteReplica);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION < 150
 s32 gameModeCreate(const SceNetEtherAddr *addr, void *ptr, s32 size)
 {
@@ -6244,10 +6081,13 @@ s32 gameModeCreate(const SceNetEtherAddr *addr, void *ptr, s32 size)
     g_gameModeList.last = &gm->next;
     return id;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", gameModeCreate);
 #endif
 
+#if FW_VERSION < 282
 s32 gameModeDelete(s32 id) {
     SceNetAdhocGameMode *gm;
 

@@ -288,7 +288,6 @@ s32 func_00002A98(SceAtaDrive *drive, u32 lba, s8 dev) {
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 s32 sceAtaExecCmd(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
     s32 ret;
 
@@ -378,9 +377,6 @@ s32 sceAtaExecCmd(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecCmd);
-#endif
 
 s32 sceAtaExecDeviceResetCmd(SceAtaDrive *drive) {
     SceAtaCmd c;
@@ -905,7 +901,7 @@ s32 func_00003378(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u3
 /* zero padding after the function name string */
 const char D_00005144[4] = "";
 const char D_00005148[4] = "";
-const char D_0000514C[4] = "";
+const char D_0000412C[4] = "";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1013,6 +1009,7 @@ s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args)
 	sceAtaWaitBusBusy2();
 	return 0;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002C84(u32 id) {
@@ -1055,9 +1052,10 @@ loop:
     func_000012D4(timer);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/atacmd", func_00002C84);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/atacmd", func_00002C84);
 #endif
 
 #if FW_VERSION >= 282
@@ -1114,9 +1112,7 @@ s32 func_00002E58(u32 cmd, u32 id) {
     sceAtaWaitBusBusy2();
     return 0x80211004;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00003A4C(u32 cmd, SceAtaDrive *drive) {
     SceAtaCmd *c;
 
@@ -1387,7 +1383,9 @@ s32 func_0000371C(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/atacmd", func_000046C0);
-#elif FW_VERSION == 100
+#endif
+
+#if FW_VERSION == 100
 s32 sceAta_driver_BE07B3A7(u8 *sense) {
     u8 key = sense[2] & 0xF;
     u8 asc = sense[0xC];
@@ -1442,7 +1440,9 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
     }
     return 0x80211006;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/atacmd", sceAta_driver_BE07B3A7);
 #endif
 

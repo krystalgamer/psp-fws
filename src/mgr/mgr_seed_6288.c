@@ -1,7 +1,7 @@
 /* compiler[340]: 1.9.2 */
 /* cflags[340]: -Os -mext */
 /* cflags: -Os */
-/* asflags[100]: -g */
+/* asflags[100,102]: -g */
 #include "common.h"
 #include "mgr_decls.h"
 

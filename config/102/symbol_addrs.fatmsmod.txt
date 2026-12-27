@@ -351,3 +351,4 @@ sceKernelStartThread = 0x000144D4; // type:func
 D_00019500 = 0x00019600;
 g_mountInfo = 0x0001960C;
 g_autoAssignRes = 0x00019604;
+D_000146F4 = 0x000147F0;

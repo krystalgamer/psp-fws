@@ -9,7 +9,7 @@
 /* the DMA work area is cache-line aligned (sceAudioInit refuses to start otherwise) */
 extern SceAudio g_audio __attribute__((aligned(64)));
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 updateAudioBuf(s32 arg) {
     s32 bit = arg + 1;
     s32 ret;
@@ -79,6 +79,7 @@ INCLUDE_ASM("nonmatchings/audio", dmaUpdate);
 #define PHYS_ADDR(p) __builtin_allegrex_ext((u32)(p), 0, 29)
 #define KUNCACHED_ADDR(p) __builtin_allegrex_ins(0xA0000000, (u32)(p), 0, 29)
 #define CLIP16(x) __builtin_allegrex_max(__builtin_allegrex_min(x, 0x7FFF), -0x8000)
+
 
 /* mixes 64 stereo samples of the 8 PCM channels into the half of the output buffer the DMA is not reading */
 s32 audioMixerThread(SceSize args, void *argp) {

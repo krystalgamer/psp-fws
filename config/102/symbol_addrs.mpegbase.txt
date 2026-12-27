@@ -48,3 +48,4 @@ sceDmacplusSc2MeLLI = 0x00001448; // type:func
 sceDmacplusSc2MeSync = 0x00001450; // type:func
 sceMeCore_driver_3D5F109C = 0x00001468; // type:func
 sceSysregGetTachyonVersion = 0x00001470; // type:func
+D_0000158C = 0x000016C8;

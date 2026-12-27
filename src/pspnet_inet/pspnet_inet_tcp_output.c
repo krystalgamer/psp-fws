@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 151
 /* NetBSD 1.5 tcp_output(); SCE asks the ifhandle library for max_linkhdr and has no route lookup, ip_mtudisc or tracing here */
 s32 tcp_output(struct tcpcb *tp) {
     struct socket *so;

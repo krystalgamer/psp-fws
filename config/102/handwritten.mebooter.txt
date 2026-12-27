@@ -1,0 +1,2 @@
+meBootPatch  # mfc0/mtc0, cache ops, sync, $26/$27
+func_0000014C  # uses $26 (k0) as base, no frame; ME reset vector stub

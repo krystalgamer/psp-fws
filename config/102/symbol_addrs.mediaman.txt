@@ -120,3 +120,7 @@ sceKernelGetThreadmanIdType = 0x00002698; // type:func
 sceGpioPortSet = 0x000026A8; // type:func
 sceGpioSetIntrMode = 0x000026C0; // type:func
 sceUmdWaitDriveStatCB = 0x00002014; // type:func
+func_00001378 = 0x000014C4; // type:func
+func_00001454 = 0x000015CC; // type:func
+func_000015A0 = 0x00001758; // type:func
+sceUmdGetUMDPower = 0x000016E0; // type:func

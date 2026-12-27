@@ -482,7 +482,12 @@ s32 sceMeWrapper_driver_5AD660FA(s32 a0) {
     return sceMeWrapper_driver_3D5F109C(0x181, a0);
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000CE4);
+s32 func_00000CE4(u32 *arg0, s32 error) {
+    if (error == (s32)0x80000003)
+        return -1;
+    arg0[2] = error;
+    return (error == -8) ? -4 : -3;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D10);
 

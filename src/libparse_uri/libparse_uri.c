@@ -2,8 +2,9 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -fno-builtin-strlen */
+/* cflags[100,102]: -O2 -frename-registers -fno-builtin-strlen */
 /* cflags: -O2 -frename-registers */
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* same functions, unnamed in these configs */
 #define _userinfo_parse func_00000DE8
@@ -14,6 +15,7 @@
 #define _portnum_parse func_000015FC
 #define _query_parse func_000016A0
 #endif
+
 #include "common.h"
 #include "libparse_uri_decls.h"
 #include "libparse_uri_hand.h"
@@ -126,7 +128,7 @@ char *func_000001A0(const unsigned char *src, char *dst, unsigned int n)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceUriUnescape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in)
 {
     int ret = 0;
@@ -354,11 +356,13 @@ INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002C38);
 INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002798);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00001310(const unsigned char *scheme, SceUShort16 *port);
 int func_00001DA4(const char *s1, const char *s2);
 void func_000021F4(char *buf, const char *fmt, ...);
+#endif
 
+#if FW_VERSION == 100
 int sceUriBuild(char *url, SceSize *urlLenOut, SceSize urlBufSize, const SceParsedUri100 *parsedArea, u32 flags)
 {
     u16 defaultPort = 0;
@@ -782,7 +786,7 @@ loop2:
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output)
 {
     SceSize len;
@@ -824,7 +828,7 @@ int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *requ
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/libparse_uri", _scheme_parse);
 #endif
 
@@ -1436,7 +1440,6 @@ s32 func_00001D24(const char *s1, const char *s2) {
 }
 
 /* same source as libparse_http strcasecmp (uOFW PR #125, MIT) */
-
 int func_00001DA4(const char *s1, const char *s2)
 {
 	if (s1 == NULL || s2 == NULL) {
@@ -1585,7 +1588,6 @@ char *func_00001D54(char *dst, const char *src, int n)
 
 #if FW_VERSION < 151
 /* same source as libparse_http strcasecmp (uOFW PR #125, MIT) */
-
 int func_00001C74(const char *s1, const char *s2, int n)
 {
 	if (s1 == NULL || s2 == NULL) {

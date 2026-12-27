@@ -175,9 +175,11 @@ s32 func_0000042C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 /* 1C60/1CA4 are void(void) in mediaman_1BE8.c; this unit called them with an arg and used v0 */
+#endif
 
+#if FW_VERSION == 100
 s32 func_00000000_v100(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
     s32 ef;
     s32 ret;
@@ -338,7 +340,6 @@ err_thread:
 INCLUDE_ASM("nonmatchings/mediaman", func_000002E0);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 func_000004AC(s32 args, void *argp) {
     u32 bits;
@@ -447,9 +448,10 @@ s32 func_000004AC(s32 args, void *argp) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
 #endif
 
 #if FW_VERSION == 100
@@ -756,6 +758,7 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/mediaman", D_000028FC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000F7C(void) {
@@ -817,9 +820,10 @@ s32 func_00000F7C(void) {
     sceUmdSetDriveStatus(8);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
 #endif
 
 #if FW_VERSION == 100
@@ -872,8 +876,12 @@ void sceUmdSetDriveStatus(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/mediaman", func_000014C4);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/mediaman", func_00001378);
 #endif
 
 #if FW_VERSION == 100
@@ -904,8 +912,12 @@ void func_00001448(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/mediaman", func_000015CC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/mediaman", func_00001454);
 #endif
 
 #if FW_VERSION == 100
@@ -936,13 +948,21 @@ s32 sceUmdGetAssignedFlag(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/mediaman", func_000016E0);
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetUMDPower);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/mediaman", func_00001758);
 #endif
 
 #if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
+
 INCLUDE_ASM("nonmatchings/mediaman", func_00001980);
 #endif
 
@@ -1056,8 +1076,7 @@ void func_000017AC(void) {
 }
 #endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceUmdSetActivateData(s32 unit, const char *str) {
     s32 intr;
 
@@ -1069,10 +1088,13 @@ s32 sceUmdSetActivateData(s32 unit, const char *str) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdSetActivateData);
 #endif
 
+#if FW_VERSION < 150
 s32 sceUmdSetDeactivateData(s32 arg0, s32 arg1) {
     s32 var_v1;
 
