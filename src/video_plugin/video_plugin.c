@@ -1,8 +1,8 @@
 /* lang: c++ */
-/* cflags[152]: -O2 -ffunction-sections */
-/* cflags[150]: -O2 -ffunction-sections */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[103]: -O2 -ffunction-sections */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -281,17 +281,17 @@ extern "C" void *func_000003EC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_000003EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00040F88::Class_00040F88(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00040940, 0, 0), unk20(1) {
     s32 unused[4];
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C2Ei);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C1Ei);
 #endif
 
@@ -4291,7 +4291,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00006C94);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00006CE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void VMap::Clear() {
     VMapNode *n = First();
 
@@ -4321,7 +4321,7 @@ void VMap::Clear() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_000052B4);
 #endif
 
@@ -4329,7 +4329,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000052B4);
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000698C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 VMapNode *VMap::FindNode(const VStr &key) {
     VMapLess less;
     VMapNode *node = this->root;
@@ -4347,7 +4347,7 @@ VMapNode *VMap::FindNode(const VStr &key) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005360);
 #endif
 

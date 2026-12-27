@@ -3575,7 +3575,7 @@ extern s32 D_0004095C;
 extern M2C_UNK D_00040988;
 extern s32 D_00040A98;
 extern M2C_UNK D_00040AA8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const paf::EventFunctionEntry D_00040E20[];
 extern const paf::EventFunctionEntry D_00045704[];
 #endif
@@ -3649,7 +3649,7 @@ extern M2C_UNK D_00044E38;
 extern s32 D_00044E58;
 extern M2C_UNK D_00045238;
 extern M2C_UNK D_000452E8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00045304[];
 #endif
 extern s32 D_00045308;
@@ -3658,13 +3658,13 @@ extern M2C_UNK D_00045924;
 extern s32 D_0004595C;
 extern s32 D_00045994;
 extern s32 D_00045998;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00045A1C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00045A21;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00045A22;
 #endif
 extern s32 D_00045A24;
