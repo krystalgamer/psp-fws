@@ -420,7 +420,8 @@ typedef struct SceWlanIfReq {
     } u;                            /* 0x10 */
 } SceWlanIfReq;
 
-/* key kind; an enum in the original: stores to it do not alias the u32 key length table */
+/* key kind; that it is an enum is inferred from code generation (stores to it do not alias
+   the u32 key length table), the names are placeholders */
 typedef enum {
     SCE_WLAN_KEY_NONE = 0,
     SCE_WLAN_KEY_WEP40 = 1,

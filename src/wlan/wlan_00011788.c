@@ -8,8 +8,8 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-/* no result, inferred from code generation: with one, the argument order in func_00011A08
-   is another */
+/* the non-standard return type (void) is inferred from code generation: with a result, the
+   argument order in func_00011A08 is another */
 void memcpy(void *dst, const void *src, u32 n);
 
 s32 func_00016010(u16 key) {
