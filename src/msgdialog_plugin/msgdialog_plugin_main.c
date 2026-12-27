@@ -44,7 +44,7 @@ void func_0000015C(void) {
 #endif
 
 #if FW_VERSION >= 102
-#if FW_VERSION == 102
+#if FW_VERSION < 150
 void func_000001AC(void) {
     D_00001A5C->PageCloseAll();
     D_00001310->state = 2;
@@ -120,12 +120,16 @@ INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012F0);
 // symbol: func_00000244
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00000244(paf::View *view) {
     paf::View *sys;
     SysPluginIface *iface;
 
+#if FW_VERSION < 103
     D_00001314 = view->resource;
+#else
+    D_00001314 = view->res54;
+#endif
     D_00001A5C = (paf::View *) view;
     sys = (paf::View *) paf::View::Find("system_plugin");
     if (sys != NULL) {
@@ -167,7 +171,7 @@ void func_000002E8(paf::View *view) {
     }
 }
 #else
-#if FW_VERSION == 102
+#if FW_VERSION < 150
 void func_000002E8(paf::View *view) {
     s32 param;
 
@@ -298,7 +302,7 @@ s32 func_000009E0(s32 code, s32 out) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000009E0);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000005F4(s32 code, s32 out) {
     MsgNetErrMsgs msgs = D_000019AC;
 
@@ -326,6 +330,16 @@ s32 func_000005F4(s32 code, s32 out) {
         sce_paf_private_strncpy((char *) out, msgs.msg[6], 0x100);
         return 0;
     }
+#if FW_VERSION >= 103
+    if (code == (s32) 0x80410A0A || code == (s32) 0x80410B0F) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[7], 0x100);
+        return 0;
+    }
+    if (code == (s32) 0x80410B0E) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[8], 0x100);
+        return 0;
+    }
+#endif
     if ((u32) (code - 0x80410106) < 2 || code == (s32) 0x80410301 || code == (s32) 0x80410302 ||
         code == (s32) 0x80410303 || code == (s32) 0x80410305 || code == (s32) 0x80410306 ||
         code == (s32) 0x80410307 || code == (s32) 0x80410308 || code == (s32) 0x80410503 ||
@@ -344,7 +358,7 @@ s32 func_000005F4(s32 code, s32 out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000005F4);
 #endif
 
@@ -680,7 +694,7 @@ void func_00000C0C(void) {
 // symbol: func_00000C58
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void MsgDialogPlugin::Show() {
     char buf[0x100];
     Str_00000E88 str;

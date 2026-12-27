@@ -4,6 +4,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
+#if FW_VERSION >= 150
 s32 sceMgrInitSeed(MgrSeed *seed) {
     u8 *leaf = (u8 *)func_000013C8();
     u32 *key = (u32 *)func_00001420();
@@ -3284,4 +3285,5 @@ s32 func_00008460(s32 arg0, s32 arg1, s32 start, s32 step) {
     }
     return 0x80504003;
 }
+#endif
 #endif

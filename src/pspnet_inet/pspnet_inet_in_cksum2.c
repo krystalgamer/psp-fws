@@ -796,7 +796,7 @@ void func_00014588(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014668);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_0002E7AC;
 extern s32 D_0002E7B4;
 extern s32 D_0002E7B8;
@@ -1676,7 +1676,7 @@ void ip_savecontrol(struct inpcb *inp, struct mbuf **mp, struct ip *ip, struct m
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_in_cksum2", D_0002B764);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000161F0(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
     s32 error;
     s32 old;

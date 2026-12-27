@@ -125,6 +125,8 @@ typedef struct OpeningIface {
     void *unk2C;
     void (*unk30)(s32 a, float t);
     void (*unk34)(s32 a, float t);
+    void *unk38[0x19];
+    void (*unk9C)(s32 a);
 } OpeningIface;
 
 struct Unk_func_00000790_temp_v0_2 {
@@ -286,6 +288,7 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceAtracGetNextDecodePosition(s32, void *);
 s32 sceAtracReleaseAtracID(s32);
+s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
 M2C_UNK scePaf_37219A3B(s32, s32, M2C_UNK *);
 M2C_UNK scePaf_39E62C88(s32, M2C_UNK *, M2C_UNK, M2C_UNK);

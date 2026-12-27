@@ -7,7 +7,44 @@
 #include "common.h"
 #include "systimer_decls.h"
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+static inline void _initTimer(SceSTimerInfo *timer) {
+    timer->regadr->timerData = 0x80000000;
+    timer->regadr->prsclNumerator = -1;
+    timer->regadr->prsclDenominator = -1;
+    timer->regadr->timerData;
+    timer->cb = NULL;
+    timer->timid = -1;
+    timer->prev_tmcy = 0;
+    timer->prev_icnt = 0;
+    timer->totalcount = 0;
+    timer->common = NULL;
+}
+
+s32 sceSTimerAlloc(void) {
+    s32 ret = 0x80020096;
+    s32 oldIntr;
+    s32 i;
+    s32 id;
+
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    oldIntr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 4; i++) {
+        SceSTimerInfo *timer = &g_timerCB.SYSTMR[i];
+        if (g_timerCB.SYSTMR[i].timid == -1) {
+            _initTimer(timer);
+            id = __builtin_allegrex_ext((g_timerCB.nextid << 2) | i, 0, 31);
+            g_timerCB.nextid += 7;
+            timer->timid = id;
+            ret = id;
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/systimer", sceSTimerAlloc);
 #endif
 
@@ -109,6 +146,27 @@ s32 module_bootstart(void) {
     sceKernelCpuResumeIntr(oldIntr);
     return 0;
 }
+#elif FW_VERSION == 150
+s32 func_00000878(void);
+s32 func_000008F0(void);
+
+s32 module_bootstart(void) {
+    s32 oldIntr;
+    s32 i;
+    SceSTimerInfo *timer;
+
+    oldIntr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 4; i++) {
+        timer = &g_timerCB.SYSTMR[i];
+        _initTimer(timer);
+        timer->timid = -1;
+        sceKernelRegisterIntrHandler(timer->intrcode, 1, systimerhandler, timer, NULL);
+    }
+    sceKernelRegisterSuspendHandler(10, func_00000878, 0);
+    sceKernelRegisterResumeHandler(10, func_000008F0, 0);
+    sceKernelCpuResumeIntr(oldIntr);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/systimer", module_bootstart);
 #endif
@@ -207,6 +265,26 @@ s32 sceSTimerFree(s32 timerId) {
     _sceSTimerStopCount(timer);
     sceKernelDisableIntr(timer->intrcode);
     func_00000128(timer);
+    timer->timid = -1;
+    sceKernelCpuResumeIntr(oldIntr);
+    return 0;
+}
+#elif FW_VERSION == 150
+s32 sceSTimerFree(s32 timerId) {
+    SceSTimerInfo *timer;
+    s32 oldIntr;
+
+    if (sceKernelIsIntrContext()) {
+        return 0x80020064;
+    }
+    timer = &g_timerCB.SYSTMR[timerId & 3];
+    if (timer->timid != timerId) {
+        return 0x80020097;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    _sceSTimerStopCount(timer);
+    sceKernelDisableIntr(timer->intrcode);
+    _initTimer(timer);
     timer->timid = -1;
     sceKernelCpuResumeIntr(oldIntr);
     return 0;
@@ -416,7 +494,23 @@ s32 func_00000878(void) {
 INCLUDE_ASM("nonmatchings/systimer", func_00000878);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+s32 func_000008F0(void) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        u32 control;
+
+        g_timerCB.SYSTMR[i].regadr->prsclDenominator = STimerRegSave[i].M;
+        g_timerCB.SYSTMR[i].regadr->prsclNumerator = STimerRegSave[i].N;
+        control = STimerRegSave[i].Control;
+        g_timerCB.SYSTMR[i].regadr->timerData;
+        g_timerCB.SYSTMR[i].regadr->timerData = control & 0x7FFFFFFF;
+        sceKernelEnableIntr(g_timerCB.SYSTMR[i].intrcode);
+    }
+    return 0;
+}
+#elif FW_VERSION > 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/systimer", func_000008F0);
 #endif
 

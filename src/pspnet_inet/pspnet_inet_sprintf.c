@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0002CCAC(char *buf, const char *fmt, ...) {
     __builtin_va_list ap;
     char *p[4];

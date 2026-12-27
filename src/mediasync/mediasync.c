@@ -87,7 +87,7 @@ s32 module_start(SceSize args, void *argp) {
     }
     return 1;
 }
-#elif FW_VERSION < 150
+#elif FW_VERSION <= 150
 s32 module_start(SceSize args, void *argp) {
     u32 apitype;
     char *filename;
@@ -252,7 +252,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00004B3C);
 INCLUDE_ASM("nonmatchings/mediasync", func_00004C40);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_00000124(void) {
     s32 ret;
     s32 res;
@@ -277,7 +277,18 @@ s32 func_00000124(void) {
         Kprintf(D_00000864, D_00000858, ret);
         return ret;
     }
+#if FW_VERSION < 150
     ret = sceUmdWaitDriveStat(0x28);
+#else
+    ret = sceUmdWaitDriveStat(0x29);
+    {
+        s32 stat = sceUmdGetDriveStat();
+        if (!(stat & 0x20)) {
+            Kprintf(D_000009B4, D_00000858, stat);
+            ret = 0x8001007B;
+        }
+    }
+#endif
 unreg:
     res = sceUmdUnRegisterUMDCallBack(cb);
     if (res < 0)
@@ -291,7 +302,7 @@ del_evf:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION > 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mediasync", func_00000124);
 #endif
 
@@ -516,7 +527,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00005D78);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00000298(void) {
     SceUID cb;
     SceUID cb1;
@@ -532,7 +543,11 @@ s32 func_00000298(void) {
         Kprintf(D_000008D4, "WaitMs", ret);
         goto del_evf;
     }
+#if FW_VERSION < 150
     cb = sceKernelCreateCallback("SceMediaSyncMs", func_000004DC, NULL);
+#else
+    cb = sceKernelCreateCallback("SceMediaSyncMs", func_0000050C, NULL);
+#endif
     cb1 = cb;
     ret = sceIoDevctl("fatms0:", 0x2415821, &cb1, 4, NULL, 0);
     if (ret < 0) {
@@ -587,7 +602,15 @@ s32 func_000004DC(s32 count, s32 event) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+s32 func_0000050C(s32 count, s32 event) {
+    D_00000984.msEvent = event;
+    if (event != 1)
+        Kprintf("mediasync.c:%s:EVENT, arg=0x%08x\n", "MsCallback", event);
+    sceKernelSetEventFlag(D_00000984.evf, 1);
+    return 0;
+}
+#elif FW_VERSION > 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mediasync", func_0000050C);
 #endif
 
