@@ -111,7 +111,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 // symbol: func_0001FA64_v100
 
 // symbol: func_0001FA64_v100
+#endif
 
+#if FW_VERSION < 150
 Str_0000389C func_0001FA64_v100(PhImgItem *it) {
     if (it->entry != 0 && it->entry->unk20 == 0) {
         return it->entry->GetName();
@@ -121,10 +123,6 @@ Str_0000389C func_0001FA64_v100(PhImgItem *it) {
     }
     return Str_0000389C("NO IMAGE");
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001FA64_v100);
 #endif
 
 #if FW_VERSION == 100
@@ -285,7 +283,9 @@ void Class_000250D0::LoadExif() {
 }
 
 // symbol: func_0001FFE4
+#endif
 
+#if FW_VERSION < 150
 u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
     const u8 *p = base + off;
     s32 n = func_00020738(p, 2, big);
@@ -308,8 +308,6 @@ u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001FFE4);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002010C);
 #endif
 
