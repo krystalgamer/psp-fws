@@ -1,13 +1,31 @@
 {
  "funcs": {
-  "Kprintf": "M2C_UNK Kprintf(M2C_UNK *);",
+  "Kprintf": "s32 Kprintf(const char *, ...);",
+  "bzero": "void bzero(void *, u32);",
+  "bcopy": "void bcopy(const void *, void *, u32);",
+  "sceIoOpen": "s32 sceIoOpen(const char *, s32, s32);",
+  "sceIoClose": "s32 sceIoClose(s32);",
+  "sceIoIoctl": "s32 sceIoIoctl(s32, u32, void *, s32, void *, s32);",
+  "sceIoLseek": "s64 sceIoLseek(s32 fd, s64 offset, s32 whence);",
+  "sceIoWrite": "s32 sceIoWrite(s32 fd, const void *buf, s32 size);",
+  "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
+  "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION < 150\ns32 sceKernelCpuResumeIntr(s32);\n#else\nvoid sceKernelCpuResumeIntr(s32);\n#endif",
+  "sceKernelCreateVpl": "s32 sceKernelCreateVpl(const char *, s32, u32, u32, void *);",
+  "sceKernelTryAllocateVpl": "s32 sceKernelTryAllocateVpl(s32, u32, void **);",
+  "sceKernelDeleteVpl": "s32 sceKernelDeleteVpl(s32);",
+  "strcmp": "s32 strcmp(const char *, const char *);",
+  "strlen": "u32 strlen(const char *);",
+  "strtok_r": "char *strtok_r(char *, const char *, char **);",
+  "puts": "int puts(const char *);",
   "func_00000000_v330": "void func_00000000_v330(void);",
   "func_00000000_v340": "void func_00000000_v340(void);",
   "func_000007F8": "s32 func_000007F8(s32 arg0);",
   "func_000008D0": "s32 func_000008D0(void);",
   "func_000009A8": "M2C_UNK func_000009A8();",
+  "func_0000131C": "s32 func_0000131C(char *str, char **argv, s32 maxArgs);",
   "module_start": "s32 module_start(void);",
-  "sceLflashFatfmtStartFatfmt": "void sceLflashFatfmtStartFatfmt(void);"
+  "sceLflashFatfmtStartFatfmt": "#if FW_VERSION < 201\ns32 sceLflashFatfmtStartFatfmt(s32 argc, char **argv);\n#else\nvoid sceLflashFatfmtStartFatfmt(void);\n#endif"
  },
  "vars": {}
 }

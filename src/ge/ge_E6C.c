@@ -1,4 +1,4 @@
-/* asflags[100,102,103]: -g */
+/* asflags[100,102,103,150,151,152]: -g */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -8,7 +8,7 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #if FW_VERSION == 100
 s32 sceGeSetGeometryClock(s32 arg0) {
     s32 temp_a3;
@@ -69,6 +69,7 @@ s32 sceGeEdramSetAddrTranslation(s32 width) {
     return ret;
 }
 
+#if FW_VERSION < 152
 s32 _sceGeEdramSuspend(void) {
     void *src;
     void *dst;
@@ -86,6 +87,9 @@ s32 _sceGeEdramSuspend(void) {
     sceKernelDcacheWritebackAll();
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_E6C", _sceGeEdramSuspend);
+#endif
 
 s32 _sceGeEdramResume(void)
 {
@@ -97,8 +101,13 @@ s32 _sceGeEdramResume(void)
 
     *(volatile u32 *)0xBD500070 = 1;
     saveAddr = sceKernelGetAWeDramSaveAddr();
+#if FW_VERSION >= 152
+    src = __builtin_allegrex_ext(saveAddr, 0, 29);
+    dst = __builtin_allegrex_ext(0x04000000, 0, 29);
+#else
     src = __builtin_allegrex_ins(0x80000000, saveAddr, 0, 29);
     dst = __builtin_allegrex_ins(0x80000000, 0x04000000, 0, 29);
+#endif
     clk = sceSysregAwRegABusClockEnable();
     size = (*(volatile u32 *)0xBD400008 & 0xFFFF) << 10;
     if (clk == 0)
@@ -109,13 +118,13 @@ s32 _sceGeEdramResume(void)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static inline void edramDelay(s32 n) {
     __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceGeEdramInit(void) {
     edramDelay(55);
     *(volatile u32 *)0xBD500010 = 1;

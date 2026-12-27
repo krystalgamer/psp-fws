@@ -5,7 +5,7 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceGeInit(void) {
     s32 i;
 

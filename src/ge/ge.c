@@ -121,31 +121,10 @@ INCLUDE_RODATA("nonmatchings/ge", D_00004C94);
 INCLUDE_RODATA("nonmatchings/ge", D_00005C9C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeInit);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeGetReg(s32 regId) {
-    u32 val = 0;
-    u32 oldK1 = geShiftK1();
-    s32 oldBus;
-
-    if (regId < 0) {
-        setK1(oldK1);
-        return 0x80000102;
-    }
-    oldBus = sceSysregAwRegABusClockEnable();
-    if (regId < 20) {
-        val = *g_pAwRegAdr[regId];
-    }
-    if (oldBus == 0) {
-        sceSysregAwRegABusClockDisable();
-    }
-    setK1(oldK1);
-    return val;
-}
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 /* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
@@ -180,24 +159,6 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeGetCmd(u32 cmdOff) {
-    u32 oldK1 = geShiftK1();
-    s32 oldBus;
-    u32 cmd;
-
-    if (cmdOff >= 0x100) {
-        return 0x80000102;
-    }
-    oldBus = sceSysregAwRegABusClockEnable();
-    cmd = HW_GE_CMD(cmdOff);
-    if (oldBus == 0) {
-        sceSysregAwRegABusClockDisable();
-    }
-    setK1(oldK1);
-    return cmd;
-}
-#endif
 
 #if FW_VERSION >= 201
 s32 sceGeGetCmd(u32 cmdOff) {
@@ -224,7 +185,7 @@ s32 sceGeGetCmd(u32 cmdOff) {
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCmd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 s32 sceGeGetMtx(s32 id, s32 *mtx) {
 #if FW_VERSION >= 201
     u32 oldK1;
@@ -289,63 +250,10 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetMtx);
 INCLUDE_ASM("nonmatchings/ge", sceGeSetMtx);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSaveContext);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeRestoreContext(SceGeContext *ctx) {
-    s32 ret = 0;
-    u32 oldK1 = geShiftK1();
-    s32 oldIntr;
-    s32 oldBus;
-    u32 intr1;
-    u32 intr2;
-
-    if (k1IsUserMode() && (s32)((u32)ctx | ((u32)ctx + sizeof(SceGeContext))) < 0) {
-        setK1(oldK1);
-        return 0x80000023;
-    }
-    oldIntr = sceKernelCpuSuspendIntr();
-    oldBus = sceSysregAwRegABusClockEnable();
-    if ((HW_GE_EXEC & 1) != 0) {
-        sceKernelCpuResumeIntr(oldIntr);
-        setK1(oldK1);
-        return 0x80000021;
-    }
-    intr1 = HW_GE_UNK300;
-    intr2 = HW_GE_INTERRUPT_TYPE2;
-    HW_GE_INTERRUPT_TYPE3 = intr2;
-    HW_GE_LISTADDR = __builtin_allegrex_ext((u32)ctx->dl, 0, 29);
-    HW_GE_STALLADDR = 0;
-    HW_GE_EXEC = 1;
-    pspSync();
-    while ((HW_GE_EXEC & 1) != 0)
-        ;
-    if ((HW_GE_UNK300 & 8) != 0) {
-        ret = -1;
-    }
-    HW_GE_INTERRUPT_TYPE4 = intr1 ^ HW_GE_INTERRUPT_TYPE1;
-    HW_GE_INTERRUPT_TYPE2 = intr2;
-    HW_GE_LISTADDR = ctx->ladr;
-    HW_GE_STALLADDR = ctx->sadr;
-    HW_GE_RADR1 = ctx->radr1;
-    HW_GE_RADR2 = ctx->radr2;
-    HW_GE_VADR = ctx->vadr;
-    HW_GE_IADR = ctx->iadr;
-    HW_GE_OADR = ctx->oadr;
-    HW_GE_OADR1 = ctx->oadr1;
-    HW_GE_OADR2 = ctx->oadr2;
-    HW_GE_EXEC = ctx->exec;
-    pspSync();
-    if (oldBus == 0) {
-        sceSysregAwRegABusClockDisable();
-    }
-    sceKernelCpuResumeIntr(oldIntr);
-    setK1(oldK1);
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeRestoreContext);
@@ -379,26 +287,6 @@ INCLUDE_RODATA("nonmatchings/ge", D_00004D64);
 INCLUDE_ASM("nonmatchings/ge", func_00001B60);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 _sceGeInterrupt(s32 arg0, s32 arg1, s32 arg2) {
-    s32 oldIntr = sceKernelCpuSuspendIntr();
-    u32 attr = HW_GE_INTERRUPT_TYPE1;
-    u32 unk1 = HW_GE_UNK004;
-
-    HW_GE_INTERRUPT_TYPE4 = attr;
-    if ((attr & HW_GE_INTERR) != 0) {
-        _sceGeErrorInterrupt(attr, unk1, arg2);
-    }
-    if ((attr & HW_GE_INTFIN) != 0) {
-        _sceGeFinishInterrupt(attr, unk1, arg2);
-    }
-    if ((attr & (HW_GE_INTSIG | HW_GE_INTEND)) != 0) {
-        _sceGeListInterrupt(attr, unk1, arg2);
-    }
-    sceKernelCpuResumeIntr(oldIntr);
-    return -1;
-}
-#endif
 
 
 #if FW_VERSION >= 282
@@ -425,18 +313,18 @@ INCLUDE_RODATA("nonmatchings/ge", D_00005DB8);
 INCLUDE_ASM("nonmatchings/ge", func_00001A38);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", _sceGeSysEventHandler);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 s32 module_start(void) {
     sceGeInit();
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 310
+#if FW_VERSION >= 201 && FW_VERSION < 310
 s32 module_reboot_before(void) {
     _sceGeQueueEnd();
     sceKernelDisableIntr(SCE_GE_INTR);
@@ -452,7 +340,7 @@ s32 module_reboot_before(void) {
 INCLUDE_ASM("nonmatchings/ge", module_reboot_before);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 310
+#if FW_VERSION >= 201 && FW_VERSION < 310
 s32 sceGeEnd(void) {
     _sceGeQueueEnd();
     sceKernelDisableIntr(SCE_GE_INTR);
@@ -468,7 +356,7 @@ s32 sceGeEnd(void) {
 INCLUDE_ASM("nonmatchings/ge", sceGeEnd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 sceGeSetGeometryClock(s32 arg0) {
     s32 temp_a3;
 
@@ -499,7 +387,7 @@ s32 func_00001FF8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", func_00000EA8);
 #endif
 
@@ -546,11 +434,11 @@ INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 #define GE_REFRESH_MASK23(x) __builtin_allegrex_ext(x, 0, 23)
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 s32 sceGeEdramSetRefreshParam(s32 mode, u32 arg1, u32 arg2, u32 arg3) {
     u32 val;
 
@@ -585,7 +473,7 @@ void *sceGeEdramGetAddr(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 s32 sceGeEdramSetAddrTranslation(s32 width) {
     s32 ret;
 
@@ -616,13 +504,13 @@ s32 sceGeEdramSetAddrTranslation(s32 width) {
 INCLUDE_ASM("nonmatchings/ge", sceGeEdramSetAddrTranslation);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", _sceGeEdramSuspend);
 
 INCLUDE_ASM("nonmatchings/ge", _sceGeEdramResume);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 static inline void edramDelay(s32 n) {
     __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
 }
@@ -645,7 +533,7 @@ s32 sceGeEdramInit(void) {
 INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 u32 sceGeEdramGetSize(void) {
     s32 oldBus = sceSysregAwRegABusClockEnable();
     u32 size = (HW_GE_EDRAM_HW_SIZE & 0xFFFF) << 10;
@@ -662,30 +550,21 @@ u32 sceGeEdramGetSize(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void *sceGeEdramGetAddr(void) {
     return (void *)0x04000000;
 }
 #endif
 
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", func_00001410);
 
 INCLUDE_ASM("nonmatchings/ge", func_000016DC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ge", _sceGeFinishInterrupt);
 
-INCLUDE_RODATA("nonmatchings/ge", D_000030FC);
-
-INCLUDE_RODATA("nonmatchings/ge", save_regs);
-
-INCLUDE_RODATA("nonmatchings/ge", g_pAwRegAdr);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/ge", D_00003174);
 #endif
 
@@ -707,11 +586,8 @@ INCLUDE_ASM("nonmatchings/ge", func_00002940);
 INCLUDE_ASM("nonmatchings/ge", func_00002D48);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ge", _sceGeListInterrupt);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeListDeQueue);
 
 INCLUDE_ASM("nonmatchings/ge", sceGeListUpdateStallAddr);
@@ -719,149 +595,22 @@ INCLUDE_ASM("nonmatchings/ge", sceGeListUpdateStallAddr);
 INCLUDE_ASM("nonmatchings/ge", sceGeListSync);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeDrawSync(s32 mode) {
-    u32 oldK1 = geShiftK1();
-    s32 ret;
-    s32 oldIntr;
-    s32 i;
-    SceGeDisplayList *dl;
-    SceGeDisplayList *cur;
-
-    if (mode == 0) {
-        sceKernelWaitEventFlag(g_AwQueue.drawingEvFlagId, 2, 0, NULL, NULL);
-        dl = g_AwQueue.lists;
-        ret = 0;
-        for (i = 0; i < 64; i++, dl++) {
-            if (dl->state == SCE_GE_DL_STATE_COMPLETED) {
-                dl->state = SCE_GE_DL_STATE_NONE;
-            }
-        }
-    } else if (mode == 1) {
-        ret = 0;
-        oldIntr = sceKernelCpuSuspendIntr();
-        cur = g_AwQueue.active_first;
-        if (cur != NULL) {
-            ret = (cur->stall == HW_GE_LISTADDR) ? 3 : 2;
-        }
-        sceKernelCpuResumeIntr(oldIntr);
-    } else {
-        ret = 0x80000107;
-    }
-    setK1(oldK1);
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeDrawSync);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeBreak(u32 resetQueue, u32 *buf) {
-    u32 oldK1 = geShiftK1();
-    s32 oldIntr;
-    SceGeDisplayList *dl;
-    SceGeDisplayList *newDl;
-    u32 op;
-    s32 i;
-
-    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 16)) < 0) {
-        setK1(oldK1);
-        return 0x80000023;
-    }
-    oldIntr = sceKernelCpuSuspendIntr();
-    dl = g_AwQueue.active_first;
-    if (dl != NULL) {
-        if (resetQueue == 0) {
-            if (dl->state == SCE_GE_DL_STATE_RUNNING) {
-                HW_GE_EXEC = 0;
-                pspSync();
-                dl->state = SCE_GE_DL_STATE_PAUSED;
-                dl->signal = SCE_GE_DL_SIGNAL_HANDLER_SUSPEND;
-                while ((HW_GE_EXEC & 1) != 0)
-                    ;
-                dl->list = HW_GE_LISTADDR;
-                dl->stall = HW_GE_STALLADDR;
-                op = *(u8 *)(HW_GE_LISTADDR + 0x40000000 - 1);
-                if (op == 0x0C || op == 0x0F) {
-                    dl->signal = SCE_GE_DL_SIGNAL_BREAK;
-                } else {
-                    buf[0] = 0x0F000000;
-                    buf[1] = 0x0C000000;
-                    sceKernelDcacheWritebackInvalidateRange(buf, 8);
-                    newDl = (SceGeDisplayList *)func_00002990(buf, NULL, -1, NULL, 1);
-                    HW_GE_STALLADDR = newDl->stall & 0x1FFFFFFF;
-                    newDl->signal = SCE_GE_DL_SIGNAL_BREAK;
-                    HW_GE_LISTADDR = newDl->list & 0x1FFFFFFF;
-                    newDl->state = SCE_GE_DL_STATE_PAUSED;
-                    HW_GE_EXEC = 1;
-                    pspSync();
-                }
-            }
-        } else if (resetQueue == 1) {
-            _sceGeReset();
-            for (i = 0; i < 64; i++) {
-                g_AwQueue.lists[i].next = &g_AwQueue.lists[i + 1];
-                g_AwQueue.lists[i].prev = &g_AwQueue.lists[i - 1];
-            }
-            g_AwQueue.active_first = NULL;
-            g_AwQueue.free_first = &g_AwQueue.lists[0];
-            g_AwQueue.free_last = &g_AwQueue.lists[63];
-            g_AwQueue.lists[0].prev = NULL;
-            g_AwQueue.lists[63].next = NULL;
-            g_AwQueue.stackOff = 0;
-        } else {
-            dl = (SceGeDisplayList *)-1;
-        }
-    }
-    sceKernelCpuResumeIntr(oldIntr);
-    setK1(oldK1);
-    return (s32)dl;
-}
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeBreak);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeContinue(void) {
-    s32 ret = 0;
-    u32 oldK1 = geShiftK1();
-    s32 oldIntr = sceKernelCpuSuspendIntr();
-    SceGeDisplayList *dl = g_AwQueue.active_first;
-
-    if (dl != NULL) {
-        if (dl->state == SCE_GE_DL_STATE_PAUSED) {
-            dl->state = SCE_GE_DL_STATE_RUNNING;
-            if (dl->signal != SCE_GE_DL_SIGNAL_BREAK) {
-                if (dl->ctx != NULL && dl->signal == SCE_GE_DL_SIGNAL_NONE) {
-                    sceGeSaveContext(dl->ctx);
-                }
-                sceSysregAwRegABusClockEnable();
-                HW_GE_STALLADDR = (u32)dl->stall & 0x1FFFFFFF;
-                HW_GE_LISTADDR = (u32)dl->list & 0x1FFFFFFF;
-                sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~2);
-                HW_GE_EXEC |= 1;
-                pspSync();
-            }
-            dl->signal = SCE_GE_DL_SIGNAL_NONE;
-        } else {
-            ret = -1;
-        }
-    }
-    sceKernelCpuResumeIntr(oldIntr);
-    setK1(oldK1);
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeContinue);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
@@ -889,7 +638,7 @@ INCLUDE_ASM("nonmatchings/ge", func_000043CC);
 INCLUDE_ASM("nonmatchings/ge", func_0000447C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", func_00002738);
 #endif
 
@@ -911,16 +660,8 @@ s32 _sceGeQueueEnd(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 _sceGeQueueEnd(void) {
-    sceKernelDeleteEventFlag(g_AwQueue.drawingEvFlagId);
-    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[0]);
-    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[1]);
-    return 0;
-}
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 _sceGeQueueStatus(void) {
 #if FW_VERSION < 201
     return (g_AwQueue.active_first == NULL) ? 0 : -1;
@@ -996,15 +737,8 @@ INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
 
-#if FW_VERSION >= 150 && FW_VERSION < 151
-s32 _sceGeQueueStatus(void) {
-    s32 busy = (g_AwQueue.active_first != NULL);
 
-    return -busy;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 
 }
@@ -1017,11 +751,6 @@ s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    return func_00002990((s32) arg0, (s32) arg1, arg2, (s32) arg3, 0) ^ D_00004500;
-}
-#endif
 
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1030,11 +759,6 @@ s32 sceGeListEnQueueHead(void *arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceGeListEnQueueHead(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    return func_00002990((s32) arg0, (s32) arg1, arg2, (s32) arg3, 1) ^ D_00004500;
-}
-#endif
 
 
 #if FW_VERSION >= 282
@@ -1077,7 +801,7 @@ s32 sceGeListEnQueueHead(void *arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 s32 sceGeUnsetCallback(s32 cbId) {
     u32 oldK1 = geShiftK1();
     s32 oldIntr;
@@ -1116,9 +840,6 @@ INCLUDE_ASM("nonmatchings/ge", func_0000428C);
 INCLUDE_ASM("nonmatchings/ge", func_000046DC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ge", func_00002990);
-#endif
 
 
 #if FW_VERSION >= 282

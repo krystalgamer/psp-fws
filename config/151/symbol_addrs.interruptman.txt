@@ -79,7 +79,7 @@ D_00003AD0 = 0x00003AA0; // rom:0x3B40
 D_00003AE4 = 0x00003AB4; // rom:0x3B54
 D_0000498C = 0x0000495C; // rom:0x49FC
 D_00004AC0 = 0x00004A80;
-D_00006AA0 = 0x00006A60;
+D_00006AE0 = 0x00006A60;
 mymemset = 0x000015A8; // type:func rom:0x1628
 IntrDisableLevels = 0x000015D8; // type:func rom:0x1658
 IntrEnableLevels = 0x00001650; // type:func rom:0x16D0
@@ -120,3 +120,4 @@ func_00003970 = 0x000034DC; // type:func rom:0x355C
 func_00003980 = 0x000034EC; // type:func rom:0x356C
 func_0000399C = 0x00003508; // type:func rom:0x3588
 // shared names (tools/add_version.py) end
+D_000038FC = 0x000038CC;

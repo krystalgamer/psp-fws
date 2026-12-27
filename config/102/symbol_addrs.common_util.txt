@@ -290,3 +290,4 @@ _ZN3paf8DateTime13SetTimeFormatEPKw = 0x0000A18C; // type:func
 _ZN3paf8DateTime17SetDateTimeFormatEPKw = 0x0000A194; // type:func
 sceKernelPowerLock = 0x0000A1EC; // type:func
 sceKernelPowerUnlock = 0x0000A1F4; // type:func
+D_0000AB7C = 0x0000AD18;
