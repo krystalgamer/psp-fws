@@ -482,15 +482,45 @@ INCLUDE_ASM("nonmatchings/init", func_000006CC);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/init", func_00001070);
+u32 func_00001070(u32 *arg0) {
+    return *arg0 & ~3;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/init", func_00001078);
+u32 func_00001078(u32 *arg0) {
+    return *arg0 & ~3;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/init", func_00001088);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00001088(const char *path) {
+    s32 modid, status, ret;
+
+    modid = sceKernelLoadModule(path, 0, NULL);
+    func_00001330();
+    if (modid < 0) {
+        Kprintf(D_00002010, D_0000213C, modid);
+        return 0;
+    }
+    ret = sceKernelStartModule(modid, 0, NULL, &status, NULL);
+    if (ret < 0) {
+        Kprintf(D_00002010, D_0000213C, ret);
+    }
+    return 0;
+}
+#elif FW_VERSION == 152
+s32 func_00001088(const char *path) {
+    s32 modid, status;
+
+    modid = sceKernelLoadModuleBootInitConfig(path, 0, NULL);
+    func_00001330();
+    if (modid < 0) {
+        return 0;
+    }
+    sceKernelStartModule(modid, 0, NULL, &status, NULL);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1100,17 +1130,20 @@ s32 sceKernelInitApitype(void) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 350
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/init", sceKernelBootFrom);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* PSP_BOOT_DISC / PSP_BOOT_MS / PSP_BOOT_FLASH3 */
 s32 sceKernelBootFrom(void) {
     switch (D_00002620) {
     case 0x110:
     case 0x120:
     case 0x121:
+#if FW_VERSION >= 150
+    case 0x122:
+#endif
         return 0x20;
     case 0x130:
     case 0x131:
@@ -1125,16 +1158,6 @@ s32 sceKernelBootFrom(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/init", func_00001284);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00001284(void) {
-    return 0x40;
-}
-#endif
-
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/init", sceKernelInitFileName);
 #endif
@@ -1146,7 +1169,23 @@ s32 sceKernelInitFileName(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/init", sceKernelSetInitCallback);
+s32 sceKernelSetInitCallback(s32 (*cb)(s32, s32, s32), s32 pri, s32 *out) {
+    if (D_00002E10 == 0) {
+        s32 ret = cb(1, 0, 0);
+        if (out != NULL)
+            *out = ret;
+        return 0;
+    } else {
+        u32 *cur = D_00002E14;
+        SceInitMod *mod;
+        cur[0] = (u32)cb + (pri & 3);
+        mod = sceKernelFindModuleByAddress((void *)cb);
+        cur[1] = (mod != NULL) ? mod->gp : 0;
+        D_00002E14 += 2;
+        D_00002E14[0] = 0;
+        return 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/init", func_00001330);
 #endif
@@ -1156,7 +1195,41 @@ INCLUDE_RODATA("nonmatchings/init", D_0000297C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/init", func_00001474);
+s32 func_00001474(SceKernelBootParam *bi) {
+    u32 i;
+    s32 ret;
+    s32 pid;
+    s32 blk;
+    SceKernelBootProtect *m;
+
+    if (D_00002B30 > 0)
+        return 0;
+    D_00002B30++;
+    for (i = 0; i < bi->numProtects; i++) {
+        m = &bi->protects[i];
+        if ((m->attr & 0xFFFF) == 0x200) {
+            if (m->attr & 0x10000) {
+                sceKernelFreePartitionMemory(m->partId);
+                m->attr &= ~0x10000;
+            }
+        }
+    }
+    if (bi->modules != NULL) {
+        ret = sceKernelQueryMemoryInfo(bi->modules, &pid, &blk);
+        if (ret < 0) {
+#if FW_VERSION < 152
+            Kprintf(D_000029C4, "CleanupPhase1", ret);
+#endif
+            return ret;
+        }
+        ret = sceKernelFreePartitionMemory(blk);
+#if FW_VERSION < 152
+        if (ret < 0)
+            Kprintf(D_0000297C, "CleanupPhase1", ret);
+#endif
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -1164,7 +1237,61 @@ INCLUDE_RODATA("nonmatchings/init", D_000029C4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/init", func_000015C8);
+s32 func_000015C8(SceKernelBootParam *info) {
+    SceUID partId;
+    SceUID blkId;
+    s32 ret;
+    u32 i;
+
+    for (i = 0; i < info->numProtects; i++) {
+        SceKernelBootProtect *prot = &info->protects[i];
+        switch (prot->attr & 0xFFFF) {
+        case 2:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 0x100:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 0x200:
+            if (prot->attr & 0x10000) {
+                sceKernelFreePartitionMemory(prot->partId);
+                prot->attr &= ~0x10000;
+            }
+            break;
+        case 4:
+            break;
+        }
+    }
+    if (info->protects != NULL) {
+        ret = sceKernelQueryMemoryInfo(info->protects, &partId, &blkId);
+        if (ret < 0) {
+#if FW_VERSION < 152
+            Kprintf(D_000029C4, "CleanupPhase2", ret);
+#endif
+            return ret;
+        }
+        ret = sceKernelFreePartitionMemory(blkId);
+#if FW_VERSION < 152
+        if (ret < 0) {
+            Kprintf(D_0000297C, "CleanupPhase2", ret);
+        }
+#endif
+    }
+    sceKernelQueryMemoryInfo(info, &partId, &blkId);
+    ret = sceKernelFreePartitionMemory(blkId);
+#if FW_VERSION < 152
+    if (ret < 0) {
+        Kprintf("init.c:%s:clear pBoot failed: 0x%x\n", "CleanupPhase2", ret);
+    }
+#endif
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
