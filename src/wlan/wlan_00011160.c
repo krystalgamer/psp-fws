@@ -159,8 +159,7 @@ s32 func_00015C9C(SceWlanMac *mac) {
 INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015C9C);
 #endif
 
-#if FW_VERSION < 350
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00015E14(void *arg0, s32 timeoutMs)
 {
     u8 *dev = arg0;
@@ -187,9 +186,8 @@ s32 func_00015E14(void *arg0, s32 timeoutMs)
     sceKernelClearEventFlag(*(s32 *)(priv + 0x34), ~4);
     return 0;
 }
-#else
+#elif FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015E14);
-#endif
 #endif
 
 #if FW_VERSION < 150

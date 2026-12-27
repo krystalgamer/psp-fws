@@ -1,0 +1,3 @@
+# 1.03 mebooter_umdvideo: same words as the functions tagged in config/100/handwritten.mebooter_umdvideo.txt (relocated fields aside)
+func_0000014C  # uses $26 (k0) as base, no frame; ME reset vector stub
+meBootPatch  # mfc0/mtc0, cache ops, sync, $26/$27

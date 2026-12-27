@@ -4,15 +4,13 @@
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceKernelCreateFpl(const char *name, s32 part, s32 attr, u32 size, u32 blocks, void *opt);
 s32 sceKernelTryAllocateFpl(s32 fpl, void **data);
 s32 sceMgrInit(void);
 s32 sceMgrMSInit(void);
 s32 sceMgrInitSeed(void *s);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00003B84(void)
 {
     UsbstormgrState *s;

@@ -173,3 +173,6 @@ sceKernelDcacheWritebackInvalidateRange = 0x000077E4; // type:func
 sceMpegBasePESpacketCopy = 0x00007804; // type:func
 sceMpegBaseCscInit = 0x0000780C; // type:func
 sceMpegBaseCscAvc = 0x0000781C; // type:func
+D_00007A68 = 0x00007B64;
+D_00007A8C = 0x00007B88;
+D_00007A98 = 0x00007B94;

@@ -8,8 +8,8 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-/* no result, inferred from code generation: with one, the argument order in func_00011A08
-   is another */
+/* the non-standard return type (void) is inferred from code generation: with a result, the
+   argument order in func_00011A08 is another */
 void memcpy(void *dst, const void *src, u32 n);
 
 s32 func_00016010(u16 key) {
@@ -436,7 +436,7 @@ s32 func_00011F5C(SceWlanMac *mac) {
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_00011F5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00012630(SceWlanMac *mac, SceWlanMlmeMsg *msg, void *data);
 s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg);
 
@@ -490,7 +490,7 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
     } while (cont != 0);
     return ret;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000122B8);
 #else
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000160E0);

@@ -365,7 +365,7 @@ sceUmdNegateLeptonWakeup = 0x0000E180; // type:func rom:0xE200
 D_0000E940_v102 = 0x0000E940; // rom:0xE9C0
 D_0000E950_v102 = 0x0000E950; // rom:0xE9D0
 D_0000EA80_v102 = 0x0000EA80; // rom:0xEB00
-func_00004084 = 0x00002724; // type:func rom:0x27A4
+func_00002724_v102 = 0x00002724; // type:func rom:0x27A4
 // shared names (tools/add_version.py) end
 
 // NID-derived names
@@ -450,6 +450,4 @@ sceUmdExecGetErrorLogCmd = 0x000089A8; // type:func
 sceUmdExecSetCDSpeedCmd = 0x00008BE4; // type:func
 sceUmdExecSetStreamingCmd = 0x00008D84; // type:func
 sceUmdExecAdjustDataCmd = 0x00008F4C; // type:func
-D_0000D240 = 0x0000E980;
-sceUmdManChangePowerMode = 0x0000CCC0; // type:func
-sceUmdManProbeRemainIcache = 0x000090CC; // type:func
+sceUmdManGetDiscInfo4VSH = 0x00001144; // type:func

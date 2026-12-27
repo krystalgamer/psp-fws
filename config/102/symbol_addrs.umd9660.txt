@@ -212,3 +212,6 @@ g_umd9660DvdDirBuf = 0x000084C0;
 func_00004114 = 0x00004144; // type:func
 func_00003ED4 = 0x00003F04; // type:func
 sceUmdExecSetCDSpeedCmd = 0x00005674; // type:func
+D_00005AD0 = 0x00005B48;
+D_00008310 = 0x00008390;
+D_00008340 = 0x000083AC; // size:0x74

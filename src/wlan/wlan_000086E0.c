@@ -296,7 +296,6 @@ s32 func_00008FB4(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
 void sceKernelCpuResumeIntrWithSync(s32);
 
 typedef struct {
@@ -367,9 +366,6 @@ s32 func_00008FBC(SceWlanBus *bus, u8 *buf, u32 val) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00008FBC);
-#endif
 
 s32 func_000091C4(SceWlanBus *bus, s32 unused, u32 val) {
     s32 intr;

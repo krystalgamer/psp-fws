@@ -1,1 +1,2 @@
+# 1.02 me_wrapper: same words as the functions tagged in config/100/handwritten.me_wrapper.txt (relocated fields aside)
 func_00001918  # ME boot stub (same as mebooter meBootPatch): $26/$27 scratch, mfc0/mtc0, cache loops; C attempt failed (w-c8)

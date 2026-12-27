@@ -2,6 +2,7 @@
 #include "mgr_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
 s32 func_00008754(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     s32 p0[2];
     s32 p1[2];
@@ -247,6 +248,7 @@ s32 func_00008B04(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     }
     return ret;
 }
+#endif
 #endif
 
 /* compiler[340]: 1.9.2 */
@@ -681,7 +683,7 @@ unlock:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteSeqPage);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 s32 sceMgrMSWritePoolPage(s32 fd, u8 *buf) {
     MgrMsMap *map = &g_mgrMsCtrl.info.map;
     s32 *poolBlk = map->poolBlk;

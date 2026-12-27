@@ -167,7 +167,7 @@ typedef struct {
 
 typedef struct SceSysmemSeg {
     struct SceSysmemSeg *next; /* 0x0 */
-#if FW_VERSION == 100
+#if FW_VERSION < 150
     u32 used : 1;
     u32 offset : 31; /* from the partition start, in 0x100 units */
     u32 isProtected : 1;

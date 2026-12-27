@@ -137,9 +137,8 @@ s32 func_00001CA0(s32 cb, s32 arg, s32 idx) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceGpioPortRead(void);
 void sceGpioPortClear(u32 mask);
 void sceGpioPortSet(u32 mask);
@@ -173,13 +172,11 @@ s32 func_00001D14(SceSysconPacket *pkt) {
     pkt->status |= 0x20000;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#else
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001E60(SceSysconPacket *pkt) {
     volatile SceSysconSpiHw *spi = SYSCON_SPI;
     s32 ret = 0;
@@ -237,13 +234,10 @@ s32 func_00001E60(SceSysconPacket *pkt) {
     pkt->status &= ~0x20000;
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#else
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001E60);
 #endif
 
-#if FW_VERSION < 271
 s32 sceSysconGetTimeStamp(s8 *timeStamp) {
     SceSysconPacket packet;
     s32 ret;

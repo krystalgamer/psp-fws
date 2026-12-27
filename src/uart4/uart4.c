@@ -63,7 +63,20 @@ void func_00000110(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/uart4", func_00000110);
+void func_00000110(void) {
+    u32 st;
+
+    while (1) {
+        st = *(volatile u32 *)0xBE4C0018;
+        if ((st & 0x80) == 0)
+            continue;
+        if ((st & 8) == 0)
+            break;
+    }
+
+    *(volatile u32 *)0xBC100078 &= ~0x80000;
+    asm volatile("sync");
+}
 #endif
 
 #if FW_VERSION == 100
@@ -85,7 +98,19 @@ void func_00000154(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/uart4", func_00000154);
+void func_00000154(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+
+    *(volatile u32 *)0xBC100050 |= 0x4000;
+    *(volatile u32 *)0xBC100058 |= 0x200;
+    *(volatile u32 *)0xBC100078 |= 0x80000;
+    hw[9] = 0x9C;
+    hw[10] = 0x30;
+    hw[11] = 0x70;
+    hw[13] = 0;
+    hw[12] = 0x301;
+    asm volatile("sync");
+}
 #endif
 
 #if FW_VERSION >= 150

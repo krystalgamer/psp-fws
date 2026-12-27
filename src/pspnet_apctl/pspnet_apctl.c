@@ -1054,9 +1054,7 @@ out:
     *buflen = n * sizeof(SceNetApctlBssId);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000038C);
 #endif
 
@@ -1133,7 +1131,8 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000014A4);
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001550);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION < 150
 s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
     SceNetApctlBssDesc desc;
     u8 ipaddr[16];
@@ -1255,13 +1254,10 @@ s32 func_0000050C(SceNetApctlCtx *ctx, s32 code, union SceNetApctlInfo *info) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000050C);
 #endif
 
-#if FW_VERSION < 201
 s32 func_00000788(SceNetApctlCtx *ctx) {
     SceNetApctlNetParam p;
     s32 ret;

@@ -49,3 +49,4 @@ sceKernelDcacheWritebackInvalidateRange = 0x000010EC; // type:func rom:0x116C
 sceKernelRegisterSysEventHandler = 0x000010F4; // type:func rom:0x1174
 sceKernelUnregisterSysEventHandler = 0x000010FC; // type:func rom:0x117C
 // shared names (tools/add_version.py) end
+D_00001670 = 0x000016B0;

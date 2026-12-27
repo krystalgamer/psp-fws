@@ -221,9 +221,8 @@ s32 func_000063E8(void)
 void func_00006420(void) {
 
 }
-#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern char D_00009CB8[][2];
 
 s32 func_00006428(s32 *outSize, s32 mode)
@@ -242,13 +241,10 @@ s32 func_00006428(s32 *outSize, s32 mode)
     func_00007A68(D_00007F08);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006428);
 #endif
 
-#if FW_VERSION < 250
 s32 func_00006508(void) {
     return D_00007E40->count;
 }

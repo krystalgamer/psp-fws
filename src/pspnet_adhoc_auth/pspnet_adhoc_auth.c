@@ -727,12 +727,8 @@ next:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001CE4);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001758);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001A34);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 303
@@ -800,6 +796,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002520);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002700);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 352
 #if FW_VERSION == 102
 struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
 {
@@ -830,10 +827,9 @@ struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
 	m->m_pkthdr.len = m->m_len;
 	return m;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 352
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000268C);
+#endif
 #endif
 
 #if FW_VERSION >= 102
@@ -858,7 +854,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045A4);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045AC);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 152
 void func_000027F8(AuthCtx *ctx, char *buf, int len)
 {
 	struct authhdr *h;
@@ -888,66 +884,6 @@ void func_000027F8(AuthCtx *ctx, char *buf, int len)
 		break;
 	case 3:
 		func_000026F8(ctx, peer, buf);
-		break;
-	case 4:
-		func_000032C4(ctx, peer, buf);
-		break;
-	case 5:
-		func_00003540(ctx, peer, buf);
-		break;
-	case 6:
-		func_000037C8(ctx, peer, buf);
-		break;
-	case 7:
-		if (peer == 0)
-			break;
-		if (memcmp(buf, D_00003F80, 6) == 0)
-			r = sceMemab_driver_4DF566D3(&peer->sa, 0, 0, buf + 0x14, 0, 0);
-		else
-			r = sceMemab_driver_B54E1AA7(&peer->sa, 0, 0, buf + 0x14, 0, 0);
-		if (r < 0)
-			break;
-		func_00003E5C(ctx, peer, 0);
-		func_00003BB0(ctx, peer);
-		break;
-	case 8:
-		func_00003970(ctx, peer, buf);
-		break;
-	}
-	func_00003AC8(locked);
-}
-#endif
-
-#if FW_VERSION == 102
-void func_000027F8(AuthCtx *ctx, char *buf, int len)
-{
-	struct authhdr *h;
-	unsigned short l;
-	int locked;
-	Peer *peer;
-	int r;
-
-	if (memcmp(ctx->mac.data, buf + 6, 6) == 0)
-		return;
-	h = (struct authhdr *)(buf + 0x10);
-	if (h->ver != 1)
-		return;
-	if (h->type == 0 || h->type > 8)
-		return;
-	memcpy(&l, h->len, 2);
-	l = ntohs16(l);
-	if (l != D_000045AC[h->type])
-		return;
-	if (len < l + 0x14)
-		return;
-	locked = func_00003FBC();
-	peer = func_00003E04(ctx, (unsigned char *)buf + 6);
-	switch (h->type) {
-	case 2:
-		func_00002694(ctx, peer, buf);
-		break;
-	case 3:
-		func_00002934(ctx, peer, buf);
 		break;
 	case 4:
 		func_000032C4(ctx, peer, buf);
@@ -1056,12 +992,8 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002C30);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002694);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000026F8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002934);
 #endif
 
 #if FW_VERSION == 152
@@ -1285,12 +1217,8 @@ s32 func_00003B58(struct Unk_func_00003B58_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003BB0);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003664);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003674);
 #endif
 
 #if FW_VERSION == 352

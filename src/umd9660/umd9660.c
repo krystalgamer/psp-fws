@@ -385,9 +385,7 @@ s32 umd9660_init(void *dev) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* the devctl helpers have other auto names in these versions */
 #endif
 
@@ -622,9 +620,7 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 #undef func_000022E8
 #undef func_000023E4
 #undef func_00003818
@@ -635,9 +631,7 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
 #undef func_00003C8C
 #undef func_00003E54
 #undef func_000042A8
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00001D6C(void) {
     return 0x8001B000;
 }
@@ -729,7 +723,10 @@ s32 func_00001E18(void) {
 s32 func_00001E24(void) {
     return 0x8001B000;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
 SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
@@ -760,10 +757,9 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     file->pos = pos;
     return pos;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/umd9660", umd9660_set_lseek);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1020,9 +1016,8 @@ SceUmd9660File *func_00002910(SceIoIob *iob) {
     }
     return NULL;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION < 150
 s32 func_00002974(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param)
 {
     u32 addr = (u32)buf;
@@ -1039,10 +1034,9 @@ s32 func_00002974(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnPara
         return 0x8001000E;
     return func_000029FC(drive, buf, size, 1, param);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_00002974);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1295,7 +1289,8 @@ s32 func_00002CE4(SceUmd9660Drive *drive, u32 *arg, SceSize size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102
+#if FW_VERSION < 201
 s32 sceUmd9660Term(void) {
     s32 ret = func_00002778();
     s32 i;
@@ -1314,10 +1309,9 @@ s32 sceUmd9660Term(void) {
     sceKernelDeleteHeap(D_00005D90.heapId);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660Term);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1820,6 +1814,7 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 INCLUDE_ASM("nonmatchings/umd9660", func_000037AC);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
     u8 sense[0x12];
@@ -1925,11 +1920,12 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
     }
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
+#endif
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
-
 s32 func_00004288(SceUmd9660Drive *drive, void *buf) {
     SceUmdDrive *umd;
     s32 alarm;
@@ -2203,11 +2199,11 @@ s32 func_00003DEC(SceUmd9660Drive *drive, s32 *out, u32 size) {
     *out = umd->unk4;
     return ret;
 }
+#elif FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/umd9660", func_00003DEC);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/umd9660", func_00003DEC);
-
 INCLUDE_ASM("nonmatchings/umd9660", func_000048B0);
 #endif
 

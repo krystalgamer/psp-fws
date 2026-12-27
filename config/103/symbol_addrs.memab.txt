@@ -24,3 +24,7 @@ sceKernelWaitSema = 0x000026D8; // type:func rom:0x2758
 sceIdStorageLookup = 0x000026E0; // type:func rom:0x2760
 sceUtilsBufferCopyWithRange = 0x000026E8; // type:func rom:0x2768
 // shared names (tools/add_version.py) end
+g_ab_kirk_buf = 0x00002B80;
+g_ecdh_buf = 0x00002A80;
+g_sha1_data = 0x00002A00;
+g_sha1_ptr = 0x00002870; // rom:0x2900

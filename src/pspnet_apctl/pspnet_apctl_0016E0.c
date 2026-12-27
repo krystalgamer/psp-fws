@@ -586,7 +586,7 @@ done:
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
     s32 ret;
 
@@ -623,9 +623,7 @@ s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#elif FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000161C);
 #endif
 
@@ -1907,7 +1905,9 @@ timeout:
     func_00005D14(dc, 3, 0x80410502);
     return 0x80410502;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00002818(SceNetDhcpCtx *dc) {
     s32 ret;
     s32 i;
@@ -1987,9 +1987,7 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
         return 6;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002818);
 #endif
 
@@ -2756,7 +2754,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AE0);
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000051A0(const char *ifname, void *func, s32 stackSize, s32 prio, s32 timeout, SceNetApctlIpParam *param) {
     struct {
         char ifr_name[16];
@@ -3621,9 +3619,7 @@ s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
     ret = sceNetConfigSetIfaddr(ifname, &addr, &brdaddr, &mask);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000407C);
 #endif
 
@@ -3684,9 +3680,8 @@ u32 func_00004270(SceNetInAddrPacked *addr) {
     }
     return __builtin_allegrex_wsbw(0xFFFFFF00);
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000042D0(SceNetDhcpCtx *dc)
 {
     SceNetInAddrPacked dns1;
@@ -3741,10 +3736,9 @@ s32 func_000042D0(SceNetDhcpCtx *dc)
     dc->curRoute = route.s_addr;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 151
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000042D0);
+#endif
 #endif
 
 #if FW_VERSION < 282

@@ -90,3 +90,4 @@ sceKernelStartThread = 0x00002194; // type:func
 sceIdStorageIsFormatted = 0x000021B4; // type:func
 sceIdStorageLookup = 0x000021BC; // type:func
 sceUsbbdStall = 0x000021DC; // type:func
+D_00002978 = 0x00002998;

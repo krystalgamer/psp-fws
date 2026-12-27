@@ -6,14 +6,24 @@
 
 typedef struct {
     SceSize size;
+#if FW_VERSION == 100
     s32 unk4[3];
-    s32 err;
+    s32 err;            /* 0x10 */
     s32 unk14[3];
+#else
+    s32 unk4[4];
+    s32 err;            /* 0x14 */
+    s32 unk18[2];
+#endif
 } SceMediaSyncParam;
 
 typedef struct {
-    s32 err;
-    SceUID evf;
+    s32 err;                    /* 0x00 */
+    SceUID evf;                 /* 0x04 */
+#if FW_VERSION != 100
+    SceMediaSyncParam param;    /* 0x08 */
+    s32 msEvent;                /* 0x28 argument of the last memory stick callback */
+#endif
 } SceMediaSyncUmd;
 
 extern char D_00000858[];
@@ -31,6 +41,7 @@ s32 func_00000124(void);
 s32 func_00000298(void);
 s32 func_00000454(s32 stat);
 s32 func_000004CC(void);
+s32 func_000004DC(s32 count, s32 event);
 s32 func_000005BC(s32 mode, const char *drive);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 SceUID sceKernelCreateCallback(const char *name, void *func, void *arg);

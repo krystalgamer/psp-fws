@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 #include "pspnet_inet_pppoe.h"
 
 struct pppoe_state_req {
@@ -32,9 +32,7 @@ struct pppoe_flags_req {
     u8 name[0x10];
     u16 flags;
 };
-#endif
 
-#if FW_VERSION == 100
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
     struct pppoe_softc *sc = (struct pppoe_softc *)ifp;
 
@@ -349,9 +347,7 @@ s32 func_0002B640(const char *ethname) {
     func_000276A4(ifp);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
 /* unaligned big-endian read that advances p (NetBSD PPPOE_ADD_16 in reverse) */
 #define PPPOE_GET_16(p, v) (v) = ((p)[0] << 8) | (p)[1]; (p) += 2
 
@@ -384,9 +380,6 @@ static __inline struct pppoe_softc *pppoe_find_softc_by_hunique(u8 *token, u32 l
 }
 
 /* NetBSD 1.6 pppoe_dispatch_disc_pkt(); SCE reads the header bytewise and keeps the error tags in the softc */
-#endif
-
-#if FW_VERSION == 100
 void func_00029C28(struct mbuf *m, s32 off) {
     struct mbuf *n;
     s32 noff;
@@ -769,14 +762,10 @@ s32 sceNetInetInetAddr(s32 arg0) {
 void sceNetInetInetAton(s32 arg0, s32 arg1) {
     func_0002C4CC(arg0, arg1, 0);
 }
-#endif
 
-#if FW_VERSION < 103
 #define INET_ISDIGIT(c)  (((const u8 *)&D_0002EAB1)[c] & 0x04)
 #define INET_ISSPACE(c)  (((const u8 *)&D_0002EAB1)[c] & 0x08)
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
     u32 parts[4];
     u32 val;

@@ -8,7 +8,7 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner) {
     SceWlanQEnt *start = sc->poolNext;
     SceWlanQEnt *ret = NULL;
@@ -937,8 +937,7 @@ s32 func_00000E7C(SceWlanSoftc *sc) {
 }
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000F1C(SceWlanSoftc *sc) {
     struct {
         u32 id;
@@ -1015,9 +1014,8 @@ s32 func_00000F1C(SceWlanSoftc *sc) {
     func_0000A98C(sc->mac, 9, &val58);
     return 0;
 }
-#else
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00000F1C);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -1367,7 +1365,7 @@ s32 func_00001118(SceSize args, void *argp) {
 INCLUDE_ASM("nonmatchings/wlan", func_00001118);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000368C(SceWlanSoftc *sc);
 
 void func_00001B5C(s32 state, SceWlanSoftc *sc)
@@ -1400,7 +1398,7 @@ void func_00001B5C(s32 state, SceWlanSoftc *sc)
         sceKernelCpuResumeIntr(intr);
     }
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00001B5C);
 #else
 INCLUDE_ASM("nonmatchings/wlan", func_0000122C);
@@ -1439,7 +1437,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_000021C8);
 INCLUDE_ASM("nonmatchings/wlan", func_000028D0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 sceWlanSetWakeUp(s32 enable, SceWlanWakeUp *param)
 {
     SceWlanSoftc *sc = D_000191B0;
@@ -1460,7 +1458,7 @@ s32 sceWlanSetWakeUp(s32 enable, SceWlanWakeUp *param)
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION < 103 || FW_VERSION >= 260
+#elif FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/wlan", sceWlanSetWakeUp);
 #endif
 
@@ -1587,7 +1585,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00001EC8);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00003708(u32 *arg);
 
 static inline void sendResumeMsg1F9C(u32 val) {
@@ -3017,7 +3015,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00003350);
 INCLUDE_ASM("nonmatchings/wlan", func_000035B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000345C(SceWlanSoftc *sc, s32 enable) {
     SceWlanMac *mac = sc->mac;
     u8 buf1[0x40];
@@ -3094,8 +3092,6 @@ s32 func_0000345C(SceWlanSoftc *sc, s32 enable) {
     }
     return 0;
 }
-#elif FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/wlan", func_0000345C);
 #endif
 
 #if FW_VERSION < 150
@@ -4209,7 +4205,7 @@ s32 func_000037CC(SceWlanSoftc *sc, u32 cmd, SceWlanCmdReq *req) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000509C(SceWlanSoftc *sc, s32 mode) {
     s32 ret = 0;
     SceWlanHalReq *req = (SceWlanHalReq *)func_0000840C(sc, 0xC);
@@ -4242,7 +4238,7 @@ s32 func_0000509C(SceWlanSoftc *sc, s32 mode) {
     func_000067B8(sc, req->data);
     return ret;
 }
-#elif FW_VERSION < 282
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000509C);
 #endif
 
@@ -4574,7 +4570,7 @@ s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg) {
 INCLUDE_ASM("nonmatchings/wlan", func_00005688);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {
     SceWlanBssParam *in = msg->data;
     SceWlanAdhocCfg *cfg;

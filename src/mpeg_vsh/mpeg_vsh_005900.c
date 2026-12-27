@@ -13,7 +13,7 @@
 #include "mpeg_vsh_tony.h"
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct {
     u8 b[0x800];
 } SceMpegEsBuf2048;

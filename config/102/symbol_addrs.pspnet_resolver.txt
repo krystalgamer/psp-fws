@@ -39,3 +39,4 @@ sceNetInetSocketAbort = 0x000020A4; // type:func rom:0x2124
 sceNetInetGetErrno = 0x000020AC; // type:func rom:0x212C
 sceNetConfigGetDNS = 0x000020B4; // type:func rom:0x2134
 // shared names (tools/add_version.py) end
+memcpy = 0x00001CB8; // type:func

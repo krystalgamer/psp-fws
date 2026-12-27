@@ -139,3 +139,5 @@ sceKernelPollSema = 0x000027F8; // type:func
 sceKernelCreateEventFlag = 0x00002800; // type:func
 sceKernelCreateThread = 0x00002830; // type:func
 sceKernelStartThread = 0x00002840; // type:func
+D_00002B80 = 0x00002D70;
+D_00002C00 = 0x00002E00;

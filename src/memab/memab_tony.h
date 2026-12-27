@@ -24,7 +24,7 @@ extern u8 D_000028C0[0x20];
 extern int D_000028E0;
 extern u8 D_00002900[0x40];
 extern u8 D_00002940[0xC0];
-#if FW_VERSION == 100
+#if FW_VERSION < 104
 extern u8 g_sha1_data[];
 #define D_00002A00 g_sha1_data
 extern u8 g_ecdh_buf[0x40];
@@ -35,7 +35,7 @@ extern u8 D_00002A80[0x40];
 #endif
 extern u8 D_00002AC0[0x80];
 extern u8 D_00002B40[0x40];
-#if FW_VERSION == 100
+#if FW_VERSION < 104
 extern u8 g_ab_kirk_buf[];
 #define D_00002B80 g_ab_kirk_buf
 extern u8 *g_sha1_ptr;

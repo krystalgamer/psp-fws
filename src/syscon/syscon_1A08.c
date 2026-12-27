@@ -689,7 +689,7 @@ INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlTachyonVoltage);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon_1A08", func_00002CF4);
+INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 
 #if FW_VERSION == 100
@@ -706,9 +706,7 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
     *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 

@@ -420,7 +420,8 @@ typedef struct SceWlanIfReq {
     } u;                            /* 0x10 */
 } SceWlanIfReq;
 
-/* key kind; an enum in the original: stores to it do not alias the u32 key length table */
+/* key kind; that it is an enum is inferred from code generation (stores to it do not alias
+   the u32 key length table), the names are placeholders */
 typedef enum {
     SCE_WLAN_KEY_NONE = 0,
     SCE_WLAN_KEY_WEP40 = 1,
@@ -1349,7 +1350,7 @@ extern M2C_UNK func_00003F08;
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
 void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
 s32 func_000010E0(SceSize args, void *argp);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* LED blink patterns */
 extern u32 D_00013700[5];
 extern u32 D_00013714[5];

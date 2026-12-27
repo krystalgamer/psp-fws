@@ -11,7 +11,7 @@
 INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceSircsSend(u8 *data, s32 count) {
     u32 buf[44];
     u32 outBits;
@@ -99,9 +99,8 @@ s32 func_00000294(u32 start) {
     sceKernelDelayThread(45000 - usec);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000002E8(void) {
     volatile u32 *regs = (volatile u32 *)0xBE340000;
 
@@ -123,10 +122,9 @@ s32 func_000002E8(void) {
     }
     return -1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -428,7 +426,7 @@ s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
     s32 ret = 0;
 
@@ -497,7 +495,7 @@ s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, vo
 INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000011E4(s32 baud) {
     volatile u32 tmp;
     s32 intr;
@@ -518,13 +516,21 @@ s32 func_000011E4(s32 baud) {
         tmp = hw[11];
         hw[9] = 24000000 / (baud * 16);
         if (D_00002720.unk10 == 0) {
+#if FW_VERSION == 100
             v = 1536000000 / (s32)(D_00002720.unk8[0] * 16);
+#else
+            v = 1536000000 / (baud * 16);
+#endif
             hw[10] = v - (v / 64) * 64;
         } else {
             hw[10] = 0;
         }
         hw[11] = tmp;
+#if FW_VERSION == 100
         hw[8] = 24000000 / (baud * 16);
+#else
+        hw[8] = 13;
+#endif
         tmp = hw[12];
         tmp |= 1;
         hw[12] = tmp;
@@ -642,7 +648,7 @@ s32 func_00001590(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001624(void) {
     volatile u32 *hw = (volatile u32 *)0xBE540000;
     u32 v;
@@ -657,7 +663,11 @@ s32 func_00001624(void) {
         hw[10] = v - (v / 64) * 64;
     } else
         hw[10] = 0;
+#if FW_VERSION == 100
     hw[8] = 24000000 / (s32)(D_00002720.unk8[0] * 16);
+#else
+    hw[8] = 13;
+#endif
     hw[11] = 0x70;
     hw[7] = 0x280;
     hw[13] = 0;
@@ -1034,7 +1044,7 @@ s32 func_00001BC8(s32 ev) {
     return 0;
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001C34(void) {
     s32 ret = 0;
 

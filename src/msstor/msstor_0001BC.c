@@ -63,6 +63,7 @@ void func_00000518(MsstorDev *arg0) {
 }
 #endif
 
+#if FW_VERSION < 250
 s32 func_00000548(SceMSstorDev *dev) {
     u8 reg[8];
     s32 ret;
@@ -110,6 +111,9 @@ s32 func_00000548(SceMSstorDev *dev) {
     }
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000548);
+#endif
 
 s32 func_00000654(SceMSstorDev *dev, s32 on) {
     u8 param;
@@ -149,6 +153,7 @@ s32 func_000006DC(SceMSstorDev *dev, s32 cmd, u32 addr, u16 count, s32 timeout) 
     return func_00000784(dev, timeout, &regs[1]);
 }
 
+#if FW_VERSION < 250
 s32 func_00000784(SceMSstorDev *dev, s32 timeout, u8 *intr) {
     u8 val;
     s32 ret;
@@ -175,6 +180,9 @@ s32 func_00000784(SceMSstorDev *dev, s32 timeout, u8 *intr) {
     }
     return -1;
 }
+#else
+INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000784);
+#endif
 
 #if FW_VERSION < 201
 s32 func_0000083C(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
@@ -254,7 +262,7 @@ s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct {
     u32 addr;
     u32 size;
@@ -565,6 +573,7 @@ s32 func_00001474(SceMSstorDev *dev) {
     return func_000006DC(dev, 0x11, 0, 0, 1000);
 }
 
+#if FW_VERSION < 250
 s32 func_0000149C(SceMSstorDev *dev) {
     s32 i;
     s32 ret;
@@ -591,6 +600,9 @@ s32 func_0000149C(SceMSstorDev *dev) {
     }
     return -4;
 }
+#else
+INCLUDE_ASM("nonmatchings/msstor_0001BC", func_0000149C);
+#endif
 
 s32 func_00001558(struct Unk_func_00001558_0 *arg0) {
     return arg0->unk4E60;

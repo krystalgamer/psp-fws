@@ -383,5 +383,6 @@ __fpcmp_parts (fp_number_type * a, fp_number_type * b)
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 
+
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl_fpcmp_parts_df", D_00006348);
 #endif

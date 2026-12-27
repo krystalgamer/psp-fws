@@ -164,3 +164,6 @@ sceKernelWaitSema = 0x00003140; // type:func
 sceKernelDcacheWritebackAll = 0x00003150; // type:func
 sceKernelIcacheInvalidateAll = 0x00003158; // type:func
 sceSysconResetDevice = 0x00001C40; // type:func
+sceSyscon_driver_9C4E3CA9 = 0x00002CF4; // type:func
+sceSysconResume = 0x00001144; // type:func
+module_reboot_before = 0x00000FF4; // type:func

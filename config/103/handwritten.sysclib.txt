@@ -1,0 +1,5 @@
+# 1.03 sysclib: same words as the functions tagged in config/100/handwritten.sysclib.txt (relocated fields aside)
+setjmp  # frameless save of ra/gp/sp/fp/s0-s7 into the jmp_buf
+longjmp  # frameless restore of ra/gp/sp/fp/s0-s7, returns a1
+func_00001DC0  # word memcpy twin of wmemset, same unfilled delay slots
+wmemset  # unrolled word loop with unfilled branch delay slots (`bne; nop`, gas reorder mode)

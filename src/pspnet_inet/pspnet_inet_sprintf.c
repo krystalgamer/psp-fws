@@ -17,15 +17,11 @@ s32 func_0002CCAC(char *buf, const char *fmt, ...) {
     __builtin_va_end(ap);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 103
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
 #define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002CCF8(void (*putc)(char **pp, s32 c), char **pp, const char *fmt_arg, __builtin_va_list ap) {
     char numbuf[21];
     s32 count;
