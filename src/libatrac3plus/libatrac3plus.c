@@ -71,7 +71,22 @@ int sceAtracReleaseAtracID(unsigned int id)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceAtracSetData(s32 id, void *buf, u32 size)
+{
+	int ret;
+	WaveFmt fmt;
+
+	if ((u32)id >= 4 || !D_000039A0[id].inUse)
+		return 0x80630005;
+	ret = func_00002390(&D_000039A0[id].info, (unsigned char *)buf, size, size, &fmt);
+	if (ret < 0)
+		return ret;
+	ret = func_00000D30(&D_000039A0[id], &fmt);
+	func_00003320((SceAtracCtx *)&D_000039A0[id].info, size);
+	return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetData);
 #endif
 
@@ -92,11 +107,28 @@ int sceAtracSetHalfwayBuffer(unsigned int id, unsigned char *buf, unsigned int r
 end:
 	return ret;
 }
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
+int sceAtracSetHalfwayBuffer(unsigned int id, unsigned char *buf, unsigned int readSize, unsigned int bufSize)
+{
+	WaveFmt fmt;
+	int ret;
+
+	if (id >= 4 || !D_000039A0[id].inUse)
+		return 0x80630005;
+	if (bufSize < readSize)
+		return 0x80630013;
+	ret = func_00002390(&D_000039A0[id].info, buf, readSize, bufSize, &fmt);
+	if (ret < 0)
+		return ret;
+	ret = func_00000D30(&D_000039A0[id], &fmt);
+	func_00003320((SceAtracCtx *)&D_000039A0[id].info, readSize);
+	return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBuffer);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 sceAtracSetDataAndGetID(void *buf, u32 bufSize)
 {
 	WaveFmt fmt;
@@ -127,6 +159,9 @@ s32 sceAtracSetDataAndGetID(void *buf, u32 bufSize)
 		goto fail;
 	}
 	ret = func_00000D30(&D_000039A0[id], &fmt);
+#if FW_VERSION >= 150
+	func_00003320((SceAtracCtx *)&D_000039A0[id].info, bufSize);
+#endif
 	if (ret < 0) {
 		goto fail;
 	}
@@ -177,6 +212,9 @@ s32 sceAtracSetHalfwayBufferAndGetID(void *buf, u32 readSize, u32 bufSize)
 		goto fail;
 	}
 	ret = func_00000D30(&D_000039A0[id], &fmt);
+#if FW_VERSION >= 150
+	func_00003320((SceAtracCtx *)&D_000039A0[id].info, readSize);
+#endif
 	if (ret < 0) {
 		goto fail;
 	}
@@ -195,11 +233,11 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetDataAndGetID);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBufferAndGetID);
 #endif
 
@@ -646,9 +684,20 @@ unsigned int func_000010D0(AtracInfo *info)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+unsigned int func_000010D0(AtracInfo *info)
+{
+	if (info->state == 1 || info->state == 2)
+		return (unsigned int)info->unk40 + info->unk28;
+	if (info->unk38 == 1)
+		return (unsigned int)info->unk40 + info->unk48;
+	return func_00001288((SceAtracCtx *)info);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000010D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_00001288(SceAtracCtx *arg0) {
     if (arg0->readState == 2) {
         return arg0->buf2 + arg0->buf2Pos;
@@ -1839,7 +1888,44 @@ INCLUDE_RODATA("nonmatchings/libatrac3plus", D_000038A4);
 INCLUDE_RODATA("nonmatchings/libatrac3plus", D_000038B4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 150
+int func_00002DD0(AtracInfo *info);
+
+int func_00002A78(AtracInfo *info) {
+    u32 end, a;
+
+    switch (info->state) {
+    case 1:
+        return -1;
+    case 0:
+        return 0;
+    case 2:
+        end = info->unk2C + info->unk3C;
+        if (info->unk28 < end) {
+            u32 frames = (end - info->unk28) / info->sampleSize;
+            if (frames >= info->unk20) {
+                return frames - info->unk20;
+            } else {
+                return 0;
+            }
+        }
+        break;
+    case 3:
+c3:
+        return func_00002DD0(info);
+    case 4:
+c4:
+        return func_00002D84((SceAtracCtx *)info);
+    case 5:
+        a = info->unkC;
+        if (info->unk1C >= a) {
+            goto c4;
+        }
+        goto c3;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002A78);
 #endif
 
@@ -1883,9 +1969,25 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002CE0);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002964);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002DD0);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+int func_00002DD0(AtracInfo *info)
+{
+	int ret = -2;
 
+	if (info->unk3C < info->unk30 - info->unk28) {
+		ret = info->unk3C / info->sampleSize;
+		if ((unsigned int)ret >= info->unk20)
+			ret -= info->unk20;
+		else
+			ret = 0;
+	}
+	return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002DD0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_00002D84(SceAtracCtx *obj) {
     s32 temp_v0;
     s32 var_s2;
