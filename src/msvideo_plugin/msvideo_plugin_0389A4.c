@@ -5,9 +5,11 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0002BB0C(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_000389A4(s32 *o) {
     s32 r = 4;
     if (o) {
@@ -18,7 +20,4 @@ extern "C" s32 func_000389A4(s32 *o) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0389A4", func_000389A4);
-#endif
 #endif

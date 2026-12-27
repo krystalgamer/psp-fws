@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00009330(const char *path) {
     u8 stat[0x58];
     s32 ret;
@@ -25,7 +25,13 @@ s32 func_00009330(const char *path) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00009330);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00012C78(const char *path, u32 size) {
     u8 stat[0x58];
 
@@ -37,9 +43,13 @@ s32 func_00012C78(const char *path, u32 size) {
     }
     return -1;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char *D_00020990;
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00012CCC(void *arg0, const char *arg1, void *arg2) {
     char *p = 0;
     s32 n = 0;
@@ -54,10 +64,9 @@ extern "C" s32 func_00012CCC(void *arg0, const char *arg1, void *arg2) {
     }
     return 0x8008300C;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00012CCC);
 #endif
 
+#if FW_VERSION == 100
 s32 func_0000935C(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -66,7 +75,13 @@ s32 func_0000935C(const char *a, const char *b, s32 len) {
     sce_paf_private_sprintf(buf, "%s/", a);
     return func_000094B4(buf, D_000202BC, b);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000935C);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000093C0(const char *dir, char *out)
 {
     s32 len = sce_paf_private_strlen(dir);
@@ -128,4 +143,234 @@ s32 func_00012FC0(void) {
 void func_00012FC8(s32 arg0, s32 arg1) {
     func_00008724((const char *)arg0, (const char *) &D_000202BC, (s32 *)arg1);
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_000202BC);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AE90);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AF08);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AF10);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00003E0C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00003EF4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000040AC);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004334);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000044D4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000452C);
+
+s32 func_000138E8(SuPair120 *p) {
+    s32 ret = 1;
+    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
+    s32 var_v0;
+
+    var_v0 = 0x80084002;
+    if (arg0 != NULL) {
+        if (arg2 != NULL) {
+            *arg2 = arg0->unk138;
+        }
+        if (arg1 != NULL) {
+            *arg1 = arg0->unk134;
+        }
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013954);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000139D0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013AD8);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020400);
+
+s32 func_00013BDC(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_NEW_", a, b);
+}
+
+s32 func_00013C0C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OLD_", a, b);
+}
+
+s32 func_00013C3C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013C6C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004AD0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013D80);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004C2C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004E48);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0001409C);
+
+s32 func_00014104(void) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceIoOpen(&D_00020530, 3, 0);
+    var_v1 = 0;
+    if (temp_v0 >= 0) {
+        sceIoClose(temp_v0);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00014148);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000141C8);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000050D4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00005158);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000528C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000541C);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020530);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00014554);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020558);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0002056C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000145F4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000146CC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_000202BC);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AE90);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AF08);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0001AF10);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00003E0C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00003EF4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000040AC);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004334);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000044D4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000452C);
+
+s32 func_000138E8(SuPair120 *p) {
+    s32 ret = 1;
+    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
+    s32 var_v0;
+
+    var_v0 = 0x80084002;
+    if (arg0 != NULL) {
+        if (arg2 != NULL) {
+            *arg2 = arg0->unk138;
+        }
+        if (arg1 != NULL) {
+            *arg1 = arg0->unk134;
+        }
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013954);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000139D0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013AD8);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020400);
+
+s32 func_00013BDC(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_NEW_", a, b);
+}
+
+s32 func_00013C0C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OLD_", a, b);
+}
+
+s32 func_00013C3C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013C6C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004AD0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013D80);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004C2C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004E48);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0001409C);
+
+s32 func_00014104(void) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceIoOpen(&D_00020530, 3, 0);
+    var_v1 = 0;
+    if (temp_v0 >= 0) {
+        sceIoClose(temp_v0);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00014148);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000141C8);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000050D4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00005158);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000528C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000541C);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020530);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00014554);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020558);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0002056C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000145F4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000146CC);
 #endif

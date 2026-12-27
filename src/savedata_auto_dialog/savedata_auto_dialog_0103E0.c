@@ -177,7 +177,7 @@ void func_000109B4(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct C10A34_1C {
     virtual void v0();
     virtual void v1();
@@ -213,7 +213,9 @@ struct C10A34 {
 };
 extern const char D_00020128[];
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
     obj->f04.Assign(D_00020128);
     obj->f38 = 0;
@@ -414,122 +416,6 @@ s32 func_00010F10(Class_000201C8 *obj) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010FD4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00011118);
-
-void func_000111BC(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000111CC(SuStateObj *arg0, s32 arg1) {
-    if (arg0->unk08 >= arg1) {
-
-    } else {
-        func_00011308((s32) arg0, arg1);
-    }
-}
-
-void VStrArray::PushBack(const VStr &s) {
-    VStr *p;
-
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
-    }
-    p = &this->data[this->count];
-    if (p != NULL) {
-        p->buf = &PRX_ZERO;
-        p->len = 0;
-        *p = s;
-    }
-    this->count++;
-}
-
-void func_00011294(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_0000053C *) ((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC))->~Str_0000053C();
-    temp_v1 = arg0->unk04 - 1;
-    temp_v0 = arg0->unk08;
-    arg0->unk04 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00011308((s32) arg0, temp_v0 - 0xA);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00011308);
-
-Class_000201C8_2::~Class_000201C8_2() {
-    func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00007F74);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00007FA0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010FD4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00011118);
-
-void func_000111BC(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000111CC(SuStateObj *arg0, s32 arg1) {
-    if (arg0->unk08 >= arg1) {
-
-    } else {
-        func_00011308((s32) arg0, arg1);
-    }
-}
-
-void VStrArray::PushBack(const VStr &s) {
-    VStr *p;
-
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
-    }
-    p = &this->data[this->count];
-    if (p != NULL) {
-        p->buf = &PRX_ZERO;
-        p->len = 0;
-        *p = s;
-    }
-    this->count++;
-}
-
-void func_00011294(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_0000053C *) ((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC))->~Str_0000053C();
-    temp_v1 = arg0->unk04 - 1;
-    temp_v0 = arg0->unk08;
-    arg0->unk04 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00011308((s32) arg0, temp_v0 - 0xA);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00011308);
-
-Class_000201C8_2::~Class_000201C8_2() {
-    func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00007F74);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00007FA0);
 #endif

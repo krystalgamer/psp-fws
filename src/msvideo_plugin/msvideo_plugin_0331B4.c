@@ -705,9 +705,7 @@ struct Pool344E8 {
     u8 *rawBuf;
     void Method_344E8(s32 count, s32 stride);
 };
-#endif
 
-#if FW_VERSION == 100
 void Pool344E8::Method_344E8(s32 count, s32 stride) {
     new (&this->lock) Class_000644E8();
     this->count = count;
@@ -730,7 +728,7 @@ void Pool344E8::Method_344E8(s32 count, s32 stride) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000344E8);
 #endif
 
@@ -754,9 +752,7 @@ struct Q345E4 {
     u32 lock;
     s32 Method_345E4(u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Q345E4::Method_345E4(u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out6, void **out7) {
     func_000250D4((VideoStateObj *) &this->lock);
     Node345E4 *n = this->free;
@@ -791,7 +787,7 @@ s32 Q345E4::Method_345E4(u32 a1, u32 a2, u32 a3, u32 a4, void **out5, void **out
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000345E4);
 #endif
 
@@ -881,7 +877,7 @@ extern "C" s32 func_000347C4(O347C4 *o) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000347C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Q3470C::Method_3484C(u32 *out1, u32 *out2, u32 *out3) {
     func_000250D4((VideoStateObj *)&this->lock);
     Node3470C *n = this->used;
@@ -906,7 +902,7 @@ s32 Q3470C::Method_3484C(u32 *out1, u32 *out2, u32 *out3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0003484C);
 #endif
 

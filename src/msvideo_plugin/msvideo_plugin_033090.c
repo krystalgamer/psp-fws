@@ -233,7 +233,6 @@ s32 func_00028B6C(MsvPoolPair *arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
 s32 func_00028C18(Class_00049058 *arg0) {
     func_00030974(arg0->unk90, (s32) arg0->reader);
     return 0;
@@ -243,18 +242,9 @@ s32 func_00028C3C(Class_00049058 *arg0, MsvReadReq *req) {
     ((MsvQueOwner_30680 *) arg0->unk90)->Post_000309A8((s32) req);
     return 0;
 }
-#else
-s32 func_00028C18(VideoStateObj *arg0) {
-    func_00030974(arg0->unk90, arg0->unk94);
-    return 0;
-}
-
-s32 func_00028C3C(VideoStateObj *arg0) {
-    func_000309A8(arg0->unk90);
-    return 0;
-}
 #endif
 
+#if FW_VERSION < 201
 extern "C" void func_000247F4(u8 *a0, s32);
 extern "C" s32 func_0003470C(void *, s32);
 
@@ -271,7 +261,9 @@ struct Self_28C5C {
     bool flag;
     s32 Method_28C5C(s32 a1, s32 a2, s32 a3);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Self_28C5C::Method_28C5C(s32 a1, s32 a2, s32 a3) {
     Msg_28C5C msg;
     msg.a = a2;

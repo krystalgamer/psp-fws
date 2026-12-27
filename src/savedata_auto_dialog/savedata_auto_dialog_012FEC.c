@@ -45,14 +45,18 @@ s32 func_00012FEC(const char *name, s32 chunk) {
     p->unk11C = r;
     return (s32) p;
 }
+#endif
 
+#if FW_VERSION < 201
 struct IoStat130C8 {
     s32 st_mode;
     u32 st_attr;
     s64 st_size;
     u8 pad[0x50];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000130C8(SuRdr *p, void *buf) {
     char dir[0xE0];
     char path[0x100];
@@ -197,7 +201,6 @@ out:
     return r;
 }
 
-#if FW_VERSION == 100
 s32 func_000135D4(SuRdr *p) {
     char dir[0xE0];
     char dst[0x100];
@@ -262,9 +265,6 @@ s32 func_000135D4(SuRdr *p) {
     D_00047D24.printf("%s, %d, %d\n", dir, p->count, 0x1F4);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000135D4);
-#endif
 
 s32 func_000138E8(SuPair120 *p) {
     s32 ret = 1;
@@ -289,9 +289,7 @@ s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00013954(void *o, char *buf, s32 size) {
     char *s;
     s32 n;
@@ -307,9 +305,7 @@ s32 func_00013954(void *o, char *buf, s32 size) {
     }
     return 0x8008400D;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000139D0(SuRdr *p, const char *dir) {
     char path[0x100];
     u8 de[0x160];
@@ -413,10 +409,7 @@ s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b) {
     } while (func_00009330(path) == 1);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_00013D1C(const char *dir, const char *file) {
     char path[0x100];
 
@@ -426,12 +419,7 @@ s32 func_00013D1C(const char *dir, const char *file) {
     sce_paf_private_sprintf(path, "%s/%s/%s", D_0001AE90, dir, file);
     return sceIoRemove(path);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013D1C);
-#endif
-#endif
 
-#if FW_VERSION == 100
 s32 func_00013D80(const char *name) {
     char src[0xE0];
     char dst[0xE0];
@@ -449,10 +437,14 @@ s32 func_00013D80(const char *name) {
     }
     return r;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceIoRmdir(const char *path);
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00013E4C(const char *path, s32 depth) {
     char sub[0x100];
     struct {
@@ -504,9 +496,6 @@ s32 func_00013E4C(const char *path, s32 depth) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013E4C);
-#endif
 
 s32 func_0001400C(const char *a, const char *b) {
     char from[0xE0];
@@ -617,7 +606,6 @@ s32 func_000142A8(s32 arg0, s32 arg1) {
     return n;
 }
 
-#if FW_VERSION == 100
 s32 func_00014398(u8 *out, s32 max, s32 skip) {
     u8 de[0x160];
     char path[0x10];
@@ -676,9 +664,6 @@ err:
     sceIoDclose(fd);
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014398);
-#endif
 
 s32 func_0001451C(s32 arg0) {
     return (-(func_0001409C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;

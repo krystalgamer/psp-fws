@@ -4,11 +4,14 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A38660 { u8 p[0x18]; s32 w18; u8 q[4]; s32 w20; };
 struct B38660 { u8 p[0x10]; s32 w10; u8 q[8]; s32 w1C; s32 w20; };
 extern "C" s32 func_000386E8(void *);
 extern "C" s32 sceVideocodecOpen(void *, s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00038660(A38660 *a, B38660 *b) {
     s32 r = func_000386E8(a);
     if (r != 0) return r;

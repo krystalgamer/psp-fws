@@ -61,9 +61,11 @@ extern "C" s32 func_00011C68(MsvCoreState *arg0, u32 *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" const s32 D_00047504[4];
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00016218(void **a0, s32 a1) {
     s32 v[4];
     v[0] = D_00047504[0]; v[1] = D_00047504[1]; v[2] = D_00047504[2]; v[3] = D_00047504[3];
@@ -76,7 +78,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00016218);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 struct VObj11D88 {
     virtual void v00();
     virtual void v04();
@@ -86,7 +87,9 @@ struct VObj11D88 {
     virtual void v14();
     virtual s32 v18(s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
@@ -108,10 +111,13 @@ extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
         return 1;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011D88);
 #endif
 
+#if FW_VERSION < 201
 s32 func_00011E2C(s32 arg0) {
     func_000250D4((VideoStateObj *)(arg0 + (0x7B0 + LAYOUT_103_P56)));
     return 0;
@@ -246,7 +252,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013F98_v150);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00014094);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00020064(s32, s32);
 extern s32 D_000495D8[];
 
@@ -265,7 +271,9 @@ struct MvPlayer12000 {
 };
 
 // symbol: func_00012000
+#endif
 
+#if FW_VERSION == 100
 s32 MvPlayer12000::Method_12000(Out12000 *out) {
     if (out != NULL) {
         MsvAvFilter *sub = &this->m40;
@@ -298,17 +306,19 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
     }
     return 0;
 }
-#elif FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00012000);
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00012000);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_000137E0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00020064(s32, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00016724(s32 a0, s32 *a1) {
     a0 += 0x40;
     s32 r = 1;

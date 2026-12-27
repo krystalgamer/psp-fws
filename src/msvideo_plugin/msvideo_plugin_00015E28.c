@@ -8,7 +8,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Blk28 { s32 w[10]; };
 class Cls15E28 {
 public:

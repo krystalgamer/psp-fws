@@ -17,12 +17,16 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
 }
+#endif
 
+#if FW_VERSION < 201
 struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
+#endif
 
+#if FW_VERSION == 100
 Arr_0000B39C::~Arr_0000B39C() {
     if (this->data != 0) {
         s32 i = this->count - 1;
@@ -346,7 +350,7 @@ void func_0000BA24(List20 *dst, const List20 *src) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BA24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Elem12Ptr {
     void *a;
     void *b;
@@ -358,7 +362,9 @@ struct Vec12Ptr {
     s32 count;
     s32 capacity;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_0000BB14(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));

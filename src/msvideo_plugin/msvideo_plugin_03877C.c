@@ -4,11 +4,13 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceMpegBaseCscInit(s32);
 extern "C" s32 sceVideocodecGetEDRAM(void *, s32);
 extern "C" s32 sceVideocodecInit(void *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003877C(s32 *d, s32 *s, s32 *o) {
     s32 r = sceMpegBaseCscInit(s[3]);
     if (r < 0) return 0xF0000002;
