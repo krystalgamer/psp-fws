@@ -5,7 +5,7 @@
 #include "k1.h"
 #include "usb_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00007354(void) {
     SceUsbdDriver *drv;
     s32 i;

@@ -191,3 +191,5 @@ sceUsbGetDrvState = 0x000080B0; // type:func
 sceUsbbdRegister = 0x00008350; // type:func
 sceUsbbdUnregister = 0x000084F4; // type:func
 D_00008FCC = 0x00008FBC;
+D_0000A9FC = 0x0000A9EC;
+D_0000AA3C = 0x0000AA2C;
