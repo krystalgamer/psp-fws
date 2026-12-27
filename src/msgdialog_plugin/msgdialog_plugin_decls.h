@@ -59,7 +59,11 @@ typedef struct MsgErrMsgs {
     const char *msg[14];
 } MsgErrMsgs;
 typedef struct MsgNetErrMsgs {
+#if FW_VERSION < 103
     const char *msg[7];
+#else
+    const char *msg[9];
+#endif
 } MsgNetErrMsgs;
 
 #ifdef __cplusplus
