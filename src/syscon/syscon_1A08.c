@@ -112,13 +112,21 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION < 150
 s32 func_00001CF8(u32 arg0) {
+#else
+s32 sceSysconPowerSuspend(u32 arg0) {
+#endif
     u8 buf[4];
     s32 isNew = 0;
     void **ops = sceKernelSm1ReferOperations();
 
-    if (ops != NULL && ((s32 (*)(void))ops[6])() < 6) {
+    if (ops != NULL
+#if FW_VERSION >= 103
+        && ((s32 (*)(void))ops[4])() == 0x534D
+#endif
+        && ((s32 (*)(void))ops[6])() < 6) {
         isNew = 1;
     }
     buf[0] = 0x36;
@@ -132,8 +140,6 @@ s32 func_00001CF8(u32 arg0) {
     ((void (*)(u8 *, s32))0x10000)(buf, isNew);
     return 0;
 }
-#elif FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/syscon_1A08", func_00001CF8);
 #endif
 
 #if FW_VERSION == 100
@@ -169,7 +175,7 @@ s32 sceSysconPowerSuspend(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION > 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconPowerSuspend);
 #endif
 
