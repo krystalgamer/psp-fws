@@ -41,7 +41,13 @@ extern "C" s32 func_00014714(long *a, long *b, SuDevCount *c, s32 *d) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014714);
+#endif
+
+#if FW_VERSION < 201
 s32 func_000147C0(s32 arg0) {
     return __builtin_allegrex_max(func_00011AB8(0, 0, arg0, 0, 0), -1);
 }
@@ -50,7 +56,9 @@ struct DbgVtbl147F4 {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000147F4(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -106,13 +114,20 @@ extern "C" s32 func_000147F4(const u8 *titleId, const char *saveName, char *outB
     }
     return j;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_000147F4);
+#endif
+
+#if FW_VERSION < 201
 struct DbgVtbl14A00 {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014A00(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -176,17 +191,42 @@ extern "C" s32 func_00014A00(const u8 *fileName) {
 err:
     return 0x80083015;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
 #endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00020610[];
 extern const char D_00020618[];
 s32 func_00008DEC(void *sfo, const char *path);
 s32 func_00014E0C(void *sfo);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00014BE0(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
@@ -225,16 +265,54 @@ s32 func_00014BE0(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+#endif
+
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00020610[];
 s32 func_000150EC(struct SfoCtx14E0C *obj);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000A734(SuBufHdr *arg0) {
     char path[0x100];
     s32 ret;
@@ -272,4 +350,8 @@ fail:
     func_00015280((SuStateObj *)arg0);
     return ret;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_0000A734);
 #endif
