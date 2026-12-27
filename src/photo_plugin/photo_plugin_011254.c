@@ -267,7 +267,59 @@ extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z)
     tree->count--;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001307C);
+inline bool VMapLess::operator()(const PhFileEntry &a, const PhFileEntry &b) const {
+    return (u8) func_00012838(&a, &b);
+}
+
+static inline bool VMapBothRed(const VMapNode *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+/* insert a pair or overwrite the one with the same key */
+VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+    VMapNode *parent = 0;
+    s32 dir = 0;
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        parent = n;
+        if (VMapBothRed(n)) {
+            Rebalance(n);
+        }
+        if (less(kv.entry, n->kv.entry)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.entry, kv.entry)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    s8 red = 1;
+    n = (VMapNode *) sce_paf_private_malloc2(sizeof(VMapNode));
+    if (n != 0) {
+        new (n) VMapNode(parent, kv, red);
+    }
+    if (dir == 0) {
+        root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    count++;
+    Rebalance(n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
 

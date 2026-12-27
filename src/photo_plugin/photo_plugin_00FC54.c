@@ -93,25 +93,18 @@ void func_0000FF48(void) {
     }
 }
 
-/* a node of the image cache (a tree keyed by PhFileEntry) */
-struct PhNode11E20 {
-    u8 pad0[0xC];
-    u8 key[0x20];
-    paf::Image *img;
-};
-
 /* iterator over the image cache */
 struct PhImgMapIt {
-    PhNode11E20 *n;
-    PhImgMapIt(PhNode11E20 *p) : n(p) {}
+    VMapNode *n;
+    PhImgMapIt(VMapNode *p) : n(p) {}
     ~PhImgMapIt() {}
     bool operator!=(const PhImgMapIt &o) const { return n != o.n; }
     PhImgMapIt operator++(int) {
         PhImgMapIt t = *this;
-        n = (PhNode11E20 *) func_00012BAC((PhIntMapNode *) n);
+        n = (VMapNode *) func_00012BAC((PhIntMapNode *) n);
         return t;
     }
-    paf::Image *&Value() const { return n->img; }
+    paf::Image *&Value() const { return n->kv.img; }
 };
 extern PhTree D_0002554C;       /* the image cache */
 extern Arr_0001362C D_00025558; /* ids of the running jobs */
@@ -124,7 +117,7 @@ void func_00011714(void) {
         job = D_00025558.erase(job);
         Job_Cancel2(0, id);
     }
-    for (PhImgMapIt it((PhNode11E20 *) func_00012B74((void **) &D_0002554C)); it != PhImgMapIt(0); it++) {
+    for (PhImgMapIt it((VMapNode *) func_00012B74((void **) &D_0002554C)); it != PhImgMapIt(0); it++) {
         delete it.Value();
     }
     func_00012C1C((PhBufTree *) &D_0002554C);
@@ -318,18 +311,15 @@ void scePaf_891B7F7F(paf::Image *);
 }
 
 struct PhMapIter11E20 {
-    PhNode11E20 *node;
+    VMapNode *node;
     inline PhMapIter11E20() {}
-    inline PhMapIter11E20(PhNode11E20 *n) : node(n) {}
+    inline PhMapIter11E20(VMapNode *n) : node(n) {}
     inline PhMapIter11E20(const PhMapIter11E20 &o) : node(o.node) {}
 };
 
-struct VMapPair {
-    PhFileEntry entry;
-    paf::Image *img;
-    inline VMapPair(const PhFileEntry &e, paf::Image *i) : entry(e), img(i) {}
-    inline ~VMapPair() { func_000127FC((s32 *)&entry); }
-};
+inline VMapPair::~VMapPair() {
+    func_000127FC((s32 *)&entry);
+}
 
 struct PhEntry11E20 {
     const char *name;
@@ -347,7 +337,7 @@ extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *j
     ((void (*)(PhMapIter11E20 *, VMap *, const PhEntry11E20 *))func_00012CB4)(&it, (VMap *)&D_0002554C, entry);
     PhMapIter11E20 end(0);
     if (it.node != end.node) {
-        return (s32)it.node->img;
+        return (s32)it.node->kv.img;
     }
 
     paf::Image *img = paf::Image::Open(entry->name, D_00024738, (paf::ImageFormat)0, 0, 0);
@@ -407,24 +397,24 @@ extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *j
 
         {
             s32 total = 0;
-            PhMapIter11E20 cur((PhNode11E20 *)func_00012B74((void **)&D_0002554C));
+            PhMapIter11E20 cur((VMapNode *)func_00012B74((void **)&D_0002554C));
             PhMapIter11E20 tmp;
             if (__builtin_expect(cur.node != (end.node = 0, end.node), 0)) {
                 do {
-                    total += cur.node->img->ToBuffer(true).size;
+                    total += cur.node->kv.img->ToBuffer(true).size;
                     tmp = cur;
-                    cur.node = (PhNode11E20 *)func_00012BAC((PhIntMapNode *)tmp.node);
+                    cur.node = (VMapNode *)func_00012BAC((PhIntMapNode *)tmp.node);
                 } while (cur.node != (end.node = 0, end.node));
             }
 
             while (D_00024668 - imgSize < total) {
-                end.node = (PhNode11E20 *)func_00012B74((void **)&D_0002554C);
+                end.node = (VMapNode *)func_00012B74((void **)&D_0002554C);
                 tmp = end;
-                if (end.node->img != NULL) {
-                    total -= end.node->img->ToBuffer(true).size;
-                    delete tmp.node->img;
+                if (end.node->kv.img != NULL) {
+                    total -= end.node->kv.img->ToBuffer(true).size;
+                    delete tmp.node->kv.img;
                 }
-                ((void (*)(VMap *, void *))func_00012D60)((VMap *)&D_0002554C, tmp.node->key);
+                ((void (*)(VMap *, void *))func_00012D60)((VMap *)&D_0002554C, &tmp.node->kv.entry);
             }
         }
 

@@ -2120,13 +2120,36 @@ struct VMapInsertResult {
 #endif
 
 #ifdef __cplusplus
-/* a string-keyed binary-tree map (template instance; real name unknown) */
+/* a binary-tree map (template instance; real name unknown) */
 class VMap {
 public:
     VMapNode *root;
     s32 count;
+    void Rebalance(VMapNode *n);
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
+};
+/* its element: a file entry and the loaded image */
+struct VMapPair {
+    PhFileEntry entry;
+    paf::Image *img;
+    VMapPair(const PhFileEntry &e, paf::Image *i) : entry(e), img(i) {}
+    VMapPair(const VMapPair &o) : entry(o.entry), img(o.img) {}
+    ~VMapPair();
+};
+/* a node of the (red-black) tree */
+struct VMapNode {
+    VMapNode *parent;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
+    s8 red;                     /* +0x30 */
+    VMapNode(VMapNode *p, const VMapPair &v, s8 r) : parent(p), left(0), right(0), kv(v), red(r) {}
+};
+/* its key comparator */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const PhFileEntry &a, const PhFileEntry &b) const;
 };
 #endif
 

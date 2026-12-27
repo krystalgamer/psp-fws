@@ -76,6 +76,7 @@ PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key) {
 struct RbPair_2CF10 {
     s32 key;
     s32 val;
+    RbPair_2CF10(const RbPair_2CF10 &o) : key(o.key), val(o.val) {}
 };
 
 struct RbLess_2CF10 {
@@ -89,6 +90,7 @@ struct RbNode_2CF10 {
     RbNode_2CF10 *right;
     RbPair_2CF10 kv;
     s8 red;
+    RbNode_2CF10(RbNode_2CF10 *p, const RbPair_2CF10 &v, s8 r) : parent(p), left(0), right(0), kv(v), red(r) {}
 };
 
 struct RbTree_2CF10 {
@@ -126,17 +128,10 @@ extern "C" PhIntMapNode *func_0002CF10(RbTree_2CF10 *tree, const void *kv_, bool
             return (PhIntMapNode *) n;
         }
     }
+    s8 red = 1;
     n = (RbNode_2CF10 *) sce_paf_private_malloc2(sizeof(RbNode_2CF10));
     if (n != 0) {
-        s32 k = kv.key;
-        s32 a = kv.val;
-        s8 r = 1;
-        n->red = r;
-        n->kv.key = k;
-        n->kv.val = a;
-        n->parent = parent;
-        n->left = 0;
-        n->right = 0;
+        new (n) RbNode_2CF10(parent, kv, red);
     }
     if (dir == 0) {
         tree->root = n;
