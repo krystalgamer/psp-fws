@@ -4,12 +4,14 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
 struct M66It { char **p; int x[3]; };
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern "C" void func_000170C8(Class_00022B58 *s) {
     VStrArray *a = &s->unk20;
     sce_paf_private_printf(D_000218B0, a->count);
@@ -27,29 +29,7 @@ extern "C" void func_000170C8(Class_00022B58 *s) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_0170C8", func_000170C8);
-
-void func_0001716C(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0170C8", func_000170C8);
-
-void func_0001716C(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_0170C8", func_000170C8);
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001716C(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -67,11 +47,13 @@ void func_0001716C(SuVec *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern const char D_000218A8_v100[8] = "\t%s\n";
 extern const char D_000218B0[0x28] = "----- dump [%d] -----------------V--\n";
 extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
+#endif
 
+#if FW_VERSION == 100
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 #endif

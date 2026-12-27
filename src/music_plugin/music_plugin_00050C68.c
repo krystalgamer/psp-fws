@@ -23,13 +23,17 @@ Class_00060C38::Class_00060C38() {
 
 Class_00060C38::~Class_00060C38() {
 }
+#endif
 
+#if FW_VERSION < 201
 struct Obj50D8C {
     char pad[8];
     long long p8;
     long long p10;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00050D8C(Obj50D8C *arg0) {
     long long z = 0;
     arg0->p8 = z;
@@ -37,7 +41,6 @@ extern "C" void func_00050D8C(Obj50D8C *arg0) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_000609C0);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060A38);
 
@@ -51,16 +54,14 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060AD0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B08);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B30);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B50);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060BC0);
+#endif
 
-
+#if FW_VERSION < 201
 extern "C" float sce_paf_private_tanf(float);
 extern "C" float sce_paf_private_powf(float, float);
 extern "C" float sce_paf_private_sqrtf(float);
@@ -70,6 +71,9 @@ extern float D_00061CB4;
 extern float D_00061CB8;
 
 /* returns 0xF1 for bad arguments, 0x45 when the output is too small */
+#endif
+
+#if FW_VERSION == 100
 s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
     if (in == NULL || out == NULL) {
         return 0xF1;

@@ -4,11 +4,17 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0000F968(SuStateObj *arg0) {
     return arg0->unk10;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_utility_00F968", func_00016D5C);
+#endif
+
+#if FW_VERSION == 100
 void func_0000F970(Class_00025348 *o)
 {
     VList::iterator it = o->list.begin();

@@ -19,7 +19,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
@@ -54,7 +54,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000166A4);
 #endif
 
@@ -98,7 +98,7 @@ s32 func_0000F480(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj_16830 {
     virtual void v00();
     virtual void v04();
@@ -124,7 +124,9 @@ static inline void list_splice1_16830(VList *l, VList::iterator pos, VList &x, V
         l->splice(pos, x, first, next, 1);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_16830::Seek(s32 pos) {
     Obj_16830 *self = this;
     if (self->f3C == 0) {
@@ -276,7 +278,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
+#endif
 
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 201
 s32 func_0000F968(SuStateObj *arg0) {
     return arg0->unk10;
 }
@@ -286,7 +290,7 @@ s32 func_0000F968(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F970);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016D5C);
 #endif
 
@@ -294,23 +298,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016D5C);
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000FA70);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016E94);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016EC0);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00010870);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000108E8_v103);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000117A8);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 

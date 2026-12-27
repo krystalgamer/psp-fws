@@ -4,13 +4,15 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
     extern s32 D_00021CAC;
     void func_000065FC(s32);
     void func_00006504(SuPageCtx *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000063BC(void *a0, SuStateObj *obj, s32 code) {
     if (code == (s32) 0x80101003) {
         switch ((u32) func_00006608()) {

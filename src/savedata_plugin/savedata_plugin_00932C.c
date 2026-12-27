@@ -4,12 +4,14 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_000223B4[];
 extern char D_000223C8[];
 extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000932C(SuPageCtx *obj) {
     void **v;
     void *pg;

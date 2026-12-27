@@ -28,9 +28,13 @@ extern "C" s32 func_0003F7C0(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00040770(s32, s32, s32, s32, s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003F804(MusicMainObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret = 0x100A;
     s32 temp_v0 = arg0->unk04;

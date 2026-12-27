@@ -3,7 +3,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 typedef struct AudioPacketInfo {
     u8 pad0[0x28];
     u8 a[4];
@@ -30,6 +30,4 @@ extern "C" void func_00055C18(MusicMainObj *arg0, const u8 * src, s32 mode) {
         q[3] = 0;
     }
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00055C18", func_00055C18);
 #endif

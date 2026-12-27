@@ -47,23 +47,25 @@ void func_00041E18(s32 arg0) {
 s32 func_00041E34(s32 arg0) {
     return func_00041CCC(arg0);
 }
-#endif
 
-#if FW_VERSION == 100
 extern const char D_0005F9C0[];
 extern const char D_0005F9DC[];
 extern const char D_0005F9F4[];
 extern const char D_0005FA18[];
 extern const char D_0005FA38[];
 extern "C" s32 func_0002DCD4(const char *, s32 *, s32 (*)(s32, void *), s32, void *, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 Class_0005FA90::Class_0005FA90(s32 prio)
     : evf((void *)D_0005F9C0), sema(D_0005F9DC), m18(0), m1C(0), m20(-1),
       evf2((void *)D_0005F9F4), sema2(D_0005FA18), m34(0) {
     Class_0005FA90 *self = this;
     func_0002DCD4(D_0005FA38, &thid, (s32 (*)(s32, void *))func_00042288, 4, &self, prio, 0x10000);
 }
-#elif FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041E50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041F0C);
@@ -296,7 +298,6 @@ void func_000435C8(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FA90);
-
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
@@ -304,7 +305,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FAC0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000435E8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043654);
@@ -390,21 +390,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E708);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E718);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E738);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E768);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E798);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E7C8);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005E7F8);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FE08);
 
@@ -664,13 +658,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0006032C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_000899E8);
 
-
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005F848);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060540);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060548);
 

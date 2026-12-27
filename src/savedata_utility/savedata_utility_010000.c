@@ -222,11 +222,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00011294);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0001FCF0[];
 extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+#endif
 
+#if FW_VERSION == 100
 s32 C10654::Init(s32 arg1, s32 arg2) {
     C10654 *self = this;
     self->f04.Assign(D_0001FCF0);
@@ -269,10 +271,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
     arg0->unk51 = arg1;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00017620);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001764C);
 #endif
 
 #if FW_VERSION == 150
@@ -281,24 +279,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
     arg0->unk51 = arg1;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00017620);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001764C);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00017620);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001764C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00017620);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001764C);
 #endif

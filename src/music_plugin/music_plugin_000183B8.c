@@ -33,7 +33,9 @@ void *func_000183B8(void **arg0) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct StrWrap183F0 {
     Str_000012C0 s;
     s32 len;
@@ -78,6 +80,9 @@ struct VMapIterDef {
     inline VMapIterDef(VMapNode *n) : node(n) {}
     inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
 };
+#endif
+
+#if FW_VERSION == 100
 u8 *VMap::FindOrInsert(s32 *key) {
     VMapIterDef it;
     ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
@@ -160,13 +165,15 @@ extern "C" void func_00018738(s32 arg0, s32 *arg1) {
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_18768 {
     RbNode_18768 *parent;
     RbNode_18768 *left;
     RbNode_18768 *right;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" RbNode_18768 *func_00018768(RbNode_18768 *x) {
     if (x->right != 0) {
         RbNode_18768 *r = x->right;
@@ -186,7 +193,9 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = func_00018A84(arg1, arg2);
     return arg0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void *func_000130D8(void *, const void *);
 extern "C" void func_00018DDC(void *, void *);
 
@@ -257,7 +266,9 @@ struct Tree_18810 {
 static inline bool BothRed_18810(const Node_18810 *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted) {
     const Pair_18810 &kv = *(const Pair_18810 *) kv_;
     Node_18810 *parent = 0;
@@ -306,14 +317,16 @@ extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode {
     s32 pad0;
     RbNode *left;
     RbNode *right;
     u32 key;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
     RbNode *n = *(RbNode **)arg0;
     RbNode *r;
@@ -337,7 +350,7 @@ extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Val18AD4 {
     s32 unk00;
     Str_000012C0 str1;
@@ -369,7 +382,9 @@ struct RbTree_18AD4 {
 };
 
 extern "C" void func_00018F50(RbTree_18AD4 *tree, RbNode_18AD4 *x, RbNode_18AD4 *p);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00018AD4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z) {
     RbNode_18AD4 *y;
     RbNode_18AD4 *p;

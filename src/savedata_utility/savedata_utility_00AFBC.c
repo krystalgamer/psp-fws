@@ -14,14 +14,14 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #if FW_VERSION < 201
 SuMem_00012980::SuMem_00012980(const VAlloc_00012980 &) : data(NULL), count(0), capacity(0) {
 }
-#endif
 
-#if FW_VERSION == 100
 struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
+#endif
 
+#if FW_VERSION == 100
 SuMem_00012980::~SuMem_00012980() {
     if (this->data != 0) {
         s32 i = this->count - 1;
@@ -56,13 +56,7 @@ SuMem_00012A5C::~SuMem_00012A5C() {
         sce_paf_private_free2(data);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012A9C);
-#endif
-
-#if FW_VERSION == 100
 void SuMem_00012A5C::Clear() {
     VArrElem *p = (VArrElem *) this->unk0;
 
@@ -76,9 +70,7 @@ void SuMem_00012A5C::Clear() {
         this->unk8 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void SuMem_00012980::Clear() {
     if (data != 0) {
         if (count <= 0) {
@@ -205,9 +197,7 @@ void func_0000B3C8(SuStateObj *arg0) {
         func_0000B734((s32) arg0, temp_v1 - 0xA);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 struct Val20 {
     s32 a, b, c, d, e;
 };
@@ -254,9 +244,7 @@ void func_00012E6C(List20 *l, const Val20 *v) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -272,45 +260,7 @@ void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
-
-void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
-
-void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -362,9 +312,7 @@ s32 func_0001300C(Vec12 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0001311C(List20 *dst, const List20 *src) {
     dst->size = src->size;
     Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
@@ -380,13 +328,7 @@ void func_0001311C(List20 *dst, const List20 *src) {
     cur->next = dst->head;
     dst->head->prev = cur;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001311C);
-#endif
-
-#if FW_VERSION == 100
 struct Elem12Ptr {
     void *a;
     void *b;
@@ -423,13 +365,7 @@ void func_0000B734(struct Vec12Ptr *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000B734);
-#endif
-
-#if FW_VERSION < 201
 void func_0000B818(void) {
     sce_paf_private_malloc();
 }
@@ -598,24 +534,8 @@ Class_00025148::~Class_00025148() {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C658);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_000136D8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BBD4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BCA8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C658);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_000136D8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BBD4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BCA8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -623,20 +543,4 @@ void Class_00025148::Init() {
     unk18 = 0;
     unk1C = 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_000136D8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BBD4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BCA8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_000136D8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BBD4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000BCA8);
 #endif

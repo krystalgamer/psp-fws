@@ -16,13 +16,56 @@ Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
     this->unk8 = arg2;
     this->unkC = arg3;
 }
+#endif
 
+#if FW_VERSION == 152
+Class_00061148::Class_00061148() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+}
+
+Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION == 150
+Class_00061148::Class_00061148() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+}
+
+Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION == 103
+Class_00061148::Class_00061148() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+}
+
+Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION < 201
 Class_00061148::~Class_00061148() {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000574C4", D_00061128);
 
-#if FW_VERSION == 100
 struct Obj5757C {
     void *vt;
     void *f04;
@@ -33,7 +76,9 @@ extern "C" {
 s32 func_0004CA9C(void *, s32, s32 *);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
     u32 ms = (u32) ms_;
     if (obj->f04 == 0 || obj->f08 == 0 || obj->f0C == 0) {
@@ -81,10 +126,13 @@ extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32
     *err = 0x1000;
     return 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_0005757C);
 #endif
 
+#if FW_VERSION == 100
 Class_00061158::Class_00061158() {
     this->unk4 = 0;
 }
@@ -92,11 +140,42 @@ Class_00061158::Class_00061158() {
 Class_00061158::Class_00061158(s32 arg1) {
     this->unk4 = arg1;
 }
+#endif
 
+#if FW_VERSION == 152
+Class_00061158::Class_00061158() {
+    this->unk4 = 0;
+}
+
+Class_00061158::Class_00061158(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION == 150
+Class_00061158::Class_00061158() {
+    this->unk4 = 0;
+}
+
+Class_00061158::Class_00061158(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION == 103
+Class_00061158::Class_00061158() {
+    this->unk4 = 0;
+}
+
+Class_00061158::Class_00061158(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION < 201
 Class_00061158::~Class_00061158() {
 }
 
-#if FW_VERSION == 100
 struct Out57A14;
 struct Obj57A14 { s32 f0; s32 f4; 
     s32 Method_57A14(s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out, s32 *err);
@@ -131,16 +210,15 @@ s32 Obj57A14::Method_57A14(s32 a1, s32 a2, u16 a3, u16 a4, u8 a5, Out57A14 *out,
     out->cap = a2;
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057A14);
-#endif
 
 Class_00061168::Class_00061168() {
 }
 
 Class_00061168::~Class_00061168() {
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00061188::Class_00061188() {
     this->unk4 = 0;
 }
@@ -148,11 +226,42 @@ Class_00061188::Class_00061188() {
 Class_00061188::Class_00061188(s32 arg1) {
     this->unk4 = arg1;
 }
+#endif
 
+#if FW_VERSION == 152
+Class_00061188::Class_00061188() {
+    this->unk4 = 0;
+}
+
+Class_00061188::Class_00061188(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION == 150
+Class_00061188::Class_00061188() {
+    this->unk4 = 0;
+}
+
+Class_00061188::Class_00061188(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION == 103
+Class_00061188::Class_00061188() {
+    this->unk4 = 0;
+}
+
+Class_00061188::Class_00061188(s32 arg1) {
+    this->unk4 = arg1;
+}
+#endif
+
+#if FW_VERSION < 201
 Class_00061188::~Class_00061188() {
 }
 
-#if FW_VERSION == 100
 struct Cur57C04;
 struct Obj57C04 {
     void *vptr;
@@ -184,9 +293,6 @@ s32 Obj57C04::Method_57C04(Cur57C04 *cur, s32 fileSize, s32 *outPos, void *outHd
     *outPos = pos;
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_00057C04);
-#endif
 
 void func_00057D04(s32 *arg0) {
     func_0004FF48((char *)arg0);

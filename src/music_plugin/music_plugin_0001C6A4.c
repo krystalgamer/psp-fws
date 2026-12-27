@@ -8,11 +8,13 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0001BE08(s32, s32, s32, s32, s32, s32);
 extern "C" void func_0001CCB0(s32, s32 *);
 extern "C" void func_0001CD80(s32, s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001C6A4(MusicMainObj *arg0) {
     void *sp;
     s32 temp_s0;
@@ -55,9 +57,7 @@ s32 func_0001C7B4(MusicPlayerObj *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF08);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF20);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF38);
 
@@ -65,9 +65,10 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF3C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CF48);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CFA0);
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
 
@@ -76,7 +77,9 @@ struct Obj_1C7C4 {
     u32 flags;
     u8 f14;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
     func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);

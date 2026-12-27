@@ -3,7 +3,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00023778(s32, s8 *);
 extern "C" s32 func_000248FC(s32);
 
@@ -21,6 +21,9 @@ struct Info23A2C {
     u8 pad[7];
     s32 unk8[2];
 };
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, char *arg2, s8 arg3) {
     Stat23A2C st;
     s32 r;
@@ -61,5 +64,4 @@ body:
     r = 0;
     goto ret;
 }
-
 #endif

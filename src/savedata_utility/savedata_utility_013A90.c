@@ -21,7 +21,13 @@ s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013A90);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00013B3C(s32 arg0) {
     return __builtin_allegrex_max(func_000179AC(0, 0, arg0, 0, 0), -1);
 }
@@ -30,7 +36,9 @@ struct DbgVtbl13B70 {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00013B70(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -86,13 +94,20 @@ extern "C" s32 func_00013B70(const u8 *titleId, const char *saveName, char *outB
     }
     return j;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013B70);
+#endif
+
+#if FW_VERSION < 201
 struct DbgVtbl13D7C {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00013D7C(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -156,16 +171,41 @@ extern "C" s32 func_00013D7C(const u8 *fileName) {
 err:
     return 0x80083015;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013D7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00015CEC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00015D38);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000220C8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013D7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00015CEC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00015D38);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000220C8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013D7C);
 #endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_000254E4[];
 extern const char D_000254EC[];
 s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00013F5C(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
@@ -204,7 +244,41 @@ s32 func_00013F5C(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013F5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013F5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013F5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013F5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
@@ -246,4 +320,8 @@ fail:
     func_000145FC((SuStateObj *)arg0);
     return ret;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00019DE0);
 #endif

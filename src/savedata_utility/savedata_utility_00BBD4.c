@@ -196,9 +196,7 @@ Class_000252A0::~Class_000252A0() {
     func_00015388(temp_s0);
     func_00015320((Arr_00015310 *)(temp_s0));
 }
-#endif
 
-#if FW_VERSION == 100
 struct Ent16_13C30 {
     s32 id;
     SuMem_00000464 s;
@@ -221,7 +219,9 @@ struct Sd_13C30 {
     u8 pad0[4];
     Vec_13C30 arr;
 };
+#endif
 
+#if FW_VERSION < 150
 extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
     if (id >= 9) {
         return 0;
@@ -247,18 +247,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
-
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
 #endif

@@ -27,9 +27,13 @@ s32 func_0001B800(void) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0001BA54(char *arg0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001B850(char *arg0) {
     s32 r;
     if (func_0001BA54(arg0) != 0) {

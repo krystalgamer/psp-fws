@@ -1182,7 +1182,7 @@ void func_00016D30(Class_00022B58 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00018D78(s32 arg0, s32 arg1) {
+extern "C" s32 func_00018D78(s32 arg0, s32 arg1) {
     ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)((void *) arg0);
     (**(void (**)(s32))((SuStateObj *)arg0)->unk14)(arg1);
     return 0;
