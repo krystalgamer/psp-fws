@@ -1008,7 +1008,39 @@ int func_00001554(const SceUChar8 *str, SceUChar8 *frag, SceSize *require, SceSi
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001554);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_000015FC(const SceUChar8 *str, SceUShort16 *port)
+{
+    int ret = 0x80433060;
+    unsigned int val = 0;
+    unsigned int i;
+    SceUChar8 c;
+
+    *port = 0;
+    i = 0;
+    if (str == NULL)
+        return 0x80433060;
+    /* the while never repeats by itself: reproduces the original source */
+loop:
+    c = str[i];
+    while (((const u8 *)&D_00002A19)[c] & 4) {
+        if (i >= 5) /* more than 5 digits */
+            goto end;
+        val *= 10;
+        val += c - '0';
+        i++;
+        goto loop;
+    }
+    if (val > 0x10000 || (c != '/' && c != '\0'))
+        return 0x80433060;
+    *port = val;
+    return i;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000015FC);
 #endif
 
@@ -1094,7 +1126,35 @@ int _fragment_parse(const SceUChar8 *str, SceUChar8 *frag, SceSize *require, Sce
     return len;
 }
 
-INCLUDE_ASM("nonmatchings/libparse_uri", _portnum_parse);
+int _portnum_parse(const SceUChar8 *str, SceUShort16 *port)
+{
+    int ret = 0x80433060;
+    unsigned int val = 0;
+    unsigned int i;
+    SceUChar8 c;
+
+    *port = 0;
+    i = 0;
+    if (str == NULL)
+        return 0x80433060;
+    /* the while never repeats by itself: reproduces the original source */
+loop:
+    c = str[i];
+    while (((const u8 *)&D_00002A19)[c] & 4) {
+        if (i >= 5) /* more than 5 digits */
+            goto end;
+        val *= 10;
+        val += c - '0';
+        i++;
+        goto loop;
+    }
+    if (val > 0x10000 || (c != '/' && c != '\0'))
+        return 0x80433060;
+    *port = val;
+    return i;
+end:
+    return ret;
+}
 
 int _query_parse(const SceUChar8 *str, SceUChar8 *query, SceSize *require, SceSize prepare, SceBool output)
 {
