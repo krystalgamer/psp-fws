@@ -39,7 +39,9 @@ Arr_0000B39C::~Arr_0000B39C() {
 
 Arr_0000B438::Arr_0000B438(const VAlloc_0000B438 &) : data(NULL), count(0), capacity(0) {
 }
+#endif
 
+#if FW_VERSION < 150
 Arr_0000B438::~Arr_0000B438() {
     VArrElem *p = this->data;
 
@@ -64,7 +66,13 @@ void Arr_0000B438::Clear() {
         this->capacity = 0;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B4CC);
+#endif
+
+#if FW_VERSION == 100
 void Arr_0000B39C::Clear() {
     if (this->data != 0) {
         if (this->count <= 0) {
@@ -80,7 +88,9 @@ void Arr_0000B39C::Clear() {
         this->capacity = 0;
     }
 }
+#endif
 
+#if FW_VERSION < 150
 void func_0000B554(SuList *l) {
     SuListNode *n;
 
@@ -159,7 +169,9 @@ s32 func_0000B6CC(SuStateObj *obj) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION == 100
 void ***func_0000B740(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -173,7 +185,9 @@ void ***func_0000B740(void ***arg0, SuVec *arg1, void **arg2) {
     arg1->count = arg1->count - 1;
     return arg0;
 }
+#endif
 
+#if FW_VERSION < 150
 void func_0000B7A8(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
@@ -187,6 +201,7 @@ void func_0000B7A8(SuStateObj *arg0) {
         func_0000BB14((s32) arg0, temp_v1 - 0xA);
     }
 }
+#endif
 
 #if FW_VERSION == 100
 struct Val20 {
@@ -224,6 +239,7 @@ struct List20 {
         return n;
     }
 };
+
 void func_0000B7EC(List20 *l, const Val20 *v) {
     Node20 *n = List20::createNode(*v);
     l->size++;
@@ -232,10 +248,45 @@ void func_0000B7EC(List20 *l, const Val20 *v) {
     l->head->prev->next = n;
     l->head->prev = n;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
+
+void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
+    void **temp_s0;
+
+    VListNode *vn = (VListNode *)*arg2;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
+    sce_paf_private_free2(vn);
+    *arg0 = temp_s0;
+    arg1->count = arg1->count - 1;
+    return arg0;
+}
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
+
+void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
+    void **temp_s0;
+
+    VListNode *vn = (VListNode *)*arg2;
+    VListNode *vp = vn->next;
+    vp->prev = vn->prev;
+    vn->prev->next = vp;
+    temp_s0 = (void **)vp;
+    sce_paf_private_free2(vn);
+    *arg0 = temp_s0;
+    arg1->count = arg1->count - 1;
+    return arg0;
+}
+#endif
+
+#if FW_VERSION < 150
 void func_0000B888(Vec12 *arg0, const SuCb12 * e) {
     if (arg0->capacity < arg0->count + 1) {
         func_0000BB14((s32) arg0, arg0->capacity + 10);
@@ -247,7 +298,6 @@ void func_0000B888(Vec12 *arg0, const SuCb12 * e) {
     arg0->count++;
 }
 
-#if FW_VERSION == 100
 s32 func_0000B914(Vec12 *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
@@ -272,8 +322,6 @@ s32 func_0000B914(Vec12 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B914);
 #endif
 
 #if FW_VERSION == 100
@@ -292,7 +340,9 @@ void func_0000BA24(List20 *dst, const List20 *src) {
     cur->next = dst->head;
     dst->head->prev = cur;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BA24);
 #endif
 
@@ -308,6 +358,7 @@ struct Vec12Ptr {
     s32 count;
     s32 capacity;
 };
+
 void func_0000BB14(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
@@ -332,10 +383,13 @@ void func_0000BB14(struct Vec12Ptr *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BB14);
 #endif
 
+#if FW_VERSION < 150
 void func_0000BBF8(void) {
     sce_paf_private_malloc();
 }
@@ -347,17 +401,21 @@ void func_0000BC14(void) {
 void func_0000BC30(void) {
     sce_paf_private_free();
 }
+#endif
 
 #if FW_VERSION == 100
 void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
     sce_paf_private_qsort(base, n, size, cmp);
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000BC4C(s32 arg0) {
     sce_paf_private_qsort();
 }
 #endif
 
+#if FW_VERSION < 150
 Class_0001FEA0::Class_0001FEA0(s32 arg1) {
     func_0000BD48((SuStateObj *)(this));
     this->owner = (SuPageCtx *) arg1;
@@ -377,7 +435,7 @@ void func_0000BD58(SuStateObj *arg0, s32 arg1) {
     arg0->unk08 = arg1;
 }
 
-void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2) {
+extern "C" void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk08 & 0x19) {
         arg0->unk10 = arg1;
         arg0->unk14 = -1;
@@ -446,4 +504,20 @@ void func_0000BF7C(SuStateObj *arg0) {
     arg0->unk18 = 0;
     arg0->unk1C = 0;
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BF88);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000C088);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BF88);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000C088);
 #endif

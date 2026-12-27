@@ -102,6 +102,7 @@ void func_00016E0C(char *buf, SfIndexEntry *idx, s32 n) {
         func_00013A74(buf + i * 32, buf + off);
     }
 }
+#endif
 
 #if FW_VERSION < 152
 s32 func_00016EB8(s32 fd, SfFile **out) {
@@ -177,11 +178,13 @@ fail:
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016EB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000177EC(SfFile *f, SfEntryRef *e, void *out) {
     SfFile *sf;
     SfFile *mem;
@@ -238,7 +241,9 @@ ok:
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000177EC);
 #endif
 
@@ -282,7 +287,9 @@ s32 func_00017D10(SfFile *f, SfEntryRef *e, void *data, u32 size) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00017D10);
 #endif
 
@@ -327,9 +334,10 @@ s32 func_000181B8(SfFile *f) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000181B8);
 #endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000181B8);
 #endif
 
 #if FW_VERSION < 152
@@ -390,7 +398,6 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018578);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION < 152
 s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
     SfFile *sp10;
@@ -437,9 +444,10 @@ s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018B90);
 #endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018B90);
 #endif
 
 #if FW_VERSION < 150
@@ -588,6 +596,7 @@ s32 func_00019A20(SfWriter *w, s32 total, void *buf, s32 chunk) {
 end:
     return ret;
 }
+#endif
 
 #if FW_VERSION < 152
 s32 func_00019B78(SfWriter *w, s32 a) {
@@ -686,10 +695,13 @@ s32 func_00019B78(SfWriter *w, s32 a) {
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019B78);
 #endif
 
+#if FW_VERSION < 201
 s32 func_0001A75C(char *buf, u32 size, s32 a) {
     SfWriter w;
     SfMemBuf b;
@@ -1451,8 +1463,9 @@ const char *func_00013360(const char *s, s32 *out) {
     }
     return p;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0001343C(const char *arg0) {
     char c;
     s32 val;
@@ -1505,12 +1518,11 @@ extern "C" s32 func_0001343C(const char *arg0) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001343C);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001343C);
+
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0000EBB4);
 #endif
 
