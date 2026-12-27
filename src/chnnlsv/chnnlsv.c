@@ -1,3 +1,4 @@
+/* compiler[152]: 1.5.1 */
 #include "common.h"
 #include "k1.h"
 #include "chnnlsv_decls.h"
@@ -154,7 +155,7 @@ s32 sceSdSetIndex(SceSdCtx2 *ctx, s32 mode) {
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdSetIndex);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceSdRemoveValue(SceSdCtx2 *ctx, u8 *data, u32 size) {
     u32 oldK1 = shiftK1();
     s32 ret;
@@ -172,7 +173,11 @@ s32 sceSdRemoveValue(SceSdCtx2 *ctx, u8 *data, u32 size) {
     }
     ret = -260;
     if (sceKernelWaitSema(D_00002AD4, 1, NULL) != 0)
+#if FW_VERSION >= 152
+        goto out;
+#else
         goto end;
+#endif
     if (ctx->size >= 17) {
         ret = -1026;
         goto end;
@@ -222,7 +227,7 @@ out:
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdRemoveValue);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceSdGetLastIndex(SceSdCtx2 *ctx, u8 *hash, u8 *key) {
     u32 oldK1 = shiftK1();
     s32 ret;
@@ -255,7 +260,11 @@ s32 sceSdGetLastIndex(SceSdCtx2 *ctx, u8 *hash, u8 *key) {
     }
     ret = -260;
     if (sceKernelWaitSema(D_00002AD4, 1, NULL) != 0)
+#if FW_VERSION >= 152
+        goto out;
+#else
         goto end;
+#endif
     if (ctx->size >= 17) {
         ret = -1026;
         goto end;
@@ -335,7 +344,7 @@ out:
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdGetLastIndex);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceSdCreateList(SceSdCtx1 *ctx, s32 mode, s32 genMode, u8 *data, u8 *key) {
     u32 oldK1 = shiftK1();
     s32 ret;
@@ -349,7 +358,11 @@ s32 sceSdCreateList(SceSdCtx1 *ctx, s32 mode, s32 genMode, u8 *data, u8 *key) {
     }
     if (sceKernelWaitSema(D_00002AD8, 1, NULL) != 0) {
         ret = -260;
+#if FW_VERSION >= 152
+        goto out;
+#else
         goto end;
+#endif
     }
     ctx->mode = mode;
     ctx->unk4 = 1;
@@ -395,7 +408,7 @@ out:
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdCreateList);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceSdSetMember(SceSdCtx1 *ctx, u8 *data, u32 size) {
     u32 oldK1 = shiftK1();
     s32 ret;
@@ -407,7 +420,11 @@ s32 sceSdSetMember(SceSdCtx1 *ctx, u8 *data, u32 size) {
     }
     ret = -260;
     if (sceKernelWaitSema(D_00002AD8, 1, NULL) != 0)
+#if FW_VERSION >= 152
+        goto out;
+#else
         goto end;
+#endif
     ret = 0;
     if (size == 0)
         goto end;
