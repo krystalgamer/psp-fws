@@ -4469,7 +4469,7 @@ public:
 #else
     psjsstring ToString() const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     unsigned int ToUint32() const;
 #else
     void ToUint32() const;
@@ -4513,13 +4513,13 @@ public:
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual bool GetAttr(psjsname const&, PSJSValue*) const;
 #else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
 #endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual void DelAttr(psjsname const&);
     virtual bool GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
@@ -7161,7 +7161,7 @@ void func_000217CC(struct V_000217CC *, s32);
 void func_00021804(struct PSJSVec *arg0, s32 arg1);
 void func_000218C4(struct PSJSVec *arg0, s32 arg1);
 void func_000218DC(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct VArr219F4;
 void func_000219F4(struct VArr219F4 *, s32);
 #else
@@ -7243,7 +7243,7 @@ void func_0002A078(s32 arg0);
 void func_0002A094(s32 arg0);
 s32 func_0002A0B0(s32 arg0, s32 arg1);
 s32 func_0002A0B8(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0002A0C0(s32, s32, const u16 *, s32);
 #else
 s32 func_0002A0C0(s32, s32, s32, s32);
@@ -10472,13 +10472,13 @@ int func_0003419C(int, int, int *);
 #if (!(FW_VERSION == 282)) && (FW_VERSION == 100)
 void func_0000F3F0(s32, s32);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_00021358(u8 *, s32);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0002A3D8(void *, void *);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct RbTree_2BEAC; struct RbNode_2BEAC;
 void func_0002BEAC_v100(struct RbTree_2BEAC *, struct RbNode_2BEAC *);
 #endif
