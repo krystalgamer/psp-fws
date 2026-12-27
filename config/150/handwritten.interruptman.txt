@@ -28,3 +28,10 @@ func_00003940  # start.S INTC helper: 64-bit read, lw $v1,x($v1) reuses the base
 func_00003970  # start.S INTC helper: 64-bit read, lw $v1,x($v1) reuses the base register; C attempt 9 words off
 func_0000392C  # start.S INTC helper between handwritten stubs: uses $a0 as scratch, C attempt 4 words off
 func_00003118  # frameless cop0 stub (mfc0/mtc0)
+func_00002380  # interrupt exception entry: cfc0/mtc0/mtie, full context save
+ReturnToThread  # frameless context restore, cfc0/ctc0, eret
+func_000031D0  # frameless cop0 stub (cfc0/mfc0/mtc0/mtie)
+func_00003440  # frameless cop0 stub (cfc0/eret/mfc0/mtc0/mtie)
+func_00003734  # frameless cop0 stub (cfc0/mtc0)
+func_000038FC  # frameless cop0 stub (eret/mfc0)
+module_bootstart  # ctc0/mfc0/mtc0 cp0 handwritten bootstrap
