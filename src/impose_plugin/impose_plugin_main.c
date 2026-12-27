@@ -144,7 +144,7 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001404);
 
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001414);
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001234);
 #endif
 
@@ -156,7 +156,7 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_000016F4);
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_000017C0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001290);
 #endif
 
@@ -435,7 +435,50 @@ void func_000008DC(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000008DC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00000980(void) {
+    u32 ch;
+
+    if (scePowerIsSuspendRequired() != 0) {
+        if (D_000012E1 == 0) {
+            D_000012E1 = 1;
+            D_000014CC->PageOpen(D_00001234, 0, 0);
+            InputDevice_PspPad_Lock();
+            InputDevice_PspHprm_Lock();
+            return;
+        }
+    } else if (D_000012E1 == 1) {
+        D_000012E1 = 0;
+        D_000014CC->PageClose(D_00001234);
+        InputDevice_PspPad_Unlock();
+        InputDevice_PspHprm_Unlock();
+        return;
+    }
+
+    ch = vshImposeChanges();
+    if (ch == 0) {
+        return;
+    }
+    if (ch & 0x1) {
+        func_000001A4();
+    }
+    if (ch & 0x8) {
+        func_000003BC();
+    }
+    if (ch & 0x10) {
+        func_000006B8();
+    }
+    if (ch & 0x4) {
+        func_0000082C();
+    }
+    if (ch & 0x80000000) {
+        func_00000770();
+    }
+    if (ch & 0x40000000) {
+        func_000008DC();
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000980);
 #endif
 

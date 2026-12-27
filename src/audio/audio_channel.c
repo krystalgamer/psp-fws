@@ -35,7 +35,7 @@ s32 sceAudioOutput(u32 chanId, s32 vol, void *buf) {
 INCLUDE_ASM("nonmatchings/audio_channel", sceAudioOutput);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION <= 152
 s32 sceAudioOutputBlocking(u32 chanId, s32 vol, void *buf) {
     u32 oldK1;
     s32 oldIntr;
@@ -65,8 +65,13 @@ s32 sceAudioOutputBlocking(u32 chanId, s32 vol, void *buf) {
         do {
             sceKernelCpuResumeIntr(oldIntr);
             ret = sceKernelWaitEventFlag(g_audio.evFlagId[0], 2 << chanId, 0x20, 0, 0);
-            if (ret < 0)
+            if (ret < 0) {
+#if FW_VERSION >= 150
+                goto err;
+#else
                 break;
+#endif
+            }
             oldIntr = sceKernelCpuSuspendIntr();
             ret = audioOutput(chan, vol, vol, buf);
         } while (ret == 0x80260002);
@@ -85,6 +90,9 @@ s32 sceAudioOutputBlocking(u32 chanId, s32 vol, void *buf) {
     }
 #else
     sceKernelCpuResumeIntr(oldIntr);
+#if FW_VERSION >= 150
+err:
+#endif
     setK1(oldK1);
     return ret;
 #endif
@@ -489,7 +497,7 @@ s32 audioOutput(SceAudioChannel *channel, s32 leftVol, s32 rightVol, void *buf) 
 INCLUDE_ASM("nonmatchings/audio_channel", audioOutput);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION <= 152
 s32 sceAudioSetFrequency(s32 freq) {
     s32 hwFreq;
     s32 intr;
@@ -605,7 +613,7 @@ INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D7C);
 INCLUDE_RODATA("nonmatchings/audio_channel", D_00002D88);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char *D_00002E00[];
 s32 audioMixerThread(SceSize args, void *argp);
 s32 audioInputThread(SceSize args, void *argp);
@@ -614,8 +622,11 @@ s32 audioIntrHandler(void);
 #define AUDIO_PHYS(x) __builtin_allegrex_ext((u32)(x), 0, 29)
 #endif
 
-#if FW_VERSION <= 103
-#if FW_VERSION >= 102
+#if FW_VERSION <= 152
+#if FW_VERSION == 152
+extern const char *D_00003220[];
+#define EVFLAG_NAMES D_00003220
+#elif FW_VERSION >= 102
 extern s32 func_000020A4(SceSize args, void *argp);
 extern const char *D_00002FA0[];
 #define EVFLAG_NAMES D_00002FA0
@@ -675,7 +686,7 @@ s32 sceAudioInit(void) {
     if (sceKernelStartThread(thid, 0, NULL) != 0) {
         return 1;
     }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION >= 150
     thid = sceKernelCreateThread("SceAudioInput", audioInputThread, 6, 0x400, 0, NULL);
 #else
     thid = sceKernelCreateThread("SceAudioInput", func_000020A4, 6, 0x400, 0, NULL);
@@ -789,7 +800,7 @@ s32 sceAudioSetVolumeOffset(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION <= 152
 s32 audioIntrHandler(void) {
     s32 hw = HW(0xBE00001C);
     s32 oldIntr = sceKernelCpuSuspendIntr();
@@ -802,7 +813,7 @@ s32 audioIntrHandler(void) {
             s32 *p1 = (s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[4], 0, 29);
             p1[10] = 0;
             p1[2] = 0;
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
             sceKernelSetEventFlag(g_audio.evFlagId[1], 1);
             sceKernelClearEventFlag(g_audio.evFlagId[1], ~1);
 #endif
@@ -811,7 +822,7 @@ s32 audioIntrHandler(void) {
             s32 *p2 = (s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[8], 0, 29);
             p2[10] = 0;
             p2[2] = 0;
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
             sceKernelSetEventFlag(g_audio.evFlagId[2], 1);
             sceKernelClearEventFlag(g_audio.evFlagId[2], ~1);
 #endif
@@ -825,15 +836,15 @@ s32 audioIntrHandler(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/audio_channel", audioIntrHandler);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/audio_channel", audioHwInit);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION <= 152
 void audioHwInit(void) {
     sceClockgenAudioClkEnable();
 #if FW_VERSION == 100
@@ -873,8 +884,12 @@ void audioHwInit(void) {
 }
 #endif
 
+#if FW_VERSION == 103 || (FW_VERSION >= 150 && FW_VERSION <= 152)
 #if FW_VERSION == 103
 s32 func_00001950(s32 ev_id, char *ev_name, void *param, s32 *result) {
+#else
+s32 audioEventHandler(s32 ev_id, char *ev_name, void *param, s32 *result) {
+#endif
     s32 i;
 
     switch (ev_id) {
@@ -987,6 +1002,6 @@ s32 audioEventHandler(s32 ev_id, char *ev_name, void *param, s32 *result) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/audio_channel", audioEventHandler);
 #endif

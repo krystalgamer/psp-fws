@@ -3,6 +3,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[150,152]: -O2 -g -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "audio_decls.h"
@@ -169,7 +170,41 @@ s32 sceAudioSRCOutputBlocking(s32 vol, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAudioSRCOutputBlocking(s32 vol, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 ret;
+    u32 size;
+
+    if ((u32)vol > 0x100000)
+        return 0x8026000B;
+    oldK1 = pspShiftK1();
+    size = g_audio.srcChSampleCnt * g_audio.numChans;
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + size)) < 0) {
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    ret = audioSRCOutput(vol, buf);
+    while (ret == 0x80260002) {
+        sceKernelCpuResumeIntr(oldIntr);
+        ret = sceKernelWaitEventFlag(g_audio.evFlagId[1], 1, 0x20, 0, 0);
+        if (ret < 0)
+            goto done;
+        oldIntr = sceKernelCpuSuspendIntr();
+        ret = audioSRCOutput(vol, buf);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    if (ret > 0)
+        ret = sceKernelWaitEventFlag(g_audio.evFlagId[1], 1, 0x20, 0, 0);
+done:
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/audio_src", sceAudioSRCOutputBlocking);
 #endif
 
@@ -186,7 +221,7 @@ s32 sceAudioSRCChRelease(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static inline u32 audioPhysAddr(u32 addr) {
     return k1IsUserMode() ? __builtin_allegrex_ins(0x40000000, addr, 0, 29) : __builtin_allegrex_ext(addr, 0, 29);
 }
@@ -211,7 +246,11 @@ s32 audioSRCOutput(s32 vol, void *buf) {
         }
     }
     if (buf == NULL) {
+#if FW_VERSION >= 150
+        return 0;
+#else
         return g_audio.srcChSampleCnt;
+#endif
     }
     bytes = g_audio.srcChSampleCnt * g_audio.numChans;
     if (audioIsCached(buf)) {

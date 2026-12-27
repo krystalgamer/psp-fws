@@ -2,6 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[152]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -600,16 +601,20 @@ void func_00000B40(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
 
     if (k1IsUserMode()) {
+#if FW_VERSION == 152
+        ok = (cbCb->attr >> 1) & 1;
+#else
         ok = 0;
         if (cbCb->attr & 2) {
             ok = 1;
         }
+#endif
     } else {
         ok = 1;
     }
