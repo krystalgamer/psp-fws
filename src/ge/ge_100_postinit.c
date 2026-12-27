@@ -8,7 +8,7 @@
 /* $k1 shift in its own noreorder block: psp-as never moves the srl into a
    following branch delay slot (k1.h's shiftK1 lets it) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceGeGetReg(s32 regId) {
     u32 val = 0;
     u32 oldK1 = geShiftK1();
@@ -102,7 +102,7 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline s32 geAddrValid(u32 addr) {
     if (!((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)) {
         return 0;
@@ -111,7 +111,7 @@ static inline s32 geAddrValid(u32 addr) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceGeSaveContext(SceGeContext *ctx) {
     u32 oldK1 = geShiftK1();
     s32 oldIntr;
@@ -269,8 +269,10 @@ s32 _sceGeSysEventHandler(s32 ev, char *name, void *param, s32 *result) {
     SceGeContext *ctx;
 
     switch (ev) {
+#if FW_VERSION == 100
     case 0x402:
         return _sceGeQueueStatus();
+#endif
     case 0x4003:
         sceSysregAwRegABusClockEnable();
         _sceGeQueueSuspend();
@@ -351,4 +353,67 @@ s32 sceGeEnd(void) {
     sceSysregAwRegABusClockDisable();
     return 0;
 }
+
+#if FW_VERSION >= 102
+s32 sceGeSetGeometryClock(s32 arg0) {
+    s32 temp_a3;
+
+    temp_a3 = *(s32 *)0xBD400200;
+    *(s32 *)0xBD400200 = arg0 & 1;
+    return temp_a3 & 1;
+}
+
+void func_00000E64(void) {
+    SceGeContext *ctx;
+    u32 *base;
+    u32 *dl;
+    s32 i;
+
+    sceGeEdramGetAddr();
+    ctx = &_aw_ctx;
+    base = ctx->dl;
+    dl = base;
+    for (i = 0; i < 0x100; i++) {
+        if ((save_regs[i / 8] >> (i & 7)) & 1) {
+            *dl++ = i << 24;
+        }
+    }
+    *dl++ = 0x2A000000;
+    for (i = 0; i < 0x60; i++) {
+        *dl++ = 0x2B000000;
+    }
+    *dl++ = 0x3A000000;
+    for (i = 0; i < 0xC; i++) {
+        *dl++ = 0x3B000000;
+    }
+    *dl++ = 0x3C000000;
+    for (i = 0; i < 0xC; i++) {
+        *dl++ = 0x3D000000;
+    }
+    *dl++ = 0x3E000000;
+    for (i = 0; i < 0x10; i++) {
+        *dl++ = 0x3F000000;
+    }
+    *dl++ = 0x40000000;
+    for (i = 0; i < 0xC; i++) {
+        *dl++ = 0x41000000;
+    }
+    *dl++ = 0x04000000;
+    *dl++ = 0x0C000000;
+    sceKernelDcacheWritebackInvalidateRange(base, sizeof(_aw_ctx.dl));
+    *(volatile u32 *)0xBD40030C = 0xF;
+    HW_GE_LISTADDR = __builtin_allegrex_ext((u32)base, 0, 29);
+    HW_GE_STALLADDR = 0;
+    sceSysregSetMasterPriv(64, 1);
+    HW_GE_EXEC = 1;
+    pspSync();
+    while (HW_GE_EXEC & 1)
+        ;
+    sceSysregSetMasterPriv(64, 0);
+    HW_GE_EXEC = 0;
+    HW_GE_LISTADDR = 0;
+    HW_GE_STALLADDR = 0;
+    *(volatile u32 *)0xBD400308 = 0xE;
+}
+#endif
 #endif

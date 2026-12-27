@@ -1,4 +1,4 @@
-/* asflags[100,102]: -g */
+/* asflags[100,102,103]: -g */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -8,6 +8,7 @@
 #include "ge_decls.h"
 #include "k1.h"
 
+#if FW_VERSION < 150
 #if FW_VERSION == 100
 s32 sceGeSetGeometryClock(s32 arg0) {
     s32 temp_a3;
@@ -16,6 +17,7 @@ s32 sceGeSetGeometryClock(s32 arg0) {
     *(s32 *)0xBD400200 = arg0 & 1;
     return temp_a3 & 1;
 }
+#endif
 
 s32 sceGeEdramSetRefreshParam(s32 mode, u32 arg1, u32 arg2, u32 arg3) {
     u32 val;
@@ -107,13 +109,13 @@ s32 _sceGeEdramResume(void)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 static inline void edramDelay(s32 n) {
     __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceGeEdramInit(void) {
     edramDelay(55);
     *(volatile u32 *)0xBD500010 = 1;
@@ -140,6 +142,8 @@ void *sceGeEdramGetAddr(void) {
     return (void *)0x04000000;
 }
 
+#if FW_VERSION < 103
+#if FW_VERSION == 100
 s32 _sceGeQueueSuspend(void) {
     u32 intr;
 
@@ -186,6 +190,81 @@ s32 _sceGeQueueResume(void) {
 void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 
 }
+#elif FW_VERSION == 102
+s32 _sceGeQueueSuspend(void) {
+    u32 saved[2];
+
+    if (g_AwQueue.active_first == NULL) {
+        return 0;
+    }
+    while (HW_GE_EXEC & 1) {
+        if (HW_GE_LISTADDR == HW_GE_STALLADDR) {
+            u32 *stall;
+            stall = (u32 *)HW_GE_STALLADDR;
+            g_GeSuspend.unk0 = HW_GE_UNK004;
+            g_GeSuspend.listAddr = HW_GE_LISTADDR;
+            g_GeSuspend.intrType2 = *(volatile u32 *)0xBD400304;
+            g_GeSuspend.cmd[0] = HW_GE_CMD(0xE);
+            g_GeSuspend.cmd[1] = HW_GE_CMD(0xF);
+            g_GeSuspend.cmd[2] = HW_GE_CMD(0xC);
+            g_GeSuspend.stallAddr = (u32)stall;
+            saved[0] = stall[0];
+            saved[1] = stall[1];
+            stall[0] = 0x0F000000;
+            stall[1] = 0x0C000000;
+            __builtin_allegrex_cache(0x1A, &stall[0]);
+            __builtin_allegrex_cache(0x1A, &stall[1]);
+            HW_GE_STALLADDR += 8;
+            while (HW_GE_EXEC & 1)
+                ;
+            stall[0] = saved[0];
+            stall[1] = saved[1];
+            __builtin_allegrex_cache(0x1A, &stall[0]);
+            __builtin_allegrex_cache(0x1A, &stall[1]);
+            g_GeSuspend.exec = HW_GE_EXEC | 1;
+            return 0;
+        }
+    }
+    g_GeSuspend.unk0 = HW_GE_UNK004;
+    g_GeSuspend.exec = HW_GE_EXEC;
+    g_GeSuspend.listAddr = HW_GE_LISTADDR;
+    g_GeSuspend.stallAddr = HW_GE_STALLADDR;
+    g_GeSuspend.intrType2 = *(volatile u32 *)0xBD400304;
+    g_GeSuspend.cmd[0] = HW_GE_CMD(0xE);
+    g_GeSuspend.cmd[1] = HW_GE_CMD(0xF);
+    g_GeSuspend.cmd[2] = HW_GE_CMD(0xC);
+    return 0;
+}
+
+s32 _sceGeQueueResume(void) {
+    u32 intrType2;
+    u32 val;
+
+    if (g_AwQueue.active_first == NULL) {
+        return 0;
+    }
+    sceSysregSetMasterPriv(64, 1);
+    HW_GE_LISTADDR = __builtin_allegrex_ext((u32)g_GeSuspend.cmd, 0, 29);
+    HW_GE_STALLADDR = 0;
+    HW_GE_EXEC = 1;
+    while (HW_GE_EXEC & 1)
+        ;
+    sceSysregSetMasterPriv(64, 0);
+    intrType2 = g_GeSuspend.intrType2;
+    val = 0;
+    if (!(intrType2 & 1))
+        val = 1;
+    if (!(intrType2 & 2))
+        val |= 2;
+    if (!(intrType2 & 4))
+        val |= 4;
+    *(volatile u32 *)0xBD400310 = val;
+    HW_GE_LISTADDR = g_GeSuspend.listAddr;
+    HW_GE_STALLADDR = g_GeSuspend.stallAddr;
+    HW_GE_EXEC = g_GeSuspend.exec;
+    return 0;
+}
+#endif
 
 void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
@@ -261,10 +340,17 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
+#endif
 
 INCLUDE_RODATA("nonmatchings/ge_E6C", D_00005E34);
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/ge_E6C", g_pAwRegAdr);
 
 INCLUDE_RODATA("nonmatchings/ge_E6C", save_regs);
+#else
+INCLUDE_RODATA("nonmatchings/ge_E6C", save_regs);
+
+INCLUDE_RODATA("nonmatchings/ge_E6C", g_pAwRegAdr);
+#endif
 #endif

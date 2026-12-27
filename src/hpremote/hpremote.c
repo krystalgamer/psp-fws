@@ -241,7 +241,7 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
 #define HPREMOTE_RETRY 2
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00000484(SceSize args, void *argp) {
     u8 pkt[0x40];
     u8 buf[0x40];
@@ -463,9 +463,15 @@ s32 func_00000484(SceSize args, void *argp) {
                 sceKernelCpuResumeIntr(intr);
                 if (changed & 0x300) {
                     D_00002080.connectPending = 1;
+#if FW_VERSION < 150
                     D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
                     D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+#endif
                 }
+#if FW_VERSION >= 150
+                D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
+                D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+#endif
                 if (changed & D_00002080.idleCancelKey) {
                     if (sceSysconGetHoldSwitch() == 0) {
                         sceKernelPowerTick(1);
@@ -485,7 +491,7 @@ s32 func_00000484(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION > 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
 

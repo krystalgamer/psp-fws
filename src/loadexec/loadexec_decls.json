@@ -14,6 +14,7 @@
   "func_00002190": "s32 func_00002190(s32, s32, s32, s32, s32);",
   "func_00002288": "s32 func_00002288(s32, s32);",
   "module_bootstart": "s32 module_bootstart(void);",
+  "sceKernelDipsw": "s32 sceKernelDipsw(s32);",
   "sceKernelExitGame": "s32 sceKernelExitGame(void);",
   "sceKernelExitVSHKernel": "void sceKernelExitVSHKernel(s32 arg0);",
   "sceKernelIsToolMode": "s32 sceKernelIsToolMode();",

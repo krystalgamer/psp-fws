@@ -1734,7 +1734,7 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002F20);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002F50);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
 {
     LoadExecOpt *opt = param;
@@ -1794,7 +1794,10 @@ s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
         local.key = NULL;
         local.unk10 = 0;
         local.unk14 = 0;
-        local.unk1C = 0; /* SCE bug: local.path stays uninitialised */
+#if FW_VERSION >= 103
+        local.path = NULL;
+#endif
+        local.unk1C = 0; /* SCE bug in 1.00/1.02: local.path stays uninitialised */
     }
     if (local.key == NULL && local.path == NULL)
         local.key = D_00002E40;
@@ -1804,10 +1807,6 @@ s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
     setK1(k1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/loadexec", func_00001B64);
 #endif
 
 #if FW_VERSION < 152
@@ -1826,7 +1825,16 @@ void sceKernelLoadExecVSHDiscUpdater(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
+s32 sceKernelLoadExecVSHDiscDebug(s32 arg0, s32 arg1) {
+    if (sceKernelDipsw(0x1E) != 1) {
+        return 0x80020002;
+    }
+    return func_00001934(0x122, arg0, arg1, 0x10000);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecVSHDiscDebug);
 #endif
 
@@ -1854,7 +1862,16 @@ void sceKernelLoadExecBufferVSHUsbWlan(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
+s32 sceKernelLoadExecBufferVSHUsbWlanDebug(s32 arg0, s32 arg1, s32 arg2) {
+    if (sceKernelDipsw(0x1E) != 1) {
+        return 0x80020002;
+    }
+    return func_00001B64(0x131, arg0, arg1, arg2, 0x10000);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHUsbWlanDebug);
 #endif
 
@@ -1890,7 +1907,7 @@ void sceKernelLoadExecVSHMs3(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 func_00001F74(LoadExecOpt *opt)
 {
     LoadExecOpt local;
@@ -1934,6 +1951,9 @@ s32 func_00001F74(LoadExecOpt *opt)
         local.key = NULL;
         local.unk10 = 0;
         local.unk14 = 0;
+#if FW_VERSION >= 103
+        local.path = NULL;
+#endif
         local.unk1C = 0;
     }
     if (opt->key == NULL && opt->path == NULL)
@@ -1945,10 +1965,6 @@ s32 func_00001F74(LoadExecOpt *opt)
     setK1(k1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/loadexec", func_00001F74);
 #endif
 
 #if FW_VERSION == 100
@@ -2020,7 +2036,7 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
 {
     LoadExecOpt def;
@@ -2033,6 +2049,9 @@ s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
         def.argp = NULL;
         def.unk10 = 0;
         def.unk14 = 0;
+#if FW_VERSION >= 103
+        def.path = NULL;
+#endif
         def.unk20 = 0;
         def.unk1C = 0;
     }
@@ -2045,7 +2064,7 @@ s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
 #endif
 
@@ -2150,7 +2169,13 @@ s32 sceKernelUnregisterExitCallback(void) {
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
+s32 sceKernelCheckExitCallback(void) {
+    return D_00003060;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
