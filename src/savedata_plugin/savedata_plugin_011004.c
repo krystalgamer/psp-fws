@@ -4,17 +4,59 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00011004(Class_00022B58 *arg0) {
     arg0->unk4->PageCloseAll();
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00011024(s32 arg0, s32 arg1) {
     func_00018D78(arg0, arg1);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00011024(void) {
+    func_00018D78();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_0001227C);
+#endif
+
+#if FW_VERSION == 150
+s32 func_00011024(void) {
+    func_00018D78();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00011024(void) {
+    func_00018D78();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
+#endif
+
+#if FW_VERSION == 102
+s32 func_00011024(void) {
+    func_00018D78();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
+#endif
+
+#if FW_VERSION == 100
 struct CStr_11044 {
     const char *p;
     bool operator==(const CStr_11044 &o) const {
@@ -54,7 +96,9 @@ s32 Obj_11044::Find(const CStr_11044 &name) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 void func_00011110(Class_00022B58 *arg0) {
     VStrArray *temp_s1;
 
@@ -72,8 +116,24 @@ void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk30 = arg2;
     func_00018DC4((s32) arg0, arg1);
 }
+#endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0001351C(s32 arg0) {
     return ((Vec12 *) (arg0 + 0x20))->back().unk0;
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000111A4);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_0001351C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011D98);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000111A4);
 #endif

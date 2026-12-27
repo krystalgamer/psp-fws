@@ -55,6 +55,10 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_auto_dialog]
+      - [0x23D8, c, savedata_auto_dialog_0114E8]
+      - [0x3AEC, c, savedata_auto_dialog_009330]
+      - [0x5694, c, savedata_auto_dialog_014714]
+      - [0x5E70, c, savedata_auto_dialog_014E0C]
       - [0x7738, c, savedata_auto_dialog_016634]
       - [0xF70C, c, savedata_auto_dialog_01E584]
       - [0xF764, c, savedata_auto_dialog_divdi3]
@@ -76,6 +80,10 @@ segments:
       - { start: 0x101CC, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x101D0, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x10204, .rodata, savedata_auto_dialog]
+      - [0x10270, .rodata, savedata_auto_dialog_0114E8]
+      - [0x1039C, .rodata, savedata_auto_dialog_009330]
+      - [0x104AC, .rodata, savedata_auto_dialog_014714]
+      - [0x10540, .rodata, savedata_auto_dialog_014E0C]
       - [0x1055C, .rodata, savedata_auto_dialog_016634]
       - [0x106A0, .rodata, savedata_auto_dialog_divdi3]
       - { start: 0x107A8, type: prxpad, order: .rodata }

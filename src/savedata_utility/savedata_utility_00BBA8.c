@@ -11,15 +11,35 @@ template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000136D8(s32 job) {
     if (job == 0) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_000136D8);
 #endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BBD4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BCA8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BBD4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BCA8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BBD4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BCA8);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BBD4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BCA8);
 #endif

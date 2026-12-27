@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VListSpliceIter {
     VListNode *node;
     VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
@@ -23,7 +23,9 @@ struct VListSpliceIter {
         return node != o.node;
     }
 };
+#endif
 
+#if FW_VERSION == 100
 void VList::Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
     if (count == 0) {
         for (VListSpliceIter it(first); it != last; it++) {

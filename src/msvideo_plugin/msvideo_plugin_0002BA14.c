@@ -19,10 +19,13 @@ s32 func_0002BA14(s32 arg0, VideoStateObj *arg1) {
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct I38890 { u8 p[0x14]; s32 w14; };
 struct S38890 { s32 w0; I38890 *w4; };
 struct O38890 { S38890 *w0; };
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00038890(O38890 *o) {
     S38890 *p = (S38890 *)func_00041908(8);
     o->w0 = p;

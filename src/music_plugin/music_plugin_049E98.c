@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_49504;
 extern "C" {
 extern const char D_00060548[];
@@ -57,7 +57,9 @@ struct ApicOut49E98 {
     u8 *data;
     s32 size;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
     if (this->unk4 == 0 || this->unk8 == 0 || this->unkC == 0) {
         *outErr = -1;

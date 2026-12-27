@@ -53,3 +53,7 @@ func_00011FAC = _ZN14SuMem_00011F6C5ClearEv;
 func_00015388 = _ZN12Arr_000153105ClearEv;
 func_000160CC = _ZN9VStrArray7ReserveEi;
 func_00009288 = _ZN12SuEntryTable15LoadSingleEntryEiii;
+func_00012A9C = _ZN14SuMem_00012A5C5ClearEv;
+func_000155C8 = _ZN5Vec167ReserveEi;
+func_0000FE58 = _ZN8Obj_FE584FindERK9CStr_FE58;
+func_000166A4 = _ZN8SuJobCtx10ClearItemsEi;

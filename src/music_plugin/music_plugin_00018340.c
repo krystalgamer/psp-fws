@@ -8,7 +8,7 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_00018768(void *);
 struct Iter18340 {
     void *node;
@@ -21,6 +21,9 @@ struct Iter18340 {
     }
 };
 extern "C" void func_00018738(void *, Iter18340);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00018340(void *tree, const Iter18340 &first, const Iter18340 &last) {
     Iter18340 it = first;
     while (it != last) {

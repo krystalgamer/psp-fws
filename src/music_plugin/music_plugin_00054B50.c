@@ -27,11 +27,15 @@ void func_00054BB4(s32 *arg0) {
     arg0[0x11] = 0;
     *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_00057D84(char *);
 extern "C" char D_00060EF0[];
 extern "C" void func_00054BFC(char *arg0);
+#endif
 
+#if FW_VERSION == 100
 void func_00054BFC(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
@@ -40,9 +44,13 @@ void func_00054BFC(char *arg0) {
     *(s8 *)(arg0 + 0x4132) = 0;
     *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_00054C50(char *arg0);
+#endif
 
+#if FW_VERSION == 100
 void func_00054C50(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
@@ -61,7 +69,9 @@ Class_00060EF0::~Class_00060EF0() {
 void func_00054D84(void) {
 
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceAudiocodecCheckNeedMem(u32 *, s32);
 extern "C" s32 sceAudiocodecGetEDRAM(u32 *, s32);
 extern "C" s32 sceAudiocodecInit(u32 *, s32);
@@ -73,7 +83,9 @@ struct Obj_54D8C {
     u8 used_edram;
     s32 Method_54D8C();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_54D8C::Method_54D8C() {
     s32 r;
     if (this->buf == 0) return 4;

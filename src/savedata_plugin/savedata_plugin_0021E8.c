@@ -9,13 +9,15 @@ Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
                           const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const float D_00020970;
 extern const float D_00020974;
 extern const float D_00020978;
 extern char D_00021B70[];
 extern "C" void sceVshCommonGui_01B60A5C(void *gui, float time, float delay);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000273C(SuPageCtx *arg0) {
     void **c = (void **)arg0->host;
     func_00011224((SuOptionMenu *)(c), (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);

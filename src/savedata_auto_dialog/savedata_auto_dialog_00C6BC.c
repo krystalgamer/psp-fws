@@ -2268,40 +2268,6 @@ Class_000201C8::~Class_000201C8() {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_000101B4);
-
-s32 func_000101F8(Class_000201C8 *arg0) {
-    arg0->unk4->PageCloseAll();
-    return 0;
-}
-
-s32 func_00010218(s32 arg0, s32 arg1) {
-    func_00010DB8(arg0, arg1);
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010238);
-
-void func_00010304(Class_000201C8 *arg0) {
-    VStrArray *temp_s1;
-
-    temp_s1 = &arg0->unk20;
-    if (temp_s1->count == 0) {
-        arg0->unk1C = 0;
-    } else {
-        arg0->unk4->PageCloseAll();
-        arg0->unk1C = 0;
-    }
-    func_000104D4((SuArrM *)((s32) temp_s1));
-}
-
-void func_00010354(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk30 = arg2;
-    func_00010E04((s32) arg0, arg1);
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010374);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010398);
 #endif
 
 #if FW_VERSION == 102
@@ -2310,38 +2276,4 @@ Class_000201C8::~Class_000201C8() {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_000101B4);
-
-s32 func_000101F8(Class_000201C8 *arg0) {
-    arg0->unk4->PageCloseAll();
-    return 0;
-}
-
-s32 func_00010218(s32 arg0, s32 arg1) {
-    func_00010DB8(arg0, arg1);
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010238);
-
-void func_00010304(Class_000201C8 *arg0) {
-    VStrArray *temp_s1;
-
-    temp_s1 = &arg0->unk20;
-    if (temp_s1->count == 0) {
-        arg0->unk1C = 0;
-    } else {
-        arg0->unk4->PageCloseAll();
-        arg0->unk1C = 0;
-    }
-    func_000104D4((SuArrM *)((s32) temp_s1));
-}
-
-void func_00010354(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk30 = arg2;
-    func_00010E04((s32) arg0, arg1);
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010374);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010398);
 #endif

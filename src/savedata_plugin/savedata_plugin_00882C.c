@@ -4,14 +4,16 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
     extern f32 D_00022434;
     extern f32 D_00020F9C;
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
     void func_00009FA8(s32 cancel, u8 *ctx);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000882C(paf::PhWidget *w, s32 a1, u8 *ctx) {
     if (ctx == 0) {
         return;
@@ -45,14 +47,18 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00022420);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00022434);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020F9C);
+#endif
 
+#if FW_VERSION < 201
 extern char D_000223B4[];
 extern char D_000223C8[];
 extern const float D_00020FA0;
 extern const float D_00020FA4;
 extern const float D_00020FA8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
     void *pg;
@@ -93,7 +99,9 @@ s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" const char D_000223D8[];
 extern "C" const char D_000223E8[];
 extern "C" const char D_00022420[];
@@ -106,7 +114,9 @@ extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
 namespace vsh { void BusyIcon_Inc(); }
 
 /* answer of the delete-ask dialog: start the delete job, or go back to the list */
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
     if (ctx == 0) {
         return;

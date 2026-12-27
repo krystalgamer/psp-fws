@@ -131,7 +131,7 @@ s32 func_0000FE38(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011AEC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct CStr_FE58 {
     const char *p;
     bool operator==(const CStr_FE58 &o) const {
@@ -159,7 +159,9 @@ struct Obj_FE58 {
     s32 count;
     s32 Find(const CStr_FE58 &name);
 };
+#endif
 
+#if FW_VERSION < 152
 s32 Obj_FE58::Find(const CStr_FE58 &name) {
     Obj_FE58 *self = this;
     s32 n = self->count;
@@ -171,10 +173,6 @@ s32 Obj_FE58::Find(const CStr_FE58 &name) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FE58);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -215,7 +213,7 @@ s32 func_0000FF94(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FFB8);
 #endif
 

@@ -45,3 +45,6 @@ func_00000890 = _ZN4VStr6AssignEPKci;
 func_0000A324 = _ZN12SuEntryTable9LoadEntryEii;
 func_000111F8 = _ZN12Arr_000111805ClearEv;
 func_000190E0 = _ZN9VStrArray7ReserveEi;
+func_0000F7A0 = _ZN15SdPreviewLoader9ClearSlotEi;
+func_000126DC = _ZN8SuJobCtx10ClearItemsEi;
+func_00010C38 = _ZN5VList5ClearEv;

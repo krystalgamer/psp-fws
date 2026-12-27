@@ -1480,11 +1480,7 @@ void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000012DC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
     if (!(((u32) arg1->unk8 >> 8) & 0x80)) {
         if (D_000496A4 == 0) {
@@ -1494,9 +1490,7 @@ void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00001328(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_000496A4 == 0) {
 

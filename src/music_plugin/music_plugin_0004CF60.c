@@ -5,13 +5,15 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct IoFile4CF60 {
     char pad[0x405C];
     volatile s32 h;
     volatile s32 size;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_0004CF60(IoFile4CF60 *f) {
     s32 st[24];
     s32 r = sceIoGetstat(*(char **)((u8 *)f + 0x4050), st);
@@ -51,7 +53,9 @@ s32 func_0004D010(MusicIoBuf4000 *arg0) {
 s32 func_0004D018(s32 arg0) {
     return arg0 + 0x4050;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Self4D020 {
     u8 pad0[4];
     u8 *buf;
@@ -66,7 +70,9 @@ struct Self4D020 {
 };
 
 extern "C" s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+#endif
 
+#if FW_VERSION == 100
 void *Self4D020::Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr) {
     if (this->fd < 0) {
         *outErr = 0x1005;
@@ -190,7 +196,5 @@ Class_00060968::Class_00060968(s32 arg1)
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-
 Class_00060968::~Class_00060968() {}
-
 #endif

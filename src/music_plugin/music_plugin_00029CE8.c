@@ -5,12 +5,15 @@
 #include "music_plugin_decls.h"
 #include "music_plugin_playlist.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_0005D9C8[];
 extern char D_0005DA70[];
 extern char D_0005DA64[];
 extern s32 D_00061828;
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00029CE8(void) {
     if (func_000208E8(D_00061828, -1) != 0) {
         func_00024D58(D_0005D9C8, 0x9FB, "ms_au_init_play_inf", D_0005DA70);
@@ -27,6 +30,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029CE8);
 
 #if FW_VERSION == 100
 /* drop the track that was opened ahead of time */
+
 extern "C" void func_00029D90(void) {
     if (func_000208E8(D_00061828, -1) != 0) {
         func_00024D58(D_0005D9C8, 0xA10, "ms_au_clr_play_inf", D_0005DA70);
@@ -58,10 +62,12 @@ s32 func_00029EDC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceKernelCreateThread(void *, s32, s32, u32, u32, void *);
 extern M2C_UNK D_00061840;
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00029EE4(s32 arg0_) {
     u32 arg0 = arg0_;
     s32 *temp_v1;
@@ -102,9 +108,7 @@ extern "C" s32 func_00029F74(s32 arg0_) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00029FF4(u32 arg0) {
     s32 ret;
     MusicKObj10 *e;
@@ -126,9 +130,7 @@ extern "C" s32 func_00029FF4(u32 arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002A070(u32 arg0) {
     s32 ret;
     MusicKObj10 *e;
@@ -147,9 +149,7 @@ s32 func_0002A070(u32 arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002A0D8(u32 arg0) {
     s32 ret;
     MusicKObj14 *e;
@@ -171,9 +171,7 @@ extern "C" s32 func_0002A0D8(u32 arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002A160(u32 arg0) {
     s32 ret;
     MusicKObj14 *e;
@@ -192,9 +190,7 @@ s32 func_0002A160(u32 arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002A1D0(u32 arg0) {
     s32 ret;
     MusicKObj18 *e;
@@ -216,9 +212,7 @@ extern "C" s32 func_0002A1D0(u32 arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002A25C(u32 arg0) {
     s32 ret;
     MusicKObj18 *e;
@@ -347,11 +341,14 @@ extern "C" s32 func_0002A4AC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002A470(void);
 extern "C" s32 func_0002A3E4(void);
 extern "C" s32 func_0002A358(void);
 extern "C" s32 func_0002A2CC(void);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0002A4FC(void) {
     s32 r = func_0002A470();
     if (r == 0) {
@@ -368,9 +365,7 @@ extern "C" s32 func_0002A4FC(void) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002A56C(void) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -469,9 +464,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DD64);
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DD78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 r;
     if (D_00061824 > 0) func_000208E8(D_00061824, -1);
@@ -487,9 +485,12 @@ extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
+#endif
+
+#if FW_VERSION == 100
 M2C_UNK func_0002A6A8(void *arg0, M2C_UNK *a1, M2C_UNK a2) {
     if (arg0 == 0) {
         sce_paf_private_printf("NULL! %s %d\r\n");
@@ -501,9 +502,6 @@ M2C_UNK func_0002A6A8(void *arg0, M2C_UNK *a1, M2C_UNK a2) {
     return 0;
 }
 
-#endif
-
-#if FW_VERSION == 100
 void func_0002A728(void) {
 
 }
@@ -519,8 +517,9 @@ void func_0002A738(void) {
 void func_0002A740(s32 arg0) {
 
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct EventHandler2A748 {
     u32 mask;
     void (*fn)(void);
@@ -533,7 +532,9 @@ extern s32 D_000617FC;
 void func_000201D0(void);
 void func_00024D58(const char *, s32, const char *, const char *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0002A748(s32 unused) {
     static const char s_fn[] = "ms_au_sub_main";
     static const char s_file[] = "msau/msau_sub_thread.cpp";
@@ -562,18 +563,19 @@ extern "C" s32 func_0002A748(s32 unused) {
     func_000204EC(D_000617F4, 0x100);
     func_000201D0();
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002A748);
-#endif
 
 s32 func_0002A85C(void) {
     func_0002A748(0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" char D_0005DDF8[];
 #define D_VT ((char *)&D_0005DE90)
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0002A87C(char *arg0) {
     s32 *p;
     s32 v;
@@ -620,7 +622,9 @@ Class_0005DE90::~Class_0005DE90() {
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDE0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDF8);
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
 
 struct FileBuffer {
@@ -643,6 +647,9 @@ static inline s32 GetBE16(const u8 *p) {
 /* list the groups of a UMD (01TREE01.DAT) and note where the entries of its other lists are.
  * mode is compared with 2 through a variable, pos is declared up here and the loop has
  * its test in front of it: these forms decide the order of the register allocation */
+#endif
+
+#if FW_VERSION == 100
 s32 Class_0005DE90::Method_2AA24(s32 flags) {
     const char *name;
     s32 pos;
@@ -858,9 +865,11 @@ s32 Class_0005DE90::Method_2AA24(s32 flags) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" Class_0005E548 *func_0002B37C(s32, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" Class_0005E548 *func_0002B348(s32 arg0, s32 arg1, s32 arg2) {
     Class_0005E548 *r = 0;
     if (arg2 == 1) {
@@ -870,8 +879,11 @@ extern "C" Class_0005E548 *func_0002B348(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0005DE80[16] = "/";
+#endif
+
+#if FW_VERSION == 100
 extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     Class_0005E548 *r = 0;
     if (arg1 == 2) {
@@ -879,9 +891,7 @@ extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002B3D8(void) {
     return 0x80070005;
 }

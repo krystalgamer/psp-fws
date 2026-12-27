@@ -13,18 +13,78 @@ Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
     this->unk8 = arg2;
     this->unkC = arg3;
 }
+#endif
 
-Class_00061128::~Class_00061128() {
+#if FW_VERSION == 152
+Class_00061128::Class_00061128() : unk4(0), unk8(0), unkC(0) {
 }
 
+Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION == 150
+Class_00061128::Class_00061128() : unk4(0), unk8(0), unkC(0) {
+}
+
+Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION == 103
+Class_00061128::Class_00061128() : unk4(0), unk8(0), unkC(0) {
+}
+
+Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = arg3;
+}
+#endif
+
+#if FW_VERSION < 201
+Class_00061128::~Class_00061128() {
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
 
+INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
+#endif
+
+#if FW_VERSION < 201
 extern "C" {
 s32 func_0004C4C8(s32, s32, s32 *);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 
 /* seek by the VBRI table: add up the entries until posMs is reached, then interpolate inside the last one */
+#endif
+
+#if FW_VERSION == 100
 s32 Class_00061128::Method_5710C(s32 posMs, s32 limit, s32 *outPos, s32 *outHdr, s32 *outErr) {
     u32 ms = posMs;
     if (unk4 == 0 || unk8 == 0 || unkC == 0) {
@@ -79,5 +139,4 @@ s32 Class_00061128::Method_5710C(s32 posMs, s32 limit, s32 *outPos, s32 *outHdr,
     *outErr = 0x1000;
     return 1;
 }
-
 #endif

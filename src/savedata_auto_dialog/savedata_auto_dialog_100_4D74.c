@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sd4D74Item {
     virtual void v0();
     virtual void v4();
@@ -27,7 +27,9 @@ struct Sd4D74Obj {
     u8 pad14[0x24];
     void *unk38;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
     if (arg == NULL) {
         w->KillTimerCB(0x70);
@@ -70,7 +72,7 @@ kill:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00004D74);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00005438(struct Sd5438Self *, struct Sd5438Item *);
 struct Sd4EB0Vtable {
     virtual void v0();
@@ -95,7 +97,9 @@ struct Sd4EB0Obj {
     u8 pad3C[0x14];
     SdPreviewLoader *unk50;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     obj->v8();
     VList::iterator it = obj->list.end();
@@ -132,7 +136,7 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00004EB0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0001F9B0[];
 extern "C" s32 func_0000CC48(void *, void *, s32, s32);
 struct SdAuto501C_1C { void **vt; paf::View *v24() { return ((paf::View *(*)(SdAuto501C_1C *)) vt[0x24/4])(this); } };
@@ -140,7 +144,9 @@ struct SdAuto501C_20 { u8 pad[0x60]; u8 *unk60; s32 unk64; };
 struct SdAuto501C { u8 pad[0x1C]; SdAuto501C_1C *unk1C; SdAuto501C_20 *unk20; };
 struct SdAuto501C_5 { u8 pad[0x24]; paf::SurfaceRCPtr<Rc_00003B4C> tex; };
 struct SdAuto501C_6 { s32 unk0; s32 unk4; s32 unk8; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *info) {
     if (o == 0) return 0;
     paf::View *v = o->unk1C->v24();
@@ -188,10 +194,12 @@ s32 func_00005148(SuListPage *o, u8 flag) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005148);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sd8ADC;
 extern "C" s32 func_00008ADC(struct Sd8ADC *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00005208(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
@@ -221,7 +229,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005208);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00005438(struct Sd5438Self *, struct Sd5438Item *);
 struct Sd52F4Vtable {
     virtual void v0();
@@ -241,7 +249,9 @@ struct Sd52F4Obj {
     u8 pad3C[0x14];
     SdPreviewLoader *unk50;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     SuPageCtx *o = (SuPageCtx *)(obj->unk38);
     paf::PhXmList *xm = o->list;
@@ -313,7 +323,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9A8);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
+#endif
 
+#if FW_VERSION < 201
 struct Sd5438Sub {
     s32 data;
     s32 unk4;
@@ -337,7 +349,9 @@ struct Sd5438Self {
     SdAuto501C_1C *unk1C;
     void LoadIcon(Sd5438Item *item);
 };
+#endif
 
+#if FW_VERSION == 100
 void Sd5438Self::LoadIcon(Sd5438Item *item) {
     Sd5438Self *self = this;
     Sd5438Buf *p = item->unk1C;
@@ -428,14 +442,18 @@ s32 SuListPage::InitNewEntry() {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 static inline void ListPushFront5854(VList *l, void *p) {
     func_00005CE8(l, &p);
 }
 static inline void ListPushBack5854(VList *l, void *p) {
     func_00005D68(l, &p);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
     VList *l = &o->list;
     if (l->count < o->unk3C) {
@@ -468,10 +486,12 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005854);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 extern const float D_0001F9A8;
+#endif
 
+#if FW_VERSION == 100
 s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1) {
     paf::PhWidget *x = arg1->parent;
     func_00002EE4(x, arg0->ctx, 0);

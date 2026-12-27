@@ -587,7 +587,7 @@ void func_0000A990(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SdEntry12714 {
     s32 job;
     s32 state;
@@ -652,7 +652,9 @@ public:
 };
 
 /* wait until every job of the last list is finished (state 0, 3 or 4), dropping the finished ones */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000A9AC(SdMgr12714 *mgr, s32 job) {
     s32 last = mgr->vec.count - 1;
     if (last < 0) {
@@ -704,12 +706,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012AC8);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C6A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+#endif
 
+#if FW_VERSION == 100
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;

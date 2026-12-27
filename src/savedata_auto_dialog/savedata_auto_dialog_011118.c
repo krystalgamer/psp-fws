@@ -14,11 +14,14 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
 struct M66It { char **p; int x[3]; };
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_00011118(Class_000201C8 *s) {
     VStrArray *a = &s->unk20;
     sce_paf_private_printf(D_000218B0, a->count);
@@ -34,13 +37,28 @@ extern "C" void func_00011118(Class_000201C8 *s) {
     }
     sce_paf_private_printf(D_000218D8);
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_000111BC(SuVec *arg0) {
+    arg0->data = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+}
+#endif
+
+#if FW_VERSION < 150
 extern const char D_000218A8_v100[8] = "\t%s\n";
 extern const char D_000218B0[0x28] = "----- dump [%d] -----------------V--\n";
 extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
+#endif
 
+#if FW_VERSION == 100
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
+#endif
 
+#if FW_VERSION < 150
 void func_000111CC(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk08 >= arg1) {
 
@@ -78,8 +96,13 @@ void func_00011294(SuStateObj *arg0) {
         func_00011308((s32) arg0, temp_v0 - 0xA);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_00011308
+#endif
+
+#if FW_VERSION < 150
 void VStrArray::Reserve(s32 n) {
     if (this->data == 0) {
         this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_0000053C));
@@ -110,4 +133,16 @@ void VStrArray::Reserve(s32 n) {
 Class_000201C8_2::~Class_000201C8_2() {
     func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007F74);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007FA0);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007F74);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007FA0);
 #endif

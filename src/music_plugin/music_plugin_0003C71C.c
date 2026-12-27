@@ -16,19 +16,16 @@ Class_0005F658::~Class_0005F658() {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F600);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F628);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F638);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F640);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F644);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern const char *D_00061C38[]; /* ".", ".." */
 extern const char *D_00061C40[];
@@ -37,7 +34,9 @@ s32 func_0003B1B0(Class_0005CF20 *track);
 const char *func_0003D164(const char *path);
 u32 sce_paf_private_look_ctype_table(s32);
 }
+#endif
 
+#if FW_VERSION == 100
 inline void Class_0005F658::SetM3uPath(const char *path) {
     if (m3uPath != 0) {
         delete[] m3uPath;
@@ -61,6 +60,7 @@ inline void Class_0005F658::AddTrack(const char *path) {
 }
 
 /* list a music folder: the entries of its m3u file, or all its mp3 files; flags & 1 only looks for the m3u file */
+
 s32 Class_0005F658::Method_3C814(s32 flags) {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -294,7 +294,9 @@ s32 Class_0005F658::Method_3C814(s32 flags) {
 openError:
     return 0x80070005;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
     void *func_00048A6C(void *, s32);
 }
@@ -335,7 +337,9 @@ struct Obj3D2C8 {
     void *Method_3D094(s32 mode);
     s32 Method_3D2C8(Item3D2C8 *target);
 };
+#endif
 
+#if FW_VERSION == 100
 void *Obj3D2C8::Method_3D094(s32 mode) {
     void *ret = 0;
     if (mode == 2) {
@@ -394,9 +398,14 @@ extern "C" const char *func_0003D164(const char *path) {
     }
     return path;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0003E890(const char *);
 extern "C" s32 sceIoRmdir(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0003D234(void *arg0) {
     s32 r = 0x8000FFFF;
     char *p = *(char **)((u8 *)arg0 + 0x10);
@@ -415,7 +424,6 @@ extern "C" s32 func_0003D234(void *arg0) {
     return r;
 }
 
-#if FW_VERSION == 100
 s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     if (target == 0) return (s32)0x80070057;
     for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
@@ -431,9 +439,6 @@ s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     }
     return (s32)0x80004005;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003D2C8);
-#endif
 
 extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     s32 r;
@@ -452,9 +457,7 @@ Class_0005F6E8::Class_0005F6E8() {
     this->unk80 = 0;
     this->unk58 = 2;
 }
-#endif
 
-#if FW_VERSION == 100
 Class_0005F6E8::~Class_0005F6E8() {
     if (unk80) {
         delete unk80;
@@ -466,10 +469,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F650);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003C71C", D_0005F658);
 
-#endif
-
-#if FW_VERSION == 100
 /* read the title (flags & 1) and the track list (flags & 2) of a playlist file */
+
 s32 Class_0005F6E8::Method_3D5A8(s32 flags) {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -558,11 +559,13 @@ s32 Class_0005F6E8::Method_3D5A8(s32 flags) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj3DA10;
 extern "C" void *func_0003D9AC(u8 *, s32);
 extern "C" void *func_0003DA10(Obj3DA10 *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003D960(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 1:
@@ -574,9 +577,11 @@ extern "C" s32 func_0003D960(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000322B4(void *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -587,7 +592,7 @@ extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0001B184(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
 struct Stat3DA10 {
@@ -624,7 +629,9 @@ struct Obj3DA10 {
     u8 pad0[0x6C];
     Vec3DA10 vec;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
     void *res = 0;
     switch (a1) {
@@ -646,7 +653,6 @@ extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
     return res;
 }
 
-#if FW_VERSION == 100
 /* a list item that owns either a path pointer or a short path stored in place */
 struct PathItem_3DB2C {
     u8 pad0[0x10];
@@ -660,6 +666,7 @@ extern "C" {
 s32 func_0003E870(const char *);
 s32 func_00033D30(const char *);
 }
+
 extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
     char *path = item->GetPath();
     s32 ret;
@@ -680,11 +687,9 @@ extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003DB2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_3DDC0;
 extern "C" s32 func_0003B014(void *);
 extern "C" s32 func_0003DDC0(S_3DDC0 *, s32, s32);
@@ -741,7 +746,9 @@ struct Pair3DBC0 {
     const char *p;
     s32 zero;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
     s32 ret;
     if (target == 0) {
@@ -795,9 +802,6 @@ extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0003C71C", func_0003DBC0);
-#endif
 
 void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
@@ -808,7 +812,9 @@ void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     }
     func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
+#endif
 
+#if FW_VERSION < 201
 struct S_3DDC0 {
     u8 pad0[0xC];
     void *pC;
@@ -820,7 +826,9 @@ struct Path_3DDC0 {
     Class_0005CFA0 path;
     Path_3DDC0(const char *s) : path((s32) s) {}
 };
+#endif
 
+#if FW_VERSION == 100
 s32 S_3DDC0::Method_3DDC0(s32 a1, s32 a2) {
     S_3DDC0 *p = this->pC ? (S_3DDC0 *)func_00013858(this->pC) : this;
     if (p == 0) return 0x8000FFFF;
@@ -829,9 +837,7 @@ s32 S_3DDC0::Method_3DDC0(s32 a1, s32 a2) {
     if (f == 0) return 0x8000FFFF;
     return func_00033DB0((const char *) f, (const u32 *) a1, a2);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0003DE7C(s32 *arg0) {
     static const char kGP[16] = "GP";
     s32 r = 0;

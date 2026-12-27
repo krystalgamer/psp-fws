@@ -19,13 +19,15 @@ Class_0005CFA0::~Class_0005CFA0() {
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Path1B66C {
     u32 vptr;
     char buf[0x401];
     char *Method_1B66C(const char *sub);
 };
+#endif
 
+#if FW_VERSION == 100
 char *Path1B66C::Method_1B66C(const char *sub) {
     if (sub == 0) {
         return 0;
@@ -62,8 +64,11 @@ rel_path:
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0001BA54(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" char *func_0001B780(Class_0005CFA0 *arg0) {
     char *r;
     if (func_0001BA54(arg0) == 0) {

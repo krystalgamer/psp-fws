@@ -19,12 +19,14 @@ Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capa
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000E7C0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
+#endif
 
+#if FW_VERSION == 100
 Arr_0000E7B0::~Arr_0000E7B0() {
     if (this->data != 0) {
         s32 i = this->count - 1;
@@ -384,7 +386,7 @@ void func_0000EF5C(List20 *dst, const List20 *src) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EF5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Elem12Ptr {
     void *a;
     void *b;
@@ -396,7 +398,9 @@ struct Vec12Ptr {
     s32 count;
     s32 capacity;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_0000C760(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));

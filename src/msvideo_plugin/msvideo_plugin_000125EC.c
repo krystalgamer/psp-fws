@@ -12,13 +12,13 @@
 u8 func_000125EC(MsvCoreEngine *arg0) {
     return arg0->unk814;
 }
-#endif
 
-#if FW_VERSION == 100
 struct Blob34 {
     s32 w[13];
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_000125F4(s32 arg0, s32 arg1) {
     s32 r = 1;
     if (arg1 != 0) {
@@ -36,8 +36,11 @@ s32 func_000125F4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_000125F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Blk34 { s32 w[13]; };
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00016E78(u8 *a, struct Blk34 *b) {
     s32 r = 1;
     if (b != 0) {
@@ -82,7 +85,6 @@ void func_000179EC(s32 arg0, s32 arg1) {
     func_00021DC0(arg0 + (0x200 + LAYOUT_103_P12), arg1);
 }
 
-#if FW_VERSION == 100
 struct MixParam { s32 w[10]; };
 extern const MixParam D_00047514;
 struct MixObj {
@@ -99,6 +101,9 @@ struct MixObj {
     void Method_12794(s32 mode);
 };
 extern "C" s32 func_00020064(void *, s32 *);
+#endif
+
+#if FW_VERSION == 100
 void MixObj::Method_12794(s32 mode) {
     MixParam k = D_00047514;
     s32 a, b;
@@ -119,9 +124,10 @@ void MixObj::Method_12794(s32 mode) {
         break;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012794);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012794);
 #endif
 
 #if FW_VERSION == 103
@@ -132,7 +138,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014060);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014914);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Listener15EF0 {
     virtual void v0();
     virtual void v4();
@@ -150,7 +156,9 @@ struct Obj15EF0 {
 };
 
 extern "C" void func_00023ED0(void *, void *);
+#endif
 
+#if FW_VERSION == 100
 void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
     switch (a2) {
     case 0:
@@ -192,7 +200,7 @@ void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct V12994_Obj {
     virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
     virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
@@ -216,7 +224,9 @@ struct MvPlayer12994 {
     S12994_Out m7E4;
     s32 Method_12994();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 MvPlayer12994::Method_12994() {
     S12994_Out out;
     S12994_In in;
@@ -246,11 +256,11 @@ s32 MvPlayer12994::Method_12994() {
     }
     return 0;
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012994);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012994);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_0001434C);
 #endif
 
@@ -362,9 +372,13 @@ void func_00012D18(s32 arg0, s32 arg1, s32 arg2) {
 void func_00012D34(s32 arg0) {
     func_0001058C(arg0 - 0x38);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_00012D50(s32 a, S40 *p);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00012D50(s32 a, S40 *p) {
     S40 t = *p;
     func_00013EE0((Class_00047548_Obj *)(a - 0x38), t);
@@ -557,15 +571,9 @@ void func_0001343C(s32 arg0, s32 arg1, s32 arg2) {
     ((Q1FF50 *)(arg0 - 0x38))->Method_168FC(arg1, arg2);
 }
 
-#if FW_VERSION == 100
 void func_00013458(s32 arg0, s32 arg1, s32 arg2) {
     func_000169B8(arg0 - 0x38, arg1, arg2);
 }
-#else
-void func_00013458(s32 arg0) {
-    func_000169B8(arg0 - 0x38);
-}
-#endif
 
 void func_00013474(s32 a) { func_00012524(a - 0x38); }
 

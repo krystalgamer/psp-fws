@@ -5,7 +5,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct CodecWork386E8 {
     u8 pad00[0x10];
     void *buf;              /* 0x10: 0x100 bytes of the caller */
@@ -23,7 +23,9 @@ struct CodecParam386E8 {
     s32 unk0C;
     s32 type;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000386E8(CodecWork386E8 *work, CodecParam386E8 *param, void *buf) {
     sce_paf_private_memset(work, 0, sizeof(CodecWork386E8));
     sce_paf_private_memset(buf, 0, 0x100);

@@ -196,7 +196,7 @@ Class_0001FFD8::~Class_0001FFD8() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000E348(void *, void *);
 
 struct Ent16_C524 {
@@ -221,7 +221,9 @@ struct Sd_C524 {
     u8 pad0[4];
     Vec_C524 arr;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
     if (id >= 9) {
         return 0;

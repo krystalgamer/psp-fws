@@ -12,7 +12,9 @@ extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
     }
     return func_00047A00((struct Oma47C28 *)arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x8060)) - 1, 0), (struct FrameOut47A00 *)arg2, (s32 *)arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 struct Oma47C28 {
     void *vptr;
     u8 base4[0x8034];
@@ -49,7 +51,9 @@ s32 func_0004771C(void *, s32);
 s32 func_00047784(void *, s32);
 s32 func_00048124(Oma47C28 *obj);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
     s32 r = func_00047C28(obj);
     *outErr = func_000476D8((s32)obj, r);
@@ -87,8 +91,8 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
     return 1;
 }
 
-#if FW_VERSION == 100
 /* codec information (2 bytes) of an ATRAC3+ / 0x10028B9 stream, NULL for the others */
+
 extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
     if (func_00047C28(obj) < 0) {
         *outLen = 0;
@@ -105,9 +109,6 @@ extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
         return NULL;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
-#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FCC0);
 
@@ -215,7 +216,9 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
         return 0;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 s32 func_0004839C(void *, const u8 *, s32, const char *, s32);
 s32 func_00048568(void *, const u8 *buf, s32, s32);
@@ -231,7 +234,9 @@ struct Parser48124 {
         func_00055148((s32)this);
     }
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00048124(Oma47C28 *obj) {
     s32 status = 0x1000;
     s32 rem = obj->unk8038;

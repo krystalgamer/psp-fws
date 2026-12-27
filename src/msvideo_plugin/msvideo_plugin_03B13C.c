@@ -21,7 +21,9 @@ s32 func_0003B13C(s32 a0, s32 a1, u32 *a2) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 struct S3_3B180 {
     u8 pad0[8];
     u16 cnt;
@@ -42,7 +44,9 @@ struct S1_3B180 {
 };
 
 extern "C" s32 func_00042330(void *, void *, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003B180(struct S1_3B180 *a0, u32 tag, u32 idx, void *a3) {
     void *p = a0->m294;
     if (p == NULL) {
@@ -123,10 +127,12 @@ s32 func_0002E414(struct Unk_func_0003969C_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00035B88(s32, s32, s32);
 extern "C" s32 func_0003E6F4(s32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003B334(s32 a0, s32 a1) {
     s32 t = func_00035B88(a0, a1, 0);
     if (t == 2) {

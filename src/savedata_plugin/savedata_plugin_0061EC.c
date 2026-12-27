@@ -4,8 +4,11 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00003A40(SdPreviewLoader *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
     if (o == NULL) { w->KillTimerCB(0x78); return; }
     if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }

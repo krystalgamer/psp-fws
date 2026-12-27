@@ -31,7 +31,13 @@ extern "C" s32 func_00014C7C(long *a, long *b, SuDevCount *c, s32 *d) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00014C7C);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00014D28(s32 arg0) {
     return __builtin_allegrex_max(func_00014038(0, 0, arg0, 0, 0), -1);
 }
@@ -40,7 +46,9 @@ struct DbgVtbl14D5C {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -96,13 +104,20 @@ extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outB
     }
     return j;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00014D5C);
+#endif
+
+#if FW_VERSION < 201
 struct DbgVtbl15EAC {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00015EAC(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -166,17 +181,42 @@ extern "C" s32 func_00015EAC(const u8 *fileName) {
 err:
     return 0x80083015;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015EAC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022BA0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00016470);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_000164BC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015EAC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00016470);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_000164BC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022BB0_v150);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015EAC);
 #endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00022954[];
 extern const char D_0002295C[];
 s32 func_00014B24(void *sfo, const char *path);
 s32 func_00015374(void *sfo);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00015148(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
@@ -215,16 +255,54 @@ s32 func_00015148(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015148);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015148);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015148);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015148);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
+#endif
+
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00022954[];
 s32 func_00015654(struct SfoCtx15374 *obj);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001646C(SuBufHdr *arg0) {
     char path[0x100];
     s32 ret;
@@ -262,4 +340,8 @@ fail:
     func_000157E8((SuStateObj *)arg0);
     return ret;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_0001646C);
 #endif

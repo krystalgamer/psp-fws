@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern char D_0005D9C8[];
 s32 func_0002A5E4(void **out, s32 size, const char *file, s32 line);
@@ -13,6 +13,9 @@ s32 func_000266EC(u16 code, s32 task, u8 mode, s32 arg3, MusicAuMsg *msg);
 }
 
 /* tell the read task which file block is played now and which one it has to read next */
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00029690(MusicStreamState *st) {
     MusicAuMsg *msg;
     if (func_0002A5E4((void **) &msg, sizeof(*msg), D_0005D9C8, 0x86D) != 0) {
@@ -33,7 +36,9 @@ extern "C" void func_00029690(MusicStreamState *st) {
     msg->u.block.cur = msg->u.block.cur > st->unk13C ? st->unk13C : msg->u.block.cur;
     func_000266EC(0xC024, D_000617D4, 1, 0, msg);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern char D_0005DA70[];
 extern char D_0005DA64[];
@@ -54,6 +59,9 @@ s32 func_00022B40(const char *path);
 }
 
 /* open the track that follows the current one ahead of time and keep it in D_000617C8 */
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_000297C0(const char *path) {
     s32 info[4];
     s32 info2[4];

@@ -127,7 +127,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 class SuViewHost {
 public:
     virtual ~SuViewHost();
@@ -140,7 +140,9 @@ public:
     virtual void v20();
     virtual paf::View *GetView();
 };
+#endif
 
+#if FW_VERSION == 100
 void Class_0001FC80::LoadTexture() {
     unk18 = 0;
     tex = owner->host->GetView24()->GetTexture("icon_loading");
@@ -190,7 +192,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016138);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 class SuJobWnd {
 public:
     virtual ~SuJobWnd();
@@ -202,7 +204,9 @@ public:
     s32 unkA28;
 };
 extern "C" s32 func_0000C868(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
     s32 r;
     if (Job_isCanceled(job) != 0) {

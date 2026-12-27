@@ -27,9 +27,13 @@ s32 func_000131E0(const char *path, u32 size) {
     }
     return -1;
 }
+#endif
+
+#if FW_VERSION < 201
+extern const char *D_00021C38;
+#endif
 
 #if FW_VERSION == 100
-extern const char *D_00021C38;
 extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     char *p = 0;
     s32 n = 0;
@@ -44,9 +48,6 @@ extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     }
     return 0x8008300C;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00013234);
-#endif
 
 s32 func_00015094(const char *a, const char *b, s32 len) {
     char buf[0xE0];

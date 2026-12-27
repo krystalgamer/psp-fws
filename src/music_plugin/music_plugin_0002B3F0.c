@@ -7,6 +7,7 @@
 
 /* The songs of a UMD group (Class_0005DFA0). Its own object: the string "/UMD_AUDIO/06DTCH01.DAT"
  * is in the image twice, for Class_0005DE90::Method_2AA24 and for Method_2C124 below. */
+
 #if FW_VERSION == 100
 Class_0005DFA0::Class_0005DFA0() {
     this->unk90 = -1;
@@ -21,9 +22,7 @@ Class_0005DFA0::Class_0005DFA0() {
     this->unkA4 = 0;
     this->unk58 = 5;
 }
-#endif
 
-#if FW_VERSION == 100
 Class_0005DFA0::~Class_0005DFA0() {
     if (this->unk94) {
         delete this->unk94;
@@ -50,10 +49,9 @@ Class_0005DFA0::~Class_0005DFA0() {
         this->unk8C = 0;
     }
 }
-
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
 
 /* the text of an entry, always terminated */
@@ -68,6 +66,9 @@ static inline s32 GetTag(const Class_0005E078 *entry) {
 }
 
 /* flags & 2: add the songs of the group; flags & 1: read its texts and pictures from 03GINF01.DAT */
+#endif
+
+#if FW_VERSION == 100
 s32 Class_0005DFA0::Method_2B790(s32 flags) {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -311,8 +312,9 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
     }
     return ret;
 }
+#endif
 
-
+#if FW_VERSION < 201
 struct Info2C124;
 struct Self2C124 {
     u8 pad0[0x10];
@@ -332,7 +334,9 @@ struct Info2C124 {
     u8 f85;
     u8 f86;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
     if (this == NULL) {
         return 0x80070057;
@@ -391,7 +395,9 @@ s32 Self2C124::Method_2C124(Info2C124 *info, Class_0005E538_b2 **out) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 struct VItem2C38C {
     virtual void v0();
     virtual ~VItem2C38C();
@@ -435,6 +441,9 @@ struct Self2C38C {
     VObj2C38C *unkA4;
     s32 Method_2C38C();
 };
+#endif
+
+#if FW_VERSION == 100
 s32 Self2C38C::Method_2C38C() {
     for (VecIter2C38C it = this->vec.begin(); it != this->vec.end(); it++) {
         (*it)->v18();
@@ -450,13 +459,15 @@ s32 Self2C38C::Method_2C38C() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_0002C564(u8 *, s32);
 extern "C" void *func_0002C5C8(u8 *, s32);
 extern "C" void *func_0002C62C(u8 *, s32);
 extern "C" void *func_0002C690(s32 *, s32);
 extern "C" void *func_0002C71C(s32 *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
     switch (arg2) {
     case 1: return func_0002C564(arg0, arg1);
@@ -471,9 +482,11 @@ extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000322B4(void *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_0002C564(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -502,8 +515,11 @@ extern "C" void *func_0002C62C(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0003221C(void *, void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
     s32 *r = 0;
     if (arg0[0x28] != 0) {
@@ -543,9 +559,7 @@ extern "C" void *func_0002C71C(s32 *arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002C7A8(void) {
     return 0x80070005;
 }
@@ -564,9 +578,7 @@ Class_0005DFF8::~Class_0005DFF8() {
 s32 Class_0005DFF8::Close() {
     return func_0002C894((MusicMainObj *)(this));
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002C894(MusicMainObj *arg0) {
     s32 p = arg0->unk08;
     if (__builtin_expect(p != 0, 0)) {

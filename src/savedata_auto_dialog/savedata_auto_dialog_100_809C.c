@@ -4,14 +4,16 @@
 #include "common.h"
 #include "savedata_auto_dialog_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
 
 namespace vsh {
 int Infobar_Close();
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000809C(s32 a0, SuPageCtx *arg1) {
     void **o;
     s32 page;
@@ -53,11 +55,13 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000809C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; u8 *unk2C; u8 pad30[8]; paf::PhXmList *unk38; u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;
+#endif
 
+#if FW_VERSION == 100
 void func_0000817C(struct Sd817C *o) {
     func_0000CC40((SuStateObj *)(o->unk2C));
     if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
@@ -151,7 +155,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FD84);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FD88);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDA4);
+#endif
 
+#if FW_VERSION < 201
 extern const char D_0001FD5C[];
 
 struct V1C_82F8 {
@@ -177,7 +183,9 @@ struct Obj82F8 {
 
 extern "C" void func_0000372C(paf::PhWidget *, paf::PhTimer *, s32, struct SdAuto372C *o);
 extern "C" void func_000085C4(void *);
+#endif
 
+#if FW_VERSION == 100
 void Obj82F8::Method_82F8(s32 mode) {
     paf::PhWidget *root = (paf::PhWidget *) this->unk1C->v24()->PageRoot(D_0001FD5C);
     if (root != NULL) {
@@ -207,7 +215,9 @@ void Obj82F8::Method_82F8(s32 mode) {
         break;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001FD6C;
 struct ViewHost {
@@ -222,7 +232,9 @@ struct ViewHost {
     virtual void v20();
     virtual paf::View *GetView();
 };
+#endif
 
+#if FW_VERSION == 100
 void func_00008434(SuPageCtx *arg0) {
     if ((s32)arg0->unk58 >= 3) {
         goto run;
@@ -272,11 +284,13 @@ void func_00004D94(s32 arg0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000085C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const float D_0001FDD0;
 extern "C" void func_00003390(void *pg, void *o);
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
+#endif
 
+#if FW_VERSION == 100
 void SuPageCtx::UpdateSelection() {
     void **v;
     SuListItem *r;
@@ -373,7 +387,7 @@ s32 func_000087CC(SuPageCtx *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000087CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u16 D_0001FD84[];
 extern M2C_UNK D_0001FD88;
 extern M2C_UNK D_0001FDA4;
@@ -383,7 +397,9 @@ struct Sd8814 {
     u8 pad1C[0x35];
     u8 unk51;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
     func_0000B084((struct SdMgrB084 *)j, arg2, 3);
@@ -474,7 +490,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000098B0);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008CAC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sd8ADC54 {
     u8 pad0[0x7C];
     u32 unk7C;
@@ -501,7 +517,9 @@ struct Sd8ADC {
     u8 pad8[0x10];
     u32 unk18;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00008ADC(Sd8ADC *obj, s32 arg1) {
     Sd8ADCSub *sub = obj->unk4;
     if (sub == NULL) {
@@ -708,7 +726,9 @@ s32 func_00008F64(SuStateObj *arg0) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Evt_8FC8 {
     u32 f0;
     u16 f4;
@@ -740,7 +760,9 @@ extern "C" s32 func_00014714(s32 *, s32 *, s32 *, s32 *);
 extern "C" s32 func_00014148(void);
 extern "C" s32 func_00014224(void);
 extern "C" s32 func_000141C8(void);
+#endif
 
+#if FW_VERSION < 103
 void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
     Ctx_8FC8 *ctx = (Ctx_8FC8 *)userData;
     u16 type = evt->type;
@@ -788,7 +810,7 @@ void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008FC8);
 #endif
 
@@ -1050,7 +1072,7 @@ s32 func_0000974C(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct DirEnt_9784 {
     char name[0x20];
     u8 info[0x10];
@@ -1066,7 +1088,9 @@ struct Obj_9784 {
     bool *f14;
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
@@ -1144,7 +1168,7 @@ s32 func_00009A4C(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct DirEnt_9A68 {
     char name[0x30];
     const char *origName;
@@ -1158,7 +1182,9 @@ struct Obj_9A68 {
     DirEnt_9A68 *f10;
 };
 extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
@@ -1283,11 +1309,13 @@ s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SaveDirEntry {
     char name[0x34];
 };
+#endif
 
+#if FW_VERSION < 150
 s32 func_00009EF0(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
@@ -1303,13 +1331,7 @@ s32 func_00009EF0(struct SaveDirEntry *arr, s32 b, const char *name) {
     arr[b].name[0] = '\0';
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009EF0);
-#endif
-
-#if FW_VERSION < 150
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1341,12 +1363,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A09C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A13C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VAlloc_0000A6C0 {
     ~VAlloc_0000A6C0() {}
 };
 extern "C" void func_0000A6C0_alloc(void *self, const VAlloc_0000A6C0 &a);
+#endif
 
+#if FW_VERSION == 100
 Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
     new ((char *) this + 4) Arr_0000A670(VAlloc_0000A670());
     func_0000A6C0_alloc((char *) this + 0x24, VAlloc_0000A6C0());
@@ -1427,9 +1451,13 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDF8);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE08);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE18);
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0000A434(u8 *w, paf::PhTimer *t, int id, struct Ctx_A434 *ctx);
+#endif
 
+#if FW_VERSION == 100
 void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
     SuElem20 e;
     void *p;
@@ -1682,13 +1710,15 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Vec20Full {
     Elem20 *data;
     s32 count;
     s32 cap;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_0000A8C8(struct Vec20Full *obj, s32 n) {
     if (obj->data == NULL) {
         obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
@@ -1724,10 +1754,12 @@ void func_0000A8C8(struct Vec20Full *obj, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A8C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct M67E { s32 v; ~M67E() {} };
 struct M67A { M67E *data; s32 count; s32 capacity; };
+#endif
 
+#if FW_VERSION < 150
 extern "C" void func_0000A9C0(M67A *a, s32 n) {
     if (a->data == 0) {
         a->data = (M67E *) sce_paf_private_malloc2(n * 4);
@@ -1756,16 +1788,12 @@ extern "C" void func_0000A9C0(M67A *a, s32 n) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A9C0);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AA84);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AAFC);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A9C0);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AA84);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AAFC);
@@ -1951,13 +1979,15 @@ s32 func_0000AD8C(SdMgrB084 *mgr, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AD8C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 InputDevice_PspPad_Unlock(void);
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;

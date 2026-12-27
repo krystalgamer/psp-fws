@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_000223B4[];
 extern char D_000223C8[];
 
@@ -53,7 +53,9 @@ struct Sd91A4 {
     u8 pad30[8];
     paf::PhXmList *f38;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     if (o == 0) return;
     paf::PhXmList *l = o->f38;
