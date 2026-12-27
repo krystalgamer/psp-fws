@@ -4646,3 +4646,7 @@ _ZN13PSJSValueListD1Ev = 0x00014704; // type:func
 png_gamma_shift = 0x000FBA14; // size:0x20
 png_decompress_msg = 0x000FBA34; // size:0x20
 D_0010F118 = 0x000FC908;
+_ZN3paf5ImageD2Ev = 0x000375B8; // type:func
+_ZN10psjsstringC2EPKt = 0x0002F674; // type:func
+_ZN14Class_000FEFB0D1Ev = 0x0002D76C; // type:func
+_ZN14Class_000FEBF0D1Ev = 0x00027C50; // type:func

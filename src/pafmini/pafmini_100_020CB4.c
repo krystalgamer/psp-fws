@@ -1,11 +1,24 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+extern const char D_000EBF40[], D_000EC594[], D_000EC5BC[], D_000EC5D8[];
+#define STR_020CB4_ARRAY D_000EBF40
+#define STR_020CB4_NEST D_000EC594
+#define STR_020CB4_CALL D_000EC5BC
+#define STR_020CB4_APPLY D_000EC5D8
+#else
+#define STR_020CB4_ARRAY "Array()"
+#define STR_020CB4_NEST "function call nesting reached to limit."
+#define STR_020CB4_CALL "Function.prototype.call()"
+#define STR_020CB4_APPLY "Function.prototype.apply()"
+#endif
+
+#if FW_VERSION < 151
 struct V212 { PSJSValueImpl **d; int n; int cap; };
 extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
 extern "C" float func_0002F194(PSJSContext const *);
@@ -15,6 +28,9 @@ struct Pr_0002A394;
 extern "C" Pr_0002A394 func_0002A394(void *, void *);
 extern "C" void *func_0002BDD8(void **, s32 *);
 extern "C" void *func_0002C034(void *, const void *, bool *);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE71C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE738);
@@ -39,7 +55,9 @@ PSJSValueArray::~PSJSValueArray() {
         PSJSHeap::private_free((void *)(p));
     }
 }
+#endif
 
+#if FW_VERSION < 151
 void func_00020D28(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -201,7 +219,6 @@ void func_000210CC(struct PSJSVec *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
 struct PSJSVal_21100 {
     long tag;
     PSJSValueImpl *impl;
@@ -211,6 +228,7 @@ struct Vec_21100 {
     s32 n;
     s32 cap;
 };
+
 extern "C" void func_00021100(Vec_21100 *v, const PSJSVal_21100 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) {
         func_000217CC((s32) v, v->cap + 10);
@@ -225,9 +243,6 @@ extern "C" void func_00021100(Vec_21100 *v, const PSJSVal_21100 *x) {
     }
     v->n++;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021100);
-#endif
 
 void func_00021194(struct PSJSVec *arg0, s32 arg1) {
     if (arg0->cap >= arg1) {
@@ -261,6 +276,7 @@ extern "C" void func_000211C8(V211 *v) {
 
 struct R_1250 { int rc; };
 struct V_1250 { R_1250 **d; int n; int cap; };
+
 extern "C" void func_00021250(V_1250 *v, R_1250 **xp) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_1250 *,int))func_000218DC)(v, v->cap + 10);
     R_1250 **p = ((R_1250 **(*)(int,void *))func_00032DF8)(4, v->d + v->n);
@@ -280,7 +296,6 @@ extern "C" void func_000212DC(V212 *v) {
     if (m < v->cap - 0x14) ((void(*)(void *,int))func_000218DC)(v, v->cap - 0xA);
 }
 
-#if FW_VERSION == 100
 struct Val_21358 {
     PSJSValueImpl *impl;
     static void *operator new(u32 sz, void *p) { return (void *) func_00032DF8((s32) sz, (s32) p); }
@@ -329,9 +344,6 @@ void Vec_21358::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021358);
-#endif
 
 void func_000214B0(struct PSJSVec *arg0) {
     s32 temp_v0;
@@ -515,7 +527,6 @@ void func_000219F4(VArr219F4 *a, s32 n) {
     a->capacity = n;
 }
 
-#if FW_VERSION == 100
 struct HashNode_21AB8 {
     HashNode_21AB8 *prev;
     HashNode_21AB8 *next;
@@ -527,6 +538,7 @@ struct HashTable_21AB8 {
 
     void Fn_00021AB8();
 };
+
 void HashTable_21AB8::Fn_00021AB8() {
     for (s32 i = 0; i < this->bucket_count; i++) {
         HashNode_21AB8 *n = this->buckets[i];
@@ -544,11 +556,7 @@ void HashTable_21AB8::Fn_00021AB8() {
     this->bucket_count = 0;
     this->count = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021AB8);
-#endif
 
-#if FW_VERSION == 100
 struct Alloc_21B50 {
     Alloc_21B50() {}
 };
@@ -584,11 +592,6 @@ PSJSArgs::PSJSArgs(const PSJSContext &ctx, s32 count, PSJSValue *vals, PSJSValue
     }
     f1C.Assign(ctx, extra->impl);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021B50);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021C38);
-#endif
 
 s32 func_00021D20(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE71C;
@@ -706,7 +709,6 @@ extern "C" void func_00022064(S22064 *t) {
     func_0002B5E0(t);
 }
 
-#if FW_VERSION == 100
 void PSJSArgs::Init(s32 count, PSJSValue *vals, PSJSValue *extra) {
     arr.Resize(count);
     const PSJSContext &ctx = *context;
@@ -716,9 +718,6 @@ void PSJSArgs::Init(s32 count, PSJSValue *vals, PSJSValue *extra) {
     }
     f1C.Assign(ctx, extra->impl);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022110);
-#endif
 
 extern M2C_UNK D_000FE738;
 extern M2C_UNK D_000FEF30;
@@ -838,7 +837,6 @@ extern "C" void func_000225F8(S225F8 *o, s32 i) {
     }
 }
 
-#if FW_VERSION == 100
 struct Vec_22650 {
     PSJSValue *data;
     s32 size;
@@ -904,9 +902,6 @@ PSJSValue ArrObj_22650::DefaultValueArray(int) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022650);
-#endif
 
 void PSJSObject::PushElem(const PSJSValue *v) {
  PSJSContext const *c = context;
@@ -914,7 +909,6 @@ void PSJSObject::PushElem(const PSJSValue *v) {
  func_00021250((V_1250 *)(this + 1), (R_1250 **)&t);
 }
 
-#if FW_VERSION == 100
 struct ValImpl_22940 {
     s32 refcnt;
     s32 type;
@@ -924,6 +918,7 @@ struct Val_22940 {
     ValImpl_22940 *p;
     static s32 Array_New(void *ctx, void *self_v, s32 a2, s32 argc, Val_22940 *argv, void *ret_v);
 };
+
 s32 Val_22940::Array_New(void *ctx, void *self_v, s32 a2, s32 argc, Val_22940 *argv, void *ret_v) {
     if (argc == 1 && argv[0].p != 0) {
         s32 t = argv[0].p->type;
@@ -942,7 +937,7 @@ s32 Val_22940::Array_New(void *ctx, void *self_v, s32 a2, s32 argc, Val_22940 *a
         if (t == 6) goto range_err;
         if (t == 7) {
         range_err:
-            void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(2), "Array()");
+            void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(2), STR_020CB4_ARRAY);
             (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err));
             return 0;
         }
@@ -951,9 +946,6 @@ s32 Val_22940::Array_New(void *ctx, void *self_v, s32 a2, s32 argc, Val_22940 *a
     (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(arr));
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022940);
-#endif
 
 extern "C" PSJSValue func_00022650(PSJSObject *, int);
 
@@ -962,7 +954,9 @@ static inline PSJSObject *CastClass_22A68(const PSJSValue &self) {
     if (o && o->IsSubClass((const unsigned short *) &D_000FE768)) return o;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Array_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE768)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Array.prototype.toString()");
@@ -972,9 +966,13 @@ int PSJSBuiltins::Array_ToString(const PSJSContext &ctx, const PSJSValue &self, 
     out = func_00022650(p, 1);
     return 1;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" PSJSValue func_00022650(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 extern "C" int func_00022B64_v100(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE768)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Array.prototype.toLocaleString()");
@@ -1017,8 +1015,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE8B0);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE8C0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE8CC);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct Vec_22C60 {
     PSJSValue *data;
     s32 size;
@@ -1033,7 +1032,9 @@ struct ArrObj_22C60 {
 static inline PSJSValueImpl *CopyVal_Arr(const PSJSContext &ctx, const PSJSValue &val) {
     return func_0002FEB4(&ctx, val.impl);
 }
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     Class_000FE880 *out = new Class_000FE880(ctx);
     ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
@@ -1065,11 +1066,9 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022C60);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 static inline void assign_str_22f18(psjsstring &dst, const psjsstring &src) {
     if (dst.impl != src.impl) {
         if (dst.impl != 0) dst.impl->DecRef();
@@ -1077,7 +1076,17 @@ static inline void assign_str_22f18(psjsstring &dst, const psjsstring &src) {
         if (dst.impl != 0) (*(s32 *)dst.impl)++;
     }
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023320);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002341C);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022C60);
+#endif
+
+#if FW_VERSION < 151
 int PSJSBuiltins::Array_Join(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     bool isArr = false;
     ArrObj_22C60 *arr = 0;
@@ -1187,19 +1196,14 @@ int PSJSBuiltins::Array_Pop(const PSJSContext &ctx, const PSJSValue &self, int, 
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022F18);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023408);
-#endif
-
-#if FW_VERSION == 100
 static inline void PushBack_23648(Vec_22C60 *v, const PSJSValue &x) {
     func_00021250((V_1250 *)v, (R_1250 **)&x);
 }
 static inline s32 GetSize_23648(Vec_22C60 *v) {
     return v->size;
 }
+
 extern "C" int func_00023648(const PSJSContext &ctx, const PSJSValue &val, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (val.IsClass((const unsigned short *)&D_000FE768)) {
         ArrObj_22C60 *arr = (ArrObj_22C60 *)val.GetObject();
@@ -1229,11 +1233,7 @@ extern "C" int func_00023648(const PSJSContext &ctx, const PSJSValue &val, int, 
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023648);
-#endif
 
-#if FW_VERSION == 100
 struct Vec_238EC {
     PSJSValue *data;
     s32 size;
@@ -1291,11 +1291,7 @@ int PSJSBuiltins::Array_Push(const PSJSContext &ctx, const PSJSValue &self, int,
     ret = self;
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000238EC);
-#endif
 
-#if FW_VERSION == 100
 int PSJSBuiltins::Array_Reverse(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (self.IsClass((const unsigned short *)&D_000FE768)) {
         ArrObj_22C60 *arr = (ArrObj_22C60 *)self.GetObject();
@@ -1343,12 +1339,9 @@ int PSJSBuiltins::Array_Reverse(const PSJSContext &ctx, const PSJSValue &self, i
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023BD4);
-#endif
 
-#if FW_VERSION == 100
 extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
+
 int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     PSJSObject *obj = 0;
     ArrObj_22C60 *arr = 0;
@@ -1417,11 +1410,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023F24);
-#endif
 
-#if FW_VERSION == 100
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
 
 bool PSJSBuiltins::Array_Slice(const PSJSContext &ctx, PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
@@ -1535,11 +1524,7 @@ bool PSJSBuiltins::Array_Slice(const PSJSContext &ctx, PSJSValue &self, int, int
     }
     return true;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000242CC);
-#endif
 
-#if FW_VERSION == 100
 int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     Class_000FE880 *out = new Class_000FE880(ctx);
     ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
@@ -1675,11 +1660,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
 
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00024994);
-#endif
 
-#if FW_VERSION == 100
 int PSJSBuiltins::Array_Splice(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     s32 newLen;
     if (self.IsClass((const unsigned short *)&D_000FE768)) {
@@ -1729,9 +1710,6 @@ int PSJSBuiltins::Array_Splice(const PSJSContext &ctx, const PSJSValue &self, in
     ret = PSJSValueImpl::NewFromPool(ctx, newLen);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00025118);
-#endif
 
 Class_000FE880::~Class_000FE880() {
 }
@@ -1746,7 +1724,6 @@ Class_000FE940::Class_000FE940(PSJSContext const &c, u8 flag) : PSJSObject(c) {
 
 extern int D_000FE940;
 
-#if FW_VERSION == 100
 extern const u16 D_000FE8C0[];
 extern const u16 D_000FE8CC[];
 
@@ -1766,9 +1743,6 @@ PSJSValue PSJSBoolean_255CC::DefaultValueBool(int hint) {
     }
     return PSJSValue(PSJSValueImpl::NewFromPool(ctx, this->val));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000255CC);
-#endif
 
 s32 func_00025688(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE8B0;
@@ -1786,7 +1760,6 @@ s32 *func_000256D0(void) {
     return &D_000FE8B0;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_000256DC(const PSJSContext &ctx, void *arg1, s32 isCall, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     bool b = false;
     if (argc > 0) {
@@ -1799,12 +1772,11 @@ extern "C" s32 func_000256DC(const PSJSContext &ctx, void *arg1, s32 isCall, s32
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000256DC);
-#endif
 
 extern "C" PSJSValue func_000255CC(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Bool_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE8B0)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Boolean.prototype.toString()");
@@ -1815,9 +1787,13 @@ int PSJSBuiltins::Bool_ToString(const PSJSContext &ctx, const PSJSValue &self, i
     out = func_000255CC(p, 1);
     return 1;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" PSJSValue func_000255CC(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Bool_ValueOf(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE8B0)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Boolean.prototype.valueOf()");
@@ -1850,10 +1826,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE9EC);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FE9F4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEA18);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026040);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002613C);
+#endif
+
+#if FW_VERSION < 151
 Class_000FE940::~Class_000FE940() {
 }
+#endif
 
+#if FW_VERSION < 151
 Class_000FE988::Class_000FE988(PSJSContext const &c) : PSJSObject(c) {
 }
 
@@ -1985,7 +1971,6 @@ Class_000FEAC0::Class_000FEAC0(PSJSContext const &c, int a, float f) : PSJSObjec
     proto = *(PSJSValue *)(*(char **)&c + 0xE0);
 }
 
-#if FW_VERSION == 100
 struct PSJSFloat_260A0 : PSJSObject {
     s32 kind;
     float val;
@@ -2025,9 +2010,6 @@ PSJSValue PSJSFloat_260A0::DefaultValueNumber(int hint) {
     }
     return PSJSValue((PSJSValueImpl *) func_0002FC50((s32 *) &ctx, 5));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000260A0);
-#endif
 
 s32 func_000261C8(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE9B8;
@@ -2047,7 +2029,6 @@ s32 *func_00026210(void) {
     return &D_000FE9B8;
 }
 
-#if FW_VERSION == 100
 int PSJSBuiltins::Number_Call(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (!isCall) {
         Class_000FEAC0 *obj;
@@ -2093,12 +2074,9 @@ int PSJSBuiltins::Number_Call(const PSJSContext &ctx, const PSJSValue &self, int
     ret = PSJSValueImpl::NewFromPool(ctx, 0.0f);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002621C);
-#endif
 
-#if FW_VERSION == 100
 extern "C" u16 D_000FE9C4[], D_000FE9D8[], D_000FE9EC[], D_000FE9F4[], D_000FEA18[];
+
 extern "C" void func_00026464(const PSJSContext &ctx, PSJSValue &obj) {
     union { u32 u; float f; } mx;
     mx.u = 0x7F7FFFFF;
@@ -2111,12 +2089,11 @@ extern "C" void func_00026464(const PSJSContext &ctx, PSJSValue &obj) {
     obj.SetAttr(psjsname(ctx, D_000FE9F4, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 7)));
     obj.SetAttr(psjsname(ctx, D_000FEA18, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6)));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026464);
-#endif
 
 extern "C" PSJSValue func_000260A0(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Number_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE9B8)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Float.prototype.toString()");
@@ -2127,9 +2104,13 @@ int PSJSBuiltins::Number_ToString(const PSJSContext &ctx, const PSJSValue &self,
     out = func_000260A0(p, 1);
     return 1;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" PSJSValue func_000260A0(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::Number_ValueOf(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FE9B8)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Float.prototype.valueOf()");
@@ -2160,16 +2141,25 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEB20);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEB28);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEB4C);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026748);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026844);
+#endif
+
+#if FW_VERSION < 151
 Class_000FEAC0::~Class_000FEAC0() {
 }
+#endif
 
+#if FW_VERSION < 151
 Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
     unk1C = a;
     proto = *(PSJSValue *)(*(char **)&c + 0xDC);
 }
 
-#if FW_VERSION == 100
 struct PSJSNumber_26AA0 : PSJSObject {
     s32 val;
 
@@ -2184,9 +2174,6 @@ PSJSValue PSJSNumber_26AA0::DefaultValueString(int hint) {
     }
     return PSJSValue(PSJSValueImpl::NewFromPool(ctx, this->val));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026AA0);
-#endif
 
 s32 func_00026B48(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FEAF0;
@@ -2206,7 +2193,6 @@ s32 *func_00026B90(void) {
     return &D_000FEAF0;
 }
 
-#if FW_VERSION == 100
 int PSJSBuiltins::String_Call(const PSJSContext &ctx, const PSJSValue &self, int isCall, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (!isCall) {
         PSJSObject *obj;
@@ -2255,12 +2241,9 @@ int PSJSBuiltins::String_Call(const PSJSContext &ctx, const PSJSValue &self, int
     ret = PSJSValueImpl::NewFromPool(ctx, 0);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026B9C);
-#endif
 
-#if FW_VERSION == 100
 extern "C" u16 D_000FEAF8[], D_000FEB0C[], D_000FEB20[], D_000FEB28[], D_000FEB4C[];
+
 extern "C" void func_00026E08(const PSJSContext &ctx, PSJSValue &obj) {
     obj.SetAttr(psjsname(ctx, D_000FEAF8, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, 0x7FFFFFFF)));
     obj.SetAttr(psjsname(ctx, D_000FEB0C, 9), PSJSValue(PSJSValueImpl::NewFromPool(ctx, (int)0x80000000)));
@@ -2268,16 +2251,14 @@ extern "C" void func_00026E08(const PSJSContext &ctx, PSJSValue &obj) {
     obj.SetAttr(psjsname(ctx, D_000FEB28, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 7)));
     obj.SetAttr(psjsname(ctx, D_000FEB4C, 17), PSJSValue((PSJSValueImpl *)func_0002FC50((s32 *)&ctx, 6)));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026E08);
-#endif
 
-#if FW_VERSION == 100
 struct IntObj_270D8 {
     u8 pad[0x1C];
     s32 val;
 };
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::String_FromCharCode(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (!self.IsClass((const unsigned short *)&D_000FEAF0)) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Int.prototype.toString()");
@@ -2324,12 +2305,13 @@ int PSJSBuiltins::String_FromCharCode(const PSJSContext &ctx, const PSJSValue &s
     ret = PSJSValueImpl::NewFromPool(ctx, s);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000270D8);
 #endif
 
+#if FW_VERSION < 151
 extern "C" PSJSValue func_00026AA0(PSJSObject *, int);
+#endif
 
+#if FW_VERSION == 100
 int PSJSBuiltins::String_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FEAF0)) {
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Int.prototype.valueOf()");
@@ -2348,10 +2330,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEBB8);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEBD8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEBF0);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027990);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027B54);
+#endif
+
+#if FW_VERSION < 151
 Class_000FEBF0::~Class_000FEBF0() {
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00027440(void) {
     if (D_0010F1BC == 0) {
         D_0010F1C0 = sce_paf_private_malloc(D_0010DDEC);
@@ -2401,7 +2393,23 @@ void func_000275D4(void) {
         D_0010F1C0 = 0;
     }
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027CF8);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000274CC);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027E38);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeapC1EPvj);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027F48);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeapD1Ev);
+#endif
+
+#if FW_VERSION < 151
 u8 func_00027650(void) {
     return D_0010F1C8;
 }
@@ -2413,7 +2421,9 @@ s32 func_0002765C(s32 *arg0, s32 *arg1) {
     *arg1 = b;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 void *func_0002767C(unsigned int n) {
     void *p = (void *) Heap_Alloc(D_0010F1C4, 0, n);
     if (p == 0 && D_0010F1C8 == 0) {
@@ -2423,18 +2433,30 @@ void *func_0002767C(unsigned int n) {
     }
     return p;
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeap14private_mallocEj);
+#endif
+
+#if FW_VERSION < 151
+#if FW_VERSION == 100
 void PSJSHeap::private_free(void *p) {
     Heap_Free(D_0010F1C4, 0, (s32) p);
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeap12private_freeEPv);
+#endif
 
 void func_0002772C(s32 arg0, s32 arg1) {
     func_000BD488(D_0010F1C4, arg0, arg1);
 }
 
-#if FW_VERSION == 100
 extern "C" u16 D_000FEC24[], D_000FEC30[], D_000FEC38[], D_000FEC44[], D_000FEC54[], D_000FEC5C[], D_000FEC6C[];
 extern "C" const float D_000FED30, D_000FED34, D_000FED38, D_000FED3C, D_000FED40, D_000FED44, D_000FED48, D_000FED4C;
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00027758(const PSJSContext &ctx, PSJSValue &obj) {
     static const u16 kE[] = { 'E', 0 };
     obj.SetAttr(psjsname(ctx, kE, 1), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_000FED30)));
@@ -2446,9 +2468,6 @@ extern "C" void func_00027758(const PSJSContext &ctx, PSJSValue &obj) {
     obj.SetAttr(psjsname(ctx, D_000FEC5C, 7), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_000FED48)));
     obj.SetAttr(psjsname(ctx, D_000FEC6C, 5), PSJSValue(PSJSValueImpl::NewFromPool(ctx, D_000FED4C)));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027758);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEC24);
 
@@ -2515,8 +2534,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FED44);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FED48);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FED4C);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct PSJSMathImpl {
     s32 ref;
     s32 type;
@@ -2554,6 +2574,13 @@ struct PSJSMathBuiltins {
     static s32 Math_Fn7(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v);
     static s32 Math_Fn8(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v);
 };
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027758);
+#endif
+
+#if FW_VERSION < 151
 s32 PSJSMathBuiltins::Math_Fn1(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -2589,7 +2616,9 @@ s32 PSJSMathBuiltins::Math_Fn1(const PSJSContext &ctx, void *self_v, s32 a2, s32
     *ret_v = func_0002FC50((s32 *)&ctx, 6);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 PSJSMathBuiltins::Math_Fn2(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -2665,17 +2694,9 @@ s32 PSJSMathBuiltins::Math_Fn4(const PSJSContext &ctx, void *self_v, s32 a2, s32
     *ret_v = func_0002FC50((s32 *)&ctx, 5);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027BD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027D24);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027E84);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027FDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
 extern "C" float sce_paf_private_atan2f(float, float);
 
@@ -2690,7 +2711,9 @@ static inline u32 a2_f2u(float f) {
     u.f = f;
     return u.u;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0002812C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValue x((PSJSValueImpl *)0);
     PSJSValue y((PSJSValueImpl *)0);
@@ -2763,11 +2786,7 @@ extern "C" s32 func_0002812C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002812C);
-#endif
 
-#if FW_VERSION == 100
 s32 PSJSMathBuiltins::Math_Fn5(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -2797,11 +2816,9 @@ s32 PSJSMathBuiltins::Math_Fn5(const PSJSContext &ctx, void *self_v, s32 a2, s32
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000285E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
 extern "C" float sce_paf_private_cosf(float);
 extern "C" float sce_paf_private_sinf(float);
@@ -2814,7 +2831,21 @@ static inline bool psjs_is_float(const PSJSValue &v) { return v.impl != NULL && 
 static inline bool psjs_is_nan(const PSJSValue &v) { return v.impl != NULL && v.impl->type == 5; }
 static inline bool psjs_is_posinf(const PSJSValue &v) { return v.impl != NULL && v.impl->type == 6; }
 static inline bool psjs_is_neginf(const PSJSValue &v) { return v.impl != NULL && v.impl->type == 7; }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027D24);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027E84);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027FDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002812C);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000285E8);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_0002878C(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValue num((PSJSValueImpl *) 0);
     if (argc > 0) {
@@ -2858,10 +2889,6 @@ extern "C" s32 func_000288C8(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002878C);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000288C8);
 #endif
 
 #if FW_VERSION == 100
@@ -2931,13 +2958,15 @@ s32 PSJSMathBuiltins::Math_Fn7(const PSJSContext &ctx, void *self_v, s32 a2, s32
     *ret_v = func_0002FC50((s32 *)&ctx, 5);
     return 1;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00028A20);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00028BC4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_00028D38(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     if (argc <= 0) {
         *ret = (PSJSValueImpl *) func_0002FC50((s32 *) &ctx, 7);
@@ -3013,20 +3042,16 @@ extern "C" s32 func_00028EC8(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00028D38);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00028EC8);
-#endif
-
-#if FW_VERSION == 100
 extern "C" float sce_paf_private_powf(float, float);
 
 static inline bool pow_is_odd_int(float f) {
     s32 n = (s32)f;
     return (f - (float)n == 0.0f) && (n & 1);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValue x((PSJSValueImpl *)0);
     PSJSValue y((PSJSValueImpl *)0);
@@ -3141,20 +3166,27 @@ extern "C" s32 func_00029058(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     }
     return 1;
 }
-#else
+#endif
+
+#if FW_VERSION < 151
+extern "C" s32 func_0002963C_v100(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out);
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029058);
 #endif
 
-extern "C" s32 func_0002963C_v100(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out);
-
+#if FW_VERSION < 151
 extern "C" s32 func_0002963C_v100(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) {
     float f = ((float(*)(PSJSContext const *))func_0002F194)(c);
     *out = PSJSValueImpl::NewFromPool(*c, f);
     return 1;
 }
 
-#if FW_VERSION == 100
 extern "C" float func_000BF80C(float);
+#endif
+
+#if FW_VERSION == 100
 s32 PSJSMathBuiltins::Math_Fn8(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3192,15 +3224,17 @@ s32 PSJSMathBuiltins::Math_Fn8(const PSJSContext &ctx, void *self_v, s32 a2, s32
     *ret_v = func_0002FC50((s32 *)&ctx, 5);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029688);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEDB4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEDB8);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029688);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_00029844(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValue num((PSJSValueImpl *) 0);
     if (argc > 0) {
@@ -3263,15 +3297,7 @@ extern "C" s32 func_00029ABC(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029844);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029970);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029ABC);
-#endif
-
-#if FW_VERSION == 100
 struct Str_29BE8 {
     s32 ref;
     s32 len;
@@ -3279,6 +3305,7 @@ struct Str_29BE8 {
     s32 &ctx;
     Str_29BE8(s32 &c, const u16 *s, s32 n);
 };
+
 Str_29BE8::Str_29BE8(s32 &c, const u16 *s, s32 n) : ref(0), len(n), ctx(c) {
     buf = (u16 *)PSJS_Malloc(n * 2 + 2);
     if (buf != NULL) {
@@ -3286,12 +3313,6 @@ Str_29BE8::Str_29BE8(s32 &c, const u16 *s, s32 n) : ref(0), len(n), ctx(c) {
         buf[len] = 0;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029BE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00029C60);
-#endif
-
 
 extern "C" void func_00029CD8(char *o) {
     int out[4];
@@ -3309,7 +3330,6 @@ extern "C" void func_00029CD8(char *o) {
         PSJS_Free(*(void **)(o + 8));
     }
 }
-
 
 extern "C" void func_00029D48(psjsname_impl *o) {
     int out[4];
@@ -3413,7 +3433,6 @@ s32 func_0002A0B8(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-#if FW_VERSION == 100
 struct psjsname_impl_2A0C0 {
     s32 refcount;
     s32 len;
@@ -3431,6 +3450,7 @@ struct Iter_2A0C0 {
 };
 extern "C" void func_00029C60(psjsname_impl_2A0C0 *, s32, const u16 *, s32);
 extern "C" char *func_0002A224(void *, int *);
+
 void func_0002A0C0(s32 arg0, s32 arg1, const u16 *str, s32 arg3) {
     psjsname_impl_2A0C0 **self = (psjsname_impl_2A0C0 **)arg0;
     if (str == 0 || *str == 0) {
@@ -3460,21 +3480,16 @@ void func_0002A0C0(s32 arg0, s32 arg1, const u16 *str, s32 arg3) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002A0C0);
-#endif
 
 s32 *func_0000DE38(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = func_0002A298(arg1, arg2);
     return arg0;
 }
 
-
 extern "C" void func_0002A1F4(void *a, int **b) {
     int *x = *b;
     if (__builtin_expect(x != 0, 0)) ((void(*)(void *, void *))func_0002A35C)(a, x + 2);
 }
-
 
 extern "C" char *func_0002A224(void *t, int *key) {
     int *a[4];
@@ -3667,12 +3682,12 @@ Class_000FEE50::Class_000FEE50(PSJSContext const &c, int x, u8 b) : PSJSObject(c
     proto = *(PSJSValue *)(*(char **)&c + 0xD8);
 }
 
-#if FW_VERSION == 100
 struct PSJSNativeObj {
     u8 pad0[0x1C];
     s32 (*fn)(const PSJSContext &, s32, s32, s32, s32, PSJSValue &);
     s32 Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret);
 };
+
 s32 PSJSNativeObj::Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
     if (fn != NULL) {
         u8 *impl = *(u8 *const *)&ctx;
@@ -3683,13 +3698,10 @@ s32 PSJSNativeObj::Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, 
             --(*(s32 *)(*(u8 *const *)&ctx + 0xA4));
             return r;
         }
-        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, "function call nesting reached to limit.");
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)0, STR_020CB4_NEST);
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002A834);
-#endif
 
 s32 func_0002A8E0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FEDB8;
@@ -3728,8 +3740,8 @@ extern "C" void func_0002A9D8(int *p, int *n) {
     if (__builtin_expect(n[0] != ((int **)p[6])[0][0xB4 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
 }
 
-#if FW_VERSION == 100
 extern "C" PSJSValue func_0003188C(const PSJSValue &, const PSJSContext &);
+
 int PSJSBuiltins::Func_Apply(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     PSJSObject *o = self.GetObject();
     PSJSNativeObj *nf = (o && o->IsSubClass((const unsigned short *)&D_000FEDB8)) ? (PSJSNativeObj *)o : 0;
@@ -3752,14 +3764,10 @@ int PSJSBuiltins::Func_Apply(const PSJSContext &ctx, const PSJSValue &self, int,
         }
         return nf->Call(ctx, (int)&thisVal, mode, n, (int)args, ret);
     }
-    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.call()");
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, STR_020CB4_CALL);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002AA14);
-#endif
 
-#if FW_VERSION == 100
 struct PSJSValInit_2abc4 : PSJSValue {
     PSJSValInit_2abc4() { impl = 0; }
 };
@@ -3800,7 +3808,7 @@ int PSJSBuiltins::Func_Call(const PSJSContext &ctx, const PSJSValue &self, int, 
                 }
             } else if (argv[1].impl != 0 && argv[1].impl->type != 1 && argv[1].impl->type != 0) {
                 res = 0;
-                ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.apply()");
+                ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, STR_020CB4_APPLY);
             }
         }
         if (res) {
@@ -3811,14 +3819,13 @@ int PSJSBuiltins::Func_Call(const PSJSContext &ctx, const PSJSValue &self, int, 
         }
     } else {
         res = 0;
-        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.apply()");
+        ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, STR_020CB4_APPLY);
     }
     return res;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002ABC4);
 #endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEE2C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEE38);
@@ -3828,7 +3835,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEE50);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEE80);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEE90);
+#endif
 
+#if FW_VERSION < 151
 Class_000FEE50::~Class_000FEE50() {
 }
 
@@ -3849,8 +3858,10 @@ s32 *func_0002B0BC(void) {
     return &D_000FEE80;
 }
 
-#if FW_VERSION == 100
 extern s32 D_000FEE90;
+#endif
+
+#if FW_VERSION == 100
 PSJSValue PSJSObject::ToPrimitive(ToPrimitiveHint hint) const {
     const PSJSContext &ctx = *context;
     if (hint == 1) {
@@ -3871,9 +3882,6 @@ PSJSValue PSJSObject::ToPrimitive(ToPrimitiveHint hint) const {
     }
     return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)this));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEEA8);
 
@@ -3890,7 +3898,14 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF28);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF30);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF60);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
+#endif
+
+#if FW_VERSION < 151
+#if FW_VERSION == 100
 bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     PafMapRef it(0);
     PafMapRef tmp;
@@ -3905,6 +3920,9 @@ bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     }
     return 1;
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue);
+#endif
 
 void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
     PSJSValue *slot = func_0002BCCC(&attrs, &name);
@@ -3912,15 +3930,9 @@ void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
     *slot = PSJSValue(func_0002FEB4(context, val.impl));
 }
 
-#if FW_VERSION == 100
 void PSJSObject::DelAttr(psjsname const &name) {
     func_0002BD94((int *)&attrs, name);
 }
-#else
-int PSJSObject::DelAttr(psjsname const &name) {
-    return func_0002BD94((int *)&attrs, name);
-}
-#endif
 
 bool PSJSObject::GetAttr(int i, PSJSValue *out) const {
     psjsstring s(i);
@@ -3938,7 +3950,6 @@ void PSJSObject::SetAttr(int i, PSJSValue const &val) {
     SetAttr(n, val);
 }
 
-#if FW_VERSION == 100
 void PSJSObject::DelAttr(int i) {
     psjsstring s(i);
     psjsname n;
@@ -3947,9 +3958,6 @@ void PSJSObject::DelAttr(int i) {
 
     DelAttr(n);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN10PSJSObject7DelAttrEi);
-#endif
 
 extern "C" void func_0002B598(s32 *a0);
 
@@ -3965,7 +3973,6 @@ void func_0002B5E0(s32 arg0) {
     func_00012DC4(arg0 + 8);
 }
 
-#if FW_VERSION == 100
 extern "C" PSJSValue func_0003188C(const PSJSValue &, const PSJSContext &);
 
 static inline bool psjs_is_type(const PSJSValue &v, s32 t) { return v.impl != NULL && v.impl->type == t; }
@@ -3984,10 +3991,9 @@ extern "C" s32 func_0002B5FC(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
     *ret = PSJS_BuildValueImpl_Object(ctx);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B5FC);
 #endif
 
+#if FW_VERSION == 100
 extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
     PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
@@ -3999,7 +4005,13 @@ extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, PSJSValue
     out->operator=(*(PSJSValue *)(&r));
     return 1;
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B6D4);
+#endif
+
+#if FW_VERSION == 100
 extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
     PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
@@ -4011,8 +4023,13 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, PSJSValue
     out->operator=(*(PSJSValue *)(&r));
     return 1;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B774);
+#endif
+
+#if FW_VERSION < 151
 extern "C" int func_000305F0(const PSJSValue *, int *, float *);
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
 
@@ -4066,11 +4083,7 @@ int PSJSBuiltins::Obj_ToString(const PSJSContext &ctx, const PSJSValue &self, in
     ret = PSJSValueImpl::NewFromPool(ctx, found);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B814);
-#endif
 
-#if FW_VERSION == 100
 s32 PSJSBuiltins::Obj_ValueOf(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     bool res = false;
     if (argc > 0 && argv[0].impl != NULL && argv[0].impl->type == 9) {
@@ -4087,9 +4100,6 @@ s32 PSJSBuiltins::Obj_ValueOf(const PSJSContext &ctx, const PSJSValue &self, s32
     *ret = PSJSValueImpl::NewFromPool(ctx, res);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002BB3C);
-#endif
 
 void *PSJSObject::operator new(unsigned int size) {
     return ::PSJS_Malloc(size);
@@ -4114,7 +4124,6 @@ void func_0000E794(void *arg0, void *arg1) {
 extern "C" int *func_0002BC94(int *r, int a, int b);
 extern "C" int *func_0002BC94(int *r, int a, int b) { r[0] = ((int(*)(int, int))func_0002BDD8)(a, b); return r; }
 
-#if FW_VERSION == 100
 struct Key_2BCCC {
     psjsname_impl *impl;
     Key_2BCCC() : impl(0) {}
@@ -4196,9 +4205,6 @@ extern "C" PSJSValue *func_0002BCCC(void *m, const psjsname *key_) {
     }
     return &((Node_2BCCC *) it.n)->val;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002BCCC);
-#endif
 
 extern "C" int func_0002BD94(int *p, psjsname const &k) {
     int x = ((int(*)(int *, psjsname const &))func_0002BDD8)(p, k);
@@ -4235,7 +4241,6 @@ extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
 extern "C" int *func_0002BE30(int *r, int a, int b);
 extern "C" int *func_0002BE30(int *r, int a, int b) { r[0] = func_0002BDD8(a, b); return r; }
 
-
 extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k) {
     bool b;
     It_0002BE68 it(((void *(*)(void *, void *, bool *))func_0002C034)(t, k, &b));
@@ -4263,6 +4268,9 @@ struct RbNode_2C278;
 struct RbTree_2C278;
 extern "C" void *func_0002C208(void *);
 extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 *p);
+
+
+
 
 // symbol: func_0002BEAC_v100
 extern "C" void func_0002BEAC_v100(RbTree_2BEAC *tree, RbNode_2BEAC *z) {
@@ -4340,7 +4348,6 @@ extern "C" void func_0002BEAC_v100(RbTree_2BEAC *tree, RbNode_2BEAC *z) {
     tree->count--;
 }
 
-#if FW_VERSION == 100
 struct RbKey_2C034 {
     psjsname_impl *impl;
     RbKey_2C034(const RbKey_2C034 &o) : impl(o.impl) {
@@ -4437,11 +4444,7 @@ void * RbTree_2C034::Fn_0002C034(const void *kv_, bool *inserted) {
     }
     return n;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002C034);
-#endif
 
-#if FW_VERSION == 100
 void * RbNode_2BEAC::Fn_0002C208() {
     if (this->right != 0) {
         RbNode_2BEAC *r = this->right;
@@ -4456,9 +4459,6 @@ void * RbNode_2BEAC::Fn_0002C208() {
     }
     return y->parent;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002C208);
-#endif
 
 struct RbNode_2C278 {
     RbNode_2C278 *parent;
@@ -4477,6 +4477,9 @@ static inline bool rbIsBlack_2C278(const RbNode_2C278 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
+
+
 
 // symbol: func_0002C278
 extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 *p) {

@@ -1,12 +1,12 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00012988(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -147,6 +147,7 @@ s32 paf::Image::Copy() {
 struct ImgOp_375A0 {
     int Method(int a, int b);
 };
+
 int ImgOp_375A0::Method(int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
     ((void (*)(void *, int, int))func_0001A9F8)(o, a, b);
@@ -225,7 +226,6 @@ extern "C" void func_00012FDC(S_00012FDC *t) {
     }
 }
 
-#if FW_VERSION == 100
 struct V_000131F8;
 extern "C" void func_000131F8(V_000131F8 *a, int n);
 
@@ -265,9 +265,6 @@ void Vec_1301C::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0371AC_t", func_0001301C);
-#endif
 
 struct V_310C { void **d; int n; int cap; };
 struct It_310C { void **p; It_310C(void **q) : p(q) {} It_310C(const It_310C &o) : p(o.p) {}
