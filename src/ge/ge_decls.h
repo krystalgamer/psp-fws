@@ -144,8 +144,17 @@ typedef struct {
 
 /* saved by _sceGeQueueSuspend (1.00) */
 typedef struct {
+#if FW_VERSION == 100
     u32 intrType;  /* 0x0: HW_GE_INTERRUPT_TYPE1 */
     u32 unk4;      /* 0x4: HW_GE_UNK004 */
+#else
+    u32 unk0;      /* 0x00: HW_GE_UNK004 */
+    u32 exec;      /* 0x04: HW_GE_EXEC */
+    u32 listAddr;  /* 0x08: HW_GE_LISTADDR */
+    u32 stallAddr; /* 0x0C: HW_GE_STALLADDR */
+    u32 intrType2; /* 0x10: HW_GE_INTERRUPT_TYPE2 */
+    u32 cmd[3];    /* 0x14: saved 0xE, 0xF, 0xC commands */
+#endif
 } SceGeQueueSuspendInfo;
 
 typedef void (*SceGeCallback)(int id, void *arg);
@@ -170,6 +179,7 @@ typedef struct {
 } SceIntrHandler;
 
 extern s32 D_00003ABC;
+extern const u32 D_00002FF4[];
 extern s32 D_00004318;
 extern s32 D_00004500;
 extern M2C_UNK D_00005AC0;
@@ -205,6 +215,7 @@ s32 _sceGeQueueResume(void);
 s32 _sceGeQueueStatus(void);
 s32 _sceGeQueueSuspend(void);
 s32 _sceGeReset(void);
+void func_00000E64(void);
 void func_00001790(s32 arg0);
 void func_000017B8(s32 arg0);
 s32 func_000017E0(s32, s32, s32, s32);
