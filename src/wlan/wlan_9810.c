@@ -2296,7 +2296,185 @@ s32 func_000126AC(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000ED5C);
+/* 802.11 information element header; bit-fields: only these keep the stores of the
+   element cases from forcing a reload of len */
+typedef struct {
+    u8 id:8;
+    u8 len:8;
+} SceWlanIeHdr;
+
+/* element ids */
+enum {
+    WLAN_IE_SSID = 0,
+    WLAN_IE_RATES = 1,
+    WLAN_IE_FH = 2,
+    WLAN_IE_DS = 3,
+    WLAN_IE_CF = 4,
+    WLAN_IE_TIM = 5,
+    WLAN_IE_IBSS = 6,
+    WLAN_IE_CHALLENGE = 16,
+    WLAN_IE_EXT_RATES = 50,
+    WLAN_IE_VENDOR = 221
+};
+
+static inline u16 wlanGetLe16(u8 *p) {
+    return (p[1] << 8) | p[0];
+}
+
+/* Parse the scan result of the firmware (n entries: length, BSSID, timestamp, beacon
+   period, capability information, information elements) into descriptors; returns the
+   number of entries parsed. */
+s32 func_0000ED5C(u8 *p, s32 len, u8 n, u8 *rssi, SceWlanBssDesc *out) {
+    u16 half;
+    u16 entLen;
+    SceWlanIeHdr ie;
+    u8 rates[16];
+    u8 oui[4];
+    u8 oui2[4];
+    s32 i = 0;
+    s32 j;
+    u16 rem;
+    u8 *q;
+    SceWlanBssDesc *desc;
+    SceWlanBssDesc *cur;
+    u32 cnt;
+    s32 size;
+
+    if (n > 16)
+        return 0;
+    memset(out, 0, n * sizeof(SceWlanBssDesc));
+
+    while (len > 0 && i < n) {
+        cur = &out[i];
+        *(SceWlanBytes2 *)&entLen = *(SceWlanBytes2 *)p;
+        size = entLen;
+        if (len < size)
+            break;
+        p += 2;
+        rem = size - 6;
+
+        cur->size = sizeof(SceWlanBssDesc);
+        cur->unk38 = 0x24;
+        cur->bssid = *(SceWlanEtherAddr *)p;
+        p += 6;
+        if (rem < 12)
+            break;
+        cur->rssi = rssi[i];
+        cur->timestamp = *(SceWlanBytes8 *)p;
+        p += 8;
+        rem -= 8;
+        *(SceWlanBytes2 *)&half = *(SceWlanBytes2 *)p;
+        p += 2;
+        rem -= 2;
+        cur->beaconPeriod = half;
+        *(SceWlanBytes2 *)&half = *(SceWlanBytes2 *)p;
+        cur->cap.bits.ess = ((SceWlanCapInfo *)&half)->ess;
+        cur->cap.bits.ibss = ((SceWlanCapInfo *)&half)->ibss;
+        cur->cap.bits.cfPollable = ((SceWlanCapInfo *)&half)->cfPollable;
+        cur->cap.bits.cfPollRequest = ((SceWlanCapInfo *)&half)->cfPollRequest;
+        cur->cap.bits.privacy = ((SceWlanCapInfo *)&half)->privacy;
+        cur->cap.bits.shortPreamble = ((SceWlanCapInfo *)&half)->shortPreamble;
+        cur->cap.bits.pbcc = ((SceWlanCapInfo *)&half)->pbcc;
+        cur->cap.bits.channelAgility = ((SceWlanCapInfo *)&half)->channelAgility;
+        cur->cap.bits.shortSlotTime = ((SceWlanCapInfo *)&half)->shortSlotTime;
+        cur->cap.bits.unkB = ((SceWlanCapInfo *)&half)->unkB;
+        cur->cap.bits.dsssOfdm = ((SceWlanCapInfo *)&half)->dsssOfdm;
+        if (cur->cap.word & 2)
+            cur->bssType = 0;
+        else
+            cur->bssType = 1;
+        p += 2;
+        rem -= 2;
+
+        if (rem >= 0x79) {
+            p += rem;
+            i++;
+            len -= entLen;
+        } else {
+            /* loop entered at its test, desc set again for it, and the "next entry" step
+               written out on both paths: all needed to match */
+            desc = cur;
+            goto test;
+            do {
+                ie = *(SceWlanIeHdr *)p;
+                if (rem < ie.len) {
+                    p += rem;
+                    rem = 0;
+                    continue;
+                }
+                if (ie.len == 0) {
+                    p += rem;
+                    rem = 0;
+                    break;
+                }
+                switch (ie.id) {
+                    case WLAN_IE_SSID:
+                        memcpy(desc->ssid, p + 2, ie.len);
+                        break;
+                    case WLAN_IE_RATES:
+                        cnt = ie.len;
+                        if (cnt > 8)
+                            cnt = 8;
+                        memcpy(rates, p + 2, cnt);
+                        for (j = 0; j < ie.len; j++) {
+                            desc->rates[j].basic = (u8)~rates[j] >> 7;
+                            desc->rates[j].rate = rates[j] & 0x7F;
+                        }
+                        break;
+                    case WLAN_IE_FH:
+                        desc->freq = 16;
+                        desc->phyType = 0;
+                        desc->hopIndex = p[5];
+                        desc->hopPattern = p[4];
+                        desc->dwellTime = wlanGetLe16(p + 2);
+                        break;
+                    case WLAN_IE_DS:
+                        desc->phyType = 1;
+                        desc->freq = func_00003B60(p[2]);
+                        break;
+                    case WLAN_IE_CF:
+                        desc->cf.count = p[2];
+                        desc->cf.period = p[3];
+                        desc->cf.maxDuration = wlanGetLe16(p + 4);
+                        desc->cf.remaining = wlanGetLe16(p + 6);
+                        break;
+                    case WLAN_IE_TIM:
+                        break;
+                    case WLAN_IE_IBSS:
+                        desc->atimWindow = wlanGetLe16(p + 2);
+                        break;
+                    case WLAN_IE_CHALLENGE:
+                    case WLAN_IE_EXT_RATES:
+                        break;
+                    case WLAN_IE_VENDOR:
+                        __builtin_memcpy(oui, D_00019004, 4);
+                        __builtin_memcpy(oui2, D_0001900C, 4);
+                        if (memcmp(p + 2, oui, 4) == 0)
+                            break;
+                        if (memcmp(p + 2, oui2, 4) != 0)
+                            break;
+                        if (p[5] != 0)
+                            break;
+                        q = p + 7;
+                        desc->unk80[0] = q[0];
+                        desc->unk80[1] = q[1];
+                        desc->unk80[2] = q[2];
+                        desc->unk80[3] = q[3];
+                        desc->unk80[4] = q[4];
+                        break;
+                }
+                p += ie.len + 2;
+                rem -= ie.len + 2;
+            test:;
+            } while (rem > 2);
+            p += rem;
+            i++;
+            len -= entLen;
+            continue;
+        }
+    }
+    return i;
+}
 
 typedef struct __attribute__((packed)) {
     char mac[6];        /* 0x00 */
