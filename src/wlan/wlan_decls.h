@@ -212,7 +212,7 @@ typedef struct {
 /* scan result entry */
 typedef struct {
     u8 bssid[6];                /* 0x00 */
-    u8 unk6[2];
+    u16 len;                    /* 0x06 length of the element part of info */
     u32 flags;                  /* 0x08 bit 0: new */
     u8 *info;                   /* 0x0C */
 } SceWlanBssEnt;
@@ -597,12 +597,13 @@ struct SceWlanMac {
     SceWlanSoftc *sc;           /* 0x0C0 */
     u8 *txBuf;                  /* 0x0C4 */
     u8 *rxBuf;                  /* 0x0C8 */
-    u8 unk0CC[0xCE - 0xCC];
+    s16 unk0CC;                 /* 0x0CC */
     s16 nAddrs;                 /* 0x0CE */
     s16 txLen;                  /* 0x0D0 */
     s16 unkD2;                  /* 0x0D2 */
     SceWlanEtherAddr txDst;     /* 0x0D4 */
-    u8 unk0DA[0xE0 - 0xDA];
+    u8 unk0DA[2];
+    u32 unk0DC;                 /* 0x0DC */
     SceWlanBssEnt **bss;        /* 0x0E0 */
     u8 unk0E4[4];
 #if FW_VERSION >= 201
@@ -1203,6 +1204,7 @@ extern const SceWlanU32x4 D_00018CF0;
 extern char D_00018DE4[];
 extern const u16 D_00018FEC[8];
 extern const SceWlanKeyVal D_000190C4[5];
+extern const SceWlanU32x3 D_000190EC;
 extern const SceWlanRateTbl D_000190F8;
 #if FW_VERSION < 282
 extern SceWlanSoftc *D_000191B0;
