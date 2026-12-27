@@ -233,7 +233,11 @@ void func_00000720(void) {
     D_00001774->DestroyWidget();
     D_00001774 = NULL;
     if (D_0000177C != 0) {
+#if FW_VERSION == 100
         ((void (*)(s32)) D_0000177C)(1);
+#else
+        ((void (*)(s32)) D_0000177C)(2);
+#endif
         D_0000177C = 0;
     }
 }
@@ -253,7 +257,7 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001420);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001434);
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 271
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000076C);
 #endif
 
@@ -302,7 +306,7 @@ void func_0000076C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000076C(void) {
     paf::View *topmenu;
     TopMenuIface *iface;
@@ -311,7 +315,11 @@ void func_0000076C(void) {
     if (topmenu != NULL) {
         iface = (TopMenuIface *) topmenu->GetInterface(1);
         if (iface != NULL) {
+#if FW_VERSION == 100
             iface->unk18(0xA);
+#else
+            iface->unk18(0xC);
+#endif
         }
     }
 }

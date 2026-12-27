@@ -1523,7 +1523,7 @@ s32 scePowerSetIdleCallback(u32 slot, u32 attr, u32 dueTime, s32 (*callback)(s32
 INCLUDE_ASM("nonmatchings/power", scePowerSetIdleCallback);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 static inline u32 powerGetGp(void) {
     u32 gp;
     __asm__ __volatile__("move %0, $gp" : "=r"(gp));
@@ -1572,7 +1572,7 @@ s32 _scePowerVblankInterrupt(s32 subIntNm, void *arg) {
     powerSetGp(oldGp);
     return -1;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#elif FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerVblankInterrupt);
 #else
 INCLUDE_ASM("nonmatchings/power", func_00002C78);

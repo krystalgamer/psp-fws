@@ -1,0 +1,22 @@
+# 1.50 reboot: same words as the functions tagged in config/100/handwritten.reboot.txt (relocated fields aside)
+func_00002C2C  # mfie/mtie .word + nop padding (suspend)
+func_00002C58  # mtie .word + nop padding (resume)
+func_00002C80  # sync;nop;sync + mtie .word (resume with sync)
+func_00002CC0  # mfie .word; jr
+func_00002FDC  # word memcpy, unrolled x4 with unfilled branch delay slots, twin of sysclib func_00001DC0
+wmemset  # unrolled word fill with unfilled delay slots, same as sysclib wmemset
+func_00003ABC  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003B3C  # 3-insn head of func_00003B48: saves $ra in $t9, points $ra at the eret trampoline func_000040C4 and falls through into the cache routine; no return, not expressible in C
+func_00003B48  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003B78  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003BC4  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003CA8  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003D8C  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003E7C  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003ED8  # cache-op/mfc0 handwritten
+func_00003F0C  # 3-insn head of func_00003F18: same `move t9,ra; la ra,func_000040C4` fall-through entry; not expressible in C
+func_00003F18  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00003F58  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00004034  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00004090  # cache-op/mfc0 handwritten
+func_000040C4  # `move ra,t9; eret` trampoline

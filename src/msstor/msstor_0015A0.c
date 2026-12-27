@@ -487,7 +487,7 @@ s32 func_00001BF0(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 typedef struct {
     s32 v[6];
 } MsFatSectors;
@@ -790,7 +790,7 @@ INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_0000920C);
 INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_00009214);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 typedef struct {
     u8 v[6];
 } MsByte6;
@@ -1474,7 +1474,7 @@ bad:
     return (dev->unk8 != -1) - 1;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
     u8 st[16];
@@ -1500,7 +1500,7 @@ s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00003CA4(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
     u8 extraBuf[128];
     s32 physBlk;
@@ -1586,7 +1586,7 @@ void func_00003EA8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra);
 
 s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u8 *buf) {
@@ -1754,7 +1754,7 @@ void func_0000432C(u8 *dst, const u8 *src, s32 n) {
     }
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000047C8(SceMSstorDev *dev, void *buf);
 s32 func_000048D4(SceMSstorDev *dev, void *buf);
 
@@ -3236,7 +3236,7 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005ED0);
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev = iob->i_private->dev;
 
@@ -3555,7 +3555,7 @@ s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00006858(SceSize args, void *argp) {
     SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)argp;
     u8 intr;
@@ -3591,7 +3591,7 @@ s32 func_00006858(SceSize args, void *argp) {
         sceKernelSignalSema(ctx->sema, 1);
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006858);
 #else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00007318);

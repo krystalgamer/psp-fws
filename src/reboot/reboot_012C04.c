@@ -344,7 +344,7 @@ s32 sceSysregGpioIoDisable(s32 a0) {
     return func_00013A60(a0, 0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00013A60(u32 bit, s32 on) {
     u32 v;
 

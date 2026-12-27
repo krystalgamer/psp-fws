@@ -1,0 +1,5 @@
+# 1.50 threadman: same words as the functions tagged in config/100/handwritten.threadman.txt (relocated fields aside)
+func_00000A74  # VFPU context save: mtc0 status + raw sv.q .words
+func_00000B88  # VFPU context restore: mtc0 status + vsync/raw lv.q .words
+func_00000C98  # VFPU sync: mtc0 status + vsync/vflush/vnop .words
+func_0000DDB0  # = 1.00 func_0000A9F4: reads systimer then eret

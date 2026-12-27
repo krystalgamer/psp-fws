@@ -431,7 +431,7 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_0000A15C);
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A1A0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 typedef struct SceNetIfreq80211Info {
     char ifr_name[IFNAMSIZ];
     u8 unk10;

@@ -1949,7 +1949,7 @@ s32 regCloseCategory(SceRegIndexEntry *cat) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size) {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
     s32 freeSlots;
@@ -1989,7 +1989,7 @@ err_space:
     ret = 0x80082720;
     goto err;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/registry", func_0000236C);
 #endif
 
@@ -2054,7 +2054,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030B8);
 INCLUDE_ASM("nonmatchings/registry", func_00003194);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00002630(s32 hive, SceRegIregHeader *hdr, s32 parentIdx, s32 hashIdx, const char *name, SceRegIndexEntry **outEntry) {
     SceRegIndexEntry *entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
     s32 maxEntries = hdr->blockCount;
@@ -2116,7 +2116,7 @@ fail:
     *outEntry = NULL;
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/registry", func_00002630);
 #endif
 
@@ -2283,7 +2283,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030C0);
 INCLUDE_ASM("nonmatchings/registry", func_0000319C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 void func_00003340(SceRegIregHeader *hdr, s32 block)
 {
     s32 byteIdx = block / 8;
@@ -2488,7 +2488,7 @@ void regInitIndexEntry(SceRegIndexEntry *e) {
 INCLUDE_ASM("nonmatchings/registry", func_00003318);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000034E4(SceRegIndexEntry *cat)
 {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
@@ -2506,8 +2506,6 @@ s32 func_000034E4(SceRegIndexEntry *cat)
         return 0x80082724;
     return 0;
 }
-#elif FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/registry", func_000034E4);
 #endif
 
 #if FW_VERSION < 152

@@ -107,7 +107,7 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 /* NetBSD sys_accept(); `s` is reused for the saved spl once the socket is looked up */
 s32 sceNetInetAccept(s32 s, struct sockaddr *name, u32 *anamelen) {
     struct SceNetInetWaiter *w;
@@ -350,7 +350,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 enum uio_rw {
     UIO_READ = 0,
     UIO_WRITE = 1,
@@ -545,7 +545,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize) {
     struct uio auio;
     struct mbuf *from = NULL;
@@ -731,7 +731,7 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceNetInetGetsockopt(s32 s, s32 level, s32 name, void *val, u32 *avalsize) {
     struct SceNetInetWaiter *w;
     struct socket *so;
@@ -786,7 +786,7 @@ s32 sceNetInetGetsockopt(s32 s, s32 level, s32 name, void *val, u32 *avalsize) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceNetInetGetsockname(s32 s, struct sockaddr *asa, u32 *alen) {
     struct SceNetInetWaiter *w;
     struct socket *so;
@@ -1261,7 +1261,7 @@ void func_00007E78(struct SceNetInetWaiter *w, struct pollfd *fds, s32 n)
     poll_waiter(w, fds, n, 1);
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 _sce_pspnet_ioctl_wait(s32 s, u32 com, void *data) {
     u8 stkbuf[128];
     struct SceNetInetWaiter *w;

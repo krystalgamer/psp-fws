@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 looutput(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
     s32 s;
     struct ifqueue *ifq;
@@ -162,7 +162,7 @@ void lortrequest(s32 cmd, struct rtentry *rt) {
     }
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_0000F730(s32 req, struct rtentry *rt) {
     struct sockaddr *gate = rt->rt_gateway;
     struct llinfo_arp *la = (struct llinfo_arp *)rt->rt_llinfo;
@@ -812,7 +812,7 @@ void func_00010B98(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010874);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp);
 void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
 
@@ -1008,8 +1008,6 @@ s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
     }
     return 0;
 }
-#elif FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_control);
 #endif
 
 #if FW_VERSION >= 282
@@ -1055,7 +1053,7 @@ void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp){
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011968);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 static __inline void in_prefixlen2mask(u8 *p, s32 len){
     s32 i;
 
@@ -1214,7 +1212,7 @@ s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct i
         return 0x5F;
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0001184C);
 #endif
 

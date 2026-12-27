@@ -11,7 +11,7 @@
 INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceSircsSend(u8 *data, s32 count) {
     u32 buf[44];
     u32 outBits;
@@ -100,7 +100,7 @@ s32 func_00000294(u32 start) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000002E8(void) {
     volatile u32 *regs = (volatile u32 *)0xBE340000;
 
@@ -426,7 +426,7 @@ s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
     s32 ret = 0;
 
@@ -495,7 +495,7 @@ s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, vo
 INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000011E4(s32 baud) {
     volatile u32 tmp;
     s32 intr;
@@ -648,7 +648,7 @@ s32 func_00001590(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00001624(void) {
     volatile u32 *hw = (volatile u32 *)0xBE540000;
     u32 v;
@@ -1044,7 +1044,7 @@ s32 func_00001BC8(s32 ev) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00001C34(void) {
     s32 ret = 0;
 
