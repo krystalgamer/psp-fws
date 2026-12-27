@@ -96,7 +96,7 @@ end:
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBuffer);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceAtracSetDataAndGetID(void *buf, u32 bufSize)
 {
 	WaveFmt fmt;
@@ -132,11 +132,15 @@ s32 sceAtracSetDataAndGetID(void *buf, u32 bufSize)
 	}
 	return id;
 fail:
+#if FW_VERSION == 100
 	if ((unsigned int)id < 4 && D_000039A0[id].inUse != 0) {
 		int intr = sceKernelCpuSuspendIntr();
 		D_000039A0[id].inUse = 0;
 		sceKernelCpuResumeIntr(intr);
 	}
+#else
+	sceAtracReleaseAtracID(id);
+#endif
 	return ret;
 }
 
@@ -178,20 +182,24 @@ s32 sceAtracSetHalfwayBufferAndGetID(void *buf, u32 readSize, u32 bufSize)
 	}
 	return id;
 fail:
+#if FW_VERSION == 100
 	if ((unsigned int)id < 4 && D_000039A0[id].inUse != 0) {
 		int intr = sceKernelCpuSuspendIntr();
 		D_000039A0[id].inUse = 0;
 		sceKernelCpuResumeIntr(intr);
 	}
+#else
+	sceAtracReleaseAtracID(id);
+#endif
 	return ret;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetDataAndGetID);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBufferAndGetID);
 #endif
 
@@ -978,7 +986,7 @@ extern Guid D_000038A4;
 unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned int *a, unsigned int *c, unsigned int *d, int *e, int *f, int *g) {
     unsigned int pos = 0;
     unsigned int chunkId;
@@ -1118,9 +1126,11 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
             break;
         case 0x61746164:
             *d = chunkSize;
+#if FW_VERSION == 100
             if (ret == 1) {
                 *c = chunkSize / ((fmt->bits >> 3) * fmt->nChannels);
             }
+#endif
             if (*a != 0) {
                 return -1;
             }
@@ -1160,7 +1170,7 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001748);
 #endif
 
@@ -1179,7 +1189,7 @@ int func_00001E24(Guid *a, Guid *b)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size)
 {
 	unsigned int p = *pos;
@@ -1201,13 +1211,17 @@ unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned
 				c = 0;
 			v |= c << (i * 8);
 		}
+#if FW_VERSION == 100
 		*pos = p + size;
+#else
+		*pos = size;
+#endif
 	}
 	return v;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001E8C);
 #endif
 

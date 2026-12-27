@@ -13,7 +13,7 @@
   "sceKernelUnregisterSysEventHandler": "M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);"
  },
  "types": {
-  "SceGpio": "typedef struct {\n    u32 portMode;\n    u32 intrMode0;\n    u32 intrMode1;\n    u32 intrMode2;\n    u32 intrEnable;\n    u32 capturePort;\n    u32 portMode2;\n    u32 unk1C;\n} SceGpio;"
+  "SceGpio": "typedef struct {\n    u32 portMode;\n    u32 intrMode0;\n    u32 intrMode1;\n    u32 intrMode2;\n    u32 intrEnable;\n    u32 capturePort;\n#if FW_VERSION >= 150\n    u32 timerCapture;\n#endif\n    u32 portMode2;\n    u32 unk1C;\n} SceGpio;"
  },
  "vars": {
   "D_00000CB0": "extern s32 D_00000CB0;",

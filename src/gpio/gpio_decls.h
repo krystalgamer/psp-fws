@@ -11,6 +11,9 @@ typedef struct {
     u32 intrMode2;
     u32 intrEnable;
     u32 capturePort;
+#if FW_VERSION >= 150
+    u32 timerCapture;
+#endif
     u32 portMode2;
     u32 unk1C;
 } SceGpio;

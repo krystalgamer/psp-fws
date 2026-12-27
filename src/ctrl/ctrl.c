@@ -7,11 +7,11 @@
 #include "k1.h"
 #include "ctrl_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 sceCtrlInit(void) {
     s32 id;
 
-    memset(&D_00001D70, 0, FW_VERSION == 100 ? 0xABC : FW_VERSION == 102 ? 0xAC4 : 0xAC8);
+    memset(&D_00001D70, 0, FW_VERSION == 100 ? 0xABC : FW_VERSION == 102 ? 0xAC4 : FW_VERSION == 103 ? 0xAC8 : 0xAD0);
     D_00001D70.lx = 0x80;
     D_00001D70.ly = 0x80;
 #if FW_VERSION != 100
@@ -37,6 +37,10 @@ s32 sceCtrlInit(void) {
     D_00001D70.unkA3C = 0x10E0000;
     D_00001D70.maskApplyButtons = 0;
     D_00001D70.unkA40 = 0;
+#if FW_VERSION >= 150
+    D_00001D70.idleUnback = 0x81;
+    D_00001D70.idleBack = 0x81;
+#endif
 #endif
     sceKernelRegisterSubIntrHandler(0x1E, 0x13, func_00000294, 0);
     sceKernelEnableSubIntr(0x1E, 0x13);
@@ -100,7 +104,7 @@ s32 func_000001C0(s32 ev) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_000001C0(s32 ev) {
     switch (ev) {
     case 0x400:
@@ -135,7 +139,7 @@ s32 func_000001C0(s32 ev) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
 #endif
 
@@ -168,7 +172,7 @@ s32 func_00000294(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_00000294(void) {
     if (D_00001D70.samplingCycle == 0 && !(D_00001D70.unk14 & 1)) {
         D_00001D70.unk14 |= 1;
@@ -189,7 +193,7 @@ s32 func_00000294(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION > 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
 #endif
 
@@ -214,7 +218,7 @@ s32 func_00000334(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_00000334(void) {
     if (D_00001D70.samplingCycle != 0 && !(D_00001D70.unk14 & 1)) {
         D_00001D70.unk14 |= 1;
@@ -235,15 +239,15 @@ s32 func_00000334(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION > 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION > 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/ctrl", func_00000428);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 static inline u32 ctrlGetGp(void) {
     u32 gp;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
@@ -263,11 +267,11 @@ extern s32 func_00001270();
 s32 func_000003D4(u8 *pkt) {
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
 s32 func_00000418(u8 *pkt) {
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
     u32 cmd = pkt[0xC];
     u32 oldButtons = D_00001D70.buttons;
     u32 buttons;
@@ -279,11 +283,15 @@ s32 func_00000418(u8 *pkt) {
     u32 idleMask;
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 150
     u32 changed, held;
+#if FW_VERSION >= 150
+    s32 thresh;
+    s32 tick;
+#endif
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
     u32 oldGp;
     s32 i;
 
@@ -329,7 +337,7 @@ s32 func_00000418(u8 *pkt) {
 #if FW_VERSION == 100
     idleMask = (buttons & 0x20000) ? D_00001D70.unkA38 : D_00001D70.unkA34;
     if (diff & idleMask) {
-#else
+#elif FW_VERSION < 150
     /* 1.02: buttons that keep the unit awake when they change, and while they are held */
     if (buttons & 0x20000) {
         changed = diff & D_00001D70.unkA3C;
@@ -339,6 +347,30 @@ s32 func_00000418(u8 *pkt) {
         held = buttons & D_00001D70.unkA38;
     }
     if (changed | held) {
+#else
+    if (buttons & 0x20000) {
+        tick = diff & D_00001D70.unkA3C;
+        tick |= buttons & D_00001D70.unkA40;
+        thresh = D_00001D70.idleBack;
+    } else {
+        tick = diff & D_00001D70.unkA34;
+        tick |= buttons & D_00001D70.unkA38;
+        thresh = D_00001D70.idleUnback;
+    }
+    if (!tick && D_00001D70.samplingMode != 0) {
+        s32 dx = lx - 128;
+        s32 dy = ly - 128;
+        if (dx < 0)
+            dx = -dx;
+        if (dy < 0)
+            dy = -dy;
+        lx = dx + 1;
+        ly = dy + 1;
+        if (lx >= thresh || ly >= thresh) {
+            tick = 1;
+        }
+    }
+    if (tick) {
 #endif
         sceKernelPowerTick(0);
     }
@@ -651,7 +683,63 @@ s32 sceCtrlGetIdleCancelKey(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 sceCtrlSetIdleCancelThreshold(s32 unback, s32 back) {
+    s32 intr;
+
+    if ((u32)(unback + 1) >= 0x82 || back < -1 || back >= 0x81) {
+        return 0x800001FE;
+    }
+    if (unback == -1) {
+        unback = 0x81;
+    }
+    if (back == -1) {
+        back = 0x81;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    D_00001D70.idleUnback = unback;
+    D_00001D70.idleBack = back;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+static inline s32 ctrlK1Check(const void *p) {
+    if (!k1IsUserMode())
+        return 1;
+    return IS_USER_ADDR(p);
+}
+
+s32 sceCtrlGetIdleCancelThreshold(s32 *unback, s32 *back) {
+    u32 k1;
+    s32 intr;
+
+    k1 = shiftK1();
+    if (!ctrlK1Check(unback) || (k1IsUserMode() && (s32)back < 0)) {
+        setK1(k1);
+        return 0x80000023;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (unback != NULL) {
+        s32 v = D_00001D70.idleUnback;
+        if (v == 0x81) {
+            v = -1;
+        }
+        *unback = v;
+    }
+    if (back != NULL) {
+        s32 v = D_00001D70.idleBack;
+        if (v == 0x81) {
+            v = -1;
+        }
+        *back = v;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(k1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetIdleCancelThreshold);
 
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetIdleCancelThreshold);
@@ -713,7 +801,7 @@ s32 sceCtrlGetButtonIntercept(u32 mask) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetButtonIntercept);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 sceCtrlSetRapidFire(u32 idx, u32 uiMask, u32 uiTrigger, u32 uiTarget, u32 uiDelay, u32 uiMake, u32 uiBreak) {
     u32 k1;
     s32 intr;
@@ -726,6 +814,9 @@ s32 sceCtrlSetRapidFire(u32 idx, u32 uiMask, u32 uiTrigger, u32 uiTarget, u32 ui
     }
     k1 = shiftK1();
     if (k1IsUserMode() && ((uiMask | uiTrigger | uiTarget) & 0xFFFF0C06)) {
+#if FW_VERSION >= 150
+        setK1(k1);
+#endif
         return 0x80000023;
     }
     intr = sceKernelCpuSuspendIntr();
@@ -875,10 +966,17 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#if FW_VERSION == 150
+    D_00001D70.unkA34 = arg0;
+    D_00001D70.unkA38 = arg1;
+    D_00001D70.unkA3C = arg2;
+    D_00001D70.unkA40 = arg3;
+#else
     D_00001D70.unkA40 = arg3;
     D_00001D70.unkA34 = arg0;
     D_00001D70.unkA38 = arg1;
     D_00001D70.unkA3C = arg2;
+#endif
     return 0;
 }
 #endif
@@ -1135,7 +1233,7 @@ s32 func_00001270(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
     u32 oldK1;
     SceCtrlBuf *buf;
@@ -1219,7 +1317,7 @@ s32 func_00001298(SceCtrlData *data, s32 count, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION > 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ctrl", func_00001298);
 #endif
 

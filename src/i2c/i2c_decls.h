@@ -25,10 +25,10 @@ typedef struct {
 typedef struct {
     s32 eventFlag;
     s32 sema;
-    SceI2cDebugHandlers *unk8;
-#if FW_VERSION >= 150
-    s32 unkC_150;
+#if FW_VERSION >= 103
+    s32 pollingMode;
 #endif
+    SceI2cDebugHandlers *unk8;
     s32 unkC;
     s32 unk10;
     s32 unk14;
