@@ -1,9 +1,9 @@
 /* lang: c++ */
-/* cflags[100]: -O0 */
+/* cflags[100,102,103,150,152]: -O0 */
 #include "common.h"
 #include "common_util_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00001FB8(s32 arg0) {
     s32 sp4;
     if (arg0 != 0x101) {
@@ -15,11 +15,11 @@ s32 func_00001FB8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void *func_00001FFC(s32 arg0, u32 arg1) {
     void *sp8;
     s32 spC;
@@ -60,11 +60,11 @@ void *func_00001FFC(s32 arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_000024F8(void *arg0) {
     u32 sp4;
     u32 sp8;
@@ -82,11 +82,11 @@ void func_000024F8(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000024F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002790(s32 arg0, s32 arg1, s32 arg2) {
     s32 spC;
     s32 sp10;
@@ -99,11 +99,9 @@ void func_00002790(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00002790);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00002790);
+
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001848);
 #endif
 
@@ -117,7 +115,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00001CF8);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001F74);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileLoadIndex(s32 arg0, s32 *arg1) {
     void *sp8;
     u32 spC;
@@ -192,12 +190,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadIndex);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileGetValue(void *arg0, void *arg1, void *out) {
     void *sf;
     void *mem;
@@ -253,17 +250,17 @@ ok:
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValue);
 #endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValue);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000030C8);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00003694(void *arg0, void *arg1, void *data, u32 size) {
     void *sf;
     void *ent;
@@ -302,17 +299,17 @@ s32 func_00003694(void *arg0, void *arg1, void *data, u32 size) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00003694);
 #endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00003694);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000026A0);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00003B3C(void *arg0) {
     u32 i;
     void *sf;
@@ -352,12 +349,13 @@ s32 func_00003B3C(void *arg0) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00003B3C);
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00003B3C);
+#endif
+
+#if FW_VERSION < 152
 s32 sceSystemFileLoadAll(u32 arg0, void **arg1) {
     void *sp8;
     u32 spC;
@@ -410,7 +408,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll);
 #endif
 
@@ -418,7 +416,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll);
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00004514(void *arg0, void *arg1, s32 arg2, u32 arg3) {
     void *sp10;
     void *sp14;
@@ -465,11 +463,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004514);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceSystemFileFree(s32 arg0) {
     s32 sp4;
     s32 sp8;
@@ -495,11 +493,11 @@ s32 sceSystemFileFree(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileFree);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileInitFormatW(void **arg0) {
     void *sp4;
     s32 sp8;
@@ -524,7 +522,7 @@ s32 sceSystemFileInitFormatW(void **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileInitFormatW);
 #endif
 
@@ -532,7 +530,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileInitFormatW);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000038BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_00004C88(void *arg0, s32 *arg1) {
     u32 sp8;
     u32 spC;
@@ -558,21 +556,21 @@ void func_00004C88(void *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004C88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2) {
     sceIoWrite(*arg0, (void *) arg1, arg2);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00005278);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u32 func_000052C0(void *arg0, s32 arg1, u32 arg2) {
     void *spC;
     u32 sp10;
@@ -595,11 +593,11 @@ u32 func_000052C0(void *arg0, s32 arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000052C0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000053A4(SysWriter *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp10;
     s32 sp14;
@@ -630,11 +628,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000053A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_000054FC(SysWriter *arg0, void *arg1) {
     void *sp8;
     s32 spC;
@@ -732,11 +730,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000054FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void sceSystemFileSaveToMemW(s32 arg0, s32 arg1, s32 arg2) {
     void *sp10[2];
     s32 sp20[3];
@@ -749,11 +747,11 @@ void sceSystemFileSaveToMemW(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileSaveToMemW);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00006148(s32 arg0, s32 arg1) {
     void *sp10[2];
     u16 sp20;
@@ -764,11 +762,11 @@ void func_00006148(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006148);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileCalcSizeW(void *arg0, s32 *arg1) {
     void *sp8;
     s32 spC;
@@ -798,11 +796,11 @@ s32 sceSystemFileCalcSizeW(void *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileCalcSizeW);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006450(void *arg0, void *arg1) {
     s32 sp8;
     s32 spC;
@@ -820,7 +818,7 @@ s32 func_00006450(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006450);
 #endif
 
@@ -828,7 +826,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00006450);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_0000493C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_00006520(void *arg0) {
     if ((LE32(arg0, 0x0)) & 4) {
         return;
@@ -842,11 +840,11 @@ void func_00006520(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006520);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_000067B4(s32 arg0, void *arg1) {
     s32 sp8;
     void *spC;
@@ -856,7 +854,7 @@ void func_000067B4(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000067B4);
 #endif
 
@@ -864,18 +862,18 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_000067B4);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004B5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006828(void *arg0, s32 arg1) {
     func_00006520(arg0);
     return func_00007E40(arg1, LE32(arg0, 0x34), LE32(LE32(arg0, 0x4), 0x10), 0x10, (s32 (*)(s32, s32)) &func_000067B4);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006828);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000068F4(void *arg0, void *arg1) {
     struct Unk68F4 *sp8;
     void *spC;
@@ -885,17 +883,15 @@ void func_000068F4(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000068F4);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_000068F4);
+
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004C44);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004CD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006964(void *arg0, s32 arg1) {
     s32 sp10[2];
     sp10[0] = arg1;
@@ -904,11 +900,11 @@ s32 func_00006964(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006964);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006A68(void *arg0) {
     u32 sp4;
     s32 sp8;
@@ -925,11 +921,11 @@ s32 func_00006A68(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006A68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006CE0(void *arg0) {
     u32 sp4;
     s32 sp8;
@@ -946,7 +942,7 @@ s32 func_00006CE0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006CE0);
 #endif
 
@@ -954,7 +950,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00006CE0);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004FEC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00006F48(void *arg0) {
     u32 sp4;
     s32 sp8;
@@ -971,11 +967,11 @@ s32 func_00006F48(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006F48);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_0000719C(void *arg0, void *arg1, u32 arg2) {
     void *spC;
     s32 sp10;
@@ -1005,11 +1001,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_0000719C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileGetValuePtr(void *arg0, void *arg1, s32 *arg2) {
     void *spC;
     s32 sp10;
@@ -1039,11 +1035,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValuePtr);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileGetIndex(s32 arg0, s32 arg1, s32 *arg2) {
     s32 spC;
     s32 sp10;
@@ -1079,11 +1075,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndex);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void *func_000076C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *sp14;
     void *sp18;
@@ -1116,11 +1112,11 @@ void *func_000076C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000076C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileAddIndexW(void *arg0, s32 arg1, u32 arg2, u16 arg3, u32 arg4, s32 arg5) {
     void *sp18;
     void *sp1C;
@@ -1164,11 +1160,11 @@ s32 sceSystemFileAddIndexW(void *arg0, s32 arg1, u32 arg2, u16 arg3, u32 arg4, s
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileAddIndexW);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00008128(void *arg0, s32 arg1) {
     void *sp8;
     s32 spC;
@@ -1194,11 +1190,11 @@ s32 func_00008128(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008128);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_00008218(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 == 0) {
@@ -1226,7 +1222,7 @@ void func_00008218(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008218);
 #endif
 
@@ -1234,7 +1230,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00008218);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006290);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00008714(void *arg0) {
     void *sp4;
     s32 sp8;
@@ -1255,11 +1251,11 @@ s32 func_00008714(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008714);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 sceSystemFileGetIndexInfo(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     void *sp14;
     void *sp18;                                     /* compiler-managed */
@@ -1292,7 +1288,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndexInfo);
 #endif
 
@@ -1300,7 +1296,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndexInfo);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000064B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00008A34(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     void *sp10;
     s32 sp14;
@@ -1321,11 +1317,11 @@ s32 func_00008A34(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008A34);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00008BE0(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     void *sp10;
     s32 sp14;
@@ -1352,7 +1348,7 @@ s32 func_00008BE0(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008BE0);
 #endif
 
@@ -1378,7 +1374,7 @@ INCLUDE_RODATA("nonmatchings/common_util_o0", D_00008B40);
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_00008B48);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 char *func_00007234(char *arg0, s32 arg1) {
     switch (arg1) {
     case 0x204:
@@ -1426,11 +1422,11 @@ char *func_00007234(char *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007234);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 char *func_000074EC(char *arg0, s32 *arg1) {
     char *sp8;
     s32 spC;
@@ -1450,11 +1446,11 @@ char *func_000074EC(char *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000074EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000075BC(char *arg0, s32 *arg1) {
     s32 sp8;
     s32 spC;
@@ -1479,11 +1475,11 @@ s32 func_000075BC(char *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000075BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00007698(const char *arg0) {
     char c;
     s32 val;
@@ -1538,7 +1534,7 @@ extern "C" s32 func_00007698(const char *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007698);
 #endif
 
@@ -1546,7 +1542,7 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00007698);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00009D78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007914(s32 arg0) {
     s32 sp4;
     sp4 = sceKernelCreateVpl("sceLibSysfile", 2, 0, arg0 + 0x100, 0);
@@ -1554,11 +1550,11 @@ s32 func_00007914(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007914);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00007968(s32 arg0) {
     if (arg0 > 0) {
         sceKernelDeleteVpl(arg0);
@@ -1566,11 +1562,11 @@ void func_00007968(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007968);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void *func_000079A4(s32 arg0) {
     s32 sp4;
     s32 sp8;
@@ -1598,11 +1594,11 @@ void *func_000079A4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000079A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007A60(s32 arg0) {
     s32 sp4;
     s32 sp8;
@@ -1622,11 +1618,11 @@ s32 func_00007A60(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007A60);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u8 *func_00007AF4(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *spC;
     u8 *sp10;
@@ -1640,11 +1636,11 @@ u8 *func_00007AF4(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007AF4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u8 *func_00007B88(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *spC;
 
@@ -1656,11 +1652,11 @@ u8 *func_00007B88(u8 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007B88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007C00(s8 *arg0, s8 *arg1, s32 arg2) {
     s8 *spC;
     s8 *sp10;
@@ -1681,11 +1677,11 @@ s32 func_00007C00(s8 *arg0, s8 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007C00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 char *func_00007CD0(char *arg0, char *arg1) {
     char *sp8;
 
@@ -1696,11 +1692,11 @@ char *func_00007CD0(char *arg0, char *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007CD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007D44(char *arg0) {
     s32 sp4;
 
@@ -1712,11 +1708,11 @@ s32 func_00007D44(char *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007D44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007DA4(u8 *arg0, u8 *arg1) {
     u8 *sp8;
     u8 *spC;
@@ -1739,11 +1735,11 @@ loop_1:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007DA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00007E40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(s32, s32)) {
     s32 base;
     s32 lim;
@@ -1767,11 +1763,11 @@ s32 func_00007E40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(s32, s32))
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007E40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00007F30(s32 arg0, s32 arg1, u32 arg2) {
     u8 *spC;
     u8 *sp10;
@@ -1787,11 +1783,11 @@ void func_00007F30(s32 arg0, s32 arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007F30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008034(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
     u32 sp10;
     s32 sp14;
@@ -1814,11 +1810,11 @@ void func_00008034(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00008034);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000081A4(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
     s32 sp10;
     s32 sp14;
@@ -1858,6 +1854,6 @@ void func_000081A4(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000081A4);
 #endif
