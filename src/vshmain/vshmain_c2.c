@@ -727,7 +727,76 @@ void func_0000B560(Unk_D_0003089C *m) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
 #endif
 
+#if FW_VERSION == 100
+typedef VListIter (*VListEraseFn)(VList *, VListIter);
+/* timer callback: takes the disc's entries out of the bar and the item lists.
+   begin() goes through the parameter, everything else through its copy: reproduces the original source */
+extern "C" void func_0000B860(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
+    VListIter it(0);
+    Unk_D_0003089C *mgr = m;
+    s32 flags = mgr->disc.unk4;
+    if (flags & 0x20) {
+        mgr->xmbar->DeleteItem(2, func_00016208(mgr, 0xB, 2), 0.0f);
+        it = m->lists[2].begin();
+        while (it != mgr->lists[2].end()) {
+            if (*(s32 *)(*it) == 0xB) {
+                ((VListEraseFn)func_0000F22C)(&mgr->lists[2], it);
+                break;
+            }
+            it++;
+        }
+    }
+    if (flags & 0x40) {
+        mgr->xmbar->DeleteItem(3, func_00016208(mgr, 0xE, 3), 0.0f);
+        it = m->lists[3].begin();
+        while (it != mgr->lists[3].end()) {
+            if (*(s32 *)(*it) == 0xE) {
+                ((VListEraseFn)func_0000F22C)(&mgr->lists[3], it);
+                break;
+            }
+            it++;
+        }
+    }
+    if (flags & 0x10) {
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x12, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if (*(s32 *)(*it) == 0x12) {
+                ((VListEraseFn)func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if (*(s32 *)(*it) == 0x14) {
+                ((VListEraseFn)func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    } else {
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if (*(s32 *)(*it) == 0x14) {
+                ((VListEraseFn)func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    }
+    func_0000DC28(mgr, &mgr->disc);
+    func_0000DD94(mgr);
+    if (mgr->unk54 != 0) {
+        (*(paf::PhXmList **)((u8 *)mgr->xmbar->columns + (mgr->xmbar->curList << 2)))->BlinkStart(80.0f);
+    }
+    mgr->unkBC->unk2C(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
+#endif
 
 #if FW_VERSION == 100
 extern VmBarItem D_0001A130[];
@@ -786,7 +855,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);
 #endif
 
 #if FW_VERSION == 100
-typedef VListIter (*VListEraseFn)(VList *, VListIter);
 struct SubBC_BEB0 {
     u8 pad[0x2C];
     void (*fn2C)(s32);
