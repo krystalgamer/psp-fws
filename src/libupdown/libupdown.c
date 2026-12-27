@@ -929,7 +929,123 @@ check_abort:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libupdown", func_000011D8);
+#if FW_VERSION >= 150
+s32 func_00001DBC(u32 *out);
+#else
+s32 func_00001DB8(u32 *out);
+#endif
+
+s32 func_000011D8(u32 *sizeOut, s32 *errOut) {
+    s32 statusCode = 0;
+    u64 contentLen;
+    UpdNode *node = D_000030C4;
+    s32 ret = 0;
+
+    *errOut = 0;
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+        goto check_abort;
+    }
+    if (D_000030B8 != 0) {
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+    }
+    if (D_000030B4 != 0) {
+        sceHttpDeleteConnection(D_000030B4);
+        D_000030B4 = 0;
+    }
+    while (node != NULL) {
+        ret = sceHttpCreateConnectionWithURL(D_000030A0, node->url, 0);
+        if (ret < 0) {
+            node = node->next;
+            continue;
+        }
+        D_000030B4 = ret;
+        ret = sceHttpSetConnectTimeOut(D_000030B4, node->timeout * 1000000);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpCreateRequestWithURL(D_000030B4, 2, node->url, 0ULL);
+        if (ret < 0) {
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        D_000030B8 = ret;
+#if FW_VERSION >= 150
+        sceHttpDeleteHeader(D_000030B8, D_00003310);
+        sceHttpDeleteHeader(D_000030B8, D_00003320);
+#else
+        sceHttpDeleteHeader(D_000030B8, D_000032D0);
+        sceHttpDeleteHeader(D_000030B8, D_000032E0);
+#endif
+        ret = sceHttpSendRequest(D_000030B8, NULL, 0);
+        if (ret < 0) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetStatusCode(D_000030B8, &statusCode);
+        if (ret < 0 || statusCode != 200) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+            node = node->next;
+            continue;
+        }
+        ret = sceHttpGetContentLength(D_000030B8, &contentLen);
+        if (ret < 0 || contentLen > 0xFFFFFFFFULL) {
+            sceHttpDeleteRequest(D_000030B8);
+            sceHttpDeleteConnection(D_000030B4);
+            D_000030B8 = 0;
+            D_000030B4 = 0;
+#if FW_VERSION >= 150
+            ret = func_00001DBC((u32 *)&contentLen);
+#else
+            ret = func_00001DB8((u32 *)&contentLen);
+#endif
+            if (ret < 0) {
+                continue;
+            }
+        }
+        D_00003CDC = node;
+        *sizeOut = (u32)contentLen;
+        sceHttpDeleteRequest(D_000030B8);
+        D_000030B8 = 0;
+        break;
+    }
+    if (node == NULL) {
+        *errOut = ret;
+        if (ret == (s32)0x80431063) {
+            if (D_000030B8 != 0) {
+                ret = sceHttpGetNetworkErrno(D_000030B8, errOut);
+                if (ret == 0) {
+                    *errOut |= 0x10000000;
+                }
+            }
+        }
+        ret = (s32)0x805F0007;
+    }
+check_abort:
+    if (D_000030A8 == 1) {
+        ret = (s32)0x805F0009;
+    }
+    if (D_00003CD0 < 0) {
+        ret = D_00003CD0;
+        *errOut = D_00003CD4;
+        D_00003CD0 = 0;
+        D_00003CD4 = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -1143,9 +1259,113 @@ INCLUDE_RODATA("nonmatchings/libupdown", D_000032D0);
 
 INCLUDE_RODATA("nonmatchings/libupdown", D_000032E0);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
-
 extern const char *D_00003878;
+
+void func_000018B4(void) {
+    if (D_000030D0 != NULL) {
+        D_00003878 = D_000030D0;
+        return;
+    }
+
+    switch ((s8)D_000037B8) {
+    case 1:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fu02.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fu01.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        break;
+    case 2:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fe02.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fe01.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        break;
+    case 3:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        break;
+    case 4:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        break;
+    case 5:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        break;
+    case 6:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        break;
+    case 7:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        break;
+    case 8:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        break;
+    case 9:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        break;
+    case 10:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        break;
+    case 11:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        break;
+    case 12:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        break;
+    case 13:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        break;
+    case 14:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        break;
+    case 15:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        break;
+    case 0xF6:
+        D_00003878 = "http://update-image-guid.fibre.asdfjkl.org/update/jp/psp-updatelist.txt";
+        break;
+    default:
+        D_00003878 = "http://fj01.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    }
+}
 
 s32 func_00001B4C(s32 *contentLen, s32 *errOut) {
     s32 ret;
@@ -1336,7 +1556,117 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000018D8);
 #endif
 
 #if FW_VERSION == 150
+#if FW_VERSION == 150
+extern const char *D_00003878;
+
+void func_000018B4(void) {
+    if (D_000030D0 != NULL) {
+        D_00003878 = D_000030D0;
+        return;
+    }
+
+    switch ((s8)D_000037B8) {
+    case 1:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fu02.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fu01.psp.update.playstation.org/update/us/psp-updatelist.txt";
+        break;
+    case 2:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fe02.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fe01.psp.update.playstation.org/update/eu/psp-updatelist.txt";
+        break;
+    case 3:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01a.psp.update.playstation.org/update/oa/psp-updatelist.txt";
+        break;
+    case 4:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01b.psp.update.playstation.org/update/ob/psp-updatelist.txt";
+        break;
+    case 5:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01c.psp.update.playstation.org/update/oc/psp-updatelist.txt";
+        break;
+    case 6:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01d.psp.update.playstation.org/update/od/psp-updatelist.txt";
+        break;
+    case 7:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01e.psp.update.playstation.org/update/oe/psp-updatelist.txt";
+        break;
+    case 8:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01f.psp.update.playstation.org/update/of/psp-updatelist.txt";
+        break;
+    case 9:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01g.psp.update.playstation.org/update/og/psp-updatelist.txt";
+        break;
+    case 10:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01h.psp.update.playstation.org/update/oh/psp-updatelist.txt";
+        break;
+    case 11:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01i.psp.update.playstation.org/update/oi/psp-updatelist.txt";
+        break;
+    case 12:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01j.psp.update.playstation.org/update/oj/psp-updatelist.txt";
+        break;
+    case 13:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01k.psp.update.playstation.org/update/ok/psp-updatelist.txt";
+        break;
+    case 14:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01l.psp.update.playstation.org/update/ol/psp-updatelist.txt";
+        break;
+    case 15:
+        if (D_00003854 == 1)
+            D_00003878 = "http://fo02m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        else
+            D_00003878 = "http://fo01m.psp.update.playstation.org/update/om/psp-updatelist.txt";
+        break;
+    case 0xF6:
+        D_00003878 = "http://update-image-guid.fibre.asdfjkl.org/update/jp/psp-updatelist.txt";
+        break;
+    default:
+        D_00003878 = "http://fj01.psp.update.playstation.org/update/jp/psp-updatelist.txt";
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000018B4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
