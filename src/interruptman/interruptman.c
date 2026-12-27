@@ -94,7 +94,94 @@ INCLUDE_RODATA("nonmatchings/interruptman", D_00004124);
 INCLUDE_RODATA("nonmatchings/interruptman", D_00004130);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 151 || FW_VERSION == 152
+static inline s32 createIntrHeap(void) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceKernelCreateHeap(1, 0x100, 1, "interruptman_heap");
+    var_v1 = temp_v0;
+    if (temp_v0 > 0) {
+        g_intrInfo.heapId = var_v1;
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+
+static inline Interrupt **allocSubIntrs(s32 num) {
+    Interrupt **ptrs;
+    Interrupt *subs;
+    s32 i;
+
+    ptrs = sceKernelAllocHeapMemory(g_intrInfo.heapId, num * 60);
+    if (ptrs != NULL) {
+        mymemset(ptrs, 0, num * 60);
+        subs = (Interrupt *)&ptrs[num];
+        for (i = 0; i < num; i++)
+            ptrs[i] = &subs[i];
+    }
+    return ptrs;
+}
+
+s32 sceKernelRegisterIntrHandler(u32 intrNum, s32 arg1, void *func, void *arg, SceIntrHandler *handler) {
+    s32 ret = 0;
+    s32 oldIntr;
+    Interrupt *intr;
+    SceModule *mod;
+
+    if (sceKernelIsIntrContext() != 0)
+        return 0x80020064;
+    if (intrNum >= 67)
+        return 0x80020065;
+    if (handler != NULL && handler->size != 12)
+        return 0x8002006B;
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (handler != NULL && handler->numSubIntrs > 0 && g_intrInfo.heapId == 0) {
+        ret = createIntrHeap();
+        if (ret != 0)
+            goto end;
+    }
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->handler != 0) {
+        ret = 0x80020067;
+    } else if ((s32)func >= 0) {
+        ret = 0x80020065;
+    } else {
+        intr->subIntrs = NULL;
+        intr->cb = NULL;
+        if (handler != NULL && handler->numSubIntrs > 0) {
+            intr->subIntrs = allocSubIntrs(handler->numSubIntrs);
+            if (intr->subIntrs == NULL)
+                ret = 0x80020190;
+            else
+                intr->cb = handler->cb;
+        }
+        if (ret != 0)
+            goto end;
+        sceKernelSuspendIntr(intrNum, 0);
+        if (arg1 == 0)
+            arg1 = ret;
+        else
+            arg1 = 2;
+        intr->handler = (s32)func | arg1;
+        mod = sceKernelFindModuleByAddress((u32)func);
+        intr->gp = (mod != NULL) ? mod->gpValue : 0;
+        intr->arg = arg;
+        intr->numSubIntrs = 0;
+        if (handler != NULL)
+            intr->numSubIntrs = handler->numSubIntrs;
+        intr->noLogging = 0;
+        intr->isSubIntr = 0;
+        if ((s32)intrNum < 64)
+            intr->level = 3;
+        else
+            intr->level = 0;
+    }
+end:
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
+#elif FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterIntrHandler);
 #endif
 
@@ -276,7 +363,48 @@ void ReleaseContextHooks(void) {
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterDebuggerIntrHandler);
 
+#if FW_VERSION == 151 || FW_VERSION == 152
+s32 sceKernelReleaseDebuggerIntrHandler(u32 intrNum, s32 subIntrNum)
+{
+    Interrupt *intr;
+    s32 ret = 0;
+    s32 oldIntr;
+    s32 h;
+
+    if (intrNum >= 64)
+        return 0x80020065;
+    oldIntr = sceKernelCpuSuspendIntr();
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->numSubIntrs != 0) {
+        if (subIntrNum >= 0 && subIntrNum < (s32)intr->numSubIntrs) {
+            intr = intr->subIntrs[subIntrNum];
+        } else {
+            ret = (subIntrNum != -1) ? 0x80020065 : 0x80020067;
+            goto end;
+        }
+    } else if (subIntrNum != -1) {
+        ret = 0x80020065;
+        goto end;
+    }
+    h = intr->handler;
+    if (h == 0 || h == 3) {
+        ret = 0x80020068;
+    } else if ((h & 3) == 3) {
+        ret = 0x80020068;
+    } else {
+        if (subIntrNum == -1)
+            sceKernelSuspendIntr(intrNum, 0);
+        else
+            sceKernelSuspendSubIntr(intrNum, subIntrNum, 0);
+        intr->handler = 0;
+    }
+end:
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseDebuggerIntrHandler);
+#endif
 
 #if FW_VERSION < 201
 s32 sceKernelCallSubIntrHandler(s32 intrNum, s32 subIntrNum, s32 arg1, s32 arg2) {
