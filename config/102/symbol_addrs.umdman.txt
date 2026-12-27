@@ -450,3 +450,4 @@ sceUmdExecGetErrorLogCmd = 0x000089A8; // type:func
 sceUmdExecSetCDSpeedCmd = 0x00008BE4; // type:func
 sceUmdExecSetStreamingCmd = 0x00008D84; // type:func
 sceUmdExecAdjustDataCmd = 0x00008F4C; // type:func
+sceUmdManGetDiscInfo4VSH = 0x00001144; // type:func

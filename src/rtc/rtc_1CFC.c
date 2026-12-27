@@ -14,7 +14,7 @@
 /* 2.70+: nonzero if the caller is a user and p is a kernel address */
 #define K1_BAD_ADDR(p) ((-k1IsUserMode() & (u32)(p)) >> 31)
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     u64 tick;
     u32 oldK1 = shiftK1();
@@ -663,7 +663,7 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_000044F4[];
 extern const char D_0000450C[];
 

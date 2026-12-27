@@ -69,7 +69,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateServe
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadReplySession);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000368);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadSend);
 #endif
 
 #if FW_VERSION == 103
@@ -527,9 +527,9 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadGetServerLi
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000E40);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRequestSession);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000FC4);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRecv);
 #endif
 
 #if FW_VERSION >= 150
@@ -601,7 +601,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001818);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -794,7 +794,7 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00001144);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo4VSH);
 
 s32 func_0000124C(SceSize args, void *argp)
 {
@@ -8475,7 +8475,7 @@ void sceUmdManSPKInitConfiguration(void) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B128);
 
-s32 func_0000B2C4(void) {
+s32 func_00009FC4(void) {
     return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
 }
 #endif

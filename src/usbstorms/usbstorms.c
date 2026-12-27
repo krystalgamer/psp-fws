@@ -628,7 +628,7 @@ s32 func_00000700(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000008E4(void) {
+s32 module_start(void) {
     s32 var_v1;
 
     memset(&D_00002D20, 0, 0x60);
@@ -640,7 +640,7 @@ s32 func_000008E4(void) {
     return var_v1;
 }
 
-s32 func_00000944(void) {
+s32 module_stop(void) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -1280,7 +1280,7 @@ s32 func_00001B54(u8 *cdb) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001C8C);
+INCLUDE_ASM("nonmatchings/usbstorms", func_00002138);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

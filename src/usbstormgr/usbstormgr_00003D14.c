@@ -1,11 +1,11 @@
-/* cflags[100]: -Os */
+/* cflags[100,102,103]: -Os */
 /* cflags: -Os -fno-sched-interblock */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00003D14(u32 p)
 {
 	s32 ret = 0;
@@ -33,6 +33,7 @@ out:
 	return ret;
 }
 
+#if FW_VERSION == 100
 s32 func_00003D88(s32 a0, u8 *seq, u8 *pool, void *a3){
     u32 mac[2];
     u32 flags = 0;
@@ -144,6 +145,9 @@ ok:
 done:
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
+#endif
 
 s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n) {
     u64 kc;
@@ -410,6 +414,7 @@ done:
     return ret;
 }
 
+#if FW_VERSION == 100
 s32 func_000047EC(s32 ms, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 icv[4];
@@ -448,6 +453,9 @@ unlock:
 out:
 	return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_000047EC);
+#endif
 
 s32 func_00004984(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 {

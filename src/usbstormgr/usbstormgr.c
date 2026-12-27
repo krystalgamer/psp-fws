@@ -2072,11 +2072,11 @@ void func_00003B58(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003B84);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00003C78(void)
 {
     u8 buf[16];
@@ -2093,7 +2093,7 @@ s32 func_00003C78(void)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003C78);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 module_start(void)
 {
     memset(&D_00004B00, 0, 0x68);
@@ -2107,7 +2107,7 @@ s32 module_start(void)
 INCLUDE_ASM("nonmatchings/usbstormgr", module_start);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 module_stop(void)
 {
     if (sceUsbstor_internal_2CAFEFF1(D_00005130) < 0)
@@ -2120,7 +2120,7 @@ s32 module_stop(void)
 INCLUDE_ASM("nonmatchings/usbstormgr", module_stop);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D14);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D88);
@@ -2128,7 +2128,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D88);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000040A0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00004220(s32 a0, u8 *a1, u8 *buf, s32 len, s32 kicv, s32 rnd)
 {
     s32 kr;
@@ -2170,7 +2170,7 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004220);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004338);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004554);

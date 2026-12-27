@@ -240,7 +240,7 @@ s32 module_start(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00000FF4(void) {
+s32 module_reboot_before(void) {
     D_00004600.unk30 = 1;
     if (sceSysconCmdSync(0, 1) != 0) {
         Kprintf("Syscon Cmd remained\n");
@@ -298,7 +298,7 @@ s32 func_00001120(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/syscon", func_00001144);
+INCLUDE_ASM("nonmatchings/syscon", sceSysconResume);
 #endif
 
 #if FW_VERSION >= 350

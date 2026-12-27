@@ -693,7 +693,7 @@ INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlTachyonVoltage);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon_1A08", func_00002CF4);
+INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 #endif
 
 #if FW_VERSION == 100

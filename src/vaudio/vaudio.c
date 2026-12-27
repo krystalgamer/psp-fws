@@ -183,7 +183,7 @@ INCLUDE_RODATA("nonmatchings/vaudio", D_0000102C);
 INCLUDE_RODATA("nonmatchings/vaudio", D_00000D9C);
 
 #if FW_VERSION == 102
-s32 func_000004A4(void) {
+s32 sceVaudioInit(void) {
     s32 ret;
     s32 err;
 
@@ -206,7 +206,7 @@ s32 func_000004A4(void) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_000004A4(void) {
+s32 sceVaudioInit(void) {
     s32 ret;
     s32 err;
 
@@ -314,7 +314,7 @@ s32 sceVaudio_driver_DCC18F25(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-const char *func_00000584(u32 type) {
+const char *sceVaudioGetEffectString(u32 type) {
     const char *s = NULL;
 
     switch (type) {

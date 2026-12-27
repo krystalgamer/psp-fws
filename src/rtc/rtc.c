@@ -1025,7 +1025,7 @@ s32 sceRtcGetDayOfWeek(s32 arg0, s32 arg1, s32 arg2) {
     return (((var_a4 + ((s32) (var_a4 + ((u32) (var_a4 >> 0x1F) >> 0x1E)) >> 2)) - (var_a4 / 100)) + (var_a4 / 400) + (((var_a3 * 0xD) + 8) / 5) + arg2) % 7;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
     u32 oldK1 = shiftK1Noreorder();
     u16 date;
@@ -1080,7 +1080,7 @@ s32 func_00001E10(pspTime *date, s64 time) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     u64 tick;
     u32 oldK1 = shiftK1();
@@ -1106,7 +1106,7 @@ s32 sceRtcSetTime_t(pspTime *date, u32 time) {
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime_t);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
     u32 oldK1 = shiftK1();
 
@@ -1134,7 +1134,7 @@ s32 sceRtcTickAddTicks(u64 *destTick, const u64 *srcTick, s64 numTicks) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 s32 sceRtcTickAddMicroseconds(u64 *destTick, const u64 *srcTick, s64 num) {
     return sceRtcTickAddTicks(destTick, srcTick, num);
 }
@@ -1284,7 +1284,7 @@ INCLUDE_RODATA("nonmatchings/rtc", D_000045C0_v300);
 INCLUDE_ASM("nonmatchings/rtc", func_00003038);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 300
+#if FW_VERSION >= 150 && FW_VERSION < 300
 s32 func_000030C4(const s8 *s) {
     s32 ret;
 
@@ -1371,7 +1371,7 @@ s32 func_00003188(const char *s) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 s32 parseDigits2(const char *s) {
     s8 c0 = s[0];
     s8 c1 = s[1];
@@ -1395,7 +1395,7 @@ s32 parseDigits4(const char *s) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_00003374(char *buf, const u64 *srcTick) {
     pspTime t;
     u64 tick;
@@ -1434,7 +1434,7 @@ s32 func_00003374(char *buf, const u64 *srcTick) {
 INCLUDE_ASM("nonmatchings/rtc", func_00003374);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_00002D34(char *buf, const u64 *srcTick) {
     pspTime t;
     u64 tick;
@@ -1486,7 +1486,7 @@ s32 func_00002D34(char *buf, const u64 *srcTick) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC2822);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC3339);
@@ -1509,7 +1509,7 @@ char *formatDigits4(char *buf, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1539,7 +1539,7 @@ s32 sceRtcFormatRFC2822LocalTime(char *pszDateTime, const u64 *pUtc) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
     s32 ret;
     u32 oldK1 = shiftK1();
@@ -1569,11 +1569,11 @@ s32 sceRtcFormatRFC3339LocalTime(char *pszDateTime, const u64 *pUtc) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/rtc", getTimeOfDayHandler);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 registerFunctions(void) {
     return sceKernelRegisterLibcRtcFunc(clockHandler, timeHandler, getTimeOfDayHandler);
 }
@@ -1585,7 +1585,7 @@ s32 registerFunctions(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 u32 clockHandler(void) {
     u64 tick;
 
@@ -1612,13 +1612,13 @@ u32 timeHandler(u32 *t) {
 INCLUDE_RODATA("nonmatchings/rtc", D_00004614);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 300
+#if FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/rtc", D_000044D4);
 
 INCLUDE_RODATA("nonmatchings/rtc", g_daysInMonth);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/rtc", D_000044F4);
 
 INCLUDE_RODATA("nonmatchings/rtc", D_0000450C);
