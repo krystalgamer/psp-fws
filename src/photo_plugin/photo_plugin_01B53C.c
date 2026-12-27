@@ -10,15 +10,6 @@ extern const char D_00023F48[];
 extern const char D_00023F4C[];
 extern const char D_00023F50[];
 
-static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
-    Str_0000389C r(a);
-    return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
-}
-
-static inline Str_0000389C strAdd1AEE8(const Str_0000389C &a, const Str_0000389C &b) {
-    return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
-}
-
 static inline Str_0000389C phSubStr(const Str_0000389C &s, s32 pos, s32 n) {
     return PhSub(&s, pos, n);
 }
@@ -49,7 +40,7 @@ void Dir1AEE8::Scan() {
     if ((dfd = sceIoDopen(Str_0000389C(path).buf)) >= 0) {
         while (sceIoDread(dfd, pd) > 0) {
             const char *dname = pd->d_name;
-            Str_0000389C full = strAdd1AEE8(Str_0000389C(path) + D_00024E80, Str_0000389C(dname));
+            Str_0000389C full = PhStrCat(Str_0000389C(path) + D_00024E80, Str_0000389C(dname));
             st = pd->d_stat;
             if (self->unk38 != 0 && Job_isCanceled(self->unk38) != 0) {
                 sceIoDclose(dfd);

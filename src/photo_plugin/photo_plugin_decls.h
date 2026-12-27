@@ -1222,6 +1222,7 @@ public:
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); 16-bit chars, the VWStr layout; its D1 is out of line */
 extern char PRX_ZERO;
+extern u16 PRX_ZERO_W;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -1233,17 +1234,22 @@ public:
     VWStr &Assign(const u16 *s);
 };
 
+/* its allocator (a type of its own: its default-argument temporaries have a frame slot of their own) */
+class VWAlloc {
+public:
+    ~VWAlloc() {}
+};
 class Str_000038CC : public VWStr {
 public:
     struct NoInit {};
-    VAlloc alloc;               /* (12 bytes in all) */
+    VWAlloc alloc;              /* (12 bytes in all) */
     Str_000038CC(NoInit) {}
-    Str_000038CC(const VAlloc &a = VAlloc()) : alloc(a) {
-        buf = (u16 *) &PRX_ZERO;
+    Str_000038CC(const VWAlloc &a = VWAlloc()) : alloc(a) {
+        buf = (u16 *) &PRX_ZERO_W;
         len = 0;
     }
-    Str_000038CC(const u16 *s, const VAlloc &a = VAlloc()) {
-        buf = (u16 *) &PRX_ZERO;
+    Str_000038CC(const u16 *s, const VWAlloc &a = VWAlloc()) {
+        buf = (u16 *) &PRX_ZERO_W;
         len = 0;
         Assign(s);
     }
@@ -2700,6 +2706,22 @@ static inline bool PhStrEq(const char *a, const char *b) {
     }
     return r;
 }
+s32 sce_paf_private_strlen(s32);
+extern "C++" {
+static inline bool operator==(const Str_0000389C &a, const char *b) {
+    return PhStrEq(a.buf, b);
+}
+static inline bool operator!=(const Str_0000389C &a, const char *b) {
+    return !(a == b);
+}
+static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
+    Str_0000389C r(a);
+    return *(Str_0000389C *) &r.Append(b, sce_paf_private_strlen((s32) b));
+}
+static inline Str_0000389C PhStrCat(const Str_0000389C &a, const Str_0000389C &b) {
+    return *(Str_0000389C *) &Str_0000389C(a).Append(b.buf, b.len);
+}
+}
 /* the image kind of a path by its extension (2 JPG, 1 PNG, 3 BMP, 0 other) */
 s32 func_000186EC(Str_0000389C path);
 #endif
@@ -2975,10 +2997,38 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an object with an item list at +0xC (real class unknown) */
+/* a photo's folder (vtable slots 4 and 11; real class unknown) */
+class PhPhotoFolder {
+public:
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual s32 v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    virtual s32 v2C();
+};
+/* the file of a photo */
+class PhPhotoFile {
+public:
+    virtual void v00(); virtual void v04();
+    virtual Str_0000389C GetPath(); /* +0x08 */
+};
+/* a photo as its information page sees it (real class unknown) */
+class PhPhoto {
+public:
+    virtual void v00(); virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
+    virtual void v0C(); virtual void v10();
+    virtual s32 GetKind();          /* +0x14 */
+    virtual u32 GetFileSize();      /* +0x18 */
+    virtual Str_0000389C GetInfo(s32 id); /* +0x1C: an information text (1: a date), "" if there is none */
+    virtual void v20();
+    virtual PhPhotoFile *GetFile(); /* +0x24 */
+    u8 unk4[0xC];
+    PhPhotoFolder *folder;          /* +0x10 */
+};
+/* the photo information page (real class unknown) */
 struct PhInfoOwner {
     u8 unk0[0xC];
-    PhItemList *items;
+    PhPhoto *photo;
 };
 #endif
 
@@ -4254,8 +4304,12 @@ void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1);
 s32 func_00009C30(void);
 s32 func_00009C34(s32, s32);
 void func_00009C88(void);
-void func_00009CB8(s32 a, s32 b);
-void func_00009CDC(s32 a, s32 b);
+#ifdef __cplusplus
+void func_00009CB8(s32 a, PhInfoOwner *obj);
+#endif
+#ifdef __cplusplus
+void func_00009CDC(PhInfoOwner *obj, s32 mode);
+#endif
 void func_00009DB4(struct Unk_func_00009DB4_0 *arg0);
 void func_00009DF4(struct Unk_func_00009DF4_0 *arg0);
 s32 func_00009E34(void);
@@ -4490,7 +4544,7 @@ void func_00010864(PhotoObj *arg0);
 #ifdef __cplusplus
 #endif
 #ifdef __cplusplus
-VWStrC func_00010AAC(u32 bytes);
+Str_000038CC func_00010AAC(u32 bytes);
 #endif
 void func_00010ADC(void);
 M2C_UNK func_00010AF8(...);
