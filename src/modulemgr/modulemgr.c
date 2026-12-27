@@ -1977,7 +1977,7 @@ s32 ReadFile(SceUID fd, void *buf, SceSize size) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_000013F4(SceModuleMgrParam *param) {
     SceModule *mod = param->pMod;
     SceLoadCoreExecFileInfo *exec;
@@ -2111,8 +2111,10 @@ s32 func_000013F4(SceModuleMgrParam *param) {
     default:
 #if FW_VERSION == 100
         Kprintf(D_00006D34, D_00006D64, "LoadModule", 0x561);
-#else
+#elif FW_VERSION == 102
         Kprintf(D_00006D34, D_00006D64, "LoadModule", 0x57B);
+#else
+        Kprintf(D_00006D34, D_00006D64, "LoadModule", 0x57F);
 #endif
         sceKernelAssert(0, 0);
         return 0x80020148;
@@ -2160,11 +2162,7 @@ s32 func_000013F4(SceModuleMgrParam *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000013F4);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void sceKernelIcacheInvalidateAll(void);
 s32 func_00000718();
 
@@ -2223,6 +2221,20 @@ s32 func_00001994(SceModuleMgrParam *param) {
                 mod->mpIdData = exec->partitionId;
                 exec->isCompressed = 1;
                 exec->decompressionMemId = blk;
+#if FW_VERSION == 103
+            } else if (exec->elfType == 3) {
+                blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrElfBody", 2, size, (void *)exec->topAddr);
+                if (blk < 0) {
+                    Kprintf(D_00006E3C, "RelocateModule", blk);
+                    return blk;
+                }
+                exec->topAddr = (u32)sceKernelGetBlockHeadAddr(blk);
+                mod->memId = blk;
+                mod->mpIdText = exec->partitionId;
+                mod->mpIdData = exec->partitionId;
+                exec->isCompressed = 1;
+                exec->decompressionMemId = blk;
+#endif
             }
         }
         exec->modeAttribute = 0;
@@ -2254,11 +2266,7 @@ s32 func_00001994(SceModuleMgrParam *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001994);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
     s32 status;
 
@@ -2270,6 +2278,9 @@ s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, v
     status = func_00000E7C(modParams, mod);
     if (status < 0) {
         Kprintf("modulemgr.c:%s:prologue_module failed: 0x%08x\n", "StartModule", status);
+#if FW_VERSION == 103
+        mod->status = (mod->status & ~0xF) | 3;
+#endif
         return status;
     }
     sceKernelDcacheWritebackAll();
@@ -2298,10 +2309,6 @@ s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, v
     }
     return status;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", StartModule);
 #endif
 
 #if FW_VERSION == 100
@@ -2346,7 +2353,7 @@ s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, v
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00001D78(SceModuleMgrParam *modParams, SceModule *mod, s32 mode, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus) {
     SceKernelThreadOptParam opt;
     s32 ret = 0;
@@ -2356,8 +2363,14 @@ s32 func_00001D78(SceModuleMgrParam *modParams, SceModule *mod, s32 mode, SceUID
     __asm__ volatile("move %0, $28" : "=r"(gp));
     switch ((u32)(mod->status & 0xF)) {
     case 2:
+#if FW_VERSION == 103
+    case 3:
+        Kprintf("modulemgr.c:%s:Module not started\n", "StopModule");
+        return 0x80020134;
+#else
         Kprintf("modulemgr.c:%s:Module not started\n", "StopModule");
         return 0x80020001;
+#endif
     case 5:
         break;
     case 6:
@@ -2457,10 +2470,6 @@ s32 func_00001D78(SceModuleMgrParam *modParams, SceModule *mod, s32 mode, SceUID
     mod->status = ((mod->status >> 4) << 4) | 7;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001D78);
 #endif
 
 #if FW_VERSION == 102
@@ -2901,7 +2910,86 @@ s32 LoadDeviceCheck(SceUID fd, s32 apiType) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000293C);
+s32 func_0000293C(SceUID fd, s32 apiType) {
+    s32 ret;
+
+    switch (apiType) {
+    case 0:
+        break;
+    case 0x10:
+        if (!k1IsUserMode()) {
+            break;
+        }
+        ret = sceIoIoctl(fd, 0x8001, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:WARNING: %s(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", "SCE_IOCTL_PERMIT_LOADMODULE", 0x8001, ret, 0x10);
+            return 0x80020146;
+        }
+        break;
+    case 0x11:
+        ret = sceIoIoctl(fd, 0x8002, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:WARNING: %s(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", "SCE_IOCTL_PERMIT_LOADMODULE_MS", 0x8002, ret, 0x11);
+            return 0x80020146;
+        }
+        break;
+    case 0x20:
+        ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8003, ret, 0x20);
+            return 0x80020146;
+        }
+        break;
+    case 0x30:
+    case 0x50:
+    case 0x100:
+        break;
+    case 0x110:
+        ret = sceIoIoctl(fd, 0x8010, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:IOCTL_PERMIT(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8010, ret, 0x110);
+            return 0x80020146;
+        }
+        break;
+    case 0x120:
+        ret = sceIoIoctl(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, 0x120);
+            return 0x80020146;
+        }
+        break;
+    case 0x121:
+        ret = sceIoIoctl(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, 0x121);
+            return 0x80020146;
+        }
+        break;
+    case 0x122:
+        ret = sceIoIoctl(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, 0x122);
+            return 0x80020146;
+        }
+        break;
+    case 0x130:
+    case 0x131:
+        break;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        ret = sceIoIoctl(fd, 0x8013, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8013, ret, apiType);
+            return 0x80020146;
+        }
+        break;
+    default:
+        Kprintf("modulemgr.c:%s:Unknown apitype 0x%08x\n", "LoadDeviceCheck", apiType);
+        return 0x80020001;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -4220,7 +4308,7 @@ s32 sceKernelUnloadModule(SceUID modId) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 SelfStopUnloadModule(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
     s32 status;
@@ -4230,6 +4318,9 @@ s32 SelfStopUnloadModule(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceK
     mod = sceKernelFindModuleByAddress(ra);
     if (mod == NULL) {
         Kprintf("modulemgr.c:%s:call from unknown Module !!!\n", "SelfStopUnloadModule");
+#if FW_VERSION == 103
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_CAN_NOT_STOP\n", "SelfStopUnloadModule");
+#endif
         return 0x80020136;
     }
     memset(&modParams, 0, sizeof(modParams));
@@ -4252,10 +4343,6 @@ s32 SelfStopUnloadModule(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceK
     sceKernelExitDeleteThread(ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", SelfStopUnloadModule);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

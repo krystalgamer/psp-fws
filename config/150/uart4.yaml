@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, uart4]
+      - [0x108, c, uart4_init]
+      - [0x244, c, uart4_bps]
       - { start: 0x63C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x67C, type: prxpad, order: .text }
       - { start: 0x680, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
