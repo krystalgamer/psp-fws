@@ -55,8 +55,15 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, photo_plugin]
+      - [0x3358, c, photo_plugin_00345C]
       - [0x3A20, c, photo_plugin_017178]
+      - [0x11208, c, photo_plugin_00FC54]
+      - [0x135D0, c, photo_plugin_01359C]
       - [0x18DF0, c, photo_plugin_02BC40]
+      - [0x1D588, c, photo_plugin_01B53C]
+      - [0x1E1BC, c, photo_plugin_01C544]
+      - [0x1F810, c, photo_plugin_01DF5C]
+      - [0x2105C, c, photo_plugin_01F63C]
       - [0x21E30, c, photo_plugin_crtend]
       - { start: 0x21E88, type: asm, name: fini, linker_section: .fini }
       - { start: 0x21EA4, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -77,8 +84,15 @@ segments:
       - { start: 0x22C20, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x22C24, type: prxpad, order: .rodata }
       - [0x22C28, .rodata, photo_plugin]
+      - [0x234C0, .rodata, photo_plugin_00345C]
       - [0x234C4, .rodata, photo_plugin_017178]
+      - [0x244F0, .rodata, photo_plugin_00FC54]
+      - [0x245A8, .rodata, photo_plugin_01359C]
       - [0x24DD0, .rodata, photo_plugin_02BC40]
+      - [0x24E68, .rodata, photo_plugin_01B53C]
+      - [0x24E98, .rodata, photo_plugin_01C544]
+      - [0x25010, .rodata, photo_plugin_01DF5C]
+      - [0x25078, .rodata, photo_plugin_01F63C]
       - [0x250A0, .rodata, photo_plugin_crtend]
       - { start: 0x25128, type: prxpad, order: .rodata }
   - name: photo_plugin_seg1

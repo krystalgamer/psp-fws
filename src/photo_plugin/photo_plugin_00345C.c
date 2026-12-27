@@ -7,24 +7,30 @@
 /* the module's instance of the paf smart pointer for Rc_00003814 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_0000389C::~Str_0000389C() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00020E98(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     ((paf::SurfaceRCPtr<Rc_00003814> *) arg0)->AddRef();
 }
+#endif
 
+#if FW_VERSION < 201
 Str_000038CC::~Str_000038CC() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -125,6 +131,138 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
+#endif
+
+#if FW_VERSION == 152
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
+#endif
+
+#if FW_VERSION == 150
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
+#endif
+
+#if FW_VERSION == 103
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+#endif
+
+#if FW_VERSION == 100
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 152
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000039F8);
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
@@ -142,6 +280,205 @@ VStr &VStr::Assign(const char *s, s32 n) {
     return *this;
 }
 
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
+#endif
+
+#if FW_VERSION == 150
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000039F8);
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
+#endif
+
+#if FW_VERSION == 103
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_0000372C);
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
+#endif
+
+#if FW_VERSION == 100
 Class_000245B8::Class_000245B8() {
     unk18 = 2;
     unk1C = 1;
@@ -263,6 +600,7 @@ extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
 extern "C" void func_00005534(struct Unk_D_00031B40 *v);
+
 void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir) {
     PhItem *cur;
     PhItem *old;
@@ -301,6 +639,7 @@ void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir) {
 }
 
 // symbol: func_00004028
+
 void func_00004028(M2C_UNK **v_) {
     void **v = (void **) v_;
     void *l = v[1];

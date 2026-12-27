@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -33,7 +33,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 PageManager::PageManager(int n) {
     this->view = 0;
     this->unk8 = 0;
@@ -45,8 +45,13 @@ PageManager::PageManager(int n) {
     func_0000E06C(&this->pages, VAlloc());
     func_00023AF4(&this->pages, n);
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: _ZN11PageManager4InitEPN3paf4ViewE
+#endif
+
+#if FW_VERSION < 103
 void PageManager::Init(paf::View *v) {
     view = v;
     unk8 = (paf::View *) paf::View::Find("system_plugin");
@@ -62,7 +67,13 @@ void PageManager::Init(paf::View *v) {
     unk1C = 0;
     func_00023B28(&pages);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager4InitEPN3paf4ViewE);
+#endif
+
+#if FW_VERSION < 201
 void PageManager::Exit() {
     this->view = 0;
     this->unk8 = 0;
@@ -84,8 +95,11 @@ int PageManager::ReturnTopmenu(int a) {
     this->callbacks->onReturnTop(a);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: _ZN11PageManager4PushEPKc
+
 int PageManager::Push(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
@@ -113,8 +127,15 @@ int PageManager::Push(const char *page) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager4PushEPKc);
+#endif
+
+#if FW_VERSION == 100
 // symbol: _ZN11PageManager3PopEv
+
 int PageManager::Pop() {
     PmPageArray *a = &pages;
 
@@ -139,8 +160,51 @@ int PageManager::Pop() {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
+
+INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
+#endif
+
+#if FW_VERSION == 100
 // symbol: vsh_1A62E6EA
+
 int PageManager::ReplacePage(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
@@ -191,7 +255,9 @@ void PageManager::Dump() {
     }
     sce_paf_private_printf("----- dump ----------------------A--\n");
 }
+#endif
 
+#if FW_VERSION < 201
 void func_00023AF4(PmPageArray *pages, s32 n) {
     if (pages->capacity >= n) {
 
@@ -199,9 +265,13 @@ void func_00023AF4(PmPageArray *pages, s32 n) {
         func_00023CB8((s32) pages, n);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_00023B28
+#endif
 
+#if FW_VERSION < 201
 void func_00023B28(PmPageArray *a) {
     if (a->items != NULL) {
         if (a->count <= 0) {
@@ -241,9 +311,13 @@ void VStrArray::PopBack() {
         Reserve(capacity - 10);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_00023CB8
+#endif
 
+#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (data == 0) {
         data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
@@ -315,12 +389,43 @@ void func_00014AB4(VshPageMgr *arg0, s32 arg1) {
 void func_00014AD0(VshPageMgr *arg0, s32 arg1) {
     arg0->view->PageRoot((char const*) (arg1));
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
+
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
+
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
+
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
+
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
+
+INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
+#endif
+
+#if FW_VERSION == 100
 /* a zero word before the vtable (its offset-to-top word follows) */
 __asm__(".pushsection .rodata\n.word 0\n.popsection");
 
 INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-
 #endif

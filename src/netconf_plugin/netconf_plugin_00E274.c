@@ -11,8 +11,8 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 150
-s32 func_0000E274(const char *s, s32 max) {
+#if FW_VERSION < 201
+extern "C" s32 func_0000E274(const char *s, s32 max) {
     s32 n = 0;
     u32 t1 = max--;
     if (t1 != 0) {
@@ -30,7 +30,9 @@ s32 func_0000E274(const char *s, s32 max) {
     }
     return n;
 }
+#endif
 
+#if FW_VERSION < 150
 void func_0000E2A8(s32 v, u16 *out, s32 size) {
     char buf[16];
 
@@ -39,12 +41,16 @@ void func_0000E2A8(s32 v, u16 *out, s32 size) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E2A8);
+#endif
+
+#if FW_VERSION < 150
 /* an unreferenced empty string literal follows "%ld" */
 __asm__(".section .rodata\n.space 4\n.previous");
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001B90(const u16 *str, s32 len) {
     s32 val = 0;
     s32 i = 0;
@@ -98,7 +104,9 @@ void func_00018ED0(Unk_func_00018F10_0 *job, s32 done)
         Job_Start(0, func_00018F10, job, -1, -1, done);
     }
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_00018F10(struct Unk_func_00018F10_0 *arg0) {
     s32 temp_v0;
 
@@ -106,7 +114,19 @@ s32 func_00018F10(struct Unk_func_00018F10_0 *arg0) {
     arg0->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00018F10(struct Unk_func_00018F10_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_00018E28();
+    arg0->unk4 = temp_v0;
+    return (temp_v0 == 0) ? 0 : 2;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00019090(s32 id, const void *in)
 {
     if (in == 0) {
@@ -151,18 +171,20 @@ s32 func_0000E580(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E580);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000E5F0(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_0000E630(NcVec *arg0) {
     s32 temp_v0;
 
@@ -170,7 +192,23 @@ s32 func_0000E630(NcVec *arg0) {
     arg0->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_0000E630(NcVec *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000E580();
+    arg0->unk4 = temp_v0;
+    return (temp_v0 == 0) ? 0 : 2;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_00019090);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00019130(s32 id, void *out)
 {
     if (out == 0) {
@@ -236,7 +274,9 @@ s32 func_000193A8(NetconfJob *job, NetconfJobDoneCb done) {
     job->unk8 = 0;
     return Job_Start(0, (s32 (*)(void *)) func_000193E4, job, -1, -1, (s32) done);
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_000193E4(struct Unk_func_000193E4_0 *arg0) {
     s32 temp_v0;
 
@@ -244,7 +284,19 @@ s32 func_000193E4(struct Unk_func_000193E4_0 *arg0) {
     arg0->unk8 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_000193E4(struct Unk_func_000193E4_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000E724();
+    arg0->unk8 = temp_v0;
+    return (temp_v0 == 0) ? 0 : 2;
+}
+#endif
+
+#if FW_VERSION < 201
 void func_0000E878(void) {
     D_000134C8 = 0;
 }
@@ -307,11 +359,11 @@ s32 func_0000E9C4(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E9C4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000EA18(void)
 {
     s32 ret;
@@ -327,6 +379,10 @@ s32 func_0000EA18(void)
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000FA1C);
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000F568);
 #endif
@@ -337,7 +393,7 @@ s32 func_0000EA70(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000EA98(s32 arg0) {
     s32 var_v1;
 
@@ -404,7 +460,9 @@ void func_0000EBFC(NcVec *arg0, s32 arg1) {
         Job_Start(0, func_0000EC3C, arg0, -1, -1, arg1);
     }
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_0000EC3C(NcVec *arg0) {
     s32 temp_v0;
 
@@ -412,7 +470,19 @@ s32 func_0000EC3C(NcVec *arg0) {
     arg0->unk8 = temp_v0;
     return (temp_v0 == 0) * 2;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_0000EC3C(NcVec *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000EC74(arg0->unk4);
+    arg0->unk8 = temp_v0;
+    return (temp_v0 != 0) ? 0 : 2;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_0000EC74(s32 req)
 {
     s32 status = 0;
@@ -453,7 +523,13 @@ s32 func_0000EC74(s32 req)
     } while (done != 1);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000EC74);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0000ED7C(s32 arg0) {
     void *sp0;
     s32 temp_v0;

@@ -82,6 +82,7 @@ void func_0000015C(paf::Module *arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00000180
+
 extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     PhotoMode *t;
 
@@ -282,6 +283,7 @@ extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::S
 /* -1.0f (a literal placed with the later functions' rodata) */
 extern const float D_0002EE18;
 extern "C" void func_00000300(paf::PhWidget *w);
+
 void func_00000300(paf::PhWidget *w) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
     paf::SurfaceRCPtr<paf::Surface> tex = D_00031B30->GetTexture("tex_listitem_playing");
@@ -710,6 +712,7 @@ void func_000009C8(s32 widget, PhotoObj *event) {
 void func_000009D0(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000180), (void*) (0));
 }
+#endif
 
 #if FW_VERSION == 100
 void func_000009FC(s32 widget, PhotoObj *event) {
@@ -730,14 +733,15 @@ void func_000009FC(s32 widget, PhotoObj *event) {
         v->PlaySound(D_0002E570);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
-#endif
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
+#else
 void func_00000B28(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -745,13 +749,16 @@ void func_00000B28(s32 arg0, PhotoObj *arg1) {
         func_0001D144((s32) D_00031B40);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 #endif
 
 #if FW_VERSION < 150
 // symbol: func_00000B78
 extern const char D_0002E57C[];
+
 extern "C" void func_00000B78(paf::PhWidget *w) {
     float tw = 226.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
@@ -793,6 +800,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
 // symbol: func_00000D80
 extern const char D_0002E594[];
 extern const char D_0002E5A8[];
+
 extern "C" void func_00000D80(paf::PhWidget *w) {
     float tw = 0.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
@@ -825,6 +833,7 @@ void func_00000EBC(paf::PhHandler *arg0) {
 /* the wide string's dtor (VWStrC is Str_000038CC without the allocator argument) */
 
 // symbol: func_00000EE8
+
 void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
     s32 res = D_00031B30->resource;
@@ -1109,7 +1118,8 @@ void func_0000161C(s32 arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001640);
-#else
+#endif
+
 #if FW_VERSION == 100
 extern "C" {
 extern float D_00024318;
@@ -1280,7 +1290,9 @@ extern "C" void func_00001CF4(paf::PhWidget *cur) {
         D_00024318 = tp.x;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000015A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001840);
@@ -1289,11 +1301,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001ADC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CF4);
 #endif
-#endif
 
 #if FW_VERSION < 150
 // symbol: func_00001BB0
 extern const char D_00021D40[];
+
 void func_00001BB0(const char *name, float alpha) {
     Str_0000389C s(name);
     Str_0000389C n = s + D_00021D40;
@@ -1345,9 +1357,13 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
         ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
     }
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
 #endif
 
@@ -1804,7 +1820,6 @@ void func_00002F10(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F10);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" {
 extern Str_0000389C D_00024698;
@@ -1853,10 +1868,13 @@ extern "C" s32 func_00002B70(s32 mode) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);
 #endif
-#else
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
 #endif
 
@@ -1879,6 +1897,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 
 #if FW_VERSION < 150
 // symbol: func_000033B4
+
 void func_000033B4(paf::View *v) {
     u8 b;
 
@@ -2015,7 +2034,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003720);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 103
 void func_0000385C(void) {
     func_00003764(1, 0xFFFF);
 }
@@ -2025,7 +2044,7 @@ void func_0000387C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 201
 Str_0000389C::~Str_0000389C() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2047,9 +2066,7 @@ VWStr &VWStr::Assign(const u16 *s) {
     }
     return Assign(s, n);
 }
-#endif
 
-#if FW_VERSION >= 150
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     VAlloc a;
 
@@ -2058,9 +2075,7 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     }
     return VStrN(s->buf + pos, n);
 }
-#endif
 
-#if FW_VERSION >= 103
 VStr &VStr::Assign(const char *s) {
     s32 n;
 
@@ -2070,13 +2085,9 @@ VStr &VStr::Assign(const char *s) {
     }
     return Assign(s, n);
 }
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000039F8);
-#endif
 
-#if FW_VERSION >= 103
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2106,22 +2117,7 @@ VStr &VStr::Append(const char *s, s32 n) {
     this->len = newLen;
     return *this;
 }
-#endif
 
-#if FW_VERSION == 103
-VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
-    VAlloc a;
-
-    if (n == -1) {
-        n = s->len - pos;
-    }
-    return VStrN(s->buf + pos, n);
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000372C);
-#endif
-
-#if FW_VERSION >= 103
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2143,7 +2139,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN4VStr6AssignEPKci);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2159,10 +2155,6 @@ VStr &VStr::Assign(const char *s, s32 n) {
     this->len = 0;
     return *this;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000038B0);
 #endif
 
 #if FW_VERSION >= 260
@@ -3189,26 +3181,10 @@ s32 func_00009FC8(void) {
 s32 func_00009FD0(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00009FD8);
-#endif
-
-#if FW_VERSION >= 201
 Class_0002F178::~Class_0002F178() {
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D0Ev);
-#endif
-
-#if FW_VERSION >= 201
 s32 func_0000A038(void) {
     return -1;
 }
@@ -3365,32 +3341,16 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F0A0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F0E0);
 
-
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F120);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-#endif
-
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F158);
 
-
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F178);
-
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F1B0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F1E8);
-#endif
 
-#if FW_VERSION == 201
-#endif
-
-#if FW_VERSION >= 250
-#endif
-
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000AF84);
 
 void func_0000B050(void) {
@@ -4255,11 +4215,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FC9C);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCB0);
 #endif
 
-#if FW_VERSION >= 103
-INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCC8);
-#endif
-
 #if FW_VERSION >= 201
+INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCC8);
+
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCCC);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCE4);

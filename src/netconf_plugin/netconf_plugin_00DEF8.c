@@ -9,6 +9,7 @@
 /* the constructors/destructor are template instances (single clones) in the original; here they are the C
    functions below under the class members' names */
 
+
 void func_0000DEF8(NetconfPageStack *arg0, s32 arg1) {
     if (arg0->capacity >= arg1) {
 

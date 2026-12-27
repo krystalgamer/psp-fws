@@ -1206,7 +1206,8 @@ typedef struct VmMainIfaceBC {
     void (*unk4)(void);
     void *unk8[4];
     void (*unk18)(s32 a);
-    void *unk1C[3];
+    void (*unk1C)(s32 a);
+    void *unk20[2];
 #ifdef __cplusplus
     Str_0000F020 (*unk28)(void);
 #else
@@ -1612,14 +1613,29 @@ struct Unk_D_0003089C {
     s32 unk58;
     u8 pad5C[0x4];
     s32 unk60;
+#if FW_VERSION == 150 || FW_VERSION == 151
+    u8 pad64[0x3];
+    bool unk67;
+    u8 pad68[0x4];
+    s32 unk6C;
+    u8 pad70[0x14];
+#elif FW_VERSION == 152
+    s32 unk64;
+    u8 pad68[0x3];
+    bool unk6B;
+    u8 pad6C[0x4];
+    s32 unk70;
+    u8 pad74[0x10];
+#else
     s32 unk64;
     u8 pad68[0x1C];
+#endif
     s32 unk84;
     u8 pad88[0x18];
     s32 unkA0;
     s32 unkA4;
     s32 unkA8;
-    u8 padAC[0x4];
+    s32 unkAC;
     s32 unkB0;
     u8 padB4[0x10];
     s32 unkC4;
@@ -1637,7 +1653,17 @@ struct Unk_D_0003089C {
     u8 pad11C[0x4];
     s32 unk120;
     s32 unk124;
+#if FW_VERSION == 150 || FW_VERSION == 151
+    u8 pad128[0x204];
+    VmMainIfaceBC *unk32C;
+    u8 pad330[0x17C];
+#elif FW_VERSION == 152
+    u8 pad128[0x208];
+    VmMainIfaceBC *unk330;
+    u8 pad334[0x178];
+#else
     u8 pad128[0x384];
+#endif
 #ifdef __cplusplus
     VshMainVt *unk4AC;
     u8 pad4B0[0x4];
@@ -2126,7 +2152,9 @@ extern paf::View *D_00020E80;
 #endif
 extern s32 D_00020E9C;
 extern s32 D_00020EA0;
+extern s32 D_00020DB4;
 extern s32 D_00020EA4;
+extern s32 D_00021164;
 extern s32 D_00020EA8;
 extern void **D_00020F00;
 extern void **D_00020F0C;
@@ -2455,7 +2483,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
 #else
 extern M2C_UNK func_0000FC30;
 #endif
-extern M2C_UNK func_00014A8C;
+void func_00014A8C(void);
 extern M2C_UNK func_0001FC94;
 
 void *File_AllocLoad(const char *path, s32 a, s32 b, s32 *size, s32 c);
@@ -2780,6 +2808,7 @@ s32 func_0000D094(void);
 void func_0000D560(Unk_D_0003089C *m);
 void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(void *arg0);
+s32 func_0000CB1C(struct Unk_D_0003089C *arg0);
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION == 100

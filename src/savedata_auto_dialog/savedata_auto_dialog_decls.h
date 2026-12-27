@@ -2122,7 +2122,7 @@ void func_0000BD10(M2C_UNK **arg0);
 void func_0000BD20(s32 **arg0);
 void func_0000BD48(SuStateObj *arg0);
 void func_0000BD58(SuStateObj *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 100
@@ -2276,7 +2276,7 @@ int func_0001151C(SuStateObj *obj);
 void func_0001151C(SuStateObj *obj);
 #endif
 #if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0001156C(u8 count, u16 size);
 #else
 void func_0001156C(s32 a, s32 b);
@@ -2769,7 +2769,7 @@ extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
 extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3);
 #else
 extern "C" void func_0000C1B0();
