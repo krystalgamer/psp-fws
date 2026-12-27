@@ -25,3 +25,6 @@ _kirk5Xor = 0x00001150; // type:func rom:0x11D0
 _kirk8Xor = 0x000011EC; // type:func rom:0x126C
 _kirk14 = 0x00001298; // type:func rom:0x1318
 // shared names (tools/add_version.py) end
+D_00001484 = 0x00001494; // rom:0x1544
+D_00001488 = 0x00001498; // rom:0x1548
+D_0000148C = 0x0000149C; // rom:0x154C

@@ -49,6 +49,7 @@ struct ImposeWidget {
 #endif
 
 extern u8 D_00001108[];
+extern u8 D_00001308[];
 extern const char D_00001234[];
 extern u8 D_000012E1; /* the page D_00001234 is open and the input locked */
 extern paf::EventFunctionEntry D_000012E4[];
@@ -134,6 +135,7 @@ void func_00000BAC(s32 arg0);
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000CDC(void);
+void func_00000CE0(bool show);
 void func_00000D14(s32 mode, void *arg);
 void func_00000D64(void);
 M2C_UNK func_00000DE8(...);

@@ -6,7 +6,7 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #if FW_VERSION >= 103
 s32 sceGeListDeQueue(s32 qid) {
     SceGeDisplayList *dl = (SceGeDisplayList *)(qid ^ D_00004318);
@@ -39,12 +39,19 @@ s32 sceGeListDeQueue(SceGeDisplayList *dl) {
         dl->prev = g_AwQueue.free_last;
         dl->next = NULL;
         g_AwQueue.free_last = dl;
+#if FW_VERSION >= 150
+        {
+            u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+            sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[off >> 10], 1 << __builtin_allegrex_ext(off, 5, 5));
+        }
+#endif
     }
     sceKernelCpuResumeIntr(oldIntr);
     setK1(oldK1);
     return ret;
 }
 
+#if FW_VERSION < 151
 s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
 #if FW_VERSION >= 103
     dl = (SceGeDisplayList *)((u32)dl ^ D_00004318);
@@ -76,6 +83,9 @@ s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
     setK1(oldK1);
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_1840", sceGeListUpdateStallAddr);
+#endif
 
 #if FW_VERSION >= 103
 s32 sceGeListSync(s32 qid, s32 mode) {
@@ -91,11 +101,17 @@ s32 sceGeListSync(SceGeDisplayList *dl, s32 mode) {
         return 0x80000100;
     }
     if (mode == 0) {
+#if FW_VERSION >= 150
+        u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+        u32 id = off >> 10;
+        sceKernelWaitEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5), 0, NULL, NULL);
+#else
         if (dl->state != SCE_GE_DL_STATE_NONE) {
             while (dl->state != SCE_GE_DL_STATE_COMPLETED) {
                 sceKernelWaitEventFlag(g_AwQueue.drawingEvFlagId, 1, 0, NULL, NULL);
             }
         }
+#endif
         ret = 0;
     } else if (mode == 1) {
         switch (dl->state) {
@@ -246,6 +262,7 @@ s32 sceGeContinue(void) {
     return ret;
 }
 
+#if FW_VERSION < 150
 s32 sceGeSetCallback(SceGeCallbackData *cb) {
     u32 oldK1 = geShiftK1();
     s32 oldIntr;
@@ -276,6 +293,9 @@ s32 sceGeSetCallback(SceGeCallbackData *cb) {
     setK1(oldK1);
     return i;
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_1840", sceGeSetCallback);
+#endif
 
 s32 _sceGeQueueInit(void) {
     s32 i;
@@ -291,18 +311,30 @@ s32 _sceGeQueueInit(void) {
     g_AwQueue.lists[63].next = NULL;
     g_AwQueue.stackOff = 0;
     g_AwQueue.drawingEvFlagId = sceKernelCreateEventFlag("SceGeQueue", 0x201, 2, NULL);
+#if FW_VERSION >= 150
+    g_AwQueue.listEvFlagIds[0] = sceKernelCreateEventFlag("SceGeQueueId", 0x201, -1, NULL);
+    g_AwQueue.listEvFlagIds[1] = sceKernelCreateEventFlag("SceGeQueueId", 0x201, -1, NULL);
+#endif
     return 0;
 }
 
 s32 _sceGeQueueEnd(void) {
     sceKernelDeleteEventFlag(g_AwQueue.drawingEvFlagId);
+#if FW_VERSION >= 150
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[0]);
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[1]);
+#endif
     return 0;
 }
 
 s32 _sceGeQueueStatus(void) {
+#if FW_VERSION >= 151
+    return (g_AwQueue.active_first == NULL) ? 0 : -1;
+#else
     s32 busy = (g_AwQueue.active_first != NULL);
 
     return -busy;
+#endif
 }
 
 #if FW_VERSION >= 102
@@ -311,7 +343,7 @@ void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
 s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return _sceGeListEnQueue((s32) arg0, (s32) arg1, arg2, (s32) arg3, 0) ^ D_00004318;
 }
@@ -349,7 +381,7 @@ s32 sceGeUnsetCallback(s32 cbId) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* TRUE if the caller may access the buffer (see geK1PtrOk) */
 static inline s32 geK1BufOk(const void *p, u32 size) {
     if (!k1IsUserMode()) {
@@ -377,7 +409,7 @@ static inline SceGeDisplayList *geGetFreeList(void) {
    The order of the checks follows uOFW's ge.c. */
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 _sceGeListEnQueue(void *list, void *stall, s32 cbid, SceGeListArgs *arg, s32 head) {
     u32 oldK1 = geShiftK1();
     SceGeContext *ctx;
@@ -468,13 +500,19 @@ s32 _sceGeListEnQueue(void *list, void *stall, s32 cbid, SceGeListArgs *arg, s32
             } else {
                 dl->state = SCE_GE_DL_STATE_PAUSED;
                 dl->prev = NULL;
+                first->state = SCE_GE_DL_STATE_QUEUED;
                 dl->next = first;
                 first->prev = dl;
-                first->state = SCE_GE_DL_STATE_QUEUED;
                 queue->active_first = dl;
             }
         }
     }
+#if FW_VERSION >= 150
+    {
+        u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+        sceKernelClearEventFlag(g_AwQueue.listEvFlagIds[off >> 10], ~(1 << __builtin_allegrex_ext(off, 5, 5)));
+    }
+#endif
     sceKernelCpuResumeIntr(oldIntr);
     setK1(oldK1);
     return (s32)dl;

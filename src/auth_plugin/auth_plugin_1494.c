@@ -36,11 +36,11 @@ VWStr &VWStr::operator=(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_1494", func_00001550);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 VStr &VStr::Erase(u32 pos, u32 n) {
     u32 rest;
     char *buf;
@@ -64,7 +64,7 @@ VStr &VStr::Erase(u32 pos, u32 n) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }

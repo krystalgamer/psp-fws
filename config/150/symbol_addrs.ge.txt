@@ -72,3 +72,15 @@ _sceGeErrorInterrupt = 0x00002868; // type:func rom:0x28E8
 _sceGeReset = 0x00000000; // type:func
 _sceGeQueueStatus = 0x00002854; // type:func
 g_AwQueue = 0x00003ABC; // size:0xA20
+
+D_00002FF4 = 0x00003174; // rom:0x31F4
+g_GeIntrOpt = 0x00003240; // rom:0x32C0
+g_GeSysEv = 0x0000324C; // rom:0x32CC
+g_GeSuspend = 0x000044DC; // size:0x20
+D_00004318 = 0x00004500;
+func_00000E64 = 0x00000EA8; // type:func
+_sceGeQueueSuspend = 0x00001410; // type:func
+_sceGeQueueResume = 0x000016DC; // type:func
+_sceGeQueueInit = 0x00002738; // type:func
+_sceGeListEnQueue = 0x00002990; // type:func
+D_00005E34 = 0x000030FC; // rom:0x317C

@@ -1,4 +1,4 @@
-/* cflags[103]: -O2 -frename-registers */
+/* cflags[103,150,151,152]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -6,11 +6,87 @@
 #include "ge_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 150
-#if FW_VERSION == 103
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/ge_15B0", D_00002FF4);
 
-INCLUDE_ASM("nonmatchings/ge_15B0", _sceGeQueueSuspend);
+s32 _sceGeQueueSuspend(void) {
+    u32 saved[2];
+    u32 listAddr;
+    u32 stallAddr;
+    u32 intr2;
+
+    if (g_AwQueue.active_first == NULL) {
+        return 0;
+    }
+    while (HW_GE_EXEC & 1) {
+        if (HW_GE_LISTADDR == HW_GE_STALLADDR) {
+            u32 *stall;
+            g_GeSuspend.exec = HW_GE_EXEC | 1;
+            stall = (u32 *)HW_GE_STALLADDR;
+            g_GeSuspend.unk0 = HW_GE_UNK004;
+            g_GeSuspend.listAddr = HW_GE_LISTADDR;
+            g_GeSuspend.intrType2 = *(volatile u32 *)0xBD400304;
+            g_GeSuspend.cmd[0] = HW_GE_CMD(0xE);
+            g_GeSuspend.cmd[1] = HW_GE_CMD(0xF);
+            g_GeSuspend.cmd[2] = HW_GE_CMD(0xC);
+            g_GeSuspend.stallAddr = (u32)stall;
+            saved[0] = stall[0];
+            saved[1] = stall[1];
+            stall[0] = 0x0F000000;
+            stall[1] = 0x0C000000;
+            __builtin_allegrex_cache(0x1A, &stall[0]);
+            __builtin_allegrex_cache(0x1A, &stall[1]);
+            HW_GE_STALLADDR += 8;
+            while (HW_GE_EXEC & 1)
+                ;
+            if (HW_GE_LISTADDR == g_GeSuspend.stallAddr) {
+                HW_GE_STALLADDR = (u32)stall;
+                stall[0] = saved[0];
+                stall[1] = saved[1];
+                __builtin_allegrex_cache(0x1A, &stall[0]);
+                __builtin_allegrex_cache(0x1A, &stall[1]);
+                break;
+            }
+            while (!(*(volatile u32 *)0xBD400304 & 4))
+                ;
+            stall[0] = saved[0];
+            stall[1] = saved[1];
+            __builtin_allegrex_cache(0x1A, &stall[0]);
+            __builtin_allegrex_cache(0x1A, &stall[1]);
+            return 0;
+        }
+    }
+    if (!(*(volatile u32 *)0xBD400304 & 1)) {
+        while (!(*(volatile u32 *)0xBD400304 & 4))
+            ;
+    }
+    g_GeSuspend.unk0 = HW_GE_UNK004;
+    g_GeSuspend.exec = HW_GE_EXEC;
+    g_GeSuspend.listAddr = HW_GE_LISTADDR;
+    g_GeSuspend.stallAddr = HW_GE_STALLADDR;
+    g_GeSuspend.intrType2 = *(volatile u32 *)0xBD400304;
+    g_GeSuspend.cmd[0] = HW_GE_CMD(0xE);
+    g_GeSuspend.cmd[1] = HW_GE_CMD(0xF);
+    g_GeSuspend.cmd[2] = HW_GE_CMD(0xC);
+    sceSysregSetMasterPriv(64, 1);
+    listAddr = HW_GE_LISTADDR;
+    stallAddr = HW_GE_STALLADDR;
+    intr2 = *(volatile u32 *)0xBD400304;
+    *(volatile u32 *)0xBD400310 = 4;
+    HW_GE_LISTADDR = __builtin_allegrex_ext((u32)D_00002FF4, 0, 29);
+    HW_GE_STALLADDR = 0;
+    HW_GE_EXEC = 1;
+    while (HW_GE_EXEC & 1)
+        ;
+    while (!(*(volatile u32 *)0xBD400304 & 4))
+        ;
+    HW_GE_LISTADDR = listAddr;
+    HW_GE_STALLADDR = stallAddr;
+    *(volatile u32 *)0xBD400310 = *(volatile u32 *)0xBD400304 ^ intr2;
+    sceSysregSetMasterPriv(64, 0);
+    return 0;
+}
 
 s32 _sceGeQueueResume(void) {
     u32 intrType2;
@@ -85,6 +161,13 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     if (dl->ctx != NULL) {
         sceGeRestoreContext(dl->ctx);
     }
+#if FW_VERSION >= 150
+    {
+        u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+        u32 id = off >> 10;
+        sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5));
+    }
+#endif
     if (next != NULL) {
         next->state = SCE_GE_DL_STATE_RUNNING;
         next->prev = NULL;
@@ -106,19 +189,26 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
             HW_GE_EXEC = 1;
             pspSync();
         }
+#if FW_VERSION < 150
         sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 1);
         sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+#endif
     } else {
         HW_GE_EXEC = 0;
         pspSync();
         sceSysregAwRegABusClockDisable();
+#if FW_VERSION >= 150
+        sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 2);
+#else
         sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 3);
         sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+#endif
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
 #endif
 
+#if FW_VERSION < 150
 void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
     SceGeDisplayList *dl = g_AwQueue.active_first;
@@ -221,4 +311,7 @@ void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
+#else
+INCLUDE_ASM("nonmatchings/ge_15B0", _sceGeListInterrupt);
+#endif
 #endif

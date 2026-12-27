@@ -27,6 +27,7 @@ extern s8 D_000011F0[];
 extern u8 D_00001230[];
 extern s32 D_00001234;
 extern SceCodec D_00001280;
+extern const s8 D_00001320[4][31];
 
 M2C_UNK func_0000004C(M2C_UNK, M2C_UNK);
 void func_00000094(s32 arg0);
@@ -37,6 +38,7 @@ s32 func_0000017C(void);
 M2C_UNK func_000002A8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_00000924(s32, s32, s32, s32);
 s32 func_00000A64(s32 reg, s32 val);
+s32 func_00000B70(s32 reg, s32 val);
 s32 func_00000D5C(void);
 s32 func_00000CF8(void);
 s32 func_00000E60(void);

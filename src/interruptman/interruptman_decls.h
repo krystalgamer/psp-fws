@@ -84,8 +84,13 @@ typedef struct SceIntrHandler {
 
 /* only the field interruptman uses (1.00) */
 typedef struct SceModule {
+#if FW_VERSION < 150
     u8 unk0[0x64];
     s32 gpValue; /* 0x64 */
+#else
+    u8 unk0[0x68];
+    s32 gpValue; /* 0x68 */
+#endif
 } SceModule;
 
 typedef struct SceSyscallTable {
@@ -120,7 +125,7 @@ void IntrEnableLevels(s32 intrNum);
 s32 IntrIsEnabled(s32 intrNum);
 void IntrUpdateMask(void);
 void *QueryInterruptManCB(void);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 typedef struct PspIntrHandlerOptionParam {
     s32 size;       /* 0x00 */
     void *entry;    /* 0x04 */
@@ -137,7 +142,11 @@ typedef struct PspIntrHandlerOptionParam {
     u64 max_clock;   /* 0x30 */
 } PspIntrHandlerOptionParam;
 
+#if FW_VERSION == 152
+s32 sceKernelQueryIntrHandlerInfo(s32 intr_code, s32 sub_intr_code, PspIntrHandlerOptionParam *data);
+#else
 s32 QueryIntrHandlerInfo(s32 intr_code, s32 sub_intr_code, PspIntrHandlerOptionParam *data);
+#endif
 #else
 s32 QueryIntrHandlerInfo(void);
 #endif

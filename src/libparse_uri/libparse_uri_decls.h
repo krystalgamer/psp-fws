@@ -66,7 +66,7 @@ typedef struct SceUriElement SceUriElement;
 #define func_00001D24 strcmp
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 #define func_00001DE4 strcpy
 #endif
 

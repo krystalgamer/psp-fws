@@ -26,7 +26,7 @@
  "types": {
   "000_dwarf": "/* devkit 0.6.0 DWARF (tools/dwarf_types.py) */\n\n\ntypedef unsigned char SceUChar8;\n\ntypedef int SceInt32;\n\ntypedef unsigned char SceUChar;\n\ntypedef unsigned int SceUInt32;",
   "0_libsym_strchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260\n#define LIBSYM_strchr __asm__(\"strchr\")\n#else\n#define LIBSYM_strchr\n#endif",
-  "0_libsym_strcpy": "#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260 || FW_VERSION == 271\n#define LIBSYM_strcpy __asm__(\"strcpy\")\n#else\n#define LIBSYM_strcpy\n#endif",
+  "0_libsym_strcpy": "#if FW_VERSION >= 201 && FW_VERSION < 282\n#define LIBSYM_strcpy __asm__(\"strcpy\")\n#else\n#define LIBSYM_strcpy\n#endif",
   "0_libsym_strlen": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
   "0_libsym_strrchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 260\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif",
   "hand_func_0000044C": "#define HTTP_ISDIGIT(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 4)"

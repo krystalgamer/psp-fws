@@ -1,11 +1,11 @@
-/* cflags[102,103,150]: -O2 -frename-registers */
-/* cflags[100,152,201,250,260]: -O2 -frename-registers -fno-gcse */
+/* cflags[102,103,150,152]: -O2 -frename-registers */
+/* cflags[100,201,250,260]: -O2 -frename-registers -fno-gcse */
 #include "common.h"
 #include "k1.h"
 #include "k1_buf.h"
 #include "audiocodec_decls.h"
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* the import library is called sceMeMemory_driver here */
 #define sceMeMalloc sceMeMemory_driver_A177798D
 #define sceMeWrapper_driver_5AD660FA sceMeMemory_driver_5AD660FA
@@ -33,7 +33,6 @@ s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
     return ret;
 }
 #endif
-
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {

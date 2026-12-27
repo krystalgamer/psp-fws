@@ -57,10 +57,10 @@ func_00001EBC = 0x00001298; // type:func rom:0x1318
 func_00002058 = 0x0000135C; // type:func rom:0x13DC
 func_0000207C = 0x00001380; // type:func rom:0x1400
 _ZN5VWStrD1Ev = 0x000014E4; // type:func rom:0x1564
-func_000021FC = 0x00001640; // type:func rom:0x16C0
-func_00002460 = 0x00001660; // type:func rom:0x16E0
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = 0x00001640; // type:func rom:0x16C0
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_ = 0x00001660; // type:func rom:0x16E0
 _ZN4VStr6AssignEPKci = 0x000016D8; // type:func rom:0x1758
 _ZN5VWStr6AssignEPKti = 0x00001784; // type:func rom:0x1804
-func_00002638 = 0x00001838; // type:func rom:0x18B8
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv = 0x00001838; // type:func rom:0x18B8
 func_00002658 = 0x00001888; // type:func rom:0x1908
 // shared names (tools/add_version.py) end

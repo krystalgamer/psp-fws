@@ -1,6 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections */
-/* cst[100]: unmerged */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections */
+/* cst[100,102,103,150,152]: unmerged */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -43,7 +43,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v250);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v201);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_0000015C
 
 void func_0000015C(s32 result) {
@@ -65,7 +65,7 @@ void func_0000015C(s32 result) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C);
 #endif
 
@@ -233,7 +233,7 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00002FE8);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 static inline s32 GetDigit(const paf::PhNumSpin *spin) {
     return spin->value;
 }
@@ -268,7 +268,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000009BC);
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C88);
 
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C94);
 #endif
 #endif
@@ -280,27 +280,27 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00003028);
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C9C);
 #endif
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CAC);
 #endif
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CC0);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CD8);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CF4);
 #endif
 #endif
@@ -314,61 +314,58 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_000030C8);
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D18);
 #endif
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D1C);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D38);
 #endif
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D54);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D74);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-#if FW_VERSION != 100
+#if FW_VERSION < 201
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D70);
 #endif
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D84);
 #endif
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D94);
 #endif
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DA8);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DBC);
 #endif
 #endif
 
 #if FW_VERSION < 260
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DD0);
 #endif
 #endif
@@ -410,7 +407,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000CC8);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000118C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_0000045C
 void func_0000045C(AuthVec3 base) {
     float y = base.y - 10.0f;
@@ -425,9 +422,6 @@ void func_0000045C(AuthVec3 base) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000045C);
-#endif
 
 #if FW_VERSION < 201
 void func_000005B0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
@@ -439,7 +433,7 @@ void func_000005B8(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_000005C0
 
 void func_000005C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
@@ -457,11 +451,8 @@ void func_000005C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
-#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_00000758
 
 void func_00000758(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
@@ -479,9 +470,6 @@ void func_00000758(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
-#endif
 
 #if FW_VERSION < 260
 // symbol: func_00001034
@@ -545,7 +533,7 @@ void func_00002444(void) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00000924(paf::PhScene *scene) {
     char pw[5];
     paf::PhWidget *plane;
@@ -697,7 +685,7 @@ void func_00001168(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_00001170
 
 void func_00001170(paf::PhWidget *w) {
@@ -706,11 +694,8 @@ void func_00001170(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001170);
-#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_00001DF4
 
 void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused) {
@@ -736,7 +721,7 @@ void func_0000127C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 // symbol: func_00001EBC
 
 void func_00001EBC(paf::View *view) {
@@ -774,14 +759,14 @@ void func_00001340(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00001348(void) {
     D_00001E8C = 0;
     D_00001E90 = 0;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001348);
 #endif
 
@@ -799,7 +784,7 @@ void func_00002058(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* constructed and destroyed by this TU's static initialization (__static_initialization_and_destruction_0 at
    0x1380 with _GLOBAL__I/_D after it; the unit owns their .bss and .ctors/.dtors entries) */
 VStr D_00001E98(D_00002AEC);

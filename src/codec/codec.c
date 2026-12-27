@@ -30,7 +30,7 @@ static inline s32 codecWriteReg(u8 *buf, s32 reg, s32 val) {
     return ret;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 /* the same write with one exit per case */
 static inline s32 codecWriteRegCased(u8 *buf, s32 reg, s32 val) {
     s32 ret;
@@ -232,7 +232,7 @@ s32 sceCodecSetHeadphoneVolume(s32 vol) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceCodecSetHeadphoneVolume(s32 vol) {
     s32 ret;
     u8 buf[2];
@@ -258,7 +258,7 @@ s32 sceCodecSetHeadphoneVolume(s32 vol) {
 }
 #endif
 
-#if (FW_VERSION >= 152 && FW_VERSION < 271) || FW_VERSION >= 282
+#if (FW_VERSION >= 201 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetHeadphoneVolume);
 #endif
 
@@ -293,7 +293,7 @@ s32 sceCodecSetSpeakerVolume(s32 vol) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceCodecSetSpeakerVolume(s32 vol) {
     s32 ret;
     u8 buf[2];
@@ -319,7 +319,7 @@ s32 sceCodecSetSpeakerVolume(s32 vol) {
 }
 #endif
 
-#if (FW_VERSION >= 152 && FW_VERSION < 271) || FW_VERSION >= 282
+#if (FW_VERSION >= 201 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetSpeakerVolume);
 #endif
 
@@ -418,7 +418,27 @@ s32 sceCodec_driver_56494D70(u32 a, u32 b, u32 c) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceCodec_driver_56494D70(u32 a, u32 b, u32 c) {
+    s32 ret;
+    u8 buf[2];
+    s32 v;
+
+    if (b >= 2 || c >= 16)
+        return 0x80000102;
+    v = 0xF;
+    if (a < 2)
+        v = (a << 7) + (b << 6) + c;
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    ret = codecWriteRegCased(buf, 12, v);
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_56494D70);
 #endif
 
@@ -478,7 +498,24 @@ s32 sceCodecInitEntry(void) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceCodecInitEntry(void) {
+    sceGpioSetPortMode(1, 0);
+    sceGpioSetPortMode(5, 0);
+    sceGpioPortSet(0x20);
+    sceGpioPortClear(2);
+    D_00001280.sema = sceKernelCreateSema(D_0000108C, 1, 1, 1, NULL);
+    if (D_00001280.sema <= 0)
+        return 1;
+    sceKernelRegisterSysEventHandler(&D_00001234);
+    D_00001280.flags5E = 0x1FF;
+    if (func_00000CF8() != 0)
+        D_00001280.flags5E ^= 2;
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecInitEntry);
 #endif
 
@@ -509,7 +546,24 @@ s32 sceCodecSetOutputVolume(u32 vol) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceCodecSetOutputVolume(s32 vol) {
+    s32 ret;
+
+    if ((u32)vol >= 31)
+        return 0x80000102;
+    ret = sceCodecSetHeadphoneVolume(-D_00001320[D_00001280.unk5D][vol]);
+    if (ret < 0)
+        return ret;
+    ret = sceCodecSetSpeakerVolume(-D_00001320[1][vol]);
+    if (ret < 0)
+        return ret;
+    D_00001280.unk5C = vol;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetOutputVolume);
 #endif
 
@@ -563,7 +617,30 @@ s32 sceCodecSetVolumeOffset(s8 off) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceCodecSetVolumeOffset(s32 off) {
+    s32 vol;
+
+    if (off <= -127) {
+        func_00000B70(5, 8);
+    } else {
+        func_00000B70(5, 0);
+    }
+    if (D_00001280.unk5D != 0)
+        off = 0;
+    D_00001280.unk5B = off;
+    vol = D_00001280.unk5C;
+    if ((u32)vol < 31) {
+        if (sceCodecSetHeadphoneVolume(-D_00001320[D_00001280.unk5D][vol]) >= 0) {
+            if (sceCodecSetSpeakerVolume(-D_00001320[1][vol]) >= 0)
+                D_00001280.unk5C = vol;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetVolumeOffset);
 #endif
 
@@ -792,7 +869,15 @@ INCLUDE_RODATA("nonmatchings/codec", D_00001230);
 INCLUDE_RODATA("nonmatchings/codec", D_00001238);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00000B70(s32 reg, s32 val) {
+    u8 buf[2];
+
+    return codecWriteReg(buf, reg, val);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/codec", func_00000B70);
 #endif
 
@@ -882,7 +967,111 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00000924(s32 hp, s32 sp, s32 in, s32 init) {
+    u8 buf[2];
+    s32 ret;
+    s32 pwr1 = 0;
+    s32 pwr2 = 0;
+    s32 state;
+
+    sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    state = D_00001280.unk5A;
+    if (init < 0) {
+        state = 0;
+        sp = -1;
+        hp = -1;
+        in = -1;
+        pwr1 = 1;
+    }
+    if (init > 0 && !(state & 1)) {
+        func_00000D5C();
+    }
+    if (in > 0 || (in == 0 && (state & 8))) {
+        state |= 8;
+        pwr1 |= 0xD6;
+    } else {
+        state &= ~8;
+    }
+    if (hp > 0 || (hp == 0 && (state & 4))) {
+        state |= 4;
+        pwr2 = 0x62;
+    } else {
+        state &= ~4;
+    }
+    if (sp > 0 || (sp == 0 && (state & 2))) {
+        state |= 2;
+        pwr2 |= 0x1A;
+    } else {
+        state &= ~2;
+    }
+    if (state & 6) {
+        pwr1 |= 0xC0;
+        pwr2 |= 0x180;
+    }
+    pwr2 &= (s16)D_00001280.flags5E;
+    ret = codecWriteRegCased(buf, 0x1A, pwr2);
+    if (ret < 0) {
+        goto out;
+    }
+    if ((state & 6) && D_00001280.unk5A >= 0) {
+        state |= 0x80;
+        pwr1 |= 0x180;
+        ret = codecWriteRegCased(buf, 0x19, pwr1);
+        if (ret < 0) {
+            goto out;
+        }
+        sceKernelDelayThread(50000);
+        pwr1 &= 0xFF;
+    }
+    if (init > 0 && !(state & 1)) {
+        state |= 1;
+    }
+    ret = codecWriteRegCased(buf, 0x19, pwr1);
+    if (ret < 0) {
+        goto out;
+    }
+    if (pwr1 == 1 && (s16)D_00001280.flags5E != 0x1FF) {
+        sceKernelDelayThread(500000);
+    }
+    if (state & 4) {
+        sceGpioPortClear(0x20);
+    } else {
+        sceGpioPortSet(0x20);
+    }
+    if (state & 2) {
+        sceGpioPortSet(2);
+    } else {
+        sceGpioPortClear(2);
+    }
+out:
+    D_00001280.unk5A = state;
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+
+s32 func_00000EC4(s32 ev) {
+    switch (ev) {
+    case 0x200:
+        func_00000924(-1, -1, -1, 0);
+        break;
+    case 0x4003:
+        sceGpioSetPortMode(1, 2);
+        sceGpioSetPortMode(5, 2);
+        D_00001280.unk5A = 0;
+        break;
+    case 0x10003:
+        sceGpioSetPortMode(1, 0);
+        sceGpioSetPortMode(5, 0);
+        sceGpioPortSet(0x20);
+        sceGpioPortClear(2);
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/codec", func_00000924);
 
 INCLUDE_ASM("nonmatchings/codec", func_00000EC4);
@@ -998,7 +1187,37 @@ s32 func_00000D5C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00000D5C(void) {
+    u8 buf[2];
+    u8 buf2[2];
+    s32 ret;
+    s32 i;
+    s32 val;
+
+    D_00001280.regs[15] = 1;
+    buf[0] = 15 << 1;
+    buf[1] = 1;
+    ret = sceI2cMasterTransmit(0x34, buf, 2);
+    if (ret < 0)
+        return ret;
+    for (i = 0; i < 43; i++) {
+        val = D_00001160[i];
+        if (val >= 0) {
+            D_00001280.regs[i] = val;
+            buf2[0] = (i << 1) | (val >> 8);
+            buf2[1] = val;
+            ret = sceI2cMasterTransmit(0x34, buf2, 2);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    D_00001280.unk5A = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/codec", func_00000D5C);
 #endif
 

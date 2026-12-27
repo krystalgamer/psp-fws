@@ -53,6 +53,11 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, ge]
+      - [0x1C4, c, ge_100_init]
+      - [0x324, c, ge_100_postinit]
+      - [0x10F8, c, ge_E6C]
+      - [0x1490, c, ge_15B0]
+      - [0x1EC8, c, ge_1840]
       - { start: 0x2CD4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2DCC, type: prxpad, order: .text }
       - { start: 0x2DD0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +69,9 @@ segments:
       - { start: 0x2E9C, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x2ED0, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x30F0, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x316C, .rodata, ge]
+      - [0x316C, .rodata, ge_E6C]
+      - [0x31E4, .rodata, ge_15B0]
+      - [0x3290, .rodata, ge_1840]
       - { start: 0x32AC, type: prxpad, order: .rodata }
   - name: ge_seg1
     type: code

@@ -63,5 +63,6 @@ _sceIdStorageSysEventHandler = 0x0000028C; // type:func rom:0x30C
 _sceIdStorageLockMutex = 0x00001C18; // type:func rom:0x1C98
 func_00001CA0 = 0x00001C88; // type:func rom:0x1D08
 _sceIdStorageFindKeyPos = 0x00001D08; // type:func rom:0x1D88
-D_000021F0_v152 = 0x000021F0;
+D_00002230 = 0x000021F0;
 // shared names (tools/add_version.py) end
+D_00002630 = 0x000025F0;
