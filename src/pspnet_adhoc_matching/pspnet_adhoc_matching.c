@@ -651,7 +651,7 @@ void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 typedef struct AmCtxEv {
     u8 pad0[4];
     s32 id;
@@ -978,16 +978,20 @@ void func_00001030(AmCtxEv *ctx, AmPeerEv *peer)
         case 5:
             func_00002528(ctx, peer, 1);
             _sce_pspnet_pmp_stoptimer(peer);
+#if FW_VERSION < 103
             break;
+#endif
         }
         AM_CALL_CB(ctx, 10, peer);
+#if FW_VERSION < 103
         func_00002D1C(ctx, peer);
+#endif
         break;
     }
 }
 #undef AM_CALL_CB_OPT
 #undef AM_CALL_CB
-#elif FW_VERSION >= 103 && FW_VERSION < 201
+#elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000DBC);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
