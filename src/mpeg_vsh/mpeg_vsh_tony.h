@@ -447,7 +447,7 @@ static __inline__ void BitFill(BitReader *br, int n)
 
 int func_000019B0(BitReader *br, PackHeader *ph);
 int func_00001F38(BitReader *br, SceMpegAuInfo *info);
-int func_00002040_v100(BitReader *br, SceMpegAuInfo *info);
+int func_000029AC(BitReader *br, SceMpegAuInfo *info);
 
 int func_00004D30(SceMpeg *mp, MpegStream *stream, int type, SceMpegAu *au);
 #endif

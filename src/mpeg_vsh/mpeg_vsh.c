@@ -1370,7 +1370,7 @@ s32 func_000035FC(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static __inline__ void BitInit(BitReader *br, unsigned char *p, unsigned char *start, int size)
 {
 	br->bits = 0;
@@ -1433,7 +1433,7 @@ int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out)
 			func_000019B0(pr, &pkt.ph);
 		pp = &pkt;
 		for (i = 0; IsPacketStart(pr->bits) && pr->pos < bits; i++) {
-			if (func_00002040_v100(pr, &pp->info) < 0) {
+			if (func_000029AC(pr, &pp->info) < 0) {
 				func_00007A68(sys->sema);
 				return 0x80618007;
 			}
@@ -1478,7 +1478,7 @@ int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000015FC);
 #endif
 
@@ -1524,11 +1524,11 @@ int func_000019B0(BitReader *br, PackHeader *ph)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000019B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000029AC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* reads the next n bits */
 static __inline__ unsigned int BitGet(BitReader *br, int n)
 {
@@ -1561,7 +1561,7 @@ static __inline__ void BitSkip(BitReader *br, int n)
 }
 
 /* parses one PES packet (ISO 13818-1, 2.4.3.7): stream id, time stamps, position and size of the payload */
-int func_00002040_v100(BitReader *br, SceMpegAuInfo *info)
+int func_000029AC(BitReader *br, SceMpegAuInfo *info)
 {
 	unsigned int ptsDts, escr, flags, ext, headerLen;
 	unsigned int a, b, c;

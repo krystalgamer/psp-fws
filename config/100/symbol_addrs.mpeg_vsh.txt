@@ -90,5 +90,5 @@ func_00009504 = 0x00007660; // type:func rom:0x76E0
 func_00009530 = 0x0000768C; // type:func rom:0x770C
 func_00009548 = 0x000076A4; // type:func rom:0x7724
 func_00009568 = 0x000076C4; // type:func rom:0x7744
-func_00002040_v100 = 0x00002040; // type:func rom:0x20C0
+func_000029AC = 0x00002040; // type:func rom:0x20C0
 // shared names (tools/add_version.py) end

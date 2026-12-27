@@ -258,7 +258,6 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152C4);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152D0);
 
-#if FW_VERSION == 100
 /* option value: an unsigned decimal number */
 static inline s32 opt_isdigit(u8 c) {
     return c >= '0' && c <= '9';
@@ -374,9 +373,6 @@ s32 func_00006B24(s32 argc, char **argv) {
     mem = data;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006B24);
-#endif
 
 s32 func_00006F0C(void)
 {
