@@ -119,7 +119,6 @@ s32 _sceGeQueueResume(void) {
     return 0;
 }
 
-#if FW_VERSION < 150
 void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
     SceGeDisplayList *dl = g_AwQueue.active_first;
@@ -162,6 +161,13 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     if (dl->ctx != NULL) {
         sceGeRestoreContext(dl->ctx);
     }
+#if FW_VERSION >= 150
+    {
+        u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+        u32 id = off >> 10;
+        sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5));
+    }
+#endif
     if (next != NULL) {
         next->state = SCE_GE_DL_STATE_RUNNING;
         next->prev = NULL;
@@ -183,20 +189,23 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
             HW_GE_EXEC = 1;
             pspSync();
         }
+#if FW_VERSION < 150
         sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 1);
         sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+#endif
     } else {
         HW_GE_EXEC = 0;
         pspSync();
         sceSysregAwRegABusClockDisable();
+#if FW_VERSION >= 150
+        sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 2);
+#else
         sceKernelSetEventFlag(g_AwQueue.drawingEvFlagId, 3);
         sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~1);
+#endif
     }
     sceKernelCpuResumeIntr(oldIntr);
 }
-#else
-INCLUDE_ASM("nonmatchings/ge_15B0", _sceGeFinishInterrupt);
-#endif
 #endif
 
 #if FW_VERSION < 150

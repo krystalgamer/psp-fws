@@ -87,7 +87,6 @@ s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
 INCLUDE_ASM("nonmatchings/ge_1840", sceGeListUpdateStallAddr);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION >= 103
 s32 sceGeListSync(s32 qid, s32 mode) {
     SceGeDisplayList *dl = (SceGeDisplayList *)(qid ^ D_00004318);
@@ -102,11 +101,17 @@ s32 sceGeListSync(SceGeDisplayList *dl, s32 mode) {
         return 0x80000100;
     }
     if (mode == 0) {
+#if FW_VERSION >= 150
+        u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
+        u32 id = off >> 10;
+        sceKernelWaitEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5), 0, NULL, NULL);
+#else
         if (dl->state != SCE_GE_DL_STATE_NONE) {
             while (dl->state != SCE_GE_DL_STATE_COMPLETED) {
                 sceKernelWaitEventFlag(g_AwQueue.drawingEvFlagId, 1, 0, NULL, NULL);
             }
         }
+#endif
         ret = 0;
     } else if (mode == 1) {
         switch (dl->state) {
@@ -132,10 +137,6 @@ s32 sceGeListSync(SceGeDisplayList *dl, s32 mode) {
     setK1(oldK1);
     return ret;
 }
-
-#else
-INCLUDE_ASM("nonmatchings/ge_1840", sceGeListSync);
-#endif
 
 s32 sceGeDrawSync(s32 mode) {
     u32 oldK1 = geShiftK1();
