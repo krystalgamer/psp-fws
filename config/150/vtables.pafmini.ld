@@ -52,3 +52,6 @@ func_00025A58 = _ZN14Class_000FE988C1ERK11PSJSContext;
 onebppswaptable = D_0010E268;
 twobppswaptable = D_0010E368;
 fourbppswaptable = D_0010E468;
+__extendsfdf2 = func_000BEE80;
+__gtdf2 = func_000CE81C;
+__truncdfsf2 = func_000BEEE0;

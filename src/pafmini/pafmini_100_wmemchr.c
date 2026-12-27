@@ -1,11 +1,12 @@
 /* cflags: -O2 */
+/* cflags[100,150]: -O2 */
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
 /* the rest of the wide string functions, behind the two printf objects */
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_100_wmemchr", D_0010CD84);
 
 extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {

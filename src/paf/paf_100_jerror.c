@@ -1,6 +1,7 @@
-/* compiler: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.7.1 */
 /* cst: unmerged */
-/* cflags: -O2 -fshort-double -fno-builtin */
+/* cflags[100,150,151,152]: -O2 -fshort-double -fno-builtin */
 /* IJG libjpeg 6b, jerror.c; see lib/jconfig.h and lib/libc_stub.h for the build configuration. */
 #include "lib/jnames_global.h"
 #include "lib/jn_jerror.h"
