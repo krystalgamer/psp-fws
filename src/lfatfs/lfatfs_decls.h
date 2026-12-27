@@ -174,6 +174,21 @@ typedef struct MbrPartEntry {
     u8 firstLba[4]; /* 0x8 */
     u8 nSectors[4]; /* 0xC */
 } MbrPartEntry;
+/* boot sector of the device: boot code or BPB, partition table, 55 AA */
+typedef struct MbrSector {
+    u8 boot[0x1BE]; /* 0x0 */
+    MbrPartEntry part[4]; /* 0x1BE */
+    u8 sig[2]; /* 0x1FE */
+} MbrSector;
+/* extended part of a FAT boot record: at 0x24 (FAT12/16) or 0x40 (FAT32) */
+typedef struct FatExtBoot {
+    u8 drive; /* 0x0 */
+    u8 reserved; /* 0x1 */
+    u8 signature; /* 0x2: 0x29 */
+    u8 serial[4]; /* 0x3 */
+    u8 label[11]; /* 0x7 */
+    u8 fsType[8]; /* 0x12: "FAT12   " etc. */
+} FatExtBoot;
 /* lflash device state (D_0000EED0), 1.00: 0x1C8 bytes */
 struct LFlashDev {
     u32 state; /* 0x0: 1 = mounted, 2 = busy?, 8 = error? */
@@ -500,6 +515,7 @@ extern UFatBuf *D_0000D624; /* buffer array: end */
 extern SceUID D_0000D350; /* VPL of the driver tables */
 extern const char D_0000CA1C[];
 extern SceIoDeviceTable D_0000D5BC;
+void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single);
 s32 func_00000604(s32 argc, char **argv);
 extern char D_0000CDBC[];
 extern char D_0000CDC8[];

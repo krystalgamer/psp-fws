@@ -9947,7 +9947,128 @@ INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
+static inline u16 readLe16(const u8 *p) {
+    return (p[1] << 8) | p[0];
+}
+
+static inline u32 readLe32(const u8 *p) {
+    return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+}
+
+/* Fills dev->parts from the partition table (up to 16 primary and logical partitions).
+   A device without a table, or with a FAT boot sector in page 0, is one partition of type 0. */
+void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single) {
+    MbrPartEntry table[4];
+    u8 name[9];
+    MbrPartEntry *entry = table;
+    LFlashPart *part = dev->parts;
+    MbrPartEntry *logical;
+    FatExtBoot *fat16;
+    FatExtBoot *fat32;
+    s32 n = 0;
+    s32 i;
+    u32 ext;
+    u32 page;
+
+    if (single != 0) {
+        goto whole;
+    }
+    if (ReadLogicalPage(dev, 0, (u8 *)mbr) < 0) {
+    whole:
+        part->type = 0;
+        part->start = 0;
+        part->size = dev->totalLogicalPages - 1;
+        part->dev = dev;
+        return;
+    }
+    if (readLe16(mbr->sig) != 0xAA55) {
+        goto whole;
+    }
+    fat16 = (FatExtBoot *)(mbr->boot + 0x24);
+    fat32 = (FatExtBoot *)(mbr->boot + 0x40);
+    if (fat16->signature == 0x29) {
+        name[8] = 0;
+        bcopy(fat16->fsType, name, 8);
+        for (i = 0; i < 8; i++) {
+            if (name[i] == 0) {
+                name[i] = ' ';
+            }
+        }
+        if (likely(strcmp("FAT12   ", (char *)name) == 0)) {
+            goto whole;
+        }
+        if (strcmp("FAT16   ", (char *)name) == 0) {
+            goto whole;
+        }
+    } else if (fat32->signature == 0x29) {
+        name[8] = 0;
+        bcopy(fat32->fsType, name, 8);
+        for (i = 0; i < 8; i++) {
+            if (name[i] == 0) {
+                name[i] = ' ';
+            }
+        }
+        if (strcmp("FAT32   ", (char *)name) == 0) {
+            goto whole;
+        }
+    }
+    bcopy(mbr->part, table, sizeof(table));
+    for (i = 0; i < 4 && n < 16; i++, entry++) {
+        if (entry->type == 0) {
+            continue;
+        }
+        if (entry->type != 5 && entry->type != 0xF) {
+            part->dev = dev;
+            part->type = entry->type;
+            part->start = readLe32(entry->firstLba);
+            part->size = readLe32(entry->nSectors);
+            part++;
+            n++;
+            continue;
+        }
+        /* extended partition: a chain of boot records with one logical partition each */
+        logical = mbr->part;
+        ext = readLe32(entry->firstLba);
+        if (ReadLogicalPage(dev, ext, (u8 *)mbr) < 0) {
+            continue;
+        }
+        page = ext;
+    next:
+        if (readLe16(mbr->sig) != 0xAA55) {
+            continue;
+        }
+        if (unlikely(logical->type == 0 || logical->type == 5)) {
+            continue;
+        }
+        if (logical->type == 0xF) {
+            continue;
+        }
+        part->dev = dev;
+        part->type = logical->type;
+        part->start = page + readLe32(mbr->part[0].firstLba);
+        part->size = readLe32(mbr->part[0].nSectors);
+        part++;
+        n++;
+        if (n >= 16) {
+            break;
+        }
+        if (mbr->part[1].type != 5 && mbr->part[1].type != 0xF) {
+            continue;
+        }
+        page = ext + readLe32(mbr->part[1].firstLba);
+        if (ReadLogicalPage(dev, page, (u8 *)mbr) >= 0) {
+            goto next;
+        }
+    }
+    if (n > 0) {
+        return;
+    }
+    goto whole;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A39C);
+#endif
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
