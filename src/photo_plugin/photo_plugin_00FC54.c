@@ -93,14 +93,52 @@ void func_0000FF48(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011714);
+/* a node of the image cache (a tree keyed by PhFileEntry) */
+struct PhNode11E20 {
+    u8 pad0[0xC];
+    u8 key[0x20];
+    paf::Image *img;
+};
+
+/* iterator over the image cache */
+struct PhImgMapIt {
+    PhNode11E20 *n;
+    PhImgMapIt(PhNode11E20 *p) : n(p) {}
+    ~PhImgMapIt() {}
+    bool operator!=(const PhImgMapIt &o) const { return n != o.n; }
+    PhImgMapIt operator++(int) {
+        PhImgMapIt t = *this;
+        n = (PhNode11E20 *) func_00012BAC((PhIntMapNode *) n);
+        return t;
+    }
+    paf::Image *&Value() const { return n->img; }
+};
+extern PhTree D_0002554C;       /* the image cache */
+extern Arr_0001362C D_00025558; /* ids of the running jobs */
+
+/* cancel the running jobs, then free the cached images and their heap */
+void func_00011714(void) {
+    PhJobVecIt job = D_00025558.begin();
+    while (!(job == D_00025558.end())) {
+        s32 id = *job;
+        job = D_00025558.erase(job);
+        Job_Cancel2(0, id);
+    }
+    for (PhImgMapIt it((PhNode11E20 *) func_00012B74((void **) &D_0002554C)); it != PhImgMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_00012C1C((PhBufTree *) &D_0002554C);
+    if (D_00024738 != NULL) {
+        Heap_Destroy(D_00024738);
+        D_00024738 = NULL;
+        vsh_34DA1B67()->Unlock(D_000245C0);
+    }
+}
 
 s32 func_00027044(s32 arg0) {
     func_00011848(arg0);
     return Job_Cancel2(0, arg0);
 }
-
-extern Arr_0001362C D_00025558; /* ids of the running jobs */
 
 /* forget a finished job */
 void func_00011848(s32 job) {
@@ -138,18 +176,6 @@ struct Key11910 {
     bool a4;
     Key11910() : path(NULL), q(), a1(0), a2(0), a4(0) {}
 };
-struct MapNode11910 {
-    u8 pad[0x2C];
-    paf::Image *val;
-};
-struct MapIt11910 {
-    MapNode11910 *n;
-    MapIt11910(MapNode11910 *p) : n(p) {}
-    MapIt11910(const MapIt11910 &o) : n(o.n) {}
-    bool operator==(const MapIt11910 &o) const { return n == o.n; }
-    bool operator!=(const MapIt11910 &o) const { return n != o.n; }
-    paf::Image *Value() const { return n->val; }
-};
 struct JobArg11910 {
     Key11910 *key;
     void (*cb)(s32, paf::Image *, void *);
@@ -157,10 +183,6 @@ struct JobArg11910 {
     void *cbArg;
     u8 a7;
 };
-extern "C" {
-extern PhTree D_0002554C;
-}
-
 extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
     void (*cb)(s32, paf::Image *, void *) = (void (*)(s32, paf::Image *, void *)) cb_;
 
@@ -171,8 +193,8 @@ extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bo
     key->a4 = a4;
     key->a1 = a1;
     key->a2 = a2;
-    MapIt11910 it = ((MapIt11910 (*)(void *, Key11910 *)) func_00012CB4)(&D_0002554C, key);
-    if (it != MapIt11910((MapNode11910 *) 0)) goto found;
+    PhImgMapIt it = ((PhImgMapIt (*)(void *, Key11910 *)) func_00012CB4)(&D_0002554C, key);
+    if (it != PhImgMapIt(0)) goto found;
     {
         JobArg11910 *ja = new JobArg11910;
         ja->unk8 = 0;
@@ -294,12 +316,6 @@ extern s32 D_00024668;
 extern "C" {
 void scePaf_891B7F7F(paf::Image *);
 }
-
-struct PhNode11E20 {
-    u8 pad0[0xC];
-    u8 key[0x20];
-    paf::Image *img;
-};
 
 struct PhMapIter11E20 {
     PhNode11E20 *node;

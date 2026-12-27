@@ -818,7 +818,6 @@ void func_00022734(PhListModel *s, s32 item) {
 }
 
 #if FW_VERSION == 100
-extern u16 PRX_ZERO_W;
 struct VWAlloc136B8 { ~VWAlloc136B8() {} };
 struct WStr136B8 {
     Str_000038CC str;

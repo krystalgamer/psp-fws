@@ -28,3 +28,4 @@ _ZN10PhListView11OnItemEventEiPvi = func_0000CF88;
 _ZTV16Class_00025020_4 = 0x00026328;
 PhSub = func_0000394C;
 _ZN14Class_00024FA87CleanupEv = func_00005100;
+PRX_ZERO_W = 0;

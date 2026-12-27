@@ -1350,7 +1350,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000634C);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" {
-extern const u16 PRX_ZERO_W;
 extern char D_00022620[];
 extern char D_000302D8[];
 extern char D_000302EC[];
@@ -3752,11 +3751,113 @@ void func_00009C88(void) {
     D_00031B30->paf::View::PageActivate((char const*) (&D_0003075C));
 }
 
-void func_00009CB8(s32 a, s32 b) {
-    func_00009CDC(b, a);
+void func_00009CB8(s32 mode, PhInfoOwner *obj) {
+    func_00009CDC(obj, mode);
 }
 
+#if FW_VERSION == 100
+extern const char D_00030780[];     /* "info_photo_page" */
+extern const char D_000307F0[];
+extern const char D_00030808[];
+extern const char D_00022B0C[];     /* "/" */
+extern const char D_000307CC[];
+extern const char D_00030790[];
+extern const char D_0003079C[];
+extern const char D_000307AC[];
+extern "C" Str_000038CC func_00010548(const Str_0000389C *s);
+extern "C" Str_000038CC func_00010AFC(s32 v);
+
+/* the text for the kind of photo (NULL: none) */
+static inline const u16 *PhKindText(s32 mode) {
+    switch (mode) {
+    case 2:
+    case 3:
+        return scePaf_BB3CBD19(D_00031B30, D_000307AC, -1);
+    case 4:
+        return scePaf_BB3CBD19(D_00031B30, D_0003079C, -1);
+    }
+    return NULL;
+}
+
+/* set the text of line `line` of the list */
+#define SET_LINE(text, line) list->vfuncB0(&(text), ((line) << 16) | 0xC9)
+
+/* fill the photo information page: file name, size, date, picture size and, for mode 2, the camera texts */
+void func_00009CDC(PhInfoOwner *obj, s32 mode) {
+    bool raw = obj->photo->GetKind() == 2;
+    if (mode == 2) {
+        if (raw) {
+            func_00009B50((s32) obj, D_000307F0);
+        } else {
+            func_00009B50((s32) obj, D_00030808);
+        }
+    } else {
+        func_00009B50((s32) obj, D_00030780);
+    }
+    paf::PhInfoList *list = func_0000A49C(obj);
+    if (list == NULL) {
+        return;
+    }
+    Str_0000389C name;
+    if (mode == -2 || mode == -1) {
+        Str_0000389C full = obj->photo->GetFile()->GetPath();
+        name.Set(PhSub(&full, func_00011334(&full, D_00022B0C, -1, sce_paf_private_strlen((s32) D_00022B0C)) + 1, -1));
+    } else {
+        name.Set(obj->photo->GetName());
+    }
+    s32 idx = 0;
+    SET_LINE(func_000101C4(&Str_0000389C(name).buf), idx);
+    idx++;
+    if (mode == 2 && raw) {
+        PhPhotoFolder *folder = obj->photo->folder;
+        if (folder->v10() == 1 && folder->v2C() == 0) {
+            Str_0000389C path = obj->photo->GetFile()->GetPath();
+            Str_0000389C a = PhSub(&path, path.len - 0x15, 3);
+            Str_0000389C b = PhSub(&obj->photo->GetName(), 4, 4);
+            SET_LINE(func_000101C4(&PhStrCat(a + D_000307CC, b).buf), idx);
+        }
+        idx++;
+    }
+    SET_LINE(func_00010AAC(obj->photo->GetFileSize()), idx);
+    idx++;
+    if (mode == 2) {
+        Str_0000389C text = obj->photo->GetInfo(1);
+        if (text != (const char *) &D_0002FCC8) {
+            SET_LINE(func_00010548(&Str_0000389C(text)), idx);
+        }
+        idx++;
+    }
+    PhDateTime date = ((PhDateTime (*)(void *)) func_0001A6C8)(obj->photo);
+    if (date.year != 0) {
+        SET_LINE(func_000205C0(&date), idx);
+    }
+    idx++;
+    paf::ImageExtent sz = func_0001A430(obj->photo);
+    if (sz.w > 0 && sz.h > 0) {
+        Str_000038CC ws = func_00010AFC(sz.w);
+        Str_000038CC hs = func_00010AFC(sz.h);
+        SET_LINE(paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00031B30, D_00030790, -1),
+                            (const wchar_t *) ws.buf, (const wchar_t *) hs.buf, 0, 0, 0, 0, 0, 0, 0), idx);
+    }
+    idx++;
+    if (mode == 2) {
+        Str_0000389C text = obj->photo->GetInfo(6);
+        if (text != (const char *) &D_0002FCC8) {
+            SET_LINE(func_000101C4(&Str_0000389C(text).buf), idx);
+        }
+        idx++;
+    }
+    const u16 *msg = PhKindText(mode);
+    if (msg != NULL) {
+        Str_000038CC s(msg);
+        SET_LINE(s, idx);
+    }
+}
+
+#undef SET_LINE
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009CDC);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -3764,9 +3865,9 @@ paf::PhInfoList *func_0000A49C(PhInfoOwner *o) {
     const char *name;
     void *w;
 
-    if (o->items->Count() == 2) {
+    if (o->photo->GetKind() == 2) {
         name = D_000239E0;
-    } else if (o->items->Count() == 1) {
+    } else if (o->photo->GetKind() == 1) {
         name = D_000239F4;
     } else {
         name = D_00023A0C;
@@ -7846,7 +7947,7 @@ extern const char D_00030A70[];
 extern const char D_00030A94[];
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
 Str_000038CC func_0000F110(PhNamedFile *f) {
-    VAlloc a;
+    VWAlloc a;
     if (f->HasFile() == 0) {
         const u16 *s = scePaf_BB3CBD19(D_00031B30, D_00030A70, -1);
         if (s != NULL) {
@@ -8029,11 +8130,11 @@ extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
     return w;
 }
 
-VWStrC func_00010AAC(u32 bytes) {
-    u16 buf[16];
+Str_000038CC func_00010AAC(u32 bytes) {
+    u16 buf[8];
 
     vsh::FormatFileSizeString((wchar_t *) buf, 7, bytes);
-    return VWStrC(buf);
+    return Str_000038CC(buf);
 }
 
 // symbol: func_00010AFC

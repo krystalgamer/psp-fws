@@ -2351,7 +2351,8 @@ s32 func_000037C4(UsbbdEndpointDesc *desc) {
 INCLUDE_ASM("nonmatchings/usb", func_000037C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
+/* UsbbdHwEp with its flag word as bitfields */
 typedef struct {
     UsbbdEpRec *rec;
     u32 maxPacketSize;
@@ -2373,7 +2374,9 @@ typedef struct {
     u32 unk1C;
     u32 unk20;
 } UsbbdHwEpBf;
+#endif
 
+#if FW_VERSION == 100
 s32 func_00003A10(s32 ep) {
     UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
     s32 intr;
@@ -3619,7 +3622,92 @@ s32 func_00005CC8(void) {
 }
 #endif
 
+#if FW_VERSION < 200
+/* sets the bus speed: programs EP0 and one descriptor register (0xBD800504 + n * 4) per endpoint of every alternate setting */
+s32 func_00005CD0(s32 speed) {
+    UsbbdDevDesc0C90 *desc;
+    UsbbdDescRef *ref;
+    UsbbdConfig *cfg;
+    UsbbdInterface *intf;
+    UsbbdAltSetting *alt;
+    UsbbdEndpointDesc *ep;
+    s32 maxPkt;
+    s32 idx;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 ifNum;
+    s32 altNum;
+
+    g_usbbd.speed = speed;
+    if (speed == 2) {
+        desc = g_usbbd.unkFC;
+        ref = g_usbbd.unk100;
+    } else {
+        desc = g_usbbd.unk104;
+        ref = g_usbbd.unk108;
+    }
+    if (g_usbbdHw.unk168[0].unk10 != NULL) {
+        *g_usbbdHw.unk168[0].unk10 = g_usbbdHw.unk168[0].unk0;
+    }
+    maxPkt = desc->bMaxPacketSize0;
+    *(volatile u32 *)0xBD800504 = maxPkt << 19;
+    g_usbbd.eps[0].endpoint->transmittedBytes = 0;
+    *(volatile u32 *)0xBD800000 = 2;
+    g_usbbd.eps[0].maxPacketSize = maxPkt;
+    g_usbbdHw.eps[0].maxPacketSize = maxPkt;
+    g_usbbdHw.eps[9].maxPacketSize = maxPkt;
+    *(volatile u32 *)0xBD800008 = maxPkt / 4;
+    *(volatile u32 *)0xBD80000C = maxPkt;
+    *(volatile u32 *)0xBD800200 = 0;
+    *(volatile u32 *)0xBD80020C = maxPkt;
+    cfg = ref->desc;
+    intf = ref->interfaces;
+    alt = ref->settings;
+    ep = ref->endpoints;
+    ifNum = 0;
+    idx = 1;
+    for (i = 0; i < cfg->bNumInterfaces; i++) {
+        altNum = 0;
+        for (j = 0; j < intf->numSettings; j++) {
+            for (k = 0; k < alt->bNumEndpoints; k++) {
+                u32 val;
+                u32 mult;
+
+                maxPkt = ep->wMaxPacketSize;
+                if ((ep->bmAttributes & 3) == 1) {
+                    mult = 1; /* isochronous */
+                } else {
+                    mult = 0;
+                }
+                val = (ep->bEndpointAddress & 0xF) | (((u32)(s8)ep->bEndpointAddress >> 31) << 4) | ((ep->bmAttributes & 3) << 5) | 0x80;
+                ((volatile u32 *)0xBD800504)[idx] = val | (ifNum << 11) | (altNum << 15) | (maxPkt << 19) | (mult << 30);
+                ep++;
+                idx++;
+            }
+            alt++;
+            altNum++;
+        }
+        intf++;
+        ifNum++;
+    }
+    *(volatile u32 *)0xBD800004 = *(volatile u32 *)0xBD800004;
+    *(volatile u32 *)0xBD800204 = *(volatile u32 *)0xBD800204;
+    __builtin_allegrex_sync();
+    *(volatile u32 *)0xBD800410 = ~0x5B;
+    *(volatile u32 *)0xBD800418 = ~0x10000;
+    g_usbbdHw.unk22C->bs = 0;
+    g_usbbdHw.unk22C->rxsts = 0;
+    *(volatile u32 *)0xBD800210 = __builtin_allegrex_ext((u32)g_usbbdHw.unk22C, 0, 29);
+    *(volatile u32 *)0xBD800404 |= 0xC;
+    g_usbbdHw.eps[9].flags &= ~8;
+    g_usbbdHw.eps[0].flags |= 8;
+    *(volatile u32 *)0xBD800200 |= 0x100;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00005CD0);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
@@ -3779,7 +3867,58 @@ INCLUDE_ASM("nonmatchings/usb", func_00006334);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/usb", func_000062BC);
+/* start the DMA transfer of an endpoint's current request (KickDMASend, the IN counterpart of func_000044AC).
+   Returns the number of bytes, -1 if there is nothing to send or a transfer is running. */
+s32 func_000062BC(UsbbdHwEpBf *hw) {
+    UsbbdHwEpBf *ep = hw;
+    UsbbdEpRec *rec = ep->rec;
+    UsbbdDmaDesc *desc = ep->desc[0];
+    SceUsbdDeviceReq *req = rec->head;
+    u32 maxPkt = rec->maxPacketSize;
+    s32 n = rec->endpoint->busEndpointNumber;
+
+    /* the parameter is reused for the result: reproduces the original source */
+    hw = (UsbbdHwEpBf *)-1;
+    if (req == NULL) {
+        goto out;
+    }
+    if (ep->b10) {
+        goto out;
+    }
+    ep->b10 = 1;
+    ep->b1 = 0;
+    {
+        u32 rem = req->size - req->transmittedBytes;
+        u32 buf = req->physicalAddr + req->transmittedBytes;
+
+        if (rem > maxPkt)
+            rem = maxPkt;
+        if (rem != 0 || req->isControlRequest == 1) {
+            volatile u32 *reg;
+
+            desc->bs = 0;
+            desc->rxsts = 0;
+            desc->last = 1;
+            desc->length = rem;
+            if (rec->type == 1) {
+                /* the (micro)frame after the next interval */
+                desc->unk16 = (((*(volatile u32 *)0xBD800408 & 0x1FFC0000) >> 18) + 1) | (ep->unk1C - 1);
+            }
+            desc->buf = buf;
+            (void)*(volatile u32 *)&desc->buf; /* the original reads it back */
+            if (rem == 0) {
+                ep->b1 = 1;
+            }
+            reg = (volatile u32 *)(0xBD800014 + n * 32);
+            *reg = __builtin_allegrex_ext((u32)desc, 0, 29);
+            __builtin_allegrex_sync();
+            *(volatile u32 *)(0xBD800000 + n * 32) |= 8;
+        }
+        hw = (UsbbdHwEpBf *)rem;
+    }
+out:
+    return (s32)hw;
+}
 #endif
 
 #if FW_VERSION == 100

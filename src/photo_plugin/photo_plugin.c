@@ -1294,10 +1294,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CF4);
 #if FW_VERSION < 150
 // symbol: func_00001BB0
 extern const char D_00021D40[];
-static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
-    Str_0000389C r(a);
-    return *(Str_0000389C *)&r.Append(b, sce_paf_private_strlen((s32) b));
-}
 void func_00001BB0(const char *name, float alpha) {
     Str_0000389C s(name);
     Str_0000389C n = s + D_00021D40;
@@ -1313,7 +1309,6 @@ void func_00001BB0(const char *name, float alpha) {
 extern const char D_0002E5DC[];
 extern const char D_0002E5FC[];
 extern const char D_00022D20[];
-extern u16 PRX_ZERO_W;
 
 struct VWAlloc24D4 {
     ~VWAlloc24D4() {}
