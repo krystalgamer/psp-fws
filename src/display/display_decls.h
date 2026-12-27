@@ -154,6 +154,7 @@ extern SceDisplay g_display;
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, s32);
 s32 func_00000658(void);
 s32 func_00000868(s32 level);
+s32 func_00000890(void);
 s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFormat);
 s32 func_000009F8(void);
 s32 func_00001164(s32 level);
@@ -225,6 +226,7 @@ s32 sceKernelRegisterIntrHandler(s32 intno, s32 unk1, void *handler, void *arg, 
 M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);
 M2C_UNK sceKernelReleaseSubIntrHandler(M2C_UNK, M2C_UNK);
 s32 sceKernelSetEventFlag(SceUID evid, u32 bits);
+s32 sceKernelSetInitCallback(void *cb, s32 pri, void *arg);
 s32 sceKernelSetUserModeIntrHanlerAcceptable(s32 intno, s32 subno, s32 accept);
 SceDisplaySm1Ops *sceKernelSm1ReferOperations(void);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);

@@ -33,7 +33,9 @@ static inline void clearLine(u32 p) {
         "sw $0, 0x3c(%0)"
         :: "r"(p));
 }
+#endif
 
+#if FW_VERSION <= 152
 static inline s32 is_vram_addr(u32 addr) {
     if (__builtin_allegrex_ext(addr, 23, 6) == 8) {
         if ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1) {
@@ -102,7 +104,7 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 module_reboot_before(void) {
     s32 intr;
     s32 hold;
@@ -144,7 +146,11 @@ s32 module_reboot_before(void) {
             sceDisplay_driver_63E22A26(i, 0, 0, 3, 1);
         }
         sceKernelCpuResumeIntr(intr);
+#if FW_VERSION >= 150
+        sceDisplayWaitVblankStart();
+#else
         func_00001B00();
+#endif
         intr = sceKernelCpuSuspendIntr();
         sceDmacplusLcdcSetBaseAddr(0);
         func_0000092C(0, 0x1E0, 0x110, 0, 3);
@@ -160,9 +166,13 @@ s32 module_reboot_before(void) {
         addr = (u32)sceGeEdramGetAddr() + sceGeEdramGetSize() - 0x20000;
         size = 0x20000;
     }
+#if FW_VERSION >= 150
+    sceKernelMemset32((void *)addr, 0, size);
+#else
     for (i = 0; i < size; i += 0x40) {
         clearLine(addr + i);
     }
+#endif
     sceKernelDcacheWritebackAll();
 
     if (!hold) {
@@ -189,7 +199,11 @@ s32 module_reboot_before(void) {
         sceKernelDcacheWritebackAll();
         sceDisplay_driver_63E22A26(0, (s32)sceGeEdramGetAddr(), 512, ((u32)fmt < 4) ? ((0x93 >> (fmt * 2)) & 3) : (s32)0x80000108, 1);
         sceKernelCpuResumeIntr(intr);
+#if FW_VERSION >= 150
+        sceDisplayWaitVblankStart();
+#else
         func_00001B00();
+#endif
         intr = sceKernelCpuSuspendIntr();
     }
     sceKernelCpuResumeIntr(intr);
@@ -198,7 +212,7 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/display", module_reboot_before);
 #endif
 
@@ -493,7 +507,105 @@ s32 sceDisplayInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceDisplayInit(void) {
+    u16 duty0, duty1;
+    s32 width, bufWidth, fmt;
+    void *base;
+    s32 i;
+
+    memset(&g_display, 0, sizeof(g_display));
+    func_0000118C();
+    for (i = 0; i < 4; i++) {
+        g_display.fb[i].changed = 0;
+        g_display.fb[i].topaddr = NULL;
+        g_display.fb[i].curTopaddr = NULL;
+        g_display.fb[i].bufferWidth = 0;
+        g_display.fb[i].pixelFormat = 3;
+    }
+    sceGpioSetPortMode(0, 0);
+    if (sceGpioPortRead() & 1) {
+        g_display.enabled = 1;
+        g_display.lcdOn = 1;
+        g_display.suspendWait = 10;
+    } else {
+        g_display.enabled = 0;
+        g_display.lcdOn = 0;
+        g_display.suspendWait = 0;
+    }
+    g_display.pwmState = 0;
+    g_display.modeChangeWait = 0;
+    g_display.curModeIdx = 0;
+    g_display.modeIdx = 0;
+    g_display.mode = 0;
+    g_display.width = 480;
+    g_display.height = 272;
+    g_display.sm1Ops = (SceDisplaySm1Ops *)sceKernelSm1ReferOperations();
+    if (g_display.sm1Ops != NULL && g_display.sm1Ops->unk10() != 0x534D) {
+        g_display.sm1Ops = NULL;
+    }
+
+    sceDmacplusLcdcGetFormat(&width, &bufWidth, &fmt);
+    if (bufWidth != 0) {
+        base = (void *)sceDmacplusLcdcGetBaseAddr();
+        fmt = ((u32)fmt < 4) ? ((0x93 >> (fmt * 2)) & 3) : (s32)0x80000108;
+        g_display.fb[2].topaddr = base;
+        g_display.fb[2].curTopaddr = base;
+        g_display.fb[2].bufferWidth = bufWidth;
+        g_display.fb[2].pixelFormat = fmt;
+        func_00002AC8();
+    }
+    g_display.bufferWidth = -1;
+    g_display.pixelFormat = -1;
+    g_display.foregroundLevel = -2;
+
+    if (bufWidth == 512) {
+        switch (sceKernelInitApitype()) {
+        case 0x120:
+        case 0x121:
+        case 0x122:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+            g_display.unk5C = 1;
+            func_00001DE4(fmt, bufWidth, 240, 4);
+            break;
+        }
+    }
+
+    if (scePwmReferDuty(0, &duty0, &duty1) != 0) {
+        s32 val = (duty1 * 100) / duty0;
+        g_display.brightness = val;
+        g_display.curBrightness = val;
+    } else if (duty0 != 25) {
+        g_display.brightness = 24;
+        func_00000868(24);
+    }
+
+    sceKernelRegisterSubIntrHandler(0x1E, 0x12, func_00000890, NULL);
+    sceKernelEnableSubIntr(0x1E, 0x12);
+    sceKernelRegisterSysEventHandler(&D_000020D0);
+    if (g_display.fb[2].curTopaddr == NULL) {
+        if (!g_display.enabled) {
+            sceDmacplusLcdcSetBaseAddr(NULL);
+            func_0000092C(0, 480, 272, 512, 3);
+            if (g_display.sm1Ops != NULL) {
+                g_display.sm1Ops->unk24(3);
+            }
+            g_display.enabled = 1;
+        } else {
+            sceDisplayWaitVblankStart();
+            sceDmacplusLcdcSetBaseAddr(NULL);
+        }
+        sceDisplayWaitVblankStart();
+        func_00002AC8();
+    }
+    sceKernelSetInitCallback(func_00000658, 3, NULL);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", sceDisplayInit);
 #endif
 
