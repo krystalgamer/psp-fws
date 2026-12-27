@@ -45,7 +45,7 @@ typedef struct {
 } SceLcdc100;
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 sceLcdcResume(void) {
     SceLcdc100 *p = (SceLcdc100 *)&D_00000C70;
 
@@ -465,55 +465,29 @@ float sceLcdcGetPixelClockFreq(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetPixelClockFreq);
 #endif
 
-#if FW_VERSION < 152
-static inline float lcdc_get_pclk(void) {
-    float r;
-
-    switch ((D_00000C70.cur.clkA << 2) | D_00000C70.cur.clkB) {
-    case 0:
-        r = 9000000.0f;
-        break;
-    case 1:
-        r = 27000000.0f;
-        break;
-    case 2:
-        r = 13500000.0f;
-        break;
-    case 5:
-        r = 25175000.0f;
-        break;
-    default:
-        return 0.0f;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-static inline float lcdc_get_pclk(void) {
-    float r;
-
-    switch ((D_00000C70.cur.clkA << 2) | D_00000C70.cur.clkB) {
-    case 0:
-        r = 9000000.0f;
-        break;
-    case 1:
-        r = 27000000.0f;
-        break;
-    case 2:
-        r = 13500000.0f;
-        break;
-    case 5:
-        r = 25175000.0f;
-        break;
-    default:
-        return 0.0f;
-    }
-    return r;
-}
-#endif
-
 #if FW_VERSION < 201
+static inline float lcdc_get_pclk(void) {
+    float r;
+
+    switch ((D_00000C70.cur.clkA << 2) | D_00000C70.cur.clkB) {
+    case 0:
+        r = 9000000.0f;
+        break;
+    case 1:
+        r = 27000000.0f;
+        break;
+    case 2:
+        r = 13500000.0f;
+        break;
+    case 5:
+        r = 25175000.0f;
+        break;
+    default:
+        return 0.0f;
+    }
+    return r;
+}
+
 float sceLcdcGetHsyncFreq(void) {
     float clk = lcdc_get_pclk();
     s32 h = D_00000C70.cur.hTiming[0] + D_00000C70.cur.hTiming[1] + D_00000C70.cur.hTiming[2] + D_00000C70.cur.width;

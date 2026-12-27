@@ -112,3 +112,4 @@ D_00003504_v152 = 0x00003504; // rom:0x3584
 D_00003508_v152 = 0x00003508; // rom:0x3588
 D_0000350C_v152 = 0x0000350C; // rom:0x358C
 // shared names (tools/add_version.py) end
+D_000043DC = 0x0000438C;
