@@ -4876,7 +4876,7 @@ s32 func_0001E814(PhotoObj *arg0);
 void func_0001EEBC(s32 arg0);
 f32 func_0001F3A8(const f32 *v);
 f32 func_0001F3EC(const f32 *v, f32 lim);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 float func_0001F424(PhotoVec2 *obj, PhotoVec2 *obj2);
 #endif
 #ifdef __cplusplus
@@ -4972,7 +4972,7 @@ void func_00021E00(s32 **arg0);
 void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
 struct PhListModel;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00021E58(struct PhListModel *m, s32 arg1);
 #else
 void func_00021E58(s32 arg0, s32 arg1);
@@ -4995,7 +4995,7 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list);
 void func_00022F64(s32 arg0);
 /* func_00022F64's result (the item count to redraw) */
 struct PhListModel;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00022F88(struct PhListModel *m, s32 arg1);
 #else
 s32 func_00022F88(s32 arg0, s32 arg1);

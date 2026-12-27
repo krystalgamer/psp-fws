@@ -607,7 +607,7 @@
     "func_0001EEBC": "void func_0001EEBC(s32 arg0);",
     "func_0001F3A8": "f32 func_0001F3A8(const f32 *v);",
     "func_0001F3EC": "f32 func_0001F3EC(const f32 *v, f32 lim);",
-    "func_0001F424": "#if FW_VERSION == 100\nfloat func_0001F424(void *arg0, void *arg1);\n#endif",
+    "func_0001F424": "#if FW_VERSION < 201\nfloat func_0001F424(void *arg0, void *arg1);\n#endif",
     "func_0001F6A8": "#ifdef __cplusplus\nVStrN func_0001F6A8(PhNamed *o);\n#endif",
     "func_0001F760": "s32 func_0001F760(s32, s32);",
     "func_0001F7F4": "void func_0001F7F4(void);",
