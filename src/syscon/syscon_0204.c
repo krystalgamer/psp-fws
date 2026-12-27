@@ -4,7 +4,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION <= 102
+#if FW_VERSION < 103
 s32 func_00000204(s32 ev, char *name, void *param) {
     u32 *p;
     volatile SceSysconSpiHw *spi;
@@ -58,6 +58,8 @@ s32 func_00000204(s32 ev, char *name, void *param) {
     }
     return 0;
 }
-#elif FW_VERSION <= 150
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/syscon_0204", func_00000204);
 #endif

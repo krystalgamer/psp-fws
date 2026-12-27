@@ -4,7 +4,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 /* Allegrex mfic/mfie (0x70000024 | (rt << 16)): hardware instruction, psp-as-1.3.1 has no mnemonic */
 static inline s32 sysconMfie(void) {
     s32 ie;
@@ -17,7 +17,9 @@ static inline s32 sysconMfie(void) {
         : "=r"(ie));
     return ie;
 }
+#endif
 
+#if FW_VERSION < 151
 s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
     s32 ret;
 #if FW_VERSION < 103
@@ -50,8 +52,9 @@ s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
         return ret;
     return sceSysconCmdSync(packet, 0);
 }
+#endif
 
-#if FW_VERSION <= 102
+#if FW_VERSION < 103
 s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysconPacket *, void *), void *argp) {
     s32 intr;
     u32 prio;
@@ -139,10 +142,13 @@ s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysco
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/syscon_09D0", sceSysconCmdExecAsync);
 #endif
 
+#if FW_VERSION < 151
 s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
     s32 intr = sceKernelCpuSuspendIntr();
     SceSysconPacket *cur = ((volatile struct D_00004600_s *)&D_00004600)->queue[0][pkt->tx[0] >> 5];
@@ -174,8 +180,9 @@ s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
 }
 
 INCLUDE_RODATA("nonmatchings/syscon_09D0", D_0000453C);
+#endif
 
-#if FW_VERSION <= 102
+#if FW_VERSION < 103
 s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
     s32 intr;
     s32 sema;
@@ -235,10 +242,13 @@ s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
         return (s32)(0x80250000 | packet->rx[2]);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/syscon_09D0", sceSysconCmdSync);
 #endif
 
+#if FW_VERSION < 151
 s32 func_00001444(s32 *ptr, s32 cmd) {
     SceSysconPacket packet;
     s32 ret;
@@ -287,23 +297,29 @@ s32 sceSysconEnd(void) {
     sceKernelReleaseSubIntrHandler(4, 4);
     return 0;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 sceSysconSuspend(void) {
     return 0;
 }
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001120(void) {
     sceKernelDisableSubIntr(4, 4);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
 s32 sceSysconSuspend(void) {
     sceKernelDisableSubIntr(4, 4);
     return 0;
 }
 #endif
 
+#if FW_VERSION < 151
 s32 sceSysconResume(s32 *arg0)
 {
     volatile u32 *spi;
@@ -342,14 +358,16 @@ s32 sceSysconSetDebugHandlers(s32 arg0) {
     D_00004600.unk24 = arg0;
     return 0;
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 151
 s32 sceSysconSetPollingMode(s32 arg0) {
     M2C_VFIELD(&D_00004600, s32, 0x128) = arg0;
     return 0;
 }
 #endif
 
+#if FW_VERSION < 151
 s32 _sceSysconGetBaryonVersion(void) {
     return M2C_VFIELD(&D_00004600, s32, 0x108);
 }
