@@ -24,20 +24,14 @@ template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p);
 template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef();
 template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000283C(SuPageCtx *arg0, s32 arg1) {
     SuHost *temp_a0 = arg0->host;
     if (temp_a0->GetView24()->PageRoot(D_00021B5C) == 0) return;
     if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
     func_0000273C(arg0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_0000283C);
-#endif
-
-#if FW_VERSION < 201
 void func_000028C8(paf::PhWidget *w) {
     paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
 
@@ -918,9 +912,7 @@ template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p) : ptr(p) {
 template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
     AddRef();
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" M2C_UNK func_00005A64(void *a0, paf::Surface *p) {
     paf::SurfaceRCPtr<paf::Surface> *self = (paf::SurfaceRCPtr<paf::Surface> *)a0;
     if (self->ptr != p) {
@@ -932,13 +924,7 @@ extern "C" M2C_UNK func_00005A64(void *a0, paf::Surface *p) {
     }
     return self;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005A64);
-#endif
-
-#if FW_VERSION < 201
 extern "C" M2C_UNK func_00005ADC(void *a0, Mp_00005B94 *p) {
     paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;
     if (self->ptr != p) {

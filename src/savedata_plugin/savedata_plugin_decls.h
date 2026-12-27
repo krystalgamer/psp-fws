@@ -2350,7 +2350,7 @@ extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
 extern const char D_000207C4[];  /* "JobSetDirNames" */
 extern const char D_000207D4[];  /* "======= %s, %d\n" */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00020A08;
 #endif
 extern const char D_00020A4C[];  /* "page_listdata" */
@@ -2379,14 +2379,14 @@ extern const char D_00021688[];  /* "pDirName != NULL" */
 extern const char D_0002169C[];  /* "libsavedata_util.c" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00021AA8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const paf::EventFunctionEntry D_00021AB8[];
 #endif
 extern char D_00021AE8[];  /* "topmenu_plugin" */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_00021B5C[];  /* "page_context_menu" */
 #endif
 extern const char *D_00021C24[];  /* SFO key names */
@@ -2399,11 +2399,11 @@ extern s32 D_00021CA8;
 extern s32 D_00021CB0;
 extern s32 D_00021CB8;
 extern s32 D_00021CBC;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00021DC0;
 #endif
 extern M2C_UNK D_00021DD0;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_00021DF0[];  /* L"%d" */
 #endif
 extern M2C_UNK D_00021E38;
@@ -2412,7 +2412,7 @@ extern M2C_UNK D_00022070;
 extern M2C_UNK D_00022088;
 extern s8 D_000221AC;
 extern s32 D_00022270;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_00022348[];  /* L"%d" */
 #endif
 extern s32 D_00022378;

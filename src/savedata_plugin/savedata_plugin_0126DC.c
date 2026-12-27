@@ -175,16 +175,12 @@ void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012A24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00012A7C(s32 arg0, s32 arg1) {
     if (__builtin_expect(arg1 != 0, 1)) {
         func_00012ECC(arg1, 0, 0, arg0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012A7C);
 #endif
 
 #if FW_VERSION == 100
@@ -377,7 +373,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012ECC);
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021298);
+#endif
 
+#if FW_VERSION < 201
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 {
     s32 idx = -1;
@@ -393,26 +391,12 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012EF8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00011D6C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012EF8);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00011D6C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012EF8);
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00011728);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012EF8);
 #endif
 
 #if FW_VERSION < 201

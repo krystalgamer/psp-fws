@@ -1141,7 +1141,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022AF4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
+#endif
 
+#if FW_VERSION < 103
 void func_00018C8C(s32 *o, s32 arg1) {
 
     o[1] = arg1;
@@ -1159,7 +1161,7 @@ void func_00018C8C(s32 *o, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00018C8C);
 #endif
 
@@ -1193,7 +1195,7 @@ extern "C" s32 func_00018D78(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00018D78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00018DC4(Class_00022B58 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
     s32 root;
@@ -1223,13 +1225,7 @@ s32 func_00018DC4(Class_00022B58 *obj, const char *page) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00018DC4);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00018ED0(Class_00022B58 *obj) {
     VStrArray *a = &obj->unk20;
 

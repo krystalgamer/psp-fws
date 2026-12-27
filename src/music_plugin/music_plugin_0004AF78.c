@@ -3,7 +3,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 const char *func_0004AF78(s32 arg0) {
     u32 t = func_0004B098(arg0 & 0xFFFF);
     const char *r;
@@ -19,8 +19,6 @@ const char *func_0004AF78(s32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0004AF78", func_0004AF78);
-
 s32 func_0004AFCC(const u8 *p) {
     s32 res = 0;
     u8 i = 0;
@@ -66,8 +64,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004AF78", func_0004B18C);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0004AF78", func_0004AF78);
-
 s32 func_0004AFCC(const u8 *p) {
     s32 res = 0;
     u8 i = 0;
@@ -113,8 +109,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004AF78", func_0004B18C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0004AF78", func_0004AF78);
-
 s32 func_0004AFCC(const u8 *p) {
     s32 res = 0;
     u8 i = 0;
