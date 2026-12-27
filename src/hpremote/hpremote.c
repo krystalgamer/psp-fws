@@ -230,6 +230,12 @@ INCLUDE_ASM("nonmatchings/hpremote", func_0000070C);
 #endif
 
 #if FW_VERSION == 100
+#define HPREMOTE_RETRY 1
+#else
+#define HPREMOTE_RETRY 2
+#endif
+
+#if FW_VERSION < 150
 s32 func_00000484(SceSize args, void *argp) {
     u8 pkt[0x40];
     u8 buf[0x40];
@@ -248,7 +254,7 @@ s32 func_00000484(SceSize args, void *argp) {
     sceSysconCtrlHRPower(0);
     if (sceSysconGetHPConnect() != 0) {
         D_00002080.state = 4;
-        D_00002080.retry = 1;
+        D_00002080.retry = HPREMOTE_RETRY;
         mask = 0;
         timeout = 1000000;
     } else {
@@ -302,7 +308,7 @@ s32 func_00000484(SceSize args, void *argp) {
         case 2:
             if (bits & 1) {
                 D_00002080.state = 4;
-                D_00002080.retry = 1;
+                D_00002080.retry = HPREMOTE_RETRY;
             } else {
                 mask = 1;
                 timeout = -1;
@@ -392,8 +398,8 @@ s32 func_00000484(SceSize args, void *argp) {
             if (ret < 0) {
                 D_00002080.state = 3;
             } else {
+                D_00002080.retry = HPREMOTE_RETRY;
                 D_00002080.state = 9;
-                D_00002080.retry = 1;
                 D_00002080.connect[1] = D_00002080.connectPending = 1;
             }
             break;
@@ -473,7 +479,7 @@ s32 func_00000484(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000484);
 #endif
 
