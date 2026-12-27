@@ -686,7 +686,55 @@ INCLUDE_ASM("nonmatchings/display", func_00001164);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION < 201
+s32 func_00000724(s32 id, char *name, void *param, s32 *result) {
+    switch (id) {
+    case 0x400:
+        g_display.suspendWait = 10;
+        break;
+    case 0x402:
+        if (g_display.suspendWait > 0) {
+            return -1;
+        }
+        break;
+    case 0x400A:
+        scePwmStop(1);
+        scePwmStop(0);
+        sceGpioPortClear(1);
+        func_00001728();
+        break;
+    case 0x1000A:
+        func_00001748(0);
+        func_00002AC8();
+        if (g_display.resumeMode) {
+            g_display.fb[2].changed = 1;
+            g_display.fb[2].topaddr = NULL;
+            g_display.fb[2].curTopaddr = NULL;
+            if (g_display.foregroundLevel == 2) {
+                g_display.foregroundLevel = -1;
+            }
+        }
+        sceGpioSetPortMode(0, 0);
+        if (g_display.enabled) {
+            g_display.suspendWait = 11;
+            sceGpioPortSet(1);
+        } else {
+            sceGpioPortClear(1);
+        }
+        g_display.lcdOn = -1;
+        scePwmStart(0, 0x18, 0x19, 1);
+        g_display.brightnessFade = 1;
+        g_display.curBrightness = 0;
+        break;
+    case 0x40000:
+        func_00001748(1);
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/display", func_00000724);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -1929,6 +1977,30 @@ s32 sceDisplayGetCurrentHcount(void)
     setK1(oldK1);
     return acc;
 }
+#elif FW_VERSION >= 151 && FW_VERSION <= 152
+s32 sceDisplayGetCurrentHcount(void)
+{
+    s32 i = 0;
+    s32 intr;
+    u32 cur, acc;
+
+    intr = sceKernelCpuSuspendIntr();
+    do {
+        i++;
+        if (i >= 4) {
+            sceKernelCpuResumeIntr(intr);
+            return 0x80020001;
+        }
+        cur = *(volatile u32 *)0xBE740008;
+        acc = *(volatile u32 *)0xBE740004;
+    } while (*(volatile u32 *)0xBE740004 != acc || cur != *(volatile u32 *)0xBE740008);
+    sceKernelCpuResumeIntr(intr);
+    acc = __builtin_allegrex_ext(acc - cur - 1, 0, 27) + 4;
+    if (acc >= (u32)g_Vblank.hcountPerFrame) {
+        acc -= g_Vblank.hcountPerFrame;
+    }
+    return acc;
+}
 #else
 INCLUDE_ASM("nonmatchings/display", sceDisplayGetCurrentHcount);
 #endif
@@ -2177,7 +2249,36 @@ s32 func_00002CF8(s32 intno, s32 subIntrNo, s32 state)
     return 0;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00001DE4(s32 pixelFormat, s32 bufferWidth, s32 waitFrames, s32 fadeStep) {
+    u32 edram = (u32)sceGeEdramGetAddr();
+    u32 base;
+
+    D_00002D10.waitFrames = waitFrames;
+    D_00002D10.fadeStep = fadeStep;
+    D_00002D10.alpha = 0xFF;
+    D_00002D10.pixelFormat = pixelFormat;
+    D_00002D10.bufferWidth = bufferWidth;
+    D_00002D10.curBuf = 0;
+    switch (pixelFormat) {
+    case 0:
+    case 1:
+    case 2:
+        D_00002D10.fb[0] = (void *)(edram + bufferWidth * 0x220);
+        D_00002D10.fb[1] = (void *)(edram + bufferWidth * 0x440);
+        break;
+    case 3:
+        D_00002D10.fb[0] = (void *)(edram + bufferWidth * 0x440);
+        D_00002D10.fb[1] = (void *)(edram + bufferWidth * 0x880);
+        break;
+    }
+    D_00002D10.geList = (u32 *)(edram + bufferWidth * 0xCC0);
+    base = (u32)sceGeEdramGetAddr();
+    func_00001FF0((void *)base, D_00002D10.fb[0], bufferWidth, pixelFormat, 480, 272, 0xFFFFFF);
+    func_00001FF0((void *)base, D_00002D10.fb[1], bufferWidth, pixelFormat, 480, 272, 0xFFFFFF);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_00001DE4);
 #endif
 
@@ -2185,15 +2286,53 @@ INCLUDE_ASM("nonmatchings/display", func_00001DE4);
 INCLUDE_ASM("nonmatchings/display", func_000020D8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00001F08(void) {
+    s32 cur;
+    void *fb, *nextFb, *edram;
+    s32 a;
+
+    if (D_00002D10.alpha == 0)
+        return 1;
+    cur = D_00002D10.curBuf;
+    fb = D_00002D10.fb[cur];
+    cur ^= 1;
+    D_00002D10.curBuf = cur;
+    nextFb = D_00002D10.fb[cur];
+    sceDisplaySetFrameBuf(fb, D_00002D10.bufferWidth, D_00002D10.pixelFormat, 0);
+    edram = sceGeEdramGetAddr();
+    if (D_00002D10.waitFrames > 0) {
+        D_00002D10.waitFrames--;
+    } else {
+        D_00002D10.alpha -= D_00002D10.fadeStep;
+        if (D_00002D10.alpha < 0)
+            D_00002D10.alpha = 0;
+    }
+    a = D_00002D10.alpha;
+    func_00001FF0(edram, nextFb, D_00002D10.bufferWidth, D_00002D10.pixelFormat, 480, 272, (a << 16) | (a << 8) | a);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/display", func_00001F08);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_00001FF0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_000021C8(void) {
+    __builtin_memcpy(D_00002D10.geList, D_00002B2C, 0x50);
+    sceKernelDcacheWritebackRange(D_00002D10.geList, 0x50);
+    sceGeListEnQueue(D_00002D10.geList, NULL, -1, NULL);
+    sceGeDrawSync(0);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_000021C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/display", D_00002B2C);
 #endif
 
