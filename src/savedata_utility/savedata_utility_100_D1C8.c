@@ -237,7 +237,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000088CC);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A184);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Su86FC54 {
     u8 pad0[0x7C];
     u32 unk7C;
@@ -265,7 +265,9 @@ struct Su86FC {
     u32 unk18;
     s32 Run();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Su86FC::Run() {
     Su86FC *self = this;
     Su86FCSub *sub = self->unk4;
@@ -532,7 +534,9 @@ s32 func_00008B84(SuStateObj *arg0) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Evt_8BE8 {
     u32 f0;
     u16 f4;
@@ -559,7 +563,9 @@ struct Ctx_8BE8 {
     u8 b1C;
     u8 b1D;
 };
+#endif
 
+#if FW_VERSION < 103
 void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
     Ctx_8BE8 *ctx = (Ctx_8BE8 *)userData;
     u16 type = evt->type;
@@ -607,7 +613,7 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008BE8);
 #endif
 
@@ -951,7 +957,7 @@ s32 func_0000936C(SuEntryTable *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct DirEnt_93A4 {
     char name[0x20];
     u8 info[0x10];
@@ -966,7 +972,9 @@ struct Obj_93A4 {
     DirEnt_93A4 *f10;
     bool *f14;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
@@ -1059,7 +1067,7 @@ u8 Class_000250E0::Get(s32 i) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct DirEnt_9688 {
     char name[0x30];
     const char *origName;
@@ -1072,7 +1080,9 @@ struct Obj_9688 {
     DirEnt_9688 *fC;
     DirEnt_9688 *f10;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
@@ -1207,13 +1217,13 @@ s32 SuEntryTable::ReadEntryName(s32 x, VStr *out)
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return __builtin_allegrex_min(func_00013B70(arg0, arg1, arg2, arg3), 0);
 }
-#endif
 
-#if FW_VERSION == 100
 struct SaveDirEntry {
     char name[0x34];
 };
+#endif
 
+#if FW_VERSION < 150
 s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
@@ -1231,7 +1241,7 @@ s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009B10);
 #endif
 

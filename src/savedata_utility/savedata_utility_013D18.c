@@ -33,7 +33,7 @@ s32 func_00013DB8(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct WStr15CC {
     Str_000015CC s;
     s32 unk8;
@@ -68,7 +68,9 @@ struct Obj13F4C {
     s32 unk0;
     Sub13F4C *unk4;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     if (__builtin_expect(arg1 == 0, 0)) return;
     const char *n;
@@ -95,7 +97,7 @@ void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 
 s32 func_00013F4C(Obj13F4C *arg0, s32 a1, s32 arg2) {
@@ -109,13 +111,7 @@ s32 func_00013F4C(Obj13F4C *arg0, s32 a1, s32 arg2) {
     }
     return func_00014034(arg0, (paf::PhWidget *)a1);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013F4C);
-#endif
-
-#if FW_VERSION == 100
 extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     const char *n;
     Wgt13F4C *w;
@@ -135,13 +131,7 @@ extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
         if (w != 0) w->vB0(WStr15CC(0), 0);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00014034);
-#endif
-
-#if FW_VERSION < 201
 void func_0000C69C(s32 arg0) {
     { Str_000015CC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
     { Str_000015CC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
@@ -241,7 +231,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E578);
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E898);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct C868Extent {
     s32 w;
     s32 h;
@@ -298,7 +288,9 @@ public:
     ~Image();
 };
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
@@ -409,7 +401,9 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
+#endif
 
+#if FW_VERSION < 201
 struct SuCC04Host {
     void **vt;
     paf::View *GetView() { return ((paf::View *(*)(SuCC04Host *))vt[0x24 / 4])(this); }
@@ -486,7 +480,9 @@ void func_0000D088(paf::PhWidget *, paf::PhTimer *, int, SuPageCtx *);
 namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
     Class_00025348 *l = (Class_00025348 *)o->unk20;
     s32 idx = -1;
@@ -576,7 +572,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     s32 r;
     paf::PhWidget *c;
@@ -598,10 +594,6 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     func_0000D154(w, obj, 1);
     w->KillTimerCB(0xC9);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D088);
 #endif
 
 #if FW_VERSION == 103
@@ -639,8 +631,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB7C);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D088);
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FA84);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025174);
@@ -702,7 +692,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB44);
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB5C);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FB7C);
+#endif
 
+#if FW_VERSION < 201
 extern const float D_0001FB80;
 extern const float D_0001FB84;
 
@@ -732,8 +724,6 @@ extern "C" void func_0000D154(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D154);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F00C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F090);
@@ -750,8 +740,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FAA4);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D154);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F00C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F090);
@@ -767,14 +755,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C28);
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FAA4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D154);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const float D_0001FB80 = 1.0f;
 extern const float D_0001FB84 = 200.0f;
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102
 extern const u32 D_0001FB88[2] = {0, 0};
+#elif FW_VERSION == 103
+extern const u32 D_0001FB88[3] = {0, 0, 0};
 #endif
 
 #if FW_VERSION < 150
@@ -794,7 +783,7 @@ void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct XmList_D338 {
     u8 pad[0x330];
     s32 f330;
@@ -833,7 +822,9 @@ struct Ctx_D338 {
 
 struct Ctx_D48C;
 extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
+#endif
 
+#if FW_VERSION == 100
 void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
     Class_00025348 *mgr = (Class_00025348 *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -874,7 +865,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D338);
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct WStr_D48C {
     Str_000015CC s;
     s32 unk8;
@@ -933,7 +924,9 @@ struct Ctx_D48C {
 };
 extern "C" M2C_UNK D_0001FA84[];
 extern "C" u16 D_0001FAA4[];
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000D48C(s32, Ctx_D48C *ctx, s32 size) {
     Class_00025348 *mgr = ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -1015,11 +1008,13 @@ void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D88C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" char D_0001FB20[];
 extern "C" char D_0001FB28[];
 extern "C" char D_0001FB30[];
+#endif
 
+#if FW_VERSION == 100
 void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
     paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
     if (tex.ptr == 0) {
@@ -1045,7 +1040,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E8C0);
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0001FB44[];
 extern const char D_0001FB5C[];
 struct Vw14E34 {
@@ -1073,22 +1068,26 @@ extern "C" s32 func_00014E34(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
     if (arg1->unk10 != 2) return 0;
     arg0->unk38->v6C((arg2 << 16) | 0x30, true);
     Wgt13F4C *w = arg0->unk38;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)"msgshare_corrupted_data", -1);
+#else
     const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FB44, -1);
+#endif
     w->vB0(WStr15CC(t), (arg2 << 16) | 4);
     return 1;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00014E34);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern "C" s32 func_0000DDA0(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
         Wgt13F4C *w = arg0->unk38;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)"msgshare_error_parental_lock_data", -1);
+#else
         const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FB5C, -1);
+#endif
         w->vB0(WStr15CC(t), (arg2 << 16) | 4);
         return 1;
     }
@@ -1096,8 +1095,12 @@ extern "C" s32 func_0000DDA0(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DDA0);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern const u32 D_0001FB88[2] = {0, 0};
 #endif
 
 #if FW_VERSION < 201
@@ -1165,10 +1168,6 @@ template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::oper
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_000155C8);
-#endif
-
 #if FW_VERSION < 150
 VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
@@ -1186,11 +1185,7 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_000155C8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Pair16 {
     s32 key;
     SuMem_00000464 str;
@@ -1248,9 +1243,7 @@ void Vec16::Reserve(s32 n) {
     self->data = p;
     self->cap = n;
 }
-#endif
 
-#if FW_VERSION < 201
 template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
