@@ -64,7 +64,7 @@ def load_elf_funcs(ver, mod):
         fn = {}
         for s in elf.get_section_by_name(".symtab").iter_symbols():
             n = s.name
-            if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] in ex:
+            if s["st_info"]["type"] == "STT_FUNC" and s["st_shndx"] in ex and not n.endswith(".NON_MATCHING"):
                 q = fn.get(s["st_value"])
                 k = (n in asm or n in cn, not n.startswith("func_"), s["st_size"])
                 if q is None or k > q[0]:
@@ -95,7 +95,7 @@ def load_elf_funcs(ver, mod):
 
     out = {}
     for a, (k, n, sz) in fn.items():
-        if not sz or not k[0]:
+        if not sz:
             continue
         seq = []
         hi = {}
@@ -142,9 +142,13 @@ def load_elf_funcs(ver, mod):
 
 @functools.lru_cache(None)
 def load_rels(ver, mod):
-    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o files."""
+    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o and .s.o files."""
     out = {}
-    for o in sorted(Path(f"tmp/build/{ver}/src/{mod}").glob("*.c.o")):
+    objs = sorted(Path(f"tmp/build/{ver}/src/{mod}").glob("*.c.o"))
+    asm_dir = Path(f"tmp/build/{ver}/tmp/asm/{ver}/{mod}")
+    if asm_dir.exists():
+        objs += sorted(asm_dir.glob("*.s.o"))
+    for o in objs:
         fn = None
         base = 0
         last = None
@@ -537,27 +541,32 @@ def main():
             pp.write_text(FM.emit(dedupe_entries(pes), allv))
             print(f"  narrowed {dropped} entries from {parent_name}.c")
 
-    all_new_vt = rel_aliases + fn_aliases
-    if all_new_vt:
-        vt_p.write_text(vt_txt.rstrip("\n") + "\n" + "\n".join(all_new_vt) + "\n")
-        print(f"  added {len(all_new_vt)} aliases to {vt_p}")
-
     ents = FM.parse(tu_txt, allv)
     cfunc_src = [e for e in ents if e.kind == "cfunc" and s_ver in e.vers]
-    elf_bases = [(fn_s, demangle_base(fn_s)) for _, _, fn_s in fns_src]
+
+    def demangle_qual(sym):
+        if not sym.startswith("_Z"):
+            return sym
+        d = subprocess.check_output(["c++filt", sym], text=True).strip()
+        return d.split("(", 1)[0].strip()
+
+    elf_info = [(fn_s, demangle_qual(fn_s), demangle_base(fn_s)) for _, _, fn_s in fns_src]
     entry_elfs = {}
     ei = 0
     for e in cfunc_src:
         ename = e.name.split("::")[-1]
+        has_qual = "::" in e.name
         found = []
         j = ei
-        while j < len(elf_bases) and j < ei + 6:
-            if elf_bases[j][1] == ename or elf_bases[j][0] == e.name:
-                found.append(elf_bases[j][0])
+        while j < len(elf_info):
+            fn_s, qual, base = elf_info[j]
+            match = (qual == e.name or qual.endswith("::" + e.name)) if has_qual else (base == ename or fn_s == e.name)
+            if match:
+                found.append(fn_s)
                 j += 1
-                while j < len(elf_bases) and elf_bases[j][1] == ename and (ename.startswith("~") or elf_bases[j][0].startswith("_ZN")):
-                    if re.sub(r"[CD][012]E", "XXE", elf_bases[j][0]) == re.sub(r"[CD][012]E", "XXE", found[0]):
-                        found.append(elf_bases[j][0])
+                while j < len(elf_info) and elf_info[j][2] == base and (base.startswith("~") or elf_info[j][0].startswith("_ZN")):
+                    if re.sub(r"[CD][012]E", "XXE", elf_info[j][0]) == re.sub(r"[CD][012]E", "XXE", found[0]):
+                        found.append(elf_info[j][0])
                         j += 1
                     else:
                         break
@@ -573,10 +582,15 @@ def main():
 
     new_ents = []
     widened_c = 0
+    widened_elfs = set()
     for e in ents:
         e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
-        if e.kind in ("other", "rodata") and s_ver in e.vers and d_ver not in e.vers:
+        if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
             e2.vers = e2.vers | {d_ver}
+            for fn_s, qual, base in elf_info:
+                if fn_s in good_fn_src and (re.search(rf"\b{re.escape(fn_s)}\s*\(", e.text) or re.search(rf"\b{re.escape(qual)}\s*\(", e.text)):
+                    if "{" in e.text:
+                        widened_elfs.add(fn_s)
             new_ents.append(e2)
             continue
         if e.kind == "cfunc" and s_ver in e.vers:
@@ -589,6 +603,7 @@ def main():
                     ui += 1
                 e2.vers = e2.vers | {d_ver}
                 widened_c += len(elfs)
+                widened_elfs.update(elfs)
                 new_ents.append(e2)
                 continue
         new_ents.append(e2)
@@ -597,12 +612,30 @@ def main():
         new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
         ui += 1
 
+    # Also emit INCLUDE_ASM for any good_matched dst funcs whose src cfunc wasn't widened
+    extra_asm = []
+    for fn_s, ad_dst, sz_dst, fn_dst in good_matched:
+        if fn_s not in widened_elfs:
+            extra_asm.append((ad_dst, fn_dst))
+    for _, ufn in sorted(extra_asm):
+        new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+
+    fn_aliases = [
+        f"{fn_dst} = {fn_s};"
+        for fn_s, _, _, fn_dst in good_matched
+        if fn_s in widened_elfs and fn_s != fn_dst and fn_dst not in existing_vt
+    ]
+    all_new_vt = rel_aliases + fn_aliases
+    if all_new_vt:
+        vt_p.write_text(vt_txt.rstrip("\n") + "\n" + "\n".join(all_new_vt) + "\n")
+        print(f"  added {len(all_new_vt)} aliases to {vt_p}")
+
     out_txt = FM.emit(dedupe_entries(new_ents), allv)
     out_txt = add_ver_to_header_tag(out_txt, "compiler", src, dst, override_cc)
     out_txt = add_ver_to_header_tag(out_txt, "cflags", src, dst, override_cf)
     out_txt = add_ver_to_header_tag(out_txt, "cst", src, dst)
     tu_path.write_text(out_txt)
-    print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
+    print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst) + len(extra_asm)} dst INCLUDE_ASM")
 
 
 if __name__ == "__main__":
