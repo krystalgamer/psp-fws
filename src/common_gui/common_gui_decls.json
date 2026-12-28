@@ -217,6 +217,17 @@
     "D_00006544": "extern s32 D_00006544;",
     "D_00008148": "extern M2C_UNK D_00008148;",
     "D_0000826C": "extern s32 D_0000826C;",
-    "D_000082A0": "extern s32 D_000082A0;"
+    "D_00008284": "#ifdef __cplusplus\nextern paf::PhWidget *D_00008284;\n#endif",
+    "D_000082A0": "extern s32 D_000082A0;",
+    "D_000082B8": "#ifdef __cplusplus\nextern paf::PhWidget *D_000082B8;\n#endif",
+    "D_000082C8": "extern s32 D_000082C8;",
+    "D_000082CC": "#ifdef __cplusplus\nextern paf::PhList *D_000082CC;\n#endif",
+    "D_000082D0": "#ifdef __cplusplus\nextern paf::PhList *D_000082D0;\n#endif",
+    "D_000082D4": "extern s32 D_000082D4;",
+    "D_000082D8": "#ifdef __cplusplus\nextern paf::PhWidget *D_000082D8;\n#endif",
+    "D_000082FC": "extern s32 D_000082FC;",
+    "D_00008308": "extern s32 D_00008308;",
+    "D_0000831C": "extern s32 D_0000831C;",
+    "D_00008328": "extern s32 D_00008328;"
   }
 }

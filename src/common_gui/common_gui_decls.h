@@ -524,6 +524,19 @@ extern s32 D_00006544;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00008284;
+extern paf::PhWidget *D_000082B8;
+extern paf::PhWidget *D_000082D8;
+extern paf::PhList *D_000082CC;
+extern paf::PhList *D_000082D0;
+#endif
+extern s32 D_000082C8;
+extern s32 D_000082D4;
+extern s32 D_000082FC;
+extern s32 D_00008308;
+extern s32 D_0000831C;
+extern s32 D_00008328;
 
 
 M2C_UNK func_00000000(...);

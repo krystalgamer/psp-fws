@@ -1,10 +1,46 @@
 /* lang: c++ */
 /* cflags[100]: -O2 -ffunction-sections */
+/* cflags[102,103,150,152]: -O2 -fno-merge-constants -ffunction-sections */
 /* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "common_gui_decls.h"
+
+#if FW_VERSION == 100
+#define OM_BASE D_000064F4
+#define OM_TYPE D_00006538
+#define OM_LIST1 D_0000653C
+#define OM_LIST2 D_00006540
+#define OM_SHOWCNT D_00006544
+#define OM_SYS_STR "system_plugin"
+#elif FW_VERSION == 102
+#define OM_BASE D_000082B8
+#define OM_TYPE D_000082FC
+#define OM_LIST1 D_0000653C
+#define OM_LIST2 D_00006540
+#define OM_SHOWCNT D_00008308
+#define OM_SHADOW (&D_000082A0)
+#define OM_SYS_STR D_00003438
+extern "C" void func_00006994(float);
+#elif FW_VERSION == 103
+#define OM_BASE D_000082D8
+#define OM_TYPE D_0000831C
+#define OM_LIST1 D_0000653C
+#define OM_LIST2 D_00006540
+#define OM_SHOWCNT D_00008328
+#define OM_SHADOW (&D_000082A0)
+#define OM_SYS_STR D_00003438
+extern "C" void func_00006994(float);
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+#define OM_BASE D_00008284
+#define OM_TYPE D_000082C8
+#define OM_LIST1 D_000082CC
+#define OM_LIST2 D_000082D0
+#define OM_SHOWCNT D_000082D4
+#define OM_SHADOW (&D_0000826C)
+#define OM_SYS_STR D_00003438
+#endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh13MessageDialog20ResetDialogCloseTimeEv);
@@ -350,56 +386,82 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006A0C);
+extern "C" void func_00006A0C(void) {
+    paf::View *sys;
+    CgSysIface *iface;
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006A74);
+    func_00006994(1.0f);
+    sys = paf::View::Find(OM_SYS_STR);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(0, 100.0f);
+            OM_SHOWCNT++;
+        }
+    }
+}
+
+extern "C" void func_00006A74(void) {
+    paf::View *sys;
+    CgSysIface *iface;
+
+    func_00006994(0.0f);
+    sys = paf::View::Find(OM_SYS_STR);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(1, 100.0f);
+            OM_SHOWCNT--;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006ADC);
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006C44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 // symbol: _ZN3vsh10OptionMenu4ShowEv
 void vsh::OptionMenu::Show() {
     paf::View *sys;
     CgSysIface *iface;
 
     SetAlpha(1.0f);
-    sys = paf::View::Find("system_plugin");
+    sys = paf::View::Find(OM_SYS_STR);
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
         if (iface != 0) {
             iface->unk34(0, 100.0f);
-            D_00006544++;
+            OM_SHOWCNT++;
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4ShowEv);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 // symbol: _ZN3vsh10OptionMenu4HideEv
 void vsh::OptionMenu::Hide() {
     paf::View *sys;
     CgSysIface *iface;
 
     SetAlpha(0.0f);
-    sys = paf::View::Find("system_plugin");
+    sys = paf::View::Find(OM_SYS_STR);
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
         if (iface != 0) {
             iface->unk34(1, 100.0f);
-            D_00006544--;
+            OM_SHOWCNT--;
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4HideEv);
 #endif
 
@@ -430,9 +492,9 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
 void vsh::OptionMenu::SetItemNum(int n) {
     bool hd = paf::Framework::Instance()->unk90 != 0;
 
-    if (D_0000653C != 0) {
-        D_0000653C->SetItemNum(n);
-        D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
+    if (OM_LIST1 != 0) {
+        OM_LIST1->SetItemNum(n);
+        OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
     }
 }
 #endif
@@ -441,23 +503,27 @@ void vsh::OptionMenu::SetItemNum(int n) {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu10SetItemNumEi);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 // symbol: _ZN3vsh10OptionMenu11UpdateItemsEv
 void vsh::OptionMenu::UpdateItems() {
+#if FW_VERSION < 150
     bool hd = paf::Framework::Instance()->unk90 != 0;
+#else
+    int hd = paf::Framework::Instance()->unk90;
+#endif
 
-    if (D_0000653C != 0) {
-        D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
-        D_0000653C->Redraw();
+    if (OM_LIST1 != 0) {
+        OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
+        OM_LIST1->Redraw();
     }
-    if (D_00006540 != 0) {
-        D_00006540->vfunc80(3, 0x1B, D_00003768[hd]);
-        D_00006540->Redraw();
+    if (OM_LIST2 != 0) {
+        OM_LIST2->vfunc80(3, 0x1B, D_00003768[hd]);
+        OM_LIST2->Redraw();
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 300
+#if FW_VERSION >= 200 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu11UpdateItemsEv);
 #endif
 
@@ -511,19 +577,19 @@ void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, paf::View *view) {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000295C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
 
     if (view != 0) {
         view->PageClose(D_0000393C);
     }
     D_00003934 = 0;
-    D_000064F4 = 0;
+    OM_BASE = 0;
     D_0000393C[0] = 0;
-    D_00006538 = 0;
-    D_0000653C = 0;
-    D_00006540 = 0;
-    paf::View *sys = paf::View::Find("system_plugin");
+    OM_TYPE = 0;
+    OM_LIST1 = 0;
+    OM_LIST2 = 0;
+    paf::View *sys = paf::View::Find(OM_SYS_STR);
     if (sys == 0) {
         return;
     }
@@ -531,13 +597,13 @@ void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
     if (iface == 0) {
         return;
     }
-    while (D_00006544 != 0) {
-        if (D_00006544 > 0) {
+    while (OM_SHOWCNT != 0) {
+        if (OM_SHOWCNT > 0) {
             iface->unk34(1, 100.0f);
-            D_00006544--;
-        } else if (D_00006544 < 0) {
+            OM_SHOWCNT--;
+        } else if (OM_SHOWCNT < 0) {
             iface->unk34(0, 100.0f);
-            D_00006544++;
+            OM_SHOWCNT++;
         }
     }
 }
