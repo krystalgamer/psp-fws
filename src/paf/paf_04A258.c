@@ -722,14 +722,14 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00045EE4);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00044120);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00044154(struct Unk_func_00044154_0 *arg0) {
     ((struct PafStreamObj *) arg0)->vtable = &D_00126EA4;
     ((struct PafStreamObj *) arg0)->unk4 = 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00044154);
 #endif
 
@@ -744,7 +744,7 @@ Class_00126EC8::~Class_00126EC8() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_000441D0(struct Unk_func_000441D0_0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_v1 = 0;
     if (*(s32 *) arg1 != 0) {
@@ -753,10 +753,6 @@ s32 func_000441D0(struct Unk_func_000441D0_0 *arg0, void *arg1, s32 arg2, s32 ar
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_000441D0);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -1760,16 +1756,14 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C1AC);
 extern const u32 k_vthdr_126FC0[2] = { 0, 0 };
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
+#endif
 
+#if FW_VERSION < 200
 Class_001717B4::Class_001717B4(int a) : rot(a % 4) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C454);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C4AC);
 #endif
 
@@ -2165,6 +2159,7 @@ extern "C" void func_0003CDB4(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *
 }
 
 /* vtable header (offset, typeinfo) of D_001717B4 */
+
 extern const u32 k_vthdr_127074[2] = { 0, 0 };
 #endif
 
@@ -2230,7 +2225,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000470D8);
 
 #if FW_VERSION == 100
 extern "C" void func_0003D118(char *t);
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0003D118(char *t) {
     *(void **)t = &D_001270D8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2240,13 +2237,15 @@ extern "C" void func_0003D118(char *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D118);
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_0003D17C(char *t);
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0003D17C(char *t) {
     *(void **)t = &D_001270D8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2256,13 +2255,15 @@ extern "C" void func_0003D17C(char *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D17C);
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_0003D1E0(char *t);
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0003D1E0(char *t) {
     *(void **)t = &D_001270D8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2273,11 +2274,9 @@ extern "C" void func_0003D1E0(char *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D1E0);
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D1E0);
+
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D24C);
 #endif
 
@@ -2446,7 +2445,9 @@ Class_001270BC::Class_001270BC(s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 extern "C" void func_0003D7B8(char *p);
+#endif
 
+#if FW_VERSION < 200
 void func_0003D7B8(char *p) {
     *(void **)p = ((char*)&D_001270BC);
     s32 *o = *(s32 **)(p + 0xC);
@@ -2455,7 +2456,7 @@ void func_0003D7B8(char *p) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D7B8);
 #endif
 
@@ -2477,7 +2478,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D814);
 #if FW_VERSION == 100
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270BC;
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0003D870(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270BC;
@@ -2490,7 +2493,7 @@ extern "C" void func_0003D870(struct PafStreamObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D870);
 #endif
 
@@ -2540,17 +2543,15 @@ Class_001270A0::Class_001270A0(s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 extern "C" void func_0003D9E8(char *p);
+#endif
 
+#if FW_VERSION < 200
 void func_0003D9E8(char *p) {
     *(void **)p = ((char*)&D_001270A0);
     s32 *o = *(s32 **)(p + 0xC);
     if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[3](o);
     *(void **)p = ((char*)&D_00126EC8);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D9E8);
 #endif
 
 #if FW_VERSION == 100
@@ -2571,7 +2572,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DA44);
 #if FW_VERSION == 100
 extern M2C_UNK D_00126EC8;
 extern M2C_UNK D_001270A0;
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0003DAA0(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_001270A0;
@@ -2582,13 +2585,7 @@ extern "C" void func_0003DAA0(struct PafStreamObj *arg0) {
     *(M2C_UNK **) arg0 = &D_00126EC8;
     ::operator delete((void *)(arg0));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DAA0);
-#endif
-
-#if FW_VERSION < 200
 s32 func_0003DB04(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
@@ -2913,7 +2910,7 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CAB4);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_00066EC8(void *, s32, void *, s32, s32 *);
 extern "C" void func_00037D88(s32);
 struct Decoder_4CCB0 {
@@ -2945,7 +2942,7 @@ extern "C" s32 func_0004CB9C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_0004CCB0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_4CCB0 *dec = func_0003DDD0(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {

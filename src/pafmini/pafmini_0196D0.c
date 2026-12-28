@@ -426,9 +426,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1E74);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001A5DC(void *a0_p, s32 a1, s32 a2, s32 a3, u16 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_19A00 r;
@@ -457,7 +455,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A5DC);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00014838);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00039788(void *a0_p, s32 a1, s32 a2, s32 a3, u32 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_19A00 r;
@@ -478,13 +476,7 @@ extern "C" void func_00039788(void *a0_p, s32 a1, s32 a2, s32 a3, u32 *t0, s32 t
         src += srcStep;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00039788);
-#endif
-
-#if FW_VERSION == 100
 extern "C" void func_000398D8(void *a0_p, s32 a1, s32 a2, s32 a3, u8 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_19A00 r;
@@ -524,10 +516,6 @@ extern "C" void func_000398D8(void *a0_p, s32 a1, s32 a2, s32 a3, u8 *t0, s32 t1
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000398D8);
 #endif
 
 #if FW_VERSION == 282
@@ -673,11 +661,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001601C);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000161A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00013B68(struct Unk_func_00013B68_0 *p_) { void **p = (void **) p_; p[0] = &D_000FF5B4; p[1] = 0; }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013B68);
 #endif
 
@@ -692,7 +680,7 @@ Class_000FF5D8::~Class_000FF5D8() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00013BE4(struct Unk_func_00013BE4_0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_v1 = 0;
     if (*(s32 *) arg1 != 0) {
@@ -701,10 +689,6 @@ s32 func_00013BE4(struct Unk_func_00013BE4_0 *arg0, void *arg1, s32 arg2, s32 ar
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013BE4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1678,16 +1662,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BAC8);
 extern const u32 k_vthdr_3B43C[2] = { 0, 0 };
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
 Class_000FF78C::Class_000FF78C(int a) : rot(a % 4) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BD70);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BDC8);
 #endif
 
@@ -1987,6 +1973,7 @@ extern "C" void func_0003C6D0(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *
 }
 
 /* vtable header (offset, typeinfo) of following vtable */
+
 extern const u32 k_vthdr_3C6D0[2] = { 0, 0 };
 #endif
 
@@ -2152,7 +2139,9 @@ void func_0003C9C8(struct PafFileStream *fs, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION == 100
 extern "C" void func_0003CA34(char *t);
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003CA34(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2162,13 +2151,11 @@ extern "C" void func_0003CA34(char *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CA34);
-#endif
-
 #if FW_VERSION == 100
 extern "C" void func_0003CA98(char *t);
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003CA98(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2178,13 +2165,11 @@ extern "C" void func_0003CA98(char *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CA98);
-#endif
-
 #if FW_VERSION == 100
 extern "C" void func_0003CAFC(char *t);
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003CAFC(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
@@ -2193,13 +2178,7 @@ extern "C" void func_0003CAFC(char *t) {
     *(void **)t = &D_000FF5D8;
     ::operator delete((void *)(t));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CAFC);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0003CB68(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
@@ -2341,7 +2320,9 @@ Class_000FF7CC::Class_000FF7CC(s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D0D4(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
@@ -2353,14 +2334,12 @@ extern "C" void func_0003D0D4(struct PafStreamObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D0D4);
-#endif
-
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D130(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
@@ -2372,14 +2351,12 @@ extern "C" void func_0003D130(struct PafStreamObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D130);
-#endif
-
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7CC;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D18C(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7CC;
@@ -2390,13 +2367,7 @@ extern "C" void func_0003D18C(struct PafStreamObj *arg0) {
     *(M2C_UNK **) arg0 = &D_000FF5D8;
     ::operator delete((void *)(arg0));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0003D1F0(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
@@ -2443,7 +2414,9 @@ Class_000FF7B0::Class_000FF7B0(s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D304(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
@@ -2455,14 +2428,12 @@ extern "C" void func_0003D304(struct PafStreamObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D304);
-#endif
-
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D360(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
@@ -2474,14 +2445,12 @@ extern "C" void func_0003D360(struct PafStreamObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D360);
-#endif
-
 #if FW_VERSION == 100
 extern M2C_UNK D_000FF5D8;
 extern M2C_UNK D_000FF7B0;
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0003D3BC(struct PafStreamObj *arg0) {
     void **p = (void **) arg0->unkC;
     *(M2C_UNK **) arg0 = &D_000FF7B0;
@@ -2492,13 +2461,7 @@ extern "C" void func_0003D3BC(struct PafStreamObj *arg0) {
     *(M2C_UNK **) arg0 = &D_000FF5D8;
     ::operator delete((void *)(arg0));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0003D420(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 

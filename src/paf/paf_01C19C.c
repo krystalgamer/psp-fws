@@ -88,7 +88,6 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext12SetExceptionERK9PSJSVal
 #endif
 
 // symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
-
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
     void *obj = PSJSObject::operator new(0x1C);
 
@@ -101,7 +100,6 @@ PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
 }
 
 // symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
-
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
 #if FW_VERSION == 100
     Class_00126170 *arr = new Class_00126170(ctx);
@@ -127,28 +125,13 @@ PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValu
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F5D8);
 
-#if FW_VERSION == 100
-#endif
-
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F610);
-
-#if FW_VERSION == 100
-#endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F648);
 
-#if FW_VERSION == 100
-#endif
-
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F680);
 
-#if FW_VERSION == 100
-#endif
-
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F6B8);
-
-#if FW_VERSION == 100
-#endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F6E8);
 
@@ -207,6 +190,7 @@ extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &ctx, int type, psjsst
 }
 
 extern "C" unsigned short *func_00031F3C(char const *);
+
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &ctx, PSJS_EXCEPTION_TYPE type, char const *msg) {
     PSJSValueImpl *r = 0;
     u8 *c = *(u8 **) &ctx;
@@ -252,23 +236,19 @@ PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &ctx, PSJS_EXCEPTION_
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001C3F8);
 
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc);
+
+INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
 #endif
 
-#if FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
-#else
 #if FW_VERSION < 200
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f);
+
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f) {
     Class_00170380 *obj = new Class_00170380(ctx, x, f);
     PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BBB4);
 
-#endif
 // symbol: _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext
-
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
     u8 *c = *(u8 **) &ctx;
 
@@ -289,13 +269,12 @@ PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
     func_00027854(&pool);
     return v;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_01C19C", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 #endif
 
-#if FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/paf_01C19C", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
-#else
+#if FW_VERSION < 200
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
-
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     u8 *c = *(u8 **) &ctx;
     u8 *pool;
@@ -319,17 +298,11 @@ void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     }
     func_000277C8(pool, &v);
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BD8C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 *func_0001BD8C(void) {
     return &D_001261A0;
 }

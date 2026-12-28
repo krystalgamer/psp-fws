@@ -1264,14 +1264,32 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6334);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F64EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009D268);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct N88;
+extern "C" void func_000FC13C(N88 **);
+extern "C" void func_000FC0A8(N88 **);
+struct RC_F67B8 { virtual ~RC_F67B8(); int refCount; };
+static inline void rel_F67B8(RC_F67B8 *p) {
+    if (p != 0 && --p->refCount <= 0)
+        delete p;
+}
+
+paf::PhXmList::~PhXmList() {
+    func_000FC13C((N88 **) &delItems);
+    func_000FC0A8((N88 **) &items);
+    rel_F67B8((RC_F67B8 *) tex380[3]);
+    rel_F67B8((RC_F67B8 *) tex380[2]);
+    rel_F67B8((RC_F67B8 *) tex380[1]);
+    rel_F67B8((RC_F67B8 *) tex380[0]);
+}
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F69E8);
 #endif
@@ -1334,7 +1352,118 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" { void func_000F60AC(void *, void *); void func_000F60FC(void *, void *); }
+extern "C" void func_000FC194(void *, void *);
+
+struct XmNode_F8A70 {
+    XmNode_F8A70 *prev;
+    XmNode_F8A70 *next;
+    paf::PhWidget *val;
+};
+
+struct XmIt_F8A70 {
+    XmNode_F8A70 *node;
+    XmIt_F8A70(XmNode_F8A70 *n) : node(n) {}
+    XmIt_F8A70(const XmIt_F8A70 &o) : node(o.node) {}
+    XmIt_F8A70 operator--(int) { XmIt_F8A70 tmp(*this); node = node->prev; return tmp; }
+    paf::PhWidget *operator*() const { return node->val; }
+};
+
+
+struct Appear_9CAA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual s32 v38(s32, const vec4 &);
+    virtual s32 v3C(s32, s32, bool);
+};
+
+struct ItemW_9CAA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28();
+    virtual s32 v74(s32, const vec4 &);
+    virtual s32 v78(s32, s32, bool);
+};
+
+struct XmNode_9CAA0 {
+    XmNode_9CAA0 *prev;
+    XmNode_9CAA0 *next;
+    ItemW_9CAA0 *val;
+};
+
+struct XmIt_9CAA0 {
+    XmNode_9CAA0 *node;
+    XmIt_9CAA0(XmNode_9CAA0 *n) : node(n) {}
+    XmIt_9CAA0(const XmIt_9CAA0 &o) : node(o.node) {}
+    XmIt_9CAA0 operator++(int) { XmIt_9CAA0 tmp(*this); node = node->next; return tmp; }
+    ItemW_9CAA0 *operator*() const { return node->val; }
+};
+
+static inline void advance_9CAA0(XmIt_9CAA0 &it, s32 n) {
+    while (n > 0) {
+        it.node = it.node->next;
+        n--;
+    }
+}
+
+struct Nd { Nd *a; Nd *b; s32 v; };
+struct Hd { Nd *h; s32 c; };
+
+struct Nd134 { Nd134 *prev; Nd134 *next; int v; };
+struct Ls134 { Nd134 *head; int cnt; };
+extern "C" void func_000FC364(Ls134 *l, int *x);
+
+struct It134;
+struct Ls134b;
+extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x);
+
+struct Node_FBD10 {
+    Node_FBD10 *prev;
+    Node_FBD10 *next;
+    s32 val;
+};
+struct Iter_FBD10 {
+    Node_FBD10 *node;
+    Iter_FBD10() : node(0) {}
+    Iter_FBD10(Node_FBD10 *n) : node(n) {}
+    Iter_FBD10(const Iter_FBD10 &o) : node(o.node) {}
+    Iter_FBD10 &operator++() { node = node->next; return *this; }
+};
+struct List_FBD10 {
+    Node_FBD10 *head;
+    Iter_FBD10 begin() { return Iter_FBD10(head->next); }
+};
+static inline void adv_FBD10(Iter_FBD10 &it, s32 n) {
+    while (n > 0) {
+        ++it;
+        n--;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void paf::PhXmList::DeleteItemTimerCB(paf::PhXmList *w) {
+    void *first = (*(void ***) &w->delItems)[1];
+    void *copy[4];
+    void *ret[4];
+    void *it[4];
+    copy[0] = first;
+    s32 id = ((s32 *) first)[2];
+    it[0] = first;
+    func_000FC294((void ***) ret, (struct Unk_func_000FC294_1 *) &w->delItems, it);
+    w->DeleteItem_timer(id);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F7408);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16DeleteItem_timerEi);
 
@@ -1358,7 +1487,34 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8810);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8940);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void paf::PhXmList::ShiftWindow(paf::PhEvent *arg1) {
+    if (unk33C - unk344 >= 0 && focusIndex + unk348 < itemCount - 1) {
+        RecycleBottomItem();
+        DispatchEvent(0x80005, unk33C + unk348 + 1, arg1);
+        XmIt_F8A70 it((XmNode_F8A70 *)items->next);
+        paf::PhWidget *w = *it;
+        *((u8 *)w + 0x1FE) = 1;
+        *((u8 *)w + 0x1FF) = 1;
+        w->UpdateCameras();
+        focusIndex++;
+        DispatchEvent(0x80004, unk33C - unk344, arg1);
+    } else if (unk33C + unk348 < unk330 && focusIndex - unk344 > 0) {
+        RecycleTopItem();
+        DispatchEvent(0x80005, unk33C - unk344 - 1, arg1);
+        XmIt_F8A70 it((XmNode_F8A70 *)items);
+        it--;
+        paf::PhWidget *w = *it;
+        *((u8 *)w + 0x1FE) = 1;
+        *((u8 *)w + 0x1FF) = 1;
+        w->UpdateCameras();
+        focusIndex--;
+        DispatchEvent(0x80004, unk33C + unk348, arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8A70);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8BE8);
 
@@ -1368,11 +1524,71 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8DD4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8FA4);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void paf::PhXmList::ReleaseLabel(int idx, int arg) {
+    if (idx == 0xFFFF) {
+        PafListIter<paf::PhXmItem *> it;
+        int i = 0;
+
+        it.node = items->next;
+        while (it != PafListIter<paf::PhXmItem *>(items) && i < itemCount) {
+            func_000F6234((Unk_func_000F6234_0 *) *it, arg);
+            i++;
+            it++;
+        }
+    } else {
+        PafListIter<paf::PhXmItem *> it;
+        int n = ItemIndex(idx);
+
+        if (n >= 0) {
+            it.node = items->next;
+            PafListAdvance(it.node, n);
+            func_000F6234((Unk_func_000F6234_0 *) *it, arg);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList12ReleaseLabelEii);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9174);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SetXmStyleBool(u32 a1, bool a2) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style == 0x44) {
+        unk3A8 = a2;
+    } else if (style == 0x45) {
+        unk3A9 = a2;
+    } else if (style < 0x2F) {
+        ret = paf::PhWidget::SetStyle(style, style);
+    } else if (style < 0x3D) {
+        PafListIter<paf::PhXmItem *> it(items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, bool))(*(void ***)item)[0x68 / 4])(item, style, a2);
+            }
+        } else {
+            s32 idx = ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, bool))(*(void ***)item)[0x68 / 4])(item, style, a2);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        ret = -1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9250);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F93C8);
 
@@ -1384,7 +1600,49 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F267C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SetXmStyleVec4(u32 arg1, const vec4 &arg2) {
+    s32 lo = arg1 & 0xFFFF;
+    s32 ret = 0;
+    if (lo == 0x49) {
+        Appear_9CAA0 *a = *(Appear_9CAA0 **)((u8 *)this + 0x1E8);
+        if (__builtin_expect(a == 0, 1)) {
+            goto done;
+        }
+        ret = a->v38(0x49, arg2);
+    } else if (lo == 0x4A) {
+        unk360 = arg2;
+        ret = vfunc74((s32)0xFFFF0037, arg2);
+    } else if (lo == 0x4B) {
+        unk370 = arg2;
+        ret = vfunc74((s32)0xFFFF0038, arg2);
+    } else if (lo < 0x2F) {
+        ret = paf::PhWidget::SetStyle(lo, lo);
+    } else if (lo < 0x3D) {
+        u32 hi = arg1 >> 16;
+        XmIt_9CAA0 it((XmNode_9CAA0 *)items->next);
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < itemCount; i++) {
+                ret |= (*it++)->v74(lo, arg2);
+            }
+        } else {
+            s32 pos = ItemIndex(hi);
+            if (pos < 0) {
+                ret = -1;
+            } else {
+                advance_9CAA0(it, pos);
+                ret = (*it)->v74(lo, arg2);
+            }
+        }
+    } else {
+        ret = -1;
+    }
+done:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009CAA0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1394,15 +1652,132 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F976C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9980);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SetXmItemStyleInt(u32 a1, s32 a2, s32 a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x7C / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x7C / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        void *app = *(void **)((u8 *)this + 0x1E8);
+        ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)app)[0x40 / 4])(app, style, a2, a3);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9B30);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SetXmItemStyleFloat(u32 a1, s32 a2, float a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, float))(*(void ***)item)[0x80 / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, float))(*(void ***)item)[0x80 / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else if (style == 0x1A) {
+        void *app = *(void **)((u8 *)this + 0x1E8);
+        if (app != 0) {
+            ((void (*)(void *, s32, s32, float))(*(void ***)app)[0x44 / 4])(app, 0x1A, a2, a3);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9C94);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SetXmItemStyleVec4(u32 a1, s32 a2, s32 a3) {
+    s32 ret = 0;
+    s32 style = a1 & 0xFFFF;
+    if (style < 0x19) {
+        PafListIter<paf::PhXmItem *> it(items->next);
+        u32 hi = a1 >> 16;
+        if (hi == 0xFFFF) {
+            for (s32 i = 0; i < itemCount; i++) {
+                paf::PhXmItem *item = *(it++);
+                ret |= ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x84 / 4])(item, style, a2, a3);
+            }
+        } else {
+            s32 idx = ItemIndex(hi);
+            if (idx >= 0) {
+                PafListAdvance(it.node, idx);
+                paf::PhXmItem *item = *it;
+                ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)item)[0x84 / 4])(item, style, a2, a3);
+            } else {
+                ret = -1;
+            }
+        }
+    } else {
+        void *app = *(void **)((u8 *)this + 0x1E8);
+        ret = ((s32 (*)(void *, s32, s32, s32))(*(void ***)app)[0x48 / 4])(app, style, a2, a3);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9E10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9F74);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+int paf::PhXmList::Redraw(int idx) {
+    if (idx == -1) {
+        idx = *(int *) ((u8 *) this + 0x33C);
+    } else if (idx < 0) {
+        idx = 0;
+    } else if (idx >= *(int *) ((u8 *) this + 0x330)) {
+        int total = *(int *) ((u8 *) this + 0x330);
+        if (total != 0) {
+            idx = total - 1;
+        }
+    }
+    *(int *) ((u8 *) this + 0x33C) = idx;
+    if (idx < *(int *) ((u8 *) this + 0x344)) {
+        *(int *) ((u8 *) this + 0x338) = idx;
+    } else if (*(int *) ((u8 *) this + 0x330) - idx - 1 < *(int *) ((u8 *) this + 0x348)) {
+        *(int *) ((u8 *) this + 0x338) = *(int *) ((u8 *) this + 0x334) + (idx - *(int *) ((u8 *) this + 0x330));
+    } else {
+        *(int *) ((u8 *) this + 0x338) = *(int *) ((u8 *) this + 0x344);
+    }
+    LayoutItems(0.0f);
+    UpdateItems();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList6RedrawEi);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -1425,7 +1800,23 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10UpdateItemEi);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void paf::PhXmList::UpdateItems() {
+    int first = *(int *) ((u8 *) this + 0x338);
+    int count = *(int *) ((u8 *) this + 0x334);
+    int cur = *(int *) ((u8 *) this + 0x33C);
+    int last = *(int *) ((u8 *) this + 0x330) - 1;
+    int lo = cur - first;
+    int hi = cur + (count - first) - 1;
+    lo = __builtin_allegrex_max(lo, 0);
+    hi = __builtin_allegrex_min(hi, last);
+    for (; lo <= hi; lo++) {
+        UpdateItem(lo);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11UpdateItemsEv);
+#endif
 
 paf::PhXmItem *paf::PhXmList::GetItemWidget(int i) {
     PafListNode<paf::PhXmItem *> *it;
@@ -1528,9 +1919,21 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     func_000F9F74(this, 200.0f);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_000FA970(void *o, vec4 const &v, float a, float b) {
+    (*(void (**)(void *, s32, s32, vec4 const &, float, float))(*(char **)o + 0xC4))(o, 0x1000010, 4, v, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA970);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_000FA9A0(void *o, vec4 const &v, float a, float b) {
+    (*(void (**)(void *, s32, s32, vec4 const &, float, float))(*(char **)o + 0xC4))(o, 0x1000011, 4, v, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA9A0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1675,7 +2078,18 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_000FB22C(void *o, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000F, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB278);
 #endif
@@ -1795,7 +2209,21 @@ void paf::PhXmList::AnimIconPlay(int i, float t) {
     it->value->AnimIconPlay(t);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void paf::PhXmList::AnimIconStop(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    it->value->Method_99794();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList12AnimIconStopEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList12AnimIconMoveEiRK4vec4ff);
 #endif
@@ -1815,9 +2243,31 @@ s32 paf::PhXmList::SetKeyMask(int cxxp1) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+vec4 paf::PhXmList::GetItemPos(s32 idx) {
+    if (idx < 0 || idx > unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(items->next);
+    PafListAdvance(it.node, ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60AC)(*it);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB8C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+vec4 paf::PhXmList::GetItemSize(s32 idx) {
+    if (idx < 0 || idx > unk330 - 1) {
+        return vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    }
+    PafListIter<paf::PhXmItem *> it(items->next);
+    PafListAdvance(it.node, ItemIndex(idx));
+    return ((vec4 (*)(void *)) func_000F60FC)(*it);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A227C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16UpdateLabelColorEv);
 #endif
@@ -1840,13 +2290,78 @@ void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::MoveItemToBack(s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)&items)->head->next);
+    PafListAdvance(it.node, n);
+    func_000FC194((void *)&items, (void *)&*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_000FC2FC((void ***)ret, (Unk_func_000FC2FC_1 *)&items, (void **)&c);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBB38);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::MoveItemToFront(s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)&items)->head->next);
+    PafListAdvance(it.node, n);
+    func_000FC364((Ls134 *)&items, &*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_000FC2FC((void ***)ret, (Unk_func_000FC2FC_1 *)&items, (void **)&c);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBBB4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::MoveItem(s32 from, s32 to) {
+    if (from < 0) {
+        return -1;
+    }
+    if (to < 0) {
+        return -1;
+    }
+    if (from == to) {
+        return 0;
+    }
+    PafListIter<paf::PhXmItem *> it1(0), it2(0);
+    it2 = PafListIter<paf::PhXmItem *>(items->next);
+    it1 = it2;
+    PafListAdvance(it1.node, from);
+    PafListAdvance(it2.node, to);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>, paf::PhXmItem * const &)) func_000FC3E4)(&items, it2, *it1);
+    ((PafListIter<paf::PhXmItem *> (*)(void *, PafListIter<paf::PhXmItem *>)) func_000FC2FC)(&items, it1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBC30);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 paf::PhXmList::SwapItems(s32 a1, s32 a2) {
+    if (a1 < 0) return -1;
+    if (a2 < 0) return -1;
+    Iter_FBD10 it1;
+    Iter_FBD10 it2;
+    it1 = it2 = ((List_FBD10 *)&items)->begin();
+    adv_FBD10(it1, a1);
+    adv_FBD10(it2, a2);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10, s32 *))func_000FC3E4)((List_FBD10 *)&items, it2, &it1.node->val);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10, s32 *))func_000FC3E4)((List_FBD10 *)&items, it1, &it2.node->val);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10))func_000FC2FC)((List_FBD10 *)&items, it1);
+    ((Iter_FBD10 (*)(List_FBD10 *, Iter_FBD10))func_000FC2FC)((List_FBD10 *)&items, it2);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBD10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBE1C);
 #endif

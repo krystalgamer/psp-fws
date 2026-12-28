@@ -278,7 +278,7 @@ public:
 /* vtable _ZTV14Class_000DAFE8 is data (vptr = label - 8 + 8) */
 class Class_000DAFE8 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_000DAFE8(s32 priority, s32 stackSize, const char *name);
 #endif
     u32 unk4;
@@ -6766,7 +6766,7 @@ void func_0000FB88(void *arg0, void *arg1);
 void func_0000FBA4(void *arg0);
 void func_0000FBB0(void *arg0);
 void func_0000FBCC(void *);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0000FBE8(s32 *);
 #else
 void func_0000FBE8(void);

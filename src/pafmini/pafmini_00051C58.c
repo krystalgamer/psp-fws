@@ -86,6 +86,7 @@ s32 V_00055C80::Call(s32 a, s32 b, s32 c) {
 
 struct V_00055CC0 { void **vt;     void Call(s32 a, u8 b);
 };
+
 void V_00055CC0::Call(s32 a, u8 b) { ((void (*)(V_00055CC0 *, s32, s32)) this->vt[0xC / 4])(this, a, b); }
 
 void func_00055CE4(struct Unk_vt_func_00055CE4_arg0 **arg0) {
@@ -102,6 +103,7 @@ void func_00055D2C(struct Unk_vt_func_00055D2C_arg0 **arg0) {
 
 struct V_00055D50 { void **vt;     void Call(s32 a, s32 b, u8 c);
 };
+
 void V_00055D50::Call(s32 a, s32 b, u8 c) { ((void (*)(V_00055D50 *, s32, s32, s32)) this->vt[0x1C / 4])(this, a, b, c); }
 
 void func_00055D74(struct Unk_vt_func_00055D74_arg0 **arg0) {
@@ -130,6 +132,7 @@ void func_00055E18(void *arg0, int arg1, void *arg2) {
 
 struct V_00055E34;
 extern "C" int func_00055E34(char *o, int a, V_00055E34 *v);
+
 extern "C" int func_00055E34(char *o, int a, V_00055E34 *v) { return ((paf::PhSRender const *)(o + 8))->GetStyle(a, *(vec4 *)(v)); }
 
 struct V_00055E50 { void **vt;     s32 Call(s32 a, s32 b, s32 c);
@@ -236,22 +239,10 @@ paf::PhButton::PhButton(paf::PhWidget *parent, paf::PhAppear *appear)
     }
     flags |= 0x590;
 }
-#endif
 
-#if FW_VERSION < 151
 Class_000D8188::~Class_000D8188() {
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D2Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D1Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D0Ev);
-#endif
-
-#if FW_VERSION < 201
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
     this->paf::PhHandler::HandleKeycodeEvent(e);
     if ((u16) e->type == 0x11) {
@@ -560,7 +551,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056A48);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 Class_000D82D0::~Class_000D82D0() {
     void *a = *(void **)((char *)this + 0x1D0);
     func_00067120(a, this);
@@ -568,17 +559,7 @@ Class_000D82D0::~Class_000D82D0() {
     func_00057360((char *)this + 0x460);
     ((void(*)(void *))func_000566A8)((char *)this + 0x420);
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C88);
-#endif
-
-#if FW_VERSION < 201
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     f330 = cxxp1;
     f334 = cxxp2;
