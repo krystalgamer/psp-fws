@@ -1410,7 +1410,18 @@ def carry_one_tu(
                     for ui_idx in u_idxs:
                         unit_of_idx[ui_idx] = uid
                     last_asm_ad = ad
-                elif e.kind == "cfunc" or idx in dst_other_ad:
+                elif e.kind == "cfunc":
+                    if idx not in sub_set and idx in cfunc_ad:
+                        ad = cfunc_ad.pop(idx)
+                        u_idxs = pending_ro + [idx]
+                        pending_ro = []
+                        uid = len(units)
+                        units.append((ad, u_idxs))
+                        for ui_idx in u_idxs:
+                            unit_of_idx[ui_idx] = uid
+                    else:
+                        pending_ro.clear()
+                elif idx in dst_other_ad:
                     pending_ro.clear()
 
             # Check if any unit sits AFTER a d_ver cfunc with a larger address (needs monotonic flush)
