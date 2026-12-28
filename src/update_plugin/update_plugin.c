@@ -2556,7 +2556,7 @@ void func_00001E14(s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001E14);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00002128(void) {
     paf::View *sys;
 
@@ -2574,10 +2574,6 @@ void func_00002128(void) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002128);
 #endif
 
 #if FW_VERSION >= 282
