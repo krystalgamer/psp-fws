@@ -536,7 +536,7 @@ Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 {
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void Class_00012158::Init(paf::View *view)
 {
     PageManager::Init(view);
