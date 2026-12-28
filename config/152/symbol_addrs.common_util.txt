@@ -327,3 +327,5 @@ D_0000AB30_v152 = 0x0000AB30; // rom:0xABB0
 D_0000AB3C_v152 = 0x0000AB3C; // rom:0xABBC
 D_0000BAC0_v152 = 0x0000BAC0; // rom:0xBB40
 // shared names (tools/add_version.py) end
+D_0000AF78 = 0x0000BAD8;
+D_0000B008 = 0x0000BB68;

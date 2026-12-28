@@ -392,9 +392,121 @@ s32 sceCodecInputEnable(void) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
+#if FW_VERSION == 150 || FW_VERSION == 152
+static inline s32 codecWriteRegForce(s32 reg, s32 val) {
+    u8 buf[2];
 
+    D_00001280.regs[reg] = val;
+    buf[1] = val;
+    buf[0] = (reg << 1) | (val >> 8);
+    return sceI2cMasterTransmit(0x34, buf, 2);
+}
+
+#define codecWriteRegForceBuf(buf, reg, val) ({ \
+    s32 _v = (val); \
+    D_00001280.regs[(reg)] = _v; \
+    (buf)[0] = ((reg) << 1) | (_v >> 8); \
+    (buf)[1] = _v; \
+    sceI2cMasterTransmit(0x34, (buf), 2); \
+})
+#endif
+
+#if FW_VERSION == 150
+s32 sceCodecInputEnable(s32 a0, s32 a1, s32 a2) {
+    u8 buf1[2];
+    u8 buf2[2];
+    s32 ret;
+
+    ret = func_00000924(0, 0, 1, 1);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    if (a0 >= 0) {
+        ret = codecWriteRegForceBuf(buf1, 0x11, 0x2B);
+        if (ret < 0)
+            goto out;
+        a1 = (a1 * 4 + 0x45) / 3;
+        if (a1 < 0)
+            a1 = 0;
+        if (a1 >= 0x40)
+            a1 = 0x3F;
+        a1 += 0x140;
+        ret = codecWriteRegForceBuf(buf2, 1, a1);
+    } else {
+        a0 = (a0 * 2 + 0x39) / 3;
+        if (a0 < 0)
+            a0 = 0;
+        if (a0 >= 0x10)
+            a0 = 0xF;
+        a0 += 0x80;
+        a1 = a1 / 6 + 2;
+        if (a1 < 0)
+            a1 = 0;
+        if (a1 >= 8)
+            a1 = 7;
+        ret = codecWriteRegForceBuf(buf2, 0x11, (a1 << 4) + a0);
+        if (ret < 0)
+            goto out;
+        ret = codecWriteRegForceBuf(buf1, 1, 0x157);
+    }
+    if (ret >= 0) {
+        if (a2 < 0) {
+            a2 = (a2 * 2 + 0x99) / 3;
+            if (a2 < 0)
+                a2 = 0;
+            if (a2 >= 0x20)
+                a2 = 0x1F;
+            a2 = (a2 << 3) + 1;
+        } else {
+            a2 = 0;
+        }
+        ret = codecWriteRegForceBuf(buf2, 0x14, a2);
+    }
+out:
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+#elif (FW_VERSION > 150 && FW_VERSION < 271) || FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 sceCodec_driver_3064C53D(s32 a0, s32 a1, s32 a2) {
+    s32 ret;
+
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    if (a0 < 0)
+        a0 = 0;
+    if (a0 >= 0x10)
+        a0 = 0xF;
+    ret = codecWriteRegForce(0x12, a0);
+    if (ret < 0) {
+        sceKernelSignalSema(D_00001280.sema, 1);
+        return ret;
+    }
+    if (a1 < 0)
+        a1 = 0;
+    if (a1 >= 0xB)
+        a1 = 0xA;
+    if (a2 < 0)
+        a2 = 0;
+    if (a2 >= 0xB)
+        a2 = 0xA;
+    a1 <<= 4;
+    a2 += a1;
+    ret = codecWriteRegForce(0x13, a2);
+    if (ret < 0) {
+        sceKernelSignalSema(D_00001280.sema, 1);
+        return ret;
+    }
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+#elif (FW_VERSION > 152 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_3064C53D);
 #endif
 
