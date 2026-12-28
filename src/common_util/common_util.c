@@ -922,7 +922,7 @@ int func_00000E84(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 int vshRegSysconfGetSummerTimeMode(void *value) {
     SceRegParam reg;
     u32 h;
@@ -942,7 +942,7 @@ int vshRegSysconfGetSummerTimeMode(void *value) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
 #endif
 
@@ -2171,7 +2171,31 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh22SetDateTimeDisplayTypeEii);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00002368);
+void func_00002368(SysFile100 *arg0, const char *path) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+
+    arg0->fd = -1;
+    arg0->ok = 0;
+    arg0->index = 0;
+    arg0->unkC = 0;
+    r = sceIoGetstat(path, &st);
+    if (r != 0) {
+        return;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    arg0->fd = fd;
+    if (fd < 0) {
+        return;
+    }
+    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    if (r != 0) {
+        sceIoClose(arg0->fd);
+        return;
+    }
+    arg0->ok = 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2357,7 +2381,31 @@ void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
+void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+
+    arg0->fd = -1;
+    arg0->ok = 0;
+    arg0->index = 0;
+    arg0->unkC = 0;
+    r = sceIoGetstat(path, &st);
+    if (r != 0) {
+        return;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    arg0->fd = fd;
+    if (fd < 0) {
+        return;
+    }
+    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    if (r != 0) {
+        sceIoClose(arg0->fd);
+        return;
+    }
+    arg0->ok = 1;
+}
 
 void func_000024A0(CuRegHandle *arg0) {
     s32 temp_v0;
@@ -2686,9 +2734,58 @@ s32 func_00001D00(SysFile100 *arg0, s32 key, u32 *out) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_EE5869D8);
+s32 sceVshCommonUtil_EE5869D8(SysFile100 *arg0, s32 key, void *buf, u32 bufsize) {
+    s32 vsize;
+    s32 varea;
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/common_util", func_00002600);
+    if (arg0->index == 0) {
+        return -0x3F2;
+    }
+    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    if (r != 0) {
+        return -0x41B;
+    }
+    vsize = 0;
+    varea = 0;
+    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    if (r != 0) {
+        return -0x41A;
+    }
+    if (bufsize < (u32) vsize) {
+        return -0x3F3;
+    }
+    r = sceSystemFileGetValue(arg0->index, arg0->unkC, buf);
+    if (r != 0) {
+        return -0x41B;
+    }
+    return 0;
+}
+
+s32 func_00002600(SysFile100 *arg0, s32 key, u32 *out) {
+    s32 vsize;
+    s32 varea;
+    s32 r;
+
+    if (arg0->index == 0) {
+        return -0x3F2;
+    }
+    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    if (r != 0) {
+        return -0x41B;
+    }
+    vsize = 0;
+    varea = 0;
+    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    if (r != 0) {
+        return -0x41A;
+    }
+    r = sceSystemFileGetValue(arg0->index, arg0->unkC, out);
+    if (r != 0) {
+        return -0x41B;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2754,9 +2851,59 @@ s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_3088B748);
+s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) {
+    s32 vsize;
+    s32 varea;
+    s32 r;
+    char *tmp;
+    s32 len;
 
-INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_81B52E61);
+    if (arg0->index == 0) {
+        return -0x3F2;
+    }
+    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    if (r != 0) {
+        return -0x41B;
+    }
+    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    if (r != 0) {
+        return -0x41A;
+    }
+    if (outsize < (u32) vsize) {
+        return -0x3F3;
+    }
+    tmp = new char[vsize];
+    if (tmp == NULL) {
+        return -0x3E9;
+    }
+    r = sceSystemFileGetValue(arg0->index, arg0->unkC, tmp);
+    if (r != 0) {
+        delete[] tmp;
+        return -0x41B;
+    }
+    len = sceCccStrlenUTF8((const u8 *) tmp);
+    if (outsize < (u32) (len * 2)) {
+        delete[] tmp;
+        return -0x3F3;
+    }
+    r = sceCccUTF8toUTF16(out, outsize, (const u8 *) tmp);
+    if (len != r) {
+        delete[] tmp;
+        return -0x3EA;
+    }
+    delete[] tmp;
+    return 0;
+}
+
+s32 sceVshCommonUtil_81B52E61(const char *str) {
+    if ((u32)sce_paf_private_strlen(str) < 4) {
+        return -0x42F;
+    }
+    if (str[0] < '0' || str[0] > '9' || str[1] != '.' || str[2] < '0' || str[2] > '9' || str[3] < '0' || str[3] > '9') {
+        return -0x42F;
+    }
+    return (str[0] - '0') * 100 + (str[2] - '0') * 10 + (str[3] - '0');
+}
 #endif
 
 #if FW_VERSION >= 282
