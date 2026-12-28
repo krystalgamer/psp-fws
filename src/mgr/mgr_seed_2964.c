@@ -4,7 +4,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceMgrEncryptKicv(u64 *out, void *arg1, s32 arg2) {
     u64 buf;
     s32 ret;

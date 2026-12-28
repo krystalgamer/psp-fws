@@ -846,6 +846,7 @@ void *func_0015AD70(void *, s32, s32);
 
 
 /* sets palette `idx`; with a duration the old colours fade to the new ones */
+
 s32 Appear_102D38::SetTexturePalette(PalSurface_102D38 **ref, u32 idx, float duration) {
     if (idx >= 0x20) {
         return 0;
@@ -1978,15 +1979,37 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C0E0);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104E84);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001050C0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_DECLS
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_3
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_3
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001052FC);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010553C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010577C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_5
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_5
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001059C4);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C100);
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C104);
@@ -2030,9 +2053,19 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105D30);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105E3C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105F98);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_15
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_15
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106140);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106210);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106230);
@@ -2058,15 +2091,49 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106454);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001064E0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_25
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_25
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010656C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_27
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_27
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001065B8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_29
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_29
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106604);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_31
+#include "inc/paf_100_PhScrollAppear_inc.h"
+#undef PAF_INC_FN_31
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106658);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001066D0);
 
 s32 func_00106744(struct Unk_func_00106744_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {

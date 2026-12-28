@@ -1149,7 +1149,19 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068A1C);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068B64);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_DECLS
+#include "inc/pafmini_100_PhSpin_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_42
+#include "inc/pafmini_100_PhSpin_inc.h"
+#undef PAF_INC_FN_42
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068DC4);
 #endif
 
@@ -1305,9 +1317,25 @@ int paf::PhSpin::SetMaxSelected(int n) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetSelectedEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_111
+#include "inc/pafmini_100_PhSpin_inc.h"
+#undef PAF_INC_FN_111
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetAnimTimeEf);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_113
+#include "inc/pafmini_100_PhSpin_inc.h"
+#undef PAF_INC_FN_113
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000698E4);
 #endif
 

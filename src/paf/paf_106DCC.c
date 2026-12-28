@@ -23,7 +23,7 @@ s32 func_000C25D8(PhSPrimExt_106F7C *, s32, s32 *);
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_00106DCC(char *p, u8 v);
 
 void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160 + PAF_P4_150] = v; }
@@ -3212,6 +3212,7 @@ static inline float signed_speed(float x, float s) {
 
 
 /* fills in the start and end values of animation `id`; -1 if there is no such animation */
+
 s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     switch (id) {
     case 0x100000A: {
@@ -4048,7 +4049,7 @@ extern "C" void func_001110AC(Widget_1110AC *w, s32, s32, Data_1110AC *d) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001110AC);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #if FW_VERSION >= 150
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001B);
@@ -4642,9 +4643,29 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CCE4);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113BC8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_DECLS
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_33
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_33
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D7C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_35
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_35
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113DE4);
 #endif
 
@@ -4653,7 +4674,9 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010C720);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B6220);
+#define PAF_INC_FN_36
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_36
 #endif
 
 #if FW_VERSION == 282
@@ -4666,9 +4689,19 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113F58);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00114008);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001140B4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_42
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_42
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00114158);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011448C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011453C);
@@ -4688,13 +4721,39 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115A00);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_60
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_60
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115DC4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_62
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_62
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115E64);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_64
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_64
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115F04);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115FA4);
 #endif
 
@@ -4754,13 +4813,35 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116398);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011643C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001164E0);
+#endif
 
+#if FW_VERSION == 150
+#define PAF_INC_FN_70
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_70
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116584);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_72
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_72
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116678);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+#define PAF_INC_FN_73
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_73
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8AE0);
 #endif
 
@@ -4776,7 +4857,15 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001167FC);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116858);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011689C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_79
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_79
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116904);
 #endif
 
@@ -4913,25 +5002,103 @@ s32 func_00116BD8(struct Unk_func_00116BD8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_89
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_89
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116BF4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_90
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_90
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116CE8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_92
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_92
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116D44);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_94
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_94
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116E14);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_96
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_96
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116EE4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_98
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_98
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116FB4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_100
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_100
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00117084);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_102
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_102
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00117100);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_104
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_104
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011717C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_106
+#include "inc/paf_100_112B60_inc.h"
+#undef PAF_INC_FN_106
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001171F8);
 #endif
 
