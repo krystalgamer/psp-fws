@@ -23,6 +23,7 @@
 #define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
 extern "C" void func_00006994(float);
+extern "C" void func_00006A74(void);
 #elif FW_VERSION == 103
 #define OM_BASE D_000082D8
 #define OM_TYPE D_0000831C
@@ -32,6 +33,7 @@ extern "C" void func_00006994(float);
 #define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
 extern "C" void func_00006994(float);
+extern "C" void func_00006A74(void);
 #elif FW_VERSION >= 150 && FW_VERSION < 200
 #define OM_BASE D_00008284
 #define OM_TYPE D_000082C8
@@ -211,7 +213,13 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000060C8);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000687C);
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006994);
+extern "C" void func_00006994(float alpha) {
+    if (D_00003934 != 0) {
+        D_00003934->SetAnim(0x1000003, D_000061B0, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, D_000061B4));
+    } else {
+        sce_paf_private_printf("OptionMenu::Show\toptionmenu page not opened\n");
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -671,10 +679,6 @@ void func_00002CE8(void) {
 void func_000072AC(void) {
     func_00002C7C(0, 0xFFFF);
 }
-
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000072CC);
-
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000072DC);
 #endif
 
 #if FW_VERSION == 150
@@ -689,7 +693,7 @@ void func_000071EC(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 Class_00008148::~Class_00008148() {
 }
 #endif
