@@ -115,6 +115,145 @@ s32 sceNetConfig80211ScanJoinRequest(const char *name, const void *ssid, s32 ssi
 end:
     return ret;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+static inline void bss_list_insert(struct SceNet80211BssNode **head, struct SceNet80211BssNode *bss) {
+    struct SceNet80211BssNode *cur;
+    struct SceNet80211BssNode *prev;
+    for (prev = NULL, cur = *head; cur != NULL; prev = cur, cur = cur->next) {
+        if (cur->desc.rssi < bss->desc.rssi) {
+            break;
+        }
+    }
+    if (prev == NULL) {
+        bss->next = cur;
+        *head = bss;
+    } else {
+        bss->next = prev->next;
+        prev->next = bss;
+    }
+}
+
+s32 sceNetConfig80211ScanJoinRequest(const char *name, const void *ssid, s32 ssidLen, const void *wepKey, s32 wepKeyLen, s32 powerSave, s32 bssType) {
+    struct SceNet80211ScanParam scanParam;
+    struct SceNet80211Auth auth;
+    struct SceNet80211JoinParam joinParam;
+    u8 ssidBuf[32];
+    struct SceNet80211BssNode *bss;
+    struct SceNet80211BssNode *next;
+    struct SceNet80211BssNode *head;
+    s32 i;
+    s32 ret;
+    s32 scanLen;
+
+    head = NULL;
+    sceNetMemset(&scanParam, 0, sizeof(scanParam));
+    if (ssid != NULL) {
+        sceNetMemcpy(scanParam.ssid, ssid, ssidLen);
+    }
+    scanParam.ssidLen = ssidLen;
+    scanParam.bssType = bssType;
+    {
+        s32 ch = 1;
+        for (i = 0; i < 14; i++) {
+            scanParam.channels[i] = ch++;
+        }
+    }
+    scanParam.unk3C = 1;
+    scanParam.unk44 = 6;
+    scanParam.unk48 = 100;
+    scanParam.unk40 = 0;
+
+    scanLen = sizeof(D_0000A190);
+    sceNetMemset(D_0000A190, 0, sizeof(D_0000A190));
+
+    {
+        struct SceNetIfreq4 req = {{0}};
+        s32 r;
+        sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+        req.args[0] = (s32)&scanParam;
+        req.args[1] = scanLen;
+        req.args[2] = (s32)D_0000A190;
+        r = _sce_pspnet_ifioctl(NULL, 0xC02069D4, &req, 1);
+        if (r == 0) {
+            scanLen = req.args[1];
+        }
+        ret = r;
+    }
+    if (ret < 0) {
+        goto end;
+    }
+    if (scanLen == 0) {
+        ret = 0x80410106;
+        goto end;
+    }
+
+    memset(ssidBuf, 0, sizeof(ssidBuf));
+    if (ssid != NULL) {
+        sceNetMemcpy(ssidBuf, ssid, ssidLen);
+    }
+
+    for (bss = D_0000A190; bss != NULL; bss = next) {
+        if (ssidLen != 0 && sceNetMemcmp(bss->desc.ssid, ssidBuf, 0x20) != 0) {
+            next = bss->next;
+            continue;
+        }
+        if (bss->desc.unk28 != 1) {
+            next = bss->next;
+            continue;
+        }
+        next = bss->next;
+        bss_list_insert(&head, bss);
+    }
+
+    if (head == NULL) {
+        ret = 0x80410107;
+        goto end;
+    }
+
+    for (; head != NULL; head = head->next) {
+        sceNetMemset(&auth, 0, sizeof(auth));
+        if (wepKey != NULL) {
+            if (wepKeyLen != 5 && wepKeyLen != 13) {
+                ret = 0x80410103;
+                goto end;
+            }
+            auth.mode = 1;
+            auth.wepFlag = 1;
+            for (i = 0; i < 4; i++) {
+                if (wepKeyLen == 5) {
+                    auth.keys[i].keyType = 1;
+                } else if (wepKeyLen == 13) {
+                    auth.keys[i].keyType = 2;
+                }
+                sceNetMemcpy(auth.keys[i].key, wepKey, wepKeyLen);
+            }
+        } else {
+            auth.mode = 0;
+            auth.wepFlag = 0;
+        }
+        ret = sceNetConfig80211SetAuth(name, (s32)&auth);
+        if (ret < 0) {
+            goto end;
+        }
+        ret = sceNetConfig80211SetPowerSave(name, powerSave);
+        if (ret < 0) {
+            goto end;
+        }
+        sceNetMemset(&joinParam, 0, sizeof(joinParam));
+        joinParam.desc = head->desc;
+        {
+            struct SceNetIfreq2 req = {{0}};
+            sceNetStrncpy(req.ifr_name, name, IFNAMSIZ);
+            req.args[0] = (s32)&joinParam;
+            ret = _sce_pspnet_ifioctl(NULL, 0xC01869D6, &req, 1);
+        }
+        if (ret == 0) {
+            break;
+        }
+    }
+end:
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetConfig80211ScanJoinRequest);
 #endif
@@ -1093,7 +1232,7 @@ INCLUDE_ASM("nonmatchings/pspnet", func_0000198C);
 INCLUDE_ASM("nonmatchings/pspnet", func_0000195C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 struct SceNetIfUnk110 {
     TAILQ_ENTRY(SceNetIfUnk110) entry;
 };
@@ -1136,6 +1275,11 @@ s32 netintr_thread(SceSize args, void *argp) {
                 bpfdetach(ifp);
                 ether_ifdetach(ifp);
                 _sce_pspnet_if_detach(ifp);
+#if FW_VERSION >= 150
+                if (D_0000AC1C > 0) {
+                    ((void (*)(struct ifnet *))D_0000AC34)(ifp);
+                }
+#endif
                 while ((e = ((struct SceNetIfhandleEther *)ifp)->unk110.tqh_first) != NULL) {
                     if (e->entry.tqe_next != NULL) {
                         e->entry.tqe_next->entry.tqe_prev = e->entry.tqe_prev;
@@ -1166,7 +1310,13 @@ s32 netintr_thread(SceSize args, void *argp) {
         }
         if (bits & 8) {
             if (D_0000AC1C > 0) {
+#if FW_VERSION >= 150
+                for (ifp = D_0000BE54.tqh_first; ifp != NULL; ifp = ifp->if_list.tqe_next) {
+                    ((void (*)(struct ifnet *))D_0000AC34)(ifp);
+                }
+#else
                 ((void (*)(struct ifnet *))D_0000AC34)(ifp);
+#endif
             }
         }
         bits = D_0000AC38;
@@ -1182,6 +1332,12 @@ s32 netintr_thread(SceSize args, void *argp) {
             ((void (*)(void))D_0000AC24)();
         }
 skip_inet:
+#if FW_VERSION >= 150
+        if (D_0000AC18 > 0 && (bits & 0x40000000)) {
+            D_0000AC38 &= ~0x40000000;
+            ((void (*)(void))D_0000AC2C)();
+        }
+#else
         if (D_0000AC18 > 0) {
             if (bits & 0x40000000) {
                 goto do_pppoe;
@@ -1192,6 +1348,7 @@ do_pppoe:
         D_0000AC38 &= ~0x40000000;
         ((void (*)(void))D_0000AC2C)();
 after_pppoe:
+#endif
         if (D_0000AC1C > 0 && (bits & 0x20000000)) {
             D_0000AC38 &= ~0x20000000;
             ((void (*)(void))D_0000AC30)();
@@ -1199,10 +1356,6 @@ after_pppoe:
         _sce_pspnet_splunlock(s);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet", netintr_thread);
 #endif
 
 #if FW_VERSION >= 282
