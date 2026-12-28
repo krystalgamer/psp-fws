@@ -217,6 +217,20 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B058);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B128);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F610);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D058);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D07C);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D0A0);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6EC);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
+#endif
+
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EB50);
 #endif
@@ -255,20 +269,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EC08);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EC2C);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0018EC50);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F610);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D058);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D07C);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D0A0);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6EC);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
 #endif
 
 #if FW_VERSION == 282
@@ -748,7 +748,11 @@ s32 func_000F0E94(char *o, s32 id, s32 v) {
     }
     return (s32)(((paf::PhWidget *)(o))->SetStyle(id, v));
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E94);
+#endif
 
+#if FW_VERSION < 200
 s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
     switch (id) {
     case 0x30:
@@ -761,7 +765,9 @@ s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
         return (s32) paf::PhWidget::GetStyle(id, *(bool *)(out));
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000F0F30(char *o, s32 id, s32 *out) {
     s32 r = 0;
     if (id == 0xE) {
@@ -771,15 +777,15 @@ s32 func_000F0F30(char *o, s32 id, s32 *out) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E94);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
+#else
 s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
@@ -803,7 +809,9 @@ s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
         return paf::PhWidget::SetStyle(id, v, (bool)(b));
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 #endif
 

@@ -72,7 +72,9 @@ extern u8 D_001A4E00;
 
 
 
+
 /* crtstuff __do_global_dtors_aux */
+
 extern "C" void func_00000030(void) {
     if (D_001A4E00) {
         return;
@@ -89,6 +91,7 @@ extern "C" void func_00000030(void) {
 }
 
 /* crtstuff frame_dummy */
+
 extern "C" void func_000000B8(void) {
     if (__register_frame_info) {
         __register_frame_info(D_0016E4D0, D_001A4E04);
@@ -2521,7 +2524,7 @@ extern "C" s32 func_00005360(s32 a) {
 INCLUDE_ASM("nonmatchings/paf", func_00005360);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 paf::View::GetPage(char const *name) const {
     s32 sp;
     s32 res = resource;
@@ -3003,6 +3006,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00005624);
 
 #if FW_VERSION == 100
 /* creates the widget of a resource node, and the ones below it */
+
 void paf::View::CreateWidget(s32 node, paf::PhWidget *parent) {
     s32 type = PAF_Resource_DOMGetNodeType(node);
     const char *id = PAF_Resource_DOMGetNodeID(resource, node);
@@ -7101,12 +7105,24 @@ INCLUDE_ASM("nonmatchings/paf", func_0000F3A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_0000F690);
+#define PAF_INC_DECLS
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_26
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_FN_26
+
+#define PAF_INC_FN_27
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_FN_27
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf", func_0000F5B0);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf", func_0000F5B0);
-
 INCLUDE_ASM("nonmatchings/paf", func_0000F670);
 #endif
 
@@ -7218,7 +7234,13 @@ INCLUDE_ASM("nonmatchings/paf", func_0000F8E8);
 INCLUDE_ASM("nonmatchings/paf", func_0000FCF8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_48
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_FN_48
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000FD60);
 #endif
 
@@ -7266,7 +7288,13 @@ INCLUDE_ASM("nonmatchings/paf", func_00010548);
 INCLUDE_ASM("nonmatchings/paf", func_0001059C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_52
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_FN_52
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000FA90);
 #endif
 
@@ -7282,9 +7310,17 @@ INCLUDE_ASM("nonmatchings/paf", func_0000F804);
 INCLUDE_ASM("nonmatchings/paf", func_0000FC2C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/paf", func_0000FE24);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_57
+#include "inc/paf_00E344_inc.h"
+#undef PAF_INC_FN_57
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/paf", func_0000FE24);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000FE94);
 #endif
 
@@ -7487,9 +7523,23 @@ int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void 
     }
     return r;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_DECLS
+#include "inc/paf_0101EC_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_15
+#include "inc/paf_0101EC_inc.h"
+#undef PAF_INC_FN_15
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_00010904);
+#endif
 
+#if FW_VERSION >= 150
 int PSJSExec::RegistFinalExecWithClearSync(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
     int r = -1;
     void *p = *(void **) this;
@@ -7668,7 +7718,13 @@ void Obj_114CC::Cancel(Obj_114CC *obj, void (*cb)(s32, s32, s32, bool)) {
 INCLUDE_ASM("nonmatchings/paf", func_000114CC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_31
+#include "inc/paf_0101EC_inc.h"
+#undef PAF_INC_FN_31
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_00011590);
 #endif
 

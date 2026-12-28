@@ -3518,6 +3518,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 
 #if FW_VERSION < 201
 /* first focusable widget below this one; with `from`, the next one after it (dir 2 or 4) or before it */
+
 DispWidget *DispWidget::FindFocusable(DispWidget *from, s32 unused, s32 dir) {
     DispWidget *none = 0;
     if (this->children.size() == 0) {
@@ -3999,11 +4000,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E18C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000591E0);
+#define PAF_INC_DECLS
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_DECLS
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059214);
+#define PAF_INC_FN_4
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_4
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005924C);
+#define PAF_INC_FN_6
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_6
+
+#define PAF_INC_FN_8
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_8
 #endif
 
 #if FW_VERSION == 282
@@ -4054,9 +4065,19 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7650);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000411FC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041250);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_13
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_13
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000412A4);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004132C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000413B4);
@@ -4074,7 +4095,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E6FC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041728);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_19
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_19
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004175C);
 #endif
 
@@ -4118,7 +4145,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004190C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041A98);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+#define PAF_INC_FN_26
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_26
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000599A0);
 #endif
 
@@ -4140,15 +4173,53 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041BE0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041C8C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_29
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_29
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041D80);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_31
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_31
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041DA0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_33
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_33
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041DD0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_35
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_35
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041E00);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_37
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_37
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041E30);
 #endif
 
@@ -4218,7 +4289,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000421EC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040414);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_48
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_48
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059EEC);
 #endif
 
@@ -4234,9 +4311,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000406C8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A080);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A1EC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_53
+#include "inc/pafmini_0346A8c_inc.h"
+#undef PAF_INC_FN_53
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A1EC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A25C);
 #endif
 
@@ -4308,9 +4393,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000429B4);
 void func_00042A08(s32 *arg0) {
     func_00042A24(arg0);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_DECLS
+#include "inc/pafmini_05A5B4_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_4
+#include "inc/pafmini_05A5B4_inc.h"
+#undef PAF_INC_FN_4
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042A24);
+#endif
 
+#if FW_VERSION >= 150
 void func_00042A7C(void) {
     func_00042A98();
 }
@@ -4399,9 +4498,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler16HandleFocusEventEP
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043008);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_29
+#include "inc/pafmini_05A5B4_inc.h"
+#undef PAF_INC_FN_29
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler19HandleFocusOutEventEPNS_7PhEventE);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004316C);
 #endif
 
@@ -4531,9 +4640,19 @@ void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, vo
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043CC0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043DB4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_53
+#include "inc/pafmini_05A5B4_inc.h"
+#undef PAF_INC_FN_53
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_DDA68BE8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11KillTimerCBEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler9IsTimerCBEi);
@@ -4634,11 +4753,39 @@ void func_00044510(struct Unk_func_00044510_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk8 = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_DECLS
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_4
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_4
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044520);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_6
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_6
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044560);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_8
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_8
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004459C);
 #endif
 
@@ -4652,9 +4799,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044604);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044698);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000447A0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_16
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_16
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044880);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000448F4);
 #endif
 
@@ -4764,11 +4921,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044E40);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045088);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045110);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_31
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_31
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045198);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_32
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_32
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000451D8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004520C);
 #endif
 
@@ -4790,9 +4965,17 @@ void func_000452E0(struct Unk_func_000452E0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045310);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_37
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_37
+#endif
 
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045310);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045334);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004540C);
@@ -4801,7 +4984,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045560);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D0C4);
+#define PAF_INC_FN_45
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_45
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4818,11 +5003,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045D94);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_51
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_51
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E0C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_52
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_52
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E3C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E44);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045F70);
@@ -4911,9 +5114,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005E584);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004722C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_87
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_87
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_09AC6844);
+#endif
 
+#if FW_VERSION >= 150
 void func_00047288(struct Unk_func_00047288_0 *arg0, s32 arg1) {
     arg0->unkE4 = arg1;
 }
@@ -4954,9 +5167,19 @@ void scePaf_541F36E9(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void scePaf_86C87E62(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_00047588(arg0, arg1, arg2, arg3, arg4, (s32) &D_000E1094, arg5);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_98
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_98
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047588);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6840D208);
 #endif
 
@@ -5040,17 +5263,37 @@ void func_00047FC0(struct Unk_func_00047FC0_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk8 = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_123
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_123
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047FD0);
+#endif
 
+#if FW_VERSION >= 150
 void func_00048010(struct Unk_func_00048010_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_126
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_126
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048020);
+#endif
 
+#if FW_VERSION >= 150
 void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg2) {
     struct PafDListNode *temp_s0;
     struct PafDListNode *temp_a1;
@@ -5072,17 +5315,45 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000480C8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004813C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000481B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_135
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_135
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004824C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000482CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004838C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_139
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_139
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004844C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_141
+#include "inc/pafmini_100_5BD9C_inc.h"
+#undef PAF_INC_FN_141
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048488);
+#endif
 
+#if FW_VERSION >= 150
 void func_000484E0(s32 arg0) {
     sce_paf_private_memalign(0x10, arg0);
 }
@@ -5101,23 +5372,71 @@ void func_0004874C(float arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048754);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_DECLS
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_9
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_9
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000487AC);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000487D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048804);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_14
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_14
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FAC4);
+#endif
 
+#if FW_VERSION >= 150
 void func_000488EC(float arg0) {
     func_000515A4(arg0);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_16
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_16
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048908);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_17
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_17
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000489A4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_19
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_19
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", PhiPostSystemEvent);
 #endif
 
@@ -5129,11 +5448,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000616A4);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048A24);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_21
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_21
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048A68);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_23
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_23
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048AB8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B08);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B70);
@@ -5141,7 +5476,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B70);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FD88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C48);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_33
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_33
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C78);
 #endif
 
@@ -5175,9 +5518,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048F80);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049178);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004922C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_41
+#include "inc/pafmini_100_5F6E4_inc.h"
+#undef PAF_INC_FN_41
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049358);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000493D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049444);
@@ -5413,7 +5766,7 @@ int paf::PhSText::SetColumnOffset(float off) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0010FA54;
 
 s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1) {
@@ -5447,7 +5800,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B570);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B5D0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 u32 func_0004B644(struct PafSTextObj *arg0, u32 arg1) {
     u32 temp_v1;
     u32 var_s0;
@@ -5496,7 +5849,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B6BC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B744);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
     func_0004B8A0((PhSText_4B9F0 *) arg0, (u32) arg0->unk15C, (const WStr_4B9F0 *) arg1);
 }
@@ -5524,11 +5877,17 @@ struct PhSText_4B9F0 {
 };
 
 struct Ss_4CE60;
+#endif
+
 #if FW_VERSION == 150
 extern "C" void func_00063D0C(void *, u32, u32);
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00063DD0(void *, u32, u32);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 extern "C" void func_00062BC4(void *, u32, u32, s32);
 
@@ -5685,7 +6044,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C148);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C310);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct ListNode_4C4D8 {
     ListNode_4C4D8 *prev;
     ListNode_4C4D8 *next;
@@ -5776,7 +6135,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065614);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CC50);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct N88_4CDAC { N88_4CDAC *a; N88_4CDAC *b; };
 
 extern "C" void func_0004CD70(void **a);
@@ -5797,6 +6156,7 @@ void func_0004CDAC(void *p_) {
 
 struct Ss_4CE60 { u16 *d; s32 n; };
 extern "C" Ss_4CE60 *func_0000A928(Ss_4CE60 *t, const u16 *s, s32 n);
+
 extern "C" Ss_4CE60 *func_0004CE04(Ss_4CE60 *t, Ss_4CE60 *s, s32 start, s32 len) {
     s32 unused[4];
     if (len == -1) len = s->n - start;
@@ -5860,13 +6220,49 @@ void ***func_0004D058(void ***arg0, struct Unk_func_0004D058_1 *arg1, void **arg
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_DECLS
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_2
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_2
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D0C0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_4
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_4
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D140);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_6
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_6
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D1D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_8
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_8
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D22C);
 #endif
 
@@ -5902,9 +6298,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066028);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D2AC);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D364);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_18
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_18
+#endif
 
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D364);
+#endif
+
+#if FW_VERSION >= 150
 void func_0004D3B4(struct Unk_func_0004D3B4_0 *arg0, s32 arg1) {
     arg0->unk0 = arg1;
     arg0->unk4 = 0;
@@ -5920,9 +6324,19 @@ void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D3D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_25
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_25
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066348);
+#endif
 
+#if FW_VERSION >= 150
 void func_0004D5E8(void *arg0) {
     func_0004D604(arg0);
 }
@@ -6289,9 +6703,19 @@ void func_00067380(VecHeader *arg0) {
     arg0->count = 0;
     arg0->capacity = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_111
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_111
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00067390);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000691E4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006751C);
@@ -6310,12 +6734,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050844);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000695A0_h);
+#define PAF_INC_FN_124
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_124
+
+#define PAF_INC_FN_125
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_125
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000509A0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_126
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_126
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050A30);
 #endif
 
@@ -6335,13 +6773,33 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050C88);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050D54);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050DE8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_137
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_137
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050EC8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050F04);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_141
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_141
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050F60);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050FE0);
 
 void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg2) {
@@ -6386,7 +6844,13 @@ Class_000D7E70::~Class_000D7E70() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_148
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_148
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051184);
 #endif
 
@@ -6444,15 +6908,49 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000513B8);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051570);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_160
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_160
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515A4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_161
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_161
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_162
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_162
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515BC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_163
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_163
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515C8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051794);
@@ -6506,17 +7004,59 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F00);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000517FC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051894);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_186
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_186
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051A70);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_188
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_188
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051AA8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_190
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_190
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051AE8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_192
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_192
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B20);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define PAF_INC_FN_194
+#include "inc/pafmini_063E00_inc.h"
+#undef PAF_INC_FN_194
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B94);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051BF8);
 
 Class_000D7F58::~Class_000D7F58() {
