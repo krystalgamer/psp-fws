@@ -393,7 +393,67 @@ s32 func_0000251C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00001440(SceNetApctlCtx *ctx, u32 *bits) {
+    s32 type;
+    s32 arg;
+    s32 n = 0;
+    s32 ret;
+
+    for (;;) {
+        ret = sceNetConfigGetIfEvent(ctx, &type, &arg);
+        if (ret == 0x80410184) {
+            ret = 0;
+            break;
+        }
+        if (ret < 0) {
+            break;
+        }
+        switch (type) {
+        case 4:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A06;
+            break;
+        case 5:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A07;
+            break;
+        case 6:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A08;
+            break;
+        case 7:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A0A;
+            ctx->linkUp = 1;
+            {
+                s32 st = ctx->state;
+                sceKernelWaitSema(ctx->sema, 1, NULL);
+                if (D_00008B98[0].func == NULL) {
+                    sceKernelSignalSema(ctx->sema, 1);
+                } else {
+                    D_00008B98[0].func(st, st, 7, 0, D_00008B98[0].arg);
+                    sceKernelSignalSema(ctx->sema, 1);
+                }
+            }
+            break;
+        case 8:
+            ctx->linkUp = 0;
+        default:
+            *bits &= ~0x20;
+            break;
+        }
+    }
+    if (n == 0) {
+        *bits &= ~0x20;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001440);
 #endif
 
