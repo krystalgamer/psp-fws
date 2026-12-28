@@ -530,7 +530,23 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002D18);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002D40);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000D28);
+extern const char D_00002C50[];
+extern const char D_00002CD4[];
+extern const char D_00002CE0[];
+extern const char D_00002D18[];
+extern const char D_00002D40[];
+
+s32 func_00000D28(void) {
+    s32 ret = sceIoAssign(D_00002C50, D_00002CD4, D_00002CE0, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002D18, D_00002D40, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -552,7 +568,22 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002D28);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002D50);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000D38);
+extern const char D_00002CE4[];
+extern const char D_00002CF0[];
+extern const char D_00002D28[];
+extern const char D_00002D50[];
+
+s32 func_00000D38(void) {
+    s32 ret = sceIoAssign(D_00002974, D_00002CE4, D_00002CF0, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002D28, D_00002D50, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 260
@@ -655,7 +686,25 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_000030C8);
 INCLUDE_RODATA("nonmatchings/loadexec", D_000030F0);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION == 152
+extern const char D_00002998[];
+extern const char D_00002A1C[];
+extern const char D_00002A28[];
+extern const char D_00002A60[];
+extern const char D_00002A88[];
+
+s32 func_00000D80(void) {
+    s32 ret = sceIoAssign(D_00002998, D_00002A1C, D_00002A28, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002A60, D_00002A88, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000D80);
 #endif
 
@@ -732,7 +781,45 @@ u32 *func_00000CA4(void)
     return opt;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_00000EC4(LoadExecCtx *ctx, LoadExecArgs *a)
+{
+    LoadExecSegW *seg;
+    s32 chunk;
+    u32 n;
+    void *addr;
+    u32 size;
+
+    if (a->argSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->argp;
+        seg->size = a->argSize;
+        seg->type = 0x100;
+        n = ctx->nsegs;
+        ctx->nsegs = n + 1;
+        ctx->argSeg = n;
+    }
+    if (a->bufSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->buf;
+        seg->size = a->bufSize;
+        seg->type = 4;
+    } else {
+        chunk = sceKernelGetChunk(0);
+        if (chunk <= 0)
+            return;
+        seg = &ctx->segs[ctx->nsegs];
+        addr = sceKernelGetBlockHeadAddr(chunk);
+        seg->addr = (u32)addr;
+        size = sceKernelQueryBlockSize(addr);
+        seg->size = size;
+        seg->type = 4;
+    }
+    ctx->nsegs++;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EC4);
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -740,7 +827,37 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001014);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", func_00000FCC);
+void func_00000FCC(u32 *opt)
+{
+    u32 addr;
+    u32 i;
+    LoadExecArg *a;
+    u32 size;
+    s32 base;
+
+    if (sceKernelDipsw(10) == 1) {
+        sceKernelMemoryExtendSize();
+        base = 0x0B800000;
+    } else {
+        base = 0x0A000000;
+    }
+    addr = base;
+    for (i = 0; i < opt[7]; i++) {
+        a = &((LoadExecArg *)opt[8])[i];
+        size = a->size;
+        switch ((u32)a->type) {
+        case 1:
+        case 2:
+        case 4:
+        case 0x100:
+            size = ((size + 0xFF) >> 8) << 8;
+            addr -= size;
+            sceKernelMemmove((void *)addr, a->argp, a->size);
+            a->argp = (void *)addr;
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 151
@@ -838,28 +955,6 @@ typedef struct {
 } LoadExecParam100;
 
 extern char D_00002AF4[];
-
-typedef struct {
-    u32 addr;
-    u32 size;
-    u32 type;
-    u8 unkC[0x10];
-} LoadExecSegW;
-typedef struct {
-    u8 unk0[0x1C];
-    u32 nsegs;
-    LoadExecSegW *segs;
-    u8 unk24[4];
-    u32 argSeg;
-} LoadExecCtx;
-typedef struct {
-    s32 unk0;
-    u32 argSize;
-    void *argp;
-    s32 unkC;
-    u32 bufSize;
-    void *buf;
-} LoadExecArgs;
 
 typedef struct {
     u32 unk0;
@@ -2649,7 +2744,18 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002ABC);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00001E90);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00002284);
+s32 sceKernelIsIntrContext(void);
+s32 sceKernelGetUserLevel(void);
+
+s32 func_00002284(void) {
+    if (sceKernelIsIntrContext() != 0)
+        return 0x80020064;
+    if (!k1IsUserMode())
+        return 0x80020149;
+    if (sceKernelGetUserLevel() != 4)
+        return 0x80020149;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000022D8);
 #endif
