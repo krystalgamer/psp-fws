@@ -1499,13 +1499,67 @@ s32 func_000330B8(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_DECLS
-#include "inc/pafmini_100_52D18_inc.h"
-#undef PAF_INC_DECLS
+extern "C" s32 func_00032E48(s32 path, s32 *out);
+extern char D_000D6B88[];
+extern "C" s32 func_00032E48(s32 path, s32 *out);
+struct T_330E0 { s32 (*fn)(void *, void *); void *arg; s32 p8, pc, res, p14, state; };
+extern "C" s32 sceKernelSignalSema(s32, s32);
+extern "C" s32 sceKernelExitDeleteThread(s32);
+extern "C" s32 func_000330E0(s32 argc, T_330E0 **argv);
+extern char *D_000E15C4;
+extern s32 D_000E15C0;
+extern "C" s32 func_000337B0(s32);
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
+extern "C" s32 sceKernelStartThread(s32, s32, void *);
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
 
-#define PAF_INC_FN_8
-#include "inc/pafmini_100_52D18_inc.h"
-#undef PAF_INC_FN_8
+struct JobEntry_3316C {
+    s32 f00;
+    s32 f04;
+    s32 prio;
+    s32 stackSize;
+    s32 f10;
+    s32 f14;
+    s32 started;
+    s32 thid;
+};
+
+struct ThOpt_3316C {
+    s32 size;
+    s32 attr;
+};
+extern char *D_000E15C4;
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" s32 func_00033320(s32 n);
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+extern "C" s32 sceKernelDeleteSema(s32);
+struct JobItem_JS {
+    void *fn;
+    void *arg;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    void *cb;
+    s32 f18;
+};
+struct JobNode_JS {
+    void *prev;
+    void *next;
+    JobItem_JS item;
+};
+extern "C" s32 func_000330E0(s32 argc, T_330E0 **argv) {
+    T_330E0 *t = argv[0];
+    t->res = t->fn(t->arg, t);
+    sceKernelWaitSema(D_000E15C0, 1, 0);
+    if (t->state == 1) {
+        t->state = 2;
+    } else if (t->state == 3) {
+        t->state = 4;
+    }
+    sceKernelSignalSema(D_000E15C0, 1);
+    sceKernelExitDeleteThread(1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1525,9 +1579,20 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000333D8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_FN_17
-#include "inc/pafmini_100_52D18_inc.h"
-#undef PAF_INC_FN_17
+extern "C" void func_0003350C(s32 i) {
+    u8 *e;
+again:
+    e = (u8 *)((void *(*)(void *))func_00033AC8)((void *)func_00033ADC((M2C_UNK **)(D_000E15C4 + i * 8), 0));
+    if (e == 0) {
+        return;
+    }
+    if (*(u32 *)(e + 0x18) != 4) {
+        return;
+    }
+    (*(void (**)(s32, s32, void *, s32))(e + 0x14))(2, *(s32 *)(e + 4), e, *(s32 *)(e + 0x10));
+    sce_paf_private_free((void *)func_00033B18(D_000E15C4 + i * 8, 0));
+    goto again;
+}
 #endif
 
 #if FW_VERSION >= 201
