@@ -1481,7 +1481,25 @@ INCLUDE_ASM("nonmatchings/impose", func_00001CB8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/impose", func_00001CD8);
+void func_00001CD8(void) {
+    s32 i;
+
+    if (G_IMPOSE->unkE0 == 0) {
+        G_IMPOSE->unkE4 = 0;
+        G_IMPOSE->unkE8 = 0;
+        for (i = 0; i < 32; i++) {
+            s32 ret = sceCtrlGetButtonIntercept(1 << i);
+            if (ret == 1) {
+                G_IMPOSE->unkE4 |= (1 << i);
+            } else if (ret == 2) {
+                G_IMPOSE->unkE8 |= (1 << i);
+            }
+        }
+        sceCtrlSetButtonIntercept(0xFFFF, 1);
+        sceCtrlSetButtonIntercept(0x10000, 2);
+        G_IMPOSE->unkE0 = 1;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3072,7 +3090,30 @@ void func_0000447C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/impose", func_0000447C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000044B8(s32 arg0) {
+    u32 oldK1;
+    s32 intr;
+    s32 prev;
+
+    if ((u32)arg0 >= 2U) {
+        return 0x802C01FE;
+    }
+    if (G_IMPOSE->unk40 == arg0) {
+        return arg0;
+    }
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    prev = G_IMPOSE->unk40;
+    G_IMPOSE->unk40 = arg0;
+    func_00000000(0x20U);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return prev;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000044B8);
 #endif
 
@@ -3138,7 +3179,25 @@ void func_00004590(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/impose", func_00004604);
+void func_00004604(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        if (G_IMPOSE->unk84 != 0) {
+            if (func_00001E30() == 0) {
+                func_00001DAC();
+            }
+            func_00000120(0);
+            G_IMPOSE->unk70 |= 0x40000000;
+        }
+    } else {
+#if FW_VERSION == 152
+        func_00001CB8(0);
+#else
+        func_00001CD8();
+#endif
+        func_00000120(2);
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
