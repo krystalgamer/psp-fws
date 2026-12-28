@@ -1041,6 +1041,8 @@ def carry_one_tu(
         for a in fn_aliases[:15]:
             print("   fn :", a)
         return len(good_matched)
+    if not good_matched:
+        return 0
 
     allv = sorted({int(re.match(r"\d+", str(x))[0]) for x in sharing_versions(dst, mod)})
 
@@ -1442,19 +1444,19 @@ def main():
         for stem, vram, nf, how in cands:
             print(f"  {stem:40s} vram=0x{vram:X} ({nf:3d} funcs, {how})")
         total = 0
-        if apply and not dry:
-            for stem, _, _, _ in cands:
-                total += carry_one_tu(
-                    mod, dst, stem, src=src, dry=False, apply=True,
-                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
-                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
-                    skip_suspect=True,
-                )
         if widen_existing:
             c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
             for _, stem in c_dst_list:
                 total += carry_one_tu(
                     mod, dst, stem, src=src, dry=dry, apply=apply,
+                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                    skip_suspect=True,
+                )
+        if apply and not dry:
+            for stem, _, _, _ in cands:
+                total += carry_one_tu(
+                    mod, dst, stem, src=src, dry=False, apply=True,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
                     skip_suspect=True,
