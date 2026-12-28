@@ -1354,7 +1354,38 @@ IsofsFile *isofs_alloc_fd(IsofsUnit *unit, IsoDirectory *dir, s32 *outRet) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", func_00001BBC);
+IsofsFile *func_00001BBC(IsofsUnit *unit, u32 lbn, s32 *outRet) {
+    IsofsFdw *fdw;
+    IsofsFile *file;
+    s32 i;
+
+    fileAssert(unit != NULL, D_00006070, "isofs_alloc_vfd", 0x9C);
+    *outRet = 0;
+    if (unit == NULL) {
+        *outRet = 0x80010013;
+        return NULL;
+    }
+    if (unit->fdwCount == 1 && unit->totalSectors < lbn) {
+        i = 0;
+        fdw = unit->fdw;
+        if (i < fdw[1].fd.filesCount) {
+            file = fdw[1].fd.files;
+            do {
+                if (file->iob == NULL && file->flags == 0)
+                    return file;
+                i++;
+                file++;
+            } while (i < fdw[1].fd.filesCount);
+        }
+    } else {
+        for (i = 0; i < unit->fdw->fd.filesCount; i++) {
+            if (unit->fdw->fd.files[i].iob == NULL && unit->fdw->fd.files[i].flags == 0)
+                return &unit->fdw->fd.files[i];
+        }
+    }
+    *outRet = 0x80010002;
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -4914,21 +4945,35 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 isofs_getstat(SceIoIob *iob, char *path, SceIoStat *stat) {
     s32 ret = 0;
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     IsoDirectory *dir;
     char *name;
 
+#if FW_VERSION < 150
     isofsAssert(iob != NULL, D_00006200, "isofs_getstat", 0x4DF);
     isofsAssert(stat != NULL, D_00006200, "isofs_getstat", 0x4E0);
     isofsAssert(path != NULL, D_00006200, "isofs_getstat", 0x4E1);
+#elif FW_VERSION < 152
+    isofsAssert(iob != NULL, D_00006200, "isofs_getstat", 0x53D);
+    isofsAssert(stat != NULL, D_00006200, "isofs_getstat", 0x53E);
+    isofsAssert(path != NULL, D_00006200, "isofs_getstat", 0x53F);
+#else
+    isofsAssert(iob != NULL, D_00006200, "isofs_getstat", 0x53B);
+    isofsAssert(stat != NULL, D_00006200, "isofs_getstat", 0x53C);
+    isofsAssert(path != NULL, D_00006200, "isofs_getstat", 0x53D);
+#endif
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION == 152
+    if (iob == NULL || path == NULL || strlen(path) + 1 > 0x100 || iob->i_unit >= g_isofsMgr.maxUnits) {
+#else
     if (iob == NULL || path == NULL || strlen(path) + 1 > 0x100 || iob->i_unit > g_isofsMgr.maxUnits) {
+#endif
         ret = 0x80010016;
         goto end;
     }
@@ -4977,7 +5022,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_getstat);
 #endif
 
@@ -5090,7 +5135,7 @@ s32 func_0000664C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
     s32 ret = 0;
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
@@ -5110,7 +5155,11 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
         ret = 0x80010016;
         goto end;
     }
+#if FW_VERSION == 151
+    ret = func_00006720(flags);
+#else
     ret = func_0000664C(flags);
+#endif
     if (ret != 0) {
         goto end;
     }
@@ -5133,7 +5182,13 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
         }
         dir = isofsReadIsoDir(unit, path, name, 2, &ret);
         if (dir == NULL || ret != 0) {
+#if FW_VERSION >= 150
+            if (ret != 0x80210001) {
+                ret = 0x80010002;
+            }
+#else
             ret = 0x80010002;
+#endif
             goto end;
         }
         file = sceIsofsFileAllocNfile(unit, iob, dir, &ret);
@@ -5158,7 +5213,11 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
         goto end;
     }
     if (file != NULL) {
+#if FW_VERSION >= 150
+        memcpy(file->umdId, unit->umdId, 32);
+#else
         __builtin_memcpy(file->umdId, unit->umdId, 32);
+#endif
         iob->i_private = file;
     }
 end:
@@ -5167,7 +5226,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_open);
 #endif
 
@@ -5585,7 +5644,7 @@ end:
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     IsofsUnit *unit;
     s32 ret;
@@ -5600,16 +5659,25 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 2037);
     isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 2038);
     isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 2039);
-#else
+#elif FW_VERSION < 152
     isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 2124);
     isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 2125);
     isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 2126);
+#else
+    isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 2153);
+    isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 2154);
+    isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 2155);
 #endif
     if (unit == NULL || pvd == NULL || dev == NULL || req == NULL || unitNum < 0) {
         return 0x80010016;
     }
     unit->unk7C = (u32)pvd;
+#if FW_VERSION == 152
+    extern s32 D_0000A12C;
+    if (D_0000A12C == 2) {
+#else
     if (D_00009C6C == 2) {
+#endif
         baseLbn = sceUmd9660_driver_44EF600C();
     }
     req[2] = baseLbn + 0x10;
@@ -5622,6 +5690,11 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     if (ret != 0) {
         return ret;
     }
+#if FW_VERSION == 152
+    if (memcmp((u8 *)pvd + 1, "CD001", 5) != 0) {
+        return 0xC0210004;
+    }
+#endif
     unit->rootDirLbn = ((u8 *)pvd)[0x9E] | (((u8 *)pvd)[0x9F] << 8) | (((u8 *)pvd)[0xA0] << 16) | (((u8 *)pvd)[0xA1] << 24);
     unit->rootDirSize = ((u8 *)pvd)[0xA6] | (((u8 *)pvd)[0xA7] << 8) | (((u8 *)pvd)[0xA8] << 16) | (((u8 *)pvd)[0xA9] << 24);
     unit->pathTableSize = ((u8 *)pvd)[0x84] | (((u8 *)pvd)[0x85] << 8) | (((u8 *)pvd)[0x86] << 16) | (((u8 *)pvd)[0x87] << 24);
@@ -5632,7 +5705,7 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
 #endif
 
