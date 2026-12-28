@@ -72,6 +72,8 @@ struct ScriptContext {
 };
 
 
+
+
 /* drops what the failed code left on the stack, pushes the exception and jumps to the handler */
 extern "C" s32 func_0001C97C(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *spBase, s32 catchPc, const PSJSValue &err) {
     ScriptStack *stack = &ctx.impl->stack;
@@ -200,6 +202,8 @@ static inline const u16 *PSJS_CStr(const psjsstring &s) {
     }                                                                   \
     continue
 #define THROW_ERROR(kind, msg) THROW(PSJSValue(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) kind, msg)))
+
+
 
 
 /* runs the byte code from `pc` until it returns; the result, or the exception, is on top of the stack */
@@ -2029,7 +2033,7 @@ extern "C" void func_0002013C(PSJSContext *ctx) {
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_0002013C);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN14PSJSValueArrayD1Ev);
 
 void func_000272A0(struct Unk_func_000272A0_0 *arg0) {

@@ -1,10 +1,10 @@
-/* cflags[100,150]: -O2 */
-/* compiler[100,150]: 1.3.1 */
+/* cflags[100,150,151,152]: -O2 */
+/* compiler[100,150,151,152]: 1.3.1 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void func_0010B3C4(struct ScePafFile *arg0) {
     if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
         arg0->err = 0;

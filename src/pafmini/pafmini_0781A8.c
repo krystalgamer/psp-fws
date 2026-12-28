@@ -56,7 +56,7 @@ void S_781DC::Update() {
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_000781DC);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_00078254);
 
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_00078294);

@@ -383,7 +383,7 @@ INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_0019A4EC);
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_0019C02C);
 #endif
 
-#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00159390);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00100CDC);

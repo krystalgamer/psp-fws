@@ -1,12 +1,12 @@
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct V_65D04 { u8 *d; int n; int cap; };
 
 extern "C" void func_00065D04(V_65D04 *a, int n) {

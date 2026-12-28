@@ -3,6 +3,7 @@
 /* cflags[100]: -O2 -fno-merge-constants */
 /* 1.00: the rodata has a second float pool + jump tables here (0x131228), i.e. the next original object */
 #include "common.h"
+#define PAF_USE_100_DECLS
 #include "paf_decls.h"
 #include "paf_appear_anim.h"
 

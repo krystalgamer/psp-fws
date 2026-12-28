@@ -2,6 +2,7 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
+#define PAF_USE_100_DECLS
 #include "paf_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -11,6 +12,8 @@ vec4 operator*(vec4 const &v, float f);
 vec4 operator/(vec4 const &v, float f);
 vec4 &operator*=(vec4 &v, float f);
 extern "C" vec4 func_00118A84(vec4 const &a);
+extern "C" vec4 func_00118E14(vec4 const &v);
+extern "C" vec4 func_0011905C(vec4 const &v);
 
 #if FW_VERSION == 100
 extern "C" vec4 func_00118E14(vec4 const &v) {
@@ -131,6 +134,7 @@ extern "C" Mat4Ops func_0011954C(const Mat4Ops &a) {
 }
 
 extern "C" Mat4Ops func_00119DA4(const Mat4Ops &a, const Mat4Ops &b);
+extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w);
 
 s32 func_00119634(s32 arg0) {
     ((void (*)(void)) func_00119DA4)();
@@ -152,7 +156,10 @@ extern "C" Mat4Ops func_0011985C(const Mat4Ops &a, float f) {
 }
 
 extern "C" void *func_001199AC(void *p);
-void *func_001199AC(void *p) { ((void(*)(float))func_00119BD0)(1.0f); return p; }
+void *func_001199AC(void *p) {
+    ((void(*)(float))func_00119BD0)(1.0f);
+    return p;
+}
 
 extern "C" void func_00118BEC(void *, void *);
 extern "C" void *func_001199DC(char *dst, char *src);
@@ -203,7 +210,9 @@ extern "C" vec4 func_00119BD0(const Mat4Ops &m, const float *v, float w) {
     return m.r0 * v[0] + m.r1 * v[1] + m.r2 * v[2] + m.r3 * w;
 }
 
-extern "C" vec4 func_00119CB4(const Mat4Ops &m, vec4 const &v) { return func_00119BD0(m, &v.x, v.w); }
+extern "C" vec4 func_00119CB4(const Mat4Ops &m, vec4 const &v) {
+    return func_00119BD0(m, &v.x, v.w);
+}
 
 extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
     vec4 t = func_00119BD0(m, v, w);
@@ -215,7 +224,10 @@ extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
     return t;
 }
 
-extern "C" void *func_00119D78(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_00119CE0)(r, b, v, ((float *) v)[3]); return r; }
+extern "C" void *func_00119D78(void *r, s32 b, void *v) {
+    ((void(*)(void *,s32,void *,float))func_00119CE0)(r, b, v, ((float *) v)[3]);
+    return r;
+}
 
 #if FW_VERSION == 100
 extern "C" Mat4Ops func_00119DA4(const Mat4Ops &a, const Mat4Ops &b) {
@@ -414,6 +426,10 @@ struct Mat4Rz {
     vec4 r0, r1, r2, r3;
     Mat4Rz(float c, float s) : r0(c, s, 0.0f, 0.0f), r1(-s, c, 0.0f, 0.0f), r2(0.0f, 0.0f, 1.0f, 0.0f), r3(0.0f, 0.0f, 0.0f, 1.0f) {}
 };
+
+extern "C" Mat4Rx func_0011A79C(float a);
+extern "C" Mat4Ry func_0011A840(float a);
+extern "C" Mat4Rz func_0011A8E4(float a);
 
 extern "C" Mat4Rx func_0011A79C(float a) {
     float c = sce_paf_private_cosf(a);

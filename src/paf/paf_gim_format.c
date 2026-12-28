@@ -1,9 +1,9 @@
-/* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 /* SDK gim_format.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_format.c */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_format.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
 

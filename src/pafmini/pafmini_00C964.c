@@ -1,12 +1,12 @@
 /* lang: c++ */
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100,150]: -O2 -ffunction-sections */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct RbNode_00C964 {
     RbNode_00C964 *parent;
     RbNode_00C964 *left;
@@ -44,7 +44,9 @@ extern "C" void *func_0000D35C(void *);
 extern "C" void func_0000D3CC(void *, void *, void *);
 extern "C" void *func_0000D724(void *);
 extern "C" void func_0000D794(void *, void *, void *);
+#endif
 
+#if FW_VERSION < 151
 void RbTree_00C964::Fn_0000C964(RbNode_00C964 *z) {
     RbNode_00C964 *y;
     RbNode_00C964 *p;
@@ -113,7 +115,9 @@ void RbTree_00C964::Fn_0000C964(RbNode_00C964 *z) {
     sce_paf_private_free2(z);
     this->count--;
 }
+#endif
 
+#if FW_VERSION < 201
 struct RbPair_CAB4 {
     u32 key;
     PSJSValue val;
@@ -185,7 +189,9 @@ extern "C" void *func_0000CAB4(RbTree_CAB4 *tree, const void *kv_, bool *inserte
     }
     return n;
 }
+#endif
 
+#if FW_VERSION < 151
 void RbTree_00CC38::Fn_0000CC38(RbNode_00CC38 *z) {
     RbNode_00CC38 *y;
     RbNode_00CC38 *p;

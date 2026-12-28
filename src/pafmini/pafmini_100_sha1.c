@@ -1,9 +1,9 @@
-/* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 /* hand-written SHA-1 (.S), after the sceReg import stubs */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_sha1", func_000CCB10);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_sha1", func_000CCB88);
