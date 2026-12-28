@@ -459,7 +459,7 @@ public:
 /* vtable _ZTV14Class_0019D238 is data (vptr = label - 8 + 8) */
 class Class_0019D238 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_0019D238(s32 priority, s32 stackSize, const char *name);
 #endif
     u32 unk4;
@@ -8737,7 +8737,7 @@ extern s16 D_001E50C0;
 extern M2C_UNK D_001E7BE8;
 extern s16 D_001E7C64;
 extern M2C_UNK D_001E8ED8;
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION <= 152 && defined(__cplusplus)
 void func_00012530(paf::View *v, s32 a, s32 b, u8 f);
 #else
 extern M2C_UNK func_00012530;
@@ -9119,7 +9119,7 @@ s32 func_00011FBC(PSJSObject *arg0, s32 arg1);
 s32 func_00011FBC(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_00011FF0(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00012138(void);
 void func_00012140(void);
 #else
@@ -9140,7 +9140,7 @@ s32 func_00012370(PSJSObject *arg0, s32 arg1);
 s32 func_00012370(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_000123A4(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000124EC(void);
 void func_000124F4(void);
 #else
@@ -9161,7 +9161,7 @@ s32 func_00012BF0(PSJSObject *arg0, s32 arg1);
 s32 func_00012BF0(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_00012C24(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00012D54(void);
 void func_00012D5C(void);
 #else
@@ -9182,7 +9182,7 @@ s32 func_000130A0(PSJSObject *arg0, s32 arg1);
 s32 func_000130A0(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_000130D4(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00013204(void);
 void func_0001320C(void);
 #else
