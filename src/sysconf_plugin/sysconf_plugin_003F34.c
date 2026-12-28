@@ -409,7 +409,13 @@ Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
     }
     return *this;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003A5C);
+#endif
+
+#if FW_VERSION < 103
 void func_00003B10(paf::PhXmList *list)
 {
     D_0001F3FC = list->GetFocus();
@@ -437,7 +443,9 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011160);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001117C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
+#endif
 
+#if FW_VERSION == 100
 static inline Str_00000B48 operator+(const Str_00000B48 &l, const u16 *r)
 {
     Str_00000B48 t = l;
@@ -775,9 +783,7 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003A5C);
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003B10);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001110C);
@@ -791,9 +797,13 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011160);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
+#endif
 
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003BD8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
@@ -839,13 +849,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000067BC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000484C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001117C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003BD8);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }

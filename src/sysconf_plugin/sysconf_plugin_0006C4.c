@@ -671,7 +671,7 @@ Str_0000077C &Str_0000077C::operator=(const Str_0000077C &o)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_000038FC);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00002454(void)
 {
     return func_00002598();
@@ -707,10 +707,6 @@ Str_0000077C &Str_0000077C::Assign(const char *s, s32 n)
     }
     return *this;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002454);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -780,6 +776,7 @@ VMapNode *VMap::FindNode(const Str_0000077C &key)
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
+
 
 
 
