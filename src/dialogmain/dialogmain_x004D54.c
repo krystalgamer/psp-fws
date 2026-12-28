@@ -607,8 +607,160 @@ s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A6C);
+#if FW_VERSION == 102
+extern "C" {
+extern void (*D_00009860)(void);
+s32 func_00006A98(s32, s32);
+}
+s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
+    s32 ret;
+
+    D_00008A14_v100 = a;
+    D_00009860 = b;
+    D_00008A1C = c;
+    D_00008A20 = 0;
+    D_00008A00 = 0;
+    D_00008A04 = 0;
+    D_00008A08 = 0;
+    D_00008A0C = 0;
+    D_000089FC_v100 = flags;
+    if (flags & 1) {
+        ret = sceKernelCreateCallback("SceVshMediaDetectMS", (void *)func_00005F74, 0);
+        D_000089F4 = ret;
+        if (ret < 0) {
+            return ret;
+        }
+        s32 cbid = ret;
+        ret = sceIoDevctl(D_000095A0, 0x2415821, &cbid, 4, 0, 0);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (D_000089FC_v100 & 2) {
+        s32 cbid = sceKernelCreateCallback("SceVshMediaDetectUMD", (void *)func_00006A98, 0);
+        D_000089F8 = cbid;
+        if (cbid < 0) {
+            return cbid;
+        }
+        ret = sceUmdRegisterUMDCallBack(cbid);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = sceUmdActivate(1, &D_00007D28);
+        if (ret < 0) {
+            return ret;
+        }
+        D_00008A10 = 1;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" {
+extern s32 D_00009B04;
+extern s32 D_00009B08;
+extern u32 D_00009B0C;
+extern void (*D_0000985C)(s32);
+extern void (*D_00009B24)(void);
+extern void (*D_00009B28)(void);
+extern DmUmdCheckFunc D_00009B2C;
+s32 func_00006C24(s32, s32);
+}
+#define DM_CB_MS D_00009B04
+#define DM_CB_UMD D_00009B08
+#define DM_FLAGS D_00009B0C
+#define DM_FN_A D_0000985C
+#define DM_FN_B D_00009B24
+#define DM_FN_C D_00009B28
+#define DM_FN_CHK D_00009B2C
+#define DM_MS_CB func_00006B78
+#define DM_UMD_CB func_00006C24
+#define DM_DISC0 (&D_00007D28)
+#elif FW_VERSION == 150
+extern "C" {
+extern s32 D_00009C88;
+extern s32 D_00009C8C;
+extern u32 D_00009C90;
+extern void (*D_00009CA4)(s32);
+extern void (*D_00009CA8)(void);
+extern void (*D_00009CAC)(void);
+extern DmUmdCheckFunc D_00009CB0;
+s32 func_00006C94(s32, s32);
+s32 func_00006D40(s32, s32);
+}
+#define DM_CB_MS D_00009C88
+#define DM_CB_UMD D_00009C8C
+#define DM_FLAGS D_00009C90
+#define DM_FN_A D_00009CA4
+#define DM_FN_B D_00009CA8
+#define DM_FN_C D_00009CAC
+#define DM_FN_CHK D_00009CB0
+#define DM_MS_CB func_00006C94
+#define DM_UMD_CB func_00006D40
+#define DM_DISC0 "disc0:"
+#elif FW_VERSION == 152
+extern "C" {
+extern s32 D_00009C48;
+extern s32 D_00009C4C;
+extern u32 D_00009C50;
+extern void (*D_00009CA4)(s32);
+extern void (*D_00009CA8)(void);
+extern void (*D_00009CAC)(void);
+s32 func_00006C94(s32, s32);
+s32 func_00006D40(s32, s32);
+}
+#define DM_CB_MS D_00009C48
+#define DM_CB_UMD D_00009C4C
+#define DM_FLAGS D_00009C50
+#define DM_FN_A D_00009CA4
+#define DM_FN_B D_00009CA8
+#define DM_FN_C D_00009CAC
+#define DM_FN_CHK D_00009C70
+#define DM_MS_CB func_00006C94
+#define DM_UMD_CB func_00006D40
+#define DM_DISC0 ((void *)"disc0:")
+#endif
+s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
+    s32 ret;
+
+    DM_FN_A = a;
+    DM_FN_B = b;
+    DM_FN_C = c;
+    DM_FN_CHK = 0;
+    D_00008A00 = 0;
+    D_00008A04 = 0;
+    D_00008A08 = 0;
+    D_00008A0C = 0;
+    DM_FLAGS = flags;
+    if (flags & 1) {
+        ret = sceKernelCreateCallback("SceVshMediaDetectMS", (void *)DM_MS_CB, 0);
+        DM_CB_MS = ret;
+        if (ret < 0) {
+            return ret;
+        }
+        s32 cbid = ret;
+        ret = sceIoDevctl(D_000095A0, 0x2415821, &cbid, 4, 0, 0);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (DM_FLAGS & 2) {
+        s32 cbid = sceKernelCreateCallback("SceVshMediaDetectUMD", (void *)DM_UMD_CB, 0);
+        DM_CB_UMD = cbid;
+        if (cbid < 0) {
+            return cbid;
+        }
+        ret = sceUmdRegisterUMDCallBack(cbid);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = sceUmdActivate(1, DM_DISC0);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -649,7 +801,32 @@ s32 func_00006BC4(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BC4);
+s32 func_00006BC4(void) {
+    s32 ret;
+
+    if (DM_FLAGS & 1) {
+        s32 cb = DM_CB_MS;
+        ret = sceIoDevctl(D_000095A0, 0x2415822, &cb, 4, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(DM_CB_MS);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    if (DM_FLAGS & 2) {
+        ret = sceUmdUnRegisterUMDCallBack(DM_CB_UMD);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(DM_CB_UMD);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -700,9 +877,9 @@ s32 func_00006AA4(s32 arg0) {
         D_00008A04 = arg0;
         D_00008A0C++;
     }
-    if (D_00009CA4 != NULL && D_00008A04 != 1) {
+    if (D_00009CA4 != 0 && D_00008A04 != 1) {
         D_00009CA4(D_00008A04);
-        D_00009CA4 = NULL;
+        D_00009CA4 = 0;
     }
     return 0;
 }
@@ -768,7 +945,16 @@ s32 func_000068A4(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000069EC);
+extern "C" void func_000069EC(s32 a0, s32 count) {
+    if (count >= 2) {
+        func_00005E78(0);
+    }
+    func_00005E78(1);
+    s32 ret = sceUmdActivate(1, &D_00007D28);
+    if (ret < 0) {
+        sce_paf_private_printf("sceUmdActivate failed - 0x%x\n", ret);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1035,7 +1221,23 @@ s32 func_00005F74(s32 a, s32 event) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A98);
+extern "C" s32 sceUmdCheckMedium(void);
+
+extern "C" s32 func_00006A98(s32 count, s32 event) {
+    if (event & 0x20) {
+        Job_Start(1, (void *) func_00006DF8, 0, -1, -1, (void *) func_00005F14);
+    } else if (D_00008A04 == 0 && (event & 2)) {
+        Job_Start(1, (void *) func_000068A4, 0, -1, -1, (void *) func_000068AC);
+    } else if (D_00008A04 != 0 && (event & 1)) {
+        Job_Start(1, (void *) func_00006900, 0, -1, -1, (void *) func_00006908);
+    } else if ((event & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, (void *) func_000069B8, 0, -1, -1, (void *) func_00005F40);
+    } else if (D_00008A14_v100 != 0) {
+        D_00008A14_v100(D_00008A04);
+        D_00008A14_v100 = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1045,15 +1247,69 @@ extern "C" void func_00006B94(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
+extern "C" {
+extern void (*D_0000985C)(s32);
+extern void (*D_00009B24)(void);
+extern void (*D_00009B28)(void);
+s32 sceUmdCheckMedium(void);
+}
+
 extern "C" void func_00006B94(void) {
     func_00006BB0();
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B2C);
+extern "C" void func_00006B2C(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (a3 == (s32) 0x80020321) {
+        sce_paf_private_printf(D_00008DB4, a3);
+        func_00005E78(0);
+    } else {
+        s32 v = 2;
+        if (a3 >= 0) {
+            v = a3;
+        }
+        func_00005E78(v);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B78);
+extern "C" s32 func_00006B78(s32 count, s32 event) {
+    switch (event) {
+    case 1:
+        if (D_00009B24 != 0) {
+            D_00009B24();
+        }
+        if (count >= 2) {
+            func_00005E08(0);
+        }
+        func_00005E08(2);
+        break;
+    case 2:
+        if (D_00009B28 != 0) {
+            D_00009B28();
+        }
+        func_00005E08(0);
+        break;
+    default:
+        func_00005E08(3);
+        break;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006C24);
+extern "C" s32 func_00006C24(s32 count, s32 event) {
+    if (event & 0x20) {
+        Job_Start(1, (void *) func_00006DF8, 0, -1, -1, (void *) func_00005F14);
+    } else if (event & 2) {
+        Job_Start(1, (void *) func_000068A4, (void *) count, -1, -1, (void *) func_000069EC);
+    } else if (event & 1) {
+        Job_Start(1, (void *) func_00006900, 0, -1, -1, (void *) func_00006908);
+    } else if ((event & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, (void *) func_00006B94, 0, -1, -1, (void *) func_00006B2C);
+    } else if (D_0000985C != 0) {
+        D_0000985C(D_00008A04);
+        D_0000985C = 0;
+    }
+    return 0;
+}
 
 extern "C" void func_00006D04(s32 arg0) {
     sceIoClose(arg0);
@@ -1261,5 +1517,56 @@ s32 func_00006300(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006300);
+s32 func_00006300(void) {
+    s32 fd;
+    s32 ret;
+    void *h;
+    s32 idx;
+    s32 a, b, c;
+    s32 value;
+
+    fd = sceIoOpen(D_00009674, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    DmGuard g1;
+#if FW_VERSION == 102
+    g1.fn = (void (*)(void *)) func_00006B94;
+#elif FW_VERSION == 103
+    g1.fn = (void (*)(void *)) func_00006D04;
+#else
+    g1.fn = (void (*)(void *)) func_00006E24;
+#endif
+    g1.arg = (void *) fd;
+    ret = sceSystemFileLoadIndex(fd, &h);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    DmGuard g2;
+    g2.fn = (void (*)(void *)) func_000062E4;
+    g2.arg = h;
+    ret = sceSystemFileGetIndex(h, "AB_FLAG", &idx);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetIndexInfo(h, idx, &a, &b, &c);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetIndexInfo failed : 0x%x\n", ret);
+        return ret;
+    }
+#if FW_VERSION >= 103
+    if (b != 4 || c != 4) {
+        sce_paf_private_printf("value size check failed (value_size = %d, value_area_size=%d)\n", b, c);
+        return -1;
+    }
+#endif
+    ret = sceSystemFileGetValue(h, idx, &value);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetValue failed : 0x%x\n", ret);
+        return ret;
+    }
+    return value;
+}
 #endif
