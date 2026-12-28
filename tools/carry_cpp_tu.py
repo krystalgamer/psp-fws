@@ -19,9 +19,11 @@ With --apply, it:
      sequences (masked-opcode identity) within a monotonic address window around unique
      anchor functions — handling plain C, non-member C++, overloaded methods/ctors, and
      C++ clone groups (C2/C1, D2/D1/D0) regardless of symbol name.
-  3. Checks relocation symbol consistency and skips functions with conflicting/ambiguous
-     relocation targets; appends safe function and data aliases to config/DST/vtables.MOD.ld
-     (or renames plain C func_XXXX pairs via tools/rename_sym.py with --rename).
+  3. Checks relocation symbol consistency (including cross-TU rodata content and optional
+     .rodata literal relocs with --allow-rodata-lit / --verify-md5) and skips functions with
+     conflicting/ambiguous targets; evaluates existing hex/symbolic vtables.<mod>.ld entries,
+     prunes superseded callee aliases, and appends safe _ZTV*/_Z*/_ZN<->func_ aliases to
+     config/DST/vtables.MOD.ld (or renames plain C func_XXXX pairs via --rename).
   4. If TU is not yet in config/DST/MOD.yaml, splits the TU range out of its parent
      segment (respecting the DST GCC .comment ident budget in --all mode) and narrows
      moved entries out of the parent .c; if TU is already in config/DST/MOD.yaml, widens
@@ -300,6 +302,66 @@ def load_rels(ver, mod):
             if x:
                 last = x[1]
     return out
+
+
+def parse_vtables_ld(vt_txt):
+    """Parse `lhs = rhs;` lines from vtables.<mod>.ld into {lhs: rhs_str}."""
+    out = {}
+    for ln in vt_txt.splitlines():
+        m = re.match(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*([^;]+);", ln)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def eval_vt_rhs(rhs, vram_fn):
+    """Evaluate a hex (`0xHEX`) or symbolic (`SYM [+-] OFF`) vtables.ld RHS to a VRAM int or None."""
+    rhs = rhs.strip()
+    if re.fullmatch(r"0x[0-9A-Fa-f]+", rhs):
+        return int(rhs, 16)
+    m = re.fullmatch(r"([A-Za-z_.$][\w.$]*)(?:\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+))?", rhs)
+    if not m:
+        return None
+    base = vram_fn(m.group(1))
+    if base is None:
+        return None
+    if m.group(2):
+        off = int(m.group(3), 0)
+        return base + off if m.group(2) == "+" else base - off
+    return base
+
+
+def update_vtables_ld(vt_txt, new_aliases, now_defined_syms):
+    """Update vtables.<mod>.ld text: drop stale callee aliases whose LHS is now defined in C,
+    and append non-duplicate new aliases. Returns (new_txt, added_count, removed_count)."""
+    kept_lines = []
+    existing = set()
+    removed = 0
+    for ln in vt_txt.splitlines():
+        m = re.match(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*([^;]+);", ln)
+        if m:
+            lhs = m.group(1)
+            if lhs in now_defined_syms and not lhs.startswith("_ZTV"):
+                removed += 1
+                continue
+            existing.add(lhs)
+        kept_lines.append(ln)
+    added = []
+    for line in new_aliases:
+        lhs = line.split("=", 1)[0].strip()
+        rhs = line.split("=", 1)[1].strip().rstrip(";").strip()
+        if lhs in existing or lhs == rhs:
+            continue
+        if lhs in now_defined_syms and not lhs.startswith("_ZTV"):
+            continue
+        added.append(line)
+        existing.add(lhs)
+    if not added and not removed:
+        return vt_txt, 0, 0
+    body = "\n".join(kept_lines).rstrip("\n")
+    if added:
+        body = (body + "\n" if body else "") + "\n".join(added)
+    return body + "\n", len(added), removed
 
 
 def load_cfgsyms(ver, mod):
@@ -872,19 +934,17 @@ def carry_one_tu(
 
     vt_p = Path(f"config/{dst}/vtables.{mod}.ld")
     vt_txt = vt_p.read_text() if vt_p.exists() else ""
-    existing_vt = set(re.findall(r"^([A-Za-z_.$][\w.$]*)\s*=", vt_txt, re.M))
-    elf_syms = {}
-    nm_elf = subprocess.check_output(["nm", f"tmp/build/{dst}/{mod}.elf"], text=True)
-    for ln in nm_elf.splitlines():
-        p = ln.split()
-        if len(p) == 3:
-            elf_syms[p[2]] = int(p[0], 16)
+    existing_vt_map = parse_vtables_ld(vt_txt)
+    existing_vt = set(existing_vt_map.keys())
+    elf_syms = load_elf_syms(dst, mod)
 
     def vram_dst(nm):
         if nm in elf_syms:
             return elf_syms[nm]
         if nm in csdst:
             return csdst[nm]
+        if nm in existing_vt_map:
+            return eval_vt_rhs(existing_vt_map[nm], lambda x: elf_syms.get(x) if x in elf_syms else csdst.get(x))
         m = re.match(r"(?:D|func|jtbl|jpt)_([0-9A-F]{8})$", nm)
         return int(m.group(1), 16) if m else None
 
@@ -919,6 +979,8 @@ def carry_one_tu(
                 continue
             delta = o2 - o1
             v1 = elf_syms.get(s1)
+            if v1 is None and s1 in existing_vt_map:
+                v1 = eval_vt_rhs(existing_vt_map[s1], vram_dst)
             v2 = vram_dst(s2)
             # Cross-TU rodata content check when both endpoints are in .rodata
             if s1 in syms_src and v2 is not None:
@@ -1244,15 +1306,16 @@ def carry_one_tu(
     ]
     orig_vt_txt = vt_txt if vt_p.exists() else None
     all_new_vt = kept_rel_aliases + fn_aliases
-    if all_new_vt:
-        vt_p.write_text(vt_txt.rstrip("\n") + "\n" + "\n".join(all_new_vt) + "\n")
-        print(f"  added {len(all_new_vt)} aliases to {vt_p}")
+    new_vt_txt, n_added, n_removed = update_vtables_ld(vt_txt, all_new_vt, widened_elfs)
+    if n_added or n_removed:
+        vt_p.write_text(new_vt_txt)
+        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
     if tu_in_dst and (allow_rodata_lit or verify_md5):
         if not build_mod_ok(mod, dst):
             tu_path.write_text(tu_txt)
             if orig_vt_txt is not None:
                 vt_p.write_text(orig_vt_txt)
-            elif vt_p.exists() and all_new_vt:
+            elif vt_p.exists() and (n_added or n_removed):
                 vt_p.unlink()
             compile_tu_obj(mod, dst, tu_path)
             print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
