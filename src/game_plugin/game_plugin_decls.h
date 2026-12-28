@@ -1052,6 +1052,7 @@ extern s32 D_000116B0;
 extern Arr_0000613C D_000116B4;
 #endif
 extern s32 D_000116C4;
+extern s32 D_00011DC4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;
 extern s32 D_000116D0;
@@ -1222,7 +1223,11 @@ void func_00000638(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000664_v300(s32 arg0);
 void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000006B8(s32);
+#else
 void func_000006B8(void);
+#endif
 #ifdef __cplusplus
 void func_000006D8(paf::PhWidget *w);
 #endif
@@ -1450,9 +1455,11 @@ void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
+s32 func_000065B8(void);
 void func_00006F48(void);
+s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
-s32 func_000071AC(s32);
+void func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
