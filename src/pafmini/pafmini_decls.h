@@ -9141,9 +9141,11 @@ struct FontParams_9EA14;
 s32 func_0009EA14(const struct FontParams_9EA14 *, u32 *);
 s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_0009F8B8(struct Obj_9F8B8 *arg0);
 #if FW_VERSION <= 152
 u8 *func_000A05D8(struct PafFontMgr *arg0);
+#endif
 #endif
 s32 func_000A0774(struct PafFontSlotBuf *arg0);
 s32 func_000A07F0(struct PafFontMgr *arg0);
@@ -10303,7 +10305,9 @@ void strncpy(void);
 s32 zlibCompileFlags(void);
 
 void func_000CCCF0(s32, s32, void *);
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A41B4(s32 a);
+#endif
 extern s32 cur_matrix;
 void func_000F78F0(void);
 #if FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
