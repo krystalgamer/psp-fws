@@ -225,6 +225,15 @@ static inline void impBlit(s32 x, s32 y, s32 width, s32 height, const void *buf)
 #endif
 
 extern u8 D_00005D80[];
+extern u8 D_000066F8[];
+extern u8 D_00006938[];
+extern u8 D_00006B78[];
+extern u8 D_00006D98[];
+extern u8 D_000071F8[];
+extern u8 D_00007A88[];
+extern u8 D_00007CC8[];
+extern u8 D_00007F08[];
+extern u8 D_00008128[];
 extern u8 D_00007110[];
 extern u8 D_000070B0[];
 extern s32 D_0000F07C[];
@@ -281,6 +290,9 @@ void func_00001DAC(void);
 void func_00002C10(u32, s32);
 void func_00003B48(s32, s32);
 void func_00003BB0(s32, s32);
+void func_00003C58(void);
+void func_000044CC(void);
+void func_0000553C(void);
 s32 func_00001E30(void);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
