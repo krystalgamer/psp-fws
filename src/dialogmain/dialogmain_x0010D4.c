@@ -578,7 +578,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002274);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002354);
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
 extern "C" void func_00002400(void) {
     if (D_00009BD4[0x1FE] != 0) {
         func_00002354(203.0f);
