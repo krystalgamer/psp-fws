@@ -768,7 +768,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002B44);
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002C24);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 unsigned int func_00002CE0(AtracInfo *info) {
     s32 temp_a2;
     s32 temp_s0;
@@ -780,13 +780,19 @@ unsigned int func_00002CE0(AtracInfo *info) {
     if (info->unk38 != 2) {
         var_a0 = info->unk48;
     }
+#if FW_VERSION == 150
+    temp_s0 = func_00003214(var_a0, info->unk44, (u32) temp_a2, info->sampleSize);
+#else
     temp_s0 = func_00003150(var_a0, info->unk44, (u32) temp_a2, info->sampleSize);
+#endif
     temp_v0 = func_0000302C((s32) info);
-    return (temp_v0 >= (u32) temp_s0) ? temp_s0 : (s32) temp_v0;
+    if (temp_v0 < (u32) temp_s0)
+        return temp_v0;
+    return temp_s0;
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002CE0);
 #endif
 
@@ -1167,8 +1173,27 @@ INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000032D4);
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000033A0_v150);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000033A0);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y)
+{
+    AtracBufInfo bi;
+
+#if FW_VERSION == 150
+    func_000033A0_v150(info, pos, &bi);
+#else
+    func_000032D4(info, pos, &bi);
+#endif
+    if (x < bi.unk8 || bi.unk4 < x)
+        return 0x80630016;
+    if (y < bi.unk18 || bi.unk14 < y)
+        return 0x80630017;
+    info->unkC = pos;
+    info->unk20 = func_000020FC(info, pos);
+    info->loopNum = 0;
+    info->unk28 = func_00002044(info, pos);
+    func_00003780(info, pos, x);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000035F4);
 #endif

@@ -628,7 +628,7 @@ int func_00000E84(unsigned int size, unsigned int key, unsigned int *out)
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00000E84);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 int func_00000EEC(AtracCtx *ctx, short *out, int *samples, int *finish)
 {
 	unsigned char raw[0x2040];
@@ -660,7 +660,11 @@ int func_00000EEC(AtracCtx *ctx, short *out, int *samples, int *finish)
 	}
 	*samples = ns;
 	if (ns < n && info->unk20 == 0)
+#if FW_VERSION == 152
+		func_000022F8((int *)out, (int *)buf + func_0000218C(info), ns);
+#else
 		func_000022F8((int *)out, (int *)buf + func_000021E4(info), ns);
+#endif
 	if (info->unkC + ns >= info->unk14 + 1 && info->loopNum == 0)
 		*finish = 1;
 	else
@@ -669,7 +673,7 @@ int func_00000EEC(AtracCtx *ctx, short *out, int *samples, int *finish)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00000EEC);
 #endif
 
@@ -1223,7 +1227,16 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001748);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+int func_00001E08(Guid *a, Guid *b)
+{
+	int ret = 0;
+
+	if (a->d1 == b->d1 && a->d2 == b->d2 && func_00001F68(a->d4, b->d4, 8) == 0)
+		ret = 1;
+	return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001E08);
 #endif
 
@@ -1326,9 +1339,24 @@ unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsign
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001F68);
+#if FW_VERSION == 152
+int func_00001F68(const unsigned char *a, const unsigned char *b, unsigned int size)
+{
+	long long n = size;
 
+	for (; n > 0; n--) {
+		if (*a != *b)
+			return *a < *b ? -1 : 1;
+		a++;
+		b++;
+	}
+	return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001F68);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002014);
 #endif
 
@@ -1402,7 +1430,17 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020FC);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002150);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+u32 func_0000218C(SceAtracCtx *arg0) {
+    u32 var_a0;
+
+    var_a0 = 0x800;
+    if (arg0->codecType == 0x1001) {
+        var_a0 = 0x400;
+    }
+    return (u32) arg0->dataOffset % var_a0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_0000218C);
 #endif
 
@@ -1620,7 +1658,17 @@ INCLUDE_RODATA("nonmatchings/libatrac3plus", D_000038A4);
 INCLUDE_RODATA("nonmatchings/libatrac3plus", D_00003930);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+u32 func_000022B4(AtracInfo *info) {
+    u32 n = 0x800;
+    u32 end;
+    if (info->codec == 0x1001) {
+        n = 0x400;
+    }
+    end = ((info->unkC + n) & -n) - 1;
+    return (end > info->unk14) ? (end - info->unk14) : 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000022B4);
 #endif
 
@@ -1675,7 +1723,7 @@ int func_00002390(AtracInfo *info, unsigned char *buf, unsigned int bufSize, uns
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002390);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g)
 {
 	int ret;
@@ -1693,7 +1741,7 @@ int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned in
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000024A0);
 #endif
 
