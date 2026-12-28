@@ -1010,7 +1010,8 @@ void func_00009A38(void);
 s32 func_00009ADC(void);
 void func_00009DA0(SceHttpCookieEntry *cookie);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00009E08(); /* CreateConnection core: (tmpl, host, scheme, 0, 0, port, keepalive, 0, 0) */
+s32 func_00009E08(int template_id, const unsigned char *server_name, const char *username, const char *password,
+                  const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8);
 #endif
 void func_00009E68(SceHttpCookieDomain *g);
 s32 func_0000A02C(s32);
