@@ -110,8 +110,12 @@ typedef struct GameEntry {
     u16 hour;
     u16 minute;
     u16 second;
+#if FW_VERSION == 100
     u8 unk84[0xA0 - 0x84];
-    u8 title[0x80];     /* +0xA0: UTF-8 */
+#else
+    u8 unk84[0xF8 - 0x84];
+#endif
+    u8 title[0x80];     /* +0xA0 (1.00), +0xF8 (>= 1.02): UTF-8 */
 } GameEntry;
 
 /* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */

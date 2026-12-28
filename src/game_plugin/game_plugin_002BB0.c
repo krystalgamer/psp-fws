@@ -1036,7 +1036,7 @@ void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00004C54(paf::PhWidget *label, const GameEntry *e)
 {
     if (e->type == 4) {
@@ -1534,9 +1534,14 @@ void func_0000577C(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
+#if FW_VERSION >= 102
+    if (D_00011DA0 != 0) {
+        return;
+    }
+#endif
     if ((u16) e->type == 0x401 && e->unkC == 0) {
         paf::View *v = (paf::View *) paf::View::Find(D_00011CFC);
         if (v != 0) {
@@ -1548,10 +1553,6 @@ void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_00002ADC(w, true);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000058F8);
 #endif
 
 #if FW_VERSION < 201
@@ -2267,7 +2268,11 @@ void func_00005E1C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DC0);
+extern "C" void func_00005DDC(void *arg0);
+
+extern "C" void func_00005DC0(void *arg0) {
+    func_00005DDC(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DDC);
 
