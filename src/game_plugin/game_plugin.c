@@ -186,7 +186,26 @@ INCLUDE_ASM("nonmatchings/game_plugin", func_000003DC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000480);
+extern "C" void func_00000480(void)
+{
+    func_00006768();
+    switch (D_0001157C.unk30) {
+    case 2: {
+        InputDevice_PspPad_Lock();
+        s32 *result = new s32;
+        *result = 0;
+        Job_Start(0, func_0000015C, result, -1, -1, func_000003DC);
+        vsh::BusyIcon_Inc();
+        break;
+    }
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -197,7 +216,9 @@ s32 func_0000050C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin", func_0000050C);
+extern "C" void func_0000050C(void) {
+    func_00006BA0(0);
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -336,7 +357,28 @@ void func_0000045C(void)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000045C(void)
+{
+    func_00006768();
+    switch (D_0001157C.unk30) {
+    case 2: {
+        InputDevice_PspPad_Lock();
+        s32 *result = new s32;
+        *result = 0;
+        Job_Start(0, func_0000015C, result, -1, -1, func_000003DC);
+        vsh::BusyIcon_Inc();
+        break;
+    }
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000045C);
 #endif
 

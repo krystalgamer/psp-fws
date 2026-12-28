@@ -1230,7 +1230,11 @@ void func_0000045C(void);
 void func_00000474(void);
 void func_000004D0(void);
 s32 func_000004E8(s32 arg0);
+#if FW_VERSION == 102
+void func_0000050C(void);
+#else
 s32 func_0000050C(s32 arg0);
+#endif
 void func_00000510(void);
 void func_0000052C(void);
 s32 func_00000534(s32 arg0);
@@ -1250,7 +1254,11 @@ void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000638(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000664_v300(s32 arg0);
+#if FW_VERSION == 103
+void func_00000678(s32 arg0, s32 arg1, s32 arg2);
+#else
 void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000006B8(s32);
 #else
@@ -1736,11 +1744,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
-#if FW_VERSION < 152
 s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt, ...);
-#else
-s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
-#endif
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);

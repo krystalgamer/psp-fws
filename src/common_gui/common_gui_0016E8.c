@@ -601,7 +601,7 @@ void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, paf::View *view) {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000295C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view) {
 
     if (view != 0) {
@@ -641,6 +641,10 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_429664DE);
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu18SetTheme_ColorModeEi);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008140);
 #endif
 
 #if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)

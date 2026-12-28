@@ -887,10 +887,42 @@ void func_00003150(DialogSounds *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" {
+extern u8 D_00009BD1;
+extern u8 D_00009BD2;
+}
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000038C4);
+void func_000038C4(u8 show, float fade) {
+#if FW_VERSION >= 150
+    D_00009BD2 = show;
+#endif
+    if (D_00008944 != 0) {
+        if (show != 0) {
+            paf::PhWidget *w = (paf::PhWidget *) D_00008944->PageRoot(D_00008A14);
+            if (w != 0) {
+                w->ShowFade(fade, true, 0);
+            }
+            w = (paf::PhWidget *) D_00008944->PageRoot(D_000089FC);
+            if (w != 0) {
+                w->ShowFade(fade, true, 0);
+            }
+        } else {
+            paf::PhWidget *w = (paf::PhWidget *) D_00008944->PageRoot(D_00008A14);
+            if (w != 0) {
+                w->HideFade(fade, true, 0);
+            }
+            w = (paf::PhWidget *) D_00008944->PageRoot(D_000089FC);
+            if (w != 0) {
+                w->HideFade(fade, true, 0);
+            }
+        }
+    }
+}
 
 void func_00003998(u8 a, float f) {
     func_00003824(a, f);
@@ -1205,7 +1237,23 @@ const wchar_t *func_00004BFC(u16 key) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BFC);
+const wchar_t *func_00004BFC(u16 key) {
+    switch (key) {
+    case 0x65:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00009B80, D_00008FE0, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00009B80, D_00008FF4, -1);
+        }
+    case 0x62:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00009B80, D_00008FF4, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00009B80, D_00008FE0, -1);
+        }
+    }
+    return D_000088EC;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -1214,9 +1262,7 @@ void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
-#endif
 
-#if FW_VERSION == 102
 static inline void dmShowWidget(paf::PhWidget *w) {
     *((u8 *) w + 0x1FE) = 1;
     *((u8 *) w + 0x1FF) = 1;
@@ -1228,7 +1274,9 @@ static inline void dmHideWidget(paf::PhWidget *w) {
     *((u8 *) w + 0x1FF) = 0;
     w->UpdateCameras();
 }
+#endif
 
+#if FW_VERSION == 102
 extern "C" void func_00004BB8(u8 show) {
     if (show != 0) {
         dmShowWidget(D_0000979C);
@@ -1253,7 +1301,20 @@ extern "C" void func_00004C4C(u8 show) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BB8);
+extern "C" extern paf::PhWidget *D_00009A5C;
+
+extern "C" void func_00004BB8(u8 show) {
+    if (D_00009A5C != 0) {
+        if (show != 0) {
+            dmShowWidget(D_00009A5C);
+            dmShowWidget((paf::PhWidget *) D_00009798);
+        } else {
+            dmHideWidget(D_00009A5C);
+            dmHideWidget((paf::PhWidget *) D_00009798);
+        }
+        func_000022E8();
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1285,7 +1346,20 @@ void func_00004CE0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004EAC);
+extern "C" extern paf::PhWidget *D_00009BE0;
+
+extern "C" void func_00004EAC(u8 show) {
+    if (D_00009BE0 != 0) {
+        if (show != 0) {
+            dmShowWidget(D_00009BE0);
+            dmShowWidget((paf::PhWidget *) D_00009BE4);
+        } else {
+            dmHideWidget(D_00009BE0);
+            dmHideWidget((paf::PhWidget *) D_00009BE4);
+        }
+        func_00002400();
+    }
+}
 
 void func_00004F38(s32 arg0) {
     if (D_00009BD8 == NULL) {
@@ -1322,7 +1396,22 @@ void func_00004F48(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000509C);
+extern "C" {
+extern u8 D_00009BD1;
+extern u8 D_00009BD2;
+void func_000038C4(u8, float);
+void func_00003824(u8, float);
+}
+
+extern "C" void func_0000509C(void) {
+    if (D_00008950.mode == 0) {
+        func_00002170();
+    } else {
+        func_000029BC(0, 0);
+    }
+    func_000038C4(D_00009BD2, 0.0f);
+    func_00003824(D_00009BD1, 0.0f);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

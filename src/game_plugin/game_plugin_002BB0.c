@@ -1406,7 +1406,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000055D8);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000057B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_00000E88 &Str_00000E88::operator=(const Str_00000E88 &o)
 {
     if (this->buf != &PRX_ZERO) {
@@ -1424,7 +1424,7 @@ Str_00000E88 &Str_00000E88::operator=(const Str_00000E88 &o)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN12Str_00000E88aSERKS_);
 #endif
 
@@ -2143,7 +2143,16 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006984);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006C50);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00006D54(s32 a0, s32 a1) {
+    func_00006768();
+    D_0001157C.unk8->PlaySound("snd_cancel");
+    func_000081A4(&D_0001157C);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006D54);
 #endif
 
@@ -2295,7 +2304,11 @@ void func_00005E1C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00000E6C);
+extern "C" void func_00005DC0(void *arg0);
+
+extern "C" void func_00000E6C(VMap *arg0) {
+    func_00005DC0((void *) arg0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2340,13 +2353,37 @@ void *func_00005E88(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005EC0);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F54);
+extern "C" {
+extern char D_00011518[];
+extern char D_000115C0[];
+void func_00005EC0(void);
+void func_00006310(void);
+void InputDevice_PspPad_Unlock(void);
+}
+
+extern "C" void func_00005F54(void) {
+    paf::View *v = paf::View::Find(D_00011518);
+    if (v != 0) {
+        void *iface = v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_00005EC0, 0);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006338);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000643C);
+extern "C" void func_0000643C(s32 a0, s32 a1) {
+    func_00006768();
+    D_0001157C.unk8->PlaySound("snd_cancel");
+    func_000081A4(&D_0001157C);
+    if (D_00011D90 != 0) {
+        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000064AC);
 #endif
@@ -2354,7 +2391,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000064AC);
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005FB0);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000060B4);
+extern "C" void func_000060B4(s32 a0, s32 a1) {
+    func_00006768();
+    func_000081A4(&D_0001157C);
+    if (D_00011D90 != 0) {
+        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006108);
 #endif
@@ -2364,7 +2407,16 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_000115C0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006310);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000639C);
+extern "C" void func_0000639C(void) {
+    paf::View *v = paf::View::Find(D_000115C0);
+    if (v != 0) {
+        void *iface = v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_00006310, 0);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000063F8);
 #endif
@@ -2374,7 +2426,15 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006864);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000064FC);
+extern "C" void func_000064FC(s32 a0, s32 a1) {
+    func_00006768();
+    paf::View *v = D_0001157C.view;
+    func_00007500(&D_0001157C);
+    paf::View::Unload(v, 0);
+    if (D_00011D90 != 0) {
+        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
