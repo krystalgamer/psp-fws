@@ -519,7 +519,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag) {
     s32 seg;
     s32 ret;
@@ -543,7 +543,11 @@ s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag) {
             blk = blks[seg];
             if (page < 0 || blk < 0) {
             } else {
+#if FW_VERSION == 152
+                ret = func_000056C4(arg0, blk, page, -0x11);
+#else
                 ret = func_00005768(arg0, blk, page, -0x11);
+#endif
                 if (ret < 0) {
                     if (ret != 0x80505003) {
                         goto end;
@@ -572,7 +576,11 @@ s32 sceMgrMSInvalidateICV(s32 arg0, s32 flag) {
         blk = blks[seg];
         ret = 0;
         if ((blk | page) >= 0) {
+#if FW_VERSION == 152
+            ret = func_000056C4(arg0, blk, page, -0x11);
+#else
             ret = func_00005768(arg0, blk, page, -0x11);
+#endif
             if (ret < 0) {
                 if (ret != 0x80505003) {
                     goto end;
@@ -589,7 +597,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 

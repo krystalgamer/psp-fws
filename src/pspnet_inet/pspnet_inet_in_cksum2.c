@@ -1912,7 +1912,7 @@ struct ip_bf {
 } __attribute__((packed));
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 ip_output(struct mbuf *m0, ...) {
     struct ip *ip, *mhip;
     struct ifnet *ifp;
@@ -2065,7 +2065,11 @@ s32 ip_output(struct mbuf *m0, ...) {
         goto bad;
     }
 
+#if FW_VERSION >= 151 && FW_VERSION <= 152
+    if (func_00012730(dst->sin_addr, ifp)) {
+#else
     if (in_broadcast(dst->sin_addr, ifp)) {
+#endif
         if ((ifp->if_flags & 0x2) == 0) {
             error = 0x7D;
             goto bad;

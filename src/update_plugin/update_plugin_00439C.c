@@ -280,7 +280,7 @@ void func_00004CC4(UpdApp *p, vec4 v, float f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_00004D40(UpdApp *app) {
     VStrArray::Iter it = app->unk4.Begin();
     for (;;) {
@@ -298,7 +298,7 @@ void func_00004D40(UpdApp *app) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004D40);
 #endif
 

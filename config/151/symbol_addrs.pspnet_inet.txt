@@ -692,6 +692,9 @@ func_0002CCAC = 0x0002AEB0; // type:func rom:0x2AF30
 func_0002CCF8 = 0x0002AEFC; // type:func rom:0x2AF7C
 func_0002D420 = 0x0002B624; // type:func rom:0x2B6A4
 D_0002E248_v151 = 0x0002E248;
+D_0002E564 = 0x0002C764;
+D_0002E5C8 = 0x0002C7C8;
+tcp_outflags = 0x0002CAE8;
 D_0002E5EC_v151 = 0x0002E5EC;
 // shared names (tools/add_version.py) end
 soconnect2 = 0x000042EC; // type:func (unreferenced, was merged into func_000042D4)

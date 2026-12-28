@@ -1900,7 +1900,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B8C);
 extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_000026A0(void) {
     D_00022EE0->list->BlinkEnd(10.0f);
     D_00022EE0->list->ShowItems(200.0f, 0.0f);
@@ -1910,7 +1910,9 @@ extern "C" void func_000026A0(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
+#endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
 #endif
 

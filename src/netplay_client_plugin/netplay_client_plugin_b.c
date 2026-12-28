@@ -662,7 +662,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000AB0_v102);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000DD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern char D_000063DC[];
 extern char D_00006404[];
@@ -670,7 +670,9 @@ extern char D_00006488[];
 extern char D_0000E200[];
 extern char D_0000E214[];
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00000C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 ubuf[0x80];
     s32 count = 0;
@@ -1520,13 +1522,13 @@ void func_000024C8(paf::PhWidget *arg0) {
 void func_000025AC(void) {
 
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 
 // symbol: func_000025B4
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 ev = e->unk8;
 

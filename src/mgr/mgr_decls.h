@@ -261,6 +261,7 @@ s32 func_00004CBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00005194(s32 arg0, s32 arg1);
 s32 func_00005324(s32 fd, u8 *buf, s32 mode);
 s32 func_000053B0(s32 fd, u8 *buf, s32 mode);
+s32 func_000056C4(s32 fd, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000057CC(s32 err);
 s32 func_00005834(s32 ret);

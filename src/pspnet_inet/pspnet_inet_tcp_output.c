@@ -10,7 +10,7 @@
 /* NetBSD 1.5 tcp_output(); SCE asks the ifhandle library for max_linkhdr and has no route lookup, ip_mtudisc or tracing here */
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 tcp_output(struct tcpcb *tp) {
     struct socket *so;
     struct route *ro;

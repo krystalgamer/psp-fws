@@ -4,7 +4,7 @@
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_000034F0 {
     RbNode_000034F0 *parent;
     RbNode_000034F0 *left;
@@ -19,6 +19,9 @@ struct RbTree_000034F0 {
 };
 
 // symbol: func_000034F0
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000034F0(RbTree_000034F0 *tree, RbNode_000034F0 *x) {
     RbNode_000034F0 *xl = x->left;
     x->color = 1;

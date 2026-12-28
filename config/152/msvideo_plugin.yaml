@@ -112,8 +112,7 @@ segments:
       - [0x43E00, c, msvideo_plugin_0567A0]
       - [0x45018, c, msvideo_plugin_05B564]
       - [0x46A70, c, msvideo_plugin_05D5C4]
-      - [0x46AF4, asm, msvideo_plugin_152_after_msvideo_plugin_05D5C4]
-      - [0x47F94, c, msvideo_plugin_crtend]
+      - [0x46AF4, c, msvideo_plugin_crtend]
       - { start: 0x47FEC, type: asm, name: fini, linker_section: .fini }
       - { start: 0x48008, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x488E8, type: prxpad, order: .text }

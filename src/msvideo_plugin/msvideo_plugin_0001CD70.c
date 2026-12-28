@@ -1476,12 +1476,12 @@ extern "C" s32 func_0001EBDC(s32 arg0) {
 
 #if FW_VERSION < 201
 s32 func_0001EC68(void) { sceKernelDelayThread(1); return 0; }
+
+extern s32 D_000CD70C[];
+extern "C" s32 sceKernelGetThreadId(void);
 #endif
 
 #if FW_VERSION == 100
-extern s32 D_000CD70C[];
-extern "C" s32 sceKernelGetThreadId(void);
-
 extern "C" s32 func_000262EC(s32 *out) {
     s32 i = 0;
     s32 tid = sceKernelGetThreadId();

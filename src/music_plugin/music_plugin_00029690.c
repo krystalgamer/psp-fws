@@ -65,7 +65,7 @@ s32 func_00022B40(const char *path);
 /* open the track that follows the current one ahead of time and keep it in D_000617C8 */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_000297C0(const char *path) {
     s32 info[4];
     s32 info2[4];
@@ -181,7 +181,7 @@ extern "C" s32 func_000297C0(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_000297C0);
 #endif
 

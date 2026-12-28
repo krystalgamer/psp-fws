@@ -13,7 +13,7 @@ extern s32 D_00061828;
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00029CE8(void) {
     if (func_000208E8(D_00061828, -1) != 0) {
         func_00024D58(D_0005D9C8, 0x9FB, "ms_au_init_play_inf", D_0005DA70);
@@ -30,6 +30,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029CE8);
 
 #if FW_VERSION == 100
 /* drop the track that was opened ahead of time */
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00029D90(void) {
     if (func_000208E8(D_00061828, -1) != 0) {
         func_00024D58(D_0005D9C8, 0xA10, "ms_au_clr_play_inf", D_0005DA70);
@@ -53,7 +56,7 @@ extern "C" void func_00029D90(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029D90);
 #endif
 
@@ -548,7 +551,7 @@ extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 r;
     if (D_00061824 > 0) func_000208E8(D_00061824, -1);
@@ -564,7 +567,7 @@ extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002A5E4);
 #endif
 
@@ -1184,8 +1187,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EC70);
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EDF8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EF04);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DF38);
 #endif
 
 #if FW_VERSION < 150
@@ -1202,6 +1203,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00060B7C);
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00060B90);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00060BA0);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DF38);
 #endif
