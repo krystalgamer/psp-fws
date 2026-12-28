@@ -23,8 +23,10 @@ extern "C" {
 s32 func_00049EAC(PhSText_788F8 *, s32, vec4 *);
 s32 func_0003DEDC(PhSPrimExt_788F8 *, s32, s32 *);
 }
+#endif
 
-struct Q_00078748 { char pad[0x160]; u8 v; };
+#if FW_VERSION <= 152
+struct Q_00078748 { char pad[0x160 + PAF_P4_150]; u8 v; };
 struct P_00078748 { char pad[0x1C]; Q_00078748 *q; };
 
 extern "C" void func_00078748(s32 t_, u8 b) { P_00078748 *t = (P_00078748 *) t_; if (t->q) t->q->v = b; }
@@ -4021,16 +4023,22 @@ extern "C" void func_00082A28(Widget_082A28 *w, s32, s32, Data_082A28 *d) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082A28);
+#endif
 
+#if FW_VERSION <= 152
+void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+#if FW_VERSION >= 150
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001B);
+#else
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
+#endif
+    ((struct PafAnimState *) arg3)->unk788 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082BE8);
 #endif
 
 #if FW_VERSION == 100
-void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
-    ((struct PafAnimState *) arg3)->unk788 = 0;
-}
-
 extern "C" {
 }
 

@@ -24,3 +24,4 @@ sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
 sceVshCommonGui_1BCCB74A = _ZN3vsh11ContentInfo4ShowEff;
 _ZN3paf12MiconPointeeD1Ev = _Z15MiconPointee_D1PN3paf12MiconPointeeE;
 _ZN3paf12MiconPointeeD0Ev = _Z15MiconPointee_D0PN3paf12MiconPointeeE;
+func_000081A4 = _ZN14Class_000121588ShutdownEv;

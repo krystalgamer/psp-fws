@@ -1209,7 +1209,7 @@ s32 sceDisplayGetMode(s32 *pMode, s32 *pWidth, s32 *pHeight) {
 INCLUDE_ASM("nonmatchings/display", sceDisplayGetMode);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 152
 s32 sceDisplay_driver_63E22A26(s32 pri, s32 topaddr, s32 bufferWidth, s32 pixelFormat, s32 sync) {
     u32 oldK1;
     s32 oldIntr;
@@ -1225,6 +1225,16 @@ s32 sceDisplay_driver_63E22A26(s32 pri, s32 topaddr, s32 bufferWidth, s32 pixelF
               (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1)))) {
             return 0x80000103;
         }
+#if FW_VERSION >= 103
+        if ((bufferWidth & 0x3F) != 0 || bufferWidth == 0) {
+            ret = 0x80000104;
+            return ret;
+        }
+    } else if (bufferWidth & 0x3F) {
+        ret = 0x80000104;
+        return ret;
+    }
+#else
     }
 #if FW_VERSION == 100
     if (bufferWidth & 0x3F) {
@@ -1233,6 +1243,7 @@ s32 sceDisplay_driver_63E22A26(s32 pri, s32 topaddr, s32 bufferWidth, s32 pixelF
 #endif
         return 0x80000104;
     }
+#endif
     if ((u32)pixelFormat >= 4) {
         return 0x80000108;
     }
@@ -1265,7 +1276,7 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", sceDisplay_driver_63E22A26);
 #endif
 

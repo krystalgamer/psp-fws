@@ -549,11 +549,14 @@ public:
     int GetShowState(int);
     int PushBackItem(int);
     int SetShowState(int, int);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     u8 unk330;
     u8 unk331;
     u8 pad332[2];
     float unk334;
+#if FW_VERSION >= 150
+    s32 unk338_150;
+#endif
     s32 unk338;
     s32 unk33C;
     s32 unk340;
@@ -565,7 +568,11 @@ public:
     float animStart;
     float animEnd;
     u32 flags360;
+#if FW_VERSION >= 150
+    u8 pad364[0x370 - 0x368];
+#else
     u8 pad364[0x370 - 0x364];
+#endif
     vec4 color370;
     vec4 color380;
     u8 pad390[0x3B0 - 0x390];
@@ -599,13 +606,16 @@ public:
     s32 SetMenuStyleFloat(s32, float);
     void SetMenuSize(vec4 const &);
     s32 SetMenuItemStyle(s32, s32, s32);
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
     void SetItemColor(s32 idx, vec4 col);
     vec4 GetCurSize();
+#endif
     bool unk6C8;
     u8 pad6C9[3];
     s32 unk6CC;
     s32 unk6D0;
+#if FW_VERSION == 100
     float unk6D4;
     u8 pad6D8[8];
     float unk6E0;
@@ -616,6 +626,7 @@ public:
     float unk6F4;
     u8 pad6F8[4];
     PhWidget *unk6FC;
+#endif
 #else
     u8 unk350[0x6D0 - sizeof(PhList)];
     s32 unk6D0;

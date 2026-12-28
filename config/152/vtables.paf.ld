@@ -406,3 +406,7 @@ func_00069170 = _ZN3paf7PhSPrim8SetStyleEii;
 func_00069280 = _ZN3paf7PhSPrim8SetStyleEif;
 func_000B16DC = func_000ADE50;
 func_000F4964 = _Z13func_0010977CPv;
+func_000F6D30 = func_0010BB4C;
+func_000F7410 = func_0010C228;
+func_000F7BF0 = func_0010CA00;
+func_000F94B4 = func_0010E25C;

@@ -1,12 +1,11 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" u16 D_00170848[];
 extern "C" int func_00033468(const PSJSValue *, int *, float *);
 extern "C" int func_0002F5B8(psjsstring *, psjsstring *);
@@ -18,6 +17,7 @@ static inline const u16 *str_cstr_2e484(const psjsstring &s) {
     return p;
 }
 
+#if FW_VERSION == 100
 extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     bool found = false;
     if (argc > 0) {
@@ -68,11 +68,11 @@ extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int,
     ret = PSJSValueImpl::NewFromPool(ctx, found);
     return 1;
 }
+
 #else
 INCLUDE_ASM("nonmatchings/paf_02E484", func_0002E484);
 #endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002E884(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     bool res = false;
     if (argc > 0 && argv[0].impl != NULL && argv[0].impl->type == 9) {
@@ -89,9 +89,6 @@ extern "C" s32 func_0002E884(const PSJSContext &ctx, const PSJSValue &self, s32 
     *ret = PSJSValueImpl::NewFromPool(ctx, res);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_02E484", func_0002E884);
-#endif
 
 void *PSJSObject::operator new(unsigned int size) {
     return (void *) ::PSJS_Malloc(size);

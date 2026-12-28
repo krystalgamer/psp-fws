@@ -5413,19 +5413,225 @@ int paf::PhSText::SetColumnOffset(float off) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern s32 D_0010FA54;
 
+s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1) {
+    s32 var_a2;
+
+    var_a2 = -1;
+    if (arg0->unk38 >= arg1) {
+        if (arg0->unk158 != arg1) {
+            goto block_3;
+        }
+        if (arg0->unk184 & 0x20) {
+block_3:
+            arg0->unk158 = arg1;
+            arg0->unk184 = arg0->unk184 & ~0x20;
+            func_0004C5FC((PhText_4C5FC *) arg0);
+        }
+        D_0010FA54 = 0;
+        var_a2 = 0;
+    }
+    return var_a2;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B570);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B5D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+u32 func_0004B644(struct PafSTextObj *arg0, u32 arg1) {
+    u32 temp_v1;
+    u32 var_s0;
+
+    temp_v1 = arg0->unk15C;
+    var_s0 = arg1;
+    if (temp_v1 < arg1) {
+        arg0->unk158 = 0;
+        var_s0 = temp_v1;
+        func_0004C5FC((PhText_4C5FC *) arg0);
+    }
+    if (var_s0 != 0) {
+        u32 c = arg0->unk15C;
+        s32 f = arg0->unk184;
+        arg0->unk15C = c - var_s0;
+        D_0010FA54 = 0;
+        arg0->unk184 = f | 0x8020;
+    }
+    return var_s0;
+}
+
+u32 func_0004B6BC(struct PafSTextObj *a0, u32 a1) {
+    u32 cur = a0->unk15C;
+    u32 max = a0->unk144;
+    if (cur + a1 >= max) {
+        a1 = max ? (max - cur - 1) : 0;
+        a0->unk158 = a0->unk38;
+        func_0004C5FC((PhText_4C5FC *) a0);
+    }
+    if (a1 != 0) {
+        a0->unk15C += a1;
+        D_0010FA54 = 0;
+        a0->unk184 |= 0x8020;
+    }
+    return a1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B644);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B6BC);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B744);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
+    func_0004B8A0((PhSText_4B9F0 *) arg0, (u32) arg0->unk15C, (const WStr_4B9F0 *) arg1);
+}
+
+struct WStr_4B9F0 {
+    u16 *data;
+    u32 len;
+};
+
+struct SemaLock_4B9F0 {
+    SceUID *s;
+    SemaLock_4B9F0(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_4B9F0() { sceKernelSignalSema(*s, 1); }
+};
+
+struct PhSText_4B9F0 {
+    u8 pad0[0x34];
+    WStr_4B9F0 str;
+    u8 pad3C[0x11C + PAF_P4_150];
+    u32 cursor;
+    u8 pad15C[0x28];
+    u32 flags;
+    u32 unk188;
+    SceUID sema;
+};
+
+struct Ss_4CE60;
+#if FW_VERSION == 150
+extern "C" void func_00063D0C(void *, u32, u32);
+#else
+extern "C" void func_00063DD0(void *, u32, u32);
+#endif
+extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
+extern "C" void func_00062BC4(void *, u32, u32, s32);
+
+extern "C" s32 func_0004B8A0(PhSText_4B9F0 *st, u32 pos, const WStr_4B9F0 *strp) {
+    const WStr_4B9F0 &str = *strp;
+    if (st->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (str.len != 0) {
+        if (pos <= st->cursor) {
+            st->cursor += str.len;
+            func_0004C5FC((PhText_4C5FC *) st);
+        }
+        u32 n = str.len;
+        func_0004CE60((Ss_4CE60 *) ws, pos, str.data, n);
+        func_00062BC4(st, pos, pos + str.len, str.len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0004B99C(PhSText_4B9F0 *st, s32 arg1) {
+    if (arg1 > 0) {
+        return func_0004B9F0(st, st->cursor, arg1);
+    }
+    arg1 = -arg1;
+    if ((u32) arg1 < st->cursor) {
+        return func_0004B9F0(st, st->cursor - arg1, arg1);
+    }
+    return func_0004B9F0(st, 0, st->cursor);
+}
+
+extern "C" s32 func_0004B9F0(PhSText_4B9F0 *st, u32 pos, u32 len) {
+    if (st->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
+    if (pos >= ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (len != 0) {
+        if (pos < st->cursor) {
+            if (pos + len < st->cursor) {
+                st->cursor -= len;
+            } else {
+                st->cursor = pos;
+            }
+            func_0004C5FC((PhText_4C5FC *) st);
+        }
+#if FW_VERSION == 150
+        func_00063D0C(ws, pos, len);
+#else
+        func_00063DD0(ws, pos, len);
+#endif
+        func_00062BC4(st, pos, pos + len, -(s32) len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0004BB04(PhSText_4B9F0 *st, u32 pos, u32 len, const WStr_4B9F0 *strp) {
+    const WStr_4B9F0 &str = *strp;
+    if (st->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&st->sema);
+    WStr_4B9F0 *ws = &st->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (pos <= st->cursor) {
+        if (pos + len < st->cursor) {
+            st->cursor -= (str.len - len);
+        } else {
+            st->cursor = pos + str.len;
+        }
+        func_0004C5FC((PhText_4C5FC *) st);
+    }
+    if (len != 0) {
+#if FW_VERSION == 150
+        func_00063D0C(ws, pos, len);
+#else
+        func_00063DD0(ws, pos, len);
+#endif
+    }
+    func_0004CE60((Ss_4CE60 *) ws, pos, str.data, str.len);
+    u32 end = (len < str.len) ? (pos + str.len) : (pos + len);
+    func_00062BC4(st, pos, end, str.len - len);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1) {
     func_0004B8A0((s32) arg0, arg0->unk15C, arg1);
 }
@@ -5477,9 +5683,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C098);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C148);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C310);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct ListNode_4C4D8 {
+    ListNode_4C4D8 *prev;
+    ListNode_4C4D8 *next;
+    void *val;
+};
+struct ListIter_4C4D8 {
+    ListNode_4C4D8 *node;
+    ListIter_4C4D8(ListNode_4C4D8 *n) : node(n) {}
+    ListIter_4C4D8(const ListIter_4C4D8 &o) : node(o.node) {}
+    ~ListIter_4C4D8() {}
+    bool operator!=(const ListIter_4C4D8 &o) const { return node != o.node; }
+    ListIter_4C4D8 operator++(int) { ListIter_4C4D8 t = *this; node = node->next; return t; }
+    void *operator*() const { return node->val; }
+};
+struct ListHead_4C4D8 {
+    ListNode_4C4D8 *node;
+    s32 count;
+};
+struct PhText_4C4D8 {
+    u8 pad0[0x38];
+    u32 unk38;
+    u8 pad3C[0x178 - 0x3C + PAF_P4_150];
+    ListHead_4C4D8 list178;
+    u8 pad180[0xC];
+    SceUID sema18C;
+};
+extern "C" void func_0004D1D0(void *);
+extern "C" void func_0004C098(void *, u32, u32);
+
+extern "C" M2C_UNK func_0004C4D8(PhText_4C4D8 *text) {
+    ListHead_4C4D8 *lst = &text->list178;
+    SemaLock_4B9F0 lock(&text->sema18C);
+    if (lst->count != 0) {
+        for (ListIter_4C4D8 it(text->list178.node->next); it != ListIter_4C4D8(text->list178.node); it++) {
+            sce_paf_private_free(*it);
+        }
+        func_0004D1D0(lst);
+        func_0004C098(text, 0, text->unk38);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C4D8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C594);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C5FC);
@@ -5521,7 +5774,55 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065614);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CC50);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct N88_4CDAC { N88_4CDAC *a; N88_4CDAC *b; };
+
+extern "C" void func_0004CD70(void **a);
+void func_0004CD70(void **a) { a[1] = 0; void **n = (void **)sce_paf_private_malloc2(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+
+void func_0004CDAC(void *p_) {
+    N88_4CDAC **p = (N88_4CDAC **)p_;
+    N88_4CDAC *h = *p;
+    N88_4CDAC *n = h->b;
+    while (n != h) {
+        N88_4CDAC *nx = n->b;
+        sce_paf_private_free2(n);
+        n = nx;
+        h = *p;
+    }
+    sce_paf_private_free2(h);
+}
+
+struct Ss_4CE60 { u16 *d; s32 n; };
+extern "C" Ss_4CE60 *func_0000A928(Ss_4CE60 *t, const u16 *s, s32 n);
+extern "C" Ss_4CE60 *func_0004CE04(Ss_4CE60 *t, Ss_4CE60 *s, s32 start, s32 len) {
+    s32 unused[4];
+    if (len == -1) len = s->n - start;
+    u16 *p = s->d + start;
+    t->d = (u16 *) &D_000E6034;
+    t->n = 0;
+    func_0000A928(t, p, len);
+    return t;
+}
+
+extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {
+    u32 off = pos << 1;
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n + n + 1) << 1);
+    s32 len = t->n + n;
+    sce_paf_private_memcpy(buf, t->d, off);
+    sce_paf_private_memcpy((char *)buf + off, s, n << 1);
+    sce_paf_private_memcpy((char *)(((pos + n) << 1) + (s32)buf), (char *)t->d + off, (t->n - pos) << 1);
+    *(u16 *)(((t->n + n) << 1) + (s32)buf) = 0;
+    if (t->d != (u16 *)&D_000E6034) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = len;
+    return t;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CD70);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CDAC);
@@ -7806,7 +8107,11 @@ void func_00078940(struct PafWidgetLayout *arg0, s32 arg1) {
 
 void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
     s32 arg1 = (s32) cxxp1;
+#if FW_VERSION <= 152
+    ((struct PafWidgetAppear *) ((s32) this->appear))->stext->unk190 = arg1;
+#else
     ((struct PafWidgetAppear *) ((s32) this->appear))->stext->unk194 = arg1;
+#endif
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D368);

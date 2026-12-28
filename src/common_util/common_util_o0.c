@@ -1512,7 +1512,22 @@ extern "C" s32 func_00007698(const char *arg0) {
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007698);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00009D78(s32 arg0, s32 arg1) {
+    s32 ret;
+    if (arg0 == 0 || arg1 == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        D_0000E774 = arg0;
+        D_0000E778 = arg1;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00009D78);
 #endif
 
