@@ -306,6 +306,11 @@ extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
 extern struct gm_channel D_00006BAC[3];
 extern char D_00006BD4[0x400];
 extern unsigned char D_00006FD4[0xA80];
+#if FW_VERSION >= 151 && FW_VERSION < 201
+extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
+extern struct gm_channel D_000062F0[3];
+extern unsigned char D_00006718[0xA80];
+#endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern struct handler D_0000638C[2];	/* 1.50: D_00006B94 */
 extern struct handler D_000063A4;	/* 1.50: notify_handler (D_00007060) */
