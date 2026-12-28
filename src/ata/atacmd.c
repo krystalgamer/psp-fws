@@ -196,7 +196,23 @@ s32 func_00002124(SceAtaTaskFile *tf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_00002124);
+s32 func_00002124(SceAtaTaskFile *tf) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    ATA_DEVCTL = tf->devctl;
+    ATA_FEATURES = tf->features;
+    ATA_NSECTOR = tf->nsector;
+    ATA_SELECT = tf->select;
+    ATA_SECTOR = 0;
+    ATA_LCYL = tf->lcyl;
+    ATA_HCYL = tf->hcyl;
+    ATA_COMMAND = 0xA0;
+    sceKernelCpuResumeIntr(intr);
+    asm volatile("sync");
+    sceKernelDelayThread(20);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1395,12 +1411,12 @@ s32 func_0000371C(void) {
 }
 #endif
 
+#if FW_VERSION <= 152
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_000046C0);
-#endif
-
-#if FW_VERSION == 100
+s32 func_000046C0(u8 *sense) {
+#else
 s32 sceAta_driver_BE07B3A7(u8 *sense) {
+#endif
     u8 key = sense[2] & 0xF;
     u8 asc = sense[0xC];
     u8 ascq = sense[0xD];
@@ -1412,6 +1428,11 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
         if (asc == 0x2A) {
             return 0x80211025;
         }
+#if FW_VERSION >= 102
+        if (asc == 0x2E) {
+            return 0x802110D0;
+        }
+#endif
         if (asc == 0x5E) {
             return 0x80211026;
         }
@@ -1434,7 +1455,13 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
         if (asc == 0x3E) {
             return 0xC0210005;
         }
+#if FW_VERSION >= 103
+        if (asc == 8 || asc == 9) {
+            return 0x802110B1;
+        }
+#endif
     } else if (key == 9) {
+#if FW_VERSION < 103
         if (asc == 5) {
             return 0x80210001;
         }
@@ -1449,6 +1476,20 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
                 return 0xC0210004;
             }
         }
+#else
+        if (asc == 6 && ascq == 0) {
+            return 0x802110B2;
+        }
+        if (asc != 7) {
+            return 0x802110B1;
+        }
+        if (ascq == 3) {
+            return 0x80210002;
+        }
+        if (ascq == 0 || ascq == 2 || ascq == 4) {
+            return 0xC0210004;
+        }
+#endif
     } else if (key == 0) {
         return 0;
     }
@@ -1456,7 +1497,7 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/atacmd", sceAta_driver_BE07B3A7);
 #endif
 
