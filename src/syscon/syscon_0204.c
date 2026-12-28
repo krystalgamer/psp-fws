@@ -4,7 +4,7 @@
 #include "common.h"
 #include "syscon_decls.h"
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 s32 func_00000204(s32 ev, char *name, void *param) {
     u32 *p;
     volatile SceSysconSpiHw *spi;
@@ -17,6 +17,11 @@ s32 func_00000204(s32 ev, char *name, void *param) {
         sceKernelDisableSubIntr(4, 4);
 #endif
         break;
+#if FW_VERSION >= 103
+    case 0x400F:
+        D_00004600.pollingMode = 1;
+        break;
+#endif
     case 0x10008:
         spi = SYSCON_SPI;
         p = ((u32 **)param)[1];
@@ -48,9 +53,6 @@ s32 func_00000204(s32 ev, char *name, void *param) {
         D_00004600.unk3B = __builtin_allegrex_ext(p[8], 20, 1);
         break;
 #if FW_VERSION >= 103
-    case 0x400F:
-        D_00004600.pollingMode = 1;
-        break;
     case 0x1000F:
         D_00004600.pollingMode = 0;
         break;
@@ -58,8 +60,4 @@ s32 func_00000204(s32 ev, char *name, void *param) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/syscon_0204", func_00000204);
 #endif

@@ -1331,6 +1331,109 @@ unlock_sema:
         ret = len;
     return ret;
 }
+#elif FW_VERSION == 152
+static inline s32 k1CheckDyn(const void *p, u32 sz) {
+    if (k1IsUserMode() && (s32)((u32)p | sz | ((u32)p + sz)) < 0)
+        return (s32)0x80000023;
+    return 0;
+}
+
+static inline s32 k1CheckPtr(const void *p) {
+    if (!k1IsUserMode())
+        return 0;
+    if ((s32)p < 0)
+        return (s32)0x80000023;
+    return 0;
+}
+
+s32 sceMSAudioDecryptFringe(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5) {
+    extern u32 D_00003050[2];
+    u8 mediaId[16];
+    union {
+        u64 align;
+        u32 w[2];
+    } tmp;
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    s32 keyreg;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto unlock_sema;
+    }
+    if ((slot < 0) | (a1 == NULL) || (a2 == NULL) | (len <= 0)) {
+        ret = (s32)0x8050800D;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)((u32)a1 | (u32)len | ((u32)a1 + (u32)len)) < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)((u32)a2 | (u32)len | ((u32)a2 + (u32)len)) < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)a4 < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)a5 < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    ret = func_000003A4(&D_00003080.slots[0]);
+    if (ret < 0)
+        goto unlock_sema;
+    keyreg = sceMgrAllocKeyReg(2);
+    if (keyreg < 0) {
+        ret = (s32)0x80508001;
+        goto free_key;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrMSGetMediaID(D_00003080.slots[0].id, mediaId);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    tmp.w[0] = D_00003050[0];
+    tmp.w[1] = D_00003050[1];
+    ret = sceMgrGenerateKb(keyreg, a5, tmp.w, D_00003080.slots[slot].keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    ret = sceMgrDecryptWithKbCBC(a1, a2, a4, len, keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    sceKernelPowerUnlock(0);
+free_key:
+    if (keyreg >= 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0)
+                ret = func_00000000(r);
+        }
+    }
+unlock_sema:
+    func_00000424(&D_00003080.slots[0].unk0);
+    if (ret >= 0)
+        ret = len;
+    setK1(oldK1);
+    return ret;
+}
+
+s32 sceMSAudioEndFringe(void) {
+    u32 temp_v0;
+
+    temp_v0 = shiftK1();
+    setK1(temp_v0);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptFringe);
 
@@ -1407,6 +1510,80 @@ cleanup:
     if (ret >= 0) {
         ret = len;
     }
+    return ret;
+}
+#elif FW_VERSION == 152
+s32 sceMSAudioDecryptTrack(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5, void *a6) {
+    u8 mediaId[16];
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    s32 keyreg = -1;
+    s32 locked = 0;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto cleanup;
+    }
+    if ((slot < 0) | (a1 == NULL) || (a2 == NULL) | (len <= 0) || (a5 == NULL) | (a4 == NULL)) {
+        ret = (s32)0x8050800D;
+        goto cleanup;
+    }
+    if ((ret = k1CheckDyn(a1, len)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckDyn(a2, len)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a4)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a5)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a6)) != 0)
+        goto cleanup;
+    ret = func_000003A4(&D_00003080.slots[0].unk0);
+    if (ret < 0) {
+        goto cleanup;
+    }
+    locked = 1;
+    keyreg = sceMgrAllocKeyReg(2);
+    if (keyreg < 0) {
+        ret = func_00000000(keyreg);
+        goto cleanup;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrMSGetMediaID(D_00003080.slots[0].id, mediaId);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrGenerateKb(keyreg, a5, a6, D_00003080.slots[slot].keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrDecryptWithKbCBC(a1, a2, a4, len, keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    sceKernelPowerUnlock(0);
+cleanup:
+    if (keyreg > 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = func_00000000(r);
+            }
+        }
+    }
+    if (locked > 0) {
+        func_00000424(&D_00003080.slots[0].unk0);
+    }
+    if (ret >= 0) {
+        ret = len;
+    }
+    setK1(oldK1);
     return ret;
 }
 #else
