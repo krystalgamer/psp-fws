@@ -326,7 +326,7 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000044E0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-#if FW_VERSION <= 151
+#if FW_VERSION <= 152
 extern char D_000044E0[];
 
 s32 func_000000F8(SceIoIob *iob) {
@@ -350,6 +350,23 @@ s32 func_000000F8(SceIoIob *iob) {
         ret = dtype;
         goto out;
     }
+#if FW_VERSION == 152
+    ret = func_00001D08(iob, dtype, dev, iob->asyncArgs[1], unit);
+    if (ret < 0) {
+        goto out;
+    }
+    dp = dev->d_dp;
+    ret = 0x80020325;
+    if (dp->dt_func->df_open != NULL) {
+        if (iob->i_flgs & 0x2000000) {
+            func_00001C80(iob);
+        }
+        ret = dp->dt_func->df_open(iob, path, iob->asyncArgs[1], iob->asyncArgs[2]);
+        if (ret >= 0) {
+            ret = iob->fd;
+        }
+    }
+#else
     iob->d_type = dtype;
     iob->i_unit = unit;
     iob->i_flgs = iob->asyncArgs[1];
@@ -365,6 +382,7 @@ s32 func_000000F8(SceIoIob *iob) {
             ret = iob->fd;
         }
     }
+#endif
 out:
     if (buf != NULL) {
         func_00002330(buf);
@@ -2695,7 +2713,49 @@ s32 do_get_async_stat(SceUID fd, s64 *res, s32 poll, s32 cb) {
 INCLUDE_ASM("nonmatchings/iofilemgr", do_get_async_stat);
 #endif
 
+#if FW_VERSION <= 152
+extern char D_00004958[];
+s32 do_close(SceUID fd, s32 async, s32 freeFlag) {
+    SceIoIob *iob;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = func_00001990(fd, 0, 4, async ? 2 : 3, &iob);
+    if (ret < 0) {
+        goto out;
+    }
+    if (iob->i_flgs & 8) {
+        setK1(oldK1);
+        Kprintf(D_00004958, "do_close", fd);
+        return 0x80020323;
+    }
+    if (iob->i_de == &D_00004DC0) {
+        if (async != 0) {
+            ret = func_0000396C(iob, 0);
+        } else {
+            ret = 0;
+        }
+    } else if (iob->i_de->d_dp->dt_func->df_close == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    } else if (async == 0) {
+        ret = iob->i_de->d_dp->dt_func->df_close(iob);
+        if (ret >= 0) {
+            ret = 0;
+        }
+    } else {
+        ret = func_0000396C(iob, 2);
+    }
+    if (freeFlag != 0 && ret >= 0) {
+        func_00001BF0(iob);
+    }
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/iofilemgr", do_close);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
