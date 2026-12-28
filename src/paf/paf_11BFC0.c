@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -137,7 +140,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_0011C614(int x) {
     int m = x & (x - 1);
     int r = 1;
@@ -687,7 +690,7 @@ s32 func_0011D398(void) {
     return 0x67;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct S_0011D3A0 { u8 pad[0x24]; u8 f24; u8 pad2[0x3B]; void *f60; s32 f64; s32 f68; s32 *f6C;     s32 GetVal();
 };
 extern void *D_0013BA18;
@@ -709,7 +712,7 @@ s32 S_0011D3A0::GetVal() {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D3A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Clut_11D414 { u8 pad[0x24]; u8 f24; };
 struct S_11D414 { u8 pad[0x6C]; Clut_11D414 *f6C;     s32 SetClut(Clut_11D414 **clut);
 };
@@ -760,7 +763,7 @@ void func_0011D4E8(s32 arg0) {
     func_0000C934(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0011D508(char *obj) {
     PafSemaLock lock(&D_0013BA30);
     if (*(u8 *)(obj + 0x24) == 0) {
@@ -990,7 +993,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int srcPage) {
     if (srcPage < 0 || src.ptr == 0 || srcPage >= src.ptr->pageCount) {
         return 0x66;
@@ -1071,7 +1074,7 @@ s32 func_0011DEA8(struct PafSurfaceObj *arg0) {
     return var_v0 != 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" u8 *func_000C516C(u32);
 struct SemaLk_C46C8 {
     s32 *s;
@@ -1326,7 +1329,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUT4CopyEPv);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct SemaLk_11E6FC {
     s32 *s;
     SemaLk_11E6FC(s32 *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }

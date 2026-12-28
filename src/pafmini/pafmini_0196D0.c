@@ -321,7 +321,7 @@ Class_000FF78C_3::~Class_000FF78C_3() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Dim_1A404 {
     s32 w, h;
     Dim_1A404() {}
@@ -383,7 +383,7 @@ extern const u32 D_000D1E30_hdr[2] = {0, 0};
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1E30);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Dec_1A508 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
 
 s32 Dec_1A508::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {

@@ -30,7 +30,7 @@ extern "C" void func_00078748(s32 t_, u8 b) { P_00078748 *t = (P_00078748 *) t_;
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078748);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A_00078760 { char pad[0x1C]; void *q; 
     s32 Fn_00078760();
 };
@@ -42,7 +42,7 @@ s32 A_00078760::Fn_00078760() {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078760);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A_00078798 { char pad[0x1C]; void *q; 
     s32 Fn_00078798();
 };

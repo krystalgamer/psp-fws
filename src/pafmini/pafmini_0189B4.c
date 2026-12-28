@@ -3,7 +3,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Slot_18 {
     void *ptr;
     s32 size;

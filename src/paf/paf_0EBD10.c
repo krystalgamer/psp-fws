@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -180,7 +183,7 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EBFA0);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void func_000ED8F8(void *);
 void func_000ED948(void *);
@@ -538,7 +541,7 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_00090F74);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECAD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VecF_ECB18 {
     float *data;
     u32 count;

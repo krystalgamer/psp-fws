@@ -318,7 +318,7 @@ void paf::PhXmItem::FocusIn(float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem7FocusInEff);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u32 D_001065B8[1] = {0x3F800000};
 struct V6AF3C { float x, y, z, w; };
 
@@ -489,7 +489,7 @@ extern "C" void func_0006B5C4(paf::PhXmItem *p, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B5C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::PhXmItem::IconMove(vec4 const &v, float a, float b, int flag) {
     vec4 base;
     if ((u8)flag) {
@@ -773,7 +773,7 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhXmItem::CreateExtendedItemPtr() {
     paf::PhWidget *w = 0;
     if (__builtin_expect(*(paf::PhWidget **) &unk33C == 0, 1)) {

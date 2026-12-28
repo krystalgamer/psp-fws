@@ -181,7 +181,7 @@ s32 func_000C6C38(u32 arg0) {
     return cmp_tmp == 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C6C48(s32 c_i) {
     u16 c = (u16) c_i;
     u32 hi = (c >> 8) & 0x7F;

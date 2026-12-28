@@ -77,7 +77,7 @@ INCLUDE_ASM("nonmatchings/paf_16888C", func_0012137C);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" u32 func_0016AD78(s32, s32);
 extern "C" s32 func_00168A88(s32, s32, s32);
 struct Psmf_1213A0 {

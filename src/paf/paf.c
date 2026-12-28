@@ -820,7 +820,7 @@ void paf::Framework::SetLocale(Locale cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Entry_14F8 {
     void *f00;
     paf::PhWidget *w;
@@ -881,7 +881,7 @@ void Fw_14F8::AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub) {
 INCLUDE_ASM("nonmatchings/paf", func_000014F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Alloc_1614 {
     Alloc_1614() {}
     ~Alloc_1614() {}
@@ -976,7 +976,7 @@ void Fw_1614::SetViewPri(void *view, s32 pri) {
 INCLUDE_ASM("nonmatchings/paf", func_00001614);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Entry_184C { s32 f0, f4, f8, fC; };
 struct Iter_184C {
     Entry_184C *p;
@@ -1388,7 +1388,7 @@ extern "C" Ss_2AE4 *func_00002AE4(Ss_2AE4 *t, Ss_2AE4 *o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_21F8;
 extern "C" void func_00002808(V_21F8 *, int);
 
@@ -4432,7 +4432,7 @@ extern "C" void func_0000A8E8(s32 *a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/paf", func_0000A8E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 
 struct View_A950 { int Method(void *node, int (*cb)(void *, void *), void *arg); };
 int View_A950::Method(void *node, int (*cb)(void *, void *), void *arg) {
@@ -5854,7 +5854,7 @@ void func_0000C89C(s32 *arg0, s32 arg1) {
     ((void (*)())func_0000D2DC)();
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -5869,7 +5869,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 INCLUDE_ASM("nonmatchings/paf", func_0000C8BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceCLUT>::operator=(paf::SurfaceCLUT *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -6061,7 +6061,7 @@ s32 func_0000C7CC(void) {
 INCLUDE_ASM("nonmatchings/paf", func_0000C7CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Str_CCAC {
     char *buf;
     s32 len;
@@ -6287,7 +6287,7 @@ void func_0000D1C0(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 RbTree_CCAC::Fn_0000D204(s32 key_) {
     const Str_CCAC &key = *(const Str_CCAC *) key_;
     RbNode_CCAC *n = this->root;
@@ -6564,7 +6564,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D1D8);
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct RbPair_CEDC {
     u32 key;
     s32 val;

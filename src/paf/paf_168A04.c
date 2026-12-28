@@ -166,7 +166,7 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00167B78);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
 
 extern "C" s32 func_001215BC(struct PafCmapObj *arg0, s32 idx, s32 *out) {
@@ -208,7 +208,7 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_001215BC);
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_0012172C(s32 a0, s32 a1) {
     if ((u32) (a0 - 0xE0) < 0x10) {
         return 0;
@@ -222,7 +222,7 @@ extern "C" s32 func_0012172C(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
 s32 func_0012176C(char *p, s32 n, u32 lim) {

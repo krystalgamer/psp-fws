@@ -141,7 +141,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF070);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF148);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" extern u8 D_0019BD60[];
 
 struct Ref_FF220 {
@@ -437,7 +437,7 @@ s32 func_000FFAA0(s32 arg0) {
     return arg0 + 0x50;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 
 struct Mov_FFAA8 {
     u8 pad0[0x1C];
@@ -500,7 +500,7 @@ s32 func_000FFB88(struct PafMiconPlayer *arg0) {
     return arg0->unk28;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mov_FFB90 {
     u8 pad0[0x1C];
     void *f1C;
@@ -526,7 +526,7 @@ s32 func_000FFBEC(struct PafMiconPlayer *arg0) {
     return arg0->unk2C;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mov_FFBF4 {
     u8 pad0[0x1C];
     void *f1C;
@@ -959,7 +959,7 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct CropRect_100AF4 {
     float u, v, su, sv;
 };
@@ -1100,7 +1100,7 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000A4058(void *, float);
 struct Mov_100CC0 {
     u8 pad0[0xA8];
@@ -1191,7 +1191,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D54);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" {
 s32 func_00167DA0(void *, u32 *);
 s32 func_00167DF8(void *, u32 *);
@@ -1400,7 +1400,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100DB0);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100EE0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Obj_101370 {
     u8 pad[0x98];
     u8 *buf98;
@@ -1435,7 +1435,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101370);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const char D_0019BCEC[];
 extern u8 D_001A5C85;
 extern "C" s32 func_00102510(void *, void *);
@@ -1490,7 +1490,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_A4700::Proc2(Buf_A4700 **a1, u32 flags) {
     func_00102494(&this->unk1C, 0);
     this->unk00 = false;
@@ -1540,7 +1540,7 @@ void func_000A4978(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mov_101718 {
     u8 pad0[8];
     s32 atracId;
@@ -1621,7 +1621,7 @@ void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
     }
 }
 #else
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         s32 t = arg1 == 0;

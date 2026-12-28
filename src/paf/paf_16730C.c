@@ -1,5 +1,7 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[151]: -O2 -frename-registers */
+/* cflags[150]: -O2 -frename-registers */
 /* cflags[100]: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
@@ -45,7 +47,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015ECFC);
 #endif
 
 #if FW_VERSION < 152
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 struct PsmfState {
     s32 flags;
     s32 a;
@@ -96,7 +98,7 @@ fail:
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120A50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" {
 s32 func_00120F20(s32 *, s32 *);
 s32 func_00120F78(s32 *, s32 *);
@@ -134,7 +136,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_001679DC);
 #endif
 
 #if FW_VERSION != 152
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00168B34(PsmfState *, s32);
 
 extern "C" s32 func_00167BB4(PsmfState *arg0, s32 arg1) {
@@ -210,7 +212,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00167C54);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167CFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00167DA0(s32 *arg0, s32 *arg1) {
     s32 r = 0x80615001;
     if (__builtin_expect((*arg0 & 8) == 0, 0)) {
@@ -242,7 +244,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00167DF8);
 #endif
 
 #if FW_VERSION < 152
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00120E2C(s32 *arg0);
 s32 func_00120E2C(s32 *arg0) {
     s32 t = *arg0;
@@ -300,7 +302,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015F44C);
 #endif
 
 #if FW_VERSION < 152
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00120F20(s32 *arg0, s32 *arg1);
 s32 func_00120F20(s32 *arg0, s32 *arg1) {
     s32 t = *arg0;

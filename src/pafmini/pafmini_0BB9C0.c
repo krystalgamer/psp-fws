@@ -135,7 +135,7 @@ void operator delete[](void *p) {
     sce_paf_private_free(p);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern int D_000E6038; extern char D_000DF580[];
 extern "C" void func_000BC7F4();
 extern "C" void func_000BC7F4() { int a[2]; func_000ED940(D_000E6038, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
@@ -296,7 +296,7 @@ s32 sce_paf_private_check_leak(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern int D_000E603C; extern char D_000DF580[];
 extern "C" void func_000BCB88();
 extern "C" void func_000BCB88() { int a[2]; func_000ED940(D_000E603C, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
@@ -2079,7 +2079,7 @@ extern "C" float func_000BF1EC(float x) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF1EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" const Kf D_0010C8A8 = {3.141592741f};
 extern "C" const Kf D_0010C8AC = {6.283185482f};
 extern "C" const Kf D_0010C8B0 = {-3.141592741f};
