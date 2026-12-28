@@ -1,9 +1,208 @@
+/* cflags[103]: -O2 */
+/* cflags[150]: -O2 */
+/* cflags[152]: -O2 */
 /* cflags: -Os */
 /* cflags[100]: -O2 */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
+
+s32 func_0002B7E4(VideoStateObj *arg0) {
+    func_000296D0(arg0->unk98);
+    return 0;
+}
+
+s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2) {
+    func_0002CFE4(arg0->unk98, arg1, arg2);
+    return 0;
+}
+
+void func_0002B824(void *arg0, s32 arg1, s32 arg2) {
+    func_0002B804(arg0, arg1, arg2);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002B840);
+
+s32 func_0002BBCC(MsvPoolPair *arg0) {
+    MsvPoolQueue *temp_s0;
+    MsvPoolQueue *temp_s0_2;
+    MsvPoolNode *temp_v1;
+    MsvPoolNode *temp_v1_2;
+    MsvPoolNode *var_a0;
+    MsvPoolNode *var_a0_2;
+
+    temp_s0 = &arg0->q0;
+    func_000250D4((VideoStateObj *) temp_s0->mtx);
+    var_a0 = temp_s0->used;
+    if (var_a0 != NULL) {
+        do {
+            temp_v1 = var_a0->next;
+            var_a0->unk08 = 0;
+            var_a0->next = temp_s0->free;
+            temp_s0->free = var_a0;
+            var_a0 = temp_v1;
+        } while (temp_v1 != NULL);
+    }
+    temp_s0->used = NULL;
+    temp_s0_2 = &arg0->q1;
+    func_000250F0((VideoStateObj *) temp_s0->mtx);
+    func_000250D4((VideoStateObj *) temp_s0_2->mtx);
+    var_a0_2 = temp_s0_2->used;
+    if (var_a0_2 != NULL) {
+        do {
+            temp_v1_2 = var_a0_2->next;
+            var_a0_2->unk08 = 0;
+            var_a0_2->next = temp_s0_2->free;
+            temp_s0_2->free = var_a0_2;
+            var_a0_2 = temp_v1_2;
+        } while (temp_v1_2 != NULL);
+    }
+    temp_s0_2->used = NULL;
+    func_000250F0((VideoStateObj *) temp_s0_2->mtx);
+    return 0;
+}
+
+s32 func_0002BC78(VideoStateObj *arg0) {
+    func_00030974(arg0->unk94, arg0->unk98);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
+
+s32 func_0002B7E4(VideoStateObj *arg0) {
+    func_000296D0(arg0->unk98);
+    return 0;
+}
+
+s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2) {
+    func_0002CFE4(arg0->unk98, arg1, arg2);
+    return 0;
+}
+
+void func_0002B824(void *arg0, s32 arg1, s32 arg2) {
+    func_0002B804(arg0, arg1, arg2);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002B840);
+
+s32 func_0002BBCC(MsvPoolPair *arg0) {
+    MsvPoolQueue *temp_s0;
+    MsvPoolQueue *temp_s0_2;
+    MsvPoolNode *temp_v1;
+    MsvPoolNode *temp_v1_2;
+    MsvPoolNode *var_a0;
+    MsvPoolNode *var_a0_2;
+
+    temp_s0 = &arg0->q0;
+    func_000250D4((VideoStateObj *) temp_s0->mtx);
+    var_a0 = temp_s0->used;
+    if (var_a0 != NULL) {
+        do {
+            temp_v1 = var_a0->next;
+            var_a0->unk08 = 0;
+            var_a0->next = temp_s0->free;
+            temp_s0->free = var_a0;
+            var_a0 = temp_v1;
+        } while (temp_v1 != NULL);
+    }
+    temp_s0->used = NULL;
+    temp_s0_2 = &arg0->q1;
+    func_000250F0((VideoStateObj *) temp_s0->mtx);
+    func_000250D4((VideoStateObj *) temp_s0_2->mtx);
+    var_a0_2 = temp_s0_2->used;
+    if (var_a0_2 != NULL) {
+        do {
+            temp_v1_2 = var_a0_2->next;
+            var_a0_2->unk08 = 0;
+            var_a0_2->next = temp_s0_2->free;
+            temp_s0_2->free = var_a0_2;
+            var_a0_2 = temp_v1_2;
+        } while (temp_v1_2 != NULL);
+    }
+    temp_s0_2->used = NULL;
+    func_000250F0((VideoStateObj *) temp_s0_2->mtx);
+    return 0;
+}
+
+s32 func_0002BC78(VideoStateObj *arg0) {
+    func_00030974(arg0->unk94, arg0->unk98);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002AC6C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002AC8C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002ACAC);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_0002ACC8);
+
+s32 func_0002B054(MsvPoolPair *arg0) {
+    MsvPoolQueue *temp_s0;
+    MsvPoolQueue *temp_s0_2;
+    MsvPoolNode *temp_v1;
+    MsvPoolNode *temp_v1_2;
+    MsvPoolNode *var_a0;
+    MsvPoolNode *var_a0_2;
+
+    temp_s0 = &arg0->q0;
+    func_000250D4((VideoStateObj *) temp_s0->mtx);
+    var_a0 = temp_s0->used;
+    if (var_a0 != NULL) {
+        do {
+            temp_v1 = var_a0->next;
+            var_a0->unk08 = 0;
+            var_a0->next = temp_s0->free;
+            temp_s0->free = var_a0;
+            var_a0 = temp_v1;
+        } while (temp_v1 != NULL);
+    }
+    temp_s0->used = NULL;
+    temp_s0_2 = &arg0->q1;
+    func_000250F0((VideoStateObj *) temp_s0->mtx);
+    func_000250D4((VideoStateObj *) temp_s0_2->mtx);
+    var_a0_2 = temp_s0_2->used;
+    if (var_a0_2 != NULL) {
+        do {
+            temp_v1_2 = var_a0_2->next;
+            var_a0_2->unk08 = 0;
+            var_a0_2->next = temp_s0_2->free;
+            temp_s0_2->free = var_a0_2;
+            var_a0_2 = temp_v1_2;
+        } while (temp_v1_2 != NULL);
+    }
+    temp_s0_2->used = NULL;
+    func_000250F0((VideoStateObj *) temp_s0_2->mtx);
+    return 0;
+}
+
+s32 func_0002B100(VideoStateObj *arg0) {
+    func_00030974(arg0->unk94, arg0->unk98);
+    return 0;
+}
+#endif
 
 #if FW_VERSION == 100
 s32 MsvQueOwner_32F68::Post_00033090() {
@@ -232,7 +431,36 @@ s32 func_00028B6C(MsvPoolPair *arg0) {
     func_000250F0((VideoStateObj *) temp_s0_2->mtx);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00028784(VideoStateObj *arg0) {
+    func_000309A8(arg0->unk94);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
+#endif
+
+#if FW_VERSION == 150
+s32 func_00028784(VideoStateObj *arg0) {
+    func_000309A8(arg0->unk94);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00028784(VideoStateObj *arg0) {
+    func_000309A8(arg0->unk94);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00028C18(Class_00049058 *arg0) {
     func_00030974(arg0->unk90, (s32) arg0->reader);
     return 0;

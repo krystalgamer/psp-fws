@@ -18,9 +18,7 @@ struct N38A70 {
     O38A70 *owner;
 };
 extern "C" void func_00033DBC(N38A70 **, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00038A70(N38A70 *n) {
     N38A70 *self;
     if (n == 0) return 4;
@@ -106,9 +104,7 @@ struct ObjB_2BD00 {
     u8 pad0[0x288];
     Holder2BD00 *holder;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002BD00(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     if (pA == NULL && pB == NULL) {
         return 4;
@@ -266,7 +262,9 @@ extern "C" s32 func_0002BF44(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0002C154(s32 *arg0) {
     if (arg0 == NULL) {
         return 4;
@@ -276,7 +274,10 @@ s32 func_0002C154(s32 *arg0) {
     }
     return func_0002D26C((struct Outer2D26C *) arg0);
 }
+#endif
 
+#if FW_VERSION < 152
+#if FW_VERSION == 100
 s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
     if (arg0 == NULL) {
         return 4;
@@ -286,4 +287,19 @@ s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
     }
     return func_0003A404((void *) arg0, arg1, arg2);
 }
+#else
+s32 func_0002C18C(s32 *arg0) {
+    if (arg0 == NULL) {
+        return 4;
+    }
+    if (*arg0 == 0) {
+        return 4;
+    }
+    return func_0003A404((s32) arg0);
+}
+#endif
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038A70", func_0002C18C);
 #endif

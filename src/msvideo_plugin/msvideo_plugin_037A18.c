@@ -1,8 +1,8 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[150]: -Os */
+/* cflags[150]: -O2 */
 /* cflags[100]: -O2 */
-/* cflags[103]: -Os */
+/* cflags[103]: -O2 */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -66,7 +66,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00037FF8);
 extern "C" s32 func_00038660(s32, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
     u8 buf0[0x60];
     s32 param[9];
@@ -80,7 +80,7 @@ extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
 #endif
 
@@ -263,7 +263,7 @@ s32 func_0003848C(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
 extern "C" s32 func_000384CC(AvcDecoder *decoder, AvcPicture *out) {
     if (decoder == NULL || out == NULL) {
         return 0x80610103;
@@ -275,7 +275,7 @@ extern "C" s32 func_000384CC(AvcDecoder *decoder, AvcPicture *out) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || FW_VERSION == 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000384CC);
 #endif
 
@@ -452,48 +452,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038960);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000389A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A08);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A70);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BD00);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BF44);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002C154);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0002C154(s32 *arg0) {
-    s32 var_v1;
-
-    var_v1 = 4;
-    if (arg0 != NULL) {
-        if (*arg0 != 0) {
-            var_v1 = func_0002D26C((struct Outer2D26C *) arg0);
-        }
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002C18C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0002C18C(s32 *arg0) {
-    s32 var_v1;
-
-    var_v1 = 4;
-    if (arg0 != NULL) {
-        if (*arg0 != 0) {
-            var_v1 = func_0003A404((s32) arg0);
-        }
-    }
-    return var_v1;
-}
 #endif
