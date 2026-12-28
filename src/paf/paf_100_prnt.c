@@ -1,6 +1,7 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
-/* cst[100,150]: unmerged */
+/* compiler[151,152]: 1.7.1 */
+/* cflags[100,150-152]: -O2 */
+/* cst[100,150-152]: unmerged */
 /* printf core, 1.00 only. Its own object, and C: the function only matches with cc1 1.5.1
    (72 words off with cc1plus 1.5.1, 326 with the 1.3.1 compiler of the string functions around it), and it is the
    prnt of the kernel's sysclib. */
@@ -60,10 +61,10 @@ s32 func_00150920(void (*putc)(void *arg, s32 c), void *arg, const char *fmt_arg
         }
 
         flags = 0;
-        prec = -1;
         dprec = 0;
         fprec = 0;
         width = 0;
+        prec = -1;
         sign = 0;
         isfloat = 0;
         fval = 0.0f;
