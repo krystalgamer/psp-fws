@@ -1,6 +1,7 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
-/* cst[100,150]: unmerged */
+/* compiler[151,152]: 1.7.1 */
+/* cflags[100,150-152]: -O2 */
+/* cst[100,150-152]: unmerged */
 /* wide printf core, 1.00 only. Its own object, and C: the function only matches with cc1 1.5.1
    (5 words off with cc1plus 1.5.1, 213 with the 1.3.1 compiler of the string functions around it), and it is the
    narrow printf core with 16 bit characters. */

@@ -1,10 +1,10 @@
 /* lang: c++ */
-/* compiler[100,150]: 1.3.1 */
-/* cflags[100,150]: -O2 */
+/* compiler[100,150-152]: 1.3.1 */
+/* cflags[100,150-152]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_0014ED3C(char *base, s32 size, s32 (*cmp)(const void *, const void *), s32 left, s32 right) {
     void *pivot;
     void *tmp;

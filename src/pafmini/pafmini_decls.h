@@ -10717,7 +10717,7 @@ extern const float D_000DAA90;
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
 s32 func_0009EE28(u8 *, s32 *);
 #endif
-#if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)
+#if FW_VERSION <= 152
 int sceKernelStartThread(int, int, void *);
 #endif
 #if FW_VERSION <= 152
