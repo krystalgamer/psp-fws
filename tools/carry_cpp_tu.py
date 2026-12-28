@@ -714,7 +714,8 @@ def discover_clean_tus(mod, src, dst, min_funcs=1):
         if not cp.exists():
             continue
         ptxt = cp.read_text()
-        if BADFLAG_RE.search(CC.setting(ptxt, src, mod)[1]):
+        hdr = "\n".join(ptxt.splitlines()[:15])
+        if BADFLAG_RE.search(CC.setting(ptxt, src, mod)[1]) or BADFLAG_RE.search(hdr):
             continue
         osrc = Path(f"tmp/build/{src}/src/{mod}/{stem}.c.o")
         if not osrc.exists():
@@ -808,6 +809,7 @@ def carry_one_tu(
     auto_rodata=False,
     allow_rodata_lit=False,
     verify_md5=False,
+    skip_suspect=False,
 ):
     """Carry a clean SRC TU to DST, or widen it in-place if already in config/DST/MOD.yaml.
     Returns count of newly widened ELF functions."""
@@ -828,6 +830,9 @@ def carry_one_tu(
     if not tu_in_dst:
         hdr = "\n".join(tu_txt.splitlines()[:15])
         if BADFLAG_RE.search(hdr):
+            if skip_suspect:
+                print(f"SKIP {tu}: has suspect flag in header (rule 8p)")
+                return 0
             raise SystemExit(f"REFUSING {tu}: has suspect flag in header (rule 8p)")
 
     ssrc = load_elf_funcs(src, mod)
@@ -920,7 +925,8 @@ def carry_one_tu(
             ]
             if not cands:
                 continue
-            best = min(cands, key=lambda h: abs((h[0] - a_s) - med))
+            exact = [h for h in cands if h[1] == fn_s]
+            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
             matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
             used_dst.add(best[1])
             last_ad = best[0]
@@ -953,6 +959,12 @@ def carry_one_tu(
     want_aliases = {}
     bad_funcs = set()
     for fn_s, ad_dst, sz_dst, fn_dst in matched:
+        # Widening C def `fn_s` into dst defines global symbol `fn_s` at `ad_dst`;
+        # skip if dst already has a different symbol named `fn_s` (avoids duplicate
+        # INCLUDE_ASM or linker symbol collision when identical functions shift).
+        if fn_s != fn_dst and (fn_s in sdst or fn_s in elf_syms):
+            bad_funcs.add(fn_s)
+            continue
         ra = rsrc.get(fn_s, {})
         rb = rdst.get(fn_dst, {})
         for idx, (s1, o1, _) in ra.items():
@@ -1442,6 +1454,7 @@ def main():
                     mod, dst, stem, src=src, dry=False, apply=True,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                    skip_suspect=True,
                 )
         if widen_existing:
             c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
@@ -1450,6 +1463,7 @@ def main():
                     mod, dst, stem, src=src, dry=dry, apply=apply,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                    skip_suspect=True,
                 )
         print(f"TOTAL {mod} {src}->{dst}: +{total} ELF funcs")
         return

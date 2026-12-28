@@ -31,7 +31,12 @@ ASMFUNC = re.compile(r'"/" "(\w+)" "\.s\\"\\n" "    \.set reorder')
 
 
 def versions(mod):
-    return sorted(int(p.parent.name) for p in (ROOT / "config").glob(f"*/{mod}.yaml") if p.parent.name.isdigit())
+    return sorted({
+        int(m.group(0))
+        for p in (ROOT / "config").glob(f"*/{mod}.yaml")
+        for m in [re.match(r"^\d+", p.parent.name)]
+        if m
+    })
 
 
 def files(mod):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auto-widen pure `#if FW_VERSION == 100` declaration blocks to `#if FW_VERSION < 201`.
+"""Auto-widen pure `#if FW_VERSION == 100` declaration blocks to `#if FW_VERSION <= 152`.
 
 Usage:
     .venv/bin/python tools/widen_decls.py MOD [VER ...] [--dry-run]
@@ -60,13 +60,13 @@ def find_pure_100_blocks(text):
                 elif depth == 1 and re.match(r"^#\s*(?:else|elif)\b", lj.lstrip()):
                     has_branch = True
             if end_idx is not None and not has_branch:
-                repl = "#if FW_VERSION < 201\n" if m_if else "#if FW_VERSION < 201 && defined(__cplusplus)\n"
+                repl = "#if FW_VERSION <= 152\n" if m_if else "#if FW_VERSION <= 152 && defined(__cplusplus)\n"
                 out.append((i, end_idx, repl))
     return out
 
 
 def widen_pure_100_blocks(text, keep_indices=None):
-    """Replace `#if FW_VERSION == 100` with `#if FW_VERSION < 201` ONLY when the matching
+    """Replace `#if FW_VERSION == 100` with `#if FW_VERSION <= 152` ONLY when the matching
     #endif has no #else/#elif at that nesting depth. Returns (new_text, count)."""
     lines = text.splitlines(True)
     blocks = find_pure_100_blocks(text)
@@ -124,9 +124,12 @@ def build_vers_ok(mod, vers):
 def widen_module_decls(mod, vers=None, dry_run=False):
     """Widen safe `#if FW_VERSION == 100` decls for MOD across pre-2.00 versions.
     Returns (header_blocks_widened, tu_decls_widened)."""
-    all_vers = sorted(
-        int(p.parent.name) for p in (ROOT / "config").glob(f"*/{mod}.yaml") if p.parent.name.isdigit()
-    )
+    all_vers = sorted({
+        int(m.group(0))
+        for p in (ROOT / "config").glob(f"*/{mod}.yaml")
+        for m in [re.match(r"^\d+", p.parent.name)]
+        if m
+    })
     if not vers:
         vers = [v for v in all_vers if v < 200]
     pre200 = {v for v in all_vers if v < 200}
