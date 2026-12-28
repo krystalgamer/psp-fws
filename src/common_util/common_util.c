@@ -534,7 +534,128 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB54);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfInitRegistry);
 
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfUpdateRegistry);
+int vshRegSysconfUpdateRegistry(int ver) {
+    SceRegParam reg;
+    u32 h;
+    u32 cat;
+    u32 ktype;
+    u32 ksize;
+    u32 curVer = 0;
+    s32 r;
+
+    sce_paf_private_memset(&reg, 0, sizeof(SceRegParam));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_0000AB54);
+    reg.namelen = sce_paf_private_strlen(D_0000AB54);
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 2, &h);
+    if (r != 0) {
+        return r;
+    }
+    if (ver != 1) {
+        r = sceRegOpenCategory(h, D_0000A470, 2, &cat);
+        const char *verKey = D_0000A790;
+        if (r != 0) {
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        r = sceRegGetKeyInfoByName(cat, verKey, &ktype, &ksize);
+        if (r != 0) {
+            sceRegCloseCategory(cat);
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        if (ktype != 2) {
+            goto bad;
+        }
+        if (ksize == 4) {
+            r = sceRegGetKeyValueByName(cat, verKey, &curVer, 4);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            sceRegCloseCategory(cat);
+            if (curVer == 1) {
+                goto done;
+            }
+            if (curVer == 0) {
+                const char *k1 = D_0000B580;
+                u32 val0 = 0;
+                r = sceRegOpenCategory(h, D_0000A76C, 2, &cat);
+                if (r != 0) {
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegCreateKey(cat, k1, 2, 4);
+                if (r != 0 && r != (s32)0x80082728) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegSetKeyValue(cat, k1, &val0, 4);
+                if (r != 0) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                sceRegFlushCategory(cat);
+                sceRegCloseCategory(cat);
+
+                const char *k2 = D_0000B274;
+                u32 val1 = 0;
+                r = sceRegOpenCategory(h, D_0000A4B4, 2, &cat);
+                if (r != 0) {
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegCreateKey(cat, k2, 2, 4);
+                if (r != 0 && r != (s32)0x80082728) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegSetKeyValue(cat, k2, &val1, 4);
+                if (r != 0) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                sceRegFlushCategory(cat);
+                sceRegCloseCategory(cat);
+                curVer++;
+            }
+            if (curVer != 1) {
+                sceRegCloseRegistry(h);
+                return (int)0x80108402;
+            }
+            r = sceRegOpenCategory(h, D_0000A470, 2, &cat);
+            const char *verKey2 = D_0000A790;
+            if (r != 0) {
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            r = sceRegSetKeyValue(cat, verKey2, &curVer, 4);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            sceRegFlushCategory(cat);
+            sceRegCloseCategory(cat);
+            sceRegFlushRegistry(h);
+        } else {
+bad:
+            sceRegCloseCategory(cat);
+            sceRegCloseRegistry(h);
+            return (int)0x80108401;
+        }
+    }
+done:
+    sceRegCloseRegistry(h);
+    return 0;
+}
 
 int vshRegSysconfOpenRegistry(SceRegParam *reg, u32 *h) {
     int r;
