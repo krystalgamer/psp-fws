@@ -85,14 +85,4 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D58);
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D70);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D88);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060DB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060DD4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060DF8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060E20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060E48);
 #endif
