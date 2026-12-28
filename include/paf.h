@@ -1097,7 +1097,7 @@ public:
         float unk8;
         float unkC;
     };
-#if FW_VERSION == 100 || defined(PAF_OWN_MSGBOX_100)
+#if FW_VERSION == 100
     struct MsgBoxCfg {
         u8 pad0[0x1C];
         float unk1C;

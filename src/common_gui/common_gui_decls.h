@@ -85,7 +85,7 @@ public:
 
     u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* this module's template instances (common_gui_00164C) */
 template <> MiconRCPtr<MovieResource>::MiconRCPtr(MovieResource *p);
 template <> MiconRCPtr<MusicResource>::MiconRCPtr(MusicResource *p);
@@ -118,7 +118,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* this module's SurfaceRCPtr<Surface> template instances (defined in common_gui_000438/0016E8) */
 extern "C++" {
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
@@ -523,7 +523,7 @@ s32 func_000005CC(s32);
 void func_0000061C(void);
 void func_0000063C(void);
 void func_000006DC(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<paf::Surface> *o);
 #else
 void func_00000888(void **arg0, void **arg1);
@@ -553,7 +553,7 @@ void func_000018B0(vsh::ContentInfo *info);
 void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
 #endif
 void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, paf::View *view);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION <= 152 && defined(__cplusplus)
 void func_00002988(paf::PhWidget *w, paf::PhEvent *e, paf::View *view);
 #endif
 void func_00002C7C(s32 initialize, s32 priority);

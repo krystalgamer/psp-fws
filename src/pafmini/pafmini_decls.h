@@ -7334,11 +7334,7 @@ s32 func_0003330C(struct PafResBytes *arg0);
 s32 func_000333F8(u8 *p, u8 **out);
 s32 func_00033440(u8 *p, u8 **out);
 s32 func_00033488(struct PafResBytes *arg0);
-#if FW_VERSION == 100
 u8 *func_000334B8(s32);
-#else
-s32 func_000334B8(s32);
-#endif
 s32 func_00033500(char *p, u32 *out);
 s32 func_00033554(char *p, u32 *out);
 s32 func_000337A4(void);
@@ -7369,7 +7365,7 @@ s32 func_00035168(struct Vec_35168 *, s32);
 s32 func_000355B0(void *arg0);
 s32 func_0003562C(void *arg0);
 s32 func_00035DC0(void *arg0, void *arg1);
-s32 func_00035DCC(s32, s32, s32, s32, s32);
+s32 func_00035DCC(s32, s32, u8 *, s32, s32);
 s32 func_00036B30(void *arg0, s32 *arg1);
 s32 func_00036B80(void *arg0, s32 *arg1);
 s32 func_00036CA8(void);

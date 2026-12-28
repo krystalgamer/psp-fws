@@ -1,12 +1,12 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_000333F8(u8 *p, u8 **out) {
     u32 x = p[0x1D], y = p[0x1C], z = p[0x1E], w = p[0x1F];
     u32 o = w << 24 | (z << 16 | (x << 8 | y));
@@ -22,13 +22,20 @@ s32 func_00033440(u8 *p, u8 **out) {
     *out = 0;
     return -0x75;
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_00033EEC);
+#endif
+
+#if FW_VERSION < 151
 s32 func_00033488(struct PafResBytes *arg0) {
     return ((arg0->bF << 0x18) | ((arg0->bE << 0x10) | ((arg0->bD << 8) | arg0->bC))) != 0;
 }
 
 struct Hdr334B8 { u8 pad[0x30]; u8 b0, b1, b2, b3; };
 struct S334B8 { u8 pad[0xC]; u8 *base; };
+
 u8 *func_000334B8(s32 arg0) {
     u8 *base = ((S334B8 *) arg0)->base;
     Hdr334B8 *h = (Hdr334B8 *) (base + 0x10);
@@ -67,7 +74,6 @@ s32 func_00033554(char *p, u32 *out) {
     return 0;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_000335A8(void *a0, s32 a1, void **out_ptr, u32 *out_len) {
     u8 *tbl;
     s32 err;
@@ -93,11 +99,7 @@ fail:
     *out_len = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_000335A8);
-#endif
 
-#if FW_VERSION == 100
 extern "C" {
 s32 func_00010084(void *, u16, void *);
 u8 *func_00034E18(void *, u32);
@@ -118,7 +120,9 @@ struct __attribute__((packed)) Val3366C {
     u32 len;
     u32 data_off;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003366C(void *a0, s32 a1, const char *a2, u16 *out_type, u8 **out_data, u32 *out_len) {
     Tbl3366C *tbl;
     Ent3366C *ent;
@@ -161,7 +165,4 @@ fail:
     *out_type = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_0003366C);
-#endif
 #endif

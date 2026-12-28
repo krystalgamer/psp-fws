@@ -3,7 +3,6 @@
 /* lang: c++ */
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
-#define PAF_USE_100_DECLS
 #include "paf_decls.h"
 
 #if FW_VERSION == 100

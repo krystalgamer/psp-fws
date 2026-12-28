@@ -5,8 +5,6 @@
 /* lang: c++ */
 #define PAF_PHEVENT_ARRAY_PARAMS
 #define PAF_PHTIMER_FIELDS
-#define PAF_OWN_MSGBOX_100
-#define PAF_USE_100_DECLS
 #include "common.h"
 #define PAF_OWN_func_000CC8B0
 #include "paf_decls.h"

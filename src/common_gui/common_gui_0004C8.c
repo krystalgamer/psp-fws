@@ -1,9 +1,10 @@
 /* cflags: -Os */
+/* cflags[100,102,103,150,152]: -Os */
 /* lang: c++ */
 #include "common.h"
 #include "common_gui_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void vsh::BusyIcon_Inc() {
     paf::View *temp_v0;
     CgIfaceOps *temp_v0_2;
@@ -29,11 +30,12 @@ void vsh::BusyIcon_Dec() {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003250);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003260);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003264);
-
 #endif

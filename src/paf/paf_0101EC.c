@@ -5,7 +5,6 @@
 #include "common.h"
 #define PAF_OWN_func_00010420
 #define PAF_OWN_func_0001071C
-#define PAF_USE_100_DECLS
 #include "paf_decls.h"
 
 #if FW_VERSION == 100

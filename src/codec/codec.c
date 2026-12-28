@@ -709,7 +709,32 @@ s32 sceCodec_driver_4515AE04(u32 arg0) {
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_4515AE04);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceCodecSelectVolumeTable(s32 table) {
+    s32 vol;
+    s32 ret;
+
+    if (table != 0) {
+        if (table != 1)
+            return 0x80000102;
+        D_00001280.unk5D = 2;
+    } else {
+        D_00001280.unk5D = 0;
+    }
+    vol = D_00001280.unk5C;
+    if ((u32)vol < 31) {
+        ret = sceCodecSetHeadphoneVolume(-D_00001320[D_00001280.unk5D][vol]);
+        if (ret >= 0) {
+            ret = sceCodecSetSpeakerVolume(-D_00001320[1][vol]);
+            if (ret >= 0)
+                D_00001280.unk5C = vol;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/codec", sceCodecSelectVolumeTable);
 #endif
 

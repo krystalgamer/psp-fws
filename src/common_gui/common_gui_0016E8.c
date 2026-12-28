@@ -10,7 +10,7 @@
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh13MessageDialog20ResetDialogCloseTimeEv);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -46,7 +46,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006000);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_614630E6);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* checked downcast; the widget expression is evaluated three times */
 #define WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : 0)
 
@@ -55,6 +55,9 @@ static inline paf::PhMenuList *FindMenuList(const char *name) {
 }
 
 /* vsh::OptionMenu::Open (name from its messages; the exported C++ name is not known) */
+#endif
+
+#if FW_VERSION == 100
 extern "C" void sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *base, int type,
                                          const char *list1, const char *list2) {
     bool hd = paf::Framework::Instance()->unk90 != 0;
@@ -143,9 +146,7 @@ extern "C" void sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, cons
         sce_paf_private_printf("OptionMenu::Open\tbase '%s' not found\n", base);
     }
 }
-#endif
-
-#if FW_VERSION != 100
+#else
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003438);
 #endif
 
@@ -157,24 +158,18 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_CBD3BD66);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_F4D1E387);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00006080);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000608C);
 #endif
-#endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003454);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000060C8);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -183,7 +178,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000687C);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006994);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #if FW_VERSION == 100
 // symbol: _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_
 void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next) {
@@ -202,12 +196,14 @@ void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next)
         D_00003934->SetTimeout(10, 0.0f, func_0000295C, view);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_);
 #endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 // symbol: _ZN3vsh10OptionMenu8SetAlphaEf
-
 void vsh::OptionMenu::SetAlpha(float alpha) {
     if (D_00003934 != 0) {
 #if FW_VERSION == 100
@@ -222,10 +218,8 @@ void vsh::OptionMenu::SetAlpha(float alpha) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000614C);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -250,19 +244,15 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000035E8);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000036A8);
 #endif
 
-#if FW_VERSION != 100 && FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003768);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003798);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000379C);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A0);
 #endif
 
@@ -290,11 +280,9 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003900_v301);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003900_v300);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A4);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A8);
 #endif
 
@@ -302,7 +290,7 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037A8);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000390C);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000037AC);
 #endif
 
@@ -347,30 +335,18 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4V
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu8SetAlphaEf);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A0);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A4);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A8);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061AC);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B0);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B4);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -385,7 +361,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006C44);
 
 #if FW_VERSION == 100
 // symbol: _ZN3vsh10OptionMenu4ShowEv
-
 void vsh::OptionMenu::Show() {
     paf::View *sys;
     CgSysIface *iface;
@@ -408,7 +383,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4ShowEv);
 
 #if FW_VERSION == 100
 // symbol: _ZN3vsh10OptionMenu4HideEv
-
 void vsh::OptionMenu::Hide() {
     paf::View *sys;
     CgSysIface *iface;
@@ -453,7 +427,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
 
 #if FW_VERSION == 100
 // symbol: _ZN3vsh10OptionMenu10SetItemNumEi
-
 void vsh::OptionMenu::SetItemNum(int n) {
     bool hd = paf::Framework::Instance()->unk90 != 0;
 
@@ -582,10 +555,9 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu18SetTheme_Colo
 
 #if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
-
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002C7C);
 #endif
 
@@ -595,7 +567,6 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007FB8);
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
-
 #endif
 
 #if FW_VERSION == 100
