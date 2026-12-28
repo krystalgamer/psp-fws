@@ -1313,38 +1313,74 @@ def carry_one_tu(
         tu_path.write_text(out_txt)
         print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
 
-    # Emit vtables.MOD.ld aliases (or rename plain C func_XXXX pairs with --rename)
-    rename_specs = []
-    fn_aliases = []
-    for fn_s, _, _, fn_dst in good_matched:
-        if fn_s in widened_elfs and fn_s != fn_dst and fn_dst not in existing_vt:
-            if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
-                rename_specs.append(f"{dst}:{fn_dst}={fn_s}")
-            else:
-                fn_aliases.append(f"{fn_dst} = {fn_s};")
-
-    # Only include rel_aliases referenced by actually-widened functions
-    used_rel_syms = {s1 for fn_s in widened_elfs for s1, _, _ in rsrc.get(fn_s, {}).values()}
-    kept_rel_aliases = [
-        a for a in rel_aliases
-        if a.split("=", 1)[0].strip() in used_rel_syms and a.split("=", 1)[0].strip() not in widened_elfs
-    ]
     orig_vt_txt = vt_txt if vt_p.exists() else None
-    all_new_vt = kept_rel_aliases + fn_aliases
-    new_vt_txt, n_added, n_removed = update_vtables_ld(vt_txt, all_new_vt, widened_elfs)
-    if n_added or n_removed:
-        vt_p.write_text(new_vt_txt)
-        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
+
+    def write_vt_for(elfs_set):
+        fn_al = []
+        ren_sp = []
+        for fn_s, _, _, fn_dst in good_matched:
+            if fn_s in elfs_set and fn_s != fn_dst and fn_dst not in existing_vt:
+                if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
+                    ren_sp.append(f"{dst}:{fn_dst}={fn_s}")
+                else:
+                    fn_al.append(f"{fn_dst} = {fn_s};")
+        used_rels = {s1 for fn_s in elfs_set for s1, _, _ in rsrc.get(fn_s, {}).values()}
+        kept_rels = [
+            a for a in rel_aliases
+            if a.split("=", 1)[0].strip() in used_rels and a.split("=", 1)[0].strip() not in elfs_set
+        ]
+        new_vt, na, nr = update_vtables_ld(vt_txt, kept_rels + fn_al, elfs_set)
+        if na or nr:
+            vt_p.write_text(new_vt)
+        elif orig_vt_txt is not None:
+            vt_p.write_text(orig_vt_txt)
+        elif vt_p.exists():
+            vt_p.unlink()
+        return na, nr, ren_sp
+
+    n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
     if tu_in_dst and (allow_rodata_lit or verify_md5):
         if not build_mod_ok(mod, dst):
-            tu_path.write_text(tu_txt)
-            if orig_vt_txt is not None:
-                vt_p.write_text(orig_vt_txt)
-            elif vt_p.exists() and (n_added or n_removed):
-                vt_p.unlink()
-            compile_tu_obj(mod, dst, tu_path)
-            print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
-            return 0
+            def bisect_md5(sub):
+                if not sub:
+                    return []
+                sub_elfs = {fn for _, elfs in sub for fn in elfs}
+                tu_path.write_text(render_with_subset(sub))
+                write_vt_for(sub_elfs)
+                if build_mod_ok(mod, dst):
+                    return sub
+                if len(sub) == 1:
+                    return []
+                mid = len(sub) // 2
+                left = bisect_md5(sub[:mid])
+                right = bisect_md5(sub[mid:])
+                comb = left + right
+                if left and right:
+                    comb_elfs = {fn for _, elfs in comb for fn in elfs}
+                    tu_path.write_text(render_with_subset(comb))
+                    write_vt_for(comb_elfs)
+                    if build_mod_ok(mod, dst):
+                        return comb
+                    return left if len(left) >= len(right) else right
+                return comb
+
+            kept = bisect_md5(kept) if len(kept) > 1 else []
+            if not kept:
+                tu_path.write_text(tu_txt)
+                if orig_vt_txt is not None:
+                    vt_p.write_text(orig_vt_txt)
+                elif vt_p.exists() and (n_added or n_removed):
+                    vt_p.unlink()
+                compile_tu_obj(mod, dst, tu_path)
+                print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
+                return 0
+            widened_elfs = {fn for _, elfs in kept for fn in elfs}
+            widened_c = len(widened_elfs)
+            tu_path.write_text(render_with_subset(kept))
+            n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
+            build_mod_ok(mod, dst)
+    if n_added or n_removed:
+        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
     if rename_specs:
         subprocess.run([sys.executable, "tools/rename_sym.py", mod, "--scoped", *rename_specs], check=False)
     if tu_in_dst:

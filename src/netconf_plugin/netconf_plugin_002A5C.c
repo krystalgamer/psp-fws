@@ -10,7 +10,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_00002A5C {
     RbNode_00002A5C *parent;
     RbNode_00002A5C *left;
@@ -25,6 +25,9 @@ struct RbTree_00002A5C {
 };
 
 // symbol: func_00002A5C
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00002A5C(RbTree_00002A5C *tree, RbNode_00002A5C *x) {
     RbNode_00002A5C *xl = x->left;
     x->color = 1;

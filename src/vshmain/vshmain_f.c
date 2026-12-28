@@ -10,7 +10,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -18,7 +18,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -26,13 +26,15 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* (the callers' prototype differs: its callbacks are other types) */
+#endif
 
+#if FW_VERSION == 100
 s32 func_00023EF0(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
     s32 ret;
 
@@ -516,10 +518,14 @@ s32 func_00014F74(s32 count, s32 status, void *arg) {
 void func_0001505C(s32 arg0) {
     sceIoClose(arg0);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" const char D_0002BA80[];
 extern "C" const char D_0002BA9C[];
+#endif
 
+#if FW_VERSION == 100
 s32 func_00015078(void) {
     SceIoStat st;
     u32 flags;
@@ -693,7 +699,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001C558);
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA80);
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA9C);
+#endif
 
+#if FW_VERSION < 201
 extern const char D_0002BA80[];
 
 /* a scope guard: calls fn(arg) when destroyed */
@@ -709,7 +717,9 @@ public:
     void (*fn)(void *arg);
     void *arg;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_00024910(void) {
     s32 fd;
     s32 ret;

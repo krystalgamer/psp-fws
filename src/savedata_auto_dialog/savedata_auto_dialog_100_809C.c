@@ -655,10 +655,12 @@ s32 func_00008E48(SuStateObj *arg0, u32 arg1) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDE0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace paf { void Sleep(int); }
 extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00008E80(SuStateObj *obj) {
     u32 t0[2];
     u32 t1[2];
@@ -1487,7 +1489,7 @@ void func_0000A3D4(SuJobCtx *arg0, paf::PhWidget *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct StrTmp_A434 {
     Str_00003AAC s;
     u8 pad8[8];
@@ -1527,7 +1529,9 @@ struct Ctx_A434 {
     u8 pad20[0xC];
     void *f2C;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) {
     St_A434 *st = ctx->st;
     Ent_A434 &e = st->arr.back();
@@ -1858,7 +1862,7 @@ void func_0000AD70(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SdEntryB084 {
     s32 job;
     s32 state;
@@ -1921,7 +1925,9 @@ public:
 };
 
 /* wait until every job of the last list is finished (state 0, 3 or 4), dropping the finished ones */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000AD8C(SdMgrB084 *mgr, s32 job) {
     s32 last = mgr->vec.count - 1;
     if (last < 0) {

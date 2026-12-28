@@ -10,7 +10,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -18,7 +18,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -26,7 +26,7 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
@@ -99,7 +99,7 @@ s32 func_00022CF8(void) {
 INCLUDE_ASM("nonmatchings/vshmain_e", func_00022CF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VmAdhocctlProduct {
     s32 type;
     char name[9];
@@ -107,7 +107,9 @@ struct VmAdhocctlProduct {
 };
 extern "C" VmAdhocctlProduct D_0001AA50;
 extern "C" s32 sceNetAdhocctlInit(s32, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00022E48(const char *product) {
     s32 ret = 0;
 
@@ -499,9 +501,7 @@ s32 func_000233B8(s32 n) {
 
     return r > 0 ? 4 - r : 0;
 }
-#endif
 
-#if FW_VERSION == 100
 struct BmpHeader {
     u16 bfType;
     u32 bfSize;
@@ -524,7 +524,9 @@ struct BmpHeader {
 extern "C" void *sce_paf_private_fopen(const char *, const char *);
 extern "C" u32 sce_paf_private_fwrite(const void *, u32, u32, void *);
 extern "C" s32 sce_paf_private_fclose(void *);
+#endif
 
+#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_000233F4(s32 path, s32 width, s32 height, const u8 *src) {
     void *fp = sce_paf_private_fopen((const char *) path, "wb");
     if (fp == 0) {
@@ -575,7 +577,7 @@ s32 func_000233F4(s32 path, s32 width, s32 height, const u8 *src) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/vshmain_e", func_000233F4);
 #endif
 

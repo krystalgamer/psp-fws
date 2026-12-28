@@ -145,7 +145,7 @@ void func_00000290(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000290);
 #endif
 
@@ -449,7 +449,13 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB8);
 
 #if FW_VERSION < 150
 // symbol: func_00000320
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000290);
+#endif
+
+#if FW_VERSION < 150
 void func_00000320(paf::PhWidget *w) {
     paf::View *sys;
     const wchar_t *cancel;
@@ -956,7 +962,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000005AC);
 
 #if FW_VERSION == 100
 // symbol: func_000003D4
-
 void func_000003D4(s32 arg) {
     UpdApp *app = func_00005364();
     paf::PhWidget *w;
@@ -1035,21 +1040,12 @@ void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000AB4);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000071C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000694);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000748);
 #endif
 
 #if FW_VERSION == 100
 // symbol: func_000006B8
-
 void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     UpdMsInfo info;
     s32 inserted;
@@ -1113,22 +1109,34 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000080A0);
 void func_00000EE8(paf::PhWidget *w) {
     w->SetInterval(2, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000214C, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000958);
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000984);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000694);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
+#endif
+
 #if FW_VERSION < 103
 void func_000008A4(void) {
     func_000028A8((s32) &func_00002870);
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_0000071C);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000958);
 #endif
 
 #if FW_VERSION < 282
@@ -1145,7 +1153,6 @@ void func_00000FF4(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00001018
-
 void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (!((e->unk8 >> 8) & 0x80)) {
         UpdApp *app = func_00005364();
@@ -1157,13 +1164,17 @@ void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         main->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008A4, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001018);
 #endif
 
 #if FW_VERSION < 103
 // symbol: func_000010B0
+#endif
 
+#if FW_VERSION >= 102
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001018);
+#endif
+
+#if FW_VERSION < 103
 void func_000010B0(paf::PhWidget *w) {
     UpdApp *app = func_00005364();
     paf::PhWidget *status;
@@ -1199,7 +1210,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 
 #if FW_VERSION == 100
 // symbol: func_00000A78
-
 void func_00000A78(paf::PhWidget *w) {
     u16 buf[8];
     u32 c0, c1, c2, c3;
@@ -1233,7 +1243,6 @@ void func_00000A78(paf::PhWidget *w) {
 }
 
 // symbol: func_00000C3C
-
 void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if ((e->unk8 >> 8) & 0x80) {
         return;
@@ -1328,7 +1337,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001290);
 
 #if FW_VERSION == 100
 // symbol: func_00000F94
-
 s32 func_00000F94(void) {
     char buf[0x100];
     s32 ver;
@@ -1358,13 +1366,8 @@ s32 func_00000F94(void) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000F94);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001164);
-#endif
-
 #if FW_VERSION == 100
 // symbol: func_00001040
-
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err) {
     UpdApp *app;
     s32 type = 0;
@@ -1417,10 +1420,6 @@ void func_00001040(s32 a0, s32 a1, s32 a2, s32 err) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001040);
-#endif
-
 #if FW_VERSION >= 350
 void func_00001714(void) {
     func_00005364()->unk40 = 1;
@@ -1441,6 +1440,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000175C);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001940);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001040);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001164);
+#endif
+
 #if FW_VERSION < 201
 s32 func_00001B1C(void) {
     paf::View *view = func_00005364()->unk0;
@@ -1453,13 +1460,8 @@ s32 func_00001B1C(void) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001B1C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001398);
-#endif
-
 #if FW_VERSION == 100
 // symbol: func_00001210
-
 s32 func_00001210(void *arg) {
     u8 buf[0x2800];
     s32 info;
@@ -1593,10 +1595,6 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000079E4);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A0C);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001210);
-#endif
-
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001BEC);
 
@@ -1681,6 +1679,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001784);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000014C4);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001210);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001398);
+#endif
+
 #if FW_VERSION < 201
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
@@ -1699,7 +1705,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 
 #if FW_VERSION == 100
 // symbol: func_0000142C
-
 void func_0000142C(paf::PhProgress *obj, paf::PhWidget *text) {
     u16 buf[4];
     UpdApp *app;
@@ -1868,7 +1873,6 @@ void func_0000214C(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_000016A4
-
 void func_000016A4(s32 mode) {
     UpdApp *app;
     const char *page;
@@ -2121,14 +2125,6 @@ void func_000018C0(paf::View *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001B28);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001810);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00001C64(paf::View *arg0) {
     UpdIface *temp_v0;
@@ -2230,13 +2226,14 @@ void func_00002B24(s32 arg0, s32 *result) {
         break;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
 #endif
 
 #if FW_VERSION == 100
 // symbol: func_000019CC
-
 void func_000019CC(const char *msg, s32 err, s32 flag) {
     UpdApp *app;
     paf::View *view;
@@ -2276,7 +2273,7 @@ void func_000019CC(const char *msg, s32 err, s32 flag) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
 #endif
 
@@ -2286,7 +2283,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 
 #if FW_VERSION == 100
 // symbol: func_00002D84
-
 void func_00002D84(void) {
     UpdApp *app = func_00005364();
     const char *page = 0;
@@ -2394,11 +2390,13 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00005800);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005828);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005850);
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001FC0);
@@ -2425,6 +2423,40 @@ void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         }
     }
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001810);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001B28);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FC0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FCC);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FE0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FF0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002004);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2454,7 +2486,6 @@ void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_00001DE0
-
 void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (*(u8 *)&e->unk8 == 5) {
         func_00000AB4(w, e, arg);
@@ -2525,7 +2556,7 @@ void func_00001E14(s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001E14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00002128(void) {
     paf::View *sys;
 
@@ -2545,7 +2576,7 @@ void func_00002128(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002128);
 #endif
 
@@ -2598,19 +2629,15 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002404);
 void func_0000244C(void) {
     sce_paf_private_malloc();
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000244C);
-#endif
-
-#if FW_VERSION == 102
 void func_00002468(void) {
     sce_paf_private_free();
 }
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_0000244C);
+
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
 
 void func_000027C8(paf::PhHandler *arg0) {

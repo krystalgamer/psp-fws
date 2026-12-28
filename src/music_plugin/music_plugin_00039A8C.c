@@ -564,7 +564,13 @@ extern "C" void *func_0003ABD8(u8 *, s32);
 extern "C" void *func_0003AEB0(u8 *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_00039DD0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003C528);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003A9E8(a0, a1);
@@ -586,14 +592,6 @@ extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
 #if FW_VERSION < 201
 extern "C" void func_00031E7C(void *, s64);
 extern "C" void func_000322B4(void *, s32);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_00039DD0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003C528);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003A8FC);
 #endif
 
 #if FW_VERSION < 150
@@ -702,7 +700,7 @@ struct Track3ABD8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void *Track3ABD8::Method_3ABD8(s32 type) {
     if (this->dur84 < 0) {
         return 0;
@@ -715,13 +713,9 @@ void *Track3ABD8::Method_3ABD8(s32 type) {
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003DB18);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AB78);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ABD8);
-#endif
 
-#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003DCEC);
 #endif
 
@@ -830,7 +824,7 @@ struct Obj3AF1C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Obj3AF1C::Method_3AF1C() {
     const char *path = this->path10;
     if (path == 0) {
@@ -900,8 +894,6 @@ extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AF1C);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B014);
 #endif
 

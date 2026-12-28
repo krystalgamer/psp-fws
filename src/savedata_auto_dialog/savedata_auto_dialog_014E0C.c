@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SfoCtx14E0C {
     void *data;
     u32 size;
@@ -25,7 +25,9 @@ struct SfoCtx14E0C {
 };
 
 extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
     u8 buf0[0x80];
     u8 buf1[0x80];
@@ -130,7 +132,7 @@ void func_0000AC74(u8 *flags, u8 bits) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_000150EC(struct SfoCtx14E0C *obj) {
     u8 buf[0x80];
     void *ptr;
@@ -179,7 +181,7 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000150EC);
 #endif
 
@@ -236,7 +238,7 @@ s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_0000AF6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00015394(void *sfo) {
     char buf[0x20];
     void *val;
@@ -277,7 +279,7 @@ s32 func_00015394(void *sfo) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015394);
 #endif
 
@@ -321,11 +323,11 @@ s32 func_000155B0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000155C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SdReadObj {
     void *m0;
     s32 m4;
@@ -348,7 +350,9 @@ extern "C" s32 func_00012CCC(SdReadObj *, const char *, void *);
 extern "C" s32 sceSdCreateList(void *, s32, s32, void *, s32);
 extern "C" s32 sceSdCleanList(void *);
 extern "C" s32 func_000158B8(s32, u8 *, u32, void *, void *, s32 (*)(void *, f32), void *);
+#endif
 
+#if FW_VERSION == 100
 s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
     SdReadObj *self = this;
     s32 fd = -1;
@@ -417,13 +421,17 @@ s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s3
     sceIoClose(fd);
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 struct SdBufEnt {
     void *ptr;
     u16 size;
     u16 pad;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000158B8(s32 fd, u8 *dst, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016010();
     if (bufId < 0) {
@@ -484,28 +492,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015A90);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015A90);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
 extern "C" s32 func_00015EC0(struct SfoCtx14E0C *a0, const char *entry);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000155C4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
+#endif
+
+#if FW_VERSION < 150
 s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
     SdReadObj *self = this;
     char path[0x100];
@@ -581,7 +579,9 @@ close_ret:
     sceIoClose(fd);
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016010();
     if (bufId < 0) {
@@ -639,31 +639,21 @@ err_2003:
 }
 #endif
 
-#if FW_VERSION == 152
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 SfoCtx14E0C::Method_15EC0(const char *entry) {
     char table[99][0x20];
     u32 outSz;
@@ -742,27 +732,15 @@ s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000071C4);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000071C4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016CE4);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016CE4);
 #endif
 
@@ -855,17 +833,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00007448);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00007448);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Param163DC {
     s32 w0, w4, w8;
     const char *path;
@@ -883,7 +851,13 @@ struct BufEnt163DC {
 extern "C" const char D_0001AFEC[];
 extern "C" const char D_0001AF84[];
 extern "C" const char D_0001AF90[];
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
+#endif
+
+#if FW_VERSION < 150
 extern "C" s32 func_000163DC(const char *dir, Param163DC *param, s32 idx) {
     if (param == 0) return (s32)0x80084002;
     if (param->path == 0) return (s32)0x8008400D;
@@ -937,6 +911,6 @@ done:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000163DC);
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00007448);
 #endif

@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -20,7 +20,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -28,7 +28,7 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
@@ -181,7 +181,9 @@ store:
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 struct MpObjECAC {
     void *vtable;
     s32 refCount;
@@ -196,7 +198,9 @@ struct MpObjECAC {
         }
     }
 };
+#endif
 
+#if FW_VERSION == 100
 s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     SceIoStat st;
     switch (kind) {
@@ -936,14 +940,18 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABD0);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
+#endif
 
+#if FW_VERSION < 201
 struct VInfoFA40;
 extern "C" void func_0000FA40(paf::PhInfoList *);
 extern "C" void func_0000FB94(paf::PhWidget *list);
 extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
 
 extern const float D_0002AC64;
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0001DB84(paf::PhWidget *w) {
     w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
@@ -1191,7 +1199,7 @@ void func_0000FA0C(void) {
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_0002AC2C[];
 extern "C" s32 func_0001692C(void *);
 extern "C" s32 func_00016AC4(void *);
@@ -1209,7 +1217,9 @@ struct VInfoFA40 {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void vfuncB0(Str_0000F020 *, s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000FA40(paf::PhInfoList *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
@@ -1233,7 +1243,7 @@ INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA40);
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011910);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace paf {
 Str_0000F020 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
@@ -1242,7 +1252,9 @@ extern const char D_0002AC54[];
 }
 static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
 static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000FB94(paf::PhWidget *list) {
     {
         Str_0000F020 s(D_0003089C->unkBC->unk28());

@@ -8,6 +8,7 @@
 INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C68);
 
 // symbol: func_000058D8
+
 s32 func_000058D8(UpdApp *app) {
     char name[0x100];
 
@@ -88,14 +89,17 @@ s32 func_00004010(void) {
     }
     return var_v1;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 s32 func_000061EC(VStr *s, const char *needle, s32 pos, s32 n);
 char *sce_paf_private_strncat(char *dst, const char *src, s32 n);
 s32 sceIoMkdir(const char *path, s32 mode);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00005E1C(UpdApp *unused, const char *path) {
     sce_paf_private_printf("create Dir in dist = %s\n", path);
     VStr s(path);
@@ -118,9 +122,6 @@ extern "C" s32 func_00005E1C(UpdApp *unused, const char *path) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005E1C);
-#endif
 
 void func_00004184(void) {
     paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
@@ -131,6 +132,7 @@ void func_00004184(void) {
 }
 
 // symbol: func_00005F34
+
 void func_00005F34(UpdApp *app, char *name) {
     bool renamed = false;
 
@@ -197,6 +199,7 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 // symbol: func_000061EC
+
 s32 VStr::Find(const char *s, u32 pos, u32 n) const {
     if (n == 0 && pos <= (u32) len) {
         return pos;
@@ -215,7 +218,9 @@ s32 VStr::Find(const char *s, u32 pos, u32 n) const {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 s32 sceIoGetstat(const char *path, void *st);
 void *sce_paf_private_memalign(u32 align, u32 size);
@@ -229,7 +234,9 @@ struct UpdIoStat {
     s64 st_size;
     u8 pad[0x50];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000045D4(const char *path, char *outRel, s32 *outBuild, s32 *outSub) {
     UpdIoStat st;
     char line[0x100];
