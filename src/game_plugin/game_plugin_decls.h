@@ -1148,6 +1148,8 @@ extern s32 D_00012A60;
 extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
+extern u8 D_000121A9;
+extern u8 D_00012A99;
 extern s32 D_00012A80;
 extern u8 D_00012A98;
 extern s32 D_00012AC8;
@@ -1202,7 +1204,7 @@ static inline void GameHideLabel(paf::PhWidget *w)
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
-M2C_UNK InputDevice_PspPad_Unlock(...);
+void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
 s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
