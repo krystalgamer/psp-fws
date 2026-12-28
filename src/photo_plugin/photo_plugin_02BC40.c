@@ -1199,7 +1199,11 @@ void func_0001A7F0(u8 *obj, s32 v) {
 
 #if FW_VERSION < 201
 struct PhJobVecOwner {
+#if FW_VERSION >= 150
+    u8 pad[0x3C];
+#else
     u8 pad[0x40];
+#endif
     Arr_0001362C vec;
 };
 #endif

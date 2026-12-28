@@ -178,3 +178,4 @@ D_00061828 = D_00065BC0;
 __fixdfsi = func_00059128;
 __floatsidf = func_0005904C;
 __muldf3 = func_00058AB0;
+func_00039210 = func_0003BA84;
