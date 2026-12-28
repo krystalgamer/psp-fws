@@ -699,7 +699,16 @@ s32 func_00006B38(void) {
     return 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00006B40(s32 a0, s32 a1) {
+    if (a1 >= 2) {
+        func_00006AA4(0);
+    }
+    func_00006AA4(1);
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B40);
+#endif
 
 s32 func_00006B78(void) {
     return 0;
@@ -733,7 +742,12 @@ INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000069EC);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000068AC);
+extern "C" void func_000068AC(void) {
+    func_00005E78(1);
+    if (D_00008A10 == 0 && sceUmdActivate(1, &D_00007D28) >= 0) {
+        D_00008A10 = 1;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -755,7 +769,9 @@ void func_00006DF8(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006DF8);
+extern "C" void func_00006DF8(void) {
+    func_00006BB0();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -771,7 +787,15 @@ void func_00005F14(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+extern "C" void func_00005F14(s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 v = 2;
+    if (a3 >= 0) {
+        v = a3;
+    }
+    func_00005E78(v);
+}
+#elif FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005F14);
 #endif
 

@@ -769,7 +769,11 @@ void func_0000113C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" float func_00001314(float x) {
+    return sce_paf_private_sinf(x);
+}
+#elif FW_VERSION >= 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001314);
 #endif
 

@@ -148,6 +148,11 @@ struct SceIoDeviceTable {
 };
 
 extern char D_0000447C[];
+extern char D_00004A9C[];
+extern char D_00004B38[];
+extern SceIoDeviceTable D_00004E10;
+extern SceIoDeviceTable D_00004E20;
+extern SceIoDeviceTable D_00004F10;
 #if FW_VERSION < 150
 extern char s_iofilemgr_c[];
 #define IOFILEMGR_SRC_FILE s_iofilemgr_c
@@ -234,7 +239,7 @@ void func_0000184C(s32 arg0);
 void *func_0000191C(void);
 #endif
 void func_00001968(s32 arg0);
-s32 func_00001990(s32, s32, s32, s32, s32);
+s32 func_00001990(SceUID fd, s32 flags, s32 arg2, s32 arg3, SceIoIob **outIob);
 s32 func_00001B1C(SceIoIob **outIob);
 void func_00001B9C(s32 arg0);
 s32 func_00001BF0(SceIoIob *iob);
@@ -272,7 +277,11 @@ SceIoAlias *lookup_alias_tbl(const char *drive);
 SceIoDeviceList *lookup_device_list(const char *drive);
 void *memset(void *s, s32 c, SceSize n);
 s32 module_bootstart(s32 args, void *argp);
+#if FW_VERSION < 150
 void module_reboot_before(void);
+#else
+s32 module_reboot_before(void);
+#endif
 s32 open_main(SceIoIob *iob);
 SceIoAlias *parse_alias(const char *path);
 char *parsedev(const char *path, SceIoDeviceEntry **dev, s32 *unit);

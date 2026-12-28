@@ -112,7 +112,7 @@ s32 _scePowerSysEventHandler(s32 eventId, char *eventName, void *param, s32 *res
 INCLUDE_ASM("nonmatchings/power", _scePowerSysEventHandler);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 150
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
@@ -128,7 +128,8 @@ static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     return ok;
 }
 
-/* 1.00 returns SCE_ERROR_PRIV_REQUIRED even after registering */
+#if FW_VERSION < 103
+/* 1.00/1.02 returns SCE_ERROR_PRIV_REQUIRED even after registering */
 s32 scePowerRegisterCallback(s32 slot, SceUID cb) {
     SceSysmemUidCB *cbCb;
     s32 intr;
@@ -159,6 +160,41 @@ fail:
     setK1(oldK1);
     return 0x80000023;
 }
+#else
+s32 scePowerRegisterCallback(s32 slot, SceUID cb) {
+    SceSysmemUidCB *cbCb;
+    s32 intr;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (slot < 0) {
+        setK1(oldK1);
+        return 0x80000102;
+    }
+    if (k1IsUserMode() && slot >= 16) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (sceKernelGetThreadmanIdType(cb) != 8) {
+        setK1(oldK1);
+        return 0x80000100;
+    }
+    if (sceKernelGetUIDcontrolBlock(cb, &cbCb) != 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (!isCbAccessible(cbCb)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (g_Power.powerCallbackCBs[slot].cbid < 0) {
+        g_Power.powerCallbackCBs[slot].cbid = cb;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
 #else
 INCLUDE_ASM("nonmatchings/power", scePowerRegisterCallback);
 #endif
@@ -690,7 +726,6 @@ INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100 || FW_VERSION == 102
 s32 _scePowerOffThread(SceSize args, void *argp) {
     u32 outBits;
     u32 timeout;
@@ -742,14 +777,26 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
 #endif
         if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
             g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
+#if FW_VERSION >= 150
+            func_00000CF4(0);
+#else
             _scePowerSuspendOperation(0);
+#endif
         } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
             if (g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+#if FW_VERSION >= 150
+                func_00000CF4(2);
+#else
                 _scePowerSuspendOperation(2);
+#endif
             } else {
+#if FW_VERSION >= 150
+                func_00000CF4(1);
+#else
                 _scePowerSuspendOperation(1);
+#endif
             }
             g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
             g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
@@ -762,17 +809,14 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
 #endif
         sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x20000);
         sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
-#if FW_VERSION >= 102
+#if FW_VERSION == 102
         g_PowerSwitchV.powerLockForUserShouldForceWait = 0;
-#else
+#elif FW_VERSION == 100
         g_PowerSwitch.powerLockForUserShouldForceWait = 0;
 #endif
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

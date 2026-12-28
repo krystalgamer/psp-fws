@@ -385,7 +385,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D2Ev);
 
 #if FW_VERSION == 100
 /* the base dtor is out of line in another TU (1C9FC) and inline here */
-
 inline Class_00025008::~Class_00025008() {
 }
 
@@ -423,7 +422,6 @@ s32 func_0001A420(PhotoVer150M4 *arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_0001A430
-
 paf::ImageExtent PhOrientItem::GetSize() {
     if (size.w == 0 && size.h == 0) {
         paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
@@ -462,7 +460,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 
 #if FW_VERSION == 100
 // symbol: func_0001A534
-
 u16 PhOrientItem::GetOrient() {
     if (orient == 0) {
         PhExif *m = func_0002BF84(GetEntry()->GetName().buf);
@@ -486,7 +483,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
 
 #if FW_VERSION == 100
 // symbol: func_000180E8
-
 paf::Image *func_000180E8(PhImgOwner *o, s32 w, s32 h, bool async) {
     paf::Image *cur = o->image;
 
@@ -522,7 +518,6 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_0001820C
-
 void func_0001820C(PhImageHolder *o, paf::Image *img) {
     if (o->img != 0) {
         paf::ImageExtent a;
@@ -582,31 +577,19 @@ void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0->unk08 = arg2;
     Job_Start(0, func_0001AD18, temp_v0, -1, -1, (M2C_UNK *) &func_0001AD40);
 }
-#endif
 
-#if FW_VERSION < 150
 Quad func_0001A6C8(void *obj) {
     if (((PhotoDateQuad *)obj)->year == 0) {
         func_0001ADD0(obj, 0);
     }
-    return *(Quad *) ((u8 *) obj + 0x2C);
+    return *(Quad *) &((PhotoDateQuad *) obj)->year;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A6C8);
-#endif
-
-#if FW_VERSION < 150
 void func_0001A738(u8 *obj, const Quad *q) {
     Quad t = *q;
 
-    *(Quad *) (obj + 0x2C) = t;
+    *(Quad *) &((PhotoDateQuad *) obj)->year = t;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
 #endif
 
 #if FW_VERSION < 150
@@ -625,14 +608,10 @@ void func_00004460(PhJobOwner *o) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 void func_0001A7F0(u8 *obj, s32 v) {
-    func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
+    func_00012CEC((PArr_00018B30 *) &((PhJobOwner *) obj)->jobs, &v);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A7F0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -645,7 +624,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019E40);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019F60);
 
 // symbol: func_0001A8A8
-
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
@@ -734,7 +712,9 @@ void func_0001AD18(PhotoVtVer150M20 ***arg0) {
 
 #if FW_VERSION == 103
 // symbol: func_0001AD40
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
         rec->done(status, rec->arg);
@@ -750,13 +730,7 @@ extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     }
     operator delete(rec);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD40);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ADD0);
 #endif
 
@@ -826,7 +800,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_0001B1E8
-
 VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
@@ -1011,23 +984,27 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE78);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0B8);
-
-void func_0001C0F8(void) {
-    D_00026908 = 0;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C104);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C184);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C92C);
+#endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C96C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001C0F8(void) {
+    D_00026908 = 0;
+}
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C104);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C184);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C978);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA08);
@@ -1085,20 +1062,12 @@ s32 func_0001CBF0(void) {
     sceIoClose(fd);
     return val;
 }
-#endif
 
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
 #endif
 
 #if FW_VERSION == 103
@@ -1106,8 +1075,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A84C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CD50);
 #endif
 
@@ -1119,7 +1086,6 @@ s32 func_0001CDD4(PhotoVer150M12 *arg0) {
 
 #if FW_VERSION == 103
 // symbol: func_00007000
-
 PhNodeList *PhNodeList::At(u32 i) {
     if (i < Count()) {
         return (PhNodeList *) items.At(i);
@@ -1189,12 +1155,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC4);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC8);
 
 /* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
-#endif
-
-#if FW_VERSION == 100
-void func_0001A7F0(u8 *obj, s32 v) {
-    func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
-}
 #endif
 
 #if FW_VERSION < 201
@@ -1304,7 +1264,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F54_v100);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F58);
 
 // symbol: func_0001A8A8
-
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
@@ -1457,7 +1416,6 @@ void func_0001AD18(PhotoVtVer150M20 ***arg0) {
 }
 
 // symbol: func_0001AD40
-
 extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
         rec->done(status, rec->arg);
@@ -1523,7 +1481,6 @@ Class_00024FA8::~Class_00024FA8() {
 }
 
 // symbol: func_0001B1E8
-
 VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
@@ -1534,7 +1491,6 @@ VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
 }
 
 // symbol: func_0001B280
-
 void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
     if (state < 2) {
         if (cb != 0) {
@@ -1564,7 +1520,6 @@ void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 
 }
 
 // symbol: func_00005100
-
 void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
     s32 j;
 
@@ -1608,7 +1563,6 @@ void func_0001B52C(s32 arg0) {
 }
 
 // symbol: func_0000529C
-
 void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
     if (state < 4) {
         if (cb != 0) {
@@ -1720,8 +1674,13 @@ static inline bool PhJobCanceled(void *job) {
 
 extern Str_0000389C D_000248DC;     /* the photo folder below the root path */
 
-/* list the photo folder: first its subfolders, then its JPG files */
 
+
+
+
+
+
+/* list the photo folder: first its subfolders, then its JPG files */
 void Class_00024F70::ScanDir() {
     PhIoDirent dent;
     PhIoStat st;
@@ -1965,7 +1924,6 @@ s32 func_0001CDD4(PhotoVer150M12 *arg0) {
 }
 
 // symbol: func_00007000
-
 PhNodeList *PhNodeList::At(u32 i) {
     if (i < Count()) {
         return (PhNodeList *) items.At(i);

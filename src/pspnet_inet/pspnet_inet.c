@@ -338,7 +338,7 @@ s32 sceNetConfigGetRouteInfo(s32 *lenp, void *out) {
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 #ifndef RT_ROUNDUP
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
@@ -398,7 +398,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
     struct {
         struct rt_msghdr rtm;
@@ -500,7 +500,7 @@ done:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 struct ifnet *_sce_pspnet_ifplookup_index(u32 index);
 
 typedef struct SceNetArpInfo {
@@ -603,7 +603,27 @@ s32 sceNetConfigAddRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddRoute);
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 sceNetConfigAddMRoute(struct in_addr *gwaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = __builtin_allegrex_wsbw(0xE0000000);
+    mask.sin_addr.s_addr = __builtin_allegrex_wsbw(0xF0000000);
+    gw.sin_addr.s_addr = ((const struct { u32 v; } __attribute__((packed)) *)gwaddr)->v;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(1, &dst, &gw, &mask, 0x801);
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddMRoute);
 #endif
 
@@ -631,7 +651,27 @@ s32 sceNetConfigDelRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelRoute);
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 sceNetConfigDelMRoute(struct in_addr *gwaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = __builtin_allegrex_wsbw(0xE0000000);
+    mask.sin_addr.s_addr = __builtin_allegrex_wsbw(0xF0000000);
+    gw.sin_addr.s_addr = ((const struct { u32 v; } __attribute__((packed)) *)gwaddr)->v;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(2, &dst, &gw, &mask, 0x800);
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
 #endif
 
@@ -736,7 +776,7 @@ void func_00001320(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway, struct sockaddr_in *netmask, s32 flags) {
     struct {
         struct rt_msghdr rtm;
@@ -776,7 +816,16 @@ s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway,
     }
     l = cp - (u8 *)&msg;
     msg.rtm.rtm_msglen = l;
+#if FW_VERSION >= 151
+    ret = sceNetInetSend(s, &msg, l, 0);
+    if (ret < 0) {
+        ret = 0x80410209;
+    } else {
+        ret = 0;
+    }
+#else
     ret = (sceNetInetSend(s, &msg, l, 0) < 0) ? 0x80410209 : 0;
+#endif
     sceNetInetClose(s);
     return ret;
 }
@@ -829,7 +878,7 @@ retry:
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
     u8 *cp = (u8 *)rtm + sizeof(struct rt_msghdr);
     s32 pid;
@@ -1538,7 +1587,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 soreceive(struct socket *so, struct mbuf **paddr, struct uio *uio, struct mbuf **mp0, struct mbuf **controlp, s32 *flagsp) {
     struct mbuf *m, **mp;
     s32 flags, len, error, s, offset;
@@ -1797,7 +1846,7 @@ release:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", soreceive);
 #endif
 
@@ -1849,7 +1898,7 @@ void sorflush(struct socket *so) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 struct linger {
     s32 l_onoff;
     s32 l_linger;
@@ -1882,6 +1931,9 @@ s32 func_00003A00(struct socket *so, s32 level, s32 optname, struct mbuf *m0) {
         case 0x0100:
         case 0x0200:
         case 0x0400:
+#if FW_VERSION >= 150
+        case 0x0800:
+#endif
         case 0x0001:
             if (m == NULL || m->m_len < sizeof(s32)) {
                 error = 0x16;
@@ -2009,6 +2061,9 @@ s32 func_00003D28(struct socket *so, s32 level, s32 optname, struct mbuf **mp) {
         case 0x0100:
         case 0x0200:
         case 0x0400:
+#if FW_VERSION >= 150
+        case 0x0800:
+#endif
         case 0x0001:
             *mtod(m, s32 *) = so->so_options & optname;
             break;

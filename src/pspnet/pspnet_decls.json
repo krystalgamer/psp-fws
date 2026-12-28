@@ -148,6 +148,7 @@
   "netintr_term": "s32 netintr_term(void);",
   "netintr_thread": "s32 netintr_thread(SceSize args, void *argp);",
   "sceKernelCheckThreadStack": "s32 sceKernelCheckThreadStack(void);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION >= 152\nvoid sceKernelCpuResumeIntr(s32);\n#endif",
   "sceKernelCreateSema": "s32 sceKernelCreateSema(void *, u32, s32, s32, void *);",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(s32);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",

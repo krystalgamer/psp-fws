@@ -1898,6 +1898,10 @@ extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
 
 
 
+
+
+
+
 /* Fill the current 0x400-sample output buffer from the queue; returns whether more data is queued. */
 extern "C" s32 func_00030B04(void) {
     s32 more = 0;
@@ -2008,13 +2012,7 @@ s32 func_00030E44(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030E50);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030EB0);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_0005E500_2::Class_0005E500_2() {
     unk5C = 0;
     unk60 = 0;
@@ -2031,7 +2029,7 @@ Class_0005E500_2::Class_0005E500_2() {
 
 extern "C" s32 func_000363AC(void *arg0);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_0005E500_2::~Class_0005E500_2() {
     if (this->unk6C) {
         delete this->unk6C;
@@ -2050,14 +2048,6 @@ Class_0005E500_2::~Class_0005E500_2() {
         this->unk78 = 0;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D0Ev);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -3418,26 +3408,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00036114_v150);
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000361A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033820);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003385C);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035110);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000351A0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_0005E670::Class_0005E670() {
     this->unk58 = 0;
     this->unk4 = 2;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_0005E670::~Class_0005E670() {
 }
 

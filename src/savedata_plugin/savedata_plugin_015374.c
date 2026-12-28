@@ -395,11 +395,11 @@ struct SdBufEnt {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015B2C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_00015E20(s32 fd, u8 *dst, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016578();
     if (bufId < 0) {
@@ -452,17 +452,9 @@ err_2002:
     ret = (s32) 0x80082002;
     goto done;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00016250(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
 extern "C" s32 func_00016428(struct SfoCtx15374 *a0, const char *entry);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015B2C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015E20);
 #endif
 
 #if FW_VERSION < 150
@@ -547,7 +539,7 @@ close_ret:
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00017444);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_00016250(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016578();
     if (bufId < 0) {
@@ -603,13 +595,7 @@ err_2003:
     ret = (s32) 0x80082003;
     goto done;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016250);
-#endif
-
-#if FW_VERSION < 201
 s32 SfoCtx15374::Method_16428(const char *entry) {
     char table[99][0x20];
     u32 outSz;
@@ -787,7 +773,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00017CBC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00016840(const char *name, s32 *b, s32 slot) {
     char path[0x100];
     s32 fd;
@@ -935,13 +921,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022AF4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016840);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016944);
 #endif
 

@@ -750,7 +750,50 @@ c4:
     }
     return 0;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 250
+#elif FW_VERSION == 152
+int func_00002DD0(AtracInfo *info);
+
+int func_00002A78(AtracInfo *info) {
+    int ret;
+    u32 end, a;
+
+    switch (info->state) {
+    case 1:
+        ret = -1;
+        break;
+    case 0:
+    default:
+        ret = 0;
+        break;
+    case 2:
+        end = info->unk2C + info->unk3C;
+        if (info->unk28 < end) {
+            u32 frames = (end - info->unk28) / info->sampleSize;
+            if (frames >= info->unk20) {
+                ret = frames - info->unk20;
+                break;
+            }
+        }
+        ret = 0;
+        break;
+    case 3:
+c3:
+        ret = func_00002DD0(info);
+        break;
+    case 4:
+c4:
+        ret = func_00002D84((SceAtracCtx *)info);
+        break;
+    case 5:
+        a = info->unkC;
+        if (info->unk1C >= a) {
+            goto c4;
+        }
+        goto c3;
+    }
+    return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002A78);
 #endif
 

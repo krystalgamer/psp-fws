@@ -42,7 +42,7 @@ s32 df_umount(SceIoIob *iob);
 /* fills in the driver record and its function table */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00007AEC(void) {
     memset(D_00019978, 0, 4); /* only the first word is cleared */
     memset(D_000199B8, 0, 4);
@@ -79,10 +79,6 @@ s32 func_00007AEC(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00007AEC);
-#endif
-
 #if FW_VERSION < 150 || FW_VERSION >= 282
 s32 func_00000020(void) {
     func_00007AEC();
@@ -96,7 +92,7 @@ void func_0000022C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_000146FC);
 #endif
 
@@ -177,7 +173,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00015B80);
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00015B88);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00014704);
 #endif
 
@@ -752,7 +748,7 @@ void *get_heap(SceUID *heap, SceSize size) {
     }
     p->mem = (void *)-1;
     sceKernelCpuResumeIntr(intr);
-    *heap = sceKernelCreateHeap(1, size, 1, D_00014704);
+    *heap = sceKernelCreateHeap(1, size, 1, "FATMS");
     if (*heap < 0) {
         Kprintf("prfile_mod.c:%s:Cannot create heap:0x%x\n", "get_heap", *heap);
         p->mem = NULL;

@@ -490,7 +490,12 @@ INCLUDE_RODATA("nonmatchings/game_plugin", D_000118C0);
 INCLUDE_RODATA("nonmatchings/game_plugin", D_00011C6C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000006B8(s32 arg0) {
+    func_000074E0(&D_0001157C, arg0);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin", func_000006B8);
 #endif
 

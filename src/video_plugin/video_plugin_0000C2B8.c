@@ -677,6 +677,9 @@ public:
     virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
     virtual void vC4();
     virtual s32 vC8(CfgD0B4 *);
@@ -688,7 +691,7 @@ struct ObjD0B4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_0000D0B4(ObjD0B4 *a, ArgD0B4 *b) {
     s32 ret = 2;
     if (a->p8 != 0 && a->p8->vAC() == 0) {
@@ -708,18 +711,41 @@ extern "C" s32 func_0000D0B4(ObjD0B4 *a, ArgD0B4 *b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D0B4);
 #endif
 
 #if FW_VERSION < 201
 struct Dev0D1FC;
-struct DevVt0D1FC { u8 p[0xAC]; s32 (*f0AC)(Dev0D1FC *); s32 (*f0B0)(Dev0D1FC *); u8 pB4[0x3C]; s32 (*f0F0)(Dev0D1FC *, s32); s32 (*f0F4)(Dev0D1FC *); s32 (*f0F8)(Dev0D1FC *, s32 *); s32 (*f0FC)(Dev0D1FC *); s32 (*f100)(Dev0D1FC *, s32); };
+struct DevVt0D1FC {
+    u8 p[0xAC];
+    s32 (*f0AC)(Dev0D1FC *);
+    s32 (*f0B0)(Dev0D1FC *);
+#if FW_VERSION >= 150
+    u8 pB4[0x40];
+#else
+    u8 pB4[0x3C];
+#endif
+    s32 (*f0F0)(Dev0D1FC *, s32);
+    s32 (*f0F4)(Dev0D1FC *);
+    s32 (*f0F8)(Dev0D1FC *, s32 *);
+    s32 (*f0FC)(Dev0D1FC *);
+    s32 (*f100)(Dev0D1FC *, s32);
+};
 struct Dev0D1FC { DevVt0D1FC *vt; };
-struct Ob0D1FC { u8 p0[8]; Dev0D1FC *dev; u8 pC[0x40]; s32 w4C; };
+struct Ob0D1FC {
+    u8 p0[8];
+    Dev0D1FC *dev;
+#if FW_VERSION >= 150
+    u8 pC[0x44];
+#else
+    u8 pC[0x40];
+#endif
+    s32 w4C;
+};
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0000D1FC(struct Ob0D1FC *o, s32 *out, s32 a2, s32 *a3, s32 a4) {
     s32 r = 2;
     Dev0D1FC *d = o->dev;
@@ -736,7 +762,7 @@ extern "C" s32 func_0000D1FC(struct Ob0D1FC *o, s32 *out, s32 a2, s32 *a3, s32 a
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D1FC);
 #endif
 
@@ -1930,6 +1956,9 @@ struct Core0E84C {
     virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
     virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
@@ -1948,7 +1977,7 @@ struct Obj0E84C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0000E84C(struct Obj0E84C *arg0) {
     s32 st[2];
     if (arg0->unk8 != 0) {
@@ -1972,22 +2001,26 @@ s32 func_0000E84C(struct Obj0E84C *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E84C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0000E8E8(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 8);
     s32 x = 0;
     if (o != 0) {
+#if FW_VERSION >= 150
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x104 / 4])(o, &x);
+#else
         ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x100 / 4])(o, &x);
+#endif
     }
     return x;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E8E8);
 #endif
 

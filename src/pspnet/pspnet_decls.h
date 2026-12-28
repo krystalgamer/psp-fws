@@ -892,6 +892,9 @@ s32 netintr_init(s32 prio, s32 stackSize);
 s32 netintr_term(void);
 s32 netintr_thread(SceSize args, void *argp);
 s32 sceKernelCheckThreadStack(void);
+#if FW_VERSION >= 152
+void sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
