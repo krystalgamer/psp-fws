@@ -154,7 +154,7 @@ s32 func_0008A898(struct PafWidgetLayout *arg0) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 void func_0008A8A8(void *arg0, s32 idx, s32 a) {
     func_000CEE18((struct PafDequeOwner *)(s32) ((struct PafTextAppear280 *) ((struct PafWidgetLayout *) arg0)->appear)->stext, idx, a);
 }
@@ -164,9 +164,7 @@ void func_0008A8A8(void *arg0, s32 idx, s32 a) {
 void func_0008A8A8(struct PafWidgetLayout *arg0) {
     func_000CEE18((s32) ((struct PafTextAppear280 *) arg0->appear)->stext);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
 #endif
 
@@ -178,13 +176,11 @@ void paf::PhLabelText::ReleaseSurface() {
 
 #if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE0F8);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 float func_0008A8E8(struct PafWidgetLayout *arg0) {
     return arg0->appear->stext->unk154;
 }
@@ -227,7 +223,7 @@ void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_0008A928(char *p);
 
 void func_0008A928(char *p) {
@@ -465,7 +461,17 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4F58);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_DECLS
+#include "inc/paf_0E44A0_inc.h"
+#undef PAF_INC_DECLS
+
+#define PAF_INC_FN_11
+#include "inc/paf_0E44A0_inc.h"
+#undef PAF_INC_FN_11
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);
 #endif
 
@@ -485,7 +491,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList8DrawThisEv);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5130);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_INC_FN_13
+#include "inc/paf_0E44A0_inc.h"
+#undef PAF_INC_FN_13
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5390);
 #endif
 
@@ -581,7 +593,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E6130);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E67A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 struct Vec4_SS_E4 {
     u32 x, y, z, w;
 };
@@ -604,6 +616,7 @@ struct Vec_SS_E4 {
 };
 
 #define ROWS_SS (*(Vec_SS_E4<Vec_SS_E4<Item_SS_E4 *> > *)&this->rows)
+
 int paf::PhList::SetShowState(int a1, int a2) {
     s32 ret = 0;
     s32 col = a1 & 0xFFFF;
@@ -642,6 +655,7 @@ int paf::PhList::SetShowState(int a1, int a2) {
     this->unk1EC = a2;
     return 0;
 }
+
 #undef ROWS_SS
 
 int paf::PhList::GetShowState(int v) {
@@ -689,7 +703,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList10SetItemNumEi);
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12PushBackItemEi);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00093450(void *, float);
 extern "C" void func_00093514(void *, float);
 extern "C" void func_00090268(paf::PhList *);
@@ -757,9 +771,7 @@ int paf::PhList::SetItemNum(int num) {
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList10SetItemNumEi);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12PushBackItemEi);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E0FB0);
@@ -889,7 +901,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8714);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8898);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_0008DF84(paf::PhList *list) {
     if (list->scroll != 0) {
         return;
@@ -949,7 +961,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8C78);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8CDC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000E8E10(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
     if (p != NULL) {
