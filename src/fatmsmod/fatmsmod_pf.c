@@ -1030,7 +1030,247 @@ s32 func_00005DA4(void) {
     return 0;
 }
 #else
+#if FW_VERSION == 102
+s32 func_00005DA4(void) {
+    u8 buf[0x200];
+    s32 wp;
+    s32 ret;
+    s8 type;
+    u16 align;
+    u32 fatEnd, dataStart;
+    s32 shift;
+    s32 secPerClus;
+    u32 val;
+    u32 clusters;
+
+    if ((*D_0001A17C & 0x2000) && D_0002B5CC == -1) {
+        Kprintf("ms_drv/ms_drv.c:%s:Driver Not Mounted\n", "build_a");
+        return -4;
+    }
+    ret = func_00005614(buf, 0, 1);
+    if (ret != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:lread err, ret:%d\n", "build_a", ret);
+        return ret;
+    }
+    D_0001B184->bytesPerSector = buf[0xB] | (buf[0xC] << 8);
+    if (D_0001B184->bytesPerSector != 0x200) {
+        return 0x8001007C;
+    }
+    D_0001B184->sectorsPerCluster = buf[0xD];
+    if (D_0001B184->sectorsPerCluster == 0) {
+        return 0x8001007C;
+    }
+    D_0001B184->fatStart = buf[0xE] | (buf[0xF] << 8);
+    D_0001B184->rootEntries = buf[0x11] | (buf[0x12] << 8);
+    D_0001B184->numFats = buf[0x10];
+    if (D_0001B184->numFats == 0) {
+        return 0x8001007C;
+    }
+    D_0001B184->media = buf[0x15];
+    D_0001B184->totalSectors = buf[0x13] | (buf[0x14] << 8);
+    if (D_0001B184->totalSectors == 0) {
+        D_0001B184->totalSectors = buf[0x20] | (buf[0x21] << 8) | (buf[0x22] << 16) | (buf[0x23] << 24);
+    }
+    if (D_0001B184->totalSectors == 0) {
+        return 0x8001007C;
+    }
+    if (D_0001B184->rootEntries == 0) {
+        D_0001B184->fatSectors = buf[0x24] | (buf[0x25] << 8) | (buf[0x26] << 16) | (buf[0x27] << 24);
+        D_0001B184->rootCluster = buf[0x2C] | (buf[0x2D] << 8) | (buf[0x2E] << 16) | (buf[0x2F] << 24);
+        D_0001B184->unk1A = buf[0x30] | (buf[0x31] << 8);
+        D_0001B184->unk1C = buf[0x32] | (buf[0x33] << 8);
+    } else {
+        D_0001B184->fatSectors = buf[0x16] | (buf[0x17] << 8);
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125803, NULL, 0, buf, 0x60);
+    if (ret < 0) {
+        D_0001B184->unk18 = 1;
+        D_0001B184->unk20 = -1;
+        D_0001B184->unk24 = -1;
+        return 0;
+    }
+    type = buf[0];
+    if (type != 2) {
+        val = 1;
+    } else {
+        val = BE16(buf + 2);
+        val *= BE16(buf + 0x2C);
+        val /= D_0001B184->bytesPerSector;
+        val /= D_0001B184->sectorsPerCluster;
+    }
+    D_0001B184->unk18 = val;
+    D_0001B184->unk1E = 1;
+    if (type == 2) {
+        if (D_0001B184->bytesPerSector != 0) {
+            align = BE16(buf + 0x2A);
+            if (align % D_0001B184->sectorsPerCluster != 0) {
+                align = align / D_0001B184->sectorsPerCluster + 1;
+            } else {
+                align = align / D_0001B184->sectorsPerCluster;
+            }
+            if (D_0001B184->unk18 == align || (D_0001B184->unk18 == 1 && align == 2)) {
+                D_0001B184->unk20 = align;
+            } else {
+                D_0001B184->unk20 = -1;
+            }
+            fatEnd = D_0001B184->numFats * D_0001B184->fatSectors;
+            fatEnd += D_0001B184->fatStart;
+            if (D_0001B184->rootEntries != 0) {
+                dataStart = D_0001B184->rootEntries / (D_0001B184->bytesPerSector >> 5) + fatEnd;
+            } else {
+                dataStart = fatEnd;
+            }
+            secPerClus = D_0001B184->sectorsPerCluster;
+            for (shift = 0;; shift++) {
+                if (secPerClus == 0) {
+                    break;
+                }
+                if (secPerClus & 1) {
+                    break;
+                }
+                secPerClus >>= 1;
+            }
+            clusters = ((D_0001B184->totalSectors - dataStart) >> shift) + 2;
+            clusters = clusters / D_0001B184->unk18 * D_0001B184->unk18;
+            D_0001B184->unk24 = clusters;
+        }
+    } else {
+        D_0001B184->unk20 = -1;
+        D_0001B184->unk24 = -1;
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125008, NULL, 0, &wp, 4);
+    if (ret == 0 && wp == 0) {
+        *D_0001A17C |= 0x800;
+    } else {
+        *D_0001A17C &= ~0x800;
+    }
+    return 0;
+}
+#else
+#if FW_VERSION == 103
+s32 func_00005DA4(void) {
+    u8 buf[0x200];
+    s32 wp;
+    s32 ret;
+    s8 type;
+    u16 align;
+    u32 fatEnd, dataStart;
+    s32 shift;
+    s32 secPerClus;
+    u32 val;
+    u32 clusters;
+
+    if ((*D_0001A1FC & 0x2000) && D_0002B5CC == -1) {
+        Kprintf("ms_drv/ms_drv.c:%s:Driver Not Mounted\n", "build_a");
+        return -4;
+    }
+    ret = func_00005614(buf, 0, 1);
+    if (ret != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:lread err, ret:%d\n", "build_a", ret);
+        return ret;
+    }
+    D_0001B204->bytesPerSector = buf[0xB] | (buf[0xC] << 8);
+    if (D_0001B204->bytesPerSector != 0x200) {
+        return 0x8001007C;
+    }
+    D_0001B204->sectorsPerCluster = buf[0xD];
+    if (D_0001B204->sectorsPerCluster == 0) {
+        return 0x8001007C;
+    }
+    D_0001B204->fatStart = buf[0xE] | (buf[0xF] << 8);
+    D_0001B204->rootEntries = buf[0x11] | (buf[0x12] << 8);
+    D_0001B204->numFats = buf[0x10];
+    if (D_0001B204->numFats == 0) {
+        return 0x8001007C;
+    }
+    D_0001B204->media = buf[0x15];
+    D_0001B204->totalSectors = buf[0x13] | (buf[0x14] << 8);
+    if (D_0001B204->totalSectors == 0) {
+        D_0001B204->totalSectors = buf[0x20] | (buf[0x21] << 8) | (buf[0x22] << 16) | (buf[0x23] << 24);
+    }
+    if (D_0001B204->totalSectors == 0) {
+        return 0x8001007C;
+    }
+    if (D_0001B204->rootEntries == 0) {
+        D_0001B204->fatSectors = buf[0x24] | (buf[0x25] << 8) | (buf[0x26] << 16) | (buf[0x27] << 24);
+        D_0001B204->rootCluster = buf[0x2C] | (buf[0x2D] << 8) | (buf[0x2E] << 16) | (buf[0x2F] << 24);
+        D_0001B204->unk1A = buf[0x30] | (buf[0x31] << 8);
+        D_0001B204->unk1C = buf[0x32] | (buf[0x33] << 8);
+    } else {
+        D_0001B204->fatSectors = buf[0x16] | (buf[0x17] << 8);
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125803, NULL, 0, buf, 0x60);
+    if (ret < 0) {
+        D_0001B204->unk18 = 1;
+        D_0001B204->unk20 = -1;
+        D_0001B204->unk24 = -1;
+        return 0;
+    }
+    type = buf[0];
+    if (type != 2) {
+        val = 1;
+    } else {
+        val = BE16(buf + 2);
+        val *= BE16(buf + 0x2C);
+        val /= D_0001B204->bytesPerSector;
+        val /= D_0001B204->sectorsPerCluster;
+    }
+    D_0001B204->unk18 = val;
+    D_0001B204->unk1E = 1;
+    if (type == 2) {
+        if (D_0001B204->bytesPerSector != 0) {
+            align = BE16(buf + 0x2A);
+            if (align % D_0001B204->sectorsPerCluster != 0) {
+                align = align / D_0001B204->sectorsPerCluster + 1;
+            } else {
+                align = align / D_0001B204->sectorsPerCluster;
+            }
+            if (D_0001B204->unk18 == align || (D_0001B204->unk18 == 1 && align == 2)) {
+                D_0001B204->unk20 = align;
+            } else {
+                D_0001B204->unk20 = -1;
+            }
+            fatEnd = D_0001B204->numFats * D_0001B204->fatSectors;
+            fatEnd += D_0001B204->fatStart;
+            if (D_0001B204->rootEntries != 0) {
+                dataStart = D_0001B204->rootEntries / (D_0001B204->bytesPerSector >> 5) + fatEnd;
+            } else {
+                dataStart = fatEnd;
+            }
+            secPerClus = D_0001B204->sectorsPerCluster;
+            for (shift = 0;; shift++) {
+                if (secPerClus == 0) {
+                    break;
+                }
+                if (secPerClus & 1) {
+                    break;
+                }
+                secPerClus >>= 1;
+            }
+            clusters = ((D_0001B204->totalSectors - dataStart) >> shift) + 2;
+            clusters = clusters / D_0001B204->unk18 * D_0001B204->unk18;
+            D_0001B204->unk24 = clusters;
+        }
+    } else {
+        D_0001B204->unk20 = -1;
+        D_0001B204->unk24 = -1;
+    }
+
+    ret = sceIoIoctl(D_0002B5CC, 0x02125008, NULL, 0, &wp, 4);
+    if (ret == 0 && wp == 0) {
+        *D_0001A1FC |= 0x800;
+    } else {
+        *D_0001A1FC &= ~0x800;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 310
