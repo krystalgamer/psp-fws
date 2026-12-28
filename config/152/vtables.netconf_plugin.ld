@@ -7,3 +7,4 @@ _ZN4VMap9RebalanceEP8VMapNode = func_00002A5C;
 func_0000E0BC = _ZN9VStrArray7ReserveEi;
 D_0001307C = D_000142EC;
 func_00002FD8 = func_00002C84;
+sceNetAdhocctlDelHandler = LinkDiscoverSkip;
