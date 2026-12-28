@@ -210,6 +210,7 @@ extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 
 
 
+
 /* reads the magic and version from the file header; `ret` also takes the read size */
 extern "C" s32 func_00025404(const char *path, u32 *id, u16 *ver)
 {
@@ -657,7 +658,11 @@ s32 func_00025864(s32);
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00026084(char **list) {
     u16 idx[8];
     struct { u8 *p; s32 len; } info;
@@ -774,7 +779,7 @@ free_buf:
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_000263EC(s32 arg0) {
     s32 val;
     s32 r;
@@ -807,13 +812,7 @@ extern "C" const char D_0005D7E0[];
 extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026084);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000263EC);
 #endif
 
@@ -2334,9 +2333,7 @@ void func_000288E4(s32 err, MusicStreamState *st) {
         func_00029C78();
     }
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
     s32 a, b;
     if (arg0->unk8 < 0) {
@@ -2372,9 +2369,7 @@ extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000288E4);
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028A78);
 #endif
 
