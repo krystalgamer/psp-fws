@@ -338,14 +338,14 @@ s32 sceNetConfigGetRouteInfo(s32 *lenp, void *out) {
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetRouteInfo);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 153
 #ifndef RT_ROUNDUP
 #define RT_ROUNDUP(a) ((a) > 0 ? (1 + (((a) - 1) | (sizeof(long) - 1))) : sizeof(long))
 #endif
 
 s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq);
 
-s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
+s32 sceNetConfigAddArp(s32 arg0, struct in_addr *ip) {
     struct {
         struct rt_msghdr rtm;
         u8 space[512];
@@ -364,7 +364,7 @@ s32 sceNetConfigAddArp(s32 arg0, u8 *ip) {
     memset(&sin, 0, sizeof(sin));
     sin.sin_len = 0x10;
     sin.sin_family = 2;
-    sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
+    sin.sin_addr.s_addr = ip->s_addr;
 
     ret = func_00001624(sock, &msg.rtm, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
     if (ret < 0) {
@@ -398,8 +398,8 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddArp);
 #endif
 
-#if FW_VERSION < 151
-s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
+#if FW_VERSION < 153
+s32 sceNetConfigDelArp(s32 arg0, struct in_addr *ip) {
     struct {
         struct rt_msghdr rtm;
         u8 space[512];
@@ -417,7 +417,7 @@ s32 sceNetConfigDelArp(s32 arg0, u8 *ip) {
     memset(&sin, 0, sizeof(sin));
     sin.sin_len = 0x10;
     sin.sin_family = 2;
-    sin.sin_addr.s_addr = (ip[3] << 24) | ((ip[2] << 16) | ((ip[1] << 8) | ip[0]));
+    sin.sin_addr.s_addr = ip->s_addr;
 
     ret = func_00001624(sock, &msg.rtm, 4, &sin, NULL, NULL, 0, ++D_0002EB44);
     if (ret < 0) {

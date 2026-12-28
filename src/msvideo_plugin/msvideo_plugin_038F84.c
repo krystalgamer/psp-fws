@@ -974,8 +974,49 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039CC4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A288);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
+    u32 len = (u32) len_;
+    u8 *d = dst;
+    u8 *s = src;
+    if (src == dst) {
+        return;
+    }
+    if (src < dst && dst < src + len_) {
+        d = dst + len_;
+        u32 step = dst - src;
+        s = src + len_;
+        while (dst < d) {
+            if (len < step) {
+                step = len;
+            }
+            d -= step;
+            s -= step;
+            sce_paf_private_memcpy(d, s, step);
+            len -= step;
+        }
+    } else if (dst < src && src < dst + len_) {
+        u8 *end = dst + len_;
+        u32 step = src - dst;
+        while (d < end) {
+            if (len < step) {
+                step = len;
+            }
+            sce_paf_private_memcpy(d, s, step);
+            d += step;
+            len -= step;
+            s += step;
+        }
+    } else {
+        sce_paf_private_memcpy(dst, src, len_);
+    }
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
@@ -983,7 +1024,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003073C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D220);
+s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+    u32 s = a0;
+    if (~a1 < s) return 0x1018;
+    s += a1;
+    if (~a2 < s) return 0x1018;
+    s += a2;
+    if (~a3 < s) return 0x1018;
+    s += a3;
+    if (~a4 < s) return 0x1018;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

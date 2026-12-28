@@ -1,1 +1,3 @@
 func_00015EC0 = _ZN11SfoCtx14E0C12Method_15EC0EPKc;
+func_000050D4 = func_00014224;
+func_0000541C = func_0001451C;

@@ -496,9 +496,39 @@ void func_000043A0(UpdState *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00006170);
+void VStrArray::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
 
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000061EC);
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VStr();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+
+s32 VStr::Find(const char *s, u32 pos, u32 n) const {
+    if (n == 0 && pos <= (u32) len) {
+        return pos;
+    }
+    u32 rem = len - pos;
+    if ((pos < (u32) len) & (rem >= n)) {
+        const char *p = buf + pos;
+        const char *q;
+        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
+            if (sce_paf_private_strncmp(q, s, n) == 0) {
+                return q - buf;
+            }
+            rem = rem + (p - q) - 1;
+            p = q + 1;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004C44);
 #endif
@@ -572,9 +602,39 @@ void func_000043A0(UpdState *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00006170);
+void VStrArray::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
 
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000061EC);
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VStr();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+
+s32 VStr::Find(const char *s, u32 pos, u32 n) const {
+    if (n == 0 && pos <= (u32) len) {
+        return pos;
+    }
+    u32 rem = len - pos;
+    if ((pos < (u32) len) & (rem >= n)) {
+        const char *p = buf + pos;
+        const char *q;
+        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
+            if (sce_paf_private_strncmp(q, s, n) == 0) {
+                return q - buf;
+            }
+            rem = rem + (p - q) - 1;
+            p = q + 1;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004848);
 #endif

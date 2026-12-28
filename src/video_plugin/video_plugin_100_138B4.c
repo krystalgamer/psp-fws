@@ -944,5 +944,13 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042A1C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015334);
+void VideoStateObj::SetTimeSpins(u32 secs, paf::PhSpin *hSpin, paf::PhSpin *mSpin, paf::PhSpin *sSpin) {
+    u32 h = secs / 3600;
+    secs -= h * 3600;
+    u32 m = secs / 60;
+    secs -= m * 60;
+    if (hSpin != NULL) hSpin->SetSelected(h);
+    if (mSpin != NULL) mSpin->SetSelected(m);
+    if (sSpin != NULL) sSpin->SetSelected(secs);
+}
 #endif

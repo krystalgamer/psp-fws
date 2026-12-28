@@ -1584,7 +1584,7 @@ extern "C" void func_000197BC(char *, s32, s32, u8);
 struct VidPsjsView { u8 pad0[0xF4]; PSJSExec exec; };
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 struct VidPsjsView { u8 pad0[0xF0]; PSJSExec exec; };
 #endif
 
@@ -2314,7 +2314,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AAC8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001ABF4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C6D4);
+s32 func_00020A48(void) {
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C6DC);
 

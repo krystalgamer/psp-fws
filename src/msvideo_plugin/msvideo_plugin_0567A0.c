@@ -1042,7 +1042,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00041454);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000414B8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000414F8);
+void func_000414F8(u8 *arg0, u32 arg1, s32 arg2) {
+    if (arg1 < *(u32 *) (arg0 + 0xAC0)) {
+        *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) &= 0xF;
+        if (arg2 == 1) {
+            *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) |= 0x10;
+        } else if (__builtin_expect(arg2 != 0, 0)) {
+            *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) |= 0x20;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 201

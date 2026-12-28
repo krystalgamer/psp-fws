@@ -765,7 +765,25 @@ void func_00012A68(void) {
     func_00012978(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012A88);
+PhPArrIt func_00012A88(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+    typedef void *T;
+    PhPArrIt b(a->data);
+    s32 l = last - b;
+    s32 f = first - b;
+    s32 n = l - f;
+
+    for (s32 i = l; i < a->count; i++) {
+        ((T *) a->data)[f + (i - l)] = ((T *) a->data)[i];
+    }
+    for (s32 i = a->count - n; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        func_00012DDC(a, a->capacity - 10);
+    }
+    return PhPArrIt(a->data) + f;
+}
 
 void *func_00012B74(void **arg0) {
     PhotoObj *temp_v0;
@@ -791,7 +809,20 @@ void *func_00012B74(void **arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012BAC);
+extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x) {
+    if (x->right != 0) {
+        PhIntMapNode *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    PhIntMapNode *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012C1C);
 
@@ -800,7 +831,20 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012CEC);
+void func_00012CEC(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00012DDC(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_00012D60(s32 a) {
     void *r = ((void *(*)(s32))func_00012E9C)(a);
@@ -817,9 +861,48 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
     return VMapInsertResult(it, inserted);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012DDC);
+void func_00012DDC(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012E9C);
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+
+s32 func_00012E9C(s32 arg0, s32 arg1) {
+    PhIntMapNode *n = *(PhIntMapNode **) arg0;
+    PhIntLess less; /* the comparator object (its compare is func_00012838) */
+
+    while (n != NULL) {
+        if ((u8) func_00012838((void *) arg1, &n->key)) {
+            n = n->left;
+        } else if ((u8) func_00012838(&n->key, (void *) arg1)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012F24);
 
@@ -843,7 +926,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000134F4);
    func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers (the tree's
    ctor/dtor are C-named functions) */
 Str_0000389C D_00025540(D_000245D0);
+
 PhTree D_0002554C;
+
 Arr_0001362C D_00025558;
+
 void *D_00024738;
 #endif

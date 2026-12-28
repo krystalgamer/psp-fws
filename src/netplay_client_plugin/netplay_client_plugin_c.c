@@ -251,6 +251,10 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 
 
+
+
+
+
 // symbol: func_00003280
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
@@ -332,5 +336,18 @@ void func_00003664(NcpPageMgr *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004C08);
+void StrArr_00003E08::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~Str_00003E08();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
 #endif
