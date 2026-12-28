@@ -201,8 +201,191 @@ void func_000001DC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+#define DM_TYPE D_00008900
+#define DM_PARAM D_00008904
+#define DM_THID D_000080C4
+#define DM_LOADED D_00008908_v100
+#define DM_FN0 D_0000890C
+#define DM_FN1 D_00008910
+#define DM_FN2 D_00008914
+#define DM_GFX_THREAD func_00000F78
+#define DM_STR_NETPLAY "netplay_client_plugin"
+#define DM_STR_SAVEDATA "savedata_utility"
+#define DM_STR_NETCONF "netconf_plugin"
+#define DM_STR_MSGDLG "msgdialog_plugin"
+#define DM_STR_OSK "osk_plugin"
+#elif FW_VERSION == 102
+extern "C" {
+extern char D_00007CD8[];
+extern u8 D_00009709;
+extern void (*D_00009710)(void);
+s32 func_00000FEC(u32 args, void *argp);
+void sceUtility_private_17CB4D96(void);
+void sceUtility_private_EE7AC503(void);
+void sceUtility_private_4405BA38(void);
+void sceUtility_private_1DFA62EF(void);
+void sceUtility_private_5FF96ED3(void);
+void sceUtility_private_9C9DD5BC(void);
+}
+#define DM_TYPE D_00008900
+#define DM_PARAM D_00008904
+#define DM_THID D_000080C4
+#define DM_LOADED D_00008908_v100
+#define DM_FLAG3 D_00009709
+#define DM_FN0 D_0000890C
+#define DM_FN1 D_00009710
+#define DM_FN2 D_00008914
+#define DM_GFX_THREAD func_00000FEC
+#define DM_STR_NETPLAY D_00007CD8
+#define DM_STR_SAVEDATA D_00006FF0
+#define DM_STR_NETCONF D_00007074
+#define DM_STR_MSGDLG D_000070DC
+#define DM_STR_OSK D_000070A8
+#elif FW_VERSION == 103
+extern "C" {
+extern s32 D_000099C0_v103;
+extern DmDialogCommon *D_000099C4_v103;
+extern s32 D_00009184;
+extern u8 D_000099C8;
+extern u8 D_000099C9;
+extern u8 D_000099CA;
+extern void (*D_000099CC)(void);
+extern void (*D_000099D0)(void);
+extern s32 (*D_000099D4)(void);
+extern char D_00007E0C[];
+extern char D_00007E24[];
+extern char D_00007E38[];
+extern char D_00007E48[];
+extern char D_00007E5C[];
+s32 func_00000FEC(u32 args, void *argp);
+void sceUtility_private_17CB4D96(void);
+void sceUtility_private_EE7AC503(void);
+void sceUtility_private_4405BA38(void);
+void sceUtility_private_1DFA62EF(void);
+void sceUtility_private_5FF96ED3(void);
+void sceUtility_private_9C9DD5BC(void);
+}
+#define DM_TYPE D_000099C0_v103
+#define DM_PARAM D_000099C4_v103
+#define DM_THID D_00009184
+#define DM_LOADED D_000099C8
+#define DM_FLAG2 D_000099C9
+#define DM_FLAG3 D_000099CA
+#define DM_FN0 D_000099CC
+#define DM_FN1 D_000099D0
+#define DM_FN2 D_000099D4
+#define DM_GFX_THREAD func_00000FEC
+#define DM_FIND_VIEW func_0000024C_v103
+#define DM_STR_NETPLAY D_00007E0C
+#define DM_STR_SAVEDATA D_00007E24
+#define DM_STR_NETCONF D_00007E38
+#define DM_STR_MSGDLG D_00007E48
+#define DM_STR_OSK D_00007E5C
+#elif FW_VERSION == 150
+extern "C" {
+extern s32 D_00009B40;
+extern DmDialogCommon *D_00009B44;
+extern s32 D_00009304;
+extern u8 D_00009B48;
+extern u8 D_00009B49;
+extern u8 D_00009B4A;
+extern void (*D_00009B4C)(void);
+extern void (*D_00009B50)(void);
+extern s32 (*D_00009B54)(void);
+extern char D_00007F2C[];
+extern char D_00007F44[];
+extern char D_00007F58[];
+extern char D_00007F68[];
+extern char D_00007F7C[];
+s32 func_000010D0(u32 args, void *argp);
+void sceUtility_private_17CB4D96(void);
+void sceUtility_private_EE7AC503(void);
+void sceUtility_private_4405BA38(void);
+void sceUtility_private_1DFA62EF(void);
+void sceUtility_private_5FF96ED3(void);
+void sceUtility_private_9C9DD5BC(void);
+}
+#define DM_TYPE D_00009B40
+#define DM_PARAM D_00009B44
+#define DM_THID D_00009304
+#define DM_LOADED D_00009B48
+#define DM_FLAG2 D_00009B49
+#define DM_FLAG3 D_00009B4A
+#define DM_FN0 D_00009B4C
+#define DM_FN1 D_00009B50
+#define DM_FN2 D_00009B54
+#define DM_GFX_THREAD func_000010D0
+#define DM_FIND_VIEW func_0000024C_v150
+#define DM_STR_NETPLAY D_00007F2C
+#define DM_STR_SAVEDATA D_00007F44
+#define DM_STR_NETCONF D_00007F58
+#define DM_STR_MSGDLG D_00007F68
+#define DM_STR_OSK D_00007F7C
+#elif FW_VERSION == 152
+extern "C" {
+extern s32 D_00009B40;
+extern DmDialogCommon *D_00009B04;
+extern s32 D_000092C4;
+extern u8 D_00009B08;
+extern u8 D_00009B09;
+extern u8 D_00009B0A;
+extern void (*D_00009B0C)(void);
+extern void (*D_00009B10)(void);
+extern s32 (*D_00009B14)(void);
+extern char D_00007F2C[];
+extern char D_00007F44[];
+extern char D_00007F58[];
+extern char D_00007F68[];
+extern char D_00007F7C[];
+s32 func_000010D0(u32 args, void *argp);
+void sceUtility_private_17CB4D96(void);
+void sceUtility_private_EE7AC503(void);
+void sceUtility_private_4405BA38(void);
+void sceUtility_private_1DFA62EF(void);
+void sceUtility_private_5FF96ED3(void);
+void sceUtility_private_9C9DD5BC(void);
+}
+#define DM_TYPE D_00009B40
+#define DM_PARAM D_00009B04
+#define DM_THID D_000092C4
+#define DM_LOADED D_00009B08
+#define DM_FLAG2 D_00009B09
+#define DM_FLAG3 D_00009B0A
+#define DM_FN0 D_00009B0C
+#define DM_FN1 D_00009B10
+#define DM_FN2 D_00009B14
+#define DM_GFX_THREAD func_000010D0
+#define DM_FIND_VIEW func_0000024C_v152
+#define DM_STR_NETPLAY D_00007F2C
+#define DM_STR_SAVEDATA D_00007F44
+#define DM_STR_NETCONF D_00007F58
+#define DM_STR_MSGDLG D_00007F68
+#define DM_STR_OSK D_00007F7C
+#endif
+
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C_v103);
+extern "C" paf::View *func_0000024C_v103(void) {
+    paf::View *ret = 0;
+    switch (DM_TYPE) {
+    case 3:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETPLAY);
+        break;
+    case 1:
+        ret = (paf::View *) paf::View::Find(DM_STR_SAVEDATA);
+        break;
+    case 4:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETCONF);
+        break;
+    case 5:
+        ret = (paf::View *) paf::View::Find(DM_STR_MSGDLG);
+        break;
+    case 6:
+        ret = (paf::View *) paf::View::Find(DM_STR_OSK);
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -232,11 +415,51 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00000130);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C_v152);
+extern "C" paf::View *func_0000024C_v152(void) {
+    paf::View *ret = 0;
+    switch (DM_TYPE) {
+    case 3:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETPLAY);
+        break;
+    case 1:
+        ret = (paf::View *) paf::View::Find(DM_STR_SAVEDATA);
+        break;
+    case 4:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETCONF);
+        break;
+    case 5:
+        ret = (paf::View *) paf::View::Find(DM_STR_MSGDLG);
+        break;
+    case 6:
+        ret = (paf::View *) paf::View::Find(DM_STR_OSK);
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C_v150);
+extern "C" paf::View *func_0000024C_v150(void) {
+    paf::View *ret = 0;
+    switch (DM_TYPE) {
+    case 3:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETPLAY);
+        break;
+    case 1:
+        ret = (paf::View *) paf::View::Find(DM_STR_SAVEDATA);
+        break;
+    case 4:
+        ret = (paf::View *) paf::View::Find(DM_STR_NETCONF);
+        break;
+    case 5:
+        ret = (paf::View *) paf::View::Find(DM_STR_MSGDLG);
+        break;
+    case 6:
+        ret = (paf::View *) paf::View::Find(DM_STR_OSK);
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -577,7 +800,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 static inline void BindPlugin(const char *name) {
     paf::View *view = (paf::View *) paf::View::Find(name);
 
@@ -587,40 +810,41 @@ static inline void BindPlugin(const char *name) {
             void (*a)(void) = iface->unk0;
             void (*b)(void) = iface->unk4;
             s32 (*c)(void) = iface->unk8;
-            D_0000890C = a;
-            D_00008910 = b;
-            D_00008914 = c;
+            DM_FN0 = a;
+            DM_FN1 = b;
+            DM_FN2 = c;
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 void func_00000D68(void) {
-    D_00008908_v100 = 1;
-    switch (D_00008900) {
+    DM_LOADED = 1;
+#if FW_VERSION >= 103
+    DM_FLAG2 = 1;
+#endif
+    switch (DM_TYPE) {
     case 3:
-        BindPlugin("netplay_client_plugin");
+        BindPlugin(DM_STR_NETPLAY);
         break;
     case 1:
-        BindPlugin("savedata_utility");
+        BindPlugin(DM_STR_SAVEDATA);
         break;
     case 4:
-        BindPlugin("netconf_plugin");
+        BindPlugin(DM_STR_NETCONF);
         func_00000130();
         break;
     case 5:
-        BindPlugin("msgdialog_plugin");
+        BindPlugin(DM_STR_MSGDLG);
         break;
     case 6:
-        BindPlugin("osk_plugin");
+        BindPlugin(DM_STR_OSK);
         func_00000130();
         break;
     }
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000D68);
 #endif
 
@@ -705,11 +929,87 @@ void func_00000F4C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00000FEC);
+#if FW_VERSION == 102
+s32 func_00000FEC(u32 args, void *argp) {
+    s32 running = 1;
+    DM_LOADED = 0;
+    DM_FLAG3 = 0;
+    sceUtility_private_17CB4D96();
+    func_00000E94();
+    sceUtility_private_EE7AC503();
+    sceUtilityDialogSetStatus(2);
+    do {
+        sceUtility_private_4405BA38();
+        func_00000E04(sceUtilityDialogGetSpeed());
+        if (DM_LOADED != 0 && DM_FN0 != 0) {
+            DM_FN0();
+            DM_LOADED = 0;
+        }
+        if (sceUtility_private_19461966() != 0 && DM_FLAG3 == 0) {
+            if (DM_FN1 != 0) {
+                DM_FN1();
+                DM_FLAG3 = 1;
+            }
+        }
+        if (DM_FN2 != 0 && DM_FN2() == 0) {
+            sceUtilityDialogSetStatus(3);
+            running = 0;
+        }
+        sceUtility_private_1DFA62EF();
+    } while (running != 0);
+    sceUtility_private_5FF96ED3();
+    func_00000F4C();
+    sceUtility_private_9C9DD5BC();
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+s32 DM_GFX_THREAD(u32 args, void *argp) {
+    s32 running = 1;
+    DM_FLAG2 = 0;
+    DM_FLAG3 = 0;
+    sceUtility_private_17CB4D96();
+    func_00000E94();
+    sceUtility_private_EE7AC503();
+    sceUtilityDialogSetStatus(2);
+    do {
+        sceUtility_private_4405BA38();
+        func_00000E04(sceUtilityDialogGetSpeed());
+        if (DM_FIND_VIEW() != 0) {
+            if (DM_FLAG2 != 0 && DM_FN0 != 0) {
+                DM_FN0();
+                DM_FLAG2 = 0;
+            }
+            if (sceUtility_private_19461966() != 0 && DM_FLAG3 == 0) {
+                if (DM_FN1 != 0) {
+                    DM_FN1();
+                    DM_FLAG3 = 1;
+                }
+            }
+            if (DM_FN2 != 0 && DM_FN2() == 0) {
+                running = 0;
+            }
+        } else {
+            if (DM_LOADED != 0) {
+                running = 0;
+            }
+        }
+        if (running == 0) {
+            sceUtilityDialogSetStatus(3);
+        }
+        sceUtility_private_1DFA62EF();
+    } while (running != 0);
+    sceUtility_private_5FF96ED3();
+    func_00000F4C();
+    sceUtility_private_9C9DD5BC();
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_000010D0);
 #endif
 
@@ -754,25 +1054,29 @@ void func_00000E6C(void) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000E98);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00001024(s32 a, s32 b) {
     DmDialogCommon *param;
     DmThreadOpt opt;
     s32 id;
 
-    D_00008900 = sceUtilityDialogGetType();
+    DM_TYPE = sceUtilityDialogGetType();
     param = sceUtilityDialogGetParam();
     opt.size = 8;
     opt.stackMpid = 5;
-    D_00008904 = param;
-    id = sceKernelCreateThread("SceDialogmainGraphics", func_00000F78, param->graphicsThread, 0x10000, 8, &opt);
-    D_000080C4 = id;
+    DM_PARAM = param;
+#if FW_VERSION >= 150
+    id = sceKernelCreateThread("SceDialogmainGraphics", DM_GFX_THREAD, param->graphicsThread, 0x10000, 0, &opt);
+#else
+    id = sceKernelCreateThread("SceDialogmainGraphics", DM_GFX_THREAD, param->graphicsThread, 0x10000, 8, &opt);
+#endif
+    DM_THID = id;
     if (id <= 0) {
         return -1;
     }
     sceUtilityDialogSetThreadId(id);
-    if (sceKernelStartThread(D_000080C4, 0, 0) != 0) {
-        sceKernelDeleteThread(D_000080C4);
+    if (sceKernelStartThread(DM_THID, 0, 0) != 0) {
+        sceKernelDeleteThread(DM_THID);
         return -1;
     }
     return 0;
