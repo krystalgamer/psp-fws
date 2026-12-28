@@ -1,9 +1,45 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-delete-null-pointer-checks */
-/* cst[100]: unmerged */
+/* cflags[100,102,103,150,152]: -O2 -fno-delete-null-pointer-checks */
+/* cst[100,102,103,150,152]: unmerged */
 /* cflags: -O1 */
 #include "common.h"
 #include "common_gui_decls.h"
+
+#if FW_VERSION == 100
+#define CG_BOX_STYLE_A D_00006228
+#define CG_BOX_STYLE_B D_00006294
+#define CG_SOUND_MODE D_00006300
+#define CG_CTX_INIT func_00003894
+#define CG_CTX_SIZE 0x1C
+#elif FW_VERSION == 102
+#define CG_BOX_STYLE_A D_00007FD8
+#define CG_BOX_STYLE_B D_00008044
+#define CG_SOUND_MODE D_000080B0
+#define CG_CTX_INIT func_00005330
+#define CG_CTX_SIZE 0x24
+extern "C" void func_00005330(CgObj *, s32, s32, s32, s32, s32);
+#elif FW_VERSION == 103
+#define CG_BOX_STYLE_A D_00007FF8
+#define CG_BOX_STYLE_B D_00008064
+#define CG_SOUND_MODE D_000080D0
+#define CG_CTX_INIT func_00005330
+#define CG_CTX_SIZE 0x24
+extern "C" void func_00005330(CgObj *, s32, s32, s32, s32, s32);
+#elif FW_VERSION == 150
+#define CG_BOX_STYLE_A D_00008168
+#define CG_BOX_STYLE_B D_000081D4
+#define CG_SOUND_MODE D_00008240
+#define CG_CTX_INIT func_0000545C
+#define CG_CTX_SIZE 0x24
+extern "C" void func_0000545C(CgObj *, s32, s32, s32, s32, s32);
+#elif FW_VERSION == 152
+#define CG_BOX_STYLE_A D_00008168
+#define CG_BOX_STYLE_B D_000081D4
+#define CG_SOUND_MODE D_00008240
+#define CG_CTX_INIT func_00005458
+#define CG_CTX_SIZE 0x24
+extern "C" void func_00005458(CgObj *, s32, s32, s32, s32, s32);
+#endif
 
 #if FW_VERSION >= 282
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -39,7 +75,7 @@ INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003314);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003324);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00000AC8(s32 type, CgTextItem *item) {
     paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
 
@@ -82,7 +118,7 @@ bool func_00003A50(s32 type) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000CD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000BE4(CgProgressTex *p) {
     paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
 
@@ -95,12 +131,12 @@ void func_00000BE4(CgProgressTex *p) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000BE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000D4C(s32 kind) {
     paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
     void *iface = sys->GetInterface(1);
 
-    if (D_00006300 == 2 || D_00006300 == 0 || D_00006300 == 1) {
+    if (CG_SOUND_MODE == 2 || CG_SOUND_MODE == 0 || CG_SOUND_MODE == 1) {
         if (kind == 0) {
             if (iface != 0) {
                 sys->PlaySound("snd_cursor");
@@ -130,7 +166,7 @@ void func_00000D4C(s32 kind) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000D4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000E24(s32 result, CgDialogCtx *ctx) {
     if (ctx->done != 0) {
         ctx->done(result, ctx->arg);
@@ -140,7 +176,7 @@ void func_00000E24(s32 result, CgDialogCtx *ctx) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000E54(CgPageSwitch *p) {
     paf::PhWidget *w = (paf::PhWidget *)((CgObj *)(*(void **)p))->widget84;
     if (w != 0) {
@@ -155,7 +191,7 @@ void func_00000E54(CgPageSwitch *p) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E54);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000EB4(CgDialogCtx *ctx) {
     paf::MessageBox::SpaceInfo info;
 
@@ -172,7 +208,7 @@ void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1) {
     arg0->unk8 = arg1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx) {
     ctx->box->HideDelete();
     w->SetTimeout(0, 0.0f, 0, 0);
@@ -190,17 +226,13 @@ void func_00000F4C(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 sceVshCommonGui_1A6F3382(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6) {
     return func_00001100(plane, 0, 0, msg, type, cb, a4, a5, 0, 0, a6, 0.0f);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_1A6F3382);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 type, s32 cb, s32 a5, s32 a6, s32 a7, s32 a8) {
     if (view != 0 && page != 0) {
         view->PageOpen(page, 0, 0);
@@ -212,18 +244,12 @@ s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 typ
     }
     return 0;
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_D27E08EE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f) {
     return func_00001100(plane, 0, 0, msg, type, cb, a4, a5, a6, 0, a7, f);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_A06734FF);
 #endif
 
 #if FW_VERSION >= 282
@@ -248,13 +274,13 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_0D5D87F2);
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_4B8E817A);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, float f) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
+    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
     void *space;
 
-    func_00003894((CgObj *)c, cb, a1, a2, a9, a10);
-    D_00006300 = a6;
+    CG_CTX_INIT((CgObj *)c, cb, a1, a2, a9, a10);
+    CG_SOUND_MODE = a6;
     paf::MessageBox::SetQueryButtonInfoHandler((bool (*)(paf::MessageBox::ButtonType, paf::MessageBox::ButtonInfo *)) func_00000AC8);
     paf::MessageBox::SetQueryProgressBarInfoHandler((void (*)(paf::MessageBox::ProgressBarInfo *)) func_00000BE4);
     paf::MessageBox::SetMessageBoxSoundHandler((void (*)(paf::MessageBox::SoundType)) func_00000D4C);
@@ -266,12 +292,16 @@ s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, 
     case 4:
     case 7:
         c->box = scePaf_6840D208(plane, msg, type, a7, (void *) func_00000E24, 0, (void *) func_00000E54, space, c, f);
+#if FW_VERSION <= 102
         c->box->SetColor(0.3f, 0.3f, 0.3f, 0.5f);
+#else
+        c->box->SetColor(0.6f, 0.62f, 0.7f, 0.85f);
+#endif
         break;
     case 2:
     case 5:
     case 8:
-        c->box = scePaf_6840D208(plane, msg, type, a7, (void *) func_00000E24, D_00006228, (void *) func_00000E54, space, c, f);
+        c->box = scePaf_6840D208(plane, msg, type, a7, (void *) func_00000E24, CG_BOX_STYLE_A, (void *) func_00000E54, space, c, f);
         c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
         break;
     case 3:
@@ -295,13 +325,20 @@ s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00001100);
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
-CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
-    func_00003894((CgObj *)c, done, 0, 0, 0, arg);
+CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg)
+#elif FW_VERSION == 102
+extern "C" CgDialogCtx *func_00005CA0(s32 plane, s32 msg, s32 done, s32 arg)
+#else
+extern "C" CgDialogCtx *func_00005CA4(s32 plane, s32 msg, s32 done, s32 arg)
+#endif
+{
+    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
+    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
-    D_00006300 = -1;
-    c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
+    CG_SOUND_MODE = -1;
+    c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);
     c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
     paf::PhWidget *w = (paf::PhWidget *)((CgObj *)c->box)->widget84;
     if (w != 0) {
@@ -311,16 +348,34 @@ CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005DAC);
+extern "C" CgDialogCtx *func_00005DAC(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
+    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
+    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
+    paf::MessageBox::SetMessageBoxSoundHandler(0);
+    CG_SOUND_MODE = -1;
+    c->box = scePaf_6840D208(plane, msg, 3, 0, 0, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);
+    c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
+    switch (pos) {
+    case 0:
+        break;
+    case 1:
+        scePaf_6741C662(c->box, 0.0f, 63.0f);
+        break;
+    case 2:
+        scePaf_6741C662(c->box, 0.0f, -56.0f);
+        break;
+    }
+    paf::PhWidget *w = (paf::PhWidget *)((CgObj *)c->box)->widget84;
+    if (w != 0) {
+        w->SetTimeout(0, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000F04, c);
+    }
+    return c;
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -362,13 +417,13 @@ void sceVshCommonGui_9F41313E(CgObj *obj, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
-    func_00003894((CgObj *)c, done, 0, 0, 0, arg);
+    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
+    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
-    D_00006300 = -1;
-    c->box = scePaf_6840D208(plane, msg, 3, 0, 0, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
+    CG_SOUND_MODE = -1;
+    c->box = scePaf_6840D208(plane, msg, 3, 0, 0, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);
     c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
     switch (pos) {
     case 0:
@@ -386,7 +441,7 @@ CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32
     }
     return c;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 350
+#elif FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 #endif
 
@@ -437,12 +492,17 @@ paf::PhWidget *vsh::MessageDialog::GetBasePlane() {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk14 = arg2;
     arg0->unkC = arg1;
+    arg0->unk14 = arg2;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void vsh::MessageDialog::SetDeleteHandler(void (*fn)(void *), void *arg) {
+    deleteHandler = fn;
+    deleteArg = arg;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 350
 void vsh::MessageDialog::SetDeleteHandler(void (*fn)(void *), void *arg) {
     deleteArg = arg;
     deleteHandler = fn;
