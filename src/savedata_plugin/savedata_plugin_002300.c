@@ -353,20 +353,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003C08);
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D00);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003D14);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003108);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000031F8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002EA8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002F98);
 #endif
 
 #if FW_VERSION < 150
@@ -383,7 +377,7 @@ Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24
 extern "C" void sceVshCommonGui_57F57F40(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 Class_00021DA8::~Class_00021DA8() {
     void *p = *(void **)&pad18[4];
     if (p != 0) goto L_del;
@@ -925,20 +919,10 @@ void func_00003E68(M2C_UNK **arg0) {
     *arg0 = &D_00021DD0;
     operator delete((void *) (arg0));
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003E90);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003EC0);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0(arg1) {
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00021E38::~Class_00021E38() {
 }
 #endif
