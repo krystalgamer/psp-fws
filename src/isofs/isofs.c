@@ -2533,7 +2533,34 @@ s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
+s32 sceIsofsCheckVFile(const char *path, u32 *outLbn, u32 *outSize) {
+    const char *p = path;
+
+#if FW_VERSION >= 150
+    lookupAssert(outLbn != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5D8);
+    lookupAssert(path != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5D9);
+    lookupAssert(outSize != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5DA);
+#else
+    lookupAssert(outLbn != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5BB);
+    lookupAssert(path != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5BC);
+    lookupAssert(outSize != NULL, D_000060FC, "sceIsofsCheckVFile", 0x5BD);
+#endif
+
+    if (outLbn == NULL || outSize == NULL || p == NULL || strlen(p) >= 0x20) {
+        return 0x80010016;
+    }
+    if (strncmp(p, D_000061C8, 8) != 0) {
+        return 0x80010002;
+    }
+    *outLbn = strtol(p + 8, NULL, 16);
+    p = strstr(p, "_size");
+    if (p == NULL) {
+        return 0x80010002;
+    }
+    p += 5;
+    *outSize = strtol(p, NULL, 16);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2902,7 +2929,7 @@ s32 isofs_set_topend_dirsize(IsofsUnit *unit, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize size, IsofsReadPlan *plan) {
     IsofsMgr *mgr = isofsGetMgr();
     u32 readSize;
@@ -2910,12 +2937,28 @@ s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize s
     s32 ret;
     s32 tmp;
 
+#if FW_VERSION == 100
     readAssert(file != NULL, "read.c", "sceIsofsReadFile", 0x1A7);
     readAssert(size != 0, "read.c", "sceIsofsReadFile", 0x1A8);
     readAssert(blockDev != NULL, "read.c", "sceIsofsReadFile", 0x1A9);
     if (blockDev == NULL || file == NULL || size == 0 || buf == NULL || plan == NULL) {
         return 0x80010016;
     }
+#else
+#if FW_VERSION >= 150
+    readAssert(file != NULL, "read.c", "sceIsofsReadFile", 428);
+    readAssert(blockDev != NULL, "read.c", "sceIsofsReadFile", 429);
+#else
+    readAssert(file != NULL, "read.c", "sceIsofsReadFile", 0x1A7);
+    readAssert(blockDev != NULL, "read.c", "sceIsofsReadFile", 0x1A9);
+#endif
+    if (blockDev == NULL || file == NULL || buf == NULL || plan == NULL) {
+        return 0x80010016;
+    }
+    if (size == 0) {
+        return 0;
+    }
+#endif
 
     plan->midSize = 0;
     plan->tailSize = 0;
@@ -2950,17 +2993,13 @@ s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize s
             tmp = plan->lbn;
             plan->lbn = func_0000506C(tmp);
         }
-        ret = sceIoDevctl(blockDev, 0x01E380C0, plan, 0x20, buf, readSize);
+        ret = sceIoDevctl(blockDev, 0x01E380C0, plan, (FW_VERSION >= 150) ? 0x24 : 0x20, buf, readSize);
         if (ret == 0) {
             ret = readSize;
         }
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsReadFile);
 #endif
 
 #if FW_VERSION >= 201
@@ -5488,7 +5527,7 @@ end:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     IsofsUnit *unit;
     s32 ret;
@@ -5499,10 +5538,14 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 0x7EF);
     isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 0x7F0);
     isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 0x7F1);
-#else
+#elif FW_VERSION < 150
     isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 2037);
     isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 2038);
     isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 2039);
+#else
+    isofsAssert(unitNum >= 0, D_00006200, "isofs_get_pvd", 2124);
+    isofsAssert(unit != NULL, D_00006200, "isofs_get_pvd", 2125);
+    isofsAssert(pvd != NULL, D_00006200, "isofs_get_pvd", 2126);
 #endif
     if (unit == NULL || pvd == NULL || dev == NULL || req == NULL || unitNum < 0) {
         return 0x80010016;
@@ -5517,7 +5560,7 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
     req[5] = 0x800;
     req[6] = 0;
     req[7] = 0;
-    ret = sceIoDevctl(dev, 0x01F200A1, req, 0x20, pvd, 0x800);
+    ret = sceIoDevctl(dev, 0x01F200A1, req, (FW_VERSION >= 150) ? 0x24 : 0x20, pvd, 0x800);
     if (ret != 0) {
         return ret;
     }
@@ -5531,7 +5574,7 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
 #endif
 
