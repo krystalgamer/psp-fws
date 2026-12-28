@@ -564,7 +564,11 @@ typedef struct PhotoEvent {
 } PhotoEvent;
 
 typedef struct PhotoDateQuad {
+#if FW_VERSION >= 150
+    u8 pad0[0x28];
+#else
     u8 pad0[0x2C];
+#endif
     u16 year;
 } PhotoDateQuad;
 
@@ -2094,7 +2098,11 @@ extern Str_0000389C D_00024904;
 #ifdef __cplusplus
 /* an object with the ids of its running jobs at +0x40 (real class unknown) */
 struct PhJobOwner {
+#if FW_VERSION >= 150
+    u8 unk0[0x3C];
+#else
     u8 unk0[0x40];
+#endif
     Arr_0001E224 jobs;
 };
 #endif
@@ -2999,23 +3007,29 @@ public:
     virtual void v0C();
     virtual int IsBusy(); /* +0x10 */
     virtual int v14();    /* +0x14 */
+#if FW_VERSION >= 150
+    u8 unk4[0x8];
+#else
     u8 unk4[0xC];
-    void *data;                 /* +0x10 */
-    PhOwned *owned;             /* +0x14 */
+#endif
+    void *data;                 /* +0x10 (1.00) / +0x0C (1.50+) */
+    PhOwned *owned;             /* +0x14 (1.00) / +0x10 (1.50+) */
     PhItem *GetPrev();
     PhItem *GetNext();
 };
-/* a list whose vtable slot 7 returns an item by index (real class unknown) */
+/* a list whose vtable slot 7 (1.00) / 6 (1.50+) returns an item by index (real class unknown) */
 class PhItemList {
 public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
+#if FW_VERSION < 150
     virtual void v10();
-    virtual u32 Count(); /* +0x14 */
-    virtual u32 Count2(); /* +0x18 */
-    virtual PhItem *GetItem(s32 i); /* +0x1C */
+#endif
+    virtual u32 Count(); /* +0x14 (1.00) / +0x10 (1.50+) */
+    virtual u32 Count2(); /* +0x18 (1.00) / +0x14 (1.50+) */
+    virtual PhItem *GetItem(s32 i); /* +0x1C (1.00) / +0x18 (1.50+) */
 };
 #endif
 
