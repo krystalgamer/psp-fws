@@ -871,7 +871,69 @@ s32 func_00000F7C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00000F7C(void) {
+    s32 info[3];
+    s32 unit;
+    s32 cbid;
+    s32 ret;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceUmdCheckMedium() != 0) {
+        if (strcmp(D_00002BC0, D_00002C00) == 0) {
+            ret = func_00001758(0x100);
+        } else {
+            unit = 2;
+            ret = sceIoAssign(D_00002BC0, "umd0:", "isofs0:", 1, &unit, 4);
+        }
+        if (ret == 0) {
+            memcpy(D_00002C00, D_00002BC0, strlen(D_00002BC0));
+            sceUmdClearDriveStatus(0x18);
+            if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                sceKernelNotifyCallback(cbid, 0x22);
+            }
+            sceUmdSetDriveStatus(0x22);
+            sceUmdGetDiscInfo(info);
+            D_000012F8 = 2;
+            return 0;
+        }
+        D_000012F8 = 0;
+        if (sceKernelGetThreadmanIdType(cbid) == 8) {
+            sceKernelNotifyCallback(cbid, 0xA);
+        }
+        sceUmdSetDriveStatus(0xA);
+        sceUmdClearDriveStatus(0x30);
+    } else {
+        unit = 1;
+        if (strcmp(D_00002BC0, D_00002C00) != 0) {
+            ret = sceIoAssign(D_00002BC0, "umd0:", "isofs0:", 1, &unit, 4);
+        } else {
+            ret = func_00001758(0x100);
+        }
+        if (ret < 0) {
+            sceUmdSetDriveStatus(9);
+            D_000012F8 = 0;
+        } else {
+            memcpy(D_00002C00, D_00002BC0, strlen(D_00002BC0));
+            D_000012F8 = 1;
+        }
+        if (sceKernelGetThreadmanIdType(cbid) == 8) {
+            sceKernelNotifyCallback(cbid, 9);
+        }
+        sceUmdClearDriveStatus(0x30);
+        sceUmdSetDriveStatus(9);
+        return ret;
+    }
+    if (sceKernelGetThreadmanIdType(cbid) == 8) {
+        sceKernelNotifyCallback(cbid, 8);
+    }
+    D_000012F8 = 1;
+    sceUmdSetDriveStatus(8);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1023,7 +1085,13 @@ void func_00001998(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001998);
+void func_00001998(void) {
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteEventFlag(D_00002B50);
+    sceKernelDeleteEventFlag(D_00002B90);
+    sceKernelDeleteEventFlag(D_00002B60);
+}
 #endif
 
 #if FW_VERSION == 100
