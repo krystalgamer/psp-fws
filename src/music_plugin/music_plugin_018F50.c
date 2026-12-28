@@ -598,9 +598,7 @@ Arr_00019AEC::~Arr_00019AEC() {
 }
 
 extern "C" void func_00019C8C(PushArr *, s32);
-#endif
 
-#if FW_VERSION < 150
 extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last) {
     typedef void *T;
     It_19B2C b(a->d);
@@ -620,13 +618,9 @@ extern "C" It_19B2C func_00019B2C(V_19B2C *a, It_19B2C first, It_19B2C last) {
     It_19B2C r(a->d);
     return It_19B2C(r.p + f);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00019C8C(PushArr *, s32);
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_00019C18(PushArr *arr, const s32 *v) {
     s32 *p;
     s32 n;
@@ -641,7 +635,9 @@ extern "C" void func_00019C18(PushArr *arr, const s32 *v) {
     }
     arr->count = n + 1;
 }
+#endif
 
+#if FW_VERSION < 150
 extern "C" void func_00019C8C(PushArr *a, s32 n) {
     typedef void *T;
 
@@ -671,10 +667,6 @@ extern "C" void func_00019C8C(PushArr *a, s32 n) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019B2C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019C18);
-
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019C8C);
 #endif
 
@@ -756,7 +748,7 @@ struct DirBuf34 {
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019E44);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     DirBuf34 b((s32)(arg0 + 0xC));
     s32 fd;
@@ -774,10 +766,6 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     sceIoDclose(fd);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019F0C);
 #endif
 
 #if FW_VERSION == 152
@@ -1150,18 +1138,14 @@ void func_0001A798(void **arg0) {
 }
 
 extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 b);
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
     if (arg1 != 0) {
         sce_paf_private_srand(arg2);
     }
     return func_0001A80C(arg0, arg1);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 s32 sce_paf_private_rand(void);
 extern double D_0005CF38;
@@ -1261,8 +1245,6 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A7BC);
-
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A80C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A970);
@@ -1499,9 +1481,7 @@ void Arr_0001AEA8::Clear() {
 }
 
 extern "C" void func_0001B324(PushArr *, s32);
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_0001AEFC(PushArr *arr, const s32 *v) {
     s32 *p;
     s32 n;
@@ -1516,9 +1496,7 @@ extern "C" void func_0001AEFC(PushArr *arr, const s32 *v) {
     }
     arr->count = n + 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001B3E4(PushArr *, s32);
 #endif
 
@@ -1698,8 +1676,6 @@ extern "C" void func_0001B3E4(PushArr *a, s32 n) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AEFC);
-
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AF70);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B324);

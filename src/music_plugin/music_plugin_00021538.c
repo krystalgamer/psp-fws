@@ -1399,30 +1399,4 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023C30);
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023CA4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023D18);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023DE4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023E58);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023ED0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023F48);
-
-void func_00023F80(void *arg0) {
-    func_00023870(sceIoRemove(arg0));
-}
-
-void func_00023FA4(void *arg0, void *arg1) {
-    func_00023870(sceIoRename(arg0, arg1));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023FC8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00024044);
-
-s32 func_000240C4(void) {
-    return -1;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_000240CC);
 #endif
