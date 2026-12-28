@@ -169,3 +169,5 @@ func_000203F4 = _ZN8Obj203F412Method_203F4EPvS0_;
 func_0001C384 = _ZN16MsvMovieRenderer12Method_1C384Ev;
 func_0002B1EC = func_00028D04;
 func_0004216C_h = func_0003ED44;
+func_00004268 = func_00003928;
+func_0002D8C0 = _ZN8Obj2D8C012Method_2D8C0Ev;
