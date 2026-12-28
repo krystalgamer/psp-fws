@@ -51,7 +51,6 @@ void *func_00012B74(void **arg0) {
     return var_v0;
 }
 
-#if FW_VERSION == 100
 extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x) {
     if (x->right != 0) {
         PhIntMapNode *r = x->right;
@@ -66,9 +65,6 @@ extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x) {
     }
     return y->parent;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
-#endif
 
 // symbol: func_00012C1C
 
@@ -178,7 +174,9 @@ s32 func_00012E9C(s32 arg0, s32 arg1) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct RbNode_12F24 {
     RbNode_12F24 *parent;
     RbNode_12F24 *left;
@@ -197,6 +195,9 @@ struct RbTree_12F24 {
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
 
 // symbol: func_00012F24
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z) {
     RbNode_12F24 *y;
     RbNode_12F24 *p;
@@ -276,6 +277,7 @@ static inline bool VMapBothRed(const VMapNode *n) {
 }
 
 /* insert a pair or overwrite the one with the same key */
+
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
@@ -320,7 +322,9 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     }
     return n;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
 
 static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
@@ -329,6 +333,9 @@ static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
 }
 
 // symbol: func_00013244
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p) {
     while (p != 0 && rbIsBlack_13244(x)) {
         RbNode_12F24 *w;

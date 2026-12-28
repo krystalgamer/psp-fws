@@ -4,11 +4,13 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_000206C4
 extern "C" s32 func_000206C4(const char *name);
 /* the file number of a DCF name "XXXXnnnn.JPG" (1..9999), else -1 */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
     s32 n;
@@ -36,6 +38,7 @@ extern "C" s32 func_000206C4(const char *name) {
 }
 
 // symbol: func_0001EDA4
+
 extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a) {
     s32 num = func_000206C4(a);
 
@@ -53,7 +56,9 @@ extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a) {
     func_0002194C(list, (const s32 *) &ne);
     return ne;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name);
 
 static inline const char *PhStrCStr(const Str_0000389C &s) {
@@ -63,7 +68,9 @@ static inline const char *PhStrCStr(const Str_0000389C &s) {
 static inline void PhAddItem(Class_000250E8 *e, Class_00024EC8 *v) {
     func_000217D0((PArr_00018B30 *) &e->items, (const s32 *) &v);
 }
+#endif
 
+#if FW_VERSION == 100
 PhDcfDir::PhDcfDir(Str_0000389C p) : PhDirBase(p) {
     PhIoDirent dent;
     PhIoStat st;
@@ -100,5 +107,4 @@ PhDcfDir::PhDcfDir(Str_0000389C p) : PhDirBase(p) {
     sceIoDclose(dfd);
 done:;
 }
-
 #endif

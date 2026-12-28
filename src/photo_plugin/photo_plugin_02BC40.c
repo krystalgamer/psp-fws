@@ -1195,12 +1195,16 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC8);
 void func_0001A7F0(u8 *obj, s32 v) {
     func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
 }
+#endif
 
+#if FW_VERSION < 201
 struct PhJobVecOwner {
     u8 pad[0x40];
     Arr_0001362C vec;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_0001A814(PhJobVecOwner *obj, s32 val) {
     for (PhJobVecIt it = obj->vec.begin(); it != obj->vec.end(); ++it) {
         if (*it == val) {
@@ -1209,11 +1213,15 @@ void func_0001A814(PhJobVecOwner *obj, s32 val) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_000185B0
 extern "C" s32 func_000185B0(PhImgEntry *o, s32 w, s32 h);
 /* load the entry's image at w x h, turned by its EXIF orientation */
+#endif
 
+#if FW_VERSION == 100
 s32 func_000185B0(PhImgEntry *o, s32 w, s32 h) {
     paf::Image *img = o->OpenImage();
 
@@ -1317,7 +1325,9 @@ void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
         cb(o->result, arg);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 class PhFmtItem {
 public:
     virtual void v00();
@@ -1333,7 +1343,9 @@ public:
     u8 unk4[0x20];
     s32 format;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001A984(PhFmtItem *item) {
     if (item->format != 0) {
         return item->format;
@@ -1759,7 +1771,9 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct V1C594 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual s32 v10();
@@ -1792,7 +1806,9 @@ struct Obj1C594 {
     Vec1C594 vec4C;
     void EraseItem(V1C594 *item);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj1C594::EraseItem(V1C594 *item) {
     Obj1C594 *self = this;
     if (item->v10() == 1) {
@@ -1811,11 +1827,15 @@ void Obj1C594::EraseItem(V1C594 *item) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Arr1A384 : public Arr_0000970C {
     s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
 };
+#endif
 
+#if FW_VERSION == 100
 void Class_00024F70::SortItems() {
     Arr1A384 *a1 = (Arr1A384 *)&items;
     u32 n1 = (u32)a1->count;
@@ -1948,7 +1968,9 @@ PhNodeList *PhNodeList::At(u32 i) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct V1CE30 {
     virtual ~V1CE30();
 };
@@ -1979,7 +2001,9 @@ struct Obj1CE30 {
     Vec1CE30 vec;
     void EraseItem(V1CE30 *item);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj1CE30::EraseItem(V1CE30 *item) {
     Obj1CE30 *self = this;
     for (Iter1CE30 it = self->vec.begin(); it != self->vec.end(); ++it) {

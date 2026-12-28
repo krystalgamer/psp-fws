@@ -4,10 +4,12 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* vtable header (2 zero words) of PhSlideView1 at 0x23E98 (KEY-1) */
 extern const u32 D_00023E98_v100[2] = { 0, 0 };
+#endif
 
+#if FW_VERSION == 100
 Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
     data = NULL;
     count = 0;
@@ -15,6 +17,7 @@ Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
 }
 
 // symbol: func_00009658
+
 void func_00009658(Arr_0000970C *a) {
     typedef void *T;
     T *d = (T *) a->data;
@@ -71,6 +74,7 @@ void Arr_0000970C::Clear() {
 }
 
 // symbol: func_00009C34
+
 void PArr_00018B30::Reserve(s32 n) {
     PArr_00018B30 *a = this;
     typedef void *T;

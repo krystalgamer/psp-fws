@@ -4,7 +4,7 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PhRbNode30 {
     PhRbNode30 *parent;
     PhRbNode30 *left;
@@ -19,6 +19,9 @@ struct PhRbTree30 {
 };
 
 // symbol: func_00013428
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00013428(PhRbTree30 *tree, PhRbNode30 *x) {
     PhRbNode30 *xl = x->left;
     x->color = 1;

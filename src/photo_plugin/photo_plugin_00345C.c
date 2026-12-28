@@ -511,7 +511,9 @@ void func_00003BA4(s32 arg0, s32 arg1) {
     func_0001DABC(arg0, 1);
     func_00003F04(arg0, arg1, 1);
 }
+#endif
 
+#if FW_VERSION < 201
 extern const char D_00022614[];
 extern const char D_00022620[];
 extern const char D_000301D4[];
@@ -547,7 +549,9 @@ static inline void ClosePageWithTimer(const char *name) {
         D_00031B30->PageClose(name);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00003C40(PhViewer3C40 *viewer) {
     char buf[0x20];
 
@@ -594,13 +598,17 @@ void func_00003C40(PhViewer3C40 *viewer) {
     }
     func_00011714();
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_00003F04
 extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
 extern "C" void func_0001B1CC(void *v);
 extern "C" void func_0001A988(void *v);
 extern "C" void func_00005534(struct Unk_D_00031B40 *v);
+#endif
 
+#if FW_VERSION == 100
 void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir) {
     PhItem *cur;
     PhItem *old;
