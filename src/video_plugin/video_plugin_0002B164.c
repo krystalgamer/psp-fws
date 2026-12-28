@@ -95,12 +95,4 @@ extern "C" M2C_UNK func_0002B36C(s32 *a0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B2E8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B36C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D0Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B524);
 #endif

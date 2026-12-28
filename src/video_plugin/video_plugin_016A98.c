@@ -127,7 +127,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018740);
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018858);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     view = (paf::View *) arg1;
     name = (const char *) arg2;
@@ -152,15 +152,7 @@ Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", _ZN14Class_00042AE0C2Eiiii);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", _ZN14Class_00042AE0C1Eiiii);
-#endif
-
-#if FW_VERSION < 201
 struct It_F280 {
     void **p;
     It_F280(void **q) : p(q) {}
@@ -187,9 +179,7 @@ struct PArrErase : PArrSlot {
         return ((Erase2Fn42AE0) func_0001752C)(this, pos, pos + 1);
     }
 };
-#endif
 
-#if FW_VERSION < 150
 Class_00042AE0::~Class_00042AE0() {
     Iter42AE0 it;
     if (D_00045B70 != 0) {
@@ -209,17 +199,7 @@ Class_00042AE0::~Class_00042AE0() {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", _ZN14Class_00042AE0D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", _ZN14Class_00042AE0D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", _ZN14Class_00042AE0D0Ev);
-#endif
-
-#if FW_VERSION < 201
 struct PageItem1729C {
     u8 pad0[0x10];
     u8 unk10;
@@ -254,9 +234,7 @@ struct Mgr1729C {
     u8 pad0[0x10];
     LayerVec1729C layers[1];
 };
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_000171C8(PageItem1729C *obj) {
     VecIter1729C it;
     PageItem1729C *found = 0;
@@ -280,15 +258,7 @@ extern "C" s32 func_000171C8(PageItem1729C *obj) {
     }
     return (s32) found;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000171C8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001729C);
-#endif
-
-#if FW_VERSION < 150
 PageItem1729C *PageItem1729C::FindNext() {
     PageItem1729C *self = this;
     s32 layer = self->layer;
@@ -305,9 +275,7 @@ PageItem1729C *PageItem1729C::FindNext() {
     }
     return found;
 }
-#endif
 
-#if FW_VERSION < 201
 struct It_F280;
 extern "C" It_F280 func_0001752C(PArr_000174B8 *, const It_F280 &, const It_F280 &);
 struct PageItem1735C {
@@ -404,9 +372,7 @@ void PArr_000174B8::PushBack(const s32 &v) {
 }
 
 typedef PArr_000174B8 V_F280;
-#endif
 
-#if FW_VERSION < 150
 extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 &last) {
     typedef void *T;
     It_F280 b((void **)a->data);
@@ -425,13 +391,7 @@ extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 
     }
     return It_F280((void **)a->data) + f;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001752C);
-#endif
-
-#if FW_VERSION < 201
 void PArr_000174B8::Reserve(s32 n) {
     PArr_000174B8 *a = this;
     typedef void *T;
