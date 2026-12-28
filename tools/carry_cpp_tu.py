@@ -628,7 +628,9 @@ def parse_yaml_tus(mod, ver):
 
 
 def extract_obj_masked(obj_path):
-    """Return {func_name: [masked_u32_words]} from a compiled .o file."""
+    """Return {func_name: [masked_u32_words]} from a compiled .o file.
+    Only masks J/JAL targets and actual relocation sites (from .rel/.rela),
+    keeping non-relocated struct offsets and immediates exact."""
     import struct
     out = {}
     with open(obj_path, "rb") as fp:
@@ -637,26 +639,30 @@ def extract_obj_masked(obj_path):
         if st is None:
             return out
         secs = {}
+        rel_offs = defaultdict(set)
         for i, s in enumerate(elf.iter_sections()):
             if s["sh_flags"] & 4:
                 secs[i] = s.data()
+            elif s["sh_type"] in ("SHT_REL", "SHT_RELA"):
+                tgt = s["sh_info"]
+                for rel in s.iter_relocations():
+                    rel_offs[tgt].add(rel["r_offset"])
         for sym in st.iter_symbols():
             if sym["st_info"]["type"] != "STT_FUNC" or not sym["st_size"]:
                 continue
             sh = sym["st_shndx"]
             if sh not in secs:
                 continue
-            raw = secs[sh][sym["st_value"] : sym["st_value"] + sym["st_size"]]
+            base = sym["st_value"]
+            raw = secs[sh][base : base + sym["st_size"]]
             words = struct.unpack(f"<{len(raw) // 4}I", raw)
+            roffs = rel_offs[sh]
             masked = []
-            for w in words:
+            for idx, w in enumerate(words):
                 op = w >> 26
                 if op in (2, 3):  # j, jal
                     masked.append(w & 0xFC000000)
-                elif op == 0x0F:  # lui
-                    masked.append(w & 0xFFFF0000)
-                elif op in (0x09, 0x0D, 0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B, 0x31, 0x39):
-                    # addiu/ori/loads/stores: mask low 16 only if it could be lo16; keep full for exact check
+                elif (base + idx * 4) in roffs:
                     masked.append(w & 0xFFFF0000)
                 else:
                     masked.append(w)
