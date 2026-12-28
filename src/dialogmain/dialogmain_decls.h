@@ -53,6 +53,7 @@ namespace vsh {
 namespace vsh {
 class RebootLock {
 public:
+    static int Init();
     static int Exit();
     static int Reboot();
 };
@@ -982,7 +983,7 @@ void func_00001FA8(void);
 DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg);
 void func_00002170(void);
 void func_0000230C(void);
-s32 func_00002400(void);
+void func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00002440(void);
 void func_00002468(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
@@ -1104,7 +1105,11 @@ s32 func_00005E08(s32 arg0);
 s32 func_00005E78(s32 arg0);
 s32 func_00005EA0(void);
 s32 func_00005EC0(void);
+#if FW_VERSION == 102 || FW_VERSION == 103
+void func_00005F14(s32, s32, s32, s32);
+#else
 void func_00005F14(void);
+#endif
 #if FW_VERSION == 100
 s32 func_00005F40(void);
 #else
@@ -1137,6 +1142,9 @@ s32 func_000068A4(void);
 s32 func_00006900(void);
 void func_00006A44(s32 arg0);
 s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void));
+extern u8 *D_00009BD4;
+void func_00002354(float);
+void func_00006BB0(void);
 s32 func_00006AA4(s32);
 s32 func_00006B38(void);
 s32 func_00006B78(void);
@@ -1241,8 +1249,10 @@ void sce_paf_private_mtrim(void);
 void sce_paf_private_mtrim2(void);
 int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
-#if FW_VERSION < 152
+#if FW_VERSION < 150
 M2C_UNK sce_paf_private_sinf();
+#elif FW_VERSION < 200
+float sce_paf_private_sinf(float);
 #endif
 int sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
