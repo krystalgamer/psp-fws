@@ -4871,6 +4871,7 @@ extern "C" {
 
 
 
+
 /* date and playing time of an item, for the second line of the list */
 void MsvPageCtl::FormatItemInfo(u16 *out, u32 size, Info5A70 *info) {
     if ((info->flags & 6) == 0) {
@@ -6242,9 +6243,7 @@ struct Arr_E828 {
         ((void (*)(void *, const void *))func_0000F1FC)(this, &al);
     }
 };
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000E828(s32 n) {
     if (D_000663F0 != 0) {
         delete[] (Arr_E828 *) D_000663F0;
@@ -6258,7 +6257,7 @@ extern "C" void func_0000E828(s32 n) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E828);
 #endif
 
@@ -7070,9 +7069,7 @@ void func_0000D1CC(s32 a0, u8 a1, f32 f) { s32 o = *(s32*)(a0 + 0x24); if (o) { 
 struct Vec4_D200 { s32 a, b, c, d; };
 struct Vec3_D200 { s32 a, b, c; };
 extern "C" const Vec4_D200 D_00046F7C;
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000D200(void) {
     Unk_D_000663F8 *o = D_000663F8;
     if (o != 0) {
@@ -7088,10 +7085,6 @@ extern "C" void func_0000D200(void) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D200);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
