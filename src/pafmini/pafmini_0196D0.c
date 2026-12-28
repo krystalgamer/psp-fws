@@ -1704,9 +1704,7 @@ struct Self_3BEA8 {
     s32 rot;
     s32 Blit(const Img_13C80 *src, const Rect_13C80 *r1, const Rect_13C80 *r2, Img_13C80 *dst, void *t1, void *t2);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Self_3BEA8::Blit(const Img_13C80 *src, const Rect_13C80 *r1, const Rect_13C80 *r2, Img_13C80 *dst, void *t1, void *t2) {
     if (!func_00013C80(this, src, r1, r2, dst)) {
         return 0;
@@ -1762,7 +1760,7 @@ s32 Self_3BEA8::Blit(const Img_13C80 *src, const Rect_13C80 *r1, const Rect_13C8
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BEA8);
 #endif
 
@@ -1803,9 +1801,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
 
 #if FW_VERSION < 201
 extern "C" s32 func_000192D8(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0003C130(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
     Size_19A00 sz = func_00019330((s32) dstImg, page);
     Rect_19A00 r;
@@ -1863,7 +1859,9 @@ extern "C" void func_0003C130(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16
         break;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003C400(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
     Size_19A00 sz = func_00019330((s32) dstImg, page);
     Rect_19A00 r;
@@ -1989,9 +1987,11 @@ extern "C" void func_0003C6D0(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *
 extern const u32 k_vthdr_3C6D0[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C130);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C400);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C6D0);

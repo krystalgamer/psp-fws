@@ -49,9 +49,7 @@ void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1930);
 
-
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
-
 
 #if FW_VERSION < 201
 extern const char D_000FD9F8[40] = "unknown animation function type. - %d\n";
@@ -73,6 +71,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 
 #if FW_VERSION == 100
 extern const char D_000FDA34[44] = "animation tartget widget doesn't exist.\n";
+
 extern "C" int func_0000CD50(int *t, int a1) {
     int w;
     func_0003419C(*(u8 **)(*t + 0x50), (u8 *)a1, (u32 *)&w);
@@ -230,8 +229,13 @@ void Action_CDBC::Run() {
     }
     this->running = false;
 }
+#endif
+
+#if FW_VERSION < 201
 const float kOne_CDBC = 1.0f;
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CDBC);
 #endif
 
@@ -243,7 +247,7 @@ void func_0000D2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D288);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 s32 sceKernelLoadModule(const char *, s32, void *);
 extern s32 D_0010F1A0;
@@ -277,6 +281,9 @@ struct ModuleImpl_Ctor {
     s32 refCount;
     ModuleImpl_Ctor(const char *path);
 };
+#endif
+
+#if FW_VERSION == 100
 ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map(), refCount(1) {
     SceKernelLMOption_D438 opt;
     opt.size = sizeof(opt);
@@ -294,8 +301,9 @@ ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map()
         modid = 0;
     }
 }
-#else
-#if FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000E8B4);
 #endif
 
@@ -303,14 +311,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000E8B4);
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D2EC);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D438);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EFAC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct StopOpt_D644 {
     s32 size;
     s32 priority;
@@ -379,7 +384,7 @@ void Mod_D644::Stop2() {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D644);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SMOption_D704 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
 extern "C" s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, SMOption_D704 *opt);
 
@@ -400,7 +405,7 @@ s32 Mod_D644::Start(s32 arg, s32 unused, s32 flag) {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D704);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern s32 D_000E15B8;
 void *func_0000D438(void *, const char *);
@@ -424,6 +429,9 @@ struct ModIt_CC38 {
     ModNode_CC38 *node;
     u8 pad[0xC];
 };
+#endif
+
+#if FW_VERSION == 100
 paf::Module::Module(const char *name, const char *arg2, int arg3) {
     sceKernelWaitSema(D_000E15B8, 1, 0);
     ModIt_CC38 it;
@@ -449,15 +457,16 @@ paf::Module::Module(const char *name, const char *arg2, int arg3) {
     sceKernelSignalSema(D_000E15B8, 1);
     ((Mod_D644 *)(*(void **)this))->Start((s32)this, (s32)arg2, arg3);
 }
-#else
-#if FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EC2C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION < 201
 extern M2C_UNK D_000E15AC;
 extern s32 D_000E15B8;
@@ -483,9 +492,6 @@ extern "C" void func_0000EEF4(void **arg0) {
         sceKernelSignalSema(D_000E15B8, 1);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EEF4);
-#endif
 #endif
 
 paf::Module::~Module() {
@@ -504,16 +510,19 @@ paf::Module::~Module() {
     }
 }
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_0010F1A0;
+
 extern "C" void scePaf_78219D10(s32 arg0) {
     D_0010F1A0 = arg0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", scePaf_78219D10);
 #endif
-#else
+
+#if FW_VERSION >= 282
 s32 scePaf_78219D10(s32 arg0) {
     s32 temp_v0;
 
@@ -554,6 +563,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZNK3paf6Module12GetInterfaceEi);
 
 #if FW_VERSION < 201
 extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+
 void func_0000DC68(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {

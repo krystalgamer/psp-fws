@@ -1500,9 +1500,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D0C);
 
 #if FW_VERSION < 200
 extern "C" void func_00103D5C(s32 arg0, s32 arg1, s32 arg2);
-#endif
 
-#if FW_VERSION == 100
 void func_00103D5C(s32 arg0, s32 arg1, s32 arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         func_000C2580(arg0 + 0x20, arg1, arg2);
@@ -1748,7 +1746,7 @@ extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, bool arg3) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104560);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00104680(Cls104560 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *p;
     switch (arg1) {

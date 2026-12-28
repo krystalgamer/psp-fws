@@ -32,7 +32,7 @@ const char *paf::PhPlane::WidgetType() {
     return (const char *) D_000E1270;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SRender_65FC4 {
     void *vt;
     s32 f4;
@@ -58,7 +58,9 @@ struct App_65FC4 {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
+#endif
 
+#if FW_VERSION == 100
 paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_65FC4(this)) {
     flags |= 0x100;
@@ -271,7 +273,7 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const float D_000D8F2C;
 struct PhBar_66980 {
     u8 pad0[0x1E8];
@@ -286,7 +288,9 @@ struct Ev_66980 {
     u8 pad0[0x10];
     float t;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00066980(PhBar_66980 *arg0, Ev_66980 *arg1) {
     float t = arg1->t;
     if (t < D_000D8F2C) {
@@ -451,7 +455,7 @@ void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern float D_000D9040;
 extern u8 D_000D9018[];
@@ -491,7 +495,9 @@ struct Obj_66EB4 {
 
     void Update();
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj_66EB4::Update() {
     sceGuDisable(10);
     sceGuAmbient(0xFF404040);
@@ -813,7 +819,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9050);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9120);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00076A3C(void *, void *);
 struct App_675A8 {
     u8 pad[0xE80];
@@ -838,7 +844,9 @@ static inline paf::PhAppear *mkApp_675A8(void *self, paf::PhAppear *appear) {
     }
     return appear;
 }
+#endif
 
+#if FW_VERSION == 100
 Class_000D9150::Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, mkApp_675A8(this, appear)) {
     this->flags |= 0x100;
@@ -1026,7 +1034,7 @@ void paf::PhScroll::UpdateArrows() {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const float D_000D913C;
 
 extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
@@ -1041,7 +1049,9 @@ extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
+#endif
 
+#if FW_VERSION >= 150
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;
 

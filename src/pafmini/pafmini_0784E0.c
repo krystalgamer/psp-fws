@@ -4,7 +4,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000784E0(char *p) {
     void *q = *(void **)(p + 0x1C);
     s32 r = -1;
@@ -28,6 +28,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078514);
 
 #if FW_VERSION < 201
 struct A_00078548 { char pad[0x1C]; void *q; };
+
 extern "C" s32 func_00078548(s32 t_) { A_00078548 *t = (A_00078548 *) t_; int r = -1; if (t->q) r = ((s32 (*)(void *))func_0004B5D0)(t->q); return r; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078548);
@@ -46,6 +47,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_0007857C);
 
 #if FW_VERSION < 201
 struct A_000785B0 { char pad[0x1C]; void *q; };
+
 extern "C" s32 func_000785B0(s32 t_) { A_000785B0 *t = (A_000785B0 *) t_; int r = -1; if (t->q) r = ((int (*)(void *))func_0004B6BC)(t->q); return r; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_000785B0);
