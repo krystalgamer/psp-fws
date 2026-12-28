@@ -538,7 +538,7 @@ void * Slot_102510::Method(void *v) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102510);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0010256C(void *p_) {
     paf::MiconPointee **p = (paf::MiconPointee **) p_;
     if (*p != 0) (*p)->AddRef();
@@ -547,7 +547,7 @@ void func_0010256C(void *p_) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010256C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0010259C(void *p_) {
     paf::MiconPointee **p = (paf::MiconPointee **) p_;
     if (*p != 0) (*p)->AddRef();
@@ -556,7 +556,7 @@ void func_0010259C(void *p_) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_0019BE48[];
 struct C26Sub {
     char *vt;
@@ -792,7 +792,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102CFC);
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BD60);
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 struct PalObj_102D38 {
     virtual ~PalObj_102D38();
     s32 refCount;
@@ -846,7 +846,9 @@ void *func_0015AD70(void *, s32, s32);
 
 
 /* sets palette `idx`; with a duration the old colours fade to the new ones */
+#endif
 
+#if FW_VERSION < 152
 s32 Appear_102D38::SetTexturePalette(PalSurface_102D38 **ref, u32 idx, float duration) {
     if (idx >= 0x20) {
         return 0;
@@ -998,7 +1000,7 @@ s32 func_001031AC(struct PafGmoAppear *arg0) {
     return func_00158AAC(arg0->unk20);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_001031C8(u8 *p, s32 v) { sceGmoMotionSetFrameRepeat(*(struct Unk_func_00158ADC_0 **) (p + 0x20), v); }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031C8);
@@ -1012,13 +1014,13 @@ s32 func_00103200(struct PafGmoAppear *arg0) {
     return arg0->unk24;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00103208(u8 *p, int v) { *(int *) (p + 0x24) = v; }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103208);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PalAnim_103494 {
     float cur;
     float dur;
@@ -1075,7 +1077,9 @@ static inline vec4 ScaleAlpha_103210(Widget103210 *w) {
     c.w *= w->alpha208;
     return c;
 }
+#endif
 
+#if FW_VERSION == 100
 void Model103210::Draw() {
     if (this->w04 == NULL) {
         return;
@@ -1162,9 +1166,11 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A66F0);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103440);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0015AD70(void *, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 PalAnim_103494 * PalAnim_103494::Update(PalAnim_103494 *anim, void *pic) {
     float cur = anim->cur - (1.0f / 60.0f);
     float dur = anim->dur;
@@ -1319,9 +1325,11 @@ extern "C" void func_00103960(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
     arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00103984(char *p, s32 id, bool v);
+#endif
 
+#if FW_VERSION == 100
 void func_00103984(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
     else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
@@ -1344,11 +1352,11 @@ void func_001039D4(s32 arg0, s32 arg1, s32 arg2) {
         ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
     }
 }
+
+extern "C" void func_00103A18(s32 arg0, s32 arg1, float arg2);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00103A18(s32 arg0, s32 arg1, float arg2);
-
 void func_00103A18(s32 arg0, s32 arg1, float arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         ((void(*)(s32,s32,float))func_00069280)(arg0 + 0x20, arg1, arg2);
@@ -1374,7 +1382,7 @@ void func_00103A5C(s32 arg0, s32 arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103A5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00103AA0(s32 arg0, s32 arg1, vec4 *arg2);
 
 void func_00103AA0(s32 arg0, s32 arg1, vec4 *arg2) {
@@ -1477,9 +1485,11 @@ extern "C" void func_00103CE8(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
     arg0->prim20.paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00103D0C(char *p, s32 id, bool v);
+#endif
 
+#if FW_VERSION == 100
 void func_00103D0C(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
     else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
@@ -1488,9 +1498,11 @@ void func_00103D0C(char *p, s32 id, bool v) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00103D5C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 
+#if FW_VERSION == 100
 void func_00103D5C(s32 arg0, s32 arg1, s32 arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         func_000C2580(arg0 + 0x20, arg1, arg2);
@@ -1502,9 +1514,11 @@ void func_00103D5C(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00103DA0(s32 arg0, s32 arg1, float arg2);
+#endif
 
+#if FW_VERSION == 100
 void func_00103DA0(s32 arg0, s32 arg1, float arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         ((void(*)(s32,s32,float))func_00069280)(arg0 + 0x20, arg1, arg2);
@@ -1701,7 +1715,7 @@ s32 Appear_104520::Method(s32 type, s32 v) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104520);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Cls104560 {
     virtual void v0(); virtual void v4(); virtual void v8();
     virtual void vC(); virtual void v10(); virtual void v14();
@@ -1709,7 +1723,9 @@ struct Cls104560 {
     virtual s32 v1C(s32, s32, bool);
     virtual s32 v20(s32, s32, s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, bool arg3) {
     char *p;
     switch (arg1) {
@@ -1900,9 +1916,7 @@ void func_00104C54(struct PafGmoAppear *arg0, float fparg0) {
     arg0->unkB60 = fparg0;
     func_00104D9C((s32) arg0);
 }
-#endif
 
-#if FW_VERSION == 100
 struct Appear_A7A94 {
     void *vt;
     paf::PhWidget *widget;
@@ -1920,7 +1934,9 @@ struct Appear_A7A94 {
     void UpdatePos();
     s32 UpdateBar();
 };
+#endif
 
+#if FW_VERSION == 100
 void Appear_A7A94::UpdatePos() {
     paf::PhWidget *p = widget;
     if (p == 0) return;

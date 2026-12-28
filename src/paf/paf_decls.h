@@ -6009,11 +6009,19 @@ struct PafAnimState {
     float unk480;
     u8 pad484[0xC];
     float unk490;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 pad494[0x14C];
+#else
     u8 pad494[0x16C];
+#endif
     float unk600;
     u8 pad604[0xC];
     float unk610;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 pad614[0x194];
+#else
     u8 pad614[0x174];
+#endif
     s32 unk788;
 };
 
@@ -10422,6 +10430,8 @@ s32 func_000C1090(void);
 void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2);
 #if FW_VERSION == 100
 s32 func_000C2580(s32, s32, s32);
+#elif FW_VERSION <= 152
+s32 func_000C2580(s32, ...);
 #else
 M2C_UNK func_000C2580(s32);
 #endif
@@ -10690,7 +10700,9 @@ M2C_UNK func_000CE480(s32);
 s32 func_000CE4C4(s32, s32, s32, s32);
 M2C_UNK func_000CE4E4(s32);
 M2C_UNK func_000CE548(s32);
+#ifndef PAF_OWN_func_000CE5EC
 M2C_UNK func_000CE5EC(s32);
+#endif
 M2C_UNK func_000CE7E4(s32);
 M2C_UNK func_000CE8C4(s32);
 s16 func_000CE918(u8 *arg0);
@@ -12761,7 +12773,7 @@ M2C_UNK func_00159C00(s32);
 #ifndef PAF_OWN_func_0015A118
 M2C_UNK func_0015A118(void *);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0015A1E8(s32 arg0);
 #else
 s32 func_0015A1E8(s32);

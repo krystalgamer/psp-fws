@@ -1169,7 +1169,7 @@ s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out) {
     s32 st;
     s32 ret;
@@ -1178,9 +1178,12 @@ s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out) {
     if (D_00006F14[slot].inService != 0) {
 #if FW_VERSION == 100
         switch (D_00006ED4[slot]) {
-#else
+#elif FW_VERSION < 150
         /* 1.02+ polls the cross-thread mainthread status slot as volatile */
         switch (*(volatile s32 *)&D_00006ED4[slot]) {
+#else
+        /* 1.02+ polls the cross-thread mainthread status slot as volatile */
+        switch (*(volatile s32 *)&D_00007334[slot]) {
 #endif
         case 0:
             ret = 0;
@@ -1214,7 +1217,7 @@ s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmQueryMSCMStatus);
 #endif
 

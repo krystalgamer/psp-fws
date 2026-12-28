@@ -1540,7 +1540,14 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+#define APCTL_HANDLERS D_00008B1C
+#define APCTL_INT_HANDLER D_00008BA4
+#else
+#define APCTL_HANDLERS D_00008B80
+#define APCTL_INT_HANDLER D_00008B98[0]
+#endif
 s32 func_00000B68(s32 stackSize, s32 prio) {
     SceNetApctlCtx *ctx = &D_00011DD4;
     s32 ret;
@@ -1549,8 +1556,8 @@ s32 func_00000B68(s32 stackSize, s32 prio) {
     if (ret < 0) {
         goto end;
     }
-    memset(D_00008B1C, 0, sizeof(D_00008B1C));
-    memset(&D_00008BA4, 0, sizeof(D_00008BA4));
+    memset(APCTL_HANDLERS, 0, sizeof(APCTL_HANDLERS));
+    memset(&APCTL_INT_HANDLER, 0, sizeof(APCTL_INT_HANDLER));
     func_00007504(ctx, 0, sizeof(SceNetApctlCtx));
     ctx->sema = -1;
     ctx->evf = -1;
@@ -1586,7 +1593,7 @@ s32 func_00000D60(void *func, void *arg, s32 *id, s32 type) {
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     if (type > 0) {
-        slot = &D_00008BA4;
+        slot = &APCTL_INT_HANDLER;
         if (slot->func != NULL) {
             ret = 0x80410A81;
             goto end;
@@ -1594,7 +1601,7 @@ s32 func_00000D60(void *func, void *arg, s32 *id, s32 type) {
         idx = 0;
     } else {
         for (idx = 0; idx < 2; idx++) {
-            if (D_00008B1C[idx].func == NULL) {
+            if (APCTL_HANDLERS[idx].func == NULL) {
                 break;
             }
         }
@@ -1602,7 +1609,7 @@ s32 func_00000D60(void *func, void *arg, s32 *id, s32 type) {
             ret = 0x80410A81;
             goto end;
         }
-        slot = &D_00008B1C[idx];
+        slot = &APCTL_HANDLERS[idx];
     }
     slot->func = func;
     slot->arg = arg;
@@ -1612,12 +1619,8 @@ end:
     sceKernelSignalSema(ctx->sema, 1);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000B68);
-
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000D60);
+#undef APCTL_HANDLERS
+#undef APCTL_INT_HANDLER
 #endif
 
 #if FW_VERSION < 150
@@ -1794,11 +1797,56 @@ s32 func_00001098(s32 *state) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000F18);
+s32 func_00000F18(s32 id, s32 type) {
+    SceNetApctlCtx *ctx = &D_00011DD4;
+    s32 ret = 0;
+    SceNetApctlHandlerEntry *slot;
+    s32 max;
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000FE8);
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    max = (type > 0) ? 1 : 2;
+    if (id < 0 || id >= max) {
+        ret = 0x80410A82;
+        goto end;
+    }
+    slot = (type <= 0) ? &D_00008B80[id] : &D_00008B98[0];
+    if (slot->func != NULL) {
+        slot->func = NULL;
+    } else {
+        ret = 0x80410A09;
+    }
+end:
+    sceKernelSignalSema(ctx->sema, 1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000010B0);
+s32 func_00000FE8(SceNetApctlCtx *ctx, s32 prev) {
+    SceNetApctlHandlerEntry *h;
+    s32 i;
+
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    h = D_00008B80;
+    for (i = 0; i < 2; i++, h++) {
+        if (h->func == NULL) {
+            continue;
+        }
+        h->func(prev, ctx->state, ctx->event, ctx->error, h->arg);
+    }
+    if (__builtin_expect(D_00008B98[0].func != NULL, 1)) {
+        D_00008B98[0].func(prev, ctx->state, ctx->event, ctx->error, D_00008B98[0].arg);
+    }
+    sceKernelSignalSema(ctx->sema, 1);
+    return 0;
+}
+
+s32 func_000010B0(SceNetApctlCtx *ctx, s32 a1, s32 a2, s32 a3, s32 a4) {
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    if (__builtin_expect(D_00008B98[0].func != NULL, 1)) {
+        D_00008B98[0].func(a1, a2, a3, a4, D_00008B98[0].arg);
+    }
+    sceKernelSignalSema(ctx->sema, 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

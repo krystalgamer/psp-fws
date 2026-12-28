@@ -735,12 +735,17 @@ s32 func_00001E24(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
 SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
 
+#if FW_VERSION < 150
     umd9660Assert(file != NULL, D_00005AFC, "umd9660_set_lseek", 0x17E);
+#elif FW_VERSION <= 151
+    umd9660Assert(file != NULL, D_00005AFC, "umd9660_set_lseek", 240);
+#else
+    umd9660Assert(file != NULL, D_00005AFC, "umd9660_set_lseek", 241);
+#endif
     if (file == NULL) {
         return 0x80010016;
     }
@@ -766,9 +771,6 @@ SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence) {
     file->pos = pos;
     return pos;
 }
-#else
-INCLUDE_ASM("nonmatchings/umd9660", umd9660_set_lseek);
-#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1795,14 +1797,19 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003F40);
 INCLUDE_ASM("nonmatchings/umd9660", func_00003738);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000037AC(SceUmd9660Drive *drive)
 {
 	SceUmdDrive *umd = drive->umdDrive;
 	u32 buf[4];
 
+#if FW_VERSION < 150
 	if (sceKernelDipswAll() & 0x10000) {
 		func_00003C8C(drive, buf);
+#else
+	if (sceAtaIsDvdDrive() != 0) {
+		func_00004038(drive, buf);
+#endif
 		if (buf[2] == 0) {
 			umd->unk10 = 0x10;
 			return 0x10;
@@ -1810,7 +1817,11 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 		umd->unk10 = 0x20;
 		return 0x20;
 	}
+#if FW_VERSION < 150
 	if (sceUmdIsUMD() != 0) {
+#else
+	if (sceUmdManMediaPresent(0) != 0) {
+#endif
 		umd->unk10 = 0x10;
 		return 0x10;
 	}
@@ -1819,7 +1830,7 @@ s32 func_000037AC(SceUmd9660Drive *drive)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umd9660", func_000037AC);
 #endif
 
@@ -2641,7 +2652,17 @@ s32 func_00004164(struct Unk_func_00004164_0 *arg0) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00004188);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_reboot_before(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        sceKernelDeleteSema(g_umd9660Drives[i].semaId);
+    }
+    sceKernelDeleteSema(D_00005D90.semaId);
+    return 0;
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umd9660", module_reboot_before);
 #endif
 

@@ -978,7 +978,7 @@ s32 sockargs(struct mbuf **mp, const void *buf, u32 buflen, s32 type) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceNetInetSelect(s32 nd, void *in, void *ou, void *ex, struct timeval *tv) {
     u32 ibits[6 * 8];
     u8 *bits;
@@ -1043,9 +1043,17 @@ retry:
     if (tv != NULL) {
         u64 now;
         if (start == 0) {
+#if FW_VERSION < 150
             start = sceNetGetSystemClockUsec();
+#else
+            start = sceKernelGetSystemTimeWide();
+#endif
         }
+#if FW_VERSION < 150
         now = sceNetGetSystemClockUsec();
+#else
+        now = sceKernelGetSystemTimeWide();
+#endif
         if (now - start >= (u64)timo) {
             _sce_pspnet_splunlock(s);
             goto done;
@@ -1085,7 +1093,7 @@ done2:
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSelect);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static inline s32 ffs_sel(s32 mask) {
     s32 bit;
     if (mask == 0)
@@ -1143,7 +1151,7 @@ void func_00007AA4(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceNetInetPoll(struct pollfd *fds, s32 nfds, s32 timeout) {
     struct pollfd stack_fds[32];
     struct pollfd *pfds;
@@ -1194,9 +1202,17 @@ retry:
     if (timeout != -1) {
         u64 now;
         if (start == 0) {
+#if FW_VERSION < 150
             start = sceNetGetSystemClockUsec();
+#else
+            start = sceKernelGetSystemTimeWide();
+#endif
         }
+#if FW_VERSION < 150
         now = sceNetGetSystemClockUsec();
+#else
+        now = sceKernelGetSystemTimeWide();
+#endif
         if (now - start >= (u64)timo) {
             _sce_pspnet_splunlock(s);
             goto done;
@@ -2694,7 +2710,7 @@ struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 
     return tt;
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
     char *netmask = (char *)n_arg;
     struct radix_node *x;
@@ -2759,7 +2775,11 @@ struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
     if (cp != cplim) {
         for (j = 0x80; (j & *cp) != 0; j >>= 1)
             b++;
+#if FW_VERSION >= 151
+        if (*cp != ((const char *)&D_0002C6A8)[b] || cp != (cplim - 1))
+#else
         if (*cp != D_0002E4A8[b] || cp != (cplim - 1))
+#endif
             isnormal = 0;
     }
     b += (cp - netmask) << 3;

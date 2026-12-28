@@ -487,7 +487,7 @@ s32 func_00001BF0(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     s32 v[6];
 } MsFatSectors;
@@ -501,6 +501,13 @@ extern const MsPartTable D_000091AC;
 
 #define MS_LE16(p) ((p)[0] | ((p)[1] << 8))
 #define MS_LE32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
+
+#if FW_VERSION == 152
+u32 func_00003130(SceMSstorDev *dev);
+#define MS_GET_TOTAL_SECTORS func_00003130
+#else
+#define MS_GET_TOTAL_SECTORS func_00003298
+#endif
 
 s32 func_00001F78(SceMSstorDev *dev) {
     MsFatSectors fatSec = D_00009194;
@@ -537,12 +544,12 @@ s32 func_00001F78(SceMSstorDev *dev) {
     }
 
     partStart = MS_LE32(buf + 0x1C6);
-    if (partStart < 2 || partStart >= (s32)func_00003298(dev)) {
+    if (partStart < 2 || partStart >= (s32)MS_GET_TOTAL_SECTORS(dev)) {
         return -15;
     }
 
     partSize = MS_LE32(buf + 0x1CA);
-    if (partStart + partSize > (s32)func_00003298(dev) || partStart >= partSize) {
+    if (partStart + partSize > (s32)MS_GET_TOTAL_SECTORS(dev) || partStart >= partSize) {
         return -15;
     }
 
@@ -790,13 +797,22 @@ INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_0000920C);
 INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_00009214);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     u8 v[6];
 } MsByte6;
 
+#if FW_VERSION == 152
+extern const MsByte6 D_0000842C;
+extern const MsByte6 D_00008434;
+#define MS_FAT_SEC_TBL D_0000842C
+#define MS_HEAD_TBL D_00008434
+#else
 extern const MsByte6 D_00008170;
 extern const MsByte6 D_00008178;
+#define MS_FAT_SEC_TBL D_00008170
+#define MS_HEAD_TBL D_00008178
+#endif
 
 s32 func_00002A54(SceMSstorDev *dev, s32 fullFormat) {
     MsPartTable partTbl = D_000091AC;
@@ -817,10 +833,10 @@ s32 func_00002A54(SceMSstorDev *dev, s32 fullFormat) {
     s32 numFats;
 
     numBlocks = (dev->boot[0x1A4] << 8) | dev->boot[0x1A5];
-    fatSecTbl = D_00008170;
+    fatSecTbl = MS_FAT_SEC_TBL;
     blockSize = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
     buf = dev->unk4460 + 0x200;
-    headTbl = D_00008178;
+    headTbl = MS_HEAD_TBL;
 
     dev->unk4E74 = 3;
     numSegs = numBlocks >> 9;
@@ -1260,7 +1276,7 @@ s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     return 0;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 /* Scan segment 0 (the boot segment): resolve half-written / duplicate blocks and move the logical blocks
  * found there onto free blocks. */
 s32 func_000036F8(SceMSstorDev *dev) {
@@ -1289,8 +1305,8 @@ s32 func_000036F8(SceMSstorDev *dev) {
     if (endBlk == -1) {
         endBlk = bootBlk;
     }
-    freeBlk = dev->workArea;
     nFree = dev->freeCount[0];
+    freeBlk = dev->workArea;
     for (blk = 0; blk < endBlk; blk++) {
         if (func_0000263C(dev, blk) != 0) {
             continue;
@@ -1474,7 +1490,7 @@ bad:
     return (dev->unk8 != -1) - 1;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
     u8 st[16];
@@ -1500,7 +1516,7 @@ s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00003CA4(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
     u8 extraBuf[128];
     s32 physBlk;
@@ -1586,7 +1602,7 @@ void func_00003EA8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra);
 
 s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u8 *buf) {
@@ -1729,8 +1745,13 @@ s32 func_00004204(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
         else
             last = page + count - 1;
         ret = func_00003EC8(dev, blk, page, last, buf);
+#if FW_VERSION == 152
+        count -= last - page + 1;
+        buf += (last - page + 1) << 9;
+#else
         buf += (last - page + 1) << 9;
         count = count + (page - last) - 1;
+#endif
         blk++;
         page = 0;
         if (ret != 0)
@@ -1754,7 +1775,7 @@ void func_0000432C(u8 *dst, const u8 *src, s32 n) {
     }
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000047C8(SceMSstorDev *dev, void *buf);
 s32 func_000048D4(SceMSstorDev *dev, void *buf);
 
@@ -2276,9 +2297,48 @@ s32 func_00004A90(SceIoIob *iob, char *name, s32 flags, SceMode mode) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004B30);
+s32 func_00004B30(SceIoIob *iob, char *name, s32 flags, SceMode mode) {
+    s32 ret;
+    s32 intr;
+    SceMSstorIoCtx *ctx;
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004C00);
+    intr = sceKernelCpuSuspendIntr();
+    if (iob == NULL) {
+        ret = 0x80020328;
+    } else if ((ctx = iob->i_de->d_private) == NULL) {
+        ret = 0x80020328;
+    } else if (iob->i_unit != 1) {
+        ret = 0x80220183;
+    } else if (!(ctx->dev->unk4E64 & 1)) {
+        ret = 0x80220182;
+    } else {
+        ret = func_00004C00(iob, name, flags, mode);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+s32 func_00004C00(SceIoIob *iob, char *name, u32 flags, SceMode mode) {
+    SceMSstorIoCtx *ctx;
+
+    ctx = iob->i_de->d_private;
+    iob->i_private = ctx;
+    if (ctx == NULL) {
+        return 0x80020328;
+    }
+    if ((flags & 0xA00) == 0xA00) {
+        return 0x80220181;
+    }
+    if (flags & 2) {
+        if (ctx->dev->writable == 0 || ctx->dev->wpSwitch != 0) {
+            return 0x80220182;
+        }
+    }
+    ctx->retry = (flags >> 16) & 0xF;
+    ctx->openCount++;
+    iob->i_fpos = 0;
+    return 0;
+}
 
 s32 func_00004C88(SceIoIob *iob) {
     s32 ret;
@@ -2409,7 +2469,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s32 lba, s32 count, void *buf)) {
     SceMSstorIoCtx *ctx;
     u32 timeout;
@@ -2422,6 +2482,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
     s32 n;
     u8 *p;
     u32 *pt;
+    void *ledWrite; /* holds write-LED pattern to match GCC 1.5.1 s4/s5 regalloc */
 
     ctx = iob->i_private;
     if (ctx == NULL) {
@@ -2441,6 +2502,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
     sceKernelPowerLock(0);
     if (sceKernelWaitSema(ctx->sema, 1, pt) == 0) {
         sceLedSetMode(0, 2, &D_00008954);
+        ledWrite = &D_00008968;
         retry = ctx->retry;
         do {
             lba = start;
@@ -2463,7 +2525,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
             iob->i_fpos += (s32)(count << 9);
         }
         if (write) {
-            sceLedSetMode(0, 2, &D_00008968);
+            sceLedSetMode(0, 2, ledWrite);
         } else {
             sceLedSetMode(0, 0, NULL);
         }
@@ -2474,10 +2536,6 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
     sceKernelPowerUnlock(0);
     return size;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004B2C);
 #endif
 
 #if FW_VERSION == 201
@@ -2699,17 +2757,27 @@ s32 func_00005708(SceIoIob *iob, SceOff end) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005708);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 SceOff func_000057A4(SceIoIob *iob, SceOff ofs, s32 whence)
 {
-    SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)iob->i_private;
+    SceMSstorIoCtx *ctx;
     SceOff pos = 0;
     SceOff ret;
     u32 timeout;
     u32 n;
 
+#if FW_VERSION < 150
+    ctx = iob->i_private;
+#endif
     if ((ofs & 0x1FF) != 0)
         return (s32)0x80220183;
+#if FW_VERSION >= 150
+    if (iob == NULL)
+        return 0x80020328;
+    ctx = iob->i_private;
+    if (ctx == NULL)
+        return (s32)0xC0220100;
+#endif
     timeout = ctx->lockTimeout;
     if (sceKernelWaitSema(ctx->sema, 1, (timeout != 0) ? &timeout : NULL) != 0)
         return (s32)0x80220184;
@@ -2738,17 +2806,28 @@ SceOff func_000057A4(SceIoIob *iob, SceOff ofs, s32 whence)
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000057A4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 SceOff func_00005938(SceIoIob *iob, SceOff ofs, s32 whence)
 {
-    SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)iob->i_private;
     SceOff pos = 0;
+    SceMSstorIoCtx *ctx;
     SceOff ret;
+    SceUID sema; /* local sema handle matches GCC 1.5.1 s0/s1 vs s2 regalloc */
     u32 timeout;
     u32 n;
 
+#if FW_VERSION < 150
+    ctx = iob->i_private;
+#endif
     if ((ofs & 0x1FF) != 0)
         return (s32)0x80220183;
+#if FW_VERSION >= 150
+    if (iob == NULL)
+        return 0x80020328;
+    ctx = iob->i_private;
+    if (ctx == NULL)
+        return (s32)0xC0220100;
+#endif
     timeout = ctx->lockTimeout;
     if (sceKernelWaitSema(ctx->sema, 1, (timeout != 0) ? &timeout : NULL) != 0)
         return (s32)0x80220184;
@@ -2770,7 +2849,8 @@ SceOff func_00005938(SceIoIob *iob, SceOff ofs, s32 whence)
         iob->i_fpos = pos;
         ret = pos;
     }
-    sceKernelSignalSema(ctx->sema, 1);
+    sema = ctx->sema;
+    sceKernelSignalSema(sema, 1);
     return ret;
 }
 #else
@@ -3147,7 +3227,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     return func_00007850(ret);
 }
 #else
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     u32 timeout;
     u32 *timeoutPtr;
@@ -3155,8 +3235,18 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     SceMSstorDev *dev;
     s32 ret = 0;
 
+#if FW_VERSION >= 150
+    if (iob == NULL) {
+        return 0x80020328;
+    }
+#endif
     ctx = iob->i_de->d_private;
     iob->i_private = ctx;
+#if FW_VERSION >= 150
+    if (ctx == NULL) {
+        return 0x80020328;
+    }
+#endif
     timeout = ctx->lockTimeout;
     timeoutPtr = &timeout;
     if (timeout == 0) {
@@ -3167,7 +3257,11 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     }
     sceKernelSetEventFlag(ctx->evf, 1);
     dev = iob->i_private->dev;
+#if FW_VERSION < 150
     sceKernelPowerLockForUser(0);
+#else
+    sceKernelPowerLock(0);
+#endif
     switch (cmd) {
     case 0x02125801:
         ret = func_00007234(iob, 0x02125801, in, inlen, out, outlen);
@@ -3221,7 +3315,11 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         ret = 0x80220183;
         break;
     }
+#if FW_VERSION < 150
     sceKernelPowerUnlockForUser(0);
+#else
+    sceKernelPowerUnlock(0);
+#endif
     return func_00007850(ret);
 }
 #else
@@ -3236,7 +3334,7 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005ED0);
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev = iob->i_private->dev;
 
@@ -3555,7 +3653,7 @@ s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     return 0;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006858(SceSize args, void *argp) {
     SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)argp;
     u8 intr;

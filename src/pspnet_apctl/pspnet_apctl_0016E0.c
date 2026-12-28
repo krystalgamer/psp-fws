@@ -644,7 +644,7 @@ done:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
     s32 ret;
 
@@ -653,7 +653,11 @@ s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
         ret = func_00001940(ctx);
         break;
     case 1:
+#if FW_VERSION < 150
         ret = func_00001C54(ctx);
+#else
+        ret = func_00001E6C(ctx);
+#endif
         break;
     case 2:
         ret = func_00001A68(ctx);
@@ -683,7 +687,7 @@ s32 func_0000161C(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000161C);
 #endif
 

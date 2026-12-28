@@ -18,4 +18,28 @@ static __inline struct pppoe_softc *pppoe_find_softc_by_session(u32 session, str
     return NULL;
 }
 
+struct pppoe_state_req {
+    u8 name[0x10];
+    s32 state;
+    s32 session;
+    s32 padi_retried;
+    s32 padr_retried;
+};
+
+struct pppoe_info_req {
+    u8 name[0x10];
+    s32 unk10;
+    struct pppoe_info info;
+};
+
+struct pppoe_int_req {
+    u8 name[0x10];
+    s32 val;
+};
+
+struct pppoe_flags_req {
+    u8 name[0x10];
+    u16 flags;
+};
+
 #endif

@@ -87,7 +87,7 @@ s32 sceMSstorRegisterCLDMSelf(char *path) {
     return sceMScmRegisterCLDM(&D_00009A28);
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00007928(SceMSstorDev *dev, u32 lba, s32 count, void *buf) {
     s32 state;
     s32 ret;
@@ -522,7 +522,7 @@ s32 func_000080E4(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000086F4(SceMSstorDev *dev, s32 block, s32 startPage, s32 endPage, u8 *buf, u8 *extra) {
     u8 ovr[0x10];
     s32 state;
@@ -685,7 +685,7 @@ s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, 
 end:
     return ret;
 }
-#elif FW_VERSION == 103
+#elif FW_VERSION < 201
 s32 func_00008A54(SceMSstorDev *dev, s32 block, s32 page, s32 endPage, u8 *buf, u8 *extra)
 {
     s32 state;

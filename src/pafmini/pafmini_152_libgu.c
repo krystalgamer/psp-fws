@@ -50,6 +50,12 @@ static __inline__ void send_commandi(int cmd, int argument)
 	*(pList->current++) = (cmd << 24) | (argument & 0xffffff);
 }
 
+static __inline__ void send_commandi_v(int cmd, int argument)
+{
+	cmd = (cmd << 24) | (argument & 0xffffff);
+	*(pList->current++) = cmd;
+}
+
 /* a macro: the argument is copied into a float before the command is evaluated */
 #define send_commandf(cmd, argument) do { \
 	float f_ = (argument); \
@@ -139,6 +145,7 @@ void sceGuTexFlush(void);
 int get_exp(int val);
 
 extern int gu_init;
+extern const GuDrawBuffer D_000E0314;
 extern const GuDrawBuffer D_000120E8;
 
 extern const unsigned int initList[221];
@@ -522,13 +529,49 @@ INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000E0340);
 
 INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_0010D510);
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FACF4);
+extern const GuDitherInit D_000E0340;
+extern const float D_000FAE00;
+void func_000E37D8(float);
+void sceGuTexScale(float, float);
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FAD4C);
+void sceGuStart(int type, void *list, int size)
+{
+	GuContext *context = &_ctx[type];
+	GuDrawBuffer *fb = &FBuf;
+	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FADA4);
+	pList = context;
+	context->start = local_list;
+	context->current = local_list;
+	context->parent_context = __aw_list_mode;
+	__aw_list_mode = type;
+	if (!type) {
+		D_0012B34C.index = 0;
+		queid[0] = sceGeListEnQueue(local_list, local_list, D_00118DD8, 0);
+	}
+	if (!gu_init) {
+		GuDitherInit dither_matrix = D_000E0340;
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuStart);
+		sceGuSetDither(dither_matrix.m);
+		sceGuPatchDivide(16, 16);
+		func_000E3650(7);
+		{
+			float one = D_000FAE00;
+
+			func_000E37D8(one);
+			sceGuTexScale(one, one);
+		}
+		gu_init = 1;
+	}
+	if (!__aw_list_mode) {
+		int width = fb->frame_width;
+
+		if (width) {
+			send_commandi(156, *(unsigned int *)&fb->frame_buffer & 0xffffff);
+			send_commandi(157, ((*(unsigned int *)&fb->frame_buffer & 0xff000000) >> 8) | width);
+		}
+	}
+}
 
 void sceGuSetDither(const int *matrix)
 {
@@ -548,7 +591,10 @@ INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000F4428);
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF560);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF6A0);
+void func_000DF6A0(int mode)
+{
+	call_mode = mode;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E1410);
 
@@ -563,7 +609,10 @@ INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E14F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF884);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF8F0);
+int func_000DF8F0(void)
+{
+	return (int)pList->current - (int)pList->start;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000F47AC);
 
@@ -571,95 +620,104 @@ INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF950);
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF968);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF974);
+void func_000DF974(unsigned int signal)
+{
+	int i;
+	for (;;) {
+		for (i = 0; i < 16; i++) {
+			if (i >= D_0012B34C.index)
+				break;
+			if (D_0012B34C.signals[i] == (unsigned short)signal)
+				return;
+		}
+		sceKernelWaitEventFlag(D_0012B34C.event, 1, 0, 0, 0);
+		sceKernelClearEventFlag(D_0012B34C.event, ~1);
+	}
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuEnable);
+void sceGuEnable(int state)
+{
+	switch (state) {
+	case 0: send_commandi(34, 1); break;
+	case 1: send_commandi(35, 1); break;
+	case 2:
+		_ctx[__aw_list_mode].scissor_enable = 1;
+		send_commandi_v(212, (_ctx[__aw_list_mode].scissor_start[1] << 10) | _ctx[__aw_list_mode].scissor_start[0]);
+		send_commandi_v(213, (_ctx[__aw_list_mode].scissor_end[1] << 10) | _ctx[__aw_list_mode].scissor_end[0]);
+		send_commandi_v(21, 0);
+		send_commandi_v(22, (_ctx[__aw_list_mode].scissor_end[1] << 10) | _ctx[__aw_list_mode].scissor_end[0]);
+		break;
+	case 3: send_commandi(36, 1); break;
+	case 4: send_commandi(33, 1); break;
+	case 5: send_commandi(29, 1); break;
+	case 6: send_commandi(32, 1); break;
+	case 7: send_commandi(31, 1); break;
+	case 8: send_commandi(28, 1); break;
+	case 9: send_commandi(30, 1); break;
+	case 10: send_commandi(23, 1); break;
+	case 11: send_commandi(24, 1); break;
+	case 12: send_commandi(25, 1); break;
+	case 13: send_commandi(26, 1); break;
+	case 14: send_commandi(27, 1); break;
+	case 15: send_commandi(37, 1); break;
+	case 16: send_commandi(38, 1); break;
+	case 17: send_commandi(39, 1); break;
+	case 18: send_commandi(40, 1); break;
+	case 19: send_commandi(81, 1); break;
+	case 20: send_commandi(56, 1); break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0x10000;
+		send_commandi(201, _ctx[__aw_list_mode].texture_function | 0x10000);
+		break;
+	}
+	if (state < 22) __gu_status |= 1 << state;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFA70);
+void sceGuDisable(int state)
+{
+	GuDrawBuffer *db = &FBuf;
+	switch (state) {
+	case 0: send_commandi(34, 0); break;
+	case 1: send_commandi(35, 0); break;
+	case 2: {
+		int ex = db->width - 1;
+		int ey = db->height - 1;
+		_ctx[__aw_list_mode].scissor_enable = 0;
+		send_commandi(212, 0);
+		send_commandi(213, (ey << 10) | ex);
+		send_commandi(21, 0);
+		send_commandi(22, (ey << 10) | ex);
+		break;
+	}
+	case 3: send_commandi(36, 0); break;
+	case 4: send_commandi(33, 0); break;
+	case 5: send_commandi(29, 0); break;
+	case 6: send_commandi(32, 0); break;
+	case 7: send_commandi(31, 0); break;
+	case 8: send_commandi(28, 0); break;
+	case 9: send_commandi(30, 0); break;
+	case 10: send_commandi(23, 0); break;
+	case 11: send_commandi(24, 0); break;
+	case 12: send_commandi(25, 0); break;
+	case 13: send_commandi(26, 0); break;
+	case 14: send_commandi(27, 0); break;
+	case 15: send_commandi(37, 0); break;
+	case 16: send_commandi(38, 0); break;
+	case 17: send_commandi(39, 0); break;
+	case 18: send_commandi(40, 0); break;
+	case 19: send_commandi(81, 0); break;
+	case 20: send_commandi(56, 0); break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0;
+		send_commandi(201, _ctx[__aw_list_mode].texture_function);
+		break;
+	}
+	if (state < 22) __gu_status &= ~(1 << state);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFA80);
+INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FADA4);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFB54);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFB64);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFB74);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFB84);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFB94);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBA4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBD4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBE4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFBF4);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC04);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC14);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC24);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC34);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC44);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC54);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC64);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFC74);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuDisable);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFD4C);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFD5C);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFDE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFDF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE08);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE18);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE28);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE38);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE48);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE58);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE68);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE78);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE88);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFE98);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFEA8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFEB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFEC8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFED8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFEE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFEF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFF08);
+const float D_000FAE00 = 1.0f;
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFF60);
 
@@ -668,9 +726,25 @@ unsigned int sceGuGetAllStatus(void)
 	return __gu_status;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000C4998);
+void func_000C4998(int state, int status)
+{
+	if (!status)
+		sceGuDisable(state);
+	else
+		sceGuEnable(state);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DFFC0);
+void func_000DFFC0(unsigned int status)
+{
+	int i;
+
+	for (i = 0; i < 22; i++) {
+		if ((status >> i) & 1)
+			sceGuEnable(i);
+		else
+			sceGuDisable(i);
+	}
+}
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1114,9 +1188,18 @@ void func_000E37D8(float power)
 	send_commandf(91, power);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E3804);
+void func_000E3804(int order)
+{
+	if (order)
+		send_commandi(155, 0);
+	else
+		send_commandi(155, 1);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E1AE0);
+void func_000E1AE0(int arg0)
+{
+	send_commandi(56, arg0);
+}
 
 void sceGuShadeModel(int mode)
 {
@@ -1352,9 +1435,67 @@ void func_000E4694(int index, float weight)
 	send_commandf(cmd, weight);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000F715C);
+void func_000F715C(int x, int y, unsigned int color, const char *str)
+{
+	int r, g, b, a;
+	int fx, fy;
+	int code;
+	int fontcnt;
+	GuDebugChar *fontbuf;
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E2AA8);
+	fontbuf = aw_fontbuf[aw_frame];
+	fontcnt = aw_fontcnt[aw_frame];
+	fontbuf = &fontbuf[fontcnt];
+	if (fontcnt >= 1024)
+		return;
+	fx = x;
+	fy = y;
+	r = (color >> 0) & 0xff;
+	g = (color >> 8) & 0xff;
+	b = (color >> 16) & 0xff;
+	a = (color >> 24) & 0xff;
+	if (FBuf.pixel_size == 0) {
+		r = r >> 3;
+		g = g >> 2;
+		b = b >> 3;
+		color = (b << 11) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 1) {
+		r = r >> 3;
+		g = g >> 3;
+		b = b >> 3;
+		a = a >> 7;
+		color = (a << 15) | (b << 10) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 2) {
+		r = r >> 4;
+		g = g >> 4;
+		b = b >> 4;
+		a = a >> 4;
+		color = (a << 12) | (b << 8) | (g << 4) | r;
+	}
+	while (*str) {
+		if (*str == '\n') {
+			fx = x;
+			fy += 8;
+			str++;
+			continue;
+		}
+		code = *str - '!' + 1;
+		fontbuf->x = fx;
+		fontbuf->y = fy;
+		fontbuf->color = color;
+		fontbuf->c = code++;
+		fx += 8;
+		str++;
+		fontcnt++;
+		fontbuf++;
+	}
+	aw_fontcnt[aw_frame] = fontcnt;
+}
+
+void func_000E2AA8(void)
+{
+	func_000C3580();
+}
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {

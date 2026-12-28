@@ -8,7 +8,7 @@
 
 #ifdef __cplusplus
 #pragma interface
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
 struct PafRef;              /* paf_widget_data.h */
 struct PafWidgetData;
 #endif
@@ -1014,17 +1014,19 @@ public:
     /* layout checked for 1.00-1.52 only */
     u8 unk0[0x10];
     const char *unk10;              /* 0x10 (1.00): the name of the current page/event? (opening: "__main__") */
+#if FW_VERSION == 282
     u8 unk14[0x28 - 0x14];
     const EventFunctionEntry *eventEntries; /* 0x28 (1.00) */
-#if FW_VERSION == 282
     u8 eventMap[0x38 + 8 - 0x2C];
 #else
-    u8 eventMap[0x38 + PAF_P4_150 - 0x2C];
+    u8 unk14[0x28 + PAF_P4_150 - 0x14];
+    const EventFunctionEntry *eventEntries; /* 0x28 (1.00), 0x2C (1.50+) */
+    u8 eventMap[0x38 - 0x2C];               /* 0x2C (1.00), 0x30 (1.50+) */
 #endif
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     s32 res54;                      /* 0x54 (1.00) */
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     s32 unk58;
     s32 unk5C;
     SurfaceRCPtr<Surface> defaultTex[12];   /* 0x60: textures of the widget parts a page gives none for */
@@ -1047,7 +1049,7 @@ public:
     u8 unkD4[0xEC - 0xD4];
 #endif
     void *psjsNode;                 /* 0xEC (1.00) */
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     u8 unkF0[0xF8 - 0xF0];
     u32 jsNames[37];                /* 0xF8: psjsname handles of the event handler properties */
     u8 unk18C[0x1B4 - 0x18C];
@@ -1072,7 +1074,7 @@ public:
     void SetVirtualScreenSize(void*, int, int);
     void SetVirtualScreenSize(char const*, int, int);
     int GetBottomPage() const;
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     /* these build the widgets of a page from its resource nodes; names guessed */
     void CreateWidget(s32 node, PhWidget *parent);
     void SetWidgetData(s32 node, PhWidget *w, const PafWidgetData *data, const char *name);
