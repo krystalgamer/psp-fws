@@ -7178,7 +7178,35 @@ s32 sceHttpsDisableOption(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 sceHttpsDisableOption(s32 arg0) {
+    s32 temp_a1;
+
+    temp_a1 = arg0 & 2;
+    if (temp_a1 != 0) {
+        D_0000F0F4 = 0;
+    }
+    if (arg0 & 1) {
+        D_0000F0F0 = 0;
+    }
+    if (temp_a1 != 0) {
+        D_0000F0F4 = 0;
+    }
+    if (arg0 & 4) {
+        D_0000F0F8 = 0;
+    }
+    if (arg0 & 8) {
+        D_0000F0FC = 0;
+    }
+    if (arg0 & 0x10) {
+        D_0000F100 = 0;
+    }
+    if (arg0 & 0x20) {
+        D_0000F104 = 0;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsDisableOption);
 #endif
 
@@ -9631,7 +9659,26 @@ int func_0000B874(SceHttpCacheEntry *entry) {
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B8F8);
 
+#if FW_VERSION < 200
+int func_0000B98C(SceHttpCacheEntry *entry) {
+    int sum = 0;
+
+    if (entry == NULL)
+        return 0;
+    sum += entry->size0C;
+    sum += entry->size08;
+    sum += entry->size10;
+    if (entry->buf18 != NULL)
+        func_00006388(entry->buf18);
+    if (entry->buf1C != NULL)
+        func_00006388(entry->buf1C);
+    if (entry->buf20 != NULL)
+        func_00006388(entry->buf1C);
+    return sum;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B98C);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
