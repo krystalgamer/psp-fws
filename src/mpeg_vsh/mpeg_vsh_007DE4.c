@@ -222,7 +222,7 @@ void func_00006420(void) {
 
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 extern char D_00009CB8[][2];
 
 s32 func_00006428(s32 *outSize, s32 mode)

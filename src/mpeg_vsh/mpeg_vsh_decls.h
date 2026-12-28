@@ -42,6 +42,9 @@ typedef struct MvHdr4 {
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
 #define func_00006688 memcmp
+#elif FW_VERSION == 152
+#define func_00006688 func_000072B0
+#define memcmp func_000072B0
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271

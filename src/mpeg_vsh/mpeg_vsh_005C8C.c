@@ -681,7 +681,7 @@ s32 func_00007BB8(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 extern u8 D_00007D80[];
 extern u32 D_00007D44;
 extern u32 D_00007E00[10];
@@ -832,7 +832,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007D88);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007E14);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 void func_00006234(u8 *p) {
     u8 a0 = p[0], a15 = p[15];
     u8 a1 = p[1], a14 = p[14];
@@ -852,7 +852,7 @@ void func_00006234(u8 *p) {
     p[6] = a9;  p[9] = a6;
     p[7] = a8;  p[8] = a7;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 250
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00006234);
 #endif
 
