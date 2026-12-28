@@ -712,3 +712,5 @@ _ZN14Class_0016F680C1EPci = func_000157C8;
 _ZN14Class_0016F1E0C1EPcii = func_00012600;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_0000C4D0;
 func_0000B5AC = _ZN9View_B5AC6MethodEi;
+func_000B4B34 = _ZN12Appear_B4B346UpdateEv;
+func_000BF5DC = _ZmlRK4vec4S1_;
