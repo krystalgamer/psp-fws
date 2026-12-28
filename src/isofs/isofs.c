@@ -2157,18 +2157,16 @@ ok:
 INCLUDE_ASM("nonmatchings/isofs", func_00001B0C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00001C5C(const char *path) {
     s32 ret = 0;
 
     if (path != NULL) {
-        if (path[0] != '/') {
+        if (path[0] == '/' || strchr(path, '/') != NULL) {
+            ret = (strncmp(path, D_000061C8, 8) == 0) ? 3 : 2;
+        } else {
             ret = 2;
-            if (strchr(path, '/') == NULL) {
-                return ret;
-            }
         }
-        ret = (strncmp(path, D_000061C8, 8) == 0) ? 3 : 2;
     }
     return ret;
 }
