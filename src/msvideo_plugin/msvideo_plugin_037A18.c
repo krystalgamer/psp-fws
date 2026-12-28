@@ -80,11 +80,7 @@ extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* sceVideocodec / sceMpegBaseCsc parameters, built at work + 0x180 */
 struct CodecParam38274 {
     s32 unk00;
@@ -105,7 +101,9 @@ struct CodecWork38274 {
 extern "C" s32 func_0003877C(void *codec, CodecParam38274 *param, void *csc);
 
 /* work holds an address in an integer: reproduces the original source */
+#endif
 
+#if FW_VERSION < 152
 extern "C" s32 func_00038274(void **handle, u32 work, u32 size, s32 a3, s32 a4, s32 a5, s32 a6) {
     CodecWork38274 *head = (CodecWork38274 *)work;
     if (handle == NULL || head == NULL) {
@@ -137,11 +135,7 @@ extern "C" s32 func_00038274(void **handle, u32 work, u32 size, s32 a3, s32 a4, 
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* one coded picture (all of sceVideocodec's parameters are unsigned long) */
 struct CodecEs38554 {
     unsigned long data;
@@ -190,7 +184,15 @@ extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb);
 extern "C" s32 sceVideocodecDecode(void *buffer, s32 type);
 
 /* decode one picture; with rgb, convert it too */
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000383A8(CodecCtx38554 **handle, CodecInput383A8 *in, s32 *decoded, u8 *rgb) {
     if (handle == NULL || in == NULL) {
         return 0x80610103;
@@ -217,7 +219,7 @@ extern "C" s32 func_000383A8(CodecCtx38554 **handle, CodecInput383A8 *in, s32 *d
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000383A8);
 #endif
 
@@ -321,7 +323,7 @@ s32 func_00038514(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* sceMpegBaseCscVme argument */
 struct CscInfo38554 {
     s32 mbHeight;
@@ -337,7 +339,9 @@ struct CscInfo38554 {
 };
 
 extern "C" s32 sceMpegBaseCscVme(void *rgb0, void *rgb1, s32 width, CscInfo38554 *info);
+#endif
 
+#if FW_VERSION < 152
 extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb) {
     if (handle == NULL || rgb == NULL) {
         return 0x80610103;
@@ -366,9 +370,11 @@ extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038554);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038660);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000386E8);

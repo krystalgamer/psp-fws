@@ -155,11 +155,11 @@ done:
     out->bufSize = (height * width) >> 1;
     return ret;
 }
-
-extern const u32 D_00048EA4[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION < 201
+extern const u32 D_00048EA4[3] = { 0, 0, 0 };
+
 extern "C" void func_000257D8(u16 *a0, u16 *a1);
 #endif
 
@@ -283,7 +283,9 @@ s32 Mv259DC::Method_259DC() {
     this->mtx.Unlock();
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Mv25AE4Node {
     u8 pad0[0x18];
     Mv25AE4Node *next;
@@ -377,7 +379,9 @@ struct Mv25AE4Obj {
     u8 q128[0x10];
     s32 Method_25AE4(Mv25AE4In *in);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
     Mv25AE4Src *src = in->p10;
     Mv25AE4Out *out = this->pool108.Alloc();

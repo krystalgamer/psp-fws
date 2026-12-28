@@ -3,7 +3,7 @@
 /* cflags[103]: -O2 */
 /* cflags[100]: -O2 */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define CLASS_00049058_DEFINED
 #endif
 
@@ -116,7 +116,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern char D_00065078[];
 extern char D_00065084[];
@@ -276,7 +276,9 @@ public:
     s32 Method_28C5C(void *item, u32 a2, u32 a3);
     s32 Method_338E8(void *item, u32 a2, u32 a3);
 };
+#endif
 
+#if FW_VERSION == 100
 Class_00049058::Class_00049058()
     : Class_00049100(),
       Class_00064400_NV((s32)D_00065084, (s32)D_00065090),

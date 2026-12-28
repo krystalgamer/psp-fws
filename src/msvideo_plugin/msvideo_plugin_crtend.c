@@ -1,12 +1,13 @@
 /* lang: c++ */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* compiler[280-352]: 1.9.2 */
 
 
 #define MSVIDEO_5E278_IMPL
 #include "common.h"
 #include "msvideo_plugin_decls.h"
+#endif
 
 #if FW_VERSION == 100
 void func_00043680(s32 a0) {
@@ -14,10 +15,14 @@ void func_00043680(s32 a0) {
     if (o != 0) func_00041C08((void *)o);
     func_00041C08((void *)a0);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0005DE98(struct S5DE98 *obj);
 extern "C" void func_0005D68C(s32 a0);
+#endif
 
+#if FW_VERSION == 100
 void func_0005D68C(s32 a0) {
     func_00043808(a0 + 0x98);
     func_00043734(a0 + 0x7C);
@@ -88,8 +93,9 @@ void func_0005D7EC(s32 arg0) {
 void func_00043888(s32 arg0) {
     func_000438A4(arg0 + 8);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Item438A4 {
     s32 f0;
     s32 f4;
@@ -103,6 +109,9 @@ struct S438A4 {
     u32 f10;
     Item438A4 *f14;
 };
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000438A4(struct S438A4 *obj) {
     for (u16 i = 0; i < obj->fC; i++) {
         if (obj->f14 != 0 && obj->f14[i].f0 != 0) {
@@ -113,9 +122,6 @@ extern "C" void func_000438A4(struct S438A4 *obj) {
         func_00041C08(obj->f14);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_000438A4);
-#endif
 
 void func_00043948(VideoStateObj *arg0) {
     s32 temp_v0;
@@ -138,9 +144,13 @@ void func_00043978(s32 arg0) {
     func_0005DAAC((VideoStateObj *)(arg0 + 0xB4));
     func_0005D9BC((VideoStateObj *)(arg0 + 0xD8));
 }
+#endif
 
+#if FW_VERSION < 201
 struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0005D964(O5D964 *o) {
     func_00049388((Obj49388 *)o);
     u32 n = o->n;
@@ -240,12 +250,16 @@ extern "C" s32 func_0005DADC(s32 *p) {
         p = next;
     } while (p != 0);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct E43BC4 { s32 w0; u8 p4[0x30]; };
 struct O43BC4 { u8 p0[0xC]; u32 n; s32 w10; E43BC4 *arr; };
 struct O43C68;
 extern "C" void func_00043C68(O43C68 *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00043BC4(O43BC4 *o) {
     u32 i;
     for (i = 0; i < o->n; i++) {
@@ -257,13 +271,14 @@ extern "C" void func_00043BC4(O43BC4 *o) {
         func_00041C08(o->arr);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043BC4);
+#endif
+
+#if FW_VERSION < 201
+struct O43C68 { u8 p0[0x20]; void *w20; void *w24; void *w28[3]; };
+extern "C" void func_0005DC90(VideoStateObj *);
 #endif
 
 #if FW_VERSION == 100
-struct O43C68 { u8 p0[0x20]; void *w20; void *w24; void *w28[3]; };
-extern "C" void func_0005DC90(VideoStateObj *);
 extern "C" void func_00043C68(O43C68 *o) {
     u32 i;
     if (o->w20 != 0) {
@@ -278,9 +293,6 @@ extern "C" void func_00043C68(O43C68 *o) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043C68);
-#endif
 
 void func_0005DC4C(VideoStateObj *arg0) {
     s32 temp_v0;
@@ -291,9 +303,13 @@ void func_0005DC4C(VideoStateObj *arg0) {
     }
     func_00041C08(arg0);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_0005DC90(VideoStateObj *obj);
+#endif
 
+#if FW_VERSION == 100
 void func_0005DC90(VideoStateObj *obj) {
     s32 temp_v0;
 
@@ -303,7 +319,9 @@ void func_0005DC90(VideoStateObj *obj) {
     }
     func_00041C08(obj);
 }
+#endif
 
+#if FW_VERSION < 201
 struct Msv43D88 {
     u8 pad[0x7C];
     u32 size1;
@@ -320,7 +338,9 @@ struct MsvElstEntry {
     s32 b;
     s32 c;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Msv43D88::Method_43D88(s32 a1) {
     this->size1 = 8;
     this->tag1 = 0x65647473;
@@ -340,8 +360,9 @@ s32 Msv43D88::Method_43D88(s32 a1) {
     this->size2 = this->count * 12 + 16;
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Item5DE98 {
     u32 f0, f4, f8;
     void *fC;
@@ -355,6 +376,9 @@ struct S5DE98 {
     u32 f38;
     Item5DE98 *f3C;
 };
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_0005DE98(struct S5DE98 *obj) {
     if (obj != 0) {
         if (obj->f28 != 0) {
@@ -371,14 +395,14 @@ extern "C" void func_0005DE98(struct S5DE98 *obj) {
     }
     func_00041C08(obj);
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005DE98);
+#endif
+
+#if FW_VERSION < 201
+struct S5DFFC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
+extern "C" s32 func_0005DFFC(S5DFFC *s);
 #endif
 
 #if FW_VERSION == 100
-struct S5DFFC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
-extern "C" s32 func_0005DFFC(S5DFFC *s);
-
 extern "C" s32 func_0005DF48(S5DFFC *s, s32 v) {
     if (s->w0C == v && v != 0) {
         s->n10++;
@@ -414,10 +438,6 @@ extern "C" s32 func_0005DFFC(S5DFFC *s) {
     s->w0C = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005DF48);
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005DFFC);
-#endif
 
 s32 func_0005E090(s32 *a0, s32 a1) {
     s32 r = 1;
@@ -498,8 +518,9 @@ s32 func_00044204(s32 a, s32 b, s32 *out) {
     }
     return 0x5001;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Moov5E278 {
     u32 size;
     u32 pad04;
@@ -511,7 +532,9 @@ struct Moov5E278 {
     u32 *udta;
 };
 extern "C" void func_0005E398(Mp4TrakBox *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0005E278(Moov5E278 *obj) {
     if (obj == NULL || obj->size == 0) {
         return;
@@ -536,10 +559,7 @@ extern "C" void func_0005E278(Moov5E278 *obj) {
         obj->size += *obj->udta;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005E278);
-#endif
-#if FW_VERSION == 100
+
 extern "C" void func_0005E398(Mp4TrakBox *arg0) {
     s32 *temp_a0;
     s32 *temp_a0_2;
@@ -568,9 +588,6 @@ extern "C" void func_0005E398(Mp4TrakBox *arg0) {
         arg0->size = (s32) (arg0->size + *arg0->udta);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005E398);
-#endif
 
 void func_00044448(Mp4TrefBox *arg0_) {
     s32 temp_v1;
@@ -615,7 +632,7 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
         arg0_->size = (s32) (arg0_->size + temp_v0);
     }
 }
-#if FW_VERSION == 100
+
 void func_0005E5BC(Mp4MinfBox *arg0) {
     s32 *temp_a0;
 
@@ -643,9 +660,6 @@ void func_0005E5BC(Mp4MinfBox *arg0) {
         arg0->size = (s32) (arg0->size + *arg0->extStbl);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005E5BC);
-#endif
 
 void func_0005E698(Mp4StblBox *arg0_) {
     func_0003EB88((Ob3EB88 *)arg0_);
@@ -654,8 +668,9 @@ void func_0005E698(Mp4StblBox *arg0_) {
         arg0_->size = (s32) (arg0_->size + arg0_->stsdSize);
     }
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Track446AC {
     u32 size;
     u8 pad04[0xC];
@@ -673,7 +688,9 @@ struct Stsd446AC {
     u32 pad10;
     Track446AC *tracks;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000446AC(Stsd446AC *obj) {
     obj->size = 0x10;
     for (u16 i = 0; i < obj->count; i++) {
@@ -704,9 +721,6 @@ extern "C" void func_000446AC(Stsd446AC *obj) {
         obj->size += t->size;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_000446AC);
-#endif
 
 void func_0005E964(Mp4UdtaBox *arg0_) {
     arg0_->size = 0x18;
@@ -759,11 +773,15 @@ void func_0005EA5C(Mp4DinfBox *arg0_) {
         arg0_->size = (s32) (arg0_->size + arg0_->drefSize);
     }
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct E5EAAC { s32 w0; u8 p4[0x10]; };
 struct O5EAAC { s32 w0; u8 p4[8]; u32 n; s32 w10; E5EAAC *arr; };
 extern "C" void func_0005EB40(s32 *a0);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_0005EAAC(O5EAAC *o) {
     u16 i;
     o->w0 = 0x10;
@@ -774,12 +792,13 @@ extern "C" void func_0005EAAC(O5EAAC *o) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005EAAC);
 #endif
 
+#if FW_VERSION < 201
 extern "C" void func_0005EB40(s32 *a0);
+#endif
 
+#if FW_VERSION == 100
 void func_0005EB40(s32 *a0) {
     if (*(u8 *)((s32)a0 + 0xB) == 0 && a0[1] == 0x75726C20) {
         a0[0] = 0xC;
@@ -790,14 +809,18 @@ void func_0005EB40(s32 *a0) {
         a0[0] = 0xC;
     }
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A5EBB0 { s32 w0; u8 p4[0x10]; };
 struct B5EBB0 { s32 w0; u8 p4[0x28]; };
 struct C5EBB0 { s32 w0; u8 p4[0x30]; };
 struct S5EBB0 {
     s32 w0; u8 p4[0x18]; u32 n1C; u32 n20; u32 n24; A5EBB0 *a28; B5EBB0 *a2C; C5EBB0 *a30;
 };
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_0005EBB0(S5EBB0 *s) {
     u32 i;
     if (s != 0 && s->w0 != 0) {
@@ -813,13 +836,14 @@ extern "C" void func_0005EBB0(S5EBB0 *s) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005EBB0);
 #endif
 
+#if FW_VERSION < 201
 extern "C" char *sce_paf_private_strncpy(s32, s32, u32);
 extern "C" s32 func_0005EC60(void *arg0, s32 arg1);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0005EC60(void *arg0, s32 arg1) {
    
     if (sce_paf_private_strlen(arg1) < 0x40U) {
@@ -830,7 +854,6 @@ s32 func_0005EC60(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#endif
 #endif
 
 /* compiler[280-352]: 1.9.2 */

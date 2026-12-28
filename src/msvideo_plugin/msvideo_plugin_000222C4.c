@@ -9,17 +9,21 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-#if FW_VERSION == 100
 
+#if FW_VERSION == 100
 void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32)) func_00021ADC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
+#endif
 
+#if FW_VERSION < 201
 extern char D_00064B60[]; /* TODO type */
 extern char D_00064B70[]; /* TODO type */
 extern char D_00064B80[]; /* TODO type */
 extern char D_00064B90[]; /* TODO type */
+#endif
 
+#if FW_VERSION == 100
 Class_00048C70::Class_00048C70()
     : Class_00064400((s32) D_00064B70, (s32) D_00064B60),
       m48(D_00064B80),
@@ -152,7 +156,9 @@ void func_00022760(MsvQueOwner_18700 *arg0_, s32 arg1, s32 arg2, s32 arg3) {
         break;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct MsvDemuxWorker {
     u8 pad0[0x48];
     CMutex mutex;
@@ -160,7 +166,9 @@ struct MsvDemuxWorker {
 
 extern "C" s32 func_00024184(s32);
 extern "C" s32 func_000250DC(s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     s32 r;
     a0->mutex.Lock();
@@ -185,9 +193,13 @@ s32 MsvQueOwner_18700::Post_0002281C() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00022854(MsvDemuxWorker *a0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00022854(MsvDemuxWorker *a0) {
     a0->mutex.Lock();
     *(s32 *)((u8 *)a0 + 0x54) = 1;
@@ -204,9 +216,13 @@ s32 func_0002289C(MsvWorkerB *arg0) {
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000228E0(s32 a0, u8 a1);
+#endif
 
+#if FW_VERSION == 100
 s32 func_000228E0(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
     func_000250D4((VideoStateObj *)(o));
@@ -293,9 +309,13 @@ s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00022B60(MsvDemuxWorker *a0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00022B60(MsvDemuxWorker *a0) {
     a0->mutex.Lock();
     s32 t = *(s32 *)((u8 *)a0 + 0x6C);

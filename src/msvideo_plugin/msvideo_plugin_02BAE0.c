@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
+/* cflags[152]: -Os */
 /* cflags[150]: -Os */
 /* cflags[100,103]: -Os */
 #include "common.h"
