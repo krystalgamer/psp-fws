@@ -2175,7 +2175,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D14);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D88);
 
-#if FW_VERSION == 152
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n) {
     u64 kc;
     u64 iv;
@@ -2291,7 +2291,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00004220);
 #endif
 
 #if FW_VERSION >= 151
-#if FW_VERSION == 152
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00004338(s32 a0, u8 *buf, s32 a2) {
     u32 mac[2];
     s32 flag = 0;
@@ -2367,7 +2367,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000047EC);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004984);
 
-#if FW_VERSION == 152
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00004A1C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 ret = func_00004338(a0, a1, a3);
 
