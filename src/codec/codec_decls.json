@@ -34,6 +34,7 @@
   "sceSysregGetTachyonVersion": "s32 sceSysregGetTachyonVersion();"
  },
  "types": {
+  "CodecRegVal": "typedef struct {\n    s16 reg;\n    s16 val;\n} CodecRegVal;",
   "SceCodec": "typedef struct {\n    SceUID sema; /* 0x0 */\n    s16 regs[43]; /* 0x4: WM8750 register shadow */\n    s8 unk5A;\n    s8 unk5B;\n    s8 unk5C;\n    s8 unk5D;\n    u16 flags5E; /* 0x5E */\n} SceCodec;\ntypedef char chk_SceCodec[(sizeof(SceCodec) == 0x60) ? 1 : -1];",
   "hand_func_00000CF8": "typedef struct {\n    s32 unk0[4];\n    s32 (*unk10)(void);\n    s32 unk14;\n    s32 (*unk18)(void);\n} KDebugUnkIf;"
  },
