@@ -313,3 +313,8 @@ __umoddi3 = 0x00008D6C; // type:func rom:0x8DEC
 // shared names (tools/add_version.py) end
 sceNetIndex = 0x00007DB8; // type:func
 ifconf = 0x0000561C; // type:func
+D_0000A0F8 = 0x0000A108; // rom:0xA188
+D_0000B0D8 = 0x0000ABA8;
+func_00006654 = 0x0000662C; // type:func
+func_00006844 = 0x0000681C; // type:func
+func_000069D4 = 0x000069AC; // type:func

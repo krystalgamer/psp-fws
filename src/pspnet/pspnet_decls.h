@@ -40,8 +40,10 @@ typedef __builtin_va_list va_list;
 #define va_start(v, l) __builtin_stdarg_start((v), l)
 #define va_end(v) __builtin_va_end(v)
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 152
 #define func_00007D20 memcmp
+#elif FW_VERSION == 152
+#define func_00007D20 func_00007CA4
 #endif
 
 typedef struct {
