@@ -3,7 +3,6 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION != 270
 #if FW_VERSION < 200
 struct Slot_18 {
     void *ptr;
@@ -75,7 +74,9 @@ s32 Buf_18::Init(s32 w, s32 h) {
     }
     return 1;
 }
-#else
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_04953C", func_0004953C);
 
 INCLUDE_ASM("nonmatchings/paf_04953C", func_000496E4);
@@ -101,22 +102,28 @@ extern "C" s32 func_00049800(char *arg0, P18D84 *pos, s32 val) {
     }
     return 0;
 }
-#else
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_04953C", func_00049800);
 #endif
 
 #if FW_VERSION < 200
 struct O18CF4 { s32 p; s32 q; s32 w; s32 h; };
+
 extern "C" s32 func_0004987C(O18CF4 *o, s32 idx, s32 val) {
     if (idx < 0 || idx >= o->w * o->h) return 0;
     s32 *e = (s32 *) func_000498D8((Unk_func_000498D8_0 *) o, idx);
     e[1] = val;
     return 1;
 }
-#else
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_04953C", func_0004987C);
 #endif
 
+#if FW_VERSION != 270
 s32 func_000498D8(struct Unk_func_000498D8_0 *arg0, s32 arg1) {
     s32 var_a3;
 
@@ -126,6 +133,7 @@ s32 func_000498D8(struct Unk_func_000498D8_0 *arg0, s32 arg1) {
     }
     return var_a3;
 }
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_0004990C(char *arg0, P18D84 *arg1) {
@@ -145,10 +153,12 @@ extern "C" s32 func_0004990C(char *arg0, P18D84 *arg1) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_04953C", func_0004990C);
-
 #endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/paf_04953C", func_0004990C);
+#endif
+
 #if FW_VERSION == 100
 s32 Buf_18::Alloc() {
     if (!this->cleared) return 0;
@@ -174,7 +184,13 @@ s32 Buf_18::Alloc() {
     this->cleared = false;
     return 1;
 }
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/paf_04953C", func_00049978);
+#endif
+
+#if FW_VERSION < 200
 s32 Buf_18::Clear() {
     if (this->cleared) return 1;
     s32 i;
@@ -196,9 +212,8 @@ s32 Buf_18::Clear() {
     this->allocated = false;
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_04953C", func_00049978);
-
-INCLUDE_ASM("nonmatchings/paf_04953C", func_00049AA4);
 #endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/paf_04953C", func_00049AA4);
 #endif
