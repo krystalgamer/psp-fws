@@ -15,11 +15,11 @@ s32 *func_0000DD54(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F744);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct It_0000F3AC { void *n; It_0000F3AC(void *p) : n(p) {} It_0000F3AC(const It_0000F3AC &o) : n(o.n) {} };
 struct Pr_0000F3AC { It_0000F3AC first; bool second; Pr_0000F3AC(const It_0000F3AC &a, const bool &b) : first(a), second(b) {} Pr_0000F3AC(const Pr_0000F3AC &o) : first(o.first), second(o.second) {} };
 extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k);
@@ -80,7 +80,7 @@ void func_0000DDF4(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Str_DE70 {
     char *buf;
     s32 len;
@@ -132,7 +132,7 @@ s32 RbTree_DE70::Fn_0000DE70(s32 key_) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DE70);
 #endif
 
@@ -140,7 +140,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DE70);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD14_v250);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_0000F548(void *, const void *, bool *);
 extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k);
 
@@ -151,11 +151,11 @@ extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_F3F0 {
     RbNode_F3F0 *parent;
     RbNode_F3F0 *left;
@@ -189,7 +189,9 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
 
 
 // symbol: func_0000F3F0
+#endif
 
+#if FW_VERSION < 151
 void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
     RbNode_F3F0 *y;
     RbNode_F3F0 *p;
@@ -261,7 +263,7 @@ void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3F0);
 #endif
 
@@ -269,7 +271,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3F0);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E050);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Str_F548 {
     char *buf;
     s32 len;
@@ -368,11 +370,11 @@ void * RbTree_F548::Fn_0000F548(const void *kv_, bool *inserted) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F548);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void * RbNode_F3F0::Fn_0000F740() {
     if (this->right != 0) {
         RbNode_F3F0 *r = this->right;
@@ -389,11 +391,11 @@ void * RbNode_F3F0::Fn_0000F740() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F740);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_F7B0 {
     RbNode_F7B0 *parent;
     RbNode_F7B0 *left;
@@ -421,8 +423,8 @@ static inline bool rbIsBlack_F7B0(const RbNode_F7B0 *n) {
 
 
 
-// symbol: func_0000F7B0
 
+// symbol: func_0000F7B0
 extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p) {
     while (p != 0 && rbIsBlack_F7B0(x)) {
         RbNode_F7B0 *w;
@@ -490,7 +492,7 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F7B0);
 #endif
 
@@ -2006,7 +2008,6 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void *), void *arg) {
 }
 
 // symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
-
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
     void *obj = PSJSObject::operator new(0x1C);
 
@@ -2015,7 +2016,6 @@ PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
 }
 
 // symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
-
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
     void *arr = PSJSObject::operator new(0x2C);
 
@@ -2058,7 +2058,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
-
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     u8 *c = *(u8 **) &ctx;
     u8 *pool;
