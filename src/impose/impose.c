@@ -490,7 +490,68 @@ s32 sceImposeSetStatus(s32 status)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION == 102
+static inline s32 checkFb102(void) {
+    void *fb;
+    s32 w, fmt;
+    sceDisplayGetFrameBuf(&fb, &w, &fmt, 0);
+    return (fb == NULL) ? -1 : 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceImposeSetStatus(s32 status)
+{
+    s32 ev = 0;
+    if (status & 1) {
+        if (G_IMPOSE->unk58 & 2)
+            ev = 2;
+    } else if (status & 4) {
+        if (G_IMPOSE->unk58 & 2)
+            ev = 2;
+        if (G_IMPOSE->fplMem != NULL)
+            ev |= 0x80;
+#if FW_VERSION < 150
+        func_00001EC0(3, 1);
+#else
+        func_00002C10(3, 1);
+#endif
+    } else if (status & 2) {
+#if FW_VERSION == 102
+        u32 cur;
+        if (G_IMPOSE->unk58 & 4)
+            return 0x80000105;
+        if (checkFb102() == -1)
+            return 0x80000021;
+        cur = G_IMPOSE->unk58;
+#else
+        u32 cur = G_IMPOSE->unk58;
+        if (cur & 4)
+            return 0x80000105;
+#endif
+        if (cur < 2) {
+            ev = 1;
+            if (status & 0x40)
+                ev |= 0x100;
+        } else if (status & 0x40) {
+            func_00000298(0xFF);
+            ev = 0x100;
+        } else if (cur & 0x8000) {
+            return 0x80000105;
+        }
+#if FW_VERSION >= 150
+        if (G_IMPOSE->unk208_150 != 0)
+            ev |= 0x200;
+#endif
+    }
+    if (ev != 0)
+        func_00000000(ev);
+    G_IMPOSE->unk58 = status;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", sceImposeSetStatus);
 #endif
 
@@ -645,13 +706,6 @@ s32 func_00000840(s32 param, s32 value)
 #endif
 
 #if FW_VERSION == 102
-static inline s32 checkFb102(void) {
-    void *fb;
-    s32 w, fmt;
-    sceDisplayGetFrameBuf(&fb, &w, &fmt, 0);
-    return (fb == NULL) ? -1 : 0;
-}
-
 s32 func_00000B5C(s32 arg0) {
     s32 st = G_IMPOSE->unk58;
     if (st & 4)
