@@ -8,8 +8,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
 #if FW_VERSION == 100
 void func_000279E4(s32 arg0) {
     D_00045B94 = arg0;
@@ -30,8 +28,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AB0);
 INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AC0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000279E4", D_00043AD0);
+#endif
 
-
+#if FW_VERSION < 201
 struct MsvItem {
     u8 p0;
     bool b1;
@@ -174,7 +173,9 @@ public:
 };
 
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
+#endif
 
+#if FW_VERSION == 100
 void MsvPlayer::Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
     case 4: {
@@ -312,9 +313,13 @@ void MsvPlayer::Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
 s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 *p) {
     return ((VidQueOwner_14 *)arg0)->Post_00027FC4(p[0], p[1], p[2]);
 }
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_00027E9C(s32 a0);
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00027E9C(s32 a0);
 s32 func_00027E9C(s32 a0) {
     s32 o = a0 + 0x44;
     func_0002C600((VideoStateObj *)(o));
@@ -322,11 +327,7 @@ s32 func_00027E9C(s32 a0) {
     func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027E9C);
-#endif
 
-#if FW_VERSION == 100
 s32 MsvPlayer::Method_27EE4() {
     this->m44.Lock();
     this->b7D = true;
@@ -347,9 +348,6 @@ s32 MsvPlayer::Method_27EE4() {
     this->m44.Unlock();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027EE4);
-#endif
 
 s32 func_00027F80(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
@@ -392,13 +390,16 @@ s32 func_0002803C(VideoStateObj *arg0, s32 arg1) {
     func_0002B9C0((s32) (((u8 *)arg0) + 0x38), arg1 + 0x18, (s32) arg0);
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
 struct AvcDetail2;
 extern "C" s32 sceMpegAvcDecodeDetail2(s32, AvcDetail2 **);
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
+#endif
 
+#if FW_VERSION == 100
 s32 MsvPlayer::Method_28068(VidInfo_28068 *info) {
     AvcDetail2 *detail;
     s32 mpeg = info->m28;
@@ -433,11 +434,9 @@ s32 MsvPlayer::Method_28068(VidInfo_28068 *info) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028068);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* one decoded picture, handed to the output side (0x34 bytes) */
 struct VidPicture {
     u8 b0;
@@ -486,7 +485,9 @@ struct AvcDetail2 {
 extern "C" s32 sceMpegAvcDecodeDetail(s32, AvcDetail *);
 
 // symbol: func_00028220
+#endif
 
+#if FW_VERSION == 100
 VidPicture *MsvPlayer::Next() {
     AvcDetail detail;
     AvcDetail2 *detail2;
@@ -542,12 +543,13 @@ VidPicture *MsvPlayer::Next() {
     pic->b1 = 0;
     return pic;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028220);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
 extern "C" s32 func_00028528(char *a0, s32 *a1) {
     s32 r = 0;
     s32 out = 0;
@@ -561,12 +563,13 @@ extern "C" s32 func_00028528(char *a0, s32 *a1) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00028528);
 #endif
 
+#if FW_VERSION < 201
 extern "C" void func_0002BF9C(u8 *a0, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 MsvPlayer::Method_28594(MsvItem *item) {
     s32 ret = 1;
     if (this->b64) {

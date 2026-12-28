@@ -514,7 +514,7 @@ public:
 /* vtable _ZTV14Class_00040E98 is data (vptr = label - 8 + 8) */
 class Class_00040E98 : public Class_00042AE0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 unk20;
     s32 unk24;
     s32 unk28;
@@ -572,7 +572,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00041910 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 class Rc_paf {
 public:
     virtual ~Rc_paf();
@@ -582,7 +582,7 @@ public:
 class RcPtr_paf {
 public:
     Rc_paf *p;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     RcPtr_paf();
 #endif
     ~RcPtr_paf() {
@@ -595,7 +595,7 @@ public:
 
 class Class_00041910 : public Class_00042AE0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     u32 f20, f24, f28;
     u8 pad2C[0x24];
     u32 f50;
@@ -659,7 +659,7 @@ public:
 /* vtable _ZTV14Class_00042708 is data (vptr = label - 8 + 8) */
 class Class_00042708 : public Class_00042AE0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 unk20;
     s32 unk24;
     u8 unk28;
@@ -730,7 +730,7 @@ public:
 #else
     virtual ~Class_00043510();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     virtual void sv2(); virtual void sv3(); virtual void sv4(); virtual void sv5();
     virtual void sv6(); virtual void sv7(); virtual void sv8(); virtual void sv9();
     virtual void sv10(); virtual void sv11(); virtual void sv12(); virtual void sv13();
@@ -934,16 +934,16 @@ public:
 /* vtable _ZTV14Class_00043FD0 is data (vptr = label - 8 + 8) */
 class Class_00043FD0 : public Class_00044140 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     u8 pad8[0xC];
     CMsgQue que;
 #endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     virtual void v0();
 #endif
     virtual ~Class_00043FD0();
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 #endif
 };
@@ -975,7 +975,7 @@ public:
     Class_00044158();
     Class_00044158(const char *);
     virtual ~Class_00044158();
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     void Lock();
     void Unlock();
 #endif
@@ -1791,7 +1791,7 @@ struct PanelRow { s32 lo; s32 hi; };
 struct PanelNav { s32 left; s32 right; s32 pad8; s32 padC; };
 class Class_000449D8 : public paf::PhWidget {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     u8 pad_w[0x338 - sizeof(paf::PhWidget)];
     PanelNav nav[18];
     u8 pad458[8];
@@ -1820,7 +1820,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VAlloc44AA8 {
     ~VAlloc44AA8() {}
 };
@@ -1836,7 +1836,7 @@ struct VWStr44AA8 {
 /* vtable _ZTV14Class_00044AA8 is data (vptr = label - 8 + 8) */
 class Class_00044AA8 : public paf::PhButton {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     u8 pad_b[0x334 - sizeof(paf::PhButton)];
     VWStr44AA8 str334;
     bool b340;
@@ -1869,7 +1869,7 @@ public:
 /* vtable _ZTV14Class_00044DF0 is data (vptr = label - 8 + 8) */
 class Class_00044DF0 : public Class_00042AE0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     paf::SurfaceRCPtr<paf::Surface> rc20;
     s32 unk24;
     Class_00044DF0(s32 a1);
@@ -3971,7 +3971,7 @@ M2C_UNK func_000020F8(...);
 s32 func_00002188(s32);
 s32 func_000021F4(s32 arg0);
 s32 func_00002474(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000024EC(u8 show);
 #endif
 void func_000025A0(s32 arg0);
@@ -3981,13 +3981,13 @@ void func_0000260C(void);
 s32 func_0000260C(void);
 #endif
 void func_00002674(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002690(void);
 #endif
 void func_00002A18(void);
 void func_00002AF8(s32 arg0);
 void func_00003F9C(void);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_00003FA4(paf::View *view);
 #endif
 void func_00004320(...);
@@ -4273,10 +4273,10 @@ void func_000144B8(struct Ui144B8 *obj);
 s32 func_000144B8(struct Ui144B8 *obj);
 #endif
 void func_00014C70(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00015014(s32, s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001518C(struct Obj1518C *obj, s32);
 #endif
 void func_000152E8(VideoStateObj *arg0, u32 arg1);
@@ -4383,7 +4383,7 @@ s32 func_00017B94(s32 arg0, s32 arg1);
 s32 func_00017BD0(s32 *arg0, s32 arg1);
 s32 func_00017C0C(s32 *arg0, s32 arg1);
 s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" s32 func_00017C80(s32, Msg28);
 extern "C" s32 func_0000D030(s32, Msg28);
@@ -4920,7 +4920,7 @@ void func_000254B0(s32 *arg0);
 s32 func_000254B8(s32 *arg0);
 s32 func_000254C4(s32 *arg0, s32 arg1);
 s32 func_000254FC(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj25518;
 struct Pair25518;
 s32 func_00025518(struct Obj25518 *, u32, struct Pair25518 *);
@@ -5733,7 +5733,7 @@ M2C_UNK sce_paf_private_printf(const char *, ...);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(s32, s32, s32);
 s32 sce_paf_private_wcslen(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void vsh_78A67F41(void);
 #endif
 
@@ -5794,7 +5794,7 @@ struct Mailbox {
     s32 sema;
 };
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VObj1FF50 {
     virtual s32 v0(s32, s32);
     virtual s32 v1(s32, s32);

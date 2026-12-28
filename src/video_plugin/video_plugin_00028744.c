@@ -8,14 +8,17 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
 #if FW_VERSION == 100
 void func_00028744(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00027E74(arg0 - 0x38, arg1, arg2, (s32 *) arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[];
+#endif
+
+#if FW_VERSION == 100
 Class_00043B98::Class_00043B98()
     : Class_00043FD0((M2C_UNK) D_00043B48, (M2C_UNK) D_00043B38),
       m48(D_00043B58),

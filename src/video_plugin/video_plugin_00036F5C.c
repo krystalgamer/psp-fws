@@ -22,7 +22,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003ABA4);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003954C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_0004639C;
 extern s32 D_000463A0;
 extern s32 D_00046394;
@@ -82,7 +82,9 @@ struct Obj36F70 {
     volatile s32 fD8;
     s32 Method_3797C(s32 *out);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00036F70(struct Obj36F70 *obj) {
     while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
@@ -140,7 +142,9 @@ extern "C" void func_00036F70(struct Obj36F70 *obj) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
 struct VidPlayerThread {
     u8 pad0[0x14];
@@ -154,7 +158,9 @@ struct VidPlayerThread {
 };
 extern "C" s32 func_00037388(VidPlayerThread *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_00037468(VidPlayerThread *o, s32, s32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, struct Args371C8 *a) {
     switch (mode) {
     case 0:
@@ -199,7 +205,7 @@ extern "C" s32 func_00037238(VidPlayerThread *th, s32 a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037238);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0003664C(u8 *);
 struct Obj372F0 {
     u8 pad0[0x40];
@@ -219,7 +225,9 @@ struct Obj372F0 {
     u8 z90[0x38];
     volatile s32 wC8;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     o->mtx58.Lock();
     o->st60 = 3;
@@ -270,9 +278,11 @@ extern "C" s32 func_00037388(VidPlayerThread *o, s32 a1, s32 a2, s32 a3, s32 sel
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037388);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj37468 { u8 pad0[0x58]; CMutex mtx; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00037468(VidPlayerThread *o, s32 a1, s32 a2, s32 a3, s32 fl) {
     u8 flag = fl;
     if (flag) o->mutex.Lock();
@@ -357,9 +367,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039F2C);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003A0AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000363C8(s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000375EC(u8 *a0) {
     s32 p44;
     func_0002C600((VideoStateObj *)((s32)(a0 + 0x58)));
@@ -833,9 +845,13 @@ s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
     mtx58.Unlock();
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00028FE0(s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00038384(VidPlayerThread *a0) {
     a0->mutex.Lock();
     if (a0->flag81 != 0) {
@@ -1073,7 +1089,9 @@ void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
         this->f50->v3(&event);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Ent_3893C {
     s32 f0;
     u8 pad4[0xC];
@@ -1098,7 +1116,9 @@ struct Out_38BE8 {
     s32 f28;
 };
 extern "C" s32 D_000459E8[];
+#endif
 
+#if FW_VERSION == 100
 void Class_00043250_Sub::Method_3878C() {
     AvPicNode *st = this->m88.pic;
     if (st == 0) st = &this->m90;
@@ -1209,7 +1229,9 @@ void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
     }
     cb->fn(cb->a4, cb->a8, &out);
 }
+#endif
 
+#if FW_VERSION < 201
 struct Arg_38CFC {
     s32 f0;
     s32 f4;
@@ -1233,7 +1255,9 @@ struct Out_38CFC {
 
 extern "C" s32 func_000378D4(Class_00043250_Sub *);
 extern "C" s32 D_000459E8[];
+#endif
 
+#if FW_VERSION == 100
 void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
     VidCallback *cb = &this->f54[2];
     if (cb->fn == 0) {
