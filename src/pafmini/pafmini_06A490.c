@@ -251,7 +251,9 @@ const char *paf::PhXmItem::WidgetType() {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AB00);
-#else
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00079088(void *, s32);
 static inline paf::PhAppear *DefaultXmItemAppear(paf::PhAppear *a, paf::PhXmItem *owner) {
     if (a == 0) {
@@ -261,7 +263,9 @@ static inline paf::PhAppear *DefaultXmItemAppear(paf::PhAppear *a, paf::PhXmItem
     }
     return a;
 }
+#endif
 
+#if FW_VERSION == 100
 paf::PhXmItem::PhXmItem(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, DefaultXmItemAppear(appear, this)) {
     func_0000A7CC(&unk330, 0);
@@ -270,11 +274,11 @@ paf::PhXmItem::PhXmItem(paf::PhWidget *parent, paf::PhAppear *appear)
     unk33C = 0;
     flags |= 0x100;
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
-
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00085290);
 #else
 class PhXmItem_Dtor : public paf::PhWidget {
@@ -290,7 +294,7 @@ PhXmItem_Dtor::~PhXmItem_Dtor() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AD24);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006ADF8);
@@ -509,7 +513,7 @@ int paf::PhXmItem::IconSize(vec4 const &v, float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem8IconSizeERK4vec4ff);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj_515EE222 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -527,7 +531,9 @@ struct Obj_515EE222 {
     void *f330;
     void *f334;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void scePaf_515EE222(Obj_515EE222 *self, void **s1, void **s2, const vec4 &v1, const vec4 &v2, s32 w, s32 h) {
     ((s32 (*)(void *, void *))func_0000AC60)(&self->f330, *s1);
     ((s32 (*)(void *, void *))func_0000AC60)(&self->f334, *s2);
@@ -604,9 +610,11 @@ void paf::PhXmItem::InfoEnter(float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct V6BC30 { float x, y, z, w; };
+#endif
 
+#if FW_VERSION == 100
 void paf::PhXmItem::InfoExit(float a, float b) {
     void **vt = *(void ***)this;
     float one = D_000D95D4;

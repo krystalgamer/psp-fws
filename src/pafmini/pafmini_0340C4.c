@@ -30,6 +30,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0340C4", func_00034148);
 
 #if FW_VERSION < 201
 extern "C" s32 func_00034170(void);
+
 extern "C" s32 func_00034170(void) {
     D_000E1608 = 0;
     D_000E160C = 0;
@@ -42,7 +43,7 @@ extern "C" s32 func_00034170(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0340C4", func_00034170);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct KeyMap_341CC {
     u32 key;
     u32 mask;
@@ -55,7 +56,9 @@ extern s32 D_0010F204;
 void func_00048908(s32, s32, s32, u32, u32);
 void func_000489A4(s32, s32, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000341CC(s32 *arg0) {
     if (D_000E1644 != 0) {
         return 1;
@@ -161,7 +164,9 @@ s32 func_00034590(void) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0340C4", InputDevice_PspPad_IsAnalogMode);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0340C4", InputDevice_PspPad_EnableAnalog);
 #else
 s32 InputDevice_PspPad_EnableAnalog(void) {

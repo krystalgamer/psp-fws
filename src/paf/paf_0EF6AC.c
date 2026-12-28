@@ -170,13 +170,15 @@ void paf::PhScroll::UpdateArrows() {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFA00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const float D_0019B044;
 struct Ev_EFB48 {
     u8 pad0[0x10];
     float t;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000EFB48(paf::PhScroll *scroll, Ev_EFB48 *arg1) {
     float t = arg1->t;
     if (t < D_0019B044) {
@@ -285,7 +287,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B200);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B220);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C24C8(void *, void *);
 extern "C" void func_0008A498(void *, void *, void *);
 
@@ -376,7 +378,9 @@ struct PhSpin_Ctor : public PhWidget_Sp {
     virtual void key_anchor();
     PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
 };
+#endif
 
+#if FW_VERSION == 100
 PhSpin_Ctor::PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget_Sp(parent, appear),
       f330(false), f331(false), f332(false), f333(false), f334(false),
@@ -594,11 +598,13 @@ s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhSpin_0F0978 : public paf::PhSpin {
     s32 Method_000F0978(paf::PhEvent *ev);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 PhSpin_0F0978::Method_000F0978(paf::PhEvent *ev) {
     if (unk334 != 0) {
         DoCallBack(0x80009, ev);
@@ -736,7 +742,7 @@ extern "C" s32 func_000F0E3C(char *a0, s32 a1, bool a2) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000F18E8(void *);
 
 s32 func_000F0E94(char *o, s32 id, s32 v) {
@@ -765,9 +771,7 @@ s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
         return (s32) paf::PhWidget::GetStyle(id, *(bool *)(out));
     }
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000F0F30(char *o, s32 id, s32 *out) {
     s32 r = 0;
     if (id == 0xE) {
@@ -777,15 +781,13 @@ s32 func_000F0F30(char *o, s32 id, s32 *out) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
 #else
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
+#endif
+
+#if FW_VERSION == 100
 s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
@@ -809,9 +811,7 @@ s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
         return paf::PhWidget::SetStyle(id, v, (bool)(b));
     }
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 #endif
 
@@ -955,12 +955,14 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095060);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095068);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
     p->flags |= 0x8000;
     func_0000C8BC((s32) &p->tex, *v);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 paf::PhSpin::SetSpinTexture(s32 *v, s32 id) {
     switch ((u16) id) {
     case 2:
@@ -1031,7 +1033,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EA774);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1544);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct WF15A4 { void **vtbl; };
 struct ObjF15A4 {
     u8 pad[0x354];
@@ -1039,7 +1041,9 @@ struct ObjF15A4 {
     u8 pad358[0x318];
     WF15A4 *f670;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000F15A4(ObjF15A4 *a0, const vec4 &a1) {
     ((paf::PhWidget *)a0)->SetSize_ontimer(a1);
     if (a1.x != 0.0f) {
@@ -1116,9 +1120,7 @@ s32 paf::PhSpin::SetAnimTime(float fparg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 100
 struct ObjF1840 {
     u8 pad[0x330];
     bool f330, f331, f332;
@@ -1141,7 +1143,9 @@ extern "C" s32 func_000F1840(ObjF1840 *a0, s32 a1, s32 a2, bool a3) {
     ((void (*)(void *))func_000F1B14)(a0);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1840);
 #endif
 
@@ -1163,7 +1167,7 @@ s32 func_000F18C8(struct Unk_func_000F18C8_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhSPrim_F18E8 {
     u8 pad[0xC0];
 };
@@ -1179,7 +1183,9 @@ struct PhSpin_F18E8 {
 };
 
 extern const float D_0012F780;
+#endif
 
+#if FW_VERSION == 100
 void paf::PhSpin::InitSpin() {
     float x;
     if (this->unk350 & 1) {
