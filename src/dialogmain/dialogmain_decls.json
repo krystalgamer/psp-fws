@@ -498,6 +498,8 @@
     "D_00009674": "extern char D_00009674[];",
     "D_00009690": "extern char D_00009690[];",
     "D_0000978C": "extern void **D_0000978C;",
+    "D_00009794": "#ifdef __cplusplus\nextern paf::PhWidget *D_00009794;\n#endif",
+    "D_0000979C": "#ifdef __cplusplus\nextern paf::PhWidget *D_0000979C;\n#endif",
     "D_00009798": "extern void **D_00009798;",
     "D_000097A0": "extern void **D_000097A0;",
     "D_000097A8": "extern void **D_000097A8;",

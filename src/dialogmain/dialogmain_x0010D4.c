@@ -1216,12 +1216,44 @@ void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BB8);
+#if FW_VERSION == 102
+static inline void dmShowWidget(paf::PhWidget *w) {
+    *((u8 *) w + 0x1FE) = 1;
+    *((u8 *) w + 0x1FF) = 1;
+    w->UpdateCameras();
+}
+
+static inline void dmHideWidget(paf::PhWidget *w) {
+    *((u8 *) w + 0x1FE) = 0;
+    *((u8 *) w + 0x1FF) = 0;
+    w->UpdateCameras();
+}
+
+extern "C" void func_00004BB8(u8 show) {
+    if (show != 0) {
+        dmShowWidget(D_0000979C);
+        dmShowWidget((paf::PhWidget *) D_000097A0);
+    } else {
+        dmHideWidget(D_0000979C);
+        dmHideWidget((paf::PhWidget *) D_000097A0);
+    }
+    func_000022E8();
+}
+
+extern "C" void func_00004C4C(u8 show) {
+    if (show != 0) {
+        dmShowWidget(D_00009794);
+        dmShowWidget((paf::PhWidget *) D_00009798);
+    } else {
+        dmHideWidget(D_00009794);
+        dmHideWidget((paf::PhWidget *) D_00009798);
+    }
+    func_000022E8();
+}
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C4C);
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BB8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

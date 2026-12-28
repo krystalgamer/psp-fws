@@ -814,6 +814,10 @@ extern char D_000095A0[];
 extern char D_00009674[];
 extern char D_00009690[];
 extern DialogWidget *D_0000978C;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00009794;
+extern paf::PhWidget *D_0000979C;
+#endif
 extern DialogWidget *D_00009798;
 extern DialogWidget *D_000097A0;
 extern DialogWidget *D_000097A8;
