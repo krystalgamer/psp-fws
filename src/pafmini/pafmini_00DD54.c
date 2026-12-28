@@ -5,6 +5,9 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" void func_0000BDA0(s32 *, s32 *);
+#endif
 
 s32 *func_0000DD54(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     *arg0 = func_0000DE70(arg1, arg2);
@@ -701,9 +704,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010C00);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010C8C);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDE10::Class_000FDE10(char *c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)), unk1C(c), unk20(d), unk24((PSJSValueImpl *)0), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x108 + PAF_P4_150);
+    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150), new Class_000FDDD8(unk1C, d));
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150), new Class_000FDD68(unk1C, d));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150), new Class_000FDCF8(unk1C, d));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150), new Class_000FDC88(unk1C, d));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000113E8_h);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010E64);
+#endif
 
 s32 func_00010FE0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB38;
@@ -729,9 +742,18 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000110C0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011118);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDDD8::Class_000FDDD8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x10C + PAF_P4_150);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x400, &unk24);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011870);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000111E4);
+#endif
 
 s32 func_00011258(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB4C;
@@ -761,9 +783,16 @@ void func_000113F0(void) {
 
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDDA0::Class_000FDDA0(char *c, s32 *a) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    func_0000A8D8((s32 *)&unk1C, a);
+    proto = *(PSJSValue *)(c + 0x110 + PAF_P4_150);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000113F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011464);
+#endif
 
 s32 func_000114D0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB68;
@@ -783,9 +812,18 @@ M2C_UNK *func_00011518(void) {
     return &D_000FDB68;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDD68::Class_000FDD68(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x114 + PAF_P4_150);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x800, &unk24);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011524);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011598);
+#endif
 
 s32 func_0001160C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB78;
@@ -819,9 +857,20 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSPageTable12PageCloseAllEPN3p
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000117E0);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDD30::Class_000FDD30(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    unk28 = 0;
+    PSJSValue *s = (PSJSValue *)(c + 0x118 + PAF_P4_150);
+    proto = *s;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011F3C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000118A0);
+#endif
 
 s32 func_00011914(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB8C;
@@ -963,9 +1012,18 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000123B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011D10);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDCF8::Class_000FDCF8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x11C + PAF_P4_150);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x900, &unk24);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001249C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011DE4);
+#endif
 
 s32 func_00011E58(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDBE8;
@@ -987,9 +1045,19 @@ void func_00011FD8(void) {
 
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDCC0::Class_000FDCC0(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    PSJSValue *s = (PSJSValue *)(c + 0x120 + PAF_P4_150);
+    proto = *s;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011FE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012050);
+#endif
 
 s32 func_000120C0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDBFC;
@@ -1011,9 +1079,18 @@ M2C_UNK *func_00012108(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012114);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDC88::Class_000FDC88(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x124 + PAF_P4_150);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x600, &unk24);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001294C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001228C);
+#endif
 
 s32 func_00012300(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDC14;
@@ -1043,9 +1120,19 @@ void func_00012480(void) {
 
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDC50::Class_000FDC50(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    PSJSValue *s = (PSJSValue *)(c + 0x128 + PAF_P4_150);
+    proto = *s;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012488);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000124F8);
+#endif
 
 s32 func_00012568(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDC2C;
@@ -1128,9 +1215,16 @@ PafRbNode *func_00012E8C(PafRbNode **root) {
     return res;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FDF08::Class_000FDF08(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)), unk1C((s32)c) {
+    unk2C = 1;
+    proto = *(PSJSValue *)(c + 0x130 + PAF_P4_150);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012EC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012F30);
+#endif
 
 s32 func_00012F9C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDE40;
@@ -1193,9 +1287,16 @@ Class_000FDF08::~Class_000FDF08() {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueListD1Ev);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FE208::Class_000FE208(char *c, int a) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)), unk1C(a), unk20((s32)c), unk24((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0xF8 + PAF_P4_150);
+    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014780);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014808);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014890);
 
@@ -1215,9 +1316,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014FBC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014FEC);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FE1D0::Class_000FE1D0(char *c, int a) : Class_000FE208(c, a), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0xFC + PAF_P4_150);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000150E4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015170);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000151FC);
 
@@ -1249,9 +1358,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000155D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000156C8);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FE198::Class_000FE198(char *c, int a) : Class_000FE208(c, a) {
+    proto = *(PSJSValue *)(c + 0xF8 + PAF_P4_150);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000157C0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015810);
+#endif
 
 s32 func_00015860(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDF54;
@@ -1271,9 +1386,15 @@ M2C_UNK *func_000158A8(void) {
     return &D_000FDF54;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FE160::Class_000FE160(char *c, int a) : Class_000FE208(c, a), unk28((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x100 + PAF_P4_150);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000158B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015904);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015954);
 
@@ -1297,9 +1418,22 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015B50);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015CFC);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+Class_000FE128::Class_000FE128(char *c, int d) : Class_000FE208(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x104 + PAF_P4_150);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015DF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015F3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016088);
 

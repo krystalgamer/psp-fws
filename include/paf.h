@@ -268,7 +268,7 @@ public:
     u32 unk10;                  /* 0x10 */
     u32 flags;                  /* 0x14 */
     bool inCb18;                /* 0x18 */
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     u8 pad19[3];
     s32 node;                   /* 0x1C: the resource node the widget was built from */
     u8 pad20[0x150 - 0x20];
