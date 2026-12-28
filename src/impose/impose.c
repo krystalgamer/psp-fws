@@ -351,7 +351,30 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeSetStatus);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00000750);
+s32 func_00000750(s32 param) {
+    switch (param) {
+    case 1:
+        if (G_IMPOSE->unk20 != 0)
+            return 0;
+        return G_IMPOSE->unk1C;
+    case 2:
+        if (G_IMPOSE->unk84 == 0)
+            return G_IMPOSE->brightLevel;
+        return (G_IMPOSE->unk94 == 1) << 2;
+    case 4:
+        if (G_IMPOSE->unk40 != 1)
+            return 0;
+        return G_IMPOSE->unk2C;
+    case 8:
+        return G_IMPOSE->unk20;
+    case 0x10:
+        return G_IMPOSE->unk28;
+    case 0x40000000:
+        return G_IMPOSE->unk84;
+    default:
+        return 0x80000107;
+    }
+}
 
 s32 func_00000840(s32 param, s32 value)
 {
@@ -478,11 +501,52 @@ s32 func_00000840(s32 param, s32 value)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
+static inline s32 checkFb102(void) {
+    void *fb;
+    s32 w, fmt;
+    sceDisplayGetFrameBuf(&fb, &w, &fmt, 0);
+    return (fb == NULL) ? -1 : 0;
+}
+
+s32 func_00000B5C(s32 arg0) {
+    s32 st = G_IMPOSE->unk58;
+    if (st & 4)
+        return -1;
+    if (st < 0)
+        return -1;
+    if (arg0 == 0) {
+        if (st & 0x10)
+            sceImposeSetStatus(1);
+    } else {
+        if (!(st & 0x10)) {
+            if (checkFb102() == -1)
+                return -1;
+            sceImposeSetStatus(0xA012);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
+s32 func_00000B5C(s32 arg0) {
+    s32 st = G_IMPOSE->unk58;
+    if (st & 4)
+        return -1;
+    if (st < 0)
+        return -1;
+    if (arg0 == 0) {
+        if (st & 0x10)
+            sceImposeSetStatus(1);
+    } else {
+        if (!(st & 0x10)) {
+            if (sceKernelCheckExitCallback() == 0)
+                return -1;
+            sceImposeSetStatus(0xA012);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1378,7 +1442,31 @@ INCLUDE_ASM("nonmatchings/impose", func_0000131C);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/impose", func_000012DC);
+s32 func_000012DC(s32 ev, char *name, void *param, s32 *result) {
+    switch (ev) {
+    case 0x400:
+        if (G_IMPOSE->unk90 == 0) {
+            G_IMPOSE->unk8C = 1;
+            func_00000000(8);
+        }
+        sceKernelDisableSubIntr(0x1E, 0x14);
+        break;
+    case 0x402:
+        if (G_IMPOSE->unk8C != 0)
+            return -1;
+        break;
+    case 0x1000F:
+        sceImposeResume();
+        break;
+    case 0x100000:
+        G_IMPOSE->unk98 = 100;
+        G_IMPOSE->unk9C = 1;
+        G_IMPOSE->unkB0 = 0;
+        G_IMPOSE->unk74_102 = 1;
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
