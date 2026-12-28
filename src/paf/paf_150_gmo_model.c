@@ -64,7 +64,22 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_001526A8);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152A7C);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152C00);
+void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step );
+void func_001582DC( SceGmoTexture *texture, SceGmoModel *model, float step );
+
+void func_00152C00( SceGmoModel *model, float step )
+{
+ if ( model == 0 ) return ;
+
+ func_0015348C( model, step ) ;
+
+ { int i ; for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+  func_00158854( model->m_motions[ i ], model, step ) ;
+ } }
+ { int i ; for ( i = 0 ; i < model->m_n_textures ; i ++ ) {
+  func_001582DC( model->m_textures[ i ], model, step ) ;
+ } }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152CB8);
 

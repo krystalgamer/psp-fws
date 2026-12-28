@@ -4103,11 +4103,42 @@ extern "C" s32 func_00040DB0(s32 unused, char *path, s32 *out) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DB0);
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_00040DF8(s32 unused, void *fp);
+
+extern "C" s32 func_00040E84(s32 unused, void *fp, s32 off);
+
+extern "C" s32 func_00040DF8(s32 unused, void *fp) { return sce_paf_private_fclose((s32) fp) ? 0x80460006 : 0; }
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DF8);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+extern "C" s32 func_00040DF8(s32 unused, void *fp);
+
+extern "C" s32 func_00040E84(s32 unused, void *fp, s32 off);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" u32 func_00040E24(s32 unused, s32 fp, void *buf, u32 size, u32 cnt, u32 *err) {
+    u32 n = sce_paf_private_fread(buf, size, cnt, (void *) fp);
+    if (n < cnt)
+        *err = 0x80460007;
+    else
+        *err = 0;
+    return n;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040E24);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040E84);
 #endif
 
@@ -6641,7 +6672,126 @@ void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005DA0C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#undef func_0004C148
+#undef func_0004C310
+
+struct Line70_4C5FC {
+    u8 pad0[0x1C];
+    u32 start;
+    u32 end;
+    u8 pad24[0x70 - 0x24];
+};
+struct PhText_4C5FC {
+    u8 pad0[0x38];
+    s32 f38;
+    u8 pad3C[0x108];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    u32 curLine;
+    u8 pad160[8];
+    u32 unk168;
+    u8 pad16C[8];
+    Line70_4C5FC **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+};
+struct Obj4B6BC : public PhText_4C5FC {
+    u32 Fn_0004B6BC(u32 a1);
+};
+extern s32 D_0010FA54;
+
+struct Obj_4B744 {
+    u8 pad[0x14C];
+    float f14C;
+    float f150;
+    u8 pad154[0x15C - 0x154];
+    u32 f15C;
+    u8 pad160[0x184 - 0x160];
+    u32 flags184;
+};
+
+extern "C" float func_000EFB84(float);
+
+struct Txt_4B744 { void Method(); };
+
+extern "C" s32 func_00050D54(void *, void *);
+
+struct Tab_4BF08 {
+    u32 count;
+    u32 pad;
+    u8 **chunks;
+};
+
+struct Txt_4C594 {
+    u8 pad0[0x78];
+    float f78;
+    u8 pad7C[0x124 - 0x7C];
+    float f124;
+    u8 pad128[0x14C - 0x128];
+    float f14C;
+    float f150;
+    float f154;
+    void Method();
+};
+
+extern "C" void func_0004F6EC(void *, u32, void *);
+
+struct Txt_634EC {
+    u8 pad0[0x144];
+    u32 count;
+    u8 pad148[0x10];
+    u32 curPos;
+    s32 curLine;
+    u8 pad160[8];
+    float f168;
+    u8 pad16C[8];
+    u8 **chunks;
+    u8 pad178[0xC];
+    u32 flags184;
+    s32 Method();
+};
+
+extern "C" void func_0004EC48(void *);
+extern "C" void func_00065A54(void *, PafDequeOwner *);
+
+struct __attribute__((aligned(16))) PafDequeElem_4C7B0 {
+    u8 raw[0x70];
+    PafDequeElem_4C7B0(PafDequeOwner *owner) { func_00065A54(this, owner); }
+    ~PafDequeElem_4C7B0() { func_0004EC48(this); }
+};
+
+struct PafDeque_4C7B0 {
+    u32 count;
+    u32 numBlocks;
+    PafDequeElem_4C7B0 **blocks;
+    ~PafDeque_4C7B0();
+};
+
+/* vtable header (offset, typeinfo) preceding D_000D7C38 */
+
+struct N_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
+struct H_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; 
+    void Fn_0004CDAC();
+};
+
+void H_0004CDAC::Fn_0004CDAC() {
+    N_0004CDAC *h = this->a;
+    N_0004CDAC *n = h->b;
+    while (n != h) {
+        N_0004CDAC *nx = n->b;
+        sce_paf_private_free2(n);
+        n = nx;
+        h = this->a;
+    }
+    sce_paf_private_free2(h);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005DA48);
 #endif
 
@@ -10437,6 +10587,7 @@ extern "C" float func_00051B94(char *t, float a, float b);
 
 #if FW_VERSION == 151
 extern "C" extern const u32 D_000F0768[1] = {0x3F800000};
+
 extern "C" void func_000517D8(void *o, s32 f) {
 #if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F0768));
@@ -10448,6 +10599,7 @@ extern "C" void func_000517D8(void *o, s32 f) {
 
 #if FW_VERSION == 150
 extern "C" extern const u32 D_000F24E8[1] = {0x3F800000};
+
 extern "C" void func_000517D8(void *o, s32 f) {
 #if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F24E8));
@@ -10459,6 +10611,7 @@ extern "C" void func_000517D8(void *o, s32 f) {
 
 #if FW_VERSION == 152
 extern "C" extern const u32 D_000F2528[1] = {0x3F800000};
+
 extern "C" void func_000517D8(void *o, s32 f) {
 #if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F2528));

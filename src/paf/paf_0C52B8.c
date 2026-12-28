@@ -85,11 +85,46 @@ extern "C" s32 func_000C54AC(s32 unused, char *path, s32 *out) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54AC);
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_000C54F4(s32 unused, void *fp);
+
+extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off);
+
+extern "C" s32 func_000C54F4(s32 unused, void *fp) { return sce_paf_private_fclose((s32) fp) ? 0x80460006 : 0; }
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54F4);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 func_000C54F4(s32 unused, void *fp);
+
+extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u32 func_000C5520(s32 unused, s32 fp, void *buf, u32 size, u32 cnt, u32 *err) {
+    u32 n = sce_paf_private_fread(buf, size, cnt, (void *) fp);
+    if (n < cnt)
+        *err = 0x80460007;
+    else
+        *err = 0;
+    return n;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5520);
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off) { return sce_paf_private_fseek((s32) fp, off, 0) ? 0x80460008 : 0; }
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5580);
 #endif
 
@@ -4095,12 +4130,30 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDB14);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDB84);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 260
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern s32 D_00138918; extern s32 D_0013891C;
+extern void *D_001397E4;
+extern "C" void func_000D5528(void *);
+
+extern "C" void func_0007461C(s32 a, s32 b);
+
+extern "C" extern s32 D_00124404;
+extern "C" extern M2C_UNK D_00124408;
+void func_0007461C(s32 a, s32 b) { D_00124404 = a; D_00124408 = b; }
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00074700);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007461C);
+extern s32 D_00138918; extern s32 D_0013891C;
+extern void *D_001397E4;
+extern "C" void func_000D5528(void *);
+
+extern "C" void func_0007461C(s32 a, s32 b);
+
+void func_0007461C(s32 a, s32 b) { D_00138918 = a; D_0013891C = b; }
 #endif
 
 #if FW_VERSION >= 150
