@@ -431,7 +431,11 @@ struct SdBufEnt {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000155C4);
+#endif
+
+#if FW_VERSION < 152
 extern "C" s32 func_000158B8(s32 fd, u8 *dst, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016010();
     if (bufId < 0) {
@@ -495,12 +499,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
 #if FW_VERSION < 201
 extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
 extern "C" s32 func_00015EC0(struct SfoCtx14E0C *a0, const char *entry);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000155C4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000158B8);
 #endif
 
 #if FW_VERSION < 150
@@ -581,7 +579,11 @@ close_ret:
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
+#endif
+
+#if FW_VERSION < 152
 extern "C" s32 func_00015CE8(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_00016010();
     if (bufId < 0) {
@@ -639,18 +641,10 @@ err_2003:
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
-#endif
-
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00006AB4);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015CE8);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00015EC0);
 #endif
 
 #if FW_VERSION < 152
@@ -703,6 +697,10 @@ s32 func_00016010(void) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014E0C", D_0001AF54);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
+#endif
+
 #if FW_VERSION == 100
 extern const char D_00020630[0x14] = "libsavedata_rw.c";
 
@@ -730,10 +728,6 @@ s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -791,7 +785,7 @@ s32 func_0000C3C4(const char *path, s32 buf, s32 size) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000162D8(const char *name, s32 *b, s32 slot) {
     char path[0x100];
     s32 fd;
@@ -853,7 +847,7 @@ extern "C" const char D_0001AF84[];
 extern "C" const char D_0001AF90[];
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
 #endif
 

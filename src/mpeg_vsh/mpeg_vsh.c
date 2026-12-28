@@ -1071,7 +1071,7 @@ INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B98);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E8C);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 sceMpegQueryStreamOffset(void *arg0, u8 *buf, u32 *offset) {
     u8 *ctx = *(u8 **)arg0;
     s32 ret;
@@ -1107,7 +1107,7 @@ done:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryStreamOffset);
 #endif
 
@@ -1778,7 +1778,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00003B90);
 #endif
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceMpegRingbufferAvailableSize(SceMpegRingbuffer *rb){
     SceMpeg *mp = rb->mp;
     MpegSys *sys = mp->sys;
@@ -1825,7 +1825,7 @@ s32 sceMpegRingbufferAvailableSize(SceMpegRingbuffer *rb){
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferAvailableSize);
 #endif
 
@@ -2013,7 +2013,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFlushAu);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_5AC68A41);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceMpegGetPcmAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, u32 *attrOut){
     MpegSys *sys = mp->sys;
     SceMpegAuInfo auInfo;
@@ -2076,7 +2076,7 @@ s32 sceMpegGetPcmAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, u32 *attrOut
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetPcmAu);
 #endif
 
@@ -2245,7 +2245,7 @@ s32 sceMpeg_C345DED2(s32 _p0, s32 _p1)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_C345DED2);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceMpegGetAtracAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, void *_p3){
     void **outPtr = (void **)_p3;
     MpegSys *sys = mp->sys;
@@ -2343,7 +2343,7 @@ s32 sceMpegGetAtracAu(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, void *_p3)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAtracAu);
 #endif
 
