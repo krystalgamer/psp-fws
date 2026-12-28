@@ -2289,7 +2289,7 @@ u32 func_00004E94(s32 index) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004F60(s32 arg0) {
     s32 ret = 0;
     s32 r;
@@ -2318,7 +2318,7 @@ s32 func_00004F60(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00004F60);
 #endif
 

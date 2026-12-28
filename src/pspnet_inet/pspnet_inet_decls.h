@@ -2920,6 +2920,7 @@ s32 func_00006568(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, s32 flag
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize);
 void func_000076C4(s32 arg0, s32 arg1, s32 arg2);
 void func_000076E0(s32 arg0, s32 arg1, s32 arg2);
+u64 sceKernelGetSystemTimeWide(void);
 u64 sceNetGetSystemClockUsec(void);
 void *_sce_pspnet_get_selwait_addr(void);
 s32 _sce_pspnet_tsleep_usec(void *ident, u32 usec);
@@ -3267,7 +3268,7 @@ s32 sceKernelSignalSema(u32, s32);
 s32 sceNetBcmp(const void *b1, const void *b2, u32 len);
 void sceNetBcopy(const void *src, void *dst, s32 len);
 void sceNetBzero(void *p, u32 n);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 struct SceNetArpInfo;
 s32 sceNetConfigAddArp(s32, u8 *);
 s32 sceNetConfigDelArp(s32, u8 *);
@@ -3448,7 +3449,7 @@ s32 udp_output(struct mbuf *m, ...);
 s32 udp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_0002E484[3];
 #endif
 
