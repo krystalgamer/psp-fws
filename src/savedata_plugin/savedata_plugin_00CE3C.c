@@ -377,7 +377,7 @@ s32 func_0000A7C8(SpPage1C_271 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
@@ -401,7 +401,7 @@ s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009A10);
 #endif
 
@@ -614,7 +614,6 @@ Class_000224F8::~Class_000224F8() {
 
 #if FW_VERSION < 150
 // symbol: func_00009EC0
-
 void Class_000224F8::Init() {
     unk4 = 0;
     unk5 = 0;
@@ -1060,11 +1059,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B830);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B840);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AEF0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000A708(SuEntryTable *arg0, s32 arg1) {
     u8 *p;
 
