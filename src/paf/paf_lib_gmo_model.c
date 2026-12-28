@@ -93,7 +93,16 @@ int func_00152EC0( SceGmoModel *model )
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_00152ED4);
 
+#if FW_VERSION == 152
+void *func_00152F40( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ if ( !( model->m_flags & 8 ) ) return 0 ;
+ return (char *)model + 0x100 ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_00152F40);
+#endif
 
 void func_00152F64( SceGmoModel *model, int bits, int value )
 {

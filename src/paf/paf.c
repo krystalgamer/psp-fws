@@ -73,8 +73,12 @@ extern u8 D_001A4E00;
 
 
 
-/* crtstuff __do_global_dtors_aux */
 
+
+
+
+
+/* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_001A4E00) {
         return;
@@ -91,7 +95,6 @@ extern "C" void func_00000030(void) {
 }
 
 /* crtstuff frame_dummy */
-
 extern "C" void func_000000B8(void) {
     if (__register_frame_info) {
         __register_frame_info(D_0016E4D0, D_001A4E04);
@@ -303,7 +306,7 @@ void func_00000490(struct Unk_func_00000490_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void func_000B7A2C(s32);
 void func_0011C6C4(s32, s32);
@@ -321,7 +324,9 @@ extern const char D_0016E54C[];
 }
 
 namespace paf {
+#endif
 
+#if FW_VERSION == 100
 inline Framework::Map00::Map00() {
     Alloc1 a;
     ((void (*)(void *, const void *))func_00001DE4)(this, &a);
@@ -370,9 +375,13 @@ Framework::Framework(const InitParam &param)
         sce_paf_private_printf(D_0016E54C, r3);
     }
 }
+#endif
 
+#if FW_VERSION < 200
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000004A0);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
@@ -382,7 +391,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
 INCLUDE_ASM("nonmatchings/paf", func_000007CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern char D_0016E568[];
 extern char D_0016E580[];
@@ -442,7 +451,9 @@ struct Fw_7BC {
     FwVirt_7BC *f24;
     ~Fw_7BC();
 };
+#endif
 
+#if FW_VERSION == 100
 Fw_7BC::~Fw_7BC() {
     s32 n = func_000B7EB0();
     for (s32 i = 0; i < n; i++) {
@@ -516,11 +527,13 @@ s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct O1160 { s32 a; s32 b; void *x; void (*cb)(s32); };
 extern "C" void InputDevice_PspPad_Unlock(void);
 extern "C" void func_00000D28(s32 a, O1160 *o);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00000D28(s32 a, O1160 *o) {
     ((void (*)(s32, void *))func_00001F70)(o->a, &o->b);
     ((void (*)(s32))func_000050B0)(o->b);
@@ -562,10 +575,12 @@ s32 func_00000DF4(struct Unk_func_00000DF4_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_00000E18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00003D94(s32 *);
 extern "C" void func_00000E94(s32 *a0, s32 *a1);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00000E94(s32 *a0, s32 *a1) {
     s32 *p;
     void (*f)(s32) = (void (*)(s32)) a1[1];
@@ -582,7 +597,7 @@ extern "C" void func_00000E94(s32 *a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/paf", func_00000E94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct It_Run {
     void **p;
     It_Run() {}
@@ -616,7 +631,9 @@ void func_000B8F94(float, s32 *);
 void func_000CCE94(float);
 s32 func_0011EBC8(s32);
 }
+#endif
 
+#if FW_VERSION == 100
 int paf::Framework::Run(int t) {
     ((s32 (*)(void))func_000B7CAC)();
     for (It_Run it = It_Run(this->m00.data); it != It_Run(this->m00.data + this->m00.size); it++) {
@@ -649,7 +666,7 @@ int paf::Framework::End(int t) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DispLock_10AC {
     s32 state;
     inline DispLock_10AC() : state(sceKernelSuspendDispatchThread()) {}
@@ -693,7 +710,9 @@ extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
 
 struct App_10AC { void Method(const Param_10AC *param, void *cb); };
+#endif
 
+#if FW_VERSION == 100
 void App_10AC::Method(const Param_10AC *param, void *cb) {
     DispLock_10AC lock;
     InputDevice_PspPad_Lock();
@@ -718,7 +737,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00001358);
 INCLUDE_ASM("nonmatchings/paf", func_000013D4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DispatchLock_0F2C {
     s32 state;
     DispatchLock_0F2C() : state(sceKernelSuspendDispatchThread()) {}
@@ -737,16 +756,22 @@ struct Iter_0F2C {
 struct V_1E84;
 struct It_1E84;
 extern "C" It_1E84 func_00001E84(V_1E84 *, const It_1E84 &, const It_1E84 &);
+#endif
 
+#if FW_VERSION == 100
 inline PafViewIter PafViewVec::erase(PafViewIter it) {
     return ((PafViewIter (*)(PafViewVec *, PafViewIter, PafViewIter)) func_00001E84)(this, it, it + 1);
 }
+#endif
 
+#if FW_VERSION < 200
 struct JobArg_0F2C { void *a; void *b; };
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void func_0000B738(s32 *);
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 void Unk_D_001A4E1C::ExecCb(void *view, void (*cb)(const char *)) {
     DispatchLock_0F2C lock;
     InputDevice_PspPad_Lock();
@@ -774,7 +799,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00001174);
 INCLUDE_ASM("nonmatchings/paf", func_00001288);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Item_1358 {
     s32 unk0;
     const char *name;
@@ -806,7 +831,9 @@ static inline bool fast_streq_1358(const char *a, const char *b) {
     }
     return r != 0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" Item_1358 *func_00001358(Vec_1358 *vec, const char *name) {
     DispLock_10AC lock;
     for (It_1358 it = vec->begin(); it != vec->end(); it++) {
@@ -1320,13 +1347,15 @@ void func_00001E44(V1E44 *a) {
 INCLUDE_ASM("nonmatchings/paf", func_00001E44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_1E84 { void **d; int n; int cap; };
 struct It_1E84 { void **p; It_1E84(void **q) : p(q) {} It_1E84(const It_1E84 &o) : p(o.p) {}
     int operator-(const It_1E84 &o) const { return p - o.p; }
     It_1E84 operator+(int n) const { return It_1E84(p + n); } };
 extern "C" It_1E84 func_00001E84(V_1E84 *a, const It_1E84 &first, const It_1E84 &last);
+#endif
 
+#if FW_VERSION == 100
 extern "C" It_1E84 func_00001E84(V_1E84 *a, const It_1E84 &first, const It_1E84 &last) {
     typedef void *T;
     It_1E84 b(a->d);
@@ -1349,9 +1378,11 @@ extern "C" It_1E84 func_00001E84(V_1E84 *a, const It_1E84 &first, const It_1E84 
 INCLUDE_ASM("nonmatchings/paf", func_00001E84);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V1F70 { void **d; int n; int cap; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00001F70(V1F70 *a, void **x) {
     if (a->cap < a->n + 1) ((void (*)(V1F70 *, int))func_000025C0)(a, a->cap + 10);
     void **p = &a->d[a->n];
@@ -1378,9 +1409,13 @@ void func_00001BE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
         arg0->count = arg1->count;
     }
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_00002000(void);
+#endif
 
+#if FW_VERSION == 100
 void func_00002000(void) { ((void (*)())func_000023F0)(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00002000);
@@ -1481,7 +1516,7 @@ extern "C" void func_000021F8(V_21F8 *v, E_21F8 *x) {
 INCLUDE_ASM("nonmatchings/paf", func_000021F8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct RInsElem16_228C {
     s32 a, b, c, d;
 };
@@ -1507,7 +1542,9 @@ struct RInsIt_228C {
 };
 
 extern "C" void func_00002808(V_21F8 *a, int n);
+#endif
 
+#if FW_VERSION < 151
 extern "C" void func_0000228C(RInsVec_228C *a, const RInsIt_228C &pos, RInsIt_228C first, RInsIt_228C last) {
     s32 idx;
     if (a->size == 0) {
@@ -1622,7 +1659,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000025C0);
 INCLUDE_ASM("nonmatchings/paf", func_000025F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct S_23F0 { s32 p; s32 n; };
 struct N_23F0 {
     s32 f0;
@@ -1636,7 +1673,9 @@ struct N_23F0 {
     s32 pad2;
     s8 f2C;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000022F0(s32 a, s32 color, N_23F0 *src) {
     N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
     if (n != 0) {
@@ -1662,9 +1701,13 @@ extern "C" s32 func_000022F0(s32 a, s32 color, N_23F0 *src) {
         n->r = (N_23F0 *) func_000022F0(a, (s32) n, src->r);
     return (s32) n;
 }
+#endif
 
+#if FW_VERSION < 200
 struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000023F0(N24F0 **t) {
     N24F0 *n = ((N24F0 *(*)(void *))func_00002578)(t);
     while (n) {
@@ -1952,7 +1995,7 @@ paf::View *paf::View::Find(char const *name) {
 INCLUDE_ASM("nonmatchings/paf", func_00002F54);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern char D_0016E664[];
 extern char D_0016E66C[];
@@ -2036,7 +2079,9 @@ struct View_2890 {
 
     View_2890(const ViewArg_2890 *arg);
 };
+#endif
 
+#if FW_VERSION == 100
 View_2890::View_2890(const ViewArg_2890 *arg) {
     f00 = 0;
     new (&f04) Str_2890(&arg->f00);
@@ -2209,15 +2254,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000031F4);
 INCLUDE_ASM("nonmatchings/paf", func_00002EBC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_0000375C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf", func_0000377C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern char D_0016E6C8[];
 s32 func_00035EB8(void *);
@@ -2310,6 +2347,9 @@ struct View_34E8 {
     Str_34E8 f04;
     Str_34E8 f10;
     u32 f1C, f20, f24;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    u32 f24_150;
+#endif
     void *f28;
     Map2C_34E8 f2C;
     Map38_34E8 f38;
@@ -2395,7 +2435,7 @@ View_34E8::~View_34E8() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00003D94);
 #endif
 
@@ -2407,14 +2447,14 @@ INCLUDE_ASM("nonmatchings/paf", func_00003724);
 INCLUDE_ASM("nonmatchings/paf", func_00004798);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000050B0(paf::View *t) {
     s32 sp[2];
-    if (*(s32 *)((char *)t + 0x50) != 0 && (*(u32 *)((char *)t + 0x1C4) & 1)) {
-        if (!PAF_Resource_DOMGetNodeTable(*(s32 *)((char *)t + 0x50), 0x800, &sp[0])) {
+    if (t->resource != 0 && (t->flags1C4 & 1)) {
+        if (!PAF_Resource_DOMGetNodeTable(t->resource, 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
                 t->PageOpen((void *)sp[1], 0, 0);
-                if (*(u32 *)((char *)t + 0x1C4) & 2) t->PageActivate((void *)sp[1]);
+                if (t->flags1C4 & 2) t->PageActivate((void *)sp[1]);
             }
         }
     }
@@ -2444,7 +2484,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000515C);
 INCLUDE_ASM("nonmatchings/paf", func_0000518C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PafMapTmp_9178 {
     s32 *node;
     PafMapTmp_9178() {}
@@ -2461,7 +2501,7 @@ paf::View::Argument paf::View::GetArg(const char *name) const {
     key[0] = (s32) &D_001ABCF0;
     key[1] = 0;
     func_0000202C((s32) key, (s32) name);
-    func_0000C380((s32 *) &tmp, (s32) this + 0x1B8, (s32) key);
+    func_0000C380((s32 *) &tmp, (s32) &this->unk1B8, (s32) key);
     it.node = tmp.node;
     ((void (*)(s32 *)) func_00001DB4)(key);
     }
@@ -2509,9 +2549,11 @@ void func_0000531C(s32 arg0, s32 arg1, s32 arg2) {
     func_00005AF8(*func_0003F340(arg2), (paf::PhHandler *)arg0, arg2);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C33A0(void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00005360(s32 a) {
     s32 *p = (s32 *) *func_0003F340(a);
     if (p != 0) {
@@ -2551,7 +2593,7 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E6C8);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016E6F4);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #include "paf_appear.h"
 #include "paf_widget_data.h"
 
@@ -2595,7 +2637,9 @@ struct PhCamera_PO : public paf::PhCamera {
         return (PhCamera_PO *)m;
     }
 };
+#endif
 
+#if FW_VERSION == 100
 void paf::View::PageOpen(void *node, int a1, int a2) {
     if (*(u8 *)this == 0) {
         sce_paf_private_printf("Error: Can't PageOpen while initializing.\n");
@@ -2608,7 +2652,7 @@ void paf::View::PageOpen(void *node, int a1, int a2) {
         sce_paf_private_printf("Error: not a page.\n");
         return;
     }
-    const char *id = (const char *)PAF_Resource_DOMGetNodeID(*(s32 *)((u8 *)this + 0x50), (s32)node);
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID(this->resource, (s32)node);
     PhScene_PO *scene = new PhScene_PO(0, 0);
     *func_0003F340((s32)node) = (s32)scene;
     scene->f330 = a1;
@@ -2825,7 +2869,7 @@ void paf::View::PageActivate(char const* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00004F70(paf::View *v, s32 arg) {
     if (*(u8 *) v == 0) {
         sce_paf_private_printf("Error: Can't PageInactivate while initializing.\n");
@@ -2843,15 +2887,11 @@ extern "C" void func_00004F70(paf::View *v, s32 arg) {
     }
     v->unk1C8 = (void *) arg;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_00004F70);
-#endif
-
-#if FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPv);
 #else
+INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPv);
+#endif
+
+#if FW_VERSION < 200
 void paf::View::PageInactivate(char const* cxxp1) {
     void *sp0;
     s32 temp_v0;
@@ -3004,9 +3044,11 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View20SetVirtualScreenSizeEPKcii);
 INCLUDE_ASM("nonmatchings/paf", func_00005624);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* creates the widget of a resource node, and the ones below it */
+#endif
 
+#if FW_VERSION == 100
 void paf::View::CreateWidget(s32 node, paf::PhWidget *parent) {
     s32 type = PAF_Resource_DOMGetNodeType(node);
     const char *id = PAF_Resource_DOMGetNodeID(resource, node);
@@ -3747,7 +3789,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00008658);
 INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
 
@@ -3765,7 +3807,7 @@ void paf::View::SetWidgetTex(paf::PhWidget *w, s32 id, const PafRef *ref, const 
 INCLUDE_ASM("nonmatchings/paf", func_00008C68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 *func_0000C4F0(s32 *, const u16 *, s32);
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
 
@@ -3791,7 +3833,7 @@ void paf::View::SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref) {
 INCLUDE_ASM("nonmatchings/paf", func_00008D44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000B5AC(void *, s32);
 extern "C" s32 func_00034880(s32, s32, s32 *);
 
@@ -3869,7 +3911,7 @@ void paf::View::SetWidgetEvent(s32 node, paf::PhHandler *w, const char *name, vo
 INCLUDE_ASM("nonmatchings/paf", func_00008E6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::View::SetWidgetSound(paf::PhHandler *w, const char *name, s32 event, void *sound) {
     if (sound != 0) {
         w->SetCallBack(event | 0x100000, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000052E8, sound);
@@ -3940,7 +3982,7 @@ extern "C" s32 func_000090A8(void *, const char *path, Str_90A8 *out1, Str_90A8 
 INCLUDE_ASM("nonmatchings/paf", func_000090A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct ViewNode {
     s32 unk0;
     s32 type;
@@ -3953,7 +3995,9 @@ struct ViewNodeHolder {
     u8 pad54[0xEC - 0x54];
     ViewNode *node;
 };
+#endif
 
+#if FW_VERSION == 100
 void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
@@ -4008,9 +4052,11 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00014048(void *arg0, float arg1);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000094E4(ViewNodeHolder *item, float t) {
     void *d = (item->node && item->node->type == 9) ? item->node->data : 0;
     if (d) {
@@ -4021,13 +4067,15 @@ extern "C" void func_000094E4(ViewNodeHolder *item, float t) {
 INCLUDE_ASM("nonmatchings/paf", func_000094E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct View_9228 {
     u8 pad0[0x1A4];
     u8 map[0x10];
     s32 Method(s32 key, void *out);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 View_9228::Method(s32 key, void *out) {
     s32 sp0[4];
     s32 sp10[4];
@@ -4054,7 +4102,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00009228);
 INCLUDE_ASM("nonmatchings/paf", func_00009528);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000C2DC(s32, s32 *);
 extern "C" void func_0000A8E8(s32 *, s32, s32);
 
@@ -4065,7 +4113,9 @@ struct Self_95AC {
 };
 
 struct View_95AC : Self_95AC { PSJSValue Method(void *key); };
+#endif
 
+#if FW_VERSION == 100
 PSJSValue View_95AC::Method(void *key) {
     Self_95AC *self = this;
     PSJSValue found((PSJSValueImpl *)0);
@@ -4206,9 +4256,11 @@ Val_97F8 Self_97F8::GetVal(s32 key) {
 INCLUDE_ASM("nonmatchings/paf", func_000097F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct View_999C { static s32 ** Method(s32 **out, char *self, s32 key); };
+#endif
 
+#if FW_VERSION == 100
 s32 ** View_999C::Method(s32 **out, char *self, s32 key) {
     s32 sp0[4];
     s32 sp10[4];
@@ -4234,7 +4286,7 @@ s32 ** View_999C::Method(s32 **out, char *self, s32 key) {
 INCLUDE_ASM("nonmatchings/paf", func_0000999C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void func_0001B34C(PSJSContext *, void *, u32);
 void func_00032428(PSJSValue *, PSJSValue *);
@@ -4287,7 +4339,9 @@ static inline void assign_name_9768(psjsname &dst, const psjsname &src) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 View_9768::Method(void *a1, u32 a2) {
     func_0001B34C(&this->ctx, a1, a2);
     if (*(void **)&this->ctx == 0) {
@@ -4442,9 +4496,11 @@ extern "C" void func_0000A74C(char *buf, char *obj, void *a2, bool run) {
 INCLUDE_ASM("nonmatchings/paf", func_0000A74C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000A8E8(s32 *a0, s32 a1, s32 a2);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000A8E8(s32 *a0, s32 a1, s32 a2) {
     s32 sp0[4];
     s32 sp10[4];
@@ -4483,9 +4539,11 @@ int View_A950::Method(void *node, int (*cb)(void *, void *), void *arg) {
 INCLUDE_ASM("nonmatchings/paf", func_0000A950);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_0016EC80[];
+#endif
 
+#if FW_VERSION == 100
 s32 paf::View::FindSound(const char *name) {
     PafMapRef it(0);
     {
@@ -4509,7 +4567,7 @@ s32 paf::View::FindSound(const char *name) {
 INCLUDE_ASM("nonmatchings/paf", func_0000A9FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Alloc_AAB8 { Alloc_AAB8() {} ~Alloc_AAB8() {} };
 
 struct Str_AAB8 {
@@ -4585,7 +4643,9 @@ struct View_AAB8 {
     PSJSExec exec;
     void DispatchEv(Ev_AAB8 *ev, u8 *node);
 };
+#endif
 
+#if FW_VERSION == 100
 void View_AAB8::DispatchEv(Ev_AAB8 *ev, u8 *node) {
     s32 tag = ((u32)node[1] << 8) | node[0];
     switch (tag) {
@@ -4644,7 +4704,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetLocaleAllE6Locale);
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View9GetStringEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00033D50(s32 res, s32 id, const char *name, s32 *a, s32 *b, s32 *c);
 extern char D_0016ECA8[];
 extern char D_0016ECC8[];
@@ -4661,7 +4721,7 @@ extern "C" const char *scePaf_BB3CBD19(paf::View *self, const char *name, s32 id
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", scePaf_BB3CBD19);
 #endif
 
@@ -4727,9 +4787,7 @@ void func_0000ADD8(void *p) {
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPv);
-#endif
-
-#if FW_VERSION == 100
+#else
 // symbol: func_0000AA2C
 struct AutoRel_A614 {
     void (*fn)(void *);
@@ -4920,7 +4978,9 @@ struct View_A614 {
         operator delete((img)); \
     } \
 } while (0)
+#endif
 
+#if FW_VERSION == 100
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v, s32 node) {
     const paf::View *self = self_v;
     if (PAF_Resource_DOMGetNodeType((Unk_scePaf_D6CD39AF_0 *)node) != 0x401) {
@@ -5006,13 +5066,15 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
 INCLUDE_ASM("nonmatchings/paf", func_0000AA2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_0016ED0C[];
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+#endif
 
+#if FW_VERSION == 100
 paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
     s32 h;
-    s32 res = *(s32 *) ((char *) this + 0x50);
+    s32 res = this->resource;
     if (res == 0)
         return paf::SurfaceRCPtr<paf::Surface>(0);
     if (__builtin_expect(func_0003F7CC(res, (s32) name, (s32) &h) != 0, 0)) {
@@ -5025,7 +5087,7 @@ paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern char D_0016ED2C[];
 s32 func_0003FC88(s32, s32, void **, s32 *);
@@ -5057,7 +5119,9 @@ struct View_B5AC {
     void *f1E0;
     s32 Method(s32 node);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 View_B5AC::Method(s32 node) {
     if (__builtin_expect(PAF_Resource_DOMGetNodeType(node) != 0x501, 0)) {
         return 0;
@@ -5124,7 +5188,7 @@ s32 View_B5AC::Method(s32 node) {
 INCLUDE_ASM("nonmatchings/paf", func_0000B5AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_0016ED74[];
 
 s32 paf::View::GetModel(const char *name) const {
@@ -5145,7 +5209,7 @@ s32 paf::View::GetModel(const char *name) const {
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8GetModelEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_0016ED98[];
 
 int paf::View::GetSound(const char *name) {
@@ -5166,7 +5230,7 @@ int paf::View::GetSound(const char *name) {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8GetSoundEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *PAF_Resource_DOMGetNodeData(void *);
 extern const char D_0016EDB8[];
 extern const char D_0016EDD4[];
@@ -5188,7 +5252,9 @@ extern "C" void func_000018E4(void *, void *, u8 *, s32);
 extern "C" void func_00001A88(void *, void *, u8 *, s32, u8 *, s32);
 
 struct View_B914 : Obj_B914 { void Method(void *node); };
+#endif
 
+#if FW_VERSION == 100
 void View_B914::Method(void *node) {
     if (this->b1D0 == 0) {
         return;
@@ -5273,7 +5339,7 @@ extern "C" void func_0000BAC8(void) {
 INCLUDE_ASM("nonmatchings/paf", func_0000BAC8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct View_BAEC : paf::View { void Method(const char *name); };
 
 void View_BAEC::Method(const char *name) {
@@ -5284,7 +5350,9 @@ void View_BAEC::Method(const char *name) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12StopSoundAllEv);
 
 paf::PhWidget *paf::View::GetWidget(void* cxxp1) const {
@@ -5294,9 +5362,11 @@ paf::PhWidget *paf::View::GetWidget(void* cxxp1) const {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000B738(s32 *a0);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000B738(s32 *a0) {
     s32 sp0;
     s32 sp4;
@@ -5352,7 +5422,7 @@ void paf::View::SetDrawPriority(int prio) {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000336BC(s32, s32 *);
 extern "C" s32 func_00033B24(s32, s32 *);
 
@@ -5398,7 +5468,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View13GetBottomPageEv);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000014F8(struct Unk_D_001A4E1C *, paf::View *, void *, s32, s32);
 
 extern "C" void func_0000BDD4(paf::View *v, s32 page) {
@@ -5425,7 +5495,7 @@ extern "C" void func_0000BDD4(paf::View *v, s32 page) {
 INCLUDE_ASM("nonmatchings/paf", func_0000BDD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000C524(s32, s32);
 struct Str_SetEv {
     void *vt;
@@ -5475,9 +5545,11 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetInterfaceEiPv);
 INCLUDE_ASM("nonmatchings/paf", func_0000BEC8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00036A40(s32, s32, void *, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000BC3C(View_2890 *p) {
     s32 buf[2];
     if (__builtin_expect(p->f1E0 == 0, 0)) func_00036A40((s32)p->res, 0x400, &p->f54, buf);
@@ -5584,7 +5656,7 @@ void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct S2B94;
 extern "C" S2B94 *func_0000275C(S2B94 *t, const char *s, int n);
 
@@ -5597,7 +5669,7 @@ s32 func_0000202C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000202C);
 #endif
 
@@ -5743,7 +5815,7 @@ s32 *func_0000C4F0(s32 *t, const u16 *s, s32 n) {
 INCLUDE_ASM("nonmatchings/paf", func_0000C4F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct S2B94 { char *d; int n; };
 
 extern "C" S2B94 *func_0000C5A4(S2B94 *t, S2B94 *s, int start, int len) {
@@ -5759,7 +5831,7 @@ extern "C" S2B94 *func_0000C5A4(S2B94 *t, S2B94 *s, int start, int len) {
 INCLUDE_ASM("nonmatchings/paf", func_0000C5A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" char *sce_paf_private_strchr(const char *, int);
 extern "C" int sce_paf_private_strncmp(const char *, const char *, u32);
 
@@ -5917,9 +5989,11 @@ template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceC
 INCLUDE_ASM("nonmatchings/paf", func_0000C934);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000C524(s32 a0, s32 a1);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0000C524(s32 a0, s32 a1) {
     s32 sp0[4];
     s32 sp10[4];
@@ -5977,7 +6051,7 @@ extern "C" void **func_0000CA4C(void *a0, int *key) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CA4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" S2B94 *func_0000275C(S2B94 *t, const char *s, int n) {
     if (t->d != (char *)&D_001ABCF0) sce_paf_private_free2(t->d);
     if (s && *s) {
@@ -5993,7 +6067,7 @@ extern "C" S2B94 *func_0000275C(S2B94 *t, const char *s, int n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000275C);
 #endif
 
@@ -6019,9 +6093,11 @@ extern "C" void func_0000CAD4(struct PafRbTree *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CAD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000CB2C(void);
+#endif
 
+#if FW_VERSION == 100
 void func_0000CB2C(void) { ((void (*)())func_0000CC88)(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB2C);
@@ -6038,9 +6114,11 @@ extern "C" void func_0000CB58(struct PafRbTree *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CB58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000CBB0(void);
+#endif
 
+#if FW_VERSION == 100
 void func_0000CBB0(void) { ((void (*)())func_0000CD20)(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CBB0);
@@ -6057,9 +6135,11 @@ extern "C" void func_0000CBDC(struct PafRbTree *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CBDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000CC34(void);
+#endif
 
+#if FW_VERSION == 100
 void func_0000CC34(void) { ((void (*)())func_0000CDA8)(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC34);
@@ -6086,11 +6166,9 @@ extern "C" void func_0000CC80(struct PafRbTree *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CC80);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_0000C7CC(void);
-#endif
-
 #if FW_VERSION < 200
+extern "C" s32 func_0000C7CC(void);
+
 s32 func_0000C7CC(void) {
     ((void (*)())func_0000CE30)();
 }
@@ -6206,7 +6284,7 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CEF4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000CEF4(s32, s32);
 extern "C" void func_0000D048(s32, s32);
 
@@ -6218,7 +6296,7 @@ extern "C" void func_0000CF4C(s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000CF4C);
 #endif
 
@@ -6275,7 +6353,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CF90);
 INCLUDE_ASM("nonmatchings/paf", func_0000C950);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct It_0000C9D4 { void *n; It_0000C9D4(void *p) : n(p) {} It_0000C9D4(const It_0000C9D4 &o) : n(o.n) {} };
 struct Pr_0000C9D4 { It_0000C9D4 first; bool second; Pr_0000C9D4(const It_0000C9D4 &a, const bool &b) : first(a), second(b) {} Pr_0000C9D4(const Pr_0000C9D4 &o) : first(o.first), second(o.second) {} };
 extern "C" void *func_0000D198(void *, void *, bool *);
@@ -6287,7 +6365,7 @@ extern "C" Pr_0000C9D4 func_0000C9D4(void *t, void *k) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000C9D4);
 #endif
 
@@ -6297,7 +6375,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CFE8);
 INCLUDE_ASM("nonmatchings/paf", func_0000D168);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0000CF90(s32, s32);
 extern "C" void func_0000D31C(s32, s32);
 
@@ -6309,7 +6387,7 @@ extern "C" void func_0000D1C0(s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000D1C0);
 #endif
 
@@ -6414,7 +6492,7 @@ s32 func_0000CB40(s32 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct It_0000CB78 { void *n; It_0000CB78(void *p) : n(p) {} It_0000CB78(const It_0000CB78 &o) : n(o.n) {} };
 struct Pr_0000CB78 { It_0000CB78 first; bool second; Pr_0000CB78(const It_0000CB78 &a, const bool &b) : first(a), second(b) {} Pr_0000CB78(const Pr_0000CB78 &o) : first(o.first), second(o.second) {} };
 extern "C" void *func_0000D488(void *, void *, bool *);
@@ -6426,7 +6504,7 @@ extern "C" Pr_0000CB78 func_0000CB78(void *t, void *k) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000CB78);
 #endif
 
@@ -6515,7 +6593,7 @@ extern "C" void func_0000CC88(s32 *a0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CC88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct TNode_CD20 { TNode_CD20 *parent; TNode_CD20 *left; TNode_CD20 *right; };
 struct TTree_CD20 { TNode_CD20 *first; TNode_CD20 *last; };
 
@@ -6539,11 +6617,11 @@ extern "C" void func_0000CD20(TTree_CD20 *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000CD20);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0000CDA8(TTree_CD20 *t) {
     TNode_CD20 *n = (TNode_CD20 *) func_0000D85C((PafRbNode **) t);
     while (n) {
@@ -6564,7 +6642,7 @@ extern "C" void func_0000CDA8(TTree_CD20 *t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000CDA8);
 #endif
 

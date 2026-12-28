@@ -6,11 +6,14 @@
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive */
 /* cst[100]: unmerged */
 #include "common.h"
+
 #if FW_VERSION == 100
 #define PAF_PHEVENT_INLINE_DTOR 1
 #endif
+
 #define PAF_0FEF54_OWN 1
 #include "paf_decls.h"
+
 #if FW_VERSION == 100
 extern "C" void func_001024B4(void *, void *);
 extern "C" s32 func_00102510(void *, void *);
@@ -33,7 +36,7 @@ void paf::MiconPointee::AddRef() {
     sceKernelSignalSema((s32) *(volatile u32 *)&D_001A5C80, 1);
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 void paf::MiconPointee::Release() {
     sceKernelWaitSema(D_001A5C80, 1, NULL);
     s32 c = refCount - 1;
@@ -51,7 +54,7 @@ void paf::MiconPointee::Release() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", _ZN3paf12MiconPointee7ReleaseEv);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_000FF044(void) {
     s32 var_a0;
 
@@ -79,7 +82,7 @@ INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC08);
 
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC18);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhSRender_FF070 {
     virtual void key_anchor();
     s32 f4;
@@ -121,6 +124,9 @@ struct Appear_FF070 : public PhAppear_FF070 {
     virtual void key_anchor();
     Appear_FF070(void *a1);
 };
+#endif
+
+#if FW_VERSION == 100
 Appear_FF070::Appear_FF070(void *a1) : PhAppear_FF070(a1) {
     f1C = 0;
     f20 = 0;
@@ -223,7 +229,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF2E4);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF3A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VidObj_100AF4;
 struct Obj_A4700;
 struct Buf_A4700;
@@ -273,7 +279,9 @@ struct MovieAppear_FF474 {
     void *curFrame;
     void Draw();
 };
+#endif
 
+#if FW_VERSION == 100
 void MovieAppear_FF474::Draw() {
     if (this->widget == 0) {
         return;
@@ -438,7 +446,6 @@ s32 func_000FFAA0(s32 arg0) {
 }
 
 #if FW_VERSION < 200
-
 struct Mov_FFAA8 {
     u8 pad0[0x1C];
     s32 f1C;
@@ -446,6 +453,7 @@ struct Mov_FFAA8 {
     u8 f24;
     s32 Method(s32 n);
 };
+
 s32 Mov_FFAA8::Method(s32 n) {
     if (n) {
         if (((s32(*)(s32,s32))func_00100C44)(this->f1C, n)) {
@@ -459,8 +467,11 @@ s32 Mov_FFAA8::Method(s32 n) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mov_FFB04 { void Method(); };
+#endif
+
+#if FW_VERSION == 100
 void Mov_FFB04::Method() {
     u8 *o = (u8 *)((s32)this);
     if (o[0x24]) func_000FFB44((Obj_FFB44 *)((s32)this));
@@ -470,14 +481,16 @@ void Mov_FFB04::Method() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Obj_FFB44 {
     u8 pad[0x1C];
     void *unk1C;
     void *unk20;
     u8 unk24;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000FFB44(Obj_FFB44 *obj) {
     void *p = obj->unk1C;
     obj->unk24 = 0;
@@ -509,6 +522,7 @@ struct Mov_FFB90 {
     s32 f2C;
     void Method(s32 v);
 };
+
 void Mov_FFB90::Method(s32 v) {
     void *o = this->f1C;
     this->f2C = v;
@@ -535,6 +549,7 @@ struct Mov_FFBF4 {
     float f30;
     void Method(float v);
 };
+
 void Mov_FFBF4::Method(float v) {
     void *o = this->f1C;
     this->f30 = v;
@@ -548,14 +563,15 @@ void Mov_FFBF4::Method(float v) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" float func_000FFC50(u8 *p);
+
 float func_000FFC50(u8 *p) { return *(float *) (p + 0x30); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mov_FFC58 {
     u8 pad0[0x1C];
     void *f1C;
@@ -564,6 +580,7 @@ struct Mov_FFC58 {
     float f38;
     void Method(float a, float b);
 };
+
 void Mov_FFC58::Method(float a, float b) {
     this->f34 = a;
     this->f38 = b;
@@ -574,8 +591,9 @@ void Mov_FFC58::Method(float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void *func_000FFC8C(char *p);
+
 void *func_000FFC8C(char *p) {
     float a = *(float *)(p + 0x34);
     float b = *(float *)(p + 0x38);
@@ -621,7 +639,7 @@ s32 func_000FFD1C(struct PafMiconPlayer *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VidSrc_FFD38 {
     u32 f00;
     u32 f04;
@@ -707,7 +725,9 @@ struct VidPlayer_FFD38 {
 
     VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags);
 };
+#endif
 
+#if FW_VERSION == 100
 VidPlayer_FFD38::VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags) {
     VidSrc_FFD38 *vsrc = *src;
     f80 = 4;
@@ -836,8 +856,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010028C);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A72FC);
 #endif
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceMpegFreeAvcEsBuf(void *, void *);
 extern "C" void sceMpegUnRegistStream(void *, void *);
 extern "C" void sceMpegDelete(void *);
@@ -863,6 +882,9 @@ struct Obj_A3AC8 {
 
     M2C_UNK Method();
 };
+#endif
+
+#if FW_VERSION == 100
 void Obj_A3AC8::Update() {
     func_0015A5E4((s32) this->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
@@ -882,13 +904,13 @@ void Obj_A3AC8::Update() {
     *(bool *) &D_001A5C84 = false;
     if (this->unk90 != 0) ((paf::MiconPointee *)this->unk90)->Release();
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 #endif
+
+#if FW_VERSION < 200
+struct Mov_100918 { M2C_UNK Method(); };
 #endif
 
 #if FW_VERSION == 100
-struct Mov_100918 { M2C_UNK Method(); };
 M2C_UNK Obj_A3AC8::Method() {
     func_0015A5E4((s32) this->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
@@ -912,9 +934,10 @@ M2C_UNK Obj_A3AC8::Method() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
 extern "C" void func_00100A50(s32 *p);
+
 void func_00100A50(s32 *p) {
     if (p != 0 && p[1] > 0) {
         s32 a = (s32)p;
@@ -1086,13 +1109,17 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0, float f) {
         func_00102278((char *) arg0->unk68, f);
     }
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
     if (arg0 != NULL) {
         func_00102278(arg0->unk68);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
     if (arg0 != NULL) {
         func_00102278(arg0->unkB8);
@@ -1108,6 +1135,7 @@ struct Mov_100CC0 {
     s32 fAC;
     void Method(float a, float b);
 };
+
 void Mov_100CC0::Method(float a, float b) {
     if (this != 0) {
         this->fA8 = func_000A4058(this, a) / 2048;
@@ -1190,8 +1218,7 @@ extern "C" float func_00100D54(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D54);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" {
 s32 func_00167DA0(void *, u32 *);
 s32 func_00167DF8(void *, u32 *);
@@ -1213,6 +1240,9 @@ struct EpEnt_A4058 {
 };
 
 struct Mov_A4058 : MpegObj_A4058 { s32 Method(float sec); };
+#endif
+
+#if FW_VERSION < 151
 s32 Mov_A4058::Method(float sec) {
     if (this == NULL) {
         return 0;
@@ -1239,11 +1269,13 @@ s32 Mov_A4058::Method(float sec) {
     }
     return bestSector << 11;
 }
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4058);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern u8 D_00139900[];
 void *func_00101CE8(void *);
@@ -1256,7 +1288,9 @@ s32 sceMpegAvcDecode(void *, void *, s32, void **, s32 *);
 s32 sceMpegAtracDecode(void *, void *, void *, s32);
 void sceKernelExitDeleteThread(s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000A4180(s32 args, void **argp) {
     VidPlayer_FFD38 *self = (VidPlayer_FFD38 *) *argp;
     s32 mask = 0;
@@ -1391,10 +1425,13 @@ done:
     sceKernelExitDeleteThread(0);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4180);
 #endif
-#else
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100DB0);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100EE0);
@@ -1411,6 +1448,7 @@ struct Obj_101370 {
     s32 unkAC;
     static s32 Read(u8 *dst, s32 n, Obj_101370 *self);
 };
+
 s32 Obj_101370::Read(u8 *dst, s32 n, Obj_101370 *self) {
     s32 pos = self->unkA0;
     s32 copied = 0;
@@ -1434,7 +1472,6 @@ s32 Obj_101370::Read(u8 *dst, s32 n, Obj_101370 *self) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101370);
 #endif
 
-#if FW_VERSION < 270
 #if FW_VERSION < 200
 extern const char D_0019BCEC[];
 extern u8 D_001A5C85;
@@ -1456,6 +1493,7 @@ struct Obj_A4700 {
     void Proc1(Buf_A4700 **a1, u32 flags);
     void Proc2(Buf_A4700 **a1, u32 flags);
 };
+
 void Obj_A4700::Proc1(Buf_A4700 **a1, u32 flags) {
     func_00102494(&this->unk1C, 0);
     this->unk00 = false;
@@ -1485,9 +1523,10 @@ void Obj_A4700::Proc1(Buf_A4700 **a1, u32 flags) {
         D_001A5C85 = 1;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 #endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 #endif
 
 #if FW_VERSION < 200
@@ -1524,9 +1563,10 @@ void Obj_A4700::Proc2(Buf_A4700 **a1, u32 flags) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern u8 D_001A5C85;
 extern "C" void func_000A4978(char *p);
+
 void func_000A4978(char *p) {
     ((void(*)(void *))func_001020E4)(*(void **)(p + 0x18));
     ((void(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(p + 8));
@@ -1538,8 +1578,8 @@ void func_000A4978(char *p) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
-
 #endif
+
 #if FW_VERSION < 200
 struct Mov_101718 {
     u8 pad0[8];
@@ -1551,6 +1591,7 @@ struct Mov_101718 {
     paf::MiconPointee *f1C;
     void Method();
 };
+
 void Mov_101718::Method() {
     ((void(*)(s32))func_001020E4)(this->f18);
     ((s32(*)(s32))sceAtracReleaseAtracID)(this->atracId);
@@ -1565,9 +1606,10 @@ void Mov_101718::Method() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
 extern "C" void func_0010177C(s32 *p);
+
 void func_0010177C(s32 *p) {
     if (p != 0 && p[1] > 0) {
         s32 a = (s32)p;
@@ -1621,16 +1663,12 @@ void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
     }
 }
 #else
-#if FW_VERSION < 151
 void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         s32 t = arg1 == 0;
         sceAtracSetLoopNum(arg0->unk8, t - 1);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101850);
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1647,7 +1685,7 @@ void func_0010187C(struct Unk_func_0010187C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 sceAtracDecodeData(s32, u8 *, u32 *, s32 *, s32 *);
 extern "C" void sceKernelExitDeleteThread(s32);
 extern "C" u8 *func_001021CC(void *);

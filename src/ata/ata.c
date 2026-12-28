@@ -705,6 +705,55 @@ s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive)
 	sceKernelCancelAlarm(alarm);
 	return 0;
 }
+#elif FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive)
+{
+	s32 i = 0;
+	s32 intr, alarm;
+	u8 sect, alt;
+
+	if (drive == NULL)
+		return 0x80010016;
+	sceKernelDelayThread(27);
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	alarm = sceKernelSetAlarm(60000000, func_000018B8, &D_00004260);
+	do {
+		sect = ATA_NSECTOR;
+		alt = ATA_ALTSTATUS;
+		__asm__ volatile("sync");
+		if (alt & 1)
+			break;
+		if ((alt | sect) == 0)
+			break;
+		if (*(volatile s32 *)&D_00004260 == 1)
+			return 0xC021A004;
+		if (sceAtaIsNormalDriveStat(drive->driveId) == 0) {
+			if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+				if (callAtaCb() == 0)
+					break;
+			}
+			if (func_00001134(drive->driveId) == 0)
+				break;
+		} else {
+			if (sceAtaGetIntrFlag() == 1)
+				break;
+			if (sceAtaGetIntrFlag() == 4) {
+				sceAtaSetIntrFlag(0);
+				break;
+			}
+		}
+		if (i != 0)
+			sceKernelDelayThread(50);
+		i++;
+	} while ((sect & 7) != 3 || (alt & 0x80) || (alt & 8));
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	sceKernelCancelAlarm(alarm);
+	return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckPacketCmdComplete);
 #endif
@@ -907,7 +956,185 @@ s32 sceAtaGetIntrFlag(void) {
 INCLUDE_ASM("nonmatchings/ata", func_00000FFC);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceAtaWaitBusBusyIE(void) {
+    s32 intr, alarm;
+    u8 stat;
+
+    intr = sceKernelCpuSuspendIntr();
+    D_00004260 = 0;
+    sceKernelCpuResumeIntr(intr);
+    alarm = sceKernelSetAlarm(50000, func_000018B8, &D_00004260);
+    for (;;) {
+        stat = ATA_ALTSTATUS;
+        __asm__ volatile("sync");
+        if ((s8)stat >= 0) {
+            intr = sceKernelCpuSuspendIntr();
+            D_00004260 = 0;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelCancelAlarm(alarm);
+            return 0;
+        }
+        if (D_00004260 == 1)
+            return 0x8001006E;
+        sceKernelDelayThread(100);
+    }
+}
+
+s32 sceAtaAccessDataPortIE(SceAtaDrive *drive, s32 mode, s32 a2, u32 size)
+{
+	s32 ret = 0;
+	s32 n = 0;
+	s32 done;
+	s32 left = size;
+	s32 intr;
+
+	if (drive == NULL)
+		return 0x80010016;
+	switch (mode) {
+	case 4:
+		for (done = 0; done < (s32)size; done += n) {
+			ret = sceAtaCheckXferReadyIE(drive->driveId, a2, mode);
+			left -= n;
+			if (ret != 0)
+				return ret;
+			n = (left < (s32)drive->byteLimit) ? left : (s32)drive->byteLimit;
+			ret = func_00000E3C(drive, a2, n);
+			if (ret != 0)
+				return ret;
+		}
+		break;
+	case 2:
+		for (done = 0; done < (s32)size; done += n) {
+			ret = sceAtaCheckXferReadyIE(drive->driveId, a2, mode);
+			left -= n;
+			if (ret != 0)
+				return ret;
+			n = (left < (s32)drive->byteLimit) ? left : (s32)drive->byteLimit;
+			ret = func_00000E8C(drive, a2, n);
+			if (ret != 0)
+				return ret;
+		}
+		break;
+	case 0x80:
+		intr = sceKernelCpuSuspendIntr();
+		ret = func_00000E3C(drive, a2, size);
+		if (ret != 0) {
+			sceKernelCpuResumeIntr(intr);
+			return ret;
+		}
+		sceKernelCpuResumeIntr(intr);
+		break;
+	default:
+		return 0x80211006;
+	}
+	do {
+		sceAtaWaitBusBusyIE();
+	} while (ret == ATA_ETIMEDOUT);
+	if (ret != 0)
+		return ret;
+	if (ATA_STATUS & 1)
+		return 0x8021100F;
+	sceAtaWaitBusBusyIE();
+	return 0;
+}
+
+s32 sceAtaCheckXferReadyIE(s32 id, s32 mode, s32 proto) {
+    s32 ret = 0;
+    s32 alarm = 0;
+    s32 intr;
+    u8 ir, st;
+
+    if (mode == 1) {
+        intr = sceKernelCpuSuspendIntr();
+        D_00004260 = 0;
+        sceKernelCpuResumeIntr(intr);
+        alarm = sceKernelSetAlarm(3000000, func_000018B8, &D_00004260);
+        do {
+            st = ATA_ALTSTATUS;
+            __asm__ volatile("sync");
+            if (ATA_ALTSTATUS & 1) {
+                ret = 0x8021101D;
+                break;
+            }
+            if (*(volatile s32 *)&D_00004260 == 1)
+                return 0x8001006E;
+        } while (!(st & 8));
+    } else if (mode == 2) {
+        if (proto == 2 || proto == 8) {
+            intr = sceKernelCpuSuspendIntr();
+            *(volatile s32 *)&D_00004260 = 0;
+            sceKernelCpuResumeIntr(intr);
+            alarm = sceKernelSetAlarm(50000, func_000018B8, &D_00004260);
+            do {
+                ir = ATA_NSECTOR;
+                st = ATA_ALTSTATUS;
+                __asm__ volatile("sync");
+                if (st & 1) {
+                    ret = 0x8021100F;
+                    break;
+                }
+                if (*(volatile s32 *)&D_00004260 == 1)
+                    return 0x8001006E;
+                sceKernelDelayThread(100);
+            } while ((ir & 7) != 2 || (st & 0x80) || !(st & 8));
+        } else {
+            intr = sceKernelCpuSuspendIntr();
+            D_00004260 = 0;
+            sceKernelCpuResumeIntr(intr);
+            alarm = sceKernelSetAlarm(2000000, func_000018B8, &D_00004260);
+            do {
+                ir = ATA_NSECTOR;
+                st = ATA_ALTSTATUS;
+                __asm__ volatile("sync");
+                if (st & 1) {
+                    ret = 0x8021100F;
+                    break;
+                }
+                if (*(volatile s32 *)&D_00004260 == 1)
+                    return 0x8001006E;
+            } while ((ir & 7) != 0 || (st & 0x80) || !(st & 8));
+        }
+    }
+    intr = sceKernelCpuSuspendIntr();
+    D_00004260 = 0;
+    sceKernelCpuResumeIntr(intr);
+    sceKernelCancelAlarm(alarm);
+    return ret;
+}
+
+s32 sceAtaCheckPacketCmdCompleteIE(void *arg0) {
+    s32 ret = 0;
+    s32 intr, alarm;
+    u8 r2, rE;
+
+    if (arg0 == NULL)
+        return 0x80010016;
+    sceKernelDelayThread(27);
+    intr = sceKernelCpuSuspendIntr();
+    D_00004260 = 0;
+    sceKernelCpuResumeIntr(intr);
+    alarm = sceKernelSetAlarm(50000, func_000018B8, &D_00004260);
+    do {
+        r2 = ATA_NSECTOR;
+        rE = ATA_ALTSTATUS;
+        __asm__ volatile("sync");
+        if (rE & 1) {
+            ret = 0x8021100F;
+            break;
+        }
+        if (*(volatile s32 *)&D_00004260 == 1)
+            return 0x8001006E;
+    } while ((((r2 & 7) != 3) || (rE & 0x80)) || (rE & 8));
+    intr = sceKernelCpuSuspendIntr();
+    D_00004260 = 0;
+    sceKernelCpuResumeIntr(intr);
+    sceKernelCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusyIE);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPortIE);
@@ -990,13 +1217,13 @@ s32 func_000012C8(void) {
     return D_00004260;
 }
 
-void func_000012D4(s32 alarm) {
+s32 func_000012D4(s32 alarm) {
     s32 intr;
 
     intr = sceKernelCpuSuspendIntr();
     D_00004260 = 0;
     sceKernelCpuResumeIntr(intr);
-    sceKernelCancelAlarm(alarm);
+    return sceKernelCancelAlarm(alarm);
 }
 
 s32 sceAtaTerm(void) {

@@ -5,9 +5,9 @@
 /* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
-/* cflags[152]: -O2 -frename-registers -mno-split-addresses */
-/* cflags[151]: -O2 -frename-registers -mno-split-addresses */
-/* cflags[150]: -O2 -frename-registers -mno-split-addresses */
+/* cflags[152]: -O2 -frename-registers -mno-split-addresses -gstabs */
+/* cflags[151]: -O2 -frename-registers -mno-split-addresses -gstabs */
+/* cflags[150]: -O2 -frename-registers -mno-split-addresses -gstabs */
 /* cflags[100,102,103]: -O2 -mno-split-addresses -fno-builtin-printf */
 #include "common.h"
 #include "init_decls.h"
@@ -170,7 +170,7 @@ INCLUDE_ASM("nonmatchings/init", func_00000208);
 INCLUDE_ASM("nonmatchings/init", func_0000053C);
 
 s32 sceKernelApplicationType(void) {
-    return D_00002450;
+    return D_00002450.apitype;
 }
 #endif
 
@@ -1112,7 +1112,70 @@ s32 func_00001968(SceSize args, void *argp) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 310
+#if FW_VERSION == 150 || FW_VERSION == 151
+void func_000006CC(SceSize args, void *argp);
+
+s32 module_bootstart(SceSize args, void *argp) {
+    SceInitGlobal *g = (SceInitGlobal *)&D_00002620;
+    s32 thid;
+    s32 ret;
+    void *thArgs[2];
+
+    g->fileName = NULL;
+    g->apitype = 0;
+    if (((char **)argp)[14] != NULL) {
+        strncpy(g->file, ((char **)argp)[14], 0x100);
+        g->hasFile = 1;
+    } else {
+        g->hasFile = 0;
+    }
+    D_00002E10 = NULL;
+    D_00002E14 = NULL;
+    thid = sceKernelGetThreadId();
+    if (thid < 0) {
+        Kprintf("init.c:%s:sceKernelGetThreadId failed 0x%08x\n", "InitInit", thid);
+        return thid;
+    }
+    ret = sceKernelCreateThread("SceKernelInitThread", func_000006CC, 0x20, 0x4000, 0, NULL);
+    thArgs[0] = (void *)thid;
+    thArgs[1] = argp;
+    ret = sceKernelStartThread(ret, 8, thArgs);
+    if (ret != 0)
+        Kprintf("init.c:%s:sceKernelStartThread failed 0x%08x\n", "InitInit", ret);
+    return 0;
+}
+#elif FW_VERSION == 152
+void func_0000053C(SceSize args, void *argp);
+
+s32 module_bootstart(SceSize args, void *argp) {
+    SceInitGlobal *g = (SceInitGlobal *)&D_00002620;
+    s32 thid;
+    s32 ret;
+    void *thArgs[2];
+
+    g->fileName = NULL;
+    g->apitype = 0;
+    if (((char **)argp)[14] != NULL) {
+        strncpy(g->file, ((char **)argp)[14], 0x100);
+        g->hasFile = 1;
+    } else {
+        g->hasFile = 0;
+    }
+    D_00002450.apitype = 0x100;
+    D_00002450.unk4 = 1;
+    D_00002450.unk8 = 0;
+    D_00002450.unkC = 0;
+    thid = sceKernelGetThreadId();
+    if (thid < 0) {
+        return thid;
+    }
+    ret = sceKernelCreateThread("SceKernelInitThread", func_0000053C, 0x20, 0x4000, 0, NULL);
+    thArgs[0] = (void *)thid;
+    thArgs[1] = argp;
+    sceKernelStartThread(ret, 8, thArgs);
+    return 0;
+}
+#elif FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/init", module_bootstart);
 #endif
 

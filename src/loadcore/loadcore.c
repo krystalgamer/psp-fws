@@ -1473,7 +1473,56 @@ s32 sceKernelRegisterLibrary(s32 arg0) {
 INCLUDE_ASM("nonmatchings/loadcore", func_000010D4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+static inline SceResidentLibrary *findLibPrev(void *ent) {
+    SceResidentLibrary *prev = (SceResidentLibrary *)&g_loadCore;
+
+    if (g_loadCore.registeredLibs != NULL) {
+        do {
+            if (prev->next->libEntryTable == ent) {
+                return prev;
+            }
+            prev = prev->next;
+        } while (prev->next != NULL);
+    }
+    return prev;
+}
+
+s32 sceKernelCanReleaseLibrary(SceResidentLibraryEntryTable *ent) {
+    s32 intr;
+    SceResidentLibrary *lib;
+    SceStubLibrary *stub;
+
+    intr = func_0000665C();
+    lib = findLibPrev(ent)->next;
+#if FW_VERSION == 152
+    if (lib == NULL) {
+        func_00006688(intr);
+        Kprintf("loadcore.c:%s:Warning: Library Not Found [%s]\n", "sceKernelCanReleaseLibrary", ent->libName);
+        return 0;
+    }
+    for (stub = lib->stubs; stub != NULL; stub = stub->next) {
+        if ((stub->attribute & 8) == 0) {
+            Kprintf("loadcore.c:%s:in use [%s]\n", "sceKernelCanReleaseLibrary", ent->libName);
+            func_00006688(intr);
+            return 0x8002013E;
+        }
+    }
+#else
+    if (lib != NULL) {
+        for (stub = lib->stubs; stub != NULL; stub = stub->next) {
+            if ((stub->attribute & 8) == 0) {
+                Kprintf("loadcore.c:%s:in use [%s]\n", "sceKernelCanReleaseLibrary", ent->libName);
+                func_00006688(intr);
+                return 0x8002013E;
+            }
+        }
+    }
+#endif
+    func_00006688(intr);
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCanReleaseLibrary);
 #endif
 
@@ -1848,7 +1897,34 @@ s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
+    s32 intr;
+    SceResidentLibrary *prev;
+    s32 ret;
+
+    intr = func_0000665C();
+    prev = findLibPrev(ent);
+    if (prev->next == NULL) {
+        func_00006688(intr);
+#if FW_VERSION < 152
+        Kprintf("There is no library [%s]\n", ent->libName);
+        Kprintf("loadcore.c:%s:SCE_KERNEL_ERROR_LIBRARY_NOTFOUND\n", "sceKernelReleaseLibrary");
+        return 0x8002013C;
+#else
+        Kprintf("loadcore.c:%s:Warning: There is no library [%s]\n", "sceKernelReleaseLibrary", ent->libName);
+        return 0;
+#endif
+    }
+#if FW_VERSION < 152
+    ret = func_000010D4(prev->next, prev);
+#else
+    ret = func_00001224(prev->next, prev);
+#endif
+    func_00006688(intr);
+    return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseLibrary);
 #endif
 
@@ -2979,12 +3055,15 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003008);
 INCLUDE_ASM("nonmatchings/loadcore", func_000031C8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 sceKernelCheckPspConfig(void *buf, s32 size) {
     s32 outSize = 0;
+#if FW_VERSION < 150
     s32 ret;
+#endif
 
     if (*(u32 *)buf == 0x5053507E) {
+#if FW_VERSION < 150
         if (D_00007270 != NULL) {
             ((s32 (*)(void *, s32, s32 *))D_00007270)(buf, size, &outSize);
         } else {
@@ -2995,12 +3074,46 @@ s32 sceKernelCheckPspConfig(void *buf, s32 size) {
                     return ret;
             }
         }
+#else
+        if (D_000075B4 != NULL) {
+            ((s32 (*)(void *, s32, s32 *))D_000075B4)(buf, size, &outSize);
+        } else {
+            sceUtilsGetLoadModuleABLength(buf, size, &outSize);
+        }
+#endif
     } else {
         u32 cpuid;
+#if FW_VERSION < 150
         __asm__("mfc0 %0, $22" : "=r"(cpuid));
+#else
+        __asm__ volatile("mfc0 %0, $22" : "=r"(cpuid));
+#endif
         if (cpuid == 0) {
             Kprintf("Cannot handle plain psp configuration file.\n");
         }
+        outSize = -1;
+    }
+    return outSize;
+}
+#elif FW_VERSION == 152
+s32 sceKernelCheckPspConfig(void *buf, s32 size) {
+    s32 outSize = -1;
+    s32 ret;
+
+    if (*(u32 *)buf == 0x5053507E) {
+        if (D_000075B4 != NULL) {
+            ret = ((s32 (*)(void *, s32, s32 *))D_000075B4)(buf, size, &outSize);
+            if (ret != 0) {
+                outSize = -1;
+            }
+            return outSize;
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(buf, size, &outSize);
+            if (ret != 0) {
+                outSize = -1;
+            }
+        }
+    } else {
         outSize = -1;
     }
     return outSize;
@@ -3823,7 +3936,35 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+static inline s32 getTagFromHeader(void *buf) {
+    if (((s32 *)buf)[0] == 0x4543537E)
+        return ((s32 *)buf)[1];
+    return 0;
+}
+
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 tag = getTagFromHeader(buf);
+    if (tag < 0)
+        return tag;
+    if (tag > 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_000035D0(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_000039E8(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 #endif
 

@@ -196,7 +196,23 @@ s32 func_00002124(SceAtaTaskFile *tf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_00002124);
+s32 func_00002124(SceAtaTaskFile *tf) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    ATA_DEVCTL = tf->devctl;
+    ATA_FEATURES = tf->features;
+    ATA_NSECTOR = tf->nsector;
+    ATA_SELECT = tf->select;
+    ATA_SECTOR = 0;
+    ATA_LCYL = tf->lcyl;
+    ATA_HCYL = tf->hcyl;
+    ATA_COMMAND = 0xA0;
+    sceKernelCpuResumeIntr(intr);
+    asm volatile("sync");
+    sceKernelDelayThread(20);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -900,9 +916,134 @@ const char D_00005144[4] = "";
 const char D_00005148[4] = "";
 const char D_0000412C[4] = "";
 
-INCLUDE_ASM("nonmatchings/atacmd", func_00003570);
+s32 func_00003570(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/atacmd", func_00003768);
+    switch (protocol) {
+    case 0x80:
+        func_00002124(drive->cmd);
+        if (ATA_ALTSTATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        ret = func_00003768(drive->driveId);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = sceAtaAccessDataPortIE(drive, 0x80, 1, 12);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            return 0x8021100F;
+        }
+        break;
+    case 2:
+        ret = func_00002AE8(cmd, drive, args);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = sceAtaAccessDataPortIE(drive, 2, 1, *args);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        break;
+    case 1:
+        ret = func_00003A4C(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        break;
+    case 0x20: {
+        s32 id = drive->driveId;
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        __asm__ volatile("sync");
+        break;
+    }
+    case 4:
+        func_00002E58(cmd, drive);
+        ret = sceAtaAccessDataPortIE(drive, 4, 1, *args);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_STATUS & 1) {
+            return 0x8021101D;
+        }
+        break;
+    case 0x10:
+        ret = func_00002E58(cmd, drive);
+        if (ret != 0) {
+            return ret;
+        }
+        if (ATA_ALTSTATUS & 1) {
+            return 0x8021100F;
+        }
+        break;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
+
+s32 func_00003768(u32 id) {
+    s32 cnt = 0;
+    s32 timer;
+    u8 r2, rE;
+
+    sceAtaWaitBusBusyIE();
+    timer = func_00001274(50000);
+    do {
+        r2 = ATA_NSECTOR;
+        rE = ATA_ALTSTATUS;
+        __asm__ volatile("sync");
+        if (rE & 1) {
+            func_000012D4(timer);
+            return 0x8021100F;
+        }
+        if (func_000012C8() == 1) {
+            (void)ATA_STATUS;
+            return 0xC021A004;
+        }
+        if (sceAtaIsNormalDriveStat(id) == 0) {
+            if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+                if (func_00001218() == 0) {
+                    func_000012D4(timer);
+                    return 0x80210003;
+                }
+            }
+            if (func_00001134(id) == 0) {
+                goto err_1009;
+            }
+        } else {
+            if (sceAtaGetIntrFlag() == 1) {
+                goto err_1009;
+            }
+            if (sceAtaGetIntrFlag() == 4) {
+                sceAtaSetIntrFlag(0);
+            err_1009:
+                func_000012D4(timer);
+                (void)ATA_STATUS;
+                return 0x80211009;
+            }
+        }
+        if (cnt != 0) {
+            sceKernelDelayThread(100);
+        }
+        cnt++;
+    } while (((r2 & 7) == 6) && (rE & 0x80) && !(rE & 8));
+    func_000012D4(timer);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1395,12 +1536,12 @@ s32 func_0000371C(void) {
 }
 #endif
 
+#if FW_VERSION <= 152
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_000046C0);
-#endif
-
-#if FW_VERSION == 100
+s32 func_000046C0(u8 *sense) {
+#else
 s32 sceAta_driver_BE07B3A7(u8 *sense) {
+#endif
     u8 key = sense[2] & 0xF;
     u8 asc = sense[0xC];
     u8 ascq = sense[0xD];
@@ -1412,6 +1553,11 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
         if (asc == 0x2A) {
             return 0x80211025;
         }
+#if FW_VERSION >= 102
+        if (asc == 0x2E) {
+            return 0x802110D0;
+        }
+#endif
         if (asc == 0x5E) {
             return 0x80211026;
         }
@@ -1434,7 +1580,13 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
         if (asc == 0x3E) {
             return 0xC0210005;
         }
+#if FW_VERSION >= 103
+        if (asc == 8 || asc == 9) {
+            return 0x802110B1;
+        }
+#endif
     } else if (key == 9) {
+#if FW_VERSION < 103
         if (asc == 5) {
             return 0x80210001;
         }
@@ -1449,6 +1601,20 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
                 return 0xC0210004;
             }
         }
+#else
+        if (asc == 6 && ascq == 0) {
+            return 0x802110B2;
+        }
+        if (asc != 7) {
+            return 0x802110B1;
+        }
+        if (ascq == 3) {
+            return 0x80210002;
+        }
+        if (ascq == 0 || ascq == 2 || ascq == 4) {
+            return 0xC0210004;
+        }
+#endif
     } else if (key == 0) {
         return 0;
     }
@@ -1456,7 +1622,7 @@ s32 sceAta_driver_BE07B3A7(u8 *sense) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/atacmd", sceAta_driver_BE07B3A7);
 #endif
 

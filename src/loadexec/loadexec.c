@@ -425,7 +425,91 @@ close:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION == 151
+typedef struct {
+    char *path;
+    u32 buf;
+    s32 size;
+} LoadExecFile;
+extern u32 D_000032C0;
+
+s32 func_00000AD0(LoadExecFile *f)
+{
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 limit = 0x8000;
+
+    fd = sceIoOpen(f->path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
+        return fd;
+    }
+    D_000032C0 = ((D_000032C0 + 0x3F) >> 6) << 6;
+    f->buf = D_000032C0;
+    do {
+        n = sceIoRead(fd, (void *)D_000032C0, 0x8000);
+        if (n < 0) {
+            Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
+            goto close;
+        }
+        total += n;
+        D_000032C0 += n;
+    } while (n >= limit);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("host.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFile", ret);
+        return ret;
+    }
+    return 0;
+}
+#elif FW_VERSION == 152
+typedef struct {
+    char *path;
+    u32 buf;
+    s32 size;
+} LoadExecFile;
+extern u32 D_00002B40;
+
+s32 func_00000AD0(LoadExecFile *f, s32 optional)
+{
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 limit = 0x8000;
+
+    fd = sceIoOpen(f->path, 1, 0x1FF);
+    if (fd < 0) {
+        if (optional == 1)
+            return 0;
+        Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
+        return fd;
+    }
+    D_00002B40 = ((D_00002B40 + 0x3F) >> 6) << 6;
+    f->buf = D_00002B40;
+    do {
+        n = sceIoRead(fd, (void *)D_00002B40, 0x8000);
+        if (n < 0) {
+            Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
+            goto close;
+        }
+        total += n;
+        D_00002B40 += n;
+    } while (n >= limit);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("host.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFile", ret);
+        return ret;
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #endif
 
@@ -530,7 +614,23 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002D18);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002D40);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000D28);
+extern const char D_00002C50[];
+extern const char D_00002CD4[];
+extern const char D_00002CE0[];
+extern const char D_00002D18[];
+extern const char D_00002D40[];
+
+s32 func_00000D28(void) {
+    s32 ret = sceIoAssign(D_00002C50, D_00002CD4, D_00002CE0, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002D18, D_00002D40, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -552,7 +652,22 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002D28);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002D50);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000D38);
+extern const char D_00002CE4[];
+extern const char D_00002CF0[];
+extern const char D_00002D28[];
+extern const char D_00002D50[];
+
+s32 func_00000D38(void) {
+    s32 ret = sceIoAssign(D_00002974, D_00002CE4, D_00002CF0, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002D28, D_00002D50, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 260
@@ -655,7 +770,25 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_000030C8);
 INCLUDE_RODATA("nonmatchings/loadexec", D_000030F0);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION == 152
+extern const char D_00002998[];
+extern const char D_00002A1C[];
+extern const char D_00002A28[];
+extern const char D_00002A60[];
+extern const char D_00002A88[];
+
+s32 func_00000D80(void) {
+    s32 ret = sceIoAssign(D_00002998, D_00002A1C, D_00002A28, 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf(D_00002A60, D_00002A88, ret);
+            return ret;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000D80);
 #endif
 
@@ -732,7 +865,45 @@ u32 *func_00000CA4(void)
     return opt;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_00000EC4(LoadExecCtx *ctx, LoadExecArgs *a)
+{
+    LoadExecSegW *seg;
+    s32 chunk;
+    u32 n;
+    void *addr;
+    u32 size;
+
+    if (a->argSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->argp;
+        seg->size = a->argSize;
+        seg->type = 0x100;
+        n = ctx->nsegs;
+        ctx->nsegs = n + 1;
+        ctx->argSeg = n;
+    }
+    if (a->bufSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->buf;
+        seg->size = a->bufSize;
+        seg->type = 4;
+    } else {
+        chunk = sceKernelGetChunk(0);
+        if (chunk <= 0)
+            return;
+        seg = &ctx->segs[ctx->nsegs];
+        addr = sceKernelGetBlockHeadAddr(chunk);
+        seg->addr = (u32)addr;
+        size = sceKernelQueryBlockSize(addr);
+        seg->size = size;
+        seg->type = 4;
+    }
+    ctx->nsegs++;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EC4);
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -740,7 +911,37 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001014);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", func_00000FCC);
+void func_00000FCC(u32 *opt)
+{
+    u32 addr;
+    u32 i;
+    LoadExecArg *a;
+    u32 size;
+    s32 base;
+
+    if (sceKernelDipsw(10) == 1) {
+        sceKernelMemoryExtendSize();
+        base = 0x0B800000;
+    } else {
+        base = 0x0A000000;
+    }
+    addr = base;
+    for (i = 0; i < opt[7]; i++) {
+        a = &((LoadExecArg *)opt[8])[i];
+        size = a->size;
+        switch ((u32)a->type) {
+        case 1:
+        case 2:
+        case 4:
+        case 0x100:
+            size = ((size + 0xFF) >> 8) << 8;
+            addr -= size;
+            sceKernelMemmove((void *)addr, a->argp, a->size);
+            a->argp = (void *)addr;
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 151
@@ -838,28 +1039,6 @@ typedef struct {
 } LoadExecParam100;
 
 extern char D_00002AF4[];
-
-typedef struct {
-    u32 addr;
-    u32 size;
-    u32 type;
-    u8 unkC[0x10];
-} LoadExecSegW;
-typedef struct {
-    u8 unk0[0x1C];
-    u32 nsegs;
-    LoadExecSegW *segs;
-    u8 unk24[4];
-    u32 argSeg;
-} LoadExecCtx;
-typedef struct {
-    s32 unk0;
-    u32 argSize;
-    void *argp;
-    s32 unkC;
-    u32 bufSize;
-    void *buf;
-} LoadExecArgs;
 
 typedef struct {
     u32 unk0;
@@ -1590,7 +1769,66 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExec);
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_D1FB50DC);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 350
+#if FW_VERSION == 152
+extern char D_00002AA4[];
+extern char D_00002FB0[];
+extern char D_00002ABC[];
+s32 func_00001A68(SceSize args, void *argp);
+s32 func_00001B7C(LoadExecOpt *opt);
+void func_000022D8(LoadExecOpt *dst, u32 unk20, LoadExecOpt *src);
+s32 sceKernelIsIntrContext(void);
+s32 sceKernelGetUserLevel(void);
+s32 sceKernelWaitThreadEnd(SceUID thid, u32 *timeout);
+s32 sceKernelExitThread(s32 status);
+
+static inline s32 runLoadExec152(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    s32 args[5];
+    s32 thid;
+    s32 ret;
+
+    args[0] = a0;
+    args[1] = a1;
+    args[2] = a2;
+    args[3] = a3;
+    args[4] = a4;
+    thid = sceKernelCreateThread(D_00002AA4, func_00001A68, 0x20, 0x8000, 0, NULL);
+    if (thid < 0)
+        return thid;
+    sceKernelStartThread(thid, sizeof(args), args);
+    ret = sceKernelWaitThreadEnd(thid, NULL);
+    sceKernelExitThread(0);
+    return ret;
+}
+
+s32 LoadExecForUser_2AC9954B(s32 arg0) {
+    LoadExecOpt opt;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        ret = 0x80020064;
+        goto out;
+    }
+    if (!k1IsUserMode()) {
+        ret = 0x80020149;
+        goto out;
+    }
+    opt.size = sizeof(opt);
+    opt.unk20 = 0x10000;
+    opt.key = D_00002FB0;
+    opt.path = D_00002ABC;
+    opt.args = 0;
+    opt.argp = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    ret = runLoadExec152(0x210, 0, 0, (s32)&opt, arg0);
+out:
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_2AC9954B);
 #endif
 
@@ -1670,12 +1908,96 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002E74);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002ED4);
 #endif
 
+#if FW_VERSION == 152
+s32 sceKernelExitVSHVSH(LoadExecOpt *param) {
+    LoadExecOpt opt;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        ret = 0x80020064;
+    } else if (!k1IsUserMode()) {
+        ret = 0x80020149;
+    } else {
+        if (sceKernelGetUserLevel() != 4) {
+            ret = 0x80020149;
+            goto out;
+        }
+        ret = func_00001B7C(param);
+        if (ret < 0)
+            goto out;
+        opt.size = sizeof(opt);
+        if (param == NULL) {
+            opt.unk20 = 0x10000;
+            opt.args = 0;
+            opt.argp = NULL;
+            opt.key = NULL;
+            opt.unk10 = 0;
+            opt.unk14 = 0;
+            opt.path = NULL;
+            opt.unk1C = 0;
+            param = &opt;
+        }
+        if (param->key == NULL && param->path == NULL)
+            param->key = D_00002FB0;
+        if (param->path == NULL)
+            param->path = D_00002ABC;
+        param->unk20 |= 0x10000;
+        ret = runLoadExec152(0x220, 0, 0, (s32)param, 0);
+    }
+out:
+    setK1(oldK1);
+    return ret;
+}
+
+s32 sceKernelExitVSHKernel(LoadExecOpt *param) {
+    LoadExecOpt opt;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        ret = 0x80020064;
+        goto out;
+    }
+    if (k1IsUserMode()) {
+        ret = 0x80020149;
+        goto out;
+    }
+    ret = func_00001B7C(param);
+    if (ret < 0)
+        goto out;
+    opt.size = sizeof(opt);
+    if (param == NULL) {
+        opt.unk20 = 0x10000;
+        opt.args = 0;
+        opt.argp = NULL;
+        opt.key = NULL;
+        opt.unk10 = 0;
+        opt.unk14 = 0;
+        opt.path = NULL;
+        opt.unk1C = 0;
+        param = &opt;
+    }
+    if (param->key == NULL && param->path == NULL)
+        param->key = D_00002FB0;
+    if (param->path == NULL)
+        param->path = D_00002ABC;
+    param->unk20 |= 0x10000;
+    ret = runLoadExec152(0x200, 0, 0, (s32)param, 0);
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHVSH);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitVSHKernel);
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -1687,9 +2009,64 @@ s32 func_000017D8(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecFromHost);
 
-INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_2AC9954B);
+extern char D_00002DC4[];
+#if FW_VERSION == 151
+extern char D_00002DC8[];
+#endif
 
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitGame);
+s32 LoadExecForKernel_2AC9954B(s32 unused) {
+    u32 oldK1 = shiftK1Noreorder();
+    LoadExecOpt opt;
+    s32 ret;
+
+    opt.size = sizeof(opt);
+    opt.unk20 = 0x10000;
+    opt.key = D_00002DC4;
+#if FW_VERSION == 150
+    opt.path = D_00002E74;
+#else
+    opt.path = D_00002DC8;
+#endif
+    opt.args = 0;
+    opt.argp = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+#if FW_VERSION == 150
+    ret = func_0000162C(0x210, 0, 0, (s32)&opt, 0);
+#else
+    ret = func_00001A1C(0x210, 0, 0, (s32)&opt, 0);
+#endif
+    setK1(oldK1);
+    return ret;
+}
+
+s32 sceKernelExitGame(void) {
+    u32 oldK1 = shiftK1Noreorder();
+    LoadExecOpt opt;
+    s32 ret;
+
+    opt.size = sizeof(opt);
+    opt.unk20 = 0x10000;
+    opt.key = D_00002DC4;
+#if FW_VERSION == 150
+    opt.path = D_00002E74;
+#else
+    opt.path = D_00002DC8;
+#endif
+    opt.args = 0;
+    opt.argp = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+#if FW_VERSION == 150
+    ret = func_0000162C(0x210, 0, 0, (s32)&opt, 0);
+#else
+    ret = func_00001A1C(0x210, 0, 0, (s32)&opt, 0);
+#endif
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -1868,7 +2245,15 @@ s32 sceKernelLoadExecVSHDiscDebug(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecVSHDiscDebug);
+s32 sceKernelLoadExecVSHDiscDebug(s32 arg0, s32 arg1) {
+    s32 ret;
+
+    if (sceKernelDipsw(0x1E) == 1 || sceKernelDipsw(0x1C) == 1)
+        ret = func_00001934(0x122, arg0, arg1, 0x10000);
+    else
+        ret = 0x80020002;
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -1905,7 +2290,19 @@ s32 sceKernelLoadExecBufferVSHUsbWlanDebug(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHUsbWlanDebug);
+s32 sceKernelLoadExecBufferVSHUsbWlanDebug(s32 arg0, s32 arg1, s32 arg2) {
+    s32 ret;
+
+    if (sceKernelDipsw(0x1E) == 1 || sceKernelDipsw(0x1C) == 1)
+#if FW_VERSION == 150
+        ret = func_00001B64(0x131, arg0, arg1, arg2, 0x10000);
+#else
+        ret = func_00001D6C(0x131, arg0, arg1, arg2, 0x10000);
+#endif
+    else
+        ret = 0x80020002;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -2173,7 +2570,28 @@ void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
+extern char D_00002E94[];
+
+void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
+{
+    struct {
+        s32 size;
+        s32 args;
+        void *argp;
+        u8 unkC[0xC];
+        void *key;
+        u8 unk1C[0x14];
+    } opt;
+
+    opt.args = argsize;
+    opt.argp = argp;
+    opt.key = D_00002E94;
+#if FW_VERSION == 150
+    func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+#else
+    func_00001D6C(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+#endif
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2203,7 +2621,32 @@ s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecParam *param)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
+s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecOpt *param)
+{
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.path = NULL;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.key = param->key;
+        opt.args = param->args;
+        opt.argp = param->argp;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+        opt.key = NULL;
+    }
+    if (opt.key == NULL)
+        opt.key = D_00002E40;
+#if FW_VERSION == 150
+    return func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+#else
+    return func_00001D6C(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+#endif
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2246,8 +2689,11 @@ s32 sceKernelUnregisterExitCallback(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 sceKernelUnregisterExitCallback(void) {
+    D_00003060 = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2416,7 +2862,17 @@ s32 sceKernelInvokeExitCallback(void)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 sceKernelInvokeExitCallback(void)
+{
+    s32 ret = 0x8002014D;
+
+    if (D_00003060 != 0) {
+        ret = sceKernelNotifyCallback(D_00003060, 0);
+    }
+    return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
 #endif
 
@@ -2483,11 +2939,55 @@ void func_00001C70(s32 arg0) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/loadexec", func_00001A68);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00001B7C);
+s32 func_00001B7C(LoadExecOpt *opt) {
+    if (opt == NULL)
+        return 0;
+    if (k1IsUserMode() && (s32)((u32)opt | ((u32)opt + 0x10)) < 0)
+        return 0x800200D3;
+    if (opt->key != NULL && k1IsUserMode() && (s32)opt->key < 0)
+        return 0x800200D3;
+    if (opt->path != NULL && k1IsUserMode() && (s32)opt->path < 0)
+        return 0x800200D3;
+    if (opt->unk1C != 0 && k1IsUserMode() && (s32)opt->unk1C < 0)
+        return 0x800200D3;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00001934);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00001D6C);
+s32 func_00001D6C(s32 apiType, s32 bufSize, s32 buf, s32 param, s32 flags) {
+    LoadExecOpt opt;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        ret = 0x80020064;
+    } else if (!k1IsUserMode()) {
+        ret = 0x80020149;
+    } else {
+        if (sceKernelGetUserLevel() != 4) {
+            ret = 0x80020149;
+            goto out;
+        }
+        if (bufSize == 0) {
+            ret = 0x8002014B;
+            goto out;
+        }
+        if (buf != 0 && k1IsUserMode() && (s32)((u32)buf | (u32)bufSize | ((u32)buf + (u32)bufSize)) < 0) {
+            ret = 0x800200D3;
+            goto out;
+        }
+        ret = func_00001B7C((LoadExecOpt *)param);
+        if (ret < 0)
+            goto out;
+        func_000022D8(&opt, flags, (LoadExecOpt *)param);
+        ret = runLoadExec152(apiType, bufSize, buf, (s32)&opt, 0);
+    }
+out:
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 151
@@ -2515,7 +3015,18 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002ABC);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00001E90);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00002284);
+s32 sceKernelIsIntrContext(void);
+s32 sceKernelGetUserLevel(void);
+
+s32 func_00002284(void) {
+    if (sceKernelIsIntrContext() != 0)
+        return 0x80020064;
+    if (!k1IsUserMode())
+        return 0x80020149;
+    if (sceKernelGetUserLevel() != 4)
+        return 0x80020149;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000022D8);
 #endif

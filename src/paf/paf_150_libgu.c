@@ -1,5 +1,6 @@
 /* compiler[150]: 1.5.1 */
-/* cflags[150]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 */
+/* cst[150]: unmerged */
 /* SDK libgu.o (cc1 1.5.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
@@ -48,6 +49,12 @@ extern unsigned int D_001D7A68;
 static __inline__ void send_commandi(int cmd, int argument)
 {
 	*(D_0016B408->current++) = (cmd << 24) | (argument & 0xffffff);
+}
+
+static __inline__ void send_commandi_v(int cmd, int argument)
+{
+	cmd = (cmd << 24) | (argument & 0xffffff);
+	*(D_0016B408->current++) = cmd;
 }
 
 /* a macro: the argument is copied into a float before the command is evaluated */
@@ -139,6 +146,7 @@ void func_0010A00C(void);
 int func_0015DA94(int val);
 
 extern int gu_init;
+extern const GuDrawBuffer D_001A299C;
 extern const GuDrawBuffer D_000120E8;
 
 extern const unsigned int D_001A2584[221];
@@ -490,7 +498,45 @@ void func_0015DABC(void)
 	D_001DFB10[D_001D78E0] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0015DC94);
+void func_0015DC94(void)
+{
+	GuDrawBuffer init = D_001A299C;
+	int i;
+
+	D_0016B410 = 0;
+	D_001D7A68 = 0;
+	D_001D7A6C = init;
+	D_001D78E0 = 0;
+	D_0016B4C0 = 0;
+	D_0016B414 = 0;
+	D_0016B418 = 0;
+	for (i = 0; i < 3; i++) {
+		GuContext *context = &D_0016B2A4[i];
+
+		context->scissor_enable = 0;
+		context->scissor_start[0] = 0;
+		context->scissor_start[1] = 0;
+		context->scissor_end[0] = 0;
+		context->scissor_end[1] = 0;
+		context->near_plane = 0;
+		context->far_plane = 1;
+		context->depth_offset = 0;
+		context->sprite_mode[0] = 0;
+		context->sprite_mode[1] = 0;
+		context->sprite_mode[2] = 0;
+		context->sprite_mode[3] = 0;
+		context->clear_color = 0;
+		context->clear_stencil = 0;
+		context->clear_depth = 0xffff;
+		context->texture_mode = 0;
+		context->fragment_2x = 0;
+		context->texture_function = 0;
+		context->texture_proj_map_mode = 0;
+		context->texture_map_mode = 0;
+	}
+	D_0016B3C4.signal_func = 0;
+	D_0016B3C4.finish_func = 0;
+}
 
 void func_00106BC0(int cmd, float argument)
 {
@@ -562,13 +608,47 @@ INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001A29C8);
 
 INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001A2A08);
 
-INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001248FC);
+extern const GuDitherInit D_001A29C8;
+extern const float D_001249C8;
 
-INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_00124954);
+void sceGuStart(int type, void *list, int size)
+{
+	GuContext *context = &D_0016B2A4[type];
+	GuDrawBuffer *fb = &D_001D7A6C;
+	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
 
-INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001249AC);
+	D_0016B408 = context;
+	context->start = local_list;
+	context->current = local_list;
+	context->parent_context = D_0016B40C;
+	D_0016B40C = type;
+	if (!type) {
+		D_0016B3C4.index = 0;
+		D_0016B3B8[0] = sceGeListEnQueue(local_list, local_list, D_0016B3F4, 0);
+	}
+	if (!D_0016B410) {
+		GuDitherInit dither_matrix = D_001A29C8;
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuStart);
+		func_00106F64(dither_matrix.m);
+		func_00109490(16, 16);
+		func_001095A8(7);
+		{
+			float one = D_001249C8;
+
+			sceGuSpecular(one);
+			sceGuTexScale(one, one);
+		}
+		D_0016B410 = 1;
+	}
+	if (!D_0016B40C) {
+		int width = fb->frame_width;
+
+		if (width) {
+			send_commandi(156, *(unsigned int *)&fb->frame_buffer & 0xffffff);
+			send_commandi(157, ((*(unsigned int *)&fb->frame_buffer & 0xff000000) >> 8) | width);
+		}
+	}
+}
 
 void func_00106F64(const int *matrix)
 {
@@ -588,7 +668,10 @@ INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011A204);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010721C);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010735C);
+void func_0010735C(int mode)
+{
+	D_0016B418 = mode;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107368);
 
@@ -603,7 +686,10 @@ INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107450);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107540);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001075AC);
+int func_001075AC(void)
+{
+	return (int)D_0016B408->current - (int)D_0016B408->start;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011A588);
 
@@ -611,95 +697,104 @@ INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010760C);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107624);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107630);
+void func_00107630(unsigned int signal)
+{
+	int i;
+	for (;;) {
+		for (i = 0; i < 16; i++) {
+			if (i >= D_0016B3C4.index)
+				break;
+			if (D_0016B3C4.signals[i] == (unsigned short)signal)
+				return;
+		}
+		sceKernelWaitEventFlag(D_0016B3C4.event, 1, 0, 0, 0);
+		sceKernelClearEventFlag(D_0016B3C4.event, ~1);
+	}
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuEnable);
+void sceGuEnable(int state)
+{
+	switch (state) {
+	case 0: send_commandi(34, 1); break;
+	case 1: send_commandi(35, 1); break;
+	case 2:
+		D_0016B2A4[D_0016B40C].scissor_enable = 1;
+		send_commandi_v(212, (D_0016B2A4[D_0016B40C].scissor_start[1] << 10) | D_0016B2A4[D_0016B40C].scissor_start[0]);
+		send_commandi_v(213, (D_0016B2A4[D_0016B40C].scissor_end[1] << 10) | D_0016B2A4[D_0016B40C].scissor_end[0]);
+		send_commandi_v(21, 0);
+		send_commandi_v(22, (D_0016B2A4[D_0016B40C].scissor_end[1] << 10) | D_0016B2A4[D_0016B40C].scissor_end[0]);
+		break;
+	case 3: send_commandi(36, 1); break;
+	case 4: send_commandi(33, 1); break;
+	case 5: send_commandi(29, 1); break;
+	case 6: send_commandi(32, 1); break;
+	case 7: send_commandi(31, 1); break;
+	case 8: send_commandi(28, 1); break;
+	case 9: send_commandi(30, 1); break;
+	case 10: send_commandi(23, 1); break;
+	case 11: send_commandi(24, 1); break;
+	case 12: send_commandi(25, 1); break;
+	case 13: send_commandi(26, 1); break;
+	case 14: send_commandi(27, 1); break;
+	case 15: send_commandi(37, 1); break;
+	case 16: send_commandi(38, 1); break;
+	case 17: send_commandi(39, 1); break;
+	case 18: send_commandi(40, 1); break;
+	case 19: send_commandi(81, 1); break;
+	case 20: send_commandi(56, 1); break;
+	case 21:
+		D_0016B2A4[D_0016B40C].fragment_2x = 0x10000;
+		send_commandi(201, D_0016B2A4[D_0016B40C].texture_function | 0x10000);
+		break;
+	}
+	if (state < 22) D_001D7A68 |= 1 << state;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010772C);
+void sceGuDisable(int state)
+{
+	GuDrawBuffer *db = &D_001D7A6C;
+	switch (state) {
+	case 0: send_commandi(34, 0); break;
+	case 1: send_commandi(35, 0); break;
+	case 2: {
+		int ex = db->width - 1;
+		int ey = db->height - 1;
+		D_0016B2A4[D_0016B40C].scissor_enable = 0;
+		send_commandi(212, 0);
+		send_commandi(213, (ey << 10) | ex);
+		send_commandi(21, 0);
+		send_commandi(22, (ey << 10) | ex);
+		break;
+	}
+	case 3: send_commandi(36, 0); break;
+	case 4: send_commandi(33, 0); break;
+	case 5: send_commandi(29, 0); break;
+	case 6: send_commandi(32, 0); break;
+	case 7: send_commandi(31, 0); break;
+	case 8: send_commandi(28, 0); break;
+	case 9: send_commandi(30, 0); break;
+	case 10: send_commandi(23, 0); break;
+	case 11: send_commandi(24, 0); break;
+	case 12: send_commandi(25, 0); break;
+	case 13: send_commandi(26, 0); break;
+	case 14: send_commandi(27, 0); break;
+	case 15: send_commandi(37, 0); break;
+	case 16: send_commandi(38, 0); break;
+	case 17: send_commandi(39, 0); break;
+	case 18: send_commandi(40, 0); break;
+	case 19: send_commandi(81, 0); break;
+	case 20: send_commandi(56, 0); break;
+	case 21:
+		D_0016B2A4[D_0016B40C].fragment_2x = 0;
+		send_commandi(201, D_0016B2A4[D_0016B40C].texture_function);
+		break;
+	}
+	if (state < 22) D_001D7A68 &= ~(1 << state);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010773C);
+INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001249AC);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107810);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107820);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107830);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107840);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107850);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107860);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107870);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107880);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107890);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078A0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078B0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078C0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078D0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078E0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001078F0);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107900);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107910);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107920);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107930);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuDisable);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107A08);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107A18);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AA4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AB4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AC4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AD4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AE4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107AF4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B04);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B14);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B24);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B34);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B44);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B54);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B64);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B74);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B84);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107B94);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107BA4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107BB4);
-
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107BC4);
+const float D_001249C8 = 1.0f;
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107C1C);
 
@@ -708,9 +803,25 @@ unsigned int func_0015EEC8(void)
 	return D_001D7A68;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0015EED4);
+void func_0015EED4(int state, int status)
+{
+	if (!status)
+		sceGuDisable(state);
+	else
+		sceGuEnable(state);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107C7C);
+void func_00107C7C(unsigned int status)
+{
+	int i;
+
+	for (i = 0; i < 22; i++) {
+		if ((status >> i) & 1)
+			sceGuEnable(i);
+		else
+			sceGuDisable(i);
+	}
+}
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1154,9 +1265,18 @@ void sceGuSpecular(float power)
 	send_commandf(91, power);
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010975C);
+void func_0010975C(int order)
+{
+	if (order)
+		send_commandi(155, 0);
+	else
+		send_commandi(155, 1);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010979C);
+void func_0010979C(int arg0)
+{
+	send_commandi(56, arg0);
+}
 
 void sceGuShadeModel(int mode)
 {
@@ -1392,9 +1512,67 @@ void sceGuMorphWeight(int index, float weight)
 	send_commandf(cmd, weight);
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011CF38);
+void func_0011CF38(int x, int y, unsigned int color, const char *str)
+{
+	int r, g, b, a;
+	int fx, fy;
+	int code;
+	int fontcnt;
+	GuDebugChar *fontbuf;
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010A774);
+	fontbuf = D_001D7B10[D_001D78E0];
+	fontcnt = D_001DFB10[D_001D78E0];
+	fontbuf = &fontbuf[fontcnt];
+	if (fontcnt >= 1024)
+		return;
+	fx = x;
+	fy = y;
+	r = (color >> 0) & 0xff;
+	g = (color >> 8) & 0xff;
+	b = (color >> 16) & 0xff;
+	a = (color >> 24) & 0xff;
+	if (D_001D7A6C.pixel_size == 0) {
+		r = r >> 3;
+		g = g >> 2;
+		b = b >> 3;
+		color = (b << 11) | (g << 5) | r;
+	} else if (D_001D7A6C.pixel_size == 1) {
+		r = r >> 3;
+		g = g >> 3;
+		b = b >> 3;
+		a = a >> 7;
+		color = (a << 15) | (b << 10) | (g << 5) | r;
+	} else if (D_001D7A6C.pixel_size == 2) {
+		r = r >> 4;
+		g = g >> 4;
+		b = b >> 4;
+		a = a >> 4;
+		color = (a << 12) | (b << 8) | (g << 4) | r;
+	}
+	while (*str) {
+		if (*str == '\n') {
+			fx = x;
+			fy += 8;
+			str++;
+			continue;
+		}
+		code = *str - '!' + 1;
+		fontbuf->x = fx;
+		fontbuf->y = fy;
+		fontbuf->color = color;
+		fontbuf->c = code++;
+		fx += 8;
+		str++;
+		fontcnt++;
+		fontbuf++;
+	}
+	D_001DFB10[D_001D78E0] = fontcnt;
+}
+
+void func_0010A774(void)
+{
+	func_0015DABC();
+}
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {

@@ -31,7 +31,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC244);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090810);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000AC194(u32);
 
 extern "C" s32 func_000AC274(u32 arg0) {
@@ -40,10 +40,6 @@ extern "C" s32 func_000AC274(u32 arg0) {
     if (__builtin_expect(c < 0x80U || (c - 0xA0U) < 0x40U, 0)) return r;
     return func_000AC194(c);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC274);
 #endif
 
 #if FW_VERSION < 282
@@ -195,11 +191,11 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC4CC);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeSJIS);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090D00);
+#else
+extern u16 D_000E2124;
 #endif
 
 #if FW_VERSION == 100
-extern u16 D_000E2124;
-
 extern "C" s32 func_000AC5B0(const u8 **pp) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -452,7 +448,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACA9C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccJIStoUCS);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern s32 D_000E2128;
 extern u32 D_000E2134;
@@ -466,7 +462,9 @@ static inline u32 lookup_acb44(u16 code, u32 fb) {
     }
     return fb;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" u32 func_000ACB44(u32 code, u32 fb) {
     u16 c = (u16)code;
     if (D_000E2128 != 0) {
@@ -689,7 +687,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toSJIS);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toUTF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct O_000931D4;
 struct AllocCB95E6C;
 struct Wrap95C50;
@@ -724,7 +722,9 @@ struct ImeObj_B938 {
     s32 fAC;
     s32 fB0;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" ImeObj_B938 *scePaf_B9383A25(ImeCfg_B938 *cfg) {
     if (cfg == 0) {
         return 0;
@@ -792,9 +792,13 @@ s32 func_000AD390(struct Unk_func_000935E4_0 *arg0) {
     func_00095DE8(arg0->unk78);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct S_F93D4E1F { u8 pad[0x78]; struct Unk_func_00095D98_0 *f78; s32 f7C; void (*f80)(s32, S_F93D4E1F *); u8 pad2[0x24]; void *fA8; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *self) {
     if (self->fA8 != 0) {
         sceCccSetCTable(0, 0);
@@ -808,11 +812,11 @@ extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *self) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1894);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1894);
+#else
 s32 func_000AD42C(void) {
     return 0;
 }
@@ -1196,10 +1200,12 @@ s32 func_0009363C(struct Unk_func_0009363C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Q_00093668 { char pad[0xD8C]; int (*fn)(Q_00093668 *, int, int, int, int, int, int, int, int); };
 extern "C" int func_00093668(char *o, int a, int b, int c, int d, int e, int g, int h, int i);
+#endif
 
+#if FW_VERSION == 100
 extern "C" int func_00093668(char *o, int a, int b, int c, int d, int e, int g, int h, int i) { Q_00093668 *q = **(Q_00093668 ***)(o + 0x78); q->fn(q, a, b, c, d, e, g, h, i); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093668);
@@ -1792,7 +1798,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095BCC);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095C1C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct AllocCB95E6C {
     void *(*alloc)(void *, s32);
     void (*free)(void *, void *);
@@ -1806,7 +1812,9 @@ struct Wrap95C50 {
     Obj95E6C *inner;
     AllocCB95E6C cb;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" Wrap95C50 *func_00095C50(AllocCB95E6C *cb) {
     if (cb == 0) return 0;
     Wrap95C50 *w = (Wrap95C50 *)cb->alloc(0, 0x30);
@@ -1837,9 +1845,11 @@ s32 func_00095D98(struct Unk_func_00095D98_0 *arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00095FD4(u8 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00095DE8(void **p) { func_00095FD4((u8 *)p[0]); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095DE8);
@@ -1853,9 +1863,11 @@ s32 func_00095E08(void **arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct V_00095E30 { char pad[0xD9C]; int (*fn)(V_00095E30 *, int, int, int, int); };
+#endif
 
+#if FW_VERSION == 100
 extern "C" int func_00095E30(V_00095E30 **o, int a, int b, int c, int d, int e) { V_00095E30 *q = *o; q->fn(q, a, b, d, e); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E30);
@@ -1873,7 +1885,9 @@ s32 func_00095E64(void) {
 s32 func_000AE01C(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000AE420(void *, void *);
 
 struct Obj95E6C {
@@ -1890,7 +1904,9 @@ struct Obj95E6C {
     u8 padD3C[0x80];
     s32 unkDBC;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb) {
     Obj95E6C *obj = (Obj95E6C *)cb->alloc(0, 0xDC0);
     if (obj == 0) return 0;
@@ -1935,7 +1951,7 @@ s32 func_00095FCC(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct X95FD4Ev { u16 type; u16 s; s32 a; s32 b; };
 extern "C" s32 func_0009621C(s32 *, s32 *);
 
@@ -1967,7 +1983,9 @@ struct EvQueue_95FD4 {
     void (*cbD98)(EvQueue_95FD4 *);
     s32 Process();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 EvQueue_95FD4::Process() {
     s32 i, r;
     X95FD4Ev raw, ev;
@@ -2214,7 +2232,7 @@ s32 func_000B2CB8(struct PafImeEngine *arg0, s16 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 void func_000AE670();
 void func_000AEB68();
@@ -2271,7 +2289,9 @@ struct Ops_AE420 {
     void *f80;
     void *f84;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Ctx_AE420::Fn_000AE420(struct Ops_AE420 *ops) {
     ops->f0C = (void *)func_000AE58C;
     ops->f10 = (void *)func_000AE670;
@@ -2311,7 +2331,9 @@ s32 Ctx_AE420::Fn_000AE420(struct Ops_AE420 *ops) {
     this->fDB8 = 0;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 union PtrS16_AE58C { u8 *p; s16 h; };
 struct Buf_AE58C {
     s16 f00[5];
@@ -2342,7 +2364,9 @@ struct Ctx_AE58C {
     s32 Fn_000AE58C();
 };
 extern "C" void func_000AEFEC(void *);
+#endif
 
+#if FW_VERSION == 100
 s32 Ctx_AE58C::Fn_000AE58C() {
     Buf_AE58C *p;
     if (D_000E2220 == 0) {
