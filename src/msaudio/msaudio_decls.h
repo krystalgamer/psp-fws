@@ -61,6 +61,9 @@ struct Unk_func_000026B0_0 {
 };
 
 extern s32 D_00003088;
+#if FW_VERSION == 152
+extern s32 D_00003488;
+#endif
 extern M2C_UNK D_000069C8;
 extern M2C_UNK D_00006A60;
 extern struct D_00006B80_s D_00006B80;
