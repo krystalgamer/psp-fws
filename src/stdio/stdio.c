@@ -204,7 +204,39 @@ s32 fdputc(s32 c, s32 fd) {
     return c;
 }
 #else
+#if FW_VERSION == 152
+s32 fdputc(s32 c, s32 fd) {
+    char ch = c;
+
+    switch ((s8)c) {
+    case '\n':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "\r\n", 2);
+        else
+            sceIoWrite(fd, "\r\n", 2);
+        D_00001294 = 0;
+        break;
+    case '\t':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "        ", 8 - (D_00001294 & 7));
+        else
+            sceIoWrite(fd, "        ", 8 - (D_00001294 & 7));
+        D_00001294 = (D_00001294 & ~7) + 8;
+        break;
+    default:
+        if (look_ctype_table(c) & 0x97)
+            D_00001294++;
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, &ch, 1);
+        else
+            sceIoWrite(fd, &ch, 1);
+        break;
+    }
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/stdio", fdputc);
+#endif
 #endif
 #endif
 
@@ -239,7 +271,19 @@ s32 fdputs(const char *s, s32 fd) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
+#if FW_VERSION == 152
+s32 fdputs(const char *s, s32 fd) {
+    s32 c;
+
+    if (s == NULL)
+        s = D_000010A8;
+    while ((c = *s++) != '\0')
+        fdputc(c, fd);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/stdio", fdputs);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 330
@@ -554,7 +598,20 @@ s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioOpen);
+s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
+    static const char fmt[] = "sysservice.c:%s:(pathname %s, flags 0x%x)\n";
+    static const char name[] = "sceKernelStdioOpen";
+    static const char fmt2[] = "%s: fd=%d\n";
+    s32 fd;
+
+    Kprintf(fmt, name, path, flags);
+    fd = sceIoOpen(path, flags, mode);
+    Kprintf(fmt2, name, fd);
+    if (fd < 0) {
+        return fd;
+    }
+    return fd + 3;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

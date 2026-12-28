@@ -60,6 +60,50 @@ BADFLAG_RE = re.compile(
 
 LEAD_CMT_RE = re.compile(r"\A\s*(?:/\*(?:(?!\*/).)*\*/[ \t]*\n\s*|//[^\n]*\n\s*)+", re.S)
 
+VTHDR_LINE_RE = re.compile(
+    r"^[ \t]*(?:extern\s+)?const\s+u32\s+k_vthdr_\w+\s*\[[^\]]*\]\s*=\s*\{[^}]*\}\s*;\s*\n?",
+    re.M,
+)
+ONELINE_FUNC_RE = re.compile(
+    r"^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(~?\w+|operator[^\s(\w][^\s(]*)\([^;{}]*\)\s*(?:const\s*)?(?::\s*[^;{}]*)?\{[^\n{}]*\}[ \t]*\n",
+    re.M,
+)
+
+
+def split_other_vthdr_and_oneline(ents):
+    """Split k_vthdr_* definitions (never widened) and single-line function definitions
+    (promoted to cfunc) out of FM 'other' entries."""
+    out = []
+    for e in ents:
+        if e.kind != "other":
+            out.append(e)
+            continue
+        text = e.text
+        spans = []
+        for m in VTHDR_LINE_RE.finditer(text):
+            spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
+        for m in ONELINE_FUNC_RE.finditer(text):
+            if not any(s <= m.start() < en for s, en, *_ in spans):
+                spans.append((m.start(), m.end(), "cfunc", m.group(1), m.group(0)))
+        if not spans:
+            out.append(e)
+            continue
+        spans.sort()
+        pos = 0
+        for st, en, kind, name, seg in spans:
+            if text[pos:st].strip():
+                out.append(FM.Entry(e.vers, "other", None, text[pos:st].strip("\n") + "\n", dict(e.extra)))
+            if kind == "vthdr":
+                ex = dict(e.extra)
+                ex["no_widen"] = True
+                out.append(FM.Entry(e.vers, "other", None, seg.strip("\n") + "\n", ex))
+            else:
+                out.append(FM.Entry(e.vers, "cfunc", name, seg if seg.endswith("\n") else seg + "\n"))
+            pos = en
+        if text[pos:].strip():
+            out.append(FM.Entry(e.vers, "other", None, text[pos:].strip("\n") + "\n", dict(e.extra)))
+    return out
+
 
 @functools.lru_cache(None)
 def load_elf_funcs(ver, mod):
@@ -209,19 +253,21 @@ def rodata_content_matches(src, dst, mod, ad_src, ad_dst, sec_hint=""):
     return b1[:4] == b2[:4]
 
 
-def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
-    """Auto-detect a safe .rodata ROM start for TU in DST within monotonic prev_max_ref/next_ro bounds."""
+def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst, parent_next=None):
+    """Auto-detect safe .rodata ROM (start, end) for TU in DST within monotonic bounds.
+    When parent_next > hi_dst + 0x80 (a tail asm segment will be created), also detects
+    ro_end so the tail's constants are split out of TU's .rodata."""
     _, ro_src_list, _, _ = parse_yaml_tus(mod, src)
     ro_src = {st: rom for rom, st in ro_src_list}
     if tu not in ro_src:
-        return None
+        return None, None
     c_dst, ro_dst_list, ro_lo, ro_hi = parse_yaml_tus(mod, dst)
     exist_ro = {st: rom for rom, st in ro_dst_list}
     exist_ro_addrs = set(exist_ro.values())
     all_c = sorted(c_dst + [(lo_dst + 0x80, tu)])
     my_i = next((i for i, (_, st) in enumerate(all_c) if st == tu), None)
     if my_i is None:
-        return None
+        return None, None
     prev_ro = max((exist_ro[st] for _, st in all_c[:my_i] if st in exist_ro), default=0)
     next_ro = min((exist_ro[st] for _, st in all_c[my_i + 1 :] if st in exist_ro), default=0xFFFFFFFF)
 
@@ -232,9 +278,11 @@ def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
     r_syms = [nm for nm, ad in syms_src.items() if ad == src_ro_vram]
     ra_exact = next((syms_dst[s] + 0x80 for s in r_syms if s in syms_dst), None)
 
-    # Scan DST .s files to find prev_max_ref and this TU's rodata refs
+    # Scan DST .s files to find prev_max_ref, this TU's rodata refs, and tail rodata refs
     prev_max_ref = 0
     tu_refs = []
+    tail_refs = []
+    has_tail = parent_next is not None and (hi_dst + 0x80) < parent_next
     asm_root = Path(f"tmp/asm/{dst}/{mod}/nonmatchings")
     if asm_root.exists():
         for sfile in asm_root.rglob("*.s"):
@@ -244,7 +292,8 @@ def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
             f_rom = fa + 0x80
             in_tu = (lo_dst + 0x80) <= f_rom < (hi_dst + 0x80)
             in_prev = f_rom < (lo_dst + 0x80)
-            if not in_tu and not in_prev:
+            in_tail = has_tail and (hi_dst + 0x80) <= f_rom < parent_next
+            if not in_tu and not in_prev and not in_tail:
                 continue
             txt = sfile.read_text()
             for m in re.finditer(r"%(?:hi|lo)\(([^)+ ]+)", txt):
@@ -255,12 +304,24 @@ def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
                         tu_refs.append(r_rom)
                     elif in_prev and prev_ro <= r_rom < next_ro:
                         prev_max_ref = max(prev_max_ref, r_rom)
+                    elif in_tail and prev_ro <= r_rom < next_ro:
+                        tail_refs.append(r_rom)
 
     lo_bound = max(prev_ro, prev_max_ref)
+    ro_start = None
     if ra_exact is not None and lo_bound < ra_exact < next_ro and ra_exact not in exist_ro_addrs:
-        return ra_exact
-    valid = [x for x in sorted(set(tu_refs)) if lo_bound < x < next_ro and x not in exist_ro_addrs]
-    return valid[0] if valid else None
+        ro_start = ra_exact
+    else:
+        valid = [x for x in sorted(set(tu_refs)) if lo_bound < x < next_ro and x not in exist_ro_addrs]
+        ro_start = valid[0] if valid else None
+
+    ro_end = None
+    if ro_start is not None and has_tail and tail_refs:
+        tu_max_ref = max((r for r in tu_refs if ro_start <= r < next_ro), default=ro_start)
+        tail_valid = [x for x in sorted(set(tail_refs)) if tu_max_ref < x < next_ro and x not in exist_ro_addrs]
+        if tail_valid:
+            ro_end = tail_valid[0]
+    return ro_start, ro_end
 
 
 @functools.lru_cache(None)
@@ -793,6 +854,58 @@ def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
     return text
 
 
+def match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=None, hi_est=None, max_delta=None):
+    """Maximum-weight strictly monotonic matching between fns_src and by_dst candidates.
+    Avoids greedy last_ad jumps caused by small duplicate functions."""
+    pts = []
+    for i, (a_s, sz_s, fn_s) in enumerate(fns_src):
+        key = tuple(k for k, _ in ssrc[fn_s][1])
+        cands = by_dst.get(key, [])
+        if lo_est is not None:
+            cands = [h for h in cands if lo_est <= h[0] <= hi_est]
+        if max_delta is not None:
+            cands = [h for h in cands if abs((h[0] - a_s) - med) < max_delta]
+        if not cands:
+            continue
+        # Keep up to 16 closest candidates per src func to bound DP size
+        if len(cands) > 16:
+            cands = sorted(cands, key=lambda h: (h[1] != fn_s, abs((h[0] - a_s) - med)))[:16]
+        for ad_d, fn_d in cands:
+            exact_bonus = 50 if fn_s == fn_d else 0
+            # Weight: primarily maximize count & function size, tie-break by closeness to med
+            w = 100 + min(len(key), 200) * 5 + exact_bonus
+            dist = abs((ad_d - a_s) - med)
+            pts.append((i, ad_d, fn_s, fn_d, w, dist))
+    if not pts:
+        return []
+    pts.sort(key=lambda x: (x[0], x[1]))
+    n = len(pts)
+    dp_w = [0] * n
+    dp_d = [0] * n
+    prev = [-1] * n
+    best_idx = 0
+    for k in range(n):
+        i_k, ad_k, _, _, w_k, dist_k = pts[k]
+        bw, bd, bp = w_k, dist_k, -1
+        for j in range(k):
+            if pts[j][0] < i_k and pts[j][1] < ad_k:
+                cw = dp_w[j] + w_k
+                cd = dp_d[j] + dist_k
+                if cw > bw or (cw == bw and cd < bd):
+                    bw, bd, bp = cw, cd, j
+        dp_w[k], dp_d[k], prev[k] = bw, bd, bp
+        if bw > dp_w[best_idx] or (bw == dp_w[best_idx] and bd < dp_d[best_idx]):
+            best_idx = k
+    res = []
+    cur = best_idx
+    while cur != -1:
+        _, ad_d, fn_s, fn_d, _, _ = pts[cur]
+        res.append((fn_s, ad_d, len(sdst[fn_d][1]) * 4, fn_d))
+        cur = prev[cur]
+    res.reverse()
+    return res
+
+
 def carry_one_tu(
     mod,
     dst,
@@ -874,20 +987,7 @@ def carry_one_tu(
         lo_est = dst_in_win[0][0]
         hi_est = dst_in_win[-1][0] + dst_in_win[-1][1]
         med = dst_in_win[0][0] - fns_src[0][0]
-        matched = []
-        used_dst = set()
-        last_ad = -1
-        for a_s, sz_s, fn_s in fns_src:
-            key = tuple(k for k, _ in ssrc[fn_s][1])
-            cands = [h for h in by_dst.get(key, []) if h[1] not in used_dst and h[0] > last_ad]
-            if not cands:
-                continue
-            # Prefer exact name match if present, else closest monotonic address
-            exact = [h for h in cands if h[1] == fn_s]
-            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
-            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
-            used_dst.add(best[1])
-            last_ad = best[0]
+        matched = match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med)
         if not matched:
             return 0
         lo_dst = dst_in_win[0][0]
@@ -912,23 +1012,7 @@ def carry_one_tu(
         hi_est = max(a[1] for a in anchors) + 0x800
 
         dst_in_win = sorted((tup[0], len(tup[1]) * 4, fn) for fn, tup in sdst.items() if lo_est <= tup[0] <= hi_est)
-        matched = []
-        used_dst = set()
-        last_ad = -1
-        for a_s, sz_s, fn_s in fns_src:
-            key = tuple(k for k, _ in ssrc[fn_s][1])
-            cands = [
-                h
-                for h in by_dst.get(key, [])
-                if lo_est <= h[0] <= hi_est and h[1] not in used_dst and h[0] > last_ad and abs((h[0] - a_s) - med) < 0x1000
-            ]
-            if not cands:
-                continue
-            exact = [h for h in cands if h[1] == fn_s]
-            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
-            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
-            used_dst.add(best[1])
-            last_ad = best[0]
+        matched = match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=lo_est, hi_est=hi_est, max_delta=0x1000)
         if not matched:
             print(f"SKIP {tu}: 0 matched funcs in {dst}")
             return 0
@@ -936,6 +1020,7 @@ def carry_one_tu(
         hi_dst = matched[-1][1] + matched[-1][2]
         dst_range = [x for x in dst_in_win if lo_dst <= x[0] < hi_dst]
     matched_fn_src_all = {x[0] for x in matched}
+    matched_fn_dst_all = {x[3] for x in matched}
     print(f"{tu} ({src}->{dst}:{mod}): matched {len(matched)}/{len(fns_src)} (range [{lo_dst:#x}..{hi_dst:#x}), {len(dst_range)} dst funcs)")
 
     vt_p = Path(f"config/{dst}/vtables.{mod}.ld")
@@ -988,6 +1073,9 @@ def carry_one_tu(
             if s1.startswith(".") or s1.startswith("$") or s2.startswith(".") or s2.startswith("$"):
                 continue
             if s1 in matched_fn_src_all:
+                continue
+            # Never emit a reversed _Z... = func_... alias when func_... is a matched dst func in this TU
+            if s2 in matched_fn_dst_all and s1.startswith("_Z") and demangle_base(s1) == s2:
                 continue
             delta = o2 - o1
             v1 = elf_syms.get(s1)
@@ -1078,9 +1166,12 @@ def carry_one_tu(
         y = y[: m_p.start()] + "\n".join(new_lines) + y[m_p.end() :]
 
         if ro_start is None and auto_rodata:
-            ro_start = detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst)
+            ro_start, auto_ro_end = detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst, parent_next=parent_next)
+            if ro_end is None and auto_ro_end is not None:
+                ro_end = auto_ro_end
             if ro_start is not None:
-                print(f"  auto-rodata: 0x{ro_start:X}")
+                end_s = f"..0x{ro_end:X}" if ro_end is not None else ""
+                print(f"  auto-rodata: 0x{ro_start:X}{end_s}")
         ro_parent_next = None
         if ro_start is not None:
             ro_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (\.rodata|rodata), ([^\]]+)\]$", y, re.M))
@@ -1136,7 +1227,7 @@ def carry_one_tu(
                 pp.write_text(FM.emit(dedupe_entries(pes), allv))
                 print(f"  narrowed {dropped} entries from {parent_name}.c")
 
-    ents = FM.parse(tu_txt, allv)
+    ents = split_other_vthdr_and_oneline(FM.parse(tu_txt, allv))
     entry_elfs = map_cfuncs_to_syms(ents, s_ver, fns_src)
     dm_src = demangle_batch([fn for _, _, fn in fns_src])
     elf_info = [
@@ -1150,6 +1241,7 @@ def carry_one_tu(
             or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
         )
 
+    emitted_syms = {}
     if tu_in_dst:
         # In-place widening with post-compile .o verification and bisection
         odst = Path(f"tmp/build/{dst}/src/{mod}/{tu}.c.o")
@@ -1168,7 +1260,7 @@ def carry_one_tu(
                 for ad, fn in unmapped_dst_c
             ]
             for idx, e in enumerate(ents):
-                if e.kind == "other" and d_ver in e.vers:
+                if e.kind == "other" and not e.extra.get("no_widen") and d_ver in e.vers:
                     ads = [ad for ad, fn, qual in dst_other_info if has_inline_def(e.text, fn, qual)]
                     if ads:
                         dst_other_ad[idx] = min(ads)
@@ -1181,7 +1273,7 @@ def carry_one_tu(
                 if elfs and all(fn in good_fn_src for fn in elfs):
                     cand_cidxs.append((idx, elfs))
                     cand_elfs_by_idx[idx] = elfs
-            elif e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+            elif e.kind == "other" and not e.extra.get("no_widen") and s_ver in e.vers and d_ver not in e.vers:
                 elfs = [fn_s for fn_s, qual in elf_info if has_inline_def(e.text, fn_s, qual)]
                 if elfs and all(fn in good_fn_src for fn in elfs):
                     cand_cidxs.append((idx, elfs))
@@ -1212,11 +1304,27 @@ def carry_one_tu(
             if not ok:
                 return False, None
             new_m = extract_obj_masked(odst)
+            new_dm = demangle_batch(list(new_m.keys()))
             bad = set()
             for i, (_, elfs) in enumerate(sub):
                 for fn_s in elfs:
                     _, fn_d = fn_src_to_dst[fn_s]
-                    if fn_s not in new_m or fn_d not in orig_dst_masked or new_m[fn_s] != orig_dst_masked[fn_d]:
+                    if fn_d not in orig_dst_masked:
+                        bad.add(i)
+                        break
+                    if fn_s in new_m and new_m[fn_s] == orig_dst_masked[fn_d]:
+                        emitted_syms.pop(fn_s, None)
+                        continue
+                    # Handle C-linkage src function compiled without extern "C" in dst -> mangled _Z...
+                    mangled_hit = None
+                    if not fn_s.startswith("_Z"):
+                        for ms, dm in new_dm.items():
+                            if dm.split("(", 1)[0].strip().split("::")[-1] == fn_s and new_m[ms] == orig_dst_masked[fn_d]:
+                                mangled_hit = ms
+                                break
+                    if mangled_hit is not None:
+                        emitted_syms[fn_s] = mangled_hit
+                    else:
                         bad.add(i)
                         break
             return (not bad), bad
@@ -1282,6 +1390,9 @@ def carry_one_tu(
                 continue
             e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
             if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                if e.extra.get("no_widen"):
+                    new_ents.append(e2)
+                    continue
                 # Flush any unmatched dst funcs that precede a single-line C definition in this 'other' entry
                 other_ads = [
                     fn_src_to_dst_ad[fn_s]
@@ -1326,18 +1437,27 @@ def carry_one_tu(
     def write_vt_for(elfs_set):
         fn_al = []
         ren_sp = []
+        widened_dst_syms = set()
+        defined_syms = set(elfs_set)
         for fn_s, _, _, fn_dst in good_matched:
-            if fn_s in elfs_set and fn_s != fn_dst and fn_dst not in existing_vt:
-                if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
-                    ren_sp.append(f"{dst}:{fn_dst}={fn_s}")
-                else:
-                    fn_al.append(f"{fn_dst} = {fn_s};")
+            if fn_s in elfs_set:
+                widened_dst_syms.add(fn_dst)
+                emitted = emitted_syms.get(fn_s, fn_s)
+                defined_syms.add(emitted)
+                if emitted != fn_dst and fn_dst not in existing_vt:
+                    if do_rename and emitted.startswith("func_") and fn_dst.startswith("func_"):
+                        ren_sp.append(f"{dst}:{fn_dst}={emitted}")
+                    else:
+                        fn_al.append(f"{fn_dst} = {emitted};")
         used_rels = {s1 for fn_s in elfs_set for s1, _, _ in rsrc.get(fn_s, {}).values()}
-        kept_rels = [
-            a for a in rel_aliases
-            if a.split("=", 1)[0].strip() in used_rels and a.split("=", 1)[0].strip() not in elfs_set
-        ]
-        new_vt, na, nr = update_vtables_ld(vt_txt, kept_rels + fn_al, elfs_set)
+        kept_rels = []
+        for a in rel_aliases:
+            lhs, rhs = a.split("=", 1)
+            lhs = lhs.strip()
+            rhs_base = rhs.strip().rstrip(";").strip().split()[0]
+            if lhs in used_rels and lhs not in defined_syms and rhs_base not in widened_dst_syms:
+                kept_rels.append(a)
+        new_vt, na, nr = update_vtables_ld(vt_txt, kept_rels + fn_al, defined_syms)
         if na or nr:
             vt_p.write_text(new_vt)
         elif orig_vt_txt is not None:

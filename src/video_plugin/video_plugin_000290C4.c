@@ -701,17 +701,7 @@ void func_00029E9C(void) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B550);
-#endif
 
-#if FW_VERSION == 152
-s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
-#if FW_VERSION == 150
-s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
-#if FW_VERSION == 103
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
 #endif
 
@@ -1361,7 +1351,9 @@ s32 PsLL_2ACFC::Remove(s32 i) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     PsLN *n = new PsLN();
     n->v = v;
@@ -1378,10 +1370,6 @@ extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
 #endif
 
 #if FW_VERSION == 100

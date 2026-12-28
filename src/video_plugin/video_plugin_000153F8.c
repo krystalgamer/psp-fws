@@ -871,19 +871,11 @@ void func_00016924(void) {
 }
 
 extern "C" void func_00014948(struct PageCtl94 *o);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00016958(void) {
     if (D_00045B40 != 0) func_00014948(D_00045B40);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00016958);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_0001698C(void) {
     if (D_00045B40 != 0) func_00005884(D_00045B40);
 }
