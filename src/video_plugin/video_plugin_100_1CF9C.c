@@ -1267,6 +1267,9 @@ struct VObj1FA94 {
     virtual void v0C();
     virtual void v10();
     virtual void v14();
+#if FW_VERSION >= 150
+    virtual void v18_150();
+#endif
     virtual s32 v18(s32);
 };
 #endif
@@ -2439,7 +2442,14 @@ s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
     return var_a4;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020578);
+s32 func_00020578(s32 a0, void *a1, s32 *a2) {
+    if (a2 != 0 && a1 != 0) {
+        *a2 = *(s32 *)(a0 + (0x808 + LAYOUT_150_P132));
+        sce_paf_private_memcpy(a1, (void *)(a0 + (0x80C + LAYOUT_150_P132)), *(s32 *)(a0 + (0x808 + LAYOUT_150_P132)) << 2);
+        return 0;
+    }
+    return 1;
+}
 
 u8 func_000205CC(VideoCoreEngine *arg0) {
     return arg0->unk7D0;
@@ -2449,17 +2459,58 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023090);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020534);
+s32 func_00020534(VideoCoreBuf *arg0, s32 arg1, s32 arg2) {
+    s32 var_a4;
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020578);
+    var_a4 = 1;
+    if ((u32) arg2 < 0x41U) {
+        *(s32 *)((u8 *)arg0 + 0x880) = arg2;
+        sce_paf_private_memcpy((u8 *)arg0 + 0x884, (const void *)arg1, arg2 * 4);
+        var_a4 = 0;
+    }
+    return var_a4;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000205CC);
+s32 func_00020578(s32 a0, void *a1, s32 *a2) {
+    if (a2 != 0 && a1 != 0) {
+        *a2 = *(s32 *)(a0 + 0x880);
+        sce_paf_private_memcpy(a1, (void *)(a0 + 0x884), *(s32 *)(a0 + 0x880) << 2);
+        return 0;
+    }
+    return 1;
+}
+
+u8 func_000205CC(VideoCoreEngine *arg0) {
+    return *((u8 *)arg0 + 0x814);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022894);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020634);
+extern "C" s32 func_00020634(s32 a_i, struct Blk34 *b) {
+    s32 r = 1;
+    if (b != 0) {
+#if FW_VERSION == 103
+        *(Blk34 *)(a_i + 0x7E4) = *b;
+        void **o = *(void ***)(a_i + 0x7A4);
+#else
+        *(Blk34 *)(a_i + 0x7F0) = *b;
+        void **o = *(void ***)(a_i + 0x7B0);
+#endif
+        u32 v = ((u32 (*)(void *))((void **)*o)[2])(o);
+        r = 0;
+        if (v < (u32)b->w[0]) {
+#if FW_VERSION == 103
+            *(u8 *)(a_i + 0x814) = 0;
+#else
+            *(u8 *)(a_i + 0x820) = 0;
+#endif
+            r = 1;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000206DC);
 
