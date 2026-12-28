@@ -2258,8 +2258,8 @@ extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n) {
     void *r = 0;
     if (d) {
         if ((((int)d | (int)s | n) & 3) == 0) return func_000C2074(d, s, n);
-        char *p = (char *)d;
-        const char *q = (const char *)s;
+        char *p = d;
+        const char *q = s;
         int i = n;
         while (i > 0) { i--; *p++ = *q++; }
         r = d;
@@ -2268,8 +2268,8 @@ extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n) {
 }
 
 void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
-    u8 *d = (u8 *)dst;
-    const u8 *s = (const u8 *)src;
+    u8 *d = dst;
+    const u8 *s = src;
 
     if (dst == NULL) {
         return NULL;
@@ -2292,7 +2292,7 @@ extern "C" void *func_000C20F0(void *d, int c, int n);
 extern "C" void *sce_paf_private_memset(void *d, int c, int n) {
     if (d != 0) {
         if (c == 0 && (((int)d | n) & 3) == 0) return func_000C20F0(d, c, n);
-        char *p = (char *)d;
+        char *p = d;
         int i = n;
         unsigned char uc = c;
         while (i > 0) { i--; *p++ = uc; }
