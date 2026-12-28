@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 *D_001A523C;
 extern "C" s32 func_000B81AC(u8 *);
 extern "C" s32 func_000B7EBC(s32 idx) {
@@ -15,7 +15,7 @@ extern "C" s32 func_000B7EBC(s32 idx) {
 INCLUDE_ASM("nonmatchings/paf_000B7EBC", func_000B7EBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Job_B7EBC {
     s32 f00;
     void *f04;

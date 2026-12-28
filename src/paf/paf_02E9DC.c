@@ -103,7 +103,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C3B0);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EA14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0002C590(void *, void *);
 int func_0002EAC8(PSJSAttrMap *a, psjsname const &k) { void *r = (void *) func_0002EB64((M2C_UNK) a, (M2C_UNK) &k); if (r) func_0002C590(a, r); }
 #else
@@ -121,7 +121,7 @@ void func_0002EB0C(struct PafIvec4 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 static inline bool lt2BDD8(const s32 &a, const s32 &b) {
     return a < b;
 }

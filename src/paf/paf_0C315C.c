@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_001A53FC;
 extern const char D_00199138[0x18] = "phi_manager";
 

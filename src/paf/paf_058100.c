@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const char D_00171A9C[];
 extern "C" s32 func_00037D88(s32);
 struct Obj_58100 {
@@ -163,14 +163,14 @@ void func_0005849C(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_fseek(arg0, arg1, arg2);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000584B8(u8 *p);
 s32 func_000584B8(u8 *p) { return func_00058B68(p, (struct PafCallback10 *)p, p + 0x1C, 0xE) == 0xE; }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Ch_58760 {
     u32 mask;
     u32 shift;
@@ -243,7 +243,7 @@ s32 Bmp_585F0::Parse() {
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 void * Bmp_585F0::GetBuf() {
     if (this->biCompression == 0 && this->biBitCount <= 8) {
         u16 bytes = (this->palCount = this->biClrUsed ? this->biClrUsed : (1 << this->biBitCount)) * 4;
@@ -264,7 +264,7 @@ void * Bmp_585F0::GetBuf() {
 INCLUDE_ASM("nonmatchings/paf_058100", func_000585F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000586C0(char *p);
 
 extern "C" s32 func_000586C0(char *p) {
@@ -280,7 +280,7 @@ extern "C" s32 func_000586C0(char *p) {
 INCLUDE_ASM("nonmatchings/paf_058100", func_000586C0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" u32 func_00058B08(void *);
 extern "C" s32 func_000589D4(s32, u32);
 
@@ -315,7 +315,7 @@ s32 BmpInfo_58760::Read1() {
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058760);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 BmpInfo_58760::Read2() {
     if (this->biCompression != 0) {
         return 0;
@@ -373,7 +373,7 @@ u32 func_00058998(s32 arg0, s32 arg1) {
     return var_a0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000589D4(s32 unused, u32 v);
 
 s32 func_000589D4(s32 unused, u32 v) {
@@ -424,7 +424,7 @@ s32 func_00058A64(void *a, void *b, s32 c) {
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058A64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u32 func_00058AC0(void *a);
 
 u32 func_00058AC0(void *a) {
@@ -437,7 +437,7 @@ u32 func_00058AC0(void *a) {
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058AC0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u32 func_00058B08(void *a);
 
 u32 func_00058B08(void *a) {

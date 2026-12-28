@@ -6,7 +6,7 @@
 /* library object, the same source as ah/_unpack_df.c */
 /* cflags: -O2 */
 #include "common.h"
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 
 #if FW_VERSION >= 152
 /* upstream: libgcc dp-bit.c (_unpack_df.o), tree: 1.5.1 */

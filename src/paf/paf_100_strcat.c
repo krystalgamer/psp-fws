@@ -1,11 +1,11 @@
 /* cflags: -Os */
-/* cflags[100,150]: -Os */
+/* cflags[100,150-152]: -Os */
 /* lang: c++ */
-/* compiler[100,150]: 1.3.1 */
+/* compiler[100,150-152]: 1.3.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 extern "C" char *sce_paf_private_strcat(char *d, const char *s);
 extern "C" char *sce_paf_private_strcat(char *d, const char *s) {
     int na = d == 0;

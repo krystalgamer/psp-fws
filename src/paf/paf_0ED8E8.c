@@ -17,7 +17,7 @@ void func_000ED8E8(struct Unk_func_000ED8E8_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000ED8F8(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -41,7 +41,7 @@ void func_000ED938(struct Unk_func_000ED938_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000ED948(PafPtrArray *a) {
     void *p = a->data;
     if (p) {

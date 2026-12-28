@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Appear_106A54 {
     u8 pad0[0x1C];
     void *stext;

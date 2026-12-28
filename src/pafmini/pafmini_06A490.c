@@ -35,7 +35,7 @@ s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2) {
     return var_a3;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00078678(void *, s32);
 
 extern "C" s32 func_0006A528(struct Unk_scePaf_B9BE69FD_0 *arg0, s32 arg1) {
@@ -135,7 +135,7 @@ void paf::PhText::RemoveAllAttrs() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" int func_00081D2C(int *p);
 
 extern "C" int func_00081D2C(int *p) {
@@ -195,7 +195,7 @@ void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0007F070(int, float);
 extern "C" void func_0007EFAC(int, float);
 
@@ -318,7 +318,7 @@ void paf::PhXmItem::FocusIn(float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem7FocusInEff);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u32 D_001065B8[1] = {0x3F800000};
 struct V6AF3C { float x, y, z, w; };
 
@@ -461,7 +461,7 @@ void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem13SetLabelAlphaEfff);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 
 extern "C" void func_0006B578(paf::PhXmItem *p, float x, float y, float z) {
     float v[4];
@@ -475,7 +475,7 @@ extern "C" void func_0006B578(paf::PhXmItem *p, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B578);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 
 extern "C" void func_0006B5C4(paf::PhXmItem *p, float x, float y, float z) {
     float v[4];
@@ -489,7 +489,7 @@ extern "C" void func_0006B5C4(paf::PhXmItem *p, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B5C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::PhXmItem::IconMove(vec4 const &v, float a, float b, int flag) {
     vec4 base;
     if ((u8)flag) {
@@ -773,7 +773,7 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhXmItem::CreateExtendedItemPtr() {
     paf::PhWidget *w = 0;
     if (__builtin_expect(*(paf::PhWidget **) &unk33C == 0, 1)) {

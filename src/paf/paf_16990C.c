@@ -21,7 +21,7 @@ u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0016991C(char *p);
 void func_0016991C(char *p) {
     struct Unk_func_0016B04C_0 b;
@@ -34,7 +34,7 @@ void func_0016991C(char *p) {
 INCLUDE_ASM("nonmatchings/paf_16990C", func_0016991C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00169950(s32 p_) { u8 *p = (u8 *) p_; return ((s32(*)(void *))func_0016B084)(*(u8 **) (p + 0x20) + 8); }
 #else
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00169950);
@@ -56,7 +56,7 @@ s32 func_00121AD8(struct PafPsmf *arg0, struct PafPairS32 *arg1) {
     return var_s1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Psmf_121B48 {
     u8 pad0[0x20];
     u8 *hdr;
@@ -81,7 +81,7 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_00169970(struct PafPsmf *arg0) {
     s32 r = 0x80615025;
     if (func_0016B084(arg0->avc + 8) != 0) {

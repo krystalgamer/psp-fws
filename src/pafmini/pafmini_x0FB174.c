@@ -3,7 +3,7 @@
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define BITS_PER_UNIT 8
 #define ROUND_TOWARDS_ZERO 0
 #define FLOAT_BIT_ORDER_MISMATCH

@@ -10,9 +10,10 @@ void func_00169B1C(struct Unk_func_00169B1C_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_0012176C(s32, s32, s32);
 s32 func_00169B44(char *self, s32 a1);
+
 s32 func_00169B44(char *self, s32 a1) {
     s32 r;
     if (func_0016B084(*(s32 *)(self + 0x20) + 8) == 0) {
@@ -28,7 +29,7 @@ s32 func_00169B44(char *self, s32 a1) {
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_00169B44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00121C68_h(s32 *arg0, s32 idx) {
     u8 *hdr = (u8 *) arg0[7];
     if (idx < hdr[5]) {
@@ -38,8 +39,6 @@ s32 func_00121C68_h(s32 *arg0, s32 idx) {
     }
     return 0x80615100;
 }
-#elif FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_169B1C", func_00121C68_h);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -128,7 +127,7 @@ INCLUDE_ASM("nonmatchings/paf_169B1C", func_0016A4C0);
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_0016A9B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 u32 func_0016AD78(s32 idx, u32 val) {
     s32 shift = 0;
     if (idx >= 17) {
@@ -148,7 +147,7 @@ u32 func_0016AD78(s32 idx, u32 val) {
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_0016AD78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int func_0016AE0C(int *type, int *ch, unsigned int str_id) {
     struct StrIdEntry {
         unsigned int id;
@@ -239,7 +238,7 @@ int func_0016AE0C(int *type, int *ch, unsigned int str_id) {
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_0016AE0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00121F5C(s32 arg0) {
     s32 var_v0;
     s32 *p;

@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -390,7 +393,7 @@ void PT::Fn_000D5D14(int mode, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" float func_000D5F3C(char *p, float u, s32 sel);
 
 struct O_51794 {
@@ -501,7 +504,7 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0011B960);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199AA0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" float func_000D61B0(void *, float, float);
 extern "C" float func_000D61E8(void *, float, float);
 extern "C" float func_000D6228(void *, float, float);
@@ -585,14 +588,14 @@ float Timer_D5FD4::Step(float dt) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_00199A80;
 extern "C" float func_000D61B0(void *, float f, float) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const float D_00199A84;
 extern "C" float func_000D61E8(void *, float x, float) {
     if (x >= D_00199A84) return D_00199A84;
@@ -603,14 +606,14 @@ extern "C" float func_000D61E8(void *, float x, float) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_00199A88;
 extern "C" float func_000D6228(void *, float f, float) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const float D_00199A8C;
 extern const float D_00199A90;
 extern const float D_00199A94;

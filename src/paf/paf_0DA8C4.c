@@ -1,4 +1,7 @@
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
@@ -82,7 +85,7 @@ paf::PhButton::~PhButton() {
 
 
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
     this->paf::PhHandler::HandleKeycodeEvent(e);
     if ((u16) e->type == 0x11) {
@@ -147,7 +150,7 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000DABFC(void *p, void *q);
 extern "C" const float D_00199D14;
 
@@ -166,7 +169,7 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000DABFC(void *p, void *q) { (*(void (**)(void *, s32, s32, float)) (*(u8 **) p + 0x80))(p, 2, 0x14, *(float *) ((u8 *) q + 0x10)); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DABFC);
@@ -190,7 +193,7 @@ s32 func_000DAC60(void) {
     return D_001A47B8;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec4_5652C {
     float x, y, z, w;
     Vec4_5652C(float a = 0.0f) { x = a; y = a; z = a; w = a; }
@@ -220,7 +223,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAC6C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_00199E60;
 extern "C" void func_000DAD94(char *p);
 void func_000DAD94(char *p) {
@@ -236,7 +239,7 @@ void func_000DAD94(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000DADE8(char *p) {
     *(void **)p = &D_00199E60;
     s32 *q = *(s32 **)(p + 0x34);
@@ -250,7 +253,7 @@ extern "C" void func_000DADE8(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DADE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_00199E60;
 extern "C" void func_000814D4(struct PafScreenRef *arg0);
 extern "C" void func_000814D4(struct PafScreenRef *arg0) {
@@ -394,7 +397,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000EF07C(void *, void *);
 extern "C" void func_000DBAA0(struct PafDListNode **);
 extern "C" void func_000DADE8(char *);
@@ -521,7 +524,7 @@ void Cam_DB628::UpdateProj() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DL;
 extern "C" void func_000DBB58(struct PafDListHead *arg0);
 extern "C" void func_000DBBC4(DL *l, s32 x);
@@ -558,7 +561,7 @@ void Scene_DB708::DrawScene() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct y57048T { float a, b, c, d; };
 struct y57048U { void *p; float f; };
 extern "C" void func_001199AC(y57048T *, void *, void *);
@@ -579,7 +582,7 @@ extern "C" void func_000DB788(void *a, void *b, void *c) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB788);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Node_DB7F0 {
     Node_DB7F0 *prev;
     Node_DB7F0 *next;
@@ -733,7 +736,7 @@ void PhScene_DB934_Ops::RenderLists() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB934);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct LN_DBA64 { LN_DBA64 *next; LN_DBA64 *prev; };
 struct LH_DBA64 { LN_DBA64 *node; s32 n; };
 extern "C" void func_000DBA64(LH_DBA64 *l);
@@ -747,7 +750,7 @@ void func_000DBA64(LH_DBA64 *l) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000DBAA0(struct PafDListNode **arg0) {
     struct PafDListNode *temp_s0;
     struct PafDListNode *var_a0;
@@ -776,7 +779,7 @@ void func_000DBB08(struct Unk_func_000DBB08_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000DBB18(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -788,7 +791,7 @@ extern "C" void func_000DBB18(PafPtrArray *a) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000DBB58(struct PafDListHead *arg0);
 void func_000DBB58(struct PafDListHead *arg0) {
     struct PafDListNode *temp_v0;
@@ -816,7 +819,7 @@ void func_000DBB58(struct PafDListHead *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct DN { DN *a; DN *b; };
 struct DL { DN *head; s32 cnt; };
 
@@ -837,7 +840,7 @@ void func_000DBBC4(DL *l, s32 x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBBC4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct E_BC50 { float a[2]; };
 struct V_BC50 { E_BC50 *d; int n; int cap; };
 extern "C" void func_000DBFF0(V_BC50 *, int);
@@ -851,7 +854,7 @@ extern "C" void func_000DBC50(V_BC50 *v, E_BC50 *x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBC50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 
 extern "C" void func_000DBCCC(DL *l, s32 x);
 void func_000DBCCC(DL *l, s32 x) {
@@ -870,7 +873,7 @@ void func_000DBCCC(DL *l, s32 x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBCCC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Nd_BD58 { Nd_BD58 *prev; Nd_BD58 *next; char v[12]; };
 struct It_BD58 { Nd_BD58 *n; };
 struct Ls_BD58 { Nd_BD58 *head; int cnt; };
@@ -892,7 +895,7 @@ extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBD58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct DrawElem_DBDF4 {
     u32 unk0;
     float unk4;
@@ -954,7 +957,7 @@ extern "C" void func_000DBDF4(VecIter_DBDF4 first, VecIter_DBDF4 last) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBDF4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PushArr_DBF58 { s32 *data; s32 count; s32 capacity; };
 struct Elem_DBF58 { float a[2]; };
 
@@ -975,7 +978,7 @@ extern "C" void func_000DBF58(PushArr_DBF58 *d, const PushArr_DBF58 *o) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBF58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000DBFF0(V_BC50 *a, int n) {
     typedef E_BC50 T;
     if (a->d == 0) {

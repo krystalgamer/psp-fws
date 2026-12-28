@@ -16,7 +16,7 @@ s32 func_00078644(struct Unk_func_00078644_0 *arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00078678(char *p);
 extern "C" s32 func_00078678(char *p) {
     void *q = *(void **)(p + 0x1C);

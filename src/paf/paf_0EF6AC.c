@@ -94,7 +94,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093514);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000935D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Ev_EFB48;
 extern "C" void func_000EFB48(paf::PhScroll *, Ev_EFB48 *);
 
@@ -149,7 +149,7 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhScroll::UpdateArrows() {
     if (this->target > 0.0f) {
         this->appear->SetStyle(6, 0xD, true);
@@ -426,7 +426,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFBEC);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFF0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" extern M2C_UNK D_0016EE58;
 struct RefObj_19B2A8 {
     virtual ~RefObj_19B2A8();
@@ -667,7 +667,7 @@ void paf::PhSpin::ReleaseSpinFocus() {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0C3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhSpin::UpdateSpinState() {
     vec4 col = this->color;
     col.w *= this->metaAlpha;
@@ -1001,7 +1001,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951A4);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000F14FC(char *o, s32 a, s32 b);
 
 s32 func_000F14FC(char *o, s32 a, s32 b) {

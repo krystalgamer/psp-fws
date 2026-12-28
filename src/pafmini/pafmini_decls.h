@@ -333,7 +333,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000D1EB0 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Dim_13C80;
 #endif
 class Class_000D1EB0 : public Class_000FF5D8 {
@@ -6074,14 +6074,14 @@ extern M2C_UNK D_000D6664;
 extern M2C_UNK D_000D6F38;
 extern M2C_UNK D_000D7588;
 extern M2C_UNK D_000D75B0;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_000D75C0;
 #endif
 extern M2C_UNK D_000D7E70;
 extern M2C_UNK D_000D7F58;
 extern M2C_UNK D_000D80D8;
 extern M2C_UNK D_000D8188;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_000D8450;
 #endif
 extern M2C_UNK D_000D8678;
@@ -6093,10 +6093,10 @@ extern M2C_UNK D_000D8F40;
 extern M2C_UNK D_000D9150;
 extern M2C_UNK D_000D9490;
 extern M2C_UNK D_000D9B60;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_000DA37C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_000DA398;
 #endif
 extern M2C_UNK D_000DAC9C;
@@ -6121,7 +6121,7 @@ extern s32 D_000DE884;
 extern s32 D_000DE8A0;
 extern s32 D_000DE8A4;
 extern M2C_UNK D_000DEA0C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const u8 D_000DEB5C[];
 #endif
 extern M2C_UNK D_000DEB60;
@@ -6138,13 +6138,13 @@ extern s32 D_000E104C;
 extern s32 D_000E1090;
 extern M2C_UNK D_000E1094;
 extern s32 D_000E1100;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_000E1210;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_000E1218;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern float D_000E121C;
 #endif
 extern s32 D_000E1220;
@@ -6223,7 +6223,7 @@ extern M2C_UNK D_000E20E8;
 extern s32 D_000E2118;
 extern s32 D_000E211C;
 extern s32 D_000E2120;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_000E2124;
 #endif
 extern s32 D_000E2148;
@@ -6275,7 +6275,7 @@ extern M2C_UNK D_000FDF48;
 extern M2C_UNK D_000FDF54;
 extern M2C_UNK D_000FDF60;
 extern s32 D_000FDF6C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_000FE208;
 #endif
 extern M2C_UNK D_000FE71C;
@@ -6310,7 +6310,7 @@ extern s16 D_0010B06A;
 extern M2C_UNK D_0010B0EE;
 extern s16 D_0010B154;
 extern s16 D_0010B164;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const u8 D_0010BC9A[];
 #endif
 extern M2C_UNK D_0010CD84;
@@ -6340,11 +6340,11 @@ extern s32 D_0010F200;
 extern s32 D_0010F208;
 extern s32 D_0010F20C;
 extern s32 D_0010FA1C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0010FA54;
 #endif
 extern void *D_0010FA70;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0010FC20;
 #endif
 extern s32 D_0010FC44;
@@ -6373,7 +6373,7 @@ extern M2C_UNK D_0012A264;
 extern M2C_UNK D_0012B34C;
 extern s32 D_0012B378;
 extern M2C_UNK D_00135E2A;
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0013604E[];
 #endif
 extern s16 D_001360B6;
@@ -6391,21 +6391,21 @@ extern s16 D_001360E6;
 extern s16 D_001360EA;
 extern s16 D_001360F6;
 extern u16 D_001360FA;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00136100;
 #endif
 extern s16 D_00136106;
 extern s16 D_00136108;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_00136278;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0013627A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0013627B;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0013627C;
 #endif
 extern s16 D_00136290;
@@ -6425,24 +6425,24 @@ extern s8 D_00137FAA;
 extern s16 D_00138088;
 extern u8 D_00138093;
 extern u16 D_0013810E;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0013ABC0;
 #endif
 extern s32 D_0013ABC4;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0013ABC8;
 #endif
 extern s16 D_0013AC34;
 extern s16 D_0013AC48;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0013E6BC;
 #endif
 extern s32 D_0013E6C0;
 extern s32 D_0013E6C4;
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0013E6C8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0013E7C8;
 #endif
 extern u16 D_00144FA4;
@@ -6471,7 +6471,7 @@ extern void *pList;
 extern s32 queid;
 extern void *vram_top;
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK D_000FFAB0();
 #endif
 s32 Heap_Alloc(s32, s32, s32);
@@ -7129,7 +7129,7 @@ s32 func_0002039C(s32 arg0, struct Unk_func_0002039C_1 *arg1);
 s32 func_000203D4(s32 arg0, struct Unk_func_000203D4_1 *arg1);
 u8 func_0002040C(s32 arg0, struct Unk_func_0002040C_1 *arg1);
 s32 func_0002042C(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000205F4(s32 arg0, struct PafPngInfo *arg1, float *arg2);
 #endif
 void func_00020D28(VecHeader *arg0);
@@ -7460,14 +7460,14 @@ void func_0003F924(void);
 s32 func_0003FC2C(s32 arg0, s32 arg1);
 void func_0003FC48(void *arg0, void *arg1);
 struct PafObjVec;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0003FE8C(struct PafObjVec *);
 #endif
 void func_0003FEF8(struct Unk_func_0003FEF8_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0003FF48(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0003FF70(M2C_UNK **arg0);
 #endif
 s32 func_0003FFAC(s32 arg0, s32 arg1);
@@ -7487,7 +7487,7 @@ s32 func_00040A80(s32, s32);
 #endif
 void func_00040B40(struct Unk_func_00040B40_0 *arg0);
 s32 func_00040B4C(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00040CD0(s32 arg0, s32 arg1);
 #endif
 void func_00040D38(s32 arg0);
@@ -7502,7 +7502,7 @@ u8 func_00041264(struct PafPngStruct *arg0);
 s32 func_00041278(struct PafPngStruct *arg0);
 s32 func_0004128C(struct PafPngStruct *arg0);
 s32 func_000412A0(struct PafPngStruct *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004175C(void *arg0, float fparg0);
 #endif
 void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 *arg1);
@@ -7570,7 +7570,7 @@ int func_000451D8(void *, void *);
 void func_000452E0(struct Unk_func_000452E0_0 *arg0);
 void func_0004540C(void *);
 void func_00045A1C(struct PafPngRowInfo *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 void func_00045E3C(s32 arg0, s32 arg1, struct PafWidget80 *arg2);
 #else
@@ -7579,7 +7579,7 @@ void func_00045E3C(s32 arg0, s32 arg1, void *arg2);
 #endif
 void func_000463D4(void);
 void func_000463DC(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 void func_00046540(s32 arg0, s32 arg1, s32 arg2, struct PafWidget80 *arg3);
 #else
@@ -7669,7 +7669,7 @@ void func_0004B43C(char *p, float x);
 #else
 M2C_UNK func_0004B43C(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004B508(struct PafSTextObj *arg0, u32 arg1);
 #endif
 #if FW_VERSION == 100
@@ -7713,7 +7713,7 @@ M2C_UNK func_0004C4D8(struct PhText_4C4D8 *);
 #else
 M2C_UNK func_0004C4D8(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhText_4C5FC;
 s32 func_0004C5FC(struct PhText_4C5FC *);
 #endif
@@ -7776,10 +7776,10 @@ void func_00051570(float x);
 void func_00051570(void);
 #endif
 void func_000515A4(float arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000515BC(float fparg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 float func_000515C8(void);
 #endif
 #ifdef __cplusplus
@@ -7815,10 +7815,10 @@ s32 func_000551B8(int *, s32, bool);
 #else
 s32 func_000551B8(s32, s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00055204(int *, s32, float);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0005537C(char *, s32, s32 *);
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -7893,13 +7893,13 @@ s32 func_00057978(paf::PhWidget *arg0, s32 arg1);
 s32 func_00057978(s32 arg0, s32 arg1);
 #endif
 s32 func_000579A4(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00057B5C(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00057BA0(M2C_UNK **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00057BE4(M2C_UNK **arg0);
 #endif
 s32 func_00059090(s32 arg0);
@@ -8061,7 +8061,7 @@ void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg
 #ifdef __cplusplus
 M2C_UNK func_0005D9E4(...);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0005DA30(struct PafScrollLayout *arg0, s32 arg1, float *arg2);
 #endif
 s32 func_0005DD40(s32, s32, s32, s32);
@@ -8207,7 +8207,7 @@ s32 func_00067590(void);
 void func_00067728(M2C_UNK **arg0);
 void func_00067750(M2C_UNK **arg0);
 s32 func_0006793C(struct PafSurfInfo *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00067A64(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_00067C4C(s32 arg0, s32 arg1);
@@ -8303,10 +8303,10 @@ void func_0006B5C4(void *, float, float, float);
 #endif
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void *func_0006BC8C(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void *func_0006BCDC(struct PafIvec4 *arg0, struct PafWidgetLayout *arg1);
 #endif
 s32 func_0006BD2C(struct Unk_func_0006BD2C_0 *arg0);
@@ -8349,42 +8349,42 @@ s32 func_000706E4(void *, s32);
 void func_000706E4(void *, s32);
 #endif
 void func_000707BC(void *, float, float, float);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000708DC(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000709CC(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000709EC(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070A18(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070A44(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 #endif
 void func_00070AB4(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070AF4(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070B14(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00070B34(s32 arg0, paf::PhEvent *arg1, s32 arg2);
 #else
 void func_00070B34(s32 arg0, void *arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070BAC(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070BD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00070C04(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #ifdef __cplusplus
@@ -8423,7 +8423,7 @@ void func_00072EFC(struct Layout_72EFC *);
 #else
 void func_00072EFC(char *);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 void func_00073454(s32);
 #else
@@ -8570,14 +8570,14 @@ s32 func_000768B4(void);
 s32 func_000768C0(void);
 void func_000775C0(void *arg0, s32 arg1);
 s32 func_00077A00(struct PafWidget360 *arg0, s32 arg1, s32 *arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00077B8C(struct PafAppearE60 *arg0, float fparg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00077BAC(struct PafAppearE60 *arg0, float fparg0);
 #endif
 M2C_UNK func_00077BCC(s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00077CFC(s32);
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -8593,7 +8593,7 @@ s32 func_00077FE0(s32, s32, s32, float);
 #else
 s32 func_00077FE0(s32, s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0007804C(struct PafTextAppear *arg0, s32 arg1, float fparg0);
 #endif
 s32 func_000780C0(struct Unk_func_000780C0_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -8668,7 +8668,7 @@ s32 func_00079AB0(s32, s32, s32);
 void func_0007C7D8(struct PafArrayHeader *arg0);
 M2C_UNK func_0007CDB4(s32, s32);
 s32 func_0007D970(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0007E18C(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_0007E9F8(s32);
@@ -8682,7 +8682,7 @@ s32 func_0007F134(s32, float);
 s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00081414(struct PafXmAppear *arg0, s32 arg1, float arg2);
 #endif
 s32 func_00081478(s32);
@@ -8691,10 +8691,10 @@ void func_000814CC(void *self, int which);
 #else
 M2C_UNK func_000814CC(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00082D88(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 #ifdef __cplusplus
@@ -8703,7 +8703,7 @@ void func_00082E04(paf::PhWidget *);
 void func_00082E04(void *);
 #endif
 void func_00082EBC(s32 arg0, float a, float b, float c);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00083510(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00084464(M2C_UNK, M2C_UNK);
@@ -8715,7 +8715,7 @@ s32 func_000861E4(struct PafWidgetLayout *arg0, s32 arg1);
 void func_00086344(struct PafWidgetLayout *arg0);
 s32 func_00087FF4(s32, s32);
 s32 func_00088170(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00088178(s32, s32);
 #endif
 #if FW_VERSION == 100
@@ -8822,7 +8822,7 @@ void func_0008A08C(void);
 void func_0008A21C(struct Unk_func_0008A21C_0 *arg0);
 void func_0008A244(struct Unk_func_0008A244_0 *arg0);
 void func_0008A2AC(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0008A2E8(s32 arg0, void ***arg1);
 #endif
 s32 func_0008A314(struct Unk_func_0008A314_0 *arg0);
@@ -8917,7 +8917,7 @@ void func_0008BDE4(void);
 M2C_UNK *func_0008BEEC(void);
 s32 func_0008CD8C(s32 arg0);
 void func_0008CFC0(struct PafAppearB60 *, float);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0008D0B8(s32);
 #endif
 M2C_UNK func_0008D76C(M2C_UNK, M2C_UNK);
@@ -9124,7 +9124,7 @@ s32 func_0009924C(void);
 void func_0009ACD4(void);
 void func_0009AFA8(void);
 s32 func_0009B04C(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0009B76C(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
 #endif
 void func_0009C174(void);
@@ -9140,7 +9140,7 @@ s32 func_0009EA14(const struct FontParams_9EA14 *, u32 *);
 s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);
 s32 func_0009F8B8(struct Obj_9F8B8 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 u8 *func_000A05D8(struct PafFontMgr *arg0);
 #endif
 s32 func_000A0774(struct PafFontSlotBuf *arg0);
@@ -9185,7 +9185,7 @@ M2C_UNK func_000A6854(...);
 #ifdef __cplusplus
 M2C_UNK func_000A6978(...);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000A82B4(struct PafSurfaceObj *arg0);
 #endif
 void func_000A8714(void *arg0);
@@ -9570,7 +9570,7 @@ void func_000BD378(s32);
 s32 func_000BD378(s32);
 #endif
 s32 func_000BD488(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000BD65C(s32, void *);
 #endif
 void func_000BD654(s8 *arg0);
@@ -10032,7 +10032,7 @@ s32 sceCccStrlenUTF16(const u16 *str);
 s32 sceCccStrlenUTF8(const u8 *str);
 s32 sceCtrlReadBufferPositive(void *, s32);
 s32 sceCtrlSetSamplingMode(u32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK sceDisplaySetFrameBuf(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 s32 sceDisplayWaitVblankStart(void);
@@ -10126,7 +10126,7 @@ s32 sceKernelWaitSema(s32, s32, void *);
 M2C_UNK sceKernelWaitThreadEnd(s32, M2C_UNK);
 void scePaf_02A6AA18(void);
 void scePaf_04EF78CD(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void scePaf_09AC6844(void *arg0, float fparg0);
 #endif
 s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2);
@@ -10191,7 +10191,7 @@ s32 sce_paf_private_check_leak2(void);
 float sce_paf_private_cosf(float);
 float sce_paf_private_tanf(float);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 float sce_paf_private_fabsf(float fparg0);
 #endif
 #ifndef PAF_STDIO_IMPL
@@ -10331,7 +10331,7 @@ void func_00013208(void *arg0, float arg1);
 extern char D_000D1410[];
 extern s32 D_000E1ED0;
 extern M2C_UNK D_000D82D0;
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_000D7C38[];
 #endif
 extern M2C_UNK D_000D7690;
@@ -10357,13 +10357,13 @@ void func_000117E0(void *);
 #if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
 int func_0000FD3C(char *, void (*)(void *), void *, int, int, int);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00003D4C(s32 *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000F93EC(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_0003ECA4(void *);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
@@ -10386,19 +10386,19 @@ s32 func_0003635C(int, int, void *, void *);
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
 void func_0000C964(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_00104A10;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_00104A14;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000A4810(void *, s32, s32, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000A46F8(void *, void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 struct Timer_51894;
 float func_00051894(struct Timer_51894 *, float);
@@ -10406,25 +10406,25 @@ float func_00051894(struct Timer_51894 *, float);
 void func_00051894(float);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EE0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EE4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EE8;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EEC;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EF0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D7EF4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 float func_00051BF8(void *, float, float);
 #endif
 #if (FW_VERSION <= 152)
@@ -10443,19 +10443,19 @@ s32 func_00067120(void *, void *);
 #if (FW_VERSION <= 152)
 void func_00057818(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_0005A2DC(void *);
 #endif
 #if (FW_VERSION <= 152)
 void func_0005AC54(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_00105508[];
 #endif
 #if (FW_VERSION <= 152)
 void func_00067C90(void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 int func_000939B8(u8 *, int);
 #endif
 #if (FW_VERSION == 100)
@@ -10525,41 +10525,41 @@ s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
 #if FW_VERSION <= 152
 s32 func_000EC45C(u8 *, s32, u8 *, u32 *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_0001A5DC(void *, s32, s32, s32, u16 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000398D8(void *, s32, s32, s32, u8 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_0001A8B8(void *, s32, s32, s32, u8 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00039788(void *, s32, s32, s32, u32 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_0003A7E0(void *, s32, s32, s32, u8 *, u8 *, float (*)(float), float);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 float func_0003A56C(float);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 float func_0003A720(float);
 #else
 void func_0003A720(void);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000FF658;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000FF65C;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000FF660;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000FF664;
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
@@ -10571,25 +10571,25 @@ void func_0003C400(u8 *, u8 *, s32, u32 *, u32 *, s32);
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
 void func_0003C6D0(u8 *, u8 *, s32, u8 *, u8 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_000E160C;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_000E1610[13];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_000E0730[4];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_000E1668;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_000E166C[6];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000557A4(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 struct Obj3E468;
 void func_0003E468(struct Obj3E468 *);
@@ -10597,70 +10597,70 @@ void func_0003E468(struct Obj3E468 *);
 void func_0003E468(void *);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_000D7508[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000A80E4(void *, int, int, int, int, int, int);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0010F2E8;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0010F2EC;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0010ED2C;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_0010F2F8[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void sceGuDisplay(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000F7738(void *, s32, s32, s32, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_00048B70(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_000D7634[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00059F30(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 scePaf_6840D208(s32, s32, s32, s32, s32, s32, s32, s32, float, s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00049444();
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00057268(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_0003F07C(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_0003EDF4(void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern void *D_0010FA50;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_00067078(void);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0010EDE8;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0010EDEC;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000D95D4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_001067F8;
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
@@ -10669,58 +10669,58 @@ extern char D_00106B70[];
 #if (FW_VERSION < 282) && (FW_VERSION == 100)
 extern char D_00106C08[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_000D9C98[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_000D9D38[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_0004B570(char *, u32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 u32 func_0004B644(char *, u32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 u32 func_0004B6BC(void *, u32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 int func_0004C148(void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 int func_0004C310(void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DA380;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DA3C4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DA3C8;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DA3CC;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DA3D0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DAA88;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DAA8C;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const float D_000DAA90;
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
 s32 func_0009EE28(u8 *, s32 *);
 #endif
-#if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)
+#if FW_VERSION <= 152
 int sceKernelStartThread(int, int, void *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 #endif
 #if (FW_VERSION < 282) && (FW_VERSION == 100) && !defined(PAFMINI_0008A790_OWN)
@@ -10728,7 +10728,7 @@ extern u8 D_0010FC74[];
 #endif
 extern u8 D_00136BC1;
 extern u8 D_00136C63;
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136C63;
 #endif
 extern u8 D_00135E2E[];
@@ -10762,7 +10762,7 @@ extern u8 D_0013808D;
 void func_000D5554(void);
 extern s16 D_001360EE;
 extern u8 D_00136BC0[];
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136BC0[];
 #endif
 #if FW_VERSION == 100
@@ -10779,7 +10779,7 @@ s16 func_000CE3E4(s32, s16);
 extern u8 D_00136115;
 extern s16 D_00136288;
 extern u8 D_001374CC[];
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_001374CC[];
 #endif
 extern u8 D_00136324[];
@@ -10787,13 +10787,13 @@ extern u8 D_00136324[];
 extern u8 D_00136324[];
 #endif
 extern u8 D_00136BF3[];
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136BF3[];
 #endif
 extern u8 D_00136BBC[];
 extern u8 D_00136BEC[];
 extern u8 D_00136560[];
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136560[];
 #endif
 extern u8 D_00136157[];
@@ -10814,7 +10814,7 @@ extern s16 D_0013627E;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00136298;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136298;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -10823,7 +10823,7 @@ extern s16 D_0013629A;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00138083;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00138083;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -10832,7 +10832,7 @@ extern u8 D_00138084;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00138092;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00138092;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11049,13 +11049,13 @@ extern s16 D_00137FD2;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_0013ABD6;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s16 D_0013ABD6;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern s16 D_0013ABD8;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s16 D_0013ABD8;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11174,7 +11174,7 @@ extern u16 D_001360F2;
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u8 D_00136BF4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136BF4;
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11201,204 +11201,204 @@ void func_000D0BE4(void);
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 extern u16 D_000DEB9C[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 s32 func_000ED940(int, int *);
 #else
 void func_000ED940(int, int *);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00138094;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000D2AAC(s16, s16);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_001360E4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_001360E0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00138095;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_001360C4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_00136110;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s16 D_0013610A;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_00136490[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136A90[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000D5B74(void);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136361[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_001363C6[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00137D44[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00137D2F[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC46;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00137D2E;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000D9D0C(s16);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136BF2[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136BBF[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0013655F[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_001365CA;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_001360DA;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s16 D_001374E0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00136C26[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_00137EF0[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0013AD14[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC38;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC3A;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC3C;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC3E;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC40;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC42;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC44;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013AC36;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 struct Ctx_E19A4;
 void func_000E19A4(struct Ctx_E19A4 *, u16);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0014421C[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 s32 func_000E86AC(s32, u16);
 #else
 s32 func_000E86AC(s32, s32);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000E62CC();
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_00144FA2;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0013ABB8[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s16 D_0013ABD4;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000DED0C(u8 *, u8 *);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern s32 D_0013ABD0;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_000DEBE4[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0010BD1A[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013628E;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0013808A;
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern char D_00144FA8[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000E8C38(s32, char*);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 void func_000E7820(s32, s32, s32, s32, s32);
 #else
 s32 func_000E7820(s32, s32, s32, s32, s32);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000E2180();
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 struct PafImeSortSub;
 void func_000E3684(struct PafImeSortSub *, u16, u16);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 s32 func_000E6F2C(s32, u16, u16, u8 *, u8 *, u8, u8 *, u8);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern const u8 D_000DEDDC[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0010BE4C[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_0010BED0[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u8 D_0010BE14[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 extern u16 D_000DED28[];
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 u16 func_000E6B98(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 u8 func_000EA138(s32 *, s32, s32);
 #endif
 #if FW_VERSION <= 152
@@ -11439,7 +11439,7 @@ void *func_000C20F0(void *d, int c, int n);
 int sce_paf_private_fread(void *b, int sz, int n, void *fp);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION <= 152
 void func_000F3954(const char *b, int n);
 #endif
 extern u8 D_0010FA6C[];

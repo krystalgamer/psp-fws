@@ -8,7 +8,7 @@ s32 func_0016B064(struct Unk_func_0016B064_0 *arg0) {
     return (arg0->unk0 << 0x10) + (arg0->unk1 << 8) + arg0->unk2;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_0016B084(s32 arg0) {
     return (((u8 *) arg0)[0] << 0x18) + (((u8 *) arg0)[1] << 0x10) + (((u8 *) arg0)[2] << 8) + ((u8 *) arg0)[3];
 }

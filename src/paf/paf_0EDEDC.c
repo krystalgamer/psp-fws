@@ -21,7 +21,7 @@ const char *paf::PhPlane::WidgetType() {
     return (const char *) D_001A480C;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern void *D_0019BEE8[];
 }

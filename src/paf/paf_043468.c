@@ -66,7 +66,7 @@ s32 func_0004352C(struct Unk_func_0004352C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V43554 { int *d; int n; int cap; };
 extern "C" void func_00043554(V43554 *v, int n, int *val) {
     int *p = (int *) sce_paf_private_malloc2(n * 4);
@@ -88,14 +88,14 @@ extern "C" void func_00043554(V43554 *v, int n, int *val) {
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000435C8(s32 *p);
 void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct V_000437E4;
 extern "C" void func_000437E4(V_000437E4 *a, int n);
 
@@ -139,7 +139,7 @@ void Vec_43608::Resize(s32 new_size) {
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043608);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct V_36F8 { void **d; int n; int cap; };
 struct It_36F8 { void **p; It_36F8(void **q) : p(q) {} It_36F8(const It_36F8 &o) : p(o.p) {}
     int operator-(const It_36F8 &o) const { return p - o.p; }
@@ -167,7 +167,7 @@ extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 
 INCLUDE_ASM("nonmatchings/paf_043468", func_000436F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V_000437E4 { void **d; int n; int cap; };
 extern "C" void func_000437E4(V_000437E4 *a, int n) {
     typedef void *T;
@@ -199,7 +199,7 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000437E4);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00038180(struct PafState12 *arg0) {
     arg0->unk11 = 1;
     arg0->unk4 = 0;

@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -14,7 +17,7 @@ Class_000FF78C_2::~Class_000FF78C_2() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Vec2_19758 {
     s32 x, y;
 };
@@ -122,7 +125,7 @@ extern "C" int func_000198D8(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1,
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000198D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Rect_19A00 { s32 x, y, w, h; };
 struct Size_19A00 { s32 w, h; };
 extern "C" void func_000193E0(Rect_19A00 *, int);
@@ -157,7 +160,7 @@ extern "C" void func_00019A00(int a0, int a1, int a2, int a3, u8 *t0, int t1) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019A00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00019B78(int a0, int a1, int a2, int a3, int t0, int t1) {
     Rect_19A00 r;
     func_000193E0(&r, a0);
@@ -186,7 +189,7 @@ extern "C" void func_00019B78(int a0, int a1, int a2, int a3, int t0, int t1) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019B78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00019D04(int a0, int a1, int a2, int a3, u8 *t0, int t1) {
     Rect_19A00 r;
     func_000193E0(&r, a0);
@@ -223,7 +226,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013FA4);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019E94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00019FE4(int a0, int a1, int a2, int a3, u32 *t0, u32 *t1) {
     Rect_19A00 r;
     func_000193E0(&r, a0);
@@ -318,7 +321,7 @@ Class_000FF78C_3::~Class_000FF78C_3() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Dim_1A404 {
     s32 w, h;
     Dim_1A404() {}
@@ -380,7 +383,7 @@ extern const u32 D_000D1E30_hdr[2] = {0, 0};
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1E30);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Dec_1A508 { s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c); };
 
 s32 Dec_1A508::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
@@ -425,7 +428,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0001A5DC(void *a0_p, s32 a1, s32 a2, s32 a3, u16 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_19A00 r;
@@ -531,7 +534,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000398D8);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A720);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0001A8B8(void *a0_p, s32 a1, s32 a2, s32 a3, u8 *t0, s32 t1) {
     int a0 = (int)a0_p;
     Rect_19A00 r;
@@ -2602,7 +2605,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001BF2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00052E8C(void *, s32, void *, s32, s32 *);
 extern "C" void func_000376A4(s32);
 struct Decoder_1C128 {
@@ -2634,7 +2637,7 @@ extern "C" s32 func_0001C014(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C014);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0001C128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_1C128 *dec = func_0001C1F4(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {
@@ -2647,7 +2650,7 @@ extern "C" s32 func_0001C128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C128);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 void func_000376A4(s32);
 extern u8 D_000D1F40[];

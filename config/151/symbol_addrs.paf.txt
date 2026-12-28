@@ -6733,3 +6733,4 @@ _ZN16Class_00171704_7D1Ev = 0x0003DA90; // type:func
 _ZN16Class_00171704_7D0Ev = 0x0003DAA0; // type:func
 png_gamma_shift = 0x00123844; // size:0x20
 png_decompress_msg = 0x00123864; // size:0x20
+D_00138D4C = 0x0012483C;

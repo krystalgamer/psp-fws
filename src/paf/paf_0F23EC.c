@@ -31,7 +31,7 @@ s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2) {
     return var_a3;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000F2484(struct Unk_scePaf_B9BE69FD_0 *arg0, s32 arg1) {
     s32 var_a2;
     void *temp_v0;
@@ -128,7 +128,7 @@ void paf::PhText::RemoveAllAttrs() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000961D0(char *p);
 s32 func_000961D0(char *p) { s32 r = 0; void *q = *(void **)(p + 0x1E8); if (q) r = ((s32(*)(void *))func_00106E84)(q); return r; }
 #else
@@ -182,7 +182,7 @@ void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_00093514(int, float);
 extern "C" void func_00093450(int, float);
 

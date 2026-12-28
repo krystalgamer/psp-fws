@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
@@ -193,7 +196,7 @@ void Spin_E32CC::Update() {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
     register s32 m __asm__("$3"); /* stand-in */
@@ -212,7 +215,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3704);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec_89834 {
     void **data;
     u32 count;
@@ -343,7 +346,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3408);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec_89E40 {
     void **data;
     u32 count;
@@ -374,7 +377,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089E40);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct Vec_89F00 {
     void **data;
     u32 count;

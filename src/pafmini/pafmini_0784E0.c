@@ -26,7 +26,7 @@ extern "C" s32 func_00078514(char *p, u32 n) {
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078514);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A_00078548 { char pad[0x1C]; void *q; };
 extern "C" s32 func_00078548(s32 t_) { A_00078548 *t = (A_00078548 *) t_; int r = -1; if (t->q) r = ((s32 (*)(void *))func_0004B5D0)(t->q); return r; }
 #else
@@ -44,7 +44,7 @@ extern "C" s32 func_0007857C(char *p, u32 n) {
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_0007857C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A_000785B0 { char pad[0x1C]; void *q; };
 extern "C" s32 func_000785B0(s32 t_) { A_000785B0 *t = (A_000785B0 *) t_; int r = -1; if (t->q) r = ((int (*)(void *))func_0004B6BC)(t->q); return r; }
 #else
