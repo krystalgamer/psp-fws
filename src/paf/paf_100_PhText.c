@@ -1,12 +1,14 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections */
-/* cst[100]: unmerged */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -ffunction-sections */
+/* cst[100,150]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION != 150
 INCLUDE_RODATA("nonmatchings/paf_100_PhText", D_0012F860);
+#endif
 
 s32 func_000F1C74(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
@@ -26,11 +28,11 @@ const char *paf::PhText::WidgetType() {
     return (const char *) D_001A4820;
 }
 
-#if FW_VERSION != 100
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1CB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void func_001064E0(void *, s32);
 static inline paf::PhAppear *DefaultTextAppear(paf::PhAppear *a, paf::PhText *owner) {
     if (a == 0) {
@@ -48,11 +50,13 @@ paf::PhText::PhText(paf::PhWidget *parent, paf::PhAppear *appear)
     unk335 = 0;
     flags |= 0x100;
 }
-#else
+#endif
+
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct AppearF1DD0 {
     void **vt;
 };
@@ -90,7 +94,9 @@ void ObjF1DD0::Update() {
         this->dirtyVis = 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1DD0);
 #endif
 
@@ -101,7 +107,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B378);
 #endif
 
 #if FW_VERSION == 100
-
 void paf::PhText::SetSize(float x, float y, float z) {
     vec4 v;
     v.x = x;
@@ -113,21 +118,27 @@ void paf::PhText::SetSize(float x, float y, float z) {
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
 }
-#else
+#elif FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText7SetSizeEfff);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_100_PhText", _ZN3paf6PhText7SetSizeEfff);
+#endif
+
+#if FW_VERSION < 151
 void paf::PhText::SetSize(const vec4 &v) {
     *(bool *) ((u8 *) this + 0x334) = true;
     *(bool *) ((u8 *) this + 0x335) = true;
     this->paf::PhWidget::SetSize(v);
 }
-#else
+#endif
+
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText7SetSizeERK4vec4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 int paf::PhText::SetFontStyle(const PhFontStyle &st) {
     paf::PhTextImpl *p = *(paf::PhTextImpl **) ((u8 *) this + 0x1E8);
     int r = -1;
@@ -138,7 +149,9 @@ int paf::PhText::SetFontStyle(const PhFontStyle &st) {
     }
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION > 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText12SetFontStyleERKNS_11PhFontStyleE);
 #endif
 
@@ -205,20 +218,23 @@ void paf::PhText::GetFirstLine() const {
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText15SetColumnOffsetEf);
-#else
-#if FW_VERSION == 100
+#endif
+
+#if FW_VERSION < 151
 struct PhText_95D40 : public paf::PhWidget {
     void SetColumnOffset();
 };
+
 void PhText_95D40::SetColumnOffset() {
     s32 p = (s32) this->appear;
     if (p != 0) {
         ((void(*)(s32))func_00106AD4)(p);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095D40);
 #endif
+
+#if FW_VERSION > 150 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095D40);
 #endif
 
 s32 paf::PhText::GetTextLength() const {

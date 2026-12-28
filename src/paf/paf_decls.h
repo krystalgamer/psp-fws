@@ -1043,12 +1043,12 @@ public:
     void SetLocale(Locale);
 };
 }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct Dim_4426C;
 struct Img_4426C;
 #endif
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct ImgStreamObj {
     virtual void v0();
     virtual void v4();
@@ -1085,7 +1085,7 @@ struct ImgOpVector {
 class Image {
 public:
     ~Image();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
 #else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
@@ -1099,7 +1099,7 @@ public:
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     struct ImageBuffer {
         void *a;
         void *b;
@@ -1109,7 +1109,7 @@ public:
     ImageBuffer ToCLUTBuffer(bool);
     s32 ClearEdgeAlpha();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *OpenGIM(void*, unsigned int);
 #else
     static void OpenGIM(void*, unsigned int);
@@ -1119,7 +1119,7 @@ public:
     int SetSubRect(paf::ImageRect const&);
     paf::ImageExtent GetOriginalExtent() const;
     s32 Rotation90(int);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImgStreamObj *stream;
     ImgMember14 unk4;
     ImgMember14 unk18;
@@ -1132,7 +1132,7 @@ public:
     u8 unk4C[0x5C - 0x4C];
     paf::OpResizeType resizeType;
     s32 format;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImageMode mode64;
     s32 order68;
     u8 unk6C[0x74 - 0x6C];

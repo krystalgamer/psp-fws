@@ -1079,7 +1079,9 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B1BF4);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0A99B4", File_Save);
+#endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7554);
 #endif
 
@@ -1087,11 +1089,11 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7554);
 INCLUDE_ASM("nonmatchings/paf_0A99B4", File_Load);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00066EC8);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0A99B4", File_AllocLoad);
 
 s32 func_000B77C4(s32 arg0) {
@@ -1109,11 +1111,15 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B77EC);
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7878);
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7A2C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_0A99B4", D_00198728);
 
 INCLUDE_RODATA("nonmatchings/paf_0A99B4", D_0019872C);
+#endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7AE4);
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B7C18);
