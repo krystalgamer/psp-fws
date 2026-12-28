@@ -751,10 +751,20 @@ s32 func_00015A70(Unk_D_0003089C *m) {
     }
     return (*it)->labels != 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
+#elif FW_VERSION < 150
+s32 func_00015A70(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return (*it)->labels != 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -798,11 +808,14 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 static inline s32 xmbar_item_count(paf::PhXmBar *bar, s32 col) {
     if (col >= 0 && col < bar->numColumns) return (*(paf::PhXmBar **)((u32)bar->columns + (col << 2)))->unk330;
     return -1;
 }
+#endif
+
+#if FW_VERSION == 100
 static inline void advance_it(VListIter &it, s32 n) {
     for (; n > 0; n--) {
         it.node = it.node->next;
@@ -924,7 +937,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+#endif
 
+#if FW_VERSION < 150
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
     if (col < 0) {
@@ -943,17 +958,17 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
-#endif
-
 #if FW_VERSION < 201
 struct VmSubEntry {
+#if FW_VERSION == 100
     char name[0x24];
+#else
+    char name[0x18];
+#endif
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 VmBarItem *func_0000A82C(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
@@ -963,13 +978,7 @@ VmBarItem *func_0000A82C(Unk_D_0003089C *m) {
     }
     return *it;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A82C);
-#endif
-
-#if FW_VERSION == 100
 s32 func_000163A0(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return -1;
@@ -979,13 +988,7 @@ s32 func_000163A0(Unk_D_0003089C *m) {
     }
     return (*it)->unk4;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000163A0);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00016458(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return -1;
@@ -995,13 +998,7 @@ s32 func_00016458(Unk_D_0003089C *m) {
     }
     return (*it)->unk8;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016458);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00016510(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return -1;
@@ -1011,13 +1008,7 @@ s32 func_00016510(Unk_D_0003089C *m) {
     }
     return (*it)->unk14;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016510);
-#endif
-
-#if FW_VERSION == 100
 s32 func_000165C8(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
@@ -1039,12 +1030,10 @@ s32 func_000165C8(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000165C8);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C208);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
     if (m->CurList().count == 0) {
         return -1;
@@ -1063,13 +1052,7 @@ s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
     }
     return (*it)->labels[v].unk1C;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000166FC);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00016814(Unk_D_0003089C *m, s32 v) {
     if (m->CurList().count == 0) {
         return -1;
@@ -1088,13 +1071,7 @@ s32 func_00016814(Unk_D_0003089C *m, s32 v) {
     }
     return (*it)->labels[v].unk18;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016814);
-#endif
-
-#if FW_VERSION == 100
 extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
@@ -1113,13 +1090,7 @@ extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
     }
     return n;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001692C);
-#endif
-
-#if FW_VERSION == 100
 VmItemLabel *func_00016A0C(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
@@ -1129,13 +1100,7 @@ VmItemLabel *func_00016A0C(Unk_D_0003089C *m) {
     }
     return (*it)->labels;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016A0C);
-#endif
-
-#if FW_VERSION == 100
 extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
         return 0;
@@ -1145,10 +1110,6 @@ extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
     }
     return (*it)->unk10;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016AC4);
 #endif
 
 #if FW_VERSION == 100
@@ -1277,78 +1238,12 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B520);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B9D4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BE88);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CA50);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB1C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB64);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000163A0);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016458);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016510);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000165C8);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CEFC);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000166FC);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016814);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001692C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016A0C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016AC4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B058);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C8);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D5E0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000172DC);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000174C0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D828);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D898);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D908);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D9B8);
-#endif
-
-#if FW_VERSION == 152
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BF5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
 
@@ -1356,7 +1251,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
+s32 func_00015A70(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return (*it)->labels != 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
 
@@ -1366,51 +1273,213 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
 
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CA50);
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB44);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
+extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
+    s32 ret = -1010;
+    if (col < 0) {
+        col = 0;
+    } else if (col >= 5) {
+        return -1;
+    }
+    s32 i = 0;
+    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < xmbar_item_count(m->xmbar, col); it++, i++) {
+        if (((s32 *)(*it))[0] == key) {
+            ret = i;
+            break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB1C);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB64);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000163A0);
+s32 func_000163A0(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (*it)->unk4;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016458);
+s32 func_00016458(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (*it)->unk8;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016510);
+s32 func_00016510(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (*it)->unk14;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000165C8);
+s32 func_000165C8(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmItemLabel *p = (*it)->labels;
+    if (p == 0) {
+        return 0;
+    }
+    s32 n = 0;
+    while (p->name[0] != 0) {
+        p++;
+        n++;
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CEFC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000166FC);
+s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmItemLabel *p = (*it)->labels;
+    if (p == 0) {
+        return -1;
+    }
+    for (s32 i = 0; i <= v; i++) {
+        if (p[i].unk1C == -1) {
+            return -1;
+        }
+    }
+    return (*it)->labels[v].unk1C;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016814);
+s32 func_00016814(Unk_D_0003089C *m, s32 v) {
+    if (m->CurList().count == 0) {
+        return -1;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmItemLabel *p = (*it)->labels;
+    if (p == 0) {
+        return -1;
+    }
+    for (s32 i = 0; i <= v; i++) {
+        if (p[i].unk1C == -1) {
+            return -1;
+        }
+    }
+    return (*it)->labels[v].unk18;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001692C);
+extern "C" s32 func_0001692C(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    VmSubEntry *p = (VmSubEntry *)(*it)->unk10;
+    if (p == 0) {
+        return 0;
+    }
+    s32 n = 0;
+    while (p->name[0] != 0) {
+        p++;
+        n++;
+    }
+    return n;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016A0C);
+VmItemLabel *func_00016A0C(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (*it)->labels;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016AC4);
+extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
+    if (m->CurList().count == 0) {
+        return 0;
+    }
+    VListIter it = m->CurList().begin();
+    for (s32 i = 0; it != m->CurList().end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    return (*it)->unk10;
+}
 
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B058);
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C8);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D5E0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000172DC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000174C0);
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
+    paf::PhXmBar *bar = m->xmbar;
+    if (bar == 0) {
+        return;
+    }
+    if (bar->numColumns < col) {
+        return;
+    }
+    s32 n = col >= 0 && col < bar->numColumns ? (*(paf::PhXmBar **) ((u8 *) bar->columns + (col << 2)))->unk330 : -1;
+    if (n < idx) {
+        return;
+    }
+    if (idx < 0) {
+        return;
+    }
+    VListIter it = m->lists[col].begin();
+    s32 i = 0;
+    while (it != m->lists[col].end() && i < idx) {
+        i++;
+        it++;
+    }
+    m->lists[col].Insert(it, item);
+    m->xmbar->InsertItem(col, i);
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D828);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D898);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D908);
 
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D9B8);
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB58);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
