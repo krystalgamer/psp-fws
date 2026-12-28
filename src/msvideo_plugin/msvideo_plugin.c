@@ -940,11 +940,11 @@ extern "C" void func_00000C38(s32 a0, s32 a1, void (*a2)(void)) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C38);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000D3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00000C18(void) {
     MsvPageCtl *o = D_00065E04;
     MsvPageCtl *s;
@@ -968,9 +968,7 @@ extern "C" void func_00000C18(void) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00000CF4(void) {
     s32 var_v0;
 
@@ -1504,7 +1502,7 @@ void func_00001328(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001328);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001370(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_000496A4;
     if (p != 0) {
@@ -1513,7 +1511,7 @@ void func_00001370(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001370);
 #endif
 
@@ -1589,7 +1587,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004818);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004820);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000148C(void) {
     if (D_000496A4 == 0) {
 
@@ -1599,7 +1597,7 @@ void func_0000148C(void) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || (FW_VERSION >= 201 && FW_VERSION < 300)
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000148C);
 #endif
 
@@ -1637,9 +1635,7 @@ extern "C" void func_0000AE30(s32, bool);
             } \
         } \
     } while (0)
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000014C0(bool a0) {
     CLOSE_OBJ2A4(D_00065E04);
     CLOSE_OBJ2A4(D_00065E00);
@@ -1652,13 +1648,11 @@ extern "C" void func_000014C0(bool a0) {
         func_0000AE30(D_000496A4, a0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 #undef CLOSE_OBJ2A4
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000014C0);
 #endif
 
@@ -1681,12 +1675,6 @@ extern "C" void func_00001A2C(s32 a0) {
         o->v1C();
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000148C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000014C0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[100]: -Os */
+/* cflags[100,103,150]: -Os */
 
 
 #include "common.h"
@@ -10,7 +10,7 @@
 extern const char D_00049288[] = "nnnMNV01";
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00040D1C(void *owner, const char *name) {
     s32 r = 0;
     if (name != NULL) {
