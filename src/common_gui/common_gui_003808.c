@@ -1,9 +1,10 @@
 /* lang: c++ */
 /* cflags: -O2 */
+/* cflags[100,102,103,150,152]: -O2 */
 #include "common.h"
 #include "common_gui_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int vsh::Infobar_IsOpened() {
     paf::View *v = paf::View::Find((const char *) &D_00003314);
     if (__builtin_expect(v != 0, 1)) {
@@ -18,7 +19,9 @@ void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<p
     r->ptr = o->ptr;
     r->AddRef();
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00003878(CgObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     obj->unk18 = arg4;
     obj->unk4 = arg1;
@@ -36,9 +39,7 @@ void func_00003894(CgObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     obj->unk14 = arg3;
     obj->unk8 = 0;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_000038B0(CgPageSwitch *p) {
     if (p->view == 0) {
         return;
