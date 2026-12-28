@@ -252,12 +252,22 @@ void func_000035AC(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
 {
     s32 data = e->unkC;
     s32 id = e->unk10;
     sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+#if FW_VERSION >= 150
+    if (!(u8) w->KillTimerCB(id + 0x10000000)) {
+        func_00002A60(w, func_000029F0, (void *) data);
+    } else if (D_0001167C > 0) {
+        func_00002A60(w, func_000029F0, (void *) data);
+    } else {
+        D_00012A98 = 0;
+        w->SetTimeout(data + 0x10000000, 500.0f, func_00002800, 0);
+    }
+#else
     if (!(u8) w->KillTimerCB(id + 0x10000000)) {
         func_00002A60(w, func_000029F0, (void *) data);
     } else {
@@ -267,6 +277,7 @@ void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
         w->SetTimeout(data + 0x10000000, 500.0f, func_00002434, 0);
 #endif
     }
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035B4);
@@ -342,7 +353,15 @@ void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003460);
+extern "C" void func_00003460(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80) && D_000115B0.unk08 > 0 && func_00002B38() == 0 && D_00011680 != 0) {
+        D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        D_000116A4 = 0;
+        InputDevice_PspPad_Lock();
+        w->SetInterval(2, 100.0f, func_00002640, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
