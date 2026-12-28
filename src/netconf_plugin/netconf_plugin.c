@@ -3231,7 +3231,7 @@ s32 func_0000354C(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000354C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000035F0(void)
 {
     s32 ret = 0;
@@ -4353,7 +4353,7 @@ s32 func_00001C24(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_00001C7C(void)
 {
     s32 ret = 0;
@@ -4369,7 +4369,7 @@ s32 func_00001C7C(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C7C);
 #endif
 
@@ -4383,9 +4383,7 @@ s32 func_00001CD0(s32 index)
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00001CFC(void)
 {
     s32 ret = sceNetApctlDisconnect();
@@ -4394,13 +4392,7 @@ s32 func_00001CFC(void)
         D_000204C8 = 0;
     }
     return ret;}
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001CFC);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00001D28(void)
 {
     s32 ret = sceNetApctlScan();
@@ -4409,13 +4401,7 @@ s32 func_00001D28(void)
         D_000204C8 = 0;
     }
     return ret;}
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001D28);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00001D54(void)
 {
     s32 state;
@@ -5421,8 +5407,11 @@ static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-// symbol: func_000027EC
 
+
+
+
+// symbol: func_000027EC
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
@@ -10917,8 +10906,6 @@ s32 func_0001905C(struct Unk_func_0001905C_0 *arg0) {
     arg0->unk4 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
-
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -10938,11 +10925,11 @@ s32 func_0000E630(NcVec *arg0) {
     arg0->unk4 = temp_v0;
     return (temp_v0 == 0) ? 0 : 2;
 }
-
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019130);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000191A0);

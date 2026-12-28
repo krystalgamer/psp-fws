@@ -22,3 +22,7 @@ func_000184DC = func_0000D1A8;
 func_000071D4 = func_000060CC;
 _ZN3vsh20FormatFileSizeStringEPwij = _ZN3vsh17FormatFreeSize_KBEPwij;
 func_00011DB0 = func_0000FD5C;
+func_000005C0 = func_000005BC;
+D_0001A9A8 = D_0001DED0;
+sceIoClose = sceSystemFileFree;
+sceVshCommonUtil_C403411C = vshRegSysconfInitRegistry;

@@ -36,7 +36,7 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
     if (n == 0) {
         u32 len = s->len;
@@ -57,7 +57,7 @@ s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011334);
 #endif
 

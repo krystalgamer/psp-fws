@@ -47,7 +47,7 @@ s32 func_0004B0A4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0004B0AC(u32 arg0, u32 arg1, u8 *out) {
     u8 v = arg0;
     s32 r = func_0004B098(arg1 & 0xFFFF);

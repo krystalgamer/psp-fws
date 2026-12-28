@@ -149,45 +149,15 @@ void func_0000CFC4(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D028);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F968);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D028);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F968);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D028);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F968);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D028);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F968);
-#endif
-
-#if FW_VERSION == 100
-Class_000226B8::Class_000226B8() {
-    unk4.Clear();
-}
 #endif
 
 #if FW_VERSION < 201
+Class_000226B8::Class_000226B8() {
+    unk4.Clear();
+}
+
 Class_000226B8::~Class_000226B8() {
     void *temp_s0;
 
@@ -197,7 +167,7 @@ Class_000226B8::~Class_000226B8() {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FA70);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
@@ -209,55 +179,13 @@ Class_000226A0::Class_000226A0(s32 arg1) {
 
 Class_000226A0::~Class_000226A0() {
 }
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FBF8);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FA70);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
-
-Class_000226A0::Class_000226A0(s32 arg1) {
-    this->unk4 = arg1;
-    func_0000FBF8((SuStateObj *)((s32) this));
-}
-
-Class_000226A0::~Class_000226A0() {
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FBF8);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FA70);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
-
-Class_000226A0::Class_000226A0(s32 arg1) {
-    this->unk4 = arg1;
-    func_0000FBF8((SuStateObj *)((s32) this));
-}
-
-Class_000226A0::~Class_000226A0() {
-}
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FBF8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FA70);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
-
-Class_000226A0::Class_000226A0(s32 arg1) {
-    this->unk4 = arg1;
-    func_0000FBF8((SuStateObj *)((s32) this));
-}
-
-Class_000226A0::~Class_000226A0() {
-}
-
 s32 func_0000FBF8(SuStateObj *arg0) {
     arg0->unk08 = -1;
     arg0->unk0C = 0;

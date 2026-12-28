@@ -168,9 +168,7 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     this->f28 = (s32) ptr->ts;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 extern const u32 D_00060CE0[2] = { 0, 0 };
 #endif
 
@@ -307,7 +305,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D70);
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D88);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION <= 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DB0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DD4);
@@ -393,9 +391,7 @@ extern char D_00060DB0[];
 extern char D_00060DD4[];
 extern char D_00060DF8[];
 extern char D_00060E20[];
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_00060EB8::Class_00060EB8()
     : unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),
@@ -406,9 +402,7 @@ Class_00060EB8::Class_00060EB8()
       unk150(0), unk154(-1) {
     s32 unused[2];
 }
-#endif
 
-#if FW_VERSION < 201
 extern char D_00060E48[];
 extern u16 D_00061CBE, D_00061CC4, D_00061CC8, D_00061CCA, D_00061CCC, D_00061CD0;
 extern "C" void func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
@@ -447,13 +441,7 @@ Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000526A0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052784);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION <= 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);

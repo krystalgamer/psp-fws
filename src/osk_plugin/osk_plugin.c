@@ -346,7 +346,7 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011720);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011730);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000025C(paf::View *view)
 {
     SceUtilityOskParams *param;

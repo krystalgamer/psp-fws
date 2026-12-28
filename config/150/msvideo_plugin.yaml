@@ -110,6 +110,8 @@ segments:
       - [0x37F98, c, msvideo_plugin_042460]
       - [0x42C34, c, msvideo_plugin_100_4F3E4]
       - [0x4400C, c, msvideo_plugin_0567A0]
+      - [0x443F0, c, msvideo_plugin_040D1C]
+      - [0x44440, asm, msvideo_plugin_150_after_msvideo_plugin_040D1C]
       - [0x45228, c, msvideo_plugin_05B564]
       - [0x46C9C, c, msvideo_plugin_05D5C4]
       - [0x46D20, asm, msvideo_plugin_150_after_msvideo_plugin_05D5C4]
@@ -147,6 +149,8 @@ segments:
       - [0x4C778, .rodata, msvideo_plugin_030680]
       - [0x4C790, .rodata, msvideo_plugin_0310BC]
       - [0x4C868, .rodata, msvideo_plugin_0567A0]
+      - [0x4CAA8, .rodata, msvideo_plugin_040D1C]
+      - [0x4CAB4, rodata, msvideo_plugin_150_after_msvideo_plugin_040D1C_rodata]
       - [0x4CB04, .rodata, msvideo_plugin_05B564]
       - { start: 0x4CBFC, type: prxpad, order: .rodata }
   - name: msvideo_plugin_seg1

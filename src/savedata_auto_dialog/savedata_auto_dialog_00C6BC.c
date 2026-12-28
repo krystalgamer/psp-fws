@@ -1505,7 +1505,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F0B0);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F198);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 Class_00020098::Class_00020098() : unk18(0) {
     func_0000F678((SuJobCtx *)this, 0, 0);
     unk4 = -1;
@@ -1516,19 +1516,7 @@ Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     this->owner = owner;
     func_0000F678((SuJobCtx *)this, owner, arg2);
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F288);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F2E4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F340);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F3B8);
-#endif
-
-#if FW_VERSION < 150
 Class_00020098::~Class_00020098() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
         UnkPolyObj *p = (UnkPolyObj *) *it;

@@ -73,11 +73,11 @@ s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BD50);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -150,45 +150,15 @@ void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader 
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 Class_000252A0::Class_000252A0() {
     unk4.Clear();
 }
-#endif
 
-#if FW_VERSION < 201
 Class_000252A0::~Class_000252A0() {
     void *temp_s0;
 
@@ -239,16 +209,10 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
 #endif

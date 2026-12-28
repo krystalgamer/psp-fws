@@ -160,29 +160,15 @@ void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C378);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C3DC);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C41C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C378);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C3DC);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C41C);
-#endif
-
-#if FW_VERSION == 100
-Class_0001FFD8::Class_0001FFD8() {
-    unk4.Clear();
-}
 #endif
 
 #if FW_VERSION < 150
+Class_0001FFD8::Class_0001FFD8() {
+    unk4.Clear();
+}
+
 Class_0001FFD8::~Class_0001FFD8() {
     void *temp_s0;
 
@@ -237,7 +223,7 @@ extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C5D0);
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
@@ -247,21 +233,13 @@ Class_0001FFC8::Class_0001FFC8(s32 arg1) {
 
 Class_0001FFC8::~Class_0001FFC8() {
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C6AC);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C5D0);
-
-Class_0001FFC8::Class_0001FFC8(s32 arg1) {
-    this->unk4 = arg1;
-    func_0000C6AC((SuStateObj *)((s32) this));
-}
-
-Class_0001FFC8::~Class_0001FFC8() {
-}
-
 s32 func_0000C6AC(SuStateObj *arg0) {
     arg0->unk08 = -1;
     arg0->unk0C = 0;

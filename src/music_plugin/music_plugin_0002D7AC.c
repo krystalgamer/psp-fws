@@ -1096,9 +1096,7 @@ extern char D_0005E27C[];
 extern char D_0005E1A8[];
 extern char D_0005E1B4[];
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 extern "C" s32 func_0002F550(s32 arg0) {
     s32 tmp0;
     s32 msg;
@@ -1117,13 +1115,7 @@ extern "C" s32 func_0002F550(s32 arg0) {
     }
     func_000201D0();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F550);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002F660(void) {
     func_0002F550(0);
     return 0;
@@ -1222,9 +1214,7 @@ void func_00029C78(void);
 void func_00029D90(void);
 s32 func_000268E4(s32, s32, s32, s32);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002F904(void) {
     s32 bits[4];
     func_00029C78();
@@ -1238,13 +1228,7 @@ extern "C" s32 func_0002F904(void) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F904);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E27C);
 
 extern char D_0005E2B4[];
@@ -1252,9 +1236,7 @@ extern const char D_0005E2D0[];
 extern const char D_0005E2D8[];
 extern const char D_0005E2F8[];
 extern "C" s32 func_0002FB30(void);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 s32 func_0002F9C0(void) {
     s32 state = func_0002FB30();
     while (state != 1) {
@@ -1270,13 +1252,7 @@ s32 func_0002F9C0(void) {
     }
     func_000201D0();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F9C0);
-#endif
-
-#if FW_VERSION < 201
 void func_0002FABC(s32 arg0) {
     func_0002F9C0();
 }
@@ -1306,9 +1282,7 @@ extern s32 D_000617F4;
 void func_00024D58(void *, s32, const char *, const char *);
 s32 func_00026E68(void);
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 extern "C" s32 func_0002FB30(void) {
     func_00026E68();
     if (func_000204EC(D_000617F4, 0x10) != 0) {
@@ -1316,13 +1290,7 @@ extern "C" s32 func_0002FB30(void) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FB30);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
     func_00026A6C((struct Obj26A6C *)(arg0), 0);
@@ -1356,7 +1324,7 @@ s32 func_00026B20(s32, s32 *, s32 *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_0002FBCC(s32 arg0) {
     s32 msg0;
     s32 msg1;
@@ -1378,7 +1346,7 @@ extern "C" s32 func_0002FBCC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FBCC);
 #endif
 
@@ -1391,9 +1359,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E348);
 
 extern M2C_UNK D_0005E328;
 extern "C" s32 func_000266EC(s32, s32, s32, s32, void *);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
     s32 r = 2;
     void *p;
@@ -1416,13 +1382,7 @@ extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FCE0);
-#endif
-
-#if FW_VERSION < 201
 extern "C" {
 s32 func_00021F3C(s32, u8 *);
 s32 func_0002310C(void *, s32, s32, s32 *);
@@ -1934,6 +1894,9 @@ extern s32 D_00063068;
 extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
 
 
+
+
+
 /* Fill the current 0x400-sample output buffer from the queue; returns whether more data is queued. */
 extern "C" s32 func_00030B04(void) {
     s32 more = 0;
@@ -2042,13 +2005,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030DE4);
 s32 func_00030E44(void) {
     return 0x0A1FAFFB;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030E50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030EB0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005E500_2::Class_0005E500_2() {
     unk5C = 0;
     unk60 = 0;

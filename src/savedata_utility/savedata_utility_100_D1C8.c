@@ -231,7 +231,13 @@ fail_calc:
         return err;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009324);
+#endif
+
+#if FW_VERSION < 150
 Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
     unk8 = arg1;
     unk4 = 0;
@@ -248,17 +254,9 @@ Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009324);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093C8);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000088CC);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000088CC);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A184);
 #endif
 
