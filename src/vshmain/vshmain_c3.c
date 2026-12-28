@@ -716,7 +716,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00013BE8(void **arg0) {
     VshMainObj *temp_a0;
 
@@ -725,71 +725,26 @@ void func_00013BE8(void **arg0) {
         temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
     }
 }
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D9BC);
 #endif
 
-#if FW_VERSION == 151
-void func_00013BE8(void **arg0) {
-    VshMainObj *temp_a0;
-
-    temp_a0 = (VshMainObj *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D9BC);
-#endif
-
-#if FW_VERSION == 150
-void func_00013BE8(void **arg0) {
-    VshMainObj *temp_a0;
-
-    temp_a0 = (VshMainObj *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D9BC);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00011194(void **arg0) {
     VshMainObj *temp_a0;
 
     temp_a0 = (VshMainObj *)(*arg0);
     if (temp_a0 != NULL) {
         temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D9BC);
-#endif
-
-#if FW_VERSION == 102
-void func_00011194(void **arg0) {
-    VshMainObj *temp_a0;
-
-    temp_a0 = (VshMainObj *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D9BC);
-#endif
-
-#if FW_VERSION == 100
-template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
-    if (this->ptr != 0) {
-        this->ptr->AddRef();
     }
 }
 #endif
 
 #if FW_VERSION < 201
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
+
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->AddRef();

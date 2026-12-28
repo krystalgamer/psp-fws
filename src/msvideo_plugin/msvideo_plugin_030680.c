@@ -2,7 +2,7 @@
 
 /* compiler[280-352]: 1.9.2 */
 /* cflags[100]: -O2 */
-/* cflags[103]: -Os */
+/* cflags[103]: -O2 */
 
 
 #include "common.h"

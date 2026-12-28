@@ -26,3 +26,5 @@ _ZTV16Class_00025020_4 = 0x00025018;
 PhSub = func_0000394C;
 _ZN14Class_00024FA87CleanupEv = func_00005100;
 PRX_ZERO_W = 0;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98;
+_ZN9Self13D8C11SetDateTimeE4Quadi = func_00024004;

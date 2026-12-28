@@ -1,6 +1,10 @@
+/* cflags[152]: -O2 -ffunction-sections */
+/* cflags[150]: -O2 -ffunction-sections */
+/* cflags[103]: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cflags: -O2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
 

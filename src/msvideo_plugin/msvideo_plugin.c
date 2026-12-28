@@ -77,7 +77,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 280)
 void func_0000015C(int a, int b) {
     int p = D_00065DE4;
     if (p) {
@@ -86,7 +86,7 @@ void func_0000015C(int a, int b) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION >= 300
+#if FW_VERSION == 152 || FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000015C);
 #endif
 
@@ -472,7 +472,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001568);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000015D8);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 280)
 void func_0000019C(int a, int b) {
     int p = D_00065DE4;
     if (p) {
@@ -481,7 +481,7 @@ void func_0000019C(int a, int b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000019C);
 #endif
 

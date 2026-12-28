@@ -1,3 +1,6 @@
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
@@ -63,21 +66,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C68);
 
 #if FW_VERSION < 201
 extern "C" const s32 D_00047504[4];
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00016218(void **a0, s32 a1) {
     s32 v[4];
     v[0] = D_00047504[0]; v[1] = D_00047504[1]; v[2] = D_00047504[2]; v[3] = D_00047504[3];
     return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00016218);
-#endif
-
-#if FW_VERSION < 201
 struct VObj11D88 {
     virtual void v00();
     virtual void v04();

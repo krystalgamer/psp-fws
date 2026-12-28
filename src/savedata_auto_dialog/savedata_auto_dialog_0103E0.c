@@ -122,7 +122,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010650);
 #if FW_VERSION == 100
 Class_00020138::Class_00020138() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
 }
+#endif
 
+#if FW_VERSION < 150
 Class_00020138::~Class_00020138() {
     Release();
     delete unk28;
@@ -131,25 +133,7 @@ Class_00020138::~Class_00020138() {
     unk1C->mC();
     delete unk1C;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D0Ev);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", _ZN14Class_00020138D0Ev);
-#endif
-
-#if FW_VERSION < 150
 void func_00010930(SuStateObj *arg0, paf::PhHandler * arg1, s32 arg2) {
     s32 temp_v0;
 
@@ -315,7 +299,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_000200D0);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
+#endif
 
+#if FW_VERSION < 103
 void func_00010CCC(s32 *o, s32 arg1) {
 
     o[1] = arg1;
@@ -333,7 +319,7 @@ void func_00010CCC(s32 *o, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010CCC);
 #endif
 

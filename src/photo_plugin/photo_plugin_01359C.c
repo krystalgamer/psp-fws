@@ -1,3 +1,5 @@
+/* cflags[152]: -O2 -ffunction-sections */
+/* cflags[150]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
@@ -1861,7 +1863,9 @@ void Self13D8C::SetDateTime(Quad q, s32 dir) {
         sMin->ChangeSelected(dt[4], dir);
     }
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_00024208(void *ret, Quad a, Quad b) {
 #if FW_VERSION == 100
     ((Self13D8C *)ret)->SetDateTime(b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
@@ -1871,7 +1875,7 @@ void func_00024208(void *ret, Quad a, Quad b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024208);
 #endif
 

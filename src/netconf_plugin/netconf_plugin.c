@@ -5246,7 +5246,7 @@ void func_00004DA0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004D58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 VMapVal &VMap::Get(const Str_000032BC &key) {
     VMapIter it = Find(key);
 
@@ -5258,7 +5258,7 @@ VMapVal &VMap::Get(const Str_000032BC &key) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002390);
 #endif
 
@@ -5297,13 +5297,13 @@ VStr &VStr::operator=(const VStr &o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void VMap::Destroy() {
     Clear();
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000252C);
 #endif
 
@@ -5311,13 +5311,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000252C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004F24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 VMapIter VMap::Find(const Str_000032BC &key) {
     return VMapIter(FindNode(key));
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 282
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004FA8);
 #endif
 
@@ -5394,7 +5394,7 @@ void VMap::Clear() {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005280);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 VMapNode *VMap::FindNode(const Str_000032BC &key) {
     VMapNode *n = this->root;
     VMapLess less;
@@ -5412,7 +5412,7 @@ VMapNode *VMap::FindNode(const Str_000032BC &key) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000271C);
 #endif
 

@@ -1,3 +1,5 @@
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
@@ -1483,8 +1485,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D1Ev)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D0Ev);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EE7C);
 #endif
 
 #if FW_VERSION == 102
@@ -1505,8 +1505,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D1Ev)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D0Ev);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EE7C);
 #endif
 
 #if FW_VERSION == 100
@@ -1527,7 +1525,9 @@ Class_000200B8_2::~Class_000200B8_2() {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020008);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
+#endif
 
+#if FW_VERSION < 150
 void Class_000200B8_2::LoadTexture() {
     paf::SurfaceRCPtr<Rc_00003B4C> *d = (paf::SurfaceRCPtr<Rc_00003B4C> *) &tex;
     *(s32 *)((char *)this + 0x18) = 0;
@@ -1535,9 +1535,7 @@ void Class_000200B8_2::LoadTexture() {
     paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
     d->operator=(*(Rc_00003B4C **)&t);
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000EF10(SuStateObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
@@ -1700,7 +1698,9 @@ Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     this->owner = owner;
     func_0000F678((SuJobCtx *)this, owner, arg2);
 }
+#endif
 
+#if FW_VERSION < 150
 Class_00020098::~Class_00020098() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
         UnkPolyObj *p = (UnkPolyObj *) *it;
@@ -1715,25 +1715,7 @@ Class_00020098::~Class_00020098() {
     unk44 = 0;
     list.Clear();
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
-#endif
-
-#if FW_VERSION < 150
 void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk38 = arg1;
     arg0->unk3C = arg2;
@@ -2121,7 +2103,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010A54);
 /* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {
     s32 idx = -1;
@@ -2138,8 +2122,6 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FECC);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010D5C);
 #endif
 

@@ -16,9 +16,7 @@ struct Edts42460 {
     u32 tbl;
     s32 Method_42460(s32 idx, u32 *vals, u32 mode);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Edts42460::Method_42460(s32 idx, u32 *vals, u32 mode) {
     Edts42460 *self = this;
     if (self == NULL) {
@@ -59,7 +57,7 @@ s32 Edts42460::Method_42460(s32 idx, u32 *vals, u32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042460);
 #endif
 
@@ -2511,9 +2509,7 @@ struct Usmt46090 {
 };
 
 /* reads the user metadata box: the text list (MTDF) and the data list (MTDT) */
-#endif
 
-#if FW_VERSION == 100
 s32 Usmt46090::Method_46090(u32 rem, Stream45D44 *st) {
     u8 text[0x20];
     u32 size;
@@ -2662,7 +2658,7 @@ s32 Usmt46090::Method_46090(u32 rem, Stream45D44 *st) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046090);
 #endif
 
@@ -3906,9 +3902,7 @@ struct Stream4878C {
     s32 fd;
     u32 err;
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Top4878C::ParseTopFlags(s32 flags_in, Stream4878C *st) {
     Top4878C *self = this;
     u32 flags = (u32) flags_in;
@@ -4034,7 +4028,7 @@ s32 Top4878C::ParseTopFlags(s32 flags_in, Stream4878C *st) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004878C);
 #endif
 
@@ -4981,7 +4975,7 @@ extern "C" s32 func_00040B3C(void *, u32, u32 *);
 extern "C" s32 func_00040898(void *, void *, u32, SampleInfo3BB74 *, u32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
     SampleInfo3BB74 fragSample;
     u32 endChunkVal[4];
@@ -5096,7 +5090,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003BB74);
 #endif
 
@@ -5289,7 +5283,7 @@ s32 Track4A75C::AdvanceChunks(s32 count_raw) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Stbl498A4::Method_4AB74(u32 idx, s32 a2, s32 a3) {
     Sub108_498A4 *o = f108;
     s32 sp0, sp4;
@@ -5302,7 +5296,7 @@ s32 Stbl498A4::Method_4AB74(u32 idx, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AB74);
 #endif
 
@@ -5390,7 +5384,7 @@ s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *ou
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AC04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Stbl498A4::Method_4AF50(u32 idx, s32 a2, s32 a3) {
     Sub108_498A4 *o = f108;
     s32 sp0, sp4;
@@ -5403,11 +5397,11 @@ s32 Stbl498A4::Method_4AF50(u32 idx, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AF50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
     Sub108_498A4 *o = f108;
     u32 sp0;
@@ -5418,7 +5412,7 @@ s32 Stbl498A4::Method_4AFE0(u32 idx, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004AFE0);
 #endif
 
@@ -5654,7 +5648,7 @@ s32 func_0004B670(TableCursor *ctts, u32 row, u32 col) {
 extern "C" s32 func_0004B6A8(void *arg0, s32 a1, s32 a2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_0004B6A8(MsvAtom21C *arg0, s32 a1, s32 a2) {
     s32 sp0;
     if (arg0 == NULL || arg0->unkD8 == 0) return -1;
@@ -5664,7 +5658,7 @@ s32 func_0004B6A8(MsvAtom21C *arg0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B6A8);
 #endif
 

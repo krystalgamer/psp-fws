@@ -430,9 +430,7 @@ struct Obj_00049100 {
     void Method_34268();
     void Method_3432C();
 };
-#endif
 
-#if FW_VERSION == 100
 void Obj_00049100::Method_34268() {
     this->vt = &D_00049100;
     this->m40.Cx_00064AD8::~Cx_00064AD8();
@@ -451,7 +449,7 @@ void Obj_00049100::Method_3432C() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034268);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0003432C);

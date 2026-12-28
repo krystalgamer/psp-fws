@@ -64,9 +64,7 @@ extern "C" s32 func_00012CCC(void *arg0, const char *arg1, void *arg2) {
     }
     return 0x8008300C;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000935C(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -75,13 +73,7 @@ s32 func_0000935C(const char *a, const char *b, s32 len) {
     sce_paf_private_sprintf(buf, "%s/", a);
     return func_000094B4(buf, D_000202BC, b);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000935C);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000093C0(const char *dir, char *out)
 {
     s32 len = sce_paf_private_strlen(dir);
