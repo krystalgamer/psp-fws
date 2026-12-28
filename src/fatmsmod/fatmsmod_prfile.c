@@ -3717,11 +3717,20 @@ s32 func_0000A744(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_0000A7C0(const u8 *s) {
     u8 c;
 
     c = s[0];
+#if FW_VERSION >= 150
+    if (D_0001B128 != 1) {
+        if (D_0001B128 > 0) {
+            if (D_0001B128 < 6) {
+                return 0;
+            }
+        }
+    }
+#endif
     if ((c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC) || c == 0x05) {
         c = s[1];
         if ((c >= 0x40 && c <= 0x7E) || (c >= 0x80 && c <= 0xFC)) {
@@ -3732,7 +3741,7 @@ s32 func_0000A7C0(const u8 *s) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A7C0);
 #endif
 
