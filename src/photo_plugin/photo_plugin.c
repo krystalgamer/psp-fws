@@ -84,7 +84,6 @@ void func_0000015C(paf::Module *arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00000180
-
 extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     PhotoMode *t;
 
@@ -837,7 +836,9 @@ void func_00000EBC(paf::PhHandler *arg0) {
 /* the wide string's dtor (VWStrC is Str_000038CC without the allocator argument) */
 
 // symbol: func_00000EE8
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
     s32 res = D_00031B30->resource;
@@ -1512,7 +1513,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 extern const char D_0002E604[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 152
 extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000002);
@@ -1535,7 +1536,7 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00002704(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
@@ -1818,7 +1819,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EBC);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EE8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00002F10(paf::PhWidget *w) {
     paf::PhSpin *s = PHOTO_WIDGET_CAST(paf::PhSpin, w);
 
@@ -1911,7 +1912,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 
 #if FW_VERSION < 150
 // symbol: func_000033B4
-
 void func_000033B4(paf::View *v) {
     u8 b;
 
@@ -1987,13 +1987,7 @@ void func_00003264(void) {
     func_00011714();
     D_00031B30 = 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
-#endif
-
-#if FW_VERSION == 100
 /* two path strings, constructed and destroyed by this TU's static initialization (func_00003764, called by
    _GLOBAL__I/_D func_0000385C/func_0000387C from .ctors/.dtors) */
 Str_0000389C D_0002468C(D_0002EDFC);
@@ -2046,11 +2040,11 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F238);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003720);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
 #endif
 
 #if FW_VERSION >= 103
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
+
 void func_0000385C(void) {
     func_00003764(1, 0xFFFF);
 }
