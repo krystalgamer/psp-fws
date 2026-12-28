@@ -82,6 +82,7 @@
   "zz_gp_helpers": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\" : \"=r\"(old));\n    asm volatile(\"move $gp, %0\" : : \"r\"(gp));\n    return old;\n}\n/* gp read with a memory clobber: the register functions reload their counter after it */\nstatic inline u32 pspGetGpMem(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp) : : \"memory\");\n    return gp;\n}\n/* 1.50+: gp switch with a memory clobber (uOFW pspSetGp) */\nstatic inline u32 pspSetGpMem(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\" : \"=r\"(old));\n    asm volatile(\"move $gp, %0\" : : \"r\"(gp) : \"memory\");\n    return old;\n}"
  },
  "vars": {
+  "D_00000F7C": "extern const char D_00000F7C[];",
   "D_00000FD0": "extern s32 D_00000FD0;",
   "D_00000FD4": "extern s32 D_00000FD4;",
   "D_00000FD8": "extern s32 D_00000FD8;",
