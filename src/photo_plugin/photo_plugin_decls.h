@@ -814,7 +814,11 @@ public:
 };
 /* a chain of nodes (next at +0x10, each with an optional notifier at +0x14; real class unknown) */
 struct PhNotifyNode {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 unk0[0xC];
+#else
     u8 unk0[0x10];
+#endif
     PhNotifyNode *next;     /* (also the owner, for the head) */
     PhNotifier *notifier;
     u8 closed;
@@ -2344,7 +2348,11 @@ struct PhWaiter {
 };
 /* an object loaded by a job (result at +0x24, waiters at +0x3C; real class unknown) */
 struct PhLoadable {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 unk0[0x20];
+#else
     u8 unk0[0x24];
+#endif
     s32 result;                 /* +0x24 */
     u8 unk28[0x14];
     PhWaiter *waiters;          /* +0x3C */
