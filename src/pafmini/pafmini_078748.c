@@ -11,6 +11,9 @@
 #define PAFMINI_OWN_func_00049EAC
 #define PAFMINI_OWN_func_0003DEDC
 #endif
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#define PAFMINI_0008A790_OWN
+#endif
 
 #include "pafmini_decls.h"
 
@@ -5848,6 +5851,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A700);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
 
+#if FW_VERSION <= 152
+#include "pafmini_math.h"
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A790);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A854);
@@ -5993,6 +5999,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D4A4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D608);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D76C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

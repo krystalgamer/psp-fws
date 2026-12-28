@@ -8845,7 +8845,7 @@ float func_0008A954(vec4 *a, vec4 *b);
 float func_0008A954(void *a, void *b);
 #endif
 #endif
-#if defined(__cplusplus) && FW_VERSION != 100
+#if defined(__cplusplus) && FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
 M2C_UNK func_0008A9D8(...);
 #endif
 s32 func_0008AFB0(s32 arg0);
@@ -8885,7 +8885,7 @@ void func_0008B61C(s32 arg0, s32 arg1, float *arg2);
 void func_0008B600(s32 arg0);
 void func_0008B61C(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
 void *func_0008B630(void *arg0, s32 arg1, void *arg2);
 #endif
 #if FW_VERSION == 100
@@ -8895,7 +8895,7 @@ void func_0008B638(s32 arg0, s32 arg1);
 #endif
 s32 func_0008B688(struct PafTextAppear *arg0, s32 arg1);
 void func_0008B6B0(struct PafAppearPrim20 * arg0, s32 arg1);
-#if defined(__cplusplus) && FW_VERSION != 100
+#if defined(__cplusplus) && FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
 M2C_UNK func_0008B720(...);
 #endif
 void func_0008B798(struct PafTextAppear *arg0, s32 arg1);
@@ -9161,7 +9161,7 @@ s32 func_000A476C(struct PafCond *arg0);
 void func_000A47CC(struct PafCond *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(Class_000DAFE8 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 vec4 *func_000A4D30(vec4 *arg0, float fparg0);
 #else
@@ -10306,10 +10306,10 @@ void func_000CCCF0(s32, s32, void *);
 s32 func_000A41B4(s32 a);
 extern s32 cur_matrix;
 void func_000F78F0(void);
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
 void func_0008BF8C(s32, void *);
 #endif
-#if FW_VERSION != 100
+#if FW_VERSION != 100 && !defined(PAFMINI_0008A790_OWN)
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
 #endif
 struct O_96834;
@@ -11561,7 +11561,7 @@ void *func_000EA2F4(void *, u32, u32);
 extern void func_000EA2F4(void);
 #endif
 extern void func_000A49CC(void *);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAFMINI_0008A790_OWN)
 extern void *func_0008B328(void *);
 #else
 extern void func_0008B328(void);

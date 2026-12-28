@@ -398,3 +398,7 @@ func_0007EFAC = _ZN3paf8PhScroll11SetMaxValueEf;
 func_0007F070 = _ZN3paf8PhScroll16SetVisibleAmountEf;
 func_0007F134 = _ZN3paf8PhScroll8SetValueEf;
 func_00096A1C = func_0009339C;
+func_0008B410 = _ZN7Mat4Ops3MulEPKS_;
+func_0008B47C = _ZN9Mat_8B47C6MethodEf;
+func_0008B4D4 = _ZN9Mat_8B4D46MethodEf;
+func_0008B988 = _ZN10Mat4_8B9883InvERKS_;
