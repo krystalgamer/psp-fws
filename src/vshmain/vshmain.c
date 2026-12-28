@@ -1834,7 +1834,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000738);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000007EC);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000974);
+void func_00010208(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000097C);
 
