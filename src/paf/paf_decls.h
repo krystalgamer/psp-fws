@@ -5151,7 +5151,11 @@ struct PafSTextObj {
     float unk130;
     u8 pad134[0x10 + LAYOUT_150_P4];
     s32 unk144;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 pad148[0x4];
+#else
     u8 pad148[0x4 - LAYOUT_150_P4];
+#endif
     float unk14C;
     float unk150;
     float unk154;
@@ -10142,12 +10146,12 @@ M2C_UNK func_0008A69C(s32);
 void func_0008A838(s32 **arg0);
 void func_0008A860(s32 **arg0);
 s32 func_0008A898(struct PafWidgetLayout *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0008A8A8(void *arg0, s32 idx, s32 a);
 #else
 void func_0008A8A8(struct PafWidgetLayout *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 float func_0008A8E8(struct PafWidgetLayout *arg0);
 #endif
 #ifndef PAF_OWN_func_0008A928
@@ -10701,13 +10705,15 @@ s32 func_000CEC8C(s32);
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
 s32 func_000CED9C(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a);
+#else
+M2C_UNK func_000CEE18(s32);
+#endif
+#if FW_VERSION == 100
 void func_000D1098(struct PafDequeRef *d, s32 count, struct PafDequeOwner *p);
 void func_00076EC4(struct PafDequeOwner *p);
 void func_0007B020(char *elem, s32 arg1);
-#else
-M2C_UNK func_000CEE18(s32);
 #endif
 s32 func_000CEEAC(s32, s32, s32);
 void func_000CEF34(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
@@ -10720,7 +10726,7 @@ void func_000CFB7C(void *arg0, float fparg0);
 #else
 M2C_UNK func_000CFB7C(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000CFC48(struct PafSTextObj *arg0, u32 arg1);
 #endif
 #if FW_VERSION == 100
@@ -10732,7 +10738,7 @@ void func_000CFE98(void);
 s32 func_000CFEE8(void);
 void func_000CFEF8(void);
 void func_000CFFC0(struct Unk_func_000CFFC0_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhSText_D0130;
 struct WStr_D0130;
 s32 func_000CFFE0(struct PhSText_D0130 *, u32, const struct WStr_D0130 *);
@@ -10741,18 +10747,18 @@ s32 func_000CFFE0(s32, s32, s32);
 #endif
 s32 func_000D0010(s16 arg0);
 s32 func_000D0088(u8 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000D00DC(struct PhSText_D0130 *, s32);
 #else
 s32 func_000D00DC(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000D0130(struct PhSText_D0130 *, u32, u32);
 #else
 s32 func_000D0130(s32, s32);
 #endif
 s32 func_000D0238(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000D0244(struct PhSText_D0130 *, u32, u32, const struct WStr_D0130 *);
 #else
 s32 func_000D0244(s32, s32, s32, s32);
@@ -10769,13 +10775,13 @@ extern void *D_001397E4;
 M2C_UNK func_000D0648(s32);
 #endif
 void func_000D095C(u8 *arg0, u8 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhText_D0C18;
 M2C_UNK func_000D0C18(struct PhText_D0C18 *);
 #else
 M2C_UNK func_000D0C18(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhText_D0D3C;
 s32 func_000D0D3C(struct PhText_D0D3C *);
 #endif
@@ -12057,7 +12063,7 @@ void func_00106C68(struct Unk_func_00106C68_0 *arg0);
 float func_00106C98(void *arg0);
 float func_00106CB0(void *arg0);
 s32 func_00106CC8(struct Unk_func_00106CC8_0 *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00106D30(struct Unk_func_00106D30_0 *arg0, s32 arg1, s32 arg2);
 #else
 s32 func_00106D30(struct Unk_func_00106D30_0 *arg0, s32 arg1);

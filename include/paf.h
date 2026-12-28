@@ -549,11 +549,14 @@ public:
     int GetShowState(int);
     int PushBackItem(int);
     int SetShowState(int, int);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     u8 unk330;
     u8 unk331;
     u8 pad332[2];
     float unk334;
+#if FW_VERSION >= 150
+    s32 unk338_150;
+#endif
     s32 unk338;
     s32 unk33C;
     s32 unk340;
@@ -565,7 +568,11 @@ public:
     float animStart;
     float animEnd;
     u32 flags360;
+#if FW_VERSION >= 150
+    u8 pad364[0x370 - 0x368];
+#else
     u8 pad364[0x370 - 0x364];
+#endif
     vec4 color370;
     vec4 color380;
     u8 pad390[0x3B0 - 0x390];
