@@ -176,7 +176,31 @@ s32 sceSysconPowerSuspend(u32 arg0) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceSysconPowerSuspend(u32 arg0) {
+    u8 buf[4];
+    s32 isNew = 0;
+    void **ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL
+        && ((s32 (*)(void))ops[4])() == 0x534D
+        && ((s32 (*)(void))ops[6])() < 6) {
+        isNew = 1;
+    }
+    buf[0] = 0x36;
+    buf[1] = 3;
+    buf[2] = arg0;
+    buf[3] = ~(arg0 + 0x39);
+    sceKernelCpuSuspendIntr();
+    memcpy((void *)0x10000, func_00003BC4, (u32)sceKernelCpuSuspendIntr - (u32)func_00003BC4);
+    sceKernelDcacheWritebackAll();
+    sceKernelIcacheInvalidateAll();
+    ((void (*)(u8 *, s32))0x10000)(buf, isNew);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconPowerSuspend);
+#endif
 #endif
 
 #if FW_VERSION < 271
@@ -731,7 +755,23 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION < 201
+s32 sceSyscon_driver_9C4E3CA9(float *out)
+{
+    s32 val;
+    s32 ret;
+
+    ret = sceSysconGetTachyonTemp(&val);
+    if (ret < 0)
+        return ret;
+    if ((u32)val < 0x3326)
+        return 0x80250010;
+    *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
