@@ -591,7 +591,7 @@
     "func_0000FBA4": "void func_0000FBA4(void *arg0);",
     "func_0000FBB0": "void func_0000FBB0(void);",
     "func_0000FBCC": "void func_0000FBCC(void);",
-    "func_0000FBE8": "void func_0000FBE8(void);",
+    "func_0000FBE8": "#if FW_VERSION <= 152\nvoid func_0000FBE8(s32 *);\n#else\nvoid func_0000FBE8(void);\n#endif",
     "func_0000FC80": "void *func_0000FC80(void **arg0);",
     "func_0000FCB8": "s32 func_0000FCB8(void *arg0);",
     "func_0000FCF0": "s32 *func_0000FCF0(void);",

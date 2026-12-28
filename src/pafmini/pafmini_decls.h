@@ -6766,7 +6766,7 @@ void func_0000FB88(void *arg0, void *arg1);
 void func_0000FBA4(void *arg0);
 void func_0000FBB0(void *arg0);
 void func_0000FBCC(void *);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0000FBE8(s32 *);
 #else
 void func_0000FBE8(void);
