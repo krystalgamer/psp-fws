@@ -73,3 +73,4 @@ func_00015A20 = _ZN14Class_000202C8C1Ei;
 func_0000BFFC = _ZN14Class_000252A0C2Ev;
 func_00013B28 = _ZN14Class_000252A0C1Ev;
 func_00009288 = _ZN12SuEntryTable15LoadSingleEntryEiii;
+func_00015AAC = _Z13func_00015AACP11SdSaveEntryPc;

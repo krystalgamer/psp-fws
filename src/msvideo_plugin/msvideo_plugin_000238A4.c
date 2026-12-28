@@ -25,7 +25,13 @@ extern char D_00064CB8[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000238A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00023318(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_00064CE0::Class_00064CE0()
     : Class_00064400((s32) D_00064C98, (s32) D_00064C88),
       m44(D_00064CA8),
@@ -50,7 +56,9 @@ Class_00064CE0::Class_00064CE0()
     sce_paf_private_memset(m80, 0, 0x38);
     sce_paf_private_memset(mB8, 0, 0x38);
 }
+#endif
 
+#if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -281,7 +289,6 @@ s32 func_00024268(MsvWorkerC *arg0) {
 }
 
 // symbol: func_000242AC
-
 s32 MsvQueOwner_18700::Post_000242AC(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
@@ -294,7 +301,6 @@ s32 MsvQueOwner_18700::Post_000242AC(s32 a1, s32 a2, s32 a3) {
 }
 
 // symbol: func_000242E8
-
 s32 MsvQueOwner_18700::Post_000242E8(s32 a1) {
     CMsg msg;
 
@@ -354,7 +360,6 @@ s32 MsvPlayer::Method_24350(MsvInfo *info) {
 }
 
 // symbol: func_00024508
-
 VidPicture *MsvPlayer::Next() {
     AvcDetail detail;
     AvcDetail2 *detail2;
@@ -474,7 +479,7 @@ s32 MsvPlayer::SubmitItem(VidPicture *item) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 void func_000238A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00023318(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
@@ -482,7 +487,9 @@ void func_000238A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_000238C0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_000239FC);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", _ZN14Class_00064CE0D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", _ZN14Class_00064CE0D1Ev);

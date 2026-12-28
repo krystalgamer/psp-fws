@@ -1353,7 +1353,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000086F8);
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_00010888);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00006A14(const char *ifname, void *func, s32 stackSize, s32 prio, s32 a4, SceNetApctlIpParam *param) {
     struct {
         char ifname[16];
@@ -1434,7 +1434,7 @@ err_init:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 #endif
 

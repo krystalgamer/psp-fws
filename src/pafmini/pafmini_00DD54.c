@@ -559,13 +559,794 @@ void func_0000FBB0(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_DECLS
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_DECLS
+extern "C" int func_0000FD3C(int *p, int a, int b, int c, int d, bool u);
+extern "C" int func_0000FD7C(int *p, int a, int b, int c, int d);
+extern "C" void func_000108FC(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
+struct L10C00;
+extern "C" void func_00010C00(L10C00 *, void *);
+extern "C" void func_000A47CC(struct PafCond *);
+struct Item_10664 {
+    void *fn;
+    void *obj;
+    void *a1;
+    s32 unk0C;
+    u8 b10;
+    u8 b11;
+};
+struct Q_10664 { void *d; s32 size; u8 pad[0xC]; };
+struct Obj_10664 {
+    u8 pad00[8];
+    Q_10664 q08;
+    s32 state1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    s32 sem2C;
+    u8 ev30[8];
+    u8 ev38[4];
+    int PostHead(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+    int PostTail(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+};
+struct S10A6C;
+struct L10C8C;
+extern "C" void func_00010A6C(S10A6C *dst, const S10A6C *src);
+extern "C" void func_00010C8C(L10C8C *l);
+extern "C" s32 func_00010AA0(struct PSJSExecTask *);
+struct S10A38 { int a, b, c, d; unsigned char e, f; 
+    void Fn_00010A38(const S10A38 *src);
+};
+extern "C" void func_000110C0(int *p, int *n, void *v);
+extern "C" void func_00011118(int *p, int *n);
+struct Lk_112AC {
+    s32 s;
+    Lk_112AC(s32 s_) : s(s_) {}
+    ~Lk_112AC() { sceKernelResumeDispatchThread(s); }
+};
 
-#define PAF_INC_FN_5
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_5
+struct Obj_112AC : PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 node;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    s32 GetAttr2(const psjsname &name, PSJSValue *out);
+};
+
+extern "C" s32 func_0002F130(int, int);
+extern "C" PSJSValue func_000090C0(void *, s32);
+extern "C" PSJSValue func_00009268(void *, s32);
+extern u16 D_000FEDB4[];
+extern "C" void func_000117E0(paf::View *v, s32 a, s32 b, u8 f);
+extern "C" void func_000117E0(paf::View *v, s32 a, s32 b, u8 f);
+struct Lock11968 {
+    long id;
+    Lock11968() { id = sceKernelSuspendDispatchThread(); }
+    ~Lock11968() { sceKernelResumeDispatchThread(id); }
+};
+struct Obj11968 : public PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 f24;
+    s32 Method_00011968(const psjsname &name, PSJSValue *out);
+};
+extern "C" PSJSValue func_00008E78(void *, s32);
+extern "C" void func_00011A14(int *p, int *n, void *v);
+extern "C" void func_00011A4C(int *p, int *n);
+struct DispatchLock_11AC8 {
+    s32 state;
+    DispatchLock_11AC8() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_11AC8() { sceKernelResumeDispatchThread(state); }
+};
+struct View_11AC8 {
+    u8 pad00[0xF4];
+    s32 count;
+};
+struct Page_11AC8 {
+    u8 pad00[0x1C];
+    View_11AC8 *view;
+    s32 pad20;
+    void *page;
+    s32 wcount;
+};
+struct ValImpl_11AC8 {
+    s32 refcnt;
+    s32 type;
+    Page_11AC8 *ptr;
+};
+struct Val_11AC8 {
+    ValImpl_11AC8 *p;
+    static s32 Call(void *ctx, Val_11AC8 *self_v, s32 a2, s32 a3, s32 a4, void *ret_v);
+};
+extern "C" s32 func_00011D10(s32);
+struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
+struct Lock_12114 {
+    s32 s;
+    Lock_12114() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12114() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_12114 {
+    u8 pad00[0x1C];
+    s32 f1C;
+    u8 pad20[4];
+    s32 f24;
+};
+extern "C" s32 func_00031DD0(const PSJSValue *, const u16 *);
+extern M2C_UNK D_000FDDA0;
+extern M2C_UNK D_000FDDA0;
+struct Lock_12FF0 {
+    s32 s;
+    Lock_12FF0() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12FF0() { sceKernelResumeDispatchThread(s); }
+};
+struct Impl_12FF0 { s32 ref; };
+struct Val_12FF0 {
+    Impl_12FF0 *p;
+    Val_12FF0(Impl_12FF0 *x) : p(x) { if (p) p->ref++; }
+    ~Val_12FF0() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
+};
+struct Sub_12FF0 { u8 pad00[0xE8]; s32 ctx; };
+struct Mgr_12FF0 { u8 pad00[0x1C]; Sub_12FF0 *sub; s32 list20;     Val_12FF0 Create(void *a1, void *a2, s32 a3, void *a4, void *a5);
+};
+extern const float D_0010D748;
+struct L13D30;
+struct V13D30;
+extern "C" void *func_000137E4(void *, Sub_12FF0 *, void *, float, void *, void *, void *);
+extern "C" void func_00013D30(L13D30 *, V13D30 **);
+struct DispatchLock_1312C {
+    s32 state;
+    DispatchLock_1312C() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_1312C() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Val_1312C {
+    u32 f0;
+    s32 type;
+    void *ptr;
+};
+
+struct ListNode_1312C {
+    ListNode_1312C *prev;
+    ListNode_1312C *next;
+    Val_1312C *val;
+};
+
+struct ListIt_1312C {
+    ListNode_1312C *node;
+    ListIt_1312C() {}
+    ListIt_1312C(ListNode_1312C *n) : node(n) {}
+    bool operator!=(const ListIt_1312C &o) const { return node != o.node; }
+    ListIt_1312C &operator++() { node = node->next; return *this; }
+    Val_1312C *operator*() const { return node->val; }
+} __attribute__((aligned(16)));
+
+struct List_1312C {
+    ListNode_1312C *head;
+    ListIt_1312C begin() { return ListIt_1312C(head->next); }
+    ListIt_1312C end() { return ListIt_1312C(head); }
+};
+
+struct Owner_1312C {
+    u8 pad0[0x20];
+    List_1312C list;
+};
+
+struct Ctx_1312C {
+    u8 pad0[0xEC];
+    Val_1312C *fEC;
+};
+
+struct N13DC8;
+struct L13DC8;
+extern "C" N13DC8 **func_00013DC8(N13DC8 **, L13DC8 *, N13DC8 **);
+
+static inline ListIt_1312C erase_1312C(List_1312C *lst, ListIt_1312C it) {
+    ListIt_1312C ret;
+    ((void (*)(ListIt_1312C *, List_1312C *, ListIt_1312C *))func_00013DC8)(&ret, lst, &it);
+    return ret;
+}
+
+static inline void *getPtr_1312C(Val_1312C *v) {
+    if (v != 0 && v->type == 9) {
+        return v->ptr;
+    }
+    return 0;
+}
+struct Node_13208 {
+    Node_13208 *prev;
+    Node_13208 *next;
+    PSJSValue val;
+};
+
+struct It_13208 {
+    Node_13208 *p;
+    It_13208(Node_13208 *p_ = 0) : p(p_) {}
+    bool operator!=(const It_13208 &o) const { return p != o.p; }
+    It_13208 &operator++() { p = p->next; return *this; }
+} __attribute__((aligned(16)));
+
+struct List_13208 {
+    Node_13208 *head;
+    It_13208 begin() { return It_13208(head->next); }
+    It_13208 end() { return It_13208(head); }
+};
+
+struct Mgr_13208 : PSJSObject {
+    char *f1C;
+    List_13208 list;
+    u8 pad24[8];
+    bool active;
+
+    void OnExecTick(float dt);
+};
+
+struct A13C38;
+extern "C" int func_00013C38(A13C38 *, float);
+extern "C" void func_00013C90(char *, int, int, bool);
+struct Lock_13538 {
+    s32 s;
+    Lock_13538() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_13538() { sceKernelResumeDispatchThread(s); }
+};
+struct Timer_13538 { u8 pad00[0x34]; s32 cancelled; };
+struct Impl_13538 { s32 ref; s32 type; void *ptr; };
+struct Val_13538 {
+    Impl_13538 *p;
+    void *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+    static s32 Call(void *ctx, Val_13538 *self_v, s32 a2, s32 argc, Val_13538 *argv, void *ret_v);
+};
+struct List_13538 {
+    PafListNode<Val_13538> *head;
+    PafListIter<Val_13538> begin() { return PafListIter<Val_13538>(head->next); }
+    PafListIter<Val_13538> end() { return PafListIter<Val_13538>(head); }
+};
+struct Mgr_13538 { u8 pad00[0x20]; List_13538 list; };
+struct PSJSValueInit_13674 : PSJSValue {
+    PSJSValueInit_13674() { impl = 0; }
+};
+
+struct CtxWrap_13674 {
+    u8 pad0[0xE8];
+    PSJSContext ctx;
+    u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
+    PSJSValue proto;
+};
+
+class PSJSArray : public PSJSObject {
+public:
+    float f1C;
+    s32 f20;
+    PSJSValue f24;
+    PSJSValue f28;
+    s32 f2C;
+    PSJSValue *elems;
+    s32 f34;
+    PSJSArray(const CtxWrap_13674 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f);
+    virtual ~PSJSArray();
+};
+
+extern "C" PSJSValueImpl *func_0002FEB4(const PSJSContext *, PSJSValueImpl *);
+struct A13C38 { char pad[0x1C]; float len; float t; char pad2[0x10]; int state; };
+extern "C" void func_00013C90(char *o, int, int, bool b);
+struct N_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
+struct H_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; 
+    void Fn_00013CF4(void *unused);
+};
+struct N13D30 { N13D30 *next; N13D30 *prev; };
+struct L13D30 { N13D30 *head; s32 count; };
+struct V13D30 { s32 rc; };
+struct N13DC8 { N13DC8 *next; N13DC8 *prev; void *val; };
+struct L13DC8 { N13DC8 *head; s32 count; };
+extern const u16 *PSJS_ClassType_ScriptFunc();
+extern const u16 *PSJS_ClassType_NativeFunc();
+struct Obj_14A58 : PSJSObject {
+    s32 f1C;
+    char *ctx;
+    s32 f24;
+    PSJSValue f28;
+    PSJSValue f2C;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+};
+
+extern "C" s32 func_00014104(void *, const psjsname &, PSJSValue *);
+extern "C" void func_00014D28(int *a, int *b, char *c);
+extern "C" void func_00014D74(int *a, int *b, char *c);
+struct CtxTbl_15198 {
+    u8 pad0[0x50];
+    s32 res50;
+    u8 pad54[0xF4];
+    s32 sym148;
+};
+struct Obj_15198 : PSJSObject {
+    s32 f1C;
+    CtxTbl_15198 *tbl20;
+    PSJSValue f24;
+    PSJSValue f28;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+};
+struct RcObj_15198 {
+    virtual ~RcObj_15198();
+    s32 refCount;
+};
+struct RcPtr_15198 {
+    RcObj_15198 *p;
+    RcPtr_15198() { func_0000A7CC((s32 *)this, 0); }
+    ~RcPtr_15198() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+struct Lock_15198 {
+    s32 saved;
+    Lock_15198() { saved = sceKernelSuspendDispatchThread(); }
+    ~Lock_15198() { sceKernelResumeDispatchThread(saved); }
+};
+struct W_15198 {
+    void **vtbl;
+};
+extern "C" void *PAF_Resource_DOMGetNodeData(s32);
+struct Lk_154E0 {
+    s32 s;
+    Lk_154E0(s32 s_) : s(s_) {}
+    ~Lk_154E0() { sceKernelResumeDispatchThread(s); }
+};
+
+struct Obj_154E0 : PSJSObject {
+    s32 key;
+    char *f20;
+    s32 f24;
+    PSJSValue f28;
+    void DelAttr1(const psjsname &name);
+};
+struct DispatchLock_158B4 {
+    s32 st;
+    DispatchLock_158B4() { st = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_158B4() { sceKernelResumeDispatchThread(st); }
+};
+
+struct RcObj_158B4 {
+    virtual ~RcObj_158B4();
+    s32 refCount;
+};
+
+struct RcPtr_158B4 {
+    RcObj_158B4 *p;
+    RcPtr_158B4() { ((void (*)(s32 *, s32))func_0000A7CC)((s32 *)this, 0); }
+    RcPtr_158B4(void *obj) { ((void (*)(RcPtr_158B4 *, void *))func_0000A7CC)(this, obj); }
+    ~RcPtr_158B4() {
+        if (p != 0 && --p->refCount <= 0) {
+            delete p;
+        }
+    }
+    bool IsValid() const { return p != 0; }
+};
+
+struct ValImpl_158B4 {
+    s32 ref;
+    s32 type;
+};
+
+struct Ctx_158B4 {
+    u8 pad00[0x50];
+    void *res50;
+    u8 pad54[0x148 - 0x54];
+    psjsname n148;
+    psjsname n14C;
+    psjsname n150;
+    psjsname n154;
+    psjsname n158;
+    psjsname n15C;
+    psjsname n160;
+    psjsname n164;
+};
+
+struct Widget_158B4 : public paf::PhWidget {
+    void GetTex(RcPtr_158B4 *out, s32 id) { vfuncAC((paf::SurfaceRCPtr<paf::Surface> *)out, id); }
+    void SetTex(RcPtr_158B4 &tex, s32 id) { SetTexture((paf::SurfaceRCPtr<paf::Surface> &)tex, id); }
+};
+
+/* DOM node of a widget: attributes common to all widget types (base class of the per-type nodes; name guessed) */
+struct DomNode_14104 : public PSJSObject {
+    void *dom1C;
+    Ctx_158B4 *ctx20;
+    PSJSValue v24;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
+    void DelAttr1(const psjsname &name);
+};
+
+struct Node_158B4 : public DomNode_14104 {
+    PSJSValue callbacks[7];     /* 0x28 */
+    PSJSValue v44;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    void SetAttr1(const psjsname &name, const PSJSValue &val);
+    void DelAttr1(const psjsname &name);
+    void BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val);
+    void ResetCallback(s32 i, s32 id);
+};
+extern "C" void func_000163A4(int *a, int *b, char *c);
+struct SurfaceObj_158B4 : public PSJSObject {      /* script object that owns a surface */
+    void *surface;
+};
+struct PSJSWidgetLock {
+    s32 state;
+    PSJSWidgetLock() { state = sceKernelSuspendDispatchThread(); }
+    ~PSJSWidgetLock() { sceKernelResumeDispatchThread(state); }
+};
+struct PSJSWidgetObj {
+    u8 pad00[0x1C];
+    void *f1C;
+};
+struct PSJSWidgetValImpl {
+    s32 refcnt;
+    s32 type;
+    PSJSWidgetObj *ptr;
+};
+struct PSJSWidgetVal {
+    PSJSWidgetValImpl *p;
+    PSJSWidgetVal(PSJSWidgetValImpl *x) : p(x) { if (p) p->refcnt++; }
+    ~PSJSWidgetVal() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
+    float ToFloat() const { return ((const PSJSValue *)(this))->ToFloat(); }
+    PSJSWidgetObj *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+    static s32 Fn1(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn2(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn3(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn4(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn5(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn6(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn7(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn8(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn9(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+    static s32 Fn10(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v);
+};
+struct PSJSWidgetVec4 {
+    float x, y, z, w;
+    PSJSWidgetVec4() {}
+    PSJSWidgetVec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct PSJSWidgetVt {
+    void **vt;
+    u8 pad04[0x20C];
+    vec4 col;
+    const vec4 &GetColor() const { return col; }
+};
+extern "C" void func_00053FF8(paf::PhWidget *, const vec4 &, const vec4 &, s32);
+struct Lk_17314 {
+    s32 s;
+    Lk_17314(s32 x) : s(x) {}
+    ~Lk_17314() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_17314 {
+    u8 pad00[0x1C];
+    s32 f1C;
+};
+static inline Obj_17314 *cast_17314(PSJSObject *o) {
+    if (__builtin_expect(o->IsSubClass((const u16 *)&D_000FDF38) != 0, 1)) return (Obj_17314 *)o;
+    return 0;
+}
+struct Lk_17790 {
+    s32 s;
+    Lk_17790(s32 s_) : s(s_) {}
+    ~Lk_17790() { sceKernelResumeDispatchThread(s); }
+};
+
+struct W_17790 {
+    u8 pad0[0x230];
+    vec4 v230;
+    u8 pad240[0x320 - 0x240];
+    vec4 v320;
+    const vec4 &Get230() const { return v230; }
+    const vec4 &Get320() const { return v320; }
+};
+struct Lk17F50 { s32 state; Lk17F50(s32 s) { state = s; } ~Lk17F50() { sceKernelResumeDispatchThread(state); } };
+struct Lk180A0 { s32 state; Lk180A0(s32 s) { state = s; } ~Lk180A0() { sceKernelResumeDispatchThread(state); } };
+struct Lk1835C { s32 state; Lk1835C(s32 s) { state = s; } ~Lk1835C() { sceKernelResumeDispatchThread(state); } };
+struct Obj_184AC : PSJSObject {
+    s32 f1C;
+};
+struct Lock_184AC {
+    s32 saved;
+    Lock_184AC(s32 s) : saved(s) {}
+    ~Lock_184AC() { sceKernelResumeDispatchThread(saved); }
+};
+struct V_00020F80;
+struct R_00020F80;
+struct V_1040;
+struct R_1040;
+struct Vec_21100;
+struct PSJSVal_21100;
+extern "C" {
+extern u16 D_000FE238[];
+extern u16 D_000FE24C[];
+extern u16 D_000FE25C[];
+extern u16 D_000FE26C[];
+extern u16 D_000FE284[];
+extern u16 D_000FE294[];
+extern u16 D_000FE2A0[];
+extern u16 D_000FE2B4[];
+void func_000274CC();
+void func_00020F80(V_00020F80 *, R_00020F80 **);
+void func_00021040(V_1040 *, R_1040 **);
+void func_00021100(Vec_21100 *, const PSJSVal_21100 *);
+}
+
+template <class T>
+struct Alloc18D88 {
+    Alloc18D88() {}
+    ~Alloc18D88() {}
+};
+
+struct Pair18D88 {
+    const char *name;
+    PSJSValueImpl *val;
+    Pair18D88(const char *s, PSJSValueImpl *v) : name(s), val(v) {
+        if (val != NULL) {
+            val->refCount++;
+        }
+    }
+    ~Pair18D88() {
+        if (val != NULL) {
+            val->DecRef();
+        }
+    }
+};
+
+struct NameHandle18D88 {
+    psjsname_impl *impl;
+    void operator=(const psjsname &o) {
+        if (impl != o.impl) {
+            if (impl != NULL) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != NULL) {
+                impl->refCount++;
+            }
+        }
+    }
+};
+
+struct BinHdr18D88 {
+    u32 f00;
+    u32 f04;
+    u32 codeOff;
+    u32 f0C;
+    u32 strOff;
+    u32 strSize;
+    u32 strCnt;
+    u32 nameOff;
+    u32 nameSize;
+    u32 nameCnt;
+    u32 symOff;
+    u32 symSize;
+    u32 symCnt;
+};
+
+struct Val18D88 {
+    PSJSValueImpl *impl;
+};
+
+struct Field08_18D88 {
+    u32 a;
+    u32 b;
+    Field08_18D88() : a(0), b(0) {}
+};
+
+struct CtxImpl18D88 {
+    s32 refCount;
+    u32 f04;
+    u8 f08[8];
+    u8 *codePtr;
+    struct PSJSVec f14; u32 pad14;
+    struct PSJSVec f24; u32 pad24;
+    struct PSJSVec f34; u32 pad34;
+    struct PSJSVec f44; u32 pad44;
+    struct PSJSVec f54; u32 pad54;
+    struct PSJSVec f64; u32 pad64;
+    struct PSJSVec f74; u32 pad74;
+    struct PSJSVec f84; u32 pad84;
+    struct PSJSVec f94; u32 pad94;
+    s32 fA4;
+    u8 padA8[8];
+    NameHandle18D88 nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    Val18D88 vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    s32 f10C;
+    u8 s110[4];
+    s32 f114;
+
+    CtxImpl18D88(void *a1, BinHdr18D88 *hdr);
+};
+
+static inline psjsname make_name1_18D88(void *tbl, const u16 *p) {
+    psjsname nm;
+    func_00029F04((s32)&nm, (s32)tbl, (s32)p);
+    return nm;
+}
+
+static inline psjsname make_name2_18D88(void *tbl, const u16 *p, int len) {
+    psjsname nm;
+    func_00029FB4((s32)&nm, (s32)tbl, (s32)p, len);
+    return nm;
+}
+struct CtxImpl_19B48 {
+    u8 pad00[0x04];
+    u8 f04[0x04];
+    u8 f08[0x0C];
+    u8 f14[0x10];
+    u8 f24[0x10];
+    u8 f34[0x10];
+    PSJSValueArray f44;
+    u8 pad50[0x04];
+    u8 f54[0x10];
+    u8 f64[0x10];
+    PSJSValueArray f74;
+    u8 pad80[0x04];
+    PSJSValueArray f84;
+    u8 pad90[0x04];
+    PSJSValueArray f94;
+    u8 padA0[0x10];
+    psjsname nB0, nB4, nB8, nBC, nC0, nC4, nC8, nCC;
+    PSJSValue vD0, vD4, vD8, vDC, vE0, vE4, vE8, vEC, vF0, vF4, vF8, vFC, v100, v104, v108;
+    u8 pad10C[0x04];
+    psjsstring s110;
+    void Destroy();
+    s32 PopFrame();
+};
+
+struct Arr_020D38;
+struct Arr_020DBC;
+struct Arr_020E40;
+struct A20ED4;
+struct V211;
+extern "C" void func_0002B598(s32 *);
+extern "C" void func_000211C8(V211 *);
+extern "C" void func_00020ED4(A20ED4 *);
+extern "C" void func_00020E40(Arr_020E40 *);
+extern "C" void func_00020DBC(Arr_020DBC *);
+extern "C" void func_00020D38(Arr_020D38 *);
+extern "C" void func_00030238(void *);
+
+static inline void clear_obj_19b48(const PSJSValue &v) {
+    PSJSObject *o = v.GetObject();
+    if (o != 0) ((void (*)(PSJSObject *))func_0002B598)(o);
+}
+
+#define DTOR_BODY_19B48(self) do { \
+    clear_obj_19b48((self)->vD0); \
+    clear_obj_19b48((self)->vD8); \
+    clear_obj_19b48((self)->vD4); \
+    clear_obj_19b48((self)->vEC); \
+    clear_obj_19b48((self)->vE4); \
+    clear_obj_19b48((self)->vE8); \
+    clear_obj_19b48((self)->vDC); \
+    clear_obj_19b48((self)->vE0); \
+    clear_obj_19b48((self)->vF0); \
+    clear_obj_19b48((self)->vF4); \
+    clear_obj_19b48((self)->vF8); \
+    clear_obj_19b48((self)->vFC); \
+    clear_obj_19b48((self)->v100); \
+    clear_obj_19b48((self)->v104); \
+    clear_obj_19b48((self)->v108); \
+    PSJSValueArray *a44 = &(self)->f44; \
+    PSJSValueArray *a74 = &(self)->f74; \
+    PSJSValueArray *a84 = &(self)->f84; \
+    PSJSValueArray *a94 = &(self)->f94; \
+    ((void (*)(void *))func_000211C8)(a44); \
+    ((void (*)(void *))func_000211C8)(a74); \
+    ((void (*)(void *))func_000211C8)(a84); \
+    ((void (*)(void *))func_000211C8)(a94); \
+    (self)->s110.~psjsstring(); \
+    (self)->v108.~PSJSValue(); \
+    (self)->v104.~PSJSValue(); \
+    (self)->v100.~PSJSValue(); \
+    (self)->vFC.~PSJSValue(); \
+    (self)->vF8.~PSJSValue(); \
+    (self)->vF4.~PSJSValue(); \
+    (self)->vF0.~PSJSValue(); \
+    (self)->vEC.~PSJSValue(); \
+    (self)->vE8.~PSJSValue(); \
+    (self)->vE4.~PSJSValue(); \
+    (self)->vE0.~PSJSValue(); \
+    (self)->vDC.~PSJSValue(); \
+    (self)->vD8.~PSJSValue(); \
+    (self)->vD4.~PSJSValue(); \
+    (self)->vD0.~PSJSValue(); \
+    (self)->nCC.~psjsname(); \
+    (self)->nC8.~psjsname(); \
+    (self)->nC4.~psjsname(); \
+    (self)->nC0.~psjsname(); \
+    (self)->nBC.~psjsname(); \
+    (self)->nB8.~psjsname(); \
+    (self)->nB4.~psjsname(); \
+    (self)->nB0.~psjsname(); \
+    a94->~PSJSValueArray(); \
+    a84->~PSJSValueArray(); \
+    a74->~PSJSValueArray(); \
+    ((void (*)(void *))func_00020F30)((self)->f64); \
+    ((void (*)(void *))func_00020ED4)((self)->f54); \
+    a44->~PSJSValueArray(); \
+    ((void (*)(void *))func_00020E40)((self)->f34); \
+    ((void (*)(void *))func_00020DBC)((self)->f24); \
+    ((void (*)(void *))func_00020D38)((self)->f14); \
+    ((void (*)(void *))func_00030238)((self)->f08); \
+    ((void (*)(void *))func_000275D4)((self)->f04); \
+} while (0)
+#undef DTOR_BODY_19B48
+struct FrameVec_1A7E4 {
+    PSJSValue *data;
+    s32 size;
+};
+
+struct ScriptFunc_1A7E4;
+struct CtxImpl_1A7E4 {
+    u8 pad00[0x74];
+    FrameVec_1A7E4 locals;
+    u8 pad7C[8];
+    FrameVec_1A7E4 pool;
+    s32 CallScript(const PSJSContext &ctx, int argc, PSJSValue *argv, const PSJSValue &callee, ScriptFunc_1A7E4 *sf);
+};
+
+struct ScriptFunc_1A7E4 {
+    u8 pad00[0x20];
+    u8 nArgs;
+    u8 pad21;
+    u16 nLocals;
+};
+
+struct V212;
+struct PSJSArgs;
+extern "C" void func_000212DC(V212 *);
+extern "C" void func_00022110(PSJSArgs *, s32, PSJSValue *, PSJSValue *);
+extern "C" void func_00021C38(void *, const PSJSContext &, int, PSJSValue *, const PSJSValue &);
+struct S22064;
+extern "C" void func_00022064(S22064 *);
+extern "C" void func_00019468(void *, void *, void *);
+struct Impl_1AC68 { s32 ref; };
+struct Obj_1AC68 { Impl_1AC68 *impl;     void Release(void *arg1);
+};
+struct GEntry { char const *name; PSJSValue v; };
+struct Entry_1ADF8 {
+    const char *name;
+    PSJSValueImpl *val;
+};
+
+struct It_1ADF8 {
+    Entry_1ADF8 *p;
+    It_1ADF8(Entry_1ADF8 *p_ = 0) : p(p_) {}
+    It_1ADF8 operator++(int) { It_1ADF8 old = *this; p++; return old; }
+    bool operator!=(const It_1ADF8 &o) const { return p != o.p; }
+} __attribute__((aligned(16)));
+
+struct Vec_1ADF8 {
+    Entry_1ADF8 *data;
+    s32 count;
+    It_1ADF8 begin() { return It_1ADF8(data); }
+    It_1ADF8 end() { return It_1ADF8(data + count); }
+};
+extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
+struct Entry_DBD69B7B {
+    const u16 *name;
+    s32 len;
+    void *fn;
+    u8 b0C;
+    u8 pad[3];
+};
+// symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
+// symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
+extern "C" unsigned short *func_0002F1C4(char const *);
+extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
+struct V212 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void func_000212DC(V212 *v);
+// symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
+void func_0000FBCC(void *a0) {
+    func_0000FBE8((s32 *)a0);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -809,10 +1590,11 @@ void Obj_10838::Cancel(Obj_10838 *obj, void (*cb)(s32, s32, s32, bool)) {
     sceKernelSignalSema(obj->sema, 1);
 }
 
-#define PAF_INC_FN_30
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_30
+#include "pafmini_psjs_exec.h"
 
+extern "C" void func_000108FC(struct PSJSExecQueue *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+    pafmini_psjs_exec_finish(arg0, arg1);
+}
 void PSJSExecThread::Run() {
     u8 item[0x20];
     do {
@@ -1549,14 +2331,18 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001420C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000142E4);
 
-#define PAF_INC_FN_205
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_205
+s32 func_00013BE4_v100(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_000FDE78;
+}
+s32 func_00013BF8(PSJSObject *arg0, s32 arg1) {
+    s32 var_a2;
 
-#define PAF_INC_FN_206
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_206
-
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_000FDE78) {
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 M2C_UNK *func_0001440C(void) {
     return &D_000FDE78;
 }
@@ -1581,14 +2367,18 @@ Class_000FE208::Class_000FE208(char *c, int a) : PSJSObject(*(PSJSContext const 
     unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
 }
 
-#define PAF_INC_FN_221
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_221
+s32 func_000140B0(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_000FDF38;
+}
+s32 func_000140C4(s32 arg0, s32 arg1) {
+    s32 var_a2;
 
-#define PAF_INC_FN_222
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_222
-
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_000FDF38) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 M2C_UNK *func_000148D8(void) {
     return &D_000FDF38;
 }
@@ -1609,10 +2399,9 @@ Class_000FE1D0::Class_000FE1D0(char *c, int a) : Class_000FE208(c, a), unk28((PS
     unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
 }
 
-#define PAF_INC_FN_232
-#include "inc/pafmini_00FB08_inc.h"
-#undef PAF_INC_FN_232
-
+s32 func_00014A04(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_000FDF48;
+}
 s32 func_00015210(s32 arg0, s32 arg1) {
     s32 var_a2;
 
@@ -2131,23 +2920,377 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z21PSJS_InternalExecFuncRK11PSJSCont
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-#define PAF_INC_DECLS
-#include "inc/pafmini_100_01B708_inc.h"
-#undef PAF_INC_DECLS
+extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
+extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
+union ScriptOperand {
+    s32 i;
+    float f;
+};
 
-#define PAF_INC_FN_15
-#include "inc/pafmini_100_01B708_inc.h"
-#undef PAF_INC_FN_15
+struct ScriptInsn {
+    u8 op;
+    u8 argNum;
+    u8 localNumHi;
+    u8 localNumLo;
+    ScriptOperand arg;
+};
+
+template <class T> struct ScriptVec {
+    T *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    T &operator[](s32 i) const { return data[i]; }
+    T &back() const { return data[count - 1]; }
+    s32 size() const { return count; }
+};
+
+struct ScriptStack : public ScriptVec<PSJSValue> {
+    void push(const PSJSValue &v);
+    void pop();
+};
+
+struct ScriptCallStack : public ScriptVec<s32> {
+    void push(const s32 &pc);
+    void pop();
+};
+
+struct ScriptGlobal {
+    psjsname name;
+    PSJSValue value;
+};
+
+/* what PSJSContext points to; names guessed */
+struct ScriptContext {
+    s32 refCount;
+    u8 unk4[0xC];
+    ScriptInsn *code;                /* 0x10 */
+    ScriptVec<psjsstring> strings;   /* 0x14 */
+    ScriptVec<psjsname> names;       /* 0x24 */
+    ScriptVec<ScriptGlobal> globals; /* 0x34 */
+    ScriptStack stack;               /* 0x44 */
+    ScriptCallStack callStack;       /* 0x54: return addresses of `finally` blocks */
+    u8 unk64[0x10];
+    ScriptVec<PSJSValue> locals;     /* 0x74 */
+    u8 unk84[0x20];
+    s32 nest;                        /* 0xA4 */
+    void (*onOutOfMemory)(void *);   /* 0xA8 */
+    void *outOfMemoryArg;            /* 0xAC */
+    psjsname nProto;                 /* 0xB0 */
+    u8 unkB4[0x0C];
+    psjsname nMsg;                   /* 0xC0 */
+    psjsname nName;                  /* 0xC4 */
+    u8 unkC8[0x08];
+    PSJSValue protos[15];            /* 0xD0 */
+    u8 unk10C[4];
+    psjsstring file;                 /* 0x110 */
+    s32 line;                        /* 0x114 */
+};
+
+/* drops what the failed code left on the stack, pushes the exception and jumps to the handler */
+#define PSJS_CLASS_SCRIPT_FUNC ((const u16 *) &D_000FEF60)
+#define PSJS_CLASS_NATIVE_FUNC ((const u16 *) &D_000FEDB8)
+#define PSJS_CLASS_ARRAY ((const u16 *) &D_000FE768)
+
+extern "C" {
+bool func_00032030(const PSJSContext &, const PSJSValue &, const PSJSValue &);
+bool func_00032668(const PSJSValue &, const PSJSValue &);
+s32 func_0003281C(const PSJSContext &, const PSJSValue &, const PSJSValue &);
+psjsstring func_00031610(int);
+int func_0002EED4(psjsstring *, psjsstring *);
+s32 func_0001A7E4(void *, const PSJSContext *, int, PSJSValue *, const PSJSValue *, void *);
+void func_0001AA40(void *, s32);
+s32 func_0002A834(void *, const PSJSContext *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+u16 *func_0002F084(u16 *, u16 *);
+bool func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
+extern const u16 D_000FE2FC[];   /* L"function" */
+}
+
+static inline bool isUndefined(const PSJSValue &v) { return v.impl == 0 || v.impl->type == PSJS_TYPE_UNDEFINED; }
+static inline bool isNull(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NULL; }
+static inline bool isBool(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_BOOL; }
+static inline bool isInt(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_INT; }
+static inline bool isFloat(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_FLOAT; }
+static inline bool isNaN(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NAN; }
+static inline bool isInf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_INFINITY; }
+static inline bool isNegInf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NEG_INFINITY; }
+static inline bool isString(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_STRING; }
+static inline bool isObject(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_OBJECT; }
+static inline bool isNumber(const PSJSValue &v) {
+    return isInt(v) || isFloat(v) || isNaN(v) || isInf(v) || isNegInf(v);
+}
+
+static inline PSJSObject *castTo(PSJSObject *obj, const u16 *cls) {
+    if (obj != 0 && obj->IsSubClass(cls)) {
+        return obj;
+    }
+    return 0;
+}
+
+static inline s32 PSJS_StrLen(const psjsstring &s) { return s.impl != 0 ? s.impl->unk4 : 0; }
+
+static inline const u16 *PSJS_CStr(const psjsstring &s) {
+    const u16 *p = D_000FF198;
+    if (s.impl != 0) {
+        p = s.impl->str;
+    }
+    return p;
+}
+
+/* leaves the interpreter with the exception on the stack, unless a `catch` or `finally` takes it */
+#define THROW(v)                                                        \
+    if (!func_0001B708(ctx, &pc, &depth, &spBase, catchPc, v)) {        \
+        ctx.impl->nest--;                                               \
+        return 0;                                                       \
+    }                                                                   \
+    continue
+#define THROW_ERROR(kind, msg) THROW(PSJSValue(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) kind, msg)))
+
+/* runs the byte code from `pc` until it returns; the result, or the exception, is on top of the stack */
+#undef THROW
+#undef THROW_ERROR
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+struct PSJSObjV_Exec {
+    void **vtable;
+    u8 pad[0x18];
+    s32 unk1C;
+    s32 IsKindOf(void *rtti) {
+        typedef s32 (*Fn)(void *, void *);
+        return ((Fn)vtable[3])(this, rtti);
+    }
+};
+extern "C" void func_0001F1E0(void);
+extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
+static inline bool is_nan_val(const PSJSValue &v) {
+    PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
+    return p != NULL && *(s32 *)((u8 *)p + 4) == 5;
+}
+struct Val_22940;
+extern "C" {
+extern u16 D_000FE574[];
+extern u16 D_000FE590[];
+extern u16 D_000FE59C[];
+extern u16 D_000FE5B0[];
+extern u16 D_000FE5C8[];
+extern u16 D_000FE5E8[];
+extern u16 D_000FE600[];
+extern u16 D_000FE614[];
+extern PSJSAPIEntry D_0010DC6C[];
+extern PSJSAPIEntry D_0010DD3C[];
+extern PSJSAPIEntry D_0010DD6C[];
+extern PSJSAPIEntry D_0010DDAC[];
+extern PSJSAPIEntry D_0010DDF0[];
+extern PSJSAPIEntry D_0010DF20[];
+extern PSJSAPIEntry D_0010DF50[];
+extern PSJSAPIEntry D_0010DFB0[];
+extern PSJSAPIEntry D_0010DFE0[];
+void func_00031D44(PSJSValue *, const PSJSValue &);
+void func_00026E08(const PSJSContext &, PSJSValue &);
+void func_00026464(const PSJSContext &, PSJSValue &);
+void func_00027758(const PSJSContext &, PSJSValue &);
+s32 func_0002B5FC(const PSJSContext &, void *, int, int, PSJSValue *, PSJSValue *);
+s32 func_00022940(void *, void *, s32, s32, Val_22940 *, void *);
+void func_0002D044();
+void func_0002E8A0();
+s32 func_000256DC(const PSJSContext &, void *, s32, s32, PSJSValue *, PSJSValue *);
+int func_00026B9C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_0002621C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_00025ADC(void *, int, int, int, void *, void *);
+int func_00025B78(void *, int, int, int, void *, void *);
+int func_00025C14(void *, int, int, int, void *, void *);
+int func_00025CB0(void *, int, int, int, void *, void *);
+int func_00025D4C(void *, int, int, int, void *, void *);
+int func_00025DE8(void *, int, int, int, void *, void *);
+int func_00025E84(void *, int, int, int, void *, void *);
+}
+extern "C" void func_0001F1E0(void) { sceKernelWaitSema(*D_0010F1B8, 1, 0); }
 #endif
 
 #if FW_VERSION == 150
-#define PAF_INC_DECLS
-#include "inc/pafmini_100_01B708_inc.h"
-#undef PAF_INC_DECLS
+extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
+extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
+union ScriptOperand {
+    s32 i;
+    float f;
+};
 
-#define PAF_INC_FN_15
-#include "inc/pafmini_100_01B708_inc.h"
-#undef PAF_INC_FN_15
+struct ScriptInsn {
+    u8 op;
+    u8 argNum;
+    u8 localNumHi;
+    u8 localNumLo;
+    ScriptOperand arg;
+};
+
+template <class T> struct ScriptVec {
+    T *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    T &operator[](s32 i) const { return data[i]; }
+    T &back() const { return data[count - 1]; }
+    s32 size() const { return count; }
+};
+
+struct ScriptStack : public ScriptVec<PSJSValue> {
+    void push(const PSJSValue &v);
+    void pop();
+};
+
+struct ScriptCallStack : public ScriptVec<s32> {
+    void push(const s32 &pc);
+    void pop();
+};
+
+struct ScriptGlobal {
+    psjsname name;
+    PSJSValue value;
+};
+
+/* what PSJSContext points to; names guessed */
+struct ScriptContext {
+    s32 refCount;
+    u8 unk4[0xC];
+    ScriptInsn *code;                /* 0x10 */
+    ScriptVec<psjsstring> strings;   /* 0x14 */
+    ScriptVec<psjsname> names;       /* 0x24 */
+    ScriptVec<ScriptGlobal> globals; /* 0x34 */
+    ScriptStack stack;               /* 0x44 */
+    ScriptCallStack callStack;       /* 0x54: return addresses of `finally` blocks */
+    u8 unk64[0x10];
+    ScriptVec<PSJSValue> locals;     /* 0x74 */
+    u8 unk84[0x20];
+    s32 nest;                        /* 0xA4 */
+    void (*onOutOfMemory)(void *);   /* 0xA8 */
+    void *outOfMemoryArg;            /* 0xAC */
+    psjsname nProto;                 /* 0xB0 */
+    u8 unkB4[0x0C];
+    psjsname nMsg;                   /* 0xC0 */
+    psjsname nName;                  /* 0xC4 */
+    u8 unkC8[0x08];
+    PSJSValue protos[15];            /* 0xD0 */
+    u8 unk10C[4];
+    psjsstring file;                 /* 0x110 */
+    s32 line;                        /* 0x114 */
+};
+
+/* drops what the failed code left on the stack, pushes the exception and jumps to the handler */
+#define PSJS_CLASS_SCRIPT_FUNC ((const u16 *) &D_000FEF60)
+#define PSJS_CLASS_NATIVE_FUNC ((const u16 *) &D_000FEDB8)
+#define PSJS_CLASS_ARRAY ((const u16 *) &D_000FE768)
+
+extern "C" {
+bool func_00032030(const PSJSContext &, const PSJSValue &, const PSJSValue &);
+bool func_00032668(const PSJSValue &, const PSJSValue &);
+s32 func_0003281C(const PSJSContext &, const PSJSValue &, const PSJSValue &);
+psjsstring func_00031610(int);
+int func_0002EED4(psjsstring *, psjsstring *);
+s32 func_0001A7E4(void *, const PSJSContext *, int, PSJSValue *, const PSJSValue *, void *);
+void func_0001AA40(void *, s32);
+s32 func_0002A834(void *, const PSJSContext *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
+u16 *func_0002F084(u16 *, u16 *);
+bool func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
+extern const u16 D_000FE2FC[];   /* L"function" */
+}
+
+static inline bool isUndefined(const PSJSValue &v) { return v.impl == 0 || v.impl->type == PSJS_TYPE_UNDEFINED; }
+static inline bool isNull(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NULL; }
+static inline bool isBool(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_BOOL; }
+static inline bool isInt(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_INT; }
+static inline bool isFloat(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_FLOAT; }
+static inline bool isNaN(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NAN; }
+static inline bool isInf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_INFINITY; }
+static inline bool isNegInf(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_NEG_INFINITY; }
+static inline bool isString(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_STRING; }
+static inline bool isObject(const PSJSValue &v) { return v.impl != 0 && v.impl->type == PSJS_TYPE_OBJECT; }
+static inline bool isNumber(const PSJSValue &v) {
+    return isInt(v) || isFloat(v) || isNaN(v) || isInf(v) || isNegInf(v);
+}
+
+static inline PSJSObject *castTo(PSJSObject *obj, const u16 *cls) {
+    if (obj != 0 && obj->IsSubClass(cls)) {
+        return obj;
+    }
+    return 0;
+}
+
+static inline s32 PSJS_StrLen(const psjsstring &s) { return s.impl != 0 ? s.impl->unk4 : 0; }
+
+static inline const u16 *PSJS_CStr(const psjsstring &s) {
+    const u16 *p = D_000FF198;
+    if (s.impl != 0) {
+        p = s.impl->str;
+    }
+    return p;
+}
+
+/* leaves the interpreter with the exception on the stack, unless a `catch` or `finally` takes it */
+#define THROW(v)                                                        \
+    if (!func_0001B708(ctx, &pc, &depth, &spBase, catchPc, v)) {        \
+        ctx.impl->nest--;                                               \
+        return 0;                                                       \
+    }                                                                   \
+    continue
+#define THROW_ERROR(kind, msg) THROW(PSJSValue(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) kind, msg)))
+
+/* runs the byte code from `pc` until it returns; the result, or the exception, is on top of the stack */
+#undef THROW
+#undef THROW_ERROR
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+struct PSJSObjV_Exec {
+    void **vtable;
+    u8 pad[0x18];
+    s32 unk1C;
+    s32 IsKindOf(void *rtti) {
+        typedef s32 (*Fn)(void *, void *);
+        return ((Fn)vtable[3])(this, rtti);
+    }
+};
+extern "C" void func_0001F1E0(void);
+extern "C" PSJSValue func_00031A50(const PSJSValue &, const PSJSContext &);
+static inline bool is_nan_val(const PSJSValue &v) {
+    PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
+    return p != NULL && *(s32 *)((u8 *)p + 4) == 5;
+}
+struct Val_22940;
+extern "C" {
+extern u16 D_000FE574[];
+extern u16 D_000FE590[];
+extern u16 D_000FE59C[];
+extern u16 D_000FE5B0[];
+extern u16 D_000FE5C8[];
+extern u16 D_000FE5E8[];
+extern u16 D_000FE600[];
+extern u16 D_000FE614[];
+extern PSJSAPIEntry D_0010DC6C[];
+extern PSJSAPIEntry D_0010DD3C[];
+extern PSJSAPIEntry D_0010DD6C[];
+extern PSJSAPIEntry D_0010DDAC[];
+extern PSJSAPIEntry D_0010DDF0[];
+extern PSJSAPIEntry D_0010DF20[];
+extern PSJSAPIEntry D_0010DF50[];
+extern PSJSAPIEntry D_0010DFB0[];
+extern PSJSAPIEntry D_0010DFE0[];
+void func_00031D44(PSJSValue *, const PSJSValue &);
+void func_00026E08(const PSJSContext &, PSJSValue &);
+void func_00026464(const PSJSContext &, PSJSValue &);
+void func_00027758(const PSJSContext &, PSJSValue &);
+s32 func_0002B5FC(const PSJSContext &, void *, int, int, PSJSValue *, PSJSValue *);
+s32 func_00022940(void *, void *, s32, s32, Val_22940 *, void *);
+void func_0002D044();
+void func_0002E8A0();
+s32 func_000256DC(const PSJSContext &, void *, s32, s32, PSJSValue *, PSJSValue *);
+int func_00026B9C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_0002621C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_00025ADC(void *, int, int, int, void *, void *);
+int func_00025B78(void *, int, int, int, void *, void *);
+int func_00025C14(void *, int, int, int, void *, void *);
+int func_00025CB0(void *, int, int, int, void *, void *);
+int func_00025D4C(void *, int, int, int, void *, void *);
+int func_00025DE8(void *, int, int, int, void *, void *);
+int func_00025E84(void *, int, int, int, void *, void *);
+}
+extern "C" void func_0001F1E0(void) { sceKernelWaitSema(*D_0010F1B8, 1, 0); }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

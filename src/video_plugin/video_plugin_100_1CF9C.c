@@ -522,10 +522,10 @@ s32 PlayObj1E9DC::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S
         case -1:
             break;
         case 0:
-            func_000365B8((VideoStateObj *)(self->sub200));
+            func_000365B8((Class_00044F70 *)(self->sub200));
             break;
         case 1:
-            func_000365C8((volatile s32 *) self->sub200);
+            func_000365C8((Class_00044F70 *) self->sub200);
             break;
         }
     }
@@ -632,10 +632,10 @@ s32 PlayObj1E9DC::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode,
         case -1:
             break;
         case 0:
-            func_000365B8((VideoStateObj *)(self->sub200));
+            func_000365B8((Class_00044F70 *)(self->sub200));
             break;
         case 1:
-            func_000365C8((volatile s32 *) self->sub200);
+            func_000365C8((Class_00044F70 *) self->sub200);
             break;
         }
     }
@@ -1785,7 +1785,7 @@ extern "C" s32 func_000206DC(char *a0, s32 *a1) {
 }
 
 void func_00020758(s32 arg0, s32 arg1) {
-    func_000365E0(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8), arg1);
+    func_000365E0((Class_00044F70 *)(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8)), arg1);
 }
 
 extern "C" void func_00020774(Class_00043250 *t, s32 mode) {
@@ -2376,7 +2376,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020634);
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000206DC);
 
 void func_00020758(s32 arg0, s32 arg1) {
-    func_000365E0(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8), arg1);
+    func_000365E0((Class_00044F70 *)(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8)), arg1);
 }
 #endif
 

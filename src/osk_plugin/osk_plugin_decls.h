@@ -355,10 +355,10 @@ struct OskEdit {
     char buf00C[0x400];                     /* +0x00C */
     s32 unk40C;                             /* +0x40C */
     paf::PhText *text410;                   /* +0x410 */
-    paf::View *view;                        /* +0x414 */
 #if FW_VERSION >= 150
-    s32 unk418_150;
+    s32 unk414_150;
 #endif
+    paf::View *view;                        /* +0x414 */
     paf::PhText *text418;                   /* +0x418 */
     bool unk41C;                            /* +0x41C */
     OskIme *ime;                            /* +0x420 */

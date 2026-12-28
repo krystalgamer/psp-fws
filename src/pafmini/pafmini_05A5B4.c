@@ -6,7 +6,774 @@
 #define PAF_PHEVENT_INLINE_DTOR 1
 #define func_00043008 _decl_func_00043008
 #include "pafmini_decls.h"
+#undef func_00043008
 
-#define PAF_INC_ALL
-#include "inc/pafmini_05A5B4_inc.h"
-#undef PAF_INC_ALL
+extern "C" s32 func_0003EFA4();
+extern "C" void func_0003F408(void);
+
+#if FW_VERSION == 100
+void func_0005A5B4(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *right = node->right;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = right->left;
+
+    node->parent = right;
+    right->left = node;
+    node->right = child;
+    if (child != NULL) {
+        child->parent = node;
+    }
+    if (parent == NULL) {
+        *root = right;
+    } else if (parent->left == node) {
+        parent->left = right;
+    } else {
+        parent->right = right;
+    }
+    right->parent = parent;
+}
+
+void func_0005A5F4(PafRbNode **root, PafRbNode *node) {
+    PafRbNode *left = node->left;
+    PafRbNode *parent = node->parent;
+    PafRbNode *child = left->right;
+
+    node->parent = left;
+    node->left = child;
+    left->right = node;
+    if (child != NULL) {
+        child->parent = node;
+    }
+    if (parent == NULL) {
+        *root = left;
+    } else if (parent->left == node) {
+        parent->left = left;
+    } else {
+        parent->right = left;
+    }
+    left->parent = parent;
+}
+
+void func_00042A08(s32 *arg0) {
+    func_00042A24(arg0);
+}
+
+void func_00042A24(s32 *arg0) {
+    arg0[0] = 0;
+    arg0[1] = 0;
+}
+
+void func_00042A7C(void *t) {
+    func_00042A98(t);
+}
+
+void func_00042A98(void *t) {
+    func_0005A694(t);
+}
+
+struct TNode_5A694 { TNode_5A694 *parent; TNode_5A694 *left; TNode_5A694 *right; };
+struct TTree_5A694 { TNode_5A694 *first; TNode_5A694 *last; 
+    void Fn_0005A694();
+};
+
+void TTree_5A694::Fn_0005A694() {
+    TNode_5A694 *n = (TNode_5A694 *) func_0005A71C((PafRbNode **) this);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_5A694 *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    this->first = 0;
+    this->last = 0;
+}
+
+PafRbNode *func_0005A71C(PafRbNode **root) {
+    PafRbNode *node = *root;
+    PafRbNode *res = NULL;
+
+    if (node != NULL) {
+        PafRbNode *left = node->left;
+        if (left != NULL) {
+            PafRbNode *cur = left;
+            PafRbNode *next;
+            do {
+                next = cur->left;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
+        }
+        res = node;
+    }
+    return res;
+}
+
+s32 func_00042B80(s32 arg0, s32 arg1) {
+    return D_000E1090 == arg1;
+}
+
+s32 func_00042B94(void) {
+    return D_000E1090;
+}
+
+s32 func_00042BA0(void) {
+    return D_000E1090;
+}
+
+extern "C" void func_00044560(void *, void *);
+
+struct H_42BAC {
+    const void *vt0;
+    const void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    char f18;
+    u8 pad19[0x150 - 0x19];
+    u8 arr150[0x10];
+    u8 arr160[0x10];
+    u8 arr170[0x10];
+    u8 arr180[0x10];
+    u8 arr190[0x10];
+    u8 arr1A0[0xC];
+    s32 f1AC;
+    void Method(s32 a1);
+};
+void H_42BAC::Method(s32 a1) {
+    s32 pad[4];
+    char t1[16];
+    char t2[16];
+    vt0 = &D_000D7690;
+    f4 = &D_000E6030;
+    f14 = a1;
+    f8 = 0;
+    f10 = 0;
+    f18 = 0;
+    ((void(*)(void *,void *))func_00044510)(arr150, t1);
+    ((void(*)(void *,void *))func_00044510)(arr160, t1);
+    ((void(*)(void *,void *))func_00044510)(arr170, t1);
+    ((void(*)(void *,void *))func_00044510)(arr180, t1);
+    ((void(*)(void *,void *))func_00044510)(arr190, t1);
+    func_00044560(arr1A0, t2);
+    f1AC = 0;
+}
+
+
+struct H_42C58 {
+    const void *vt0;
+    const void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    char f18;
+    u8 pad19[0x150 - 0x19];
+    u8 arr150[0x10];
+    u8 arr160[0x10];
+    u8 arr170[0x10];
+    u8 arr180[0x10];
+    u8 arr190[0x10];
+    u8 arr1A0[0xC];
+    s32 f1AC;
+    void Method(s32 a1);
+};
+void H_42C58::Method(s32 a1) {
+    s32 pad[4];
+    char t1[16];
+    char t2[16];
+    vt0 = &D_000D7690;
+    f4 = &D_000E6030;
+    f14 = a1;
+    f8 = 0;
+    f10 = 0;
+    f18 = 0;
+    ((void(*)(void *,void *))func_00044510)(arr150, t1);
+    ((void(*)(void *,void *))func_00044510)(arr160, t1);
+    ((void(*)(void *,void *))func_00044510)(arr170, t1);
+    ((void(*)(void *,void *))func_00044510)(arr180, t1);
+    ((void(*)(void *,void *))func_00044510)(arr190, t1);
+    func_00044560(arr1A0, t2);
+    f1AC = 0;
+}
+
+extern "C" void func_0004459C(void *);
+extern "C" void func_00044520(void *);
+
+extern "C" void func_00042D04(char *t) {
+    *(void **)t = &D_000D7690;
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
+    ((void(*)(void *))func_000021EC)(t + 4);
+}
+
+extern "C" void func_00042D70(char *t);
+
+extern "C" void func_00042D70(char *t) {
+    *(void **)t = &D_000D7690;
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
+    ((void(*)(void *))func_000021EC)(t + 4);
+}
+
+extern "C" void func_00042DDC(char *t);
+
+extern "C" void func_00042DDC(char *t) {
+    *(void **)t = &D_000D7690;
+    func_0004459C(t + 0x1A0);
+    func_00044520(t + 0x190);
+    func_00044520(t + 0x180);
+    func_00044520(t + 0x170);
+    func_00044520(t + 0x160);
+    func_00044520(t + 0x150);
+    ((void(*)(void *))func_000021EC)(t + 4);
+    ::operator delete((void *)(t));
+}
+
+void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0) {
+    ((struct PafHandlerVt201 *) *arg0)->v14();
+}
+
+int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
+    int r = -1;
+    if (e == 0) {
+        return -1;
+    }
+    u32 ty = e->type;
+    if ((ty >> 17) & 1) {
+        return 0;
+    }
+    u16 ev = ty;
+    switch (ev & (s32) this->flags) {
+    case 0x10:
+        r = this->vfunc18(e);
+        break;
+    case 0x20:
+        r = this->vfunc1C(e);
+        break;
+    case 0x40:
+        r = this->vfunc20(e);
+        break;
+    case 0x80:
+        r = this->vfunc24(e);
+        break;
+    case 0x100:
+        r = this->vfunc34(e);
+        break;
+    case 0x200:
+        r = this->vfunc38(e);
+        break;
+    case 0x400:
+        r = this->vfunc3C(e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x20000;
+    }
+    return r;
+}
+
+int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
+    switch ((u32) *(u16 *) ((u8 *) e + 4)) {
+    case 0x81:
+        this->vfunc30(e);
+        return 1;
+    case 0x82:
+        this->vfunc2C(e);
+        return 1;
+    case 0x83:
+        this->vfunc28(e);
+        return 1;
+    }
+    return -1;
+}
+
+struct PhEvent_43008 {
+    void *vtbl;
+    u32 flags;
+    u8 type;
+};
+
+struct PhHandler_43008 : public paf::PhHandler { s32 HandleEv(PhEvent_43008 *ev); };
+s32 PhHandler_43008::HandleEv(PhEvent_43008 *ev) {
+    switch ((u32)ev->type) {
+        case 1: this->DoCallBack(0x20003, (paf::PhEvent *)ev); break;
+        case 2: this->DoCallBack(0x20004, (paf::PhEvent *)ev); break;
+        case 3: this->DoCallBack(0x20005, (paf::PhEvent *)ev); break;
+        case 4: this->DoCallBack(0x20006, (paf::PhEvent *)ev); break;
+        default: this->DoCallBack(0x20007, (paf::PhEvent *)ev); break;
+    }
+    ev->flags = (ev->flags & 0xFFF0FFFF) | 0x20000;
+    return 1;
+}
+
+extern "C" s32 func_0003F634(paf::PhWidget *a, u8 f);
+
+int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
+    int r = 0;
+    e->type = (e->type & 0xFFF0FFFF) | 0x20000;
+    if (this->unk10 & 0x10) {
+        paf::PhWidget *p = (this != 0 && this->vIsInherit((const char *) paf::PhWidget::WidgetType())) ? (paf::PhWidget *) this : 0;
+        if (p == 0) {
+            r = -1;
+        } else if (func_0003F634(p, 0) < 0) {
+            r = -1;
+        } else {
+            DoCallBack(0x20002, e);
+            this->unk10 &= ~0x10;
+            r = 1;
+        }
+    }
+    return r;
+}
+
+struct PhHandler_4316C : paf::PhHandler {
+    s32 Handle(paf::PhEvent *ev);
+};
+
+s32 PhHandler_4316C::Handle(paf::PhEvent *ev) {
+    paf::PhHandler *cur = D_000E1788;
+    ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
+    if (this == cur && (this->unk10 & 0x10)) {
+        return 0;
+    }
+    if (cur != 0) {
+        paf::PhEvent e(0x82, 0x100000, 0, 0, 0, 0, 0);
+        if (cur->vfunc14(&e) < 0) return -1;
+    }
+    if (this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
+        func_0003F624((s32)this);
+    }
+    this->unk10 |= 0x10;
+    this->DoCallBack(0x20001, ev);
+    return 1;
+}
+
+int paf::PhHandler::HandleKeycodeEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x11:
+        DoCallBack(0x10001, e);
+        break;
+    case 0x12:
+        DoCallBack(0x10002, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+
+int paf::PhHandler::HandleAnalogEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x21:
+        DoCallBack(0x10006, e);
+        break;
+    case 0x22:
+        DoCallBack(0x10007, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+
+s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* ev) {
+    u32 temp_a0;
+
+    DoCallBack(0x1000B, ev);
+    temp_a0 = ev->type;
+    if ((temp_a0 >> 0x10) & 1) {
+        ev->type = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
+    }
+    return 1;
+}
+
+int paf::PhHandler::HandleStateEvent(paf::PhEvent *e) {
+    u32 w = *(u32 *) ((u8 *) e + 4);
+    u32 *flags = (u32 *) ((u8 *) this + 0x10);
+    switch (w & 0xFFFF) {
+    case 0x101:
+        if (((*flags >> 8) & 1) == 0) {
+            *flags |= 0x100;
+            DoCallBack(0x20008, e);
+            w = *(u32 *) ((u8 *) e + 4);
+        }
+        break;
+    case 0x102:
+        if ((*flags >> 8) & 1) {
+            *flags &= ~0x100;
+            DoCallBack(0x20009, e);
+            w = *(u32 *) ((u8 *) e + 4);
+        }
+        break;
+    case 0x103:
+        DoCallBack(0x2000A, e);
+        w = *(u32 *) ((u8 *) e + 4);
+        break;
+    case 0x104:
+        DoCallBack(0x2000B, e);
+        w = *(u32 *) ((u8 *) e + 4);
+        break;
+    }
+    if ((w >> 16) & 1) {
+        *(u32 *) ((u8 *) e + 4) = (w & 0xFFF0FFFF) | 0x20000;
+    }
+    return 1;
+}
+
+s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* ev) {
+    u32 temp_a0;
+
+    DoCallBack(0x2000E, ev);
+    temp_a0 = ev->type;
+    if ((temp_a0 >> 0x10) & 1) {
+        ev->type = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+    }
+    return 1;
+}
+
+int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
+    u32 temp_a0;
+
+    this->DoCallBack(0x20000, cxxp1);
+    temp_a0 = ((struct PafEventFlags *) cxxp1)->flags4;
+    if ((temp_a0 >> 0x10) & 1) {
+        ((struct PafEventFlags *) cxxp1)->flags4 = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+    }
+    return 1;
+}
+
+#if FW_VERSION == 100
+struct Elem_43550 { u32 w[4]; };
+struct Iter_43550 {
+    Elem_43550 *p;
+    Iter_43550(Elem_43550 *x) : p(x) {}
+    Iter_43550(const Iter_43550 &o) : p(o.p) {}
+};
+struct Vec_43550 {
+    Elem_43550 *data;
+    u32 count;
+    u32 pad[2];
+    Iter_43550 begin() { return Iter_43550(data); }
+    Iter_43550 end() { return Iter_43550(data + count); }
+};
+struct Obj_43550 {
+    u8 pad00[0x150];
+    Vec_43550 v150;
+    Vec_43550 v160;
+    Vec_43550 v170;
+    Vec_43550 v180;
+};
+struct H_43550 : public Obj_43550 { int Method(int flag_, Iter_43550 *outBegin, Iter_43550 *outEnd); };
+int H_43550::Method(int flag_, Iter_43550 *outBegin, Iter_43550 *outEnd) {
+    u32 flag = (u32)flag_;
+    if (flag & 0x10000) {
+        *outBegin = this->v150.begin();
+        *outEnd = this->v150.end();
+    } else if (flag & 0x20000) {
+        *outBegin = this->v160.begin();
+        *outEnd = this->v160.end();
+    } else if (flag & 0x80000) {
+        *outBegin = this->v170.begin();
+        *outEnd = this->v170.end();
+    } else if (flag & 0x100000) {
+        *outBegin = this->v180.begin();
+        *outEnd = this->v180.end();
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043550);
+#endif
+
+int paf::PhHandler::IsCallBack(int id) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_00043550(this, id, &first, &last) < 0) {
+        return 0;
+    }
+    for (; first != last; first++) {
+        if (first.p->id == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+struct H_4604 { int a, b, c; };
+struct E_4604 { int a, b, c; unsigned char d; };
+struct V_4604 { E_4604 *d; int n; int cap; };
+extern "C" void func_000448F4(V_4604 *, int);
+extern "C" void func_00044604(V_4604 *v, E_4604 *x);
+
+int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_00043550(this, id, &first, &last) < 0) {
+        return -1;
+    }
+    int found = 0;
+    for (; first != last; first++) {
+        if (first.p->id == id && (*(u8 *) &first.p->unkC) == 0) {
+            *(u8 *) &first.p->unkC = 1; found = 1;
+            break;
+        }
+    }
+    if (cb == 0) {
+        return 0;
+    }
+    V_4604 *list;
+    if (*(u8 *) ((u8 *) this + 0x18) != 0) {
+        list = (V_4604 *) ((u8 *) this + 0x190);
+    } else if (id & 0x10000) {
+        list = (V_4604 *) ((u8 *) this + 0x150);
+    } else if (id & 0x20000) {
+        list = (V_4604 *) ((u8 *) this + 0x160);
+    } else if (id & 0x80000) {
+        list = (V_4604 *) ((u8 *) this + 0x170);
+    } else {
+        if (!(id & 0x100000)) {
+            return -1;
+        }
+        list = (V_4604 *) ((u8 *) this + 0x180);
+    }
+    E_4604 e;
+    e.a = id;
+    e.b = (int) cb;
+    e.c = (int) arg;
+    e.d = 0;
+    func_00044604(list, &e);
+    return found != 0;
+}
+
+#if FW_VERSION == 100
+struct Ev_DC {
+    virtual void key();
+    virtual ~Ev_DC() {}
+    u32 type;
+    u32 unk8;
+    s32 unkC[4];
+    s32 unk1C;
+};
+
+s32 paf::PhHandler::DoCallBack(int id, paf::PhEvent *ev_p) {
+    if (!this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
+        return -5;
+    }
+    this->inCb18 = 1;
+    paf::PhCbIter it(0);
+    paf::PhCbIter end(0);
+    if (func_00043550(this, id, &it, &end) < 0) {
+        return -1;
+    }
+    for (; !(it == end); it++) {
+        u32 cid = it.p->id;
+        if (cid == (u32)id || cid == ((u32)id | 0x100000) || cid == ((u32)id | 0x200000)) {
+            paf::PhCbEntry *e = it.p;
+            Ev_DC copy(*(Ev_DC *)ev_p);
+            if (!e->disabled) {
+                if (e->fn != NULL) {
+                    e->fn(this, &copy, e->arg);
+                }
+            }
+            if (it.p->id == (u32)id && ((copy.type >> 18) & 1) == 0) {
+                ev_p->type = (ev_p->type & 0xFFF0FFFF) | 0x20000;
+            }
+        }
+    }
+    this->inCb18 = 0;
+    while (this->cbVec190.size() != 0) {
+        it = this->cbVec190.begin();
+        u32 cid = it.p->id;
+        if (cid & 0x10000) {
+            func_00044604((V_4604 *)&this->cbVec150, (E_4604 *)it.p);
+        } else if (cid & 0x20000) {
+            func_00044604((V_4604 *)&this->cbVec160, (E_4604 *)it.p);
+        } else if (cid & 0x80000) {
+            func_00044604((V_4604 *)&this->cbVec170, (E_4604 *)it.p);
+        } else if (cid & 0x100000) {
+            func_00044604((V_4604 *)&this->cbVec180, (E_4604 *)it.p);
+        }
+        this->cbVec190.erase(it);
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_05A5B4", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE);
+#endif
+
+#if FW_VERSION == 100
+extern "C" PafCallBackIter func_00044698(void *, PafCallBackIter, PafCallBackIter);
+static inline PafCallBackIter iter_add_43a40(PafCallBackIter it, s32 n) {
+    it.p += n;
+    return it;
+}
+struct CbVec_43A40 {
+    PafCallBackEntry *data;
+    u32 count;
+    u32 pad[2];
+    PafCallBackIter begin() { PafCallBackIter it; it.p = data; return it; }
+    PafCallBackIter end() { PafCallBackIter it; it.p = data + count; return it; }
+    PafCallBackIter erase(PafCallBackIter pos) {
+        return func_00044698(this, pos, iter_add_43a40(pos, 1));
+    }
+};
+struct Obj_43A40 {
+    u8 pad[0x150];
+    CbVec_43A40 v150;
+    CbVec_43A40 v160;
+    CbVec_43A40 v170;
+    CbVec_43A40 v180;
+};
+struct H_43A40 : public Obj_43A40 { void Method(); };
+void H_43A40::Method() {
+    PafCallBackIter it = this->v150.begin();
+    while (it != this->v150.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = this->v150.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = this->v160.begin();
+    while (it != this->v160.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = this->v160.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = this->v170.begin();
+    while (it != this->v170.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = this->v170.erase(it);
+        } else {
+            it++;
+        }
+    }
+    it = this->v180.begin();
+    while (it != this->v180.end()) {
+        if (*(u8 *)&it.p->unkC != 0) {
+            it = this->v180.erase(it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043A40);
+#endif
+
+void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
+    this->SetCallBack(0x100000, cxxp1, cxxp2);
+}
+
+#if FW_VERSION == 100
+struct Cb43CC0 { s32 f0; void (*fn)(void *, paf::PhEvent *, void *); void *arg; s32 fC; };
+struct Iter43CC0 {
+    Cb43CC0 *p;
+    Iter43CC0(Cb43CC0 *x) : p(x) {}
+    Iter43CC0(const Iter43CC0 &o) : p(o.p) {}
+    ~Iter43CC0() {}
+    Iter43CC0 operator++(int) { Iter43CC0 t(*this); p++; return t; }
+    bool operator!=(const Iter43CC0 &o) const { return p != o.p; }
+    Cb43CC0 *operator->() const { return p; }
+};
+struct Obj43CC0 { u8 pad[0x180]; Cb43CC0 *data; s32 sz; };
+extern "C" s32 func_00043CC0(Obj43CC0 *a0);
+extern "C" s32 func_00043CC0(Obj43CC0 *a0) {
+    Iter43CC0 it(a0->data);
+    Iter43CC0 end(a0->data + a0->sz);
+    char evbuf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (evbuf) paf::PhEvent(0x104, 0x100000, 0, 0, 0, 0, 0);
+    for (; it != end; it++) {
+        if (it->fn != 0) {
+            it->fn(a0, ev, it->arg);
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_05A5B4", func_00043CC0);
+#endif
+
+struct TimerVal_43DB4 {
+    void *vtbl;
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+    TimerVal_43DB4() {}
+    ~TimerVal_43DB4() { vtbl = &D_000D7F58; }
+};
+struct TimerEntry_43DB4 {
+    s32 id;
+    TimerVal_43DB4 val;
+    void *cb;
+    void *arg;
+};
+extern "C" void func_000447A0(void *, TimerEntry_43DB4 *);
+
+extern "C" int func_00043DB4(paf::PhHandler *h, int id, paf::PhTimer *v, void *cb, void *arg) {
+    if (*(u16 *)((char *)h + 0x12) & 1) return -1;
+    if (id == 0x1000007) id = 0x1000006;
+    h->KillTimerCB(id);
+    TimerEntry_43DB4 entry;
+    entry.id = id;
+    entry.cb = cb;
+    entry.arg = arg;
+    const TimerVal_43DB4 &src = *(const TimerVal_43DB4 *)v;
+    entry.val.f0 = src.f0;
+    entry.val.f1 = src.f1;
+    entry.val.f2 = src.f2;
+    entry.val.f3 = src.f3;
+    entry.val.f4 = src.f4;
+    entry.val.f5 = src.f5;
+    entry.val.i0 = src.i0;
+    entry.val.i1 = src.i1;
+    entry.val.vtbl = &D_000D7F58;
+    func_000447A0((char *)h + 0x1A0, &entry);
+    return 0;
+}
+
+#if FW_VERSION == 100
+struct Anim_DDA68BE8 {
+    s32 vt;
+    u8 pad[0x18];
+    s32 f1C;
+    u8 pad2[0x10];
+};
+extern "C" int scePaf_DDA68BE8(void *a0, int a1, float f12, float f13, int a2, void *a3, void *a4) {
+    Anim_DDA68BE8 anim;
+    anim.vt = (s32) &D_000D7F58;
+    anim.f1C = 0;
+    ((void (*)(void *, int, float, float)) func_000515D4)(&anim, a2, f12, f13);
+    return ((int (*)(void *, int, void *, void *, void *)) func_00043DB4)(a0, a1, &anim, a3, a4);
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_05A5B4", scePaf_DDA68BE8);
+#endif
+#endif

@@ -955,7 +955,7 @@ extern "C" char D_0002B0AC[], D_0002B0C4[], D_0002B0E0[], D_0002B104[], D_0002B1
 extern "C" char D_0002B138[], D_0002B158[], D_0002B174[], D_0002B190[], D_0002B1B4[], D_0002B1D0[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern "C" void func_00020578(struct VmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = D_000308B4->GetTexture(D_0002B0AC).ptr;
@@ -973,7 +973,7 @@ extern "C" void func_00020578(struct VmTexSet *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020578);
 #endif
 
@@ -1346,7 +1346,7 @@ static inline bool StrNe(const Str_0000F020 &a, const u16 *s) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 Str_0000F020 func_00021790(const u16 *s) {
     Str_0000F020 old;
 
@@ -1424,7 +1424,7 @@ Str_0000F020 func_000219C0(const u16 *s) {
 extern const char D_0002B328[];
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 Str_0000F020 func_00021BF0(const u16 *s) {
     Str_0000F020 old(D_0001AA14[2].str);
 
@@ -1443,7 +1443,7 @@ Str_0000F020 func_00021BF0(const u16 *s) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021790);
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000219C0);
@@ -1825,5 +1825,6 @@ void func_0001356C(void) {
 
 #if FW_VERSION == 100
 /* constructed and destroyed by this TU's static initialization */
+
 VStrSlot D_0001AA14[3];
 #endif

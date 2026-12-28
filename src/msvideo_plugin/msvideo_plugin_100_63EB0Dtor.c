@@ -579,7 +579,7 @@ void func_00018294(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0001D38C(MsvOsdPanel *arg0) {
     paf::PhWidget *temp_v0 = (paf::PhWidget *)arg0->unk74;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
@@ -591,7 +591,7 @@ void func_0001D38C(MsvOsdPanel *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D38C);
 #endif
 

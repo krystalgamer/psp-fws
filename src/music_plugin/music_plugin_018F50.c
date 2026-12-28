@@ -13,7 +13,11 @@ struct RbNode_18F50 {
     RbNode_18F50 *parent;
     RbNode_18F50 *left;
     RbNode_18F50 *right;
+#if FW_VERSION == 100
     u8 kv[0x40];
+#else
+    u8 kv[0x30];
+#endif
     s8 color;
     inline bool isRoot() const { return parent == 0; }
     inline void setColor(s32 c) { color = c; }
@@ -32,9 +36,7 @@ static inline bool rbIsBlack_18F50(const RbNode_18F50 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 *p) {
     while (p != 0 && rbIsBlack_18F50(x)) {
         RbNode_18F50 *w;
@@ -104,8 +106,6 @@ extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00018F50);
 #endif
 
 #if FW_VERSION == 152
