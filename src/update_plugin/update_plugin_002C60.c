@@ -4,7 +4,7 @@
 #include "common.h"
 #include "update_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_00002C60 {
     RbNode_00002C60 *parent;
     RbNode_00002C60 *left;
@@ -19,6 +19,9 @@ struct RbTree_00002C60 {
 };
 
 // symbol: func_00002C60
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00002C60(RbTree_00002C60 *tree, RbNode_00002C60 *x) {
     RbNode_00002C60 *xl = x->left;
     x->color = 1;
