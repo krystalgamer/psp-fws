@@ -48,17 +48,13 @@ float func_00119018(float *v) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" vec4 func_0011905C(vec4 const &v) {
     float len = sce_paf_private_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w);
     if (len == 0.0f) return v;
     len = 1.0f / len;
     return vec4(v.x * len, v.y * len, v.z * len, v.w * len);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011905C);
 #endif
 
 #if FW_VERSION < 200
@@ -148,7 +144,7 @@ extern "C" Mat4Ops func_0011975C(const Mat4Ops &a, float f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Ops func_0011985C(const Mat4Ops &a, float f) {
     if (f == 0.0f) return a;
     f = 1.0f / f;
@@ -160,7 +156,7 @@ extern "C" Mat4Ops func_0011985C(const Mat4Ops &a, float f) {
 extern "C" void *func_001199AC(void *p);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void *func_001199AC(void *p) {
     ((void(*)(float))func_00119BD0)(1.0f);
     return p;
@@ -172,11 +168,6 @@ extern "C" void func_00118BEC(void *, void *);
 extern "C" void *func_001199DC(char *dst, char *src);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011985C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_001199AC);
-#endif
 
 #if FW_VERSION < 200
 void *func_001199DC(char *dst, char *src) {
@@ -212,7 +203,7 @@ Mat4Ops *Mat4Ops::ScaleAssign(float f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Mat4Ops *Mat4Ops::DivAssign(float f) {
     if (f == 0.0f) return this;
     f = 1.0f / f;
@@ -224,9 +215,6 @@ Mat4Ops *Mat4Ops::DivAssign(float f) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_00119B58);
-#endif
 
 #if FW_VERSION < 200
 extern "C" vec4 func_00119BD0(const Mat4Ops &m, const float *v, float w) {
@@ -238,7 +226,7 @@ extern "C" vec4 func_00119CB4(const Mat4Ops &m, vec4 const &v) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
     vec4 t = func_00119BD0(m, v, w);
     float tw = t.w;
@@ -248,10 +236,6 @@ extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
     }
     return t;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_00119CE0);
 #endif
 
 #if FW_VERSION < 200
@@ -297,7 +281,7 @@ struct Mat4_11A00C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Mat4_11A00C Mat4_11A00C::Inverse() const {
     float a[4][4];
     float inv[4][4];
@@ -369,7 +353,7 @@ struct Mat4InvA2F0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4InvA2F0 func_0011A2F0(const Mat4Ops &m) {
     float d0 = func_00118D54((void *)&m.r0, (void *)&m.r0);
     float d1 = func_00118D54((void *)&m.r1, (void *)&m.r1);
@@ -396,7 +380,7 @@ struct Mat4Inv {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Inv func_0011A498(const Mat4Ops &m) {
     float tx = -m.r3.x, ty = -m.r3.y, tz = -m.r3.z;
     float d = m.r1.x;
@@ -412,13 +396,6 @@ extern "C" Mat4Inv func_0011A498(const Mat4Ops &m) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A00C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A2F0);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A498);
-#endif
 
 #if FW_VERSION < 200
 M2C_UNK *func_0011A570(void) {
@@ -430,7 +407,7 @@ extern "C" Mat4Ops func_0011A57C(float *v);
 Mat4Ops func_0011A57C(float *v) { return func_0011A5B0(v[0], v[1], v[2]); }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Mat4Ops func_0011A5B0(float x, float y, float z) {
     return Mat4Ops(x, y, z);
 }
@@ -442,7 +419,7 @@ struct Mat4Q : Mat4T {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Q func_0011A610(float angle, vec4 const &axis) {
     float h = angle * 0.5f;
     vec4 q = func_00118E14(axis) * sce_paf_private_sinf(h);
@@ -477,7 +454,7 @@ extern "C" Mat4Ry func_0011A840(float a);
 extern "C" Mat4Rz func_0011A8E4(float a);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Rx func_0011A79C(float a) {
     float c = sce_paf_private_cosf(a);
     float s = sce_paf_private_sinf(a);
@@ -501,19 +478,6 @@ extern "C" Mat4Rz func_0011A8E4(float a) {
 struct M_8C304 { float m[16]; };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A5B0);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A610);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A758);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A79C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A840);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A8E4);
-#endif
 
 #if FW_VERSION < 200
 extern "C" M_8C304 *func_0011A988(M_8C304 *out, float *e) {
@@ -585,7 +549,7 @@ extern "C" Mat4Scale func_0011AD08(float *v);
 Mat4Scale func_0011AD08(float *v) { return func_0011AD3C(v[0], v[1], v[2]); }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Mat4Scale func_0011AD3C(float x, float y, float z) {
     return Mat4Scale(x, y, z);
 }
@@ -598,7 +562,7 @@ struct Mat4Vp {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Vp func_0011AD9C(float x, float y, float w, float h, float n, float f) {
     float A = w * 0.5f;
     float B = h * -0.5f;
@@ -617,7 +581,7 @@ struct Mat4Persp {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Persp func_0011AE2C(float fov, float aspect, float a, float b) {
     return Mat4Persp(sce_paf_private_tanf(fov * 0.5f), aspect, a, b);
 }
@@ -638,7 +602,7 @@ struct Mat4Frustum {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Frustum func_0011AF8C(float l, float r, float b, float t, float n, float f) {
     float ix = 1.0f / (r - l);
     float iy = 1.0f / (t - b);
@@ -661,7 +625,7 @@ struct Mat4Ortho {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Ortho func_0011B048(float l, float r, float b, float t, float n, float f) {
     return Mat4Ortho(l, r, b, t, n, f);
 }
@@ -683,7 +647,7 @@ struct Mat4LookAt {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4LookAt func_0011B0F8(vec4 const &eye, vec4 const &at, vec4 const &up) {
     vec4 z = func_00118E14(at - eye);
     vec4 u = func_00118E14(up);
@@ -710,23 +674,6 @@ extern "C" Mat4Q func_0011B350(float x, float y, float z, float w);
 extern "C" Mat4Q func_0011B318(float *v);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AD3C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AD9C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AE2C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AF04);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AF8C);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B048);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B0F8);
-
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B2A8);
-#endif
 
 #if FW_VERSION < 200
 Mat4Q func_0011B318(float *v) {
@@ -734,14 +681,10 @@ Mat4Q func_0011B318(float *v) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Mat4Q func_0011B350(float x, float y, float z, float w) {
     return Mat4Q(x, y, z, w);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B350);
 #endif
 
 #if FW_VERSION < 200
