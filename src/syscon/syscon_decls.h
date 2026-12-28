@@ -85,6 +85,21 @@ typedef struct {
 } SceSysconSpiHw;
 #define SYSCON_SPI ((volatile SceSysconSpiHw *)0xBE580000)
 
+#if FW_VERSION < 201
+/* Allegrex mfic/mfie (0x70000024 | (rt << 16)): hardware instruction, psp-as-1.3.1 has no mnemonic */
+static inline s32 sysconMfie(void) {
+    s32 ie;
+    asm volatile(
+        ".irp _r,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31\n\t"
+        ".ifc %0,$\\_r\n\t"
+        ".word 0x70000024 | (\\_r << 16)\n\t"
+        ".endif\n\t"
+        ".endr"
+        : "=r"(ie));
+    return ie;
+}
+#endif
+
 s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
 s32 func_0000193C(u32 val, s32 cmd, s32 size);
 static inline s32 rdPolestar(u8 reg, u32 *val) {
