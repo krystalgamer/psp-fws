@@ -293,7 +293,9 @@ float func_00118DDC(float *v) {
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
+#endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
@@ -491,11 +493,11 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_000C5FD4);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_000C6118);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_1188C8", D_0011F230);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 void func_0011BE84(void) {
     func_0011BDF0(1, 0xFFFF);
 }
@@ -505,7 +507,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BEA4);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BEFC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 void func_000C6E04(struct PafEvFlagObj *arg0) {
     arg0->vtable = &D_0019D328;
     if (arg0->flag80 == 0) {

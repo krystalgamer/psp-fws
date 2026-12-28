@@ -364,3 +364,6 @@ func_000BD830 = _ZN9Obj_B993C7GetListEPhi;
 sce_paf_private_ferror = func_0010B420;
 func_00102AC0 = func_00115B60;
 func_001066C8 = func_00119768;
+func_000BF7E4 = _ZmLR4vec4f;
+func_00119A94 = _ZN7Mat4Ops9MulAssignEPKS_;
+func_00119B00 = _ZN7Mat4Ops11ScaleAssignEf;

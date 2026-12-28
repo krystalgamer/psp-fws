@@ -8737,7 +8737,7 @@ extern s16 D_001E50C0;
 extern M2C_UNK D_001E7BE8;
 extern s16 D_001E7C64;
 extern M2C_UNK D_001E8ED8;
-#if (FW_VERSION == 100 || defined(PAF_USE_100_DECLS)) && defined(__cplusplus)
+#if FW_VERSION == 100 && defined(__cplusplus)
 void func_00012530(paf::View *v, s32 a, s32 b, u8 f);
 #else
 extern M2C_UNK func_00012530;
@@ -9094,7 +9094,7 @@ int func_00011014(void *, void (*)(void*, void*, void*, bool), void *, void *, v
 #ifdef __cplusplus
 int func_00011178(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, bool);
 #endif
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 #ifdef __cplusplus
 int func_000112F0(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
 #endif
@@ -9119,7 +9119,7 @@ s32 func_00011FBC(PSJSObject *arg0, s32 arg1);
 s32 func_00011FBC(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_00011FF0(void);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00012138(void);
 void func_00012140(void);
 #else
@@ -9140,7 +9140,7 @@ s32 func_00012370(PSJSObject *arg0, s32 arg1);
 s32 func_00012370(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_000123A4(void);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_000124EC(void);
 void func_000124F4(void);
 #else
@@ -9161,7 +9161,7 @@ s32 func_00012BF0(PSJSObject *arg0, s32 arg1);
 s32 func_00012BF0(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_00012C24(void);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00012D54(void);
 void func_00012D5C(void);
 #else
@@ -9182,7 +9182,7 @@ s32 func_000130A0(PSJSObject *arg0, s32 arg1);
 s32 func_000130A0(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_000130D4(void);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00013204(void);
 void func_0001320C(void);
 #else
@@ -10106,25 +10106,25 @@ s32 func_00085428(struct PafCameraObj *arg0, s32 arg1, s32 arg2);
 s32 func_00085D9C(s32, s32, s32);
 s32 func_00085E94(s32, s32, s32);
 s32 func_0008620C(struct PafClockObj *arg0, s32 *arg1, s32 *arg2);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 struct Layout_86FB8;
 void func_00086FB8(struct Layout_86FB8 *);
 #else
 void func_00086FB8(char *);
 #endif
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00087510(s32 *);
 #else
 s32 func_00087510(s32);
 #endif
 void func_00087550(VecHeader *arg0);
-#if defined(__cplusplus) && FW_VERSION != 100 && !defined(PAF_USE_100_DECLS)
+#if defined(__cplusplus) && FW_VERSION != 100
 void func_00088810(paf::PhIPAddr *);
 #else
 void func_00088810(void *);
 #endif
 s32 func_0008887C(s32, s32);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_000890E8(s32, s32);
 #else
 s32 func_000890E8(s32, s32);
@@ -10612,7 +10612,7 @@ s32 func_000CAFE4(u8 arg0, u8 arg1);
 u8 func_000CB448(u8 arg0);
 s32 func_000CB4BC(u8 *src, s16 n, u8 *dst, s16 max, s16 mode);
 s32 func_000CB778(s32 arg0);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_000CB824(s32 arg0, s32 arg1);
 #else
 void func_000CB824(s32 arg0);
@@ -10636,12 +10636,12 @@ void func_000CC6A0(void);
 void func_000CC6C0(struct Unk_func_000CC6C0_0 *arg0);
 void func_000CC710(struct Unk_func_000CC710_0 *arg0);
 void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg2);
-#ifndef PAF_OWN_func_000CC8B0
 #if FW_VERSION == 100
+#ifndef PAF_OWN_func_000CC8B0
 void func_000CC8B0(s32, s32);
+#endif
 #else
 M2C_UNK func_000CC8B0(s32);
-#endif
 #endif
 void func_000CCBE0(s32 arg0);
 void func_000CCC00(void *);
@@ -10689,21 +10689,12 @@ s32 func_000CE4C4(s32, s32, s32, s32);
 M2C_UNK func_000CE4E4(s32);
 M2C_UNK func_000CE548(s32);
 M2C_UNK func_000CE5EC(s32);
-#ifdef PAF_USE_100_DECLS
-s32 func_000CE7E4(s32, s32, s32);
-s32 func_000CE8C4(s32, s32, float);
-#else
 M2C_UNK func_000CE7E4(s32);
 M2C_UNK func_000CE8C4(s32);
-#endif
 s16 func_000CE918(u8 *arg0);
 void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
-#ifdef PAF_USE_100_DECLS
-s32 func_000CE9D0(s32, s32, s32);
-#else
 M2C_UNK func_000CE9D0(s32);
-#endif
 s32 func_000CEA28(s32, s32);
 s32 func_000CEC8C(s32);
 #endif
@@ -10984,7 +10975,7 @@ void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 void func_000DE3D8(s32 arg0, s32 arg1, s32 arg2);
 void func_000DE3F8(s32 arg0, s32 arg1, s32 arg2);
-#if (FW_VERSION == 100 || defined(PAF_USE_100_DECLS)) && defined(__cplusplus)
+#if FW_VERSION == 100 && defined(__cplusplus)
 void func_000DE418(s32 arg0, paf::PhEvent *arg1, s32 arg2);
 #else
 void func_000DE418(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
@@ -11020,7 +11011,7 @@ void func_000E126C(s16 arg0);
 #endif
 void func_000E13F0(void);
 void func_000E143C(void);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_000E1458(s32, s32);
 #else
 M2C_UNK func_000E1458(M2C_UNK, M2C_UNK);
@@ -11122,7 +11113,7 @@ void func_000E2FFC(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 #else
 void func_000E2FFC(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
 #endif
-#if (FW_VERSION == 100 || defined(PAF_USE_100_DECLS)) && defined(__cplusplus)
+#if FW_VERSION == 100 && defined(__cplusplus)
 void func_000E3070(s32 arg0, paf::PhEvent *arg1, s32 arg2);
 #else
 void func_000E3070(s32 arg0, struct PafEventRaw *arg1, s32 arg2);
@@ -12132,7 +12123,7 @@ s32 func_0011591C(s32, s32);
 s32 func_00116678(s32, s32);
 s32 func_001167F4(s32 arg0);
 s32 func_001167FC(s32, s32);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00116858(char *p);
 void func_00116904(void *, s32);
 void func_001169D8(struct PafFontCache *arg0);
@@ -12140,7 +12131,7 @@ void func_001169D8(struct PafFontCache *arg0);
 s32 func_00116858(s32);
 #endif
 void func_00116A60(struct Unk_func_00116A60_0 *arg0, s32 arg1);
-#if FW_VERSION == 100 || defined(PAF_USE_100_DECLS)
+#if FW_VERSION == 100
 void func_00116AA0(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 #else
 s32 func_00116AA0(s32, s32);
@@ -12237,7 +12228,7 @@ float func_00118D54(struct PafVec4F *arg0, struct PafVec4F *arg1);
 float func_00118FD8(struct PafVec4F *arg0, struct PafVec4F *arg1);
 #endif
 #endif
-#if defined(__cplusplus) && FW_VERSION != 100 && !defined(PAF_USE_100_DECLS)
+#if defined(__cplusplus) && FW_VERSION >= 200
 M2C_UNK func_0011905C(...);
 #endif
 s32 func_00119634(s32 arg0);
@@ -12245,7 +12236,7 @@ s32 func_00119930(s32, s32);
 s32 func_001199B4(void);
 void func_00119D60(void);
 void func_00119D7C(s32 arg0, s32 arg1);
-#if defined(__cplusplus) && FW_VERSION != 100 && !defined(PAF_USE_100_DECLS)
+#if defined(__cplusplus) && FW_VERSION >= 200
 M2C_UNK func_00119DA4(...);
 #endif
 void func_00119F0C(void);
