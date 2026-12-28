@@ -1858,36 +1858,6 @@ struct Obj26E08_103 {
     volatile s32 fDC;
     s32 Method_20064(s32 *out);
 };
-struct MsvAvFilter_103 {
-    u8 pad00[0x50];
-    V4C_26E08_103 *f50;
-    MsvEventSink *f54;
-    VidCallback *f58;
-    u8 pad5C[0x64 - 0x5C];
-    volatile VidPlayState st64;
-    u8 pad68[0x94 - 0x68];
-    AvPicNode m94;
-    u8 padCC[0xE0 - 0xCC];
-    volatile s32 mE0;
-    u8 padE4[0xEC - 0xE4];
-    volatile s32 mEC;
-    s32 mF0;
-    u32 mF4;
-    s32 mF8;
-    bool mFC;
-    u8 padFD[3];
-    s32 m100;
-    u32 m104;
-    s32 m108;
-    bool m10C;
-    u8 pad10D[3];
-    volatile s32 m110;
-    s32 Method_20B70(s32 mode, s32 a2, s32 a3);
-    void Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3);
-    void Method_212D0(struct Arg_212D0 *arg);
-    void Method_213E4(struct Arg_213E4 *arg);
-};
-
 struct Arg_212D0 {
     s32 f0;
     s32 f4;
@@ -2310,33 +2280,33 @@ s32 func_0002359C(VideoStateObj *arg0, s32 arg1) {
     return 0;
 }
 
-s32 MsvAvFilter_103::Method_20B70(s32 mode, s32 a2, s32 a3) {
+s32 MsvAvFilter::Method_20B70(s32 mode, s32 a2, s32 a3) {
     mEC = mode;
     if (mode == 3) {
-        f50->v5C();
-        mF0 = a2;
-        f50->v24(a2, &mF8, &mF4);
+        f4C->v5C();
+        unkB4 = a2;
+        f4C->v24(a2, &mF8, &mF4);
         mFC = true;
-        m100 = a3;
-        f50->v24(a3, &m108, &m104);
+        unkC4 = a3;
+        f4C->v24(a3, &m108, &m104);
         m10C = true;
-        f50->v60();
+        f4C->v60();
         m110 = 0;
     } else if (mode == 2) {
-        f50->v5C();
-        m110 = mE0;
-        f50->v30(mE0, &mF0);
-        f50->v34(mE0, &mF8, &mF4);
+        f4C->v5C();
+        m110 = unkA4;
+        f4C->v30(unkA4, &unkB4);
+        f4C->v34(unkA4, &mF8, &mF4);
         mFC = true;
-        if (f50->v38() == mE0) {
-            f50->v1C(&m100);
+        if (f4C->v38() == unkA4) {
+            f4C->v1C(&unkC4);
         } else {
-            f50->v30(mE0 + 1, &m100);
+            f4C->v30(unkA4 + 1, &unkC4);
         }
-        m100 -= 0xBBB;
-        f50->v24(m100, &m108, &m104);
+        unkC4 -= 0xBBB;
+        f4C->v24(unkC4, &m108, &m104);
         m10C = true;
-        f50->v60();
+        f4C->v60();
     } else {
         mFC = false;
         m10C = false;
@@ -2520,33 +2490,33 @@ extern "C" s32 func_00022A24(VideoStateObj *arg0, s32 arg1) {
     return 0;
 }
 
-s32 MsvAvFilter_103::Method_20B70(s32 mode, s32 a2, s32 a3) {
+s32 MsvAvFilter::Method_20B70(s32 mode, s32 a2, s32 a3) {
     mEC = mode;
     if (mode == 3) {
-        f50->v5C();
-        mF0 = a2;
-        f50->v24(a2, &mF8, &mF4);
+        f4C->v5C();
+        unkB4 = a2;
+        f4C->v24(a2, &mF8, &mF4);
         mFC = true;
-        m100 = a3;
-        f50->v24(a3, &m108, &m104);
+        unkC4 = a3;
+        f4C->v24(a3, &m108, &m104);
         m10C = true;
-        f50->v60();
+        f4C->v60();
         m110 = 0;
     } else if (mode == 2) {
-        f50->v5C();
-        m110 = mE0;
-        f50->v30(mE0, &mF0);
-        f50->v34(mE0, &mF8, &mF4);
+        f4C->v5C();
+        m110 = unkA4;
+        f4C->v30(unkA4, &unkB4);
+        f4C->v34(unkA4, &mF8, &mF4);
         mFC = true;
-        if (f50->v38() == mE0) {
-            f50->v1C(&m100);
+        if (f4C->v38() == unkA4) {
+            f4C->v1C(&unkC4);
         } else {
-            f50->v30(mE0 + 1, &m100);
+            f4C->v30(unkA4 + 1, &unkC4);
         }
-        m100 -= 0xBBB;
-        f50->v24(m100, &m108, &m104);
+        unkC4 -= 0xBBB;
+        f4C->v24(unkC4, &m108, &m104);
         m10C = true;
-        f50->v60();
+        f4C->v60();
     } else {
         mFC = false;
         m10C = false;
@@ -2564,18 +2534,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002314C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void MsvAvFilter_103::Method_212D0(Arg_212D0 *arg) {
-    VidCallback *cb = &this->f58[0];
+void MsvAvFilter::Method_212D0(Arg_212D0 *arg) {
+    VidCallback *cb = &((VidCallback *)this->f54)[0];
     if (cb->fn == 0) return;
     Out_212D0 out;
     out.f0 = arg->f18;
-    this->f50->v28(arg->f8, arg->f10, &out.f4);
+    this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = this->mE0;
-    out.f24 = (this->st64 == VID_PAUSED_2);
-    switch (this->st64) {
-        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) this)]; break;
+    out.f20 = this->unkA4;
+    out.f24 = (this->st60 == VID_PAUSED_2);
+    switch (this->st60) {
+        case 0: out.f28 = D_00049668[func_0001FFBC(this)]; break;
         case 1: out.f28 = 1; break;
         case 2:
         case 3: out.f28 = 0; break;
@@ -2584,14 +2554,14 @@ void MsvAvFilter_103::Method_212D0(Arg_212D0 *arg) {
     cb->fn(cb->a4, cb->a8, &out);
 }
 
-void MsvAvFilter_103::Method_213E4(Arg_213E4 *arg) {
-    VidCallback *cb = &this->f58[2];
+void MsvAvFilter::Method_213E4(Arg_213E4 *arg) {
+    VidCallback *cb = &((VidCallback *)this->f54)[2];
     if (cb->fn == 0) {
         return;
     }
     Out_213E4 out;
     out.f0 = arg->f18;
-    this->f50->v28(arg->f8, arg->f10, &out.f4);
+    this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) {
         out.name[arg->f4] = 0;
@@ -2599,10 +2569,10 @@ void MsvAvFilter_103::Method_213E4(Arg_213E4 *arg) {
     s32 f14 = arg->f14;
     out.f20 = ((u8 *)&arg->f14)[1];
     out.f24 = f14 & 0xFF;
-    out.f28 = (this->st64 == VID_PAUSED_2);
-    switch (this->st64) {
+    out.f28 = (this->st60 == VID_PAUSED_2);
+    switch (this->st60) {
         case 0:
-            out.f2C = D_00049668[func_0001FFBC((MsvAvFilter *) this)];
+            out.f2C = D_00049668[func_0001FFBC(this)];
             break;
         case 1:
             out.f2C = 1;
