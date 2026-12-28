@@ -938,12 +938,70 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001A90);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001AF4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcInitYCbCr);
+#if FW_VERSION == 150 || FW_VERSION == 152
+typedef struct {
+    u32 unk00[4];
+    u32 p10;
+    u32 p14;
+    u32 p18;
+    u32 p1C;
+    u32 p20;
+    u32 p24;
+    u32 p28;
+    u32 p2C;
+    u32 unk30[20];
+} MpegYCbCrBuf;
 
-#if FW_VERSION <= 152
 s32 func_000017D0(u32, u32, u32 *, u32 *);
 
+s32 sceMpegAvcInitYCbCr(void *arg0, s32 mode, s32 w, s32 h, void *arg4) {
+    MpegYCbCrBuf *buf = arg4;
+    u32 s0, s1;
+    s32 ret = func_00001FC8((s32 *)arg0);
+    if (ret != 0)
+        return ret;
+    memset(buf, 0, sizeof(MpegYCbCrBuf));
+    if (mode == 2) {
+        buf->p10 = mode;
+        buf->p18 = mode;
+        buf->p20 = mode;
+        buf->p28 = mode;
+        buf->p14 = mode;
+        buf->p1C = mode;
+        buf->p24 = mode;
+        buf->p2C = mode;
+    } else if (mode == 1) {
+        u8 *cur = (u8 *)buf + 0x80;
+        u32 p18, p20, p28, p14, p1C, p24, p2C;
+        ret = func_000017D0(w, h, &s0, &s1);
+        if (ret != 0)
+            return ret;
+        buf->p10 = (u32)cur;
+        p18 = (u32)cur + s0;
+        p20 = p18 + s0;
+        p28 = p20 + (s0 >> 1);
+        p14 = p28 + (s0 >> 1);
+        p1C = p14 + s1;
+        p24 = p1C + s1;
+        p2C = p24 + (s1 >> 1);
+        buf->p18 = p18;
+        buf->p20 = p20;
+        buf->p28 = p28;
+        buf->p14 = p14;
+        buf->p1C = p1C;
+        buf->p24 = p24;
+        buf->p2C = p2C;
+    } else {
+        return (s32)0x806101FE;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcInitYCbCr);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION <= 152
 s32 sceMpegAvcQueryYCbCrSize(void *arg0, s32 mode, s32 w, s32 h, void *out) {
     u32 s0, s1;
     s32 ret;
@@ -1060,7 +1118,29 @@ s32 sceMpegAvcDecodeStopYCbCr(void *arg0, void *arg1, void *arg2) {
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStopYCbCr);
 #endif
 
+#if FW_VERSION <= 152
+s32 func_000017D0(u32 w, u32 h, u32 *out0, u32 *out1) {
+    u32 mw, mh;
+    if ((w & 0xF) != 0 || (h & 0xF) != 0)
+        return (s32)0x806101FE;
+    mw = w >> 4;
+    mh = h >> 4;
+    if (mw < 1 || mw > 30 || mh < 1 || mh > 17)
+        return (s32)0x806101FE;
+    if (mw & 1) {
+        u32 a = (w >> 5) << 5;
+        *out0 = ((a + 32) >> 1) * (mh << 3);
+        *out1 = (a >> 1) * (mh << 3);
+    } else {
+        u32 v = ((w >> 5) << 4) * (mh << 3);
+        *out0 = v;
+        *out1 = v;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000017D0);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1410,7 +1490,7 @@ int func_000022B4(StreamEntry *l, int start, int count, SceMpegAuInfo *dst, int 
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000022B4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 typedef struct MpegNode {
     struct MpegNode *next;
     struct MpegNode *prev;

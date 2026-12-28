@@ -1363,6 +1363,43 @@ err:
     }
     return ret;
 }
+#elif FW_VERSION == 152
+int func_0000104C(struct _sce_pspnet_resolver_ctx_list *entry, const char *buf, size_t buflen, const struct SceNetInetInAddr *server, u_int timeout) {
+    struct SceNetInetSockaddrIn sin;
+    int s;
+    int ret;
+
+    if (entry->stopped > 0) {
+        ret = 0x8041040E;
+        goto err;
+    }
+    s = sceNetInetSocket(2, 2, 0);
+    if (s < 0) {
+        goto err_40f;
+    }
+    entry->sockid = s;
+    ret = sceNetInetSetsockopt(s, 0xFFFF, 0x1006, &timeout, 4);
+    if (ret < 0) {
+        goto err_40f;
+    }
+    memset(&sin, 0, sizeof(sin));
+    sin.sin_family = 2;
+    sin.sin_port = __builtin_allegrex_wsbh(53);
+    sin.sin_len = sizeof(sin);
+    sin.sin_addr.s_addr = ((const struct { u32 v; } __attribute__((packed)) *)server)->v;
+    ret = sceNetInetSendto(entry->sockid, buf, buflen, 0, (void *)&sin, sizeof(sin));
+    if (ret >= 0) {
+        return ret;
+    }
+err_40f:
+    ret = 0x8041040F;
+err:
+    if (entry->sockid > 0) {
+        sceNetInetClose(entry->sockid);
+        entry->sockid = 0;
+    }
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000104C);
 #endif

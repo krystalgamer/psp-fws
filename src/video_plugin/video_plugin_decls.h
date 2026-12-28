@@ -202,7 +202,11 @@ typedef struct VideoPsjsObj {
     PSJSValueImpl *val44;
 } VideoPsjsObj;
 typedef struct VideoCallbackTable {
+#if FW_VERSION >= 150
+    u8 pad00[0x54];
+#else
     u8 pad00[0x50];
+#endif
     s32 fn[8];
     s32 arg[8];
 } VideoCallbackTable;

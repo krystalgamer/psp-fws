@@ -197,7 +197,52 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 102 || FW_VERSION == 103
+s32 func_00001BA0(s32 slot)
+{
+	s32 st = 1;
+	s32 ret;
+	s32 intr;
+	s32 i;
+
+	func_00005C8C(slot, &st);
+	if (st == 0) {
+		/* 1.02+ writes the cross-thread mainthread status slot as volatile */
+		*(volatile s32 *)&D_00006ED4[slot] = 1;
+		return 0;
+	}
+	sceKernelPowerLock(0);
+	sceMScmSetSlotPower(&D_00006F14[slot], 2);
+	sceKernelDelayThread(20000);
+	sceSysregMsifIoEnable(slot);
+	func_00005C8C(slot, &st);
+	if (st == 0) {
+		*(volatile s32 *)&D_00006ED4[slot] = 1;
+		sceKernelPowerUnlock(0);
+		return 0;
+	}
+	intr = sceKernelSuspendDispatchThread();
+	for (i = 0; i < 32; i++) {
+		if (g_notifyEvf[slot][i] != 0)
+			sceKernelSetEventFlag(g_notifyEvf[slot][i], 4);
+		if (g_notifyCb[slot][i] != 0) {
+			if (sceKernelNotifyCallback(g_notifyCb[slot][i], 4) == 0x800201A1)
+				g_notifyCb[slot][i] = 0;
+		}
+	}
+	sceKernelResumeDispatchThread(intr);
+	if (D_00006ED8[slot].attached != 0) {
+		D_00006ED4[slot] = 5;
+		sceKernelPowerUnlock(0);
+		return 0;
+	}
+	ret = func_00001D18(slot);
+	sceKernelPowerUnlock(0);
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mainthread", func_00001BA0);
 #endif
 

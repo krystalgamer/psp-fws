@@ -332,7 +332,11 @@ struct ObjC8A8 {
     VideoCoreC8A8 *m8;
     s32 mC, m10;
     s32 m14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 m40;
     s32 m44, m48;
     s32 m4C;
@@ -448,7 +452,11 @@ struct ObjCB8C {
     PlayerCB8C *m8;
     s32 mC, m10;
     s32 m14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 m40;
     s32 m44, m48;
     s32 m4C;
@@ -510,7 +518,11 @@ struct ObjCCD8 {
     PlayerCCD8 *m8;
     s32 mC, m10;
     s32 m14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 m40;
     s32 m44, m48;
     s32 m4C;
@@ -608,23 +620,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CE60);
 
 #if FW_VERSION < 201
 struct VO { void **vt; };
-struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x28]; s32 m40; };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x2C]; s32 m40; };
 #endif
 
 #if FW_VERSION < 150
+struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x28]; s32 m40; };
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0000CFB0(struct CF *t, u8 b) {
     s32 r = 2;
     if (t->m14 != 0) { func_0000B240(t->m14); t->m40 = 0; }
     if (t->m8 != 0) r = ((s32 (*)(void *, u32))t->m8->vt[7])(t->m8, b);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CFB0);
-#endif
-
-#if FW_VERSION < 201
 typedef s32 (*VF38_Msg)(void *, Msg28);
 #endif
 
@@ -868,6 +881,9 @@ public:
     virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
     virtual void v94(); virtual void v98(); virtual s32 v9C(s32 *); virtual void vA0();
     virtual void vA4(); virtual void vA8(); virtual s32 vAC(); virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
     virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
     virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
@@ -887,7 +903,11 @@ struct ObjD6FC {
     u8 pad18[0x14];
     s32 w2C;
     s32 w30;
+#if FW_VERSION >= 150
+    u8 pad34[0x10];
+#else
     u8 pad34[0xC];
+#endif
     s32 w40;
     u8 pad44[8];
     s32 w4C;
@@ -1239,6 +1259,9 @@ struct CoreDBAC {
     virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
     virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
@@ -1256,7 +1279,11 @@ struct ObjDBAC {
     s32 m14;
     u8 p18[0xC];
     s32 m24;
+#if FW_VERSION >= 150
+    u8 p28[0x1C];
+#else
     u8 p28[0x18];
+#endif
     s32 m40;
     s32 m44, m48;
     s32 m4C;
@@ -1358,6 +1385,9 @@ struct VideoCoreDDF8 {
     virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
     virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
     virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
@@ -1372,7 +1402,11 @@ struct ObjDDF8 {
     VideoCoreDDF8 *m8;
     s32 mC, m10;
     s32 m14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 m40;
     s32 m44, m48;
     s32 m4C;
@@ -1497,6 +1531,9 @@ struct P0E094 {
     virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
     virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46();
     virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
     virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58();
     virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62();
@@ -1510,14 +1547,18 @@ struct ObjE094 {
     P0E094 *unk8;
     u8 padC[8];
     s32 unk14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 unk40;
     u8 pad44[8];
     s32 unk4C;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000E094(struct ObjE094 *a0) {
     s32 sp0;
     s32 sp4 = 0;
@@ -1537,7 +1578,7 @@ extern "C" void func_0000E094(struct ObjE094 *a0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E094);
 #endif
 
@@ -1558,7 +1599,7 @@ void func_0000E170(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000E1D8(struct ObjE094 *a0) {
     s32 sp0;
     s32 sp4 = 0;
@@ -1578,7 +1619,7 @@ extern "C" void func_0000E1D8(struct ObjE094 *a0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E1D8);
 #endif
 
@@ -1599,6 +1640,9 @@ struct P0E2B4 {
     virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual void vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v45(); virtual void v46();
     virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
@@ -1614,7 +1658,11 @@ struct ObjE2B4 {
     P0E2B4 *unk8;
     u8 padC[8];
     s32 unk14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 unk40;
     s32 unk44;
     s32 unk48;
@@ -1625,7 +1673,7 @@ struct ParamE2B4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0000E2B4(struct ObjE2B4 *a0, s32 a1, s32 a2) {
     s32 ret = -1;
     if (a0->unk8 != 0 && a0->unk8->vAC() == 0) {
@@ -1659,7 +1707,7 @@ extern "C" s32 func_0000E2B4(struct ObjE2B4 *a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E2B4);
 #endif
 
@@ -1681,6 +1729,9 @@ struct P0E420 {
     virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual void vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v45(); virtual void v46();
     virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
@@ -1697,7 +1748,11 @@ struct ObjE420 {
     P0E420 *unk8;
     u8 padC[8];
     s32 unk14;
+#if FW_VERSION >= 150
+    u8 pad18[0x2C];
+#else
     u8 pad18[0x28];
+#endif
     s32 unk40;
     s32 unk44;
     s32 unk48;
@@ -1705,7 +1760,7 @@ struct ObjE420 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_0000E420(struct ObjE420 *a0, s32 a1, s32 a2) {
     bool ok = false;
     if (a0->unk8 != 0 && a0->unk8->vAC() == 0) {
@@ -1745,7 +1800,7 @@ extern "C" s32 func_0000E420(struct ObjE420 *a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E420);
 #endif
 
@@ -2675,7 +2730,7 @@ void func_0000F5C0(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F5F8);
 #endif
 
@@ -2694,6 +2749,9 @@ struct VObjF5F8 {
     virtual void vA0(); virtual void vA4(); virtual void vA8();
     virtual s32 vAC();
     virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
     virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
     virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
@@ -2711,7 +2769,11 @@ struct ObjF5F8 {
     s32 f14;
     u8 pad18[0x20];
     s32 f38;
+#if FW_VERSION >= 150
+    u8 pad3C[0x14];
+#else
     u8 pad3C[0x10];
+#endif
     s32 f4C;
     void Method_F5F8();
     void Method_F728();
@@ -2719,7 +2781,7 @@ struct ObjF5F8 {
 extern "C" void func_0000F7D8(u8 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void ObjF5F8::Method_F5F8() {
     ObjF5F8 *self = this;
     if (self->obj != 0 && self->obj->vAC() == 0) {
@@ -2801,6 +2863,9 @@ public:
     virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
     virtual s32 vB0();
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0();
     virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0();
     virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
@@ -2819,12 +2884,16 @@ struct ObjF848 {
     s32 p14;
     u8 pad18[0x20];
     s32 w38;
+#if FW_VERSION >= 150
+    u8 pad3C[0x14];
+#else
     u8 pad3C[0x10];
+#endif
     s32 w4C;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000F848(ObjF848 *a) {
     if (a->w38 == 0) {
         if (func_0000EAAC((VideoPlayerCtrl *) a) == 0) return;
@@ -2847,15 +2916,9 @@ extern "C" void func_0000F848(ObjF848 *a) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F848);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011418_h);
-#endif
-
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F848);
+
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F88);
 #endif
 
@@ -2874,6 +2937,9 @@ struct PlayerF944 {
     virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 v43(); /* +0xAC */
     virtual void v44(); /* +0xB0 */
+#if FW_VERSION >= 150
+    virtual void vB4_150();
+#endif
     virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
     virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
     virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
@@ -2891,13 +2957,17 @@ struct ObjF944 {
     void *m14;
     u8 pad18[0x20];
     s32 m38;
+#if FW_VERSION >= 150
+    u8 pad3C[0x14];
+#else
     u8 pad3C[0x10];
+#endif
     s32 m4C;
     void Method_F944();
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void ObjF944::Method_F944() {
     ObjF944 *self = this;
     s32 st = func_0000F5B8((s32)self);

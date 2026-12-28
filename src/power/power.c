@@ -20,8 +20,47 @@ static inline s32 powerK1PtrOk(const void *p) {
    address kept in a register); its initialisation stores plainly. */
 #define g_PowerSwitchV (*(volatile ScePowerSwitch *)&g_PowerSwitch)
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 103
+void func_00000590(s32);
+void func_000005D4(s32);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/power", scePowerInit);
+#elif FW_VERSION == 102 || FW_VERSION == 103
+s32 scePowerInit(void) {
+    u8 buf[0x200];
+    u16 p0, p1;
+
+    _scePowerSwInit();
+    _scePowerBatteryInit();
+    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+        g_Power.isWlanSuppressChargingEnabled = 0;
+        g_Power.backlightMaximumWlanActive = 0;
+        p0 = 0xD8;
+        p1 = 0xD8;
+    } else {
+        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
+        g_Power.backlightMaximumWlanActive = buf[0x1E];
+#if FW_VERSION >= 103
+        g_Power.ledOffTiming = buf[0x1F];
+#endif
+        p0 = *(u16 *)&buf[0x1A];
+        p1 = *(u16 *)&buf[0x1C];
+    }
+    _scePowerBatterySetParam(p0, p1);
+    _scePowerFreqInit();
+    _scePowerIdleInit();
+#if FW_VERSION >= 103
+    sceSysconSetAcSupplyCallback(func_00000590, 0);
+    sceSysconSetLowBatteryCallback(func_000005D4, 0);
+#else
+    sceSysconSetAcSupplyCallback(_scePowerAcSupplyCallback, 0);
+    sceSysconSetLowBatteryCallback(_scePowerLowBatteryCallback, 0);
+#endif
+    sceKernelRegisterSysEventHandler(&g_PowerSysEv);
+    return 0;
+}
 #else
 s32 scePowerInit(void) {
     u8 buf[0x200];
@@ -389,9 +428,23 @@ u8 scePowerGetLedOffTiming(void) {
     return g_Power.ledOffTiming;
 }
 
-INCLUDE_ASM("nonmatchings/power", func_00000590);
+void func_00000590(s32 arg0) {
+    if (arg0 != 0) {
+        _scePowerNotifyCallback(0, 0x1000, 0);
+    } else {
+        _scePowerNotifyCallback(0x1000, 0, 0);
+    }
+    scePowerBatteryUpdateInfo();
+}
 
-INCLUDE_ASM("nonmatchings/power", func_000005D4);
+void func_000005D4(s32 arg0) {
+    if (arg0 != 0) {
+        _scePowerNotifyCallback(0, 0x100, 0);
+    } else {
+        _scePowerNotifyCallback(0x100, 0, 0);
+    }
+    scePowerBatteryUpdateInfo();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

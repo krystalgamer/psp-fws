@@ -2736,7 +2736,7 @@ INCLUDE_ASM("nonmatchings/mscm_22F8", func_00006630);
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_000057F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #include "k1_buf.h"
 
 typedef struct {
@@ -2805,7 +2805,9 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         return sceMScmGetSlotState(&D_00006F14[unit], outdata);
     case 0x0203D802:
         if (k1IsUserMode()) {
+#if FW_VERSION == 100
             Kprintf("!!\n");
+#endif
             return 0x80220081;
         }
         if (inlen < 4 || indata == NULL) {
@@ -2916,7 +2918,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mscm_22F8", _sceMScmIomanDevctl);
 #endif
 

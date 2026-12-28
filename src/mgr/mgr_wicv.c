@@ -3,7 +3,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceMgrMSWriteICV(s32 arg0, u64 *icv, s32 flag) {
     u8 buf[0x20];
     s32 ret;
