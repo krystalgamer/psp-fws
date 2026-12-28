@@ -2030,7 +2030,7 @@ timeout:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 s32 func_00002818(SceNetDhcpCtx *dc) {
     s32 ret;
     s32 i;
@@ -2115,7 +2115,7 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002818);
+/* func_00002818 matched above */
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2984,7 +2984,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AE0);
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AFC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000051A0(const char *ifname, void *func, s32 stackSize, s32 prio, s32 timeout, SceNetApctlIpParam *param) {
     struct {
         char ifr_name[16];
