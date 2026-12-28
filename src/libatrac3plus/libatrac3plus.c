@@ -1593,7 +1593,29 @@ int func_00002218(AtracInfo *info) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+static inline unsigned int atrac_get_frame_size_152(AtracInfo *info) {
+    unsigned int fs = 0x800;
+    if (info->codec == 0x1001) {
+        fs = 0x400;
+    }
+    return fs;
+}
+
+int func_00002218(AtracInfo *info) {
+    unsigned int rem;
+    unsigned int frameSize;
+    unsigned int sum;
+
+    rem = info->unkC % atrac_get_frame_size_152(info);
+    frameSize = atrac_get_frame_size_152(info);
+    sum = rem + func_000022B4(info);
+    if (sum < frameSize) {
+        return frameSize - sum;
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002218);
 #endif
 
