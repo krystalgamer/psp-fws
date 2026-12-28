@@ -243,7 +243,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D0);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -258,7 +258,7 @@ void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009730);
 #endif
 
@@ -300,7 +300,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000062DC);
 INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_0000621C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00009838(s32 back)
 {
     if (back == 0) {
@@ -313,10 +313,6 @@ void func_00009838(s32 back)
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009838);
 #endif
 
 #if FW_VERSION < 152

@@ -483,9 +483,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_000060D4);
 void func_0000359C(void) {
 
 }
-#endif
 
-#if FW_VERSION < 150
 void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -495,11 +493,7 @@ void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_000061B4);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
 {
     u8 work;
@@ -517,11 +511,11 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003610);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00006220(paf::PhWidget *w, NetconfListItem *item)
 {
     s32 index = item->index;
@@ -532,13 +526,7 @@ void func_00006220(paf::PhWidget *w, NetconfListItem *item)
     str.str.Assign(text);
     w->vfuncB0(&str.str, (index << 16) | 0xC8);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00006220);
-#endif
-
-#if FW_VERSION < 150
 void func_0000629C(paf::PhWidget *w, NetconfListItem *item)
 {
     s32 index = item->index;
@@ -549,13 +537,7 @@ void func_0000629C(paf::PhWidget *w, NetconfListItem *item)
     str.str.Assign(text);
     w->vfuncB0(&str.str, (index << 16) | 0xC8);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_0000629C);
-#endif
-
-#if FW_VERSION < 201
 void func_00006318(NcVt **arg0) {
     ((s32 (*)(void *, s32, s32))(*arg0)->fn6C)(arg0, 6, 9);
 }
