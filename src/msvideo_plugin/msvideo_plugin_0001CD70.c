@@ -1861,7 +1861,13 @@ struct Obj26E08_103 {
 struct MsvAvFilter_103 {
     u8 pad00[0x50];
     V4C_26E08_103 *f50;
-    u8 pad54[0xE0 - 0x54];
+    MsvEventSink *f54;
+    VidCallback *f58;
+    u8 pad5C[0x64 - 0x5C];
+    volatile VidPlayState st64;
+    u8 pad68[0x94 - 0x68];
+    AvPicNode m94;
+    u8 padCC[0xE0 - 0xCC];
     volatile s32 mE0;
     u8 padE4[0xEC - 0xE4];
     volatile s32 mEC;
@@ -1877,7 +1883,53 @@ struct MsvAvFilter_103 {
     u8 pad10D[3];
     volatile s32 m110;
     s32 Method_20B70(s32 mode, s32 a2, s32 a3);
+    void Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3);
+    void Method_212D0(struct Arg_212D0 *arg);
+    void Method_213E4(struct Arg_213E4 *arg);
 };
+
+struct Arg_212D0 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+
+struct Out_212D0 {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+};
+
+struct Arg_213E4 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+
+struct Out_213E4 {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+};
+
+extern "C" s32 D_00049668[];
 
 extern s32 D_0004E508;
 extern s32 D_0004E50C;
@@ -2512,9 +2564,59 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002314C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000212D0);
+void MsvAvFilter_103::Method_212D0(Arg_212D0 *arg) {
+    VidCallback *cb = &this->f58[0];
+    if (cb->fn == 0) return;
+    Out_212D0 out;
+    out.f0 = arg->f18;
+    this->f50->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy(out.name, arg->name, arg->f4);
+    if (arg->f4 < 0x18) out.name[arg->f4] = 0;
+    out.f20 = this->mE0;
+    out.f24 = (this->st64 == VID_PAUSED_2);
+    switch (this->st64) {
+        case 0: out.f28 = D_00049668[func_0001FFBC((MsvAvFilter *) this)]; break;
+        case 1: out.f28 = 1; break;
+        case 2:
+        case 3: out.f28 = 0; break;
+        default: out.f28 = 2; break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000213E4);
+void MsvAvFilter_103::Method_213E4(Arg_213E4 *arg) {
+    VidCallback *cb = &this->f58[2];
+    if (cb->fn == 0) {
+        return;
+    }
+    Out_213E4 out;
+    out.f0 = arg->f18;
+    this->f50->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy(out.name, arg->name, arg->f4);
+    if (arg->f4 < 0x18) {
+        out.name[arg->f4] = 0;
+    }
+    s32 f14 = arg->f14;
+    out.f20 = ((u8 *)&arg->f14)[1];
+    out.f24 = f14 & 0xFF;
+    out.f28 = (this->st64 == VID_PAUSED_2);
+    switch (this->st64) {
+        case 0:
+            out.f2C = D_00049668[func_0001FFBC((MsvAvFilter *) this)];
+            break;
+        case 1:
+            out.f2C = 1;
+            break;
+        case 2:
+        case 3:
+            out.f2C = 0;
+            break;
+        default:
+            out.f2C = 2;
+            break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023518);
 
