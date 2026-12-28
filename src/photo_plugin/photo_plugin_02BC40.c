@@ -590,9 +590,7 @@ void func_0001A738(u8 *obj, const Quad *q) {
 
     *(Quad *) &((PhotoDateQuad *) obj)->year = t;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00004460(PhJobOwner *o) {
     u32 i;
 
@@ -602,13 +600,7 @@ void func_00004460(PhJobOwner *o) {
     }
     o->jobs.Clear();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
-#endif
-
-#if FW_VERSION < 201
 void func_0001A7F0(u8 *obj, s32 v) {
     func_00012CEC((PArr_00018B30 *) &((PhJobOwner *) obj)->jobs, &v);
 }
@@ -1673,6 +1665,8 @@ static inline bool PhJobCanceled(void *job) {
 }
 
 extern Str_0000389C D_000248DC;     /* the photo folder below the root path */
+
+
 
 
 
