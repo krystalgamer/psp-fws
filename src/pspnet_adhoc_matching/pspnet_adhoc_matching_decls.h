@@ -214,7 +214,7 @@ extern s32 D_00003DB8;
 extern s32 D_00003DC4;
 extern s32 D_00003DC8;
 extern s32 D_00004898;
-extern M2C_UNK func_000022A4;
+s32 func_000022A4(SceNetAdhocMatchingPeer *arg0);
 s32 func_00002374(void *arg0);
 extern M2C_UNK func_00002948;
 extern M2C_UNK func_000035DC;
