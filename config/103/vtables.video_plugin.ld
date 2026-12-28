@@ -127,3 +127,5 @@ _ZN12ObserverList3GetEi = func_0002BD90;
 _ZN12ObserverList6RemoveEi = func_0002BC78;
 func_0002C0E8 = _ZN6CMutex12Method_2C0E8Eii;
 func_0002C144 = _ZN6CMutex12Method_2C144Ei;
+func_0001BD9C = func_0001A514;
+func_0001BE38 = func_0001A5B0;

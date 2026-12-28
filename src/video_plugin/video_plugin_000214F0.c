@@ -5209,7 +5209,7 @@ extern "C" s32 func_000261A0(s32 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000261A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000261F8(s32 *a0, s32 *a1, s32 a2) {
     s32 r = func_00026114(a0, a2);
     if (r == 0) {
@@ -5220,7 +5220,7 @@ extern "C" s32 func_000261F8(s32 *a0, s32 *a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000261F8);
 #endif
 

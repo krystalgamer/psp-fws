@@ -2013,7 +2013,7 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000061BC);
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005504);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000557C(void) {
     SceIoStat stat;
     s32 fd;
@@ -2033,13 +2033,7 @@ void func_0000557C(void) {
         sceIoRemove((void *) "flash1:/registry/init.dat");
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000557C);
-#endif
-
-#if FW_VERSION < 150
 s32 func_00005640(void) {
     VmRegParam param;
 

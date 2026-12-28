@@ -15,9 +15,15 @@ typedef struct {
     u32 state;            /* 0x008 */
     s32 sema;             /* 0x00C */
     MsaudioSlot slots[3]; /* 0x010 */
+#if FW_VERSION < 152
     u8 unk118[0x10];
     s32 flags;            /* 0x128 */
     s32 unk12C;           /* 0x12C */
+#else
+    u8 unk118[0x8];
+    s32 flags;            /* 0x120 */
+    s32 unk12C;           /* 0x124 */
+#endif
 } MsaudioState;
 
 extern MsaudioState D_00003080;

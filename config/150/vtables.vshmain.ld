@@ -30,3 +30,4 @@ _ZN3vsh20FormatFileSizeStringEPwij = _ZN3vsh17FormatFreeSize_KBEPwij;
 func_0000D8EC = func_00011028;
 func_0000D914 = func_00011084;
 func_000145E0 = func_0000FD5C;
+func_00000590 = func_000005BC;

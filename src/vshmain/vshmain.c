@@ -506,16 +506,132 @@ void func_00000550(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00000550);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain", D_000285E4);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000285F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00028640);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019834);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019848);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019854);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019874);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019884);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019890);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001989C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000198B4);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000198CC);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000198DC);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019904);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019910);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019920);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019948);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00028814);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000199B8);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000199E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_000199F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019A18);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019A3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00019A48);
+
+INCLUDE_ASM("nonmatchings/vshmain", func_000004C4);
+
+INCLUDE_ASM("nonmatchings/vshmain", func_00000554);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C56C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C580);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C58C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5AC);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5C8);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5D4);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C604);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C614);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C63C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C648);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C658);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C680);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00028814);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C718);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C728);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C750);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C774);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C780);
+
+INCLUDE_RODATA("nonmatchings/vshmain", D_0001C7A8);
+
+INCLUDE_ASM("nonmatchings/vshmain", func_00000494);
+
+INCLUDE_ASM("nonmatchings/vshmain", func_00000524);
+#endif
+
+#if FW_VERSION < 201
 void func_000005BC(Arr_00004098 *calls) {
     for (Arr_00004098::Iter it = calls->Begin(); it != calls->End(); it++) {
         (*it).fn();
     }
     calls->Clear();
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002785C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002786C);
@@ -1327,74 +1443,18 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002DE88);
 INCLUDE_ASM("nonmatchings/vshmain", func_000024A4);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_000285E4);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_000285F0);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028618);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028640);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019834);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019848);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019854);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019874);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019884);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019890);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001989C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_000198B4);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_000198CC);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_000198DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019904);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019910);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019920);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019948);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C56C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C580);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C58C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5AC);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5C8);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5D4);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C604);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C614);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C63C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C648);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C658);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C680);
 #endif
 
 #if FW_VERSION == 100
@@ -1757,6 +1817,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_000287DC);
 INCLUDE_RODATA("nonmatchings/vshmain", D_000287EC);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028814);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
@@ -1764,26 +1825,9 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain", D_000199B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_000199E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_000199F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019A18);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019A3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00019A48);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_000004C4);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000554);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_000005C0);
-
 INCLUDE_ASM("nonmatchings/vshmain", func_00000644);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000738);
@@ -1824,26 +1868,6 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000012EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C718);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C728);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C750);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C774);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C780);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C7A8);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000494);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000524);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000590);
-
 INCLUDE_ASM("nonmatchings/vshmain", func_00000614);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000738);

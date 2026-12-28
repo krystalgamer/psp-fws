@@ -63,6 +63,7 @@ extern UsbStorMsHandler D_00002D00;
 extern UsbStorMsState D_00002D20;
 extern s32 D_00002DB0;
 extern s32 D_00002DD0;
+extern s32 D_00002DF4;
 extern s32 D_00002E00;
 extern s32 D_00002E10;
 #if FW_VERSION < 201

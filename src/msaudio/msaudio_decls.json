@@ -43,6 +43,7 @@
   },
   "vars": {
     "D_00003088": "extern s32 D_00003088;",
+    "D_00003488": "#if FW_VERSION == 152\nextern s32 D_00003488;\n#endif",
     "D_000069C8": "extern M2C_UNK D_000069C8;",
     "D_00006A60": "extern M2C_UNK D_00006A60;",
     "D_00006B80": "extern struct D_00006B80_s D_00006B80;",

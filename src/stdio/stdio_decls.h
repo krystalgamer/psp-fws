@@ -66,7 +66,11 @@ void gets(s32 s);
 void module_bootstart(void);
 s32 prnt(void (*cb)(void *, s32), void *ctx, const char *fmt, va_list ap);
 void putchar(s32 arg0);
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 puts(const char *s);
+#else
 void puts(s32 arg0);
+#endif
 s32 sceKernelRegisterStderrPipe(s32 arg0);
 s32 sceKernelRegisterStdoutPipe(s32 arg0);
 s32 sceKernelStderr(void);

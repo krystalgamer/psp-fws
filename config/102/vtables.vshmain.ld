@@ -20,3 +20,7 @@ func_00018114 = _ZN3vsh10FixedAlloc4LockEPKc;
 func_0000775C = func_00008F14;
 func_0000C128 = func_0000D448;
 func_0000FDFC = func_000060CC;
+func_000005C0 = func_000005BC;
+D_0001A9A8 = D_0001DED0;
+sceIoClose = sceSystemFileFree;
+sceVshCommonUtil_C403411C = vshRegSysconfInitRegistry;
