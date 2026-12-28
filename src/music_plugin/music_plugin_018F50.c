@@ -796,38 +796,32 @@ Class_0005CF20::Class_0005CF20() {
     this->unk8 = 0;
     this->unkC = 0;
     this->unk10 = 0;
-    this->unk58 = 0;
+    this->unk58_150 = 0;
     sce_paf_private_memset(this->buf14, 0, 0x41);
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_0005CF20::~Class_0005CF20() {
     if (this->unk10) {
         delete[] (char *) this->unk10;
         this->unk10 = 0;
     }
-}
+#if FW_VERSION >= 150
+    if (this->unk58_150) {
+        delete[] (char *) this->unk58_150;
+        this->unk58_150 = 0;
+    }
 #endif
+}
 
-#if FW_VERSION < 201
 struct Obj1A128 {
     u8 pad0[0x10];
     char *ptr;
     char buf[0x41];
     s32 SetPath(const char *s);
 };
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D0Ev);
-#endif
-
-#if FW_VERSION < 201
 s32 Obj1A128::SetPath(const char *s) {
     Obj1A128 *self = this;
     if (s == 0) return 0x80070057;
@@ -876,41 +870,23 @@ s32 func_0001A1FC(MusicMainObj *arg0, MusicMainObj *arg1) {
 s32 func_0001A234(MusicMainObj *arg0) {
     return arg0->unk0C;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A23C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A294);
-#endif
-
-#if FW_VERSION < 150
 Class_0005CF48::Class_0005CF48() {
     char tmp0[16];
     char tmp1[16];
     this->unk58 = 0;
-    func_0001ADB4((VecHeader *)((u8 *)this + 0x5C), tmp0);
-    func_0001AE04((VecHeader *)((u8 *)this + 0x6C), tmp1);
+    func_0001ADB4((VecHeader *)this->pad5C, tmp0);
+    func_0001AE04((VecHeader *)&this->children, tmp1);
     this->unk4 = 1;
     this->unk7C = 0;
 }
 
 Class_0005CF48::~Class_0005CF48() {
     func_0001A3CC((s32) this);
-    func_0001AE14((s32) ((u8 *) this + 0x6C));
-    func_0001ADC4((s32) ((u8 *) this + 0x5C));
+    func_0001AE14((s32) &this->children);
+    func_0001ADC4((s32) this->pad5C);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF48D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF48D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF48D0Ev);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0001A3CC(s32 arg0) {
     return ((s32 (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn2C)();
 }

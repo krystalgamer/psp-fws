@@ -22,6 +22,9 @@ struct Node3B588 {
     Node3B588 *parent;
     char *pathPtr;
     char pathBuf[0x44];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    char *unk58_150;
+#endif
     s32 flags;        /* +0x58 */
     u8 *title;        /* +0x5C */
     unsigned long titleLen;     /* +0x60 */
@@ -47,9 +50,7 @@ struct Node3B588 {
     s32 totalTracks;  /* +0xBC */
     s32 Method_3B588();
 };
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_0003B498(Node3B588 *arg0) {
     if (arg0->title != 0) {
         delete[] arg0->title;
@@ -88,13 +89,7 @@ extern "C" void func_0003B498(Node3B588 *arg0) {
     arg0->track = -1;
     arg0->totalTracks = -1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003B498);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 #endif
 
@@ -390,14 +385,14 @@ s32 Node3B588::Method_3B588() {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void *func_0003BDF4(u8 *, s32);
-extern "C" void *func_0003BE60(u8 *, s32);
-extern "C" void *func_0003BECC(u8 *, s32);
-extern "C" void *func_0003BF38(u8 *, s32);
-extern "C" void *func_0003BFA4(u8 *, s32);
+extern "C" void *func_0003BDF4(Node3B588 *, s32);
+extern "C" void *func_0003BE60(Node3B588 *, s32);
+extern "C" void *func_0003BECC(Node3B588 *, s32);
+extern "C" void *func_0003BF38(Node3B588 *, s32);
+extern "C" void *func_0003BFA4(Node3B588 *, s32);
 extern "C" void *func_0003C26C(u8 *, s32);
 extern "C" void *func_0003C200(u8 *, s32);
-extern "C" void *func_0003C128(u8 *, s32);
+extern "C" void *func_0003C128(Node3B588 *, s32);
 extern "C" Class_0005F638 *func_0003C314(s32, s32);
 extern "C" void *func_0003C010(u8 *, s32);
 extern "C" void *func_0003C194(u8 *, s32);
@@ -406,14 +401,14 @@ extern "C" void *func_0003C194(u8 *, s32);
 #if FW_VERSION < 150
 extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
-        case 1: return func_0003BDF4(a0, a1);
-        case 2: return func_0003BE60(a0, a1);
-        case 3: return func_0003BECC(a0, a1);
-        case 4: return func_0003BF38(a0, a1);
-        case 5: return func_0003BFA4(a0, a1);
+        case 1: return func_0003BDF4((Node3B588 *)a0, a1);
+        case 2: return func_0003BE60((Node3B588 *)a0, a1);
+        case 3: return func_0003BECC((Node3B588 *)a0, a1);
+        case 4: return func_0003BF38((Node3B588 *)a0, a1);
+        case 5: return func_0003BFA4((Node3B588 *)a0, a1);
         case 8: return func_0003C26C(a0, a1);
         case 9: return func_0003C200(a0, a1);
-        case 10: return func_0003C128(a0, a1);
+        case 10: return func_0003C128((Node3B588 *)a0, a1);
         case 12: return func_0003C314((s32)a0, a1);
         case 13: return func_0003C010(a0, a1);
         case 14: return func_0003C194(a0, a1);
@@ -460,81 +455,51 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BD78);
 
 #if FW_VERSION < 201
 extern "C" void *func_00031E7C(void *, u64);
-#endif
 
-#if FW_VERSION < 150
-extern "C" void *func_0003BDF4(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003BDF4(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x5C) == 0) return r;
+    if (arg0->title == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    new (r) Class_0005E548(*(s32 *)(arg0 + 0x5C), *(s32 *)(arg0 + 0x60), *(s32 *)(arg0 + 0x64));
+    new (r) Class_0005E548((s32)arg0->title, arg0->titleLen, arg0->titleEnc);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BDF4);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003BE60(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003BE60(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x68) == 0) return r;
+    if (arg0->artist == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    new (r) Class_0005E548(*(s32 *)(arg0 + 0x68), *(s32 *)(arg0 + 0x6C), *(s32 *)(arg0 + 0x70));
+    new (r) Class_0005E548((s32)arg0->artist, arg0->artistLen, arg0->artistEnc);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BE60);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003BECC(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003BECC(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x74) == 0) return r;
+    if (arg0->album == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    new (r) Class_0005E548(*(s32 *)(arg0 + 0x74), *(s32 *)(arg0 + 0x78), *(s32 *)(arg0 + 0x7C));
+    new (r) Class_0005E548((s32)arg0->album, arg0->albumLen, arg0->albumEnc);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BECC);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003BF38(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003BF38(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x80) == 0) return r;
+    if (arg0->genre == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    new (r) Class_0005E548(*(s32 *)(arg0 + 0x80), *(s32 *)(arg0 + 0x84), *(s32 *)(arg0 + 0x88));
+    new (r) Class_0005E548((s32)arg0->genre, arg0->genreLen, arg0->genreEnc);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BF38);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003BFA4(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003BFA4(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x8C) == 0) return r;
+    if (arg0->codec == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    new (r) Class_0005E548(*(s32 *)(arg0 + 0x8C), *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94));
+    new (r) Class_0005E548((s32)arg0->codec, arg0->codecLen, arg0->codecEnc);
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BFA4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -551,7 +516,11 @@ struct Box28_3C010 {
     Box28_3C010(const char *s, s32 n, s32 t) { new (this) Class_0005E548((s32)s, n, t); }
 };
 struct Obj_3C010 {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad[0x9C];
+#else
     u8 pad[0x98];
+#endif
     s32 sec;
     void *Method_3C010(s32 mode);
 };
@@ -585,12 +554,12 @@ void *Obj_3C010::Method_3C010(s32 mode) {
 #endif
 
 #if FW_VERSION < 150
-extern "C" void *func_0003C128(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003C128(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0x9C) < 0) return r;
+    if (arg0->samplerate < 0) return r;
     if (arg1 != 1) return r;
     r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x9C));
+    func_00031E7C(r, (s64)arg0->samplerate);
     return r;
 }
 #endif

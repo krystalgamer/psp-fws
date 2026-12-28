@@ -309,6 +309,9 @@ public:
     Class_0005CF20 *unkC;
     char *unk10;
     char buf14[0x44];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    char *unk58_150;
+#endif
     s32 unk58;
     Class_0005CF20();
     virtual ~Class_0005CF20();
