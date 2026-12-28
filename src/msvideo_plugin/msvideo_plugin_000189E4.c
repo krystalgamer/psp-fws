@@ -2200,13 +2200,7 @@ s32 func_0001C8E4(void) {
 void func_0001C8EC(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C8F4);
-#endif
-
-#if FW_VERSION == 100
 struct PrimHolder1C8F4 { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
  void draw(paf::PhWidget *w) {
     if (__builtin_expect(w != 0, 0)) {
@@ -2218,9 +2212,7 @@ struct PrimHolder1C8F4 { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPr
     void Method_1C8F4();
 };
 void PrimHolder1C8F4::Method_1C8F4() { this->draw(this->w); }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001C95C(s32 arg0, s32 *arg1) {
     func_0000E7B0(arg0 + 0x84, *arg1);
     return 0;

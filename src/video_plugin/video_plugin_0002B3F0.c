@@ -1,14 +1,11 @@
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,103,150,152]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
-
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00043F98::~Class_00043F98() {
     if (this->buf) {
         delete[] this->buf;

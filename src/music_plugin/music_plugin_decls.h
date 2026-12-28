@@ -2011,7 +2011,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060EB8 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" {
 void func_00052408(MusicMainObj *arg0, s32 arg1, s32 arg2);
 void func_00052428(s32 arg0);

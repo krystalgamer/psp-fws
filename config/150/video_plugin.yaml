@@ -65,6 +65,8 @@ segments:
       - [0x28DBC, c, video_plugin_00026F7C]
       - [0x2B3B4, c, video_plugin_000290C4]
       - [0x2D0E8, c, video_plugin_0002B164]
+      - [0x2D394, c, video_plugin_0002B3F0]
+      - [0x2D4C8, asm, video_plugin_150_after_video_plugin_0002B3F0]
       - [0x2D5B4, c, video_plugin_0002B524]
       - [0x2FCAC, c, video_plugin_0002DA5C]
       - [0x35D78, c, video_plugin_100_32390]

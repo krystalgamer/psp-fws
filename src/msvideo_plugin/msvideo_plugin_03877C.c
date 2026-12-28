@@ -1,4 +1,5 @@
 /* cflags: -O2 */
+/* cflags[100,103,150,152]: -O2 */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
@@ -8,9 +9,7 @@
 extern "C" s32 sceMpegBaseCscInit(s32);
 extern "C" s32 sceVideocodecGetEDRAM(void *, s32);
 extern "C" s32 sceVideocodecInit(void *, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0003877C(s32 *d, s32 *s, s32 *o) {
     s32 r = sceMpegBaseCscInit(s[3]);
     if (r < 0) return 0xF0000002;

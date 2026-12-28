@@ -1957,18 +1957,18 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043704);
 INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043728);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00021B08(s32 arg0, s32 *arg1) {
     *arg1 = sce_paf_private_atoi("0041");
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021B08);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021B3C(Mp4StreamCtx *arg0, s32 * arg1) {
     func_00025B40((VideoStateObj *)arg0->tracks[arg0->trackIdx].unkC, arg1);
 }
@@ -1979,10 +1979,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021B3C);
 #endif
 
 #if FW_VERSION == 100
-void func_00021B3C(Mp4StreamCtx *arg0, s32 * arg1) {
-    func_00025B40((VideoStateObj *)arg0->tracks[arg0->trackIdx].unkC, arg1);
-}
-
 extern const char D_00043734[0x14] = "0041";
 
 extern "C" s32 func_00021B64(s32 arg0, s32 *arg1) {
@@ -2096,7 +2092,7 @@ extern "C" s32 func_00021C6C(s32 t, s32 n, u8 *x) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021C6C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION == 260
 void func_00021D00(Mp4StreamCtx *arg0) {
     arg0->lastErr = ((s32 (*)(s32))func_00026100)((s32) (&arg0->tracks[arg0->trackIdx]));
 }
@@ -2104,12 +2100,6 @@ void func_00021D00(Mp4StreamCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021D00);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 260
-void func_00021D00(Mp4StreamCtx *arg0) {
-    arg0->lastErr = ((s32 (*)(s32))func_00026100)((s32) (&arg0->tracks[arg0->trackIdx]));
-}
 #endif
 
 #if FW_VERSION < 271
@@ -2133,7 +2123,7 @@ s32 func_00021D88(s32 *a0, u32 *a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021D88);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION == 260
 void func_00021DD8(Mp4StreamCtx *arg0) {
     func_00026194((s32) (&arg0->tracks[arg0->trackIdx]));
 }
@@ -2141,12 +2131,6 @@ void func_00021DD8(Mp4StreamCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021DD8);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 260
-void func_00021DD8(Mp4StreamCtx *arg0) {
-    func_00026194((s32) (&arg0->tracks[arg0->trackIdx]));
-}
 #endif
 
 #if FW_VERSION == 100
@@ -2165,7 +2149,7 @@ extern "C" s32 func_00021E00(s32 t, s32 n) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021E00);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 260
 void func_00021E8C(Mp4StreamCtx *arg0) {
     func_000261A0((s32) (&arg0->tracks[arg0->trackIdx]));
 }
@@ -2181,13 +2165,7 @@ void func_00021E8C(Mp4StreamCtx *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 260
-void func_00021E8C(Mp4StreamCtx *arg0) {
-    func_000261A0((s32) (&arg0->tracks[arg0->trackIdx]));
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021EB4(Mp4StreamCtx *arg0) {
     func_00025CAC((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2197,13 +2175,7 @@ void func_00021EB4(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021EB4);
 #endif
 
-#if FW_VERSION == 100
-void func_00021EB4(Mp4StreamCtx *arg0) {
-    func_00025CAC((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021EDC(Mp4StreamCtx *arg0) {
     func_00025CB8((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2213,13 +2185,7 @@ void func_00021EDC(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021EDC);
 #endif
 
-#if FW_VERSION == 100
-void func_00021EDC(Mp4StreamCtx *arg0) {
-    func_00025CB8((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021F04(Mp4StreamCtx *arg0) {
     func_00025B5C((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2229,13 +2195,7 @@ void func_00021F04(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021F04);
 #endif
 
-#if FW_VERSION == 100
-void func_00021F04(Mp4StreamCtx *arg0) {
-    func_00025B5C((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021F2C(Mp4StreamCtx *arg0) {
     func_00025B68((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2243,12 +2203,6 @@ void func_00021F2C(Mp4StreamCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021F2C);
-#endif
-
-#if FW_VERSION == 100
-void func_00021F2C(Mp4StreamCtx *arg0) {
-    func_00025B68((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
 #endif
 
 #if FW_VERSION < 201
@@ -2269,7 +2223,7 @@ s32 func_00021F54(s32 a0, s32 *a1, s32 *a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021F54);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021FC4(Mp4StreamCtx *arg0) {
     func_00025CE4((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2279,13 +2233,7 @@ void func_00021FC4(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021FC4);
 #endif
 
-#if FW_VERSION == 100
-void func_00021FC4(Mp4StreamCtx *arg0) {
-    func_00025CE4((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1) {
     func_00025CF4((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1);
 }
@@ -2293,12 +2241,6 @@ void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021FEC);
-#endif
-
-#if FW_VERSION == 100
-void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1) {
-    func_00025CF4((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1);
-}
 #endif
 
 #if FW_VERSION < 201
@@ -2329,7 +2271,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024628);
 void func_00022098(VideoStateObj *a) { func_00025CC4((Mp4DemuxWrap *)((char *)a + (a->unk0C << 6) + 0x24)); }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_000220C0(Mp4StreamCtx *arg0) {
     func_00025CD4((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
@@ -2337,12 +2279,6 @@ void func_000220C0(Mp4StreamCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000220C0);
-#endif
-
-#if FW_VERSION == 100
-void func_000220C0(Mp4StreamCtx *arg0) {
-    func_00025CD4((s32) (arg0->tracks[arg0->trackIdx].unkC));
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2361,7 +2297,7 @@ void func_000220E8(Mp4StreamCtx *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00022110(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
     func_00025788((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1, arg2);
 }
@@ -2369,12 +2305,6 @@ void func_00022110(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022110);
-#endif
-
-#if FW_VERSION == 100
-void func_00022110(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
-    func_00025788((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1, arg2);
-}
 #endif
 
 #if FW_VERSION < 201
@@ -2396,7 +2326,7 @@ s32 func_00022138(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022138);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_000221DC(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00025D94((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1, arg2, arg3);
 }
@@ -2406,20 +2336,10 @@ void func_000221DC(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000221DC);
 #endif
 
-#if FW_VERSION == 100
-void func_000221DC(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_00025D94((s32) (arg0->tracks[arg0->trackIdx].unkC), arg1, arg2, arg3);
-}
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000247C4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024888);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024950);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024A28);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -2428,10 +2348,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024FD4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025098);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025160);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025238);
 #endif
 
 #if FW_VERSION < 201
@@ -2537,9 +2453,7 @@ s32 Obj24738::Method_222C8(void *dst, s32 type) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_00022978(u8 *, s32, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 s32 Obj24738::Method_22380(s32 a1, s32 a2, void *out) {
     u8 buf0[0x10];
     u8 buf1[0x10];
@@ -2564,13 +2478,9 @@ s32 Obj24738::Method_22380(s32 a1, s32 a2, void *out) {
     }
     return 6;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00022458(s32 *a0, u32 *a1);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00022458(s32 *a0, u32 *a1) {
     u8 b[4];
     s32 r = ((s32 (*)(s32 *, u8 *))func_000226EC)(a0, b);
@@ -2579,9 +2489,7 @@ s32 func_00022458(s32 *a0, u32 *a1) {
     *a1 = b[3];
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000224A8(s32 *a0, s32 a1, s32 a2, u32 *a3);
 
 s32 func_000224A8(s32 *a0, s32 a1, s32 a2, u32 *a3) {
@@ -2619,7 +2527,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000224F8);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022548);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 260
 void func_00022548(Mp4StreamCtx *arg0, s32 arg1) {
     func_00028614((s32) (arg0->tracks[arg0->trackIdx].unk18), arg1);
 }
@@ -2628,12 +2536,6 @@ void func_00022548(Mp4StreamCtx *arg0, s32 arg1) {
 #if FW_VERSION == 100
 void func_00022548(Mp4StreamCtx *arg0, s32 arg1) {
     func_00026880((Mp4PsTag *)(arg0->tracks[arg0->trackIdx].unk18), (u8 *)arg1);
-}
-#endif
-
-#if FW_VERSION == 260
-void func_00022548(Mp4StreamCtx *arg0, s32 arg1) {
-    func_00028614((s32) (arg0->tracks[arg0->trackIdx].unk18), arg1);
 }
 #endif
 
@@ -2704,7 +2606,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022610);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000226EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 260
 void func_000226EC(Mp4StreamCtx *arg0, s32 arg1) {
     func_0002870C((s32) (arg0->tracks[arg0->trackIdx].unk20), arg1);
 }
@@ -2713,12 +2615,6 @@ void func_000226EC(Mp4StreamCtx *arg0, s32 arg1) {
 #if FW_VERSION == 100
 void func_000226EC(Mp4StreamCtx *arg0, s32 arg1) {
     func_00026960((Mp4PsTag *)(arg0->tracks[arg0->trackIdx].unk20), (u8 *)arg1);
-}
-#endif
-
-#if FW_VERSION == 260
-void func_000226EC(Mp4StreamCtx *arg0, s32 arg1) {
-    func_0002870C((s32) (arg0->tracks[arg0->trackIdx].unk20), arg1);
 }
 #endif
 
@@ -2864,7 +2760,7 @@ extern "C" s32 func_00022978(u8 *a, s32 b, s32 c, s32 d) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022978);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION == 260
 void func_00022A54(Mp4StreamCtx *arg0) {
     func_000254FC((s32) (&arg0->tracks[arg0->trackIdx].unk30));
 }
@@ -2872,12 +2768,6 @@ void func_00022A54(Mp4StreamCtx *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022A54);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 260
-void func_00022A54(Mp4StreamCtx *arg0) {
-    func_000254FC((s32) (&arg0->tracks[arg0->trackIdx].unk30));
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -2932,10 +2822,6 @@ s32 func_00022B38(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022B38);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000251D0);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000322F8);
 #endif
@@ -2950,7 +2836,7 @@ void func_000323D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00022BA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00022B38(arg0, arg1 + arg2, arg3);
 }
@@ -2972,7 +2858,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022BC0);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032418);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION == 260
 void func_00022BF0(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
     func_000255B0((s32) (&arg0->tracks[arg0->trackIdx].unk30), arg1, arg2);
 }
@@ -2982,22 +2868,8 @@ void func_00022BF0(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022BF0);
 #endif
 
-#if FW_VERSION == 100
-void func_00022BF0(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
-    func_000255B0((s32) (&arg0->tracks[arg0->trackIdx].unk30), arg1, arg2);
-}
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025250);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025354);
-#endif
-
-#if FW_VERSION == 260
-void func_00022BF0(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
-    func_000255B0((s32) (&arg0->tracks[arg0->trackIdx].unk30), arg1, arg2);
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -3006,8 +2878,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032470);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025A60);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B64);
 #endif
 
 #if FW_VERSION == 100
@@ -3042,17 +2912,13 @@ public:
     virtual s32 v24(s32, s32 *, s32 *);
 };
 extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32, s32, s32, s32 *out);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00022D00(s32 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v0, v4;
     ((Cls22D00 *)a0)->v24(a1, &v0, &v4);
     func_00022D64((struct Obj22D64 *)a0, v0, a2, v4, (s32 *)a3);
 }
-#endif
 
-#if FW_VERSION < 201
 struct Sub22D64 {
     u8 pad0[0x24];
     u8 m24[0xC];
@@ -3111,7 +2977,7 @@ extern "C" s32 func_00022D64(struct Obj22D64 *obj, s32 a1, s32 a2, s32 a3, s32 *
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022D64);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION == 260
 void func_00022EC4(Mp4StreamCtx *arg0, s32 arg1) {
     func_000266A4((s32) (&arg0->tracks[arg0->trackIdx]), arg1);
 }
@@ -3119,12 +2985,6 @@ void func_00022EC4(Mp4StreamCtx *arg0, s32 arg1) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022EC4);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 260
-void func_00022EC4(Mp4StreamCtx *arg0, s32 arg1) {
-    func_000266A4((s32) (&arg0->tracks[arg0->trackIdx]), arg1);
-}
 #endif
 
 #if FW_VERSION == 100
@@ -3203,9 +3063,7 @@ public:
     s32 w4;
 };
 extern "C" s32 func_000231D0(struct Obj231D0 *, s32, s32, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002304C(O2304C *o, s32 a, s32 b, s32 c) {
     s32 x, y;
     s32 r = o->v9(a, &x, &y);
@@ -3215,7 +3073,7 @@ extern "C" s32 func_0002304C(O2304C *o, s32 a, s32 b, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002304C);
 #endif
 
@@ -3388,7 +3246,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023548);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025C48);
+#endif
 
+#if FW_VERSION < 201
 void func_000235C4(Mp4StreamCtx *arg0) {
     func_000251C8((VideoStateObj *)&arg0->tracks[arg0->trackIdx].unk34);
 }
@@ -3399,10 +3259,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000235C4);
 #endif
 
 #if FW_VERSION == 100
-void func_000235C4(Mp4StreamCtx *arg0) {
-    func_000251C8((VideoStateObj *)&arg0->tracks[arg0->trackIdx].unk34);
-}
-
 extern "C" s32 func_000235EC(s32 t, s32 n) {
     Loc21 o;
     n--;
@@ -3418,7 +3274,7 @@ extern "C" s32 func_000235EC(s32 t, s32 n) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000235EC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00023684(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
     func_00025248((s32) (&arg0->tracks[arg0->trackIdx].unk34), arg1 - 1, arg2);
 }
@@ -3426,12 +3282,6 @@ void func_00023684(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023684);
-#endif
-
-#if FW_VERSION == 100
-void func_00023684(Mp4StreamCtx *arg0, s32 arg1, s32 arg2) {
-    func_00025248((s32) (&arg0->tracks[arg0->trackIdx].unk34), arg1 - 1, arg2);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -3582,7 +3432,7 @@ s32 func_00026734(Mp4StreamCtx *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_000237A0(Mp4StreamCtx *arg0) {
     return func_000260F8((VideoStateObj *)(&arg0->tracks[arg0->trackIdx])) + 1;
 }
@@ -3592,13 +3442,7 @@ s32 func_000237A0(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000237A0);
 #endif
 
-#if FW_VERSION == 100
-s32 func_000237A0(Mp4StreamCtx *arg0) {
-    return func_000260F8((VideoStateObj *)(&arg0->tracks[arg0->trackIdx])) + 1;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_000237CC(Mp4StreamCtx *arg0) {
     func_00025E54(arg0->tracks[arg0->trackIdx].unkC);
 }
@@ -3608,13 +3452,7 @@ void func_000237CC(Mp4StreamCtx *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000237CC);
 #endif
 
-#if FW_VERSION == 100
-void func_000237CC(Mp4StreamCtx *arg0) {
-    func_00025E54(arg0->tracks[arg0->trackIdx].unkC);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_000237F4(Mp4StreamCtx *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -3636,26 +3474,6 @@ s32 func_000237F4(Mp4StreamCtx *arg0, s32 arg1) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000237F4);
-#endif
-
-#if FW_VERSION == 100
-s32 func_000237F4(Mp4StreamCtx *arg0, s32 arg1) {
-    s32 var_v1;
-
-    if (arg1 != 0x1B) {
-        if (((arg1 == 0x10) | (arg1 == 0xA0)) == 0) {
-            var_v1 = 0;
-            if (arg1 == 0xB1) {
-                var_v1 = func_000269EC(arg0->tracks[arg0->trackIdx].unk28);
-            }
-        } else {
-            var_v1 = func_000268D0(arg0->tracks[arg0->trackIdx].unk20);
-        }
-    } else {
-        var_v1 = func_00026878(arg0->tracks[arg0->trackIdx].unk18);
-    }
-    return var_v1;
-}
 #endif
 
 #if FW_VERSION < 271
@@ -5839,9 +5657,7 @@ s32 func_000268D8(Mp4PsTag *arg0) {
 
 #if FW_VERSION < 201
 struct O268E8 { s32 w0; long w4; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000268E8(O268E8 *o, s32 a, s32 b) {
     s32 s4;
     s32 r = func_0002EBD0(&a, &s4);
@@ -5853,7 +5669,7 @@ extern "C" s32 func_000268E8(O268E8 *o, s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000268E8);
 #endif
 

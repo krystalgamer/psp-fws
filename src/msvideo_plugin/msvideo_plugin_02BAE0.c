@@ -6,7 +6,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002BAE0(VideoStateObj *arg0, s32 arg1) {
     s32 var_v0;
     VideoStateObj *temp_a0;

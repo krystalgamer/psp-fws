@@ -1,5 +1,5 @@
 /* cflags: -Os */
-/* cflags[100]: -Os -freorder-blocks */
+/* cflags[100,103,150,152]: -Os -freorder-blocks */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
@@ -7,9 +7,7 @@
 
 #if FW_VERSION < 201
 extern "C" void func_0002BB0C(void *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000389A4(s32 *o) {
     s32 r = 4;
     if (o) {

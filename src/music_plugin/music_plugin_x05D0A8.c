@@ -6,7 +6,7 @@
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* upstream: libgcc dp-bit.c (_si_to_df.o), tree: 1.5.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/si_to_df.c"
 # 1 "<built-in>"
@@ -434,6 +434,8 @@ func_0005904C (SItype arg_a)
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/si_to_df.c" 2
-#elif FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_x05D0A8", func_0005904C);
 #endif
