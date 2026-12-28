@@ -443,3 +443,6 @@ func_00069280 = _ZN3paf7PhSPrim8SetStyleEif;
 func_000B16DC = func_000ADE50;
 func_00121A40_v100 = func_0010F1A0;
 func_000FB298 = func_0010E25C;
+func_00119B58 = _ZN7Mat4Ops9DivAssignEf;
+func_0011A00C = _ZNK11Mat4_11A00C7InverseEv;
+func_00121858 = _ZN11AtokCli_1007SendStrEPc;

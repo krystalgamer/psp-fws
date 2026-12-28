@@ -55,10 +55,11 @@ s32 sceGeListDeQueue(SceGeDisplayList *dl) {
     return ret;
 }
 
-#if FW_VERSION < 151
-s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
 #if FW_VERSION >= 103
-    dl = (SceGeDisplayList *)((u32)dl ^ D_00004318);
+s32 sceGeListUpdateStallAddr(s32 qid, void *stall) {
+    SceGeDisplayList *dl = (SceGeDisplayList *)(qid ^ D_00004318);
+#else
+s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
 #endif
     u32 oldK1 = geShiftK1();
     s32 oldIntr;
@@ -68,28 +69,38 @@ s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
         setK1(oldK1);
         return 0x80000100;
     }
+#if FW_VERSION < 103
     ret = 0;
+#endif
     oldIntr = sceKernelCpuSuspendIntr();
     if (dl->state == SCE_GE_DL_STATE_QUEUED) {
         dl->stall = (u32)stall;
+#if FW_VERSION >= 103
+        ret = 0;
+#endif
     } else if (dl->state == SCE_GE_DL_STATE_RUNNING || dl->state == SCE_GE_DL_STATE_PAUSED) {
         dl->stall = (u32)stall;
+#if FW_VERSION < 103
         ret = 29; /* FAKE: dead store, steers regalloc */
+#endif
         HW_GE_STALLADDR = __builtin_allegrex_ext((u32)stall, 0, 29);
         pspSync();
         ret = 0;
+#if FW_VERSION >= 103
+    } else {
+        ret = (dl->state == SCE_GE_DL_STATE_COMPLETED) ? 0x80000020 : 0x80000100;
+    }
+#else
     } else if (dl->state == SCE_GE_DL_STATE_COMPLETED) {
         ret = 0x80000020;
     } else {
         ret = 0x80000100;
     }
+#endif
     sceKernelCpuResumeIntr(oldIntr);
     setK1(oldK1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/ge_1840", sceGeListUpdateStallAddr);
-#endif
 
 #if FW_VERSION >= 103
 s32 sceGeListSync(s32 qid, s32 mode) {
