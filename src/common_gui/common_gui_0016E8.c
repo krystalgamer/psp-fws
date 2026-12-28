@@ -495,19 +495,26 @@ extern "C" void sceVshCommonGui_ADB52779(s32 mode) {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 // symbol: _ZN3vsh10OptionMenu10SetItemNumEi
 void vsh::OptionMenu::SetItemNum(int n) {
+#if FW_VERSION < 150
     bool hd = paf::Framework::Instance()->unk90 != 0;
+#else
+    int hd = paf::Framework::Instance()->unk90;
+#endif
 
     if (OM_LIST1 != 0) {
         OM_LIST1->SetItemNum(n);
         OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
+#if FW_VERSION >= 150
+        OM_LIST1->SetShadowRender((paf::PhSRender *)OM_SHADOW);
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu10SetItemNumEi);
 #endif
 
