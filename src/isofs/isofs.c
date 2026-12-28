@@ -6282,12 +6282,12 @@ s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount) {
 }
 #endif
 
+#if FW_VERSION <= 152
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", func_00007ED8);
-#endif
-
-#if FW_VERSION < 152
+s32 func_00007ED8(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+#else
 s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+#endif
     s32 ret;
     IsofsFile *file = iob->i_private;
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
@@ -6299,9 +6299,12 @@ s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, vo
 #elif FW_VERSION < 150
     isofsAssert(cmd > 0, D_00006200, "isofs_exec_ioctl_cmd", 1806);
     isofsAssert(iob != NULL, D_00006200, "isofs_exec_ioctl_cmd", 1807);
-#else
+#elif FW_VERSION < 152
     isofsAssert(cmd > 0, D_00006200, "isofs_exec_ioctl_cmd", 1900);
     isofsAssert(iob != NULL, D_00006200, "isofs_exec_ioctl_cmd", 1901);
+#else
+    isofsAssert(cmd > 0, D_00006200, "isofs_exec_ioctl_cmd", 0x789);
+    isofsAssert(iob != NULL, D_00006200, "isofs_exec_ioctl_cmd", 0x78A);
 #endif
 
     if (cmd <= 0 || iob == NULL) {
@@ -6333,7 +6336,11 @@ s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, vo
         }
         memcpy(outdata, unit->pathTable, unit->pathTableSize);
         break;
+#if FW_VERSION == 152
+    case 0x01118011:
+#else
     case 0x01000011:
+#endif
         if (indata == NULL) {
             return 0x80010016;
         }
@@ -6348,10 +6355,17 @@ s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, vo
         }
         ret = func_000026E4(iob, unit, *(u32 *)indata, outdata);
         break;
+#if FW_VERSION == 152
+    case 0x00208001:
+    case 0x00208003:
+    case 0x00208010:
+    case 0x00208011:
+#else
     case 0x00008001:
     case 0x00008003:
     case 0x00008010:
     case 0x00008012:
+#endif
         ret = 0;
         break;
     default:
