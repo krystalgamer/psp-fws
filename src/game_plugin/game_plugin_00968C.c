@@ -348,13 +348,129 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091E4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009318);
+s32 func_00009318(GameItem *x, GameItem *y)
+{
+    GameItemInfo *p;
+    GameItemInfo *q;
+    s32 r;
+
+    p = x->info;
+    r = 0;
+    if (p != 0) {
+        q = y->info;
+        if (q != 0) {
+            if (r == 0) {
+                if (p->detail.st_mtime.year < q->detail.st_mtime.year) {
+                    r = 1;
+                } else if (q->detail.st_mtime.year < p->detail.st_mtime.year) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.month < q->detail.st_mtime.month) {
+                    r = 1;
+                } else if (q->detail.st_mtime.month < p->detail.st_mtime.month) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.day < q->detail.st_mtime.day) {
+                    r = 1;
+                } else if (q->detail.st_mtime.day < p->detail.st_mtime.day) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.hour < q->detail.st_mtime.hour) {
+                    r = 1;
+                } else if (q->detail.st_mtime.hour < p->detail.st_mtime.hour) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.minute < q->detail.st_mtime.minute) {
+                    r = 1;
+                } else if (q->detail.st_mtime.minute < p->detail.st_mtime.minute) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.second < q->detail.st_mtime.second) {
+                    r = 1;
+                } else if (q->detail.st_mtime.second < p->detail.st_mtime.second) {
+                    r = -1;
+                }
+            }
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009A8C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+extern "C" s32 func_0000A590(GameItem *x, GameItem *y)
+{
+    GameItemInfo *p;
+    GameItemInfo *q;
+    s32 r;
+
+    p = x->info;
+    r = 0;
+    if (p != 0) {
+        q = y->info;
+        if (q != 0) {
+            if (r == 0) {
+                if (p->detail.st_mtime.year < q->detail.st_mtime.year) {
+                    r = 1;
+                } else if (q->detail.st_mtime.year < p->detail.st_mtime.year) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.month < q->detail.st_mtime.month) {
+                    r = 1;
+                } else if (q->detail.st_mtime.month < p->detail.st_mtime.month) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.day < q->detail.st_mtime.day) {
+                    r = 1;
+                } else if (q->detail.st_mtime.day < p->detail.st_mtime.day) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.hour < q->detail.st_mtime.hour) {
+                    r = 1;
+                } else if (q->detail.st_mtime.hour < p->detail.st_mtime.hour) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.minute < q->detail.st_mtime.minute) {
+                    r = 1;
+                } else if (q->detail.st_mtime.minute < p->detail.st_mtime.minute) {
+                    r = -1;
+                }
+            }
+            if (r == 0) {
+                if (p->detail.st_mtime.second < q->detail.st_mtime.second) {
+                    r = 1;
+                } else if (q->detail.st_mtime.second < p->detail.st_mtime.second) {
+                    r = -1;
+                }
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A590);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" u32 func_0000A698(const char *s, u32 max) {
