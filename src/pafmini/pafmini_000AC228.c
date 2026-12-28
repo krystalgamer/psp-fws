@@ -487,9 +487,10 @@ extern "C" u32 func_000ACB44(u32 code, u32 fb) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACB44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" {
 u32 func_000ACA9C(u32, u16);
+u32 func_000ACB44(u32, u32);
 void func_000AC988(u8 **, u32);
 void func_000AC4CC(u8 **, u32);
 void sceCccEncodeUTF16(u16 **, u32);
@@ -674,14 +675,8 @@ extern "C" u32 sceCccUTF16toUTF8(u8 *dst, u32 dstSize, const u16 *src) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF8toUTF16);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACCA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACD78);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -690,7 +685,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00091224);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000912FC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccSJIStoUTF16);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toSJIS);

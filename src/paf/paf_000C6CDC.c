@@ -474,9 +474,10 @@ extern "C" u32 func_000C75F8(u32 code, u32 fb) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C75F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" {
 u32 func_000C7550(u32, u16);
+u32 func_000C75F8(u32, u32);
 void func_000C743C(u8 **, u32);
 void func_000C6F80(u8 **, u32);
 void sceCccEncodeUTF16(u16 **, u32);
@@ -514,7 +515,7 @@ extern "C" u32 sceCccUTF8toUTF16(u16 *dst, u32 dstSize, const u8 *src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u32 func_000C7754(u8 *dst, u32 dstSize, const u8 *src) {
     u8 buf[16];
     u8 *p;
@@ -636,16 +637,6 @@ extern "C" u32 sceCccUTF16toSJIS(u8 *dst, u32 dstSize, const u16 *src) {
     *dst = 0;
     return count;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7754);
-
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C782C);
-
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccSJIStoUTF16);
-
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF16toSJIS);
 #endif
 
 #if FW_VERSION < 200
