@@ -1330,7 +1330,9 @@ unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsign
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001F68);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002014);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002044);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020B4);
@@ -1347,15 +1349,43 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 		ret = 2;
 	return ret;
 }
+
+int func_00002150(AtracInfo *info) {
+    int codec = info->codec;
+    unsigned int size = info->sampleSize;
+    unsigned int bitrate = 0;
+    unsigned int i;
+    int n;
+    int ret;
+    BitrateEnt *e = D_00003924;
+
+    for (i = 0; i < 10; i++, e++) {
+        if (codec == e->codec && size == e->sampleSize) {
+            bitrate = e->bitrate;
+            break;
+        }
+    }
+    ret = bitrate;
+    if (ret == 0) {
+        n = 0x800;
+        if (codec == 0x1001) {
+            n = 0x400;
+        }
+        ret = size * 352800 / (n * 1000);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020FC);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002150);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_0000218C);
 #endif
 
@@ -1424,7 +1454,7 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 int func_00002150(AtracInfo *info) {
     int codec = info->codec;
     unsigned int size = info->sampleSize;
@@ -1450,10 +1480,6 @@ int func_00002150(AtracInfo *info) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002150);
 #endif
 
 #if FW_VERSION < 152
@@ -2013,9 +2039,47 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002A60);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002B8C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002E3C);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00002E3C(AtracInfo *info)
+{
+	unsigned int ret = 0;
 
+	if (info->sampleSize != 0) {
+		unsigned int loopEnd = func_000020B4(info, info->unk1C);
+		unsigned int totalEnd = info->unk28 + info->unk3C;
+
+		if (loopEnd + 1 < totalEnd) {
+			unsigned int extra = totalEnd - loopEnd - 1;
+			unsigned int pre = func_000020FC(info, info->unk18);
+			unsigned int loopStart = func_00002044(info, info->unk18);
+			unsigned int loopLen = loopEnd - loopStart + 1;
+			unsigned int q = extra / loopLen;
+			unsigned int r = extra % loopLen;
+			unsigned int ss = info->sampleSize;
+			unsigned int firstPart = loopEnd - info->unk28 + 1;
+
+			ret = firstPart / ss + q * (loopLen / ss - pre);
+			if (r > pre * ss) {
+				ret += r / ss - pre;
+			}
+		} else {
+			ret = info->unk3C / info->sampleSize;
+		}
+	}
+	if (info->unk20 != 0) {
+		if (ret > (unsigned int)info->unk20) {
+			ret -= info->unk20;
+		} else {
+			ret = 0;
+		}
+	}
+	return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002E3C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00003018);
 #endif
 
@@ -2074,7 +2138,27 @@ unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, u
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FE0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_0000302C(AtracInfo *info)
+{
+	s32 ret = 0;
+	switch (info->state) {
+	case 3:
+		ret = func_000030A8((SceAtracCtx *)info);
+		break;
+	case 4:
+		ret = func_000030D0(info);
+		break;
+	case 5:
+		if (info->unkC > info->unk1C)
+			ret = func_000030A8((SceAtracCtx *)info);
+		else
+			ret = func_000030D0(info);
+		break;
+	}
+	return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_0000302C);
 #endif
 
