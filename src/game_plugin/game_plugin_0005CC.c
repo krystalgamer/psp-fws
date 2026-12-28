@@ -605,7 +605,28 @@ void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000075F4(&D_0001157C);
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000006A8);
+#if FW_VERSION == 152
+extern "C" {
+extern s32 D_00012A60;
+extern s32 D_00012A64;
+}
+#define GP_SFO_SZ D_00012A60
+#define GP_SFO_BUF D_00012A64
+#else
+#define GP_SFO_SZ D_00011660
+#define GP_SFO_BUF D_00011664_v100
+#endif
+
+extern "C" void func_000006A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    sce_paf_private_snprintf(D_000129D8, 0x80, "wlan:");
+    D_00012A58 = arg0;
+    D_00012A5C = arg1;
+    GP_SFO_SZ = arg2;
+    GP_SFO_BUF = arg3;
+    D_00012A70 = arg4;
+    D_00012A74 = arg5;
+    func_000075F4(&D_0001157C);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
