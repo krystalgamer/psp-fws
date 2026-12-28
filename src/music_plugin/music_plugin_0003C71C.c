@@ -652,7 +652,9 @@ extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION < 201
 /* a list item that owns either a path pointer or a short path stored in place */
 struct PathItem_3DB2C {
     u8 pad0[0x10];
@@ -666,7 +668,9 @@ extern "C" {
 s32 func_0003E870(const char *);
 s32 func_00033D30(const char *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
     char *path = item->GetPath();
     s32 ret;

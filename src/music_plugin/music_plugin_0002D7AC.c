@@ -17,13 +17,7 @@ struct Reader2D7AC {
     s32 size;
     Class_0005E078 *Method_2D7AC(s32 off);
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002D7AC);
-#endif
-
-#if FW_VERSION == 100
 Class_0005E078 *Reader2D7AC::Method_2D7AC(s32 off) {
     if (this->buf == 0) {
         return 0;
@@ -41,9 +35,7 @@ Class_0005E078 *Reader2D7AC::Method_2D7AC(s32 off) {
     sce_paf_private_memcpy(p->tag, this->buf + off, 0x80);
     return p;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_0005E078::~Class_0005E078() {
 }
 #endif
@@ -2302,7 +2294,7 @@ Class_0005E500_2::Class_0005E500_2() {
 
 extern "C" s32 func_000363AC(void *arg0);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005E500_2::~Class_0005E500_2() {
     if (this->unk6C) {
         delete this->unk6C;
@@ -2348,12 +2340,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003169C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN16Class_0005E500_2D0Ev);
-
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031164);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003169C);
@@ -2849,20 +2835,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003C38C);
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034584);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031E24);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031E7C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005E528_b2::Class_0005E528_b2(s64 val) {
     this->unk4 = 1;
     this->unk10 = val;
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0005E528_b2::~Class_0005E528_b2() {
 }
 #endif

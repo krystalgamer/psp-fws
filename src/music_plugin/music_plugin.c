@@ -585,7 +585,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_0005B17C);
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005B190);
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005B1AC);
+#endif
 
+#if FW_VERSION < 201
 /* what D_00061E04 and D_00061E08 point to: the interfaces of two other views (Slot6Obj, Ops61E08) */
 struct SkinOps0180 {
     u8 pad0[0x1C];
@@ -635,7 +637,9 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
 
 /* the page of the player is loaded: create the database, the player and the loader, load the textures */
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00000180(paf::View *view) {
     D_00061DFC = view;
     D_00061DFC->SetEventHandler(D_000613DC);

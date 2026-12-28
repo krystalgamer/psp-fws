@@ -3092,7 +3092,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000071F0);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000073FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define WIDGET_CAST_68D4(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct Surf68D4 {
@@ -3155,7 +3155,9 @@ paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
 void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 s32 func_00010C84(void);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
     if (((arg1->f08 >> 8) & 0x80) != 0) {
         return;
@@ -3682,9 +3684,7 @@ extern "C" void func_00007D04(void) {
         D_00061DE4 = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 100
 #define WIDGET_CAST_7D44(T, expr) WIDGET_CAST_2840(T, expr)
 
 namespace paf {
@@ -3813,7 +3813,9 @@ struct WWidget7D44 {
 static inline void setLabel7D44(paf::PhWidget *w, const WStr7D44 &s) {
     ((WWidget7D44 *)w)->SetText(s, 0);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00007D44(paf::PhWidget *arg0) {
     paf::PhScene *scene = WIDGET_CAST_7D44(paf::PhScene, arg0);
     scene->KillTimerCB(4);
@@ -3969,7 +3971,7 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define WIDGET_CAST_8698(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct PhXmList8698 : public paf::PhXmList {
@@ -3985,7 +3987,9 @@ void func_0000B7E8(s32);
 void func_0000B3CC(void);
 s32 func_000166C4(s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
     if (result == -1) {
         if (D_00061E33 != 0) {
@@ -4144,7 +4148,9 @@ extern "C" s32 func_00008B9C(void) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 #define WCAST_8D10(T, expr) WIDGET_CAST_2840(T, expr)
 
 namespace vsh {
@@ -4186,7 +4192,9 @@ void func_000082F8(s32, paf::PhWidget *);
 static inline void SetAlpha8D10(paf::PhWidget *w, float a, float dur, float delay) {
     w->SetAnim(0x1000003, dur, delay, 0, vec4(a, 0.0f, 0.0f, 1.0f));
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res) {
     func_0001BCCC((void *)D_00061E1C);
     if (D_00061E38 != 0) {
@@ -4269,7 +4277,7 @@ extern "C" void func_00009180(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009180);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define WIDGET_CAST_91C0(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct WgtVirt91C0 {
@@ -4310,7 +4318,9 @@ void func_00009A0C(paf::PhWidget *, u8 *ev, void *);
 void func_00014994(void *, paf::PhWidget *, s32);
 void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
     D_00061E48 = WIDGET_CAST_91C0(paf::PhScene, arg0);
     func_00011228(func_0001C970(D_00061E1C));
@@ -5303,7 +5313,7 @@ extern "C" void func_0000B3CC(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define WIDGET_CAST_B608(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct FwB608 {
@@ -5322,7 +5332,9 @@ extern s32 D_00061E28;
 void func_0000370C(paf::PhXmList *);
 void func_0000F394(void);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000B608(void) {
     if (((u8 *) D_00061E1C)[0x14] != 0) {
         func_0000166C((MusicPlayerObj *) D_00061E1C);
@@ -6516,7 +6528,9 @@ extern "C" void func_0000F394(void) {
     }
     D_00061E08->fn18(0xA);
 }
+#endif
 
+#if FW_VERSION < 201
 #define WIDGET_CAST_101A8(T, expr) WIDGET_CAST_2840(T, expr)
 
 struct Ops101A8 {
@@ -6542,7 +6556,9 @@ extern u8 D_00061E2C;
 
 paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000101A8(void) {
     func_00006764();
     func_000063C4();

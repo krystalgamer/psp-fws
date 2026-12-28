@@ -1884,7 +1884,9 @@ extern "C" s32 func_00028434(MusicAuMsg *arg0) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 /* position in a page's entry table */
 struct ListCursor290B8 {
     s16 idx;
@@ -1917,7 +1919,9 @@ struct Self28484 {
     u8 unk15E;
     s32 Method_28484(void *buf);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Self28484::Method_28484(void *buf) {
     s32 ret = 2;
     s32 err = 0;
@@ -2489,15 +2493,13 @@ s32 func_0002944C(MusicOmaParser *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002948C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000294DC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029630);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029690);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000297C0);
@@ -5977,7 +5979,7 @@ Class_0005E798::~Class_0005E798() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002948C(MusicMainObj *arg0) {
     s32 ret = 0;
     if (arg0->unk15C & 8) {
@@ -5986,9 +5988,7 @@ extern "C" s32 func_0002948C(MusicMainObj *arg0) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_0005D9C8[];
 extern char D_0005DA20[];
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
@@ -6044,4 +6044,10 @@ extern "C" s32 func_00029630(MusicMainObj *arg0) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000294DC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029630);
 #endif

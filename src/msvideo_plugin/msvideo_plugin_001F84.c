@@ -1155,9 +1155,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000043D4);
 
 #if FW_VERSION < 201
 extern "C" void func_0001C8A4(s32, s32);
-#endif
 
-#if FW_VERSION == 100
 void VideoStateObj::ShowTrickSpeed(s32 code) {
     s32 r = 0;
     switch (code) {
@@ -1174,7 +1172,7 @@ void VideoStateObj::ShowTrickSpeed(s32 code) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000412C);
 #endif
 
