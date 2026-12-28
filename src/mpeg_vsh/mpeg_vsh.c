@@ -975,7 +975,38 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcCsc);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcCopyYCbCr);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 152
+s32 func_00001874(void *, void *, void *);
+
+s32 sceMpegAvcDecodeYCbCr(void *arg0, void *arg1, void *a2, void *a3) {
+    s32 ret = func_00001FC8((s32 *)arg0);
+    if (ret != 0)
+        return ret;
+    {
+        u8 *m = *(u8 **)arg0;
+        s32 *ctx = *(s32 **)(m + 0x68C);
+        s32 buf = func_00005A28((s32)arg0, ((s32 *)arg1)[4]);
+        if (*(s32 *)(m + 0x6A4) == 0) {
+            s32 sz = ((s32 *)arg1)[5];
+            s32 pad = 16 - (sz % 16);
+            if (pad == 16)
+                pad = 0;
+            func_000060D0(buf, sz + pad);
+            ((s32 *)arg1)[5] += pad;
+        }
+        {
+            s32 sz2 = ((s32 *)arg1)[5];
+            ctx[0x24 / 4] = buf & 0x0FFFFFFF;
+            ctx[0x28 / 4] = sz2;
+        }
+        ret = func_00006124((s32)ctx);
+        ((s32 *)arg1)[5] = 0;
+        if (ret != 0)
+            return ret;
+        return func_00001874(arg0, a2, a3);
+    }
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeYCbCr);
 #endif
 
