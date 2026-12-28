@@ -45,7 +45,7 @@ s32 sce_paf_private_swprintf(u16 *, u32, const u16 *, ...);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u32 paf::DateTime::Format(wchar_t *buf_, u32 size, const wchar_t *fmt_) {
     u16 *buf = (u16 *)buf_;
     const u16 *fmt = (const u16 *)fmt_;
@@ -61,7 +61,11 @@ u32 paf::DateTime::Format(wchar_t *buf_, u32 size, const wchar_t *fmt_) {
                 out += sce_paf_private_swprintf(&buf[out], size - out, D_000D6BC0, hour);
                 break;
             case 'I':
+#if FW_VERSION == 100
                 out += sce_paf_private_swprintf(&buf[out], size - out, D_000D6BC0, (hour - 1) % 12 + 1);
+#else
+                out += sce_paf_private_swprintf(&buf[out], size - out, D_000D6BC0, (hour + 11) % 12 + 1);
+#endif
                 break;
             case 'M':
                 out += sce_paf_private_swprintf(&buf[out], size - out, D_000D6BC8, minute);

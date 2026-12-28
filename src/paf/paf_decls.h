@@ -1017,7 +1017,7 @@ public:
         s32 unk4C;
 #endif
     };
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     struct Alloc1 { u8 pad[16]; Alloc1() {} };
     struct Alloc2 { u8 pad[16]; Alloc2() {} };
     struct Map00 { void **data; u32 size; u32 cap; u32 unk; Map00(); };

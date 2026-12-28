@@ -1568,8 +1568,14 @@ s32 func_000F8C84(s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" paf::CriticalSection D_000FD410;
+#endif
+#if FW_VERSION < 201
 int paf::Framework::Run(int t) {
+#if FW_VERSION >= 150
+    D_000FD410.Enter();
+#endif
     ((s32 (*)(void))func_000335A0)();
     for (It_Run it = It_Run(this->m00.data); it != It_Run(this->m00.data + this->m00.size); it++) {
         ((void (*)(void *, float))func_00008DCC)(*it, (float)t);
@@ -1585,6 +1591,9 @@ int paf::Framework::Run(int t) {
             }
         }
     }
+#if FW_VERSION >= 150
+    D_000FD410.Leave();
+#endif
     return 0;
 }
 #else
@@ -6006,6 +6015,14 @@ paf::PhWidget *paf::View::FindWidget(char const *name) const {
     }
     delete ctx;
     return w;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+paf::PhWidget *paf::View::FindWidget(char const *name) const {
+    s32 node;
+    if (func_00033EEC(resource, (s32)name, &node) == 0 && node != 0) {
+        return (paf::PhWidget *)*func_0000ED54(node);
+    }
+    return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);

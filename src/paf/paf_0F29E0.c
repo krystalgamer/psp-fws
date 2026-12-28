@@ -204,10 +204,16 @@ int paf::PhXmBar::HandleKeyEvent(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
 extern const float D_0012F9D8;
+#define XMBAR_SLN_DT D_0012F9D8
+#else
+#define XMBAR_SLN_DT 200.0f
+#endif
 extern "C" void func_000F64EC(void *, void *, void *);
-extern "C" void func_000F4D70(void *, void *);
+struct V_000F4DE4;
+extern "C" void func_000F4D70(V_000F4DE4 *, void **);
 
 typedef void (*XmCB_SetListNum)(paf::PhWidget *, paf::PhEvent *, void *);
 
@@ -218,23 +224,33 @@ void paf::PhXmBar::SetListNum(int num) {
     s32 cur = *(s32 *) ((u8 *) this + 0x334);
     if (cur < num) {
         for (s32 i = cur; i < num; i++) {
+#if FW_VERSION == 100
             paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3C0);
+#else
+            paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3D0);
+#endif
             func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
             paf::PhXmList *l = tmp;
-            func_000F4D70((u8 *) this + 0x360, &l);
+            func_000F4D70((V_000F4DE4 *)((u8 *) this + 0x360), (void **)&l);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80001, (XmCB_SetListNum) &paf::PhXmBar::OnListCb1, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80002, (XmCB_SetListNum) &paf::PhXmBar::OnListCb2, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80003, (XmCB_SetListNum) &paf::PhXmBar::OnListCb3, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80004, (XmCB_SetListNum) &paf::PhXmBar::OnListCb4, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80005, (XmCB_SetListNum) &paf::PhXmBar::OnListCb5, this);
+#if FW_VERSION == 100
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80006, (XmCB_SetListNum) func_000F4C9C, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4CC8, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CF4, this);
+#else
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4C9C, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CC8, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80009, (XmCB_SetListNum) func_000F4CF4, this);
+#endif
         }
     } else {
         for (s32 i = cur - 1; i >= num; i--) {
             if (*(s32 *) ((u8 *) this + 0x338) > num - 1) {
-                ScrollLeft(D_0012F9D8, 0);
+                ScrollLeft(XMBAR_SLN_DT, 0);
             }
             paf::PhXmList *l = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
             *((u8 *) l + 0x1FE) = 0;
