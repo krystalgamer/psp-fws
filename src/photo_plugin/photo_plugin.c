@@ -278,14 +278,16 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E518);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000001BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00000300
 extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
                      const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
 /* -1.0f (a literal placed with the later functions' rodata) */
 extern const float D_0002EE18;
 extern "C" void func_00000300(paf::PhWidget *w);
+#endif
 
+#if FW_VERSION == 100
 void func_00000300(paf::PhWidget *w) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
     paf::SurfaceRCPtr<paf::Surface> tex = D_00031B30->GetTexture("tex_listitem_playing");
@@ -988,10 +990,12 @@ void func_000011A0(s32 arg0, PhotoObj *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00001038_v100
 extern "C" void func_00001038_v100(paf::PhWidget *w, s32 *ev);
+#endif
 
+#if FW_VERSION == 100
 void func_00001038_v100(paf::PhWidget *w, s32 *ev) {
     u32 k = ev[2];
 
@@ -1122,7 +1126,7 @@ void func_0000161C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001640);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern float D_00024318;
 }
@@ -1138,7 +1142,9 @@ struct PhWidget1ADC : public paf::PhWidget {
 struct VSlot0_1ADC {
     virtual s32 IsKindOf(const char *);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000015A4(paf::PhWidget *cur) {
     vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     if (D_00024318 == 480.0f) {
@@ -1319,7 +1325,7 @@ void func_00001BB0(const char *name, float alpha) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0002E5DC[];
 extern const char D_0002E5FC[];
 extern const char D_00022D20[];
@@ -1340,7 +1346,9 @@ struct WStr24D4 {
 static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b) {
     return *(Str_0000389C *)&Str_0000389C(a).Append(b.buf, b.len);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00001CC4(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
@@ -1500,11 +1508,11 @@ void func_00002444(s32 arg0, PhotoObj *arg1) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
+#else
+extern const char D_0002E604[];
 #endif
 
 #if FW_VERSION == 100
-extern const char D_0002E604[];
-
 extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000002);
@@ -1735,7 +1743,7 @@ void func_00002B54(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0002E690[];
 extern const char D_0002E6AC[];
 extern const char D_0002E6CC[];
@@ -1754,7 +1762,9 @@ struct PhV94 {
     virtual void v90();
     virtual void v94(s32, vec4 &);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00002B98(PhV94 *arg0) {
     vec4 v0;
     arg0->v94(0x12, v0);
@@ -1822,7 +1832,7 @@ void func_00002F10(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern Str_0000389C D_00024698;
 extern char D_0002EDC0[];
@@ -1831,7 +1841,9 @@ struct Iface2B70 {
     void *pad[8];
     void (*fn20)(s32, s32, float);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00002B70(s32 mode) {
     Iface2B70 *iface = (Iface2B70 *)func_00012DE4();
     if (iface != 0 && D_00031B40 != 0 && *((u8 *)D_00031B40 + 0x1C) == 0) {
@@ -1945,10 +1957,12 @@ void func_000032A4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00003264
 extern "C" void func_00003264(void);
+#endif
 
+#if FW_VERSION == 100
 void func_00003264(void) {
     u8 b = D_000246FC;
     PhotoMode *t;

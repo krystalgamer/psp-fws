@@ -197,9 +197,7 @@ void func_0000C3F4(SuStateObj *arg0) {
         func_0000C760((s32) arg0, temp_v1 - 0xA);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 struct Val20 {
     s32 a, b, c, d, e;
 };
@@ -235,7 +233,9 @@ struct List20 {
         return n;
     }
 };
+#endif
 
+#if FW_VERSION == 100
 void func_0000ECAC(List20 *l, const Val20 *v) {
     Node20 *n = List20::createNode(*v);
     l->size++;

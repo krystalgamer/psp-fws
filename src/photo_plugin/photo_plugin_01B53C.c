@@ -4,7 +4,7 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_00023F44[];
 extern const char D_00023F48[];
 extern const char D_00023F4C[];
@@ -26,7 +26,9 @@ struct Dir1AEE8 : public Class_00024FA8 {
 static inline bool phStrEq(const Str_0000389C &a, const char *b) {
     return PhStrEq(a.buf, b);
 }
+#endif
 
+#if FW_VERSION == 100
 void Dir1AEE8::Scan() {
     Dir1AEE8 *self = this;
     PhIoDirent dent;
@@ -59,12 +61,16 @@ void Dir1AEE8::Scan() {
     }
     self->unk28 = 2;
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_0001D580
 extern "C" s32 sceIoRmdir(const char *path);
 extern "C" s32 func_0001D580(Class_00024FA8 *f);
 /* remove a folder: 0 removed, 1/2 busy, 3 not empty, 4 empty but not removed, <0 error */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001D580(Class_00024FA8 *f) {
     s32 r;
 
@@ -273,7 +279,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B47C);
 
 inline Class_00025008::~Class_00025008() {
 }
+#endif
 
+#if FW_VERSION < 201
 struct Arr1B53C : public Arr_0001E364 {
     s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
 };
@@ -284,7 +292,9 @@ struct Obj1B53C {
     void *unk38;
     Arr1B53C arr3C;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0001B53C(Obj1B53C *o) {
     Arr1B53C *arr = &o->arr3C;
     u32 n = (u32)arr->count;
@@ -387,7 +397,9 @@ Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
+#endif
 
+#if FW_VERSION < 201
 struct Item1BD2C {
     u8 pad0[0x24];
     s32 kind;
@@ -403,7 +415,9 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
     PhMapIt it = PhMapFind((PhIntMap *)m, k);
     return (it != PhMapIt(0)) ? it.Value() : 0;
 }
+#endif
 
+#if FW_VERSION == 100
 Str_0000389C Item1BD2C::GetTag(s32 tag) {
     Item1BD2C *self = this;
     if (self->kind == 2 || self->kind == 3) {
@@ -544,11 +558,13 @@ s32 func_0001C0A4(PhNamedHolder *o) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001C0A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0001C154
 extern "C" s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h);
 /* load the entry's image at w x h; use the embedded thumbnail when it is big enough and has the same aspect */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
     paf::Image *img = paf::Image::Open(o->entry->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
     PhBufRef t = o->entry->GetThumb();

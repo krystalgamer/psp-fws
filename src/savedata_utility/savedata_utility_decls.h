@@ -1368,7 +1368,7 @@ public:
     virtual ~Class_000252A0();
 
     Arr_00015310 unk4;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 unk10;
 #endif
 };
@@ -2548,10 +2548,10 @@ extern const char D_0001FDB8[];  /* "%s/%s/%s" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char D_0002005C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000202C8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00020468[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const paf::EventFunctionEntry D_00020478[];
 #endif
 extern s32 D_00020510[];
@@ -2605,7 +2605,7 @@ extern M2C_UNK D_000252A0;
 extern const char D_000252A8[];  /* "" (1.00: in 015C1C rodata) */
 extern M2C_UNK D_000252B8;
 extern M2C_UNK D_00025300;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_00025348;
 #endif
 extern M2C_UNK D_00025370;
@@ -2682,7 +2682,7 @@ M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
 /* Class_000250E0::~Class_000250E0() declared in class */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
@@ -2833,7 +2833,7 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
 s32 func_00003FF8(SuPageCtx *arg0);
 void func_000041B8(s32 arg0, SuPageCtx *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00004220(s32 arg0, s32 arg1);
 #endif
 void func_00004228(M2C_UNK **arg0, s32 arg1);
@@ -2976,7 +2976,7 @@ s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
 #else
 void func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00008A68(SuStateObj *arg0, u32 arg1);
 #endif
 s32 func_00008AA0(SuStateObj *x);
@@ -3082,7 +3082,7 @@ void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const c
 void func_0000B86C(s32 arg0);
 #endif
 void func_0000B978(SuStateObj *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
 #endif
 s32 func_0000BA00(SuStateObj *arg0);
@@ -3120,7 +3120,7 @@ s32 func_0000C370(SuListPage *o, u8 flag);
 s32 func_0000C620(SuStateObj *arg0);
 s32 func_0000C698(void);
 void func_0000C69C(s32 arg0);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 struct C10654_1C {
     virtual void v0();
     virtual void v1();
@@ -3328,7 +3328,7 @@ void func_00012BB4(void **arg0);
 void func_00012C0C(VList *list);
 s32 func_00012C64(SuPair120 *p);
 void func_00012C68(Vec12 *arg0, const void * e);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
 s32 func_00012CD0(void *o, char *buf, s32 size);
@@ -3368,7 +3368,7 @@ s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);
 void func_00013594(struct Unk_func_00013594_0 *arg0);
 s32 func_000136D8(s32 job);
 s32 func_00013714(u8 *out, s32 max, s32 skip);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(const char *pDirName);
@@ -3538,7 +3538,7 @@ void func_00018C30(s32 arg0, s32 arg1);
 s32 func_00018C48(SfFile *f);
 s32 func_00018CE8(void);
 s32 func_00018D88(SfFile **out);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00018E3C(const char *name);
 #endif
 s32 func_00018EE8(void);

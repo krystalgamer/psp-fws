@@ -123,7 +123,9 @@ s32 SuPageCtx::HandleJob(s32 job) {
     r = (SuListItem *)func_00012CB4(l, idx);
     return ((Sd0B124 *)r->entry)->Method_B124((s32)this->unk58, 0x800000);
 }
+#endif
 
+#if FW_VERSION < 201
 namespace vsh {
 void BusyIcon_Dec();
 }
@@ -180,7 +182,9 @@ struct Obj6688 {
 extern M2C_UNK D_000221BC;
 extern "C" void func_000097D4(s32, VWStr *, s32);
 extern "C" void func_00007B18(s32, SuPageCtx *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
     if (self == 0) {
@@ -239,7 +243,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007510);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a wide string that starts empty or from a text */
 struct WStrPl {
     Str_000020C4 s;
@@ -270,7 +274,9 @@ extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
 extern M2C_UNK D_00022200;
 
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -346,7 +352,9 @@ s32 SuPageCtx::HandleJob7CB4(s32 job) {
     r = func_00012CB4(l, idx);
     return func_00009680((SdSaveParam *)r->entry);
 }
+#endif
 
+#if FW_VERSION < 201
 namespace vsh {
 void BusyIcon_Dec();
 }
@@ -374,7 +382,9 @@ struct Obj6A64 {
     u8 pad30[0x21];
     u8 f51;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
     if (self == 0) {

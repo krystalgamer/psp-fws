@@ -6,6 +6,7 @@
 #include "photo_plugin_decls.h"
 
 /* 1.00: the int-map/EXIF reader is an object of its own, built without -fgcse (17114/171A0 only match so) */
+
 #if FW_VERSION == 100
 void func_0002CD94(void *m) {
     void **t = (void **) m;
@@ -72,7 +73,9 @@ PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key) {
     }
     return NULL;
 }
+#endif
 
+#if FW_VERSION < 201
 struct RbPair_2CF10 {
     s32 key;
     s32 val;
@@ -101,7 +104,9 @@ struct RbTree_2CF10 {
 struct RbTree100;
 struct RbTreeNode100;
 extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" PhIntMapNode *func_0002CF10(RbTree_2CF10 *tree, const void *kv_, bool *inserted) {
     const RbPair_2CF10 &kv = *(const RbPair_2CF10 *) kv_;
     RbNode_2CF10 *parent = 0;
@@ -147,7 +152,9 @@ extern "C" PhIntMapNode *func_0002CF10(RbTree_2CF10 *tree, const void *kv_, bool
     }
     return (PhIntMapNode *) n;
 }
+#endif
 
+#if FW_VERSION < 201
 struct RbTreeNode100 {
     RbTreeNode100 *parent;
     RbTreeNode100 *left;
@@ -163,7 +170,9 @@ struct RbTree100 {
 };
 
 // symbol: func_0002D07C
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0002D07C(RbTree100 *tree, RbTreeNode100 *x) {
     RbTreeNode100 *xl = x->left;
     x->color = 1;
