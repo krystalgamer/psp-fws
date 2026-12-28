@@ -966,7 +966,51 @@ err:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/impose", sceImposeGetBatteryIconStatus);
+static inline s32 k1PtrOk(const void *p) {
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p >> 31) ^ 1);
+}
+
+s32 sceImposeGetBatteryIconStatus(s32 *isCharging, s32 *iconStatus) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 charging;
+    s32 status;
+
+    if (!k1PtrOk(isCharging) || !k1PtrOk(iconStatus)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    charging = 0;
+    if (G_IMPOSE->unk4C == 0) {
+        charging = 0x80000000;
+        status = 0;
+    } else {
+        s32 i;
+#if FW_VERSION == 150
+        s32 *tbl = D_0000F07C;
+#else
+        extern s32 D_0000F01C[];
+        s32 *tbl = D_0000F01C;
+#endif
+        for (i = 0; i < 3; i++) {
+            if (G_IMPOSE->unk34 >= tbl[i])
+                break;
+        }
+        status = 3 - i;
+        if (G_IMPOSE->unk48 != 0)
+            charging = 1;
+    }
+    if (isCharging != NULL)
+        *isCharging = charging;
+    if (iconStatus != NULL)
+        *iconStatus = status;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 s32 func_00000DFC(s32 arg0) {
     s32 st = G_IMPOSE->unk58;
