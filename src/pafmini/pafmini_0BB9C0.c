@@ -850,7 +850,7 @@ extern "C" void func_000BD82C(MState102 *m) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD82C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void *func_000BD890(u32 nb, PafMallocState *av) {
     PafMallocChunk *old_top;
     u32 old_size;
@@ -979,7 +979,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD890);
 #define MA_MARK_BIN(av, i) ((av)->binmap[(i) >> 5] |= (1U << ((i) & 31)))
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void *func_000BDB9C(u32 bytes) {
     PafMallocState *av = D_000E6040;
     u32 nb;
@@ -1198,9 +1198,11 @@ use_top:
 #undef MA_MARK_BIN
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BDB9C);
-#else
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000BE040(void *mem) {
     PafMallocState *av = D_000E6040;
     PafMallocChunk *p;
@@ -1265,7 +1267,9 @@ extern "C" void func_000BE040(void *mem) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000BE184(PafMallocState *av) {
     PafMallocChunk **fb;
     PafMallocChunk **maxfb;
@@ -1335,11 +1339,15 @@ extern "C" void func_000BE184(PafMallocState *av) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE040);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE184);
-#else
+#endif
+
+#if FW_VERSION < 201
 extern "C" void *func_000EE838(void *oldmem, u32 bytes) {
     PafMallocState *av = D_000E6040;
     if (oldmem == 0) {
@@ -1427,7 +1435,7 @@ extern "C" void *func_000EE838(void *oldmem, u32 bytes) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EE838);
 #endif
 
@@ -1435,7 +1443,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EE838);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE29C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void *func_000BE4FC(u32 alignment, u32 bytes) {
     if (alignment <= 8) {
         return func_000BDB9C(bytes);
@@ -1487,8 +1495,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE4FC);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9C68);
-
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9D24);
 #endif
 
 #if FW_VERSION < 151
@@ -1528,17 +1534,11 @@ extern "C" void *func_000EEC10(u32 n_elements, u32 elem_size) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000EECCC(void *p) {
     func_000BE040(p);
 }
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EECCC);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_000BE738(int a, int b, int c);
 
 extern "C" void func_000BE738(int a, int b, int c) {
@@ -1659,15 +1659,9 @@ extern "C" s32 func_000BE784(s32 n_elements_s, u32 *sizes, s32 opts, s32 chunks_
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE784);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9FBC);
-#endif
-
 #if FW_VERSION < 201
 extern "C" void func_000EEF64(s32 a);
-#endif
 
-#if FW_VERSION < 151
 void func_000EEF64(s32 a) {
     PafMallocState *p = D_000E6040;
     if (p->max_fast == 0) {
@@ -1675,9 +1669,7 @@ void func_000EEF64(s32 a) {
     }
     func_000BE4FC(p->pagesize, a);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_000EEFBC(u32 sz) {
     PafMallocState *g = D_000E6040;
     if (g->max_fast == 0) {
@@ -1903,9 +1895,7 @@ s8 sce_paf_private_tolower(s8 arg0) {
 }
 
 extern const s8 D_000E14D0[];
-#endif
 
-#if FW_VERSION < 151
 s32 sce_paf_private_look_ctype_table(s32 c) {
     return D_000E14D0[c + 1];
 }

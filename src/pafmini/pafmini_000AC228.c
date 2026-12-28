@@ -1847,9 +1847,7 @@ s32 func_00095D98(struct Unk_func_00095D98_0 *arg0) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_00095FD4(u8 *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00095DE8(void **p) { func_00095FD4((u8 *)p[0]); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095DE8);

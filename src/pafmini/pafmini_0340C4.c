@@ -17,7 +17,7 @@ s32 func_00034114(void) {
     return D_000E164C.unk4;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00034148(s32 *arg0, s32 *arg1) {
     u8 *p = (u8 *) &D_000E164C;
     *arg0 = p[8] - 0x80;

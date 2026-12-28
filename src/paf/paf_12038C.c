@@ -31,7 +31,7 @@ s32 func_001207C0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void sceCccSetTable(s32 a, s32 b) { D_001A7DDC = a; D_001A7DE0 = b; }
 #else
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSetTable);
@@ -45,19 +45,21 @@ void scePaf_C8E7B03F(s32 arg0) {
     D_001A7DE0 = arg0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void scePaf_15939BB8(u16 *p);
 extern "C" void scePaf_8D736C8F(u16 *p);
+
 extern "C" void sceCccSetCTable(s32 a, s32 b) { scePaf_15939BB8((u16 *)a); scePaf_8D736C8F((u16 *)b); }
 #else
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSetCTable);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern u16 *D_001A7DE8;
 extern u16 *D_001A7DEC;
 extern u16 *D_001A7DF0;
 extern s32 D_001A7DF4;
+
 extern "C" void scePaf_15939BB8(u16 *p) {
     D_001A7DE8 = p;
     if (p != 0) {
@@ -76,11 +78,12 @@ extern "C" void scePaf_15939BB8(u16 *p) {
 INCLUDE_ASM("nonmatchings/paf_12038C", scePaf_15939BB8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern u16 *D_001A7DF8;
 extern u16 *D_001A7DFC;
 extern u16 *D_001A7E00;
 extern s32 D_001A7E04;
+
 extern "C" void scePaf_8D736C8F(u16 *p) {
     D_001A7DF8 = p;
     if (p != 0) {
@@ -180,6 +183,7 @@ s32 func_000C6C38(u32 arg0) {
     s32 cmp_tmp = arg0 > 0xFFFFU;
     return cmp_tmp == 0;
 }
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000C6C48(s32 c_i) {
@@ -197,11 +201,10 @@ extern "C" s32 func_000C6C48(s32 c_i) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C48);
-#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C48);
+
 INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6CDC);
 #endif

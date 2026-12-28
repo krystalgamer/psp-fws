@@ -1290,11 +1290,11 @@ int PSJSBuiltins::Widget_Fn10(const PSJSContext &ctx, const PSJSValue &self, int
 extern const u32 k_vthdr_125A10[2] = { 0, 0 };
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000193F4);
-
-INCLUDE_ASM("nonmatchings/paf_016744", func_00019564);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_016744", func_00019564);
+#else
 void func_00019564(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
@@ -1311,11 +1311,11 @@ void func_00019564(struct PSJSDomObj *arg0) {
     }
     arg0->attrMap.~PSJSAttrMap();
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_016744", func_000195DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_016744", func_000195DC);
+#else
 void func_000195DC(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
@@ -1333,41 +1333,43 @@ void func_000195DC(struct PSJSDomObj *arg0) {
     arg0->attrMap.~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_016744", func_0001965C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_016744", func_0001965C);
+#else
 Class_0016F680::~Class_0016F680() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019718);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000197DC);
-#endif
-
-#if FW_VERSION == 100
+#else
 Class_0016F648::~Class_0016F648() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019854);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000198D4);
-#endif
-
-#if FW_VERSION == 100
+#else
 Class_0016F610::~Class_0016F610() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019974);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019A1C);
-#endif
-
-#if FW_VERSION == 100
+#else
 Class_0016F5D8::~Class_0016F5D8() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019B74);
 #endif
 

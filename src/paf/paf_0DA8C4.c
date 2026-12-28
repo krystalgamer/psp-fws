@@ -11,7 +11,7 @@
 paf::PhButton::~PhButton() {
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -291,7 +291,7 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199DF8);
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199E04);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C3338(void *);
 extern "C" void func_0011D3A0(void *);
 extern "C" void func_0011C074(s32, s32);
@@ -312,7 +312,9 @@ struct Obj_DAEA4 {
     u32 flags38;
     s32 BeginRender();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_DAEA4::BeginRender() {
     if (this->surf == 0) return 0;
     if (func_000C3338(&this->surf) != 0) {
@@ -340,7 +342,7 @@ s32 Obj_DAEA4::BeginRender() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAEA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mat4_Cam {
     vec4 r0, r1, r2, r3;
     Mat4_Cam()
@@ -375,7 +377,9 @@ struct PhCamera_Ctor : public paf::PhWidget {
     virtual ~PhCamera_Ctor();
     PhCamera_Ctor(paf::PhWidget *parent);
 };
+#endif
 
+#if FW_VERSION == 100
 PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
     : paf::PhWidget(parent, 0),
       f330(480.0f), f334(272.0f), f338(500.0f),
@@ -424,11 +428,11 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB318);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
+
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhCamera16SetVirtualScreenEfff);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhCamera16SetVirtualScreenEfff);
-#else
+#if FW_VERSION < 200
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     f330 = cxxp1;
     f334 = cxxp2;
@@ -445,7 +449,7 @@ void func_000DB45C(struct PafCameraObj *arg0, float *arg1, float *arg2, float *a
     *arg3 = arg0->f338;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceGumLoadMatrix(const void *);
 extern "C" void func_00118A84(vec4 *, void *);
 struct Mat4_DB478 {
@@ -500,7 +504,7 @@ s32 Obj_DB478::SetupDraw() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB478);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mat4_DB628 { float m[16]; };
 struct Cam_DB628 {
     u8 pad00[0x330];
@@ -518,7 +522,9 @@ struct Cam_DB628 {
 extern "C" Mat4_DB628 func_0011AF04(float, float, float, float);
 extern "C" float func_0010A5A4(float);
 extern const float D_00199E4C;
+#endif
 
+#if FW_VERSION == 100
 void Cam_DB628::UpdateProj() {
     float h = this->f334;
     float f = (h * 0.5f) / this->f338;
@@ -648,7 +654,7 @@ out:;
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB7F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DrawElem_DB934 {
     void *widget;
     u32 unk4;
@@ -1040,7 +1046,7 @@ s32 paf::PhClock::WidgetType() {
     return D_001A47BC;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern char D_00199FF0[];
 extern M2C_UNK D_0016EE58;
@@ -1086,7 +1092,9 @@ struct Clock_DC0FC {
     u8 pad398[0x30];
     s32 f3C8;
 };
+#endif
 
+#if FW_VERSION == 100
 paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     this->unk330 = 0;
     this->unk334 = 0;

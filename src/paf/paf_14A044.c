@@ -456,11 +456,13 @@ s32 sce_paf_private_check_leak2(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0014BC14(u32, u32 *, s32);
 extern "C" void *func_0014C220(u32);
 extern "C" void func_0014C6C4(void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 Heap_Create(s32 unused, s32 size, s32 opt) {
     if (__builtin_expect((u32) size >= 0x400, 1)) {
         D_0013F6FC = sceKernelSuspendDispatchThread();
@@ -483,7 +485,7 @@ extern "C" s32 Heap_Create(s32 unused, s32 size, s32 opt) {
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Create);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Heap_Destroy(void *p) {
     if (p) func_0014BCD8(p);
     return 1;
@@ -492,9 +494,11 @@ s32 Heap_Destroy(void *p) {
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Destroy);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0014C220(u32);
+#endif
 
+#if FW_VERSION == 100
 s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
     void *p;
     if (heap != 0) {
@@ -516,9 +520,13 @@ s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
     }
     return (s32)p;
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" void *func_001092E8(void *, u32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void *func_0014B760(int heap, int flags, int oldp, int size) {
     if (heap != 0) {
         D_0013F6FC = sceKernelSuspendDispatchThread();
@@ -566,11 +574,11 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Free);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_MemAlign);
+#else
+extern "C" void *func_0014CB80(u32, u32);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0014CB80(u32, u32);
-
 extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
     if (heap != 0) {
         D_0013F6FC = sceKernelSuspendDispatchThread();
@@ -618,9 +626,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B9FC);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_QueryInfo);
-#endif
-
-#if FW_VERSION == 100
+#else
 struct MallInfo40 {
     s32 arena;
     s32 ordblks;
@@ -634,7 +640,9 @@ struct MallInfo40 {
     s32 keepcost;
 };
 extern "C" MallInfo40 func_00109B3C(void);
+#endif
 
+#if FW_VERSION == 100
 s32 func_001083F0(s32 heap, s32 *out) {
     MallInfo40 info;
     if (__builtin_expect(heap != 0, 1)) {
@@ -859,7 +867,7 @@ extern "C" void func_0014BEB0(MState102 *m) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BEB0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void *func_0014BF14(u32 nb, PafMallocState *av) {
     PafMallocChunk *old_top;
     u32 old_size;
@@ -981,12 +989,14 @@ extern "C" void *func_0014BF14(u32 nb, PafMallocState *av) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BF14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define MA_BIN_AT(av, i) ((PafMallocChunk *)((u8 *)&((av)->bins[(i) * 2]) - 8))
 #define MA_UNSORTED(av) MA_BIN_AT(av, 1)
 #define MA_CHUNK_AT(p, s) ((PafMallocChunk *)((u8 *)(p) + (s)))
 #define MA_MARK_BIN(av, i) ((av)->binmap[(i) >> 5] |= (1U << ((i) & 31)))
+#endif
 
+#if FW_VERSION < 151
 extern "C" void *func_0014C220(u32 bytes) {
     PafMallocState *av = D_001ABD00;
     u32 nb;
@@ -1196,12 +1206,16 @@ use_top:
     }
     return func_0014BF14(nb, av);
 }
+#endif
 
+#if FW_VERSION < 200
 #undef MA_BIN_AT
 #undef MA_UNSORTED
 #undef MA_CHUNK_AT
 #undef MA_MARK_BIN
-#else
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C220);
 #endif
 
@@ -1348,7 +1362,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C808);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B278);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_001092E8(void *oldmem, u32 bytes) {
     PafMallocState *av = D_001ABD00;
     if (oldmem == 0) {
@@ -1436,7 +1450,7 @@ extern "C" void *func_001092E8(void *oldmem, u32 bytes) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001092E8);
 #endif
 
@@ -1444,7 +1458,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001092E8);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C920);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void *func_0014CB80(u32 alignment, u32 bytes) {
     if (alignment <= 8) {
         return func_0014C220(bytes);
@@ -1494,11 +1508,7 @@ extern "C" void *func_0014CB80(u32 alignment, u32 bytes) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CB80);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F48A8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_001096C0(u32 n_elements, u32 elem_size) {
     u32 *mem = (u32 *)func_0014C220(n_elements * elem_size);
     if (mem != 0) {
@@ -1535,11 +1545,7 @@ extern "C" void *func_001096C0(u32 n_elements, u32 elem_size) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_001096C0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void func_0010977C(void *p);
 #endif
 
@@ -1564,9 +1570,11 @@ void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, (u32 *)b, 0, c); }
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define req2sz_ia(req) (((u32)((req) + 11) < 16) ? 16U : (((u32)((req) + 11)) & ~7U))
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 func_0014CE08(s32 n_elements_s, u32 *sizes, s32 opts, s32 chunks_s) {
     u32 n_elements = (u32)n_elements_s;
     void **chunks = (void **)chunks_s;
@@ -1653,19 +1661,17 @@ extern "C" s32 func_0014CE08(s32 n_elements_s, u32 *sizes, s32 opts, s32 chunks_
 
     return (s32)marray;
 }
+#endif
 
+#if FW_VERSION < 200
 #undef req2sz_ia
-#else
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CE08);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4BFC);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4C54);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00109A14(s32 a);
 
 void func_00109A14(s32 a) {
@@ -1675,13 +1681,7 @@ void func_00109A14(s32 a) {
     }
     func_0014CB80(p->pagesize, a);
 }
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A14);
-#endif
-
-#if FW_VERSION == 100
 void func_00109A6C(u32 sz) {
     PafMallocState *g = D_001ABD00;
     if (g->max_fast == 0) {
@@ -1690,10 +1690,6 @@ void func_00109A6C(u32 sz) {
     u32 ps = g->pagesize;
     func_0014CB80(ps, (sz + ps - 1) & -ps);
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A6C);
 #endif
 
 s32 func_0014D0E0(s32 arg0) {
@@ -1761,7 +1757,7 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A17FC);
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_0019520C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" MallInfo40 func_00109B3C(void) {
     PafMallocState *av = D_001ABD00;
     if (av->top == 0) {
@@ -1801,7 +1797,7 @@ extern "C" MallInfo40 func_00109B3C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109B3C);
 #endif
 
@@ -1913,12 +1909,12 @@ s8 sce_paf_private_tolower(s8 arg0) {
     }
     return var_v0;
 }
+
+extern s8 D_001A4B70[];
+extern "C" s32 sce_paf_private_look_ctype_table(s32 c);
 #endif
 
 #if FW_VERSION < 151
-extern s8 D_001A4B70[];
-extern "C" s32 sce_paf_private_look_ctype_table(s32 c);
-
 s32 sce_paf_private_look_ctype_table(s32 c) { return D_001A4B70[c + 1]; }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_look_ctype_table);

@@ -212,17 +212,13 @@ s32 paf::PhSRender::GetStyle(int cxxp1, vec4& cxxp2) const {
     return -1;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEii);
-#endif
-
 #if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEii);
+
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEib);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEif);
-#endif
-
-#if FW_VERSION == 100
+#else
 struct PhSPrimStyleFields {
     void *vt;
     u32 flags;
@@ -265,7 +261,9 @@ s32 W_69170::Method(s32 style, s32 v) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00069234(char *p, s32 id, bool v);
 #endif
 
@@ -377,9 +375,13 @@ s32 func_000694B4(char *p, s32 id, float *out) {
     else { r = -1; if (id == 0x14) { *out = *(float *)(p + 0x10); r = 0; } }
     return r;
 }
+#endif
 
+#if FW_VERSION < 200
 struct W_694FC { s32 Method(s32 style, s32 out); };
+#endif
 
+#if FW_VERSION == 100
 s32 W_694FC::Method(s32 style, s32 out) {
     const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)((s32)this);
     vec4 &v = *(vec4 *)out;
@@ -422,7 +424,9 @@ s32 W_694FC::Method(s32 style, s32 out) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_0011C708(s32, s32);
 struct PhSRender_69608 {
     u8 pad0[8];
@@ -431,7 +435,9 @@ struct PhSRender_69608 {
     u32 flags;
     void Setup();
 };
+#endif
 
+#if FW_VERSION == 100
 void PhSRender_69608::Setup() {
     u32 f = flags;
     u32 a = f >> 16;
@@ -531,7 +537,9 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C1A2C);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC1ERNS_9PhSRenderE);
-#else
+#endif
+
+#if FW_VERSION < 200
 extern M2C_UNK D_001990E8;
 
 struct SurfPtr_69924 {
@@ -573,7 +581,9 @@ struct PhSPrim_69924 {
     u8 pad6C[0x44];
     s32 fB0;
 };
+#endif
 
+#if FW_VERSION == 100
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
     this->flags = -1;
     this->render = &r;
@@ -601,7 +611,9 @@ void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
-#else
+#endif
+
+#if FW_VERSION < 200
 extern "C" void sceGumLoadMatrix(void *);
 extern "C" void sceGumTranslate(void *);
 extern "C" void sceGumScale(void *);
@@ -620,7 +632,9 @@ struct W_69A64 {
     s32 m;
     s32 Method(char *parent);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 W_69A64::Method(char *parent) {
     if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
         sceGumLoadMatrix(this->mat);
@@ -658,7 +672,9 @@ s32 W_69A64::Method(char *parent) {
     this->flags &= 0xFDFA3FFF;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" {
 vec4 func_000BF5DC(void *, vec4 *);
 void sceGumPushMatrix(void);
@@ -668,7 +684,9 @@ void sceGumDrawBezier(s32, s32, s32, void *, void *);
 extern u8 D_0013815C[][0x1C0];
 extern u8 D_001381DC[][0x1C0];
 }
+#endif
 
+#if FW_VERSION == 100
 int paf::PhSPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
     if (!this->visible) {
         return 1;
@@ -708,11 +726,11 @@ int paf::PhSPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
     sceGumPopMatrix();
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
-#else
+#if FW_VERSION < 200
 extern "C" {
 vec4 func_000BF5DC(void *, vec4 *);
 void sceGumPushMatrix(void);
@@ -728,7 +746,9 @@ struct Tex_SP {
     s32 w18;
     s32 h1C;
 };
+#endif
 
+#if FW_VERSION == 100
 int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
     if (!this->visible) {
         return 1;
@@ -764,11 +784,11 @@ int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 
     sceGumPopMatrix();
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
-#else
+#if FW_VERSION == 100
 struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
 struct Kf { float v; };
@@ -803,11 +823,11 @@ extern "C" void func_000C2410(O000C2410 *o, void *r) {
     }
     func_000C2B64((ObjC2B64 *)o);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
-#else
+#if FW_VERSION == 100
 struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
 extern "C" const Kf D_0012D644 = {1.0f};
@@ -839,11 +859,11 @@ extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
     }
     func_000C2B64((ObjC2B64 *)o);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);
-#else
+#if FW_VERSION == 100
 struct ObjC2580 {
     s32 unk0;
     u32 flags;
@@ -868,24 +888,26 @@ s32 W_C2580::Method(s32 id, s32 val) {
     }
     return r;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2580);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2580);
-#else
+#if FW_VERSION < 200
 extern "C" s32 func_000C25D8(s32 *o, s32 k, s32 *out);
+#endif
 
+#if FW_VERSION == 100
 s32 func_000C25D8(s32 *o, s32 k, s32 *out) {
     s32 r = 0;
     if (k == 0x19) *out = o[0x68 / 4];
     else r = func_000693F8((s32)o, k, (s32)out);
     return r;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C25D8);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C25D8);
-#else
+#if FW_VERSION < 200
 extern "C" {
 void sceKernelDcacheWritebackAll(void);
 }
@@ -930,7 +952,9 @@ struct Ctx_C2614 {
     u8 pad00[0x204];
     u32 flags204;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Prim_C2614::Draw(Ctx_C2614 *ctx) {
     if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
         sceGumLoadMatrix(&this->mat70);
@@ -1008,11 +1032,11 @@ s32 Prim_C2614::Draw(Ctx_C2614 *ctx) {
     this->flags04 &= ~0x0205C000;
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2614);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2614);
-#else
+#if FW_VERSION < 200
 extern "C" {
 vec4 func_000BF5DC(void *, vec4 *);
 void sceGumPushMatrix(void);
@@ -1046,7 +1070,9 @@ struct Obj_C2990 {
     u8 vtx2[0x100];
     s32 Proc(void *arg1, void *arg2);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_C2990::Proc(void *arg1, void *arg2) {
     if (this->visible == 0) {
         return 1;
@@ -1074,11 +1100,11 @@ s32 Obj_C2990::Proc(void *arg1, void *arg2) {
     sceGumPopMatrix();
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2990);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2990);
-#else
+#if FW_VERSION < 200
 struct VtxC2B64 {
     float u, v;
     u8 pad[0x18];
@@ -1089,7 +1115,9 @@ struct ObjC2B64 {
     u8 pad6C[0x48];
     VtxC2B64 grid[3][8];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000C2B64(ObjC2B64 *obj) {
     u32 flags = obj->flags;
     if (flags & 1) {
@@ -1127,9 +1155,7 @@ extern "C" void func_000C2B64(ObjC2B64 *obj) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2B64);
 #endif
 

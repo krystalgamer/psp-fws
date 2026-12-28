@@ -34,7 +34,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_033B18", D_000D6BDC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_033B18", D_000D6BE4);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern const u16 D_000D6BC0[];
 extern const u16 D_000D6BC8[];
@@ -43,7 +43,9 @@ extern const u16 D_000D6BDC[];
 extern const u16 D_000D6BE4[];
 s32 sce_paf_private_swprintf(u16 *, u32, const u16 *, ...);
 }
+#endif
 
+#if FW_VERSION == 100
 u32 paf::DateTime::Format(wchar_t *buf_, u32 size, const wchar_t *fmt_) {
     u16 *buf = (u16 *)buf_;
     const u16 *fmt = (const u16 *)fmt_;
@@ -108,14 +110,10 @@ u32 paf::DateTime::Format(wchar_t *buf_, u32 size, const wchar_t *fmt_) {
 INCLUDE_ASM("nonmatchings/pafmini_033B18", _ZN3paf8DateTime6FormatEPwjPKw);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00054C28_h);
-#endif
-
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceRtcGetCurrentClock(PafRtcTime *, s32);
 paf::DateTime func_00053DA4();
+
 paf::DateTime func_00053DA4() {
     PafRtcTime t;
 
@@ -124,9 +122,6 @@ paf::DateTime func_00053DA4() {
     r.microsecond = t.microsecond;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00053DA4);
-#endif
 #endif
 
 #if FW_VERSION == 282

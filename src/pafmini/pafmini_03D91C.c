@@ -455,6 +455,7 @@ extern "C" s32 func_0003E114(PngReader_3E114 *png, s32 *outPitch, u32 *outFlags,
 }
 
 /* vtable header (offset, typeinfo) following D_000FF86C */
+
 extern const u32 k_vthdr_3E114[2] = { 0, 0 };
 
 struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
@@ -843,9 +844,7 @@ extern "C" void func_0001E5F8(char *png, void *data, s32 len) {
 
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
 extern "C" void png_set_read_fn(void *, void *, void *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->a = x;
     o->c = y;
@@ -855,9 +854,7 @@ extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->flag = r;
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_000D2004[];
 extern "C" s32 func_000376A4(s32);
 #endif
@@ -922,8 +919,6 @@ extern "C" u32 png_get_PLTE(void *png, void *info, void **palette, s32 *num);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E64C);
-
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E788);

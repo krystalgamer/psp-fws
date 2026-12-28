@@ -41,7 +41,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C02C);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C234);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0011C3C8(s32 *arg0) {
     s32 r = 0x64;
     if (__builtin_expect(arg0[0x18] != 0, 1)) {
@@ -53,7 +53,7 @@ extern "C" s32 func_0011C3C8(s32 *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C3C8);
 #endif
 
@@ -1076,9 +1076,7 @@ struct Surf11DE74 {
     u32 pad5C;
     u8 *buf60;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" int func_0011DE74(Surf11DE74 *surf, int y) {
     u8 *buf;
     if (surf->buf58 != 0) {
@@ -1092,7 +1090,7 @@ extern "C" int func_0011DE74(Surf11DE74 *surf, int y) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE74);
 #endif
 
@@ -1228,7 +1226,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C717C_h);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C8ED0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C5524(void *);
 extern s32 D_0013BA44;
 struct Node_11E6FC;
@@ -1253,7 +1251,9 @@ struct ClutObj_C48D8 : public SurfBase_11C7C0, public ClutNode_C48D8 {
     ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n);
     ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n);
 };
+#endif
 
+#if FW_VERSION == 100
 ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(0), buf(b) {
     f24 = func_000C5524(this);

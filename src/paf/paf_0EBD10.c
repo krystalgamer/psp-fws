@@ -134,7 +134,7 @@ const char *paf::PhNumSpin::WidgetType() {
     return (const char *) D_001A4808;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct SRender_NumSpin {
     void *vt;
     s32 f4, f8, fC, f10;
@@ -176,6 +176,9 @@ public:
     PhNumSpin_Ctor(void *p, void *a);
     virtual void key_anchor();
 };
+#endif
+
+#if FW_VERSION == 100
 PhNumSpin_Ctor::PhNumSpin_Ctor(void *p, void *a) : PhNumSpin_Base(p, a), f674(0), f675(0), f676(2), sr() {}
 #else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EBFA0);
@@ -218,6 +221,7 @@ public:
     virtual ~PhNumSpin_Dtor();
     virtual void key_anchor();
 };
+
 PhNumSpin_Dtor::~PhNumSpin_Dtor() {
     if (f674 != 0) {
         void **arr = (void **) ((u8 *) this + 0x68C);
@@ -238,13 +242,9 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AA10);
 
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AA20);
 
-#if FW_VERSION < 250 || FW_VERSION == 282
-#endif
-
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AAF8);
 
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AB08);
-
 
 #if FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0012F0EC);
@@ -278,7 +278,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019A814);
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AC04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void func_000F0C3C(void *);
 }
@@ -375,7 +375,9 @@ struct PhNumSpin100 {
     s32 ResetStyle(s32 prop, u32 key);
     void SetColor(const vec4 &col);
 };
+#endif
 
+#if FW_VERSION == 100
 void PhNumSpin100::UpdateDigits() {
     if (this->f348 != this->f344) {
         s32 prevVal = this->f348;
@@ -465,7 +467,7 @@ void PhNumSpin100::UpdateDigits() {
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC398);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceGumPushMatrix(void);
 extern "C" void sceGumScale(const void *);
 extern "C" void sceGumPopMatrix(void);
@@ -491,7 +493,9 @@ struct ObjECA00 {
     SubECA00 sub;
     void Method_000ECA00();
 };
+#endif
 
+#if FW_VERSION == 100
 void ObjECA00::Method_000ECA00() {
     u8 st = state;
     if (st < 2) {
@@ -526,8 +530,11 @@ void ObjECA00::Method_000ECA00() {
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECA00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2) {
     if (a1 == 0x32) {
         a0[0x675] = a2;
@@ -535,9 +542,13 @@ extern "C" s32 func_00090F74(char *a0, s32 a1, bool a2) {
     }
     return ((s32 (*)(char *, s32, bool))func_000F0E3C)(a0, a1, a2);
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_00090F74);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECAD0);
 #endif
 
@@ -587,7 +598,7 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000EC980);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000F0F6C(void *, u32, s32, bool);
 extern "C" s32 func_000F1080(void *, u32, s32, s32);
 extern "C" s32 func_000F1194(void *, u32, s32, float);
@@ -669,7 +680,7 @@ s32 PhNumSpin100::SetStyleFloat(u32 key, s32 prop, float val) {
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECE64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PhNumSpin100::SetStyleVec4(u32 key, s32 prop, const vec4 &val) {
     s32 idx = (s32)(key >> 16);
     u16 cmd = (u16)(key & 0xFFFF);
@@ -712,6 +723,7 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED100);
 #if FW_VERSION == 100
 struct Kf_0EBD10 { float v; };
 extern "C" const Kf_0EBD10 D_0012F144 = {1.0f};
+
 void PhNumSpin100::SetColor(const vec4 &col) {
     this->f210 = clamp4(col, 0.0f, D_0012F144.v);
     if (this->f332 != 0) {
@@ -720,7 +732,9 @@ void PhNumSpin100::SetColor(const vec4 &col) {
         }
     }
 }
-#elif FW_VERSION < 200
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_0009156C);
 #endif
 
@@ -855,15 +869,16 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetVisibleDigitEi);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetShadowRenderEPNS_9PhSRenderE);
-#endif
-
-#if FW_VERSION == 100
+#else
 extern "C" const float D_0012F158;
 extern "C" const float D_0012F15C;
 struct V4_ED864 { float x, y, z, w; };
 struct VT_ED864 { char pad[0x74]; void (*f)(void *, s32, V4_ED864 *); };
 struct O_ED864 { VT_ED864 *vt; };
 extern "C" void func_000ED864(char *p);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000ED864(char *p) {
     float v = 0.0f;
     u32 fl = *(u32 *)(p + 0x350);
@@ -877,6 +892,7 @@ extern "C" void func_000ED864(char *p) {
     O_ED864 *o = *(O_ED864 **)(p + 0x670);
     o->vt->f(o, 16, &t);
 }
+
 extern "C" const float D_0012F158 = 0.5f;
 extern "C" const float D_0012F15C = 1.0f;
 extern "C" const u32 D_0012F160[2] = {0, 0};

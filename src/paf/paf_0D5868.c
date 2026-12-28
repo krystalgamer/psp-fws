@@ -291,7 +291,7 @@ void func_000D5CE4(float arg0) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 float func_000D5CF0(void) {
     return D_001A47A0;
 }
@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CF0);
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000D5CFC(float fparg0) {
     D_001A47AC = fparg0;
 }
@@ -309,11 +309,13 @@ void func_000D5CFC(float fparg0) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D08);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 float func_000D5D08(void) {
     return D_001A47AC;
 }
+#endif
 
+#if FW_VERSION == 100
 extern const u32 D_0012DF7C[1] = {0x3A83126F};
 extern const u32 D_0012DF80[1] = {0x3F7FFFEF};
 struct Kf { float v; };
@@ -553,9 +555,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
 
 #if FW_VERSION < 200
 extern const float D_00199A7C;
-#endif
 
-#if FW_VERSION == 100
 float Timer_D5FD4::Step(float dt) {
     dt *= D_001A47AC;
     if (this->state == 2) {
@@ -656,9 +656,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 #if FW_VERSION < 200
 extern "C" float func_000D6338(void *, float, float);
 extern "C" float func_000D62D4(char *t, float a, float b);
-#endif
 
-#if FW_VERSION == 100
 extern "C" float func_000D62D4(char *t, float a, float b) {
     s32 n = (s32)((float (*)(void *, float, float))func_000D5D08)(t, a, b);
     float x = *(float *)(t + 0x10);
@@ -667,6 +665,8 @@ extern "C" float func_000D62D4(char *t, float a, float b) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D62D4);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6338);
 #endif

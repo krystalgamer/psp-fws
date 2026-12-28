@@ -176,9 +176,7 @@ struct Ev_EFB48 {
     u8 pad0[0x10];
     float t;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000EFB48(paf::PhScroll *scroll, Ev_EFB48 *arg1) {
     float t = arg1->t;
     if (t < D_0019B044) {
