@@ -1155,9 +1155,45 @@ s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068A1C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0006998C(void *);
+
+extern "C" int g_000695A0(int *, int, int);
+extern "C" int func_000695A0(int *p, int a, int c);
+
+s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
+    if (unk331 == 0) {
+        vfunc64(5);
+    }
+    paf::PhWidget *w = text;
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 0.0f;
+        w->vfunc50(v);
+    }
+    w->KillTimerCB(0x1000002);
+    {
+        vec4 v;
+        v.x = 1.0f;
+        v.y = 1.0f;
+        v.z = 1.0f;
+        v.w = 1.0f;
+        text->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, v);
+    }
+    return paf::PhWidget::SetFocus(ev, flag);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068B64);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
 #endif
 
@@ -1331,6 +1367,7 @@ struct PhSpin_6998C {
 };
 
 extern const float D_001063E8;
+
 void paf::PhSpin::UpdateSpinState() {
     vec4 col = this->color;
     col.w *= this->metaAlpha;
@@ -1366,13 +1403,55 @@ s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068EE0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 paf::PhSpin::SetSpinStyleInt(s32 id, s32 v) {
+    if (id != 0xE) {
+        return SetStyle(id, v);
+    }
+    unk350 = v;
+    func_0006998C(this);
+    (*(void (***)(void *)) this)[0xC8 / 4](this);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F38);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 paf::PhSpin::GetSpinStyleBool(s32 id, bool *out) {
+    switch (id) {
+    case 0x30:
+        *(u8 *) out = unk330;
+        return 0;
+    case 0x31:
+        *(u8 *) out = unk331;
+        return 0;
+    default:
+        return (s32) paf::PhWidget::GetStyle(id, *(bool *)(out));
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F88);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
+    if (a == 0xE) { *b = p[0x350 / 4]; return 0; }
+    return (int)(((paf::PhWidget *)(p))->GetStyle(a, *(int *)(b)));
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068FD4);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069010);
 #endif
 
@@ -1474,9 +1553,22 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006956C);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695E8);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00069648(Obj69648 *a0, const vec4 &a1) {
+    ((paf::PhWidget *)a0)->SetSize_ontimer(a1);
+    if (a1.x != 0.0f) {
+        a0->f354 = a1.x;
+        vec4 sz = a1 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+        ((void (*)(void *, s32, const vec4 &))a0->f670->vtbl[0x74 / 4])(a0->f670, 0x12, sz);
+    }
+}
+#endif
 
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
+#endif
+
+#if FW_VERSION >= 150
 int paf::PhSpin::SetMaxSelected(int n) {
     int r = -1;
 

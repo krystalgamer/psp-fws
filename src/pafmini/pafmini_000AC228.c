@@ -2625,7 +2625,103 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096EA8);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009716C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_96834 { char pad[0xDB4]; I_96834 *p; };
+
+struct DicEntry_AEBE0 {
+    u8 pad[0x1F];
+    char name[0x64 - 0x1F];
+};
+struct Obj_AEBE0 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE0];
+    s32 st;
+    s32 GetDicList(long *outCount, s32 **outLens, char **outBuf);
+};
+extern "C" s32 func_000DB114(s32, s32, DicEntry_AEBE0 *);
+extern "C" void func_000DB384(DicEntry_AEBE0 *);
+
+struct St_96C4C {
+    u8 pad0[0xA];
+    s16 len1;
+    char *buf1;
+    u8 pad10[0x8];
+    s16 len2;
+    u16 pad1A;
+    char *buf2;
+    u8 pad20[0x14];
+    s16 f34;
+    s16 f36;
+    u16 pad38;
+    s16 state;
+};
+struct Obj_96C4C {
+    u8 pad0[0xDB4];
+    St_96C4C *st;
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+};
+
+extern "C" {
+s32 func_000972F8(const char *path, s32 mode);
+s32 func_00097380(s32 fd, s32 offset, s32 whence);
+}
+struct AtokIoCb {
+    void *open;
+    void *close;
+    void *read;
+    void *seek;
+};
+struct AtokDicEntry {
+    const char *path;
+    s32 f04;
+    s32 f08;
+    AtokIoCb *io;
+};
+struct AtokInitParam {
+    AtokDicEntry mainDic;
+    s32 numAux;
+    AtokDicEntry *auxList;
+    s32 size18;
+    void *buf1C;
+    s32 size20;
+    void *buf24;
+    s32 size28;
+    void *buf2C;
+    s32 size30;
+    void *buf34;
+    AtokDicEntry userDic;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+};
+struct Obj_AEFEC {
+    u8 pad[0xDB4];
+    s32 st;
+    s32 InitDic();
+};
+
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+
+extern "C" int sceKernelPowerLock(int);
+extern "C" int sceKernelPowerUnlock(int);
+
+s32 func_000972A8(S972 *st, s32 a, s32 b, s32 c, u16 *out) {
+    st->a = a;
+    st->b = b;
+    st->c = c;
+    func_00098308((s32)st);
+    if (out != NULL) {
+        *out = st->f;
+    }
+    return st->e;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000972A8);
 #endif
 
@@ -2648,12 +2744,31 @@ s32 func_00097348(s32 arg0) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097348);
+s32 func_00097348(s32 arg0) {
+    bool b = D_000E2220->unkE0(D_000E2220, arg0) != 0;
+    return -(s32) b;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00097380(s32 fd, s32 offset, s32 whence) {
+    s32 w;
+    switch (whence) {
+        case 0:
+        default: w = 0; break;
+        case 1: w = 1; break;
+        case 2: w = 2; break;
+    }
+    if (D_000E2220->seek(D_000E2220, fd, offset, w) != 0) return -1;
+    return D_000E2220->unkEC(D_000E2220, fd);
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097380);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097380);
-
 s32 func_00097418(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;
 

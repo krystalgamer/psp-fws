@@ -667,6 +667,24 @@ void func_00000E04(s32 speed) {
     sceKernelCheckCallback();
     sceGeRestoreContext(D_00008100);
 }
+#elif FW_VERSION < 150
+void func_00000E04(s32 speed) {
+    sceGeSaveContext(D_00008F00);
+    sce_paf_private_mtrim();
+    sce_paf_private_mtrim2();
+    D_000080C0->Run(speed);
+    sceKernelCheckCallback();
+    sceGeRestoreContext(D_00008F00);
+}
+#elif FW_VERSION < 201
+void func_00000E04(s32 speed) {
+    sceGeSaveContext(D_00009340);
+    sce_paf_private_mtrim();
+    sce_paf_private_mtrim2();
+    D_00009300->Run(speed);
+    sceKernelCheckCallback();
+    sceGeRestoreContext(D_00009340);
+}
 #else
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000E04);
 #endif

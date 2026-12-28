@@ -186,15 +186,19 @@ typedef struct {
 } SceImposeState; /* layout 1.00; inserts _102 (1.02/1.03), _150 (1.50-1.52) */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
-#if FW_VERSION == 100
-/* inlined VRAM fill (1.00 colour) */
+#if FW_VERSION < 201
+/* inlined VRAM fill (1.00: 0xEDC6, 1.02-1.52: 0x9CE7) */
 extern u32 *D_00018648;
 static inline void impFill(s32 x, s32 y, s32 width, s32 height)
 {
     u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
     s32 i;
     s32 j;
+#if FW_VERSION == 100
     u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
+#else
+    u64 fill = 0x9CE79CE79CE79CE7ULL;
+#endif
     for (j = 0;;) {
         for (i = 0; i < width / 4; i++)
             *dst++ = fill;
@@ -221,6 +225,19 @@ static inline void impBlit(s32 x, s32 y, s32 width, s32 height, const void *buf)
 #endif
 
 extern u8 D_00005D80[];
+extern u8 D_000066F8[];
+extern u8 D_00006938[];
+extern u8 D_00006B78[];
+extern u8 D_00006D98[];
+extern u8 D_000071F8[];
+extern u8 D_00007A88[];
+extern u8 D_00007CC8[];
+extern u8 D_00007F08[];
+extern u8 D_00008128[];
+extern u8 D_00007110[];
+extern u8 D_000070B0[];
+extern s32 D_0000F07C[];
+extern s32 D_0000F01C[];
 extern s32 D_0000F334;
 extern char D_0000F394[];
 extern char D_0000F3AC[];
@@ -270,6 +287,12 @@ void func_000043F8(s32 set, u32 mask);
 void func_00001CB8(s32);
 void func_00001CD8(void);
 void func_00001DAC(void);
+void func_00002C10(u32, s32);
+void func_00003B48(s32, s32);
+void func_00003BB0(s32, s32);
+void func_00003C58(void);
+void func_000044CC(void);
+void func_0000553C(void);
 s32 func_00001E30(void);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
@@ -277,6 +300,9 @@ s32 func_000047EC(s32, s32);
 s32 func_000048AC(s32);
 s32 func_00004954(s32);
 void func_00004A08(s32 arg0, s32 arg1);
+void func_00004590(s32 arg0, s32 arg1);
+void func_00004604(s32 arg0, s32 arg1);
+s32 scePowerSetIdleCallback(s32 slot, s32 flags, s32 time, void *cb, void *arg);
 #if FW_VERSION == 352
 void func_00004A40(s32 arg0, s32 arg1);
 #endif

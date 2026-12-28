@@ -1254,30 +1254,43 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002998);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000026F0);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002880);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s0;
 
-    if (D_0001167C != 0) {
-
-    } else {
+    if (D_0001167C == 0) {
         w->KillTimerCB(1);
+#if FW_VERSION >= 150
+        if (D_00011678 != 0) {
+            sceVshCommonGui_4016357A(D_00011678, 0.0f, 0.0f);
+            temp_s0 = D_00011678;
+            if (temp_s0 != 0) {
+                sceVshCommonGui_57F57F40(temp_s0);
+                operator delete((void *) temp_s0);
+            }
+            D_00011678 = 0;
+        }
+#else
         temp_s0 = D_00011678;
-        if (temp_s0 == 0) {
-
-        } else {
+        if (temp_s0 != 0) {
             sceVshCommonGui_57F57F40(temp_s0);
-            operator delete((void *) (temp_s0));
+            operator delete((void *) temp_s0);
         }
         D_00011678 = 0;
-        vsh::ShowButtonNavigation_Enter((bool) 0);
-        vsh::ShowButtonNavigation_Back((bool) 0);
+#endif
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
         D_0001157C.PageManager::ReturnTopmenu(2);
         InputDevice_PspPad_Unlock();
+#if FW_VERSION == 103
+        D_000121A9 = 0;
+#elif FW_VERSION >= 150
+        D_00012A99 = 0;
+#endif
     }
 }
 
@@ -1287,22 +1300,39 @@ void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 
     if (D_0001167C == 0) {
         w->KillTimerCB(1);
+#if FW_VERSION >= 150
+        if (D_00011678 != 0) {
+            sceVshCommonGui_4016357A(D_00011678, 0.0f, 0.0f);
+            gui = D_00011678;
+            if (gui != 0) {
+                sceVshCommonGui_57F57F40(gui);
+                operator delete((void *) gui);
+            }
+            D_00011678 = 0;
+        }
+#else
         gui = D_00011678;
         if (gui != 0) {
             sceVshCommonGui_57F57F40(gui);
             operator delete((void *) gui);
         }
         D_00011678 = 0;
+#endif
         D_000115B0.Reset();
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
         D_0001157C.ReturnTopmenu(2);
         InputDevice_PspPad_Unlock();
+#if FW_VERSION == 103
+        D_000121A9 = 0;
+#elif FW_VERSION >= 150
+        D_00012A99 = 0;
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002918);
 #endif
 
@@ -1310,7 +1340,22 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002918);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000028C8);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_0001167C == 0) {
+        w->KillTimerCB(1);
+#if FW_VERSION < 150
+        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_00002434, 0);
+#else
+        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_00002800, 0);
+#endif
+        InputDevice_PspPad_Unlock();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000029F0);
 #endif
 

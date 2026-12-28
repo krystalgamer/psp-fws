@@ -985,6 +985,7 @@ struct VStr {
 
 extern const char D_00010698[];
 extern const char D_00010B38[];
+extern const char D_00011DDC[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern const char D_00010DBC[];
@@ -1148,6 +1149,8 @@ extern s32 D_00012A60;
 extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
+extern u8 D_000121A9;
+extern u8 D_00012A99;
 extern s32 D_00012A80;
 extern u8 D_00012A98;
 extern s32 D_00012AC8;
@@ -1173,9 +1176,17 @@ void func_00005F40(s32 ev);
 extern M2C_UNK func_00005F40;
 #endif
 extern M2C_UNK func_000064F4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000669C(s32);
+#else
 extern M2C_UNK func_0000669C;
+#endif
 extern M2C_UNK func_000068E4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00006B7C(s32);
+#else
 extern M2C_UNK func_00006B7C;
+#endif
 extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
@@ -1194,7 +1205,7 @@ static inline void GameHideLabel(paf::PhWidget *w)
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
-M2C_UNK InputDevice_PspPad_Unlock(...);
+void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
 s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
@@ -1306,6 +1317,8 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus
@@ -1471,10 +1484,14 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_000065B8(void);
 void func_00006F48(void);
-void func_00006B84_v150(void);
+void func_00006B84_v150(s32);
 s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
+#ifdef __cplusplus
+s32 func_000081A4(Class_00012158 *);
+void func_00007500(Class_00012158 *);
+#endif
 void func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);

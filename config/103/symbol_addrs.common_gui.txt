@@ -144,6 +144,7 @@ _ZdlPv = 0x000073BC; // type:func rom:0x743C
 _ZN3paf10MessageBox10HideDeleteEv = 0x0000740C; // type:func rom:0x748C
 scePaf_FA05BF7B = 0x00007414; // type:func rom:0x7494
 _ZN3paf6PhList10SetItemNumEi = 0x0000742C; // type:func rom:0x74AC
+_ZN3paf6PhList15SetShadowRenderEPNS_9PhSRenderE = 0x00007434; // type:func
 func_00007430 = 0x00007434; // type:func rom:0x74B4
 _ZN3paf6PhList6RedrawEv = 0x0000743C; // type:func rom:0x74BC
 _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_ = 0x00007454; // type:func rom:0x74D4

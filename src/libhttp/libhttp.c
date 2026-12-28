@@ -5986,6 +5986,14 @@ int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigne
     return ret;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#define _sceHttpMallocInternal func_00006320
+#define _sceHttpFreeInternal func_00006388
+#define D_0000E0A4 D_0000F194
+#define D_0000E0A8 D_0000F198
+#define D_0000E0AC D_0000F19C
+#endif
+
 #if FW_VERSION < 150
 /* frees a cookie list */
 static inline void freeCookies(SceHttpCookieEntry *cookie) {
@@ -6388,7 +6396,6 @@ void func_00009E68(SceHttpCookieDomain *g) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
 int func_00009EE0(SceHttpCookieEntry *cookie) {
     SceHttpCookieDomain *cur = D_0000E0A0;
     SceHttpCookieDomain *prev = NULL;
@@ -6467,9 +6474,6 @@ set_head:
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/libhttp", func_00009EE0);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6898,7 +6902,7 @@ err_end:
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInitWithPath);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 int sceHttpsLoadDefaultCert(int cert_type, int bit) {
     SceSize buf_size = 0;
     SceHttpFlashCert *cert_list;
@@ -6986,6 +6990,14 @@ end_err:
 #else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsLoadDefaultCert);
 #endif
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#undef _sceHttpMallocInternal
+#undef _sceHttpFreeInternal
+#undef D_0000E0A4
+#undef D_0000E0A8
+#undef D_0000E0AC
 #endif
 
 #if FW_VERSION == 271
@@ -7247,7 +7259,32 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000050DC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libhttp", func_0000B484);
+s32 func_0000B484(s32 con, s32 arg1, s32 arg2) {
+    s32 ret;
+    s32 err;
+
+    if (arg2 == 0) {
+        ret = SSL_reuse(*(void **)((u8 *)con + 0x40));
+        if (ret == 1)
+            return 0;
+        return 0x80431075;
+    }
+    ret = SSL_read(*(void **)((u8 *)con + 0x40), (void *)arg1, arg2);
+    err = SSL_get_error(*(void **)((u8 *)con + 0x40), ret);
+    switch (err) {
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 5:
+    case 6:
+        *(s32 *)((u8 *)con + 0x148) = 1;
+        break;
+    default:
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 282
