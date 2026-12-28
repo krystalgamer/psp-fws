@@ -5840,10 +5840,21 @@ struct VObj1FF50 {
     virtual s32 v20(s32, s32);
     virtual s32 v21(s32, s32);
     virtual s32 v22(s32, s32);
+#if FW_VERSION >= 103
+    virtual s32 v22_103();
+#endif
     virtual s32 v23();
     virtual s32 v24();
 };
-struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; 
+struct Q1FF50 {
+#if FW_VERSION == 100
+    u8 pad0[0x768];
+#elif FW_VERSION == 103
+    u8 pad0[0x7A4];
+#else
+    u8 pad0[0x7B0];
+#endif
+    VObj1FF50 *obj;
     s32 Method_1FF50(s32 a1, s32 a2);
     s32 Method_20004(s32 a1, s32 a2);
     s32 Method_20120(s32 a1, s32 a2);
