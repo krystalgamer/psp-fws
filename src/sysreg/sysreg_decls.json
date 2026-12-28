@@ -10,7 +10,7 @@
   "sceClkcSetBusFrequency": "s32 sceClkcSetBusFrequency(float freq);",
   "sceClkcSetCpuFrequency": "s32 sceClkcSetCpuFrequency(float freq);",
   "sceKernelCallSubIntrHandler": "s32 sceKernelCallSubIntrHandler(s32 intrNum, s32 subIntrNum, s32 arg2, void *arg3);",
-  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION >= 150\nvoid sceKernelCpuResumeIntr(s32);\n#else\ns32 sceKernelCpuResumeIntr(s32);\n#endif",
   "sceKernelCpuResumeIntrWithSync": "s32 sceKernelCpuResumeIntrWithSync(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelEnableIntr": "M2C_UNK sceKernelEnableIntr(M2C_UNK);",

@@ -70,7 +70,7 @@ extern "C" s32 func_0001D580(Class_00024FA8 *f);
 /* remove a folder: 0 removed, 1/2 busy, 3 not empty, 4 empty but not removed, <0 error */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0001D580(Class_00024FA8 *f) {
     s32 r;
 
@@ -106,7 +106,7 @@ s32 func_0001D580(Class_00024FA8 *f) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D580);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D668);
@@ -172,78 +172,6 @@ void func_0001E1D4(VecHeader *arg0) {
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EB8);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EBC);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D580);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D668);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D800);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D984);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DA68);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D0Ev);
-
-s32 func_0001DC68(PhotoObj *arg0) {
-    void *sp0;
-    s32 temp_s0;
-    void **temp_a1;
-
-    temp_a1 = (void **)arg0->unk4C;
-    ((M2C_UNK (*)(void *, void **))((PhotoVt *)(*temp_a1))->fn08)(&sp0, temp_a1);
-    temp_s0 = ((PhEntryUser *) arg0)->GetFileSize((const char **) &sp0);
-    ((Str_0000389C *) (&sp0))->~Str_0000389C();
-    return temp_s0;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DCB8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DD68);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DE20);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E028);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E078);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E9C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EA4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EA8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E0C8);
-
-void func_0001E194(void) {
-    func_0001E0C8(1, 0xFFFF);
-}
-
-void func_0001E1B4(void) {
-    func_0001E0C8(0, 0xFFFF);
-}
-
-void func_0001E1D4(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EB8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024EBC);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D580);
 #endif
 
 #if FW_VERSION == 100
@@ -276,7 +204,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B47C);
 
 #if FW_VERSION == 100
 /* the base dtor is out of line in another TU (1C9FC) and inline here */
-
 inline Class_00025008::~Class_00025008() {
 }
 #endif
@@ -375,7 +302,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001BD2C);
 #if FW_VERSION == 100
 // symbol: func_0001BA7C
 /* the image object of a file entry, created on first use by the file's extension */
-
 Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
     Class_00023FE0_v100 *self = this;
     if (self->child == NULL) {

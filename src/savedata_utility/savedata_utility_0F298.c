@@ -17,9 +17,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk4C = 0;
     arg0->unk40 = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct M133N { M133N *prev; M133N *next; void **item; };
 struct M133It { M133N *p; int x[3]; };
 union M133U { M133N *p; unsigned char b[4]; };
@@ -52,19 +50,11 @@ void SuJobCtx::ClearItems(s32 arg1) {
     unk3C = arg1;
     unk4C = 0;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000166A4);
-#endif
-
-#if FW_VERSION < 250
 void func_0000F38C(void *arg0, s32 arg1) {
     ((SuUtil38_M32 *)arg0)->unk3C = arg1;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
 {
     Class_00025160 *p = new Class_0001FC80(o->owner, c);
@@ -86,19 +76,11 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016734);
-#endif
-
-#if FW_VERSION < 250
 s32 func_0000F480(void) {
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj_16830 {
     virtual void v00();
     virtual void v04();
@@ -148,23 +130,13 @@ s32 Obj_16830::Seek(s32 pos) {
     self->f08 = pos;
     return 1;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
-#endif
-
-#if FW_VERSION < 201
 void func_0000F5E0(Class_00025348 *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
         func_0000BA5C((SuStateObj *)(*it));
     }
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F5E0);
 #endif
 
 #if FW_VERSION < 150
@@ -175,26 +147,18 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC18);
 INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC30);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_000169EC(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00016E94, (void *) arg0);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000169EC);
-#endif
-
-#if FW_VERSION < 250
 void func_00016A44(s32 arg0, s32 arg1) {
     if (__builtin_expect(arg1 != 0, 1)) {
         func_00016E94(arg1, 0, 0, arg0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00016A78(Class_00025348 *o, s32 idx) {
     s32 ret = func_0000F7E8(o, idx);
     if (ret < 0) {
@@ -220,10 +184,6 @@ s32 func_00016A78(Class_00025348 *o, s32 idx) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 #endif
 
 #if FW_VERSION == 100
@@ -276,56 +236,4 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 201
-s32 func_0000F968(SuStateObj *arg0) {
-    return arg0->unk10;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F970);
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016D5C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000FA70);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016E94);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016EC0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000117A8);
-
-VList::VList(const VAlloc &) : count(0) {
-    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-
-    this->head = node;
-    node->prev = node;
-    this->head->next = this->head;
-}
-
-void func_0000FBB4(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
-    }
-    sce_paf_private_free2(var_a0);
-}
 #endif

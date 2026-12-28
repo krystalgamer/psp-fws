@@ -1,23 +1,15 @@
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,103,150,152]: -O2 -ffunction-sections */
 /* cflags: -O2 -fno-reorder-blocks */
-/* cflags[100]: -O2 */
 /* lang: c++ */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
 
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
-#define INCLUDE_ASM_FUNCTION_SECTIONS 1
-#endif
-
-#include "common.h"
-#include "music_plugin_decls.h"
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0004B57C(u8 arg0, u16 arg1, s32 *out) {
     u32 r = func_0004B098(arg1);
     if ((u8) (r - 2) < 2) {
@@ -56,13 +48,7 @@ extern "C" s32 func_0004B57C(u8 arg0, u16 arg1, s32 *out) {
     *out = 0xFF;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B57C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0004B640(s32 arg0, s32 *arg1) {
     *arg1 = arg0 & 0xFF;
     return 1;

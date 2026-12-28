@@ -355,9 +355,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
-#endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000002A0(void) {
     SuPageCtx *g = D_00022EE0;
 
@@ -427,7 +425,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000036C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003A8);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 Class_00020768::~Class_00020768() {
     delete unk2C;
     delete unk20;
@@ -441,14 +439,6 @@ Class_00020768::~Class_00020768() {
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D0Ev);
 #endif
 
 #if FW_VERSION < 201
@@ -706,7 +696,6 @@ s32 func_0000094C(SpPage1C_271 *arg0) {
 
 #if FW_VERSION < 201
 // symbol: func_0001130C
-
 VStr &VStr::Assign(const char *s) {
     s32 n = 0;
     if (s != 0) {
@@ -810,9 +799,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002197C);
 #if FW_VERSION < 201
 extern "C" void func_00001258(struct Obj1258 *a, s32 b);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00000BE4(paf::PhWidget *w) {
     SuPageCtx *d = D_00022EE0;
     void *t = d->keyTable;

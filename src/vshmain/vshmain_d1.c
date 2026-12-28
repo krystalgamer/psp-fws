@@ -237,7 +237,7 @@ void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00010210);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 151
+#if FW_VERSION >= 150 && FW_VERSION < 152
 void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     if (!((ev->unk8 >> 8) & 0x80) && D_0003089C->unk6C <= 0) {
         ((paf::View *)D_0003089C->unkA0)->PlaySound(s_snd_cancel.s);
@@ -452,7 +452,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002AD9C);
 INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ADBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u16 D_0002AD80[];
 extern const u16 D_0002AD84[];
 extern const u16 D_0002AD9C[];
@@ -462,7 +462,9 @@ struct VshDateFmt {
     s32 date;
     s32 time;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 buf[100];
     paf::DateTime now = paf::DateTime::Now();

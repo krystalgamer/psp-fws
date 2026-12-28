@@ -35,9 +35,7 @@ struct Obj55150 {
     s32 Method_55150();
     s32 Method_5526C(u8 *buf, s32 count);
 };
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 Obj55150::Method_55150() {
     u8 *p = this->buf;
     s32 rem = this->len;
@@ -65,17 +63,11 @@ s32 Obj55150::Method_55150() {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055150);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_000553B4(s32, s32);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 s32 Obj55150::Method_5526C(u8 *buf, s32 count) {
     u8 *p = buf;
     for (s32 i = 0; i < count; i++) {
@@ -118,10 +110,6 @@ s32 Obj55150::Method_5526C(u8 *buf, s32 count) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
 #endif
 
 #if FW_VERSION < 201
@@ -231,7 +219,7 @@ s32 sceAudiocodecInit(void *, s32);
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 s32 Self5563C::Method_5563C() {
     Cb5563C *cb = this->cb44;
     if (cb == 0) {
@@ -262,8 +250,6 @@ s32 Self5563C::Method_5563C() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005563C);
-
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000583DC);
 #endif
 
@@ -305,7 +291,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005563C);
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059898);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
@@ -328,13 +314,7 @@ s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     outBuf->f1C = inBuf->f1C;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055708);
-#endif
-
-#if FW_VERSION < 201
 void func_000557FC(MusicPlayCtx *arg0) {
     arg0->sub->unk28 = 4;
 }
@@ -463,7 +443,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005A348);
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059CF0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
@@ -486,8 +466,4 @@ s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     outBuf->f1C = inBuf->f1C;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055B24);
 #endif

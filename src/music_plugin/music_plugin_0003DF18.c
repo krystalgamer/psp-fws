@@ -21,13 +21,8 @@ Class_0005F758::~Class_0005F758() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E0A0);
-#endif
-
 #if FW_VERSION == 100
 /* the twin of Class_0005F6E8::Method_3D5A8; here the file is only closed after the track list was read */
-
 s32 Class_0005F758::Method_3E0A0(s32 flags) {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -121,6 +116,10 @@ extern "C" void *func_0003E49C(u8 *, s32);
 extern "C" void *func_0003E500(Obj3E500 *, s32);
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E0A0);
+#endif
+
 #if FW_VERSION < 150
 extern "C" s32 func_0003E450(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
@@ -207,10 +206,6 @@ extern "C" void *func_0003E500(Obj3E500 *a0, s32 a1) {
 s32 func_0003E61C(void) {
     return 0x8000FFFF;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E628);
 #endif
 
 #if FW_VERSION < 201
@@ -355,6 +350,8 @@ s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E628);
+
 void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
@@ -460,16 +457,14 @@ extern "C" s32 func_0003EAF4(MusicMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EB38);
-#endif
-
 #if FW_VERSION == 100
 Class_0005F7C8::Class_0005F7C8() : unk2C(0), unk30(0) {
 }
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EB38);
+
 Class_0005F7C8::Class_0005F7C8() {
     this->unk2C = 0;
     this->unk30 = 0;
@@ -644,21 +639,7 @@ Class_0005F848::Class_0005F848() : unk4(0xFF) {
 
 Class_0005F848::~Class_0005F848() {
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F1E8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F230);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F278);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F2D0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F328);
-#endif
-
-#if FW_VERSION == 100
 Class_0005F838::Class_0005F838() {
     s32 unused[2]; /* dead local: the original ctor has an empty 16-byte frame */
     unused[0] = 0;
@@ -689,37 +670,27 @@ Class_0005F860::Class_0005F860(s32 arg1) {
     this->unk4 = temp_v0;
 
 }
+#endif
 
+#if FW_VERSION == 100
 Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
     s32 t = (s32)operator new(0x4184);
     s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04);
     func_000402E0(t, v);
     this->unk4 = t;
 }
-
-Class_0005F860::Class_0005F860() : unk4(0) {
-}
 #endif
 
 #if FW_VERSION == 103
-Class_0005F860::Class_0005F860(s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
-    func_000402E0(temp_v0, arg1);
-    this->unk4 = temp_v0;
-
-}
-
 INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F440);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F4A4);
-
-Class_0005F860::Class_0005F860() : unk4(0) {
-}
 #endif
 
 #if FW_VERSION < 150
+Class_0005F860::Class_0005F860() : unk4(0) {
+}
+
 Class_0005F860::~Class_0005F860() {
     if (unk4) {
         delete (Class_0005D078 *) unk4;
@@ -730,7 +701,6 @@ Class_0005F860::~Class_0005F860() {
 
 #if FW_VERSION == 100
 /* the implicit copy constructor of Class_0005F880 (func_0003FA6C) is emitted here */
-
 extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
     if (arg0->unk4) {
         delete (Class_0005D078 *) arg0->unk4;
@@ -756,8 +726,6 @@ s32 func_0003F6A0(MusicMainObj *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F6D4);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F758);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F7A8);
@@ -773,4 +741,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F800);
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F838);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F848);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F6D4);
 #endif

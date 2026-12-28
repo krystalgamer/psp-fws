@@ -199,7 +199,7 @@ void func_0000B7A8(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Val20 {
     s32 a, b, c, d, e;
 };
@@ -235,7 +235,9 @@ struct List20 {
         return n;
     }
 };
+#endif
 
+#if FW_VERSION < 150
 void func_0000B7EC(List20 *l, const Val20 *v) {
     Node20 *n = List20::createNode(*v);
     l->size++;
@@ -246,27 +248,7 @@ void func_0000B7EC(List20 *l, const Val20 *v) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
-
-void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -318,9 +300,7 @@ s32 func_0000B914(Vec12 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000BA24(List20 *dst, const List20 *src) {
     dst->size = src->size;
     Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
@@ -336,10 +316,6 @@ void func_0000BA24(List20 *dst, const List20 *src) {
     cur->next = dst->head;
     dst->head->prev = cur;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BA24);
 #endif
 
 #if FW_VERSION < 201
@@ -504,15 +480,7 @@ void func_0000BF7C(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BF88);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000C088);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BF88);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);

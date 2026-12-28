@@ -27,7 +27,11 @@ float sceClkcGetCpuFrequency(void);
 s32 sceClkcSetBusFrequency(float freq);
 s32 sceClkcSetCpuFrequency(float freq);
 s32 sceKernelCallSubIntrHandler(s32 intrNum, s32 subIntrNum, s32 arg2, void *arg3);
+#if FW_VERSION >= 150
+void sceKernelCpuResumeIntr(s32);
+#else
 s32 sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuResumeIntrWithSync(s32);
 s32 sceKernelCpuSuspendIntr(void);
 M2C_UNK sceKernelEnableIntr(M2C_UNK);

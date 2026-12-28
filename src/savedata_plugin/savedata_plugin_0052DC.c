@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections -freorder-blocks */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -freorder-blocks */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -6,9 +7,7 @@
 
 #if FW_VERSION < 201
 extern "C" void func_00005358(paf::PhWidget *w, void *o, s32 a);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *obj) {
     SuListPage *l = obj->pageMgr;
     SdPreviewLoader *x = l->unk50;

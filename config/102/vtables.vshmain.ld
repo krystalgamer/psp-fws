@@ -17,3 +17,6 @@ PRX_ZERO_W = 0;
 func_00023CB8 = _ZN9VStrArray7ReserveEi;
 func_0001D9BC = _ZN3paf10MiconRCPtrI11Mp_000094E4E6AddRefEv;
 func_00018114 = _ZN3vsh10FixedAlloc4LockEPKc;
+func_0000775C = func_00008F14;
+func_0000C128 = func_0000D448;
+func_0000FDFC = func_000060CC;

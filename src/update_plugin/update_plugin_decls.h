@@ -146,13 +146,13 @@ extern char PRX_ZERO;
 class VStr {
 public:
     VStr() : buf(&PRX_ZERO), len(0) {}
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VStr(const UpdAlloc &a) : buf(&PRX_ZERO), len(0) {}
 #endif
     VStr(const char *s) : buf(&PRX_ZERO), len(0) {
         Assign(s);
     }
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VStr(const VStr &o) : buf(&PRX_ZERO), len(0) {
         *this = o;
     }
@@ -165,7 +165,7 @@ public:
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
     VStr &Assign(const char *s);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 Find(const char *s, u32 pos, u32 n) const;
 #endif
 };
@@ -194,7 +194,7 @@ struct VMapVal {
     s32 unk4;
     VStr str;
     VMapVal() : unk0(0), unk4(0) {}
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VMapVal(void *a, s32 b) : unk0(a), unk4(b), str(UpdAlloc()) {}
 #endif
 };
@@ -276,7 +276,7 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     /* iterator (a class with a user copy ctor: kept in memory) */
     class Iter {
     public:
@@ -395,7 +395,7 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
-#if defined(__cplusplus) && FW_VERSION == 100
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern "C++" vec4 operator*(const vec4 &v, float f);
 #endif
 
@@ -657,20 +657,20 @@ extern bool D_00005AAC;
 #ifdef __cplusplus
 extern bool D_00005AAD;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #ifdef __cplusplus
 extern VWStr D_00005AB0;
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00005AC4;
 #endif
 extern u8 D_00005AC5;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern paf::Module *D_00005AC8;
 #endif
 extern s32 D_00005ACC;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern UpdApp *D_00005AD0;
 #endif
 extern M2C_UNK D_00005BB0;
@@ -789,9 +789,9 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 extern "C" void func_000003D4(s32 arg);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if FW_VERSION < 201 && defined(__cplusplus)
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if FW_VERSION < 201 && defined(__cplusplus)
 /* SetButtonNavigationString_Back seen as returning the 0x14-byte string local (frame layout) */
 extern "C" UpdWStrLocal UpdSetBackStringL(const wchar_t *s);
 #endif
@@ -922,7 +922,7 @@ void func_00003838(VMap *m);
 M2C_UNK func_000038C8();
 #endif
 void func_00003C04(UpdApp *app);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00003C64(void);
 #endif
 void func_00003F14(UpdState *arg0);

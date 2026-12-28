@@ -4,33 +4,15 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION == 103
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012DA0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013280);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012DA0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
@@ -45,12 +27,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
-
 s32 func_00012368(const char *name, s32 chunk) {
     char path[0xE0];
     SuRdr *p;
@@ -77,7 +53,7 @@ s32 func_00012368(const char *name, s32 chunk) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 struct IoStat12444 {
     s32 st_mode;
     u32 st_attr;
@@ -434,9 +410,7 @@ s32 func_00012F88(s32 a, s32 b) {
 s32 func_00012FB8(s32 a, s32 b) {
     return func_00012FE8(D_00025458, "_OWRITE_", a, b);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
     u32 t[2];
     char path[0xE0];
@@ -452,13 +426,7 @@ s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012FE8);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013CEC);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012FE8);
 #endif
 
 #if FW_VERSION == 100
@@ -477,7 +445,7 @@ s32 func_00013098(const char *dir, const char *file) {
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013098);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_000130FC(const char *name) {
     char src[0xE0];
     char dst[0xE0];
@@ -499,19 +467,17 @@ s32 func_000130FC(const char *name) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000130FC);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013B24);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014064);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000130FC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013B24);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 extern "C" s32 sceIoRmdir(const char *path);
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 #endif
@@ -691,22 +657,10 @@ s32 func_00019048(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00019048);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014124);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000142B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00019048);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014124);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000142B4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
 #endif
@@ -770,11 +724,15 @@ err:
     sceIoDclose(fd);
     return r;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00013898(s32 arg0) {
     return (-(func_00018E3C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254A4);
@@ -793,27 +751,17 @@ s32 func_000138D0(const char *pDirName) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000138D0);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000138D0);
-
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
-
 s32 func_00013970(const char *pDirName, const char *pFileName) {
     char path[0x100];
 

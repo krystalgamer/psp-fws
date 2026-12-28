@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_plugin]
       - [0x241C, c, savedata_plugin_002300]
+      - [0x55D8, c, savedata_plugin_0052DC]
       - [0x5654, c, savedata_plugin_005358]
       - [0x688C, c, savedata_plugin_0062DC]
       - [0x9B24, c, savedata_plugin_00932C]
@@ -67,7 +68,9 @@ segments:
       - [0x1058C, c, savedata_plugin_00FED4]
       - [0x109C4, c, savedata_plugin_0126DC]
       - [0x11378, c, savedata_plugin_0130A0]
+      - [0x116A4, c, savedata_plugin_010FC0]
       - [0x116E8, c, savedata_plugin_011004]
+      - [0x11888, c, savedata_plugin_0111A4]
       - [0x118D0, c, savedata_plugin_0111EC]
       - [0x12150, c, savedata_plugin_013D04]
       - [0x13848, c, savedata_plugin_015068]

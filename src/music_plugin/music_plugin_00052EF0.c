@@ -430,9 +430,7 @@ extern u16 D_00061CD0;
 extern u16 D_00061CD2;
 void func_00052430(void *, void *);
 }
-#endif
 
-#if FW_VERSION == 100
 void Self5354C::Method_5354C(s32 cmd) {
     switch (cmd) {
     case 0x10001: {
@@ -528,9 +526,7 @@ void Self5354C::Method_5354C(s32 cmd) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Base538AC_4 {
     virtual void bv0();
     virtual void bv4();
@@ -612,9 +608,7 @@ struct Self538AC {
     s32 unk5C;
     void Method_538AC(s32 cmd);
 };
-#endif
 
-#if FW_VERSION == 100
 void Self538AC::Method_538AC(s32 cmd) {
     switch (cmd) {
     case 0x10001:
@@ -681,9 +675,7 @@ void Self538AC::Method_538AC(s32 cmd) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct VSub53B24 {
     virtual void v0();
     virtual void v1();
@@ -767,10 +759,6 @@ struct S_53C04 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005354C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000538AC);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
 #endif
 
@@ -952,10 +940,6 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005354C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000538AC);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);

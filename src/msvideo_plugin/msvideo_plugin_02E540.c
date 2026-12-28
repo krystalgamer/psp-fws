@@ -1,4 +1,5 @@
 /* cflags: -O2 */
+/* cflags[100,103,150,152]: -O2 */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
@@ -6,9 +7,7 @@
 
 #if FW_VERSION < 201
 extern "C" s32 func_0004D2A4(void *, s32, s32 *);
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002E540(s32 a0, s32 a1, s32 a2) {
     s32 tmp = 0;
     u8 *p = (u8 *)a0 + 0x178;

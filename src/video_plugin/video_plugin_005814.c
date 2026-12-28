@@ -55,9 +55,7 @@ struct Obj5884 {
     u8 b18;
 };
 extern "C" Obj5884 *func_0001729C(void *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00005884(struct Obj5884 *obj) {
     if (obj->b10 == 0) return;
     if (((s32 (*)(void *))obj->vt[0x10 / 4])(obj) == 0) return;
@@ -81,13 +79,7 @@ extern "C" void func_00005884(struct Obj5884 *obj) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005884);
-#endif
-
-#if FW_VERSION < 201
 void func_00005974(void) {
 
 }
@@ -118,19 +110,7 @@ Arr_00005A44::~Arr_00005A44() {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005A84);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00006AD4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005A84);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00006AD4);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005A84);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00006AD4);
@@ -398,9 +378,11 @@ u8 func_00007BDC(VideoPlayerApp *arg0, const char *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007BDC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
@@ -429,50 +411,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000092CC);
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000931C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000094E8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009584);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009788);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000098CC);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007BDC);
-
-s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
-
-    temp_v1 = arg1 & 0xFF;
-    var_a2 = 0;
-    if (arg0->unkA8 != 0) {
-        if (temp_v1 != 0) {
-            arg0->unkA8 = 0U;
-        }
-        var_a2 = func_0001A0B8(arg0->unk9C, temp_v1);
-    }
-    return var_a2;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D74);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EBC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009084);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000091F4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000092CC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000931C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
-
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000094DC_v150);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009584);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009788);
@@ -481,8 +430,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000098CC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007BDC);
-
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CC4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D04);
@@ -859,19 +806,7 @@ extern "C" s32 func_00008534(PSJSObj8534 *arg0, const psjsname &name, PSJSValue 
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008534);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000085D0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008534);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000085D0);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008534);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000085D0);
@@ -981,7 +916,7 @@ extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008854);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040E98);
@@ -1009,93 +944,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041094);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410AC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410C4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041100);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041114);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041130);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041148);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004115C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041170);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041180);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041194);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000411A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000411C4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000411D4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000411F0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041204);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041214);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004122C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004124C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041268);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041284);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000412A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000412B8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00046328);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000412DC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000412E8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000412F4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041300);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004130C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00046380);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008854);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040E98);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040EB8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040F88);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FA0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FD0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FEC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041008);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004102C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041058);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041078);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041094);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410C4);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041100);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041114);
@@ -1149,39 +1000,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041300);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004130C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00046380);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008854);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040E98);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040EB8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040F88);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FA0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FD0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040FEC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041008);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004102C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041058);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041078);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041094);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410C4);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000410E4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041100);
@@ -1239,11 +1060,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004130C);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000443C4);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
-#endif
-
 #if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
+
 typedef void (*ExecCb_896C)(void *, void *, void *, bool);
 extern "C" void func_00008A34(char *, s32, s32, u8);
 extern "C" void func_00008B1C(char *, s32, s32, u8);
@@ -1268,7 +1087,7 @@ extern "C" s32 func_0000896C(s32 sel, VidPsjsObj896C *o) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000896C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008A34);
@@ -1280,36 +1099,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CEC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008DD4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A478);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000896C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008A34);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008B1C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CEC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008DD4);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A478);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000896C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008A34);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008B1C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CEC);
 #endif
 
 #if FW_VERSION == 100
@@ -1352,8 +1145,6 @@ extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32 arg1, s32 arg2, u8 a
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008DD4);
-
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A36C);
 #endif
 
@@ -1500,7 +1291,7 @@ struct Impl9290 { s32 w0; s32 type; Obj9290 *obj; };
 struct Val9290 { Impl9290 *impl; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
     if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.end()")));
@@ -1516,7 +1307,7 @@ extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
 #endif
 
@@ -1696,9 +1487,7 @@ void *func_000097A4(void **arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000413FC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041414);
@@ -1710,51 +1499,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041434);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000413FC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041414);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004142C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041434);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000413FC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041414);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004142C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041434);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000413FC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041414);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004142C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041434);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041460);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
-#endif
-
-#if FW_VERSION < 201
 extern "C" u32 D_00045A64;
 extern "C" u32 D_00045A68;
 extern "C" u32 D_00045A6C;
@@ -1784,30 +1529,11 @@ extern "C" s32 func_000097DC(void) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097DC);
-
-void func_0000AEA4(void) {
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_a4;
-
-    temp_a2 = (((D_00045A58 & 0x3FFFFF) != 0) << 0x16) + (D_00045A58 & 0xFFC00000);
-    temp_a4 = temp_a2 + 0x90000;
-    temp_a1 = (((D_00045A58 & 0x3F) != 0) << 6) + (D_00045A58 & ~0x3F);
-    temp_a3 = 0x800000 - (temp_a4 - D_00045A58);
-    D_00045A60 = ((D_00045A58 - temp_a1) - temp_a3) + 0x770000;
-    D_00045A5C = temp_a1;
-    D_0004AA48 = temp_a2;
-    D_0004AA40 = temp_a4;
-    D_0004AA44 = temp_a3;
-}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097DC);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000AEA4(void) {
     s32 temp_a1;
     s32 temp_a2;
@@ -1827,8 +1553,6 @@ void func_0000AEA4(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097DC);
-
 void func_0000AD98(void) {
     s32 temp_a1;
     s32 temp_a2;
@@ -1889,52 +1613,28 @@ extern "C" s32 func_00009920(s32 size_s) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009920);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009AD4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B238);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009920);
-
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009AD4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B238);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009920);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004156C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009AD4);
-
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B124);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
 #endif
 
 #if FW_VERSION < 201
@@ -2136,18 +1836,7 @@ s32 func_0000A21C(VideoThumbWidget *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
-    arg0->unk33C = arg1;
-    arg0->unk340 = 1;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B8E0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B984);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
     arg0->unk33C = arg1;
     arg0->unk340 = 1;
@@ -2234,47 +1923,7 @@ s32 func_0000A424(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_0000A424(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    var_v0 = D_00045A74;
-    if (var_v0 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x110)));
-        func_0000A584(temp_v0, arg0);
-        D_00045A74 = temp_v0;
-        var_v0 = temp_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A488);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A584);
-#endif
-
-#if FW_VERSION == 150
-s32 func_0000A424(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    var_v0 = D_00045A74;
-    if (var_v0 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x110)));
-        func_0000A584(temp_v0, arg0);
-        D_00045A74 = temp_v0;
-        var_v0 = temp_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A488);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A584);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0000A424(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -2315,18 +1964,12 @@ Class_00041910::Class_00041910(s32 arg1)
         func_00004FD4((s32)&mC4[i], 0);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 Class_00041910::~Class_00041910() {
     D_00045A74 = 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D0Ev);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
 
@@ -2335,60 +1978,12 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D0Ev);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN14Class_00041910D0Ev);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
 #endif
 
 #if FW_VERSION < 201
@@ -2707,175 +2302,57 @@ s32 func_0000B130(VideoStateObj *arg0) {
     arg0->unk88 = 0;
     return 1;
 }
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041734);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004173C);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041744);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004174C);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041754);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041760);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004176C);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041778);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041784);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041790);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004179C);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417A4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417AC);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417B4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417BC);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417F4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041734);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004173C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041744);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004174C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041754);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041760);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004176C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041778);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041784);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041790);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004179C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417A4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417B4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417BC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417F4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000466A0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041850);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041868);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041888);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418C0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418D8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418DC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418EC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B160);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041734);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004173C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041744);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004174C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041754);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041760);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004176C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041778);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041784);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041790);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004179C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417A4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417B4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417BC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417F4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00046880);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041850);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041868);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041888);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418C0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418D8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418DC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418EC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B160);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041734);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004173C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041744);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004174C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041754);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041760);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004176C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041778);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041784);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041790);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004179C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417A4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417B4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417BC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417F4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000448B8);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041850);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041868);
@@ -2899,44 +2376,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E8);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418EC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B160);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041734);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004173C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041744);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004174C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041754);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041760);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004176C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041778);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041784);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041790);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004179C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417A4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417B4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417BC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000417F4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041800);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004180C);
 #endif
 
 #if FW_VERSION < 201
@@ -3265,19 +2704,7 @@ extern "C" s32 func_0000B78C(PlayMarks *marks) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000BA7C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000BA7C);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B78C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000BA7C);
@@ -3358,32 +2785,12 @@ extern "C" s32 func_0000BDA0(char *a0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D4D4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D548);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D62C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D0Ev);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D4D4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D548);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D62C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D0Ev);
 #endif
 
 #if FW_VERSION == 103
@@ -3392,7 +2799,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D368);
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D3DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D4BC);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D1Ev);

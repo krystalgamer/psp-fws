@@ -52,7 +52,7 @@ extern "C" s32 func_00012048(void *arg0, const char *arg1, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
 s32 func_00018A08(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -63,7 +63,7 @@ s32 func_00018A08(const char *a, const char *b, s32 len) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00018A08);
 #endif
 

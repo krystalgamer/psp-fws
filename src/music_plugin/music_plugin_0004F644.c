@@ -1,9 +1,8 @@
-/* cflags[100]: -O2 -ffunction-sections */
-/* cflags[100]: -O2 */
+/* cflags[100,103,150,152]: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
 
@@ -106,11 +105,9 @@ void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004FBC0);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004FBC0);
+
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004FD3C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055A2C);
@@ -3284,7 +3281,9 @@ Class_00060B08::~Class_00060B08() {
 void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
     arg0->unk04 = arg1;
 }
+#endif
 
+#if FW_VERSION < 152
 extern "C" s32 func_0004FBC0(char *arg0) {
     s32 r = 0;
     if (*(s32 *)(arg0 + 0x18) >= 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x10)) != 0) {
@@ -3317,11 +3316,9 @@ extern "C" s32 func_0004FC44(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004FBC0);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004FC44);
 #endif
 

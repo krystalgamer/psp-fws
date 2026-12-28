@@ -35,18 +35,10 @@ extern "C" void func_000138B4(W4 *s) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000138B4);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013934);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000139F0);
-#endif
-
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 Class_00042AC0::Class_00042AC0(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000427C0, 1, 3), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(0), unk34(0), unk38(0), unk3C(0), unk40(0), unk44(0), unk48(0), unk4C(0), unk50(0), unk54(0), unk58(0), unk5C(0), unk60(0), unk64(0), unk68(0), unk6C(0), unk70(0), unk74(0), unk78(0), unk7C(0), unk80(0), unk84(0), unk88(0), unk8C(0), unk94(0), unkB0(0), unkB4(0) {
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00042AC0::~Class_00042AC0() {
     D_00045B60 = 0;
 }
@@ -403,8 +395,6 @@ extern "C" void func_000144B8(struct Ui144B8 *obj) {
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000144B8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014684);
 #endif
 
 #if FW_VERSION < 201
@@ -446,7 +436,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013BA8);
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000144B8);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 void Obj14684_M::Method_14684(void *a, float *b) {
     Obj14684 *s = this;
     const vec4 &ca = *(const vec4 *) a;
@@ -581,13 +571,7 @@ extern "C" void func_00014BA4(struct PageCtl94 *o) {
 void func_00014C70(void) {
 
 }
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014C78);
-#endif
-
-#if FW_VERSION < 201
 struct V14C78_4C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -625,9 +609,7 @@ struct Obj14C78 {
     V14C78_50 *p50;
     void Method_14C78();
 };
-#endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
 void Obj14C78::Method_14C78() {
     func_00014684(this, &D_00045B20, (float *)&D_00045B20);
     V14C78_4C *p4 = this->p4C;
@@ -752,7 +734,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014D64);
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014E68);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
     s32 a;
     s32 p;
@@ -769,10 +751,6 @@ void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015014);
 #endif
 
 #if FW_VERSION == 100

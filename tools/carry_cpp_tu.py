@@ -808,6 +808,7 @@ def carry_one_tu(
     auto_rodata=False,
     allow_rodata_lit=False,
     verify_md5=False,
+    skip_suspect=False,
 ):
     """Carry a clean SRC TU to DST, or widen it in-place if already in config/DST/MOD.yaml.
     Returns count of newly widened ELF functions."""
@@ -826,9 +827,12 @@ def carry_one_tu(
     if override_cf and BADFLAG_RE.search(override_cf):
         raise SystemExit(f"REFUSING suspect flag in --cflags: {override_cf}")
     if not tu_in_dst:
-        hdr = "\n".join(tu_txt.splitlines()[:15])
-        if BADFLAG_RE.search(hdr):
-            raise SystemExit(f"REFUSING {tu}: has suspect flag in header (rule 8p)")
+        src_cf = CC.setting(tu_txt, src, mod)[1]
+        if BADFLAG_RE.search(src_cf):
+            if skip_suspect:
+                print(f"SKIP {tu}: has suspect flag for {src} ({src_cf}) (rule 8p)")
+                return 0
+            raise SystemExit(f"REFUSING {tu}: has suspect flag for {src} ({src_cf}) (rule 8p)")
 
     ssrc = load_elf_funcs(src, mod)
     sdst = load_elf_funcs(dst, mod)
@@ -920,7 +924,8 @@ def carry_one_tu(
             ]
             if not cands:
                 continue
-            best = min(cands, key=lambda h: abs((h[0] - a_s) - med))
+            exact = [h for h in cands if h[1] == fn_s]
+            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
             matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
             used_dst.add(best[1])
             last_ad = best[0]
@@ -953,6 +958,12 @@ def carry_one_tu(
     want_aliases = {}
     bad_funcs = set()
     for fn_s, ad_dst, sz_dst, fn_dst in matched:
+        # Widening C def `fn_s` into dst defines global symbol `fn_s` at `ad_dst`;
+        # skip if dst already has a different symbol named `fn_s` (avoids duplicate
+        # INCLUDE_ASM or linker symbol collision when identical functions shift).
+        if fn_s != fn_dst and (fn_s in sdst or fn_s in elf_syms):
+            bad_funcs.add(fn_s)
+            continue
         ra = rsrc.get(fn_s, {})
         rb = rdst.get(fn_dst, {})
         for idx, (s1, o1, _) in ra.items():
@@ -1030,6 +1041,8 @@ def carry_one_tu(
         for a in fn_aliases[:15]:
             print("   fn :", a)
         return len(good_matched)
+    if not good_matched:
+        return 0
 
     allv = sorted({int(re.match(r"\d+", str(x))[0]) for x in sharing_versions(dst, mod)})
 
@@ -1131,21 +1144,48 @@ def carry_one_tu(
         for _, _, fn_s in fns_src
     ]
 
+    def has_inline_def(text, fn_s, qual):
+        return bool(
+            re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+            or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+        )
+
     if tu_in_dst:
         # In-place widening with post-compile .o verification and bisection
         odst = Path(f"tmp/build/{dst}/src/{mod}/{tu}.c.o")
         orig_dst_masked = extract_obj_masked(odst)
         fn_src_to_dst = {x[0]: (x[1], x[3]) for x in good_matched}
-        dst_entry_elfs = map_cfuncs_to_syms(
-            ents, d_ver, [(ad, sz, fn) for ad, sz, fn in dst_range if sdst[fn][2] == "c"]
-        )
-        # Candidate cfunc entry indices that are in s_ver, NOT yet in d_ver, and all their ELF syms are in good_fn_src
+        dst_c_fns = [(ad, sz, fn) for ad, sz, fn in dst_range if sdst[fn][2] == "c"]
+        dst_entry_elfs = map_cfuncs_to_syms(ents, d_ver, dst_c_fns)
+        # Also locate single-line C functions classified by FM.parse as kind=='other' in d_ver
+        mapped_dst_c = {fn for elfs in dst_entry_elfs.values() for fn in elfs}
+        unmapped_dst_c = [(ad, fn) for ad, _, fn in dst_c_fns if fn not in mapped_dst_c]
+        dst_other_ad = {}
+        if unmapped_dst_c:
+            dm_dst = demangle_batch([fn for _, fn in unmapped_dst_c])
+            dst_other_info = [
+                (ad, fn, dm_dst[fn].split("(", 1)[0].strip() if fn in dm_dst else fn)
+                for ad, fn in unmapped_dst_c
+            ]
+            for idx, e in enumerate(ents):
+                if e.kind == "other" and d_ver in e.vers:
+                    ads = [ad for ad, fn, qual in dst_other_info if has_inline_def(e.text, fn, qual)]
+                    if ads:
+                        dst_other_ad[idx] = min(ads)
+        # Candidate cfunc (and single-line C 'other') entry indices in s_ver, not yet in d_ver
         cand_cidxs = []
+        cand_elfs_by_idx = {}
         for idx, e in enumerate(ents):
             if e.kind == "cfunc" and s_ver in e.vers and d_ver not in e.vers:
                 elfs = entry_elfs.get(id(e), [])
                 if elfs and all(fn in good_fn_src for fn in elfs):
                     cand_cidxs.append((idx, elfs))
+                    cand_elfs_by_idx[idx] = elfs
+            elif e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                elfs = [fn_s for fn_s, qual in elf_info if has_inline_def(e.text, fn_s, qual)]
+                if elfs and all(fn in good_fn_src for fn in elfs):
+                    cand_cidxs.append((idx, elfs))
+                    cand_elfs_by_idx[idx] = elfs
         if not cand_cidxs:
             return 0
 
@@ -1153,43 +1193,17 @@ def carry_one_tu(
             sub_set = {idx for idx, _ in sub_cidxs}
             sub_elfs = {fn for _, elfs in sub_cidxs for fn in elfs}
             sub_dst_syms = {fn_src_to_dst[fn][1] for fn in sub_elfs}
-            # Remaining DST asm functions in this TU
-            rem_asm = sorted(
-                (ad, fn)
-                for ad, _, fn in dst_range
-                if sdst[fn][2] == "asm" and fn not in sub_dst_syms
-            )
-            ui = 0
             out_ents = []
             for idx, e in enumerate(ents):
-                if e.kind == "asm" and d_ver in e.vers:
-                    # Drop d_ver from old asm entries in dst_range; we re-emit rem_asm monotonically
-                    if e.name in {fn for _, _, fn in dst_range}:
-                        rest = e.vers - {d_ver}
-                        if rest:
-                            out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
-                        continue
+                if e.kind == "asm" and d_ver in e.vers and e.name in sub_dst_syms:
+                    rest = e.vers - {d_ver}
+                    if rest:
+                        out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                    continue
                 e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
                 if idx in sub_set:
-                    my_ad = min(fn_src_to_dst[fn][0] for fn in entry_elfs[id(e)])
-                    while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
-                        _, ufn = rem_asm[ui]
-                        out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                        ui += 1
                     e2.vers = e2.vers | {d_ver}
-                elif e.kind == "cfunc" and d_ver in e.vers:
-                    d_elfs = dst_entry_elfs.get(id(e), [])
-                    if d_elfs:
-                        my_ad = min(sdst[fn][0] for fn in d_elfs if fn in sdst)
-                        while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
-                            _, ufn = rem_asm[ui]
-                            out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                            ui += 1
                 out_ents.append(e2)
-            while ui < len(rem_asm):
-                _, ufn = rem_asm[ui]
-                out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                ui += 1
             return FM.emit(dedupe_entries(out_ents), allv)
 
         def test_sub(sub):
@@ -1238,12 +1252,6 @@ def carry_one_tu(
         widened_elfs = {fn for _, elfs in kept for fn in elfs}
         widened_c = len(widened_elfs)
     else:
-        def has_inline_def(text, fn_s, qual):
-            return bool(
-                re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
-                or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
-            )
-
         # First pass: determine which src ELF functions will actually be widened
         widened_elfs = set()
         widen_entry_ids = set()
@@ -1313,38 +1321,74 @@ def carry_one_tu(
         tu_path.write_text(out_txt)
         print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
 
-    # Emit vtables.MOD.ld aliases (or rename plain C func_XXXX pairs with --rename)
-    rename_specs = []
-    fn_aliases = []
-    for fn_s, _, _, fn_dst in good_matched:
-        if fn_s in widened_elfs and fn_s != fn_dst and fn_dst not in existing_vt:
-            if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
-                rename_specs.append(f"{dst}:{fn_dst}={fn_s}")
-            else:
-                fn_aliases.append(f"{fn_dst} = {fn_s};")
-
-    # Only include rel_aliases referenced by actually-widened functions
-    used_rel_syms = {s1 for fn_s in widened_elfs for s1, _, _ in rsrc.get(fn_s, {}).values()}
-    kept_rel_aliases = [
-        a for a in rel_aliases
-        if a.split("=", 1)[0].strip() in used_rel_syms and a.split("=", 1)[0].strip() not in widened_elfs
-    ]
     orig_vt_txt = vt_txt if vt_p.exists() else None
-    all_new_vt = kept_rel_aliases + fn_aliases
-    new_vt_txt, n_added, n_removed = update_vtables_ld(vt_txt, all_new_vt, widened_elfs)
-    if n_added or n_removed:
-        vt_p.write_text(new_vt_txt)
-        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
+
+    def write_vt_for(elfs_set):
+        fn_al = []
+        ren_sp = []
+        for fn_s, _, _, fn_dst in good_matched:
+            if fn_s in elfs_set and fn_s != fn_dst and fn_dst not in existing_vt:
+                if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
+                    ren_sp.append(f"{dst}:{fn_dst}={fn_s}")
+                else:
+                    fn_al.append(f"{fn_dst} = {fn_s};")
+        used_rels = {s1 for fn_s in elfs_set for s1, _, _ in rsrc.get(fn_s, {}).values()}
+        kept_rels = [
+            a for a in rel_aliases
+            if a.split("=", 1)[0].strip() in used_rels and a.split("=", 1)[0].strip() not in elfs_set
+        ]
+        new_vt, na, nr = update_vtables_ld(vt_txt, kept_rels + fn_al, elfs_set)
+        if na or nr:
+            vt_p.write_text(new_vt)
+        elif orig_vt_txt is not None:
+            vt_p.write_text(orig_vt_txt)
+        elif vt_p.exists():
+            vt_p.unlink()
+        return na, nr, ren_sp
+
+    n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
     if tu_in_dst and (allow_rodata_lit or verify_md5):
         if not build_mod_ok(mod, dst):
-            tu_path.write_text(tu_txt)
-            if orig_vt_txt is not None:
-                vt_p.write_text(orig_vt_txt)
-            elif vt_p.exists() and (n_added or n_removed):
-                vt_p.unlink()
-            compile_tu_obj(mod, dst, tu_path)
-            print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
-            return 0
+            def bisect_md5(sub):
+                if not sub:
+                    return []
+                sub_elfs = {fn for _, elfs in sub for fn in elfs}
+                tu_path.write_text(render_with_subset(sub))
+                write_vt_for(sub_elfs)
+                if build_mod_ok(mod, dst):
+                    return sub
+                if len(sub) == 1:
+                    return []
+                mid = len(sub) // 2
+                left = bisect_md5(sub[:mid])
+                right = bisect_md5(sub[mid:])
+                comb = left + right
+                if left and right:
+                    comb_elfs = {fn for _, elfs in comb for fn in elfs}
+                    tu_path.write_text(render_with_subset(comb))
+                    write_vt_for(comb_elfs)
+                    if build_mod_ok(mod, dst):
+                        return comb
+                    return left if len(left) >= len(right) else right
+                return comb
+
+            kept = bisect_md5(kept) if len(kept) > 1 else []
+            if not kept:
+                tu_path.write_text(tu_txt)
+                if orig_vt_txt is not None:
+                    vt_p.write_text(orig_vt_txt)
+                elif vt_p.exists() and (n_added or n_removed):
+                    vt_p.unlink()
+                compile_tu_obj(mod, dst, tu_path)
+                print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
+                return 0
+            widened_elfs = {fn for _, elfs in kept for fn in elfs}
+            widened_c = len(widened_elfs)
+            tu_path.write_text(render_with_subset(kept))
+            n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
+            build_mod_ok(mod, dst)
+    if n_added or n_removed:
+        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
     if rename_specs:
         subprocess.run([sys.executable, "tools/rename_sym.py", mod, "--scoped", *rename_specs], check=False)
     if tu_in_dst:
@@ -1400,13 +1444,6 @@ def main():
         for stem, vram, nf, how in cands:
             print(f"  {stem:40s} vram=0x{vram:X} ({nf:3d} funcs, {how})")
         total = 0
-        if apply and not dry:
-            for stem, _, _, _ in cands:
-                total += carry_one_tu(
-                    mod, dst, stem, src=src, dry=False, apply=True,
-                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
-                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
-                )
         if widen_existing:
             c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
             for _, stem in c_dst_list:
@@ -1414,6 +1451,15 @@ def main():
                     mod, dst, stem, src=src, dry=dry, apply=apply,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                    skip_suspect=True,
+                )
+        if apply and not dry:
+            for stem, _, _, _ in cands:
+                total += carry_one_tu(
+                    mod, dst, stem, src=src, dry=False, apply=True,
+                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                    skip_suspect=True,
                 )
         print(f"TOTAL {mod} {src}->{dst}: +{total} ELF funcs")
         return

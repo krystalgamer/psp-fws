@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -19,7 +19,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -27,13 +27,11 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
-#endif
 
-#if FW_VERSION < 201
 PageManager::PageManager(int n) {
     this->view = 0;
     this->unk8 = 0;
@@ -99,7 +97,9 @@ int PageManager::ReturnTopmenu(int a) {
 
 #if FW_VERSION == 100
 // symbol: _ZN11PageManager4PushEPKc
+#endif
 
+#if FW_VERSION < 201
 int PageManager::Push(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
@@ -129,13 +129,11 @@ int PageManager::Push(const char *page) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager4PushEPKc);
-#endif
-
 #if FW_VERSION == 100
 // symbol: _ZN11PageManager3PopEv
+#endif
 
+#if FW_VERSION < 201
 int PageManager::Pop() {
     PmPageArray *a = &pages;
 
@@ -162,41 +160,7 @@ int PageManager::Pop() {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager3PopEv);
-
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
 
 INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
@@ -204,7 +168,6 @@ INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
 
 #if FW_VERSION == 100
 // symbol: vsh_1A62E6EA
-
 int PageManager::ReplacePage(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
@@ -391,40 +354,12 @@ void func_00014AD0(VshPageMgr *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
-
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
-
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
-
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
-
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
-
-INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
-#endif
-
 #if FW_VERSION == 100
 /* a zero word before the vtable (its offset-to-top word follows) */
 __asm__(".pushsection .rodata\n.word 0\n.popsection");
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);

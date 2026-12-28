@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */
 enum SuDevCount { SU_DEV_COUNT_0 };
 struct SuDevInfo {
@@ -41,13 +41,7 @@ extern "C" s32 func_00014714(long *a, long *b, SuDevCount *c, s32 *d) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014714);
-#endif
-
-#if FW_VERSION < 201
 s32 func_000147C0(s32 arg0) {
     return __builtin_allegrex_max(func_00011AB8(0, 0, arg0, 0, 0), -1);
 }
@@ -183,15 +177,7 @@ err:
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
@@ -249,45 +235,15 @@ s32 func_00014BE0(const char *name, u16 mode) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
 #endif
 
 #if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
+
 extern "C" {
 extern const char D_00020610[];
 s32 func_000150EC(struct SfoCtx14E0C *obj);

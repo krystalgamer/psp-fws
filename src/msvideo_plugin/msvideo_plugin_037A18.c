@@ -374,7 +374,7 @@ extern "C" s32 func_00038554(CodecCtx38554 **handle, u8 *rgb) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038554);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038660);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000386E8);
@@ -384,52 +384,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003877C);
 s32 func_00038820(s32 arg0, VideoStateObj *arg1) {
     return (-(sceVideocodecStop(arg0, arg1->unk10) == 0) & 0x0FFFFFFF) - 0x0FFFFFFF;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002BA14(s32 arg0, VideoStateObj *arg1) {
-    s32 temp_v0;
-    s32 var_s1;
-
-    var_s1 = sceVideocodecDelete(arg0, arg1->unk10);
-    temp_v0 = sceVideocodecReleaseEDRAM(arg0);
-    if (var_s1 != 0) {
-        var_s1 = temp_v0;
-    }
-    return var_s1;
-}
-#endif
-
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003884C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038890);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038934);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002BAE0(VideoStateObj *arg0, s32 arg1) {
-    s32 var_v0;
-    VideoStateObj *temp_a0;
-
-    var_v0 = 4;
-    if (arg0 != NULL) {
-        temp_a0 = (VideoStateObj *)arg0->unk04;
-        if (temp_a0 != NULL) {
-            temp_a0->unk00 = arg1;
-            temp_a0->unk14 = 1;
-            var_v0 = 0;
-        }
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BB0C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -452,14 +416,10 @@ s32 func_00038934(struct Unk_func_00038934_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038960);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000389A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A08);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A70);
 #endif

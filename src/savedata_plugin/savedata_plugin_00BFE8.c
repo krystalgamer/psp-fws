@@ -233,9 +233,7 @@ struct List20 {
         return n;
     }
 };
-#endif
 
-#if FW_VERSION == 100
 void func_0000ECAC(List20 *l, const Val20 *v) {
     Node20 *n = List20::createNode(*v);
     l->size++;
@@ -246,9 +244,7 @@ void func_0000ECAC(List20 *l, const Val20 *v) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -264,45 +260,7 @@ void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
-
-void ***func_0000D4E8(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
-
-void ***func_0000CB0C(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
-
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void ***func_0000CB0C(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -354,9 +312,7 @@ s32 func_0000EE4C(Vec12 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000EF5C(List20 *dst, const List20 *src) {
     dst->size = src->size;
     Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
@@ -372,13 +328,7 @@ void func_0000EF5C(List20 *dst, const List20 *src) {
     cur->next = dst->head;
     dst->head->prev = cur;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EF5C);
-#endif
-
-#if FW_VERSION < 201
 struct Elem12Ptr {
     void *a;
     void *b;
@@ -534,39 +484,11 @@ void func_0000F3D4(SuStateObj *arg0) {
         arg0->unk0C = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CAD0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F44C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CAD0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F44C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CAD0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F44C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CAD0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F44C);
-#endif
-
-#if FW_VERSION == 100
 Class_00022560::Class_00022560(s32 owner) : Class_00022578(owner) {
     Init();
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00022560::~Class_00022560() {
 }
 
@@ -576,34 +498,16 @@ void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F518);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000DD4C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F518);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000DD4C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F518);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000D36C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F518);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000D36C);
 #endif

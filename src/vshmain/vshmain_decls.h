@@ -1018,7 +1018,7 @@ extern "C++" {
 template <class T> class VArrIter {
 public:
     T *p;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VArrIter() {}
 #endif
     VArrIter(T *q) : p(q) {}
@@ -2238,10 +2238,10 @@ extern const char D_0002A930[]; /* "Parental ON!\n" */
 extern const char D_0002A950[]; /* "page_topmenu" */
 extern const char D_0002A9B0[];
 extern const char D_0002AA00[];
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_0002ABD0;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_0002ABE0;
 #endif
 extern M2C_UNK D_0002ABF0;
@@ -2487,7 +2487,7 @@ void func_00014A8C(void);
 extern M2C_UNK func_0001FC94;
 
 void *File_AllocLoad(const char *path, s32 a, s32 b, s32 *size, s32 c);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 void InputDevice_PspHprm_Lock(void);
@@ -2500,7 +2500,7 @@ void Job_Cancel(s32 a, s32 job);
 s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
 s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
 
 M2C_UNK func_00000000(...);
@@ -2603,7 +2603,7 @@ s32 func_00003A3C(void);
 s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00003B58(s32 a);
 s32 func_00003BB4(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003C78(s32 arg0);
 #endif
 void func_00003C94(s32 arg0);
@@ -2624,7 +2624,7 @@ s32 func_00004524(M2C_UNK, M2C_UNK);
 void *func_0000482C(void **arg0);
 void func_000049D8(struct Unk_func_000049D8_0 *arg0);
 void func_000049E8(struct Unk_func_000049E8_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00005078(void);
 #endif
 void func_000053F0(void);
@@ -2791,14 +2791,14 @@ void func_0000C7D8(struct MgrC7D8 *m, s32 mode, s32 arg);
 s32 func_0000C958(void);
 void func_0000C99C(void *a, Unk_D_0003089C *m);
 s32 func_0000C9CC(void *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000CA04(Unk_D_0003089C *m);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000CABC(VshMainObj *arg0);
 #endif
 s32 func_0000CAC4(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000CAFC(Unk_D_0003089C *m);
 #endif
 s32 func_0000CBFC(void *sf, const char *key, void *value, u32 bufsize);
@@ -2811,10 +2811,10 @@ u8 func_0000D5F4(void *arg0);
 s32 func_0000CB1C(struct Unk_D_0003089C *arg0);
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000D7C4(VshMainObj *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000D804(VshMainObj *arg0);
 #endif
 #ifdef __cplusplus
@@ -2855,11 +2855,11 @@ void func_0000E06C(PmPageArray *pages, const VAlloc &a);
 #ifdef __cplusplus
 void func_0000E07C(VStrArray *a);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000E1AC(s32 arg0);
 #endif
 s32 func_0000E204(Unk_D_0003089C *m, s32 kind);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000E30C(VshMainObj *arg0, s32 arg1);
 #endif
 void func_0000E340(void);
@@ -2885,16 +2885,16 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2);
 void func_0000F360(s32 *arg0, s32 arg1);
 void func_0000F3F8(s32 *arg0, s32 arg1);
 s32 func_0000F510(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000F588(VshMainObj *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000F5E8(VshMainObj *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000F640(VshMainObj *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000F6A0(M2C_UNK **arg0);
 #endif
 void func_0000F6B0(M2C_UNK **arg0);
@@ -2926,7 +2926,7 @@ void func_0000FFEC(void);
 s32 func_00010088(VshDims *d, s32 *out);
 s32 func_000100BC(VshDims *d, s32 *out);
 void func_00010174(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00010208(void);
 #endif
 #ifdef __cplusplus
@@ -3057,7 +3057,7 @@ void func_00014EBC(s32 arg0);
 #endif
 s32 func_00014EF0(s32 a, s32 kind);
 s32 func_00014F74(s32 count, s32 status, void *arg);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001505C(s32 arg0);
 #endif
 s32 func_00015078(void);
@@ -3114,7 +3114,7 @@ void func_0001AAA0(VshMainVer270B *arg0);
 #else
 void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001AC5C(Unk_D_0003089C *m);
 #endif
 u8 func_0001AE48(struct Unk_D_0003089C *arg0);
@@ -3141,7 +3141,7 @@ s32 func_0001D3D8(s32);
 void ***func_0001D534(void ***arg0, struct Unk_func_0001D534_1 *arg1, void **arg2);
 void func_0001D924(s32 *arg0, s32 arg1);
 M2C_UNK func_0001D9BC(...);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001D9DC(VshMainObj *arg0);
 #endif
 void func_0001DB5C(M2C_UNK **arg0);
