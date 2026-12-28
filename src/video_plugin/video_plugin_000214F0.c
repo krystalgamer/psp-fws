@@ -4427,7 +4427,9 @@ s32 func_000251D0(void *arg0, s32 arg1) {
     func_00025380(arg0, arg1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_000251F0(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     s32 *p;
     s32 r = func_00025248(a0, a1, (s32)&p);
@@ -4440,7 +4442,7 @@ s32 func_000251F0(s32 a0, s32 a1, s32 *a2, s32 *a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000251F0);
 #endif
 

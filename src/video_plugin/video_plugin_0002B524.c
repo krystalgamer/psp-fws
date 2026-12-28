@@ -221,10 +221,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044028);
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BD90);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BE1C_h);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BED8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BF9C);
 #endif
 
 #if FW_VERSION == 100
@@ -326,9 +322,7 @@ struct ObserverList2 {
     ObserverNode *head;
     bool Method_2BED8(s32 idx, ObserverRec val);
 };
-#endif
 
-#if FW_VERSION == 100
 bool ObserverList2::Method_2BED8(s32 idx, ObserverRec val) {
     if (idx < 0 || idx > this->count) {
         return false;
@@ -346,15 +340,11 @@ bool ObserverList2::Method_2BED8(s32 idx, ObserverRec val) {
     this->count++;
     return true;
 }
-#endif
 
-#if FW_VERSION < 201
 typedef _OBSERVERREC ObsRec2BF9C;
 #define GetObs(l, i) ((ObserverList *) (l))->Get(i)
 #define RemoveObs(l, i) ((ObserverList *) (l))->Remove(i)
-#endif
 
-#if FW_VERSION == 100
 s32 Cx_00043A98::Method_2BF9C(s32 a1) {
     void *list = (u8 *)this + 8;
     s32 n;
@@ -369,9 +359,7 @@ s32 Cx_00043A98::Method_2BF9C(s32 a1) {
     Unlock();
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002C048(void *a0, s32 a1) {
     void *list = (u8 *)a0 + 8;
     s32 n = *(s32 *)((u8 *)list + 4);
