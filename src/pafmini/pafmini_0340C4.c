@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 */
+/* cflags[151]: -O2 */
+/* cflags[150]: -O2 */
 /* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
@@ -25,7 +28,7 @@ extern "C" s32 func_00034148(s32 *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0340C4", func_00034148);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00034170(void);
 extern "C" s32 func_00034170(void) {
     D_000E1608 = 0;

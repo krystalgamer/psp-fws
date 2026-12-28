@@ -458,7 +458,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_000E15AC;
 extern s32 D_000E15B8;
 

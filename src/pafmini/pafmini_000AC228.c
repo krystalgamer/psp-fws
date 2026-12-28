@@ -133,7 +133,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccEncodeUTF16);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
     const u8 *p = *str;
     u8 c = *p++;
@@ -160,7 +160,7 @@ extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeUTF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000AC4CC(u8 **str, u32 c) {
     u8 *p;
     u32 ok = ((s32 (*)(u32)) func_000AC228)(c);
@@ -395,7 +395,7 @@ extern "C" void func_000AC988(u8 **dstp, u32 code) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC988);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern s32 D_000E2138;
 extern u32 D_000E2144;
@@ -1934,7 +1934,7 @@ extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); 
     s32 Fn_00095F78();
 };
@@ -2088,7 +2088,7 @@ s32 func_000961A4(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct EvQueue_961AC {
     s32 buf[0x180];
     s32 head;
@@ -2119,7 +2119,7 @@ s32 EvQueue_961AC::Push(s32 *src) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000961AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 EvQueue_961AC::Pop(s32 *out) {
     s32 c = cnt;
     s32 r = 3;

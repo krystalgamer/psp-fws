@@ -110,7 +110,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D73E0);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D8F10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0008C6A4(void *, void *);
 struct App_66220 {
     u8 pad[0xB80];
@@ -329,7 +329,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9018);
 
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9024);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Vec4_Scene {
     float x, y, z, w;
     Vec4_Scene() {}
@@ -406,7 +406,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066A38);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_00067304 { void *p; s32 n; };
 extern "C" void func_00067304(S_00067304 *t);
 class Class_000D9050 : public paf::PhWidget {
@@ -537,7 +537,7 @@ s32 func_000670A0(struct Unk_func_000670A0_0 *arg0) {
     return arg0->unk554;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template<class T> struct Iter67 {
     T *p;
     Iter67() {}
@@ -605,7 +605,7 @@ void func_000671BC(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000671BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Item671E0 {
     u8 pad[0x480];
     bool f480;
@@ -698,7 +698,7 @@ void func_000672F4(struct Unk_func_000672F4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00067304(S_00067304 *t);
 
 extern "C" void func_00067304(S_00067304 *t) {
@@ -743,7 +743,7 @@ extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct E_7430 { void *a; };
 struct V_7430 : public V_000674A4 {
     void Fn_00067430(E_7430 *x);
@@ -950,7 +950,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll16SetVisibleAmountEf)
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Ev_66980;
 extern "C" void func_00067BEC(paf::PhScroll *, Ev_66980 *);
 
@@ -1005,7 +1005,7 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::PhScroll::UpdateArrows() {
     if (this->target > 0.0f) {
         this->appear->SetStyle(6, 0xD, true);

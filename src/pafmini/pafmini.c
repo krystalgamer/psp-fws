@@ -1726,7 +1726,7 @@ void paf::Framework::SetLocale(Locale cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Entry_1930 {
     void *f00;
     paf::PhWidget *w;
@@ -1787,7 +1787,7 @@ void Fw_1930::AddWidget(paf::View *a1, paf::PhWidget *w, s32 pri, s32 sub) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00001930);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Alloc_1A4C {
     Alloc_1A4C() {}
     ~Alloc_1A4C() {}
@@ -1882,7 +1882,7 @@ void Fw_1A4C::SetViewPri(void *view, s32 pri) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00001A4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Entry_1C84 { s32 f0, f4, f8, fC; };
 struct Iter_1C84 {
     Entry_1C84 *p;
@@ -2285,7 +2285,7 @@ extern "C" Ss_2F1C *func_00002F1C(Ss_2F1C *t, Ss_2F1C *o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct V_2630;
 extern "C" void func_00002C40(V_2630 *, int);
 
@@ -2339,7 +2339,7 @@ VecIter_24B4 Vec_24B4::Insert(VecIter_24B4 pos, const Elem16_24B4 &val) {
 INCLUDE_ASM("nonmatchings/pafmini", func_000024B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct E_2630 { int a[4]; };
 struct V_2630 { E_2630 *d; int n; int cap; };
 extern "C" void func_00002630(V_2630 *v, E_2630 *x);
@@ -2354,7 +2354,7 @@ extern "C" void func_00002630(V_2630 *v, E_2630 *x) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00002630);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct RInsElem16_26C4 {
     s32 a, b, c, d;
 };
@@ -2427,7 +2427,7 @@ extern "C" void func_000026C4(RInsVec_26C4 *a, const RInsIt_26C4 &pos, RInsIt_26
 INCLUDE_ASM("nonmatchings/pafmini", func_000026C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00002C40(V_2630 *a, int n);
 struct It_28F0 {
     E_2630 *p;
@@ -2570,7 +2570,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002AB8);
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00002C40(V_2630 *a, int n) {
     typedef E_2630 T;
     if (a->d == 0) {
@@ -5195,7 +5195,7 @@ extern "C" void func_0000A164(s32 *a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A164);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 
 struct View_90CC { int Method(void *node, int (*cb)(void *, void *), void *arg); };
 int View_90CC::Method(void *node, int (*cb)(void *, void *), void *arg) {
@@ -6460,7 +6460,7 @@ void func_0000AC40(s32 *arg0, s32 arg1) {
     func_0000B4A8(arg0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -6475,7 +6475,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AC60);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceCLUT>::operator=(paf::SurfaceCLUT *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -6656,7 +6656,7 @@ void func_0000C0E8(void) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C0E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Str_B050 {
     char *buf;
     s32 len;
@@ -6846,7 +6846,7 @@ extern "C" void func_0000B38C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 RbTree_B050::Fn_0000B3D0(s32 key_) {
     const Str_B050 &key = *(const Str_B050 *) key_;
     RbNode_B050 *n = this->root;
@@ -7081,7 +7081,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000BB98);
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbPair_C7F8 {
     u32 key;
     s32 val;
