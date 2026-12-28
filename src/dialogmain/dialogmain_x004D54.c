@@ -807,7 +807,12 @@ void func_00005F14(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000069B8);
+extern "C" s32 func_000069B8(void) {
+    if (D_00008A10 != 0) {
+        return func_00006BB0();
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -827,7 +832,13 @@ s32 func_00005F40(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005F40);
+void func_00005F40(s32 a, s32 b, s32 c, s32 d) {
+    s32 x = 2;
+    if (d >= 0) {
+        x = d;
+    }
+    func_00005E78(x);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -876,18 +887,26 @@ INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005F74);
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A98);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B94);
+#if FW_VERSION == 102
+extern "C" void func_00006B94(s32 arg0) {
+    sceIoClose(arg0);
+}
 #endif
 
 #if FW_VERSION == 103
+extern "C" void func_00006B94(void) {
+    func_00006BB0();
+}
+
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B2C);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006B78);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006C24);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006D04);
+extern "C" void func_00006D04(s32 arg0) {
+    sceIoClose(arg0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
