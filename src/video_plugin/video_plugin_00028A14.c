@@ -9,9 +9,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
-
 #if FW_VERSION == 100
 void func_00028A14(s32 arg0) {
     D_00045B98 = arg0;
@@ -23,8 +20,6 @@ void func_00028A20(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B00);
 
-
-
 INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B38);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B48);
@@ -33,10 +28,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B58);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00028A14", D_00043B68);
 
-
-
-#if FW_VERSION == 100
 /* an item for the second queue arrived */
+
 inline void Class_00043B98::AddNode(AvSyncNode *node) {
     m48.Lock();
     if (unk6C != NULL && node->unk00 >= unk6C->unk1C) {
@@ -104,19 +97,20 @@ void Class_00043B98::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
         break;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028A28);
-#endif
 
 s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d) { if (c == 1) func_00028F68(a, d); else if (c == 2) func_00028FA4(a, d); }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VidDemuxWorker {
     u8 pad0[0x48];
     CMutex mutex;
 };
 
 extern "C" s32 func_00027E9C(s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00028C2C(VidDemuxWorker *a0) {
     s32 r;
     a0->mutex.Lock();
@@ -128,9 +122,6 @@ extern "C" s32 func_00028C2C(VidDemuxWorker *a0) {
     a0->mutex.Unlock();
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028C2C);
-#endif
 
 // symbol: func_00028C9C
 
@@ -147,7 +138,6 @@ s32 VidQueOwner_14::Post_00028C9C() {
 
 s32 func_00028CD4(u8 *a) { u8 *p = a + 0x48; ((void (*)(u8 *))func_0002C600)(p); *(s32 *)(a + 0x54) = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
-
 s32 func_00028D1C(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
@@ -157,10 +147,13 @@ s32 func_00028D1C(VideoWorkerCtrl *arg0) {
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
+extern "C" s32 func_00028D60(s32 a0, u8 a1);
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00028D60(s32 a0, u8 a1);
 s32 func_00028D60(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
     func_0002C600((VideoStateObj *)(o));
@@ -168,12 +161,7 @@ s32 func_00028D60(s32 a0, u8 a1) {
     func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028D60);
-#endif
 
-
-#if FW_VERSION == 100
 s32 Class_00043B98::Method_28DB0(AvSyncOut *out) {
     m48.Lock();
     if (unk5C == 0) {
@@ -226,9 +214,6 @@ s32 Class_00043B98::Method_28DB0(AvSyncOut *out) {
     m48.Unlock();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028DB0);
-#endif
 
 // symbol: func_00028F68
 
@@ -255,9 +240,13 @@ s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_00028FE0(VidDemuxWorker *a0);
+#endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00028FE0(VidDemuxWorker *a0);
 s32 func_00028FE0(VidDemuxWorker *a0) {
     a0->mutex.Lock();
     if (*(s32 *)((u8 *)a0 + 0x6C) != 0) {
@@ -267,9 +256,6 @@ s32 func_00028FE0(VidDemuxWorker *a0) {
     a0->mutex.Unlock();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028FE0);
-#endif
 
 // symbol: func_0002903C
 

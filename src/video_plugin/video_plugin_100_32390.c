@@ -20,7 +20,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448C4);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448E4);
+#endif
 
+#if FW_VERSION < 201
 struct Q32B88;
 struct P32;
 struct Q32;
@@ -62,7 +64,9 @@ struct PhAppear32710 : public paf::PhAppear {
         new ((void *)(prim)) paf::PhSPrim(*(paf::PhSRender *)(&render));
     }
 };
+#endif
 
+#if FW_VERSION == 100
 Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
       m4B0(0), m4B4(0.0f), m4B8(0.0f),
@@ -95,10 +99,14 @@ Class_000449D8::~Class_000449D8() {
     KillTimerCB(0x01000009);
     KillTimerCB(0x0100000A);
 }
+#endif
 
+#if FW_VERSION < 201
 struct Q32B88 { u8 pad0[0x460]; s32 tab[0x13]; };
 extern "C" void func_00033558(struct Obj33558 *, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00032B88(s32 key, paf::PhEvent *ev, Q32B88 *t) {
     if (((ev->unk8 >> 8) & 0x80) == 0) {
         if (t != 0) {
@@ -116,10 +124,14 @@ void func_00032BF4(s32 arg0, P32 *arg1) {
         arg1->m4 = (arg1->m4 & 0xFFF0FFFF) | 0x40000;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Obj_33764; extern "C" void func_00033764(struct Obj_33764 *, s32, P32 *);
 struct Q32 { u8 pad[0x460]; s32 tab[0x13]; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
     if (p->b8 != 0x1A) {
         p->m4 = (p->m4 & 0xFFF0FFFF) | 0x40000;
@@ -134,10 +146,14 @@ extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
     if (idx < 0) return;
     func_00033764((Obj_33764 *)q, idx, p);
 }
+#endif
 
+#if FW_VERSION < 201
 typedef s32 (*VFn)(void *, s32);
 typedef s32 (*VFn1)(void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00032CB0(void *arg0, s32 arg1, VideoDispRect *arg2) {
     struct VideoBtnObj {
         void **vt;
@@ -158,7 +174,9 @@ extern "C" void func_00032CB0(void *arg0, s32 arg1, VideoDispRect *arg2) {
     }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern s32 D_00045998;
 extern "C" void func_00033C20(struct Obj_33C20 *, s32, s32);
 struct Obj32D44 {
@@ -166,7 +184,9 @@ struct Obj32D44 {
     u8 pad4[0x344];
     s32 unk348;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00032D44(Obj32D44 *arg0, s32 arg1, paf::PhHandler *arg2) {
     Obj32D44 *o = (arg0 != 0 && arg0->v0(D_00045998) != 0) ? arg0 : 0;
     if (__builtin_expect((arg2 != 0) && (o != 0), 0)) {
@@ -175,7 +195,9 @@ extern "C" void func_00032D44(Obj32D44 *arg0, s32 arg1, paf::PhHandler *arg2) {
         arg2->KillTimerCB(0x100000A);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Item_32DE0 {
     u8 pad[0x344];
     float f344;
@@ -190,7 +212,9 @@ struct Obj_32DE0 {
 };
 
 static inline bool le_32DE0(s32 a, s32 b) { return a <= b; }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_32DE0::Method_32DE0(u32 idx) {
     Obj_32DE0 *self = this;
     if (idx >= 3) {
@@ -223,7 +247,9 @@ s32 Obj_32DE0::Method_32DE0(u32 idx) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Ev32EAC { u32 w0; u16 m4; u16 m6; u8 b8; };
 struct Nav32EAC { s32 left, right, pad8, padC; };
 struct Btn32EAC : public paf::PhWidget {
@@ -247,7 +273,9 @@ struct Panel32EAC : public paf::PhHandler {
 static inline vec4 mkvec4_32EAC(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     Panel32EAC *self = this;
     self->HandleKeycodeEvent((paf::PhEvent *)ev);
@@ -307,14 +335,20 @@ s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_00033178(paf::PhWidget *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00033114(paf::PhWidget *w) {
     w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
     func_00033178(w);
 }
+#endif
 
+#if FW_VERSION < 201
 /* column offsets and grid positions of the 19 buttons */
 struct PanelX33178 { float v[3]; };
 struct PanelPos33178 { struct { float x, y; } p[19]; };
@@ -324,7 +358,9 @@ extern "C" const PanelPos33178 D_000448E4;
 // symbol: func_00033178
 
 /* places the buttons and links each one to its neighbours */
+#endif
 
+#if FW_VERSION == 100
 void Class_000449D8::Method_33178() {
     float w[3];
     PanelX33178 x = D_000448D8;
@@ -376,7 +412,9 @@ extern "C" void func_0003349C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
         arg0->DoCallBack(0x80002, &ev);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct Item33558 {
     virtual s32 IsType(s32);
     virtual s32 v04();
@@ -435,7 +473,9 @@ static inline Item33558 *cast_33558(Item33558 *it, Item33558 *&slot) {
     }
     return NULL;
 }
+#endif
 
+#if FW_VERSION == 100
 void Obj33558::Method_33558(s32 idx, void *arg2) {
     Obj33558 *self = this;
     if ((u32) idx >= 0x13) {
@@ -475,7 +515,9 @@ void Obj33558::Method_33558(s32 idx, void *arg2) {
     ev.unk8 = idx;
     self->DoCallBack(0x80001, &ev);
 }
+#endif
 
+#if FW_VERSION < 201
 struct Item_33764 {
     u8 pad0[0x340];
     u8 f340;
@@ -485,7 +527,9 @@ struct Obj_33764 : public paf::PhHandler {
     Item_33764 *items[19];
     void Method_33764(s32 idx_, struct P32 *);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj_33764::Method_33764(s32 idx_, P32 *) {
     Obj_33764 *self = this;
     u32 idx = (u32)idx_;
@@ -503,14 +547,18 @@ void Obj_33764::Method_33764(s32 idx_, P32 *) {
     ev.unk8 = idx;
     self->DoCallBack(0x80003, &ev);
 }
+#endif
 
+#if FW_VERSION < 201
 struct W33DF8 : paf::PhWidget {
     u8 pad[0x460 - sizeof(paf::PhWidget)];
     paf::PhWidget *arr[19];
     s32 SetTextureSub(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx);
     s32 SetStyleSub(s32 style, s32 a2, s32 a3);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 W33DF8::SetTextureSub(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
     if (idx <= 0) {
         paf::PhWidget::SetTexture(tex, idx);
@@ -536,7 +584,9 @@ s32 W33DF8::SetTextureSub(const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern s32 D_0004599C;
 
 struct Item_338EC {
@@ -558,7 +608,9 @@ struct Obj_338EC {
 static inline Item_338EC *cast_338EC(Item_338EC *it, Item_338EC *&slot) {
     return it->IsType(D_0004599C) ? slot : 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_338EC::Method_338EC(const VWStr &str, s32 flags) {
     Obj_338EC *self = this;
     u32 idx = (flags & 0xFFFF) - 1;
@@ -580,7 +632,9 @@ s32 Obj_338EC::Method_338EC(const VWStr &str, s32 flags) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Widget_339C4 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -606,7 +660,9 @@ struct Obj_339C4 {
     s32 f510;
     void Method_339C4(u32 idx);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj_339C4::Method_339C4(u32 idx) {
     Obj_339C4 *self = this;
     if (idx >= 19) return;
@@ -644,7 +700,9 @@ void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1_, VideoQuad4 *arg2_, Vi
     arg0->rect[3].w[3] = arg4_->w[3];
     func_00033DA4(arg0);
 }
+#endif
 
+#if FW_VERSION < 201
 struct VObj33B38 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -656,7 +714,9 @@ struct VObj33B38 {
     virtual void Set(s32 id, float v);
 };
 struct Q33B38 { u8 pad[0x4AC]; VObj33B38 *obj; void SetScale(float f); };
+#endif
 
+#if FW_VERSION == 100
 void Q33B38::SetScale(float f) {
     VObj33B38 *o = this->obj;
     if (__builtin_expect(o != 0, 0)) o->Set(0x1B, f * 0.585f);
@@ -689,7 +749,9 @@ void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
     arg0->flag1 = arg1;
     func_00033C20((Obj_33C20 *)arg0, 2, arg0->mode == 2);
 }
+#endif
 
+#if FW_VERSION < 201
 struct W_33C20 {
     void **vt;
 };
@@ -712,7 +774,9 @@ extern "C" {
     extern u8 D_00044860[][19];
     extern u8 D_0004489C[19];
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00033C20(Obj_33C20 *o, s32 a1, s32 a2) {
     u32 idx = (u32)a1;
     u8 active = (u8)a2;
@@ -777,7 +841,9 @@ s32 W33DF8::SetStyleSub(s32 style, s32 a2, s32 a3) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Vec4Init33EE0 {
     float x, y, z, w;
     void init(float a, float b, float c, float d) {
@@ -791,7 +857,9 @@ struct Vec4Init33EE0 {
 extern vec4 D_00046340;
 extern vec4 D_00046350;
 extern vec4 D_00046360;
+#endif
 
+#if FW_VERSION == 100
 s32 func_00033EE0(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         ((Vec4Init33EE0 *) &D_00046340)->init(288.0f, 100.0f, 0.0f, 1.0f);
@@ -840,7 +908,9 @@ s32 func_0003406C(void) {
 s32 func_00034078(s32 arg0) {
     return arg0 + 0x334;
 }
+#endif
 
+#if FW_VERSION < 201
 /* help bar labels: widget name and message id */
 struct Pair_34080 {
     const char *widget;
@@ -858,7 +928,9 @@ extern "C" {
     extern const char D_00044D20[];
     extern Pair_34080 D_000459A0[9];
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00034080(u8 *o, s32 a1) {
     paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
     paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
@@ -942,7 +1014,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D30);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D3C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D54);
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
     extern const char D_00044D3C[];
     extern const char D_00044D54[];
@@ -953,7 +1027,9 @@ extern "C" {
     void func_0000B240(s32);
     void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00034280(u8 *o) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
@@ -996,12 +1072,16 @@ extern "C" void func_00034280(u8 *o) {
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D78);
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
     extern const char D_00044D3C[];
     extern const char D_00044D54[];
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00034424(void) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
@@ -1029,10 +1109,14 @@ extern "C" s32 func_00034424(void) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_000002D0(void);
 extern "C" void func_000344FC(void);
+#endif
 
+#if FW_VERSION == 100
 void func_000344FC(void) {
     if (D_00046370 != 0) {
         func_00005884((s32) D_00046370);
@@ -1115,7 +1199,9 @@ s32 func_000349A0(VideoThumbCtx *arg0) {
     arg0->plane = NULL;
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 struct RCPtr349AC {
     bool ok() const { return ptr != 0; }
     paf::Surface *ptr;
@@ -1159,7 +1245,9 @@ struct Obj349AC {
     RCPtr349AC surf20;
     void Method_349AC();
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj349AC::Method_349AC() {
     Obj349AC *self = this;
     paf::PhScene *scene = (self->w14 != 0 && ((s32 (*)(void *, const char *))(*(void ***)self->w14)[0])(self->w14, paf::PhScene::WidgetType()))
@@ -1283,7 +1371,9 @@ extern "C" void func_00034EE8(s32 a0, s32 *a1) {
         func_000350D0(a1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct StrAlloc34F20 {
     ~StrAlloc34F20() {}
 };
@@ -1310,7 +1400,9 @@ struct Dlg34F20 {
 };
 
 extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr34F20 &, s32, void (*)(s32, s32 *), s32, s32, Dlg34F20 *);
+#endif
 
+#if FW_VERSION == 100
 void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
     Dlg34F20 *self = this;
     if (!self->active) {
@@ -1350,9 +1442,13 @@ void func_000350A0(u8 *arg0) {
         func_000350D0((s32) arg0);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_000350D0(s32 a0);
+#endif
 
+#if FW_VERSION == 100
 void func_000350D0(s32 a0) {
     s32 f;
     func_00005884(a0);
@@ -1373,14 +1469,18 @@ s32 func_00035114(void) {
 Class_00044E58::~Class_00044E58() {
     D_0004637C = 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00044E70[];
 extern const char D_00044E80[];
 extern const char D_00044E90[];
 extern const char D_00044EA0[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
       m44(D_00044E90), m108((char *)m68, 4, 0x28), m128(D_00044EA0) {

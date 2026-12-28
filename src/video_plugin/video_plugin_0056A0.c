@@ -10,7 +10,7 @@ template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_0000504C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_000056A0 {
     RbNode_000056A0 *parent;
     RbNode_000056A0 *left;
@@ -25,6 +25,9 @@ struct RbTree_000056A0 {
 };
 
 // symbol: func_000056A0
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000056A0(RbTree_000056A0 *tree, RbNode_000056A0 *x) {
     RbNode_000056A0 *xl = x->left;
     x->color = 1;

@@ -24,7 +24,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00026F7C", D_00043A0C);
 INCLUDE_RODATA("nonmatchings/video_plugin_00026F7C", D_00043A20);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00026F7C", D_00043A34);
+#endif
 
+#if FW_VERSION < 201
 struct Node50_26F90 {
     u8 pad0[0x10];
     Node50_26F90 *next;
@@ -77,7 +79,9 @@ struct Obj26F90 {
     void Method_26F90(u32 cmd, Node50_26F90 *item);
 };
 extern "C" s32 func_000272D0(struct Obj272D0 *, struct Req272D0 *);
+#endif
 
+#if FW_VERSION == 100
 void Obj26F90::Method_26F90(u32 cmd, Node50_26F90 *item) {
     switch (cmd) {
     case 2:
@@ -181,7 +185,9 @@ s32 func_000272A4(VideoStateObj *arg0, s32 arg1) {
     func_0002B9C0((s32) (((u8 *)arg0) + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Pool272D0 {
     void **items;
     u32 f04;
@@ -239,7 +245,9 @@ s32 func_0002F3C8(void *, void *, u32, void *);
 void sceMpeg_988E9E12(s32, void *, void *);
 void func_0002BF9C(u8 *a0, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj272D0::Method_272D0(Req272D0 *req) {
     u8 *clut = 0;
     Item272D0 *item;

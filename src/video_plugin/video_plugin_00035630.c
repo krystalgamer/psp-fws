@@ -4,10 +4,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
-
-
 #if FW_VERSION == 100
 void func_00035630(s32 arg0) {
     D_00046380 = arg0;
@@ -16,8 +12,9 @@ void func_00035630(s32 arg0) {
 void func_0003563C(s32 arg0) {
 
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a decoded audio frame (names from use only) */
 struct Node60_35644 {
     bool b0;
@@ -110,7 +107,9 @@ public:
     void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
     s32 Method_35AA8(AtracAu_35AA8 *pkt);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj35644::Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item) {
     switch (cmd) {
     case 0:
@@ -160,15 +159,13 @@ void Obj35644::Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item) {
         break;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035644);
-#endif
 
 s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return func_000359F8(arg0, arg3[0], arg3[1], arg3[2]);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Slot35888 {
     void *buf;
     long f4;
@@ -187,7 +184,9 @@ struct Obj35888 {
     s32 mpeg;
     s32 Method_35888();
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj35888::Method_35888() {
     s32 esSize;
     s32 outSize;
@@ -214,12 +213,13 @@ s32 Obj35888::Method_35888() {
     ((void (*)(void *))func_0002C61C)(&this->lock);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035888);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_00035950(VidQueOwner_14 *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00035950(VidQueOwner_14 *);
 s32 func_00035950(VidQueOwner_14 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
@@ -232,9 +232,6 @@ s32 func_00035950(VidQueOwner_14 *a) {
     a->mutex.Unlock();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035950);
-#endif
 
 s32 func_000359B4(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
@@ -282,12 +279,16 @@ s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
     func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002BF9C(u8 *queue, s32 item);
 extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
 /* decode one access unit into a frame and queue it */
+#endif
+
+#if FW_VERSION == 100
 s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
     void *au = pkt->au;
 
@@ -351,8 +352,4 @@ s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035AA8);
-#endif
-
 #endif
