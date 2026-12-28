@@ -6,8 +6,8 @@ Usage:
         [--ro-start 0xHEX] [--ro-end 0xHEX] [--auto-rodata] [--allow-rodata-lit] [--verify-md5]
         [--compiler VER] [--cflags FLAGS] [--rename]
     .venv/bin/python tools/carry_cpp_tu.py MOD DST --all [--src 100] [--dry-run] [--apply]
-        [--widen-existing] [--sync-cflags] [--auto-rodata] [--allow-rodata-lit] [--verify-md5]
-        [--min-funcs N]
+        [--widen-existing] [--sync-cflags] [--widen-decls] [--auto-rodata]
+        [--allow-rodata-lit] [--verify-md5] [--min-funcs N]
 
 By default (without --apply), this tool is read-only and prints a dry-run report of
 matched functions, skipped functions, and proposed vtables.<mod>.ld aliases without
@@ -1274,6 +1274,7 @@ def main():
     all_tus = "--all" in av
     widen_existing = "--widen-existing" in av
     do_sync_cflags = "--sync-cflags" in av
+    do_widen_decls = "--widen-decls" in av
     do_rename = "--rename" in av
     auto_rodata = "--auto-rodata" in av
     allow_rodata_lit = "--allow-rodata-lit" in av
@@ -1301,6 +1302,9 @@ def main():
         if len(av) < 2:
             raise SystemExit("Usage: carry_cpp_tu.py MOD DST --all [--src 100] [--apply] [--widen-existing] [--sync-cflags]")
         mod, dst = av[0], av[1]
+        if do_widen_decls:
+            import widen_decls as WD
+            WD.widen_module_decls(mod, vers=[int(src), int(dst)], dry_run=(dry or not apply))
         if do_sync_cflags:
             n_cf = sync_clean_cflags(mod, src, dst, apply=(apply and not dry))
             print(f"{mod} {src}->{dst}: synced {n_cf} TU cflags")
