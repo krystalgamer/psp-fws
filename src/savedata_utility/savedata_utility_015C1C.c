@@ -25,12 +25,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000F118);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00010360);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000F118);
 #endif
 
 #if FW_VERSION == 100
@@ -119,6 +119,10 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
+#endif
+
 #if FW_VERSION < 250
 class SuViewHost {
 public:
@@ -134,22 +138,18 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
-void Class_0001FC80::LoadTexture() {
-    unk18 = 0;
-    tex = owner->host->GetView24()->GetTexture("icon_loading");
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION < 250
+void Class_0001FC80::LoadTexture() {
+    unk18 = 0;
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);
 #endif
 
