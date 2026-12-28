@@ -1,9 +1,9 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern const float D_001316BC;
 
 struct FontStyle_B9A44 {
@@ -35,7 +35,9 @@ s32 func_000B98DC(struct FontLib_B9A44 *, s32 *);
 u32 func_000BE4C0(struct FontStyle_B9A44 *);
 s32 func_000BE488(float, float);
 s32 sce_paf_private_strncmp(const char *, const char *, u32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_000B9A44(struct FontLib_B9A44 *lib, struct FontStyle_B9A44 *style, s32 *err) {
     float my_fabs(float x) {
         if (x < 0.0f) return -x;
@@ -127,4 +129,8 @@ s32 func_000B9A44(struct FontLib_B9A44 *lib, struct FontStyle_B9A44 *style, s32 
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_100_B9A44", func_000BD90C);
 #endif

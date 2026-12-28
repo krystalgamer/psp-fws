@@ -1,11 +1,11 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 /* bits per pixel */
 extern "C" s32 func_00049E60(ImageMode arg0) {
     s32 r = 0;
@@ -51,6 +51,7 @@ struct Obj_49EB8 {
     s32 GetHeight(s32 level);
     s32 GetSize(s32 level);
 };
+
 Dim2_4A074 Obj_49EB8::GetDim(s32 level) {
     if (this->mode == 1) {
         Dim2_4A074 sz = this->ext;

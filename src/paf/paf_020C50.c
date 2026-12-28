@@ -1,5 +1,5 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -13,7 +13,9 @@ INCLUDE_RODATA("nonmatchings/paf_020C50", D_00126028);
 INCLUDE_RODATA("nonmatchings/paf_020C50", D_00170F78);
 
 INCLUDE_RODATA("nonmatchings/paf_020C50", D_00126064);
+#endif
 
+#if FW_VERSION < 151
 PSJSValueArray::~PSJSValueArray() {
     PSJSValueImpl **p = data;
     if (p) {

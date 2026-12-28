@@ -38,6 +38,7 @@ struct Obj_388C4 {
 
     s32 SetSrc(s32 src);
 };
+
 s32 Obj_388C4::SetSrc(s32 src) {
     for (s32 y = 0; y < this->GetExtent().w; y++) {
         s32 row = func_0004A158(src, y);
@@ -48,7 +49,9 @@ s32 Obj_388C4::SetSrc(s32 src) {
     }
     return 1;
 }
-#elif FW_VERSION < 270
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_000388C4);
 #endif
 
@@ -72,6 +75,7 @@ struct Img_49CB0 {
 };
 extern "C" s32 func_00049E60(s32);
 extern "C" s32 func_0004987C(Obj_49CB0 *, s32, s32);
+
 s32 Obj_49CB0::Attach(Img_49CB0 *img) {
     s32 stride = (func_00049E60(img->f50) / 8) * img->f4C;
     for (s32 i = 0; i < this->f08 * this->f0C; i++) {
@@ -79,11 +83,11 @@ s32 Obj_49CB0::Attach(Img_49CB0 *img) {
     }
     return 1;
 }
-#elif FW_VERSION != 270
-INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049CB0);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049CB0);
+
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049D58);
 #endif
 
@@ -171,7 +175,6 @@ void func_00049E00(struct Unk_func_00049E00_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/paf_049B9C", D_00171564);
 
-
 INCLUDE_RODATA("nonmatchings/paf_049B9C", D_00171580);
 
 INCLUDE_RODATA("nonmatchings/paf_049B9C", D_0017158C);
@@ -181,10 +184,9 @@ INCLUDE_RODATA("nonmatchings/paf_049B9C", D_001715A8);
 INCLUDE_RODATA("nonmatchings/paf_049B9C", D_001715C4);
 
 INCLUDE_RODATA("nonmatchings/paf_049B9C", D_001715E0);
-
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
+#if (FW_VERSION >= 151 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049E60);
 
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049EB8);
@@ -196,11 +198,14 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_0004A074);
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_0004A108);
 
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_0004A158);
+#endif
 
-#if FW_VERSION <= 260
+#if FW_VERSION >= 151 && FW_VERSION < 270
 Class_00171640::Class_00171640() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 void func_0004A1F8(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);
     *arg0 = &D_00171640;
@@ -210,5 +215,4 @@ void func_0004A228(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);
     *arg0 = &D_00171640;
 }
-#endif
 #endif

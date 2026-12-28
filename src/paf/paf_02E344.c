@@ -1,10 +1,11 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 */
+/* cflags[100,150]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" int func_0002E344(void *c, int **v, int a2, int a3, int a4, void *out) {
     int *impl = v[0];
     PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;

@@ -17,7 +17,7 @@ void func_000ED8E8(struct Unk_func_000ED8E8_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_000ED8F8(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -41,7 +41,7 @@ void func_000ED938(struct Unk_func_000ED938_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_000ED948(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -150,7 +150,9 @@ void Vec_91DA4::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#elif FW_VERSION < 151
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_00091CB4);
 
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_00091DA4);
@@ -170,7 +172,7 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDA80);
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDB70);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDC60);
 
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDD24);
@@ -184,7 +186,7 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000ED460);
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDBD8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 151 && FW_VERSION < 280
 void func_00095320(void) {
     ((void (*)(void))func_000F0E94)();
 }

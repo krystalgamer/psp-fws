@@ -1,10 +1,11 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -mext */
+/* cflags[100,150]: -O2 -mext */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_00106F10(void *buf, s32 size, void *src, s32 z);
 
 extern "C" s32 func_00106A80(u32 *dst, void *src, s32 w, s32 h, s32 stride, s32 cnt) {
@@ -42,6 +43,7 @@ static inline u32 ReadLE32(const u8 *p, int i) {
     u32 lo = (p[i + 1] << 8) | p[i];
     return (p[i + 3] << 24) | ((p[i + 2] << 16) | lo);
 }
+
 
 /* 4bpp PNG rows straight into a swizzled texture; w, size and src are reused as locals */
 extern "C" s32 func_00106BD8(u32 *dst, u8 *src, s32 w, s32 h) {
