@@ -28,3 +28,4 @@ _ZN14Class_00024FA87CleanupEv = func_00005100;
 PRX_ZERO_W = 0;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98;
 _ZN9Self13D8C11SetDateTimeE4Quadi = func_00024004;
+_ZN12Arr_0001362C5eraseE10PhJobVecItS0_ = func_00012A88;

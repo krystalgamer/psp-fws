@@ -43,3 +43,5 @@ _ZN10PhOwnedMapD1Ev = func_000206AC;
 _ZN8PhIntMapC2ERK6VAlloc = func_0002CC40;
 func_0001FD28 = _ZN14Class_000250D08LoadExifEv;
 func_0002010C = _ZN14Class_000250D07GetPairEv;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98;
+_ZN12Arr_0001362C5eraseE10PhJobVecItS0_ = func_00012A88;
