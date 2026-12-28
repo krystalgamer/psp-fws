@@ -4603,12 +4603,60 @@ void func_00028FA0(struct mbuf *m) {
     func_00029C28(m, 0);
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION <= 152
 #include "pspnet_inet_pppoe.h"
+
+void func_00028FBC(struct mbuf *m) {
+    u8 *p;
+    u16 session;
+    u16 len;
+    struct pppoe_softc *sc;
+
+    sceNetMAdj(m, 14);
+    if (m->m_pkthdr.len < 7) {
+        goto drop;
+    }
+    if (m->m_len < 6) {
+        m = sceNetMPullup(m, 6);
+        if (m == NULL) {
+            return;
+        }
+    }
+    p = (u8 *)m->m_data;
+    {
+        u8 ver = *p++;
+        if (ver != 0x11) {
+            goto drop;
+        }
+    }
+    {
+        u8 code = *p++;
+        if (code != 0) {
+            goto drop;
+        }
+    }
+    session = (p[0] << 8) | p[1];
+    p += 2;
+    sc = pppoe_find_softc_by_session(session, m->m_pkthdr.rcvif);
+    if (sc == NULL) {
+        goto drop;
+    }
+    len = (p[0] << 8) | p[1];
+    sceNetMAdj(m, 6);
+    if (m->m_pkthdr.len < len) {
+        goto drop;
+    }
+    m->m_pkthdr.rcvif = (struct ifnet *)sc;
+    ((struct ifnet *)sc)->if_data.ifi_ipackets++;
+    func_00024FB0((struct ifnet *)sc, m);
+    return;
+drop:
+    sceNetMFreem(m);
+}
 
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
     switch (cmd) {

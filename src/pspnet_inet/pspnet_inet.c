@@ -776,7 +776,7 @@ void func_00001320(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway, struct sockaddr_in *netmask, s32 flags) {
     struct {
         struct rt_msghdr rtm;
@@ -816,7 +816,16 @@ s32 func_00001334(s32 req, struct sockaddr_in *dst, struct sockaddr_in *gateway,
     }
     l = cp - (u8 *)&msg;
     msg.rtm.rtm_msglen = l;
+#if FW_VERSION >= 151
+    ret = sceNetInetSend(s, &msg, l, 0);
+    if (ret < 0) {
+        ret = 0x80410209;
+    } else {
+        ret = 0;
+    }
+#else
     ret = (sceNetInetSend(s, &msg, l, 0) < 0) ? 0x80410209 : 0;
+#endif
     sceNetInetClose(s);
     return ret;
 }
@@ -1578,7 +1587,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 soreceive(struct socket *so, struct mbuf **paddr, struct uio *uio, struct mbuf **mp0, struct mbuf **controlp, s32 *flagsp) {
     struct mbuf *m, **mp;
     s32 flags, len, error, s, offset;
@@ -1837,7 +1846,7 @@ release:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", soreceive);
 #endif
 
