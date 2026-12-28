@@ -1470,9 +1470,48 @@ INCLUDE_RODATA("nonmatchings/pafmini_020444", D_000D6B28);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003285C);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_020444", File_Save);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00032E48(s32 path, s32 *out);
 
+extern char D_000D6B88[];
+extern "C" s32 func_00032E48(s32 path, s32 *out);
+
+extern char *D_000E15C4;
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" s32 func_00033320(s32 n);
+
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+extern "C" s32 sceKernelDeleteSema(s32);
+
+extern "C" s32 func_00052D18(const char *path, void *buf, s32 size, s32 flags) {
+    if (path == 0 || buf == 0) {
+        return 0;
+    }
+    s32 sz;
+    if (flags & 1) {
+        if (func_00032E48((s32)path, &sz) == 1) {
+            return 0;
+        }
+    }
+    void *fp = ((void *(*)(const char *, const char *))sce_paf_private_fopen)(path, "w");
+    if (fp == 0) {
+        return 0;
+    }
+    sz = sce_paf_private_fwrite(buf, size, 1, fp);
+    if (sz != 1) {
+        sce_paf_private_fclose((s32)fp);
+        return 0;
+    }
+    sce_paf_private_fclose((s32)fp);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_020444", File_Save);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00032E48);
 #endif
 
@@ -1547,6 +1586,7 @@ struct JobNode_JS {
     void *next;
     JobItem_JS item;
 };
+
 extern "C" s32 func_000330E0(s32 argc, T_330E0 **argv) {
     T_330E0 *t = argv[0];
     t->res = t->fn(t->arg, t);
@@ -1574,7 +1614,51 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00033320);
 INCLUDE_RODATA("nonmatchings/pafmini_020444", D_000D6B88);
 
 INCLUDE_RODATA("nonmatchings/pafmini_020444", D_000D6B8C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000333D8(void) {
+    s32 i;
+    void *p;
+    for (i = 0; i < D_000E15C8; i++) {
+        p = (void *)func_00033ADC((M2C_UNK **)(D_000E15C4 + i * 8), 0);
+        if (p != 0) do {
+            u8 *e = (u8 *)((void *(*)(void *))func_00033AC8)(p);
+            s32 a;
+            switch (*(u32 *)(e + 0x18)) {
+            case 0:
+                a = 1;
+                break;
+            case 1:
+            case 3:
+                sceKernelTerminateDeleteThread(*(s32 *)(e + 0x1C));
+                a = 2;
+                break;
+            case 2:
+                a = 0;
+                break;
+            case 4:
+                a = 2;
+                break;
+            default:
+                a = 0;
+                break;
+            }
+            s32 q = *(s32 *)(e + 0x10);
+            s32 w = *(s32 *)(e + 4);
+            (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
+            sce_paf_private_free((void *)func_00033B18(D_000E15C4 + i * 8, 0));
+            p = (void *)func_00033ADC((M2C_UNK **)(D_000E15C4 + i * 8), 0);
+        } while (p != 0);
+    }
+    sce_paf_private_free((void *)D_000E15C4);
+    D_000E15C4 = 0;
+    sceKernelDeleteSema(D_000E15C0);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000333D8);
 #endif
 

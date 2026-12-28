@@ -6131,12 +6131,229 @@ s32 func_00088DC8(paf::PhWidget *arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EF90);
+#endif
 
+#if FW_VERSION == 150
+/* sceFontFindFont: always font 0 */
+
+/* sceFontGetFontInfoByIndexNumber */
+
+/* sceFontOpen */
+
+/* sceFontOpenUserFile */
+
+/* sceFontOpenUserMemory */
+
+/* sceFontClose */
+
+/* sceFontGetFontInfo */
+
+/* sceFontGetCharInfo */
+
+/* sceFontGetShadowInfo */
+
+/* sceFontGetCharImageRect */
+
+/* sceFontGetShadowImageRect */
+
+/* sceFontGetCharGlyphImage */
+
+/* sceFontGetShadowGlyphImage */
+
+/* sceFontGetCharGlyphImage_Clip */
+
+/* sceFontGetShadowGlyphImage_Clip */
+
+/* sceFontPixelToPointH */
+
+/* sceFontPixelToPointV */
+
+/* sceFontPointToPixelH */
+
+/* sceFontPointToPixelV */
+
+/* sceFontSetAltCharacterCode */
+
+/* opens a font and puts it into a free handle */
+
+/* first free handle */
+
+/* releases a font file; the last user closes it */
+
+/* sceFontFlush: frees the glyph buffers of a handle */
+
+/* closes all handles */
+
+/* frees the library */
+
+/* file name of a listed font */
+
+/* finds the open file of a font, or opens it */
+
+/* reads the PGF header */
+
+/* converts the header to the byte order of the CPU */
+#define SWAP(field) func_000A3954(header->bigEndian, &header->field, header->field, sizeof(header->field))
+
+#undef SWAP
+
+/* reads the four metric tables */
+
+/* converts the metric tables to the byte order of the CPU */
+
+/* reads the shadow map, the character map and the glyph pointers */
+
+/* loads the shadow image that follows the current character */
+
+/* loads the metrics and the image of a character, or its shadow */
+
+/* loads the metrics of a character and the image of its shadow */
+
+/* blends a 4 bit glyph */
+
+/* adds an 8 bit glyph to an 8 bit image with sub-pixel x position.
+   Both slips are in the original: the right edge is compared with the height, and the
+   left edge test uses `top` */
+
+/* file offset of the current character, 0 if the font does not have it */
+
+/* clears the current character */
+
+/* reads the bit packed header of a character: size, position, which metrics come from the tables, the
+   packing of the image and the size of the data */
+
+/* reads the header of a shadow image */
+
+/* reads the packed shadow image */
+
+/* reads the packed character and its metrics; `bitPos` is where the image starts */
+
+/* unpacks a run length encoded 4 bit image, by rows (1) or by columns (2) */
+
+/* 26.6 fixed point to float */
+
+/* signed bit field */
+
+/* unsigned bit field, least significant bit first */
+
+/* 1 if data with byte order `bigEndian` has to be swapped */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F2E4);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A15E8);
+/* sceFontFindFont: always font 0 */
+
+/* sceFontGetFontInfoByIndexNumber */
+
+/* sceFontOpen */
+
+/* sceFontOpenUserFile */
+
+/* sceFontOpenUserMemory */
+
+/* sceFontClose */
+
+/* sceFontGetFontInfo */
+
+/* sceFontGetCharInfo */
+
+/* sceFontGetShadowInfo */
+
+/* sceFontGetCharImageRect */
+
+/* sceFontGetShadowImageRect */
+
+/* sceFontGetCharGlyphImage */
+
+/* sceFontGetShadowGlyphImage */
+
+/* sceFontGetCharGlyphImage_Clip */
+
+/* sceFontGetShadowGlyphImage_Clip */
+
+/* sceFontPixelToPointH */
+
+/* sceFontPixelToPointV */
+
+/* sceFontPointToPixelH */
+
+/* sceFontPointToPixelV */
+
+/* sceFontSetAltCharacterCode */
+
+/* opens a font and puts it into a free handle */
+
+/* first free handle */
+
+/* releases a font file; the last user closes it */
+
+/* sceFontFlush: frees the glyph buffers of a handle */
+
+/* closes all handles */
+
+/* frees the library */
+
+/* file name of a listed font */
+
+/* finds the open file of a font, or opens it */
+
+/* reads the PGF header */
+
+/* converts the header to the byte order of the CPU */
+#define SWAP(field) func_000A3954(header->bigEndian, &header->field, header->field, sizeof(header->field))
+
+#undef SWAP
+
+/* reads the four metric tables */
+
+/* converts the metric tables to the byte order of the CPU */
+
+/* reads the shadow map, the character map and the glyph pointers */
+
+/* loads the shadow image that follows the current character */
+
+/* loads the metrics and the image of a character, or its shadow */
+
+/* loads the metrics of a character and the image of its shadow */
+
+/* blends a 4 bit glyph */
+
+/* adds an 8 bit glyph to an 8 bit image with sub-pixel x position.
+   Both slips are in the original: the right edge is compared with the height, and the
+   left edge test uses `top` */
+
+/* file offset of the current character, 0 if the font does not have it */
+
+/* clears the current character */
+
+/* reads the bit packed header of a character: size, position, which metrics come from the tables, the
+   packing of the image and the size of the data */
+
+/* reads the header of a shadow image */
+
+/* reads the packed shadow image */
+
+/* reads the packed character and its metrics; `bitPos` is where the image starts */
+
+/* unpacks a run length encoded 4 bit image, by rows (1) or by columns (2) */
+
+/* 26.6 fixed point to float */
+
+/* signed bit field */
+
+/* unsigned bit field, least significant bit first */
+
+/* 1 if data with byte order `bigEndian` has to be swapped */
+
+s32 func_0009F5BC(FontLib *lib, SceFontStyle *req, s32 *err) {
+    *err = 0;
+    if (lib == NULL) *err = SCE_FONT_ERROR_INVALID_LIBID;
+    else if (req == NULL) *err = SCE_FONT_ERROR_ARG;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1614);
 #endif
@@ -6939,7 +7156,23 @@ extern "C" s32 func_000A380C(u8 bigEndian) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3880);
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A38F4);
+extern "C" s32 func_000A380C(u8);
+
+extern const u32 D_00108000[1];
+
+extern "C" float func_0008A758(float *v);
+
+extern "C" void func_000A38F4(u8 flag, u8 *out, u16 val) {
+    u16 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000A380C(flag)) {
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[0] = b[0];
+        out[1] = val >> 8;
+    }
+}
 #endif
 
 #if FW_VERSION == 282
@@ -7237,9 +7470,61 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000886A4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000886CC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4078);
+#if FW_VERSION == 150
+extern "C" s32 func_000A4078(void) {
+    RegParam_A4078 reg;
+    char cat[0x101];
+    char key[0x101];
+    s32 hReg;
+    s32 hCat;
+    s32 hKey;
+    u32 type;
+    u32 size;
+    s32 val;
 
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_00107E10);
+    reg.namelen = 0;
+    reg.unk2 = 0;
+    reg.unk3 = 0;
+    if (((s32 (*)(RegParam_A4078 *, s32, s32 *)) sceRegOpenRegistry)(&reg, 2, &hReg) != 0) {
+        return 0;
+    }
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_strcpy(cat, D_00107E64);
+    if (((s32 (*)(s32, const char *, s32, s32 *)) sceRegOpenCategory)(hReg, cat, 2, &hCat) != 0) {
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    sce_paf_private_memset(key, 0, sizeof(key));
+    sce_paf_private_strcpy(key, D_00107F84);
+    if (((s32 (*)(s32, const char *, s32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key, &hKey, &type, &size) != 0) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (size > 4) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (__builtin_expect(((s32 (*)(s32, s32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val, size) == 0, 0)) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return val;
+    }
+    ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+    ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4078);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41FC);

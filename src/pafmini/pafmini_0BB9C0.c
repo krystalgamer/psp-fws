@@ -1965,6 +1965,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEE80);
 
 #if FW_VERSION < 282
 /* __truncdfsf2: results too small for a normal float become 0, too large ones infinity */
+
 extern "C" float func_000BEEE0(double x) {
     PafDoubleBits in;
     PafFloatBits out;
@@ -2181,11 +2182,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_ceilf);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EFB84);
+
+extern "C" float func_000BF6B0(float x) {
+    float sum = x + 1.0f;
+    float p = x;
+    float f = 1.0f;
+    for (s32 i = 2; i < 15; i++) {
+        p *= x;
+        f *= (float) i;
+        sum += (1.0f / f) * p;
+    }
+    return sum;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6B0);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6B0);
-
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6FC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_floorf);

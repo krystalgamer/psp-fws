@@ -3227,9 +3227,68 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B708);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B804);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ECFC);
+extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
+extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ED4C);
+#undef THROW
+#undef THROW_ERROR
+
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+
+extern "C" void func_0001F1E0(void);
+
+struct Val_22940;
+extern "C" {
+extern u16 D_000FE574[];
+extern u16 D_000FE590[];
+extern u16 D_000FE59C[];
+extern u16 D_000FE5B0[];
+extern u16 D_000FE5C8[];
+extern u16 D_000FE5E8[];
+extern u16 D_000FE600[];
+extern u16 D_000FE614[];
+extern PSJSAPIEntry D_0010DC6C[];
+extern PSJSAPIEntry D_0010DD3C[];
+extern PSJSAPIEntry D_0010DD6C[];
+extern PSJSAPIEntry D_0010DDAC[];
+extern PSJSAPIEntry D_0010DDF0[];
+extern PSJSAPIEntry D_0010DF20[];
+extern PSJSAPIEntry D_0010DF50[];
+extern PSJSAPIEntry D_0010DFB0[];
+extern PSJSAPIEntry D_0010DFE0[];
+void func_00031D44(PSJSValue *, const PSJSValue &);
+void func_00026E08(const PSJSContext &, PSJSValue &);
+void func_00026464(const PSJSContext &, PSJSValue &);
+void func_00027758(const PSJSContext &, PSJSValue &);
+s32 func_0002B5FC(const PSJSContext &, void *, int, int, PSJSValue *, PSJSValue *);
+s32 func_00022940(void *, void *, s32, s32, Val_22940 *, void *);
+void func_0002D044();
+void func_0002E8A0();
+s32 func_000256DC(const PSJSContext &, void *, s32, s32, PSJSValue *, PSJSValue *);
+int func_00026B9C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_0002621C(const PSJSContext &, const PSJSValue &, int, int, PSJSValue *, PSJSValue &);
+int func_00025ADC(void *, int, int, int, void *, void *);
+int func_00025B78(void *, int, int, int, void *, void *);
+int func_00025C14(void *, int, int, int, void *, void *);
+int func_00025CB0(void *, int, int, int, void *, void *);
+int func_00025D4C(void *, int, int, int, void *, void *);
+int func_00025DE8(void *, int, int, int, void *, void *);
+int func_00025E84(void *, int, int, int, void *, void *);
+}
+
+extern "C" void func_0001ECFC() {
+    s32 *p = (s32 *) operator new(4);
+    *p = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
+    D_0010F1B8 = p;
+}
+
+extern "C" void func_0001ED4C() {
+    s32 *s = D_0010F1B8;
+    if (__builtin_expect(s != 0, 0)) {
+        sceKernelDeleteSema(*s);
+        ::operator delete((void *)(s));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ED90);
 
@@ -3624,10 +3683,46 @@ s32 func_0001F234(void) {
 s32 func_0001F23C(void) {
     return 1;
 }
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_0001F244(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        if (is_nan_val(func_00031A50(argv[0], ctx))) {
+            ret = PSJSValueImpl::NewFromPool(ctx, true);
+        } else {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        }
+        return 1;
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "isNaN()");
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F244);
+#endif
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F304);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0001F304(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
+    if (argc > 0) {
+        PSJSValue num = func_00031A50(argv[0], ctx);
+        PSJSValueImpl *p = *(PSJSValueImpl **)&num;
+        if (p != NULL && *(s32 *)((u8 *)p + 4) == 5) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else if (p != NULL && *(s32 *)((u8 *)p + 4) == 6) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else if (p != NULL && *(s32 *)((u8 *)p + 4) == 7) {
+            ret = PSJSValueImpl::NewFromPool(ctx, false);
+        } else {
+            ret = PSJSValueImpl::NewFromPool(ctx, true);
+        }
+        return 1;
+    }
+    ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "isFinite()");
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F3D4);
 
