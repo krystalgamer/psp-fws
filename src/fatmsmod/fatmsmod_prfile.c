@@ -3636,7 +3636,7 @@ s32 func_00009B3C(u32 cl) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_00009B3C(u32 cl) {
     u32 next;
     s32 hinted = 0;
@@ -3644,7 +3644,15 @@ s32 func_00009B3C(u32 cl) {
 
     while (1) {
         if (func_000086E8(cl, &next) == -1) {
+#if FW_VERSION == 150
             ret = next != 0; ret = -ret;
+#else
+            if (next == 0) {
+                ret = 0;
+            } else {
+                ret = -1;
+            }
+#endif
             break;
         }
         if (func_00008954(cl, 0) == -1) {
@@ -3711,7 +3719,7 @@ s32 func_00009B3C(u32 cl) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
 #endif
 
