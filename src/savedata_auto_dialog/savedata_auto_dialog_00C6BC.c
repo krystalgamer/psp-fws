@@ -293,6 +293,10 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FE90);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FEA0);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
+#endif
+
 #if FW_VERSION < 201
 extern "C" void func_0000CFE4(paf::PhWidget *, struct SdCFE4Obj *);
 #endif
@@ -303,9 +307,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CB64);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC04);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC40);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
 #endif
 
@@ -1196,7 +1198,15 @@ s32 func_0000E870(SdSaveEntry *obj) {
     obj->state = 1;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F314);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E870);
+#endif
+
+#if FW_VERSION < 150
 void func_0000E900(SdSaveEntry *arg0) {
     u8 buf[0x504];
 
@@ -1232,14 +1242,6 @@ clr:
     obj->iconSize = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F314);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E870);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E900);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1282,6 +1284,10 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFD8);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFE0);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EA3C);
+#endif
+
 #if FW_VERSION == 100
 s32 func_0000EB0C(SuStateObj *arg0) {
     s32 r;
@@ -1298,8 +1304,6 @@ s32 func_0000EB0C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EA3C);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F600);
 #endif
 
@@ -1678,15 +1682,15 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020050);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020068);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FA24);
+#endif
+
 #if FW_VERSION == 100
 void func_0000FA24(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, func_0000FEA0, (void *) arg0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FA24);
 #endif
 
 #if FW_VERSION < 150
