@@ -1,12 +1,14 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_000B7554(s32 path, s32 *out);
 extern "C" s32 sce_paf_private_fclose(s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00066D54(const char *path, void *buf, s32 size, s32 flags) {
     if (path == 0 || buf == 0) {
         return 0;
@@ -29,13 +31,15 @@ extern "C" s32 func_00066D54(const char *path, void *buf, s32 size, s32 flags) {
     sce_paf_private_fclose((s32)fp);
     return 1;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern char D_00198728[];
 extern "C" s32 sce_paf_private_fseek(s32, s32, s32);
 extern "C" s32 sce_paf_private_ftell(s32);
 extern "C" s32 sce_paf_private_fclose(s32);
 extern "C" s32 func_000B7554(s32 path, s32 *out);
+
 extern "C" s32 func_000B7554(s32 path, s32 *out) {
     if (path == 0 || out == 0) {
         return 0;
@@ -52,9 +56,6 @@ extern "C" s32 func_000B7554(s32 path, s32 *out) {
     sce_paf_private_fclose(f);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7554);
-#endif
 
 extern "C" s32 func_00066EC8(const char *path, s32 offset, void *buf, s32 size, s32 *outRead) {
     if (path == 0 || buf == 0 || outRead == 0) {
@@ -112,11 +113,11 @@ s32 func_000B77C4(s32 arg0) {
     return var_a1;
 }
 
-#if FW_VERSION == 100
 struct T_B77EC { s32 (*fn)(void *, void *); void *arg; s32 p8, pc, res, p14, state; };
 extern "C" s32 sceKernelExitDeleteThread(s32);
 extern s32 D_001A5238;
 extern "C" s32 func_000B77EC(s32 argc, T_B77EC **argv);
+
 extern "C" s32 func_000B77EC(s32 argc, T_B77EC **argv) {
     T_B77EC *t = argv[0];
     t->res = t->fn(t->arg, t);
@@ -130,9 +131,6 @@ extern "C" s32 func_000B77EC(s32 argc, T_B77EC **argv) {
     sceKernelExitDeleteThread(1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B77EC);
-#endif
 
 extern char *D_001A523C;
 extern char D_0019872C[];
@@ -156,7 +154,9 @@ struct ThOpt_B7878 {
     s32 size;
     s32 attr;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000B7878(s32 queueIdx) {
     s32 ret = 1;
     if (func_000B7EBC(queueIdx) > 0) {
@@ -195,13 +195,21 @@ extern "C" s32 func_000B7878(s32 queueIdx) {
     }
     return ret;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern char *D_001A523C;
 extern s32 D_001A5240;
 extern s32 D_001A5238;
 extern char D_0019872C[];
 extern "C" s32 func_000B7A2C(s32 n);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7878);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_000B7A2C(s32 n) {
     if (n < 0) {
         return 0;
@@ -219,15 +227,15 @@ extern "C" s32 func_000B7A2C(s32 n) {
     D_001A5238 = s;
     return s > 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7A2C);
 #endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_00198728);
 
 INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_0019872C);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern char *D_001A523C;
 extern s32 D_001A5240;
 extern "C" s32 func_000B7878(s32);
@@ -235,6 +243,7 @@ extern "C" void func_000B7C18(s32);
 struct X335 { s32 pad0; s32 a; s32 pad8; s32 padc; s32 b; void (*cb)(s32, s32, X335 *, s32); s32 pad18; s32 kind; };
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
 extern "C" s32 sceKernelDeleteSema(s32);
+
 extern "C" s32 func_000B7AE4(void) {
     s32 i;
     void *p;
@@ -274,11 +283,7 @@ extern "C" s32 func_000B7AE4(void) {
     sceKernelDeleteSema(D_001A5238);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7AE4);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000B7C18(s32 i) {
     u8 *e;
 again:
@@ -293,11 +298,7 @@ again:
     sce_paf_private_free((void *)func_000B8224(D_001A523C + i * 8, 0));
     goto again;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7C18);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000B7CAC(void) {
     s32 i;
     for (i = 0; i < D_001A5240; i++) {
@@ -322,9 +323,6 @@ extern "C" s32 func_000B7CAC(void) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7CAC);
-#endif
 
 struct JobItem_JS {
     void *fn;
@@ -340,6 +338,7 @@ struct JobNode_JS {
     void *next;
     JobItem_JS item;
 };
+
 extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb) {
     void *ret = 0;
     if (!((s32 (*)(s32))func_000B77C4)(id)) return ret;

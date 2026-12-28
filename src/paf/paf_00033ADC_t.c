@@ -1,11 +1,12 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 static inline u32 mk4(u8 b0, u8 b1, u8 b2, u8 b3) {
     return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
 }
@@ -14,10 +15,10 @@ s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
     return func_0004051C(arg0, arg1, 0x400, arg2, 0);
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_000354FC(s32 res, u16 id);
 
 struct Res_3F7F0 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+
 s32 Res_3F7F0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
@@ -46,16 +47,13 @@ fail:
     *outSize = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003F7F0);
-#endif
 
 s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
     return func_0004051C(arg0, arg1, 0x500, arg2, 0);
 }
 
-#if FW_VERSION == 100
 struct Res_3F8E0 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+
 s32 Res_3F8E0::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
@@ -84,11 +82,7 @@ fail:
     *outSize = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003F8E0);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00034250(void *a0, void *a1, u16 *out_type, u8 **out_ptr, u32 *out_size) {
     u8 *buf = 0;
     s32 r = func_0004051C((s32 *)a0, (s32)a1, 0x1000, 0, (s32)&buf);
@@ -104,16 +98,13 @@ extern "C" s32 func_00034250(void *a0, void *a1, u16 *out_type, u8 **out_ptr, u3
     *out_size = 0;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034250);
-#endif
 
 s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
     return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
-#if FW_VERSION == 100
 struct Res_3FA68 { s32 type; s32 Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize); };
+
 s32 Res_3FA68::Method(s32 a1, u16 *outTag, unsigned long *outOff, u32 *outSize) {
     u8 *ptr;
     s32 err = -0x76;
@@ -140,14 +131,11 @@ fail:
     *outSize = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FA68);
-#endif
 
-#if FW_VERSION == 100
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
 
 struct Res_34438 { s32 Method(const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2); };
+
 s32 Res_34438::Method(const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u32 *outSz2) {
     *outOff1 = 0;
     *outOff2 = 0;
@@ -178,9 +166,6 @@ s32 Res_34438::Method(const u8 *node, u32 *outOff1, u32 *outSz1, u32 *outOff2, u
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034438);
-#endif
 
 extern "C" s32 func_000354FC(s32 res, u16 id);
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
@@ -215,7 +200,6 @@ extern "C" s32 func_0003FC88(s32 res, const u8 *node, s32 *outPtr, u32 *outLen) 
     return r;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_0003FD14(s32 res, s32 *out) {
     s32 tbl, child;
     s32 r = PAF_Resource_DOMGetNodeTable(res, 0x800, &tbl);
@@ -233,9 +217,6 @@ L_err:
     *out = 0;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003FD14);
-#endif
 
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 name, s32 out) {
     s32 table;
@@ -271,13 +252,13 @@ s32 func_00034800(s32 res, s32 pos, s32 out) {
     return r;
 }
 
-#if FW_VERSION == 100
 static inline u32 mk32_34880(u8 b0, u8 b1, u8 b2, u8 b3) {
     return ((u32)b3 << 24) | (((u32)b2 << 16) | (((u32)b1 << 8) | (u32)b0));
 }
 static inline u16 mk16_34880(u8 b0, u8 b1) {
     return ((u16)b1 << 8) | (u16)b0;
 }
+
 extern "C" s32 func_00034880(u8 *arg0, u8 *arg1, u32 *out) {
     s32 ret;
     if (arg1 == 0) {
@@ -316,11 +297,7 @@ err:
     *out = 0;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034880);
-#endif
 
-#if FW_VERSION == 100
 struct Res_34954 {
     u8 pad00[0x0C];
     u8 *base0C;
@@ -378,9 +355,6 @@ err:
     *out = NULL;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034954);
-#endif
 
 static inline u16 mk2(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
@@ -391,6 +365,9 @@ static inline u32 mk4_1230(u8 b1, u8 b2, u8 b3, u8 b0) {
 }
 
 extern "C" s32 func_00040670(s32, u16, u8 **);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 PAF_Resource_ResolveRefString(s32 res, const u8 *node, s32 lang, u16 *outType, void **outPtr, long *outLen) {
     s32 r = -0x6B;
     if (node == 0) goto err;
@@ -419,7 +396,15 @@ err:
     *outLen = 0;
     return r;
 }
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 PAF_Resource_ResolveRefString(s32, const u8 *, s32, u16 *, void **, long *);
+
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", PAF_Resource_ResolveRefString);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_00034C1C(s32 res, const u8 *node, u16 *outType, void **outPtr, long *outLen) {
     s32 r = -0x6B;
     if (node == 0) goto err;
@@ -532,7 +517,6 @@ extern "C" s32 func_00035188(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 
     return ret;
 }
 
-#if FW_VERSION == 100
 struct ResObj_3594C;
 struct ResNode_3594C;
 extern "C" s32 func_0003594C(ResObj_3594C *, char *, u8 *, ResNode_3594C **, u32);
@@ -554,7 +538,9 @@ struct Obj4051C {
 
     s32 Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_) {
     void **out_node = (void **)out_node_;
     void **out_data = (void **)out_data_;
@@ -603,11 +589,9 @@ not_found:
     err = -0x69;
     goto fail;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct Node_40670 {
     u16 id00;
     u8 pad02[6];
@@ -615,7 +599,13 @@ struct Node_40670 {
     u8 pad0C[8];
     u32 next14;
 } __attribute__((packed));
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_00040670(s32 res, u16 id, u8 **out) {
     Node_40670 *node;
     s32 r = PAF_Resource_DOMGetNodeTable(res, 0x300, (s32 *)&node);
@@ -648,11 +638,7 @@ extern "C" s32 func_00040670(s32 res, u16 id, u8 **out) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00040670);
-#endif
 
-#if FW_VERSION == 100
 struct ResObj_3594C {
     u8 pad[0xC];
     u8 *base;
@@ -666,6 +652,7 @@ static inline u8 *SectionAt(u8 *base, u32 off) {
     }
     return r;
 }
+
 
 /* address of a section of the resource file; id is a node table (0x300..0x1000) or a data block (0xF001..) */
 /* the odd test below matches the same in any other case; which one had it is not known */
@@ -724,9 +711,6 @@ u8 *ResObj_3594C::GetSection(u16 id) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000354FC);
-#endif
 
 extern "C" u32 func_00040B2C(char *s, u32 m) {
     s32 n = sce_paf_private_strlen(s);
@@ -771,12 +755,13 @@ extern "C" void func_00035744(u8 **o, u32 k, u8 **out2, u32 *out1) {
     *out1 >>= 2;
 }
 
-#if FW_VERSION == 100
 struct ResNode_3594C {
     u32 f00;
     u32 name_off;
 } __attribute__((packed));
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_3594C **out, u32 tag) {
     u32 *htbl;
     u32 hcap;
@@ -817,11 +802,15 @@ extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_359
     }
     return -0x69;
 }
+#endif
 
+#if FW_VERSION < 151
 struct ResEntry_35B2C {
     u32 name_off;
 } __attribute__((packed));
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, ResEntry_35B2C **out) {
     u32 *htbl;
     u32 hcap;
@@ -869,15 +858,20 @@ extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, Res
 not_found:
     return -0x69;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003594C);
-
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct H_35D24 { u32 f00, f04, f08; void *f0C; };
 extern "C" s32 func_00035F3C(void *, u32, u32, void **, u32 *, u32 *, u32 *);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000364B0);
+
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00036710);
+#endif
+
+#if FW_VERSION < 151
 extern "C" s32 func_00035D24(void *a0, u32 a1, u32 a2, void **out_h, u32 *out_sz) {
     s32 err = -999;
     void *v0;
@@ -909,9 +903,6 @@ fail:
     *out_sz = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035D24);
-#endif
 
 extern "C" s32 func_00035DEC(struct PafFile *arg0) {
     void *p = arg0->buf;
@@ -927,8 +918,8 @@ extern "C" s32 func_00035DEC(struct PafFile *arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
 struct Obj35E4C { void *unk0; s32 unk4; void *unk8; Obj35E4C *unkC; };
+
 extern "C" s32 func_00035E4C(Obj35E4C *a0, Obj35E4C **out) {
     s32 r = ((s32 (*)(Obj35E4C *)) func_00041960)(a0);
     if (r != 0) goto L_err;
@@ -945,9 +936,6 @@ L_err:
     *out = 0;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035E4C);
-#endif
 
 extern "C" s32 func_00035EB8(void *p);
 
@@ -971,9 +959,13 @@ s32 func_00041424(struct Unk_func_00041424_0 *arg0) {
     }
     return var_a0;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/paf_00033ADC_t", D_001712D0);
+#endif
 
+#if FW_VERSION < 151
 struct IoStat_35F3C {
     u32 mode;
     u32 attr;
@@ -988,6 +980,9 @@ s32 sceIoGetstat(const char *, void *);
 s64 sceIoLseek(s32, s64, s32);
 int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
 }
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00035F3C(void *path, u32 mode, u32 isCph, void **outBuf, u32 *outSize, u32 *outHandle, u32 *outFileSize) {
     u32 hdr[0x25];
     IoStat_35F3C st;
@@ -1063,7 +1058,13 @@ fail_cph:
     *outHandle = 0;
     return err;
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035F3C);
+#endif
+
+#if FW_VERSION < 151
 s32 func_00041960(s32 arg0) {
     return 0;
 }
@@ -1095,6 +1096,9 @@ extern "C" s64 sceIoLseek(s32, s64, s32);
 static inline u16 mk2_41A04(u8 b0, u8 b1) {
     return (b1 << 8) | b0;
 }
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00041A04(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
@@ -1135,9 +1139,17 @@ fail:
     *outSize = 0;
     return err;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 func_0003651C(Res_41A04 *, s32, void **, u16 *, void **, u32 *, void **, u32 *);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00041A04);
+#endif
+
+#if FW_VERSION < 151
 s32 Res_41A04::Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
@@ -1149,7 +1161,9 @@ s32 Res_41A04::Read2(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003651C(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize, void **outClut, u32 *outClutSize) {
     s32 err;
     if (res->type != 1) {
@@ -1194,9 +1208,17 @@ fail:
     *outClutSize = 0;
     return err;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 func_00036828(Res_41A04 *, s32, void **, u16 *, void **, u32 *);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0003651C);
+#endif
+
+#if FW_VERSION < 151
 s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
@@ -1208,7 +1230,9 @@ s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00036828(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
