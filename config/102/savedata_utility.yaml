@@ -67,6 +67,8 @@ segments:
       - [0xCD68, c, savedata_utility_013D18]
       - [0xF198, c, savedata_utility_015C1C]
       - [0xFD6C, c, savedata_utility_0F298]
+      - [0x10438, c, savedata_utility_00F968]
+      - [0x104D8, asm, savedata_utility_102_after_savedata_utility_00F968]
       - [0x105C0, c, savedata_utility_016E94]
       - [0x1070C, c, savedata_utility_017068]
       - [0x10AB8, c, savedata_utility_00FFB8]
