@@ -63,11 +63,31 @@ Class_00064BB8::~Class_00064BB8() {
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
+    func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022C60);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022D80);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D2Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D1Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D0Ev);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000230E8(s32 arg0) {
     D_0004E51C = arg0;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_000230F4(s32 arg0) {
 
 }
@@ -300,7 +320,6 @@ s32 func_0002346C(MsvWorkerC *arg0) {
 }
 
 // symbol: func_000234B0
-
 s32 MsvQueOwner_18700::Post_000234B0(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
@@ -313,7 +332,6 @@ s32 MsvQueOwner_18700::Post_000234B0(s32 a1, s32 a2, s32 a3) {
 }
 
 // symbol: func_000234EC
-
 s32 MsvQueOwner_18700::Post_000234EC(s32 a1) {
     CMsg msg;
 
@@ -415,7 +433,9 @@ extern "C" s32 func_000247F4(u8 *queue, s32 item);
 extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
 /* decode one access unit into a frame and queue it */
+#endif
 
+#if FW_VERSION == 103
 void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
     func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
@@ -431,7 +451,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D1Ev);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000252A0_h);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_000230F4(s32 arg0) {
 
 }

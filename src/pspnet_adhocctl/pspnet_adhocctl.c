@@ -2438,7 +2438,7 @@ int func_000023D8(SceSize args, void *argp)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_000028B0(SceUID *evfId) {
     u32 event;
     u32 unk4;

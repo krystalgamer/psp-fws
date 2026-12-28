@@ -742,6 +742,8 @@ static inline void OskSelectCandidate(OskSub *s, s32 n) {
 
 
 
+
+
 /* a key press in the input field, by D_0000F144 state (unk454); returns whether the key was used */
 s32 func_0000664C(OskEdit *o, s32 key) {
     s32 ret = 0;
@@ -1440,7 +1442,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000094E0);
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008990);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 152
 s32 func_00007C94(OskEdit *o, const void *src)
 {
     s32 pos;
@@ -1493,7 +1495,7 @@ s32 func_00007C94(OskEdit *o, const void *src)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007C94);
 #endif
 
@@ -1581,7 +1583,9 @@ void func_0000AB98(OskEdit *o)
         sce_paf_private_printf(D_0000CAC4, 0);
     }
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00008164(OskEdit *o)
 {
     if (o->view == 0) {
@@ -1620,7 +1624,7 @@ void func_00008164(OskEdit *o)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008164);
 #endif
 
