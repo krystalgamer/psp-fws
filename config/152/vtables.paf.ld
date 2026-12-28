@@ -413,3 +413,6 @@ func_000F94B4 = func_0010E25C;
 func_00119B58 = _ZN7Mat4Ops9DivAssignEf;
 func_0011A00C = _ZNK11Mat4_11A00C7InverseEv;
 func_00121858 = _ZN11AtokCli_1007SendStrEPc;
+func_000F0EE4 = _ZN3paf6PhSpin16GetSpinStyleBoolEiPb;
+func_000F4D44 = func_00107CE8;
+func_000F4DD8 = func_00107D7C;

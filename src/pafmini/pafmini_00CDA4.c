@@ -1,11 +1,12 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Str_CDA4 {
     char *buf;
     s32 len;
@@ -226,7 +227,9 @@ PafRbNode *func_0000D140(PafRbNode **root) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION == 100
 PafRbNode *func_0000D178(PafRbNode **root) {
     PafRbNode *node = *root;
     PafRbNode *res = NULL;
@@ -246,7 +249,9 @@ PafRbNode *func_0000D178(PafRbNode **root) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION < 201
 PafRbNode *func_0000D1B0(PafRbNode **root) {
     PafRbNode *node = *root;
     PafRbNode *res = NULL;
