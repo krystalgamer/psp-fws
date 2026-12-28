@@ -68,6 +68,10 @@ STATIC_D_GLOBAL_RE = re.compile(
     r"^[ \t]*(?!extern\b|typedef\b)(?:static\s+)?(?:const\s+)?[A-Za-z_][\w:<>]*\s+\*?\s*D_[0-9A-Fa-f]{6,8}(?:\s*\[[^\]]*\])?(?:\s*=\s*[^;\n]*)?\s*;\s*\n?",
     re.M,
 )
+INCLUDE_RODATA_RE = re.compile(
+    r"^[ \t]*INCLUDE_RODATA\s*\([^)]*\)\s*;\s*\n?",
+    re.M,
+)
 ONELINE_FUNC_RE = re.compile(
     r"^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(~?\w+|operator[^\s(\w][^\s(]*)\([^;{}]*\)\s*(?:const\s*)?(?::\s*[^;{}]*)?\{[^\n{}]*\}[ \t]*\n",
     re.M,
@@ -87,6 +91,9 @@ def split_other_vthdr_and_oneline(ents):
         for m in VTHDR_LINE_RE.finditer(text):
             spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
         for m in STATIC_D_GLOBAL_RE.finditer(text):
+            if not any(s <= m.start() < en for s, en, *_ in spans):
+                spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
+        for m in INCLUDE_RODATA_RE.finditer(text):
             if not any(s <= m.start() < en for s, en, *_ in spans):
                 spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
         for m in ONELINE_FUNC_RE.finditer(text):
