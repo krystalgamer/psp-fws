@@ -2325,7 +2325,7 @@ void callout_shutdown(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 void _sce_pspnet_callout_reset_usec(struct callout *c, u32 usec, void (*func)(void *), void *arg) {
     s32 s;
 
@@ -2348,7 +2348,7 @@ void _sce_pspnet_callout_reset_usec(struct callout *c, u32 usec, void (*func)(vo
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_callout_reset_usec);
 #endif
 
@@ -4856,7 +4856,7 @@ struct SceNetIfDataFull {
 };
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
     struct ifnet *ifp;
     struct ifreq *ifr = data;
@@ -5009,7 +5009,7 @@ s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet", func_000064CC);
 #endif
 
