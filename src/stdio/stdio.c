@@ -244,7 +244,79 @@ INCLUDE_ASM("nonmatchings/stdio", fdputc);
 INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 330
+#if FW_VERSION == 150 || FW_VERSION == 152
+static inline s32 fdgetc_inlined(s32 fd) {
+    u8 ch;
+#if FW_VERSION == 150
+    if (D_000012D0 != 0)
+#else
+    if (D_00001290 != 0)
+#endif
+        return (sceIoRead(D_00001560, &ch, 1) == 1) ? ch : -1;
+    return (sceKernelDebugRead(fd, &ch, 1) == 1) ? ch : -1;
+}
+
+char *fdgets(char *s, s32 fd) {
+    static const char fmt[] = "putc.c:%s:c 0x%x\n";
+    static const char name[] = "fdgets";
+    char *p = s;
+    s32 c;
+
+    for (;;) {
+        c = (s8)fdgetc_inlined(fd);
+        switch (c) {
+        case 0x16:
+            c = (s8)fdgetc_inlined(fd);
+            if (p < s + 0x7D) {
+                *p++ = c;
+                if (sceKernelDebugEcho())
+                    fdputc(c, fd != 0 ? fd : 1);
+            } else {
+                if (sceKernelDebugEcho())
+                    fdputc(7, fd != 0 ? fd : 1);
+            }
+            break;
+        case -1:
+            if (s == p) {
+                *p = '\0';
+                return NULL;
+            }
+            /* fall through */
+        case '\n':
+        case '\r':
+            if (sceKernelDebugEcho())
+                fdputc('\n', fd != 0 ? fd : 1);
+            *p = '\0';
+            return s;
+        case '\b':
+        case 0x7F:
+            if (s < p) {
+                p--;
+                if (sceKernelDebugEcho()) {
+                    fdputc('\b', fd != 0 ? fd : 1);
+                    fdputc(' ', fd != 0 ? fd : 1);
+                    fdputc('\b', fd != 0 ? fd : 1);
+                }
+            }
+            break;
+        case '\t':
+            c = ' ';
+            /* fall through */
+        default:
+            if ((look_ctype_table(c) & 0x97) && p < s + 0x7D) {
+                Kprintf(fmt, name, c);
+                *p++ = c;
+                if (sceKernelDebugEcho())
+                    fdputc(c, fd != 0 ? fd : 1);
+            } else {
+                if (sceKernelDebugEcho())
+                    fdputc(7, fd != 0 ? fd : 1);
+            }
+            break;
+        }
+    }
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdgets);
 #endif
 
@@ -259,11 +331,7 @@ s32 fdputs(const char *s, s32 fd) {
     s32 c;
 
     if (s == NULL)
-#if FW_VERSION < 150
         s = "<NULL>";
-#else
-        s = D_00000F8C;
-#endif
     while ((c = *s++) != '\0')
         fdputc(c, fd);
     return 0;
@@ -291,7 +359,7 @@ s32 puts(const char *s) {
     s32 c;
 
     if (s == NULL)
-        s = D_00000F8C;
+        s = "<NULL>";
     while ((c = *s++) != '\0')
         fdputc(c, 1);
     return 0;
@@ -457,10 +525,6 @@ INCLUDE_ASM("nonmatchings/stdio", func_00000B0C);
 INCLUDE_RODATA("nonmatchings/stdio", D_00001518);
 
 INCLUDE_RODATA("nonmatchings/stdio", D_0000152C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 #endif
 
 #if FW_VERSION < 150

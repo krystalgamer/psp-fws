@@ -939,18 +939,27 @@ public:
 class Class_00043FD0 : public Class_00044140 {
 public:
 #if FW_VERSION < 201
-#if FW_VERSION == 103
-    u8 pad8[0x10];
+#if FW_VERSION >= 150
+    u8 padC[0x8];
+    CMsgQue que;
+    u8 pad38[4];
+#elif FW_VERSION == 103
+    u8 pad8[0xC];
+    CMsgQue que;
+    u8 pad38[4];
 #else
     u8 pad8[0xC];
-#endif
     CMsgQue que;
+#endif
 #endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
 #if FW_VERSION < 201
     virtual void v0();
 #endif
     virtual ~Class_00043FD0();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v3_103();
+#endif
 #if FW_VERSION < 201
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 #endif
