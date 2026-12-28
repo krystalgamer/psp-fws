@@ -1297,7 +1297,7 @@ void func_0000973C(s32 result, paf::PhXmList *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000973C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000098E0(paf::PhWidget *w)
 {
     if (D_000152D0.result == 2) {
@@ -1320,7 +1320,7 @@ void func_000098E0(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000098E0);
 #endif
 
