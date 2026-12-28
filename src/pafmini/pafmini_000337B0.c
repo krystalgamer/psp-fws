@@ -3,7 +3,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 *D_000E15C4;
 extern "C" s32 func_000337B0(s32 idx) {
     s32 r = -1;

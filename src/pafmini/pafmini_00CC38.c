@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -50,7 +53,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1930);
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
 
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000FD9F8[40] = "unknown animation function type. - %d\n";
 
 extern "C" s32 func_0000CCDC(u32 arg0) {
@@ -549,7 +552,7 @@ void *paf::Module::GetInterface(int id) const {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZNK3paf6Module12GetInterfaceEi);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
 void func_0000DC68(u32 a, u32 b) {
     char t[16];

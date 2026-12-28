@@ -17,7 +17,7 @@ void func_0006598C(struct Unk_func_0006598C_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_0006599C { void *p; s32 n; };
 extern "C" void func_0006599C(S_0006599C *t);
 
@@ -44,7 +44,7 @@ void func_000659DC(struct Unk_func_000659DC_0 *arg0) {
 #endif
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_000659EC { void *p; s32 n; };
 extern "C" void func_000659EC(S_000659EC *t);
 

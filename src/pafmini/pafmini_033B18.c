@@ -161,7 +161,7 @@ void paf::DateTime::SetDateTimeFormat(wchar_t const* cxxp1) {
     func_000340C4((s32) &D_000E15E4, arg0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00033FE0(s32 initialize_p, s32 priority) {
     s32 unused[4];
     if (priority == 0xFFFF && initialize_p == 1) {

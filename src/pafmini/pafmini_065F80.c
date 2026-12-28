@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -517,7 +520,7 @@ void Obj_66EB4::Update() {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066EB4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 paf::PhWidget *paf::PhScene::GetCamera(int i) const {
     if (i < *(s32 *) ((u8 *) this + 0x554)) {
         if (i >= 0) {
@@ -594,7 +597,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000670A8);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067120);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000671BC(void *arg0, s32 arg1) {
     func_00067430((char *) arg0 + 0x550, &arg1);
 }
@@ -647,7 +650,7 @@ extern "C" s32 func_0007E9F8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Ev67230 { u32 f0; u16 f4; u16 f6; u8 f8; };
 extern "C" s32 func_00067230(void *a0, Ev67230 *a1);
 
@@ -709,7 +712,7 @@ extern "C" void func_00067304(S_00067304 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067304);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct V_7344 { void **d; int n; int cap; };
 struct It_7344 { void **p; It_7344(void **q) : p(q) {} It_7344(const It_7344 &o) : p(o.p) {}
     int operator-(const It_7344 &o) const { return p - o.p; }
@@ -756,7 +759,7 @@ void V_7430::Fn_00067430(E_7430 *x) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000674A4(V_000674A4 *a, int n) {
     typedef void *T;
     if (a->d == 0) {

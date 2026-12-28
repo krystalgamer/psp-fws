@@ -124,7 +124,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078880);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A_00078894 { char pad[0x1C]; void *q; };
 extern "C" int func_00078894(A_00078894 *t);
 
