@@ -91,7 +91,3 @@ s32 func_00010374(s32 arg0) {
     return ((Vec12 *) (arg0 + 0x20))->back().unk0;
 }
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0101F8", func_00010398);
-#endif

@@ -2021,6 +2021,4 @@ Class_000201C8::~Class_000201C8() {
 Class_000201C8::~Class_000201C8() {
     func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_000101B4);
 #endif
