@@ -288,7 +288,11 @@ s32 module_start(void);
 s32 module_stop(void);
 s32 pmp_keepalive_handler(SceNetAdhocMatchingPeer *arg0);
 s32 sceKernelCancelAlarm(u32);
+#if FW_VERSION >= 151
+void sceKernelCpuResumeIntr(s32);
+#else
 s32 sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteMbx(u32);

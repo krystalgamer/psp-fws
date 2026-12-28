@@ -728,7 +728,7 @@ typedef struct AmMbxMsg {
     u32 flags;
 } AmMbxMsg;
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 s32 func_00000DBC(u32 arglen, void *argp)
 {
     AmCtxEv *ctx = *(AmCtxEv **)argp;
@@ -1943,7 +1943,49 @@ void func_000023A8(void *ctx, void *e)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+typedef struct AmPeer23D8 {
+    struct AmPeer23D8 *next;
+    s32 state;
+    u8 pad8[0x14];
+    void *rxBuf;
+    s32 optLen;
+    void *optBuf;
+} AmPeer23D8;
+
+void func_000023D8(u8 *ctx) {
+    AmPeer23D8 *p = *(AmPeer23D8 **)(ctx + 0x6C);
+    while (p != NULL) {
+        AmPeer23D8 *next;
+        switch (p->state) {
+        case 3:
+        case 4:
+            if (p->optLen > 0) {
+                void *opt = p->optBuf;
+                sceKernelFreeVpl(D_00003DB0, opt);
+            }
+            /* fallthrough */
+        case 5:
+            func_00002204(p);
+            break;
+        case 0:
+        case 1:
+        case 2:
+            break;
+        }
+        if (p->rxBuf != NULL) {
+            sceKernelFreeVpl(D_00003DB0, p->rxBuf);
+        }
+        next = p->next;
+        sceKernelFreeVpl(D_00003DB0, p);
+        p = next;
+    }
+    *(void **)(ctx + 0x6C) = NULL;
+    func_00001D40(ctx);
+}
+#endif
+
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000023D8);
 #endif
 
@@ -2865,7 +2907,76 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+typedef struct {
+    u32 size;
+    char name[32];
+    u32 attr;
+    s32 poolSize;
+    s32 freeSize;
+    s32 numWaitThreads;
+} AmVplInfo152;
+typedef struct { u8 b[6]; } AmMac152;
+typedef struct AmNode152 {
+    struct AmNode152 *next;
+    s32 state;
+    AmMac152 mac;
+    u8 padE[0x12];
+    s32 optLen;
+    void *optBuf;
+    u8 pad28[0x30];
+    s32 unk58;
+} AmNode152;
+s32 sceKernelTryAllocateVpl(s32, s32, void *);
+s32 sceKernelReferVplStatus(s32, void *);
+
+AmNode152 *func_00002A74(u8 *ctx, AmMac152 *mac) {
+    AmVplInfo152 info;
+    AmNode152 *node;
+    AmNode152 *p;
+    s32 used;
+
+    if (sceKernelTryAllocateVpl(D_00003DB0, 0x5C, &node) < 0)
+        goto fail;
+    info.size = 0x34;
+    if (sceKernelReferVplStatus(D_00003DB0, &info) == 0) {
+        used = info.poolSize - info.freeSize;
+        if (D_00003404 < used)
+            D_00003404 = used;
+    }
+    p = node;
+    if (p == NULL)
+        goto fail;
+    memset(p, 0, 0x5C);
+    {
+        s32 old = p->state;
+        s32 newState = 1;
+        if (old != newState) {
+            if ((u32)(old - 3) < 2 && p->optLen > 0) {
+                void *opt = p->optBuf;
+                sceKernelFreeVpl(D_00003DB0, opt);
+                p->optLen = 0;
+                p->optBuf = NULL;
+            }
+            if (p->state == 5 || newState == 5) {
+                p->state = newState;
+                func_00002480(ctx);
+            } else {
+                p->state = newState;
+            }
+        }
+    }
+    p->mac = *mac;
+    p->next = *(AmNode152 **)(ctx + 0x6C);
+    p->unk58 = *(s32 *)(ctx + 0x3C);
+    *(AmNode152 **)(ctx + 0x6C) = p;
+    return p;
+fail:
+    return NULL;
+}
+#endif
+
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A74);
 #endif
 
