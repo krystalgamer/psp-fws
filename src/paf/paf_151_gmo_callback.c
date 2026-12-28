@@ -1,3 +1,4 @@
+/* compiler[151]: 1.5.1 */
 /* compiler[151]: 1.6.1 */
 /* cflags[151]: -O2 */
 /* SDK gmo_callback.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_callback.c */
@@ -57,15 +58,23 @@ void func_00151E44( void *addr )
  if ( addr != 0 ) D_001A4C10( addr ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151E6C);
+extern const char D_001A1E54[];
+SceGimPicture *func_00151E6C( const char *filename )
+{
+ if ( D_001D7790 == 0 ) return 0 ;
+ if ( filename == 0 ) filename = D_001A1E54 ;
+ return D_001D7790( filename ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151EA8);
+void func_00151EA8( const char *filename, SceGimPicture *picture )
+{
+ if ( D_001D7794 == 0 ) return ;
+ if ( filename == 0 ) filename = D_001A1E54 ;
+ D_001D7794( filename, picture ) ;
+}
 
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E54);
-
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E60);
-
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E70);
-
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E80);
 #endif
