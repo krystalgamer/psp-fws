@@ -623,7 +623,7 @@ s32 func_00008F18(SuEntryTable *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 void func_00008F58(SuEntryTable *obj, s32 idx)
 {
     u8 *e;
@@ -644,10 +644,6 @@ void func_00008F58(SuEntryTable *obj, s32 idx)
 clr:
     sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008F58);
 #endif
 
 #if FW_VERSION < 150
@@ -772,11 +768,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000AB64);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000AC58);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000AE40);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009288);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     u8 buf[0x30];
     s32 r;
@@ -1006,7 +1000,19 @@ SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
     }
     return &t->items[i];
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000966C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009688);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000098BC);
+#endif
+
+#if FW_VERSION < 250
 s32 func_000098EC(SuEntryTable *obj, s32 i) {
     char buf[0x20];
     s32 x = obj->count;
@@ -1022,21 +1028,7 @@ s32 func_000098EC(SuEntryTable *obj, s32 i) {
     obj->count = obj->count - 1;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000966C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009688);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000098BC);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000098EC);
-#endif
-
-#if FW_VERSION < 250
 s32 func_0000998C(s32 arg0) {
     return func_000138D0(arg0) != 0;
 }
