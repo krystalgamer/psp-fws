@@ -53,12 +53,15 @@ typedef struct SceHttpReqObj {
     s32 unkDC;
     u8 padE0[0xA8];
     SceHttpReqSub *sub;
+    SceHttpReqSub *sub2;
 } SceHttpReqObj;
 
 typedef struct SceHttpGlobal {
     s32 inited;
     s32 unk4;
     u32 maxMem;
+    u32 curMem;
+    struct SceHttpCacheEntry *head;
 } SceHttpGlobal;
 
 

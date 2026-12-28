@@ -7661,23 +7661,30 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B46C);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000584C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_00005CAC(SceHttpReqObj *obj) {
     s32 ret;
 
     if (obj->unkDC != 0) {
+#if FW_VERSION == 152
+        SceHttpReqSub *sub;
+        if (obj->sub2 != NULL) {
+            sub = obj->sub2;
+        } else {
+            sub = obj->sub;
+        }
+        ret = func_000092D4(obj->unk84, obj->unk3C,
+                            sub->unk34, obj->unk78);
+#else
         ret = func_000092D4(obj->unk84, obj->unk3C,
                             obj->sub->unk34, obj->unk78);
+#endif
         if (ret == 0x80431022)
             func_00009A38();
         func_0000BF98((SceHttpReq *)obj);
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libhttp", func_00005CAC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7730,7 +7737,32 @@ void func_00006388(void *ptr) {
 INCLUDE_ASM("nonmatchings/libhttp", func_00006388);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int sceHttpSetMallocFunction(SceHttpMallocFunction malloc_func, SceHttpFreeFunction free_func, SceHttpReallocFunction reallc_func) {
+    int ret = 0;
+
+    if (malloc_func == NULL || free_func == NULL || reallc_func == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (D_0000F1B8 > 0) {
+        ret = 0x80431021;
+        goto end;
+    }
+    if (D_0000F1B4 != 0) {
+        ret = sceKernelDeleteVpl(D_0000F1B4);
+        if (ret < 0) {
+            goto end;
+        }
+        D_0000F1B4 = 0;
+    }
+    D_0000F1A8.free_func = (SceHttpFreeFunction100)free_func;
+    D_0000F1A8.malloc_func = (SceHttpMallocFunction100)malloc_func;
+    D_0000F1A8.realloc_func = (SceHttpReallocFunction100)reallc_func;
+end:
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetMallocFunction);
 #endif
 
@@ -9143,7 +9175,40 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000F2CC);
 INCLUDE_ASM("nonmatchings/libhttp", func_00009300);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int func_00009638(int target_id, SceHttpReq **dst) {
+    SceHttpReq *p = &D_0000F200;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = func_0000CD48();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            *dst = p;
+            p->reference_counter++;
+            ret = 0;
+            break;
+        }
+        if (p->id > target_id) {
+            *dst = NULL;
+            ret = 0x80431100;
+            break;
+        }
+        p = p->next;
+    }
+    func_0000CD64(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_00009638);
 #endif
 
@@ -9202,7 +9267,17 @@ void func_000098F0(void) {
 INCLUDE_ASM("nonmatchings/libhttp", func_000098F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000099C8(int, int, const unsigned char *, int, int, SceULong64, int, int, int);
+
+int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length) {
+    int ret = 0x80431001;
+    if (HTTP_STATE() == 1) {
+        ret = func_000099C8(connection_id, method, path, 0, 0, content_length, 0, 0, 0);
+    }
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000992C);
 #endif
 
@@ -9278,7 +9353,40 @@ int func_0000A4C0(SceHttpConn *new_connection) {
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A4C0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int func_0000A584(int target_id, SceHttpConn **dst) {
+    SceHttpConn *p = &D_0000F3A8;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = func_0000CD48();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            *dst = p;
+            p->reference_counter++;
+            ret = 0;
+            break;
+        }
+        if (p->id > target_id) {
+            *dst = NULL;
+            ret = 0x80431100;
+            break;
+        }
+        p = p->next;
+    }
+    func_0000CD64(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A584);
 #endif
 
@@ -9390,7 +9498,41 @@ void func_0000AAAC(SceHttpConnObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int func_0000AB3C(int target_id, SceHttpTmpl **dst) {
+    SceHttpTmpl *p = &D_0000F50C;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = func_0000CD48();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            *dst = p;
+            p->reference_counter++;
+            ret = 0;
+            break;
+        }
+        if (p->id > target_id) {
+            *dst = NULL;
+            ret = 0x80431100;
+            break;
+        }
+        p = p->next;
+    }
+    func_0000CD64(intr);
+    if (p == NULL) {
+        *dst = NULL;
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000AB3C);
 #endif
 
@@ -9501,7 +9643,17 @@ SceUInt64 _HttpAtoi64(const char *str) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0000B4AC(char *str, const SceUInt64 val) {
+    if (val == 0) {
+        strcpy(str, "0");
+    } else if (val != 0) {
+        __HttpI64toa(&str, val / 10);
+        *str = val % 10 + '0';
+        str++;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B4AC);
 #endif
 
@@ -9987,7 +10139,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00013E4C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000EE28);
+#endif
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BF98);
 
