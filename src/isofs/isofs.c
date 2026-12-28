@@ -4794,7 +4794,48 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 isofs_umount(SceIoIob *iob) {
+    IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
+    IsofsMgr *mgr;
+    s32 ret;
+    s32 intr;
+
+#if FW_VERSION == 152
+    isofsAssert(iob != NULL, D_00006200, "isofs_umount", 0x4DE);
+    isofsAssert(unit != NULL, D_00006200, "isofs_umount", 0x4DF);
+#else
+    isofsAssert(iob != NULL, D_00006200, "isofs_umount", 0x4E0);
+    isofsAssert(unit != NULL, D_00006200, "isofs_umount", 0x4E1);
+#endif
+    if (iob == NULL) {
+        return 0x80010016;
+    }
+    mgr = &g_isofsMgr;
+    ret = sceKernelWaitSema(mgr->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ret = func_00007FF0();
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        goto end;
+    }
+    ret = func_00000494(unit, mgr->maxFiles);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        goto end;
+    }
+    ret = isofs_release_blkdev(unit->blkDev, unit->unitNum);
+    sceKernelCpuResumeIntr(intr);
+end:
+    sceKernelSignalSema(mgr->semaId, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_umount);
 #endif
 
