@@ -10386,7 +10386,9 @@ struct Obj_BA36C {
     u8 pad1[3];
     struct Own_BA36C *owner;
 };
+#ifndef PAF_LIBFONT_OWN
 s32 func_000BA36C(struct Obj_BA36C *arg0);
+#endif
 #if FW_VERSION == 100
 u8 *func_000BB08C(struct PafFontMgr *arg0);
 #endif

@@ -97,7 +97,23 @@ extern "C" {
 extern const char *D_0000AF78[];
 extern RegKeyDef D_0000B008[][20];
 int sceRegCreateKey(u32 cat, const char *name, int type, u32 size);
+#if FW_VERSION < 150
 int vshRegSysconfInitRegistry(void);
+#else
+int sce_paf_private_strcmp(const char *, const char *);
+extern char D_0000A484[];
+extern char D_0000A7A4[];
+extern char D_0000A7B4[];
+extern char D_0000A7CC[];
+extern char D_0000A834[];
+extern char D_0000A510[];
+extern char D_0000A8E0[];
+extern char D_0000A8EC[];
+extern char D_0000A904[];
+extern char D_0000A918[];
+extern char D_0000A928[];
+int vshRegSysconfInitRegistry(int region, void *buttonAssign);
+#endif
 }
 #endif
 
@@ -532,9 +548,398 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfInitRegistry);
+int vshRegSysconfInitRegistry(int region, void *buttonAssign) {
+    SceRegParam reg;
+    u32 h;
+    u32 cat;
+    void *val;
+    s32 r;
+    s32 i;
+    s32 j;
 
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfUpdateRegistry);
+    sce_paf_private_memset(&reg, 0, sizeof(SceRegParam));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_0000AB54);
+    reg.namelen = sce_paf_private_strlen(D_0000AB54);
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 1, &h);
+    if (r != 0) {
+        return r;
+    }
+    for (i = 0; D_0000AF78[i] != NULL; i++) {
+        r = sceRegOpenCategory(h, D_0000AF78[i], 1, &cat);
+        if (r != 0) {
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        for (j = 0; D_0000B008[i][j].name != NULL; j++) {
+            const char *name = D_0000B008[i][j].name;
+            s32 type = D_0000B008[i][j].type;
+            s32 size = D_0000B008[i][j].size;
+            val = D_0000B008[i][j].defval;
+
+            if (sce_paf_private_strcmp(D_0000AF78[i], D_0000A76C) == 0 &&
+                sce_paf_private_strcmp(name, D_0000B580) == 0) {
+                val = buttonAssign;
+            }
+            if (sce_paf_private_strcmp(D_0000AF78[i], D_0000A484) == 0) {
+                if (sce_paf_private_strcmp(name, D_0000A7A4) == 0 ||
+                    sce_paf_private_strcmp(name, D_0000A7CC) == 0) {
+                    switch (region) {
+                    case 3:
+                        val = (void *)D_0000A7B4;
+                        break;
+                    case 4:
+                    case 5:
+                    case 7:
+                    case 9:
+                    case 10:
+                    case 12:
+                        val = (void *)"en";
+                        break;
+                    case 6:
+                        val = (void *)"ko";
+                        break;
+                    case 8:
+                        val = (void *)"es";
+                        break;
+                    case 11:
+                    case 13:
+                        val = (void *)"zh";
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                        val = (void *)"en";
+                        break;
+                    }
+                }
+            } else if (sce_paf_private_strcmp(D_0000AF78[i], D_0000A4B4) == 0) {
+                if (sce_paf_private_strcmp(name, D_0000A834) == 0) {
+                    switch (region) {
+                    case 0:
+                    case 1:
+                    case 2:
+                        val = (void *)1;
+                        break;
+                    case 3:
+                        val = (void *)0;
+                        break;
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        val = (void *)1;
+                        break;
+                    case 8:
+                        val = (void *)3;
+                        break;
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                        val = (void *)1;
+                        break;
+                    }
+                } else if (sce_paf_private_strcmp(name, D_0000B274) == 0) {
+                    switch (region) {
+                    case 3:
+                    case 6:
+                    case 10:
+                    case 11:
+                    case 13:
+                        val = (void *)0;
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 4:
+                    case 5:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 12:
+                        val = (void *)1;
+                        break;
+                    }
+                }
+            } else if (sce_paf_private_strcmp(D_0000AF78[i], D_0000A510) == 0) {
+                if (sce_paf_private_strcmp(name, D_0000A8E0) == 0) {
+                    switch (region) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 9:
+                    case 12:
+                        val = (void *)0;
+                        break;
+                    case 4:
+                    case 8:
+                    case 10:
+                    case 11:
+                    case 13:
+                        val = (void *)1;
+                        break;
+                    }
+                } else if (sce_paf_private_strcmp(name, D_0000A8EC) == 0) {
+                    switch (region) {
+                    case 3:
+                    case 6:
+                    case 10:
+                    case 11:
+                    case 13:
+                        val = (void *)0;
+                        break;
+                    case 4:
+                        val = (void *)1;
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 5:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 12:
+                        val = (void *)2;
+                        break;
+                    }
+                } else if (sce_paf_private_strcmp(name, D_0000A904) == 0) {
+                    switch (region) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 7:
+                        val = (void *)0;
+                        break;
+                    case 4:
+                        val = (void *)-300;
+                        break;
+                    case 5:
+                        val = (void *)60;
+                        break;
+                    case 3:
+                    case 6:
+                        val = (void *)540;
+                        break;
+                    case 8:
+                        val = (void *)-360;
+                        break;
+                    case 9:
+                        val = (void *)600;
+                        break;
+                    case 12:
+                        val = (void *)180;
+                        break;
+                    case 10:
+                    case 11:
+                    case 13:
+                        val = (void *)480;
+                        break;
+                    }
+                } else if (sce_paf_private_strcmp(name, D_0000A918) == 0) {
+                    switch (region) {
+                    case 3:
+                        val = (void *)D_0000A928;
+                        break;
+                    case 4:
+                        val = (void *)"eastern_us_canada";
+                        break;
+                    case 5:
+                        val = (void *)"belgium";
+                        break;
+                    case 6:
+                        val = (void *)"korea";
+                        break;
+                    case 7:
+                        val = (void *)"united_kingdom";
+                        break;
+                    case 8:
+                        val = (void *)"mexico_mexico_city";
+                        break;
+                    case 9:
+                        val = (void *)"australia_sydney";
+                        break;
+                    case 10:
+                        val = (void *)"hong_kong";
+                        break;
+                    case 11:
+                        val = (void *)"taiwan_province_of_china";
+                        break;
+                    case 12:
+                        val = (void *)"russian_federation_moscow";
+                        break;
+                    case 13:
+                        val = (void *)"china";
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                        val = (void *)"united_kingdom";
+                        break;
+                    }
+                }
+            }
+
+            r = sceRegCreateKey(cat, name, type, size);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            switch (type) {
+            case 2:
+                r = sceRegSetKeyValue(cat, name, &val, size);
+                break;
+            case 3:
+                r = sceRegSetKeyValue(cat, name, val, sce_paf_private_strlen((const char *) val) + 1);
+                break;
+            case 4:
+                r = sceRegSetKeyValue(cat, name, val, size);
+                break;
+            }
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+        }
+        sceRegFlushCategory(cat);
+        sceRegCloseCategory(cat);
+    }
+    sceRegFlushRegistry(h);
+    sceRegCloseRegistry(h);
+    return 0;
+}
+
+int vshRegSysconfUpdateRegistry(int ver) {
+    SceRegParam reg;
+    u32 h;
+    u32 cat;
+    u32 ktype;
+    u32 ksize;
+    u32 curVer = 0;
+    s32 r;
+
+    sce_paf_private_memset(&reg, 0, sizeof(SceRegParam));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_0000AB54);
+    reg.namelen = sce_paf_private_strlen(D_0000AB54);
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 2, &h);
+    if (r != 0) {
+        return r;
+    }
+    if (ver != 1) {
+        r = sceRegOpenCategory(h, D_0000A470, 2, &cat);
+        const char *verKey = D_0000A790;
+        if (r != 0) {
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        r = sceRegGetKeyInfoByName(cat, verKey, &ktype, &ksize);
+        if (r != 0) {
+            sceRegCloseCategory(cat);
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        if (ktype != 2) {
+            goto bad;
+        }
+        if (ksize == 4) {
+            r = sceRegGetKeyValueByName(cat, verKey, &curVer, 4);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            sceRegCloseCategory(cat);
+            if (curVer == 1) {
+                goto done;
+            }
+            if (curVer == 0) {
+                const char *k1 = D_0000B580;
+                u32 val0 = 0;
+                r = sceRegOpenCategory(h, D_0000A76C, 2, &cat);
+                if (r != 0) {
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegCreateKey(cat, k1, 2, 4);
+                if (r != 0 && r != (s32)0x80082728) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegSetKeyValue(cat, k1, &val0, 4);
+                if (r != 0) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                sceRegFlushCategory(cat);
+                sceRegCloseCategory(cat);
+
+                const char *k2 = D_0000B274;
+                u32 val1 = 0;
+                r = sceRegOpenCategory(h, D_0000A4B4, 2, &cat);
+                if (r != 0) {
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegCreateKey(cat, k2, 2, 4);
+                if (r != 0 && r != (s32)0x80082728) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                r = sceRegSetKeyValue(cat, k2, &val1, 4);
+                if (r != 0) {
+                    sceRegCloseCategory(cat);
+                    sceRegCloseRegistry(h);
+                    return r;
+                }
+                sceRegFlushCategory(cat);
+                sceRegCloseCategory(cat);
+                curVer++;
+            }
+            if (curVer != 1) {
+                sceRegCloseRegistry(h);
+                return (int)0x80108402;
+            }
+            r = sceRegOpenCategory(h, D_0000A470, 2, &cat);
+            const char *verKey2 = D_0000A790;
+            if (r != 0) {
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            r = sceRegSetKeyValue(cat, verKey2, &curVer, 4);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            sceRegFlushCategory(cat);
+            sceRegCloseCategory(cat);
+            sceRegFlushRegistry(h);
+        } else {
+bad:
+            sceRegCloseCategory(cat);
+            sceRegCloseRegistry(h);
+            return (int)0x80108401;
+        }
+    }
+done:
+    sceRegCloseRegistry(h);
+    return 0;
+}
 
 int vshRegSysconfOpenRegistry(SceRegParam *reg, u32 *h) {
     int r;
@@ -682,7 +1087,7 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB5C);
 INCLUDE_ASM("nonmatchings/common_util", func_0000089C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int vshRegSysconfGetParentalLockLevel(void *value) {
     SceRegParam reg;
     u32 h;
@@ -692,7 +1097,11 @@ int vshRegSysconfGetParentalLockLevel(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfGetRegistry(h, D_0000B800, 2, 4, value);
+#else
     r = vshRegSysconfGetRegistry(h, D_0000AB7C, 2, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -703,14 +1112,14 @@ int vshRegSysconfGetParentalLockLevel(void *value) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
-
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B800);
 #endif
 
 #if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
+#endif
 
+#if FW_VERSION <= 152
 int func_00000920(void *value) {
     SceRegParam reg;
     u32 h;
@@ -720,7 +1129,11 @@ int func_00000920(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfSetRegistry(h, D_0000B800, 4, value);
+#else
     r = vshRegSysconfSetRegistry(h, D_0000AB7C, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -728,10 +1141,6 @@ int func_00000920(void *value) {
     vshRegSysconfCloseRegistry(h, 1);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
 #if FW_VERSION < 201
@@ -922,7 +1331,7 @@ int func_00000E84(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int vshRegSysconfGetSummerTimeMode(void *value) {
     SceRegParam reg;
     u32 h;
@@ -932,7 +1341,11 @@ int vshRegSysconfGetSummerTimeMode(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfGetRegistry(h, D_0000B898, 2, 4, value);
+#else
     r = vshRegSysconfGetRegistry(h, D_0000AC14, 2, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -943,16 +1356,14 @@ int vshRegSysconfGetSummerTimeMode(void *value) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
-#endif
-
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B898);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AC14);
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int func_00000E84(void *value) {
     SceRegParam reg;
     u32 h;
@@ -962,7 +1373,11 @@ int func_00000E84(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfSetRegistry(h, D_0000B898, 4, value);
+#else
     r = vshRegSysconfSetRegistry(h, D_0000AC14, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -970,10 +1385,6 @@ int func_00000E84(void *value) {
     vshRegSysconfCloseRegistry(h, 1);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

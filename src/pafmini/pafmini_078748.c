@@ -11,8 +11,50 @@
 #define PAFMINI_OWN_func_00049EAC
 #define PAFMINI_OWN_func_0003DEDC
 #endif
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#define PAFMINI_0008A790_OWN
+#define PAFMINI_LIBFONT_OWN
+#endif
 
 #include "pafmini_decls.h"
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#include "libfont.h"
+extern "C" {
+s32 func_0009EE28(FontLib *lib, s32 *err);
+FontHandle *func_000A04BC(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err);
+FontHandle *func_000A05D8(FontLib *lib);
+s32 func_000A061C(FontFile *file);
+char *func_000A08A8(FontLib *lib, s32 index, s32 *err);
+FontFile *func_000A092C(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err);
+s32 func_000A0D64(FontFile *file);
+s32 func_000A0E04(PgfHeader *header);
+s32 func_000A1250(FontFile *file);
+s32 func_000A1450(FontFile *file);
+s32 func_000A15E4(FontFile *file);
+s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow);
+s32 func_000A1EB8(FontHandle *font, u16 charCode);
+s32 func_000A2358(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH);
+s32 func_000A26A8(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH);
+s32 func_000A28B0(FontHandle *font);
+s32 func_000A2964(FontHandle *font);
+s32 func_000A2A20(FontHandle *font, s32 *hasDim, s32 *hasXAdjust, s32 *hasYAdjust, s32 *hasAdvance, s32 *packing, s32 *size, void *slot, s32 found);
+s32 func_000A2D4C(FontHandle *font, s32 *width, s32 *height, s32 *left, s32 *top, s32 *packing, s32 *size, void *slot, s32 found);
+s32 func_000A2F60(FontHandle *font, void *buf, s32 size, void *slot, s32 found);
+s32 func_000A3080(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjust, u8 hasYAdjust, u8 hasAdvance, s32 *bitPos, void *slot, s32 found);
+s32 func_000A3380(u8 *src, u8 *dst, s32 w, s32 h, u32 packing, s32 pos);
+void func_000A3640(SceFontMetricsF *dst, const SceFontMetrics26 *src);
+s32 func_000A3738(u8 *buf, s32 pos, s32 n);
+u32 func_000A3794(u8 *buf, s32 pos, u32 n);
+void func_000A3954(u8 bigEndian, void *out, u32 val, u32 size);
+s32 func_000A39D4(float a, float b);
+u32 func_000A3A0C(const SceFontStyle *style);
+u32 func_000A41B4(SceFontCacheKey *key);
+FontMemStream *func_000A41FC(FontLib *lib, s32 mode, const char *path, void *addr, u32 size, s32 *err);
+s32 func_000A4430(FontLib *lib, s32 mode, FontMemStream *stream);
+u32 func_000A44C8(FontLib *lib, s32 mode, FontMemStream *stream, void *buf, u32 size, u32 count, s32 *err);
+s32 func_000A4600(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset);
+}
+#endif
 
 #if FW_VERSION == 100
 #include "pafmini_appear_anim.h"
@@ -4995,29 +5037,205 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1614);
 #endif
 
 #if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009F5BC(FontLib *lib, SceFontStyle *req, s32 *err);
+extern "C" s32 func_0009F5BC(FontLib *lib, SceFontStyle *req, s32 *err) {
+    *err = 0;
+    if (lib == NULL) *err = SCE_FONT_ERROR_INVALID_LIBID;
+    else if (req == NULL) *err = SCE_FONT_ERROR_ARG;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" FontHandle *func_0009F6D8(FontLib *lib, s32 index, s32 mode, s32 *err);
+extern "C" FontHandle *func_0009F6D8(FontLib *lib, s32 index, s32 mode, s32 *err) {
+    *err = 0;
+    switch (mode) {
+    case FONT_OPEN_LIST_MEMORY:
+        break;
+    case FONT_OPEN_LIST:
+    default:
+        mode = FONT_OPEN_LIST;
+        break;
+    }
+    if (index < 0) {
+        *err = SCE_FONT_ERROR_ARG;
+        return NULL;
+    }
+    if (index >= func_0009EE28(lib, err)) {
+        if (*err == 0) {
+            *err = SCE_FONT_ERROR_ARG;
+        }
+        return NULL;
+    }
+    if (*err != 0) {
+        return NULL;
+    }
+    return func_000A04BC(lib, index, NULL, NULL, 0, mode, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F6D8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" FontHandle *func_0009F7AC(FontLib *lib, const char *name, s32 mode, s32 *err);
+extern "C" FontHandle *func_0009F7AC(FontLib *lib, const char *name, s32 mode, s32 *err) {
+    s32 openMode;
+    switch (mode) {
+    case 0:
+    default:
+        openMode = FONT_OPEN_USER_FILE;
+        break;
+    case 1:
+        openMode = FONT_OPEN_USER_FILE_MEMORY;
+        break;
+    }
+    if (openMode == FONT_OPEN_USER_FILE) {
+        if (lib->open == NULL || lib->close == NULL || lib->read == NULL || lib->seek == NULL) {
+            *err = SCE_FONT_ERROR_ARG;
+            return NULL;
+        }
+    }
+    if (name == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+        return NULL;
+    }
+    return func_000A04BC(lib, 0, name, NULL, 0, openMode, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F7AC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" FontHandle *func_0009F84C(FontLib *lib, void *addr, u32 size, s32 *err);
+extern "C" FontHandle *func_0009F84C(FontLib *lib, void *addr, u32 size, s32 *err) {
+    if (addr == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+        return NULL;
+    }
+    if (size == 0) {
+        *err = SCE_FONT_ERROR_ARG;
+        return NULL;
+    }
+    return func_000A04BC(lib, 0, NULL, addr, size, FONT_OPEN_ADDRESS, err);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F84C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009F8B8(FontHandle *font);
+extern "C" s32 func_0009F8B8(FontHandle *font) {
+    s32 ret = SCE_FONT_ERROR_ARG;
+    if (font != NULL) {
+        if (font->used != 0) {
+            font->used = 0;
+            font->file->lib->numOpenHandles--;
+            func_000A061C(font->file);
+            func_000A0774((struct PafFontSlotBuf *)font);
+        }
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F8B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F91C);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009FBC8(FontHandle *font, u16 charCode, SceFontCharInfo *info);
+extern "C" s32 func_0009FBC8(FontHandle *font, u16 charCode, SceFontCharInfo *info) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (info == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000A1A7C(font, charCode, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    *info = font->glyph;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FBC8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009FC78(FontHandle *font, u16 charCode, SceFontCharInfo *info);
+extern "C" s32 func_0009FC78(FontHandle *font, u16 charCode, SceFontCharInfo *info) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (info == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000A1EB8(font, charCode);
+    if (ret != 0) {
+        return ret;
+    }
+    *info = font->glyph;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FC78);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009FD28(FontHandle *font, u16 charCode, SceFontImageRect *rect);
+extern "C" s32 func_0009FD28(FontHandle *font, u16 charCode, SceFontImageRect *rect) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (rect == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000A1A7C(font, charCode, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    rect->width = font->glyph.bitmapWidth;
+    rect->height = font->glyph.bitmapHeight;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FD28);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0009FD9C(FontHandle *font, u16 charCode, SceFontImageRect *rect);
+extern "C" s32 func_0009FD9C(FontHandle *font, u16 charCode, SceFontImageRect *rect) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (rect == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000A1EB8(font, charCode);
+    if (ret != 0) {
+        return ret;
+    }
+    rect->width = font->glyph.bitmapWidth;
+    rect->height = font->glyph.bitmapHeight;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FD9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FE0C);
 
@@ -5043,11 +5261,60 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374FC);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A049C(FontLib *lib, u16 charCode);
+extern "C" s32 func_000A049C(FontLib *lib, u16 charCode) {
+    if (lib == NULL) return SCE_FONT_ERROR_INVALID_LIBID;
+    lib->altCharCode = charCode;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A049C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" FontHandle *func_000A04BC(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err);
+extern "C" FontHandle *func_000A04BC(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err) {
+    FontHandle *font;
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return NULL;
+    }
+    if (lib->numOpenHandles >= (u32)lib->numFonts) {
+        *err = SCE_FONT_ERROR_TOO_MANY_OPEN;
+        return NULL;
+    }
+    font = func_000A05D8(lib);
+    font->packed = NULL;
+    font->image = NULL;
+    font->file = func_000A092C(lib, index, name, addr, size, mode, err);
+    if (*err != 0 || font->file == NULL) {
+        func_000A0774((struct PafFontSlotBuf *)font);
+        return NULL;
+    }
+    font->used = 1;
+    return font;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A04BC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" FontHandle *func_000A05D8(FontLib *lib);
+extern "C" FontHandle *func_000A05D8(FontLib *lib) {
+    s32 i;
+    for (i = 0; i < lib->numFonts; i++) {
+        if (lib->handles[i].used == 0) {
+            lib->numOpenHandles++;
+            return &lib->handles[i];
+        }
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A05D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A061C);
 
@@ -5083,7 +5350,11 @@ s32 func_000A07F0(struct PafFontMgr *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+            func_0009F8B8((FontHandle *) (arg0->slots + var_s1));
+#else
             func_0009F8B8((struct Obj_9F8B8 *) (arg0->slots + var_s1));
+#endif
             var_s1 += 0x4C;
         } while (var_s2 < arg0->count);
     }
@@ -5103,11 +5374,96 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A092C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0D64);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A0E04(PgfHeader *header);
+#define SWAP(field) func_000A3954(header->bigEndian, &header->field, header->field, sizeof(header->field))
+extern "C" s32 func_000A0E04(PgfHeader *header) {
+    SWAP(bigEndian);
+    SWAP(unk01);
+    SWAP(headerSize);
+    SWAP(revision);
+    SWAP(version);
+    SWAP(unk0C);
+    SWAP(unk0D);
+    SWAP(unk0E);
+    SWAP(charMapLength);
+    SWAP(charPointerLength);
+    SWAP(charMapBpe);
+    SWAP(charPointerBpe);
+    SWAP(bpp);
+    SWAP(hSize);
+    SWAP(vSize);
+    SWAP(hRes);
+    SWAP(vRes);
+    SWAP(unk34);
+    SWAP(firstGlyph);
+    SWAP(lastGlyph);
+    SWAP(maxLeftXAdjust);
+    SWAP(maxBaseYAdjust);
+    SWAP(minCenterXAdjust);
+    SWAP(maxTopYAdjust);
+    SWAP(maxAdvanceH);
+    SWAP(maxAdvanceV);
+    SWAP(maxWidth);
+    SWAP(maxHeight);
+    SWAP(maxGlyphWidth);
+    SWAP(maxGlyphHeight);
+    SWAP(charPointerScale);
+    SWAP(dimTableLength);
+    SWAP(xAdjustTableLength);
+    SWAP(yAdjustTableLength);
+    SWAP(advanceTableLength);
+    SWAP(charMapAlign);
+    SWAP(charPointerAlign);
+    SWAP(maxAscender);
+    SWAP(maxDescender);
+    SWAP(unkBC);
+    SWAP(unkC0);
+    SWAP(unkC4);
+    SWAP(unkC8);
+    SWAP(unkCC);
+    SWAP(unkD0);
+    SWAP(shadowMapLength);
+    SWAP(shadowMapBpe);
+    SWAP(shadowMapAlign);
+    SWAP(unk175);
+    SWAP(unk178);
+    SWAP(unk17C);
+    SWAP(unk180);
+    SWAP(unk184);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0E04);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1250);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A1450(FontFile *file);
+extern "C" s32 func_000A1450(FontFile *file) {
+    s32 i;
+    for (i = 0; i < file->header.dimTableLength; i++) {
+        func_000A3954(file->header.bigEndian, &file->dimTable[i].x, file->dimTable[i].x, 4);
+        func_000A3954(file->header.bigEndian, &file->dimTable[i].y, file->dimTable[i].y, 4);
+    }
+    for (i = 0; i < file->header.xAdjustTableLength; i++) {
+        func_000A3954(file->header.bigEndian, &file->xAdjustTable[i].x, file->xAdjustTable[i].x, 4);
+        func_000A3954(file->header.bigEndian, &file->xAdjustTable[i].y, file->xAdjustTable[i].y, 4);
+    }
+    for (i = 0; i < file->header.yAdjustTableLength; i++) {
+        func_000A3954(file->header.bigEndian, &file->yAdjustTable[i].x, file->yAdjustTable[i].x, 4);
+        func_000A3954(file->header.bigEndian, &file->yAdjustTable[i].y, file->yAdjustTable[i].y, 4);
+    }
+    for (i = 0; i < file->header.advanceTableLength; i++) {
+        func_000A3954(file->header.bigEndian, &file->advanceTable[i].x, file->advanceTable[i].x, 4);
+        func_000A3954(file->header.bigEndian, &file->advanceTable[i].y, file->advanceTable[i].y, 4);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1450);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A53EC);
 
@@ -5119,29 +5475,423 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1EB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2358);
 
+#if FW_VERSION == 150
+extern "C" s32 func_000A26A8(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH);
+extern "C" s32 func_000A26A8(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH) {
+    u32 hi, c;
+    s32 y0 = img->yPos64 >> 6;
+    s32 frac = img->xPos64 % 64;
+    s32 x0 = img->xPos64 >> 6;
+    u8 *d = img->buffer;
+    u8 *dst;
+    s32 bottom, top, right;
+    s32 row, col;
+    d += y0 * img->bytesPerLine + x0;
+    dst = d;
+    if (frac < 0) {
+        frac += 64;
+    }
+    bottom = clipY + clipH;
+    top = clipY < 0 ? 0 : clipY;
+    if (img->bufHeight < (u32) bottom) {
+        bottom = img->bufHeight;
+    }
+    right = clipX + clipW > img->bufHeight ? img->bufWidth : clipX + clipW;
+    for (row = 0; row < srcH; row++) {
+        u8 *s = src;
+        d = dst;
+        if (y0 + row >= top && y0 + row < bottom) {
+            for (col = 0; col < srcW; col++) {
+                if (x0 + col >= top && x0 + col < right) {
+                    u32 v;
+                    c = *s++;
+                    c |= c << 4;
+                    hi = (frac * c) >> 6;
+                    v = *d + (c - hi);
+                    if (v > 0xFF) {
+                        v = 0xFF;
+                    }
+                    *d++ = v;
+                    if (x0 + col + 1 < img->bufWidth) {
+                        hi += *d;
+                        if (hi > 0xFF) {
+                            hi = 0xFF;
+                        }
+                        *d = hi;
+                    }
+                } else if (x0 + col >= right) {
+                    break;
+                } else if (x0 + col + 1 >= img->bufWidth) {
+                    break;
+                } else {
+                    c = *s++;
+                    d++;
+                    c |= c << 4;
+                    hi = (frac * c) >> 6;
+                    if (x0 + col + 1 >= 0 && x0 + col + 1 < img->bufWidth) {
+                        hi += *d;
+                        if (hi > 0xFF) {
+                            hi = 0xFF;
+                        }
+                        *d = hi;
+                    }
+                }
+            }
+        } else if (y0 + row >= bottom) {
+            break;
+        }
+        src += srcW;
+        dst += img->bytesPerLine;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A26A8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A28B0(FontHandle *font);
+extern "C" s32 func_000A28B0(FontHandle *font) {
+    u32 index;
+    u32 pointer;
+    if (font->charCode < font->file->header.firstGlyph || font->charCode > font->file->header.lastGlyph) {
+        return 0;
+    }
+    index = func_000A3794(font->file->charMap, (font->charCode - font->file->header.firstGlyph) * font->file->header.charMapBpe, font->file->header.charMapBpe);
+    if (index == (1 << font->file->header.charMapBpe) - 1) {
+        return 0;
+    }
+    pointer = func_000A3794(font->file->charPointers, index * font->file->header.charPointerBpe, font->file->header.charPointerBpe);
+    return font->file->glyphDataOffset + pointer * font->file->header.charPointerScale;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A28B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A2964(FontHandle *font);
+extern "C" s32 func_000A2964(FontHandle *font) {
+    SceFontCharInfo *glyph = &font->glyph;
+    glyph->bitmapWidth = 0;
+    glyph->bitmapHeight = 0;
+    glyph->bitmapLeft = 0;
+    glyph->bitmapTop = 0;
+    glyph->metrics.width = 0;
+    glyph->metrics.height = 0;
+    glyph->metrics.bearingHX = 0;
+    glyph->metrics.bearingHY = 0;
+    glyph->metrics.bearingVX = 0;
+    glyph->metrics.bearingVY = 0;
+    glyph->metrics.advanceH = 0;
+    glyph->metrics.advanceV = 0;
+    glyph->metrics.ascender = 0;
+    glyph->metrics.descender = 0;
+    glyph->shadowId = 0;
+    glyph->pad39 = 0;
+    glyph->shadowFlags = 0;
+    if (font->packed != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->packed = NULL;
+    }
+    if (font->image != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->image);
+        font->image = NULL;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2964);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2A20);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2D4C);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A2F60(FontHandle *font, void *buf, s32 size, void *slot, s32 found);
+extern "C" s32 func_000A2F60(FontHandle *font, void *buf, s32 size, void *slot, s32 found) {
+    s32 err;
+    s32 cached;
+    if (font->file->revision < 2) {
+        return 0;
+    }
+    cached = 0;
+    if (slot != NULL && found != 0) {
+        if (font->file->lib->cache->readShadowBody(font->file->lib->cache->instance, slot, buf) >= 0) {
+            cached = 1;
+        }
+    }
+    if (!cached) {
+        if (func_000A44C8(font->file->lib, font->file->openMode, font->file->stream, buf, size, 1, &err) == 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (slot != NULL && found == 0) {
+            font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, buf, size);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2F60);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A3080(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjust, u8 hasYAdjust, u8 hasAdvance, s32 *bitPos, void *slot, s32 found);
+extern "C" s32 func_000A3080(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjust, u8 hasYAdjust, u8 hasAdvance, s32 *bitPos, void *slot, s32 found) {
+    s32 err;
+    s32 pos;
+    u8 *buf;
+    s32 cached = 0;
+    if (slot != NULL && found != 0) {
+        if (font->file->lib->cache->readCharBody(font->file->lib->cache->instance, slot, font->packed) >= 0) {
+            cached = 1;
+        }
+    }
+    if (!cached) {
+        if (func_000A44C8(font->file->lib, font->file->openMode, font->file->stream, font->packed, size, 1, &err) == 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (slot != NULL && found == 0) {
+            font->file->lib->cache->writeCharBody(font->file->lib->cache->instance, slot, font->packed, size);
+        }
+    }
+    buf = font->packed;
+    if (hasDim != 0) {
+        PgfMetric *metric;
+        s32 index = func_000A3794(buf, 0, 8);
+        pos = 8;
+        metric = font->file->dimTable;
+        font->glyph.metrics.width = metric[index].x;
+        font->glyph.metrics.height = metric[index].y;
+    } else {
+        font->glyph.metrics.width = func_000A3794(buf, 0, 32);
+        font->glyph.metrics.height = func_000A3794(buf, 32, 32);
+        pos = 64;
+    }
+    if (hasXAdjust != 0) {
+        PgfMetric *metric;
+        s32 index = func_000A3794(buf, pos, 8);
+        pos += 8;
+        metric = font->file->xAdjustTable;
+        font->glyph.metrics.bearingHX = metric[index].x;
+        font->glyph.metrics.bearingVX = metric[index].y;
+    } else {
+        font->glyph.metrics.bearingHX = func_000A3794(buf, pos, 32);
+        pos += 32;
+        font->glyph.metrics.bearingVX = func_000A3794(buf, pos, 32);
+        pos += 32;
+    }
+    if (hasYAdjust != 0) {
+        PgfMetric *metric;
+        s32 index = func_000A3794(buf, pos, 8);
+        pos += 8;
+        metric = font->file->yAdjustTable;
+        font->glyph.metrics.bearingHY = metric[index].x;
+        font->glyph.metrics.bearingVY = metric[index].y;
+    } else {
+        pos += 32;
+        font->glyph.metrics.bearingHY = func_000A3794(buf, pos, 32);
+        pos += 32;
+        font->glyph.metrics.bearingVY = func_000A3794(buf, pos, 32);
+    }
+    if (hasAdvance != 0) {
+        PgfMetric *metric;
+        s32 index = func_000A3794(buf, pos, 8);
+        pos += 8;
+        metric = font->file->advanceTable;
+        font->glyph.metrics.advanceH = metric[index].x;
+        font->glyph.metrics.advanceV = metric[index].y;
+    } else {
+        pos += 32;
+        font->glyph.metrics.advanceH = func_000A3794(buf, pos, 32);
+        pos += 32;
+        font->glyph.metrics.advanceV = func_000A3794(buf, pos, 32);
+    }
+    *bitPos = pos;
+    font->glyph.metrics.ascender = font->glyph.metrics.bearingHY;
+    font->glyph.metrics.descender = font->glyph.metrics.bearingHY - font->glyph.metrics.height;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3080);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A3380(u8 *src, u8 *image, s32 w, s32 h, u32 packing, s32 bitPos);
+extern "C" s32 func_000A3380(u8 *src, u8 *image, s32 w, s32 h, u32 packing, s32 bitPos) {
+    u8 *dst;
+    if (w == 0 || h == 0) {
+        return 0;
+    }
+    dst = image;
+    if (dst == NULL) {
+        return 0;
+    }
+    switch (packing) {
+        case 0:
+            break;
+        case 1: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            s32 pos = bitPos;
+            while (!done) {
+                s32 n = func_000A3794(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000A3794(src, pos, 4);
+                        pos += 4;
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000A3794(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst++ = v;
+                        if (++x == w) {
+                            x = 0;
+                            if (++y == h) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case 2: {
+            s32 done = 0;
+            s32 x = 0;
+            s32 y = 0;
+            u8 *col = dst;
+            s32 pos = bitPos;
+            while (!done) {
+                s32 n = func_000A3794(src, pos, 4);
+                u32 v;
+                pos += 4;
+                if (n & 8) {
+                    n = 16 - n;
+                    while (n-- > 0) {
+                        v = func_000A3794(src, pos, 4);
+                        pos += 4;
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    v = func_000A3794(src, pos, 4);
+                    pos += 4;
+                    n += 1;
+                    while (n-- > 0) {
+                        *dst = v;
+                        dst += w;
+                        if (++y == h) {
+                            col++;
+                            x++;
+                            y = 0;
+                            dst = col;
+                            if (x == w) {
+                                done = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3380);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3640);
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A3738(u8 *buf, s32 pos, s32 n);
+extern "C" s32 func_000A3738(u8 *buf, s32 pos, s32 n) {
+    u32 r;
+    s32 res;
+    if (n == 0) {
+        return 0;
+    }
+    r = func_000A3794(buf, pos, n);
+    res = r;
+    if (r & (1 << (n - 1))) {
+        res = -(1 << n) | r;
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3738);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" u32 func_000A3794(u8 *buf, s32 pos, u32 n);
+extern "C" u32 func_000A3794(u8 *buf, s32 pos, u32 n) {
+    u32 val = 0;
+    u32 ret = 0;
+    if (n <= 32) {
+        if (n != 0) {
+            s32 i;
+            buf += (u32) pos >> 3;
+            pos &= 7;
+            for (i = 0; (s32) n > 0;) {
+                if ((*buf >> pos) & 1) val |= 1 << i;
+                i++;
+                if (pos++ >= 7) { pos = 0; buf++; }
+                n--;
+            }
+            ret = val;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3794);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000A380C(u8 bigEndian);
+extern "C" s32 func_000A380C(u8 bigEndian) {
+    u32 x = 0x01234567;
+    u8 *p = (u8 *)&x;
+    if (p[0] == 0x67 && p[1] == 0x45) return bigEndian == 0;
+    if (p[0] == 0x01 && p[1] == 0x23) return bigEndian == 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A380C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3880);
 
@@ -5848,6 +6598,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A700);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
 
+#if FW_VERSION <= 152
+#include "pafmini_math.h"
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A790);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A854);
@@ -5993,6 +6746,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D4A4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D608);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D76C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

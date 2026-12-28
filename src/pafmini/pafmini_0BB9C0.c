@@ -11,6 +11,9 @@
 #endif
 
 #include "common.h"
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#define PAF_LIBC_IMPL
+#endif
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 282
@@ -2235,9 +2238,72 @@ void *func_000EFE8C(const void *s, s32 c, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+extern "C" int sce_paf_private_memcmp(const void *a, const void *b, int n) {
+    const unsigned char *p = (const unsigned char *)a, *q = (const unsigned char *)b;
+    for (; n > 0; n--, p++, q++) {
+        int lt = *p < *q;
+        if (*p != *q) return -lt | 1;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcmp);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" void *func_000C2074(void *d, const void *s, int n);
+
+extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n) {
+    void *r = 0;
+    if (d) {
+        if ((((int)d | (int)s | n) & 3) == 0) return func_000C2074(d, s, n);
+        char *p = d;
+        const char *q = s;
+        int i = n;
+        while (i > 0) { i--; *p++ = *q++; }
+        r = d;
+    }
+    return r;
+}
+
+void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
+    u8 *d = dst;
+    const u8 *s = src;
+
+    if (dst == NULL) {
+        return NULL;
+    }
+    if (d >= s) {
+        while (--n >= 0) {
+            d[n] = s[n];
+        }
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
+
+extern "C" void *func_000C20F0(void *d, int c, int n);
+
+extern "C" void *sce_paf_private_memset(void *d, int c, int n) {
+    if (d != 0) {
+        if (c == 0 && (((int)d | n) & 3) == 0) return func_000C20F0(d, c, n);
+        char *p = d;
+        int i = n;
+        unsigned char uc = c;
+        while (i > 0) { i--; *p++ = uc; }
+    }
+    return d;
+}
+
+int func_000F0050(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcpy);
 
 void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
@@ -2283,7 +2349,27 @@ void sce_paf_private_bcopy(const void *src, void *dst, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" void sce_paf_private_bzero(void *d, int n) {
+    sce_paf_private_memset(d, 0, n);
+}
+
+void func_000BFC0C(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
+
+typedef __builtin_va_list pafm_va_list_bb;
+struct SnCtx_bb { int lim; int cnt; char *p; };
+extern "C" void func_000BFC30(SnCtx_bb *c, int ch);
+extern "C" int func_000C2150(void (*cb)(), void *ctx, const char *fmt, pafm_va_list_bb ap);
+extern "C" void func_000BFC30(SnCtx_bb *c, int ch) {
+    if (ch < 256 && c->cnt < c->lim) { *c->p++ = ch; c->cnt++; } else *c->p = 0;
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bzero);
 
 void func_000BFC0C(char **pp, s32 c) {
@@ -2309,20 +2395,45 @@ void func_000BFC78(struct Unk_func_000BFC78_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...) {
+    pafm_va_list_bb ap;
+    __builtin_va_start(ap, fmt);
+    char *p = buf;
+    return func_000C2150((void (*)())((void (*)(char **, s32))func_000BFC0C), &p, fmt, ap);
+}
+
+extern "C" int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...) {
+    pafm_va_list_bb ap;
+    __builtin_va_start(ap, fmt);
+    SnCtx_bb c;
+    c.lim = n - 1;
+    c.cnt = 0;
+    c.p = buf;
+    return func_000C2150((void (*)())func_000BFC30, &c, fmt, ap);
+}
+
+extern "C" int sce_paf_private_vsprintf(char *buf, const char *fmt, pafm_va_list_bb ap) {
+    char *p = buf;
+    return func_000C2150((void (*)())((void (*)(char **, s32))func_000BFC0C), &p, fmt, ap);
+}
+
+extern "C" int func_000F01EC(char *buf, int n, const char *fmt, pafm_va_list_bb ap);
+extern "C" int func_000F01EC(char *buf, int n, const char *fmt, pafm_va_list_bb ap) {
+    SnCtx_bb c;
+    c.lim = n - 1;
+    c.cnt = 0;
+    c.p = buf;
+    return func_000C2150((void (*)())func_000BFC30, &c, fmt, ap);
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sprintf);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_snprintf);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_vsprintf);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_vsnprintf);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F01EC);
 #endif
 
 #if FW_VERSION >= 150
