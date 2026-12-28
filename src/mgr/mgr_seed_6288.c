@@ -5,7 +5,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_00006288(MgrMsAuthInfo *out, u64 *a, u64 *b, u64 *c) {
     if (a != NULL)
         out->a = *a;
