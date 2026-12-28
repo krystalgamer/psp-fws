@@ -188,7 +188,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF20);
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF2C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C3C88(void *);
 struct Vec4_Scene {
     float x, y, z, w;
@@ -265,7 +265,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE994);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C3E50(void *);
 class Class_0019AF58 : public paf::PhWidget {
 public:
@@ -454,7 +454,7 @@ void func_000EF118(u8 *p, s32 a) { func_000EF38C((VP000EF38C *)(p + 0x550), &a);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF118);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct ItemEF13C {
     u8 pad[0x480];
     bool f480;
@@ -486,7 +486,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF13C);
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00092E9C(s32 arg0) {
     char buf[sizeof(paf::PhEvent)];
     paf::PhEvent *e = new (buf) paf::PhEvent(0x101, 0x100000, 0, 0, 0, 0, 0);

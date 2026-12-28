@@ -216,7 +216,7 @@ void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Target_C33A0 {
     virtual void v00();
     virtual void v04();
@@ -511,7 +511,7 @@ extern "C" void func_000C3B04(void) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C3B54(s32 i);
 s32 func_000C3B54(s32 i) {
     if (i < D_001A53DC.size) {
@@ -528,7 +528,7 @@ s32 func_000C3B84(void) {
     return D_001A53E0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 template<class T> struct IterC3B90 {
     T *p;
     IterC3B90() {}
@@ -579,7 +579,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B90);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V4344 { void **data; s32 n; s32 cap; };
 extern "C" void func_000C4344(V4344 *, s32 *);
 extern "C" void func_000C3C88(s32 a);
@@ -588,7 +588,7 @@ void func_000C3C88(s32 a) { func_000C4344((V4344 *)&D_001A53DC, &a); }
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VecIter_C43B8 {
     void **p;
     VecIter_C43B8() {}
@@ -881,7 +881,7 @@ extern "C" It_4258 func_000C4258(V_4258 *a, const It_4258 &first, const It_4258 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 void func_000C4344(V4344 *v, s32 *x) {
     if (v->cap < v->n + 1) {
         func_000C44C8((V_000C44C8 *)v, v->cap + 10);
@@ -894,7 +894,7 @@ void func_000C4344(V4344 *v, s32 *x) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_000C44C8;
 extern "C" void func_000C44C8(V_000C44C8 *a, int n);
 
@@ -1030,7 +1030,7 @@ s32 func_000C46E0(void) {
     return D_001A45E0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern M2C_UNK D_00199188;
 extern "C" void func_000C72AC(void *, s32);
 struct W_C46EC {
@@ -1055,7 +1055,7 @@ void W_C46EC::Method() {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C72AC(void *, s32);
 struct W_C4738 {
     void *vtable;
@@ -1079,7 +1079,7 @@ void W_C4738::Method() {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4738);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C4784(char *t);
@@ -1094,7 +1094,7 @@ extern "C" void func_000C4784(char *t) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4784);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C47E4(char *t);
@@ -1109,7 +1109,7 @@ extern "C" void func_000C47E4(char *t) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C47E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C4844(char *t);
@@ -1159,7 +1159,7 @@ INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199160);
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199168);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Sub_C4988 {
     virtual ~Sub_C4988();
     u8 pad[0x18];
@@ -1231,7 +1231,7 @@ int paf::PhDispatcher::EventExec(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEventE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* a widget that hands events to one of its children (the layout of paf::PhWidget from 0x1B0 on is not merged yet) */
 struct DispWidget {
     struct Iter {
@@ -1302,7 +1302,7 @@ s32 DispWidget::SetFocusChild(DispWidget *w) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* first focusable widget below this one; with `from`, the next one after it (dir 2 or 4) or before it */
 DispWidget *DispWidget::FindFocusable(DispWidget *from, s32 unused, s32 dir) {
     DispWidget *none = 0;
@@ -1379,7 +1379,7 @@ s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0) {
     return arg0->unk1B8;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_501C;
 struct It_501C;
 extern "C" It_501C func_000C501C(V_501C *, const It_501C &, const It_501C &);
@@ -1411,7 +1411,7 @@ extern "C" s32 func_000C4E78(ObjC4E78 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4E78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VecIter_C4F04 {
     void **p;
     VecIter_C4F04() {}
@@ -1504,7 +1504,7 @@ extern "C" It_501C func_000C501C(V_501C *a, const It_501C &first, const It_501C 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VP000C5108 : public V_000C517C {
     void Fn_000C5108(s32 *x);
 };

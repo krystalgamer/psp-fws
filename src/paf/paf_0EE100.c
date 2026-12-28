@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -44,7 +47,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EE100", D_00193218);
 INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AE18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000A7158(void *, void *);
 struct App_EE17C {
     u8 pad[0xB80];

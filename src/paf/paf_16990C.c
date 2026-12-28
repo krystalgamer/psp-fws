@@ -56,7 +56,7 @@ s32 func_00121AD8(struct PafPsmf *arg0, struct PafPairS32 *arg1) {
     return var_s1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Psmf_121B48 {
     u8 pad0[0x20];
     u8 *hdr;

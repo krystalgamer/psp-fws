@@ -81,7 +81,7 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D328);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B478);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" const char D_0019B470[];
 
 struct PhXmBar_Vec {
@@ -249,7 +249,7 @@ void paf::PhXmBar::SetListNum(int num) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhXmBar::SetListItemNum(s32 i, s32 n) {
     s32 off = i << 2;
     return (s32)(((paf::PhXmList *)(*(void **)((u8 *)columns + off)))->SetItemNum(n));
@@ -271,7 +271,7 @@ int paf::PhXmBar::GetFocusedItemIndex(int i) {
     return (*(s32 *) ((u8 *) list + 0x330) != 0) ? *(s32 *) ((u8 *) list + 0x33C) : -1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Obj_F3180 {
     void **vtbl;
     s32 CallA8(s32 a1, s32 a2) { return ((s32 (*)(void *, s32, s32))vtbl[0xA8 / 4])(this, a1, a2); }

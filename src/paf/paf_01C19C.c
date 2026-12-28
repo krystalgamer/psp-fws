@@ -166,7 +166,7 @@ INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F750);
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F764);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &ctx, int type, psjsstring const &msg) {
     PSJSValueImpl *r = 0;
     u8 *c = *(u8 **) &ctx;
@@ -257,7 +257,7 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSCont
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
 #else
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f);
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f) {
     Class_00170380 *obj = new Class_00170380(ctx, x, f);

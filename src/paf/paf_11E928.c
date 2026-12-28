@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
@@ -207,7 +210,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 
 #if FW_VERSION < 282
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
 extern "C" s32 func_000C61B4(void *);
 struct Surf_C52C8 {
@@ -228,7 +231,7 @@ s32 Surf_C52C8::Method() {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C52C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceGuDepthBuffer(s32, s32);
 struct Surf_C535C {
     s32 w[0x19];
@@ -271,7 +274,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011DEA4);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C543C(s32 *arg0, s32 arg1) {
     s32 sz = arg0[8] == 2 ? (arg1 + 7) & ~7 : arg1;
     s32 sh = arg0[0x19];
@@ -319,7 +322,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5524);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Surf_C5548 {
     s32 w[0xA];
     s32 Method();
@@ -335,7 +338,7 @@ s32 Surf_C5548::Method() {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5548);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Surf_C55CC {
     u8 pad0[0xC];
     s32 bppShift;
@@ -420,7 +423,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E5A4);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* repeats the last column and the last row of a swizzled image whose size is not a power of two */
 s32 Surf_C55CC::ExtendEdge(u8 *buf) {
     s32 y;
@@ -791,7 +794,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6034);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_000C6134(s32 mode) {
     switch (mode) {
     case 0: case 1: case 2: case 6: case 100: return 4;
@@ -811,7 +814,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern s32 D_00138CA4[];
 extern "C" s32 func_000C61B4(void *p) { u32 i = *(u32 *) ((u8 *) p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
 #else
@@ -938,7 +941,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6578);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0010825C(s32, s32, s32, s32);
 struct Surf_11ED98 {
     s32 pad0;
@@ -1026,7 +1029,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EEFC);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern char D_001A7D98[];
 extern s32 D_001A7DA4;
 extern char D_0019D3A4[];
@@ -1058,7 +1061,7 @@ void func_0011F05C(void) {
     func_0011EF90(0, 0xFFFF);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Nd { Nd *a; Nd *b; s32 v; };
 struct Hd { Nd *h; s32 c; };
 extern "C" void func_0011F07C(Hd *p, s32 *q);
@@ -1122,7 +1125,7 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct LN_11F1F0 { LN_11F1F0 *next; LN_11F1F0 *prev; };
 struct LH_11F1F0 { LN_11F1F0 *node; s32 n; };
 extern "C" void func_0011F1F0(LH_11F1F0 *l) {
@@ -1135,7 +1138,7 @@ extern "C" void func_0011F1F0(LH_11F1F0 *l) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F1F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0011F22C(void **arg0) {
     void *temp_s0;
     void *var_a0;

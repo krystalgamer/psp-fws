@@ -4,7 +4,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_0010702C(u8 *, u8 *, u8 *, u32 *, u8 **);
 s32 func_00107120(u8 *, s32, u8 *, u8 **);
 s32 func_00106F10(u8 *dst, s32 dstSize, u8 *src, u32 *outCrc) {

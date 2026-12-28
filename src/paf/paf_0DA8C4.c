@@ -150,7 +150,7 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000DABFC(void *p, void *q);
 extern "C" const float D_00199D14;
 
@@ -169,7 +169,7 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000DABFC(void *p, void *q) { (*(void (**)(void *, s32, s32, float)) (*(u8 **) p + 0x80))(p, 2, 0x14, *(float *) ((u8 *) q + 0x10)); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DABFC);
@@ -193,7 +193,7 @@ s32 func_000DAC60(void) {
     return D_001A47B8;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec4_5652C {
     float x, y, z, w;
     Vec4_5652C(float a = 0.0f) { x = a; y = a; z = a; w = a; }
@@ -397,7 +397,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000EF07C(void *, void *);
 extern "C" void func_000DBAA0(struct PafDListNode **);
 extern "C" void func_000DADE8(char *);
@@ -524,7 +524,7 @@ void Cam_DB628::UpdateProj() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DL;
 extern "C" void func_000DBB58(struct PafDListHead *arg0);
 extern "C" void func_000DBBC4(DL *l, s32 x);
@@ -582,7 +582,7 @@ extern "C" void func_000DB788(void *a, void *b, void *c) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB788);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Node_DB7F0 {
     Node_DB7F0 *prev;
     Node_DB7F0 *next;
@@ -750,7 +750,7 @@ void func_000DBA64(LH_DBA64 *l) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000DBAA0(struct PafDListNode **arg0) {
     struct PafDListNode *temp_s0;
     struct PafDListNode *var_a0;

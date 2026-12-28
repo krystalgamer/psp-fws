@@ -1682,7 +1682,7 @@ s32 func_0001B83C(u32 *p) { int r = 0; if (p[0] == 0x584D5356) { int x = p[1] > 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B83C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct FrameVec_1B870 {
     PSJSValue *data;
     s32 size;
@@ -1871,7 +1871,7 @@ void func_0001B1FC(s32 **arg0, s32 **arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0001B21C(s32 **arg0, s32 **arg1) {
     s32 *temp_s0;
     s32 *var_v1;
@@ -1933,7 +1933,7 @@ void func_0001B2F8(s32 **arg0) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0001A3E4(void *, void *, void *);
 struct Impl_1B34C { s32 ref; };
 struct Obj_1B34C { Impl_1B34C *impl;     void Release(void *arg1);
@@ -1993,7 +1993,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", _ZNK11PSJSContext10FindGlobalEPKc);
 
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext17RegistMethodToObjER9PSJSValuePK12PSJSAPIEntry);
 #else
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Entry_1B4DC {
     const char *name;
     PSJSValueImpl *val;
@@ -2030,7 +2030,7 @@ extern "C" PSJSValue func_0001B4DC(const PSJSContext &ctx, const char *name) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B4DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" PSJSValueImpl *func_0001BBB4(const void *, void *, u8);
 
 struct Entry_DBD69B7B {

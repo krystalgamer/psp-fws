@@ -90,7 +90,7 @@ INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0011B9E0);
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199B20);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Mat4_W {
     vec4 r0, r1, r2, r3;
     Mat4_W()
@@ -185,7 +185,7 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE);
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C4F04(void *, void *);
 extern s32 D_00139808;
 struct PhW_Dtor_Base {
@@ -277,7 +277,7 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13DestroyWidgetEv);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0007D530(char *p, s32 v);
 void func_0007D530(char *p, s32 v) {
     s32 *o = *(s32 **)(p + 0x1E8);
@@ -549,7 +549,7 @@ s32 Wdg_7DD34::Method() {
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007DD34);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 // symbol: func_000D76C8
 struct Wdg_D76C8 : public paf::PhWidget { void Method(); };
 void Wdg_D76C8::Method() {
@@ -692,7 +692,7 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Col102 { u8 pad[0x210]; float r; float g; float b; float a; };
 extern "C" u32 func_0007E404(Col102 *c) {
     u32 r = (s32) (c->r * 255.0f);
@@ -946,7 +946,7 @@ void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWid
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Widget_D8738 : public paf::PhWidget {
     void LookAtRef(const vec4 &dir, const vec4 &up, Widget_D8738 *ref);
 };
@@ -1190,7 +1190,7 @@ int paf::PhWidget::ReleaseFocus(bool force) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct WD90A4 { void **vt; 
     void * Fn_000D90A4(s32 a1, s32 a2);
 };
@@ -1702,7 +1702,7 @@ void paf::PhWidget::UpdateCameras() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VecIter_DA0BC {
     void **p;
     VecIter_DA0BC() {}
@@ -1752,7 +1752,7 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
     return arg0->unk1D4;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const u32 paf_0d6370_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 vec4 clamp4(const vec4 &, float, float);
 struct Wdg_DA1D4 {

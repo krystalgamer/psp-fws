@@ -215,7 +215,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3704);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec_89834 {
     void **data;
     u32 count;
@@ -346,7 +346,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3408);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec_89E40 {
     void **data;
     u32 count;
@@ -377,7 +377,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089E40);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct Vec_89F00 {
     void **data;
     u32 count;

@@ -10,7 +10,7 @@ void func_000C6CDC(s32 arg0) {
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C6CF8(u32 arg0) {
     s32 r = 0;
     if (arg0 <= 0x10FFFFU) {
@@ -29,7 +29,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00118148);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000C6D28(u32 arg0) {
     s32 r = 1;
     u32 c = arg0 & 0xFFFF;
@@ -74,7 +74,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccStrlenSJIS);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 sceCccDecodeUTF16(const u16 **str) {
     const u16 *p = *str;
     u32 c = *p++;
@@ -98,7 +98,7 @@ s32 sceCccDecodeUTF16(const u16 **str) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeUTF16);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sceCccEncodeUTF16(u16 **str, u32 c) {
     u16 *p;
     u32 ok = func_000C6CF8(c);
@@ -120,7 +120,7 @@ extern "C" void sceCccEncodeUTF16(u16 **str, u32 c) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccEncodeUTF16);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
     const u8 *p = *str;
     u8 c = *p++;
@@ -147,7 +147,7 @@ extern "C" s32 sceCccDecodeUTF8(const u8 **str) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeUTF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C6F80(u8 **str, u32 c) {
     u8 *p;
     u32 ok = ((s32 (*)(u32)) func_000C6CDC)(c);
@@ -191,7 +191,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0011FB10);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern u16 D_001A7DE4;
 extern "C" s32 func_000C7064(const u8 **pp) {
     const u8 *p = *pp;
@@ -255,7 +255,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C9A84);
 #endif
 
 #if FW_VERSION < 151
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_000C71E0(const u8 **pp, u16 fb) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -349,7 +349,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001212D0);
 #endif
 
 #if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void func_000C743C(u8 **dstp, u32 code) {
     u16 ch = code;
     s32 ok = func_000C6D28(ch);
@@ -388,7 +388,7 @@ extern "C" void func_000C743C(u8 **dstp, u32 code) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C743C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern s32 D_001A7DF8;
 extern u32 D_001A7E04;
@@ -1988,7 +1988,7 @@ extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); 
     s32 Fn_001245FC();
 };
