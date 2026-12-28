@@ -113,7 +113,6 @@ s32 func_00052FAC(s32 arg0, s32 *arg1) {
 }
 
 /* main loop of the decoder task: events first, then the command; the lock is not held while one is handled */
-
 void func_00052FF4(Obj532B4 *task) {
     TaskEvent532B4 ev;
 
@@ -767,15 +766,7 @@ struct S_53C04 {
 };
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005354C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000538AC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005354C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000538AC);
@@ -1187,7 +1178,11 @@ struct Self54508 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000542D4);
+#endif
+
+#if FW_VERSION < 201
 void Self54508::Method_54508(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
@@ -1213,9 +1208,7 @@ void Self54508::Method_54508(Msg542D4 msg) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern u16 D_00061CCC;
 extern u16 D_00061CCE;
 extern u16 D_00061CD0;
@@ -1278,9 +1271,7 @@ struct Self54600 {
     void Method_54600(Msg542D4 msg);
     void Method_54960(Msg542D4 msg);
 };
-#endif
 
-#if FW_VERSION == 100
 void Self54600::Method_54600(Msg542D4 msg) {
     switch (msg.type) {
     case 0x20001:
@@ -1426,49 +1417,11 @@ void Self54600::Method_54960(Msg542D4 msg) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000542D4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054508);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054600);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054960);
-
-void func_00054B18(s32 arg0) {
-    ((Class_00060EB8 *) (arg0 - 4))->Class_00060EB8::~Class_00060EB8();
-}
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000542D4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054508);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054600);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054960);
-
-void func_00054B18(s32 arg0) {
-    ((Class_00060EB8 *) (arg0 - 4))->Class_00060EB8::~Class_00060EB8();
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000542D4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054508);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054600);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00054960);
-
-void func_00054B18(s32 arg0) {
-    ((Class_00060EB8 *) (arg0 - 4))->Class_00060EB8::~Class_00060EB8();
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00054B18(s32 arg0) {
+    ((Class_00060EB8 *) (arg0 - 4))->Class_00060EB8::~Class_00060EB8();
+}
+
 void func_00054B34(s32 arg0) {
     _ZN14Class_00060EB8D0Ev(arg0 - 4);
 }

@@ -54,9 +54,7 @@ extern const char D_0005F9F4[];
 extern const char D_0005FA18[];
 extern const char D_0005FA38[];
 extern "C" s32 func_0002DCD4(const char *, s32 *, s32 (*)(s32, void *), s32, void *, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 Class_0005FA90::Class_0005FA90(s32 prio)
     : evf((void *)D_0005F9C0), sema(D_0005F9DC), m18(0), m1C(0), m20(-1),
       evf2((void *)D_0005F9F4), sema2(D_0005FA18), m34(0) {
@@ -65,13 +63,13 @@ Class_0005FA90::Class_0005FA90(s32 prio)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041E50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041F0C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90D2Ev);
 #endif
 
@@ -79,7 +77,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90D2Ev);
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FC48D2Ev);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90D1Ev);
 #endif
 
@@ -87,7 +85,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90D1Ev);
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FC48D1Ev);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", _ZN14Class_0005FA90D0Ev);
 #endif
 
@@ -592,7 +590,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060588);
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00053A38);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_0005FA90::~Class_0005FA90() {
     func_0002DC5C((volatile s32 *) &sema);
     m18 = 1;

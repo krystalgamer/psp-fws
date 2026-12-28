@@ -53,9 +53,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060928);
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060938);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060948);
-#endif
 
-#if FW_VERSION == 100
 struct Obj4DAB0 {
     u8 pad0[0x14];
     u8 f14[0x40A0];
@@ -72,7 +70,9 @@ s32 func_0004C38C(void *, s32, s32 *);
 }
 typedef u32 (*fn_u32_s32_4dab0)(s32);
 typedef s32 (*fn_s32_s32_4dab0)(s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
     float sec;
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
@@ -123,11 +123,7 @@ extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
 extern const s32 kVtblHdr_6095C[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0004E628(char *, s32);
 extern "C" s32 func_0004BD18(s32, s32, s32);
 struct Obj_4DD94 {
@@ -137,7 +133,13 @@ struct Obj_4DD94 {
     s32 f418C;
     s32 Method_4DE70(u16 *out, s32 *err);
 };
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
         *err = 0x1005;
@@ -154,13 +156,7 @@ extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
     *err = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);
-#endif
-
-#if FW_VERSION == 100
 s32 Obj_4DD94::Method_4DE70(u16 *out, s32 *err) {
     if (func_0004CFF8((MusicIoBuf4000 *)f14) == 0) {
         *err = 0x1005;
@@ -181,13 +177,7 @@ s32 Obj_4DD94::Method_4DE70(u16 *out, s32 *err) {
     *err = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DE70);
-#endif
-
-#if FW_VERSION == 100
 struct Tmp4DF4C {
     s32 unk0;
     u8 unk4;
@@ -285,13 +275,7 @@ s32 Obj4DF4C::Method_4DF4C(Out4DF4C *out, s32 *outErr) {
     out->f14 = 0;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DF4C);
-#endif
-
-#if FW_VERSION == 100
 extern "C" {
 s32 func_00057C04(void *, void *, s32, s32 *, void *, s32 *, s32 *);
 s32 func_00056BEC(void *, s32, s32, s32 *, void *, u8 *, s32 *);
@@ -378,19 +362,11 @@ s32 Self4E470::Method_4E244(Out4E470 *arg1, s32 *outErr) {
     this->unk10 = tmp.unk4;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E244);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0004E468(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Self4E470::Method_4E470(s32 arg1, Out4E470 *arg2, s32 *outErr) {
     if (!func_0004CFF8((MusicIoBuf4000 *)this->unk14)) {
         *outErr = 0x1005;
@@ -430,16 +406,12 @@ s32 Self4E470::Method_4E470(s32 arg1, Out4E470 *arg2, s32 *outErr) {
     this->unk10 = tmp.unk4;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E470);
+extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
+extern "C" s32 func_00048E5C(s32, s32);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
-extern "C" s32 func_00048E5C(s32, s32);
-
 extern "C" s32 func_0004E628(char *a0, s32 a1) {
     s32 offset = 0;
     if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 0xFF) {

@@ -1414,7 +1414,7 @@ class Class_00060CE8_2
 #endif
 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 f04;
     s32 f08;
     u8 *f0C;

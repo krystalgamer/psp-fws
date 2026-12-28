@@ -9,23 +9,19 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-
 #if FW_VERSION == 100
+
 void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32)) func_00022760)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern const char D_00048CA0[];
 extern const char D_00048CB0[];
 extern const char D_00048CC0[];
 extern const char D_00064BA0[];
 }
-#endif
 
-#if FW_VERSION == 100
 Class_00064BB8::Class_00064BB8()
     : Class_00064400((M2C_UNK)D_00048CB0, (M2C_UNK)D_00048CA0),
       m44(D_00048CC0), m108((char *)m68, 4, 0x28), m128(D_00064BA0) {
@@ -40,7 +36,6 @@ Class_00064BB8::Class_00064BB8()
         m68[i].f10 = 0;
     }
 }
-#endif
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -49,7 +44,6 @@ Class_00064BB8::Class_00064BB8()
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 Class_00064BB8::~Class_00064BB8() {
     u8 *q = (u8 *) this + 0x78;
     for (s32 i = 3; i >= 0; i--) {
@@ -58,7 +52,6 @@ Class_00064BB8::~Class_00064BB8() {
         if (__builtin_expect(p != 0, 0)) sce_paf_private_free(p);
     }
 }
-#endif
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -67,7 +60,6 @@ Class_00064BB8::~Class_00064BB8() {
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 void func_000230E8(s32 arg0) {
     D_0004E51C = arg0;
 }
@@ -222,9 +214,7 @@ void Obj230FC::Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
 void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
     func_000234B0(a, d[0], d[1], d[2]);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 sceMpegQueryAtracEsSize(s32, s32 *, s32 *);
 struct Slot23340 {
     void *buf;
@@ -244,9 +234,7 @@ struct Obj23340 {
     s32 mpeg;
     s32 Method_23340();
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Obj23340::Method_23340() {
     s32 esSize;
     s32 outSize;
@@ -273,13 +261,9 @@ s32 Obj23340::Method_23340() {
     ((void (*)(void *))func_000250F0)(&this->lock);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023408(MsvQueOwner_18700 *);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00023408(MsvQueOwner_18700 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
@@ -339,16 +323,12 @@ s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
     func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000247F4(u8 *queue, s32 item);
 extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
 /* decode one access unit into a frame and queue it */
-#endif
 
-#if FW_VERSION == 100
 s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
     void *au = pkt->au;
 
@@ -412,4 +392,177 @@ s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_000247F4(u8 *queue, s32 item);
+extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
+
+/* decode one access unit into a frame and queue it */
+
+void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
+    func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022C60);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022D80);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D2Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D1Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D0Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000252A0_h);
+
+void func_000230F4(s32 arg0) {
+
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000230FC);
+
+void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
+    func_000234B0(a, d[0], d[1], d[2]);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023340);
+
+extern "C" s32 func_00023408(MsvQueOwner_18700 *);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023408);
+#endif
+
+#if FW_VERSION == 152
+s32 func_0002346C(MsvWorkerC *arg0) {
+    s32 temp_s1;
+
+    temp_s1 = (s32) arg0->lock;
+    func_000250D4((VideoStateObj *)(temp_s1));
+    arg0->flag14 = 0;
+    func_000250F0((VideoStateObj *)(temp_s1));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
+s32 func_0002346C(MsvWorkerC *arg0) {
+    void *temp_s1;
+
+    temp_s1 = arg0->lock;
+    func_000250D4((VideoStateObj *)((s32) temp_s1));
+    arg0->flag14 = 0;
+    func_000250F0((VideoStateObj *)((s32) temp_s1));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 MsvQueOwner_18700::Post_000234B0(s32 a1, s32 a2, s32 a3) {
+    CMsg msg;
+
+    msg.type = 4;
+    msg.arg0 = a1;
+    msg.arg1 = a2;
+    msg.arg2 = a3;
+    que.Push(&msg);
+    return 0;
+}
+
+s32 MsvQueOwner_18700::Post_000234EC(s32 a1) {
+    CMsg msg;
+
+    msg.type = 5;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
+
+s32 func_00023528(MsvWorkerC *arg0, s32 arg1) {
+    arg0->unk150 = arg1;
+    return 0;
+}
+
+s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
+    arg0->owner = arg1;
+    func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023560);
+
+void func_0002386C(s32 arg0) {
+    ((Class_00064BB8 *) (arg0 - PAF_BASE_SIZE))->Class_00064BB8::~Class_00064BB8();
+}
+
+void func_00023888(s32 arg0) {
+    _ZN14Class_00064BB8D0Ev(arg0 - PAF_BASE_SIZE);
+}
+
+/* cflags: -O2 -ffunction-sections */
+/* linkonce: last */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+/* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+/* cflags: -O2 -ffunction-sections */
+/* linkonce: last */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+/* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+extern "C" {
+extern const char D_00048CA0[];
+extern const char D_00048CB0[];
+extern const char D_00048CC0[];
+extern const char D_00064BA0[];
+}
+
+/* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+/* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+extern "C" s32 sceMpegQueryAtracEsSize(s32, s32 *, s32 *);
+struct Slot23340 {
+    void *buf;
+    long f4;
+    long f8;
+    long fC;
+    u8 pad[0x18];
+};
+struct Obj23340 {
+    u8 pad0[0x44];
+    s32 lock;
+    u8 pad48[4];
+    bool inited;
+    u8 pad4D[0x2B];
+    Slot23340 slots[4];
+    u8 pad118[0x24];
+    s32 mpeg;
+    s32 Method_23340();
+};
 #endif

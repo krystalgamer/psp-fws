@@ -79,15 +79,7 @@ u32 func_00051CB4(MusicMainObj *arg0) {
 s32 func_00051CC4(MusicMainObj *arg0) {
     return arg0->unk28;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051CCC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
-#endif
-
-#if FW_VERSION == 100
 s32 AudioBufQueue::Method_51CCC(void **out) {
     if (this->f0C == 0 || this->f10 == 0) {
         return 4;
@@ -112,7 +104,9 @@ s32 AudioBufQueue::Method_51CCC(void **out) {
     func_0002DC98((s32) &this->lock2C);
     goto fail;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     if (ptr == 0) {
         return 0xF1;
@@ -170,6 +164,10 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
 }
 
 extern const u32 D_00060CE0[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
 #endif
 
 #if FW_VERSION < 150
@@ -290,18 +288,6 @@ void func_00052428(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052430);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052538);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000526A0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052784);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060CE8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D20);
@@ -340,7 +326,7 @@ struct Ring52430 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Ring52430::Method_52430(Msg52430 msg) {
     if (this->tail < 0) {
         return 0x42;
@@ -453,4 +439,14 @@ Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
     Class_00060EB8 *arg = this;
     func_0002DCD4(D_00060E48, &this->unk24, (void *) func_00052FAC, 4, &arg, prio, 0x8000);
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_000526A0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052784);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
 #endif

@@ -26,19 +26,15 @@ extern "C" s32 func_0002126C(void) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0002126C", func_0002126C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002126C", func_00022804);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_00021318(void) {
     if (!func_000219FC()) {
         func_00027140();
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002134C(s32 *arg0) {
     s32 r = func_000219FC();
     if (r == 0) {

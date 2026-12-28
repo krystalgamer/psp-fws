@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Carry a clean C++ translation unit (with -ffunction-sections) to another firmware version.
+"""Carry or widen clean C/C++ translation units to another firmware version.
 
 Usage:
     .venv/bin/python tools/carry_cpp_tu.py MOD DST TU [--src 100] [--dry-run] [--apply]
-        [--ro-start 0xHEX] [--ro-end 0xHEX] [--compiler VER] [--cflags FLAGS]
+        [--ro-start 0xHEX] [--ro-end 0xHEX] [--auto-rodata] [--allow-rodata-lit] [--verify-md5]
+        [--compiler VER] [--cflags FLAGS] [--rename]
+    .venv/bin/python tools/carry_cpp_tu.py MOD DST --all [--src 100] [--dry-run] [--apply]
+        [--widen-existing] [--sync-cflags] [--widen-decls] [--auto-rodata]
+        [--allow-rodata-lit] [--verify-md5] [--min-funcs N]
 
 By default (without --apply), this tool is read-only and prints a dry-run report of
 matched functions, skipped functions, and proposed vtables.<mod>.ld aliases without
@@ -11,15 +15,21 @@ modifying any files.
 
 With --apply, it:
   1. Refuses any TU whose header contains suspect optimisation-disabling flags (rule 8p).
-  2. Matches source-version functions in the TU against DST by normalised instruction
-     sequences within a monotonic address window around unique anchor functions.
-  3. Checks relocation symbol consistency and skips functions with conflicting/ambiguous
-     relocation targets; appends safe function and data aliases to config/DST/vtables.MOD.ld.
-  4. Splits the TU range out of its parent segment in config/DST/MOD.yaml (and optional
-     .rodata range via --ro-start/--ro-end) and narrows moved entries out of the parent .c.
-  5. Widens matched C++ functions in src/MOD/TU.c to include DST, inserts INCLUDE_ASM
-     entries for unmatched DST functions in the range, and updates compiler/cflags/cst
-     header tags for DST.
+  2. Maps source-version functions in the TU against DST by normalised instruction
+     sequences (masked-opcode identity) within a monotonic address window around unique
+     anchor functions — handling plain C, non-member C++, overloaded methods/ctors, and
+     C++ clone groups (C2/C1, D2/D1/D0) regardless of symbol name.
+  3. Checks relocation symbol consistency (including cross-TU rodata content and optional
+     .rodata literal relocs with --allow-rodata-lit / --verify-md5) and skips functions with
+     conflicting/ambiguous targets; evaluates existing hex/symbolic vtables.<mod>.ld entries,
+     prunes superseded callee aliases, and appends safe _ZTV*/_Z*/_ZN<->func_ aliases to
+     config/DST/vtables.MOD.ld (or renames plain C func_XXXX pairs via --rename).
+  4. If TU is not yet in config/DST/MOD.yaml, splits the TU range out of its parent
+     segment (respecting the DST GCC .comment ident budget in --all mode) and narrows
+     moved entries out of the parent .c; if TU is already in config/DST/MOD.yaml, widens
+     matched functions in-place with monotonic interleaving and post-compile .o verification.
+  5. Updates compiler/cflags/cst header tags for DST (and optionally syncs clean cflags
+     across existing TUs with --sync-cflags).
 """
 import bisect
 import functools
@@ -27,10 +37,12 @@ import os
 import re
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from elftools.elf.elffile import ELFFile
+import cc_of as CC
 import fwmodel as FM
 import progress as PR
 from srcdir import sharing_versions
@@ -141,8 +153,120 @@ def load_elf_funcs(ver, mod):
 
 
 @functools.lru_cache(None)
+def load_elf_rodata_mem(ver, mod):
+    """Return list of (sh_addr, sh_size, bytes) for .rodata* sections in tmp/build/ver/mod.elf."""
+    p = f"tmp/build/{ver}/{mod}.elf"
+    if not os.path.exists(p):
+        return []
+    out = []
+    with open(p, "rb") as fp:
+        elf = ELFFile(fp)
+        for sec in elf.iter_sections():
+            if sec.name.startswith(".rodata") and sec["sh_size"] > 0 and sec["sh_type"] != "SHT_NOBITS":
+                out.append((sec["sh_addr"], sec["sh_size"], sec.data()))
+    return out
+
+
+@functools.lru_cache(None)
+def load_elf_syms(ver, mod):
+    """Return {sym_name: vram} from tmp/build/ver/mod.elf."""
+    p = f"tmp/build/{ver}/{mod}.elf"
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for ln in subprocess.check_output(["nm", p], text=True).splitlines():
+        parts = ln.split()
+        if len(parts) == 3:
+            out[parts[2]] = int(parts[0], 16)
+    return out
+
+
+def read_rodata_slice(mem, addr, max_len=64):
+    """Read up to max_len bytes at VRAM addr if it lies inside a .rodata* section, else None."""
+    for base, sz, data in mem:
+        if base <= addr < base + sz:
+            off = addr - base
+            return data[off : min(sz, off + max_len)]
+    return None
+
+
+def rodata_content_matches(src, dst, mod, ad_src, ad_dst, sec_hint=""):
+    """Verify two rodata VRAM addresses hold identical constant data (returns True if either is non-rodata)."""
+    msrc = load_elf_rodata_mem(src, mod)
+    mdst = load_elf_rodata_mem(dst, mod)
+    b1 = read_rodata_slice(msrc, ad_src, 64)
+    b2 = read_rodata_slice(mdst, ad_dst, 64)
+    if b1 is None or b2 is None:
+        return True
+    if "cst8" in sec_hint:
+        return b1[:8] == b2[:8]
+    if "cst4" in sec_hint:
+        return b1[:4] == b2[:4]
+    # If printable ASCII string, compare up to NUL terminator; else compare 4-byte word
+    z1 = b1.find(b"\x00")
+    if z1 >= 2 and all(0x09 <= c <= 0x7E for c in b1[:z1]):
+        return b1[: z1 + 1] == b2[: z1 + 1]
+    return b1[:4] == b2[:4]
+
+
+def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
+    """Auto-detect a safe .rodata ROM start for TU in DST within monotonic prev_max_ref/next_ro bounds."""
+    _, ro_src_list, _, _ = parse_yaml_tus(mod, src)
+    ro_src = {st: rom for rom, st in ro_src_list}
+    if tu not in ro_src:
+        return None
+    c_dst, ro_dst_list, ro_lo, ro_hi = parse_yaml_tus(mod, dst)
+    exist_ro = {st: rom for rom, st in ro_dst_list}
+    exist_ro_addrs = set(exist_ro.values())
+    all_c = sorted(c_dst + [(lo_dst + 0x80, tu)])
+    my_i = next((i for i, (_, st) in enumerate(all_c) if st == tu), None)
+    if my_i is None:
+        return None
+    prev_ro = max((exist_ro[st] for _, st in all_c[:my_i] if st in exist_ro), default=0)
+    next_ro = min((exist_ro[st] for _, st in all_c[my_i + 1 :] if st in exist_ro), default=0xFFFFFFFF)
+
+    syms_src = load_elf_syms(src, mod)
+    syms_dst = load_elf_syms(dst, mod)
+    # Try exact rodata symbol name match first
+    src_ro_vram = ro_src[tu] - 0x80
+    r_syms = [nm for nm, ad in syms_src.items() if ad == src_ro_vram]
+    ra_exact = next((syms_dst[s] + 0x80 for s in r_syms if s in syms_dst), None)
+
+    # Scan DST .s files to find prev_max_ref and this TU's rodata refs
+    prev_max_ref = 0
+    tu_refs = []
+    asm_root = Path(f"tmp/asm/{dst}/{mod}/nonmatchings")
+    if asm_root.exists():
+        for sfile in asm_root.rglob("*.s"):
+            fa = syms_dst.get(sfile.stem)
+            if fa is None:
+                continue
+            f_rom = fa + 0x80
+            in_tu = (lo_dst + 0x80) <= f_rom < (hi_dst + 0x80)
+            in_prev = f_rom < (lo_dst + 0x80)
+            if not in_tu and not in_prev:
+                continue
+            txt = sfile.read_text()
+            for m in re.finditer(r"%(?:hi|lo)\(([^)+ ]+)", txt):
+                ra = syms_dst.get(m.group(1))
+                if ra is not None and ro_lo <= ra < ro_hi:
+                    r_rom = ra + 0x80
+                    if in_tu:
+                        tu_refs.append(r_rom)
+                    elif in_prev and prev_ro <= r_rom < next_ro:
+                        prev_max_ref = max(prev_max_ref, r_rom)
+
+    lo_bound = max(prev_ro, prev_max_ref)
+    if ra_exact is not None and lo_bound < ra_exact < next_ro and ra_exact not in exist_ro_addrs:
+        return ra_exact
+    valid = [x for x in sorted(set(tu_refs)) if lo_bound < x < next_ro and x not in exist_ro_addrs]
+    return valid[0] if valid else None
+
+
+@functools.lru_cache(None)
 def load_rels(ver, mod):
-    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o and .s.o files."""
+    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o and .s.o files.
+    Preserves .rodata* local section relocs so literal relocs can be checked by content."""
     out = {}
     objs = sorted(Path(f"tmp/build/{ver}/src/{mod}").glob("*.c.o"))
     asm_dir = Path(f"tmp/build/{ver}/tmp/asm/{ver}/{mod}")
@@ -163,18 +287,81 @@ def load_rels(ver, mod):
             x = re.match(r"\s+([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)", ln)
             if x and fn:
                 k = (int(x[1], 16) - base) // 4
-                if x[3].startswith("."):
+                sym_raw = x[3]
+                if sym_raw.startswith(".") and not sym_raw.startswith(".rodata"):
                     continue
+                sym_base, _, sym_off = sym_raw.partition("+")
+                extra_off = int(sym_off, 16) if sym_off else 0
                 if x[2] == "R_MIPS_26":
-                    out[fn][k] = (x[3], 0, True)
+                    out[fn][k] = (sym_base, extra_off, True)
                 elif x[2] == "R_MIPS_LO16":
                     q = re.search(r",(-?\d+)\(", last or "") or re.search(r",(-?\d+)$", last or "")
-                    out[fn][k] = (x[3], int(q[1]) if q else 0, False)
+                    out[fn][k] = (sym_base, extra_off + (int(q[1]) if q else 0), False)
                 continue
             x = re.match(r"\s+[0-9a-f]+:\t(.*)", ln)
             if x:
                 last = x[1]
     return out
+
+
+def parse_vtables_ld(vt_txt):
+    """Parse `lhs = rhs;` lines from vtables.<mod>.ld into {lhs: rhs_str}."""
+    out = {}
+    for ln in vt_txt.splitlines():
+        m = re.match(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*([^;]+);", ln)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def eval_vt_rhs(rhs, vram_fn):
+    """Evaluate a hex (`0xHEX`) or symbolic (`SYM [+-] OFF`) vtables.ld RHS to a VRAM int or None."""
+    rhs = rhs.strip()
+    if re.fullmatch(r"0x[0-9A-Fa-f]+", rhs):
+        return int(rhs, 16)
+    m = re.fullmatch(r"([A-Za-z_.$][\w.$]*)(?:\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+))?", rhs)
+    if not m:
+        return None
+    base = vram_fn(m.group(1))
+    if base is None:
+        return None
+    if m.group(2):
+        off = int(m.group(3), 0)
+        return base + off if m.group(2) == "+" else base - off
+    return base
+
+
+def update_vtables_ld(vt_txt, new_aliases, now_defined_syms):
+    """Update vtables.<mod>.ld text: drop stale callee aliases whose LHS is now defined in C,
+    and append non-duplicate new aliases. Returns (new_txt, added_count, removed_count)."""
+    kept_lines = []
+    existing = set()
+    removed = 0
+    for ln in vt_txt.splitlines():
+        m = re.match(r"^\s*([A-Za-z_.$][\w.$]*)\s*=\s*([^;]+);", ln)
+        if m:
+            lhs = m.group(1)
+            if lhs in now_defined_syms and not lhs.startswith("_ZTV"):
+                removed += 1
+                continue
+            existing.add(lhs)
+        kept_lines.append(ln)
+    added = []
+    for line in new_aliases:
+        lhs = line.split("=", 1)[0].strip()
+        rhs = line.split("=", 1)[1].strip().rstrip(";").strip()
+        if lhs in existing or lhs == rhs:
+            continue
+        if lhs in now_defined_syms and not lhs.startswith("_ZTV"):
+            continue
+        added.append(line)
+        existing.add(lhs)
+    if not added and not removed:
+        return vt_txt, 0, 0
+    body = "\n".join(kept_lines).rstrip("\n")
+    if added:
+        body = (body + "\n" if body else "") + "\n".join(added)
+    return body + "\n", len(added), removed
 
 
 def load_cfgsyms(ver, mod):
@@ -245,12 +432,335 @@ def parse_nm_funcs(obj_path):
     return res
 
 
+def demangle_batch(syms):
+    """Demangle a list of Itanium C++ symbols with a single c++filt invocation."""
+    z = [s for s in syms if s.startswith("_Z")]
+    if not z:
+        return {}
+    out = subprocess.check_output(["c++filt"], input="\n".join(z) + "\n", text=True)
+    return dict(zip(z, (ln.strip() for ln in out.splitlines())))
+
+
 def demangle_base(sym):
     if not sym.startswith("_Z"):
         return sym
     d = subprocess.check_output(["c++filt", sym], text=True).strip()
     base = d.split("(", 1)[0].strip()
     return base.split("::")[-1]
+
+
+def count_params(sig):
+    """Count top-level comma-separated parameters inside the first (...) of a signature."""
+    m = re.search(r"\((.*)\)", sig, re.S)
+    if not m:
+        return -1
+    inner = m.group(1).strip()
+    if not inner or inner == "void":
+        return 0
+    depth = 0
+    commas = 0
+    for ch in inner:
+        if ch in "(<[":
+            depth += 1
+        elif ch in ")>]":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            commas += 1
+    return commas + 1
+
+
+def clone_rank(sym):
+    """Deterministic clone order: C2/D2 before C1/D1 before D0."""
+    if re.search(r"[CD]2E", sym):
+        return 0
+    if re.search(r"[CD]1E", sym):
+        return 1
+    if re.search(r"D0E", sym):
+        return 2
+    return 3
+
+
+def map_cfuncs_to_syms(ents, s_ver, fns_src):
+    """Map id(entry) -> ordered list of ELF symbol names for all s_ver cfunc entries.
+    Handles plain C, non-member C++, qualified C++ methods/ctors/dtors, overloads
+    (disambiguated by parameter count), and C++ clone groups (C2/C1, D2/D1/D0)."""
+    sym_names = [fn for _, _, fn in fns_src]
+    sym_set = set(sym_names)
+    sym_order = {fn: i for i, fn in enumerate(sym_names)}
+    demangled = demangle_batch(sym_names)
+    dm_head_to_syms = defaultdict(list)
+    for s, dm in demangled.items():
+        dm_head = re.sub(r"\s+", "", dm.split("(", 1)[0].strip())
+        dm_head_to_syms[dm_head].append(s)
+
+    entry_elfs = {}
+    used = set()
+    for e in ents:
+        if e.kind != "cfunc" or s_ver not in e.vers:
+            continue
+        # 1. Exact match on entry name
+        if e.name in sym_set and e.name not in used:
+            entry_elfs[id(e)] = [e.name]
+            used.add(e.name)
+            continue
+        hdr = e.text.split("{", 1)[0]
+        hdr_clean = re.sub(r"/\*.*?\*/|//[^\n]*", "", hdr)
+        # 2. Non-member C++ function (e.g. _Z13func_00016580iPi)
+        if e.name in dm_head_to_syms:
+            cands = [s for s in dm_head_to_syms[e.name] if s not in used]
+            if len(cands) > 1:
+                np = count_params(hdr_clean)
+                cands = [s for s in cands if count_params(demangled[s]) == np]
+            if len(cands) == 1:
+                entry_elfs[id(e)] = cands
+                used.update(cands)
+                continue
+        # 3. Qualified C++ method/ctor/dtor (Class::Method, ns::Class::~Class, operator...)
+        m = re.search(
+            r"((?:[A-Za-z_]\w*(?:<[^<>]*>)?::)+(?:~?[A-Za-z_]\w*|operator\s*[^\s(]+))\s*(\([^)]*\))",
+            hdr_clean,
+            re.S,
+        )
+        matched = []
+        if m:
+            qname = re.sub(r"\s+", "", m.group(1))
+            np = count_params(m.group(2))
+            for s, dm in demangled.items():
+                if s in used:
+                    continue
+                dm_head = re.sub(r"\s+", "", dm.split("(", 1)[0].strip())
+                if dm_head == qname or dm_head.endswith("::" + qname):
+                    matched.append(s)
+            distinct_sigs = {demangled[s] for s in matched}
+            if len(distinct_sigs) > 1:
+                matched = [s for s in matched if count_params(demangled[s]) == np]
+                distinct_sigs = {demangled[s] for s in matched}
+                if len(distinct_sigs) != 1:
+                    matched = []
+        if matched:
+            matched.sort(key=lambda s: (clone_rank(s), sym_order[s]))
+            entry_elfs[id(e)] = matched
+            used.update(matched)
+        else:
+            entry_elfs[id(e)] = []
+    return entry_elfs
+
+
+def gcc_ident_count(mod, ver):
+    """Count GCC .comment idents in baserom PRX (Rule 10 TU budget)."""
+    prx = Path(f"tmp/baserom/{ver}/{mod}.prx")
+    if not prx.exists():
+        return 9999
+    r = subprocess.run(["strings", "-a", str(prx)], capture_output=True, text=True)
+    return sum(1 for ln in r.stdout.splitlines() if "GCC: (" in ln)
+
+
+def parse_yaml_tus(mod, ver):
+    """Return (c_tus [(rom, stem)], ro_tus [(rom, stem)], ro_lo, ro_hi) from config/ver/mod.yaml."""
+    yt = Path(f"config/{ver}/{mod}.yaml").read_text()
+    cs = [(int(m.group(1), 16), m.group(2)) for m in re.finditer(r"^\s*-\s*\[0x([0-9A-Fa-f]+),\s*c,\s*(\w+)\]", yt, re.M)]
+    ros = [(int(m.group(1), 16), m.group(2)) for m in re.finditer(r"^\s*-\s*\[0x([0-9A-Fa-f]+),\s*\.rodata,\s*(\w+)\]", yt, re.M)]
+    ro_lo = ros[0][0] - 0x80 if ros else 0
+    m_seg1 = re.search(r"name:\s*" + re.escape(mod) + r"_seg1.*?start:\s*0x([0-9A-Fa-f]+)", yt, re.S)
+    ro_hi = (int(m_seg1.group(1), 16) - 0x80) if m_seg1 else 0xFFFFFFFF
+    return cs, ros, ro_lo, ro_hi
+
+
+def extract_obj_masked(obj_path):
+    """Return {func_name: [masked_u32_words]} from a compiled .o file."""
+    import struct
+    out = {}
+    with open(obj_path, "rb") as fp:
+        elf = ELFFile(fp)
+        st = elf.get_section_by_name(".symtab")
+        if st is None:
+            return out
+        secs = {}
+        for i, s in enumerate(elf.iter_sections()):
+            if s["sh_flags"] & 4:
+                secs[i] = s.data()
+        for sym in st.iter_symbols():
+            if sym["st_info"]["type"] != "STT_FUNC" or not sym["st_size"]:
+                continue
+            sh = sym["st_shndx"]
+            if sh not in secs:
+                continue
+            raw = secs[sh][sym["st_value"] : sym["st_value"] + sym["st_size"]]
+            words = struct.unpack(f"<{len(raw) // 4}I", raw)
+            masked = []
+            for w in words:
+                op = w >> 26
+                if op in (2, 3):  # j, jal
+                    masked.append(w & 0xFC000000)
+                elif op == 0x0F:  # lui
+                    masked.append(w & 0xFFFF0000)
+                elif op in (0x09, 0x0D, 0x20, 0x21, 0x23, 0x24, 0x25, 0x28, 0x29, 0x2B, 0x31, 0x39):
+                    # addiu/ori/loads/stores: mask low 16 only if it could be lo16; keep full for exact check
+                    masked.append(w & 0xFFFF0000)
+                else:
+                    masked.append(w)
+            out[sym.name] = masked
+    return out
+
+
+def compile_tu_obj(mod, ver, tu_path):
+    """Compile a single TU .c.o for (ver, mod). Returns (ok, output)."""
+    obj = f"tmp/build/{ver}/src/{mod}/{tu_path.name}.o"
+    r = subprocess.run(
+        ["make", "-s", f"VERSION={ver}", f"MODULE={mod}", obj],
+        capture_output=True,
+        text=True,
+    )
+    return r.returncode == 0, r.stdout + r.stderr
+
+
+def build_mod_ok(mod, ver):
+    """Build full PRX and verify byte-identity (OK)."""
+    r = subprocess.run(["make", "-s", f"VERSION={ver}", f"MODULE={mod}"], capture_output=True, text=True)
+    return r.returncode == 0 and "MISMATCH" not in r.stdout and "OK" in r.stdout
+
+
+def set_ver_cflags(txt, ver_str, new_flags):
+    """Add or update cflags[ver_str]: new_flags at top of file (first matching entry wins in cc_of)."""
+    lines = txt.splitlines(True)
+    exact_re = re.compile(rf"^/\*\s*cflags\[{ver_str}\]:.*?\*/\s*$")
+    for i, ln in enumerate(lines[:20]):
+        if exact_re.match(ln):
+            lines[i] = f"/* cflags[{ver_str}]: {new_flags} */\n"
+            return "".join(lines)
+    list_re = re.compile(r"^(/\*\s*cflags\[)([^\]]+)(\]:.*)$")
+    for i, ln in enumerate(lines[:20]):
+        m = list_re.match(ln)
+        if m:
+            vs = [v.strip() for v in m.group(2).split(",")]
+            if ver_str in vs:
+                vs.remove(ver_str)
+                if vs:
+                    lines[i] = f"{m.group(1)}{','.join(vs)}{m.group(3)}\n"
+                else:
+                    lines[i] = f"/* cflags[{ver_str}]: {new_flags} */\n"
+                    return "".join(lines)
+                break
+    ins_at = 0
+    for i, ln in enumerate(lines[:15]):
+        if "cflags" in ln:
+            ins_at = i
+            break
+    lines.insert(ins_at, f"/* cflags[{ver_str}]: {new_flags} */\n")
+    out = "".join(lines)
+    if "-ffunction-sections" in new_flags and "INCLUDE_ASM_FUNCTION_SECTIONS" not in out[:1000]:
+        out = out.replace('#include "common.h"', '#define INCLUDE_ASM_FUNCTION_SECTIONS 1\n#include "common.h"', 1)
+    return out
+
+
+def sync_clean_cflags(mod, src, dst, apply=False):
+    """Sync clean SRC cflags to DST on existing TUs where DST differs. Never adds suspect flags."""
+    changed = 0
+    for p in sorted(Path(f"src/{mod}").glob("*.c")):
+        so = Path(f"tmp/build/{src}/src/{mod}/{p.name}.o")
+        do = Path(f"tmp/build/{dst}/src/{mod}/{p.name}.o")
+        if not so.exists() or not do.exists():
+            continue
+        orig = p.read_text()
+        _, s_flags = CC.setting(orig, src, mod)
+        _, d_flags = CC.setting(orig, dst, mod)
+        if s_flags == d_flags or BADFLAG_RE.search(s_flags):
+            continue
+        if not apply:
+            print(f"  [cflags] {p.name}: '{d_flags}' -> '{s_flags}'")
+            changed += 1
+            continue
+        new_txt = set_ver_cflags(orig, dst, s_flags)
+        if CC.setting(new_txt, dst, mod)[1] != s_flags:
+            continue
+        p.write_text(new_txt)
+        if build_mod_ok(mod, dst):
+            print(f"  [cflags] OK {p.name}: '{d_flags}' -> '{s_flags}'")
+            changed += 1
+        else:
+            p.write_text(orig)
+            build_mod_ok(mod, dst)
+    return changed
+
+
+def discover_clean_tus(mod, src, dst, min_funcs=1):
+    """Discover clean SRC TUs not yet in config/DST/MOD.yaml by exact name or masked-opcode identity,
+    bounded by the DST GCC .comment ident budget (Rule 10). Returns [(tu_stem, dst_vram, nfuncs, how)]."""
+    c_src, _, _, _ = parse_yaml_tus(mod, src)
+    c_dst, _, _, _ = parse_yaml_tus(mod, dst)
+    exist_c = {s: r for r, s in c_dst}
+    exist_addrs = set(exist_c.values())
+    idents = gcc_ident_count(mod, dst)
+    budget = idents - len(c_dst)
+    if budget <= 0:
+        print(f"{mod} v{dst}: already at TU budget ({len(c_dst)} >= {idents} idents)")
+        return []
+
+    ssrc = load_elf_funcs(src, mod)
+    sdst = load_elf_funcs(dst, mod)
+    by_dst_seq = defaultdict(list)
+    for fn, (ad, seq, _) in sdst.items():
+        by_dst_seq[tuple(k for k, _ in seq)].append((ad, fn))
+    src_a2n = defaultdict(list)
+    for fn, (ad, _, _) in ssrc.items():
+        src_a2n[ad].append(fn)
+
+    idx_to_dst_ta = {i: exist_c[st] for i, (_, st) in enumerate(c_src) if st in exist_c}
+    cands = []
+    for i, (t_rom, stem) in enumerate(c_src):
+        if stem in exist_c:
+            continue
+        cp = Path(f"src/{mod}/{stem}.c")
+        if not cp.exists():
+            continue
+        ptxt = cp.read_text()
+        if BADFLAG_RE.search(CC.setting(ptxt, src, mod)[1]):
+            continue
+        osrc = Path(f"tmp/build/{src}/src/{mod}/{stem}.c.o")
+        if not osrc.exists():
+            continue
+        nfuncs = len(parse_nm_funcs(osrc))
+        if nfuncs < min_funcs:
+            continue
+        lo_ta = max((idx_to_dst_ta[j] for j in idx_to_dst_ta if j < i), default=0)
+        hi_ta = min((idx_to_dst_ta[j] for j in idx_to_dst_ta if j > i), default=0xFFFFFFFF)
+        t_syms = src_a2n.get(t_rom - 0x80, [])
+        ta = next(
+            (sdst[s][0] + 0x80 for s in t_syms if s in sdst and lo_ta < sdst[s][0] + 0x80 < hi_ta),
+            None,
+        )
+        how = "exact"
+        if ta is None:
+            for s in t_syms:
+                if s not in ssrc or len(ssrc[s][1]) < 4:
+                    continue
+                key = tuple(k for k, _ in ssrc[s][1])
+                valid = sorted({ad + 0x80 for ad, _ in by_dst_seq.get(key, []) if lo_ta < ad + 0x80 < hi_ta})
+                if len(valid) == 1:
+                    ta = valid[0]
+                    how = f"masked({s})"
+                    break
+                if len(valid) > 1 and len(ssrc[s][1]) >= 8:
+                    nxt_rom = c_src[i + 1][0] if i + 1 < len(c_src) else 0xFFFFFFFF
+                    tu_ads = sorted(a for a in src_a2n if (t_rom - 0x80) < a < (nxt_rom - 0x80))
+                    if tu_ads:
+                        s2 = next((x for x in src_a2n[tu_ads[0]] if x in ssrc), None)
+                        if s2:
+                            k2 = tuple(k for k, _ in ssrc[s2][1])
+                            d2s = {ad + 0x80 for ad, _ in by_dst_seq.get(k2, [])}
+                            hits = [v for v in valid if any(0 < (d2 - v) <= len(ssrc[s][1]) * 4 + 16 for d2 in d2s)]
+                            if len(hits) == 1:
+                                ta = hits[0]
+                                how = f"masked2({s})"
+                                break
+        if ta is not None and ta not in exist_addrs:
+            cands.append((stem, ta - 0x80, nfuncs, how))
+
+    if len(cands) > budget:
+        cands.sort(key=lambda x: -x[2])
+        cands = cands[:budget]
+        cands.sort(key=lambda x: x[1])
+    return cands
 
 
 def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
@@ -282,41 +792,42 @@ def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
     return text
 
 
-def main():
-    av = sys.argv[1:]
-    if not av or "-h" in av or "--help" in av:
-        print(__doc__.strip())
-        return
-    dry = "--dry-run" in av
-    apply = "--apply" in av
-    src = "100"
-    ro_start = None
-    ro_end = None
-    override_cc = None
-    override_cf = None
-    if "--src" in av:
-        i = av.index("--src"); src = av[i + 1]; del av[i : i + 2]
-    if "--ro-start" in av:
-        i = av.index("--ro-start"); ro_start = int(av[i + 1], 16); del av[i : i + 2]
-    if "--ro-end" in av:
-        i = av.index("--ro-end"); ro_end = int(av[i + 1], 16); del av[i : i + 2]
-    if "--compiler" in av:
-        i = av.index("--compiler"); override_cc = av[i + 1]; del av[i : i + 2]
-    if "--cflags" in av:
-        i = av.index("--cflags"); override_cf = av[i + 1]; del av[i : i + 2]
-    av = [a for a in av if not a.startswith("-")]
-    if len(av) < 3:
-        raise SystemExit("Usage: carry_cpp_tu.py MOD DST TU [--src 100] [--dry-run] [--apply]")
-    mod, dst, tu = av[0], av[1], av[2]
+def carry_one_tu(
+    mod,
+    dst,
+    tu,
+    src="100",
+    dry=False,
+    apply=False,
+    ro_start=None,
+    ro_end=None,
+    override_cc=None,
+    override_cf=None,
+    do_rename=False,
+    auto_rodata=False,
+    allow_rodata_lit=False,
+    verify_md5=False,
+):
+    """Carry a clean SRC TU to DST, or widen it in-place if already in config/DST/MOD.yaml.
+    Returns count of newly widened ELF functions."""
     s_ver = int(src)
     d_ver = int(dst)
     tu_path = Path(f"src/{mod}/{tu}.c")
+    if not tu_path.exists():
+        print(f"SKIP {tu}: {tu_path} does not exist")
+        return 0
     tu_txt = tu_path.read_text()
-    hdr = "\n".join(tu_txt.splitlines()[:15])
-    if BADFLAG_RE.search(hdr):
-        raise SystemExit(f"REFUSING {tu}: has suspect flag in header (rule 8p)")
+    c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
+    exist_c_dst = {st: rom for rom, st in c_dst_list}
+    tu_in_dst = tu in exist_c_dst
+
+    # Rule 8p: refuse suspect flags when carrying a new TU or overriding cflags
     if override_cf and BADFLAG_RE.search(override_cf):
         raise SystemExit(f"REFUSING suspect flag in --cflags: {override_cf}")
+    if not tu_in_dst:
+        hdr = "\n".join(tu_txt.splitlines()[:15])
+        if BADFLAG_RE.search(hdr):
+            raise SystemExit(f"REFUSING {tu}: has suspect flag in header (rule 8p)")
 
     ssrc = load_elf_funcs(src, mod)
     sdst = load_elf_funcs(dst, mod)
@@ -325,79 +836,138 @@ def main():
     csdst = load_cfgsyms(dst, mod)
 
     osrc = Path(f"tmp/build/{src}/src/{mod}/{tu}.c.o")
+    if not osrc.exists():
+        print(f"SKIP {tu}: {osrc} not built")
+        return 0
     fns_src = []
     for _, sz, fn in parse_nm_funcs(osrc):
         if fn in ssrc:
             fns_src.append((ssrc[fn][0], len(ssrc[fn][1]) * 4, fn))
     fns_src.sort()
     if not fns_src:
-        raise SystemExit(f"No {src} funcs found in {osrc}")
+        print(f"SKIP {tu}: no {src} funcs found in {osrc}")
+        return 0
 
     by_dst = {}
-    for fn, tup in sdst.items():
-        by_dst.setdefault(tuple(k for k, _ in tup[1]), []).append((tup[0], fn))
+    if tu_in_dst:
+        # Restrict matching to DST asm functions that belong to THIS TU
+        odst = Path(f"tmp/build/{dst}/src/{mod}/{tu}.c.o")
+        if not odst.exists():
+            print(f"SKIP {tu}: {odst} not built")
+            return 0
+        dst_tu_syms = {fn for _, _, fn in parse_nm_funcs(odst)}
+        dst_in_win = sorted(
+            (sdst[fn][0], len(sdst[fn][1]) * 4, fn)
+            for fn in dst_tu_syms
+            if fn in sdst
+        )
+        for ad, sz, fn in dst_in_win:
+            if sdst[fn][2] == "asm":
+                by_dst.setdefault(tuple(k for k, _ in sdst[fn][1]), []).append((ad, fn))
+        if not by_dst:
+            return 0
+        lo_est = dst_in_win[0][0]
+        hi_est = dst_in_win[-1][0] + dst_in_win[-1][1]
+        med = dst_in_win[0][0] - fns_src[0][0]
+        matched = []
+        used_dst = set()
+        last_ad = -1
+        for a_s, sz_s, fn_s in fns_src:
+            key = tuple(k for k, _ in ssrc[fn_s][1])
+            cands = [h for h in by_dst.get(key, []) if h[1] not in used_dst and h[0] > last_ad]
+            if not cands:
+                continue
+            # Prefer exact name match if present, else closest monotonic address
+            exact = [h for h in cands if h[1] == fn_s]
+            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
+            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
+            used_dst.add(best[1])
+            last_ad = best[0]
+        if not matched:
+            return 0
+        lo_dst = dst_in_win[0][0]
+        hi_dst = dst_in_win[-1][0] + dst_in_win[-1][1]
+        dst_range = dst_in_win
+    else:
+        for fn, tup in sdst.items():
+            by_dst.setdefault(tuple(k for k, _ in tup[1]), []).append((tup[0], fn))
 
-    anchors = []
-    for a_s, sz, fn in fns_src:
-        hs = by_dst.get(tuple(k for k, _ in ssrc[fn][1]), [])
-        if len(hs) == 1:
-            anchors.append((a_s, hs[0][0], fn, hs[0][1]))
-    if not anchors:
-        raise SystemExit(f"No unique anchors for {tu} in {dst}")
-    deltas = sorted(a[1] - a[0] for a in anchors)
-    med = deltas[len(deltas) // 2]
-    anchors = [a for a in anchors if abs((a[1] - a[0]) - med) < 0x4000]
-    lo_est = min(a[1] for a in anchors) - 0x800
-    hi_est = max(a[1] for a in anchors) + 0x800
+        anchors = []
+        for a_s, sz, fn in fns_src:
+            hs = by_dst.get(tuple(k for k, _ in ssrc[fn][1]), [])
+            if len(hs) == 1:
+                anchors.append((a_s, hs[0][0], fn, hs[0][1]))
+        if not anchors:
+            print(f"SKIP {tu}: no unique anchors in {dst}")
+            return 0
+        deltas = sorted(a[1] - a[0] for a in anchors)
+        med = deltas[len(deltas) // 2]
+        anchors = [a for a in anchors if abs((a[1] - a[0]) - med) < 0x4000]
+        lo_est = min(a[1] for a in anchors) - 0x800
+        hi_est = max(a[1] for a in anchors) + 0x800
 
-    dst_in_win = sorted((tup[0], len(tup[1]) * 4, fn) for fn, tup in sdst.items() if lo_est <= tup[0] <= hi_est)
-    matched = []
-    used_dst = set()
-    last_ad = -1
-    for a_s, sz_s, fn_s in fns_src:
-        key = tuple(k for k, _ in ssrc[fn_s][1])
-        cands = [
-            h
-            for h in by_dst.get(key, [])
-            if lo_est <= h[0] <= hi_est and h[1] not in used_dst and h[0] > last_ad and abs((h[0] - a_s) - med) < 0x1000
-        ]
-        if not cands:
-            continue
-        best = min(cands, key=lambda h: abs((h[0] - a_s) - med))
-        matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
-        used_dst.add(best[1])
-        last_ad = best[0]
-
-    lo_dst = matched[0][1]
-    hi_dst = matched[-1][1] + matched[-1][2]
-    dst_range = [x for x in dst_in_win if lo_dst <= x[0] < hi_dst]
+        dst_in_win = sorted((tup[0], len(tup[1]) * 4, fn) for fn, tup in sdst.items() if lo_est <= tup[0] <= hi_est)
+        matched = []
+        used_dst = set()
+        last_ad = -1
+        for a_s, sz_s, fn_s in fns_src:
+            key = tuple(k for k, _ in ssrc[fn_s][1])
+            cands = [
+                h
+                for h in by_dst.get(key, [])
+                if lo_est <= h[0] <= hi_est and h[1] not in used_dst and h[0] > last_ad and abs((h[0] - a_s) - med) < 0x1000
+            ]
+            if not cands:
+                continue
+            best = min(cands, key=lambda h: abs((h[0] - a_s) - med))
+            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
+            used_dst.add(best[1])
+            last_ad = best[0]
+        if not matched:
+            print(f"SKIP {tu}: 0 matched funcs in {dst}")
+            return 0
+        lo_dst = matched[0][1]
+        hi_dst = matched[-1][1] + matched[-1][2]
+        dst_range = [x for x in dst_in_win if lo_dst <= x[0] < hi_dst]
     matched_fn_src_all = {x[0] for x in matched}
     print(f"{tu} ({src}->{dst}:{mod}): matched {len(matched)}/{len(fns_src)} (range [{lo_dst:#x}..{hi_dst:#x}), {len(dst_range)} dst funcs)")
 
     vt_p = Path(f"config/{dst}/vtables.{mod}.ld")
     vt_txt = vt_p.read_text() if vt_p.exists() else ""
-    existing_vt = set(re.findall(r"^([A-Za-z_.$][\w.$]*)\s*=", vt_txt, re.M))
-    elf_syms = {}
-    nm_elf = subprocess.check_output(["nm", f"tmp/build/{dst}/{mod}.elf"], text=True)
-    for ln in nm_elf.splitlines():
-        p = ln.split()
-        if len(p) == 3:
-            elf_syms[p[2]] = int(p[0], 16)
+    existing_vt_map = parse_vtables_ld(vt_txt)
+    existing_vt = set(existing_vt_map.keys())
+    elf_syms = load_elf_syms(dst, mod)
 
     def vram_dst(nm):
         if nm in elf_syms:
             return elf_syms[nm]
         if nm in csdst:
             return csdst[nm]
+        if nm in existing_vt_map:
+            return eval_vt_rhs(existing_vt_map[nm], lambda x: elf_syms.get(x) if x in elf_syms else csdst.get(x))
         m = re.match(r"(?:D|func|jtbl|jpt)_([0-9A-F]{8})$", nm)
         return int(m.group(1), 16) if m else None
 
+    syms_src = load_elf_syms(src, mod)
     want_aliases = {}
     bad_funcs = set()
     for fn_s, ad_dst, sz_dst, fn_dst in matched:
         ra = rsrc.get(fn_s, {})
         rb = rdst.get(fn_dst, {})
         for idx, (s1, o1, _) in ra.items():
+            # Handle .rodata* local literal relocs
+            if s1.startswith(".rodata"):
+                if tu_in_dst and not allow_rodata_lit:
+                    bad_funcs.add(fn_s)
+                    continue
+                if idx in rb:
+                    s2, o2, _ = rb[idx]
+                    v_dst = vram_dst(s2)
+                    # Check literal content when dst target symbol is known
+                    if v_dst is not None and s1 in syms_src:
+                        if not rodata_content_matches(src, dst, mod, syms_src[s1] + o1, v_dst + o2, s1):
+                            bad_funcs.add(fn_s)
+                continue
             if idx not in rb:
                 continue
             s2, o2, _ = rb[idx]
@@ -409,7 +979,14 @@ def main():
                 continue
             delta = o2 - o1
             v1 = elf_syms.get(s1)
+            if v1 is None and s1 in existing_vt_map:
+                v1 = eval_vt_rhs(existing_vt_map[s1], vram_dst)
             v2 = vram_dst(s2)
+            # Cross-TU rodata content check when both endpoints are in .rodata
+            if s1 in syms_src and v2 is not None:
+                if not rodata_content_matches(src, dst, mod, syms_src[s1] + o1, v2 + o2):
+                    bad_funcs.add(fn_s)
+                    continue
             if v1 is not None and v2 is not None and v1 != v2 + delta:
                 bad_funcs.add(fn_s)
                 continue
@@ -451,209 +1028,398 @@ def main():
             print("   rel:", a)
         for a in fn_aliases[:15]:
             print("   fn :", a)
-        return
+        return len(good_matched)
 
     allv = sorted({int(re.match(r"\d+", str(x))[0]) for x in sharing_versions(dst, mod)})
 
-    yp = Path(f"config/{dst}/{mod}.yaml")
-    y = yp.read_text()
-    c_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (c|asm), ([^\]]+)\]$", y, re.M))
-    lo_f, hi_f = lo_dst + 0x80, hi_dst + 0x80
-    parent_idx = None
-    for i, m in enumerate(c_segs):
-        a = int(m.group(1), 16)
-        nxt = int(c_segs[i + 1].group(1), 16) if i + 1 < len(c_segs) else 0xFFFFFFFF
-        if a <= lo_f < nxt:
-            parent_idx = i
-            parent_start = a
-            parent_next = nxt
-            parent_kind = m.group(2)
-            parent_name = m.group(3).strip()
-            break
-    assert parent_idx is not None, f"Could not find parent TU for {lo_f:#x}"
-    assert hi_f <= parent_next, f"TU end {hi_f:#x} exceeds parent end {parent_next:#x} ({parent_name})"
-    print(f"  parent TU: {parent_name} [{parent_start:#x}..{parent_next:#x})")
-
-    new_lines = []
-    if lo_f > parent_start:
-        new_lines.append(c_segs[parent_idx].group(0))
-    new_lines.append(f"      - [0x{lo_f:X}, c, {tu}]")
-    if hi_f < parent_next:
-        tail_name = f"{mod}_{dst}_after_{tu}"
-        new_lines.append(f"      - [0x{hi_f:X}, asm, {tail_name}]")
-    m_p = c_segs[parent_idx]
-    y = y[: m_p.start()] + "\n".join(new_lines) + y[m_p.end() :]
-
-    ro_parent_next = None
-    if ro_start is not None:
-        ro_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (\.rodata|rodata), ([^\]]+)\]$", y, re.M))
-        for i, m in enumerate(ro_segs):
+    if not tu_in_dst:
+        yp = Path(f"config/{dst}/{mod}.yaml")
+        y = yp.read_text()
+        c_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (c|asm), ([^\]]+)\]$", y, re.M))
+        lo_f, hi_f = lo_dst + 0x80, hi_dst + 0x80
+        parent_idx = None
+        for i, m in enumerate(c_segs):
             a = int(m.group(1), 16)
-            nxt = int(ro_segs[i + 1].group(1), 16) if i + 1 < len(ro_segs) else 0xFFFFFFFF
-            if a <= ro_start < nxt:
-                ro_parent_next = nxt
-                rnew = []
-                if ro_start > a:
-                    rnew.append(m.group(0))
-                rnew.append(f"      - [0x{ro_start:X}, .rodata, {tu}]")
-                if ro_end is not None and ro_end < nxt:
-                    rnew.append(f"      - [0x{ro_end:X}, rodata, {mod}_{dst}_after_{tu}_rodata]")
-                y = y[: m.start()] + "\n".join(rnew) + y[m.end() :]
+            nxt = int(c_segs[i + 1].group(1), 16) if i + 1 < len(c_segs) else 0xFFFFFFFF
+            if a <= lo_f < nxt:
+                parent_idx = i
+                parent_start = a
+                parent_next = nxt
+                parent_kind = m.group(2)
+                parent_name = m.group(3).strip()
                 break
-    yp.write_text(y)
+        if parent_idx is None or hi_f > parent_next:
+            print(f"  SKIP {tu}: cannot split [{lo_f:#x}..{hi_f:#x}) in {yp}")
+            return 0
+        print(f"  parent TU: {parent_name} [{parent_start:#x}..{parent_next:#x})")
 
-    if parent_kind == "c":
-        pp = Path(f"src/{mod}/{parent_name}.c")
-        moved_dst_syms = {fn for fn, tup in sdst.items() if lo_dst <= tup[0] < (parent_next - 0x80)}
-        moved_qual = set()
-        for fn in moved_dst_syms:
-            if fn.startswith("_Z"):
-                moved_qual.add(subprocess.check_output(["c++filt", fn], text=True).strip().split("(", 1)[0].strip())
-        p_ents = FM.parse(pp.read_text(), allv)
-        pes = []
-        dropped = 0
-        for e in p_ents:
-            if d_ver in e.vers and e.kind in ("asm", "cfunc"):
-                ad = sdst[e.name][0] if e.name in sdst else csdst.get(e.name)
-                is_moved = (e.name in moved_dst_syms) or (ad is not None and lo_dst <= ad < (parent_next - 0x80))
-                if not is_moved and e.kind == "cfunc":
-                    sig = e.text.split("{", 1)[0]
-                    if any(re.search(rf"(?<![\w:]){re.escape(q)}\s*\(", sig) for q in moved_qual):
-                        is_moved = True
-                if is_moved:
-                    dropped += 1
-                    rest = e.vers - {d_ver}
-                    if rest:
-                        pes.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
-                    continue
-            if d_ver in e.vers and e.kind == "rodata" and ro_start is not None:
-                m = re.match(r"D_([0-9A-Fa-f]{8})", e.name)
-                ad = csdst.get(e.name) or (int(m.group(1), 16) if m else None)
-                r_hi = (ro_parent_next - 0x80) if ro_parent_next else 0xFFFFFFFF
-                if ad is not None and (ro_start - 0x80) <= ad < r_hi:
-                    dropped += 1
-                    rest = e.vers - {d_ver}
-                    if rest:
-                        pes.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
-                    continue
-            pes.append(e)
-        if dropped:
-            pp.write_text(FM.emit(dedupe_entries(pes), allv))
-            print(f"  narrowed {dropped} entries from {parent_name}.c")
+        new_lines = []
+        if lo_f > parent_start:
+            new_lines.append(c_segs[parent_idx].group(0))
+        new_lines.append(f"      - [0x{lo_f:X}, c, {tu}]")
+        if hi_f < parent_next:
+            tail_name = f"{mod}_{dst}_after_{tu}"
+            new_lines.append(f"      - [0x{hi_f:X}, asm, {tail_name}]")
+        m_p = c_segs[parent_idx]
+        y = y[: m_p.start()] + "\n".join(new_lines) + y[m_p.end() :]
+
+        if ro_start is None and auto_rodata:
+            ro_start = detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst)
+            if ro_start is not None:
+                print(f"  auto-rodata: 0x{ro_start:X}")
+        ro_parent_next = None
+        if ro_start is not None:
+            ro_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (\.rodata|rodata), ([^\]]+)\]$", y, re.M))
+            for i, m in enumerate(ro_segs):
+                a = int(m.group(1), 16)
+                nxt = int(ro_segs[i + 1].group(1), 16) if i + 1 < len(ro_segs) else 0xFFFFFFFF
+                if a <= ro_start < nxt:
+                    ro_parent_next = nxt
+                    rnew = []
+                    if ro_start > a:
+                        rnew.append(m.group(0))
+                    rnew.append(f"      - [0x{ro_start:X}, .rodata, {tu}]")
+                    if ro_end is not None and ro_end < nxt:
+                        rnew.append(f"      - [0x{ro_end:X}, rodata, {mod}_{dst}_after_{tu}_rodata]")
+                    y = y[: m.start()] + "\n".join(rnew) + y[m.end() :]
+                    break
+        yp.write_text(y)
+
+        if parent_kind == "c":
+            pp = Path(f"src/{mod}/{parent_name}.c")
+            moved_dst_syms = {fn for fn, tup in sdst.items() if lo_dst <= tup[0] < (parent_next - 0x80)}
+            moved_dm = demangle_batch(moved_dst_syms)
+            moved_qual = {dm.split("(", 1)[0].strip() for dm in moved_dm.values()}
+            p_ents = FM.parse(pp.read_text(), allv)
+            pes = []
+            dropped = 0
+            for e in p_ents:
+                if d_ver in e.vers and e.kind in ("asm", "cfunc"):
+                    ad = sdst[e.name][0] if e.name in sdst else csdst.get(e.name)
+                    is_moved = (e.name in moved_dst_syms) or (ad is not None and lo_dst <= ad < (parent_next - 0x80))
+                    if not is_moved and e.kind == "cfunc":
+                        sig = e.text.split("{", 1)[0]
+                        if any(re.search(rf"(?<![\w:]){re.escape(q)}\s*\(", sig) for q in moved_qual):
+                            is_moved = True
+                    if is_moved:
+                        dropped += 1
+                        rest = e.vers - {d_ver}
+                        if rest:
+                            pes.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                        continue
+                if d_ver in e.vers and e.kind == "rodata" and ro_start is not None:
+                    m = re.match(r"D_([0-9A-Fa-f]{8})", e.name)
+                    ad = csdst.get(e.name) or (int(m.group(1), 16) if m else None)
+                    r_hi = (ro_parent_next - 0x80) if ro_parent_next else 0xFFFFFFFF
+                    if ad is not None and (ro_start - 0x80) <= ad < r_hi:
+                        dropped += 1
+                        rest = e.vers - {d_ver}
+                        if rest:
+                            pes.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                        continue
+                pes.append(e)
+            if dropped:
+                pp.write_text(FM.emit(dedupe_entries(pes), allv))
+                print(f"  narrowed {dropped} entries from {parent_name}.c")
 
     ents = FM.parse(tu_txt, allv)
-    cfunc_src = [e for e in ents if e.kind == "cfunc" and s_ver in e.vers]
+    entry_elfs = map_cfuncs_to_syms(ents, s_ver, fns_src)
+    dm_src = demangle_batch([fn for _, _, fn in fns_src])
+    elf_info = [
+        (fn_s, dm_src[fn_s].split("(", 1)[0].strip() if fn_s in dm_src else fn_s)
+        for _, _, fn_s in fns_src
+    ]
 
-    def demangle_qual(sym):
-        if not sym.startswith("_Z"):
-            return sym
-        d = subprocess.check_output(["c++filt", sym], text=True).strip()
-        return d.split("(", 1)[0].strip()
-
-    elf_info = [(fn_s, demangle_qual(fn_s), demangle_base(fn_s)) for _, _, fn_s in fns_src]
-    entry_elfs = {}
-    ei = 0
-    for e in cfunc_src:
-        ename = e.name.split("::")[-1]
-        has_qual = "::" in e.name
-        found = []
-        j = ei
-        while j < len(elf_info):
-            fn_s, qual, base = elf_info[j]
-            match = (qual == e.name or qual.endswith("::" + e.name)) if has_qual else (base == ename or fn_s == e.name)
-            if match:
-                found.append(fn_s)
-                j += 1
-                while j < len(elf_info) and elf_info[j][2] == base and (base.startswith("~") or elf_info[j][0].startswith("_ZN")):
-                    if re.sub(r"[CD][012]E", "XXE", elf_info[j][0]) == re.sub(r"[CD][012]E", "XXE", found[0]):
-                        found.append(elf_info[j][0])
-                        j += 1
-                    else:
-                        break
-                ei = j
-                break
-            j += 1
-        entry_elfs[id(e)] = found
-
-    def has_inline_def(text, fn_s, qual):
-        return bool(
-            re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
-            or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+    if tu_in_dst:
+        # In-place widening with post-compile .o verification and bisection
+        odst = Path(f"tmp/build/{dst}/src/{mod}/{tu}.c.o")
+        orig_dst_masked = extract_obj_masked(odst)
+        fn_src_to_dst = {x[0]: (x[1], x[3]) for x in good_matched}
+        dst_entry_elfs = map_cfuncs_to_syms(
+            ents, d_ver, [(ad, sz, fn) for ad, sz, fn in dst_range if sdst[fn][2] == "c"]
         )
+        # Candidate cfunc entry indices that are in s_ver, NOT yet in d_ver, and all their ELF syms are in good_fn_src
+        cand_cidxs = []
+        for idx, e in enumerate(ents):
+            if e.kind == "cfunc" and s_ver in e.vers and d_ver not in e.vers:
+                elfs = entry_elfs.get(id(e), [])
+                if elfs and all(fn in good_fn_src for fn in elfs):
+                    cand_cidxs.append((idx, elfs))
+        if not cand_cidxs:
+            return 0
 
-    # First pass: determine which src ELF functions will actually be widened
-    widened_elfs = set()
-    widen_entry_ids = set()
-    for e in ents:
-        if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
-            for fn_s, qual, base in elf_info:
-                if fn_s in good_fn_src and has_inline_def(e.text, fn_s, qual):
-                    widened_elfs.add(fn_s)
-        elif e.kind == "cfunc" and s_ver in e.vers:
-            elfs = entry_elfs.get(id(e), [])
-            if elfs and all(fn in good_fn_src for fn in elfs):
-                widen_entry_ids.add(id(e))
-                widened_elfs.update(elfs)
+        def render_with_subset(sub_cidxs):
+            sub_set = {idx for idx, _ in sub_cidxs}
+            sub_elfs = {fn for _, elfs in sub_cidxs for fn in elfs}
+            sub_dst_syms = {fn_src_to_dst[fn][1] for fn in sub_elfs}
+            # Remaining DST asm functions in this TU
+            rem_asm = sorted(
+                (ad, fn)
+                for ad, _, fn in dst_range
+                if sdst[fn][2] == "asm" and fn not in sub_dst_syms
+            )
+            ui = 0
+            out_ents = []
+            for idx, e in enumerate(ents):
+                if e.kind == "asm" and d_ver in e.vers:
+                    # Drop d_ver from old asm entries in dst_range; we re-emit rem_asm monotonically
+                    if e.name in {fn for _, _, fn in dst_range}:
+                        rest = e.vers - {d_ver}
+                        if rest:
+                            out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                        continue
+                e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
+                if idx in sub_set:
+                    my_ad = min(fn_src_to_dst[fn][0] for fn in entry_elfs[id(e)])
+                    while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
+                        _, ufn = rem_asm[ui]
+                        out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+                        ui += 1
+                    e2.vers = e2.vers | {d_ver}
+                elif e.kind == "cfunc" and d_ver in e.vers:
+                    d_elfs = dst_entry_elfs.get(id(e), [])
+                    if d_elfs:
+                        my_ad = min(sdst[fn][0] for fn in d_elfs if fn in sdst)
+                        while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
+                            _, ufn = rem_asm[ui]
+                            out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+                            ui += 1
+                out_ents.append(e2)
+            while ui < len(rem_asm):
+                _, ufn = rem_asm[ui]
+                out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+                ui += 1
+            return FM.emit(dedupe_entries(out_ents), allv)
 
-    fn_src_to_dst_ad = {x[0]: x[1] for x in good_matched}
-    widened_dst = {fn_dst for fn_s, _, _, fn_dst in good_matched if fn_s in widened_elfs}
-    unmatched_dst = [(ad, fn) for ad, _, fn in dst_range if fn not in widened_dst]
-    unmatched_dst.sort()
-    ui = 0
+        def test_sub(sub):
+            tu_path.write_text(render_with_subset(sub))
+            ok, _ = compile_tu_obj(mod, dst, tu_path)
+            if not ok:
+                return False, None
+            new_m = extract_obj_masked(odst)
+            bad = set()
+            for i, (_, elfs) in enumerate(sub):
+                for fn_s in elfs:
+                    _, fn_d = fn_src_to_dst[fn_s]
+                    if fn_s not in new_m or fn_d not in orig_dst_masked or new_m[fn_s] != orig_dst_masked[fn_d]:
+                        bad.add(i)
+                        break
+            return (not bad), bad
 
-    new_ents = []
-    widened_c = 0
-    for e in ents:
-        e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
-        if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
-            # Flush any unmatched dst funcs that precede a single-line C definition in this 'other' entry
-            other_ads = [
-                fn_src_to_dst_ad[fn_s]
-                for fn_s, qual, _ in elf_info
-                if fn_s in widened_elfs and fn_s in fn_src_to_dst_ad and has_inline_def(e.text, fn_s, qual)
-            ]
-            if other_ads:
-                my_ad = min(other_ads)
+        def bisect_sub(sub):
+            if not sub:
+                return []
+            ok, bad = test_sub(sub)
+            if ok:
+                return sub
+            if bad:
+                pruned = [x for i, x in enumerate(sub) if i not in bad]
+                return bisect_sub(pruned) if pruned else []
+            if len(sub) == 1:
+                return []
+            mid = len(sub) // 2
+            left = bisect_sub(sub[:mid])
+            right = bisect_sub(sub[mid:])
+            comb = left + right
+            if left and right:
+                ok2, _ = test_sub(comb)
+                if ok2:
+                    return comb
+                return left if len(left) >= len(right) else right
+            return comb
+
+        kept = bisect_sub(cand_cidxs)
+        if not kept:
+            tu_path.write_text(tu_txt)
+            compile_tu_obj(mod, dst, tu_path)
+            return 0
+        tu_path.write_text(render_with_subset(kept))
+        widened_elfs = {fn for _, elfs in kept for fn in elfs}
+        widened_c = len(widened_elfs)
+    else:
+        def has_inline_def(text, fn_s, qual):
+            return bool(
+                re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+                or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+            )
+
+        # First pass: determine which src ELF functions will actually be widened
+        widened_elfs = set()
+        widen_entry_ids = set()
+        for e in ents:
+            if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                for fn_s, qual in elf_info:
+                    if fn_s in good_fn_src and has_inline_def(e.text, fn_s, qual):
+                        widened_elfs.add(fn_s)
+            elif e.kind == "cfunc" and s_ver in e.vers:
+                elfs = entry_elfs.get(id(e), [])
+                if elfs and all(fn in good_fn_src for fn in elfs):
+                    widen_entry_ids.add(id(e))
+                    widened_elfs.update(elfs)
+
+        fn_src_to_dst_ad = {x[0]: x[1] for x in good_matched}
+        widened_dst = {fn_dst for fn_s, _, _, fn_dst in good_matched if fn_s in widened_elfs}
+        unmatched_dst = [(ad, fn) for ad, _, fn in dst_range if fn not in widened_dst]
+        unmatched_dst.sort()
+        ui = 0
+
+        new_ents = []
+        widened_c = 0
+        for e in ents:
+            e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
+            if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                # Flush any unmatched dst funcs that precede a single-line C definition in this 'other' entry
+                other_ads = [
+                    fn_src_to_dst_ad[fn_s]
+                    for fn_s, qual in elf_info
+                    if fn_s in widened_elfs and fn_s in fn_src_to_dst_ad and has_inline_def(e.text, fn_s, qual)
+                ]
+                if other_ads:
+                    my_ad = min(other_ads)
+                    while ui < len(unmatched_dst) and unmatched_dst[ui][0] < my_ad:
+                        _, ufn = unmatched_dst[ui]
+                        new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+                        ui += 1
+                e2.vers = e2.vers | {d_ver}
+                new_ents.append(e2)
+                continue
+            if id(e) in widen_entry_ids:
+                elfs = entry_elfs[id(e)]
+                my_ad = min(fn_src_to_dst_ad[fn] for fn in elfs)
                 while ui < len(unmatched_dst) and unmatched_dst[ui][0] < my_ad:
                     _, ufn = unmatched_dst[ui]
                     new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
                     ui += 1
-            e2.vers = e2.vers | {d_ver}
+                e2.vers = e2.vers | {d_ver}
+                widened_c += len(elfs)
+                new_ents.append(e2)
+                continue
             new_ents.append(e2)
-            continue
-        if id(e) in widen_entry_ids:
-            elfs = entry_elfs[id(e)]
-            my_ad = min(fn_src_to_dst_ad[fn] for fn in elfs)
-            while ui < len(unmatched_dst) and unmatched_dst[ui][0] < my_ad:
-                _, ufn = unmatched_dst[ui]
-                new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                ui += 1
-            e2.vers = e2.vers | {d_ver}
-            widened_c += len(elfs)
-            new_ents.append(e2)
-            continue
-        new_ents.append(e2)
-    while ui < len(unmatched_dst):
-        _, ufn = unmatched_dst[ui]
-        new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-        ui += 1
+        while ui < len(unmatched_dst):
+            _, ufn = unmatched_dst[ui]
+            new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+            ui += 1
 
-    fn_aliases = [
-        f"{fn_dst} = {fn_s};"
-        for fn_s, _, _, fn_dst in good_matched
-        if fn_s in widened_elfs and fn_s != fn_dst and fn_dst not in existing_vt
+        out_txt = FM.emit(dedupe_entries(new_ents), allv)
+        out_txt = add_ver_to_header_tag(out_txt, "compiler", src, dst, override_cc)
+        out_txt = add_ver_to_header_tag(out_txt, "cflags", src, dst, override_cf)
+        out_txt = add_ver_to_header_tag(out_txt, "cst", src, dst)
+        tu_path.write_text(out_txt)
+        print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
+
+    # Emit vtables.MOD.ld aliases (or rename plain C func_XXXX pairs with --rename)
+    rename_specs = []
+    fn_aliases = []
+    for fn_s, _, _, fn_dst in good_matched:
+        if fn_s in widened_elfs and fn_s != fn_dst and fn_dst not in existing_vt:
+            if do_rename and fn_s.startswith("func_") and fn_dst.startswith("func_"):
+                rename_specs.append(f"{dst}:{fn_dst}={fn_s}")
+            else:
+                fn_aliases.append(f"{fn_dst} = {fn_s};")
+
+    # Only include rel_aliases referenced by actually-widened functions
+    used_rel_syms = {s1 for fn_s in widened_elfs for s1, _, _ in rsrc.get(fn_s, {}).values()}
+    kept_rel_aliases = [
+        a for a in rel_aliases
+        if a.split("=", 1)[0].strip() in used_rel_syms and a.split("=", 1)[0].strip() not in widened_elfs
     ]
-    all_new_vt = rel_aliases + fn_aliases
-    if all_new_vt:
-        vt_p.write_text(vt_txt.rstrip("\n") + "\n" + "\n".join(all_new_vt) + "\n")
-        print(f"  added {len(all_new_vt)} aliases to {vt_p}")
+    orig_vt_txt = vt_txt if vt_p.exists() else None
+    all_new_vt = kept_rel_aliases + fn_aliases
+    new_vt_txt, n_added, n_removed = update_vtables_ld(vt_txt, all_new_vt, widened_elfs)
+    if n_added or n_removed:
+        vt_p.write_text(new_vt_txt)
+        print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
+    if tu_in_dst and (allow_rodata_lit or verify_md5):
+        if not build_mod_ok(mod, dst):
+            tu_path.write_text(tu_txt)
+            if orig_vt_txt is not None:
+                vt_p.write_text(orig_vt_txt)
+            elif vt_p.exists() and (n_added or n_removed):
+                vt_p.unlink()
+            compile_tu_obj(mod, dst, tu_path)
+            print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
+            return 0
+    if rename_specs:
+        subprocess.run([sys.executable, "tools/rename_sym.py", mod, "--scoped", *rename_specs], check=False)
+    if tu_in_dst:
+        print(f"  widened in-place {tu_path}: +{widened_c} ELF funcs")
+    return widened_c
 
-    out_txt = FM.emit(dedupe_entries(new_ents), allv)
-    out_txt = add_ver_to_header_tag(out_txt, "compiler", src, dst, override_cc)
-    out_txt = add_ver_to_header_tag(out_txt, "cflags", src, dst, override_cf)
-    out_txt = add_ver_to_header_tag(out_txt, "cst", src, dst)
-    tu_path.write_text(out_txt)
-    print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
+def main():
+    av = sys.argv[1:]
+    if not av or "-h" in av or "--help" in av:
+        print(__doc__.strip())
+        return
+    dry = "--dry-run" in av
+    apply = "--apply" in av
+    all_tus = "--all" in av
+    widen_existing = "--widen-existing" in av
+    do_sync_cflags = "--sync-cflags" in av
+    do_widen_decls = "--widen-decls" in av
+    do_rename = "--rename" in av
+    auto_rodata = "--auto-rodata" in av
+    allow_rodata_lit = "--allow-rodata-lit" in av
+    verify_md5 = "--verify-md5" in av
+    src = "100"
+    ro_start = None
+    ro_end = None
+    override_cc = None
+    override_cf = None
+    min_funcs = 1
+    if "--src" in av:
+        i = av.index("--src"); src = av[i + 1]; del av[i : i + 2]
+    if "--ro-start" in av:
+        i = av.index("--ro-start"); ro_start = int(av[i + 1], 16); del av[i : i + 2]
+    if "--ro-end" in av:
+        i = av.index("--ro-end"); ro_end = int(av[i + 1], 16); del av[i : i + 2]
+    if "--compiler" in av:
+        i = av.index("--compiler"); override_cc = av[i + 1]; del av[i : i + 2]
+    if "--cflags" in av:
+        i = av.index("--cflags"); override_cf = av[i + 1]; del av[i : i + 2]
+    if "--min-funcs" in av:
+        i = av.index("--min-funcs"); min_funcs = int(av[i + 1]); del av[i : i + 2]
+    av = [a for a in av if not a.startswith("-")]
+    if all_tus:
+        if len(av) < 2:
+            raise SystemExit("Usage: carry_cpp_tu.py MOD DST --all [--src 100] [--apply] [--widen-existing] [--sync-cflags]")
+        mod, dst = av[0], av[1]
+        if do_widen_decls:
+            import widen_decls as WD
+            WD.widen_module_decls(mod, vers=[int(src), int(dst)], dry_run=(dry or not apply))
+        if do_sync_cflags:
+            n_cf = sync_clean_cflags(mod, src, dst, apply=(apply and not dry))
+            print(f"{mod} {src}->{dst}: synced {n_cf} TU cflags")
+        cands = discover_clean_tus(mod, src, dst, min_funcs=min_funcs)
+        print(f"{mod} {src}->{dst}: discovered {len(cands)} clean un-carried TUs")
+        for stem, vram, nf, how in cands:
+            print(f"  {stem:40s} vram=0x{vram:X} ({nf:3d} funcs, {how})")
+        total = 0
+        if apply and not dry:
+            for stem, _, _, _ in cands:
+                total += carry_one_tu(
+                    mod, dst, stem, src=src, dry=False, apply=True,
+                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                )
+        if widen_existing:
+            c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
+            for _, stem in c_dst_list:
+                total += carry_one_tu(
+                    mod, dst, stem, src=src, dry=dry, apply=apply,
+                    override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+                )
+        print(f"TOTAL {mod} {src}->{dst}: +{total} ELF funcs")
+        return
+    if len(av) < 3:
+        raise SystemExit("Usage: carry_cpp_tu.py MOD DST TU [--src 100] [--dry-run] [--apply]")
+    mod, dst, tu = av[0], av[1], av[2]
+    carry_one_tu(
+        mod, dst, tu, src=src, dry=dry, apply=apply,
+        ro_start=ro_start, ro_end=ro_end,
+        override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+        auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+    )
 
 
 if __name__ == "__main__":

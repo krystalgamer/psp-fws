@@ -5,13 +5,15 @@
 #if FW_VERSION == 100
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
+
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0001C918(MusicPlayerObj *obj, s32 arg1) {
@@ -61,8 +63,9 @@ s32 func_0001C9C0(s32 arg0, s32 arg1) {
 void func_0001C9D0(void) {
     func_0001E9D4();
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Node1C9EC {
     u8 pad0[0xC];
     s32 fC;
@@ -78,7 +81,9 @@ extern "C" Node1C9EC *func_00013858(s32);
 extern "C" s32 func_0001BE08(void *, void *, void *, s32, s32, s32);
 extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
 extern "C" s32 func_0001CD80(s32 *, s32 **);
+#endif
 
+#if FW_VERSION == 100
 s32 Obj1C9EC::SetMode(s32 mode) {
     Obj1C9EC *self = this;
     if (self->unk14 == 0) {
@@ -136,11 +141,9 @@ s32 Obj1C9EC::SetMode(s32 mode) {
     D_00061FEC = 4;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001C9EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Node1CCB0 {
     u8 pad0[0x58];
     s32 f58;
@@ -150,7 +153,9 @@ struct Obj1CCB0 : MusicPlayerObj {
     s32 Method_1CBE0(void *node);
     s32 Step(Node1CCB0 **pnode);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj1CCB0::Method_1CBE0(void *node) {
     if (node == NULL) {
         return -2;
@@ -182,14 +187,14 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
 done:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CBE0);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_0001CE3C(s32 *, s32 *);
+extern "C" s32 func_0001D5F8(s32 *, s32 *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001CE3C(s32 *, s32 *);
-extern "C" s32 func_0001D5F8(s32 *, s32 *);
-
 s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
     Obj1CCB0 *self = this;
     s32 flag = 0;
@@ -209,15 +214,15 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
     *pnode = cur;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CCB0);
-#endif
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001CEF0(s32 *, s32 *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
     s32 r = 0;
     s32 b;
@@ -239,13 +244,16 @@ extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001CFA0(MusicMainObj *, s32);
 extern "C" s32 func_00016660(s32, s32);
 extern "C" s32 func_0001D07C(s32 *, s32);
 #define F1D038 ((s32 (*)(s32 *, s32 *, s32))func_0001D038)
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
     s32 x;
     s32 y;
@@ -282,16 +290,15 @@ extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
     }
     return (s32)arg1;
 }
-
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" s32 func_00016660(s32, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001CFA0(MusicMainObj *arg0, s32 arg1) {
     s32 i = 0;
     s32 a = func_0001689C(arg0->unk04, arg1);
@@ -309,13 +316,14 @@ void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     func_00016728(arg0->unk04, func_0001689C(arg0->unk04, arg1), arg2);
 }
 #endif
+
+#if FW_VERSION < 201
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+extern "C" s32 func_00016660(s32, s32);
 #endif
 
 #if FW_VERSION == 100
-/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
-extern "C" s32 func_00016660(s32, s32);
 extern "C" s32 func_0001D07C(s32 *arg0, s32 arg1) {
     while (func_00016660(arg0[1], arg1) > 0) {
         arg1 = func_00016728(arg0[1], arg1, 0);
@@ -324,10 +332,13 @@ extern "C" s32 func_0001D07C(s32 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" s32 func_000165FC(s32, s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001D0D4(s32 *arg0, s32 arg1, s32 arg2) {
     s32 n = func_000165FC(arg0[1], arg0[2]);
     s32 r = 0x80070057;
@@ -336,17 +347,17 @@ extern "C" s32 func_0001D0D4(s32 *arg0, s32 arg1, s32 arg2) {
     }
     return r;
 }
-
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001D07C(s32 *, s32);
 extern "C" s32 func_000165FC(s32, s32);
 extern "C" s32 func_0001CE3C(s32 *, s32 *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
     s32 r = func_0001D07C(arg0, arg1);
     while (r != arg1) {
@@ -357,13 +368,8 @@ extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
     }
     return r;
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 extern "C" s32 func_0001D1B0(MusicMainObj *arg0) {
     void *p = (void *)arg0->unk0C;
     if (__builtin_expect(p != 0, 0)) {
@@ -374,9 +380,9 @@ extern "C" s32 func_0001D1B0(MusicMainObj *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 struct Obj1D1F4 {
     virtual ~Obj1D1F4();
     u32 pad04[3];
@@ -393,7 +399,9 @@ struct Self1D1F4 {
     s32 f04;
     s32 Method_1D1F4(Evt1D1F4 *evt);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
     s32 ret = -1;
     switch (evt->type) {
@@ -428,11 +436,8 @@ s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
     }
     return ret;
 }
-#endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
     s32 s = D_00061FE8;
     if (s == 3) {
@@ -447,9 +452,9 @@ extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 struct Ent1D378 {
     s32 f00;
     s32 f04;
@@ -471,7 +476,9 @@ s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
 s32 func_0001D56C(void *, void *, s32);
 s32 func_0001BE08(void *, void *, void *, s32, s32, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj1D378::Method_1D378() {
     s32 mode = func_0001C7B4(this);
     if (__builtin_expect(mode == 5, 0)) {
@@ -541,11 +548,8 @@ check_next:
     func_0001C410(this);
     return 0;
 }
-#endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     s32 sp[4];
     s32 temp_s0;
@@ -564,8 +568,11 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0001C3A4(s32 *, s32, s32 *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001D5F8(s32 *arg0, s32 *arg1) {
     s32 i = 0;
     s32 n = func_000165FC(arg0[1], (s32)arg1);
@@ -579,11 +586,8 @@ extern "C" s32 func_0001D5F8(s32 *arg0, s32 *arg1) {
     }
     return -1;
 }
-#endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
     if (((arg0->unk41C == arg1) | (arg1 == 0)) != 0) {
         arg0->unk15 = 0;
@@ -592,8 +596,9 @@ s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a player event as the callback func_0001DBF0 gets it */
 struct MusicPlayerEvent {
     s32 code;
@@ -624,7 +629,9 @@ struct Obj1D6D8 {
     s32 unk4;
     s32 unk8;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001D6D8(Obj1D6D8 *arg0, s32 *arg1) {
     s32 ret = 1;
     s32 sp[3];
@@ -693,11 +700,9 @@ extern "C" s32 func_0001D6D8(Obj1D6D8 *arg0, s32 *arg1) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D6D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern u8 D_00061FD8, D_00061FD9, D_00061FDB, D_00061FDC, D_00061FDE;
 extern s32 D_00061FCC, D_00061FD0, D_00061FD4, D_00061FC8;
@@ -726,7 +731,9 @@ struct Obj1D94C {
     s32 unk418;
     s32 unk41C;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
     s32 sp[4];
     s32 msg[4];
@@ -807,17 +814,19 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
 
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern u8 D_00061FDA;
 extern s32 D_00061FE8;
 }
 
+
 /* player callback: keep the event and flag what func_0001D94C has to report */
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     MusicPlayerEvent ev = *arg0;
     const MusicPlayerEvent *p = &ev; /* the original reads the copy both directly and through a pointer */
@@ -932,9 +941,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     sceKernelResumeDispatchThread(sp[0]);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
-#endif
 
 s32 func_0001DF68(s32 arg0) {
     s32 sp[4];
@@ -957,7 +963,6 @@ s32 func_0001DFEC(s32 arg0) {
     return ((1 << arg0) - 1) & 0xFF;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001E000(u8 *arg0) {
     s32 res = 0;
     u8 i = 0;
@@ -984,19 +989,16 @@ extern "C" s32 func_0001E0C8(u8 *arg0) {
     }
     return (u16)res;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E000);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E064);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E0C8);
 #endif
 
+#if FW_VERSION < 201
 extern char D_0005D084[];
 extern char D_0005D0A4[];
 extern char D_0005D0C0[];
 extern char D_0005D0E8[];
+#endif
 
+#if FW_VERSION == 100
 Class_0005D138_2::Class_0005D138_2()
     : unk4(0), unk5(0), evfA(D_0005D084), semaA(D_0005D0A4), evfB(D_0005D0C0), semaB(D_0005D0E8), unk2C(0) {
 }
@@ -1008,9 +1010,7 @@ s32 *func_0001E318(void) {
     return (s32 *)&D_00062058;
 }
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
-#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
 
@@ -1043,11 +1043,14 @@ void func_0001E368(MusicMainObj *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 100
 extern "C" void func_0001E488(struct PowerSaverTimer *);
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
     s32 p = (s32)*arg1;
     if (p == 0) {
@@ -1057,13 +1060,8 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
     func_0002DD6C(p + 0x1C, p + 0x24, p + 0x2C);
     return 1;
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 void func_0001E42C(MusicThreadCtrl *arg0) {
     s32 temp_s1;
 
@@ -1077,7 +1075,9 @@ void func_0001E42C(MusicThreadCtrl *arg0) {
 u8 func_0001E47C(void *arg0) {
     return *(volatile u8 *) ((u8 *) arg0 + 4);
 }
+#endif
 
+#if FW_VERSION < 201
 /* the state of the "UMDAudioPowerSaverTimerThread" */
 struct PowerSaverTimer {
     void *vt;
@@ -1089,7 +1089,9 @@ struct PowerSaverTimer {
     s32 mutex[2];
 };
 extern "C" s32 func_0002D9D0(void *cond, void *mutex, s32, u32 *timeout);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0001E488(PowerSaverTimer *timer) {
     bool on = true;
 again:
@@ -1116,19 +1118,15 @@ again:
 out:
     func_0002DC98((s32) timer->mutex);
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
+
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION == 100
 extern "C" s32 func_0001E554(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
         new (&D_00062058) Class_0005D138_2();
@@ -1174,10 +1172,13 @@ void func_0001E680(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D138);
+#endif
 
-
+#if FW_VERSION < 201
 extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001E6FC(void) {
     s32 ret = 0;
     D_00062088 = sceKernelCreateMbx((void *)"SCE_VWM_MAILBOX", 0x100, 0);
@@ -1197,7 +1198,6 @@ fail:
 done:
     return ret;
 }
-#endif
 #endif
 
 #if FW_VERSION < 260
@@ -1562,8 +1562,9 @@ s32 func_0001F144(void) {
         func_0001F3EC(msg);
     }
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Hdr1F18C {
     u16 len;
     u32 kind : 2;
@@ -1603,10 +1604,13 @@ extern "C" s32 func_0001F18C(s32 arg0, s32 type, s32 len, u8 *buf) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F18C);
 #endif
 
+#if FW_VERSION < 260
 s32 func_0001F284(s32 id) {
     s32 i;
     s32 ret;
@@ -2510,11 +2514,11 @@ s32 func_00020774(MusicEvfStatus *st, s32 evf) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020774);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000207C8(void *name, MusicOsParam *p) {
     s32 ret;
 
@@ -2601,13 +2605,11 @@ s32 func_000208E8(s32 sema, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021EF4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021FBC);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000209D0(s32 sema) {
     s32 ret;
 
@@ -2636,7 +2638,9 @@ s32 func_000209D0(s32 sema) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_00020A98(MusicSemaStatus *st, s32 sema) {
     SceKernelSemaInfo info;
     s32 ret;
@@ -2654,7 +2658,13 @@ s32 func_00020A98(MusicSemaStatus *st, s32 sema) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021FBC);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00020AF4(void *name, MusicOsParam *p) {
     s32 ret;
 
@@ -2670,7 +2680,7 @@ s32 func_00020AF4(void *name, MusicOsParam *p) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022010);
 #endif
 
@@ -2886,10 +2896,10 @@ s32 func_00020FE4(s32 fpl, void *p) {
     }
     return ret;
 }
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D174);
-#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
