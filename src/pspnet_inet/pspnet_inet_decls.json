@@ -296,6 +296,7 @@
   "igmp_slowtimo": "void igmp_slowtimo(void);",
   "in4_cksum": "s32 in4_cksum(struct mbuf *m, u8 nxt, s32 off, s32 len);",
   "in_addmulti": "struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp);",
+  "func_00012730": "s32 func_00012730(struct in_addr in, struct ifnet *ifp);",
   "in_broadcast": "s32 in_broadcast(struct in_addr in, struct ifnet *ifp);",
   "in_canforward": "s32 in_canforward(struct in_addr in);",
   "in_cksum": "s32 in_cksum(struct mbuf *m, s32 len);",
