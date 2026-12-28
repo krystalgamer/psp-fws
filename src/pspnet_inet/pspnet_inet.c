@@ -603,7 +603,27 @@ s32 sceNetConfigAddRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddRoute);
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 sceNetConfigAddMRoute(struct in_addr *gwaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = __builtin_allegrex_wsbw(0xE0000000);
+    mask.sin_addr.s_addr = __builtin_allegrex_wsbw(0xF0000000);
+    gw.sin_addr.s_addr = ((const struct { u32 v; } __attribute__((packed)) *)gwaddr)->v;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(1, &dst, &gw, &mask, 0x801);
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddMRoute);
 #endif
 
@@ -631,7 +651,27 @@ s32 sceNetConfigDelRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelRoute);
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 sceNetConfigDelMRoute(struct in_addr *gwaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = __builtin_allegrex_wsbw(0xE0000000);
+    mask.sin_addr.s_addr = __builtin_allegrex_wsbw(0xF0000000);
+    gw.sin_addr.s_addr = ((const struct { u32 v; } __attribute__((packed)) *)gwaddr)->v;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(2, &dst, &gw, &mask, 0x800);
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
 #endif
 
@@ -829,7 +869,7 @@ retry:
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw, void *mask, s32 flags, s32 seq) {
     u8 *cp = (u8 *)rtm + sizeof(struct rt_msghdr);
     s32 pid;

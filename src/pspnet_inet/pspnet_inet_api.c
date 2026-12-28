@@ -978,7 +978,7 @@ s32 sockargs(struct mbuf **mp, const void *buf, u32 buflen, s32 type) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceNetInetSelect(s32 nd, void *in, void *ou, void *ex, struct timeval *tv) {
     u32 ibits[6 * 8];
     u8 *bits;
@@ -1043,9 +1043,17 @@ retry:
     if (tv != NULL) {
         u64 now;
         if (start == 0) {
+#if FW_VERSION < 150
             start = sceNetGetSystemClockUsec();
+#else
+            start = sceKernelGetSystemTimeWide();
+#endif
         }
+#if FW_VERSION < 150
         now = sceNetGetSystemClockUsec();
+#else
+        now = sceKernelGetSystemTimeWide();
+#endif
         if (now - start >= (u64)timo) {
             _sce_pspnet_splunlock(s);
             goto done;
@@ -1143,7 +1151,7 @@ void func_00007AA4(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceNetInetPoll(struct pollfd *fds, s32 nfds, s32 timeout) {
     struct pollfd stack_fds[32];
     struct pollfd *pfds;
@@ -1194,9 +1202,17 @@ retry:
     if (timeout != -1) {
         u64 now;
         if (start == 0) {
+#if FW_VERSION < 150
             start = sceNetGetSystemClockUsec();
+#else
+            start = sceKernelGetSystemTimeWide();
+#endif
         }
+#if FW_VERSION < 150
         now = sceNetGetSystemClockUsec();
+#else
+        now = sceKernelGetSystemTimeWide();
+#endif
         if (now - start >= (u64)timo) {
             _sce_pspnet_splunlock(s);
             goto done;
