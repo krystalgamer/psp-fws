@@ -1285,12 +1285,96 @@ def carry_one_tu(
             sub_set = {idx for idx, _ in sub_cidxs}
             sub_elfs = {fn for _, elfs in sub_cidxs for fn in elfs}
             sub_dst_syms = {fn_src_to_dst[fn][1] for fn in sub_elfs}
+
+            # Compute d_ver VRAM for every d_ver cfunc (existing or newly widened)
+            cfunc_ad = {}
+            for idx, e in enumerate(ents):
+                if idx in sub_set:
+                    elfs = cand_elfs_by_idx[idx]
+                    cfunc_ad[idx] = min(fn_src_to_dst[fn][0] for fn in elfs)
+                elif e.kind == "cfunc" and d_ver in e.vers:
+                    elfs = dst_entry_elfs.get(id(e), [])
+                    ads = [sdst[fn][0] for fn in elfs if fn in sdst]
+                    if ads:
+                        cfunc_ad[idx] = min(ads)
+                elif idx in dst_other_ad:
+                    cfunc_ad[idx] = dst_other_ad[idx]
+
+            # Group remaining d_ver asm entries (plus immediately-preceding d_ver rodata and
+            # immediately-following non-ELF asm stubs) into ordered (vram, [idx, ...]) units.
+            units = []
+            pending_ro = []
+            last_asm_ad = -1
+            unit_of_idx = {}
+            for idx, e in enumerate(ents):
+                if d_ver not in e.vers:
+                    continue
+                if e.kind == "rodata":
+                    pending_ro.append(idx)
+                elif e.kind == "asm":
+                    if e.name in sub_dst_syms:
+                        # Widened into C: drop this asm entry; keep pending_ro in place
+                        pending_ro.clear()
+                        continue
+                    ad = sdst[e.name][0] if e.name in sdst else None
+                    if ad is None:
+                        if units:
+                            units[-1][1].append(idx)
+                            unit_of_idx[idx] = len(units) - 1
+                        continue
+                    u_idxs = pending_ro + [idx]
+                    pending_ro = []
+                    uid = len(units)
+                    units.append((ad, u_idxs))
+                    for ui_idx in u_idxs:
+                        unit_of_idx[ui_idx] = uid
+                    last_asm_ad = ad
+                elif e.kind == "cfunc" or idx in dst_other_ad:
+                    pending_ro.clear()
+
+            # Check if any unit sits AFTER a d_ver cfunc with a larger address (needs monotonic flush)
+            max_c_before = -1
+            need_reorder = False
+            for idx, e in enumerate(ents):
+                if idx in cfunc_ad:
+                    max_c_before = max(max_c_before, cfunc_ad[idx])
+                elif idx in unit_of_idx:
+                    u_ad = units[unit_of_idx[idx]][0]
+                    if u_ad < max_c_before:
+                        need_reorder = True
+                        break
+
+            emitted_units = set()
+            sorted_uids = sorted(range(len(units)), key=lambda u: units[u][0])
+            su_pos = 0
+
+            def emit_unit(uid, dst_list):
+                if uid in emitted_units:
+                    return
+                emitted_units.add(uid)
+                for u_idx in units[uid][1]:
+                    ue = ents[u_idx]
+                    dst_list.append(FM.Entry(frozenset({d_ver}), ue.kind, ue.name, ue.text, dict(ue.extra)))
+
             out_ents = []
             for idx, e in enumerate(ents):
                 if e.kind == "asm" and d_ver in e.vers and e.name in sub_dst_syms:
                     rest = e.vers - {d_ver}
                     if rest:
                         out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                    continue
+                if need_reorder and idx in cfunc_ad:
+                    my_ad = cfunc_ad[idx]
+                    while su_pos < len(sorted_uids) and units[sorted_uids[su_pos]][0] < my_ad:
+                        emit_unit(sorted_uids[su_pos], out_ents)
+                        su_pos += 1
+                if need_reorder and idx in unit_of_idx:
+                    uid = unit_of_idx[idx]
+                    rest = e.vers - {d_ver}
+                    if rest:
+                        out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                    if uid not in emitted_units:
+                        emit_unit(uid, out_ents)
                     continue
                 e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
                 if idx in sub_set:
