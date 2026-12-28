@@ -927,7 +927,45 @@ s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
+s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 arg2)
+{
+    s32 nStub = stub->vStubCount;
+    s32 nLib = lib->vStubCount;
+    u32 *nids;
+    u32 *addrs;
+    struct { u32 *addr; u32 nid; } *vtab;
+    s32 pass, i, j;
+
+    if (nStub == 0)
+        return 0;
+    if (nLib < nStub)
+        return 0x80020001;
+    if (nLib == 0)
+        return 0;
+    if (stub->len < 6)
+        return 0;
+    nids = lib->entryTable;
+    nids += lib->stubCount;
+    addrs = nids + lib->stubCount + nLib;
+    vtab = (void *)stub->vStubTable;
+    for (pass = 0; pass < 2; pass++) {
+        for (i = 0; i < nStub; i++) {
+            for (j = 0; j < nLib; j++) {
+                if (nids[j] == vtab[i].nid)
+                    break;
+            }
+            if (j == nLib)
+                return 0x80020001;
+            if (pass == 1)
+#if FW_VERSION == 151
+                func_00000898(vtab[i].addr, addrs[j], arg2);
+#else
+                func_000006AC(vtab[i].addr, addrs[j], arg2);
+#endif
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
