@@ -599,9 +599,7 @@ s32 func_00017A20(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION == 100
 #if FW_VERSION == 100
 s32 func_00017A58(s32 *arg0, s32 *arg1) {
 #else
@@ -617,8 +615,6 @@ s32 func_00017A58(s32 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00017A58);
-
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019B18);
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019BA0);
@@ -626,10 +622,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019BA0);
 
 #if FW_VERSION < 201
 extern "C" s32 func_0000C7A8(s32, s32, s32, s32, s32, Msg28, s32);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00017A58);
 #endif
 
 #if FW_VERSION < 150
@@ -1862,7 +1854,7 @@ void func_00019F6C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
 struct ResumeInfo1C268 { u32 w[10]; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" void func_00019FF4(ResumeInfo1C268 *info, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 *out = (s32 *)info->w;
     if (a1 < a7) a1 = -1;
@@ -1902,12 +1894,8 @@ extern "C" void func_00019FF4(ResumeInfo1C268 *info, s32 a1, s32 a2, s32 a3, s32
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019FF4);
-#endif
-
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BFD8);
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019FF4);
 #endif
 
 #if FW_VERSION < 201
@@ -1932,7 +1920,7 @@ struct Dst_1A100 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001A100(Dst_1A100 *dst, const Src_1A100 *src) {
     dst->f0 = src->f0;
     dst->f4 = src->f4;
@@ -1958,13 +1946,7 @@ extern "C" void func_0001A100(Dst_1A100 *dst, const Src_1A100 *src) {
         case 3: dst->f44 = 3; break;
     }
 }
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A100);
-#endif
-
-#if FW_VERSION == 100
 extern "C" void func_0001A1F4(Dst_1A100 *dst, const Src_1A100 *src) {
     dst->f0 = src->f0;
     dst->f4 = src->f4;
@@ -1990,10 +1972,6 @@ extern "C" void func_0001A1F4(Dst_1A100 *dst, const Src_1A100 *src) {
         case 3: dst->f44 = 3; break;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A1F4);
 #endif
 
 #if FW_VERSION < 201
@@ -2024,7 +2002,7 @@ static inline void SetStrPSJS(PSJSValue *obj, psjsname const &name, PSJSContext 
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001A2E8(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x0));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0x8));
@@ -2033,21 +2011,7 @@ extern "C" void func_0001A2E8(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSV
     SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x44));
     *out = *(s32 *)(p + 0x4);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A2E8);
-#endif
-
-#if FW_VERSION == 152
-void func_0001A514(s32 *a, s32 *b) { *a = *b; }
-#endif
-
-#if FW_VERSION == 150
-void func_0001A514(s32 *a, s32 *b) { *a = *b; }
-#endif
-
-#if FW_VERSION == 100
 void func_0001A514(s32 *a, s32 *b) { *a = *b; }
 #endif
 
@@ -2108,8 +2072,6 @@ extern "C" void func_0001A52C(s32 *p, PSJSContext const &ctx, N1A52C *n, PSJSVal
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A52C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BE38);
 #endif
 
 #if FW_VERSION < 201
@@ -2131,7 +2093,7 @@ struct Dst_1A5B0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001A5B0(Dst_1A5B0 *dst, const Src_1A5B0 *src) {
     dst->f4 = src->f0;
     dst->f8 = src->f4;
@@ -2183,10 +2145,6 @@ extern "C" void func_0001A690(Dst_1A5B0 *dst, const Src_1A5B0 *src) {
         case 3: dst->f44 = 3; break;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A690);
 #endif
 
 #if FW_VERSION == 100

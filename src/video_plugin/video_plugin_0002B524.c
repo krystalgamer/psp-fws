@@ -13,6 +13,7 @@ extern PsLL D_00045BA8;
 
 #if FW_VERSION == 100
 inline void CEvent::Clear(s32 pattern) { func_0002CA3C(id, pattern); }
+
 inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002CA68(id, pattern, mode, out); }
 
 s32 CMsgQue::Pop(CMsg *msg) {
@@ -173,9 +174,7 @@ struct N202 { R202 r; N202 *next; };
 struct L202 { s32 x; s32 count; N202 *head; };
 void *operator new(unsigned int);
 extern "C" s32 func_0002BBA0(L202 *l, R202 *src);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002BBA0(L202 *l, R202 *src) {
     R202 t = *src;
     N202 *n = (N202 *)operator new(12);
@@ -190,10 +189,6 @@ extern "C" s32 func_0002BBA0(L202 *l, R202 *src) {
     }
     return ++l->count;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BBA0);
 #endif
 
 #if FW_VERSION == 152
@@ -376,7 +371,7 @@ s32 Cx_00043A98::Method_2BF9C(s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_0002C048(void *a0, s32 a1) {
     void *list = (u8 *)a0 + 8;
     s32 n = *(s32 *)((u8 *)list + 4);
@@ -388,28 +383,12 @@ extern "C" s32 func_0002C048(void *a0, s32 a1) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C048);
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C0E8);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C144);
-#endif
-
-#if FW_VERSION < 201
 struct Pair8 {
     s32 a;
     u16 b;
 };
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
 s32 CMutex::Method_2C0E8(s32 a, s32 v) {
     u16 t = v;
     Lock();
@@ -418,9 +397,7 @@ s32 CMutex::Method_2C0E8(s32 a, s32 v) {
     Unlock();
     return 1;
 }
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 CMutex::Method_2C144(s32 key) {
     void *list = (u8 *)this + 8;
     s32 r = 0;
@@ -440,9 +417,7 @@ s32 CMutex::Method_2C144(s32 key) {
     Unlock();
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0002C200(s32 arg0) {
     ((void (*)(s32))(*(s32 **)arg0)[0])(arg0);
     func_0002D768();
