@@ -985,6 +985,7 @@ struct VStr {
 
 extern const char D_00010698[];
 extern const char D_00010B38[];
+extern const char D_00011DDC[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern const char D_00010DBC[];

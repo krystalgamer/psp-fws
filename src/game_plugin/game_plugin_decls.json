@@ -508,6 +508,7 @@
  "vars": {
   "D_00010698": "extern const char D_00010698[];",
   "D_00010B38": "extern const char D_00010B38[];",
+  "D_00011DDC": "extern const char D_00011DDC[];",
   "D_00010C3C": "extern const char D_00010C3C[];",
   "D_00010CC8": "extern const char D_00010CC8[];",
   "D_00010DBC": "extern const char D_00010DBC[];",

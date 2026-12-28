@@ -182,23 +182,32 @@ void func_000031CC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003438);
+extern "C" void func_00003438(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        ((paf::View *) D_00012984)->PlaySound(D_00011DDC);
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            s32 f = D_00011674_v100->GetFocus();
+            D_000115B0.unk0C = f;
+        }
+    }
+}
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
+#if FW_VERSION == 103
+        ((paf::View *) D_00012094)->PlaySound(D_00010B38);
+#endif
         func_00002A60(w, func_00002880, 0);
         if (D_000115B0.unk08 > 0) {
             D_000115B0.unk0C = D_00011674_v100->GetFocus();
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000031D4);
 #endif
 
 #if FW_VERSION < 201
@@ -282,26 +291,41 @@ void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003698);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000038FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        ((paf::View *) D_00012984)->PlaySound(D_00011DDC);
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            s32 f = D_00011674_v100->GetFocus();
+            D_000115B0.unk0C = f;
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003988);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000038FC);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003988);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
+#if FW_VERSION == 103
+        ((paf::View *) D_00012094)->PlaySound(D_00010B38);
+#endif
         func_00002A60(w, func_00002880, 0);
         if (D_000115B0.unk08 > 0) {
             D_000115B0.unk0C = D_00011674_v100->GetFocus();
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035E4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
