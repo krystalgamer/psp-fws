@@ -897,7 +897,14 @@ void func_00003998(u8 a, float f) {
     func_000038C4(a, f);
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003AFC);
+void func_00003AFC(s32 motion, float t) {
+    if (D_00008944 != NULL) {
+        paf::PhWidget *w = D_00008944->FindWidget(D_00008D98);
+        if (w != NULL) {
+            ((paf::PhModel *)w)->SetCurrentMotion(motion, t);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B68);
 #endif
@@ -1315,7 +1322,21 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004F34);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000512C);
+extern "C" void func_0000512C(void *w, paf::PhEvent *ev) {
+    if ((u16)ev->type == 0x400) {
+        if (ev->unkC == 1) {
+            if (!D_00009BD0) {
+                func_0000420C();
+                D_00009BD0 = 1;
+            }
+        } else {
+            if (D_00009BD0) {
+                func_000042CC();
+                D_00009BD0 = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000051AC);
 #endif
