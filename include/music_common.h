@@ -249,12 +249,14 @@ typedef struct MusicMainObj {
 } MusicMainObj;
 
 typedef struct MusicBoxCounts {
-    u8 pad00[0x60];
-#if FW_VERSION >= 152
-    u8 pad60[4];
+    u8 pad00[0x5C];
+#if FW_VERSION >= 150
+    u8 pad5C_150[4];
 #endif
+    s32 *arrA;
     s32 countA;
-    u8 pad64[0xC];
+    u8 pad64[8];
+    s32 *arrB;
     s32 countB;
 } MusicBoxCounts;
 
