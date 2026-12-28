@@ -777,7 +777,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_00024494);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace vsh {
 int Infobar_Close();
 }
@@ -818,7 +818,9 @@ struct Obj1700 {
     Sub54_1700 *m54;
     s32 state58;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
     static const char kPageListData[] = "page_listdata";
     if (obj == 0) {

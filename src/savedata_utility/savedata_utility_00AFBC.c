@@ -11,7 +11,7 @@ template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 SuMem_00012980::SuMem_00012980(const VAlloc_00012980 &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -175,7 +175,7 @@ void ***func_0000B360(void ***arg0, SuVec *arg1, void **arg2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_0000B3C8(SuStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v1;
@@ -236,7 +236,7 @@ void func_00012E6C(List20 *l, const Val20 *v) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
     void **temp_s0;
 
@@ -268,7 +268,7 @@ void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_00012F78(Vec12 *arg0, const SuCb12 * e) {
     if (arg0->capacity < arg0->count + 1) {
         func_0000B734((s32) arg0, arg0->capacity + 10);
@@ -377,28 +377,20 @@ void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const c
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0000B86C(s32 arg0) {
     sce_paf_private_qsort();
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 250
 Class_00025160::Class_00025160(s32 owner) {
     Reset();
     this->owner = owner;
     unk10 = -1;
     unk14 = -1;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14Class_00025160C2Ei);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C390);
-#endif
-
-#if FW_VERSION < 201
 Class_00025160::~Class_00025160() {
 }
 
@@ -429,21 +421,7 @@ void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00013458);
-
-s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
-    if (((arg0->unk08 & 0x18) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00013458);
 
 s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
@@ -469,7 +447,7 @@ s32 func_0000B9D8(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0000BA00(SuStateObj *arg0) {
     return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
@@ -505,7 +483,7 @@ void func_0000BA5C(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C560);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 Class_00025148::Class_00025148(s32 owner) : Class_00025160(owner) {
     Init();
 }

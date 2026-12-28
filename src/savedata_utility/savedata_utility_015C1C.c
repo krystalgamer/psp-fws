@@ -82,14 +82,14 @@ void Class_000252B8::Print() {
 }
 #endif
 
+/* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
+   C2 ctor), so it stays asm/m2c there */
+
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_000252B85PrintEv);
 #endif
 
-/* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
-   C2 ctor), so it stays asm/m2c there */
-
-#if FW_VERSION < 250 || FW_VERSION == 271
+#if FW_VERSION < 282
 Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex(0) {
     unk28 = arg2;
     unk1C = 0;
@@ -97,21 +97,13 @@ Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 201 || FW_VERSION == 271
+#if FW_VERSION == 100 || FW_VERSION == 271
 Class_0001FC80::~Class_0001FC80() {
     Clear();
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex(0) {
-    unk28 = arg2;
-    unk1C = 0;
-    LoadTexture();
-}
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
@@ -127,7 +119,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 class SuViewHost {
 public:
     virtual ~SuViewHost();
@@ -147,7 +139,17 @@ void Class_0001FC80::LoadTexture() {
     unk18 = 0;
     tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
+#endif
+
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);
 #endif
 
@@ -192,7 +194,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016138);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 class SuJobWnd {
 public:
     virtual ~SuJobWnd();
@@ -274,7 +276,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000ECD0);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000170F0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0000EDB8(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
     SuPageCtx *p;
@@ -299,32 +301,20 @@ s32 func_0000EDB8(SdPreviewLoader *o) {
     func_00012714((struct SdMgr12714 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EDB8);
-#endif
-
-#if FW_VERSION < 201
 Class_00025348::Class_00025348() : unk18(0) {
     func_0000F298((SuJobCtx *)this, 0, 0);
     unk4 = -1;
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EEA8);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000161D4);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016390);
-#endif
 
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000163E0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0001644C);
@@ -344,7 +334,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D2Ev);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 Class_00025348::~Class_00025348() {
     for (VList::iterator it = list.begin(); it != list.end(); it++) {
         UnkPolyObj *p = (UnkPolyObj *) *it;
@@ -361,10 +351,6 @@ Class_00025348::~Class_00025348() {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D2Ev);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D1Ev);
 #endif
@@ -373,20 +359,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D1Ev);
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D1Ev);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D0Ev);
 #endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D0Ev);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D0Ev);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
