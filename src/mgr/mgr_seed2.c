@@ -896,7 +896,22 @@ unlock:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWritePoolPage);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 340
+#if FW_VERSION == 152
+s32 func_00008274(s32 a0, s32 a1) {
+    s32 ret = func_00006528(a0, a1);
+    if (ret < 0)
+        return ret;
+    ret = func_00006528(a0, 0x7F);
+    if (ret >= 0)
+        return 0;
+    if (ret != (s32)0x80504000)
+        return ret;
+    ret = func_00006300(a0);
+    if (ret < 0)
+        return ret;
+    return (ret & 0x20) ? (s32)0x80503003 : (s32)0x80504000;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed2", func_00008274);
 #endif
 
