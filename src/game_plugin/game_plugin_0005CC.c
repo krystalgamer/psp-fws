@@ -13,8 +13,29 @@ public:
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
 public:
+#if FW_VERSION < 201
+    virtual ~Class_00011890() {}
+#else
     virtual ~Class_00011890();
+#endif
 };
+#if FW_VERSION < 201
+class Class_00011880 : public Class_00011890 {
+public:
+    virtual ~Class_00011880();
+    u8 unk04[0xC - 4];
+    paf::SurfaceRCPtr<paf::Surface> tex;
+};
+class Class_00011870 : public Class_00011890 {
+public:
+    virtual ~Class_00011870();
+    u8 unk04[0x10 - 4];
+    paf::MiconRCPtr<Mp_00000A78> icon0;
+    paf::MiconRCPtr<Mp_00000AA8> icon1;
+    paf::SurfaceRCPtr<paf::Surface> tex0;
+    paf::SurfaceRCPtr<paf::Surface> tex1;
+};
+#endif
 #endif
 
 /* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
@@ -721,7 +742,24 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
     AddRef();
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void VList::PushBack(void *const &v)
+{
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = v;
+    }
+    count++;
+    n->prev = head->prev;
+    n->next = head;
+    head->prev->next = n;
+    head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000D9C);
+#endif
 
 VStr &VStr::Assign(const char *s) {
     s32 n;
@@ -767,6 +805,13 @@ VStr &VStr::Assign(const char *s, s32 n) {
     return *this;
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_00011880::~Class_00011880() {
+}
+
+Class_00011870::~Class_00011870() {
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000010E4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
@@ -774,6 +819,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
+#endif
 
 Class_00011860::~Class_00011860() {
     ((Str_00000EA0 *) ((s32) ((u8 *) (u8 *) this + 0x3C)))->~Str_00000EA0();
@@ -815,8 +861,21 @@ PmPageArray::~PmPageArray()
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
 #endif
 
+#if FW_VERSION >= 201
 Class_00011890::~Class_00011890() {
 }
+#else
+void Class_00011890_D1(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
+}
+
+void Class_00011890_D0(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
+    operator delete(p);
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
