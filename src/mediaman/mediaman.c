@@ -1462,7 +1462,24 @@ s32 sceUmdActivate(s32 unit, const char *drive) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 sceUmdActivate(s32 unit, const char *drive) {
+    u32 oldK1;
+    s32 ret;
+
+    if ((u32)(unit - 1) >= 2)
+        return 0x80010016;
+    if (drive == NULL || strncmp(drive, "disc0:", 7) != 0)
+        return 0x80010016;
+    oldK1 = shiftK1Noreorder();
+    ret = func_00000090(unit, drive);
+    sceUmdSetErrorStatus(ret);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
 #endif
 

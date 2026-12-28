@@ -27,7 +27,7 @@
   "module_bootstart": "void module_bootstart(void);",
   "prnt": "s32 prnt(void (*cb)(void *, s32), void *ctx, const char *fmt, va_list ap);",
   "putchar": "void putchar(s32 arg0);",
-  "puts": "void puts(s32 arg0);",
+  "puts": "#if FW_VERSION == 150 || FW_VERSION == 152\ns32 puts(const char *s);\n#else\nvoid puts(s32 arg0);\n#endif",
   "sceKernelRegisterStderrPipe": "s32 sceKernelRegisterStderrPipe(s32 arg0);",
   "sceKernelRegisterStdoutPipe": "s32 sceKernelRegisterStdoutPipe(s32 arg0);",
   "sceKernelStderr": "s32 sceKernelStderr(void);",

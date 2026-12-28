@@ -286,7 +286,27 @@ INCLUDE_ASM("nonmatchings/stdio", fdputs);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 330
+#if FW_VERSION == 150
+s32 puts(const char *s) {
+    s32 c;
+
+    if (s == NULL)
+        s = D_00000F8C;
+    while ((c = *s++) != '\0')
+        fdputc(c, 1);
+    return 0;
+}
+#elif FW_VERSION == 152
+s32 puts(const char *s) {
+    s32 c;
+
+    if (s == NULL)
+        s = D_000010A8;
+    while ((c = *s++) != '\0')
+        fdputc(c, 1);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", puts);
 #endif
 
@@ -332,7 +352,22 @@ s32 getchar(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+static inline s32 read_fd150(s32 fd) {
+    u8 c;
+
+    if (D_000012D0 != 0) {
+        if (sceIoRead(D_00001560, &c, 1) != 1)
+            return -1;
+    } else if (sceKernelDebugRead(fd, &c, 1) != 1)
+        return -1;
+    return c;
+}
+
+s32 getchar(void) {
+    return read_fd150(0);
+}
+#elif FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", getchar);
 #endif
 

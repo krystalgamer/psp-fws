@@ -153,7 +153,32 @@ INCLUDE_RODATA("nonmatchings/syscon", D_000044B8);
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", func_00000360);
 
+#if FW_VERSION == 151 || FW_VERSION == 152
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
+    s32 ret;
+    s32 ie;
+
+    ret = 0x80000030;
+    if (sceKernelIsIntrContext() != 0)
+        return ret;
+    if (D_00004600.pollingMode == 0) {
+        ie = sysconMfie();
+        if (ie == 0)
+            return 0x80000031;
+    }
+    if (D_00004600.pollingMode != 0) {
+        ie = sysconMfie();
+        if (ie != 0)
+            return 0x80000031;
+    }
+    ret = sceSysconCmdExecAsync(packet, flags, NULL, NULL);
+    if (ret < 0)
+        return ret;
+    return sceSysconCmdSync(packet, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExec);
+#endif
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 
