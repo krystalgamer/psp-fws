@@ -356,7 +356,19 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009A8C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A590);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u32 func_0000A698(const char *s, u32 max) {
+    u32 i;
+    for (i = 0; i < max; i++) {
+        if (s[i] == '\0') {
+            break;
+        }
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A698);
+#endif
 #endif
 
 #if FW_VERSION == 100

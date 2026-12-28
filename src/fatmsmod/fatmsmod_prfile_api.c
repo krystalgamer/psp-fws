@@ -2886,11 +2886,34 @@ s32 func_00014220(s32 attr) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0002329C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00015884(s32 *arg0) {
+    s32 mode = *arg0;
+
+    if ((u32)(mode - 1) >= 5U) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    D_0001B128 = mode;
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00015884);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000158BC(s32 *arg0) {
+    s32 mode = D_0001B128;
+
+    if ((u32)(mode - 1) >= 5U) {
+        D_0001B128 = 1;
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    *arg0 = mode;
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_000158BC);
 #endif
 

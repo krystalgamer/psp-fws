@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os */
-/* cflags[100]: -O2 */
+/* cflags[100,102,103,150,152]: -O2 */
 #include "common.h"
 #include "common_gui_decls.h"
 
@@ -14,7 +14,7 @@ VWStr &VWStr::operator=(const u16 *s) {
     return Assign(s, n);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 // symbol: func_00000488
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {

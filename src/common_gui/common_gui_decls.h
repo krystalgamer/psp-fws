@@ -205,6 +205,9 @@ struct CgDialogCtx {
     paf::MessageBox *box;
     void (*done)(s32 result, s32 arg);
     void (*space)(paf::MessageBox::SpaceInfo *info, s32 arg);
+#if FW_VERSION >= 102
+    s32 unkC;
+#endif
     s32 arg;
 };
 #endif
@@ -486,6 +489,15 @@ extern const float D_000061B4;
 extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
+extern void *D_00007FD8[];
+extern void *D_00008044[];
+extern s32 D_000080B0;
+extern void *D_00007FF8[];
+extern void *D_00008064[];
+extern s32 D_000080D0;
+extern void *D_00008168[];
+extern void *D_000081D4[];
+extern s32 D_00008240;
 #ifdef __cplusplus
 extern vec4 D_00006330[2][3];
 #endif
@@ -512,6 +524,19 @@ extern s32 D_00006544;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00008284;
+extern paf::PhWidget *D_000082B8;
+extern paf::PhWidget *D_000082D8;
+extern paf::PhList *D_000082CC;
+extern paf::PhList *D_000082D0;
+#endif
+extern s32 D_000082C8;
+extern s32 D_000082D4;
+extern s32 D_000082FC;
+extern s32 D_00008308;
+extern s32 D_0000831C;
+extern s32 D_00008328;
 
 
 M2C_UNK func_00000000(...);

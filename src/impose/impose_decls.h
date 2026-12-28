@@ -127,12 +127,9 @@ typedef struct {
     s32 unk7C;
     s32 unk80;
     s32 unk84;
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    s32 unk88_102;
-#endif
     s32 unk88;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk8C_150_0;
+#if FW_VERSION >= 102 && FW_VERSION < 201
+    s32 maxBrightness;
 #endif
     s32 unk8C;
     s32 unk90;
@@ -270,6 +267,10 @@ void func_00003658(s32 arg0);
 void func_0000367C(s32 arg0, s32 arg1);
 void func_000036A8(s32 arg0, s32 arg1);
 void func_000043F8(s32 set, u32 mask);
+void func_00001CB8(s32);
+void func_00001CD8(void);
+void func_00001DAC(void);
+s32 func_00001E30(void);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
 s32 func_000047EC(s32, s32);
