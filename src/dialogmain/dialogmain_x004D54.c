@@ -1,3 +1,4 @@
+/* compiler[152]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -783,8 +784,28 @@ extern "C" void func_000068AC(void) {
 s32 func_00006900(void) {
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006908);
+#if FW_VERSION == 102
+extern "C" void func_00006908(void) {
+    func_00005E78(0);
+    if (D_00008A10 != 0) {
+        s32 ret = sceUmdDeactivate(2, &D_00007D28);
+        if (ret < 0) {
+            sce_paf_private_printf("sceUmdDeactivate failed - 0x%x\n", ret);
+        } else {
+            D_00008A10 = 0;
+        }
+    }
+}
+#elif FW_VERSION == 103
+extern "C" void func_00006908(void) {
+    func_00005E78(0);
+    s32 ret = sceUmdDeactivate(2, &D_00007D28);
+    if (ret < 0) {
+        sce_paf_private_printf("sceUmdDeactivate failed - 0x%x\n", ret);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -825,7 +846,21 @@ extern "C" void func_00005F14(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_00005E78(v);
 }
 #elif FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005F14);
+extern "C" {
+extern char D_00008DB4[];
+}
+extern "C" void func_00005F14(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (a3 == (s32) 0x80020321) {
+        sce_paf_private_printf(D_00008DB4, a3);
+        func_00005E78(0);
+    } else {
+        s32 v = 2;
+        if (a3 >= 0) {
+            v = a3;
+        }
+        func_00005E78(v);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -845,7 +880,21 @@ extern "C" s32 func_000069B8(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BB8);
+extern "C" void func_00006BB8(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (a1 >= 3) {
+        func_00006AA4(0);
+    }
+    if (a3 == (s32) 0x80020321) {
+        sce_paf_private_printf(D_00008F28, a3);
+        func_00006AA4(0);
+    } else {
+        s32 v = 2;
+        if (a3 >= 0) {
+            v = a3;
+        }
+        func_00006AA4(v);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -871,15 +920,69 @@ void func_00005F40(s32 a, s32 b, s32 c, s32 d) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" {
+extern void (*D_00009CA4)(s32);
+extern void (*D_00009CA8)(void);
+extern void (*D_00009CAC)(void);
+s32 sceUmdCheckMedium(void);
+}
+
 void func_00005F40(void) {
     func_00006E40();
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006C48);
+extern "C" void func_00006C48(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (a3 == (s32) 0x80020321) {
+        sce_paf_private_printf(D_00008F28, a3);
+        func_00006AA4(0);
+    } else {
+        s32 v = 2;
+        if (a3 >= 0) {
+            v = a3;
+        }
+        func_00006AA4(v);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006C94);
+extern "C" s32 func_00006C94(s32 count, s32 event) {
+    switch (event) {
+    case 1:
+        if (D_00009CA8 != 0) {
+            D_00009CA8();
+        }
+        if (count >= 2) {
+            func_00005E08(0);
+        }
+        func_00005E08(2);
+        break;
+    case 2:
+        if (D_00009CAC != 0) {
+            D_00009CAC();
+        }
+        func_00005E08(0);
+        break;
+    default:
+        func_00005E08(3);
+        break;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006D40);
+extern "C" s32 func_00006D40(s32 count, s32 event) {
+    if (event & 0x20) {
+        Job_Start(1, (void *) func_00005F14, (void *) count, -1, -1, (void *) func_00006BB8);
+    } else if (event & 2) {
+        Job_Start(1, (void *) func_00006B38, (void *) count, -1, -1, (void *) func_00006B40);
+    } else if (event & 1) {
+        Job_Start(1, (void *) func_00006B78, 0, -1, -1, (void *) func_00006DF8);
+    } else if ((event & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, (void *) func_00005F40, 0, -1, -1, (void *) func_00006C48);
+    } else if (D_00009CA4 != 0) {
+        D_00009CA4(D_00008A04);
+        D_00009CA4 = 0;
+    }
+    return 0;
+}
 
 void func_00006E24(s32 arg0) {
     sceIoClose(arg0);
