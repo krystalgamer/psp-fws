@@ -35,10 +35,8 @@ struct SdPoolBuf {
     u8 used;
 };
 
-/* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+/* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_000108E8(u8 count, u16 reqSize) {
     D_000205BC = 0;
     D_000205C0 = count;
@@ -84,13 +82,7 @@ fail:
     D_000205BC = 0;
     return 0x80084003;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000108E8);
-#endif
-
-#if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00025348);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FC80);
