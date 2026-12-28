@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 */
+/* cflags[100,103,150,152]: -O2 */
 /* cflags: -Os */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
@@ -23,9 +23,7 @@ struct CodecParam386E8 {
     s32 unk0C;
     s32 type;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000386E8(CodecWork386E8 *work, CodecParam386E8 *param, void *buf) {
     sce_paf_private_memset(work, 0, sizeof(CodecWork386E8));
     sce_paf_private_memset(buf, 0, 0x100);

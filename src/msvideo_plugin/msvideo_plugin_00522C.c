@@ -51,9 +51,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
 extern const char D_000618C4[];
 extern const char D_000618E0[];
 extern "C" void func_0001C8A4(s32 obj, s32 kind, s32 text);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00005304(MsvPlayerCtrl *arg0) {
     s32 text;
 
@@ -74,11 +72,9 @@ extern "C" void func_00005304(MsvPlayerCtrl *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005304);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005304);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000538C);
 #endif
 
@@ -348,11 +344,11 @@ void func_00005794(s32 a) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005794);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000048DC(s32 a) {
     s32 o = *(s32 *)(a + 8);
     if (o) {
