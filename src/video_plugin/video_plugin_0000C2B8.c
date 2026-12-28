@@ -4129,7 +4129,7 @@ void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
 extern "C" s32 func_00034F20(void *, s32, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00011774(s32 a0, s32 a1, s32 a2) {
     s32 r = (s32)D_00045AB0;
     if (r != 0) {
@@ -4152,7 +4152,7 @@ s32 func_00011774(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011774);
 #endif
 
@@ -5342,7 +5342,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012D1C);
 struct DelObj12E14 { virtual ~DelObj12E14(); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00012E14(void) {
     func_000168E0();
     if (D_00045ABC != 0) {
@@ -5380,13 +5380,13 @@ extern "C" void func_00012E14(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012E14);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012F54);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00012F54(V4 *a, V4 *b, V4 *c, V4 *d, float f) {
     D_00045AC0 = *a; D_00045AD0 = *b; D_00045AE0 = *c; D_00045AF0 = *d; D_0004583C = f;
 }
