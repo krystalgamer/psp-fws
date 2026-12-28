@@ -76,43 +76,23 @@ void func_0002B754(...) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B75C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B7BC);
-#endif
-
-#if FW_VERSION == 100
-Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
-    func_0002B36C((s32 *)((char *)this + 0x14), 0x10, arg1, arg2);
-
-}
-#endif
-
 #if FW_VERSION < 201
+Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
+#if FW_VERSION >= 103
+    func_0002B36C((s32 *) &this->que, 0x20, arg1, arg2);
+#else
+    func_0002B36C((s32 *) &this->que, 0x10, arg1, arg2);
+#endif
+}
+
 Class_00043FD0::~Class_00043FD0() {
     func_0002B96C((s32) this);
     ((Class_00043F98 *) ((s32) ((u8 *) this + 0x14)))->Class_00043F98::~Class_00043F98();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B8E4);
-
-void func_0002B964(void) {
-
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B96C);
-#endif
-
-#if FW_VERSION < 201
 extern const char D_00043FB0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
-#endif
-
-#if FW_VERSION == 100
 void Class_00043FD0::v0() {
     CMsg msg;
 
@@ -129,7 +109,26 @@ void Class_00043FD0::v0() {
 void Class_00043FD0::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 }
 
-s32 func_0002B96C(s32 arg0) { s32 v[4]; v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; func_0002B610((Q2B610 *)(arg0 + 0x14), (Item2B610 *)v); func_0002D6D8(*(s32 *)(arg0 + 4)); *(s32 *)(arg0 + 4) = 0; return 1; }
+s32 func_0002B96C(s32 arg0) {
+    s32 v[4];
+    v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0;
+    func_0002B610((Q2B610 *)(arg0 + 0x14), (Item2B610 *)v);
+#if FW_VERSION >= 150
+    if (*(s32 *)(arg0 + 8) != 0) {
+        func_0002D6D8(*(s32 *)(arg0 + 8));
+    }
+    *(s32 *)(arg0 + 8) = 0;
+#elif FW_VERSION == 103
+    if (*(s32 *)(arg0 + 4) != 0) {
+        func_0002D6D8(*(s32 *)(arg0 + 4));
+    }
+    *(s32 *)(arg0 + 4) = 0;
+#else
+    func_0002D6D8(*(s32 *)(arg0 + 4));
+    *(s32 *)(arg0 + 4) = 0;
+#endif
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
