@@ -1,14 +1,17 @@
 /* cflags: -O2 */
-/* cflags[100,150]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
-/* compiler[100,150]: 1.3.1 */
+/* compiler[100,150,151,152]: 1.3.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
 /* the rest of the wide string functions, behind the two printf objects */
-#if FW_VERSION == 100 || FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_100_wmemchr", D_0010CD84);
 
+#if FW_VERSION < 151
+INCLUDE_RODATA("nonmatchings/pafmini_100_wmemchr", D_0010CD84);
+#endif
+
+#if FW_VERSION < 201
 extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {
     u16 *r = 0;
     if (s != 0) {
@@ -23,7 +26,9 @@ extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" int func_000F36F8(const unsigned short *p, const unsigned short *q, int n) {
     for (; n > 0; n--, p++, q++) {
         int lt = *p < *q;
@@ -45,9 +50,19 @@ extern "C" u16 *func_000C33BC(u16 *d, const u16 *s, int n) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" u16 *func_000F37AC(u16 *d, const u16 *s, int n);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_wmemchr", func_000C33BC);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_wmemchr", func_000DE8A4);
+#endif
+
+#if FW_VERSION < 201
 extern "C" u16 *func_000F37AC(u16 *d, const u16 *s, int n) {
     u16 *p = d;
     const u16 *q = s;

@@ -202,7 +202,7 @@ segments:
       - [0xF9538, c, paf_100_wcschr_tail]
       - [0xFA054, c, paf_100_prnt]
       - [0xFA9F8, c, paf_100_wprnt]
-      - [0xFB22C, asm, paf_150_wmemchr]
+      - [0xFB22C, c, paf_100_wmemchr]
       - [0xFB3F8, c, paf_150_gmo_callback]
       - [0xFB5B4, c, paf_150_gmo_model]
       - [0xFCCD4, c, paf_150_gmo_bone]
