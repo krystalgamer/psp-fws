@@ -1710,7 +1710,11 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
+#if FW_VERSION < 152
+s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt, ...);
+#else
 s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
+#endif
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);

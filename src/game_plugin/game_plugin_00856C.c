@@ -707,7 +707,16 @@ s32 func_00009418(s32 idx, GameItemDetail *out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009418);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_000093D0(const char *, s32);
+#elif FW_VERSION >= 150
+extern "C" {
+s32 func_00009D9C(s32);
+s32 func_00009FDC(const char *, s32);
+s32 func_00009F28(s32);
+}
+#endif
 s32 func_000094D4(s32 idx)
 {
     char buf[0x40];
@@ -716,6 +725,7 @@ s32 func_000094D4(s32 idx)
     if (ret != 0) {
         goto err;
     }
+#if FW_VERSION == 100
     func_00008BB0(idx);
     sce_paf_private_sprintf(buf, D_000122A0, D_0001222C, D_000116D8_v100[idx]->info);
     ret = func_00008DC8(buf);
@@ -727,6 +737,34 @@ s32 func_000094D4(s32 idx)
         ret = 0x801085E6;
         goto err;
     }
+#elif FW_VERSION < 150
+    func_00008BB0(idx);
+    sce_paf_private_snprintf(buf, 0x40, D_000122A0, D_0001222C, D_000116D8_v100[idx]->info);
+    ret = func_000093D0(buf, 0);
+    if (ret == 0) {
+        ret = func_00008D30(idx);
+        if (ret == 0) {
+            return 0;
+        }
+#if FW_VERSION == 102
+        ret = 0x801085E6;
+        goto err;
+#else
+        return ret;
+#endif
+    }
+#else
+    func_00009D9C(idx);
+    sce_paf_private_snprintf(buf, 0x40, D_000122A0, D_0001222C, D_000116D8_v100[idx]->info);
+    ret = func_00009FDC(buf, 0);
+    if (ret == 0) {
+        ret = func_00009F28(idx);
+        if (ret == 0) {
+            return 0;
+        }
+        return ret;
+    }
+#endif
     ret = 0x801085E5;
 err:
     return ret;

@@ -101,7 +101,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008BB0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008D30);
+s32 func_00008D30(s32 idx) {
+    if (D_000116D8_v100[idx] == 0) {
+        return 0x801085E6;
+    }
+    sce_paf_private_free(D_000116D8_v100[idx]);
+    D_000116D8_v100[idx] = 0;
+    if (idx != D_000116D0 - 1) {
+        for (s32 i = idx; i < D_000116D0; i++) {
+            D_000116D8_v100[i] = D_000116D8_v100[i + 1];
+        }
+    }
+    D_000116D0--;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -116,7 +129,22 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009894);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009D9C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00009F28(s32 idx) {
+    if (D_000116D8_v100[idx] == 0) {
+        return 0x801085E6;
+    }
+    sce_paf_private_free(D_000116D8_v100[idx]);
+    D_000116D8_v100[idx] = 0;
+    if (idx != D_000116D0 - 1) {
+        for (s32 i = idx; i < D_000116D0; i++) {
+            D_000116D8_v100[i] = D_000116D8_v100[i + 1];
+        }
+    }
+    D_000116D0--;
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009F28);
 #endif
 
