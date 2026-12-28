@@ -1,11 +1,13 @@
 /* compiler[100,150]: 1.5.1 */
 /* cflags: -Os */
-/* cflags[100,150]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_00043554(void *, int, void *, void *);
 extern "C" void func_00036C60(char *p);
 
@@ -96,7 +98,13 @@ paf::Image::~Image() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042458);
+
+INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5ImageD1Ev);
+#endif
+
+#if FW_VERSION < 200
 paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, unsigned w, unsigned h) {
     void *tmp[8];
     tmp[0] = &D_001ABCF0;

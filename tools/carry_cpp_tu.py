@@ -1237,56 +1237,75 @@ def carry_one_tu(
         widened_elfs = {fn for _, elfs in kept for fn in elfs}
         widened_c = len(widened_elfs)
     else:
+        def has_inline_def(text, fn_s, qual):
+            return bool(
+                re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+                or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+            )
+
+        # First pass: determine which src ELF functions will actually be widened
+        widened_elfs = set()
+        widen_entry_ids = set()
+        for e in ents:
+            if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                for fn_s, qual in elf_info:
+                    if fn_s in good_fn_src and has_inline_def(e.text, fn_s, qual):
+                        widened_elfs.add(fn_s)
+            elif e.kind == "cfunc" and s_ver in e.vers:
+                elfs = entry_elfs.get(id(e), [])
+                if elfs and all(fn in good_fn_src for fn in elfs):
+                    widen_entry_ids.add(id(e))
+                    widened_elfs.update(elfs)
+
         fn_src_to_dst_ad = {x[0]: x[1] for x in good_matched}
-        unmatched_dst = [(ad, fn) for ad, _, fn in dst_range if fn not in good_by_dst]
+        widened_dst = {fn_dst for fn_s, _, _, fn_dst in good_matched if fn_s in widened_elfs}
+        unmatched_dst = [(ad, fn) for ad, _, fn in dst_range if fn not in widened_dst]
         unmatched_dst.sort()
         ui = 0
 
         new_ents = []
         widened_c = 0
-        widened_elfs = set()
         for e in ents:
             e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
             if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
-                e2.vers = e2.vers | {d_ver}
-                for fn_s, qual in elf_info:
-                    if fn_s in good_fn_src and (re.search(rf"\b{re.escape(fn_s)}\s*\(", e.text) or re.search(rf"\b{re.escape(qual)}\s*\(", e.text)):
-                        if "{" in e.text:
-                            widened_elfs.add(fn_s)
-                new_ents.append(e2)
-                continue
-            if e.kind == "cfunc" and s_ver in e.vers:
-                elfs = entry_elfs.get(id(e), [])
-                if elfs and all(fn in good_fn_src for fn in elfs):
-                    my_ad = min(fn_src_to_dst_ad[fn] for fn in elfs)
+                # Flush any unmatched dst funcs that precede a single-line C definition in this 'other' entry
+                other_ads = [
+                    fn_src_to_dst_ad[fn_s]
+                    for fn_s, qual in elf_info
+                    if fn_s in widened_elfs and fn_s in fn_src_to_dst_ad and has_inline_def(e.text, fn_s, qual)
+                ]
+                if other_ads:
+                    my_ad = min(other_ads)
                     while ui < len(unmatched_dst) and unmatched_dst[ui][0] < my_ad:
                         _, ufn = unmatched_dst[ui]
                         new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
                         ui += 1
-                    e2.vers = e2.vers | {d_ver}
-                    widened_c += len(elfs)
-                    widened_elfs.update(elfs)
-                    new_ents.append(e2)
-                    continue
+                e2.vers = e2.vers | {d_ver}
+                new_ents.append(e2)
+                continue
+            if id(e) in widen_entry_ids:
+                elfs = entry_elfs[id(e)]
+                my_ad = min(fn_src_to_dst_ad[fn] for fn in elfs)
+                while ui < len(unmatched_dst) and unmatched_dst[ui][0] < my_ad:
+                    _, ufn = unmatched_dst[ui]
+                    new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
+                    ui += 1
+                e2.vers = e2.vers | {d_ver}
+                widened_c += len(elfs)
+                new_ents.append(e2)
+                continue
             new_ents.append(e2)
         while ui < len(unmatched_dst):
             _, ufn = unmatched_dst[ui]
             new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
             ui += 1
 
-        extra_asm = []
-        for fn_s, ad_dst, sz_dst, fn_dst in good_matched:
-            if fn_s not in widened_elfs:
-                extra_asm.append((ad_dst, fn_dst))
-        for _, ufn in sorted(extra_asm):
-            new_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-
         out_txt = FM.emit(dedupe_entries(new_ents), allv)
         out_txt = add_ver_to_header_tag(out_txt, "compiler", src, dst, override_cc)
         out_txt = add_ver_to_header_tag(out_txt, "cflags", src, dst, override_cf)
         out_txt = add_ver_to_header_tag(out_txt, "cst", src, dst)
         tu_path.write_text(out_txt)
-        print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst) + len(extra_asm)} dst INCLUDE_ASM")
+        print(f"  updated {tu_path}: widened {widened_c} ELF funcs, {len(unmatched_dst)} dst INCLUDE_ASM")
 
     # Emit vtables.MOD.ld aliases (or rename plain C func_XXXX pairs with --rename)
     rename_specs = []
@@ -1325,7 +1344,6 @@ def carry_one_tu(
     if tu_in_dst:
         print(f"  widened in-place {tu_path}: +{widened_c} ELF funcs")
     return widened_c
-
 
 def main():
     av = sys.argv[1:]

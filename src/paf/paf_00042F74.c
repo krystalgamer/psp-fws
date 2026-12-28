@@ -1,11 +1,13 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 -fno-merge-constants */
+/* cflags[100,150,151,152]: -O2 -fno-merge-constants */
 /* cflags: -Os */
 /* lang: c++ */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 func_00042F74(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -97,7 +99,9 @@ static inline __attribute__((always_inline)) bool Intersect_sc(ImageRect_sc &a, 
     return a.ext.w > 0 && a.ext.h > 0;
 }
 }
+#endif
 
+#if FW_VERSION < 151
 int paf::Image::SetClip(const paf::ImageRect &r) {
     paf::ImageRect_sc clip(0, 0, extent.w, extent.h);
     if (!paf::Intersect_sc(clip, *(const paf::ImageRect_sc *)&r)) {
@@ -128,7 +132,15 @@ fail:
 ok:
     return 1;
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_00042F74", _ZN3paf5Image7SetClipERKNS_9ImageRectE);
+
+INCLUDE_ASM("nonmatchings/paf_00042F74", _ZN3paf5Image10SetSubRectERKNS_9ImageRectE);
+#endif
+
+#if FW_VERSION < 200
 s32 paf::Image::Copy() {
     s32 arg0 = (s32) this;
     s32 **temp_v0;

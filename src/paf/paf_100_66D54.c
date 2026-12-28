@@ -1,9 +1,11 @@
 /* lang: c++ */
 /* compiler[100,150]: 1.5.1 */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_000B7554(s32 path, s32 *out);
 extern "C" s32 sce_paf_private_fclose(s32);
 #endif
@@ -33,7 +35,7 @@ extern "C" s32 func_00066D54(const char *path, void *buf, s32 size, s32 flags) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern char D_00198728[];
 extern "C" s32 sce_paf_private_fseek(s32, s32, s32);
 extern "C" s32 sce_paf_private_ftell(s32);
@@ -197,7 +199,7 @@ extern "C" s32 func_000B7878(s32 queueIdx) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern char *D_001A523C;
 extern s32 D_001A5240;
 extern s32 D_001A5238;
@@ -205,11 +207,11 @@ extern char D_0019872C[];
 extern "C" s32 func_000B7A2C(s32 n);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7878);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_000B7A2C(s32 n) {
     if (n < 0) {
         return 0;
@@ -235,7 +237,7 @@ INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_00198728);
 INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_0019872C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern char *D_001A523C;
 extern s32 D_001A5240;
 extern "C" s32 func_000B7878(s32);
@@ -338,7 +340,9 @@ struct JobNode_JS {
     void *next;
     JobItem_JS item;
 };
+#endif
 
+#if FW_VERSION < 151
 extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb) {
     void *ret = 0;
     if (!((s32 (*)(s32))func_000B77C4)(id)) return ret;
@@ -358,7 +362,13 @@ extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb
     if (!((s32 (*)(s32))func_000B7878)(id)) return 0;
     return item;
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_66D54", Job_Start);
+#endif
+
+#if FW_VERSION < 200
 s32 func_000B7EB0(void) {
     return D_001A5240;
 }

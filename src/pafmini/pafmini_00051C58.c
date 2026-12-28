@@ -1,7 +1,9 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -11,7 +13,7 @@ vec4 operator+(vec4 const &a, vec4 const &b);
 vec4 operator*(vec4 const &v, float f);
 extern "C" void func_0008A400(vec4 *, void *);
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00055AE8(Class_000D8898 *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
@@ -241,7 +243,15 @@ Class_000D8188::~Class_000D8188() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D2Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN14Class_000D8188D0Ev);
+#endif
+
+#if FW_VERSION < 201
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
     this->paf::PhHandler::HandleKeycodeEvent(e);
     if ((u16) e->type == 0x11) {
@@ -318,15 +328,13 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" void func_000564BC(V_000564BC **o, char *b) { (*o)->fn(o, 2, 0x14, *(float *)(b + 0x10)); }
-#endif
 
-#if FW_VERSION < 151
 s32 func_000564E8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -432,7 +440,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8258);
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8264);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" s32 func_0003EC3C(void *);
 extern "C" void func_0008ED1C(void *);
 extern "C" void func_000F6ED4(s32, s32, s32, s32);
@@ -481,7 +489,7 @@ s32 Obj_56764::Update() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Mat4_Cam {
     vec4 r0, r1, r2, r3;
     Mat4_Cam()
@@ -537,14 +545,14 @@ PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 class Class_000D82D0 : public paf::PhWidget {
 public:
     virtual ~Class_000D82D0();
 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
@@ -562,7 +570,15 @@ Class_000D82D0::~Class_000D82D0() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
+
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
+
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C88);
+#endif
+
+#if FW_VERSION < 201
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     f330 = cxxp1;
     f334 = cxxp2;
@@ -663,7 +679,7 @@ void W_56EE8::Method() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
 struct Lsq_00057484 { Ndq_00057484 *head; int n; };
 extern "C" void func_00057484(Lsq_00057484 *l, void *x);
@@ -690,11 +706,11 @@ struct W_56FC8 {
 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void W_56FC8::Method() {
     if (this->f480 != 0) {
         char *head;

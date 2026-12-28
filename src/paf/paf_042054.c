@@ -100,7 +100,7 @@ s32 func_00042208(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_042054", func_0004222C);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_042054", func_00036C60);
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_000422EC);
@@ -150,17 +150,6 @@ void scePaf_1BD0E905(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image7OpenGIMEPvj);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
-    s32 arg0 = (s32) cxxp1;
-    s32 arg1 = (s32) cxxp2;
-    void *temp_v0;
-
-    temp_v0 = new Class_001270A0(arg0, arg1);
-    func_00042800((struct Loader_42800 *) temp_v0, 0, 4);
-}
-#endif
-
 #if FW_VERSION == 282
 void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     s32 arg0 = (s32) cxxp1;
@@ -173,17 +162,11 @@ void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042800);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image4LoadEb);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_042054", func_0003738C);
-#endif
-
-#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image8ToBufferEb);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image12ToCLUTBufferEb);
@@ -290,10 +273,6 @@ s32 paf::Image::Copy() {
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image6ResizeERKNS_11ImageExtentENS_12OpResizeTypeE);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_042054", func_00037C84);
-#endif
-
 #if FW_VERSION == 282
 s32 paf::Image::Resize(paf::ImageExtent const& cxxp1, paf::OpResizeType cxxp2) {
     s32 arg0 = (s32) this;
@@ -312,16 +291,12 @@ s32 paf::Image::Resize(paf::ImageExtent const& cxxp1, paf::OpResizeType cxxp2) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image10Rotation90Ei);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_042054", func_000407E4);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_042054", func_00037D88);
 #endif
 
 #if FW_VERSION == 282

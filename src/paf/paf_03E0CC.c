@@ -1,13 +1,15 @@
 /* lang: c++ */
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 -ffunction-sections */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 #include "paf_mem_stream.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct K_4D040 {
     s32 a;
     s32 b;
@@ -27,18 +29,26 @@ s32 Img_4D040::Method(const K_4D040 *key, const s32 *e, void *a3, K_4D040 *out) 
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 151
 Class_00171704_6::~Class_00171704_6() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_6D1Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_6D0Ev);
+#endif
+
+#if FW_VERSION < 200
 s32 func_0004D744(void) {
     return 0;
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E790);
 #endif
 
@@ -56,7 +66,7 @@ s32 func_0004E790(struct Unk_func_0004E790_0 *arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 func_0004E7DC(void) {
     return 0;
 }
@@ -72,7 +82,7 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E948);
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E958);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct GimImgHdr_4E7E4 {
     u16 f00;
     u16 f02;
@@ -157,7 +167,7 @@ extern "C" s32 func_0004E7E4(s32 idx, const u8 *buf, u32 size, void *a3, void *a
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_0004E920(u16 x);
 #endif
 
@@ -177,7 +187,7 @@ s32 func_0004E948(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_0004E958(u16 a);
 #endif
 
@@ -193,11 +203,9 @@ s32 func_0004E958(u16 a) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001717B4);
-#endif
 
-#if FW_VERSION < 151
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001270A0);
 
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001270BC);
@@ -207,7 +215,17 @@ INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001270D8);
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171704);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E7E4);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E920);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E948);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E958);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E97C);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E9EC);
@@ -233,14 +251,13 @@ extern "C" s32 func_0004E97C(u16 arg0) {
 __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_0012713C);
 
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_0012715C);
-#if FW_VERSION == 150
-extern const char D_00127160[0xC] = "ScePafMutex";
 #endif
 
+#if FW_VERSION < 200
 struct GimChunk_4E9EC {
     u16 type;
     u16 unk2;
@@ -290,19 +307,19 @@ extern "C" s32 func_0004E9EC(s32 unused, const u8 *buf, u32 size, const void **o
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const char D_00127160[0xC] = "ScePafMutex";
+#endif
+
+#if FW_VERSION < 200
 s32 func_0004EB38(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 151
 s32 func_0004EB40(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 151
 struct GimImg_4EB48 {
     u8 pad0[0xE];
     u16 fE;
@@ -362,17 +379,39 @@ s32 Img_4EB48::Method(Buf_4EB48 *imgBuf, Buf_4EB48 *palBuf, Info_4EB48 *info, co
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 151
 Class_00171704_7::~Class_00171704_7() {
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_7D1Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_7D0Ev);
+#endif
+
+#if FW_VERSION < 200
 Class_00171880::Class_00171880() {
     this->unk654 = 1;
 }
+#endif
 
+#if FW_VERSION < 151
 Class_00171704::~Class_00171704() {
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN14Class_00171704D2Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN14Class_00171704D1Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN14Class_00171704D0Ev);
+#endif
+
+#if FW_VERSION < 200
 void func_0004EE0C(void **arg0) {
     struct Unk_func_0004EE0C_temp_a0 *temp_a0;
 
@@ -826,7 +865,7 @@ s32 Img_3F0E8::Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s3
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" float func_0010A634(float);
 
 struct Attr_3F4E4 {
@@ -990,7 +1029,7 @@ s32 Img_3F4E4::Method(BufInfo_3F0E8 *bufInfo, s32 a2, Attr_3F4E4 *attr, s32 canc
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct Pt3FD54 {
     s32 x, y;
     Pt3FD54(s32 x_, s32 y_) : x(x_), y(y_) {}
@@ -1090,7 +1129,7 @@ s32 Obj3FC04::CalcSub(const Size3FC04 *orig, const Rect3FD54 *sub, const Size3FC
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct JpegMem_50924 {
     void *(*alloc_small)(void *, s32, u32);
 };
@@ -1122,7 +1161,7 @@ struct JpegInfo_50924 {
 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F0E8);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
@@ -1132,7 +1171,7 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00040B28);
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FD54);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_0005073C(MemStream *ms, void *dst, u32 len) {
     u32 n;
     u32 rem;
@@ -1219,10 +1258,13 @@ s32 Img_50924::Method(JpegInfo_50924 *cinfo, void *stream) {
 }
 
 extern s32 D_00138F60;
+#endif
+
 #if FW_VERSION == 100
 extern const char D_00127160[0x14] = "ScePafMutex";
 #endif
 
+#if FW_VERSION < 200
 void func_00051204(s32 initialize_p, s32 priority) {
     if (priority == 0xFFFF && initialize_p == 1)
         D_00138F60 = sceKernelCreateSema((void *)D_00127160, 0x100, 1, 1, 0);
@@ -1242,10 +1284,22 @@ Class_001718F0::Class_001718F0() {
     this->unk4 = 0;
     this->unk8 = 0;
 }
+#endif
 
+#if FW_VERSION < 151
 Class_00171704_2::~Class_00171704_2() {
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_2D2Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/paf_03E0CC", _ZN16Class_00171704_2D0Ev);
+#endif
+
+#if FW_VERSION < 200
 s32 func_00051360(s32 arg0, u32 arg1) {
     s32 var_v1;
 
@@ -1255,9 +1309,13 @@ s32 func_00051360(s32 arg0, u32 arg1) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171880);
+#endif
 
+#if FW_VERSION < 200
 struct PngReader_4040C {
     u8 pad0[0x24];
     s32 w;
@@ -1418,7 +1476,7 @@ s32 Img_406B4::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     if (func_0004040C((PngReader_4040C *)&g, &this->f08, &this->f04, (void *)a3, (void *)a4, (ImgAttr_4040C *)a5) == 0) {
 #else
     if (func_0004040C(&g, &this->f08, &this->f04, a3, a4, a5) == 0) {
@@ -1444,7 +1502,7 @@ s32 Img_40750::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         func_000527D4((struct Unk_func_000527D4_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     if (func_0004040C((PngReader_4040C *)&g, &this->f08, &this->f04, (void *)a4, (void *)a5, (ImgAttr_4040C *)a6) == 0) {
 #else
     if (func_0004040C(&g, &this->f08, &this->f04, a4, a5, a6) == 0) {
@@ -1595,9 +1653,13 @@ s32 Img_40B68::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s3
     func_000527D4((struct Unk_func_000527D4_0 *)&g);
     return 1;
 }
+#endif
 
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001718F0);
+#endif
 
+#if FW_VERSION < 200
 struct PngDec_523A0 {
     u8 err;
     void *pngPtr;
@@ -1652,11 +1714,15 @@ void func_00040CE8(struct Unk_func_000524AC_0 *arg0) {
     temp_v1->unk8 = 0;
     func_000523A0((s32) arg0);
 }
+#endif
 
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171938);
 
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001271EC);
+#endif
 
+#if FW_VERSION < 200
 void func_000524AC(struct Unk_func_000524AC_0 *arg0) {
     struct Unk_func_000524AC_temp_v1 *temp_v1;
 
