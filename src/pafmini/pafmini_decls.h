@@ -6582,16 +6582,16 @@ struct N_23F0;
 s32 func_000023F0(s32, s32, struct N_23F0 *);
 void func_0000241C(void);
 void func_00002438(void);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00002464(s32, const char *);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_000024F0(void);
 #endif
 void func_000025CC(struct PafRbTree *arg0, struct PafRbTree *arg1);
 PafRbNode *func_00002678(PafRbNode **root);
 s32 func_000026BC(s32, s32, s32);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00002F1C(s32, s32);
 #endif
 s32 func_00002F4C(s32, s32);
@@ -6623,7 +6623,7 @@ void func_00008D54(void);
 void func_00008E14(void);
 s32 func_00008EB8(void);
 s32 func_00008EC0(void);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 int func_000090CC(void const *, s32, void *, void *);
 #endif
 void func_00009424(struct Unk_func_00009424_0 *arg0, s32 arg1);
@@ -6672,7 +6672,7 @@ void func_0000AF80(struct PafRbTree *arg0);
 M2C_UNK func_0000AFD8(...);
 #endif
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B004(void *arg0);
 #endif
 void func_0000B024(struct PafRbTree *arg0);
@@ -6690,7 +6690,7 @@ s32 func_0000B334(M2C_UNK, M2C_UNK);
 void func_0000B38C(s32 arg0, s32 arg1);
 #endif
 s32 func_0000B3D0(M2C_UNK, M2C_UNK);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B4A8(void *arg0);
 #endif
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0);
@@ -6705,13 +6705,13 @@ s32 func_0000C314(s32, s32);
 s32 func_0000C45C(s32 *arg0, s32 arg1, s32 arg2);
 s32 *func_0000C528(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0000C540(s32, s32);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C5A4(void);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C63C(void);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000C74C(void);
 #endif
 void func_0000CA68(M2C_UNK **arg0);
@@ -10365,10 +10365,10 @@ char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
 #if FW_VERSION == 100

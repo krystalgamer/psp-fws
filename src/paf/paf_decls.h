@@ -8913,7 +8913,7 @@ s32 func_000022F0(s32, s32, struct N_23F0 *);
 void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1);
 PafRbNode *func_00002578(PafRbNode **root);
 s32 func_000025BC(s32, s32, s32);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_00002AE4(s32, s32);
 #endif
 s32 func_00002C90(void);
@@ -8941,7 +8941,7 @@ s32 func_00005AF8(s32, s32, s32);
 #endif
 void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 int func_0000A950(void const *, s32, void *, void *);
 #endif
 void func_0000ACA8(struct Unk_func_0000ACA8_0 *arg0, s32 arg1);
@@ -9018,7 +9018,7 @@ s32 *func_0000CC0C(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000CC34(void);
 #endif
 #ifdef __cplusplus
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000CC60(...);
 #endif
 #endif
@@ -9037,7 +9037,7 @@ M2C_UNK func_0000D168(...);
 void func_0000D1C0(s32 arg0, s32 arg1);
 s32 func_0000D204(M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 M2C_UNK func_0000D2DC(...);
 #endif
 #endif
@@ -13296,10 +13296,10 @@ void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
 #ifndef PAF_OWN_func_0006DF68
@@ -13308,7 +13308,7 @@ s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
 #ifndef PAF_OWN_func_0002AA78
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 void func_0000CE30(void);
 #endif
 #ifdef __cplusplus
