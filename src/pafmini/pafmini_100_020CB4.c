@@ -1054,7 +1054,13 @@ static inline PSJSValueImpl *CopyVal_Arr(const PSJSContext &ctx, const PSJSValue
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023320);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002341C);
+#endif
+
+#if FW_VERSION < 201
 int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     Class_000FE880 *out = new Class_000FE880(ctx);
     ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
@@ -1086,9 +1092,7 @@ int PSJSBuiltins::Array_Concat(const PSJSContext &ctx, const PSJSValue &self, in
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 static inline void assign_str_22f18(psjsstring &dst, const psjsstring &src) {
     if (dst.impl != src.impl) {
         if (dst.impl != 0) dst.impl->DecRef();
@@ -1096,14 +1100,6 @@ static inline void assign_str_22f18(psjsstring &dst, const psjsstring &src) {
         if (dst.impl != 0) (*(s32 *)dst.impl)++;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023320);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002341C);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022C60);
 #endif
 
 #if FW_VERSION < 151
@@ -2197,16 +2193,18 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEB28);
 INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEB4C);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026748);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026844);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 Class_000FEAC0::~Class_000FEAC0() {
 }
+#endif
 
+#if FW_VERSION < 151
 Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
     unk1C = a;
     proto = *(PSJSValue *)(*(char **)&c + 0xDC);
@@ -2222,14 +2220,6 @@ struct PSJSNumber_26AA0 : PSJSObject {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026748);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026844);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN14Class_000FEAC0D1Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN14Class_000FEAC0D0Ev);
-
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000272A0);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026A44);
@@ -4614,6 +4604,9 @@ static inline bool rbIsBlack_2C278(const RbNode_2C278 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
+
+
 
 
 

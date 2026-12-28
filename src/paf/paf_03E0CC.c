@@ -52,15 +52,7 @@ s32 func_0004E790(struct Unk_func_0004E790_0 *arg0, u32 arg1) {
 s32 func_0004E7DC(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E7E4);
-
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E920);
-#endif
-
-#if FW_VERSION < 200
 struct GimImgHdr_4E7E4 {
     u16 f00;
     u16 f02;
@@ -104,9 +96,7 @@ extern "C" s32 func_0004E958(u16);
 extern "C" s32 func_0004E920(u16);
 extern "C" s32 func_0004E948(s32);
 extern "C" s32 func_000496E4(void *, s32, s32);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
 extern "C" s32 func_0004E7E4(s32 idx, const u8 *buf, u32 size, void *a3, void *a4, GimInfo_4E7E4 *info) {
     const GimImgHdr_4E7E4 *img = 0;
     const GimImgHdr_4E7E4 *pal = 0;
@@ -143,13 +133,9 @@ extern "C" s32 func_0004E7E4(s32 idx, const u8 *buf, u32 size, void *a3, void *a
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" s32 func_0004E920(u16 x);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
 extern "C" s32 func_0004E920(u16 x) {
     s32 r;
     switch (x) {
@@ -159,9 +145,7 @@ extern "C" s32 func_0004E920(u16 x) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 200
 s32 func_0004E948(s32 arg0) {
     return (arg0 & 0xFFFF) == 3;
 }

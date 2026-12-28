@@ -39,7 +39,7 @@ s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysconPacket *, void *), void *argp) {
     s32 intr;
     u32 prio;
@@ -95,42 +95,37 @@ s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysco
         D_00004600.queue[1][prio] = packet;
     }
 #if FW_VERSION >= 103
-    if (D_00004600.pollingMode != 0) {
-        D_00004600.unk0 = (s32)packet;
-        next = packet;
-        goto send_pkt;
-    }
+    if (D_00004600.pollingMode == 0) {
 #endif
-    if (D_00004600.unk0 == 0 && D_00004600.busy == 0) {
-        next = D_00004600.queue[0][0];
-        if (next != NULL) {
-            if (next == packet && (flags & 2)) {
-                next = NULL;
+        if (D_00004600.unk0 == 0 && D_00004600.busy == 0) {
+            next = D_00004600.queue[0][0];
+            if (next != NULL) {
+                if (next == packet && (flags & 2)) {
+                    next = NULL;
+                }
+            }
+            if (prio != 0 && (next == NULL || (flags & 1))) {
+                next = D_00004600.queue[0][prio];
+                if (next == packet && (flags & 2)) {
+                    next = NULL;
+                }
+            }
+            if (next != NULL) {
+                while ((u32)(sceKernelGetSystemTimeLow() - D_00004600.unk28) < 5)
+                    ;
+                D_00004600.unk0 = (s32)next;
+                func_00001D14(next);
             }
         }
-        if (prio != 0 && (next == NULL || (flags & 1))) {
-            next = D_00004600.queue[0][prio];
-            if (next == packet && (flags & 2)) {
-                next = NULL;
-            }
-        }
-        if (next != NULL) {
-            while ((u32)(sceKernelGetSystemTimeLow() - D_00004600.unk28) < 5)
-                ;
-            D_00004600.unk0 = (s32)next;
 #if FW_VERSION >= 103
-        send_pkt:
-#endif
-            func_00001D14(next);
-        }
+    } else {
+        D_00004600.unk0 = (s32)packet;
+        func_00001D14(packet);
     }
+#endif
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/syscon_09D0", sceSysconCmdExecAsync);
 #endif
 
 #if FW_VERSION < 151
@@ -167,14 +162,37 @@ s32 sceSysconCmdCancel(SceSysconPacket *pkt) {
 INCLUDE_RODATA("nonmatchings/syscon_09D0", D_0000453C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 151
 s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
     s32 intr;
     s32 sema;
 
     if (noWait == 0) {
 #if FW_VERSION >= 103
-        if (D_00004600.pollingMode != 0) {
+        if (D_00004600.pollingMode == 0) {
+#endif
+            if (sceKernelIsIntrContext())
+                return (s32)0x80000030;
+            intr = sceKernelCpuSuspendIntr();
+            if (intr == 0) {
+                sceKernelCpuResumeIntr(0);
+                return (s32)0x80000031;
+            }
+            if (packet->status & 0x80000) {
+                sceKernelCpuResumeIntr(intr);
+            } else {
+                sema = sceKernelCreateSema("SceSysconSync", 1, 0, 1, NULL);
+                if (sema < 0) {
+                    sceKernelCpuResumeIntr(intr);
+                    return sema;
+                }
+                packet->semaId = sema;
+                sceKernelCpuResumeIntr(intr);
+                sceKernelWaitSema(sema, 1, NULL);
+                sceKernelDeleteSema(sema);
+            }
+#if FW_VERSION >= 103
+        } else {
             while (!(packet->status & 0x80000)) {
                 while ((u32)(sceKernelGetSystemTimeLow() - D_00004600.unk28) < 5U)
                     ;
@@ -182,29 +200,6 @@ s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
                     ;
                 func_00000360(4, 0, 0);
             }
-        } else {
-#endif
-        if (sceKernelIsIntrContext())
-            return (s32)0x80000030;
-        intr = sceKernelCpuSuspendIntr();
-        if (intr == 0) {
-            sceKernelCpuResumeIntr(0);
-            return (s32)0x80000031;
-        }
-        if (packet->status & 0x80000) {
-            sceKernelCpuResumeIntr(intr);
-        } else {
-            sema = sceKernelCreateSema("SceSysconSync", 1, 0, 1, NULL);
-            if (sema < 0) {
-                sceKernelCpuResumeIntr(intr);
-                return sema;
-            }
-            packet->semaId = sema;
-            sceKernelCpuResumeIntr(intr);
-            sceKernelWaitSema(sema, 1, NULL);
-            sceKernelDeleteSema(sema);
-        }
-#if FW_VERSION >= 103
         }
 #endif
     } else if (noWait == 1) {
@@ -227,10 +222,6 @@ s32 sceSysconCmdSync(SceSysconPacket *packet, s32 noWait) {
         return (s32)(0x80250000 | packet->rx[2]);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/syscon_09D0", sceSysconCmdSync);
 #endif
 
 #if FW_VERSION < 151

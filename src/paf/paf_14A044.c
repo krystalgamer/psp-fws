@@ -6,14 +6,16 @@
 /* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define PAF_MALLOC_IMPL 1
 #endif
 
 #include "common.h"
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 #define PAF_LIBC_IMPL
 #endif
+
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
@@ -163,7 +165,7 @@ s32 func_0014AEB0(void) {
     return temp_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0010825C(s32, s32, s32, s32);
 extern "C" void *func_0014B760(s32, s32, s32, s32);
 extern "C" const char D_001A17FC[];
@@ -183,7 +185,7 @@ extern "C" M2C_UNK sce_paf_private_malloc(u32 size) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_malloc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK sce_paf_private_memalign(M2C_UNK align, s32 size) {
     if (D_001ABCF8 == 0) {
         func_0014AEB0();
@@ -203,7 +205,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memalign);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_realloc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK func_00107960(s32 align, s32 size) {
     if (D_001ABCF8 == 0) {
         func_0014AEB0();
@@ -217,11 +219,11 @@ extern "C" M2C_UNK func_00107960(s32 align, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00107960);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK sce_paf_private_calloc(s32 nmemb, s32 size) {
     s32 total = size * nmemb;
     if (D_001ABCF8 == 0) {
@@ -323,7 +325,7 @@ s32 func_0014B244(void) {
     return temp_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK sce_paf_private_malloc2(u32 size) {
     if (D_001ABCFC == 0) {
         func_0014B244();
@@ -339,7 +341,7 @@ extern "C" M2C_UNK sce_paf_private_malloc2(u32 size) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_malloc2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK sce_paf_private_memalign2(s32 align, s32 size) {
     if (D_001ABCFC == 0) {
         func_0014B244();
@@ -355,11 +357,11 @@ extern "C" M2C_UNK sce_paf_private_memalign2(s32 align, s32 size) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memalign2);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4D44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" M2C_UNK func_00107CE8(s32 align, s32 size) {
     if (D_001ABCFC == 0) {
         func_0014B244();
@@ -392,7 +394,7 @@ extern "C" M2C_UNK func_00107D7C(s32 nmemb, s32 size) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_realloc2);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4DD8);
 #endif
 
@@ -2278,11 +2280,13 @@ extern "C" s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n) {
     }
     return 0;
 }
-#elif FW_VERSION >= 151
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcmp);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void *func_00150844(void *d, const void *s, int n);
 
 extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n) {
@@ -2334,7 +2338,9 @@ extern "C" void *sce_paf_private_memset(void *d, int c, int n) {
 extern "C" s32 func_0010AB00(const void *a, const void *b, s32 n) {
     return sce_paf_private_memcmp(a, b, n);
 }
-#elif FW_VERSION >= 200
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcpy);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memmove);
@@ -2348,11 +2354,13 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AB00);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bcopy);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_0010AB1C(const void *src, void *dst, s32 n) {
     sce_paf_private_memmove(dst, src, n);
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 250
 void func_0010AB1C(s32 arg0, s32 arg1) {
     sce_paf_private_memmove(arg1, arg0);
 }
@@ -2364,7 +2372,7 @@ void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void sce_paf_private_bzero(void *d, int n) {
     sce_paf_private_memset(d, 0, n);
 }
@@ -2381,10 +2389,13 @@ typedef __builtin_va_list paf_va_list_14;
 struct SnCtx_14 { int lim; int cnt; char *p; };
 extern "C" void func_0014E2B4(SnCtx_14 *c, int ch);
 extern "C" int func_00150920(void (*cb)(), void *ctx, const char *fmt, paf_va_list_14 ap);
+
 extern "C" void func_0014E2B4(SnCtx_14 *c, int ch) {
     if (ch < 256 && c->cnt < c->lim) { *c->p++ = ch; c->cnt++; } else *c->p = 0;
 }
-#elif FW_VERSION >= 200
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bzero);
 
 void func_0014E290(char **pp, s32 c) {
@@ -2410,7 +2421,7 @@ void func_0014E2FC(struct Unk_func_0014E2FC_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...) {
     paf_va_list_14 ap;
     __builtin_va_start(ap, fmt);
@@ -2434,6 +2445,7 @@ extern "C" int sce_paf_private_vsprintf(char *buf, const char *fmt, paf_va_list_
 }
 
 extern "C" int func_0010AC9C(char *buf, int n, const char *fmt, paf_va_list_14 ap);
+
 extern "C" int func_0010AC9C(char *buf, int n, const char *fmt, paf_va_list_14 ap) {
     SnCtx_14 c;
     c.lim = n - 1;
@@ -2441,7 +2453,9 @@ extern "C" int func_0010AC9C(char *buf, int n, const char *fmt, paf_va_list_14 a
     c.p = buf;
     return func_00150920((void (*)())func_0014E2B4, &c, fmt, ap);
 }
-#elif FW_VERSION >= 200
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_sprintf);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_snprintf);

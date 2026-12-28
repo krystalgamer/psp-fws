@@ -5729,6 +5729,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ED4C);
 
 #if FW_VERSION < 150
 // symbol: func_0000EE48
+#endif
+
+#if FW_VERSION < 201
 PhItem *func_0000EE48(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
     s32 i = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
@@ -5738,10 +5741,6 @@ PhItem *func_0000EE48(PhListOwner2 *o) {
     }
     return NULL;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EE48);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -7663,24 +7662,43 @@ void func_00010FE0(void) {
    offset and the cosine */
 extern const char D_00022B0C[];
 extern "C" float sce_paf_private_cosf(float);
+
 paf::View *D_00031B30;
+
 PhListView *D_00031B38;
+
 PhListView *D_00031B3C;
+
 struct Unk_D_00031B40 *D_00031B40;
+
 s32 D_00031B44;
+
 PhotoTask *D_00031B48;
+
 s32 D_000246BC;
+
 Str_0000389C D_000246C0(D_00022B0C);
+
 s32 D_000246CC;
+
 vec4 D_00025500 = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+
 vec4 D_00025510 = vec4(0.5f, 0.5f, 0.5f, 1.0f);
+
 s32 D_000246F0;
+
 s32 D_000246F4;
+
 vsh::MessageDialog *D_00031C48;
+
 u8 D_000246FC;
+
 PhVec2f D_00024700;
+
 float D_00024708 = sce_paf_private_cosf(0.08726646751f);
+
 s8 D_0002470C;
+
 u8 D_0002470D;
 
 /* the zero words at this TU's rodata end; they follow the static initialization's floats, which gcc

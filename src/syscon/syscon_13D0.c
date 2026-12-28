@@ -179,7 +179,7 @@ s32 func_00001D14(SceSysconPacket *pkt) {
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00001E60(SceSysconPacket *pkt) {
     volatile SceSysconSpiHw *spi = SYSCON_SPI;
     s32 ret = 0;
@@ -223,6 +223,7 @@ s32 func_00001E60(SceSysconPacket *pkt) {
     if (ret >= 0) {
         len = pkt->rx[1];
         sum = 0;
+#if FW_VERSION < 151
         if (len >= 3) {
             for (i = 0; i < len; i++) {
                 sum += pkt->rx[i];
@@ -233,13 +234,25 @@ s32 func_00001E60(SceSysconPacket *pkt) {
         }
         ret = -2;
     ok:;
+#else
+        if (len < 3) {
+            ret = -2;
+        } else {
+            for (i = 0; i < len; i++) {
+                sum += pkt->rx[i];
+            }
+            if (pkt->rx[len] != (u8)~sum) {
+                ret = -2;
+            }
+        }
+#endif
     }
     pkt->status &= ~0x20000;
     return ret;
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001E60);
 #endif
 

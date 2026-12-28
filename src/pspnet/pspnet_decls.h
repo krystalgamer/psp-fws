@@ -432,7 +432,9 @@ struct SceNet80211BssDesc {
     s32 unk2C;              /* 0x2C */
     u8 pad30[0xE];          /* 0x30 */
     u16 unk3E;              /* 0x3E */
-    u8 pad40[0x10];         /* 0x40 */
+    u8 pad40[8];            /* 0x40 */
+    s16 rssi;               /* 0x48 */
+    u8 pad4A[6];            /* 0x4A */
 };
 
 struct SceNet80211BssNode {

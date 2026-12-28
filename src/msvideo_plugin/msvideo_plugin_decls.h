@@ -241,7 +241,11 @@ public:
     s32 Method_241CC();         /* the player is MsvPlayer: same function as MsvPlayer::Method_241CC */
     u8 unk0[0x14];
     CMsgQue que;
+#if FW_VERSION >= 150
+    u8 unk38[0x10];
+#else
     u8 unk38[0xC];
+#endif
     CMutex mutex;
     u8 pad4C[0x18];
     s32 unk64;
@@ -267,7 +271,11 @@ public:
     s32 Post_00033A10(s32 a1);
     u8 unk0[0x68];
     CMsgQue que;
+#if FW_VERSION >= 150
+    u8 unk8C[0x2A4 - 0x8C];
+#else
     u8 unk8C[0x36C - 0x8C];
+#endif
     s32 enabled;
 };
 #endif

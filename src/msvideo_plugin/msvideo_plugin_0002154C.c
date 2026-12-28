@@ -600,7 +600,23 @@ s32 MsvQueOwner_18700::Post_00021E98() {
     return 0;
 }
 
+#if FW_VERSION >= 150
+s32 MsvQueOwner_18700::Post_00021ED0() {
+    CMsg msg;
+
+    mutex.Lock();
+    unk64 = 0;
+    msg.type = 9;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    mutex.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021ED0);
+#endif
 
 s32 MsvQueOwner_18700::Post_00021F38() {
     CMsg msg;

@@ -731,7 +731,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B5E4);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B740);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00009FF4(SuEntryTable *t, s32 idx) {
     u8 *e;
 
@@ -751,10 +751,6 @@ void func_00009FF4(SuEntryTable *t, s32 idx) {
 clr:
     sce_paf_private_memset(t->entries + idx * 0x34 + 0x20, 0, 0x10);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009FF4);
 #endif
 
 #if FW_VERSION < 150
@@ -909,7 +905,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B1C0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
     u8 buf[0x30];
     s32 r;
@@ -938,8 +934,6 @@ s32 SuEntryTable::LoadEntry(s32 a, s32 b) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
-
 s32 func_0000B50C(void *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_a2;
@@ -1051,15 +1045,7 @@ extern "C" s32 func_0000A440(Obj_A440 *obj, const char *dir, const char (*names)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A440);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B830);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B840);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000A708(SuEntryTable *arg0, s32 arg1) {
     u8 *p;
 
@@ -1069,9 +1055,7 @@ s32 func_0000A708(SuEntryTable *arg0, s32 arg1) {
     }
     return p[arg1];
 }
-#endif
 
-#if FW_VERSION < 201
 struct DirEnt_A724 {
     char name[0x30];
     const char *origName;
@@ -1162,7 +1146,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D6A0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B928);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000A988(SuEntryTable *obj, s32 i) {
     char buf[0x20];
     s32 x = obj->count;
@@ -1178,10 +1162,6 @@ s32 func_0000A988(SuEntryTable *obj, s32 i) {
     obj->count = obj->count - 1;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A988);
 #endif
 
 #if FW_VERSION == 260

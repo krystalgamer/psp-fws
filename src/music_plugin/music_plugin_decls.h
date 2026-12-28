@@ -3460,7 +3460,7 @@ typedef struct MusicRpcMsg {
 } MusicRpcMsg;
 typedef char chk_MusicRpcMsg[(sizeof(MusicRpcMsg) == 0x18) ? 1 : -1];
 
-/* reply of a music RPC request handler: a 0x2C-byte status block (also passed to the event callback) and extra words */
+/* reply of a music RPC request handler: a 0x2C-byte (1.00) / 0x30-byte (1.03+) status block and extra words */
 typedef struct MusicRpcInfo {
     s32 unk0;
     s32 unk4;
@@ -3473,8 +3473,15 @@ typedef struct MusicRpcInfo {
     s32 unk20;
     s32 unk24;
     s32 unk28;
+#if FW_VERSION >= 103
+    s32 unk2C;
+#endif
 } MusicRpcInfo;
+#if FW_VERSION < 103
 typedef char chk_MusicRpcInfo[(sizeof(MusicRpcInfo) == 0x2C) ? 1 : -1];
+#else
+typedef char chk_MusicRpcInfo[(sizeof(MusicRpcInfo) == 0x30) ? 1 : -1];
+#endif
 typedef struct MusicRpcRes {
     MusicRpcInfo info;
     union { /* depends on the request */
@@ -3490,7 +3497,11 @@ typedef struct MusicRpcRes {
         u8 raw[0x1C];
     } u;
 } MusicRpcRes;
+#if FW_VERSION < 103
 typedef char chk_MusicRpcRes[(sizeof(MusicRpcRes) == 0x48) ? 1 : -1];
+#else
+typedef char chk_MusicRpcRes[(sizeof(MusicRpcRes) == 0x4C) ? 1 : -1];
+#endif
 /* argument of the event callback D_00062098 */
 typedef struct MusicRpcEvent {
     s32 code;
