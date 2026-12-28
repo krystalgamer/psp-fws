@@ -133,7 +133,14 @@ extern char D_0000213C[];
 extern s32 D_00002248[];
 extern s32 D_000023B0;
 extern s32 D_000023D4;
-extern s32 D_00002450;
+typedef struct {
+    s32 apitype;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} SceInitApitype;
+
+extern SceInitApitype D_00002450;
 extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
