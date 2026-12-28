@@ -722,7 +722,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, struct inpcb *inp) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 153
 struct tcpcb *tcp_close(struct tcpcb *tp) {
     struct inpcb *inp;
     struct socket *so;
@@ -779,9 +779,13 @@ struct tcpcb *tcp_close(struct tcpcb *tp) {
     }
     _sce_pspnet_splunlock(s);
     (void)tcp_freeq(tp);
+#if FW_VERSION >= 151
+    TCP_REASS_UNLOCK(tp);
+#else
     s = _sce_pspnet_spllock();
     tp->t_flags &= ~0x4000;
     _sce_pspnet_splunlock(s);
+#endif
     if (tp->t_flags & 0x2) { /* TF_DELACK */
         tp->t_flags &= ~0x2;
         LIST_REMOVE(tp, t_delack);
@@ -5600,7 +5604,7 @@ void sceNetInetInetAton(s32 arg0, s32 arg1) {
     func_0002C4CC(arg0, arg1, 0);
 }
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 #define INET_ISDIGIT(c)  (((const u8 *)&D_0002EAB1)[c] & 0x04)
 #define INET_ISSPACE(c)  (((const u8 *)&D_0002EAB1)[c] & 0x08)
 
@@ -5633,6 +5637,26 @@ s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
         }
         inner: {
             u32 ch = ((const u8 *)&D_0002EAB1)[c];
+#if FW_VERSION >= 151
+            u32 d;
+            if (ch & 0x04) {
+                d = c - '0';
+                if (d >= base) {
+                    goto after_inner;
+                }
+                val = (val * base) + d;
+                c = *++cp;
+                goto inner;
+            } else if (base == 16 && (ch & 0x44)) {
+                d = (ch & 0x02) ? (c - 0x57) : (c - 0x37);
+                if (d >= 16) {
+                    goto after_inner;
+                }
+                val = (val << 4) | d;
+                c = *++cp;
+                goto inner;
+            }
+#else
             if (ch & 0x04) {
                 ch = c - '0';
                 if (ch >= base) {
@@ -5654,6 +5678,7 @@ s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
                 c = *++cp;
                 goto inner;
             }
+#endif
         }
         after_inner:
         if (c == '.') {

@@ -3270,8 +3270,8 @@ void sceNetBcopy(const void *src, void *dst, s32 len);
 void sceNetBzero(void *p, u32 n);
 #if FW_VERSION < 201
 struct SceNetArpInfo;
-s32 sceNetConfigAddArp(s32, u8 *);
-s32 sceNetConfigDelArp(s32, u8 *);
+s32 sceNetConfigAddArp(s32, struct in_addr *);
+s32 sceNetConfigDelArp(s32, struct in_addr *);
 s32 sceNetConfigDelDefaultRoute(void);
 s32 sceNetConfigGetArpInfo(u32 *, struct SceNetArpInfo *);
 #else
