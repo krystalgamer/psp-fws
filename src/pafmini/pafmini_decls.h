@@ -11435,7 +11435,7 @@ void *func_000C2074(void *d, const void *s, int n);
 void *func_000C20F0(void *d, int c, int n);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 int sce_paf_private_fread(void *b, int sz, int n, void *fp);
 #endif
 #endif

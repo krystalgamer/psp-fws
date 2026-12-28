@@ -1,12 +1,14 @@
 /* compiler[100,150]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100,150]: -O2 -ffunction-sections */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct K_1C344 {
     s32 a;
     s32 b;
@@ -28,12 +30,18 @@ s32 Img_1C344::Method(const K_1C344 *key, const s32 *e, void *a3, K_1C344 *out) 
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 Class_000D1ED8_2::~Class_000D1ED8_2() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN16Class_000D1ED8_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN16Class_000D1ED8_2D0Ev);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0001CA48(void) {
     return 0;
 }
@@ -162,11 +170,11 @@ s32 func_0001CC18(u16 a) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1ED8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" s32 func_0001CC3C(u16 arg0) {
     s32 r;
     switch (arg0) {
@@ -300,24 +308,38 @@ s32 Img_1CE08::Method(Buf_1CE08 *imgBuf, Buf_1CE08 *palBuf, Info_1CE08 *info, co
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 Class_000D1ED8_3::~Class_000D1ED8_3() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN16Class_000D1ED8_3D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN16Class_000D1ED8_3D0Ev);
+#endif
+
+#if FW_VERSION < 201
 Class_000D1FB0::Class_000D1FB0() {
     this->unk4 = 0;
     this->unk8 = 0;
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 Class_000D1ED8::~Class_000D1ED8() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN14Class_000D1ED8D2Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN14Class_000D1ED8D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", _ZN14Class_000D1ED8D0Ev);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0001D07C(s32 arg0, u32 arg1) {
     s32 var_v1;
 
@@ -329,11 +351,11 @@ s32 func_0001D07C(s32 arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1F40);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct PngReader_3E114 {
     u8 pad0[0x24];
     s32 w;
@@ -472,8 +494,10 @@ extern "C" s32 func_0003E114(PngReader_3E114 *png, s32 *outPitch, u32 *outFlags,
     return 1;
 }
 
+#if FW_VERSION <= 152
 /* vtable header (offset, typeinfo) following D_000FF86C */
 extern const u32 k_vthdr_3E114[2] = { 0, 0 };
+#endif
 
 struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
 struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
@@ -494,7 +518,7 @@ s32 Img_3E3BC::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a3, (void *)a4, (ImgAttr_3E114 *)a5) == 0) {
 #else
     if (func_0003E114(&g, &this->f08, &this->f04, a3, a4, a5) == 0) {
@@ -520,7 +544,7 @@ s32 Img_3E458::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
         return 0;
     }
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     if (func_0003E114((PngReader_3E114 *)&g, &this->f08, &this->f04, (void *)a4, (void *)a5, (ImgAttr_3E114 *)a6) == 0) {
 #else
     if (func_0003E114(&g, &this->f08, &this->f04, a4, a5, a6) == 0) {
@@ -673,11 +697,11 @@ s32 Img_3E870::Method(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s3
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1FB0);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct PngDec_1E0BC {
     u8 err;
     void *pngPtr;
@@ -879,7 +903,7 @@ extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern const char D_000D2004[];
 extern "C" s32 func_000376A4(s32);
 #endif
@@ -920,7 +944,7 @@ extern "C" void func_0001E788(char *o, const char **path) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct PngReader_1E80C {
     u8 _0[4];
     void *png;
@@ -943,7 +967,7 @@ extern "C" u32 png_get_IHDR(void *png, void *info, u32 *w, u32 *h, s32 *depth, s
 extern "C" u32 png_get_PLTE(void *png, void *info, void **palette, s32 *num);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E64C);
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
@@ -951,7 +975,7 @@ INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E788);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 PngReader_1E80C::Read() {
     s32 r = 0;
     s32 compression;

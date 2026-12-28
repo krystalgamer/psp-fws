@@ -1384,7 +1384,7 @@ void func_00069CF8(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 func_00069D18(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1416,19 +1416,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9470);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeEfff);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeERK4vec4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFontStyleERKNS_11PhFontStyleE);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetShadowRenderEPNS_9PhSRenderE);
-#endif
 
-#if FW_VERSION >= 151
 void func_0006A0D0(struct Unk_func_0006A0D0_0 *arg0, s32 arg1, bool arg2) {
     arg0->unk334 = 1;
     ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), arg2);
@@ -1469,7 +1465,7 @@ s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void paf::PhText::SetFirstLine(float line) {
     s32 sb;
 
@@ -1485,7 +1481,7 @@ void paf::PhText::SetFirstLine(float line) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFirstLineEf);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 void paf::PhText::GetFirstLine() const {
     func_00078438(((s32) this->appear));
 }
@@ -1495,11 +1491,11 @@ void paf::PhText::GetFirstLine() const {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetColumnOffsetEf);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008189C);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 paf::PhText::GetTextLength() const {
     s32 temp_v0;
     s32 var_v1;
