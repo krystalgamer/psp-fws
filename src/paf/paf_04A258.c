@@ -3052,7 +3052,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003E0CC);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CD7C);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004D040);
 #endif
 
@@ -3144,7 +3144,7 @@ s32 func_0004D704(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 Class_00171704_6::~Class_00171704_6() {
 }
 
@@ -3263,7 +3263,7 @@ void func_0004E770(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 s32 func_0004E790(struct Unk_func_0004E790_0 *arg0, u32 arg1) {
     s32 var_a2;
 
@@ -3319,21 +3319,11 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_0016AC3C);
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00166BDC);
 #endif
 
-#if (FW_VERSION >= 151 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001717B4);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270A0);
-
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270BC);
-
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270D8);
-
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171704);
-#endif
-
-#if (FW_VERSION >= 151 && FW_VERSION < 201) || FW_VERSION == 282
+#if FW_VERSION == 200 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E97C);
 #endif
 
@@ -3343,19 +3333,11 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00166C9C);
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00166CDC);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_0012713C);
-
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_0012715C);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00114AAC);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E9EC);
 
 s32 func_0004EB38(void) {
@@ -3378,29 +3360,16 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AB1C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AB68);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-Class_00171880::Class_00171880() {
-    this->unk654 = 1;
-}
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004ED2C);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004ED78);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-Class_00171704::~Class_00171704() {
-}
-#endif
-
 #if FW_VERSION >= 200
 Class_00171704_2::~Class_00171704_2() {
 }
-#endif
 
-#if FW_VERSION >= 151
 void func_0004EE0C(void **arg0) {
     struct Unk_func_0004EE0C_temp_a0 *temp_a0;
 
@@ -3415,7 +3384,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004EE70);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004EFA0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003EB5C);
 #endif
 
@@ -3423,7 +3392,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003EB5C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F0F0);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F234);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F270);
@@ -3433,21 +3402,13 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F4A0);
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B4F8);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003F0E8);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003F4E4);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00040B28);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003FD54);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004C4DC);
 #endif
 
@@ -3469,7 +3430,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000503EC);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000506EC);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0005073C);
 
 void func_000507E8(struct Unk_func_000507E8_0 *arg0) {
@@ -3589,7 +3550,7 @@ s32 func_000511B0(struct Unk_func_000511B0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00051204);
 
 void func_00051290(void) {
@@ -3599,34 +3560,14 @@ void func_00051290(void) {
 void func_000512B0(void) {
     func_00051204(0, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000512D0);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-Class_001718F0::Class_001718F0() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-}
-#endif
-
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000512F4);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-Class_00171704_2::~Class_00171704_2() {
-}
-#endif
-
-#if FW_VERSION >= 200
 Class_00171704_3::~Class_00171704_3() {
 }
-#endif
 
-#if FW_VERSION >= 151
 s32 func_00051360(s32 arg0, u32 arg1) {
     s32 var_v1;
 
@@ -3650,7 +3591,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000513A0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000514C0);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171880);
 #endif
 
@@ -3658,19 +3599,11 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171880);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004D3C0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0004040C);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_000406B4);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00040750);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000515D0);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000518A0);
 #endif
 
@@ -3686,7 +3619,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000519AC);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00051BA8);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00051D84);
 #endif
 
@@ -3712,12 +3645,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E0C4);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E150);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E170);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00040AAC);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00040B68);
 #endif
 
 #if FW_VERSION == 282
@@ -3756,37 +3683,19 @@ void func_00052380(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001718F0);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000523A0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-void func_00040CE8(struct Unk_func_000524AC_0 *arg0) {
-    struct Unk_func_000524AC_temp_v1 *temp_v1;
-
-    temp_v1 = (Unk_func_000524AC_temp_v1*) &arg0->unk14;
-    arg0->unk14 = 0;
-    temp_v1->unk4 = 0;
-    temp_v1->unk8 = 0;
-    func_000523A0((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171938);
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171938);
+
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00166DC4);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_001271EC);
-#endif
-
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 void func_000524AC(struct Unk_func_000524AC_0 *arg0) {
     struct Unk_func_000524AC_temp_v1 *temp_v1;
 
@@ -3806,44 +3715,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00040E20);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052628);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00040F00);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00040F60);
-
-void func_00040FC0(struct Unk_func_000527D4_0 *arg0) {
-    s32 temp_v0;
-
-    if (arg0->unk0 == 0) {
-        temp_v0 = arg0->unk20;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_fclose(temp_v0);
-        }
-        png_destroy_read_struct(&arg0->pad1[3], &arg0->pad1[7], &arg0->pad1[0xB]);
-    }
-}
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000527D4);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-void func_000527D4(struct Unk_func_000527D4_0 *arg0) {
-    s32 temp_v0;
-
-    if (arg0->unk0 == 0) {
-        temp_v0 = arg0->unk20;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_fclose(temp_v0);
-        }
-        png_destroy_read_struct(&arg0->pad1[3], &arg0->pad1[7], &arg0->pad1[0xB]);
-    }
-}
 #endif
 
 #if FW_VERSION == 282
@@ -3869,7 +3742,7 @@ void func_000527D4(struct Unk_func_000527D4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052850);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000528DC);
@@ -3917,12 +3790,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00052ED8);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000530E4);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041A5C);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041B04);
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F130);
 
@@ -3953,12 +3820,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00053628);
 
 #if FW_VERSION >= 200
 Class_00171704_4::~Class_00171704_4() {
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-void func_00053690(s32 **arg0) {
-    *arg0 = &D_00171A5C;
 }
 #endif
 
@@ -4192,17 +4053,10 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00055C54);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00055CA0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-Class_00171704_3::~Class_00171704_3() {
-}
-#endif
-
 #if FW_VERSION >= 200
 Class_00171704_5::~Class_00171704_5() {
 }
-#endif
 
-#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00055D34);
 #endif
 
@@ -4216,18 +4070,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00051D98);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00051FB4);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000521C8);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041BAC);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041C90);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041D40);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041ED0);
-
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00041FE0);
 #endif
 
 #if FW_VERSION == 282
@@ -4244,7 +4086,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000561E8);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000563FC);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000565E8);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00056708);
@@ -4302,28 +4144,6 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00053E0C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00053E2C);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00053E6C);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-s32 func_00043228(s32 arg0, s32 arg1, u32 arg2, s32 arg3, u32 arg4) {
-    s32 var_a0;
-    u32 temp_a1;
-    u32 var_a4;
-
-    var_a4 = arg4;
-    temp_a1 = arg1 & arg3;
-    var_a0 = 0;
-    if (arg2 < var_a4) {
-        do {
-            var_a4 -= arg2;
-            var_a0 |= temp_a1 << var_a4;
-        } while (arg2 < var_a4);
-    }
-    if (var_a4 != 0) {
-        var_a0 |= temp_a1 >> (arg2 - var_a4);
-    }
-    return var_a0;
-}
 #endif
 
 #if FW_VERSION == 282
