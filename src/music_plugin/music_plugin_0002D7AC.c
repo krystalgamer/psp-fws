@@ -1900,6 +1900,8 @@ extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
 
 
 
+
+
 /* Fill the current 0x400-sample output buffer from the queue; returns whether more data is queued. */
 extern "C" s32 func_00030B04(void) {
     s32 more = 0;
@@ -2010,13 +2012,7 @@ s32 func_00030E44(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030E50);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030EB0);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_0005E500_2::Class_0005E500_2() {
     unk5C = 0;
     unk60 = 0;
