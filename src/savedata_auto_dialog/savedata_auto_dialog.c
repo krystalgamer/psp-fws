@@ -1205,7 +1205,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000CA0);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DB4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
@@ -1242,7 +1242,7 @@ extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000007A0);
 #endif
 
@@ -2530,6 +2530,7 @@ extern "C" const char D_0001F6F8[16] = "system_plugin";
 extern "C" const char D_0001F708[20] = "common_dialog_param";
 extern char D_000208C4[];
 extern char D_000208B4[];
+
 
 
 

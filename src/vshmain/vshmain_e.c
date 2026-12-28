@@ -524,9 +524,7 @@ struct BmpHeader {
 extern "C" void *sce_paf_private_fopen(const char *, const char *);
 extern "C" u32 sce_paf_private_fwrite(const void *, u32, u32, void *);
 extern "C" s32 sce_paf_private_fclose(void *);
-#endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_000233F4(s32 path, s32 width, s32 height, const u8 *src) {
     void *fp = sce_paf_private_fopen((const char *) path, "wb");
     if (fp == 0) {
@@ -575,13 +573,7 @@ s32 func_000233F4(s32 path, s32 width, s32 height, const u8 *src) {
     sce_paf_private_fclose(fp);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_e", func_000233F4);
-#endif
-
-#if FW_VERSION < 201
 void func_00023688(const char *path, paf::Image *img) {
     paf::ImageExtent sz;
     sz = img->GetSize();

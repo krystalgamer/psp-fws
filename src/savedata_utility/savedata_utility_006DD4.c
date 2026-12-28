@@ -1035,7 +1035,7 @@ void func_00005E74(SuStateObj *arg0, s32 arg1) {
 extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
@@ -1070,10 +1070,6 @@ extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005E90);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -1974,7 +1970,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000075A0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION < 250
 s32 func_0000C0F8(SuC0F8Obj *obj, M2C_UNK arg1, s32 arg2) {
     obj->v8();
     VList::iterator it = obj->list.end();

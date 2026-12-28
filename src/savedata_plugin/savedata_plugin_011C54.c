@@ -180,7 +180,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021210);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void Class_000212C0::LoadTexture() {
     paf::SurfaceRCPtr<paf::Surface> *d = &tex;
     *(s32 *)((char *)this + 0x18) = 0;

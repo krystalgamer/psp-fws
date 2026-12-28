@@ -346,7 +346,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB9C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BBAC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000080C8(SysconfStrTable *t)
 {
     SysconfIoStat st;
@@ -431,11 +431,9 @@ void func_000080C8(SysconfStrTable *t)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000080C8);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000080C8);
+
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008508);
 #endif
 
@@ -496,9 +494,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008418);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BC3C);
-#endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0000C280(Str_00000B48 *out)
 {
     u16 buf[0x40];
@@ -511,13 +507,7 @@ void func_0000C280(Str_00000B48 *out)
         *out = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_percent", -1), buf, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C280);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BC58);
 #endif
 

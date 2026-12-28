@@ -180,7 +180,7 @@ Class_00022B58::~Class_00022B58() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012210);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013428);
 #endif
 
@@ -694,11 +694,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022800);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014038);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014358);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000143D4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000143D4);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000229AC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001445C);
@@ -712,10 +712,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_0002283C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000213F8);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000143D4);
 #endif
 
 #if FW_VERSION >= 282
