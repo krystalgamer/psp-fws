@@ -1889,7 +1889,7 @@ void sorflush(struct socket *so) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 struct linger {
     s32 l_onoff;
     s32 l_linger;
@@ -1922,6 +1922,9 @@ s32 func_00003A00(struct socket *so, s32 level, s32 optname, struct mbuf *m0) {
         case 0x0100:
         case 0x0200:
         case 0x0400:
+#if FW_VERSION >= 150
+        case 0x0800:
+#endif
         case 0x0001:
             if (m == NULL || m->m_len < sizeof(s32)) {
                 error = 0x16;
@@ -2049,6 +2052,9 @@ s32 func_00003D28(struct socket *so, s32 level, s32 optname, struct mbuf **mp) {
         case 0x0100:
         case 0x0200:
         case 0x0400:
+#if FW_VERSION >= 150
+        case 0x0800:
+#endif
         case 0x0001:
             *mtod(m, s32 *) = so->so_options & optname;
             break;
