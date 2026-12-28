@@ -1603,7 +1603,7 @@ def carry_one_tu(
         fn_al = []
         ren_sp = []
         widened_dst_syms = set()
-        defined_syms = set(elfs_set)
+        defined_syms = {emitted_syms.get(fn_s, fn_s) for fn_s in elfs_set}
         for fn_s, _, _, fn_dst in good_matched:
             if fn_s in elfs_set:
                 widened_dst_syms.add(fn_dst)
