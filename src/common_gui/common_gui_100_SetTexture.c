@@ -129,14 +129,77 @@ s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004CBC);
+extern "C" {
+extern const float D_00007C04;
+extern const float D_00007C08;
+extern const float D_00007C0C;
+extern const float D_00007C10;
+extern const float D_00007C14;
+extern const float D_00007C18;
+#if FW_VERSION == 103
+extern const char D_00007C50[];
+#define CI_SYS_STR D_00007C50
+void func_00007480(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, int, int);
+#define CI_SET_ANIM_ICON func_00007480
+#else
+extern const char D_00007C40[];
+#define CI_SYS_STR D_00007C40
+void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, int, int);
+#define CI_SET_ANIM_ICON scePaf_515EE222
+#endif
+}
+#define CI_F0 D_00007C04
+#define CI_F1 D_00007C08
+#define CI_F2 D_00007C0C
+#define CI_F3 D_00007C10
+#define CI_F4 D_00007C14
+#define CI_F5 D_00007C18
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" {
+extern const float D_00007B68;
+extern const float D_00007B6C;
+extern const float D_00007B70;
+extern const float D_00007B74;
+extern const float D_00007B78;
+extern const float D_00007B7C;
+void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, int, int);
+}
+#define CI_SET_ANIM_ICON scePaf_515EE222
+#define CI_F0 D_00007B68
+#define CI_F1 D_00007B6C
+#define CI_F2 D_00007B70
+#define CI_F3 D_00007B74
+#define CI_F4 D_00007B78
+#define CI_F5 D_00007B7C
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+int vsh::ContentInfo::SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, const paf::SurfaceRCPtr<paf::Surface> &b) {
+    if (unk10 == 0) {
+        return 0;
+    }
+    vec4 pos;
+    if (unk28 == 2) {
+        pos.x = CI_F0;
+        pos.y = CI_F1;
+        pos.z = 0.0f;
+        pos.w = CI_F2;
+    } else {
+        pos.x = CI_F3;
+        pos.y = CI_F4;
+        pos.z = 0.0f;
+        pos.w = CI_F2;
+    }
+    CI_SET_ANIM_ICON(unk10, a, b, pos, vec4(CI_F5, CI_F5, CI_F5, CI_F5), 0x3C, 0x1E);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004D60);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", _ZN3vsh11ContentInfo11SetAnimIconERKN3paf12SurfaceRCPtrINS1_7SurfaceEEES6_);
-
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", _ZN3vsh11ContentInfo12PlayAnimIconEb);
 #endif
 
@@ -149,23 +212,47 @@ void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004DC4);
-
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004ECC);
-
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004F2C);
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E20);
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E1C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void vsh::ContentInfo::SetDarkShadow() {
+    paf::View *sys = paf::View::Find(CI_SYS_STR);
+    if (sys != 0) {
+        CgSysIface *iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unkA8(9);
+            paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+        }
+    }
+}
+
+void vsh::ContentInfo::SetLightShadow() {
+    paf::View *sys = paf::View::Find(CI_SYS_STR);
+    if (sys != 0) {
+        CgSysIface *iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unkA8(3);
+            paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004F28);
 
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004FF0);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E1C);
-
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004F24);
 
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004FEC);

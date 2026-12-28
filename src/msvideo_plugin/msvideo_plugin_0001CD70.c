@@ -492,7 +492,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002024C);
+s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020254);
 #endif
@@ -512,19 +512,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002024C);
+s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002028C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000202E0);
+extern "C" s32 func_00041F88_h(s32 *p) {
+    return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
+}
 
 s32 func_00020300(VideoStateObj *arg0, s32 arg1) {
     return func_00025324(arg0->unk04, ~arg1) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020324);
+s32 func_00041FCC(s32 arg0) {
+    s32 x;
+    func_00025458(*(s32 *) (arg0 + 4), &x);
+    return x;
+}
 #endif
 
 /* compiler[280-352]: 1.9.2 */
@@ -559,15 +565,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F728);
+s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F768);
+extern "C" s32 func_00041F88_h(s32 *p) {
+    return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
+}
 
 s32 func_0001F788(VideoStateObj *arg0, s32 arg1) {
     return func_00025324(arg0->unk04, ~arg1) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F7AC);
+s32 func_00041FCC(s32 arg0) {
+    s32 x;
+    func_00025458(*(s32 *) (arg0 + 4), &x);
+    return x;
+}
 #endif
 
 #if FW_VERSION < 201

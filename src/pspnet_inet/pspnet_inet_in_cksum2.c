@@ -1253,11 +1253,7 @@ void ip_freef(struct Unk_func_00015654_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015278);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015ADC);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
     struct sockaddr_in *sin;
 
@@ -1292,7 +1288,7 @@ struct ip_timestamp_15adc {
 } __attribute__((packed));
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 153
 s32 func_00015ADC(struct mbuf *m) {
     struct ip *ip = mtod(m, struct ip *);
     u8 *cp, *cp0;
@@ -4796,8 +4792,12 @@ s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 153
+#if FW_VERSION >= 151
+static __inline s32 rip_bind_i(struct inpcb *inp, struct mbuf *nam) {
+#else
 __inline s32 rip_bind(struct inpcb *inp, struct mbuf *nam) {
+#endif
     struct sockaddr_in *addr = mtod(nam, struct sockaddr_in *);
     TAILQ_HEAD(, ifnet) ifnet;
 
@@ -4815,7 +4815,11 @@ __inline s32 rip_bind(struct inpcb *inp, struct mbuf *nam) {
     return (0);
 }
 
+#if FW_VERSION >= 151
+static __inline s32 rip_connect_i(struct inpcb *inp, struct mbuf *nam) {
+#else
 __inline s32 rip_connect(struct inpcb *inp, struct mbuf *nam) {
+#endif
     struct sockaddr_in *addr = mtod(nam, struct sockaddr_in *);
     TAILQ_HEAD(, ifnet) ifnet;
 
@@ -4830,9 +4834,19 @@ __inline s32 rip_connect(struct inpcb *inp, struct mbuf *nam) {
     return (0);
 }
 
+#if FW_VERSION >= 151
+static __inline void rip_disconnect_i(struct inpcb *inp) {
+#else
 __inline void rip_disconnect(struct inpcb *inp) {
+#endif
     inp->inp_faddr = zeroin_addr;
 }
+
+#if FW_VERSION >= 151
+#define rip_bind rip_bind_i
+#define rip_connect rip_connect_i
+#define rip_disconnect rip_disconnect_i
+#endif
 
 s32 rip_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control) {
     struct inpcb *inp;
@@ -4953,6 +4967,11 @@ release:
     _sce_pspnet_splunlock(s);
     return (error);
 }
+#if FW_VERSION >= 151
+#undef rip_bind
+#undef rip_connect
+#undef rip_disconnect
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", rip_usrreq);
 #endif

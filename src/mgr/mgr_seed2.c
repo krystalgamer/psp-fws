@@ -601,7 +601,7 @@ end:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 151
 s32 sceMgrMSWriteSeqPage(s32 fd, u8 *buf) {
     s32 *seqBlk = g_mgrMsCtrl.info.map.seqBlk;
     s32 idx;

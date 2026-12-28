@@ -980,7 +980,7 @@ void func_0001A17C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0001A184(s32 a0) {
     s32 o;
     func_00000480();
@@ -993,10 +993,6 @@ void func_0001A184(s32 a0) {
 void func_0001A184(void) {
 
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A184);
 #endif
 
 #if FW_VERSION < 201
@@ -1244,12 +1240,11 @@ extern "C" void func_000200C0(void *pool, void **surfPtr, Img200C0 *img) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001CAB4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001BFF8_v103);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0000D428(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    ((paf::SurfaceRCPtr<Rc_00002888> *) arg0)->AddRef();
+}
 #endif
 
 #if FW_VERSION < 201

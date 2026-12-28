@@ -672,11 +672,10 @@ extern "C" s32 func_0001D5F8(s32 *arg0, s32 *arg1) {
     }
     return -1;
 }
-
-/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 #endif
 
 #if FW_VERSION < 150
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
     if (((arg0->unk41C == arg1) | (arg1 == 0)) != 0) {
         arg0->unk15 = 0;
@@ -1143,7 +1142,15 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     sceKernelResumeDispatchThread(sp[0]);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005FD84);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0001DF68(s32 arg0) {
     s32 sp[4];
     sp[0] = sceKernelSuspendDispatchThread();
@@ -1162,7 +1169,7 @@ s32 func_0001DFA4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0001DFEC(s32 arg0) {
     return ((1 << arg0) - 1) & 0xFF;
 }
@@ -1205,7 +1212,7 @@ Class_0005D138::~Class_0005D138() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0001E0C8(u8 *arg0) {
     s32 res = 0;
     u8 i = 0;
@@ -1246,42 +1253,11 @@ M2C_UNK *func_0001E318(void) {
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005FD84);
-
-s32 func_0001DF68(s32 arg0) {
-    s32 sp[4];
-    sp[0] = sceKernelSuspendDispatchThread();
-    D_00061FEC = arg0;
-    sceKernelResumeDispatchThread(sp[0]);
-    return 0;
-}
-
-s32 func_0001DFA4(s32 arg0) {
-    s32 sp[4];
-    sp[0] = sceKernelSuspendDispatchThread();
-    D_00061FF0 = arg0;
-    D_00061FD9 = 1;
-    sceKernelResumeDispatchThread(sp[0]);
-    return 0;
-}
-
-s32 func_0001DFEC(s32 arg0) {
-    return ((1 << arg0) - 1) & 0xFF;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E000);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E064);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E0C8);
-
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FB84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E1A8);
@@ -1352,9 +1328,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E42C);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FC54);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FC88);
+void func_00056128(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FCC0);
+void func_00056160(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FCF8);
 
@@ -1380,9 +1360,13 @@ void func_0001FF0C(void) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F6D0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F704);
+void func_00056128(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F73C);
+void func_00056160(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F774);
 
@@ -1648,11 +1632,17 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_00061254);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D138);
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E6FC);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E6FC);
 #endif
 

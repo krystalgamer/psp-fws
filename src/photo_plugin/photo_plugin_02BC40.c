@@ -76,8 +76,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017388);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018D60);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000174F4);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017660);
 #endif
 
 #if FW_VERSION >= 150
@@ -116,17 +114,45 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019570);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C8B4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019868);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00017660(PhotoObj *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk04;
+    if (temp_v0 == 0) {
+
+    } else {
+        operator delete[]((void *) (temp_v0));
+    }
+}
 #endif
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00032C50);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CA60);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002CA60(PhotoObj *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk04;
+    if (temp_v0 == 0) {
+
+    } else {
+        operator delete[]((void *) (temp_v0));
+    }
+}
+#endif
+
+#if FW_VERSION >= 103
 s32 func_000176C0(PhotoObj *arg0) {
     return *(s32 *)arg0->unk04;
 }
@@ -192,7 +218,16 @@ void func_0002CC5C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000177B4);
+extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    PhIntMapPair kv;
+    kv.key = key;
+    return func_000179C8(m, &kv).it.Value();
+}
 #endif
 
 #if FW_VERSION >= 250
@@ -233,10 +268,60 @@ void *func_0002CCEC(void **arg0) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CD24);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" PhIntMapNode *func_0002CD24(PhIntMapNode *x) {
+    if (x->right != 0) {
+        PhIntMapNode *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    PhIntMapNode *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CD94);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002CD94(void *m) {
+    void **t = (void **) m;
+    PhIntMapNode *n = (PhIntMapNode *) func_0002CCEC(t);
+
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            PhIntMapNode *p = n->parent;
+
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    t[0] = 0;
+    t[1] = 0;
+}
 #endif
 
 #if FW_VERSION >= 103
@@ -267,8 +352,13 @@ void func_0002CE60(void *p) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CE60);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019484);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+PhMapInsertResult func_000179C8(PhIntMap *m, const void *kv) {
+    bool inserted;
+    PhMapIt it = func_0002CF10((RbTree_2CF10 *)m, kv, &inserted);
+
+    return PhMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION >= 250
@@ -285,7 +375,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C660);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C6B4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CE7C);
 #endif
 
@@ -590,9 +680,7 @@ void func_0001A738(u8 *obj, const Quad *q) {
 
     *(Quad *) &((PhotoDateQuad *) obj)->year = t;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00004460(PhJobOwner *o) {
     u32 i;
 
@@ -602,13 +690,7 @@ void func_00004460(PhJobOwner *o) {
     }
     o->jobs.Clear();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
-#endif
-
-#if FW_VERSION < 201
 void func_0001A7F0(u8 *obj, s32 v) {
     func_00012CEC((PArr_00018B30 *) &((PhJobOwner *) obj)->jobs, &v);
 }
@@ -1673,6 +1755,11 @@ static inline bool PhJobCanceled(void *job) {
 }
 
 extern Str_0000389C D_000248DC;     /* the photo folder below the root path */
+
+
+
+
+
 
 
 

@@ -2211,8 +2211,18 @@ s32 Class_0005E500_2::Method_31164() {
 
 #if FW_VERSION < 201
 struct Obj31D20 {
+#if FW_VERSION >= 150
+    u8 pad[0x68];
+#else
     u8 pad[0x64];
+#endif
     s32 f64;
+    u32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    s32 *f78;
+    s32 f7C;
     void *Method_3169C(s32 a1, s32 cmd);
     void *Method_31D20(s32 a1);
 };
@@ -2284,20 +2294,34 @@ extern "C" void *func_00031830(u8 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033C38);
+extern "C" void *func_00033C38(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x78) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x78));
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033F78);
+extern "C" void *func_00033F78(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x78) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x78));
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
 extern "C" void func_00031E7C(s32 *, s32, s32, s32);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" void *func_00031894(u8 *arg0, s32 arg1) {
-    s32 codec = *(s32 *) (arg0 + 0x64);
+    s32 codec = ((Obj31D20 *) arg0)->f64;
     if (codec == 0) {
         return 0;
     }
@@ -2331,10 +2355,6 @@ extern "C" void *func_00031894(u8 *arg0, s32 arg1) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031894);
 #endif
 
 #if FW_VERSION == 100
@@ -2385,9 +2405,9 @@ extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000319AC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" void *func_00031ABC(u8 *arg0, s32 arg1) {
-    s32 codec = *(s32 *) (arg0 + 0x64);
+    s32 codec = ((Obj31D20 *) arg0)->f64;
     if (codec == 0) {
         return 0;
     }
@@ -2435,39 +2455,25 @@ extern "C" void *func_00031ABC(u8 *arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031ABC);
-#endif
-
-#if FW_VERSION < 150
 extern "C" void *func_00031C28(char *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *) (arg0 + 0x7C) < 0) return r;
+    if (((Obj31D20 *) arg0)->f7C < 0) return r;
     if (arg1 != 1) return r;
     r = operator new(0x18);
-    ((void (*)(void *, long long)) func_00031E7C)(r, (long long) *(s32 *) (arg0 + 0x7C));
+    ((void (*)(void *, long long)) func_00031E7C)(r, (long long) ((Obj31D20 *) arg0)->f7C);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031C28);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_0003221C(void *, void *);
-#endif
 
-#if FW_VERSION < 150
 extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
     s32 *r = 0;
-    if (arg0[0x1E] != 0) {
+    if (((Obj31D20 *) arg0)->f78 != 0) {
         s32 *t = 0;
         if (arg1 == 6) {
             s32 *n = (s32 *)operator new(0x24);
-            s32 *src = (s32 *)arg0[0x1E];
+            s32 *src = ((Obj31D20 *) arg0)->f78;
             func_0003221C(n, src);
             s32 d = src[7];
             s32 e = src[8];
@@ -2480,19 +2486,12 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031C94);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031D20);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_00031E7C(s32 *, s32, s32, s32);
-#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031D20);
+#else
 void *Obj31D20::Method_31D20(s32 a1) {
     s32 t = this->f64;
     if (t == 0) return 0;
@@ -2522,6 +2521,7 @@ void *Obj31D20::Method_31D20(s32 a1) {
     }
     return 0;
 }
+#endif
 #endif
 
 #if FW_VERSION < 201

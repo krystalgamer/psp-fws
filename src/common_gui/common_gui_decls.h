@@ -251,6 +251,12 @@ typedef struct CgSysIface {
     VWStr (*unk74)(const wchar_t *s);   /* button navigation strings: enter */
     VWStr (*unk78)(const wchar_t *s);   /* back */
     VWStr (*unk7C)(const wchar_t *s);   /* option */
+#if FW_VERSION == 102
+    void *unk80[11];
+#else
+    void *unk80[10];
+#endif
+    int (*unkA8)(int);
 #endif
 } CgSysIface;
 
@@ -306,6 +312,10 @@ public:
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
     int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
+    int SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, const paf::SurfaceRCPtr<paf::Surface> &b);
+    bool HasTexture();
+    void SetDarkShadow();
+    void SetLightShadow();
 
     paf::PhWidget *unk0;   /* parent */
     paf::PhWidget *unk4;
@@ -316,6 +326,9 @@ public:
     paf::PhMicon *unk18;
     void (*unk1C)(void *arg);
     void *unk20;
+#if FW_VERSION >= 150
+    void *xmList24;
+#endif
     s32 unk24;
     s32 unk28;
     bool unk2C; /* shown */

@@ -567,7 +567,18 @@ void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000185DC);
+extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
+    MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
+    s32 *q = (s32 *) ((u8 *) n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->size++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;
@@ -601,7 +612,10 @@ s32 func_0001871C(void) {
     return func_00018CB4();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018F04);
+s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
+    *arg0 = func_00018A84(arg1, arg2);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 
@@ -633,7 +647,18 @@ void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000185DC);
+extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
+    MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
+    s32 *q = (s32 *) ((u8 *) n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->size++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;
@@ -667,7 +692,10 @@ s32 func_0001871C(void) {
     return func_00018CB4();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019000);
+s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
+    *arg0 = func_00018A84(arg1, arg2);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 
@@ -699,7 +727,18 @@ void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000185DC);
+extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
+    MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
+    s32 *q = (s32 *) ((u8 *) n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->size++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;
@@ -708,7 +747,14 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
     return VMapInsertResult(it, inserted);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A0F4);
+void func_000186D8(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+
+    temp_v0 = func_00018A84(arg0, arg1);
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+        func_00018AD4(arg0, temp_v0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A12C);
 
@@ -726,7 +772,10 @@ s32 func_0001871C(void) {
     return func_00018CB4();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A220);
+s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
+    *arg0 = func_00018A84(arg1, arg2);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 

@@ -61,9 +61,29 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021760);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021820);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_0002185C);
+extern "C" s32 func_0002185C(s32 arg0) {
+    s32 r = func_000219FC();
+    if (r == 0x961D || (r == 0 && func_00027140() != 0x961C)) {
+        if (arg0 == 0) {
+            r = 0x9619;
+        } else {
+            r = func_000263EC(arg0);
+        }
+    } else {
+        r = 0x960E;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_000218CC);
+extern "C" s32 func_000218CC(void) {
+    s32 r = func_000219FC();
+    if (r == 0x961D || (r == 0 && func_00027140() != 0x961C)) {
+        r = func_000263EC(0);
+    } else {
+        r = 0x960E;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021928);
 
@@ -139,7 +159,9 @@ s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_0002206C);
+MusicPair_000620A8 func_0002206C(u8 arg0) {
+    return D_000620A8[arg0];
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022094);
 
@@ -238,9 +260,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_000236D4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023778);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023804);
+extern "C" s32 func_00023804(s8 *arg0) {
+    s32 r = 0x9272;
+    s8 i = 0;
+    s8 *p = (s8 *)&D_000620E0;
+    do {
+        if (*p == 0) {
+            *arg0 = i;
+            r = 0;
+        }
+        p += 312;
+        i++;
+    } while (i < 9 && r != 0);
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_0002384C);
+extern "C" s32 func_0002384C(void) {
+    for (s32 i = 0; i < 9; i++) {}
+    return 0;
+}
 
 const char *func_00023864(void) {
     return "msstor0:";
@@ -268,7 +306,14 @@ s32 func_00023C28(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023C30);
+extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
+    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
+    s32 r = (s32)l;
+    if (l >= 0) {
+        r = __builtin_allegrex_min(sceIoRead(arg0, (void *)arg1[1], 0x200), 0);
+    }
+    return func_00023870(r);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023CA4);
 

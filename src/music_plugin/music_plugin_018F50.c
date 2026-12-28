@@ -13,7 +13,11 @@ struct RbNode_18F50 {
     RbNode_18F50 *parent;
     RbNode_18F50 *left;
     RbNode_18F50 *right;
+#if FW_VERSION == 100
     u8 kv[0x40];
+#else
+    u8 kv[0x30];
+#endif
     s8 color;
     inline bool isRoot() const { return parent == 0; }
     inline void setColor(s32 c) { color = c; }
@@ -32,9 +36,7 @@ static inline bool rbIsBlack_18F50(const RbNode_18F50 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 *p) {
     while (p != 0 && rbIsBlack_18F50(x)) {
         RbNode_18F50 *w;
@@ -104,8 +106,6 @@ extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00018F50);
 #endif
 
 #if FW_VERSION == 152
@@ -892,47 +892,35 @@ s32 func_0001A3CC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
-s32 func_0001A3F0(s32 *arg0, s32 arg1) {
- s32 r;
- if (arg1 >= arg0[24] || arg1 < 0) { r = 0; } else { r = *(s32 *) ((s32)arg0[23] + (arg1 << 2)); }
- return r;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A3F0);
-#endif
-
-#if FW_VERSION < 150 || FW_VERSION == 152
-s32 func_0001A428(MusicBoxCounts *arg0) {
-    return arg0->countA;
-}
-#endif
-
-#if FW_VERSION < 150
-s32 func_0001A430(void *arg0, s32 arg1) {
+#if FW_VERSION < 201
+s32 func_0001A3F0(MusicBoxCounts *m, s32 arg1) {
     s32 r;
-    if (arg1 >= *(s32 *) ((u8 *) arg0 + 0x70) || arg1 < 0) {
+    if (arg1 >= m->countA || arg1 < 0) {
         r = 0;
     } else {
-        r = *(s32 *) (*(s32 *) ((u8 *) arg0 + 0x6C) + (arg1 << 2));
+        r = *(s32 *) ((s32) m->arrA + (arg1 << 2));
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A430);
-#endif
+s32 func_0001A428(MusicBoxCounts *arg0) {
+    return arg0->countA;
+}
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+s32 func_0001A430(MusicBoxCounts *m, s32 arg1) {
+    s32 r;
+    if (arg1 >= m->countB || arg1 < 0) {
+        r = 0;
+    } else {
+        r = *(s32 *) ((s32) m->arrB + (arg1 << 2));
+    }
+    return r;
+}
+
 s32 func_0001A468(MusicBoxCounts *arg0) {
     return arg0->countB;
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0001A470(MusicBoxCounts *arg0, s32 arg1) {
     s32 r;
     s32 t;
@@ -941,36 +929,18 @@ extern "C" s32 func_0001A470(MusicBoxCounts *arg0, s32 arg1) {
         r = 0;
     } else {
         if (arg1 < base) {
-            t = *(s32 *) (*(s32 *) ((u8 *) arg0 + 0x5C) + (arg1 << 2));
+            t = *(s32 *) ((s32) arg0->arrA + (arg1 << 2));
         } else {
-            t = *(s32 *) (*(s32 *) ((u8 *) arg0 + 0x6C) + ((arg1 - base) << 2));
+            t = *(s32 *) ((s32) arg0->arrB + ((arg1 - base) << 2));
         }
         r = t;
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A470);
-#endif
-
-#if FW_VERSION < 150 || FW_VERSION == 152
 s32 func_0001A4CC(MusicBoxCounts *arg0) {
     return arg0->countA + arg0->countB;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A428);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A430);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A468);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A470);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A4CC);
 #endif
 
 #if FW_VERSION < 201
@@ -985,7 +955,11 @@ struct Item1A51C {
 };
 
 struct Obj1A51C {
+#if FW_VERSION >= 150
+    u8 pad0[0x60];
+#else
     u8 pad0[0x5C];
+#endif
     Arr_0001AEA8 arr5C;
     u8 pad68[4];
     Arr_0001AE54 arr6C;
@@ -994,9 +968,7 @@ struct Obj1A51C {
     s32 ClearTracks();
     s32 ClearFolders();
 };
-#endif
 
-#if FW_VERSION < 150
 s32 Obj1A51C::ClearTracks() {
     Obj1A51C *self = this;
     Arr_0001AE54 *arr = &self->arr6C;
@@ -1040,15 +1012,11 @@ s32 Obj1A51C::ClearFolders() {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct PushArr;
 extern "C" void func_0001AEFC(PushArr *arr, const s32 *v);
 extern "C" void func_0001AF70(PushArr *arr, const s32 *v);
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0001A66C(u8 *arg0, s32 *arg1) {
     s32 tmp;
     s32 tmp2;
@@ -1058,11 +1026,11 @@ extern "C" s32 func_0001A66C(u8 *arg0, s32 *arg1) {
     switch (arg1[1]) {
     case 1:
         tmp = (s32)arg1;
-        func_0001AEFC((PushArr *)(arg0 + 0x5C), &tmp);
+        func_0001AEFC((PushArr *)&((Obj1A51C *)arg0)->arr5C, &tmp);
         break;
     case 2:
         tmp2 = (s32)arg1;
-        func_0001AF70((PushArr *)(arg0 + 0x6C), &tmp2);
+        func_0001AF70((PushArr *)&((Obj1A51C *)arg0)->arr6C, &tmp2);
         break;
     case 0:
     default:
@@ -1073,23 +1041,17 @@ extern "C" s32 func_0001A66C(u8 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A51C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A5C4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A66C);
-#endif
-
 #if FW_VERSION < 201
 u32 func_0001A708(void) {
     return 0x80004001;
 }
 
+#if FW_VERSION >= 150
+struct S1A714 { s32 *vt; u8 pad[0x7C]; s32 *tab; s32 GetAt(s32 idx); };
+#else
 struct S1A714 { s32 *vt; u8 pad[0x78]; s32 *tab; s32 GetAt(s32 idx); };
 #endif
 
-#if FW_VERSION < 150
 s32 S1A714::GetAt(s32 idx) {
     S1A714 *self = this;
     s32 n = ((s32 (*)(S1A714 *))self->vt[0x44 / 4])(self);
@@ -1098,10 +1060,6 @@ s32 S1A714::GetAt(s32 idx) {
     if (self->tab) a = self->tab[idx];
     return ((s32 (*)(S1A714 *, s32))self->vt[0x24 / 4])(self, a);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A714);
 #endif
 
 #if FW_VERSION < 201
@@ -1175,13 +1133,21 @@ struct Obj1A970 {
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40();
     virtual s32 GetCount();
+#if FW_VERSION >= 150
+    u8 pad4[0x7C];
+#else
     u8 pad4[0x78];
+#endif
     s32 *table;
     s32 GetIndex(s32 idx);
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A80C);
+#endif
+
+#if FW_VERSION < 201
 s32 Obj1A970::GetIndex(s32 idx) {
     Obj1A970 *self = this;
     s32 count = self->GetCount();
@@ -1210,16 +1176,15 @@ s32 Obj1A970::GetIndex(s32 idx) {
     }
     return 0x8000FFFF;
 }
+#endif
 
+#if FW_VERSION < 150
 u32 func_0001AA60(MusicMainObj *arg0) {
     return arg0->unk7C != 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A80C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A970);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B44C);
 #endif

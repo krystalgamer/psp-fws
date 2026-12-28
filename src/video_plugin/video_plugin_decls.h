@@ -939,14 +939,27 @@ public:
 class Class_00043FD0 : public Class_00044140 {
 public:
 #if FW_VERSION < 201
+#if FW_VERSION >= 150
+    u8 padC[0x8];
+    CMsgQue que;
+    u8 pad38[4];
+#elif FW_VERSION == 103
     u8 pad8[0xC];
     CMsgQue que;
+    u8 pad38[4];
+#else
+    u8 pad8[0xC];
+    CMsgQue que;
+#endif
 #endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
 #if FW_VERSION < 201
     virtual void v0();
 #endif
     virtual ~Class_00043FD0();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v3_103();
+#endif
 #if FW_VERSION < 201
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
 #endif
@@ -986,7 +999,7 @@ public:
 };
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 class Cx_000440B8 {
 public:
     Cx_000440B8();
@@ -1002,7 +1015,9 @@ public:
     virtual void key();
     s32 Method_2BF9C(s32 a1);
 };
+#endif
 
+#if defined(__cplusplus) && FW_VERSION == 100
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
@@ -1187,7 +1202,7 @@ public:
 #endif
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
@@ -1941,7 +1956,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00044F70 is data (vptr = label - 8 + 8) */
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 class Class_00044F70 : public Class_00043FD0 {
 public:
     virtual ~Class_00044F70();
@@ -1959,7 +1974,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00044FE8 is data (vptr = label - 8 + 8) */
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 class Class_00044FE8 : public Class_000440B8 {
 public:
     virtual ~Class_00044FE8();
@@ -5523,11 +5538,13 @@ s32 func_000360C8(s32);
 void func_00036158(s32 arg0);
 void func_00036164(s32 arg0);
 void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_00036384(VideoWorkerCtrl *arg0);
-s32 func_00036410(VideoStateObj *arg0);
-s32 func_000365B8(VideoStateObj *arg0);
-s32 func_000365C8(volatile s32 *arg0);
-s32 func_000365E0(char *, u32);
+#ifdef __cplusplus
+s32 func_00036384(Class_00044F70 *arg0);
+s32 func_00036410(Class_00044F70 *arg0);
+s32 func_000365B8(Class_00044F70 *arg0);
+s32 func_000365C8(Class_00044F70 *arg0);
+s32 func_000365E0(Class_00044F70 *, u32);
+#endif
 void func_00036790(s32, s32);
 void func_0003696C(s32 arg0, s32 arg1);
 void func_00036994(s32 arg0, s32 arg1);

@@ -2584,6 +2584,9 @@ extern "C" s32 func_0003CB64(struct Obj3CB64 *obj, s32 a1, s32 a2) {
 
 
 
+
+
+
 /* fast forward: moves on by wEC * 2 + 2 key pictures (func_0003D0D8 is the rewind) */
 s32 Obj3CB64::Method_3CF20() {
     s32 ret = sceMpegFlushAllStream((s32) mpeg940);
@@ -3457,7 +3460,9 @@ extern "C" void func_0003E2BC(A3E2BC *a, B3E2BC *b, C3E2BC *c) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F7F8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003FA74);
+s32 func_00020A48(void) {
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003FA7C);
 
@@ -3757,7 +3762,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043834);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_000439EC);
+void func_00028A14(s32 arg0) {
+    D_00045B98 = arg0;
+}
 
 void func_000439F8(void) {
 
@@ -3781,7 +3788,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041B10);
+void func_00035630(s32 arg0) {
+    D_00046380 = arg0;
+}
 
 void func_00041B1C(s32 arg0) {
 
@@ -4100,6 +4109,7 @@ struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim pr
  }
  void DrawSelf();
 };
+
 void PrimHolder::DrawSelf() { draw(w); }
 #endif
 

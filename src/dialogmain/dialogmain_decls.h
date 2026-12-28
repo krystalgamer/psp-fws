@@ -630,9 +630,14 @@ extern s32 D_00007FEC;
 extern s32 D_00008034;
 #ifdef __cplusplus
 extern paf::Framework *D_000080C0;
+extern paf::Framework *D_00009300;
 #endif
 extern s32 D_000080C4;
 extern u8 D_00008100[];
+extern u8 D_00008F00[];
+extern u8 D_00009340[];
+extern char D_00008DB4[];
+extern char D_00008F28[];
 extern DialogState *D_00008204;
 extern paf::View *D_00008240;
 extern paf::View *D_00008244;
@@ -757,8 +762,12 @@ extern s32 D_00008A0C;
 extern u8 D_00008A10;
 extern char D_00008A14[];
 extern void (*D_00008A14_v100)(s32 a);
+extern void (*D_0000985C)(s32 a);
+extern void (*D_00009CA4)(s32 a);
 extern void (*D_00008A18)(void);
+extern void (*D_00009860)(void);
 extern void (*D_00008A1C)(void);
+extern u8 D_00009BD0;
 extern DmUmdCheckFunc D_00008A20;
 extern const DmColorTable D_00008B7C;
 extern s32 D_00008D60;
@@ -805,6 +814,10 @@ extern char D_000095A0[];
 extern char D_00009674[];
 extern char D_00009690[];
 extern DialogWidget *D_0000978C;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00009794;
+extern paf::PhWidget *D_0000979C;
+#endif
 extern DialogWidget *D_00009798;
 extern DialogWidget *D_000097A0;
 extern DialogWidget *D_000097A8;
@@ -1020,6 +1033,8 @@ u8 func_00003850(void);
 s32 *func_0000385C(s32 *arg0);
 void func_000038C4(u8 show, float t);
 void func_0000398C(void);
+void func_0000420C(void);
+void func_000042CC(void);
 void func_00003998(u8 a, float f);
 void func_00003A6C(void);
 void func_00003AFC(s32 motion, float t);
@@ -1112,6 +1127,8 @@ void func_00005F14(void);
 #endif
 #if FW_VERSION == 100
 s32 func_00005F40(void);
+#elif FW_VERSION == 102
+void func_00005F40(s32, s32, s32, s32);
 #else
 void func_00005F40(void);
 #endif
@@ -1144,7 +1161,13 @@ void func_00006A44(s32 arg0);
 s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void));
 extern u8 *D_00009BD4;
 void func_00002354(float);
+void func_000022E8(void);
+s32 func_000070D4(void);
+#if FW_VERSION == 102
+s32 func_00006BB0(void);
+#else
 void func_00006BB0(void);
+#endif
 s32 func_00006AA4(s32);
 s32 func_00006B38(void);
 s32 func_00006B78(void);

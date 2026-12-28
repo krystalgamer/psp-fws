@@ -4872,6 +4872,7 @@ extern "C" {
 
 
 
+
 /* date and playing time of an item, for the second line of the list */
 void MsvPageCtl::FormatItemInfo(u16 *out, u32 size, Info5A70 *info) {
     if ((info->flags & 6) == 0) {
@@ -9533,7 +9534,9 @@ done:;
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010D48);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000111C4);
+void func_000230E8(s32 arg0) {
+    D_0004E51C = arg0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -110,8 +110,14 @@ typedef struct GameEntry {
     u16 hour;
     u16 minute;
     u16 second;
+#if FW_VERSION == 100
     u8 unk84[0xA0 - 0x84];
-    u8 title[0x80];     /* +0xA0: UTF-8 */
+#else
+    u8 unk84[0xA8 - 0x84];
+    u64 size;           /* +0xA8 (>= 1.02) */
+    u8 unkB0[0xF8 - 0xB0];
+#endif
+    u8 title[0x80];     /* +0xA0 (1.00), +0xF8 (>= 1.02): UTF-8 */
 } GameEntry;
 
 /* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */
@@ -210,8 +216,15 @@ typedef struct GameSfoInfo {
     char driverPath[0x40];  /* +0xAC: DRIVER_PATH */
     char pspSystemVer[8];   /* +0xEC: PSP_SYSTEM_VER */
     char category[4];       /* +0xF4: CATEGORY */
+#if FW_VERSION >= 150
+    char updaterVer[8];     /* +0xF8: UPDATER_VER */
+#endif
 } GameSfoInfo;
+#if FW_VERSION >= 150
+typedef char chk_GameSfoInfo[(sizeof(GameSfoInfo) == 0x100) ? 1 : -1];
+#else
 typedef char chk_GameSfoInfo[(sizeof(GameSfoInfo) == 0xF8) ? 1 : -1];
+#endif
 typedef struct GameItem {
     u32 magic;          /* +0x00: the EBOOT.PBP header */
     u32 version;
@@ -978,6 +991,7 @@ struct VStr {
 
 extern const char D_00010698[];
 extern const char D_00010B38[];
+extern const char D_00011DDC[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern const char D_00010DBC[];
@@ -1141,6 +1155,9 @@ extern s32 D_00012A60;
 extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
+extern s32 D_00011DB4;
+extern u8 D_000121A9;
+extern u8 D_00012A99;
 extern s32 D_00012A80;
 extern u8 D_00012A98;
 extern s32 D_00012AC8;
@@ -1166,9 +1183,17 @@ void func_00005F40(s32 ev);
 extern M2C_UNK func_00005F40;
 #endif
 extern M2C_UNK func_000064F4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000669C(s32);
+#else
 extern M2C_UNK func_0000669C;
+#endif
 extern M2C_UNK func_000068E4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00006B7C(s32);
+#else
 extern M2C_UNK func_00006B7C;
+#endif
 extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
@@ -1187,7 +1212,7 @@ static inline void GameHideLabel(paf::PhWidget *w)
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
-M2C_UNK InputDevice_PspPad_Unlock(...);
+void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
 s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
@@ -1299,6 +1324,8 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus
@@ -1464,15 +1491,20 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_000065B8(void);
 void func_00006F48(void);
-void func_00006B84_v150(void);
+void func_00006B84_v150(s32);
 s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
+#ifdef __cplusplus
+s32 func_000081A4(Class_00012158 *);
+void func_00007500(Class_00012158 *);
+#endif
 void func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
+void func_000074B4(bool enable);
 #endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);
@@ -1564,7 +1596,11 @@ s32 func_0000896C(void);
 s32 func_000089A0(void);
 s32 func_000089D4(void);
 s32 func_000089DC(void);
+#if FW_VERSION >= 150
+s32 func_000089E4(s32 arg0);
+#else
 s32 func_000089E4(void);
+#endif
 s32 func_00008A50(void);
 s32 func_00008BB0(s32 idx);
 s32 func_00008D30(s32 idx);
@@ -1679,6 +1715,7 @@ void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
+s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e, s32 f);
 #endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 #ifdef __cplusplus
@@ -1699,7 +1736,11 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
+#if FW_VERSION < 152
+s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt, ...);
+#else
 s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
+#endif
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);

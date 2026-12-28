@@ -8,7 +8,6 @@
 #include "libhttp_decls.h"
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 s32 func_0000C114(const char *s, char **endptr, s32 base) {
     s32 sign = 1;
     s32 val = 0;
@@ -65,9 +64,6 @@ s32 func_0000C114(const char *s, char **endptr, s32 base) {
 done:
     return val * sign;
 }
-#else
-INCLUDE_ASM("nonmatchings/libhttp_strtol", func_0000C114);
-#endif
 
 int func_0000C2F0(int c) {
     char ch = c;

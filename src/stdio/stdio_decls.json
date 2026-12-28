@@ -52,6 +52,7 @@
   "D_000010A8": "extern char D_000010A8[];",
   "D_00001190": "extern s32 D_00001190;",
   "D_00001194": "extern s32 D_00001194;",
+  "D_00001290": "extern s32 D_00001290;",
   "D_00001294": "extern s32 D_00001294;",
   "D_00001298": "#if FW_VERSION == 150 || FW_VERSION == 152\nextern const char D_00001298[];\n#endif",
   "D_000012B0": "#if FW_VERSION == 150 || FW_VERSION == 152\nextern const char D_000012B0[];\n#endif",

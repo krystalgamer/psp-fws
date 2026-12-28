@@ -1494,13 +1494,37 @@ Class_00022488::~Class_00022488() {
     Close();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000ABBC);
+void func_0000ABBC(SdSaveParam *sp_obj) {
+    sp_obj->unkA38 = 0;
+    sp_obj->unkA3C = 0;
+    sp_obj->unkA40 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000ABCC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009574);
+s32 func_00009574(SdSaveParam *a0) {
+    s32 r;
+    a0->unk10 = 2;
+    r = func_0000F4BC((SdSaveEntry *)a0);
+    if (r < 0) {
+        s32 t = a0->unkA34;
+        if (t != 0) {
+            func_0001646C(t);
+            a0->unkA34 = 0;
+        }
+        return r;
+    }
+    func_0001646C(a0->unkA34);
+    a0->unkA34 = 0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000095E4);
+s32 func_000095E4(SuStateObj *arg0) {
+    s32 out = 0;
+
+    func_00012568(arg0->unk04, 2, &out);
+    return out;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -1516,11 +1540,37 @@ s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000B124);
+s32 Sd0B124::Method_B124(s32 a, s32 b) {
+    this->unkA3C = a;
+    const char *n = this->unk4;
+    this->unkA40 = b;
+    s32 r = func_00013554(n, b);
+    if (r > 0) {
+        this->unkA38 = r;
+        return 0;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009680);
+s32 func_00009680(SdSaveParam *arg0) {
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000096D8);
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
+        return 0x80101010;
+    }
+    r = func_00013630(arg0->unkA38, arg0->unkA3C, 0, 0);
+    return (r < 0) ? r : 0;
+}
+
+s32 func_000096D8(SdSaveParam *arg0) {
+    s32 r;
+
+    if ((r = func_00013B3C(arg0->unkA38)) <= 0) {
+        return 0x80101011;
+    }
+    r = func_0001378C((SuRdr *) arg0->unkA38, (void *) arg0->unkA3C, 0, 0);
+    return (r < 0) ? r : 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

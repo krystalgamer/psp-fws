@@ -28,9 +28,7 @@ Str_000038CC::~Str_000038CC() {
         sce_paf_private_free2(this->buf);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -40,7 +38,9 @@ VWStr &VWStr::Assign(const u16 *s) {
     }
     return Assign(s, n);
 }
+#endif
 
+#if FW_VERSION < 150
 VStr &VStr::Assign(const char *s) {
     s32 n;
 
@@ -80,7 +80,9 @@ VStr &VStr::Append(const char *s, s32 n) {
     this->len = newLen;
     return *this;
 }
+#endif
 
+#if FW_VERSION < 201
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     VAlloc a;
 
@@ -89,7 +91,21 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     }
     return VStrN(s->buf + pos, n);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+VStr &VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    return Assign(s, n);
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n)
 {
     if (n == 0 && pos <= (u32) str->len) {
@@ -109,203 +125,21 @@ s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n)
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION == 100
 template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }
 }
-
-VWStr &VWStr::Assign(const u16 *s, s32 n) {
-    if (this->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = (u16 *) &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
 #endif
 
 #if FW_VERSION == 152
-VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    return Assign(s, n);
-}
-
-VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
-    VAlloc a;
-
-    if (n == -1) {
-        n = s->len - pos;
-    }
-    return VStrN(s->buf + pos, n);
-}
-#endif
-
-#if FW_VERSION == 150
-VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    return Assign(s, n);
-}
-
-VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
-    VAlloc a;
-
-    if (n == -1) {
-        n = s->len - pos;
-    }
-    return VStrN(s->buf + pos, n);
-}
-#endif
-
-#if FW_VERSION == 103
-VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    return Assign(s, n);
-}
-#endif
-
-#if FW_VERSION == 100
-VStr &VStr::Assign(const char *s, s32 n) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (char *) sce_paf_private_malloc2(n + 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
-#endif
-
-#if FW_VERSION == 152
-VStr &VStr::Assign(const char *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
-    }
-    return Assign(s, n);
-}
-
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000039F8);
-
-VStr &VStr::operator=(const VStr &o) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (o.len == 0) {
-        this->buf = &PRX_ZERO;
-        this->len = 0;
-    } else {
-        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
-        this->len = o.len;
-        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
-    }
-    return *this;
-}
-
-VStr &VStr::Append(const char *s, s32 n) {
-    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
-    s32 newLen = this->len + n;
-
-    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
-    sce_paf_private_memcpy(p + this->len, (void *) s, n);
-    p[this->len + n] = 0;
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    this->buf = p;
-    this->len = newLen;
-    return *this;
-}
-
-VWStr &VWStr::Assign(const u16 *s, s32 n) {
-    if (this->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = (u16 *) &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
-
-VStr &VStr::Assign(const char *s, s32 n) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (char *) sce_paf_private_malloc2(n + 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
 #endif
 
-#if FW_VERSION == 150
-VStr &VStr::Assign(const char *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
-    }
-    return Assign(s, n);
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000039F8);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -335,104 +169,9 @@ VStr &VStr::Append(const char *s, s32 n) {
     this->len = newLen;
     return *this;
 }
-
-VWStr &VWStr::Assign(const u16 *s, s32 n) {
-    if (this->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = (u16 *) &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
-
-VStr &VStr::Assign(const char *s, s32 n) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (s != NULL && *s != 0) {
-        this->buf = (char *) sce_paf_private_malloc2(n + 1);
-        this->len = n;
-        sce_paf_private_memcpy(this->buf, (void *) s, n);
-        this->buf[n] = 0;
-        return *this;
-    }
-    this->buf = &PRX_ZERO;
-    this->len = 0;
-    return *this;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
 #endif
 
-#if FW_VERSION == 103
-VStr &VStr::Assign(const char *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
-    }
-    return Assign(s, n);
-}
-
-VStr &VStr::operator=(const VStr &o) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (o.len == 0) {
-        this->buf = &PRX_ZERO;
-        this->len = 0;
-    } else {
-        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
-        this->len = o.len;
-        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
-    }
-    return *this;
-}
-
-VStr &VStr::Append(const char *s, s32 n) {
-    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
-    s32 newLen = this->len + n;
-
-    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
-    sce_paf_private_memcpy(p + this->len, (void *) s, n);
-    p[this->len + n] = 0;
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    this->buf = p;
-    this->len = newLen;
-    return *this;
-}
-
-VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
-    VAlloc a;
-
-    if (n == -1) {
-        n = s->len - pos;
-    }
-    return VStrN(s->buf + pos, n);
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_0000372C);
-
+#if FW_VERSION < 201
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -464,7 +203,9 @@ VStr &VStr::Assign(const char *s, s32 n) {
     this->len = 0;
     return *this;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
@@ -496,7 +237,6 @@ Class_000245B8::Class_000245B8() {
 }
 
 /* the ctor clones keep their C names via config/100/vtables.photo_plugin.ld */
-
 Class_000245B8::~Class_000245B8() {
     if (this->obj != NULL && this->obj->IsBusy() == 0) {
         func_000182F8_v100((PhotoObj *)this->obj);
@@ -647,7 +387,6 @@ void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir) {
 }
 
 // symbol: func_00004028
-
 void func_00004028(M2C_UNK **v_) {
     void **v = (void **) v_;
     void *l = v[1];

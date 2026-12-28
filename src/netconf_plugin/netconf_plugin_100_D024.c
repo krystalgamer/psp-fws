@@ -64,19 +64,11 @@ s32 func_0000D180(void)
 paf::View *func_0000D204(void) {
     return D_000131C0;
 }
-#endif
 
-#if FW_VERSION < 150
 paf::View *func_0000D210(void) {
     return (paf::View *) paf::View::Find("system_plugin");
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D210);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0000D230(const char *name, s32 arg)
 {
     paf::View *view = (paf::View *) func_0000D204();
@@ -86,9 +78,7 @@ s32 func_0000D230(const char *name, s32 arg)
     }
     return scePaf_BB3CBD19(view, name, arg);
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000D284(const char *sound)
 {
     paf::View *view = func_0000D210();
@@ -97,13 +87,7 @@ void func_0000D284(const char *sound)
         view->PlaySound(sound);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D284);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0000D2BC(void) {
     s32 var_v0;
 
@@ -422,47 +406,11 @@ void func_0000DDA8(const vec4 &color, float time) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DDA8);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DDA8);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
 
 void func_0000DEB8(void) {
@@ -478,10 +426,16 @@ void func_0000DED8(void) {
 /* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
    constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
    func_0000DEB8/func_0000DED8 from .ctors/.dtors) */
+
 paf::View *D_000131C0;
+
 NetconfPageStack D_000131C4;
+
 s32 D_000131D4;
+
 const char **D_000131D8;
+
 s32 D_000131DC;
+
 NetconfFade D_000131E0;
 #endif
