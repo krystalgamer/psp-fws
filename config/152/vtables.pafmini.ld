@@ -266,3 +266,6 @@ func_0006B610 = _ZN3paf8PhXmItem8IconMoveERK4vec4ffi;
 func_0006BE44 = _ZN3paf8PhXmItem21CreateExtendedItemPtrEv;
 func_00078760 = _ZN10A_0007876011Fn_00078760Ev;
 func_00078798 = _ZN10A_0007879811Fn_00078798Ev;
+__extendsfdf2 = func_000BEE80;
+__gtdf2 = func_000CE81C;
+__truncdfsf2 = func_000BEEE0;
