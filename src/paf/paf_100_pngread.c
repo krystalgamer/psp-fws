@@ -1,6 +1,6 @@
-/* compiler: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cst: unmerged */
-/* cflags: -O2 -fshort-double -fno-builtin */
+/* cflags[100,150]: -O2 -fshort-double -fno-builtin */
 /* libpng 1.2.6 (August 15, 2004), pngread.c; see lib/pngconf.h for the build configuration. */
 #include "include_asm.h"
 #include "lib_names_100.h"

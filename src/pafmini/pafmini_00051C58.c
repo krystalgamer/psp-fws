@@ -1,5 +1,5 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -11,7 +11,7 @@ vec4 operator+(vec4 const &a, vec4 const &b);
 vec4 operator*(vec4 const &v, float f);
 extern "C" void func_0008A400(vec4 *, void *);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00055AE8(Class_000D8898 *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
@@ -32,7 +32,6 @@ void func_00055B44(struct Unk_func_00055B44_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
 }
 
-
 void func_00055B4C(void *arg0, int arg1, bool arg2) {
     ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, (bool)(arg2));
 }
@@ -41,21 +40,19 @@ void func_00055B6C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
-
 void func_00055B88(void *arg0, int arg1, float arg2) {
     ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, (float)(arg2));
 }
-
 
 void func_00055BA4(void *arg0, int arg1, void *arg2) {
     ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, *(vec4 const *)(arg2));
 }
 
-
 struct W_55BC0 {
     int (**vtable)(W_55BC0 *, int, int);
     int Method(int a, int b, unsigned char c);
 };
+
 int W_55BC0::Method(int a, int b, unsigned char c) {
     if (a != 0) return -1;
     return this->vtable[3](this, b, c);
@@ -117,7 +114,6 @@ void func_00055DBC(struct Unk_vt_func_00055DBC_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-
 void func_00055DE0(void *arg0, int arg1, void *arg2) {
     ((paf::PhSRender const *)((char *) arg0 + 8))->GetStyle(arg1, *(bool *)(arg2));
 }
@@ -125,7 +121,6 @@ void func_00055DE0(void *arg0, int arg1, void *arg2) {
 void func_00055DFC(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
-
 
 void func_00055E18(void *arg0, int arg1, void *arg2) {
     ((paf::PhSRender const *)((char *) arg0 + 8))->GetStyle(arg1, *(float *)(arg2));
@@ -221,7 +216,6 @@ const char *paf::PhButton::WidgetType() {
     return (const char *) D_000E1224;
 }
 
-#if FW_VERSION == 100
 extern "C" void func_00073288(struct PafAppearItem24 *, s32);
 static inline paf::PhAppear *DefaultAppear(paf::PhAppear *a, paf::PhButton *owner) {
     if (a == 0) {
@@ -240,18 +234,14 @@ paf::PhButton::PhButton(paf::PhWidget *parent, paf::PhAppear *appear)
     }
     flags |= 0x590;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButtonC2EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-#if FW_VERSION != 100
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006CDC0);
-#endif
-
+#if FW_VERSION < 151
 Class_000D8188::~Class_000D8188() {
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
     this->paf::PhHandler::HandleKeycodeEvent(e);
     if ((u16) e->type == 0x11) {
@@ -275,9 +265,6 @@ int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
-#endif
 
 s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
     u8 dir = *((u8 *) e + 8);
@@ -315,6 +302,7 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
 struct V_000564BC { char pad[0x80]; void (*fn)(V_000564BC **, int, int, float); };
 extern "C" void func_000564BC(V_000564BC **o, char *b);
 extern "C" const float D_000D8174;
+#endif
 
 #if FW_VERSION == 100
 int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
@@ -328,12 +316,17 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     }
     return this->paf::PhWidget::SetFocus(e, force);
 }
-#else
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 #endif
 
+#if FW_VERSION < 151
 extern "C" void func_000564BC(V_000564BC **o, char *b) { (*o)->fn(o, 2, 0x14, *(float *)(b + 0x10)); }
+#endif
 
+#if FW_VERSION < 151
 s32 func_000564E8(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -352,7 +345,6 @@ s32 func_00056520(void) {
     return D_000E1228;
 }
 
-#if FW_VERSION == 100
 struct Vec4_5652C {
     float x, y, z, w;
     Vec4_5652C(float a = 0.0f) { x = a; y = a; z = a; w = a; }
@@ -372,15 +364,11 @@ public:
     s32 f38;
     PhScreen_5652C();
 };
+
 PhScreen_5652C::PhScreen_5652C()
     : vec(0.0f), f20(true), f24(0), f28(0), f2C(480), f30(272), f34(0), f38(2) {
     func_0000AC60((s32) &f34, *(s32 *) func_00056FA8());
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005652C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000565C0);
-#endif
 
 extern int D_000D82C0;
 extern "C" void func_00056654(int *r);
@@ -426,7 +414,9 @@ extern "C" void func_0006D418(struct PafSurfHolder34 *arg0) {
     }
     ::operator delete((void *)(arg0));
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8000);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D80D8);
@@ -440,8 +430,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8188);
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8258);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8264);
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_0003EC3C(void *);
 extern "C" void func_0008ED1C(void *);
 extern "C" void func_000F6ED4(s32, s32, s32, s32);
@@ -462,6 +453,9 @@ struct Obj_56764 {
     u32 flags38;
     s32 Update();
 };
+#endif
+
+#if FW_VERSION == 100
 s32 Obj_56764::Update() {
     if (this->surf == 0) return 0;
     if (func_0003EC3C(&this->surf) != 0) {
@@ -485,11 +479,9 @@ s32 Obj_56764::Update() {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct Mat4_Cam {
     vec4 r0, r1, r2, r3;
     Mat4_Cam()
@@ -524,6 +516,9 @@ struct PhCamera_Ctor : public paf::PhWidget {
     virtual ~PhCamera_Ctor();
     PhCamera_Ctor(paf::PhWidget *parent);
 };
+#endif
+
+#if FW_VERSION == 100
 PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
     : paf::PhWidget(parent, 0),
       f330(480.0f), f334(272.0f), f338(500.0f),
@@ -540,17 +535,24 @@ PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
     f34C = 0;
     func_00002464((s32)((char *)this + 4), (s32)D_000D8264);
 }
-#else
+#endif
+
+#if FW_VERSION < 151
+class Class_000D82D0 : public paf::PhWidget {
+public:
+    virtual ~Class_000D82D0();
+};
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
+
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056A48);
 #endif
 
-#if FW_VERSION == 100
-class Class_000D82D0 : public paf::PhWidget {
-public:
-    virtual ~Class_000D82D0();
-};
+#if FW_VERSION < 151
 Class_000D82D0::~Class_000D82D0() {
     void *a = *(void **)((char *)this + 0x1D0);
     func_00067120(a, this);
@@ -558,14 +560,9 @@ Class_000D82D0::~Class_000D82D0() {
     func_00057360((char *)this + 0x460);
     ((void(*)(void *))func_000566A8)((char *)this + 0x420);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C88);
 #endif
 
+#if FW_VERSION < 151
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     f330 = cxxp1;
     f334 = cxxp2;
@@ -581,7 +578,6 @@ void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg
     *arg3 = arg0->f338;
 }
 
-#if FW_VERSION == 100
 extern "C" void sceGuDepthFunc(s32);
 extern "C" void sceGuDisable(s32);
 extern "C" void sceGumLoadMatrix(const void *);
@@ -612,6 +608,7 @@ struct Obj_56D38 {
     u8 flag480;
     s32 Update();
 };
+
 s32 Obj_56D38::Update() {
     s32 r = ((Obj_56764 *)&this->render420)->Update();
     if (r != 1) return 0;
@@ -633,11 +630,7 @@ s32 Obj_56D38::Update() {
     func_000F7A30();
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056D38);
-#endif
 
-#if FW_VERSION == 100
 struct Mat4_56EE8 { float m[16]; };
 struct Cam_56EE8 {
     u8 pad00[0x330];
@@ -655,6 +648,9 @@ extern "C" Mat4_56EE8 func_0008C880(float, float, float, float);
 extern "C" float func_000EFAF4(float);
 extern const float D_000D82AC;
 struct W_56EE8 { void Method(); };
+#endif
+
+#if FW_VERSION == 100
 void W_56EE8::Method() {
     Cam_56EE8 *self = (Cam_56EE8 *)((s32)this);
     float h = self->f334;
@@ -665,15 +661,13 @@ void W_56EE8::Method() {
     float b = func_000EFAF4(2.0f);
     self->i348 = (s32)((a / b) * D_000D82AC);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
 #endif
 
+#if FW_VERSION < 151
 struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
 struct Lsq_00057484 { Ndq_00057484 *head; int n; };
 extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 
-#if FW_VERSION == 100
 extern "C" void func_000570B0(void *, int, char *);
 extern "C" void func_000571F4(void *);
 
@@ -694,6 +688,13 @@ struct W_56FC8 {
     u8 f480;
     void Method();
 };
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
+#endif
+
+#if FW_VERSION < 151
 void W_56FC8::Method() {
     if (this->f480 != 0) {
         char *head;
@@ -708,9 +709,6 @@ void W_56FC8::Method() {
     }
     func_000571F4(this);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
-#endif
 
 struct x57048T { float a, b, c, d; };
 struct x57048U { char *p; float f; };
@@ -727,7 +725,6 @@ extern "C" void func_00057048(void *a, char *b, void *c) {
     func_00057510(c, &u);
 }
 
-#if FW_VERSION == 100
 struct Node_570B0 {
     Node_570B0 *prev;
     Node_570B0 *next;
@@ -754,6 +751,7 @@ extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
 
 struct W_570B0 : Obj_570B0 { void Method(paf::PhWidget *w, char *q); };
+
 void W_570B0::Method(paf::PhWidget *w, char *q) {
     s32 t = *(s32 *) ((u8 *) w + 0x1F0);
     if (t != 0) {
@@ -780,11 +778,7 @@ void W_570B0::Method(paf::PhWidget *w, char *q) {
     }
 out:;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000570B0);
-#endif
 
-#if FW_VERSION == 100
 struct DrawElem_571F4 {
     void *widget;
     u32 unk4;
@@ -858,6 +852,7 @@ struct Widget_571F4 {
 };
 
 struct W_571F4 : PhScene_571F4 { void Method(); };
+
 void W_571F4::Method() {
     ListIter_571F4 it;
     for (it = this->list.begin(); it != this->list.end(); it++) {
@@ -874,9 +869,6 @@ void W_571F4::Method() {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000571F4);
-#endif
 
 struct N_00057324 { N_00057324 *a; N_00057324 *b; };
 struct H_00057324 { N_00057324 *a; N_00057324 *b; };
@@ -889,11 +881,11 @@ extern "C" void func_00057324(H_00057324 *t) {
     t->a->b = t->a;
 }
 
-
 struct W_57360 {
     char *head;
     void Method();
 };
+
 void W_57360::Method() {
     char *head = this->head;
     char *n = *(char **)(head + 4);
@@ -999,7 +991,6 @@ extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *
     return out;
 }
 
-#if FW_VERSION == 100
 struct DrawElem_576B4 {
     u32 unk0;
     float unk4;
@@ -1057,11 +1048,7 @@ extern "C" void func_000576B4(VecIter_576B4 first, VecIter_576B4 last) {
         func_000576B4(j + 1, last + 1);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000576B4);
-#endif
 
-#if FW_VERSION == 100
 struct PushArr_57818 { s32 *data; s32 count; s32 capacity; 
     void Fn_00057818(const PushArr_57818 *o);
 };
@@ -1080,11 +1067,7 @@ void PushArr_57818::Fn_00057818(const PushArr_57818 *o) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057818);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000578B0(V_7510 *a, int n) {
     typedef E_7510 T;
     if (a->d == 0) {
@@ -1110,9 +1093,6 @@ extern "C" void func_000578B0(V_7510 *a, int n) {
     a->d = nd;
     a->cap = n;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000578B0);
-#endif
 
 s32 func_00057978(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
@@ -1132,7 +1112,6 @@ s32 paf::PhClock::WidgetType() {
     return D_000E122C;
 }
 
-#if FW_VERSION == 100
 struct VAlloc_6E704 { ~VAlloc_6E704() {} };
 struct VStr_6E704 {
     void *buf;
@@ -1173,6 +1152,9 @@ struct Clock_6E704 {
     u8 pad398[0x30];
     s32 f3C8;
 };
+#endif
+
+#if FW_VERSION == 100
 paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     this->unk330 = 0;
     this->unk334 = 0;
@@ -1189,13 +1171,7 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
         this->order[i] = i;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E704);
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
-#endif
-
-#if FW_VERSION == 100
 paf::PhClock::~PhClock() {
     void **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
@@ -1216,13 +1192,6 @@ paf::PhClock::~PhClock() {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E884);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E92C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006E9D4);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D82AC);
 
@@ -1231,23 +1200,4 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D82C0);
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D82D0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051B8);
-
-#if FW_VERSION != 100
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_16033F84);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F4B8);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F568);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F70C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F7E0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051FC);
-#endif
-
 #endif

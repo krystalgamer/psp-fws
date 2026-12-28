@@ -1,10 +1,11 @@
 /* cflags: -O2 */
+/* cflags[100,150]: -O2 */
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" unsigned short *sce_paf_private_wcschr(const unsigned short *s, unsigned short c) {
     if (s == 0) return 0;
     do {

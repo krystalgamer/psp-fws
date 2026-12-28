@@ -1,11 +1,11 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -Os */
-/* cflags[100]: -O2 */
+/* cflags[100,150]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" void func_00043554(void *, int, void *, void *);
 extern "C" void func_00036C60(char *p);
 
@@ -45,7 +45,6 @@ void func_000422EC(char *p) {
     *(int *)(p + 0xA4) = 0;
 }
 
-
 extern "C" void func_00042360(int *t, int x) {
     char al[16];
     int tmp;
@@ -62,7 +61,6 @@ extern "C" void func_00042360(int *t, int x) {
     t[0x28] = 0;
     t[0x29] = 0;
 }
-
 
 extern "C" void func_000423DC(int *t, int x) {
     char al[16];
@@ -82,6 +80,9 @@ extern "C" void func_000423DC(int *t, int x) {
 }
 
 extern "C" void func_00042EE4(void *);
+#endif
+
+#if FW_VERSION < 151
 paf::Image::~Image() {
     for (u32 i = 0; i < ops.size(); i++) {
         func_00042EE4(ops[i]);
@@ -93,7 +94,9 @@ paf::Image::~Image() {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 151
 paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, unsigned w, unsigned h) {
     void *tmp[8];
     tmp[0] = &D_001ABCF0;
@@ -131,7 +134,6 @@ paf::Image *paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
     return (paf::Image *)func_00042800((struct Loader_42800 *) temp_v0, 0, 4);
 }
 
-#if FW_VERSION == 100
 struct Pt_42800 {
     s32 x, y;
     Pt_42800(s32 x_, s32 y_) : x(x_), y(y_) {}
@@ -177,11 +179,7 @@ extern "C" s32 func_00042800(Loader_42800 *loader, s32 a1, s32 a2) {
     delete img;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042800);
-#endif
 
-#if FW_VERSION == 100
 struct ImgDecoder_Load {
     virtual void v0();
     virtual int v1(void *, void *, void *, bool, void *, void *);
@@ -234,17 +232,14 @@ int paf::Image::Load(bool flag) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image4LoadEb);
-#endif
 
 s32 func_0003738C(void) {
     return 1;
 }
 
-#if FW_VERSION == 100
 struct ImgSub_ToBuf { s32 f0, f4, w, h; };
 extern "C" paf::Image::ImageBuffer *func_0004990C(void *, void *);
+
 paf::Image::ImageBuffer paf::Image::ToBuffer(bool b) {
     ImgSub_ToBuf *s = (ImgSub_ToBuf *)((char *)this + 4);
     if (s->w * s->h == 0 || !Load(b)) {
@@ -260,11 +255,6 @@ paf::Image::ImageBuffer paf::Image::ToCLUTBuffer(bool b) {
     }
     return *func_0004990C(s, (char *)this + 0x88);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image8ToBufferEb);
-
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image12ToCLUTBufferEb);
-#endif
 
 struct P36 { s32 x; s32 y; };
 struct R36 { s32 a; s32 b; P36 s; };
@@ -316,7 +306,6 @@ extern "C" s32 func_00042C04(char *arg0, P42C04 *arg1) {
     return r;
 }
 
-#if FW_VERSION == 100
 struct O12808;
 extern "C" void func_000423DC(int *, int);
 extern "C" void func_00042DF4(O12808 *, s32);
@@ -325,6 +314,7 @@ struct ImgOp_42C70 {
     int pool;
     int Apply(void *decoder);
 };
+
 int ImgOp_42C70::Apply(void *decoder) {
     paf::Image *img = (paf::Image *) operator new(0xA8);
     func_000423DC((int *) img, this->pool);
@@ -342,9 +332,6 @@ fail:
     operator delete(img);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042C70);
-#endif
 
 s32 paf::Image::Convert32() {
     s32 arg0 = (s32) this;
@@ -360,7 +347,6 @@ s32 paf::Image::Convert32() {
     return var_v0;
 }
 
-#if FW_VERSION == 100
 struct Sz_42D64 {
     s32 w, h;
     Sz_42D64() {}
@@ -389,9 +375,6 @@ s32 Obj_42D64::GetKind() const {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042D64);
-#endif
 
 extern "C" void func_00043608(void *, s32);
 struct V12808 { s32 *data; s32 n; };
@@ -406,7 +389,6 @@ extern "C" void func_00042DF4(O12808 *o, s32 x) {
     *d = x;
 }
 
-#if FW_VERSION == 100
 extern "C" void func_000436F8();
 
 template<class T> struct Iter_42E48 {
@@ -452,7 +434,4 @@ s32 Obj_42E48::Fn_00042E48(void *target) {
     this->vec.erase(this->vec.begin() + i);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042E48);
-#endif
 #endif

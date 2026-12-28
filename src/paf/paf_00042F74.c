@@ -1,11 +1,11 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150]: -O2 -fno-merge-constants */
 /* cflags: -Os */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 func_00042F74(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -146,6 +146,7 @@ s32 paf::Image::Copy() {
 struct ImgOp_37C84 {
     int Method(int a, int b);
 };
+
 int ImgOp_37C84::Method(int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
     ((void (*)(void *, int, int))func_0004B580)(o, a, b);

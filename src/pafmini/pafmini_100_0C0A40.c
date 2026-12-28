@@ -1,11 +1,12 @@
 /* cflags: -O2 */
+/* cflags[100,150]: -O2 */
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 #include "common.h"
 #define PAF_LIBC_IMPL
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 char *sce_paf_private_strchr(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {

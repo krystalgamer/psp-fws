@@ -4453,6 +4453,10 @@ public:
     bool ToBool() const;
     int ToInt32() const;
     bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#elif FW_VERSION == 150
+    bool ToBool() const;
+    int ToInt32() const;
+    int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #else
     void ToBool() const;
     void ToInt32() const;
@@ -4465,7 +4469,7 @@ public:
 #else
     psjsstring ToString() const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     unsigned int ToUint32() const;
 #else
     void ToUint32() const;
@@ -4509,13 +4513,13 @@ public:
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual bool GetAttr(psjsname const&, PSJSValue*) const;
 #else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
 #endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual void DelAttr(psjsname const&);
     virtual bool GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
@@ -4734,12 +4738,12 @@ public:
 #endif
 };
 }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct Dim_13C80;
 struct Img_13C80;
 #endif
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct ImgStreamObj {
     virtual void v0();
     virtual void v4();
@@ -4775,7 +4779,7 @@ struct ImgOpVector {
 #endif
 class Image {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     struct ImageBuffer {
         void *a;
         void *b;
@@ -4787,7 +4791,7 @@ public:
     int SetClip(const paf::ImageRect &);
     int SetSubRect(const paf::ImageRect &);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
 #else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
@@ -4800,18 +4804,18 @@ public:
     s32 Mirror();
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     int Load(bool);
 #endif
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     s32 Rotation90(int);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *OpenGIM(void*, unsigned int);
 #else
     static void OpenGIM(void*, unsigned int);
 #endif
     paf::ImageExtent GetOriginalExtent() const;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImgStreamObj *stream;
     ImgMember14 unk4;
     ImgMember14 unk18;
@@ -4824,7 +4828,7 @@ public:
     paf::ImageRect subRect;
     paf::OpResizeType resizeType;
     s32 format;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImageMode mode64;
     s32 order68;
     u8 unk6C[0x74 - 0x6C];
@@ -6283,7 +6287,7 @@ extern M2C_UNK D_000FE9B8;
 extern M2C_UNK D_000FEAF0;
 extern M2C_UNK D_000FEDB8;
 extern s32 D_000FEE80;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern M2C_UNK D_000FEF30;
 #endif
 extern M2C_UNK D_000FEF60;
@@ -6738,7 +6742,7 @@ void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(struct PafRbTree *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0000E824(void);
 #else
 M2C_UNK func_0000E824(...);
@@ -6794,7 +6798,7 @@ s32 func_00010FF4(s32 arg0, s32 arg1);
 #endif
 void func_0003E8D0(void **p);
 struct Res_11418;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00011418(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 #else
 s32 func_00011418(s32 *, s32, s32, s32, s32, s32);
@@ -6833,7 +6837,7 @@ s32 func_00011928(PSJSObject *arg0, s32 arg1);
 s32 func_00011928(s32 arg0, s32 arg1);
 #endif
 s32 *func_0001195C(void);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00011C1C(void *arg0);
 #else
 s32 func_00011C1C(s32 arg0);
@@ -7157,7 +7161,7 @@ void func_000217CC(struct V_000217CC *, s32);
 void func_00021804(struct PSJSVec *arg0, s32 arg1);
 void func_000218C4(struct PSJSVec *arg0, s32 arg1);
 void func_000218DC(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct VArr219F4;
 void func_000219F4(struct VArr219F4 *, s32);
 #else
@@ -7239,7 +7243,7 @@ void func_0002A078(s32 arg0);
 void func_0002A094(s32 arg0);
 s32 func_0002A0B0(s32 arg0, s32 arg1);
 s32 func_0002A0B8(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0002A0C0(s32, s32, const u16 *, s32);
 #else
 s32 func_0002A0C0(s32, s32, s32, s32);
@@ -7310,7 +7314,7 @@ u16 *func_0002F084(u16 *d, u16 *s);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_0003032C(s32 *);
 #else
 s32 func_0003032C(s32);
@@ -7789,9 +7793,9 @@ s32 func_00052610(void);
 void func_00052638(s32 arg0, s32 arg1, s32 arg2);
 void func_00052658(s32 arg0, s32 arg1);
 void func_00052F88(void *);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if (FW_VERSION == 100 || FW_VERSION == 150) && defined(__cplusplus)
 void func_00054270(paf::PhWidget *, s32);
-#elif FW_VERSION == 100
+#elif FW_VERSION == 100 || FW_VERSION == 150
 void func_00054270(void *, s32);
 #else
 s32 func_00054270(s32, s32);
@@ -7872,10 +7876,10 @@ s32 func_0003F504(void *);
 void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_00056EE8(s32);
 #endif
 M2C_UNK *func_00056F9C(void);
@@ -7918,12 +7922,8 @@ M2C_UNK func_0005A8BC(M2C_UNK, M2C_UNK);
 #endif
 void func_0005A954(void);
 void func_0005A974(struct Unk_func_0005A974_0 *arg0);
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_0005A984(struct PafVec *);
-#else
-s32 func_0005A984(s32);
-#endif
 #endif
 void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
 void func_0005AB94(void *);
@@ -7963,28 +7963,28 @@ void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 void func_0005C1A8(s32 arg0, void *arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 #ifdef __cplusplus
 void func_0005C234(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C234(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 #ifdef __cplusplus
 void func_0005C260(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C260(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 #ifdef __cplusplus
 void func_0005C33C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C33C(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 #ifdef __cplusplus
 void func_0005C368(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
@@ -8333,7 +8333,7 @@ s32 func_0007028C(s32);
 #ifdef __cplusplus
 s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000705E0(struct PafMenuListObj *arg0);
 #else
 s32 func_000705E0(struct PafClockLayout *arg0);
@@ -8417,7 +8417,7 @@ void func_00073288(struct PafAppearItem24 *arg0, s32 arg1);
 s32 func_00073714(s32, s32);
 void func_000724F8(s32 arg0, M2C_UNK arg1);
 void func_0007286C(struct Unk_func_0007286C_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct Layout_72EFC;
 void func_00072EFC(struct Layout_72EFC *);
 #else
@@ -8437,7 +8437,7 @@ void func_00073A14(struct ADE34 *, vec4 *);
 #else
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
-#if defined(__cplusplus) && FW_VERSION != 100
+#if defined(__cplusplus) && FW_VERSION != 100 && FW_VERSION != 150
 void func_00074754(paf::PhIPAddr *);
 #else
 void func_00074754(void *);
@@ -8543,7 +8543,7 @@ void func_00075350(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1);
 void func_00075664(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_0007610C(VecHeader *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct V_00076214;
 void func_00076214(struct V_00076214 *, s32);
 #else
@@ -10284,7 +10284,7 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_LIBC_IMPL)
 s32 sce_paf_private_strtol(const char *, char **, s32);
 #else
 s32 sce_paf_private_strtol(s32, s32, s32);
@@ -10427,32 +10427,32 @@ extern const float D_000D7EF4;
 #if (FW_VERSION == 100)
 float func_00051BF8(void *, float, float);
 #endif
-#if (FW_VERSION == 100)
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
+#ifdef __cplusplus
 void *func_0008CE5C(vec4 *, const vec4 *, float, const vec4 *);
 #else
 void *func_0008CE5C(void *, const void *, float, const void *);
 #endif
 #endif
-#if (FW_VERSION == 100)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
 void func_000539F8(s32 *, s32 *, s32);
 #endif
-#if (FW_VERSION == 100)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
 s32 func_00067120(void *, void *);
 #endif
-#if (FW_VERSION == 100)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
 void func_00057818(void *, void *);
 #endif
 #if (FW_VERSION == 100)
 void func_0005A2DC(void *);
 #endif
-#if (FW_VERSION == 100)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
 void func_0005AC54(void *, void *);
 #endif
 #if (FW_VERSION == 100)
 extern char D_00105508[];
 #endif
-#if (FW_VERSION == 100)
+#if (FW_VERSION == 100 || FW_VERSION == 150)
 void func_00067C90(void *);
 #endif
 #if (FW_VERSION == 100)
@@ -10468,13 +10468,13 @@ int func_0003419C(int, int, int *);
 #if (!(FW_VERSION == 282)) && (FW_VERSION == 100)
 void func_0000F3F0(s32, s32);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_00021358(u8 *, s32);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_0002A3D8(void *, void *);
 #endif
-#if (FW_VERSION < 201) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct RbTree_2BEAC; struct RbNode_2BEAC;
 void func_0002BEAC_v100(struct RbTree_2BEAC *, struct RbNode_2BEAC *);
 #endif
@@ -10522,12 +10522,8 @@ s32 func_00036144(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
 #endif
 #endif
-#if (FW_VERSION == 100)
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000EC45C(u8 *, s32, u8 *, u32 *);
-#else
-s32 func_000EC45C(s32, s32, s32, s32);
-#endif
 #endif
 #if (FW_VERSION == 100)
 void func_0001A5DC(void *, s32, s32, s32, u16 *, s32);
@@ -11405,7 +11401,7 @@ u16 func_000E6B98(s32);
 #if (FW_VERSION == 100)
 u8 func_000EA138(s32 *, s32, s32);
 #endif
-#if (FW_VERSION == 100) && (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11432,14 +11428,14 @@ s32 func_0003316C(s32);
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 void func_0003350C(s32);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void *func_000C2074(void *d, const void *s, int n);
 #endif
-#if (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 void *func_000C20F0(void *d, int c, int n);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if (FW_VERSION == 100)
+#if FW_VERSION == 100 || FW_VERSION == 150
 int sce_paf_private_fread(void *b, int sz, int n, void *fp);
 #endif
 #endif

@@ -1,18 +1,20 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 #include "paf_mem_stream.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_00052AF0(void *);
 extern "C" s32 func_000AC698(void *);
 extern "C" void func_0009F6F0(void *, void *, s32);
 extern "C" void png_read_end(void *, void *);
 extern "C" s32 func_00037D88(s32);
 struct PngCtx_52DB4 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
+
 extern "C" s32 func_00052DB4(PngCtx_52DB4 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
     if (sce_paf_private_setjmp((s32) ctx->png) != 0)
         return 0;
@@ -42,6 +44,7 @@ extern "C" s32 func_00052DB4(PngCtx_52DB4 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
 }
 
 struct PngCtx_52ED8 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x14]; u32 width; u32 height; };
+
 extern "C" s32 func_00052ED8(PngCtx_52ED8 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
     if (sce_paf_private_setjmp((s32) ctx->png) != 0)
         return 0;
@@ -137,6 +140,7 @@ struct BmpDec_41A5C {
     s32 h;
     s32 Method(void *dst, s32 stride);
 };
+
 s32 BmpDec_41A5C::Method(void *dst, s32 stride) {
     if (this->ready == 0 && func_00052AF0(this) == 0) {
         return 0;
@@ -161,11 +165,13 @@ void func_00041B04(s32 *p) { *p = (s32) &D_00171A5C; }
 void func_00053690(s32 **arg0) {
     *arg0 = &D_00171A5C;
 }
+#endif
 
+#if FW_VERSION < 151
 Class_00171704_3::~Class_00171704_3() {
 }
 
-s32 func_00055D34(void *arg0, u32 arg1) {
+extern "C" s32 func_00055D34(void *arg0, u32 arg1) {
     s32 var_a2;
 
     var_a2 = 0;
@@ -184,7 +190,6 @@ block_2:
     return var_a2;
 }
 
-#if FW_VERSION == 100
 struct BmpDec_41D40 {
     u8 pad0[0x30];
     s32 w;
@@ -213,21 +218,21 @@ struct ImgAttr_41D40 {
     s32 f4C;
     long f50;
 };
-#endif
+
 extern "C" {
 void func_000581E0(void *, void *);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00041D40(void *, BmpDec_41D40 *, void *, void *, ImgAttr_41D40 *);
 #else
 s32 func_00041D40(void *, void *, s32, s32, s32);
 #endif
 }
 
-#if FW_VERSION == 100
 struct Ctx_41BAC {
     u8 err;
     u8 pad[0x8F];
 };
+
 extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, void *a5) {
     if (a1 == NULL || a2 == 0 || a5 == NULL) {
         return 0;
@@ -249,9 +254,6 @@ extern "C" s32 func_00041BAC(void *a0, void *a1, u32 a2, void *a3, void *a4, voi
     func_00058420((Unk_func_00058420_0 *)&ctx);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041BAC);
-#endif
 
 struct Obj_41C90 : public Unk_func_00058420_0 {
     u8 pad5C[0x90 - 0x5C];
@@ -265,6 +267,7 @@ struct Arg_41C90 {
 };
 
 struct BmpDec_41C90 { s32 Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6); };
+
 s32 BmpDec_41C90::Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     if (a1->f4 == 0) {
         return 0;
@@ -276,7 +279,7 @@ s32 BmpDec_41C90::Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) 
     if (obj.err != 0) {
         return 0;
     }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     if (func_00041D40(this, (BmpDec_41D40 *)&obj, (void *)a4, (void *)a5, (ImgAttr_41D40 *)a6) == 0) {
 #else
     if (func_00041D40(this, &obj, a4, a5, a6) == 0) {
@@ -286,7 +289,6 @@ s32 BmpDec_41C90::Method(Arg_41C90 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) 
     return 1;
 }
 
-#if FW_VERSION == 100
 struct Bmp_565E8;
 extern "C" {
 s32 func_000584B8(Bmp_565E8 *);
@@ -366,11 +368,9 @@ extern "C" s32 func_00041D40(void *a0, BmpDec_41D40 *dec, void *a2, void *a3, Im
     }
     return 1;
 }
+
 /* vtable header (offset, typeinfo) following D_001271F0 */
 extern const u32 k_vthdr_41D40[2] = { 0, 0 };
-#else
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00041D40);
-#endif
 
 struct Bmp_565E8;
 struct Info_565E8;
@@ -386,6 +386,7 @@ struct BmpReader_41ED0 : public Unk_func_00058420_0 {
 };
 
 struct BmpDec_41ED0 { s32 Method(void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg); };
+
 s32 BmpDec_41ED0::Method(void *surf, void *clut, Info_565E8 *info, void *buf, u32 size, s32 cb, s32 cbArg) {
     if (buf == 0 || size == 0 || surf == 0 || info == 0) {
         return 0;
@@ -416,6 +417,7 @@ struct BmpReader_41FE0 : public Unk_func_00058420_0 {
 };
 
 struct BmpDec_41FE0 { s32 Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg); };
+
 s32 BmpDec_41FE0::Method(void *surf, void *clut, Info_565E8 *info, Stream_41FE0 *st, s32 a5, s32 a6, s32 cb, s32 cbArg) {
     if (st->f4 == 0 || ((surf == NULL) | (info == NULL))) {
         return 0;
@@ -467,6 +469,7 @@ s32 func_00057358(void *, Bmp_57358 *, u8 *, Size_56908 *, s32 (*)(void *), void
 }
 
 struct BmpDec_565E8 { s32 Method(Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6); };
+
 s32 BmpDec_565E8::Method(Bmp_565E8 *bmp, void *surf, void *clut, Info_565E8 *info, s32 a5, s32 a6) {
     if (!func_000584B8(bmp)) {
         return 0;
@@ -519,6 +522,7 @@ extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total) {
 }
 
 struct BmpDec_567D4 { s32 Method(Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5); };
+
 s32 BmpDec_567D4::Method(Bmp_565E8 *bmp, void *dst, Info_565E8 *info, s32 a4, s32 a5) {
     u16 bpp = bmp->bpp;
     u32 comp = bmp->comp;
@@ -563,6 +567,7 @@ static inline bool test_bit_56908(u8 b, u8 mask) {
 }
 
 struct BmpDec_56908 { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+
 s32 BmpDec_56908::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
@@ -628,6 +633,7 @@ s32 BmpDec_56908::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
 }
 
 struct BmpDec_56B7C { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+
 s32 BmpDec_56B7C::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w1 = sz->w + 1;
@@ -670,6 +676,7 @@ s32 BmpDec_56B7C::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
 }
 
 struct BmpDec_56D04 { s32 Method(Bmp_565E8 *bmp, u8 *dst, Info_565E8 *info, s32 cb_i, void *cbArg); };
+
 s32 BmpDec_56D04::Method(Bmp_565E8 *bmp, u8 *dst, Info_565E8 *info, s32 cb_i, void *cbArg) {
     s32 (*cb)(void *) = (s32 (*)(void *))cb_i;
     u32 w = ((u32 *)info)[0];
@@ -703,6 +710,7 @@ s32 BmpDec_56D04::Method(Bmp_565E8 *bmp, u8 *dst, Info_565E8 *info, s32 cb_i, vo
 }
 
 struct BmpDec_56E58 { s32 Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+
 s32 BmpDec_56E58::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
@@ -749,7 +757,6 @@ s32 BmpDec_56E58::Method(Bmp_56908 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
     return 1;
 }
 
-#if FW_VERSION == 100
 static inline u16 mk16_57000(const u8 *q) {
     return q[0] | ((q[1] << 8) & 0xFFFFFF00);
 }
@@ -772,6 +779,7 @@ struct Info_57000 {
     s32 format;
 };
 struct BmpDec_57000 { s32 Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg); };
+
 s32 BmpDec_57000::Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = info->w;
@@ -849,11 +857,7 @@ s32 BmpDec_57000::Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(vo
     sce_paf_private_free(buf);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
-#endif
 
-#if FW_VERSION == 100
 struct Chan_57358 {
     u32 mask;
     u32 shift;
@@ -867,6 +871,7 @@ struct Bmp_57358 {
     Chan_57358 ch[3];
 };
 struct BmpDec_57358 { s32 Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg); };
+
 s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = sz->w;
@@ -912,9 +917,6 @@ s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
     sce_paf_private_free(buf);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
-#endif
 
 extern "C" s32 func_000575B0(MemStream *ms, void *dst, u32 len) {
     u32 n;

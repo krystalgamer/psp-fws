@@ -1,6 +1,6 @@
-/* compiler: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cst: unmerged */
-/* cflags: -O2 -fshort-double -fno-builtin */
+/* cflags[100,150]: -O2 -fshort-double -fno-builtin */
 /* IJG libjpeg 6b, jdphuff.c; see lib/jconfig.h and lib/libc_stub.h for the build configuration. */
 #include "lib/jnames_global.h"
 #include "lib/jn_jdphuff.h"

@@ -1,10 +1,10 @@
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
-/* cflags[100]: -O2 */
+/* compiler[100,150]: 1.3.1 */
+/* cflags[100,150]: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_000C056C(char *base, s32 size, s32 (*cmp)(const void *, const void *), s32 left, s32 right) {
     void *pivot;
     void *tmp;

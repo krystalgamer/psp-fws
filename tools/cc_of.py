@@ -57,6 +57,8 @@ KNOWN = {"1.3.1": "1.3.1", "1.5.1": "1.5.1", "1.5.1.internal": "1.5.1",
 
 def from_comment(mod, ver):
     """cc1 for a module binary built by one psp-gcc release we have, else None."""
+    if mod in ("paf", "pafmini") and str(ver) == "150":
+        return "1.5.1"
     prx = ROOT / "tmp/baserom" / str(ver) / f"{mod}.prx"
     if not mod or not prx.exists():
         return None

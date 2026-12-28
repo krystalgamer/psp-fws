@@ -1043,12 +1043,12 @@ public:
     void SetLocale(Locale);
 };
 }
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct Dim_4426C;
 struct Img_4426C;
 #endif
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct ImgStreamObj {
     virtual void v0();
     virtual void v4();
@@ -1085,7 +1085,7 @@ struct ImgOpVector {
 class Image {
 public:
     ~Image();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
 #else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
@@ -1099,7 +1099,7 @@ public:
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     struct ImageBuffer {
         void *a;
         void *b;
@@ -1109,7 +1109,7 @@ public:
     ImageBuffer ToCLUTBuffer(bool);
     s32 ClearEdgeAlpha();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     static Image *OpenGIM(void*, unsigned int);
 #else
     static void OpenGIM(void*, unsigned int);
@@ -1119,7 +1119,7 @@ public:
     int SetSubRect(paf::ImageRect const&);
     paf::ImageExtent GetOriginalExtent() const;
     s32 Rotation90(int);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImgStreamObj *stream;
     ImgMember14 unk4;
     ImgMember14 unk18;
@@ -1132,7 +1132,7 @@ public:
     u8 unk4C[0x5C - 0x4C];
     paf::OpResizeType resizeType;
     s32 format;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     ImageMode mode64;
     s32 order68;
     u8 unk6C[0x74 - 0x6C];
@@ -1558,12 +1558,12 @@ public:
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #else
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     bool ToBool() const;
     int ToInt32() const;
     unsigned int ToUint32() const;
@@ -1641,12 +1641,12 @@ public:
     virtual int IsClass(unsigned short const*) const;           /* func_0002DCE0 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;
     PAF_VSLOT(10);                                              /* func_0002DD08 in 1.00 */
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual PSJSValue ToPrimitive(ToPrimitiveHint) const;
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
     virtual bool GetAttr(psjsname const&, PSJSValue*) const;
 #else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
@@ -8194,7 +8194,7 @@ extern M2C_UNK D_0016FD08;
 extern M2C_UNK D_0016FE80;
 extern M2C_UNK D_001702B8;
 extern s32 D_001703B0;
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern M2C_UNK D_001704C0;
 #endif
 extern M2C_UNK D_001704F0;
@@ -9348,7 +9348,7 @@ void func_00027C28(s32, s32);
 void func_00027C3C(s32 arg0);
 void func_00027CB8(s32 arg0);
 void func_00027D40(struct V_00027D40 *, s32);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00027D60(s32);
 #endif
 void func_00027E50(s32, s32);
@@ -9475,7 +9475,7 @@ u16 *func_00031DD4(u16 *arg0, u16 *arg1);
 s32 func_00031F38(void);
 s32 func_00031F68(void);
 void func_00032A0C(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_000331AC(s32 *);
 #elif defined(__cplusplus)
 M2C_UNK func_000331AC(...);
@@ -9488,7 +9488,7 @@ u8 *func_00033B9C(s32);
 #else
 s32 func_00033B9C(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 func_00035FFC(u32 arg0);
 #else
 void func_00035FFC(u32 arg0);
@@ -13099,13 +13099,13 @@ s32 sce_paf_private_fflush(void);
 #ifdef __cplusplus
 float sce_paf_private_floorf(float);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 sce_paf_private_fread(void *, s32, s32, void *);
 #else
 s32 sce_paf_private_fread(s32, s32, s32, s32);
@@ -13190,7 +13190,7 @@ M2C_UNK sce_paf_private_strncpy(...);
 #endif
 #endif
 char *sce_paf_private_strrchr(const char *s, char c);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || defined(PAF_LIBC_IMPL)
 s32 sce_paf_private_strtol(const char *, char **, s32);
 #else
 s32 sce_paf_private_strtol(s32, s32, s32);
