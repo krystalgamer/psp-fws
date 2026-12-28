@@ -6,14 +6,16 @@
 /* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define PAF_MALLOC_IMPL 1
 #endif
 
 #include "common.h"
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define PAF_LIBC_IMPL
 #endif
+
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 282
@@ -160,7 +162,7 @@ s32 func_000BC82C(void) {
     return temp_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_000ED7AC(s32, s32, s32, s32);
 extern "C" void *func_000BD0DC(s32, s32, s32, s32);
 extern "C" const char D_000DF5AC[];
@@ -180,7 +182,7 @@ extern "C" M2C_UNK sce_paf_private_malloc(u32 size) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_malloc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK sce_paf_private_memalign(s32 align, s32 size) {
     if (D_000E6038 == 0) {
         func_000BC82C();
@@ -200,7 +202,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memalign);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_realloc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK func_000ECEB0(s32 align, s32 size) {
     if (D_000E6038 == 0) {
         func_000BC82C();
@@ -214,11 +216,11 @@ extern "C" M2C_UNK func_000ECEB0(s32 align, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ECEB0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK sce_paf_private_calloc(s32 nmemb, s32 size) {
     s32 total = size * nmemb;
     if (D_000E6038 == 0) {
@@ -317,7 +319,7 @@ s32 func_000BCBC0(void) {
     return temp_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK sce_paf_private_malloc2(u32 size) {
     if (D_000E603C == 0) {
         func_000BCBC0();
@@ -333,7 +335,7 @@ extern "C" M2C_UNK sce_paf_private_malloc2(u32 size) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_malloc2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK sce_paf_private_memalign2(s32 align, s32 size) {
     if (D_000E603C == 0) {
         func_000BCBC0();
@@ -349,11 +351,11 @@ extern "C" M2C_UNK sce_paf_private_memalign2(s32 align, s32 size) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memalign2);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DA084);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" M2C_UNK func_000ED238(s32 align, s32 size) {
     if (D_000E603C == 0) {
         func_000BCBC0();
@@ -386,7 +388,7 @@ extern "C" M2C_UNK func_000ED2CC(s32 nmemb, s32 size) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_realloc2);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DA118);
 #endif
 
@@ -2247,11 +2249,13 @@ extern "C" int sce_paf_private_memcmp(const void *a, const void *b, int n) {
     }
     return 0;
 }
-#elif FW_VERSION >= 151
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcmp);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void *func_000C2074(void *d, const void *s, int n);
 
 extern "C" void *sce_paf_private_memcpy(void *d, const void *s, int n) {
@@ -2299,11 +2303,9 @@ extern "C" void *sce_paf_private_memset(void *d, int c, int n) {
     }
     return d;
 }
+#endif
 
-int func_000F0050(const void *a, const void *b, s32 n) {
-    return sce_paf_private_memcmp(a, b, n);
-}
-#elif FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcpy);
 
 void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
@@ -2327,7 +2329,9 @@ void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memset);
+#endif
 
+#if FW_VERSION >= 150
 int func_000F0050(const void *a, const void *b, s32 n) {
     return sce_paf_private_memcmp(a, b, n);
 }
@@ -2349,7 +2353,7 @@ void sce_paf_private_bcopy(const void *src, void *dst, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void sce_paf_private_bzero(void *d, int n) {
     sce_paf_private_memset(d, 0, n);
 }
@@ -2366,10 +2370,13 @@ typedef __builtin_va_list pafm_va_list_bb;
 struct SnCtx_bb { int lim; int cnt; char *p; };
 extern "C" void func_000BFC30(SnCtx_bb *c, int ch);
 extern "C" int func_000C2150(void (*cb)(), void *ctx, const char *fmt, pafm_va_list_bb ap);
+
 extern "C" void func_000BFC30(SnCtx_bb *c, int ch) {
     if (ch < 256 && c->cnt < c->lim) { *c->p++ = ch; c->cnt++; } else *c->p = 0;
 }
-#elif FW_VERSION >= 201
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bzero);
 
 void func_000BFC0C(char **pp, s32 c) {
@@ -2395,7 +2402,7 @@ void func_000BFC78(struct Unk_func_000BFC78_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...) {
     pafm_va_list_bb ap;
     __builtin_va_start(ap, fmt);
@@ -2419,6 +2426,7 @@ extern "C" int sce_paf_private_vsprintf(char *buf, const char *fmt, pafm_va_list
 }
 
 extern "C" int func_000F01EC(char *buf, int n, const char *fmt, pafm_va_list_bb ap);
+
 extern "C" int func_000F01EC(char *buf, int n, const char *fmt, pafm_va_list_bb ap) {
     SnCtx_bb c;
     c.lim = n - 1;
@@ -2426,7 +2434,9 @@ extern "C" int func_000F01EC(char *buf, int n, const char *fmt, pafm_va_list_bb 
     c.p = buf;
     return func_000C2150((void (*)())func_000BFC30, &c, fmt, ap);
 }
-#elif FW_VERSION >= 201
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sprintf);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_snprintf);

@@ -72,6 +72,7 @@ extern u8 D_001A4E00;
 
 
 
+
 /* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_001A4E00) {
@@ -2521,7 +2522,7 @@ extern "C" s32 func_00005360(s32 a) {
 INCLUDE_ASM("nonmatchings/paf", func_00005360);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 paf::View::GetPage(char const *name) const {
     s32 sp;
     s32 res = resource;

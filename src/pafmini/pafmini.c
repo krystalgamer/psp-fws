@@ -69,6 +69,9 @@ extern u8 D_000E1580;
 
 
 
+
+
+
 /* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_000E1580) {
@@ -3370,7 +3373,7 @@ extern "C" s32 func_000055E8(s32 a) {
 INCLUDE_ASM("nonmatchings/pafmini", func_000055E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 s32 paf::View::GetPage(char const *name) const {
     s32 sp;
     s32 res = resource;
@@ -6001,7 +6004,7 @@ void paf::View::SetDrawPriority(int prio) {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::View::GetTopPage() const {
     s32 table;
     s32 node;
