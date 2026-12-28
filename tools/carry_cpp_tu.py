@@ -854,6 +854,58 @@ def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
     return text
 
 
+def match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=None, hi_est=None, max_delta=None):
+    """Maximum-weight strictly monotonic matching between fns_src and by_dst candidates.
+    Avoids greedy last_ad jumps caused by small duplicate functions."""
+    pts = []
+    for i, (a_s, sz_s, fn_s) in enumerate(fns_src):
+        key = tuple(k for k, _ in ssrc[fn_s][1])
+        cands = by_dst.get(key, [])
+        if lo_est is not None:
+            cands = [h for h in cands if lo_est <= h[0] <= hi_est]
+        if max_delta is not None:
+            cands = [h for h in cands if abs((h[0] - a_s) - med) < max_delta]
+        if not cands:
+            continue
+        # Keep up to 16 closest candidates per src func to bound DP size
+        if len(cands) > 16:
+            cands = sorted(cands, key=lambda h: (h[1] != fn_s, abs((h[0] - a_s) - med)))[:16]
+        for ad_d, fn_d in cands:
+            exact_bonus = 50 if fn_s == fn_d else 0
+            # Weight: primarily maximize count & function size, tie-break by closeness to med
+            w = 100 + min(len(key), 200) * 5 + exact_bonus
+            dist = abs((ad_d - a_s) - med)
+            pts.append((i, ad_d, fn_s, fn_d, w, dist))
+    if not pts:
+        return []
+    pts.sort(key=lambda x: (x[0], x[1]))
+    n = len(pts)
+    dp_w = [0] * n
+    dp_d = [0] * n
+    prev = [-1] * n
+    best_idx = 0
+    for k in range(n):
+        i_k, ad_k, _, _, w_k, dist_k = pts[k]
+        bw, bd, bp = w_k, dist_k, -1
+        for j in range(k):
+            if pts[j][0] < i_k and pts[j][1] < ad_k:
+                cw = dp_w[j] + w_k
+                cd = dp_d[j] + dist_k
+                if cw > bw or (cw == bw and cd < bd):
+                    bw, bd, bp = cw, cd, j
+        dp_w[k], dp_d[k], prev[k] = bw, bd, bp
+        if bw > dp_w[best_idx] or (bw == dp_w[best_idx] and bd < dp_d[best_idx]):
+            best_idx = k
+    res = []
+    cur = best_idx
+    while cur != -1:
+        _, ad_d, fn_s, fn_d, _, _ = pts[cur]
+        res.append((fn_s, ad_d, len(sdst[fn_d][1]) * 4, fn_d))
+        cur = prev[cur]
+    res.reverse()
+    return res
+
+
 def carry_one_tu(
     mod,
     dst,
@@ -935,20 +987,7 @@ def carry_one_tu(
         lo_est = dst_in_win[0][0]
         hi_est = dst_in_win[-1][0] + dst_in_win[-1][1]
         med = dst_in_win[0][0] - fns_src[0][0]
-        matched = []
-        used_dst = set()
-        last_ad = -1
-        for a_s, sz_s, fn_s in fns_src:
-            key = tuple(k for k, _ in ssrc[fn_s][1])
-            cands = [h for h in by_dst.get(key, []) if h[1] not in used_dst and h[0] > last_ad]
-            if not cands:
-                continue
-            # Prefer exact name match if present, else closest monotonic address
-            exact = [h for h in cands if h[1] == fn_s]
-            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
-            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
-            used_dst.add(best[1])
-            last_ad = best[0]
+        matched = match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med)
         if not matched:
             return 0
         lo_dst = dst_in_win[0][0]
@@ -973,23 +1012,7 @@ def carry_one_tu(
         hi_est = max(a[1] for a in anchors) + 0x800
 
         dst_in_win = sorted((tup[0], len(tup[1]) * 4, fn) for fn, tup in sdst.items() if lo_est <= tup[0] <= hi_est)
-        matched = []
-        used_dst = set()
-        last_ad = -1
-        for a_s, sz_s, fn_s in fns_src:
-            key = tuple(k for k, _ in ssrc[fn_s][1])
-            cands = [
-                h
-                for h in by_dst.get(key, [])
-                if lo_est <= h[0] <= hi_est and h[1] not in used_dst and h[0] > last_ad and abs((h[0] - a_s) - med) < 0x1000
-            ]
-            if not cands:
-                continue
-            exact = [h for h in cands if h[1] == fn_s]
-            best = exact[0] if exact else min(cands, key=lambda h: abs((h[0] - a_s) - med))
-            matched.append((fn_s, best[0], len(sdst[best[1]][1]) * 4, best[1]))
-            used_dst.add(best[1])
-            last_ad = best[0]
+        matched = match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=lo_est, hi_est=hi_est, max_delta=0x1000)
         if not matched:
             print(f"SKIP {tu}: 0 matched funcs in {dst}")
             return 0
