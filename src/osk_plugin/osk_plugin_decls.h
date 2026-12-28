@@ -320,6 +320,9 @@ namespace vsh {
 /* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
 struct OskSub {
     u8 enabled;                             /* +0x000 */
+#if FW_VERSION >= 150
+    s32 unk004_150;
+#endif
     s32 unk004;                             /* +0x004 */
     s32 mode;                               /* +0x008 */
     OskSegment seg[0x400];                  /* +0x00C: the candidate segments in the text */
@@ -330,7 +333,11 @@ struct OskSub {
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
     void UpdateCandidates();
 };
+#if FW_VERSION < 150
 typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
+#else
+typedef char chk_OskSub[(sizeof(OskSub) == 0x1420) ? 1 : -1];
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -349,6 +356,9 @@ struct OskEdit {
     s32 unk40C;                             /* +0x40C */
     paf::PhText *text410;                   /* +0x410 */
     paf::View *view;                        /* +0x414 */
+#if FW_VERSION >= 150
+    s32 unk418_150;
+#endif
     paf::PhText *text418;                   /* +0x418 */
     bool unk41C;                            /* +0x41C */
     OskIme *ime;                            /* +0x420 */
@@ -357,6 +367,9 @@ struct OskEdit {
     void (*onReset)(void *arg, s32 a);      /* +0x42C */
     void (*onMode)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d); /* +0x430 */
     s32 unk434;                             /* +0x434 */
+#if FW_VERSION >= 150
+    s32 unk438_150[3];
+#endif
     s32 unk438;                             /* +0x438 */
     s32 unk43C;                             /* +0x43C */
     s32 unk440;                             /* +0x440 */
@@ -372,6 +385,9 @@ struct OskEdit {
     s32 unk468;                             /* +0x468 */
     s32 unk46C;                             /* +0x46C */
     s32 unk470;                             /* +0x470 */
+#if FW_VERSION >= 150
+    s32 unk474_150;
+#endif
     s32 unk474;                             /* +0x474 */
     s32 unk478;                             /* +0x478 */
     s32 unk47C;                             /* +0x47C */
