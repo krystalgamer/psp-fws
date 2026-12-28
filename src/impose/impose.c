@@ -1455,8 +1455,51 @@ s32 sceImposeSuspend(void) {
 INCLUDE_ASM("nonmatchings/impose", sceImposeSuspend);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", sceImposeResume);
+#if FW_VERSION == 102
+s32 sceImposeResume(void)
+{
+    u32 pad[4];
+
+    G_IMPOSE->unk90 = 0;
+    if (G_IMPOSE->unk94 != 0) {
+        sceDisplayEnable();
+        G_IMPOSE->unk94 = 0;
+    }
+    if (G_IMPOSE->unk84 != 0) {
+        func_00000120(0);
+        func_00001EC0(2, 1);
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+    sceCtrlPeekBufferPositive(pad, 1);
+    if (pad[1] & 0x80000)
+        G_IMPOSE->unk40 = 1;
+    else
+        G_IMPOSE->unk40 = 0;
+    if (G_IMPOSE->unk58 & 2)
+        sceImposeSetStatus(1);
+    sceKernelEnableSubIntr(0x1E, 0x14);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 sceImposeResume(void)
+{
+    G_IMPOSE->unk74_102 = 1;
+    G_IMPOSE->unk70 = 0;
+    G_IMPOSE->unk90 = 0;
+    sceDisplayEnable();
+    G_IMPOSE->unk94 = 0;
+    if (G_IMPOSE->unk84 != 0) {
+        func_00000120(0);
+        func_00001EC0(2, 1);
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+    if (G_IMPOSE->unk58 & 2)
+        sceImposeSetStatus(1);
+    sceKernelEnableSubIntr(0x1E, 0x14);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2810,7 +2853,36 @@ void func_00002160(s32 arg0) {
 INCLUDE_ASM("nonmatchings/impose", func_00001E78);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002A08(u32 cur, u32 prev)
+{
+    if (G_IMPOSE->unk58 == 0)
+        return;
+    if ((prev & 0x1000000) && !(cur & 0x1000000) && !(G_IMPOSE->unk58_150_0 & 2))
+        func_00000DFC(1);
+    if (cur & 0x20000)
+        return;
+    if ((cur & 0x10000) && !(G_IMPOSE->unk58_150_0 & 1) && !(G_IMPOSE->unk60 & 0x10000)) {
+        if (G_IMPOSE->unk58 & 0x10) {
+            if (G_IMPOSE->unk78 < 4)
+                return;
+            func_00000DFC(0);
+        } else {
+            func_00000DFC(1);
+        }
+    }
+    if ((cur & 0x400000) && !(G_IMPOSE->unk60 & 0x400000)) {
+        G_IMPOSE->unkB8 = 0;
+        G_IMPOSE->unk74 |= 0x400000;
+    }
+    if ((cur & 0x800000) && !(G_IMPOSE->unk60 & 0x800000)) {
+        G_IMPOSE->unkBC = 0;
+        G_IMPOSE->unk74 |= 0x800000;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00002A08);
 #endif
 
@@ -2904,7 +2976,28 @@ void func_00002BB4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002C10(u32 flags, s32 reset)
+{
+    if (flags & 1) {
+        scePowerSetIdleCallback(0, 0, 0, NULL, NULL);
+        if (reset == 0)
+            return;
+        if (G_IMPOSE->unk50 != 0)
+            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, NULL);
+    }
+    if (flags & 2) {
+        scePowerSetIdleCallback(1, 0, 0, NULL, NULL);
+        scePowerSetIdleCallback(2, 0, 0, NULL, NULL);
+        if (reset != 0 && G_IMPOSE->unk54 != 0) {
+            scePowerSetIdleCallback(1, 0x100, 60000000, func_00004590, NULL);
+            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_00004604, NULL);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00002C10);
 #endif
 
@@ -2932,7 +3025,24 @@ void func_00001E78(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00001EC0);
+void func_00001EC0(u32 flags, s32 reset)
+{
+    if (flags & 1) {
+        scePowerSetIdleCallback(0, 0, 0, NULL, NULL);
+        if (reset == 0)
+            return;
+        if (G_IMPOSE->unk50 != 0)
+            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, NULL);
+    }
+    if (flags & 2) {
+        scePowerSetIdleCallback(1, 0, 0, NULL, NULL);
+        scePowerSetIdleCallback(2, 0, 0, NULL, NULL);
+        if (reset != 0 && G_IMPOSE->unk54 != 0) {
+            scePowerSetIdleCallback(1, 0x100, 60000000, func_00003B48, NULL);
+            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_00003BB0, NULL);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103

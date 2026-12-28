@@ -278,7 +278,9 @@ void func_000043F8(s32 set, u32 mask);
 void func_00001CB8(s32);
 void func_00001CD8(void);
 void func_00001DAC(void);
-void func_00002C10(s32, s32);
+void func_00002C10(u32, s32);
+void func_00003B48(s32, s32);
+void func_00003BB0(s32, s32);
 s32 func_00001E30(void);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
@@ -286,6 +288,9 @@ s32 func_000047EC(s32, s32);
 s32 func_000048AC(s32);
 s32 func_00004954(s32);
 void func_00004A08(s32 arg0, s32 arg1);
+void func_00004590(s32 arg0, s32 arg1);
+void func_00004604(s32 arg0, s32 arg1);
+s32 scePowerSetIdleCallback(s32 slot, s32 flags, s32 time, void *cb, void *arg);
 #if FW_VERSION == 352
 void func_00004A40(s32 arg0, s32 arg1);
 #endif
