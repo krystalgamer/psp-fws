@@ -243,6 +243,7 @@ s32 func_00001990(SceUID fd, s32 flags, s32 arg2, s32 arg3, SceIoIob **outIob);
 s32 func_00001B1C(SceIoIob **outIob);
 void func_00001B9C(s32 arg0);
 s32 func_00001BF0(SceIoIob *iob);
+SceIoAlias *func_00001E20(const char *path);
 #if FW_VERSION == 270
 s32 func_00001C80(IoDrvObj *arg0);
 #endif
