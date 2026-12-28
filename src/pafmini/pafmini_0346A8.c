@@ -1835,6 +1835,57 @@ int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 
     sceGumPopMatrix();
     return 0;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" {
+void sceGumStoreMatrix(void *);
+void sceGuSpriteMode(s32, s32, s32, s32);
+void sceGuDrawSprite(s32, s32, s32, s32, s32, s32, s32);
+int func_0003D330(int, void **);
+}
+
+int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
+    if (!this->visible) {
+skip:
+        if ((*(const u32 *)((const u8 *)w + 0x204) & 7) != 0) {
+            *(u32 *)((u8 *)this + 4) |= 0x0205C000;
+        }
+        return 1;
+    }
+    vec4 col;
+    col = inCol * this->color;
+    col.w *= this->alpha;
+    if (col.w < 0.03f) {
+        goto skip;
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    sceGuColor(abgr);
+    if (((s32 (*)(void *, void *))func_0003D330)(this->render, &this->tex) == 0) {
+        if ((*(const u32 *)((const u8 *)w + 0x204) & 7) != 0) {
+            *(u32 *)((u8 *)this + 4) |= 0x0205C000;
+        }
+        return -1;
+    }
+    sceGumPushMatrix();
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
+    vec4 out;
+    ((void (*)(vec4 *, const void *, const vec4 *))func_0008B328)(&out, mat, &pt);
+    pt = out;
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    float tw = (float)tex->width;
+    float th = (float)tex->height;
+    s32 u0 = (s32)(tw * this->uv.x);
+    s32 v0 = (s32)(th * this->uv.y);
+    sceGuSpriteMode((s32)(tw * this->uv.z), (s32)(th * this->uv.w), (s32)this->size.x, (s32)this->size.y);
+    sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
+    sceGumPopMatrix();
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
 #endif

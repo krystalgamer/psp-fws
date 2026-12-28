@@ -674,3 +674,4 @@ _ZN3paf7PhSText8SetStyleEif = func_000CE8C4;
 _ZN3paf7PhSText8SetStyleEiRK4vec4 = func_000CE9D0;
 _ZN3paf7PhSText7SetTextEPKv = func_000CECE4;
 _ZN3paf7PhSText8SetColorEiRK4vec4 = func_000CEE18;
+sceGumStoreMatrix = func_0010C5AC;
