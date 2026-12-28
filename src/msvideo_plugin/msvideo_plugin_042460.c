@@ -2523,6 +2523,7 @@ struct Usmt46090 {
 };
 
 
+
 /* reads the user metadata box: the text list (MTDF) and the data list (MTDT) */
 s32 Usmt46090::Method_46090(u32 rem, Stream45D44 *st) {
     u8 text[0x20];
@@ -4369,7 +4370,7 @@ struct Obj49388 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 152
 s32 func_00049388(Obj49388 *arg0) {
     if (arg0 == 0) {
         return 0x500F;
@@ -4425,13 +4426,7 @@ struct Obj3AF68 {
     Sub3AF68 *m108;
     s32 Method_3AF68();
 };
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049388);
-#endif
-
-#if FW_VERSION < 201
 s32 Obj3AF68::Method_3AF68() {
     Obj3AF68 *self = this;
     if (self->m108 == NULL) {
