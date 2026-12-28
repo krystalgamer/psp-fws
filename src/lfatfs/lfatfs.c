@@ -4264,7 +4264,7 @@ s32 func_00003580(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
 /* brings curCluster/clusterOff in line with the file position */
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00003674(UFatNode *node, s32 isDir) {
     UFatUnit *unit = node->unit;
     u32 next;
@@ -4279,7 +4279,11 @@ s32 func_00003674(UFatNode *node, s32 isDir) {
     node->curCluster = node->startCluster;
     while (unit->clusterSize <= node->clusterOff) {
         next = func_00000FF8(unit, node->curCluster);
+#if FW_VERSION >= 150
+        if ((s32)(next | ~unit->fatMask) >= -10) {
+#else
         if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+#endif
             return 0x80010005;
         }
         node->curCluster = next;
@@ -8184,7 +8188,7 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C56C);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008424);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 200)
 s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
     s32 ret;
     s32 ok = (pbn >= seg->firstPbn && pbn < seg->maxPbn);
@@ -8192,7 +8196,13 @@ s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
     if (!ok) {
         Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
                 "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
+#if FW_VERSION == 152
+        lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", 0x824);
+#elif FW_VERSION >= 150
+        lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", 0x821);
+#else
         lflashAssert(0, D_0000C56C, "EraseAndFreeBlock", FW_VERSION == 102 ? 0x6FF : 0x6F2);
+#endif
         return 0x80270001;
     }
     sceNandLock(1);
@@ -8209,7 +8219,7 @@ s32 EraseAndFreeBlock(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", EraseAndFreeBlock);
 #endif
 
