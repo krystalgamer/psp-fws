@@ -36,24 +36,27 @@ extern char D_00008488[], D_00008424[], D_0000843C[], D_0000845C[];
 #endif
 
 #if FW_VERSION == 150
-extern char D_0000888C[], D_00008894[], D_000088AC[];
+extern char D_0000888C[], D_00008894[], D_000088AC[], D_000088CC[];
 #define STR_CACHE_FMT D_000088AC
 #define STR_CACHE_C D_0000888C
 #define STR_CACHE_CHECK D_00008894
+#define STR_CACHE_DELETE D_000088CC
 #endif
 
 #if FW_VERSION == 151
-extern char D_0000882C[], D_00008834[], D_0000884C[];
+extern char D_0000882C[], D_00008834[], D_0000884C[], D_0000886C[];
 #define STR_CACHE_FMT D_0000884C
 #define STR_CACHE_C D_0000882C
 #define STR_CACHE_CHECK D_00008834
+#define STR_CACHE_DELETE D_0000886C
 #endif
 
 #if FW_VERSION == 152
-extern char D_000088EC[], D_000088F4[], D_0000890C[];
+extern char D_000088EC[], D_000088F4[], D_0000890C[], D_0000892C[];
 #define STR_CACHE_FMT D_0000890C
 #define STR_CACHE_C D_000088EC
 #define STR_CACHE_CHECK D_000088F4
+#define STR_CACHE_DELETE D_0000892C
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
@@ -157,7 +160,7 @@ done:
     return ret;
 }
 #else
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00000000(void) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
@@ -181,8 +184,13 @@ s32 func_00000000(void) {
         g_isofsUnits[i].totalSectors = 0;
         g_isofsUnits[i].unkCurrentLbn = 0;
         *(u32 *)&g_isofsUnits[i].blkDev = 0;
+#if FW_VERSION < 150
         g_isofsUnits[i].unk44 = 0;
         g_isofsUnits[i].heapId = mgr->heapId;
+#else
+        g_isofsUnits[i].heapId = mgr->heapId;
+        g_isofsUnits[i].unk44 = 0;
+#endif
         g_isofsUnits[i].unk46 = -1;
         g_isofsUnits[i].unitNum = -1;
         g_isofsUnits[i].mountFlags = 0;
@@ -192,6 +200,9 @@ s32 func_00000000(void) {
         g_isofsUnits[i].fdw = NULL;
         g_isofsUnits[i].paths = NULL;
         g_isofsUnits[i].pathTable = NULL;
+#if FW_VERSION >= 150
+        memset(g_isofsUnits[i].umdId, 0, 32);
+#endif
         ret = sceIsofsLbInit(&g_isofsUnits[i], mgr->fdwCount, mgr->maxFiles / mgr->fdwCount);
         if (ret != 0) {
             break;
@@ -758,7 +769,32 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000890C);
 INCLUDE_RODATA("nonmatchings/isofs", D_0000892C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00000BD0(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_DELETE, 0x18F);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_DELETE, 0x190);
+    if (id == NULL)
+        return 0x80010016;
+    for (i = 0; i <= 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size) {
+            g_isofsCache[i].used = 0;
+            g_isofsCache[i].unk21 = 0;
+            g_isofsCache[i].lbn = 0;
+            g_isofsCache[i].size = 0;
+            g_isofsCache[i].refCount = -1;
+            SysMemForKernel_7B749390(mgr->fplId, g_isofsCache[i].memory);
+            g_isofsCache[i].memory = NULL;
+            return 0;
+        }
+    }
+    return 0x80010002;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_00000BD0);
 #endif
 
@@ -4044,13 +4080,17 @@ unlock:
     return ret;
 }
 #else
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00002E28(void **de) {
     s32 ret;
     s32 i;
     IsofsUnit *unit;
 
+#if FW_VERSION < 150
     isofsAssert(de != NULL, D_00006200, "isofs_init", 0x129);
+#else
+    isofsAssert(de != NULL, D_00006200, "isofs_init", 0xD5);
+#endif
     ret = sceKernelWaitSema(g_isofsMgr.semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -4061,7 +4101,11 @@ s32 func_00002E28(void **de) {
     }
     for (i = 0; i < g_isofsMgr.maxUnits; i++) {
         unit = sceIsofsGetFileSystem(i);
+#if FW_VERSION < 150
         ret = sceKernelCreateSema("SceIsofs", 0, 1, 1, NULL);
+#else
+        ret = sceKernelCreateSema("SceIsofs", 1, 1, 1, NULL);
+#endif
         if (ret < 0) {
             for (i = 0; i < g_isofsMgr.maxUnits; i++) {
                 unit = sceIsofsGetFileSystem(i);
