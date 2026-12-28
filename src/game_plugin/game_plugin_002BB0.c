@@ -287,22 +287,36 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035B4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005B90);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && D_000115B0.unk08 > 0) {
+#if FW_VERSION < 150
         D_000115B0.unk0C = D_00011674_v100->GetFocus();
         sceVshCommonGui_7B52F0E6(D_0001157C.view, D_00011A08, D_00011A18, 0, D_000119F8, 0);
+#else
+        {
+            s32 f = D_00011674_v100->GetFocus();
+            D_000115B0.unk0C = f;
+        }
+        sceVshCommonGui_614630E6(D_0001157C.view, D_00011A08, D_00011A18, 0, D_000119F8, 0, 0);
+#endif
         D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
         D_00011674_v100->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
         D_00011674_v100->FocusOut(200.0f);
         sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+#if FW_VERSION == 100
         D_0001157C.callbacks->unk18(8);
+#elif FW_VERSION < 150
+        D_0001157C.callbacks->unk18(9);
+#else
+        ((void (**)(int)) D_0001157C.callbacks)[7](9);
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003698);
 #endif
 

@@ -1707,6 +1707,7 @@ void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
+s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e, s32 f);
 #endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 #ifdef __cplusplus
