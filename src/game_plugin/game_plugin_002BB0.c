@@ -1086,20 +1086,30 @@ void func_00004D08(paf::PhWidget *label, const GameEntry *e)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D08);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00004C18(paf::PhWidget *label, const GameItemInfo *info)
 {
     u16 text[0x40];
 
+#if FW_VERSION == 100
     vsh::FormatFileSizeString((wchar_t *) text, 0x80, info->size);
     Str_00000E88Local s;
     s.str = text;
     label->vfuncB0(&s.str, 0);
-}
+#elif FW_VERSION == 102
+    vsh::FormatFileSizeString((wchar_t *) text, 0x80, (u32) ((const GameEntry *) info)->size);
+    Str_00000E88Local s;
+    s.str = text;
+    label->vfuncB0(&s.str, 0);
+#else
+    if (((const GameEntry *) info)->size != 0) {
+        vsh::FormatFileSizeString((wchar_t *) text, 0x80, (u32) ((const GameEntry *) info)->size);
+        GameSetLabelText(label, text);
+    } else {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    }
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C18);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2175,7 +2185,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071AC);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010EA8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 void func_00005A78(void)
 {
     paf::View *v;
@@ -2183,7 +2193,11 @@ void func_00005A78(void)
     func_00006768();
     vsh::ShowButtonNavigation_Enter(false);
     vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION == 102
+    func_000074B4(true);
+#else
     func_00006BA0(true);
+#endif
     func_00002BB0(200.0f, 0.0f);
     v = (paf::View *) D_00011580;
     v->PageClose(D_00011D08);
@@ -2196,8 +2210,6 @@ void func_00005A78(void)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005A78);
-
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011510);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011518);
@@ -2275,7 +2287,11 @@ void func_00005DBC(void)
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005E1C);
+extern "C" void func_00005DC0(void *arg0);
+
+void func_00005E1C(s32 arg0) {
+    func_00005DC0((void *) arg0);
+}
 #endif
 
 #if FW_VERSION == 102
