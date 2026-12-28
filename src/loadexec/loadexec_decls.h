@@ -64,7 +64,9 @@ s32 func_00002288(s32, s32);
 s32 module_bootstart(void);
 s32 sceKernelDipsw(s32);
 s32 sceKernelExitGame(void);
+#if FW_VERSION != 152
 void sceKernelExitVSHKernel(s32 arg0);
+#endif
 s32 sceKernelIsToolMode();
 void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2);
 void sceKernelLoadExecBufferVSHUsbWlan(s32 arg0, s32 arg1, s32 arg2);
