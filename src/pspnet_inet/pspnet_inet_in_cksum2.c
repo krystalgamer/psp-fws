@@ -205,11 +205,11 @@ noname:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_pcbconnect);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 in_pcbconnect(void *v, struct mbuf *nam) {
     struct inpcb *inp = v;
     struct in_ifaddr *ia;
@@ -229,7 +229,11 @@ s32 in_pcbconnect(void *v, struct mbuf *nam) {
     if (in_ifaddrhead.tqh_first != 0) {
         if (sin->sin_addr.s_addr == __builtin_allegrex_wsbw(0)) {
             sin->sin_addr = in_ifaddrhead.tqh_first->ia_addr.sin_addr;
-        } else if (sin->sin_addr.s_addr == __builtin_allegrex_wsbw(0xFFFFFFFF)) {
+        } else if (sin->sin_addr.s_addr == __builtin_allegrex_wsbw(0xFFFFFFFF)
+#if FW_VERSION >= 150
+                   && (inp->inp_socket->so_options & 0x800) == 0
+#endif
+        ) {
             for (ia = in_ifaddrhead.tqh_first; ia != NULL; ia = ia->ia_list.tqe_next) {
                 if (ia->ia_ifp->if_flags & 0x2) { /* IFF_BROADCAST */
                     sin->sin_addr = ia->ia_broadaddr.sin_addr;
@@ -1682,7 +1686,7 @@ void ip_savecontrol(struct inpcb *inp, struct mbuf **mp, struct ip *ip, struct m
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_in_cksum2", D_0002B764);
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000161F0(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
     s32 error;
     s32 old;
@@ -3476,12 +3480,16 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void func_00018640(struct mbuf *m, ...) {
+#else
 void func_000192B8(struct mbuf *m, ...) {
+#endif
     struct icmp *icp;
     struct ip *ip;
     s32 icmplen;
@@ -4154,7 +4162,7 @@ void icmp_mtudisc_timeout(struct rtentry *rt) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
@@ -4180,8 +4188,12 @@ static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void func_000197EC(struct mbuf *m, ...) {
+#else
 void func_0001A5A4(struct mbuf *m, ...) {
+#endif
     s32 proto;
     s32 iphlen;
     struct ifnet *ifp = m->m_pkthdr.rcvif;

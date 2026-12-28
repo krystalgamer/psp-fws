@@ -1276,7 +1276,7 @@ s32 func_0000155C(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid) {
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* "PSP_<A|X|S>product_<L|G>_group"; returns the length */
 s32 func_000015AC(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, const char lobby_type,
                   const struct SceNetAdhocctlGroupName *group_name)
@@ -1319,10 +1319,6 @@ s32 func_000015AC(struct adhocctl_ctx *p, struct adhocctl_ssid *ssid, const char
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000015AC);
-#endif
-
 #if FW_VERSION >= 282
 void func_00002014(struct Unk_func_00002014_0 *arg0) {
     sceNetConfigSetIfEventFlag(&D_0000610C, 0, 0);
@@ -1338,10 +1334,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002E70);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006240);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2446,15 +2438,20 @@ int func_000023D8(SceSize args, void *argp)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_000028B0(SceUID *evfId) {
     u32 event;
     u32 unk4;
     u32 pat;
     s32 ret;
+#if FW_VERSION < 150
+#define ADHOCCTL_IFNAME D_00006138
+#else
+#define ADHOCCTL_IFNAME D_000059E8
+#endif
 
     for (;;) {
-        ret = sceNetConfigGetIfEvent(D_00006138, &event, &unk4);
+        ret = sceNetConfigGetIfEvent(ADHOCCTL_IFNAME, &event, &unk4);
         if (ret == (s32)0x80410184)
             goto wait;
         if (ret < 0)
@@ -2466,11 +2463,18 @@ s32 func_000028B0(SceUID *evfId) {
     }
 wait:
     for (;;) {
+#if FW_VERSION < 150
         ret = sceKernelWaitEventFlag(*evfId, 8, 0x11, &pat, NULL);
         if (ret < 0)
             goto out;
+#else
+        ret = sceKernelWaitEventFlag(*evfId, 8, 1, &pat, NULL);
+        if (ret < 0)
+            goto out;
+        sceKernelClearEventFlag(*evfId, ~8);
+#endif
         for (;;) {
-            ret = sceNetConfigGetIfEvent(D_00006138, &event, &unk4);
+            ret = sceNetConfigGetIfEvent(ADHOCCTL_IFNAME, &event, &unk4);
             if (ret == (s32)0x80410184)
                 break;
             if (ret < 0)
@@ -2483,6 +2487,7 @@ wait:
     }
 out:
     return ret;
+#undef ADHOCCTL_IFNAME
 }
 #elif FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000028B0);
@@ -3315,7 +3320,12 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051D0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION >= 151
+#define D_00006140 D_000059F0
+#define D_00006BAC D_000062F0
+#define D_00006FD4 D_00006718
+#endif
 int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *out_slot)
 {
     struct scan_req req;
@@ -3392,6 +3402,7 @@ int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *o
                 best_cnt = D_00006BAC[i].count;
             }
         }
+#if FW_VERSION < 150
         if (best == -1 || D_00006BAC[best].count + gm->num > 16) {
             ret = 0x80410B0D;
             goto end;
@@ -3402,6 +3413,18 @@ int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *o
                 break;
         }
         if (i == 32 - gm->num) {
+#else
+        if (best == -1 || D_00006BAC[best].count >= 8 || D_00006BAC[best].count + gm->num > 16) {
+            ret = 0x80410B0D;
+            goto end;
+        }
+
+        for (i = 0; i <= 29 - gm->num; i++) {
+            if ((D_00006BAC[best].bits & (mask << i)) == 0)
+                break;
+        }
+        if (i > 29 - gm->num) {
+#endif
             D_00006BAC[best].used = 1;
         } else {
             *out_ch = D_00006140[best];
@@ -3412,6 +3435,11 @@ int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *o
 end:
     return ret;
 }
+#if FW_VERSION >= 151
+#undef D_00006140
+#undef D_00006BAC
+#undef D_00006FD4
+#endif
 #elif FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003ED4);
 #endif

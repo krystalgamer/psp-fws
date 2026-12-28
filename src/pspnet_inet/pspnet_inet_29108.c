@@ -9,30 +9,6 @@
 #if FW_VERSION < 150
 #include "pspnet_inet_pppoe.h"
 
-struct pppoe_state_req {
-    u8 name[0x10];
-    s32 state;
-    s32 session;
-    s32 padi_retried;
-    s32 padr_retried;
-};
-
-struct pppoe_info_req {
-    u8 name[0x10];
-    s32 unk10;
-    struct pppoe_info info;
-};
-
-struct pppoe_int_req {
-    u8 name[0x10];
-    s32 val;
-};
-
-struct pppoe_flags_req {
-    u8 name[0x10];
-    u16 flags;
-};
-
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
     struct pppoe_softc *sc = (struct pppoe_softc *)ifp;
 

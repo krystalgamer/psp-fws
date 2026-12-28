@@ -984,7 +984,7 @@ present:
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001CC7C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C764);
 #endif
 
@@ -1026,8 +1026,12 @@ union syn_cache_sa { struct sockaddr sa; struct sockaddr_in sin; };
    func_000046A8 sohasoutofband(), func_00005AB8 socantrcvmore(), func_0002CC40 a local strcpy() */
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void func_0001C764(struct mbuf *m, ...) {
+#else
 void tcp_input(struct mbuf *m, ...) {
+#endif
 	s32 proto;
 	struct tcphdr *th;
 	struct ip *ip;
@@ -1430,7 +1434,11 @@ after_listen:
 		switch (af) {
 		case AF_INET:
 			if (IN_MULTICAST(ip->ip_dst.s_addr) ||
+#if FW_VERSION >= 151
+			    func_00012730(ip->ip_dst, m->m_pkthdr.rcvif))
+#else
 			    in_broadcast(ip->ip_dst, m->m_pkthdr.rcvif))
+#endif
 				goto drop;
 			break;
 		}
@@ -1948,7 +1956,11 @@ dropwithreset:
 	switch (af) {
 	case AF_INET:
 		if (IN_MULTICAST(ip->ip_dst.s_addr) ||
+#if FW_VERSION >= 151
+		    func_00012730(ip->ip_dst, m->m_pkthdr.rcvif))
+#else
 		    in_broadcast(ip->ip_dst, m->m_pkthdr.rcvif))
+#endif
 			goto drop;
 	}
 
