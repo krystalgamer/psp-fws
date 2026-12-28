@@ -873,8 +873,46 @@ s32 sceMgrGetLeafID(u64 *out) {
     return 0;
 }
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mgr", sceMgrGetInitialEKB);
+#elif FW_VERSION == 152
+u32 sceMgrGetInitialEKB(s32 arg0, u32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+    u32 var_a2;
+
+    var_a2 = arg1;
+    var_v1 = 0x80501001;
+    if (D_00009C0C != 0) {
+        if ((u32) D_00009C10 < var_a2) {
+            var_a2 = D_00009C10;
+        }
+        temp_v0 = func_00000DBC(0x190, arg0, (s32) var_a2);
+        var_v1 = (s32) D_00009C10;
+        if (temp_v0 < 0) {
+            var_v1 = temp_v0;
+        }
+    }
+    return (u32) var_v1;
+}
+
+s32 sceMgrGetDefaultEKB(void *buf, u32 size) {
+    s32 temp_v0;
+    s32 var_v1 = 0x80501001;
+    u32 id = D_00009C14 >> 1;
+
+    if (D_00009C0C != 0) {
+        if ((u32) D_00009C18 < size) {
+            size = D_00009C18;
+        }
+        temp_v0 = func_00000DBC(id, buf, (s32) size);
+        var_v1 = (s32) D_00009C18;
+        if (temp_v0 < 0) {
+            var_v1 = temp_v0;
+        }
+    }
+    return var_v1;
+}
 #else
 u32 sceMgrGetInitialEKB(s32 arg0, u32 arg1) {
     s32 temp_v0;
@@ -916,7 +954,7 @@ s32 sceMgrGetDefaultEKB(void *buf, u32 size) {
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mgr", sceMgrGetDefaultEKB);
 #endif
 
