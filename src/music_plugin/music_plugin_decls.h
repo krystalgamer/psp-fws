@@ -6472,8 +6472,8 @@ s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 #if FW_VERSION <= 152
 s32 func_000370F0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
-#if FW_VERSION == 100
-s32 func_00037354(MusicCmd *, s32, s32 *, s32 *);
+#if FW_VERSION <= 152
+s32 func_00037354(MusicCmd *, s32, s32 *, MusicRpcRes *);
 #else
 s32 func_00037354(s32, s32);
 #endif
@@ -6481,7 +6481,7 @@ s32 func_00037354(s32, s32);
 s32 func_000374D4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 s32 func_000374F0(s32, s32);
-s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3);
+s32 func_000375A8(s32 arg0, s32 arg1, s32 * arg2, MusicRpcRes *arg3);
 #if FW_VERSION <= 152
 s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
@@ -6495,7 +6495,7 @@ s32 func_000379E4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 s32 func_00037BC0(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_00037BE8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 #if FW_VERSION <= 152
-s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicMainObj *arg3);
+s32 func_00037EEC(MusicMainObj *arg0, s32 arg1, s32 * arg2, MusicRpcRes *arg3);
 #endif
 #if FW_VERSION <= 152
 s32 func_00038688(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
