@@ -144,7 +144,7 @@ void func_0000015C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00020A18;
 extern "C" s32 sceUmdCheckMedium(void);
 extern "C" s32 sceUmdGetDiscInfo(void *info);
@@ -154,7 +154,9 @@ struct SdUmdInfo {
 };
 
 /* job: check the target media and run the auto load (mode 0) or save (mode 1) */
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000015C(u8 *p) {
     char key[0x20];
     if (p == 0) {
@@ -337,14 +339,6 @@ void func_00000884(void) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000510);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000067C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
-#endif
-
 #if FW_VERSION == 100
 void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
     if (err < 0) {
@@ -368,6 +362,14 @@ void func_00000304(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000408);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000067C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -619,19 +621,13 @@ Str_0000053C::~Str_0000053C() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000008FC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000954);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A1C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A1C);
+
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0004A638);
 #endif
 
@@ -641,7 +637,17 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000101B4);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000101C0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000101C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000008FC);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000954);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A1C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A78);
 
 s32 func_00000AD8(void) {
@@ -663,7 +669,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002A10);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002ADC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000AF4);
 #endif
 
@@ -1115,14 +1121,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005C44);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005DBC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000B6C);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000CA0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DB4);
-#endif
-
 #if FW_VERSION < 150
 Class_0001F5F8_2::Class_0001F5F8_2() {
 }
@@ -1191,9 +1189,23 @@ s32 func_000006BC(s32 x, s32 y) {
 void func_00000784(SuStateObj *arg0, s32 arg1) {
     func_000006BC(arg0->unk04, arg1);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000155C4(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000AF4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000B6C);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000CA0);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DB4);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
@@ -1230,7 +1242,7 @@ extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000007A0);
 #endif
 
@@ -1540,15 +1552,13 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020174);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001244);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000015B0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 extern "C" s32 func_00011834(const char *, s32, const char *, u16);
 extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00000FCC(const char *dirName, u8 *param, s32 *outNeeded) {
     char tmpDir[0x20];
     u32 secSize;
@@ -1700,24 +1710,14 @@ s32 func_000013A8(void *arg0, u16 *dst, u16 *src, u32 size) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000015B0);
+#endif
+
 #if FW_VERSION < 201
 s32 func_00001414(s32 arg0) {
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001AF8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001DE4);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002290);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002298);
 #endif
 
 #if FW_VERSION == 100
@@ -1771,10 +1771,14 @@ Class_000201C8_v102::~Class_000201C8_v102() {
     }
     delete unk24;
 }
+#endif
 
+#if FW_VERSION < 201
 extern const char D_0001F608[];
 extern "C" s32 func_00010A34(void *, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
     if (func_00010A34(this, arg1, arg2) == 0) {
@@ -1821,10 +1825,6 @@ s32 func_00001800(SuStateObj *arg0) {
 s32 func_00001870(void *arg0) {
     return ((SuHostWrap *)arg0)->param->mode;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001870);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1907,7 +1907,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000201C8_v102);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F618);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace vsh {
 int Infobar_Close();
 }
@@ -1948,7 +1948,9 @@ struct Obj1B9C {
     Sub54_1B9C *m54;
     s32 state58;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
     if (obj == 0) {
         return;
@@ -2210,11 +2212,9 @@ void func_000024C4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024E8);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024E8);
+
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000617C);
 #endif
 
@@ -2531,8 +2531,9 @@ extern "C" const char D_0001F708[20] = "common_dialog_param";
 extern char D_000208C4[];
 extern char D_000208B4[];
 
-/* module start: hook the system plugin, read the dialog parameters and create the dialog */
 
+
+/* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {
     D_00020A1C = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find(D_0001F6F8);
@@ -2625,9 +2626,11 @@ Class_0001F790::~Class_0001F790() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000DE84(s32, void **, s32, u8 *);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
     s32 ret = 0;
     if (obj != 0 && obj->unk51 == 0) {
@@ -2725,7 +2728,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002A08);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F71C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct ViewHost2A98 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
@@ -2794,7 +2797,9 @@ extern const float D_0001F770;
 s32 func_0000E0B4(void *, void *, s32);
 s32 func_0000E180(void *, void *, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00002A98(paf::PhWidget *w, SdCtx2A98 *o) {
     if (o == 0) return 0;
     if (o->unk51 != 0) return 0;
@@ -2906,7 +2911,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F758);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F770);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the page's view owner (o->0x1C): slot 0x24 returns its paf::View */
 struct ViewHost2EE4 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
@@ -2917,7 +2922,9 @@ extern const char D_0001F71C[];
 extern const u16 D_0001F73C[];
 /* the page's item list (o->0x38) */
 static inline paf::PhXmList *List2EE4(SuPageCtx *o) { return o->list; }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     SuListItem *item;
     SdSaveParam *sub;
@@ -3041,7 +3048,7 @@ void func_0000335C(paf::PhHandler *arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000206C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sd_get_mode_3390(void *);
 namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
@@ -3123,7 +3130,9 @@ struct WStr3390 {
         s.Assign(src);
     }
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00003390(paf::PhWidget *w, Obj3390 *o) {
     if (o == 0) {
         return;
@@ -3203,7 +3212,7 @@ extern "C" void func_00003390(paf::PhWidget *w, Obj3390 *o) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003390);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SdAuto372C_38 {
     u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
     inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
@@ -3219,7 +3228,9 @@ struct SdAuto372C {
     u8 unk51;
 };
 extern "C" void func_00003390(paf::PhWidget *, struct Obj3390 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o) {
     if (o == 0) {
         return;
@@ -3309,7 +3320,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020704);
 
 #if FW_VERSION == 100
 /* fade the item's detail texts in (sel == 1: opaque) */
-
 void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     char *name;
     paf::PhWidget *c;
@@ -3452,7 +3462,6 @@ Class_0001F988_2::~Class_0001F988_2() {
 }
 
 /* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
-
 void Class_0001F988_2::vfunc_last() {
     if (func_0000AFB8((SuStateObj *) unk34) != 0) {
         return;
@@ -3489,7 +3498,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F788);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F790);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
 
 struct WStr3DE0 {
@@ -3525,7 +3534,9 @@ struct Wrap3DE0 {
 namespace paf {
 WStr3DE0 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00003DE0(struct Wrap3DE0 *wrap, void *view, u32 err, VWStr *out) {
     Obj3DE0 *o = wrap->o38;
     if (o == 0) {
@@ -3855,7 +3866,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004A04);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005434);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000F6C0(void *, s32);
 struct Sd4AF4Del {
     virtual ~Sd4AF4Del();
@@ -3871,7 +3882,9 @@ struct Sd4AF4Obj {
     u8 *unk60;
     s32 unk64;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_00004AF4(Sd4AF4Obj *obj, s32 arg1) {
     if (obj->unk50 != NULL) {
         delete obj->unk50;
@@ -4231,7 +4244,7 @@ M2C_UNK *func_00007F68(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007F74);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007FA0);
@@ -9192,4 +9205,28 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001A5C8);
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B4E8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001AF8);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001DE4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002298);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002290);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001870);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024E8);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007F74);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007FA0);
 #endif

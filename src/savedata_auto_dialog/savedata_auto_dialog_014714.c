@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */
 enum SuDevCount { SU_DEV_COUNT_0 };
 struct SuDevInfo {
@@ -24,7 +24,9 @@ struct SuDevInfo {
     long f3;
     long f4;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014714(long *a, long *b, SuDevCount *c, s32 *d) {
     SuDevInfo st;
     s32 arg[1];
