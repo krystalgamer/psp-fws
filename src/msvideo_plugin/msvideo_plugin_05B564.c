@@ -528,15 +528,15 @@ void func_0005BB6C(VideoStateObj *arg0) {
     }
     operator delete((void *) (arg0));
 }
-#endif
 
-#if FW_VERSION == 100
 struct R202 { s32 a, b; };
 struct N202 { R202 r; N202 *next; };
 struct L202 { s32 x; s32 count; N202 *head; };
 void *operator new(unsigned int);
 extern "C" s32 func_0005BBD8(L202 *l, R202 *src);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0005BBD8(L202 *l, R202 *src) {
     R202 t = *src;
     N202 *n = (N202 *)operator new(12);
@@ -729,7 +729,9 @@ _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493C4);
+#endif
 
+#if FW_VERSION < 201
 struct ObserverNode12 {
     _OBSERVERREC val;
     ObserverNode12 *next;
@@ -741,7 +743,9 @@ struct ObserverList12 {
     ObserverNode12 *head;
     bool Method_41CF8(s32 idx, _OBSERVERREC val);
 };
+#endif
 
+#if FW_VERSION == 100
 bool ObserverList12::Method_41CF8(s32 idx, _OBSERVERREC val) {
     if (idx < 0 || idx > this->count) {
         return false;
@@ -861,9 +865,11 @@ extern "C" void func_0005BFF8(const char *fmt, ...) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0005C07C(const char *fmt, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 *a5, s32 a6) {
     char *buf = (char *)operator new[](0x400);
     char *end = buf + sce_paf_private_sprintf(buf, fmt, a1, a2, a3, a4, a5, a6);
@@ -6462,7 +6468,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006BED0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006BF5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct BitReader5CAB0;
 struct Dcd5C4FC;
 struct SlCfg5C6FC;
@@ -6491,7 +6497,9 @@ struct Wrap5C228 {
     u8 pad[3];
     EsDescr5C228 *descr;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0005C228(u32 rem, u8 *buf, Wrap5C228 **out) {
     Bs5C228 bs;
     Bs5C228 *bsp = &bs;
@@ -6597,7 +6605,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006CA54);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006CB14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Dcd5C4FC {
     u8 pad0[0x20];
     u8 tag;
@@ -6614,7 +6622,9 @@ struct BitReader5CAB0;
 extern "C" u32 func_0005CAB0(BitReader5CAB0 *, u8);
 extern "C" s32 func_0005CA10(u8 *, u32, u8 *, u32 *, u8 *);
 extern "C" s32 func_0005C67C(s32 *, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 s32 Dcd5C4FC::Method_5C4FC(u32 rem, u8 *ptr) {
     u32 bs[4];
     u8 subTag;
@@ -6674,7 +6684,7 @@ extern "C" s32 func_0005C67C(s32 *a0, s32 a1, void *a2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Bs5C6FC { u32 w[4]; };
 struct SlCfg5C6FC {
     u8 pad0[0x3C];
@@ -6708,7 +6718,9 @@ struct SlCfg5C6FC {
     u32 startCompositionTimeStampHi;
     s32 Method_5C6FC(u32 len_in, u8 *buf);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 SlCfg5C6FC::Method_5C6FC(u32 len_in, u8 *buf) {
     Bs5C6FC bs;
     BitReader5CAB0 *bsp = (BitReader5CAB0 *)&bs;
@@ -6835,12 +6847,14 @@ s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct BitReader5CAB0 {
     u8 *ptr;
     u8 bitPos;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" u32 func_0005CAB0(BitReader5CAB0 *r, u8 nbits) {
     u32 val = 0;
     while (nbits != 0) {
@@ -7028,10 +7042,12 @@ end:
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CCA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0005D490(SampleTable *, s32, s32);
 /* appends a row; *head is the first chunk and is allocated here when it is NULL */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0005CD48(SampleTable **head, s32 ncols, u32 *vals, s32 capacity) {
     u32 nvals = ncols;
     u32 cap = capacity;
@@ -7219,11 +7235,13 @@ extern "C" s32 func_0005D164(SampleTable **head, u32 newCols) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D164);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00043658(SampleTable **head, u32 startIdx, u32 endIdx, u32 stride);
 
 /* drops every run of rows whose column `col` is 0 */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000432DC(SampleTable **head, u32 cols, u32 col, u32 *count) {
     SampleTable *table = *head;
     if (table == NULL) {
@@ -7309,7 +7327,7 @@ extern "C" s32 func_0005D490(SampleTable *o, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D490);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct S_5D500 {
     u8 pad0[0x98];
     s32 w98;
@@ -7326,7 +7344,9 @@ struct S_5D500 {
 };
 extern "C" void func_0005D5C4(void *);
 extern "C" void func_0003F960(void *);
+#endif
 
+#if FW_VERSION == 100
 void S_5D500::Method_5D500() {
     if (this == 0) return;
     if (this->wCC != 0 && this->pE0 != 0) func_00041C08(this->pE0);

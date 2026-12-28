@@ -9,19 +9,23 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-#if FW_VERSION == 100
 
+#if FW_VERSION == 100
 void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32)) func_00022760)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00048CA0[];
 extern const char D_00048CB0[];
 extern const char D_00048CC0[];
 extern const char D_00064BA0[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00064BB8::Class_00064BB8()
     : Class_00064400((M2C_UNK)D_00048CB0, (M2C_UNK)D_00048CA0),
       m44(D_00048CC0), m108((char *)m68, 4, 0x28), m128(D_00064BA0) {
@@ -67,7 +71,9 @@ void func_000230E8(s32 arg0) {
 void func_000230F4(s32 arg0) {
 
 }
+#endif
 
+#if FW_VERSION < 201
 /* a decoded audio frame (names from use only) */
 struct Node60_230FC {
     bool b0;
@@ -160,7 +166,9 @@ public:
     void Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item);
     s32 Method_23560(AtracAu_23560 *pkt);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj230FC::Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
     switch (cmd) {
     case 0:
@@ -261,9 +269,13 @@ s32 Obj23340::Method_23340() {
     ((void (*)(void *))func_000250F0)(&this->lock);
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00023408(MsvQueOwner_18700 *);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00023408(MsvQueOwner_18700 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
@@ -323,12 +335,16 @@ s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
     func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000247F4(u8 *queue, s32 item);
 extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
 /* decode one access unit into a frame and queue it */
+#endif
 
+#if FW_VERSION == 100
 s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
     void *au = pkt->au;
 

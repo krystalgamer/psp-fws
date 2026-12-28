@@ -48,12 +48,6 @@ s32 func_00039020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ECE8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ED14);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
@@ -84,6 +78,12 @@ s32 func_00036EF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return func_0003A5D8(arg0, arg1, arg2, arg3);
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ECE8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ED14);
 #endif
 
 #if FW_VERSION < 201
@@ -900,7 +900,7 @@ s32 func_00039C98(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct MsvDate {
     u16 second;
     u16 minute;
@@ -919,7 +919,9 @@ static inline bool IsLeapYear(u16 year) {
 }
 
 /* converts a date to seconds since 1904-01-01, the time base of MP4 files */
+#endif
 
+#if FW_VERSION < 152
 extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
     MsvMonthDays month = D_00065454;
     u16 i;                          /* the year, then the month */
@@ -964,9 +966,11 @@ extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039CC4);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
