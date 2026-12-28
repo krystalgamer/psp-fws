@@ -262,6 +262,7 @@ void func_0000339C(s32 *arg0);
 s32 func_000033DC(void);
 s32 func_0000396C(SceIoIob *iob, s32 cmd);
 s32 func_00003A6C(SceIoIob *iob);
+s32 func_00003BE8(SceSize args, void *argp);
 void func_00003D68(void);
 s32 func_0000467C(void);
 u32 func_00004690(s32 arg0, void *arg1, u32 arg2);
