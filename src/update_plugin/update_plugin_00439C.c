@@ -95,11 +95,11 @@ s32 func_0000454C(UpdApp *app, const char *page) {
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_0000454C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003704);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0000309C(struct UpdApp *app) {
     paf::View *top;
 
@@ -123,24 +123,24 @@ INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007BA8);
 INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007BBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000046B4(UpdApp *p, paf::PhWidget *w) {
     w->SetVisible(1, 0.0f);
     w->ShowFade(300.0f, true, 0);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000046B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00004714(UpdApp *app, paf::PhWidget *w) {
     w->HideFade(200.0f, 1, 0);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004714);
 #endif
 
@@ -280,7 +280,7 @@ void func_00004CC4(UpdApp *p, vec4 v, float f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_00004D40(UpdApp *app) {
     VStrArray::Iter it = app->unk4.Begin();
     for (;;) {
@@ -298,7 +298,7 @@ void func_00004D40(UpdApp *app) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004D40);
 #endif
 
@@ -417,7 +417,7 @@ INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003AB4);
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", _ZN6UpdAppC1Ev);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 UpdApp *func_00005364(void) {
     UpdApp *app = D_00005AD0;
 
@@ -430,7 +430,7 @@ UpdApp *func_00005364(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005364);
 #endif
 

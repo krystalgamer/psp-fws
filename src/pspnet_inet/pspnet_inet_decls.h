@@ -3144,6 +3144,7 @@ void igmp_sendpkt(struct in_multi *inm, s32 type);
 void igmp_slowtimo(void);
 s32 in4_cksum(struct mbuf *m, u8 nxt, s32 off, s32 len);
 struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp);
+s32 func_00012730(struct in_addr in, struct ifnet *ifp);
 s32 in_broadcast(struct in_addr in, struct ifnet *ifp);
 s32 in_canforward(struct in_addr in);
 s32 in_cksum(struct mbuf *m, s32 len);

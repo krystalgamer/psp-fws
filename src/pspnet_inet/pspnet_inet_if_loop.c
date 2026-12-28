@@ -162,7 +162,7 @@ void lortrequest(s32 cmd, struct rtentry *rt) {
     }
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 void func_0000F730(s32 req, struct rtentry *rt) {
     struct sockaddr *gate = rt->rt_gateway;
     struct llinfo_arp *la = (struct llinfo_arp *)rt->rt_llinfo;
@@ -808,16 +808,17 @@ void func_00010B98(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_control);
 #endif
 
 #if FW_VERSION < 201
 s32 func_0001184C(struct socket *so, u32 cmd, struct if_laddrreq *iflr, struct ifnet *ifp);
+s32 func_000119FC(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *sin, s32 scrub);
 void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
     struct ifreq *ifr = (struct ifreq *)data;
     struct in_ifaddr *ia = (struct in_ifaddr *)0;
@@ -941,7 +942,11 @@ s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
         break;
 
     case 0x8020690C:
+#if FW_VERSION >= 151 && FW_VERSION <= 152
+        return func_000119FC(ifp, ia, (struct sockaddr_in *)&ifr->ifr_addr, 1);
+#else
         return func_00011DC8(ifp, ia, (struct sockaddr_in *)&ifr->ifr_addr, 1);
+#endif
 
     case 0x80206916:
         ia->ia_subnetmask = ia->ia_sockmask.sin_addr.s_addr =
@@ -971,7 +976,11 @@ s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
             maskIsNew = 1;
         }
         if (ifra->ifra_addr.sin_family == AF_INET && (hostIsNew || maskIsNew))
+#if FW_VERSION >= 151 && FW_VERSION <= 152
+            error = func_000119FC(ifp, ia, &ifra->ifra_addr, 0);
+#else
             error = func_00011DC8(ifp, ia, &ifra->ifra_addr, 0);
+#endif
         if ((ifp->if_flags & 0x2) && (ifra->ifra_broadaddr.sin_family == AF_INET))
             ia->ia_broadaddr = ifra->ifra_broadaddr;
         return error;
@@ -1730,7 +1739,10 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012A08);
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000129AC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+#if FW_VERSION >= 151
+static
+#endif
 __inline void in_purgemkludge(struct ifnet *ifp) {
     struct in_ifaddr *ia;
 

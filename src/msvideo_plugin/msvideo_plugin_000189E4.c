@@ -734,7 +734,13 @@ static inline void SwapUtf16Bytes(u8 *p, u32 count) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00019B70(s32 a0) {
     u16 len;
     s32 id;
@@ -757,13 +763,7 @@ extern "C" s32 func_00019B70(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019B70);
 #endif
 
@@ -1090,7 +1090,13 @@ extern "C" void *func_0001A300(const char *arg0, s32 w, s32 h) {
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
+#endif
+
+#if FW_VERSION < 201
 struct Ext1A384 {
     s32 w;
     s32 h;
@@ -1208,7 +1214,7 @@ struct RCPtr200C0 {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
 #endif
 
@@ -1543,6 +1549,10 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
+#endif
+
 #if FW_VERSION < 201
 struct MsvCamera {
     u8 pad[0x454];
@@ -1709,9 +1719,11 @@ extern "C" s32 func_0001B7A4(MsvMovieRenderer *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
 #endif
 
@@ -2211,6 +2223,7 @@ struct PrimHolder1C8F4 { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPr
  }
     void Method_1C8F4();
 };
+
 void PrimHolder1C8F4::Method_1C8F4() { this->draw(this->w); }
 
 s32 func_0001C95C(s32 arg0, s32 *arg1) {
@@ -2270,6 +2283,10 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000641B0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064080);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023ED0);
+#endif
+
 #if FW_VERSION == 100
 extern const char D_00048538[0x20] = "CMsgQue : Queue Full\n";
 
@@ -2297,7 +2314,7 @@ struct Item23FAC { long a, b, c, d; };
 struct Q23FAC { u8 p0[4]; s32 head; u8 p8[8]; Item23FAC *buf; s32 tail; s32 cap; CMutex mtx; };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023ED0);
 #endif
 

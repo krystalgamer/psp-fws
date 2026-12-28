@@ -88,53 +88,11 @@ void func_00014368(s32 result, paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
@@ -145,14 +103,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
-
 void func_000144FC(paf::PhNumSpin *w)
 {
     s32 code = 0;
@@ -612,9 +562,7 @@ void func_0000D1A0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 void func_0000D1F4(void) {
 
 }
-#endif
 
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
@@ -626,79 +574,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE90);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE90);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE90);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE90);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE8C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011DFC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CE90);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E20);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
-#endif
-
-#if FW_VERSION < 201
 void func_0000D1FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     static const char snd[] = "snd_decide";
@@ -799,9 +675,11 @@ s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013238);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013248);
@@ -813,55 +691,25 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001327C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013294);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132B4);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132A8);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E0C0);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013238);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013248);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013264);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001327C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013294);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132B4);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013268);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E0C0);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013238);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013248);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013264);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001327C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013294);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132B4);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132D8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E0C0);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F2C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F3C);
@@ -873,29 +721,17 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F70);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F88);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011FA8);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012934);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D530);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F2C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F3C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F58);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F70);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F88);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011FA8);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011FCC);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D530);
 #endif
 
@@ -936,73 +772,11 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value)
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E410);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D068);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D07C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D088);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E410);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D068);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D07C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D088);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E410);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D068);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D07C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D088);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D068);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D07C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D088);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D068);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D07C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D088);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D03C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001D050);
@@ -1050,7 +824,7 @@ s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out)
 {
     u8 work[0x10];
@@ -1078,7 +852,7 @@ s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D960);
 #endif
 
@@ -1150,34 +924,14 @@ void func_0000DED0(void) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000DED0(void) {
     func_00000A94();
 }
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
 #endif
 
-#if FW_VERSION == 151
-void func_0000DED0(void) {
-    func_00000A94();
-}
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
-#endif
-
-#if FW_VERSION == 150
-void func_0000DED0(void) {
-    func_00000A94();
-}
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000DED0(void) {
-    func_00000A94();
-}
 #endif
 
 #if FW_VERSION == 100
@@ -1414,45 +1168,7 @@ void func_00016F78(paf::PhClock *clock)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F284);
-
-void func_0000F560(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000F5F8((s32) arg0);
-}
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F580);
-
-void func_0000F5F8(void **arg0) {
-    ScRefCount *temp_a0;
-    temp_a0 = (ScRefCount *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->count = (s32) (temp_a0->count + 1);
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F284);
-
-void func_0000F560(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000F5F8((s32) arg0);
-}
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F580);
-
-void func_0000F5F8(void **arg0) {
-    ScRefCount *temp_a0;
-    temp_a0 = (ScRefCount *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->count = (s32) (temp_a0->count + 1);
-    }
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F284);
 
 void func_0000F560(s32 *arg0, s32 arg1) {

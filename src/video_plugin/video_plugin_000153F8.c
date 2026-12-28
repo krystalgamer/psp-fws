@@ -764,7 +764,7 @@ struct Wgt_165BC {
 extern "C" const float D_000427A8;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_000165BC(Wgt_165BC *w) {
     if (__builtin_expect(w != 0, 1)) {
         w->SetStyle(2, 0xF, 0xFF);
@@ -776,7 +776,7 @@ s32 func_000165BC(Wgt_165BC *w) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000165BC);
 #endif
 

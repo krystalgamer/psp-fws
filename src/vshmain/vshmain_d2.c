@@ -1346,7 +1346,7 @@ static inline bool StrNe(const Str_0000F020 &a, const u16 *s) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 Str_0000F020 func_00021790(const u16 *s) {
     Str_0000F020 old;
 
@@ -1424,7 +1424,7 @@ Str_0000F020 func_000219C0(const u16 *s) {
 extern const char D_0002B328[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 Str_0000F020 func_00021BF0(const u16 *s) {
     Str_0000F020 old(D_0001AA14[2].str);
 
@@ -1443,7 +1443,7 @@ Str_0000F020 func_00021BF0(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021790);
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000219C0);

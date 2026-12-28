@@ -109,7 +109,7 @@ extern "C" VmAdhocctlProduct D_0001AA50;
 extern "C" s32 sceNetAdhocctlInit(s32, s32, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00022E48(const char *product) {
     s32 ret = 0;
 
@@ -134,7 +134,7 @@ extern "C" s32 func_00022E48(const char *product) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_e", func_00022E48);
 #endif
 

@@ -114,6 +114,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006120);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DA48);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006120);
+#endif
+
 #if FW_VERSION == 100
 void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -122,10 +126,6 @@ void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DCA0("page_edit_apcnf2", 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006120);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -228,6 +228,8 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_00011998);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001199C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_000119A0);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000A1F8);
 #endif
 
 #if FW_VERSION == 103
@@ -266,10 +268,6 @@ void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     w->SetStyle(id, 0x22, 1);
     w->SetStyle(id, 0x2B, false);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000A1F8);
 #endif
 
 #if FW_VERSION == 100
@@ -427,13 +425,7 @@ void func_0000AE00(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
         func_0000AB54(w);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006FCC);
-#endif
-
-#if FW_VERSION < 150
 void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     s32 id = (e->unkC << 16) | 0xC8;
@@ -445,9 +437,7 @@ void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     w->SetStyle(id, 0x22, 1);
     w->SetStyle(id, 0x2B, false);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000068D0(paf::PhHandler *obj, s32 arg1, s32 arg2) {
     ((M2C_UNK (*)(void *, s32, s32))((NcVt *)(*(void **)obj))->fn68)(obj, 0x31, 1);
     obj->SetCallBack(0x20003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00006964, (void *)arg2);
@@ -536,20 +526,14 @@ void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006B60);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         func_0000DCA0(D_0001DB08, 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006BE4);
-#endif
-
-#if FW_VERSION < 201
 void func_0000B7FC(void) {
     s32 var_a0;
 
@@ -572,7 +556,7 @@ void func_0000B82C(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000B82C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && func_000013A4()) {
@@ -580,13 +564,7 @@ void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DCA0(D_0001170C, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000B874);
-#endif
-
-#if FW_VERSION < 201
 void func_00006D20(s32 arg0, NcVec *arg1) {
     func_0000A7DC(arg0, (arg1->unkC << 0x10) | 0xC8);
 }
@@ -864,7 +842,7 @@ void func_0000C3D8(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C3D8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && func_00001954()) {
@@ -872,10 +850,6 @@ void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DCA0(D_0001DD44, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C418);
 #endif
 
 #if FW_VERSION < 150
@@ -1107,7 +1081,7 @@ void func_0000C7B4(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C7B4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000C7F4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && func_000019B0()) {
@@ -1115,10 +1089,6 @@ void func_0000C7F4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DCA0(D_0001DD44, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C7F4);
 #endif
 
 #if FW_VERSION == 100
@@ -1628,7 +1598,7 @@ void func_0000D6D8(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D6D8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -1636,10 +1606,6 @@ void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DCA0(D_0001DE70, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D714);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
@@ -1678,7 +1644,7 @@ void func_0000D838(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D838);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -1686,10 +1652,6 @@ void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DBB0(D_0001DEAC, NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D880);
 #endif
 
 #if FW_VERSION < 150
@@ -1702,7 +1664,11 @@ void func_000086DC(s32 arg0, NcEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000E3B8);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0000871C(s32 back)
 {
     if (back == 0) {
@@ -1713,7 +1679,9 @@ void func_0000871C(s32 back)
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000E3B8(NetconfPage *page)
 {
     paf::PhWidget *root = page->root;
@@ -1730,13 +1698,7 @@ void func_0000E3B8(NetconfPage *page)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000E3B8);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009278);
-
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000092E0);
 
 void func_000093A4(void) {

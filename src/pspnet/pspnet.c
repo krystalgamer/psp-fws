@@ -3140,7 +3140,7 @@ union mbuf_pkthdr_bpf {
 #define MPKTHDR_BPF(m) (((union mbuf_pkthdr_bpf *)&(m)->m_pkthdr)->pkthdr)
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 bpfwrite(s32 minor, struct uio *uio) {
     struct bpf_d *d = &D_0000BC14[minor];
     struct ifnet *ifp;
@@ -3215,7 +3215,7 @@ bad:
 #undef MPKTHDR_BPF
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet", bpfwrite);
 #endif
 
@@ -4860,10 +4860,6 @@ s32 func_000064CC(struct socket *so, u32 cmd, void *data) {
 INCLUDE_ASM("nonmatchings/pspnet", func_000064CC);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet", func_0000662C);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 201
 static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
     s32 handled;
@@ -4883,7 +4879,7 @@ static __inline__ s32 ether_multiaddr_in(struct sockaddr *sa, u8 *addrlo, u8 *ad
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_00006654(struct ifreq *ifr, struct ethercom *ec) {
     struct ether_multi *enm;
     u8 addrlo[6];
@@ -4930,11 +4926,7 @@ s32 func_00006654(struct ifreq *ifr, struct ethercom *ec) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet", func_0000681C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
     struct ether_multi *enm;
     u8 addrlo[6];
@@ -4971,11 +4963,7 @@ s32 func_00006844(struct ifreq *ifr, struct ethercom *ec) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet", func_000069AC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 char *func_000069D4(const u8 *ap)
 {
     char *cp = D_0000B0D8;
