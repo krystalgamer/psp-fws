@@ -55,11 +55,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044A74);
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000413A8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041454);
 #endif
 
 #if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041454);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000414B8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000414F8);
@@ -371,7 +371,7 @@ extern char D_00065948[];
 extern "C" void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3) {
     MsvChapterEntry *temp_v0;
     if (arg2 != NULL) {
@@ -7167,6 +7167,7 @@ extern "C" s32 func_0005D490(SampleTable *, s32, s32);
 
 
 
+
 /* appends a row; *head is the first chunk and is allocated here when it is NULL */
 extern "C" s32 func_0005CD48(SampleTable **head, s32 ncols, u32 *vals, s32 capacity) {
     u32 nvals = ncols;
@@ -7357,6 +7358,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D164);
 
 #if FW_VERSION < 201
 extern "C" s32 func_00043658(SampleTable **head, u32 startIdx, u32 endIdx, u32 stride);
+
 
 
 

@@ -49,7 +49,15 @@ s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0005897C);
+s32 func_0002DAB0(s32 *arg0) {
+    s32 r = -1;
+    u32 sp;
+    if (arg0[1] > 0) {
+        sp = 0;
+        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000589B8);
 
@@ -71,15 +79,36 @@ s32 func_00058B1C(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+s32 func_0002DC5C(volatile s32 *arg0) {
+    s32 r = -1;
+    if (arg0[1] > 0) {
+        r = sceKernelWaitSema(arg0[1], 1, 0);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+s32 func_0002DC98(s32 arg0) {
+    volatile s32 *p = (volatile s32 *)arg0;
+    s32 r = -1;
+    if (p[1] > 0) {
+        r = sceKernelSignalSema(p[1], 1);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+extern "C" void func_0002DD6C(s32 arg0, s32 arg1, s32 arg2) {
+    if (sceKernelSetEventFlag(((MusicMainObj *)arg0)->unk04, D_00061B1C) == 0) {
+        sceKernelExitDeleteThread(1);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+extern "C" M2C_UNK func_0002DDA8(s32 arg0, void *arg1, void *arg2, void *arg3) {
+    u32 sp0 = 0;
+    sceKernelWaitEventFlag(((MusicMainObj *)arg1)->unk04, D_00061B1C, 0x11, &sp0, 0);
+    return 0;
+}
 
 void func_00058CA4(u32 arg0) {
     sceKernelDelayThread(arg0);
@@ -112,7 +141,9 @@ void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1) {
     arg0->unk04 = (s32) arg1->unk04;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058EFC);
+s32 func_0002D9BC(s32 arg0) {
+    return arg0;
+}
 
 s32 func_0002D9C4(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
@@ -132,7 +163,15 @@ s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058FF0);
+s32 func_0002DAB0(s32 *arg0) {
+    s32 r = -1;
+    u32 sp;
+    if (arg0[1] > 0) {
+        sp = 0;
+        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0005902C);
 
@@ -156,15 +195,36 @@ s32 func_0002DC50(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+s32 func_0002DC5C(volatile s32 *arg0) {
+    s32 r = -1;
+    if (arg0[1] > 0) {
+        r = sceKernelWaitSema(arg0[1], 1, 0);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+s32 func_0002DC98(s32 arg0) {
+    volatile s32 *p = (volatile s32 *)arg0;
+    s32 r = -1;
+    if (p[1] > 0) {
+        r = sceKernelSignalSema(p[1], 1);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+extern "C" void func_0002DD6C(s32 arg0, s32 arg1, s32 arg2) {
+    if (sceKernelSetEventFlag(((MusicMainObj *)arg0)->unk04, D_00061B1C) == 0) {
+        sceKernelExitDeleteThread(1);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+extern "C" M2C_UNK func_0002DDA8(s32 arg0, void *arg1, void *arg2, void *arg3) {
+    u32 sp0 = 0;
+    sceKernelWaitEventFlag(((MusicMainObj *)arg1)->unk04, D_00061B1C, 0x11, &sp0, 0);
+    return 0;
+}
 
 void func_00059320(u32 arg0) {
     sceKernelDelayThread(arg0);
@@ -194,7 +254,9 @@ Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
     id = o.id;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00057400);
+s32 func_0002D9BC(s32 arg0) {
+    return arg0;
+}
 
 s32 func_0002D9C4(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
@@ -214,7 +276,15 @@ s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000574F4);
+s32 func_0002DAB0(s32 *arg0) {
+    s32 r = -1;
+    u32 sp;
+    if (arg0[1] > 0) {
+        sp = 0;
+        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00057530);
 
@@ -238,15 +308,36 @@ s32 func_0002DC50(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC5C);
+s32 func_0002DC5C(volatile s32 *arg0) {
+    s32 r = -1;
+    if (arg0[1] > 0) {
+        r = sceKernelWaitSema(arg0[1], 1, 0);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DC98);
+s32 func_0002DC98(s32 arg0) {
+    volatile s32 *p = (volatile s32 *)arg0;
+    s32 r = -1;
+    if (p[1] > 0) {
+        r = sceKernelSignalSema(p[1], 1);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DCD4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DD6C);
+extern "C" void func_0002DD6C(s32 arg0, s32 arg1, s32 arg2) {
+    if (sceKernelSetEventFlag(((MusicMainObj *)arg0)->unk04, D_00061B1C) == 0) {
+        sceKernelExitDeleteThread(1);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002DDA8);
+extern "C" M2C_UNK func_0002DDA8(s32 arg0, void *arg1, void *arg2, void *arg3) {
+    u32 sp0 = 0;
+    sceKernelWaitEventFlag(((MusicMainObj *)arg1)->unk04, D_00061B1C, 0x11, &sp0, 0);
+    return 0;
+}
 
 s32 func_00057824(void) {
     return -1;

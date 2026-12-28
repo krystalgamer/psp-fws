@@ -2531,6 +2531,8 @@ extern char D_000208B4[];
 
 
 
+
+
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {
     D_00020A1C = (paf::View *) view;
@@ -9224,7 +9226,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001870);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024E8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007F74);
+void *func_00007F74(u32 size) {
+    if (D_00047D24.alloc == NULL) {
+        return 0;
+    }
+    return D_00047D24.alloc(size);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007FA0);
+void *func_00007FA0(u32 align, u32 size) {
+    if (D_00047D28 == NULL) {
+        return 0;
+    }
+    return D_00047D28(align, size);
+}
 #endif

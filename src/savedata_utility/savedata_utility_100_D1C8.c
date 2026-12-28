@@ -93,9 +93,53 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008BD4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008D7C);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008F50);
+s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_0000641C(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_0000641C(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009074);
+s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x584), 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x594), 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x5A4), 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_000064D0(a, (SuStateObj *)(obj + 0x5B4), 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
 
 u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2) {
     s32 temp_v1;
@@ -114,12 +158,69 @@ u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2) {
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024F40);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FE8);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000091E0);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009294);
+#if FW_VERSION == 150
+s32 func_0000641C(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    s32 r = func_0001137C((const char *) a, type, &tmp);
+    s32 n;
+    *out = 0;
+    if (r >= 0) {
+        return 1;
+    }
+    if (r == 0x80000202 || r == 0x80010002) {
+        n = func_000063D4(a, (SuStateObj *)(b), d);
+        *out = n;
+        return n < 1 ? 2 : 0;
+    }
+    return -1;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009364);
+#if FW_VERSION >= 150 && FW_VERSION < 250
+s32 func_000064D0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    u32 q = 0;
+    s32 r;
+    if (obj->unk00 != 0 && obj->unk08 != 0) {
+        if (func_0001137C((const char *) a, type, &tmp) < 0) {
+            *out = 0;
+        }
+    }
+    if (tmp != 0) {
+        q = (tmp + d - 1) / d;
+    }
+    r = func_000063D4(a, obj, d);
+    if (r == 0) {
+        return -1;
+    }
+    *out = r - q;
+    return 0;
+}
+
+s32 func_00006650(void *a, s32 *b, s32 c) {
+    s32 r = 0x80103008;
+    if (b) {
+        if (b[0] && b[1]) {
+            r = func_00015654((const char *) a, b, c);
+            if (r >= 0) {
+                goto zero;
+            }
+        } else {
+            r = 0x80103008;
+            if (b[3] == 0) {
+zero:
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093D0);
 

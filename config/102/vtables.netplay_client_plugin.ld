@@ -4,3 +4,4 @@ _ZN4VMap5FirstEv = func_000034B8;
 _ZN4VMap10InsertNodeERK8VMapPairPb = func_00003280;
 func_00002A14 = _ZN4VMapixERK4VStr;
 func_00002CC4 = _ZN15StrArr_00003E085ClearEv;
+func_00004C08 = _ZN15StrArr_00003E087DestroyEv;

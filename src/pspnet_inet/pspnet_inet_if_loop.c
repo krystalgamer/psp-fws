@@ -1240,7 +1240,7 @@ void func_00011D04(u8 *arg0, u8 *arg1) {
     }
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000119FC);
 #endif
 
@@ -1276,8 +1276,12 @@ static __inline void in_setmaxmtu_i(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 153
+#if FW_VERSION >= 151
+s32 func_000119FC(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *sin, s32 scrub)
+#else
 s32 func_00011DC8(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *sin, s32 scrub)
+#endif
 {
 	u32 i = sin->sin_addr.s_addr;
 	struct sockaddr_in oldaddr;
@@ -1365,7 +1369,11 @@ s32 func_00011DC8(struct ifnet *ifp, struct in_ifaddr *ia, struct sockaddr_in *s
 		struct in_addr addr;
 
 		addr.s_addr = INADDR_ALLHOSTS_GROUP;
+#if FW_VERSION >= 151
+		ia->ia_allhosts = func_00012108(&addr, ifp);
+#else
 		ia->ia_allhosts = in_addmulti(&addr, ifp);
+#endif
 	}
 	return (error);
 bad:

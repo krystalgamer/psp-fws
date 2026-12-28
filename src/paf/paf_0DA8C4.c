@@ -2104,7 +2104,91 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE73C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE780);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000DD220(void *, s32, s32);
+
+extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
+
+extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
+
+extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
+
+extern "C" void func_000DE91C(char *t, s32 ***c);
+
+#undef PHL_GR
+#undef PHL_GW
+
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+struct WAlloc_E019C { ~WAlloc_E019C() {} };
+struct WStr_E019C {
+    u16 *ptr;
+    u32 len;
+    WStr_E019C(const WAlloc_E019C & = WAlloc_E019C()) : ptr((u16 *)&D_001ABCF4), len(0) {}
+    ~WStr_E019C() { ((void (*)(void *))func_0000C450)(this); }
+    bool operator!=(const u16 *s) const {
+        bool eq = false;
+        if (*ptr == *s && sce_paf_private_wcscmp(ptr, s) == 0) {
+            eq = true;
+        }
+        return !eq;
+    }
+};
+
+struct Item_E019C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44();
+    virtual void vB4(WStr_E019C &, s32);
+    u8 pad4[0x10 - 4];
+    u32 flags10;
+};
+
+struct Obj_E019C {
+    u8 pad[0x370];
+    PafArr_DFB68<PafArr_DFB68<Item_E019C *> > arr370;
+    s32 Update();
+};
+
+extern const u16 D_0019A0CC[];
+
+extern "C" void func_000E16BC(s32 **arg0, s32 arg1, s32 *arg2);
+
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_000891FC(char *p);
+
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_0008923C(char *p);
+
+s32 Obj_DE7CC::OnEv(Ev_DE7CC *ev) {
+    this->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (ev->type4 == 0x11) {
+        u32 key = ev->key8;
+        switch (key & 0xFF) {
+        case 1:
+            if (this->f340 > 0.0f) func_000DFEEC(this, this->f340 - 12.0f);
+            break;
+        case 2:
+            if (this->f340 < this->f338 - this->f324) func_000DFEEC(this, this->f340 + 12.0f);
+            break;
+        case 0x1B:
+            if (((key >> 8) & 0x80) == 0) this->DoCallBack(0x80001, (paf::PhEvent *)ev);
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
 #endif
 
@@ -2250,11 +2334,22 @@ s32 Obj_DF8B0::SetData(void *arg1, u32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF8B0);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFB68);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_DFB68::SetCol(const vec4 &c) {
+    this->color = clamp4(c, 0.0f, 1.0f);
+    if (this->b330 != 0) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                this->arr370[i][j]->v50(c);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFB68);
+
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);
 #endif
 
@@ -2307,21 +2402,56 @@ s32 Obj_86428::SetVal(float val) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
+s32 Info_DFEEC::Method(float y) {
+    if (this->flag330 == 0) return -1;
+    if (y < 6.0f) {
+        y = 0.0f;
+    } else if (this->f338 - this->f324 - 6.0f < y) {
+        y = this->f338 - this->f324;
+    }
+    this->f348 = y;
+    this->f340 = y;
+    this->flag332 = 1;
+    this->f344 = this->f33C;
+    scePaf_DDA68BE8(this, 0x1000009, 200.0f, 0.0f, 0, (void *)Info_E1188::Method, 0);
+    if (this->bar35C != 0) {
+        func_000EF900(this->bar35C, y, 200.0f, 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
+
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
+#endif
 
+#if FW_VERSION == 150
+s32 Obj_E019C::Update() {
+    for (u32 i = 0; i < this->arr370.size(); i++) {
+        for (u32 j = 0; j < this->arr370[i].size(); j++) {
+            WStr_E019C ws;
+            this->arr370[i][j]->vB4(ws, 0);
+            if (ws != D_0019A0CC && ((this->arr370[i][j]->flags10 >> 12) & 1)) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E019C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0650);
@@ -2338,9 +2468,45 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DA514);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086BC8);
+void Obj_86BC8::ShowItem(s32 idx) {
+    u32 row = this->items[idx].row;
+    u32 id = this->items[idx].id;
+    if (this->b332 != 0) {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
+                scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_000873CC, &this->items[idx]);
+            }
+        }
+    } else {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
+                this->vecs[row][i]->KillTimerCB(id + 0x1000009);
+                vec4 one(1.0f, 1.0f, 1.0f, 1.0f);
+                func_0008A8A8(this->vecs[row][i], id, (s32)&one);
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086DC0);
+void Obj_86BC8::HideItem(s32 idx) {
+    u32 row = this->items[idx].row;
+    u32 id = this->items[idx].id;
+    if (this->b332 != 0) {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
+                scePaf_DDA68BE8(this->vecs[row][i], id + 0x1000009, 100.0f, 0.0f, 0, (void *)func_00087408, &this->items[idx]);
+            }
+        }
+    } else {
+        for (u32 i = 0; i < this->vecs[row].size(); i++) {
+            if (id < (u32)func_0008A898((struct PafWidgetLayout *)this->vecs[row][i])) {
+                this->vecs[row][i]->KillTimerCB(id + 0x1000009);
+                vec4 color(1.0f, 1.0f, 1.0f, 0.0f);
+                func_0008A8A8(this->vecs[row][i], id, (s32)&color);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086FB8);
 #endif
@@ -2355,7 +2521,60 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0B68);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0D9C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_86BC8::UpdateVisible() {
+    float lo = this->f33C - 0.1f;
+    float hi = this->f33C + this->f324 + 0.1f;
+    if (lo < this->items[this->first].y) {
+        for (s32 i = this->first - 1; i >= 0; i--) {
+            if (!(lo < this->items[i].y)) {
+                this->first = i + 1;
+                break;
+            }
+            this->ShowItem(i);
+            if (i == 0) {
+                this->first = 0;
+            }
+        }
+    } else if (this->items[this->first].y <= lo) {
+        for (s32 i = this->first; i < (s32)this->items.size(); i++) {
+            if (!(this->items[i].y <= lo)) {
+                this->first = i;
+                break;
+            }
+            this->HideItem(i);
+            if (i == (s32)this->items.size() - 1) {
+                this->first = i;
+            }
+        }
+    }
+    if (hi <= this->items[this->last].y) {
+        for (s32 i = this->last; i >= 0; i--) {
+            if (!(hi <= this->items[i].y)) {
+                this->last = i;
+                break;
+            }
+            this->HideItem(i);
+            if (i == 0) {
+                this->last = 0;
+            }
+        }
+    } else if (this->items[this->last].y < hi) {
+        for (s32 i = this->last + 1; i < (s32)this->items.size(); i++) {
+            if (!(this->items[i].y < hi)) {
+                this->last = i - 1;
+                break;
+            }
+            this->ShowItem(i);
+            if (i == (s32)this->items.size() - 1) {
+                this->last = i;
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
 #endif
 
@@ -2989,9 +3208,42 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E23A0);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E23F8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088CB4);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Info_88CB4::Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
+    if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return;
+    paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->KillTimerCB(0x1000002);
+    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
+    *((u8 *)w2 + 0x1FE) = 1;
+    *((u8 *)w2 + 0x1FF) = 1;
+    w2->UpdateCameras();
+    self->DoCallBack(0x20001, ev);
+}
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088CB4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00088DAC(void *a0, paf::PhEvent *ev, Obj_88DAC *obj) {
+    if (((s32 (*)(void *))func_000E2B10)(obj) == 0) {
+        W_88DAC *w = obj->w388;
+        w->b1FE = 0;
+        w->b1FF = 0;
+        ((paf::PhWidget *)w)->UpdateCameras();
+        vec4 v;
+        v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 0.0f;
+        W_88DAC *w2 = obj->w388;
+        ((void (*)(W_88DAC *, s32, float, s32, const vec4 &, float))w2->vt[0xC4 / 4])(w2, 0x1000002, 100.0f, 0, v, v.w);
+        ((paf::PhHandler *)obj)->DoCallBack(0x20002, ev);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00088DAC);
 #endif
 

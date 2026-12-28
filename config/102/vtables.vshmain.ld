@@ -27,3 +27,4 @@ sceVshCommonUtil_C403411C = vshRegSysconfInitRegistry;
 func_00011044 = _ZN3paf10MiconRCPtrI11Mp_000094E4EaSEPS1_;
 func_000110A0 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_ = func_0001D944;
+func_00000974 = func_00010208;
