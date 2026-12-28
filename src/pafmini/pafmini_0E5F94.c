@@ -205,7 +205,18 @@ int func_000F89D0(unsigned int ch, void *data, int size, int flags)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6214);
+int func_000F9230(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left >= 128)
+		return 0x8044000A;
+	if (right >= 128)
+		return 0x8044000A;
+	D_00106A98[ch].vol_l = (int)(left << 12) / 127;
+	D_00106A98[ch].vol_r = (int)(right << 12) / 127;
+	return 0;
+}
 
 int func_000E62B4(unsigned int ch, int *left, int *right)
 {

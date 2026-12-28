@@ -10413,9 +10413,66 @@ extern "C" float func_00051794(O_51794 *p, s32 mode) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051794);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000517D8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y);
 
+extern "C" void func_000517D8(void *o, s32 f);
+
+extern "C" float func_00051A70(void *, float, float);
+extern "C" float func_00051AA8(void *, float, float);
+extern "C" float func_00051AE8(void *, float, float);
+extern "C" float func_00051B20(void *, float, float);
+extern "C" float func_00051B94(char *, float, float);
+
+extern "C" float func_00051A70(void *, float x, float);
+
+extern "C" float func_00051AA8(void *, float x, float);
+
+extern "C" float func_00051AE8(void *, float x, float);
+
+extern "C" float func_00051B20(void *, float x, float);
+
+extern "C" float func_00051B94(char *t, float a, float b);
+#endif
+
+#if FW_VERSION == 151
+extern "C" extern const u32 D_000F0768[1] = {0x3F800000};
+extern "C" void func_000517D8(void *o, s32 f) {
+#if FW_VERSION == 100
+    if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F0768));
+#else
+    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F0768));
+#endif
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern const u32 D_000F24E8[1] = {0x3F800000};
+extern "C" void func_000517D8(void *o, s32 f) {
+#if FW_VERSION == 100
+    if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F24E8));
+#else
+    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F24E8));
+#endif
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern const u32 D_000F2528[1] = {0x3F800000};
+extern "C" void func_000517D8(void *o, s32 f) {
+#if FW_VERSION == 100
+    if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F2528));
+#else
+    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F2528));
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000517D8);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7EDC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7EE0);
