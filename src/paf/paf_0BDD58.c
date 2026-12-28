@@ -505,13 +505,25 @@ int paf::PhSRender::SetupTexture(void **o, float *v) {
     sceGuDisable(9);
     return 0;
 }
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
+int paf::PhSRender::SetupTexture(const paf::SurfaceRCPtr<paf::Surface> &o, const vec4 &v) const {
+    func_00069608();
+    if (o.ptr) {
+        if (((s32(*)(void *,float,float,float,float))func_0011D2A8)(o.ptr, v.x, v.y, v.z, v.w) == 0) {
+            ((void(*)(s32))sceGuEnable)(9);
+            return 1;
+        }
+    }
+    sceGuDisable(9);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C182C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #endif
 
@@ -722,6 +734,75 @@ int paf::PhSPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
     sceGumPopMatrix();
     return 0;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern const u8 D_00125B48[][0x1C0];
+extern const u8 D_00125AC8[][0x1C0];
+#define PRIM_BEZ_TBL D_00125B48
+#define PRIM_ARR_TBL D_00125AC8
+#elif FW_VERSION == 151
+extern const u8 D_00123CC8[][0x1C0];
+extern const u8 D_00123C48[][0x1C0];
+#define PRIM_BEZ_TBL D_00123CC8
+#define PRIM_ARR_TBL D_00123C48
+#elif FW_VERSION == 152
+extern const u8 D_00126568[][0x1C0];
+extern const u8 D_001264E8[][0x1C0];
+#define PRIM_BEZ_TBL D_00126568
+#define PRIM_ARR_TBL D_001264E8
+#endif
+extern "C" {
+void func_00109490(s32, s32);
+void func_001094C8(s32);
+}
+vec4 operator*(const vec4 &, const vec4 &);
+vec4 &operator*=(vec4 &, float);
+
+int paf::PhSPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
+    if (!this->visible) {
+skip:
+        if ((*(const u32 *)((const u8 *)w + 0x204) & 7) != 0) {
+            *(u32 *)((u8 *)this + 4) |= 0x0205C000;
+        }
+        return 1;
+    }
+    vec4 col;
+    col = inCol * this->color;
+    col.w *= this->alpha;
+    if (col.w < 0.03f) {
+        goto skip;
+    }
+    u16 mode = this->render->f8;
+    if (mode == 3 || mode == 9) {
+        col *= col.w;
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    sceGuColor(abgr);
+    this->render->SetupTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)&this->tex, this->uv);
+    sceGumPushMatrix();
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    if (tex != 0 && tex->width > 0x80) {
+        s32 u, v;
+        if (this->unkB0 == 0 || this->unkB0 == 2) {
+            u = (tex->width + 0x7F) >> 7;
+            v = 1;
+        } else {
+            u = 1;
+            v = (tex->width + 0x7F) >> 7;
+        }
+        func_00109490(u, v);
+        func_001094C8(4);
+        sceGumDrawBezier(0x183, 4, 4, 0, PRIM_BEZ_TBL[this->unkB0]);
+    } else {
+        sceGumDrawArray(4, 0x1E3, 4, 0, PRIM_ARR_TBL[this->unkB0]);
+    }
+    sceGumPopMatrix();
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4);
 #endif
@@ -760,6 +841,50 @@ int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 
     abgr |= ((s32)(col.w * 255.0f) << 24);
     func_0011C16C(abgr);
     if (((s32 (*)(void *, void *))func_000C1A2C)(this->render, &this->tex) == 0) {
+        return -1;
+    }
+    sceGumPushMatrix();
+    (*(void (**)(paf::PhSPrim *, const paf::PhWidget *))(this->unk0 + 0x2C))(this, w);
+    float mat[16];
+    sceGumStoreMatrix(mat);
+    vec4 pt(-0.5f, 0.5f, 0.0f, 1.0f);
+    vec4 out;
+    func_001199AC(&out, mat, &pt);
+    pt = out;
+    paf::Surface *tex = (paf::Surface *)this->tex;
+    float tw = (float)tex->width;
+    float th = (float)tex->height;
+    s32 u0 = (s32)(tw * this->uv.x);
+    s32 v0 = (s32)(th * this->uv.y);
+    sceGuSpriteMode((s32)(tw * this->uv.z), (s32)(th * this->uv.w), (s32)this->size.x, (s32)this->size.y);
+    sceGuDrawSprite((s32)pt.x + scrW / 2, (s32)(-pt.y) + scrH / 2, (s32)pt.z, u0, v0, 0, 0);
+    sceGumPopMatrix();
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+int paf::PhSPrim::Sprite(const paf::PhWidget *w, int scrW, int scrH, const vec4 &inCol) {
+    if (!this->visible) {
+skip:
+        if ((*(const u32 *)((const u8 *)w + 0x204) & 7) != 0) {
+            *(u32 *)((u8 *)this + 4) |= 0x0205C000;
+        }
+        return 1;
+    }
+    vec4 col;
+    col = inCol * this->color;
+    col.w *= this->alpha;
+    if (col.w < 0.03f) {
+        goto skip;
+    }
+    u32 abgr = (s32)(col.x * 255.0f);
+    abgr |= ((s32)(col.y * 255.0f) << 8);
+    abgr |= ((s32)(col.z * 255.0f) << 16);
+    abgr |= ((s32)(col.w * 255.0f) << 24);
+    sceGuColor(abgr);
+    if (((s32 (*)(void *, void *))func_000C1A2C)(this->render, &this->tex) == 0) {
+        if ((*(const u32 *)((const u8 *)w + 0x204) & 7) != 0) {
+            *(u32 *)((u8 *)this + 4) |= 0x0205C000;
+        }
         return -1;
     }
     sceGumPushMatrix();
