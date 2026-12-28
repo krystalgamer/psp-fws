@@ -738,7 +738,7 @@ void PhNumSpin100::SetColor(const vec4 &col) {
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_0009156C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 struct Str_91600 {
     u16 *ptr;
     u32 len;
@@ -771,7 +771,19 @@ struct AppearDigit_91600 {
         owned = (st == 0);
     }
 };
+#if FW_VERSION == 100
 extern "C" const u16 *D_00138A68[10];
+#define NUMSPIN_DIGITS D_00138A68
+#elif FW_VERSION == 150
+extern "C" const u16 *D_001263D8[10];
+#define NUMSPIN_DIGITS D_001263D8
+#elif FW_VERSION == 151
+extern "C" const u16 *D_00124558[10];
+#define NUMSPIN_DIGITS D_00124558
+#elif FW_VERSION == 152
+extern "C" const u16 *D_00126DF8[10];
+#define NUMSPIN_DIGITS D_00126DF8
+#endif
 extern "C" int func_000F1840(paf::PhNumSpin *, int, int, bool);
 extern "C" void func_000F18E8(paf::PhNumSpin *);
 
@@ -810,9 +822,14 @@ int paf::PhNumSpin::Create(int minValue, int maxValue, bool c, int digits, PhSTe
         this->shown[i] = 0;
     }
     this->unk354 = (float)(digits - 1) * 11.0f;
+#if FW_VERSION == 100
     this->unk676 = 0;
+#endif
     if (texts == 0) {
         this->ownDigitTexts = true;
+#if FW_VERSION >= 150
+        this->unk675 = true;
+#endif
     }
     if (this->unk320.x == 0.0f) {
         this->text->vfunc74(0x12, vec4(this->unk354 + 44.0f, 0.0f, 0.0f, 1.0f));
@@ -825,7 +842,7 @@ int paf::PhNumSpin::Create(int minValue, int maxValue, bool c, int digits, PhSTe
         this->digitTexts[i]->SetStyle(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
         this->digitTexts[i]->SetStyle(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
         this->digitTexts[i]->SetColor(0, this->color);
-        Str_91600 str(D_00138A68[i]);
+        Str_91600 str(NUMSPIN_DIGITS[i]);
         this->digitTexts[i]->SetText(&str);
     }
     for (int j = 0; j < 2; j++) {

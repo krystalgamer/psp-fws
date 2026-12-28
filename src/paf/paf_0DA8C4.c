@@ -1405,13 +1405,590 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE328);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_DECLS
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_DECLS
+extern "C" s32 func_000DD220(void *, s32, s32);
+struct W_DDEDC {
+    void **vt;
+};
+struct Obj_DDEDC {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338[8];
+    s32 unk358;
+    u8 pad35C[0x80];
+    W_DDEDC *unk3DC[6];
+    W_DDEDC *unk3F4;
+};
 
-#define PAF_INC_FN_14
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_14
+struct Info_DDEDC { s32 Method(s32 dir); };
+struct W_DDFC8 {
+    void **vt;
+    u8 pad[0x340];
+    s32 unk344;
+};
+struct Obj_DDFC8 : public paf::PhWidget {
+    s32 unk330;
+    void *unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x1C];
+    u16 unk37C;
+    u8 unk37E;
+    u8 unk37F;
+    u8 unk380;
+    u8 unk381;
+    u8 unk382;
+    u8 pad383[0x45];
+    W_DDFC8 *unk3C8;
+    u8 pad3CC[0x10];
+    W_DDFC8 *unk3DC[6];
+    W_DDFC8 *unk3F4;
+
+    s32 Method(s32 mode);
+};
+
+struct Info_DDFC8 { s32 Method(s32 mode); };
+struct Spin_DE1C0 {
+    u8 pad[0x344];
+    s32 unk344;
+};
+struct Obj_DE1C0 {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x7C];
+    Spin_DE1C0 *unk3DC;
+    Spin_DE1C0 *unk3E0;
+    paf::PhSpin *unk3E4;
+    paf::PhSpin *unk3E8;
+};
+
+struct Info_DE1C0 { s32 Method(s32 arg1); };
+extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
+extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
+extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
+struct Alloc_DE558_1 { ~Alloc_DE558_1() {} };
+struct Alloc_DE558_2 { ~Alloc_DE558_2() {} };
+struct W_DE558 {
+    void *vt;
+    u8 pad4[0x10];
+    u32 f14;
+    u8 pad18[0x318];
+    u8 f330;
+    u8 f331;
+    u8 f332;
+    u8 pad333;
+    float f334;
+    s32 f338;
+    s32 f33C;
+    s32 f340;
+    s32 f344;
+    s32 f348;
+    s32 f34C;
+    s32 f350;
+    s32 f354;
+    void *f358;
+    s32 f35C;
+    u8 f360[0x10];
+    u8 f370[0x10];
+};
+extern "C" s32 func_000DFEEC(void *, float);
+struct Ev_DE7CC {
+    s32 f0;
+    u16 type4;
+    u16 pad6;
+    u32 key8;
+};
+struct Obj_DE7CC : public paf::PhHandler {
+    u8 pad_o[0x324 - sizeof(paf::PhHandler)];
+    float f324;
+    u8 pad328[0x10];
+    float f338;
+    float f33C;
+    float f340;
+    s32 OnEv(Ev_DE7CC *ev);
+};
+extern "C" void func_000DE91C(char *t, s32 ***c);
+struct W_850D8 : public paf::PhWidget {
+};
+
+template<typename T>
+struct Vec_850D8 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 unk;
+    T &operator[](u32 i) { return data[i]; }
+    T &back() { return (data + count)[-1]; }
+    u32 size() const { return count; }
+};
+
+struct Item_850D8 {
+    u32 f0;
+    u32 f4;
+    float y;
+};
+
+struct Obj_850D8 : public paf::PhWidget {
+    u8 pad_w[0x331 - sizeof(paf::PhWidget)];
+    bool b331;
+    bool b332;
+    u8 pad333;
+    float f334;
+    float f338;
+    u8 pad33C[0x34C - 0x33C];
+    s32 first;
+    s32 last;
+    u8 pad354[0x360 - 0x354];
+    Vec_850D8<Item_850D8> items;
+    Vec_850D8<Vec_850D8<W_850D8 *> > arr370;
+    void Update();
+};
+
+struct V_1628;
+struct E_1628;
+extern "C" s32 func_000E019C(Obj_850D8 *);
+extern "C" void func_000E15D4(s32 *);
+extern "C" float func_0008A8E8(struct PafWidgetLayout *);
+extern "C" void func_000E1628(V_1628 *, E_1628 *);
+extern "C" void func_000E0E78(void *);
+extern "C" void func_000E10F8(void *);
+struct ObjDEDC4 : public paf::PhWidget {
+    u8 pad[0x331 - sizeof(paf::PhWidget)];
+    bool flag331;
+    u8 pad332[2];
+    float val334;
+    s32 SetFloat(s32 id, float val);
+};
+/* PhList overrides of the widget style setters: apply to one item, one item
+   per group (ids 100..199) or every item (id 1) of the group array at +0x370 */
+struct PhListGrpWrap_DEEF0 {
+    PhListGroup *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    inline u32 size() const { return (u32) count; }
+};
+
+struct InfoList_370 : public paf::PhWidget {
+    u8 pad330[0x40];
+    PafArray<PhListGroup> groups;
+};
+#define PHL_GR (this->groups)
+#define PHL_GW (*(PhListGrpWrap_DEEF0 *) &this->groups)
+
+struct Info_DEEF0 : public InfoList_370 { s32 Method(s32 id, s32 val, bool b); };
+struct Info_DF0E8 : public InfoList_370 { s32 Method(s32 id, s32 val, s32 b); };
+struct Info_DF2E0 : public InfoList_370 { s32 Method(s32 id, s32 val, float b); };
+struct Info_DF4D4 : public InfoList_370 { s32 Method(s32 id, s32 val, void *b); };
+struct Info_DF6CC : public InfoList_370 { s32 Method(s32 *val, s32 id); };
+#undef PHL_GR
+#undef PHL_GW
+struct W_DF8B0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33();
+    virtual void v88(s32, bool *);
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
+    virtual void v43();
+    virtual s32 vB0(void *, s32);
+};
+
+template<class T>
+struct PafArr_DF8B0 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    inline u32 size() const { return count; }
+    inline T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_DF8B0 {
+    u8 pad[0x331];
+    u8 b331;
+    u8 pad2[0x370 - 0x332];
+    PafArr_DF8B0<PafArr_DF8B0<W_DF8B0 *> > arr370;
+    s32 SetData(void *arg1, u32 arg2);
+};
+struct W_DFB68 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v50(const vec4 &);
+};
+
+template<class T>
+struct PafArr_DFB68 {
+    T *data;
+    u32 count;
+    u32 cap;
+    u32 pad;
+    inline u32 size() const { return count; }
+    inline T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_DFB68 {
+    u8 pad[0x210];
+    vec4 color;
+    u8 pad2[0x330 - 0x220];
+    u8 b330;
+    u8 pad3[0x370 - 0x331];
+    PafArr_DFB68<PafArr_DFB68<W_DFB68 *> > arr370;
+    void SetCol(const vec4 &c);
+};
+
+extern vec4 clamp4(const vec4 &, float, float);
+struct Child_86270 {
+    virtual s32 IsType(const char *);
+};
+
+struct ChildIt_86270 {
+    Child_86270 **p;
+    ChildIt_86270(Child_86270 **p_) : p(p_) {}
+    ChildIt_86270(const ChildIt_86270 &o) : p(o.p) {}
+    ChildIt_86270 operator++(int) { ChildIt_86270 tmp(*this); p++; return tmp; }
+    bool operator<(const ChildIt_86270 &o) const { return p < o.p; }
+    Child_86270 *operator*() const { return *p; }
+};
+
+struct ChildVec_86270 {
+    Child_86270 **data;
+    u32 count;
+    ChildIt_86270 begin() { return ChildIt_86270(data); }
+    ChildIt_86270 end() { return ChildIt_86270(data + count); }
+};
+
+struct Layout_86FB8 {
+    u8 pad0[0x1D8];
+    ChildVec_86270 children;
+    u8 pad1E0[0x324 - 0x1E0];
+    float f324;
+    u8 pad328[8];
+    u8 b330;
+    u8 pad331[0x33C - 0x331];
+    float f33C;
+    float f340;
+    u8 pad344[0x354 - 0x344];
+    u32 flags;
+    paf::PhWidget *w358;
+    Child_86270 *scroll;
+    s32 SetRows(s32 count, float h);
+};
+
+extern "C" void func_000E10F8(void *);
+extern "C" void func_000E0E78(void *);
+struct Obj_86428 : public paf::PhHandler {
+    u8 pad18[0x324 - sizeof(paf::PhHandler)];
+    float page;
+    u8 pad328[8];
+    u8 enabled;
+    u8 pad331;
+    u8 unk332;
+    u8 pad333[5];
+    float maxVal;
+    float cur;
+    float target;
+    u8 pad344[0x35C - 0x344];
+    void *unk35C;
+    s32 SetVal(float val);
+};
+extern "C" void func_000EF900(void *, float, float, s32);
+struct Obj_DFEEC {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[8];
+    u8 flag330;
+    u8 pad331;
+    u8 flag332;
+    u8 pad333;
+    s32 pad334;
+    float f338;
+    float f33C;
+    float f340;
+    float f344;
+    float f348;
+    u8 pad34C[0x10];
+    void *bar35C;
+};
+struct Info_E1188 { static void Method(char *self, char *p); };
+struct Info_DFEEC : Obj_DFEEC { s32 Method(float y); };
+struct V_1770;
+struct E_1770;
+struct V4_E14;
+extern "C" {
+void func_000E16BC(s32 **, s32, s32 *);
+void func_000E1770(V_1770 *, E_1770 *);
+}
+
+struct PhLabelText_E0308 : public paf::PhWidget {
+    void SetColor(const vec4 &c) { vfunc50(c); KillTimerCB(0x01000002); }
+    void SetAlpha(s32 a, float f) { vfunc54(f, (bool)a); KillTimerCB(0x01000003); }
+};
+
+struct RowAlloc_E0308 { ~RowAlloc_E0308() {} };
+struct RowVec_E0308 : PafPtrArray {
+    u32 cap;
+    u32 unk;
+    RowVec_E0308(u32 n, PhLabelText_E0308 * const &val, const RowAlloc_E0308 &a = RowAlloc_E0308()) {
+        ((void (*)(void *, u32, const void *, const void *))func_000E16BC)(this, n, &val, &a);
+    }
+    ~RowVec_E0308() {
+        func_000E1730(this);
+    }
+    PhLabelText_E0308 *&operator[](u32 i) { return ((PhLabelText_E0308 **)data)[i]; }
+};
+
+struct Obj_E0308 {
+    u8 pad[0x208];
+    float f208;
+    u32 pad20C;
+    vec4 color210;
+    u8 pad220[0x358 - 0x220];
+    paf::PhWidget *w358;
+    u8 pad35C[0x370 - 0x35C];
+    u8 arr370[0x10];
+};
+
+extern V4_E14 D_00139820[2];
+extern V4_E14 D_00139840[2];
+extern s32 D_0019A0D0[];
+extern s32 D_0019A0D8[];
+extern bool D_0019A0E0[];
+extern s32 D_0019A0E4[];
+
+struct Info_E0308 : Obj_E0308 { void Method(s32 count); };
+extern "C" void func_000E17F0(void *, void *);
+struct Row_E0650 : PafPtrArray {
+    s32 pad8, padC;
+    Row_E0650(Row_E0650 &o) { func_000E17F0(this, &o); }
+    ~Row_E0650() { func_000E1730(this); }
+    paf::PhWidget **begin() { return (paf::PhWidget **)data; }
+    paf::PhWidget *&operator[](u32 j) { return *(begin() + j); }
+};
+struct Rows_E0650 : Unk_func_000E1880_0 {
+    s32 padC;
+    u32 size() const { return unk4; }
+    Row_E0650 &back() { return ((Row_E0650 *)unk0)[size() - 1]; }
+    void pop_back() { func_000E1880(this); }
+};
+struct Item_E0650 { u32 idx; s32 b, c; };
+struct Items_E0650 : Unk_func_000E18EC_0 {
+    s32 padC;
+    u32 size() const { return unk4; }
+    Item_E0650 &back() { return ((Item_E0650 *)unk0)[size() - 1]; }
+    void pop_back() { func_000E18EC(this); }
+};
+struct Obj_E0650 {
+    u8 pad0[0x360];
+    Items_E0650 items;
+    Rows_E0650 rows;
+};
+struct Info_E0650 : Obj_E0650 { void Method(int count); };
+struct Item_86BC8 {
+    s32 row;
+    u32 id;
+    float y;
+};
+
+template<typename T>
+struct Vec_86BC8 {
+    T *data;
+    u32 count;
+    s32 unk8;
+    s32 unkC;
+    u32 size() const { return count; }
+    T &operator[](u32 i) { return data[i]; }
+};
+
+struct Obj_86BC8 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x332 - 0x328];
+    u8 b332;
+    u8 pad333[0x33C - 0x333];
+    float f33C;
+    u8 pad340[0x34C - 0x340];
+    s32 first;
+    s32 last;
+    u8 pad354[0x360 - 0x354];
+    Vec_86BC8<Item_86BC8> items;
+    Vec_86BC8<Vec_86BC8<paf::PhHandler *> > vecs;
+    void ShowItem(s32 idx);
+    void HideItem(s32 idx);
+    void UpdateVisible();
+};
+
+extern "C" void func_000873CC(void *, float *, void *, s32 *);
+extern "C" void func_00087408(void *, float *, void *, s32 *);
+template<typename T>
+struct Vec_E0E78 {
+    T *data;
+    s32 count;
+    s32 cap;
+    s32 unk;
+    T &operator[](s32 i) { return data[i]; }
+    s32 size() const { return count; }
+};
+
+struct Item_E0E78 {
+    u32 f0;
+    u32 f4;
+    float y;
+};
+extern "C" void func_00093450(void *, float);
+extern "C" void func_00093514(void *, float);
+
+struct ScrollHost_E10F8 {
+    u8 pad0[0x324];
+    float f324;
+    u8 pad328[0x338 - 0x328];
+    float f338;
+    u32 unk33C;
+    float f340;
+    u8 pad344[0x35C - 0x344];
+    paf::PhWidget *scroll;
+    void Update();
+};
+struct V4_E14 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_E14 D_00139820[2];
+extern V4_E14 D_00139840[2];
+}
+struct PafVec {
+    char *data;
+    s32 cnt;
+};
+struct E_1628 { int a[3]; };
+struct V_1628 { E_1628 *d; int n; int cap; };
+extern "C" void func_000E1628(V_1628 *v, E_1628 *x);
+extern "C" void func_000E16BC(s32 **arg0, s32 arg1, s32 *arg2);
+struct E_1770 { int a[4]; };
+struct V_1770 { E_1770 *d; int n; int cap; };
+extern "C" void func_000E17F0(void *, void *);
+extern "C" void func_000E1770(V_1770 *v, E_1770 *x);
+struct PushArr { s32 *data; s32 count; s32 capacity; 
+    void Fn_000E17F0(const PushArr *o);
+};
+extern "C" {
+extern char D_0019A2B0[];
+extern M2C_UNK D_0016EE58;
+s32 func_00087DA4(void *);
+}
+struct SRender_E1B4C {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline SRender_E1B4C() {
+        f4 = 1;
+        f8 = 1;
+        fC = 0x01110140;
+        f10 = 0;
+        vt = &D_0016EE58;
+    }
+};
+struct Obj_E1B4C {
+    void *vt;
+    u8 pad4[0x10];
+    u32 f14;
+    u8 pad18[0x318];
+    s32 f330;
+    s32 f334;
+    u8 pad338[0x10];
+    SRender_E1B4C sr;
+};
+class Class_0019A2B0 : public paf::PhWidget {
+public:
+    s32 f330;
+    s32 f334;
+    u8 pad338[0x10];
+    SRender_E1B4C sr;
+    s32 unk35C[10];
+    s32 unk384;
+    Class_0019A2B0(paf::PhWidget *parent);
+    virtual ~Class_0019A2B0();
+};
+struct Info_88710 : public paf::PhWidget {
+    u8 pad330[0x58];
+    paf::PhWidget *child388;
+    u8 pad38C[4];
+    paf::PhWidget *children390[4];
+    int Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id);
+};
+struct V4_890E8;
+extern "C" {
+extern V4_890E8 D_00139890;
+}
+struct Obj_8887C {
+    u8 pad0[0x334];
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+struct Info_8887C { s32 Method(s32 dir); };
+struct V4_890E8;
+extern "C" {
+extern V4_890E8 D_00139860;
+extern V4_890E8 D_00139880;
+extern V4_890E8 D_00139890;
+}
+struct Obj_E2B1C {
+    u8 pad0[0x330];
+    s32 mode330;
+    s32 cur334;
+    u8 pad338[0x50];
+    paf::PhWidget *w388;
+    paf::PhWidget *w38C;
+    paf::PhWidget *fields[4];
+};
+struct Info_E2B1C { s32 Method(s32 mode); };
+struct Info_88CB4 { static void Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self); };
+struct W_88DAC {
+    void **vt;
+    u8 pad[0x1FA];
+    u8 b1FE;
+    u8 b1FF;
+};
+struct Obj_88DAC {
+    u8 pad[0x388];
+    W_88DAC *w388;
+};
+struct V4_890E8 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+extern "C" {
+extern V4_890E8 D_00139860;
+extern V4_890E8 D_00139870;
+extern V4_890E8 D_00139880;
+extern V4_890E8 D_00139890;
+extern const float D_0019A2A0;
+}
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_000891FC(char *p);
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_0008923C(char *p);
+void func_000DE398(s32 a, s32 b, Info_DDEDC *c) { c->Method(0); }
 #endif
 
 #if FW_VERSION >= 200
@@ -1419,9 +1996,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE398);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_16
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_16
+void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c) { c->Method(1); }
 #endif
 
 #if FW_VERSION >= 200
@@ -1443,9 +2018,11 @@ void func_000DE418(s32 arg0, struct PafEventRaw *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_21
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_21
+void func_000DE438(s32, s32, s32, paf::PhHandler *h) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *e = new (buf) paf::PhEvent(0x200, 0x100000, 0, 0, 0, 0, 0);
+    h->DoCallBack(0x80003, e);
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1532,9 +2109,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_41
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_41
+extern "C" void func_000DE91C(char *t, s32 ***c) {
+    s32 ty = (s32)paf::PhScroll::WidgetType();
+    if (((s32 (*)(void *, s32))(**c))(c, ty)) {
+        *(s32 *)(t + 0x35C) = 0;
+    }
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1575,9 +2156,16 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DED5C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_46
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_46
+s32 ObjDEDC4::SetFloat(s32 id, float val) {
+    if (id == 0x30) {
+        if (val > 0.0f) {
+            this->val334 = val;
+            this->flag331 = true;
+        }
+        return 0;
+    }
+    return this->paf::PhWidget::SetStyle(id, val);
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1613,9 +2201,49 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF6CC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_59
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_59
+s32 Obj_DF8B0::SetData(void *arg1, u32 arg2) {
+    s32 lo = arg2 & 0xFFFF;
+    s32 hi = arg2 >> 16;
+    s32 ret = 0;
+    if (lo >= 200) {
+        s32 col = lo - 200;
+        if (hi < (s32)this->arr370.size() && col < (s32)this->arr370[hi].size()) {
+            bool flag;
+            this->arr370[hi][col]->v88(0x21, &flag);
+            if (flag) {
+                this->b331 = 1;
+            }
+            return this->arr370[hi][col]->vB0(arg1, 0);
+        }
+    } else if (lo >= 100) {
+        s32 col = lo - 100;
+        if (hi < (s32)this->arr370.size() && col < (s32)this->arr370[hi].size()) {
+            for (u32 i = 0; i < this->arr370.size(); i++) {
+                bool flag;
+                this->arr370[i][col]->v88(0x21, &flag);
+                if (flag) {
+                    this->b331 = 1;
+                }
+                ret |= this->arr370[i][col]->vB0(arg1, 0);
+            }
+            return ret;
+        }
+    }
+    if (lo == 1) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                bool flag;
+                this->arr370[i][j]->v88(0x21, &flag);
+                if (flag) {
+                    this->b331 = 1;
+                }
+                ret |= this->arr370[i][j]->vB0(arg1, 0);
+            }
+        }
+        return ret;
+    }
+    return ((s32 (*)(void *, void *, u32))scePaf_DB230BE1)(this, arg1, arg2);
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1660,9 +2288,25 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList10SetItemNumEi);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_66
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_66
+s32 Obj_86428::SetVal(float val) {
+    if (!this->enabled) return -1;
+    if (val < 0.0f) {
+        val = 0.0f;
+    } else {
+        float lim = this->maxVal - this->page;
+        if (lim < val) val = lim;
+    }
+    KillTimerCB(0x1000009);
+    this->unk332 = 0;
+    this->cur = val;
+    this->target = val;
+    ((void (*)(void *))func_00086FB8)(this);
+    func_000E0E78(this);
+    if (this->unk35C != 0) {
+        ((void (*)(void *, float))func_000935D8)(this->unk35C, val);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -1716,9 +2360,25 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_82
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_82
+void ScrollHost_E10F8::Update() {
+    if (this->scroll == 0) {
+        return;
+    }
+    if (this->f324 < this->f338) {
+        func_00093450(this->scroll, this->f338);
+        func_00093514(this->scroll, this->f324);
+        ((s32 (*)(int, float))func_000935D8)((int)this->scroll, this->f340);
+        paf::PhWidget *sc = this->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 1;
+        *(u8 *)((char *)sc + 0x1FF) = 1;
+        sc->UpdateCameras();
+    } else {
+        paf::PhWidget *sc = this->scroll;
+        *(u8 *)((char *)sc + 0x1FE) = 0;
+        *(u8 *)((char *)sc + 0x1FF) = 0;
+        sc->UpdateCameras();
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1772,9 +2432,23 @@ void func_00087550(VecHeader *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_97
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_97
+s32 func_000E1520(PafVec *v) {
+    char *d = v->data;
+    if (d) {
+        s32 i = v->cnt - 1;
+        if (i >= 0) {
+            for (;;) {
+                func_000E1730((PafPtrArray *)(d + i * 16));
+                if (--i < 0) {
+                    d = v->data;
+                    break;
+                }
+                d = v->data;
+            }
+        }
+        sce_paf_private_free2(d);
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1792,9 +2466,20 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1594);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_98
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_98
+extern "C" void func_000E15D4(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        sce_paf_private_free2(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1802,9 +2487,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E15D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_100
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_100
+extern "C" void func_000E1628(V_1628 *v, E_1628 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000E1930((V_1628 *)v, v->cap + 10);
+    E_1628 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1812,9 +2500,23 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1628);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_102
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_102
+void func_000E16BC(s32 **arg0, s32 arg1, s32 *arg2) {
+    s32 *p = (s32 *)sce_paf_private_malloc2(arg1 * 4);
+    arg0[0] = p;
+    arg0[2] = (s32 *)arg1;
+    arg0[1] = (s32 *)arg1;
+    if (arg1 > 0) {
+        s32 *q = p;
+        s32 n = arg1;
+        do {
+            n -= 1;
+            if (q != 0) {
+                *q = *arg2;
+            }
+            q += 1;
+        } while (n != 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1822,9 +2524,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E16BC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_103
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_103
+extern "C" void func_000E1730(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1832,9 +2538,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1730);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_105
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_105
+extern "C" void func_000E1770(V_1770 *v, E_1770 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000E1A18((V_1770 *)v, v->cap + 10);
+    E_1770 *p = v->d + v->n;
+    if (p) func_000E17F0(p, x);
+    v->n = v->n + 1;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1842,9 +2551,19 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1770);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_107
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_107
+void PushArr::Fn_000E17F0(const PushArr *o) {
+    typedef void *T;
+
+    this->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    this->count = o->count;
+    this->capacity = o->capacity;
+    for (s32 i = 0; i < this->count; i++) {
+        T *p = &((T *) this->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1883,9 +2602,31 @@ void func_000E18EC(struct Unk_func_000E18EC_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_110
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_110
+extern "C" void func_000E1930(V_1628 *a, int n) {
+    typedef E_1628 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1893,9 +2634,31 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1930);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_111
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_111
+extern "C" void func_000E1A18(V_1770 *a, int n) {
+    typedef E_1770 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            func_000E17F0(p, src);
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        func_000E1730((PafPtrArray *) &a->d[i]);
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1927,9 +2690,15 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1BD0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_117
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_117
+Class_0019A2B0::~Class_0019A2B0() {
+    s32 *p = this->unk35C;
+    for (s32 i = 9; i >= 0; i--) {
+        func_000CE0A8(*p);
+        p++;
+    }
+    func_000CE0A8(this->unk384);
+    *(char **)&this->sr = (char *)&D_0016EE58;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -1969,9 +2738,43 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1E30);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_122
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_122
+int paf::PhIPAddr::SetValue(unsigned char *s) {
+    s32 *slot = (s32 *) ((u8 *) this + 0x338);
+    s32 *last = (s32 *) ((u8 *) this + 0x344);
+    u8 c = *s;
+    int n;
+    int d;
+
+    for (;;) {
+        n = 0;
+        while (sce_paf_private_look_ctype_table(c) & 4) {
+            d = c - 0x30;
+            n = n * 10 + d;
+            s++;
+            c = *s;
+        }
+        if (c != '.') {
+            break;
+        }
+        if (!(slot < last)) {
+            return 0;
+        }
+        *slot = n;
+        s++;
+        slot++;
+        c = *s;
+    }
+    *slot = n;
+    if (c == 0 || (sce_paf_private_look_ctype_table(c) & 8)) {
+        n = (((u8 *) slot - (u8 *) this) - 0x338 >> 2) + 1;
+        if (n != 4) {
+            return 0;
+        }
+        func_000E2878(this);
+        return 4;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -2037,9 +2840,35 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1DB0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_125
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_125
+int Info_88710::Method(paf::SurfaceRCPtr<paf::Surface> const *tex, int id) {
+    int r = 0;
+    paf::PhWidget **p;
+    int i;
+    switch (id & 0xFFFF) {
+    case 7:
+        p = children390;
+        i = 3;
+        do {
+            r |= (*p)->SetTexture(*tex, 3);
+            p++;
+            i--;
+        } while (i >= 0);
+        return r;
+    case 6:
+        p = children390;
+        i = 3;
+        do {
+            r |= (*p)->SetTexture(*tex, 2);
+            p++;
+            i--;
+        } while (i >= 0);
+        return r;
+    case 8:
+        return child388->SetTexture(*tex, 0);
+    default:
+        return paf::PhWidget::SetTexture(*tex, id);
+    }
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -2277,9 +3106,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2784);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_160
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_160
+void func_000891FC(char *p) {
+    char buf[16];
+    func_000EFBEC(p);
+    *(void **)p = ((char*)&D_0019A3B8);
+    p[0x674] = 0;
+    ((void(*)(void *,void *))func_0008A1C8)(p + 0x678, buf);
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -2287,9 +3120,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000891FC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_162
-#include "inc/paf_100_8469C_inc.h"
-#undef PAF_INC_FN_162
+void func_0008923C(char *p) {
+    char buf[16];
+    func_000EFBEC(p);
+    *(void **)p = ((char*)&D_0019A3B8);
+    p[0x674] = 0;
+    ((void(*)(void *,void *))func_0008A1C8)(p + 0x678, buf);
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270

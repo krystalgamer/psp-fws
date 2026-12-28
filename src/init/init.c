@@ -1382,7 +1382,61 @@ INCLUDE_ASM("nonmatchings/init", func_00001764);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/init", func_00001E80);
+s32 func_00001E80(const char *str, u32 *out)
+{
+    s32 found = 0;
+    s32 len = 0;
+    s32 base = 10;
+    u32 val = 0;
+    char c;
+    s32 ret;
+
+    while (1) {
+        c = *str;
+        if (((c == ' ') | (c == '\t')) == 0)
+            break;
+        str++;
+        len++;
+    }
+    if (c == '0' && ((str[1] == 'x') | (str[1] == 'X'))) {
+        base = 16;
+        str += 2;
+        len += 2;
+        goto loop;
+    }
+loop:
+    {
+        s32 digit;
+
+        c = *str;
+        if ((u8)(c - '0') < 10) {
+            digit = c - '0';
+            found = 1;
+        } else if (base == 16) {
+            if ((u32)(c - 'A') < 6) {
+                digit = c - 0x37;
+                found = 1;
+            } else if (c == 'a') { /* reproduces original 1.50/1.51 source */
+                digit = 10;
+                found = 1;
+            } else {
+                goto done;
+            }
+        } else {
+            goto done;
+        }
+        val = val * base + digit;
+        str++;
+        len++;
+        goto loop;
+    }
+done:
+    ret = len;
+    *out = val;
+    if (found != 1)
+        ret = -1;
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270

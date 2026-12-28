@@ -9,3 +9,6 @@ func_00003548 = _ZN3paf10MiconRCPtrINS_13MusicResourceEEC1EPS1_;
 func_000008A8 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv;
 func_00003588 = _ZN3paf10MiconRCPtrINS_13MovieResourceEE6AddRefEv;
 func_000035B8 = _ZN3paf10MiconRCPtrINS_13MusicResourceEE6AddRefEv;
+func_00004CBC = _ZN3vsh11ContentInfo11SetAnimIconERKN3paf12SurfaceRCPtrINS1_7SurfaceEEES6_;
+func_00004ECC = _ZN3vsh11ContentInfo13SetDarkShadowEv;
+func_00004F2C = _ZN3vsh11ContentInfo14SetLightShadowEv;

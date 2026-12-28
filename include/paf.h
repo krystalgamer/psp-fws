@@ -473,6 +473,13 @@ public:
     u32 fC;
     s32 f10;
     int SetupTexture(void **tex, float *uv);    /* 1.50+: (SurfaceRCPtr<Surface> const &, vec4 const &) const */
+#elif defined(PAF_INTERNAL) && FW_VERSION <= 152
+    void *vt;
+    s32 f4;
+    s32 f8;                     /* sceGuTexFunc mode */
+    u32 fC;
+    s32 f10;
+    int SetupTexture(const SurfaceRCPtr<Surface> &tex, const vec4 &uv) const;
 #else
     u8 unk0[0x14];
 #endif
@@ -549,6 +556,7 @@ public:
     int GetShowState(int);
     int PushBackItem(int);
     int SetShowState(int, int);
+    int SetShadowRender(PhSRender *);
 #if FW_VERSION <= 152
     u8 unk330;
     u8 unk331;
@@ -642,12 +650,16 @@ public:
     int SetStyle(int, vec4 const &);
     int SetText(const void *wstr);
     int SetColor(int, vec4 const &);
+#if defined(PAF_INTERNAL) && FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 unk0[0x1A0];                     /* 1.50-1.52 size */
+#else
     u8 unk0[0x190];                     /* 1.00 size */
+#endif
 };
 
 class PhSpin : public PhWidget {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     virtual void AlignText();       /* +0xC8 (name guessed): place the text by unk350 (left/right/center) */
 #endif
     static const char *WidgetType();
@@ -708,7 +720,7 @@ public:
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     bool ownDigitTexts;         /* 0x674: digitTexts were created here, not passed to Create() */
     bool unk675;                /* 0x675: width of the shown digits only (style 0x32) */
     u8 unk676;

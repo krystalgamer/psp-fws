@@ -376,6 +376,9 @@ s32 func_000007D0(void);
 void func_00000800(s32 arg0, s32 arg1, s32 arg2);
 void func_00000820(s32 arg0, s32 arg1);
 s32 func_00000840(s32, s32, s32, s32);
+#if FW_VERSION == 151
+void func_00000898(u32 *, u32, s32);
+#endif
 s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2);
 void func_00000A7C(u32 *src, u32 *dst, s32 n);
 s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);

@@ -503,3 +503,4 @@ _ZN14Class_000FE160C1EPci = func_00015904;
 _ZN14Class_000FE198C1EPci = func_00015810;
 _ZN14Class_000FE1D0C1EPci = func_00015170;
 func_000A4B28 = _ZmlRK4vec4S1_;
+sceGumStoreMatrix = func_000E5CD4;

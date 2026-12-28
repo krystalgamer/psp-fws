@@ -1162,13 +1162,184 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_DECLS
-#include "inc/pafmini_100_PhSpin_inc.h"
-#undef PAF_INC_DECLS
+extern "C" void func_0003DDCC(void *, void *);
+extern "C" void func_000763DC(void *, void *, void *);
 
-#define PAF_INC_FN_42
-#include "inc/pafmini_100_PhSpin_inc.h"
-#undef PAF_INC_FN_42
+struct Vec4_Sp {
+    float x, y, z, w;
+    Vec4_Sp() {}
+    Vec4_Sp(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_Sp {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    PhSRender_Sp() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhSPrim_Sp {
+    u8 pad[0xC0];
+    PhSPrim_Sp(paf::PhSRender &r);
+    void SetStyle(s32, s32);
+    void SetStyle(s32, bool);
+    void SetStyle(s32, float);
+};
+
+struct PhSText_Sp {
+    u8 pad[0x3C0];
+    PhSText_Sp(void *r) { func_0003DDCC(this, r); }
+};
+
+struct PhAppear_Base_Sp {
+    void *id;
+    PhSRender_Sp r;
+    u8 pad1C[4];
+    virtual void key_anchor();
+    PhAppear_Base_Sp(void *a1) : id(a1), r() {}
+};
+
+struct AppearText_Sp : public PhAppear_Base_Sp {
+    PhSText_Sp t0;
+    virtual void key_anchor();
+    AppearText_Sp(void *a1) : PhAppear_Base_Sp(a1), t0(&r) {}
+};
+
+struct PhLabelText_Sp : public paf::PhWidget {
+    void SetPos(const Vec4_Sp &v) {
+        SetPos_ontimer(*(const vec4 *)&v, 0);
+        KillTimerCB(0x1000001);
+    }
+    void SetScale(const Vec4_Sp &v) {
+        vfunc50(*(const vec4 *)&v);
+        KillTimerCB(0x1000002);
+    }
+    void SetAlpha(float a) {
+        vfunc54(a, true);
+        KillTimerCB(0x1000003);
+    }
+};
+
+struct PhWidget_Sp {
+    virtual void key_anchor();
+    u8 pad4[0x10];
+    s32 f14;
+    u8 pad18[0x1D4];
+    s32 f1EC;
+    u8 pad1F0[0x18];
+    float f208;
+    u8 pad20C[0x330 - 0x20C];
+    PhWidget_Sp(paf::PhWidget *p, paf::PhAppear *a);
+};
+
+struct PhSpin_Ctor : public PhWidget_Sp {
+    bool f330, f331, f332, f333, f334;
+    u8 pad335[3];
+    s32 f338, f33C, f340, f344, f348;
+    u8 f34C;
+    u8 pad34D[3];
+    s32 f350;
+    float f354;
+    float f358;
+    PhSRender_Sp r;
+    PhSPrim_Sp p0;
+    PhSPrim_Sp p1;
+    PhSPrim_Sp p2;
+    PhSPrim_Sp p3;
+    PhLabelText_Sp *text;
+    virtual void key_anchor();
+    PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+struct RefObj_D93A0 {
+    virtual ~RefObj_D93A0();
+    s32 refCount;
+};
+struct RCPtr_D93A0 {
+    RefObj_D93A0 *ptr;
+    inline ~RCPtr_D93A0() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_D93A0 {
+    virtual ~SPrimBase_D93A0() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_D93A0 : public SPrimBase_D93A0 {
+    u8 pad4[0x60];
+    RCPtr_D93A0 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_D93A0() {}
+    virtual void key_anchor();
+};
+struct SRender_D93A0 {
+    void *vt;
+    u8 pad[0x10];
+    inline ~SRender_D93A0() { vt = &D_000D1930; }
+};
+class Class_000D93A0_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x35C - sizeof(paf::PhWidget)];
+    SRender_D93A0 sr;
+    PhSPrim_D93A0 prim0;
+    PhSPrim_D93A0 prim1;
+    PhSPrim_D93A0 prim2;
+    PhSPrim_D93A0 prim3;
+    virtual ~Class_000D93A0_Dtor();
+    virtual void key_anchor();
+};
+struct PhSpin_068A1C : public paf::PhSpin {
+    s32 Method_00068A1C(paf::PhEvent *ev);
+};
+extern "C" void func_0006998C(void *);
+static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
+    p->flags |= 0x8000;
+    func_0000AC60((s32) &p->tex, *v);
+}
+extern "C" int g_000695A0(int *, int, int);
+extern "C" int func_000695A0(int *p, int a, int c);
+struct W69648 { void **vtbl; };
+struct Obj69648 {
+    u8 pad[0x354];
+    float f354;
+    u8 pad358[0x318];
+    W69648 *f670;
+};
+struct Obj698E4 {
+    u8 pad[0x330];
+    bool f330, f331, f332;
+    u8 pad333;
+    s32 f334;
+    s32 f338, f33C, f340, f344, f348;
+};
+extern "C" s32 func_000698E4(Obj698E4 *a0, s32 a1, s32 a2, bool a3);
+struct PhSPrim_6998C {
+    u8 pad[0xC0];
+};
+struct PhSpin_6998C {
+    u8 pad0[0x350];
+    s32 flags350;
+    float f354;
+    u8 pad358[0x18];
+    PhSPrim_6998C prim370;
+    PhSPrim_6998C prim430;
+    PhSPrim_6998C prim4F0;
+    PhSPrim_6998C prim5B0;
+};
+
+extern const float D_001063E8;
+void paf::PhSpin::UpdateSpinState() {
+    vec4 col = this->color;
+    col.w *= this->metaAlpha;
+    prim1.Render(this, col);
+    prim0.Render(this, col);
+    prim3.Render(this, col);
+    prim2.Render(this, col);
+    paf::PhWidget::DrawThis();
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1330,9 +1501,14 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_FN_111
-#include "inc/pafmini_100_PhSpin_inc.h"
-#undef PAF_INC_FN_111
+s32 paf::PhSpin::SetAnimTime(float fparg0) {
+    s32 var_v0 = -1;
+    if (!(fparg0 <= 0.0f)) {
+        unk358 = fparg0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1340,9 +1516,19 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetAnimTimeEf);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define PAF_INC_FN_113
-#include "inc/pafmini_100_PhSpin_inc.h"
-#undef PAF_INC_FN_113
+extern "C" s32 func_000698E4(Obj698E4 *a0, s32 a1, s32 a2, bool a3) {
+    if (a0->f332) return -1;
+    if (a1 < 0 || a2 < a1) return -1;
+    a0->f332 = true;
+    a0->f330 = a3;
+    a0->f338 = a1;
+    a0->f33C = a2;
+    a0->f340 = a2;
+    a0->f344 = a1;
+    a0->f348 = -1;
+    ((void (*)(void *))func_00069BB8)(a0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201

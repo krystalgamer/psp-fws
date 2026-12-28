@@ -48,6 +48,7 @@
     "func_00001B1C": "s32 func_00001B1C(SceIoIob **outIob);",
     "func_00001B9C": "void func_00001B9C(s32 arg0);",
     "func_00001BF0": "s32 func_00001BF0(SceIoIob *iob);",
+    "func_00001E20": "SceIoAlias *func_00001E20(const char *path);",
     "func_00001C80": "#if FW_VERSION == 270\ns32 func_00001C80(void *arg0);\n#endif",
     "func_00001CB8": "void func_00001CB8(s32 arg0);",
     "func_00001CD0": "#if FW_VERSION == 270\ns32 func_00001CD0(void *arg0);\n#endif",

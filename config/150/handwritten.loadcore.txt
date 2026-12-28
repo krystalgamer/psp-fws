@@ -11,3 +11,6 @@ func_00005D28  # inflate Huffman decode: bitrev, mid-function entry labels
 func_000059B0  # inflate state machine entry (rotrv/ext/bitrev/min/max), custom register convention shared with the fragments below
 func_00005DB8  # inflate code-length decode: min, rotrv, jumps into func_00005D28
 func_000066F0  # mfie .word; jr
+sceKernelDcacheWBinvAll  # mfc0 config + cache 0x14 loop, t-regs, frameless (uOFW cache.S)
+sceKernelIcacheClearAll  # mfc0 config + cache 0x04 loop, t-regs, frameless (uOFW cache.S)
+func_00005C5C  # break 64 + mtc0 $31,$14 + eret, frameless .S handler

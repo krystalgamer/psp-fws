@@ -210,8 +210,15 @@ typedef struct GameSfoInfo {
     char driverPath[0x40];  /* +0xAC: DRIVER_PATH */
     char pspSystemVer[8];   /* +0xEC: PSP_SYSTEM_VER */
     char category[4];       /* +0xF4: CATEGORY */
+#if FW_VERSION >= 150
+    char updaterVer[8];     /* +0xF8: UPDATER_VER */
+#endif
 } GameSfoInfo;
+#if FW_VERSION >= 150
+typedef char chk_GameSfoInfo[(sizeof(GameSfoInfo) == 0x100) ? 1 : -1];
+#else
 typedef char chk_GameSfoInfo[(sizeof(GameSfoInfo) == 0xF8) ? 1 : -1];
+#endif
 typedef struct GameItem {
     u32 magic;          /* +0x00: the EBOOT.PBP header */
     u32 version;
@@ -1564,7 +1571,11 @@ s32 func_0000896C(void);
 s32 func_000089A0(void);
 s32 func_000089D4(void);
 s32 func_000089DC(void);
+#if FW_VERSION >= 150
+s32 func_000089E4(s32 arg0);
+#else
 s32 func_000089E4(void);
+#endif
 s32 func_00008A50(void);
 s32 func_00008BB0(s32 idx);
 s32 func_00008D30(s32 idx);
@@ -1699,7 +1710,11 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
+#if FW_VERSION < 152
+s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt, ...);
+#else
 s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
+#endif
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);
