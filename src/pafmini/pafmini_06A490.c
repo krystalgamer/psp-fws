@@ -1131,11 +1131,81 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10InsertItemEif);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10InsertItemEi);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::PhXmList::ScrollUp(float t, paf::PhEvent *ev) {
+    if (unk33C > 0) {
+        PafListIter<paf::PhXmItem *> it;
+
+        it.node = items->next;
+        PafListAdvance(it.node, focusIndex);
+        if (unk3A9 != 0) {
+            (*it)->BlinkEnd(10.0f);
+        }
+        (*(it--))->FocusOut(200.0f, 0.0f);
+        (*it)->FocusIn(200.0f, 0.0f);
+        if (unk3A9 != 0) {
+            (*it)->BlinkStart(t);
+        }
+        unk33C--;
+        focusIndex--;
+        ShiftWindow(ev);
+        ScrollUpAnim(t);
+        if (ev != 0) {
+            ev->unkC = unk33C;
+            ev->unk10 = unk33C + 1;
+            this->DoCallBack(0x80003, ev);
+        } else {
+            paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
+            e.unkC = unk33C;
+            e.unk10 = unk33C + 1;
+            this->DoCallBack(0x80003, &e);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::PhXmList::ScrollDown(float t, paf::PhEvent *ev) {
+    if (unk33C < unk330 - 1) {
+        PafListIter<paf::PhXmItem *> it;
+
+        it.node = items->next;
+        PafListAdvance(it.node, focusIndex);
+        if (unk3A9 != 0) {
+            (*it)->BlinkEnd(10.0f);
+        }
+        (*(it++))->FocusOut(200.0f, 0.0f);
+        (*it)->FocusIn(200.0f, 0.0f);
+        if (unk3A9 != 0) {
+            (*it)->BlinkStart(t);
+        }
+        unk33C++;
+        focusIndex++;
+        ShiftWindow(ev);
+        ScrollDownAnim(t);
+        if (ev != 0) {
+            ev->unkC = unk33C;
+            ev->unk10 = unk33C - 1;
+            this->DoCallBack(0x80003, ev);
+        } else {
+            paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
+            e.unkC = unk33C;
+            e.unk10 = unk33C - 1;
+            this->DoCallBack(0x80003, &e);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E3F0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E520);
@@ -1649,9 +1719,36 @@ void paf::PhXmList::HideItems(float a, float b) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000707BC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::PhXmList::IconMove(int i, vec4 const &v, float a, float b, bool rel) {
+    PafListNode<paf::PhXmItem *> *it;
+    vec4 base;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    if (rel) {
+        base = GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else {
+        base.x = 0.0f;
+        base.y = 0.0f;
+        base.z = 0.0f;
+        base.w = 0.0f;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    paf::PhXmItem *item = it->value;
+    item->IconMove(v - base, a, b, 0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb);
+#endif
 
+#if FW_VERSION >= 150
 void paf::PhXmList::SetTextAlpha(int i, float alpha, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;
 
@@ -1750,9 +1847,22 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00070E0C(int *p, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x100000F, 4, v, y, z);
+}
+#endif
 
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E58);
 #endif
 

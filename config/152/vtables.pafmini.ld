@@ -468,3 +468,7 @@ _ZTV9Cls_AABC4 = D_000DA930 - 0x8;
 _ZTV9PhSPrim_D = D_000D7548 - 0x8;
 func_0006075C = func_0006235C;
 func_000A4B28 = _ZmlRK4vec4S1_;
+_ZN3paf8PhXmItem8FocusOutEff = func_0006AF3C;
+_ZN3paf8PhXmList11ShiftWindowEPNS_7PhEventE = func_0006E650;
+_ZN3paf8PhXmList14ScrollDownAnimEf = func_0006E520;
+_ZN3paf8PhXmList12ScrollUpAnimEf = func_0006E3F0;
