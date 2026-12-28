@@ -135,14 +135,18 @@ Class_000201C8_2::~Class_000201C8_2() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007F74);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void *func_00007F74(u32 size) {
+    if (D_00047D24.alloc == NULL) {
+        return 0;
+    }
+    return D_00047D24.alloc(size);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007FA0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007F74);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_011118", func_00007FA0);
+void *func_00007FA0(u32 align, u32 size) {
+    if (D_00047D28 == NULL) {
+        return 0;
+    }
+    return D_00047D28(align, size);
+}
 #endif
