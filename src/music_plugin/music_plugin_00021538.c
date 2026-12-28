@@ -1394,7 +1394,14 @@ s32 func_00023C28(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023C30);
+extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
+    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
+    s32 r = (s32)l;
+    if (l >= 0) {
+        r = __builtin_allegrex_min(sceIoRead(arg0, (void *)arg1[1], 0x200), 0);
+    }
+    return func_00023870(r);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023CA4);
 

@@ -1352,9 +1352,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E42C);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FC54);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FC88);
+void func_00056128(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FCC0);
+void func_00056160(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FCF8);
 
@@ -1380,9 +1384,13 @@ void func_0001FF0C(void) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F6D0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F704);
+void func_00056128(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F73C);
+void func_00056160(s32 arg0) {
+    vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F774);
 
