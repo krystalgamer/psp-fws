@@ -466,7 +466,7 @@ int sceAtracSetLoopNum(unsigned int id, int loopNum)
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetLoopNum);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 150 || FW_VERSION == 150 || FW_VERSION == 152
 int sceAtracGetBufferInfoForReseting(unsigned int id, unsigned int pos, AtracBufInfo *out)
 {
 	AtracInfo *info;
@@ -483,9 +483,19 @@ int sceAtracGetBufferInfoForReseting(unsigned int id, unsigned int pos, AtracBuf
 
 		if (info->unk14 < p)
 			return 0x80630015;
+#if FW_VERSION < 150
 		func_00003238(info, p, out);
+#elif FW_VERSION == 150
+		func_000033A0_v150(info, p, out);
+#else
+		func_000032D4(info, p, out);
+#endif
 	}
+#if FW_VERSION < 150
 	return 0;
+#else
+	return func_00000E00(&D_000039A0[id]);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracGetBufferInfoForReseting);
@@ -1251,7 +1261,7 @@ int func_00001E24(Guid *a, Guid *b)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size)
 {
 	unsigned int p = *pos;
@@ -1283,7 +1293,7 @@ unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001E8C);
 #endif
 
@@ -1356,7 +1366,19 @@ int func_00001F68(const unsigned char *a, const unsigned char *b, unsigned int s
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001F68);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 func_00002014(SceAtracCtx *arg0) {
+    u32 temp_v1 = arg0->loopEnd;
+
+    if (temp_v1 == 0)
+        return 0;
+    if (arg0->loopCount != 0)
+        return 1;
+    if (temp_v1 < (u32)arg0->dataOffset)
+        return 0;
+    return 1;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002014);
 #endif
 

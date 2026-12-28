@@ -155,7 +155,7 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
 int func_00001E24(Guid *a, Guid *b);
 unsigned int func_00001DFC(const unsigned char *buf, unsigned int *pos, unsigned int size);
 extern BitrateEnt D_00003924[10];
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 unsigned int func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size);
 #else
 unsigned short func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size);
