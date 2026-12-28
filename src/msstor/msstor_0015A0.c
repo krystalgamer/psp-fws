@@ -487,7 +487,7 @@ s32 func_00001BF0(SceMSstorDev *dev) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001BF0);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     s32 v[6];
 } MsFatSectors;
@@ -501,6 +501,13 @@ extern const MsPartTable D_000091AC;
 
 #define MS_LE16(p) ((p)[0] | ((p)[1] << 8))
 #define MS_LE32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
+
+#if FW_VERSION == 152
+u32 func_00003130(SceMSstorDev *dev);
+#define MS_GET_TOTAL_SECTORS func_00003130
+#else
+#define MS_GET_TOTAL_SECTORS func_00003298
+#endif
 
 s32 func_00001F78(SceMSstorDev *dev) {
     MsFatSectors fatSec = D_00009194;
@@ -537,12 +544,12 @@ s32 func_00001F78(SceMSstorDev *dev) {
     }
 
     partStart = MS_LE32(buf + 0x1C6);
-    if (partStart < 2 || partStart >= (s32)func_00003298(dev)) {
+    if (partStart < 2 || partStart >= (s32)MS_GET_TOTAL_SECTORS(dev)) {
         return -15;
     }
 
     partSize = MS_LE32(buf + 0x1CA);
-    if (partStart + partSize > (s32)func_00003298(dev) || partStart >= partSize) {
+    if (partStart + partSize > (s32)MS_GET_TOTAL_SECTORS(dev) || partStart >= partSize) {
         return -15;
     }
 
@@ -790,13 +797,22 @@ INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_0000920C);
 INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_00009214);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     u8 v[6];
 } MsByte6;
 
+#if FW_VERSION == 152
+extern const MsByte6 D_0000842C;
+extern const MsByte6 D_00008434;
+#define MS_FAT_SEC_TBL D_0000842C
+#define MS_HEAD_TBL D_00008434
+#else
 extern const MsByte6 D_00008170;
 extern const MsByte6 D_00008178;
+#define MS_FAT_SEC_TBL D_00008170
+#define MS_HEAD_TBL D_00008178
+#endif
 
 s32 func_00002A54(SceMSstorDev *dev, s32 fullFormat) {
     MsPartTable partTbl = D_000091AC;
@@ -817,10 +833,10 @@ s32 func_00002A54(SceMSstorDev *dev, s32 fullFormat) {
     s32 numFats;
 
     numBlocks = (dev->boot[0x1A4] << 8) | dev->boot[0x1A5];
-    fatSecTbl = D_00008170;
+    fatSecTbl = MS_FAT_SEC_TBL;
     blockSize = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
     buf = dev->unk4460 + 0x200;
-    headTbl = D_00008178;
+    headTbl = MS_HEAD_TBL;
 
     dev->unk4E74 = 3;
     numSegs = numBlocks >> 9;
@@ -1260,7 +1276,7 @@ s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     return 0;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 /* Scan segment 0 (the boot segment): resolve half-written / duplicate blocks and move the logical blocks
  * found there onto free blocks. */
 s32 func_000036F8(SceMSstorDev *dev) {
@@ -1289,8 +1305,8 @@ s32 func_000036F8(SceMSstorDev *dev) {
     if (endBlk == -1) {
         endBlk = bootBlk;
     }
-    freeBlk = dev->workArea;
     nFree = dev->freeCount[0];
+    freeBlk = dev->workArea;
     for (blk = 0; blk < endBlk; blk++) {
         if (func_0000263C(dev, blk) != 0) {
             continue;
@@ -1474,7 +1490,7 @@ bad:
     return (dev->unk8 != -1) - 1;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
     u8 st[16];
@@ -1500,7 +1516,7 @@ s32 func_00003BD4(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00003CA4(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
     u8 extraBuf[128];
     s32 physBlk;
@@ -1586,7 +1602,7 @@ void func_00003EA8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004360(SceMSstorDev *dev, s32 srcBlock, s32 dstBlock, s32 startPage, s32 endPage, u8 *extra);
 
 s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u8 *buf) {
@@ -1729,8 +1745,13 @@ s32 func_00004204(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
         else
             last = page + count - 1;
         ret = func_00003EC8(dev, blk, page, last, buf);
+#if FW_VERSION == 152
+        count -= last - page + 1;
+        buf += (last - page + 1) << 9;
+#else
         buf += (last - page + 1) << 9;
         count = count + (page - last) - 1;
+#endif
         blk++;
         page = 0;
         if (ret != 0)
@@ -1754,7 +1775,7 @@ void func_0000432C(u8 *dst, const u8 *src, s32 n) {
     }
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000047C8(SceMSstorDev *dev, void *buf);
 s32 func_000048D4(SceMSstorDev *dev, void *buf);
 
@@ -3313,7 +3334,7 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005ED0);
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006758);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006A68(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
     SceMSstorDev *dev = iob->i_private->dev;
 
@@ -3632,7 +3653,7 @@ s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     return 0;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006858(SceSize args, void *argp) {
     SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)argp;
     u8 intr;
