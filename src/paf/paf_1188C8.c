@@ -8,11 +8,15 @@
 Class_0019D238::~Class_0019D238() {
     sceKernelDeleteThread(unk4);
 }
+#endif
 
+#if FW_VERSION < 200
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
 #endif
 
@@ -93,7 +97,9 @@ void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
     sceKernelDeleteThread(arg0->unk4);
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6Thread5StartEv);
 #else
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
@@ -174,9 +180,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118A84);
 vec4 operator*(vec4 const &a, vec4 const &b) {
     return vec4(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w);
 }
-#else
-static inline void v4set(float *r, float x, float y, float z, float w) { r[0] = x; r[1] = y; r[2] = z; r[3] = w; }
+#endif
 
+#if FW_VERSION < 200
+static inline void v4set(float *r, float x, float y, float z, float w) { r[0] = x; r[1] = y; r[2] = z; r[3] = w; }
+#endif
+
+#if FW_VERSION == 100
 extern "C" float *func_000BF5DC(float *r, float *a, float *b) {
     v4set(r, a[0] * b[0], a[1] * b[1], a[2] * b[2], a[3] * b[3]);
     return r;
@@ -268,31 +278,31 @@ extern "C" float *func_00118CFC(float *v, float s) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118CFC);
+#endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D54);
 #else
 float func_00118D54(vec4 *arg0, vec4 *arg1) {
     return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b) {
     return vec4(a.y * b.z - b.y * a.z, a.z * b.x - b.z * a.x, a.x * b.y - b.x * a.y, a.w);
 }
-#else
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
-#endif
-
-#if FW_VERSION == 100
+#else
 extern "C" float func_00118DDC(float *v);
-#endif
 
-#if FW_VERSION < 200
 float func_00118DDC(float *v) {
     return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
-#else
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 #endif
 

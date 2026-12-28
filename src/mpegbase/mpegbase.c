@@ -284,13 +284,70 @@ INCLUDE_ASM("nonmatchings/mpegbase", func_00000B1C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000D48);
+s32 func_00000D48(s32 *a, s32 *b) {
+    if (b[0] != a[3]) {
+        return 3;
+    }
+    if (b[1] == a[2]) {
+        return 1;
+    }
+    return 2;
+}
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000D74);
+s32 func_00000D74(u32 a0, u32 a1, u32 *a2, SceMpegBaseAvcBuf *a3) {
+    SceMpegBaseAvcBuf dst;
+    SceMpegBaseAvcOff off;
+    u32 p0, p1;
+    u32 unk48;
+    s32 ret;
+
+    p0 = a0;
+    p1 = a1;
+    ret = func_000010FC(&p0, &p1, a2, a3, &off, &unk48);
+    if (ret != 0) {
+        goto out;
+    }
+    dst.u8 = a3->u8;
+    dst.uC = a3->uC;
+    dst.u0 = a2[3];
+    dst.u4 = a2[2] - unk48;
+    func_00000FEC(&dst, a3, &off, 0);
+    ret = sceDmacplusAvcDoAVCdec(p0, p1, &dst);
+    if (ret != 0) {
+        goto out;
+    }
+    ret = sceDmacplusAvcSync(0, 0);
+out:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000E34);
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000FEC);
+s32 func_00000FEC(SceMpegBaseAvcBuf *dst, SceMpegBaseAvcBuf *src, SceMpegBaseAvcOff *off, u32 flags) {
+    if (flags & 2) {
+        dst->y0 = src->y1 + off->o1;
+        dst->y2 = src->y3 + off->o1;
+        dst->c0 = src->c1 + off->o3;
+        dst->c2 = src->c3 + off->o3;
+    } else {
+        dst->y0 = src->y0 + off->o0;
+        dst->y2 = src->y2 + off->o0;
+        dst->c0 = src->c0 + off->o2;
+        dst->c2 = src->c2 + off->o2;
+    }
+    if (flags & 1) {
+        dst->y1 = src->y0 + off->o0;
+        dst->y3 = src->y2 + off->o0;
+        dst->c1 = src->c0 + off->o2;
+        dst->c3 = src->c2 + off->o2;
+    } else {
+        dst->y1 = src->y1 + off->o1;
+        dst->y3 = src->y3 + off->o1;
+        dst->c1 = src->c1 + off->o3;
+        dst->c3 = src->c3 + off->o3;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_000010FC);
 #endif
@@ -427,12 +484,12 @@ s32 func_000014C0(void) {
     D_00002710 = sceKernelCreateSema("SceMpegBasePESpacketCopy", 0, 1, 1, NULL);
     return 0;
 }
-#elif FW_VERSION >= 102 && FW_VERSION <= 150
+#elif FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_000014C0(void) {
     g_pesBuf.sema = sceKernelCreateSema("SceMpegBasePESpacketCopy", 0, 1, 1, NULL);
     return 0;
 }
-#elif FW_VERSION > 150 && FW_VERSION < 250
+#elif FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpegbase", func_000014C0);
 #endif
 

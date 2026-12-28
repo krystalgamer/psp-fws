@@ -1022,7 +1022,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00044538);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000446B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Op3AA18 {
     s32 pad00[2];
     Vec2_4A2E0 f08;
@@ -1075,10 +1075,6 @@ extern "C" s32 func_0003AA18(Op3AA18 *a0, Obj4A2E0 *a1, Rect_4A2E0 *a2, Rect_4A2
     func_000496E4(a6, v1.x, v1.y);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AA18);
 #endif
 
 #if FW_VERSION == 100
@@ -1872,7 +1868,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00046A74);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00046D44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct DimL_3C58C {
     long w, h;
     DimL_3C58C(long a, long b) : w(a), h(b) {}
@@ -1938,7 +1934,7 @@ s32 Self_3C58C::Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C58C);
 #endif
 
@@ -1953,9 +1949,7 @@ struct Dec_3C75C {
     s32 unk8;
     s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
@@ -1977,15 +1971,13 @@ s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C75C);
 #endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_00049E60(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0003C814(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
     Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
@@ -2043,7 +2035,9 @@ extern "C" void func_0003C814(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16
         break;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003CAE4(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
     Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
@@ -2169,9 +2163,11 @@ extern "C" void func_0003CDB4(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *
 extern const u32 k_vthdr_127074[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C814);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CAE4);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CDB4);
@@ -2296,7 +2292,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000472B8);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000473F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct ImgCodec_3D2A0 {
     virtual void v00();
     virtual void v04();
@@ -2306,7 +2302,9 @@ struct ImgCodec_3D2A0 {
     virtual s32 DecodeStream(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, void *stream, s32, s32, s32, s32);
     virtual s32 DecodeMem(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, void *data, s32 size, s32, s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003D2A0(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, ImgCodec_3D2A0 *codec, void *stream, s32 a5, s32 a6, void *data, s32 size, s32 a9, s32 a10) {
     s32 ok;
     clut->SetCLUTSizes(info);
@@ -2410,7 +2408,7 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00047F3C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00048150);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Str_3D6B8 {
     void *a; void *b; u8 pad[8];
     Str_3D6B8(const void *src) : a(&D_001ABCF0), b(0) { ((void (*)(void *, const void *))func_00002AE4)(this, src); }
@@ -2424,7 +2422,9 @@ struct Obj_3D6B8 {
     ImgCodec_3D2A0 *unk18;
     s32 Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_3D6B8::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D6B8 s(this->str4);
     return func_0003D2A0(image, clut, info, this->unk18, &s, this->unk10, this->unk14, 0, 0, a5, a6);
@@ -2501,7 +2501,7 @@ s32 func_0003D8D4(struct PafStreamObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Str_3D928 {
     void *buf;
     s32 len;
@@ -2516,7 +2516,9 @@ struct Obj_3D928 {
     ImgCodec_3D2A0 *unkC;
     s32 Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj_3D928::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D928 tmp;
     return func_0003D2A0(image, clut, info, this->unkC, &tmp, 0, 0, this->unk4, this->unk8, a5, a6);

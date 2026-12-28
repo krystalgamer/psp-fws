@@ -12,7 +12,7 @@ s32 *func_0002E9DC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Key_2C3B0 {
     psjsname_impl *impl;
     Key_2C3B0() : impl(0) {}
@@ -95,7 +95,7 @@ extern "C" PSJSValue *func_0002C3B0(void *m, const psjsname *key_) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C3B0);
 #endif
 
@@ -103,8 +103,9 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C3B0);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EA14);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_0002C590(void *, void *);
+
 int func_0002EAC8(PSJSAttrMap *a, psjsname const &k) { void *r = (void *) func_0002EB64((M2C_UNK) a, (M2C_UNK) &k); if (r) func_0002C590(a, r); }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
@@ -121,7 +122,7 @@ void func_0002EB0C(struct PafIvec4 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 static inline bool lt2BDD8(const s32 &a, const s32 &b) {
     return a < b;
 }
@@ -172,7 +173,7 @@ s32 *func_0002C514(s32 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0002C718(void *, void *, bool *);
 
 extern "C" Pr_0002C54C func_0002C54C(void *t, void *k) {
@@ -182,11 +183,11 @@ extern "C" Pr_0002C54C func_0002C54C(void *t, void *k) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C54C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct RbNode_2C590 {
     RbNode_2C590 *parent;
     RbNode_2C590 *left;
@@ -218,6 +219,9 @@ extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C 
 
 
 // symbol: func_0002C590
+#endif
+
+#if FW_VERSION < 151
 void RbTree_2C590::Fn_0002C590(RbNode_2C590 *z) {
     RbNode_2C590 *y;
     RbNode_2C590 *p;
@@ -294,7 +298,7 @@ void RbTree_2C590::Fn_0002C590(RbNode_2C590 *z) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 151 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C590);
 #endif
 
@@ -302,7 +306,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C590);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032248);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct RbKey_2C718 {
     psjsname_impl *impl;
     RbKey_2C718(const RbKey_2C718 &o) : impl(o.impl) {
@@ -353,7 +357,9 @@ struct RbTree_2C718 {
 };
 
 extern "C" void func_0002CB40(void *, void *);
+#endif
 
+#if FW_VERSION == 100
 void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
     const RbPair_2C718 &kv = *(const RbPair_2C718 *) kv_;
     RbNode_2C718 *parent = 0;
@@ -404,7 +410,7 @@ void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void * RbNode_2C590::Fn_0002C8EC() {
     if (this->right != 0) {
         RbNode_2C590 *r = this->right;
@@ -421,11 +427,11 @@ void * RbNode_2C590::Fn_0002C8EC() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C8EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct RbNode_2C95C {
     RbNode_2C95C *parent;
     RbNode_2C95C *left;
@@ -443,6 +449,7 @@ static inline bool rbIsBlack_2C95C(const RbNode_2C95C *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
 
 
 
@@ -518,7 +525,7 @@ extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C 
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C95C);
 #endif
 
@@ -1397,9 +1404,7 @@ void func_00036034(u32 arg0) {
 void func_00036050(void* arg0) {
     ::PSJS_Free((void*) (arg0));
 }
-#endif
 
-#if FW_VERSION >= 200
 void *PSJSValue::operator new[](unsigned int size) {
     return (void *) ::PSJS_Malloc(size);
 }
@@ -1407,9 +1412,7 @@ void *PSJSValue::operator new[](unsigned int size) {
 void PSJSValue::operator delete[](void *p) {
     ::PSJS_Free(p);
 }
-#endif
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValuenwEjPv);
 
 s32 func_000360AC(s32 arg0, s32 arg1) {

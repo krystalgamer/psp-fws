@@ -170,9 +170,11 @@ Class_0019B548::~Class_0019B548() {
     func_000F4D30((PafPtrArray *) ((u8 *) this + 0x360));
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const float D_0012F9D4;
+#endif
 
+#if FW_VERSION == 100
 int paf::PhXmBar::HandleKeyEvent(paf::PhEvent *ev) {
     if (*(u16 *) ((char *) ev + 4) == 0x11) {
         switch (*(u8 *) ((char *) ev + 8)) {
@@ -202,10 +204,16 @@ int paf::PhXmBar::HandleKeyEvent(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
 extern const float D_0012F9D8;
+#define XMBAR_SLN_DT D_0012F9D8
+#else
+#define XMBAR_SLN_DT 200.0f
+#endif
 extern "C" void func_000F64EC(void *, void *, void *);
-extern "C" void func_000F4D70(void *, void *);
+struct V_000F4DE4;
+extern "C" void func_000F4D70(V_000F4DE4 *, void **);
 
 typedef void (*XmCB_SetListNum)(paf::PhWidget *, paf::PhEvent *, void *);
 
@@ -216,23 +224,33 @@ void paf::PhXmBar::SetListNum(int num) {
     s32 cur = *(s32 *) ((u8 *) this + 0x334);
     if (cur < num) {
         for (s32 i = cur; i < num; i++) {
+#if FW_VERSION == 100
             paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3C0);
+#else
+            paf::PhXmList *tmp = (paf::PhXmList *) (s32)::operator new(0x3D0);
+#endif
             func_000F64EC(tmp, *(void **) ((u8 *) this + 0x330), 0);
             paf::PhXmList *l = tmp;
-            func_000F4D70((u8 *) this + 0x360, &l);
+            func_000F4D70((V_000F4DE4 *)((u8 *) this + 0x360), (void **)&l);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80001, (XmCB_SetListNum) &paf::PhXmBar::OnListCb1, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80002, (XmCB_SetListNum) &paf::PhXmBar::OnListCb2, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80003, (XmCB_SetListNum) &paf::PhXmBar::OnListCb3, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80004, (XmCB_SetListNum) &paf::PhXmBar::OnListCb4, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80005, (XmCB_SetListNum) &paf::PhXmBar::OnListCb5, this);
+#if FW_VERSION == 100
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80006, (XmCB_SetListNum) func_000F4C9C, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4CC8, this);
             (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CF4, this);
+#else
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80007, (XmCB_SetListNum) func_000F4C9C, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80008, (XmCB_SetListNum) func_000F4CC8, this);
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetCallBack(0x80009, (XmCB_SetListNum) func_000F4CF4, this);
+#endif
         }
     } else {
         for (s32 i = cur - 1; i >= num; i--) {
             if (*(s32 *) ((u8 *) this + 0x338) > num - 1) {
-                ScrollLeft(D_0012F9D8, 0);
+                ScrollLeft(XMBAR_SLN_DT, 0);
             }
             paf::PhXmList *l = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
             *((u8 *) l + 0x1FE) = 0;
@@ -317,7 +335,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3180);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3218);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhXmChild_96C98 {
     void **vt;
 };
@@ -340,7 +358,7 @@ s32 paf::PhXmBar::ReleaseBarTexture(void *arg1, u32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096C98);
 #endif
 
@@ -363,9 +381,11 @@ extern "C" void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const u32 D_0019B504[1];
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000F339C(char *p, s32 i, s32 n) {
     register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
     ((paf::PhXmList *)(*q))->DeleteItem(n, (*(const float*)D_0019B504));
@@ -410,7 +430,7 @@ void paf::PhXmBar::ScrollDown(float t, paf::PhEvent *e) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->ScrollDown(t, e);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const float D_0012F9E0;
 extern const float D_0012F9E4;
 extern const float D_0012F9E8;
@@ -429,7 +449,9 @@ static inline s32 xm_vB8(void *w, s32 a, s32 b) {
     void **vt = *(void ***) w;
     return ((s32 (*)(void *, s32, s32)) vt[0xB8 / 4])(w, a, b);
 }
+#endif
 
+#if FW_VERSION == 100
 void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     s32 oldIdx = *(s32 *) ((u8 *) this + 0x338);
     if (oldIdx <= 0) {
@@ -517,9 +539,11 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEvent
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const float D_0012F9F0;
+#endif
 
+#if FW_VERSION == 100
 void paf::PhXmBar::Redraw(int idx, int itemIdx) {
     s32 all = 0;
     if (idx == -1) {
@@ -580,11 +604,13 @@ void paf::PhXmBar::UpdateItems(int i) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhXmChild_977A8 {
     void **vt;
 };
+#endif
 
+#if FW_VERSION < 151
 s32 paf::PhXmBar::SetBarStyleInt(u32 style, s32 v) {
     u32 lo = style & 0xFFFF;
     if ((s32) lo < 0x2F) {
@@ -620,11 +646,13 @@ s32 paf::PhXmBar::SetBarStyleVec4(u32 style, vec4 const &v) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000977A8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097834);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000978C0);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097924);

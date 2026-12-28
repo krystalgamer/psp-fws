@@ -278,9 +278,7 @@ void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 void func_00004CC4(UpdApp *p, vec4 v, float f) {
     func_00004740(p, func_00004C94, v, p, f);
 }
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_00004D40(UpdApp *app) {
     VStrArray::Iter it = app->unk4.Begin();
     for (;;) {
@@ -296,13 +294,7 @@ void func_00004D40(UpdApp *app) {
     }
     app->unk0->PageClose(D_00007BBC);
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004D40);
-#endif
-
-#if FW_VERSION < 201
 void func_00004E0C(VStrArray *arg0, s32 arg1) {
     if (arg0->capacity >= arg1) {
 
@@ -417,7 +409,7 @@ INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003AB4);
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", _ZN6UpdAppC1Ev);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 UpdApp *func_00005364(void) {
     UpdApp *app = D_00005AD0;
 
@@ -428,10 +420,6 @@ UpdApp *func_00005364(void) {
     D_00005AD0 = app;
     return app;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005364);
 #endif
 
 #if FW_VERSION == 100

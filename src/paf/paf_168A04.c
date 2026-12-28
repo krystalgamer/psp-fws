@@ -19,7 +19,7 @@ s32 func_00168A04(struct Unk_func_00168A04_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct MpegPsmf {
     s32 status;
     u32 unk04;
@@ -68,7 +68,7 @@ end:
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 MpegPsmf::SelectStream(s32 idx) {
     u8 *ep = this->epMap;
     if (idx >= ep[5]) {
@@ -89,11 +89,11 @@ s32 MpegPsmf::SelectStream(s32 idx) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168B34);
+
+INCLUDE_ASM("nonmatchings/paf_168A04", func_00168BAC);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_168A04", func_00168BAC);
-#else
+#if FW_VERSION < 200
 s32 func_00168BAC(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a0;
     s32 var_a4;
@@ -166,7 +166,6 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00167B78);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION < 200
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
 
 extern "C" s32 func_001215BC(struct PafCmapObj *arg0, s32 idx, s32 *out) {
@@ -202,10 +201,6 @@ extern "C" s32 func_00121674(struct PafCmapObj *arg0, u32 lim, s32 *out) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_168A04", func_001215BC);
-
-INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
 #endif
 
 #if FW_VERSION < 151
@@ -218,13 +213,15 @@ extern "C" s32 func_0012172C(s32 a0, s32 a1) {
     }
     return 0x80000100;
 }
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 #endif
 
 #if FW_VERSION < 200
-
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
+
 s32 func_0012176C(char *p, s32 n, u32 lim) {
     s32 i = 0;
     if (n > 0) {
@@ -244,9 +241,6 @@ s32 func_0012176C(char *p, s32 n, u32 lim) {
     }
     return i;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_168A04", func_0012176C);
-#endif
 
 s32 func_001217FC(void) {
     return 0;

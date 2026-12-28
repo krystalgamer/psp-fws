@@ -68,6 +68,10 @@ STATIC_D_GLOBAL_RE = re.compile(
     r"^[ \t]*(?!extern\b|typedef\b)(?:static\s+)?(?:const\s+)?[A-Za-z_][\w:<>]*\s+\*?\s*D_[0-9A-Fa-f]{6,8}(?:\s*\[[^\]]*\])?(?:\s*=\s*[^;\n]*)?\s*;\s*\n?",
     re.M,
 )
+INCLUDE_RODATA_RE = re.compile(
+    r"^[ \t]*INCLUDE_RODATA\s*\([^)]*\)\s*;\s*\n?",
+    re.M,
+)
 ONELINE_FUNC_RE = re.compile(
     r"^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(~?\w+|operator[^\s(\w][^\s(]*)\([^;{}]*\)\s*(?:const\s*)?(?::\s*[^;{}]*)?\{[^\n{}]*\}[ \t]*\n",
     re.M,
@@ -87,6 +91,9 @@ def split_other_vthdr_and_oneline(ents):
         for m in VTHDR_LINE_RE.finditer(text):
             spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
         for m in STATIC_D_GLOBAL_RE.finditer(text):
+            if not any(s <= m.start() < en for s, en, *_ in spans):
+                spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
+        for m in INCLUDE_RODATA_RE.finditer(text):
             if not any(s <= m.start() < en for s, en, *_ in spans):
                 spans.append((m.start(), m.end(), "vthdr", None, m.group(0)))
         for m in ONELINE_FUNC_RE.finditer(text):
@@ -688,8 +695,17 @@ def compile_tu_obj(mod, ver, tu_path):
     return r.returncode == 0, r.stdout + r.stderr
 
 
-def build_mod_ok(mod, ver):
+def build_mod_ok(mod, ver, tu_path=None):
     """Build full PRX and verify byte-identity (OK)."""
+    # Unlink PRX (and TU .o when given) so same-second mtime collisions during
+    # bisect_md5 never cause make to skip recompiling or printing OK.
+    prx = Path(f"tmp/build/{ver}/{mod}.prx")
+    if prx.exists():
+        prx.unlink()
+    if tu_path is not None:
+        obj = Path(f"tmp/build/{ver}/src/{mod}/{Path(tu_path).name}.o")
+        if obj.exists():
+            obj.unlink()
     r = subprocess.run(["make", "-s", f"VERSION={ver}", f"MODULE={mod}"], capture_output=True, text=True)
     return r.returncode == 0 and "MISMATCH" not in r.stdout and "OK" in r.stdout
 
@@ -1587,7 +1603,7 @@ def carry_one_tu(
         fn_al = []
         ren_sp = []
         widened_dst_syms = set()
-        defined_syms = set(elfs_set)
+        defined_syms = {emitted_syms.get(fn_s, fn_s) for fn_s in elfs_set}
         for fn_s, _, _, fn_dst in good_matched:
             if fn_s in elfs_set:
                 widened_dst_syms.add(fn_dst)
@@ -1630,14 +1646,14 @@ def carry_one_tu(
             print(f"  REVERTED new TU {tu}: clean-split PRX MD5 mismatch")
             return 0
     if tu_in_dst and (allow_rodata_lit or verify_md5):
-        if not build_mod_ok(mod, dst):
+        if not build_mod_ok(mod, dst, tu_path):
             def bisect_md5(sub):
                 if not sub:
                     return []
                 sub_elfs = {fn for _, elfs in sub for fn in elfs}
                 tu_path.write_text(render_with_subset(sub))
                 write_vt_for(sub_elfs)
-                if build_mod_ok(mod, dst):
+                if build_mod_ok(mod, dst, tu_path):
                     return sub
                 if len(sub) == 1:
                     return []
@@ -1649,7 +1665,7 @@ def carry_one_tu(
                     comb_elfs = {fn for _, elfs in comb for fn in elfs}
                     tu_path.write_text(render_with_subset(comb))
                     write_vt_for(comb_elfs)
-                    if build_mod_ok(mod, dst):
+                    if build_mod_ok(mod, dst, tu_path):
                         return comb
                     return left if len(left) >= len(right) else right
                 return comb
@@ -1668,7 +1684,7 @@ def carry_one_tu(
             widened_c = len(widened_elfs)
             tu_path.write_text(render_with_subset(kept))
             n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
-            build_mod_ok(mod, dst)
+            build_mod_ok(mod, dst, tu_path)
     if n_added or n_removed:
         print(f"  updated {vt_p}: +{n_added} aliases" + (f", -{n_removed} superseded" if n_removed else ""))
     if rename_specs:

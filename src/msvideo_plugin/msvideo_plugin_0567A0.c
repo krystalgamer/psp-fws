@@ -415,7 +415,7 @@ extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040AE8);
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN14Class_00049300D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN14Class_00049300D1Ev);
@@ -1497,7 +1497,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005AE44);
 #include "msvideo_plugin_decls.h"
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 Class_00049300::~Class_00049300() {
     if (this->unkAB8) {
         delete[] this->unkAB8;
@@ -1533,7 +1533,7 @@ extern "C" s32 sceIoDread(s32, Dirent_40C6C *);
 extern "C" s32 sceIoDclose(s32);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 void Obj_40C6C::Method_40C6C() {
     s32 dfd = sceIoDopen(this->path);
     if (dfd < 0) return;
