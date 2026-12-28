@@ -31,13 +31,29 @@ s32 func_00000028(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+s32 func_00000028(s32 arg0) {
+    if ((u32) (arg0 - 0x49) < 0x1CU)
+        return 3;
+    if ((u32) (arg0 - 0x29) < 0x20U)
+        return 2;
+    if ((u32) (arg0 - 0x19) < 0x10U)
+        return 1;
+    if ((u32) (arg0 - 1) < 0x18U)
+        return 0;
+    return 4;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00000028);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 const char D_0000F2CC[] = "SceImpose";
+#endif
 
+#if FW_VERSION == 100
 s32 func_00000028(s32 mode)
 {
     s32 table[5] = { 24, 40, 72, 100, 0 };
@@ -84,13 +100,72 @@ s32 func_00000028(s32 mode)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 200
+s32 func_00000070(s32 idx) {
+    s32 table[5] = { 24, 40, 72, 100, 0 };
+    if ((u32)idx < 5)
+        return table[idx];
+    return -1;
+}
+
+s32 func_000000C8(s32 idx) {
+    s32 table[5] = { 0, 24, 40, 72, 100 };
+    if ((u32)idx < 5)
+        return table[idx];
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00000070);
 
 INCLUDE_ASM("nonmatchings/impose", func_000000C8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 200
+s32 func_00000120(s32 mode) {
+    s32 table[5] = { 24, 40, 72, 100, 0 };
+    s32 maxLvl;
+
+    if (mode == 0) {
+        maxLvl = func_00000028(G_IMPOSE->maxBrightness);
+        if (G_IMPOSE->unk84 == 0) {
+            if (++G_IMPOSE->brightLevel >= 4)
+                G_IMPOSE->brightLevel = 0;
+            if (maxLvl < G_IMPOSE->brightLevel)
+                G_IMPOSE->brightLevel = 0;
+        }
+        G_IMPOSE->brightness = table[G_IMPOSE->brightLevel];
+        G_IMPOSE->unk84 = 0;
+        if (G_IMPOSE->unk88 != 0) {
+            if (G_IMPOSE->maxBrightness < G_IMPOSE->brightness)
+                G_IMPOSE->brightness = G_IMPOSE->maxBrightness;
+            G_IMPOSE->unk88 = 0;
+        }
+        if (G_IMPOSE->unk94 != 0) {
+            G_IMPOSE->unkC4 = 0;
+            G_IMPOSE->unk94 = 0;
+            sceDisplayEnable();
+        }
+    } else if (mode == 1) {
+        if (G_IMPOSE->brightness >= 25)
+            G_IMPOSE->brightness = 24;
+        G_IMPOSE->unk84 = 1;
+    } else if (mode == 2) {
+        G_IMPOSE->brightness = 0;
+        G_IMPOSE->unk84 = 1;
+        G_IMPOSE->unk94 = 1;
+        G_IMPOSE->unkC4 = sceKernelGetSystemTimeLow();
+    } else {
+        return -1;
+    }
+    sceDisplaySetBrightness(G_IMPOSE->brightness, 0);
+    G_IMPOSE->unk70 |= 2;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00000120);
 #endif
 
@@ -400,7 +475,13 @@ s32 func_00000840(s32 param, s32 value)
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
 #endif
 
@@ -554,7 +635,38 @@ s32 sceImposeSetParam(s32 param, s32 value)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/impose", sceImposeSetParam);
+
+INCLUDE_ASM("nonmatchings/impose", sceImposeSetLanguageMode);
+
+s32 sceImposeGetLanguageMode(s32 *lang, s32 *button) {
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && ((((u32)lang >> 31) ^ 1) == 0)) {
+        goto err;
+    }
+    if (k1IsUserMode() && (s32)button < 0) {
+err:
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (lang != NULL) {
+        *lang = G_IMPOSE->unk20C_150;
+    }
+    if (button != NULL) {
+        *button = G_IMPOSE->unk1C_150_0;
+    }
+    setK1(oldK1);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/impose", sceImposeGetBatteryIconStatus);
+
+INCLUDE_ASM("nonmatchings/impose", func_00000DFC);
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", sceImposeSetParam);
 
 INCLUDE_ASM("nonmatchings/impose", sceImposeSetLanguageMode);
@@ -796,7 +908,7 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000E78C);
 INCLUDE_RODATA("nonmatchings/impose", D_0000E90C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/impose", D_0000F2CC);
 #endif
 
@@ -812,15 +924,11 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F2D8);
 INCLUDE_RODATA("nonmatchings/impose", D_0000FFE0);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/impose", D_0000F2E4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/impose", D_00005370);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/impose", D_00006024);
 #endif
 
@@ -1182,7 +1290,22 @@ s32 sceImposeEnd(void)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 200
+s32 sceImposeSuspend(void) {
+    if (G_IMPOSE->unk90 == 0) {
+        sceDisplayDisable();
+        return 0;
+    }
+    if (G_IMPOSE->unk58 & 4) {
+    } else if ((G_IMPOSE->unk58 & 0x40) == 0) {
+        sceImposeSetStatus(0x8042);
+    }
+    G_IMPOSE->unkC0 = sceKernelGetSystemTimeLow();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", sceImposeSuspend);
 #endif
 
@@ -1211,9 +1334,35 @@ s32 func_000013C4(void) {
     return temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/impose", sceImpose_driver_68676C0A);
+#if FW_VERSION == 102
+void sceImpose_driver_68676C0A(s32 arg0) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+    G_IMPOSE->unk58_102 = arg0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+}
+#else
+void sceImpose_driver_68676C0A(s32 arg0, u32 arg1) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+    if (arg0 == 0) {
+        G_IMPOSE->unk58_102 &= ~arg1;
+    } else {
+        G_IMPOSE->unk58_102 |= arg1;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/impose", func_00001428);
+void func_00001428(s32 arg0) {
+    u32 oldK1 = shiftK1Noreorder();
+    if ((G_IMPOSE->unk58_102 & 1) == 0) {
+        func_00000B5C(arg0);
+    }
+    setK1(oldK1);
+}
 
 s32 func_00001478(void) {
     if (G_IMPOSE->unk58 < 0) {
@@ -1672,7 +1821,18 @@ s32 sceImposeSuspend(void)
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 282
+#if FW_VERSION == 102
+s32 sceImposeSuspend(void) {
+    if (G_IMPOSE->unk90 == 0) {
+        G_IMPOSE->unk8C = 1;
+        func_00000000(8);
+    }
+    sceKernelDisableSubIntr(0x1E, 0x14);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/impose", sceImposeSuspend);
 #endif
 
@@ -2966,7 +3126,22 @@ INCLUDE_ASM("nonmatchings/impose", func_00003C8C);
 INCLUDE_ASM("nonmatchings/impose", func_00003C2C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00004590(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        if (G_IMPOSE->unk84 != 0 && G_IMPOSE->brightness != 0) {
+            func_00000120(0);
+            G_IMPOSE->unk70 |= 0x40000000;
+        }
+    } else {
+        func_00000120(1);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/impose", func_00004604);
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00004590);
 
 INCLUDE_ASM("nonmatchings/impose", func_00004604);

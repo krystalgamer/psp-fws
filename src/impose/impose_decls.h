@@ -127,12 +127,9 @@ typedef struct {
     s32 unk7C;
     s32 unk80;
     s32 unk84;
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    s32 unk88_102;
-#endif
     s32 unk88;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk8C_150_0;
+#if FW_VERSION >= 102 && FW_VERSION < 201
+    s32 maxBrightness;
 #endif
     s32 unk8C;
     s32 unk90;
