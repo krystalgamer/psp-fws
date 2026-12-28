@@ -1253,7 +1253,78 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000F98);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000E40);
+static __inline__ u16 htons152(u16 x) {
+    return __builtin_allegrex_wsbh(x);
+}
+
+static __inline__ __attribute__((always_inline)) int create_dns_header_inline_v152(enum _sce_pspnet_resolver_flag flag, char **top_ptr, char *border, u_int16_t *id_out)
+{
+    struct _sce_pspnet_resolver_dns_header hdr;
+    char *p = *top_ptr;
+    char *next = p + sizeof(hdr);
+    int intr;
+    int ret = 0;
+
+    if (border < next) {
+        ret = 0x8041040C;
+        goto end;
+    }
+
+    __builtin_memset(&hdr, 0, sizeof(hdr));
+    intr = sceKernelCpuSuspendIntr();
+    hdr.id = D_0000234C++;
+    *id_out = hdr.id;
+    sceKernelCpuResumeIntr(intr);
+
+    hdr.qr = 0;
+    hdr.opcode = 0;
+    hdr.aa = 0;
+    hdr.tc = 0;
+    hdr.rd = 1;
+    hdr.ra = 0;
+    hdr.qdcount = htons152(1);
+    __builtin_memcpy(p, &hdr, sizeof(hdr));
+    *top_ptr = next;
+end:
+    return ret;
+}
+
+int func_00000E40(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id)
+{
+    char *p = buf;
+    char *border = buf + *buflen;
+    int ret;
+    u_int16_t val;
+
+    ret = create_dns_header_inline_v152(flag, &p, border, id);
+    if (ret < 0)
+        goto end;
+    ret = func_00001A50(&p, border, hostname);
+    if (ret < 0)
+        goto end;
+    if (border < p + 4) {
+        ret = 0x8041040C;
+        goto end;
+    }
+
+    switch (flag) {
+    case _SCE_PSPNET_RESOLVER_NTOA:
+        val = htons152(1);
+        break;
+    case _SCE_PSPNET_RESOLVER_ATON:
+        val = htons152(12);
+        break;
+    }
+
+    __builtin_memcpy(p, &val, 2);
+    p += 2;
+    val = htons152(1);
+    __builtin_memcpy(p, &val, 2);
+    p += 2;
+    *buflen = (size_t)(p - buf);
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2133,7 +2204,7 @@ out:
     return ret;
 }
 #elif FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 int func_000019A4(const char **ptr_io, const char *end, const char *pkt_start, const char *pkt_limit, const char *qname, const char *qname_end, int *match_out) {
     const char *ptr = *ptr_io;
     const char *next = ptr;
@@ -2195,6 +2266,13 @@ loop:
             const char *qnext = qname + len + 1;
             if (qname_end < qnext) {
                 *match_out = 0;
+#if FW_VERSION == 152
+            } else if (func_000006E0(qname, ptr, len) == 0 && (qname[len] == '.' || qname[len] == '\0')) {
+                qname = qnext;
+            } else {
+                *match_out = 0;
+            }
+#else
             } else if (func_000006E0(qname, ptr, len) != 0) {
                 *match_out = 0;
             } else if (qname[len] == '.' || qname[len] == '\0') {
@@ -2202,17 +2280,26 @@ loop:
             } else {
                 *match_out = 0;
             }
+#endif
         }
         total_read += next - ptr;
         ptr = next;
         goto loop;
     }
 out:
+#if FW_VERSION == 152
+    if (next_ptr == NULL) {
+        *ptr_io = next;
+    } else {
+        *ptr_io = next_ptr;
+    }
+#else
     if (next_ptr != NULL) {
         *ptr_io = next_ptr;
     } else {
         *ptr_io = next;
     }
+#endif
     return ret;
 }
 #else
