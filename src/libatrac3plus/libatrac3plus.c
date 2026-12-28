@@ -1044,12 +1044,15 @@ void func_000016A4(AtracCtx *ctx, int codec)
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000016A4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 extern Guid D_000038A4;
 unsigned short func_00001F20(const unsigned char *buf, unsigned int *pos, unsigned int size);
+#if FW_VERSION == 152
+int func_00001E08(Guid *a, Guid *b);
+#endif
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned int *a, unsigned int *c, unsigned int *d, int *e, int *f, int *g) {
     unsigned int pos = 0;
     unsigned int chunkId;
@@ -1147,7 +1150,11 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
                         fmt->guid4[i] = 0;
                     }
                 }
+#if FW_VERSION == 152
+                if (func_00001E08((Guid *)&fmt->guid1, (Guid *)&D_000038B4)) {
+#else
                 if (func_00001E24((Guid *)&fmt->guid1, (Guid *)&D_000038B4)) {
+#endif
                     fmt->validBits = validBits;
                     fmt->unk28 = func_00001F20(buf, &pos, size);
                     for (i = 0; i < 2; i++) {
@@ -1165,7 +1172,11 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
                         }
                     }
                     chunkSize -= 0x34;
+#if FW_VERSION == 152
+                } else if (func_00001E08((Guid *)&fmt->guid1, &D_000038A4)) {
+#else
                 } else if (func_00001E24((Guid *)&fmt->guid1, &D_000038A4)) {
+#endif
                     fmt->validBits = validBits;
                     chunkSize -= 0x28;
                 } else {
@@ -1233,7 +1244,7 @@ int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned 
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00001748);
 #endif
 
