@@ -391,7 +391,11 @@ struct SdBufEnt {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00014C34(s32 fd, u8 *dst, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_0001538C();
     if (bufId < 0) {
@@ -451,7 +455,7 @@ extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *ciph
 extern "C" s32 func_0001523C(struct SfoCtx14188 *a0, const char *entry);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014C34);
@@ -535,7 +539,11 @@ close_ret:
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00016CC0);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_0001538C();
     if (bufId < 0) {
@@ -593,11 +601,7 @@ err_2003:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00016CC0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015064);
 #endif
 
@@ -649,6 +653,10 @@ s32 func_0001538C(void) {
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025530);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
+#endif
+
 #if FW_VERSION == 100
 extern const char D_00020120[0x14] = "libsavedata_rw.c";
 
@@ -676,13 +684,7 @@ s32 func_0001B948(s32 dir, SuStateObj *obj, s32 idx) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
-#endif
-
-#if FW_VERSION == 100
 extern "C" {
 extern const char D_000255C8[];
 s32 func_0001BA70(const char *path, s32 buf, s32 size);
@@ -771,6 +773,10 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025684);
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025690);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_0002569C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00017538);
 #endif
 
 #if FW_VERSION < 150
@@ -923,9 +929,11 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025690);
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_0002569C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00017538);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00017654);
 #endif
 
