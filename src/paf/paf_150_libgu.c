@@ -675,7 +675,18 @@ void func_0010735C(int mode)
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107368);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107414);
+extern const float D_00137078;
+
+extern int D_0016B3F8[];
+
+typedef struct { int size; void *context; } GuListArgs;
+extern int D_0016B3EC;
+
+extern int D_00158FD8[];
+void func_0011A438(int mode)
+{
+	sceGeBreak(mode, D_00158FD8);
+}
 
 void func_0015E5D8(void)
 {
@@ -684,7 +695,18 @@ void func_0015E5D8(void)
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107450);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107540);
+extern int D_00158FCC;
+void func_0011A504(int mode, const void *list, void *context)
+{
+	GuListArgs args;
+	D_00158FCC = 0;
+	args.size = 8;
+	args.context = context;
+	if (mode == 1)
+		D_0016B3B8[1] = sceGeListEnQueueHead(list, 0, D_0016B3F4, &args);
+	else
+		D_0016B3B8[1] = sceGeListEnQueue(list, 0, D_0016B3F4, &args);
+}
 
 int func_001075AC(void)
 {
@@ -796,7 +818,15 @@ INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001249AC);
 
 const float D_001249C8 = 1.0f;
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107C1C);
+s32 func_0011A9F0(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0 < 0x16) {
+        var_v1 = ((u32) D_001D7A68 >> arg0) & 1;
+    }
+    return var_v1;
+}
 
 unsigned int func_0015EEC8(void)
 {

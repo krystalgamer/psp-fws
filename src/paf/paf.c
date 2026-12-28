@@ -5901,7 +5901,54 @@ PafRbNode *func_0000D85C(PafRbNode **root) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RbNode_DA40 {
+    RbNode_DA40 *parent;
+    RbNode_DA40 *left;
+    RbNode_DA40 *right;
+
+    void * Fn_0000DA40();
+};
+
+struct RbNode_DAB0 {
+    RbNode_DAB0 *parent;
+    RbNode_DAB0 *left;
+    RbNode_DAB0 *right;
+    u8 pad[0x8];
+    s8 color;
+    inline void setColor(s32 c) { color = c; }
+};
+
+struct RbTree_DAB0 {
+    RbNode_DAB0 *root;
+};
+
+static inline bool rbIsBlack_DAB0(const RbNode_DAB0 *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+
+// symbol: func_0000DAB0
+
+void * RbNode_DA40::Fn_0000DA40() {
+    if (this->right != 0) {
+        RbNode_DA40 *r = this->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_DA40 *y = this;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000DA40);
 #endif
 
@@ -6801,9 +6848,192 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D77C);
 INCLUDE_ASM("nonmatchings/paf", func_0000D8F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/paf", func_0000D488);
+#if FW_VERSION >= 151 && FW_VERSION < 200
+struct Str_D488 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    Str_D488() : buf((char *)&D_001ABCF0), len(0) {}
+    Str_D488(const Str_D488 &o) : buf((char *)&D_001ABCF0), len(0) {
+        func_00002AE4((s32) this, (s32) &o);
+    }
+    Str_D488 &operator=(const Str_D488 &o) {
+        func_00002AE4((s32) this, (s32) &o);
+        return *this;
+    }
+};
 
+struct RbPair_D488 {
+    Str_D488 key;
+    s32 val;
+};
+
+struct RbLess_D488 {
+    ~RbLess_D488() {}
+    inline bool operator()(const Str_D488 &a, const Str_D488 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_D488 {
+    RbNode_D488 *parent;
+    RbNode_D488 *left;
+    RbNode_D488 *right;
+    RbPair_D488 kv;
+    s8 red;
+    RbNode_D488(RbNode_D488 *p, const RbPair_D488 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_D488 {
+    RbNode_D488 *root;
+    s32 count;
+
+    void * Fn_0000D488(const void *kv_, bool *inserted);
+};
+
+extern "C" void func_0000E05C(void *, void *);
+
+static inline bool BothRed_D488(const RbNode_D488 *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+struct RbPair_D680 {
+    s32 key;
+    s32 val;
+};
+
+struct RbLess_D680 {
+    ~RbLess_D680() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+struct RbNode_D680 {
+    RbNode_D680 *parent;
+    RbNode_D680 *left;
+    RbNode_D680 *right;
+    RbPair_D680 kv;
+    s8 red;
+};
+
+struct RbTree_D680 {
+    RbNode_D680 *root;
+    s32 count;
+
+    void * Fn_0000D680(const void *kv_, bool *inserted);
+};
+
+extern "C" void func_0000E1D0(void *, void *);
+
+void * RbTree_D488::Fn_0000D488(const void *kv_, bool *inserted) {
+    const RbPair_D488 &kv = *(const RbPair_D488 *) kv_;
+    RbNode_D488 *parent = 0;
+    s32 dir = 0;
+    RbNode_D488 *n = this->root;
+    RbLess_D488 less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_D488(n)) {
+            func_0000E05C(this, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_D488 *) sce_paf_private_malloc2(sizeof(RbNode_D488));
+    if (n != 0) {
+        new (n) RbNode_D488(parent, kv);
+    }
+    if (dir == 0) {
+        this->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    this->count++;
+    func_0000E05C(this, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#endif
+
+#if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 250)
+INCLUDE_ASM("nonmatchings/paf", func_0000D488);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+void * RbTree_D680::Fn_0000D680(const void *kv_, bool *inserted) {
+    const RbPair_D680 &kv = *(const RbPair_D680 *) kv_;
+    RbNode_D680 *parent = 0;
+    s32 dir = 0;
+    RbNode_D680 *n = this->root;
+    RbLess_D680 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000E1D0(this, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_D680 *) sce_paf_private_malloc2(sizeof(RbNode_D680));
+    if (n != 0) {
+        s32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        this->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    this->count++;
+    func_0000E1D0(this, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#endif
+
+#if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 250)
 INCLUDE_ASM("nonmatchings/paf", func_0000D680);
 #endif
 
@@ -6877,7 +7107,75 @@ PafRbNode *func_0000D894(PafRbNode **root) {
 INCLUDE_ASM("nonmatchings/paf", func_0000D8CC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000DAB0(RbTree_DAB0 *tree, RbNode_DAB0 *x, RbNode_DAB0 *p) {
+    while (p != 0 && rbIsBlack_DAB0(x)) {
+        RbNode_DAB0 *w;
+        if (p->left == x) {
+            w = p->right;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0000E344((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNode_DAB0 *wl = w->left;
+            RbNode_DAB0 *wr = w->right;
+            if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
+                goto recolor;
+            } else {
+                if (wr == 0 || wr->color == 0) {
+                    if (wl != 0) wl->color = 0;
+                    w->color = 1;
+                    func_0000E384((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wl;
+                    wr = w->right;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (wr != 0) wr->color = 0;
+                func_0000E344((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                break;
+            }
+        } else {
+            w = p->left;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0000E384((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNode_DAB0 *wr2;
+            wr2 = w->right;
+            if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
+            recolor:
+                x = p;
+                p = p->parent;
+                w->setColor(1);
+            } else {
+                if (w->left == 0 || w->left->color == 0) {
+                    if (wr2 != 0) wr2->color = 0;
+                    w->color = 1;
+                    func_0000E344((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wr2;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (w->left != 0) w->left->color = 0;
+                func_0000E384((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                p = 0;
+            }
+        }
+    }
+    if (x != 0) {
+        x->color = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000DAB0);
 #endif
 
@@ -7184,6 +7482,7 @@ extern "C" void *func_0000FC2C(void *, void *, bool *);
 
 #if FW_VERSION == 151
 extern "C" extern const char D_00110DA8[40] = "unknown animation function type. - %d\n";
+
 extern "C" s32 func_0000EC48(u32 arg0) {
     switch (arg0) {
     case 0: return 0;
@@ -7199,6 +7498,7 @@ extern "C" s32 func_0000EC48(u32 arg0) {
 
 #if FW_VERSION == 150
 extern "C" extern const char D_00112C28[40] = "unknown animation function type. - %d\n";
+
 extern "C" s32 func_0000EC48(u32 arg0) {
     switch (arg0) {
     case 0: return 0;
@@ -7214,6 +7514,7 @@ extern "C" s32 func_0000EC48(u32 arg0) {
 
 #if FW_VERSION == 152
 extern "C" extern const char D_001135A8[40] = "unknown animation function type. - %d\n";
+
 extern "C" s32 func_0000EC48(u32 arg0) {
     switch (arg0) {
     case 0: return 0;
@@ -7688,6 +7989,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf6Module12GetInterfaceEi);
 
 #if FW_VERSION == 151
 extern "C" extern const char D_00110E94[] = "ScePafMutex";
+
 extern "C" void func_0000FBD4(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
@@ -7703,6 +8005,7 @@ extern "C" void func_0000FBD4(u32 a, u32 b) {
 
 #if FW_VERSION == 150
 extern "C" extern const char D_00112D14[] = "ScePafMutex";
+
 extern "C" void func_0000FBD4(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
@@ -7718,6 +8021,7 @@ extern "C" void func_0000FBD4(u32 a, u32 b) {
 
 #if FW_VERSION == 152
 extern "C" extern const char D_00113694[] = "ScePafMutex";
+
 extern "C" void func_0000FBD4(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {

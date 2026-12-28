@@ -52,12 +52,22 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D288);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AE40);
+struct PSJSNativeObj {
+    u8 pad0[0x1C];
+    s32 (*fn)(const PSJSContext &, s32, s32, s32, s32, PSJSValue &);
+    s32 Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret);
+};
+
+Class_00170380::Class_00170380(PSJSContext const &c, s32 v, u8 f) : PSJSObject(c), unk1C(v), unk20(f) {
+    proto = *(PSJSValue *)(*(char **)&c + 0xD8);
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D40C);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D40C);
-
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B4);
 
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B8);
