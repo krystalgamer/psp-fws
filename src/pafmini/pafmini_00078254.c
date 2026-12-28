@@ -1,11 +1,11 @@
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* cflags: -Os -freorder-blocks */
-/* cflags[100,150]: -Os -freorder-blocks */
+/* cflags[100,150,151,152]: -Os -freorder-blocks */
 /* lang: c++ */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Appear_78254 {
     u8 pad0[0x1C];
     s32 stext;

@@ -182,7 +182,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_019014", D_000D1DB4);
 INCLUDE_RODATA("nonmatchings/pafmini_019014", D_000D1DD0);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000192D8);
 
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019330);
@@ -196,7 +196,7 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019580);
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000195D0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 Class_000D1E30::Class_000D1E30() {
 }
 #endif

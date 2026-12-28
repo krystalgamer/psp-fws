@@ -64,6 +64,8 @@ extern void (**D_000E0664)(void);
 extern u8 D_000E1580;
 
 
+
+
 /* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_000E1580) {
@@ -7201,11 +7203,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C7F8);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C964);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_0000CAB4);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CC38);
 #endif
 
@@ -7215,13 +7213,13 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000BFC8);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C13C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CDA4);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CF9C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000D108(s32 *arg0) {
     PafRbNode *temp_v0;
     PafRbNode *temp_v0_2;
@@ -7287,31 +7285,25 @@ PafRbNode *func_0000D1B0(PafRbNode **root) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini", func_0000D1E8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000D3CC);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_0000D5B0);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000D724);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000D794);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini", func_0000D978);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000DAEC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000DC60(PafRbNode **root, PafRbNode *node) {
     PafRbNode *right = node->right;
     PafRbNode *parent = node->parent;
@@ -7445,7 +7437,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C9C0);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CA14);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 paf::PhEvent::~PhEvent() {
 }
 
@@ -7498,7 +7490,7 @@ void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000E2E8(struct PafAnimTimer *arg0) {
     s32 temp_v0;
     s32 temp_v1;

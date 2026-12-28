@@ -170,13 +170,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065B24);
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065C14);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065D04);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065DC8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00080CD4(void) {
     func_00068F38();
 }

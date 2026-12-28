@@ -1,11 +1,11 @@
 /* lang: c++ */
-/* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* bits per pixel */
 extern "C" s32 func_000192D8(ImageMode arg0) {
     s32 r = 0;
