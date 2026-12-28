@@ -714,8 +714,7 @@ def discover_clean_tus(mod, src, dst, min_funcs=1):
         if not cp.exists():
             continue
         ptxt = cp.read_text()
-        hdr = "\n".join(ptxt.splitlines()[:15])
-        if BADFLAG_RE.search(CC.setting(ptxt, src, mod)[1]) or BADFLAG_RE.search(hdr):
+        if BADFLAG_RE.search(CC.setting(ptxt, src, mod)[1]):
             continue
         osrc = Path(f"tmp/build/{src}/src/{mod}/{stem}.c.o")
         if not osrc.exists():
@@ -828,12 +827,12 @@ def carry_one_tu(
     if override_cf and BADFLAG_RE.search(override_cf):
         raise SystemExit(f"REFUSING suspect flag in --cflags: {override_cf}")
     if not tu_in_dst:
-        hdr = "\n".join(tu_txt.splitlines()[:15])
-        if BADFLAG_RE.search(hdr):
+        src_cf = CC.setting(tu_txt, src, mod)[1]
+        if BADFLAG_RE.search(src_cf):
             if skip_suspect:
-                print(f"SKIP {tu}: has suspect flag in header (rule 8p)")
+                print(f"SKIP {tu}: has suspect flag for {src} ({src_cf}) (rule 8p)")
                 return 0
-            raise SystemExit(f"REFUSING {tu}: has suspect flag in header (rule 8p)")
+            raise SystemExit(f"REFUSING {tu}: has suspect flag for {src} ({src_cf}) (rule 8p)")
 
     ssrc = load_elf_funcs(src, mod)
     sdst = load_elf_funcs(dst, mod)
@@ -1143,21 +1142,48 @@ def carry_one_tu(
         for _, _, fn_s in fns_src
     ]
 
+    def has_inline_def(text, fn_s, qual):
+        return bool(
+            re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+            or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
+        )
+
     if tu_in_dst:
         # In-place widening with post-compile .o verification and bisection
         odst = Path(f"tmp/build/{dst}/src/{mod}/{tu}.c.o")
         orig_dst_masked = extract_obj_masked(odst)
         fn_src_to_dst = {x[0]: (x[1], x[3]) for x in good_matched}
-        dst_entry_elfs = map_cfuncs_to_syms(
-            ents, d_ver, [(ad, sz, fn) for ad, sz, fn in dst_range if sdst[fn][2] == "c"]
-        )
-        # Candidate cfunc entry indices that are in s_ver, NOT yet in d_ver, and all their ELF syms are in good_fn_src
+        dst_c_fns = [(ad, sz, fn) for ad, sz, fn in dst_range if sdst[fn][2] == "c"]
+        dst_entry_elfs = map_cfuncs_to_syms(ents, d_ver, dst_c_fns)
+        # Also locate single-line C functions classified by FM.parse as kind=='other' in d_ver
+        mapped_dst_c = {fn for elfs in dst_entry_elfs.values() for fn in elfs}
+        unmapped_dst_c = [(ad, fn) for ad, _, fn in dst_c_fns if fn not in mapped_dst_c]
+        dst_other_ad = {}
+        if unmapped_dst_c:
+            dm_dst = demangle_batch([fn for _, fn in unmapped_dst_c])
+            dst_other_info = [
+                (ad, fn, dm_dst[fn].split("(", 1)[0].strip() if fn in dm_dst else fn)
+                for ad, fn in unmapped_dst_c
+            ]
+            for idx, e in enumerate(ents):
+                if e.kind == "other" and d_ver in e.vers:
+                    ads = [ad for ad, fn, qual in dst_other_info if has_inline_def(e.text, fn, qual)]
+                    if ads:
+                        dst_other_ad[idx] = min(ads)
+        # Candidate cfunc (and single-line C 'other') entry indices in s_ver, not yet in d_ver
         cand_cidxs = []
+        cand_elfs_by_idx = {}
         for idx, e in enumerate(ents):
             if e.kind == "cfunc" and s_ver in e.vers and d_ver not in e.vers:
                 elfs = entry_elfs.get(id(e), [])
                 if elfs and all(fn in good_fn_src for fn in elfs):
                     cand_cidxs.append((idx, elfs))
+                    cand_elfs_by_idx[idx] = elfs
+            elif e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
+                elfs = [fn_s for fn_s, qual in elf_info if has_inline_def(e.text, fn_s, qual)]
+                if elfs and all(fn in good_fn_src for fn in elfs):
+                    cand_cidxs.append((idx, elfs))
+                    cand_elfs_by_idx[idx] = elfs
         if not cand_cidxs:
             return 0
 
@@ -1165,43 +1191,17 @@ def carry_one_tu(
             sub_set = {idx for idx, _ in sub_cidxs}
             sub_elfs = {fn for _, elfs in sub_cidxs for fn in elfs}
             sub_dst_syms = {fn_src_to_dst[fn][1] for fn in sub_elfs}
-            # Remaining DST asm functions in this TU
-            rem_asm = sorted(
-                (ad, fn)
-                for ad, _, fn in dst_range
-                if sdst[fn][2] == "asm" and fn not in sub_dst_syms
-            )
-            ui = 0
             out_ents = []
             for idx, e in enumerate(ents):
-                if e.kind == "asm" and d_ver in e.vers:
-                    # Drop d_ver from old asm entries in dst_range; we re-emit rem_asm monotonically
-                    if e.name in {fn for _, _, fn in dst_range}:
-                        rest = e.vers - {d_ver}
-                        if rest:
-                            out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
-                        continue
+                if e.kind == "asm" and d_ver in e.vers and e.name in sub_dst_syms:
+                    rest = e.vers - {d_ver}
+                    if rest:
+                        out_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                    continue
                 e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
                 if idx in sub_set:
-                    my_ad = min(fn_src_to_dst[fn][0] for fn in entry_elfs[id(e)])
-                    while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
-                        _, ufn = rem_asm[ui]
-                        out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                        ui += 1
                     e2.vers = e2.vers | {d_ver}
-                elif e.kind == "cfunc" and d_ver in e.vers:
-                    d_elfs = dst_entry_elfs.get(id(e), [])
-                    if d_elfs:
-                        my_ad = min(sdst[fn][0] for fn in d_elfs if fn in sdst)
-                        while ui < len(rem_asm) and rem_asm[ui][0] < my_ad:
-                            _, ufn = rem_asm[ui]
-                            out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                            ui += 1
                 out_ents.append(e2)
-            while ui < len(rem_asm):
-                _, ufn = rem_asm[ui]
-                out_ents.append(FM.Entry(frozenset({d_ver}), "asm", ufn, f'INCLUDE_ASM("nonmatchings/{tu}", {ufn});\n'))
-                ui += 1
             return FM.emit(dedupe_entries(out_ents), allv)
 
         def test_sub(sub):
@@ -1250,12 +1250,6 @@ def carry_one_tu(
         widened_elfs = {fn for _, elfs in kept for fn in elfs}
         widened_c = len(widened_elfs)
     else:
-        def has_inline_def(text, fn_s, qual):
-            return bool(
-                re.search(rf"\b{re.escape(fn_s)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
-                or re.search(rf"\b{re.escape(qual)}\s*\([^;]*\)\s*(?:const\s*)?\{{", text)
-            )
-
         # First pass: determine which src ELF functions will actually be widened
         widened_elfs = set()
         widen_entry_ids = set()
