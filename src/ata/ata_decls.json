@@ -10,7 +10,7 @@
   "func_00001218": "s32 func_00001218(void);",
   "func_00001274": "s32 func_00001274(u32 usec);",
   "func_000012C8": "s32 func_000012C8(void);",
-  "func_000012D4": "void func_000012D4(s32 alarm);",
+  "func_000012D4": "s32 func_000012D4(s32 alarm);",
   "func_0000171C": "s32 func_0000171C(SceAtaDrive *drive);",
   "func_0000176C": "s32 func_0000176C(void);",
   "func_00001810": "void func_00001810(void);",

@@ -12,6 +12,30 @@ typedef struct {
     u32 unkC[4];
 } LoadExecArg; /* 1.00 reboot argument entry (0x1C) */
 
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 type;
+    u8 unkC[0x10];
+} LoadExecSegW;
+
+typedef struct {
+    u8 unk0[0x1C];
+    u32 nsegs;
+    LoadExecSegW *segs;
+    u8 unk24[4];
+    u32 argSeg;
+} LoadExecCtx;
+
+typedef struct {
+    s32 unk0;
+    u32 argSize;
+    void *argp;
+    s32 unkC;
+    u32 bufSize;
+    void *buf;
+} LoadExecArgs;
+
 #define UPALIGN64(x) (((x) + 63) & ~63)
 
 extern char D_00002E78[];
@@ -40,7 +64,9 @@ s32 func_00002288(s32, s32);
 s32 module_bootstart(void);
 s32 sceKernelDipsw(s32);
 s32 sceKernelExitGame(void);
+#if FW_VERSION != 152
 void sceKernelExitVSHKernel(s32 arg0);
+#endif
 s32 sceKernelIsToolMode();
 void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2);
 void sceKernelLoadExecBufferVSHUsbWlan(s32 arg0, s32 arg1, s32 arg2);

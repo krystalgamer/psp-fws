@@ -189,7 +189,7 @@ s32 func_00001134(u32 id);
 s32 func_00001218(void);
 s32 func_00001274(u32 usec);
 s32 func_000012C8(void);
-void func_000012D4(s32 alarm);
+s32 func_000012D4(s32 alarm);
 s32 func_0000171C(SceAtaDrive *drive);
 s32 func_0000176C(void);
 void func_00001810(void);

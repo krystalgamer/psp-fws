@@ -3095,6 +3095,29 @@ s32 sceKernelCheckPspConfig(void *buf, s32 size) {
     }
     return outSize;
 }
+#elif FW_VERSION == 152
+s32 sceKernelCheckPspConfig(void *buf, s32 size) {
+    s32 outSize = -1;
+    s32 ret;
+
+    if (*(u32 *)buf == 0x5053507E) {
+        if (D_000075B4 != NULL) {
+            ret = ((s32 (*)(void *, s32, s32 *))D_000075B4)(buf, size, &outSize);
+            if (ret != 0) {
+                outSize = -1;
+            }
+            return outSize;
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(buf, size, &outSize);
+            if (ret != 0) {
+                outSize = -1;
+            }
+        }
+    } else {
+        outSize = -1;
+    }
+    return outSize;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckPspConfig);
 #endif
