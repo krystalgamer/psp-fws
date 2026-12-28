@@ -113,7 +113,9 @@ typedef struct GameEntry {
 #if FW_VERSION == 100
     u8 unk84[0xA0 - 0x84];
 #else
-    u8 unk84[0xF8 - 0x84];
+    u8 unk84[0xA8 - 0x84];
+    u64 size;           /* +0xA8 (>= 1.02) */
+    u8 unkB0[0xF8 - 0xB0];
 #endif
     u8 title[0x80];     /* +0xA0 (1.00), +0xF8 (>= 1.02): UTF-8 */
 } GameEntry;
@@ -1153,6 +1155,7 @@ extern s32 D_00012A60;
 extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
+extern s32 D_00011DB4;
 extern u8 D_000121A9;
 extern u8 D_00012A99;
 extern s32 D_00012A80;
@@ -1501,6 +1504,7 @@ void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
+void func_000074B4(bool enable);
 #endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);

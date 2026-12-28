@@ -784,16 +784,24 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011BF4);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011C0C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_000042D8(void)
 {
     sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
     D_0001157C.view->PageClose(D_00011AFC);
+#if FW_VERSION == 102 || FW_VERSION == 103
+    func_000074B4(true);
+#else
     func_00006BA0(true);
+#endif
     func_00002BB0(200.0f, 0.0f);
     vsh::OptionMenu::Show();
     D_0001157C.view->PageActivate(D_00011B0C);
+#if FW_VERSION == 102
+    D_00011DB4 = 0;
+#else
     D_00011684 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000042D8);
@@ -1094,7 +1102,21 @@ void func_00004C18(paf::PhWidget *label, const GameItemInfo *info)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C18);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00005028(paf::PhWidget *label, const GameEntry *e)
+{
+    u16 text[0x40];
+
+    if (e->size != 0) {
+        vsh::FormatFileSizeString((wchar_t *) text, 0x80, (u32) e->size);
+        GameSetLabelText(label, text);
+    } else {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005028);
 #endif
 
