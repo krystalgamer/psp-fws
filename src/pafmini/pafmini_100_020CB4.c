@@ -2490,7 +2490,80 @@ void *func_0002767C(unsigned int n) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeap14private_mallocEj);
+extern "C" s32 func_00021D34(PSJSObject *a0, s32 a1);
+
+extern M2C_UNK D_000FE738;
+extern M2C_UNK D_000FEF30;
+
+extern M2C_UNK D_000FE738;
+extern M2C_UNK D_000FEF30;
+
+extern "C" s32 func_00022394(PSJSObject *a0, s32 a1);
+
+extern "C" int func_000223D4(char *p, int *n, void *out);
+
+extern "C" void func_000224AC(int *p, int *n);
+
+extern "C" PSJSValue func_00022650(PSJSObject *, int);
+
+extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
+
+extern "C" int func_0002EED4(psjsstring *, psjsstring *);
+
+extern int D_000FE940;
+
+extern "C" s32 func_0002569C(s32 a0, s32 a1);
+
+extern "C" PSJSValue func_000255CC(PSJSObject *, int);
+
+extern "C" PSJSValue func_000255CC(PSJSObject *, int);
+
+extern "C" s32 func_00025A9C(s32 a0, s32 a1);
+
+extern "C" u16 D_000FE9C4[], D_000FE9D8[], D_000FE9EC[], D_000FE9F4[], D_000FEA18[];
+
+extern "C" PSJSValue func_000260A0(PSJSObject *, int);
+
+extern "C" PSJSValue func_000260A0(PSJSObject *, int);
+
+extern "C" u16 D_000FEAF8[], D_000FEB0C[], D_000FEB20[], D_000FEB28[], D_000FEB4C[];
+
+extern "C" PSJSValue func_00026AA0(PSJSObject *, int);
+
+extern "C" u16 D_000FEC24[], D_000FEC30[], D_000FEC38[], D_000FEC44[], D_000FEC54[], D_000FEC5C[], D_000FEC6C[];
+extern "C" const float D_000FED30, D_000FED34, D_000FED38, D_000FED3C, D_000FED40, D_000FED44, D_000FED48, D_000FED4C;
+
+extern "C" s32 func_0002963C_v100(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out);
+
+extern "C" float func_000BF80C(float);
+
+extern "C" int func_0002A934(char *p, int *n, void *out);
+
+extern "C" void func_0002A99C(int *p, int *n, void *v);
+
+extern "C" PSJSValue func_0003188C(const PSJSValue &, const PSJSContext &);
+
+extern s32 D_000FEE90;
+
+extern "C" void func_0002B598(s32 *a0);
+
+extern "C" int func_000305F0(const PSJSValue *, int *, float *);
+extern "C" int func_0002EED4(psjsstring *, psjsstring *);
+
+extern "C" int *func_0002BC94(int *r, int a, int b);
+
+extern "C" int *func_0002BE30(int *r, int a, int b);
+
+extern "C" extern s32 D_000FC9CC;
+void *func_0002767C(unsigned int n) {
+    void *p = (void *) Heap_Alloc(D_0010F1C4, 0, n);
+    if (p == 0 && D_0010F1C8 == 0) {
+        D_0010F1C8 = 1;
+        Heap_Free(D_0010F1C4, 0, D_000FC9CC);
+        p = (void *) Heap_Alloc(D_0010F1C4, 0, n);
+    }
+    return p;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4605,6 +4678,7 @@ static inline bool rbIsBlack_2C278(const RbNode_2C278 *n) {
 
 
 // symbol: func_0002C278
+
 extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 *p) {
     while (p != 0 && rbIsBlack_2C278(x)) {
         RbNode_2C278 *w;
