@@ -980,7 +980,7 @@ void func_0001A17C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0001A184(s32 a0) {
     s32 o;
     func_00000480();
@@ -993,10 +993,6 @@ void func_0001A184(s32 a0) {
 void func_0001A184(void) {
 
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A184);
 #endif
 
 #if FW_VERSION < 201

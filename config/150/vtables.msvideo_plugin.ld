@@ -250,3 +250,5 @@ func_0001CAB4 = func_0000D428;
 func_0002024C = func_00041F48;
 func_000202E0 = func_00041F88_h;
 func_00020324 = func_00041FCC;
+func_000251A0 = func_00027FA4;
+func_00027EA0 = func_000250C0;

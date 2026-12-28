@@ -579,7 +579,7 @@ void func_00018294(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0001D38C(MsvOsdPanel *arg0) {
     paf::PhWidget *temp_v0 = (paf::PhWidget *)arg0->unk74;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
@@ -589,13 +589,7 @@ void func_0001D38C(MsvOsdPanel *arg0) {
     }
     arg0->unkF0 = -1;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D38C);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_0001D894(paf::PhWidget *, VideoStateObj *);
 static inline void HideMark(paf::PhWidget *w) {
     if (__builtin_expect(w != 0, 0)) {
