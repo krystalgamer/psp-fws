@@ -3199,6 +3199,8 @@ static inline float signed_speed(float x, float s) {
 }
 
 
+
+
 /* fills in the start and end values of animation `id`; -1 if there is no such animation */
 s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     switch (id) {
@@ -4921,17 +4923,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001171F8);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B94C8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B97C0);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD710);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B98DC);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD830);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD90C);
 #endif
 

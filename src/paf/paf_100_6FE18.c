@@ -5,11 +5,14 @@
 /* lang: c++ */
 #define PAF_PHEVENT_ARRAY_PARAMS
 #define PAF_PHTIMER_FIELDS
+#define PAF_OWN_MSGBOX_100
+#define PAF_USE_100_DECLS
 #include "common.h"
 #define PAF_OWN_func_000CC8B0
 #include "paf_decls.h"
 struct Ss_C8B0;
 extern "C" Ss_C8B0 *func_000CC8B0(Ss_C8B0 *t, Ss_C8B0 *o);
+extern "C" void *func_000CBF80(paf::PhWidget *parent, void *a1, s32 a2, void *a3, void *a4);
 
 #if FW_VERSION == 100
 s32 func_0006FE18(paf::PhHandler *arg0) {

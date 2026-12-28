@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* compiler[150]: 1.7.1 */
+/* compiler[150]: 1.5.1 */
 /* cflags[152]: -O2 -fno-merge-constants */
 /* cflags[151]: -O2 -fno-merge-constants */
 /* cflags[150]: -O2 -fno-merge-constants */

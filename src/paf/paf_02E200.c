@@ -57,7 +57,7 @@ extern "C" s32 func_0002E264(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E264);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E344);
 
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E3E4);

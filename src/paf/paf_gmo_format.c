@@ -1,10 +1,10 @@
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* compiler[100]: 1.6.1 */
-/* cflags[100,150]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* SDK gmo_format.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_format.c */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_format.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 

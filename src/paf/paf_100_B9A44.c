@@ -1,9 +1,9 @@
-/* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern const float D_001316BC;
 
 struct FontStyle_B9A44 {
@@ -131,6 +131,6 @@ s32 func_000B9A44(struct FontLib_B9A44 *lib, struct FontStyle_B9A44 *style, s32 
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_100_B9A44", func_000BD90C);
 #endif

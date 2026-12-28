@@ -1,11 +1,11 @@
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* cflags: -O2 */
-/* cflags[100,150]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct V_000EDC60 { u8 *d; int n; int cap; };
 
 extern "C" void func_000EDC60(V_000EDC60 *a, int n) {

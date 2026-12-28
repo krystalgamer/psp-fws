@@ -1,13 +1,13 @@
 /* lang: c++ */
-/* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 */
-/* cst[100,150]: unmerged */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
+/* cst[100,150,151,152]: unmerged */
 #include "common.h"
 #include "paf_decls.h"
 
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct FontEnt_B94C8;
 extern "C" {
 extern u8 D_00138BB0[];
@@ -136,7 +136,7 @@ extern "C" s32 func_000B94C8(const FontParams_B94C8 *params, u32 *errOut) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct Obj_B97C0 {
     void *arg;
     char pad[0xC];
