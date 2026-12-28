@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_001703C0;
 extern "C" u16 *func_00031DFC(u16 *, u16 *);
 PSJSValue PSJSObject::ToPrimitive(ToPrimitiveHint hint) const {

@@ -53,7 +53,7 @@ extern "C" void sceCccSetCTable(s32 a, s32 b) { scePaf_15939BB8((u16 *)a); scePa
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSetCTable);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 *D_001A7DE8;
 extern u16 *D_001A7DEC;
 extern u16 *D_001A7DF0;
@@ -76,7 +76,7 @@ extern "C" void scePaf_15939BB8(u16 *p) {
 INCLUDE_ASM("nonmatchings/paf_12038C", scePaf_15939BB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 *D_001A7DF8;
 extern u16 *D_001A7DFC;
 extern u16 *D_001A7E00;

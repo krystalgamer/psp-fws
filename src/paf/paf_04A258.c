@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -2910,7 +2913,7 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001716C0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CAB4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_00066EC8(void *, s32, void *, s32, s32 *);
 extern "C" void func_00037D88(s32);
 struct Decoder_4CCB0 {
@@ -2942,7 +2945,7 @@ extern "C" s32 func_0004CB9C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004CB9C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_0004CCB0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     Decoder_4CCB0 *dec = func_0003DDD0(a, b, c);
     if (dec != 0 && dec->Setup(a, b, d, e, f) == 0) {

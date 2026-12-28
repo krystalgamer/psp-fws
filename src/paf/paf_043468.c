@@ -66,7 +66,7 @@ s32 func_0004352C(struct Unk_func_0004352C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V43554 { int *d; int n; int cap; };
 extern "C" void func_00043554(V43554 *v, int n, int *val) {
     int *p = (int *) sce_paf_private_malloc2(n * 4);
@@ -88,7 +88,7 @@ extern "C" void func_00043554(V43554 *v, int n, int *val) {
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000435C8(s32 *p);
 void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
 #else
@@ -167,7 +167,7 @@ extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 
 INCLUDE_ASM("nonmatchings/paf_043468", func_000436F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V_000437E4 { void **d; int n; int cap; };
 extern "C" void func_000437E4(V_000437E4 *a, int n) {
     typedef void *T;

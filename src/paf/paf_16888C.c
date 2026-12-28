@@ -9,7 +9,7 @@ s32 func_0016888C(s32 arg0, s32 arg1, s32 *arg2) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_001687AC(s32);
 extern "C" s32 func_001687E0(s32);
 struct Psmf_1688A4 {

@@ -350,7 +350,7 @@ void paf::PhXmBar::DeleteItem(int i, int j, float t) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 t = *arg3;
     func_000F339C((char *)arg0, t >> 0x10, t & 0xFFFF);

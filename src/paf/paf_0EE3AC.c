@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -367,7 +370,7 @@ void Obj_EEE10::Update() {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EEE10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 paf::PhWidget *paf::PhScene::GetCamera(int i) const {
     if (i < *(s32 *) ((u8 *) this + 0x554)) {
         if (i >= 0) {
@@ -384,7 +387,7 @@ s32 func_000EEFFC(struct Unk_func_000EEFFC_0 *arg0) {
     return arg0->unk554;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 template<class T> struct IterEF {
     T *p;
     IterEF() {}
@@ -442,7 +445,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF004);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF07C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct VP000EF38C;
 extern "C" void func_000EF38C(VP000EF38C *, s32 *);
 extern "C" void func_000EF118(u8 *p, s32 a);
@@ -495,7 +498,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092E9C);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct EvEF18C { u32 f0; u16 f4; u16 f6; u8 f8; };
 extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1);
 extern "C" s32 func_000EF18C(void *a0, EvEF18C *a1) {
@@ -542,7 +545,7 @@ void func_000EF250(struct Unk_func_000EF250_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000EF260(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -554,7 +557,7 @@ extern "C" void func_000EF260(PafPtrArray *a) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF260);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V_F2A0 { void **d; int n; int cap; };
 struct It_F2A0 { void **p; It_F2A0(void **q) : p(q) {} It_F2A0(const It_F2A0 &o) : p(o.p) {}
     int operator-(const It_F2A0 &o) const { return p - o.p; }
@@ -584,7 +587,7 @@ extern "C" It_F2A0 func_000EF2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct VP000EF38C { void **data; s32 n; s32 cap; };
 extern "C" void func_000EF38C(VP000EF38C *v, s32 *x) {
     if (v->cap < v->n + 1) {
@@ -598,7 +601,7 @@ extern "C" void func_000EF38C(VP000EF38C *v, s32 *x) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000EF400(V_000EF400 *a, int n) {
     typedef void *T;
     if (a->d == 0) {

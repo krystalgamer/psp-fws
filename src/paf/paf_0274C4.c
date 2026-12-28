@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -14,7 +17,7 @@ void func_000274C4(struct Unk_func_000274C4_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct R_74F8 { int rc; };
 struct V_74F8 { R_74F8 **d; int n; int cap; };
 extern "C" void func_000274F8(V_74F8 *v, R_74F8 **xp);
@@ -38,7 +41,7 @@ void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct R_75B8 { int rc; };
 struct V_75B8 { R_75B8 **d; int n; int cap; };
 extern "C" void func_000275B8(V_75B8 *v, R_75B8 **xp);
@@ -62,7 +65,7 @@ void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PSJSVal_27678 {
     long tag;
     PSJSValueImpl *impl;
@@ -98,7 +101,7 @@ void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V211 { PSJSValueImpl **d; int n; int cap; };
 extern "C" void func_00027740(V211 *v) {
     PSJSValueImpl **d = v->d;
@@ -225,7 +228,7 @@ void func_00027A24(struct Unk_func_00027A24_0 *arg0) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct E_7A68 { int a[1]; };
 struct V_7A68 { E_7A68 *d; int n; int cap; };
 extern "C" void func_00027A68(V_7A68 *v, E_7A68 *x);
@@ -249,7 +252,7 @@ void func_00027AE4(VecHeader *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0002802C(void *);
 extern "C" void func_00027AF4(void);
 void func_00027AF4(void) { ((void (*)(void)) func_0002802C)(); }
@@ -319,7 +322,7 @@ void V_00027C28::Fn_00027C28(s32 cap) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027C28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct E_27D40 { void *k; PSJSValueImpl *v; };
 struct V_00027D40 { E_27D40 *d; int n; int cap; };
 extern "C" void func_00027D40(V_00027D40 *v, s32 cap) {
@@ -2148,7 +2151,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FCB8);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000281E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" int func_00028538(PSJSContext const *, int, int, int, PSJSValue const *, PSJSValue *);
 extern "C" int func_00028538(PSJSContext const *c, int a1, int a2, int argc, PSJSValue const *argv, PSJSValue *out) {
     if (argc <= 0) {
@@ -2166,7 +2169,7 @@ extern "C" int func_00028538(PSJSContext const *c, int a1, int a2, int argc, PSJ
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028538);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_85D4 { psjsstring_impl *p; ~Str_85D4() { if (p) p->DecRef(); } };
 extern "C" int func_000285D4(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_000285D4(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2183,7 +2186,7 @@ extern "C" int func_000285D4(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000285D4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_8670 { psjsstring_impl *p; ~Str_8670() { if (p) p->DecRef(); } };
 extern "C" int func_00028670(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_00028670(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2200,7 +2203,7 @@ extern "C" int func_00028670(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028670);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_870C { psjsstring_impl *p; ~Str_870C() { if (p) p->DecRef(); } };
 extern "C" int func_0002870C(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_0002870C(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2217,7 +2220,7 @@ extern "C" int func_0002870C(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002870C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_87A8 { psjsstring_impl *p; ~Str_87A8() { if (p) p->DecRef(); } };
 extern "C" int func_000287A8(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_000287A8(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2234,7 +2237,7 @@ extern "C" int func_000287A8(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000287A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_8844 { psjsstring_impl *p; ~Str_8844() { if (p) p->DecRef(); } };
 extern "C" int func_00028844(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_00028844(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2251,7 +2254,7 @@ extern "C" int func_00028844(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028844);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Str_88E0 { psjsstring_impl *p; ~Str_88E0() { if (p) p->DecRef(); } };
 extern "C" int func_000288E0(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret);
 extern "C" int func_000288E0(PSJSContext const *ctx, int, int, int argc, PSJSValue const *a, PSJSValue *ret) {
@@ -2408,7 +2411,7 @@ int PSJSBuiltins::Number_Call(const PSJSContext &ctx, const PSJSValue &self, int
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028C78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u16 D_0016FD14[], D_0016FD28[], D_0016FD3C[], D_0016FD44[], D_0016FD68[];
 extern "C" void func_00028EC0(const PSJSContext &ctx, PSJSValue &obj) {
     union { u32 u; float f; } mx;
@@ -2606,7 +2609,7 @@ int PSJSBuiltins::String_Call(const PSJSContext &ctx, const PSJSValue &self, int
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000295F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u16 D_0016FE88[], D_0016FE9C[], D_0016FEB0[], D_0016FEB8[], D_0016FEDC[];
 extern "C" void func_00029864(const PSJSContext &ctx, PSJSValue &obj) {
     obj.SetAttr(psjsname(ctx, D_0016FE88, 9), PSJSValue((PSJSValueImpl *)PSJSValueImpl::NewFromPool(ctx, 0x7FFFFFFF)));
@@ -2920,7 +2923,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FFC0);
 #if FW_VERSION == 100
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u16 D_0016FFF4[], D_00170000[], D_00170008[], D_00170014[], D_00170024[], D_0017002C[], D_0017003C[];
 extern "C" const float D_00170230, D_00170234, D_00170238, D_0017023C, D_00170240, D_00170244, D_00170248, D_0017024C;
 extern "C" void func_0002A344(const PSJSContext &ctx, PSJSValue &obj) {
@@ -3672,7 +3675,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002973C);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002BCBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" float func_00031F0C(PSJSContext const *);
 extern "C" s32 func_0002C304(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out);
 extern "C" s32 func_0002C304(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) {
@@ -3829,7 +3832,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C8C4);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C93C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0002A3BC(char *o) {
     int out[4];
     int tmp[4];
@@ -3850,7 +3853,7 @@ extern "C" void func_0002A3BC(char *o) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A3BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0002CA24(psjsname_impl *o) {
     int out[4];
     int tmp[4];
@@ -4046,7 +4049,7 @@ void func_0002CED0(s32 arg0, s32 *arg1) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_0002CF00(s32, s32 *);
 extern "C" s32 func_0002CF00(s32 arg0, s32 *key) {
     s32 sp0[4];

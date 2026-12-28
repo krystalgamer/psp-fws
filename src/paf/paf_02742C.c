@@ -16,7 +16,7 @@ void func_0002743C(struct Unk_func_0002743C_0 *arg0) {
     arg0->unk4 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0002744C(s32 *p);
 void func_0002744C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } PSJSHeap::private_free((void *)(q)); } }
 #else

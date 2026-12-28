@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
+/* cflags[151]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
+/* cflags[150]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"
 #define PAF_OWN_func_000C7124
@@ -27,7 +30,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C52E0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf7PhEventC1Ejjjiiii);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct EvC5350 { u32 f0; u32 f4; u32 f8; };
 extern "C" s32 func_000C5350(EvC5350 *a0, EvC5350 *a1, u32 a2, u32 a3);
 extern "C" s32 func_000C5350(EvC5350 *a0, EvC5350 *a1, u32 a2, u32 a3) {

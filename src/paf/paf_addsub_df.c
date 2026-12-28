@@ -7,7 +7,7 @@
 /* gcc-3.3.3 gcc/config/fp-bit.c built as dp-bit.c with -DL_addsub_df (libgcc; GPL with the
    libgcc exception). The configuration (tconfig.h, mips t-file) is resolved below. */
 #include "common.h"
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 
 #define BITS_PER_UNIT 8
 #define ROUND_TOWARDS_ZERO 0

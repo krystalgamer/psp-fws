@@ -1,6 +1,9 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
 /* compiler[150]: 1.7.1 */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 #if FW_VERSION == 100
 #define PAF_MALLOC_IMPL 1
@@ -132,7 +135,7 @@ void operator delete[](void *p) {
     sce_paf_private_free(p);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0014AE78(void);
 
 void func_0014AE78(void) {
@@ -301,7 +304,7 @@ s32 sce_paf_private_check_leak(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0014B20C(void);
 
 void func_0014B20C(void) {
@@ -688,7 +691,7 @@ s32 Heap_CheckMemoryBounds(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" u32 func_0014BBD0(u32 sz) {
     u32 x = sz >> 8;
     if (x > 0xFFFF) {
@@ -703,7 +706,7 @@ extern "C" u32 func_0014BBD0(u32 sz) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BBD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct HeapSlot_14BC14 {
     s8 used;
     u8 pad[0x37B];
@@ -734,7 +737,7 @@ extern "C" void func_0014BCD8(s8 *arg0) {
     *arg0 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 typedef s32 (*WalkCb)(void *addr, u32 size, u32 count, void *arg);
 extern "C" s32 func_0014BCE0(s32 cb_s, void *arg) {
     WalkCb cb = (WalkCb)cb_s;
@@ -809,7 +812,7 @@ s32 func_0014BE68(s32 arg0) {
     return temp_v1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Chunk102 { u32 prev_foot; u32 head; Chunk102 *fd; Chunk102 *bk; };
 struct MState102 {
     u32 w0;
@@ -1194,7 +1197,7 @@ use_top:
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C220);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0014C6C4(void *mem) {
     PafMallocState *av = D_001ABD00;
     PafMallocChunk *p;
@@ -1537,7 +1540,7 @@ void func_0010977C(void *p) { func_0014C6C4(p); }
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010977C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_0014CDBC(s32 a, s32 b, s32 c);
 
 s32 func_0014CDBC(s32 a, s32 b, s32 c) {
@@ -1548,7 +1551,7 @@ s32 func_0014CDBC(s32 a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_0014CDE8(s32 a, s32 b, s32 c);
 void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, (u32 *)b, 0, c); }
 #else
@@ -1808,7 +1811,7 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A181C);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D150);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_0014D314(s32 param, s32 value) {
     PafMallocState *av = D_001ABD00;
     s32 res = 1;
@@ -1861,7 +1864,7 @@ extern "C" s32 func_0014D314(s32 param, s32 value) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D314);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr) {
     sce_paf_private_printf("%s:%d: %s: Assertion `%s' failed.\n", file, line, func, expr);
     __asm__ volatile("nop\n\tnop\n\tbreak 512, 0\n\tnop\n\tnop");
@@ -1899,7 +1902,7 @@ s8 sce_paf_private_tolower(s8 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern s8 D_001A4B70[];
 extern "C" s32 sce_paf_private_look_ctype_table(s32 c);
 s32 sce_paf_private_look_ctype_table(s32 c) { return D_001A4B70[c + 1]; }
@@ -2000,7 +2003,7 @@ float sce_paf_private_fabsf(float fparg0) {
     return var_f1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Kf { float v; };
 extern "C" float func_0014D754(float x);
 extern "C" const Kf D_00135F5C = {1.0f};
@@ -2020,7 +2023,7 @@ extern "C" float func_0014D5DC(float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D5DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135F68 = {1.0f};
 extern "C" const Kf D_00135F6C = {3.141592741f};
 extern "C" const Kf D_00135F70 = {1.570796371f};
@@ -2035,7 +2038,7 @@ extern "C" float sce_paf_private_acosf(float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_acosf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135F74 = {1.0f};
 
 extern "C" float func_0014D6FC(float x) {
@@ -2052,7 +2055,7 @@ extern "C" float func_0014D6FC(float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D6FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135F78 = {1.0f};
 extern "C" const Kf D_00135F7C = {1.570796371f};
 extern "C" const Kf D_00135F80 = {-1.0f};
@@ -2067,7 +2070,7 @@ extern "C" float func_0014D754(float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D754);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135F88 = {-1.570796371f};
 extern "C" const Kf D_00135F8C = {1.570796371f};
 extern "C" const Kf D_00135F90 = {3.141592741f};
@@ -2087,7 +2090,7 @@ extern "C" float sce_paf_private_atan2f(float y, float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_atan2f);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" float func_0014D870(float x) {
     float x2 = x * x;
     float x3 = x2 * x;
@@ -2101,7 +2104,7 @@ extern "C" float func_0014D870(float x) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D870);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135FA8 = {3.141592741f};
 extern "C" const Kf D_00135FAC = {6.283185482f};
 extern "C" const Kf D_00135FB0 = {-3.141592741f};
@@ -2135,7 +2138,7 @@ one:
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_sinf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" const Kf D_00135FC4 = {3.141592741f};
 extern "C" const Kf D_00135FC8 = {6.283185482f};
 extern "C" const Kf D_00135FCC = {-3.141592741f};

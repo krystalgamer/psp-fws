@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -fno-exceptions -fno-rtti -fpermissive */
+/* cflags[151]: -O2 -fno-exceptions -fno-rtti -fpermissive */
+/* cflags[150]: -O2 -fno-exceptions -fno-rtti -fpermissive */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive */
 /* cst[100]: unmerged */
 #include "common.h"
@@ -30,7 +33,7 @@ void paf::MiconPointee::AddRef() {
     sceKernelSignalSema((s32) *(volatile u32 *)&D_001A5C80, 1);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void paf::MiconPointee::Release() {
     sceKernelWaitSema(D_001A5C80, 1, NULL);
     s32 c = refCount - 1;
@@ -48,7 +51,7 @@ void paf::MiconPointee::Release() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", _ZN3paf12MiconPointee7ReleaseEv);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000FF044(void) {
     s32 var_a0;
 
@@ -545,7 +548,7 @@ void Mov_FFBF4::Method(float v) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" float func_000FFC50(u8 *p);
 float func_000FFC50(u8 *p) { return *(float *) (p + 0x30); }
 #else
@@ -571,7 +574,7 @@ void Mov_FFC58::Method(float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void *func_000FFC8C(char *p);
 void *func_000FFC8C(char *p) {
     float a = *(float *)(p + 0x34);
@@ -909,7 +912,7 @@ M2C_UNK Obj_A3AC8::Method() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
 extern "C" void func_00100A50(s32 *p);
 void func_00100A50(s32 *p) {
@@ -1521,7 +1524,7 @@ void Obj_A4700::Proc2(Buf_A4700 **a1, u32 flags) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_001A5C85;
 extern "C" void func_000A4978(char *p);
 void func_000A4978(char *p) {
@@ -1562,7 +1565,7 @@ void Mov_101718::Method() {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
 extern "C" void func_0010177C(s32 *p);
 void func_0010177C(s32 *p) {
@@ -1644,7 +1647,7 @@ void func_0010187C(struct Unk_func_0010187C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 sceAtracDecodeData(s32, u8 *, u32 *, s32 *, s32 *);
 extern "C" void sceKernelExitDeleteThread(s32);
 extern "C" u8 *func_001021CC(void *);

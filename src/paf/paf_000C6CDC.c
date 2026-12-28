@@ -317,7 +317,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C71E0);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001211B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct CccEntry {
     u16 start;
     u16 end;
@@ -1137,7 +1137,7 @@ s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void scePaf_60CBB63F(const u16 *src, u16 *dst) {
     u32 c;
     if (src == 0 || dst == 0) return;
@@ -1154,7 +1154,7 @@ extern "C" void scePaf_60CBB63F(const u16 *src, u16 *dst) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_60CBB63F);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000C852C(u8 *s, u16 *d);
 void func_000C852C(u8 *s, u16 *d) {
     if (s == 0 || d == 0) return;
@@ -1165,7 +1165,7 @@ void func_000C852C(u8 *s, u16 *d) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C852C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void scePaf_D6CDB3BB(const u8 *src, u16 *dst, s32 maxLen) {
     if (src == 0 || dst == 0 || maxLen == 0) return;
     while (src[0] != 0 || ((const s8 *) src)[1] != 0) {
@@ -1181,7 +1181,7 @@ extern "C" void scePaf_D6CDB3BB(const u8 *src, u16 *dst, s32 maxLen) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_D6CDB3BB);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_00121E94(const u8 *src, u8 *dst, u8 repl) {
     s32 count = 0;
     if (src == 0) {
@@ -1231,7 +1231,7 @@ extern "C" s32 func_00121E94(const u8 *src, u8 *dst, u8 repl) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121E94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000C86BC(const u8 *src, u8 *dst, u8 repl) {
     s32 count = 0;
     if (src == 0) {
@@ -1288,7 +1288,7 @@ extern "C" s32 func_000C86BC(const u8 *src, u8 *dst, u8 repl) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C86BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" int func_0012203C(u8 *str, int maxBytes) {
     s32 len = 0;
     s32 rem = maxBytes;
@@ -1334,7 +1334,7 @@ extern "C" int func_0012203C(u8 *str, int maxBytes) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0012203C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_001220F8(u8 *s) {
     while (*s != 0) {
         u8 c = *s;
@@ -1908,7 +1908,7 @@ s32 func_0012441C(struct Unk_func_0012441C_0 *arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_00124658(u8 *);
 extern "C" s32 func_0012446C(void **p);
 s32 func_0012446C(void **p) { func_00124658((u8 *)*p); return 0; }

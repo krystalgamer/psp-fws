@@ -99,7 +99,7 @@ void func_000C31F4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0013907C;
 extern s32 D_00139080;
 extern s32 D_0013885C;
@@ -159,7 +159,7 @@ void paf::PhApplication::FinishDispList() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" int func_000C3338(int *a);
 int func_000C3338(int *a) {
     int v = *a;
@@ -297,7 +297,7 @@ s32 Ev_C33A0::Fn_000C33A0() {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C33A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern char D_001A5408[];
 extern "C" s32 func_000CD388(void *, void *);
 struct EvBase_C34F0 {
@@ -336,7 +336,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication11CancelEventEPKNS_
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C4B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern char D_001A5408[];
 extern "C" s32 func_000C33A0(void *);
 extern "C" s32 func_000CD2B0(void *, void *);
@@ -644,7 +644,7 @@ paf::PhWidget *func_000C3D20(paf::PhWidget *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000C3D30(paf::PhWidget *a, u8 f);
 s32 func_000C3D30(paf::PhWidget *a, u8 f) {
     if (D_001A5400 == 0) return 0;
@@ -693,7 +693,7 @@ s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_001A5404;
 
 extern "C" s32 func_000C3E50(s32 arg0) {
@@ -764,7 +764,7 @@ void func_000C4020(void) {
     func_000C3E80(0, 0xFFFF);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000C4040(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
     if (p != NULL) {
@@ -783,7 +783,7 @@ extern "C" void func_000C4040(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4040);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 static inline void rins_construct_C4094(void **p, void *const &v) {
     if (p != 0) {
         *p = v;
@@ -853,7 +853,7 @@ extern "C" void func_000C4094(RInsVec_C4094 *a, const RInsIt_C4094 &pos, RInsIt_
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4094);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct V_4258 { void **d; int n; int cap; };
 struct It_4258 { void **p; It_4258(void **q) : p(q) {} It_4258(const It_4258 &o) : p(o.p) {}
     int operator-(const It_4258 &o) const { return p - o.p; }
@@ -926,7 +926,7 @@ VecIter_C43B8 Vec_C43B8::Insert(VecIter_C43B8 pos, void *const &val) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V_000C44C8 { void **d; int n; int cap; };
 extern "C" void func_000C44C8(V_000C44C8 *a, int n) {
     typedef void *T;
@@ -957,7 +957,7 @@ extern "C" void func_000C44C8(V_000C44C8 *a, int n) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C44C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PafObj {
     void (**vt)(PafObj *);
     char pad[28];
@@ -996,7 +996,7 @@ void func_000C45F4(struct Unk_func_000C45F4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000C4604(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -1125,7 +1125,7 @@ extern "C" void func_000C4844(char *t) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4844);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct IgnoreTimer_6C480 {
     virtual ~IgnoreTimer_6C480();
 };
@@ -1191,7 +1191,7 @@ s32 O_C4988::Fn_000C4988() {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4988);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void *func_000C4C10(void *, s32, s32, s32);
 extern "C" s32 func_000C4AD8(void *, void *);
 
@@ -1464,7 +1464,7 @@ void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000C4FDC(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -1476,7 +1476,7 @@ extern "C" void func_000C4FDC(PafPtrArray *a) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4FDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct V_501C : public V_000C517C {};
 struct It_501C { void **p; It_501C(void **q) : p(q) {} It_501C(const It_501C &o) : p(o.p) {}
     int operator-(const It_501C &o) const { return p - o.p; }
@@ -1520,7 +1520,7 @@ void VP000C5108::Fn_000C5108(s32 *x) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_000C517C(V_000C517C *a, int n) {
     typedef void *T;
     if (a->d == 0) {

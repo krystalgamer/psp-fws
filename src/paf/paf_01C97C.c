@@ -1444,7 +1444,7 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016FA10);
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B9C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_00024E24();
 
 void func_00024E24() {
@@ -1457,7 +1457,7 @@ void func_00024E24() {
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_00024E74() {
     s32 *s = D_001A4E30;
     if (__builtin_expect(s != 0, 0)) {
@@ -1614,7 +1614,7 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025514);
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000255E8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" PSJSValue func_00032134(const PSJSValue &, const PSJSContext &);
 static inline bool is_nan_val(const PSJSValue &v) {
     PSJSValueImpl *p = *(PSJSValueImpl *const *)&v;
@@ -1637,7 +1637,7 @@ extern "C" s32 func_000256E4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000256E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_000257A4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc > 0) {
         PSJSValue num = func_00032134(argv[0], ctx);

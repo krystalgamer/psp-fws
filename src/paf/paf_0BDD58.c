@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #define PAF_OWN_func_00069234
@@ -295,7 +298,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069280);
 INCLUDE_RODATA("nonmatchings/paf_0BDD58", D_00198C04);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
     if (style < 13) {
         return this->render->SetStyle(style, v);
@@ -524,7 +527,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C182C);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const u32 D_0012D614[1] = {0x3F800000};
 extern "C" int func_000C1A2C(int a, void **p);
 int func_000C1A2C(int a, void **p) {
@@ -1145,7 +1148,7 @@ extern "C" void func_000C2B64(ObjC2B64 *obj) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2B64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct O_C2C80 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
 extern "C" void func_000C2C80(u32 a, u32 b);
 extern "C" void func_000C2C80(u32 a, u32 b) {
@@ -1172,7 +1175,7 @@ void func_000C2D0C(void) {
     func_000C2C80(0, 0xFFFF);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_001990E8;
 extern M2C_UNK D_00199128;
 
@@ -1193,7 +1196,7 @@ extern "C" void func_000C2D2C(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2D2C);
 
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_001990E8;
 extern M2C_UNK D_00199128;
 
@@ -1215,7 +1218,7 @@ extern "C" void func_000C2D98(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2D98);
 
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_001990E8;
 extern M2C_UNK D_00199128;
 
@@ -1236,7 +1239,7 @@ extern "C" void func_000C2E0C(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E0C);
 
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_001990E8;
 extern M2C_UNK D_00199128;
 
