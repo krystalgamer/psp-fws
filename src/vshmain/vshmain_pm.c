@@ -49,7 +49,7 @@ PageManager::PageManager(int n) {
 // symbol: _ZN11PageManager4InitEPN3paf4ViewE
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void PageManager::Init(paf::View *v) {
     view = v;
     unk8 = (paf::View *) paf::View::Find("system_plugin");
@@ -67,7 +67,7 @@ void PageManager::Init(paf::View *v) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager4InitEPN3paf4ViewE);
 #endif
 
