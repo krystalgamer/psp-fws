@@ -4605,7 +4605,59 @@ void func_00028FA0(struct mbuf *m) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#include "pspnet_inet_pppoe.h"
+
+s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
+    switch (cmd) {
+    case 0x80146971:
+        ((struct pppoe_softc *)ifp)->unk504 = 0;
+        break;
+    case 0x80146972: {
+        struct pppoe_int_req *req = data;
+        req->val = ((struct pppoe_softc *)ifp)->unk504;
+        break;
+    }
+    case 0xC1146974: {
+        struct pppoe_info_req *req = data;
+        req->unk10 = ((struct pppoe_softc *)ifp)->unk508;
+        req->info = ((struct pppoe_softc *)ifp)->unk50C;
+        break;
+    }
+    case 0xC0206970: {
+        struct pppoe_state_req *req = data;
+        req->state = ((struct pppoe_softc *)ifp)->sc_state;
+        req->session = ((struct pppoe_softc *)ifp)->sc_session;
+        req->padi_retried = ((struct pppoe_softc *)ifp)->sc_padi_retried;
+        req->padr_retried = ((struct pppoe_softc *)ifp)->sc_padr_retried;
+        return 0;
+    }
+    case 0x80206910: {
+        struct pppoe_flags_req *ifr = data;
+        if ((ifr->flags & 1) == 0 && ((struct pppoe_softc *)ifp)->sc_state > 0 && ((struct pppoe_softc *)ifp)->sc_state < 3) {
+            _sce_pspnet_callout_stop(((struct pppoe_softc *)ifp)->sc_timeout);
+            ((struct pppoe_softc *)ifp)->sc_state = 0;
+            ((struct pppoe_softc *)ifp)->sc_padi_retried = 0;
+            ((struct pppoe_softc *)ifp)->sc_padr_retried = 0;
+            memset(((struct pppoe_softc *)ifp)->sc_dest, 0xFF, 6);
+        }
+        return func_000253FC(ifp, cmd, data);
+    }
+    case 0x8020697F: {
+        struct pppoe_int_req *req = data;
+        if (req->val > 0x5D4) {
+            return 0x16;
+        }
+        return func_000253FC(ifp, cmd, data);
+    }
+    default:
+        return func_000253FC(ifp, cmd, data);
+    }
+    return 0;
+}
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029108);
 #endif
 
