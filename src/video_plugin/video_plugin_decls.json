@@ -350,7 +350,7 @@
     "func_0000D4C8": "s32 func_0000D4C8(s32 self);",
     "func_0000D56C": "void func_0000D56C(void *arg0);",
     "func_0000D650": "s32 func_0000D650(s32 arg0);",
-    "func_0000D6FC": "s32 func_0000D6FC(s32);",
+    "func_0000D6FC": "#if FW_VERSION == 103\nstruct ObjD6FC;\nvoid func_0000D6FC(struct ObjD6FC *, u8);\n#elif FW_VERSION < 201\nstruct ObjD6FC;\nvoid func_0000D6FC(struct ObjD6FC *);\n#else\nstruct ObjD6FC;\ns32 func_0000D6FC(struct ObjD6FC *);\n#endif",
     "func_0000D7FC": "s32 func_0000D7FC(s32);",
     "func_0000D8C0": "void func_0000D8C0(void *arg0);",
     "func_0000D8CC": "void func_0000D8CC(void *arg0);",

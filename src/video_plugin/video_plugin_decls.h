@@ -4147,7 +4147,10 @@ s32 func_0000D4C8(struct VideoStateObj *obj);
 void func_0000D56C(VideoPlayerCtrl *arg0);
 #endif
 s32 func_0000D650(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+struct ObjD6FC;
+void func_0000D6FC(struct ObjD6FC *, u8);
+#elif FW_VERSION < 201
 struct ObjD6FC;
 void func_0000D6FC(struct ObjD6FC *);
 #else
