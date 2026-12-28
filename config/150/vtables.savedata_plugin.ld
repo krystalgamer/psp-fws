@@ -85,3 +85,5 @@ func_00015DAC = func_00014A84;
 func_00005B08 = func_000052DC;
 func_0000D028 = _ZN14Class_000226B8C2Ev;
 func_0000F968 = _ZN14Class_000226B8C1Ev;
+func_0000A324 = _ZN12SuEntryTable9LoadEntryEii;
+func_0000B840 = func_0000A708;
