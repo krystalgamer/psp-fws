@@ -870,14 +870,6 @@ INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006D04);
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BB0);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006F18);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_0000709C);
-#endif
-
 #if FW_VERSION == 100
 s32 func_00005FF8(s32 count, s32 status, void *arg) {
     sce_paf_private_printf("umd callback : 0x%x\n", status);
@@ -995,13 +987,11 @@ s32 func_000060FC(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_000062E4(void) {
     sceSystemFileFree();
 }

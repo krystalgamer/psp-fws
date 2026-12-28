@@ -312,7 +312,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_000004B4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00000414(void) {
     delete D_000080C0;
     delete D_00008920;
@@ -328,10 +328,6 @@ void func_00000414(void) {
     delete D_00008930;
     D_00008930 = 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_00000414);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
