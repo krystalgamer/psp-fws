@@ -637,7 +637,7 @@ void Obj671E0::Fn_000671E0() {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000671E0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0007E9F8(s32 arg0) {
     char buf[sizeof(paf::PhEvent)];
     paf::PhEvent *e = new (buf) paf::PhEvent(0x101, 0x100000, 0, 0, 0, 0, 0);
@@ -646,7 +646,7 @@ extern "C" s32 func_0007E9F8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
 #endif
 
@@ -871,7 +871,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EF24);
 Class_000D9150::~Class_000D9150() {
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhScroll::SetMaxValue(float max) {
     float f = max;
     if (f <= 0.0f) {
@@ -934,7 +934,7 @@ int paf::PhScroll::SetValue(float v) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);

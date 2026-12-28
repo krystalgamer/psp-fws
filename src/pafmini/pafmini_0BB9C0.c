@@ -140,6 +140,7 @@ void operator delete[](void *p) {
 #if FW_VERSION < 201
 extern int D_000E6038; extern char D_000DF580[];
 extern "C" void func_000BC7F4();
+
 extern "C" void func_000BC7F4() { int a[2]; func_000ED940(D_000E6038, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BC7F4);
@@ -296,6 +297,7 @@ s32 sce_paf_private_check_leak(void) {
 #if FW_VERSION < 201
 extern int D_000E603C; extern char D_000DF580[];
 extern "C" void func_000BCB88();
+
 extern "C" void func_000BCB88() { int a[2]; func_000ED940(D_000E603C, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BCB88);
@@ -1680,7 +1682,7 @@ s32 func_000BEA5C(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" u32 func_000EF044(s32 mem) {
     u32 *c;
     u32 sz;
@@ -1694,7 +1696,7 @@ extern "C" u32 func_000EF044(s32 mem) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF044);
 #endif
 
@@ -1983,7 +1985,7 @@ extern "C" float func_000BEEE0(double x) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEEE0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fabsf);
 #else
 float sce_paf_private_fabsf(float fparg0) {
@@ -1995,9 +1997,7 @@ float sce_paf_private_fabsf(float fparg0) {
     }
     return var_f1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Kf { float v; };
 extern "C" float func_000BF0D0(float x);
 extern "C" const Kf D_0010C85C = {1.0f};
@@ -2013,11 +2013,11 @@ extern "C" float func_000BEF58(float x) {
     }
     return func_000BF0D0(x / sce_paf_private_sqrtf(d));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEF58);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEF58);
+#else
 extern "C" const Kf D_0010C868 = {1.0f};
 extern "C" const Kf D_0010C86C = {3.141592741f};
 extern "C" const Kf D_0010C870 = {1.570796371f};
@@ -2028,11 +2028,11 @@ extern "C" float sce_paf_private_acosf(float x) {
     if (d == 0.0f) return x < 0.0f ? D_0010C86C.v : 0.0f;
     return D_0010C870.v - func_000BF0D0(x / sce_paf_private_sqrtf(d));
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_acosf);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_acosf);
+#else
 extern "C" const Kf D_0010C874 = {1.0f};
 extern "C" float func_000BF078(float x);
 
@@ -2045,11 +2045,11 @@ extern "C" float func_000BF078(float x) {
     t = x / (t + D_0010C874.v);
     return t;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF078);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF078);
+#else
 extern "C" const Kf D_0010C878 = {1.0f};
 extern "C" const Kf D_0010C87C = {1.570796371f};
 extern "C" const Kf D_0010C880 = {-1.0f};
@@ -2060,11 +2060,11 @@ extern "C" float func_000BF0D0(float x) {
     if (x < D_0010C880.v) return D_0010C884.v - func_000BF0D0(D_0010C878.v / x);
     return func_000BF078(x);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF0D0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF0D0);
+#else
 extern "C" const Kf D_0010C888 = {-1.570796371f};
 extern "C" const Kf D_0010C88C = {1.570796371f};
 extern "C" const Kf D_0010C890 = {3.141592741f};
@@ -2080,11 +2080,11 @@ extern "C" float sce_paf_private_atan2f(float y, float x) {
     }
     return func_000BF0D0(y / x);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_atan2f);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_atan2f);
+#else
 extern "C" float func_000BF1EC(float x);
 
 extern "C" float func_000BF1EC(float x) {
@@ -2096,11 +2096,11 @@ extern "C" float func_000BF1EC(float x) {
     float x11 = x9 * x * x;
     return x - x3 * 0.1666666716f + x5 * 0.008333333768f - x7 * 0.0001984127011f + x9 * 2.755731884e-06f - x11 * 2.505210794e-08f;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF1EC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF1EC);
+#else
 extern "C" const Kf D_0010C8A8 = {3.141592741f};
 extern "C" const Kf D_0010C8AC = {6.283185482f};
 extern "C" const Kf D_0010C8B0 = {-3.141592741f};
@@ -2130,11 +2130,11 @@ mone:
 one:
     return D_0010C8B8.v;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sinf);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sinf);
+#else
 extern "C" const Kf D_0010C8C4 = {3.141592741f};
 extern "C" const Kf D_0010C8C8 = {6.283185482f};
 extern "C" const Kf D_0010C8CC = {-3.141592741f};
@@ -2152,15 +2152,17 @@ extern "C" float sce_paf_private_cosf(float x) {
 one:
     return D_0010C8D0.v;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_cosf);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_cosf);
+#else
 float sce_paf_private_tanf(float x) {
     return sce_paf_private_sinf(x) / sce_paf_private_cosf(x);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_tanf);
 #endif
 
