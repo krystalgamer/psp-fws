@@ -340,15 +340,19 @@ s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEiRK4vec4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRi);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRb);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRf);
+#endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
-#else
+#endif
+
+#if FW_VERSION < 152
 extern "C" s32 func_000693F8(char *o, s32 k, s32 *out) {
     if (k < 13) return ((paf::PhSRender const *)(*(void **)(o + 8)))->GetStyle(k, *(int *)(out));
     register s32 v __asm__("$2"); /* stand-in */
@@ -379,9 +383,7 @@ s32 func_000694B4(char *p, s32 id, float *out) {
 
 #if FW_VERSION < 200
 struct W_694FC { s32 Method(s32 style, s32 out); };
-#endif
 
-#if FW_VERSION == 100
 s32 W_694FC::Method(s32 style, s32 out) {
     const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)((s32)this);
     vec4 &v = *(vec4 *)out;
@@ -424,9 +426,7 @@ s32 W_694FC::Method(s32 style, s32 out) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0011C708(s32, s32);
 struct PhSRender_69608 {
     u8 pad0[8];
@@ -531,9 +531,7 @@ int func_000C1A2C(int a, void **p) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C1A2C);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC1ERNS_9PhSRenderE);
@@ -581,9 +579,7 @@ struct PhSPrim_69924 {
     u8 pad6C[0x44];
     s32 fB0;
 };
-#endif
 
-#if FW_VERSION == 100
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
     this->flags = -1;
     this->render = &r;
@@ -609,7 +605,7 @@ void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2) {
     arg0->unk60 = arg2;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
 #endif
 
@@ -634,7 +630,7 @@ struct W_69A64 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 W_69A64::Method(char *parent) {
     if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
         sceGumLoadMatrix(this->mat);
@@ -954,7 +950,7 @@ struct Ctx_C2614 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 Prim_C2614::Draw(Ctx_C2614 *ctx) {
     if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
         sceGumLoadMatrix(&this->mat70);

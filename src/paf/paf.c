@@ -78,6 +78,7 @@ extern u8 D_001A4E00;
 
 
 
+
 /* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_001A4E00) {
@@ -2998,7 +2999,7 @@ paf::PhScene *paf::View::PageRoot(void* cxxp1) const {
     return (paf::PhScene *) *func_0003F340(arg1);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::PhScene *paf::View::PageRoot(char const *name) const {
     s32 sp;
     s32 res = resource;
@@ -3848,7 +3849,7 @@ void paf::View::SetWidgetModel(paf::PhModel *w, const PafRef *ref) {
 INCLUDE_ASM("nonmatchings/paf", func_00008E00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Alloc_8E6C {
     ~Alloc_8E6C() {}
 };
@@ -3866,7 +3867,7 @@ struct Str_90A8;
 extern "C" {
 void func_00034954(void *, const PafRef *, void **);
 s32 func_000090A8(void *, const char *, Str_90A8 *, Str_90A8 *);
-PSJSValue func_000095AC(void *, void *);
+PSJSValue func_000095AC(void *, s32);
 PSJSValue func_0001B4DC(void *, void *);
 }
 
@@ -3882,7 +3883,7 @@ void paf::View::SetWidgetEvent(s32 node, paf::PhHandler *w, const char *name, vo
                 s32 cb = FindSound(s1.data);
                 w->SetCallBack(event, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))cb, (void *)node);
             } else if (kind == 2) {
-                PSJSValue v0 = func_000095AC(this, (void *)node);
+                PSJSValue v0 = func_000095AC(this, node);
                 PSJSValue v1 = func_0001B4DC(&this->jsContext, (void *)s1.data);
                 v0.SetAttr(*(const psjsname *)jsName, *(const PSJSValue *)(&v1));
             }
@@ -3990,7 +3991,7 @@ struct ViewNode {
 };
 
 struct ViewNodeHolder {
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     s32 resource;
     u8 pad54[0xEC - 0x54];
     ViewNode *node;
@@ -4054,9 +4055,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b);
 
 #if FW_VERSION < 200
 extern "C" void func_00014048(void *arg0, float arg1);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000094E4(ViewNodeHolder *item, float t) {
     void *d = (item->node && item->node->type == 9) ? item->node->data : 0;
     if (d) {
@@ -4069,13 +4068,11 @@ INCLUDE_ASM("nonmatchings/paf", func_000094E4);
 
 #if FW_VERSION < 200
 struct View_9228 {
-    u8 pad0[0x1A4];
+    u8 pad0[0x1A4 + PAF_P4_150];
     u8 map[0x10];
     s32 Method(s32 key, void *out);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 View_9228::Method(s32 key, void *out) {
     s32 sp0[4];
     s32 sp10[4];
@@ -4094,7 +4091,7 @@ s32 View_9228::Method(s32 key, void *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00009228);
 #endif
 
@@ -4107,7 +4104,7 @@ extern "C" s32 func_0000C2DC(s32, s32 *);
 extern "C" void func_0000A8E8(s32 *, s32, s32);
 
 struct Self_95AC {
-    u8 pad0[0xE8];
+    u8 pad0[0xE8 + PAF_P4_150];
     u8 ctx[0xBC];
     u8 map[0x10];
 };
@@ -4115,7 +4112,7 @@ struct Self_95AC {
 struct View_95AC : Self_95AC { PSJSValue Method(void *key); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 PSJSValue View_95AC::Method(void *key) {
     Self_95AC *self = this;
     PSJSValue found((PSJSValueImpl *)0);
@@ -4169,7 +4166,7 @@ ret_undef:
 INCLUDE_ASM("nonmatchings/paf", func_000095AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Ref_97F8 {
     virtual ~Ref_97F8();
     s32 refCount;
@@ -4213,13 +4210,17 @@ struct MapIt_97F8 {
 };
 
 struct Self_97F8 {
-    u8 pad0[0xE8];
+    u8 pad0[0xE8 + PAF_P4_150];
     u8 ctx[0xA4];
     u8 map[0x10];
     Val_97F8 GetVal(s32 key);
 };
 
+#if FW_VERSION == 100
 extern "C" void func_0000C4D0(void *, void *);
+#else
+extern "C" void func_0000C4D0(s32 *, s32 *);
+#endif
 
 static inline MapIt_97F8 find_97F8(void *map, s32 *key) {
     MapIt_97F8 ret;
@@ -4243,7 +4244,7 @@ Val_97F8 Self_97F8::GetVal(s32 key) {
         void *obj = PSJSObject::operator new(0x20);
         {
             RCPtr_97F8 tmp;
-            func_0000C4D0(&tmp, &rc);
+            func_0000C4D0((s32 *)&tmp, (s32 *)&rc);
             ::new (obj) Class_0016F250((char *)this, (s32 *)&tmp);
         }
         PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(this->ctx), (PSJSObject *)(obj));
@@ -4260,12 +4261,12 @@ INCLUDE_ASM("nonmatchings/paf", func_000097F8);
 struct View_999C { static s32 ** Method(s32 **out, char *self, s32 key); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 ** View_999C::Method(s32 **out, char *self, s32 key) {
     s32 sp0[4];
     s32 sp10[4];
     sp0[0] = 0;
-    func_0000C374(sp10, self + 0x198, &key);
+    func_0000C374(sp10, self + 0x198 + PAF_P4_150, &key);
     s32 *t = (s32 *)sp10[0];
     sp10[0] = 0;
     sp0[0] = (s32) t;
@@ -4274,9 +4275,9 @@ s32 ** View_999C::Method(s32 **out, char *self, s32 key) {
         out[0] = v;
         if (v) v[0]++;
     } else {
-        Class_0016F1E0 *o = new Class_0016F1E0(self, *(s32 *)(self + 0x50), key);
-        s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
-        ((PSJSValue *)(((s32 * (*)(char *, s32 *))func_0000C2DC)(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
+        Class_0016F1E0 *o = new Class_0016F1E0(self, *(s32 *)(self + 0x50 + PAF_P4_150), key);
+        s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8 + PAF_P4_150), (PSJSObject *)(o)));
+        ((PSJSValue *)(((s32 * (*)(char *, s32 *))func_0000C2DC)(self + 0x198 + PAF_P4_150, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
     }
@@ -4303,7 +4304,7 @@ extern const char D_001372AC[], D_001373FC[], D_0013750C[], D_0013764C[],
 
 struct View_9768 {
     s32 Method(void *a1, u32 a2);
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     s32 f50;
     u8 pad54[0xE8 - 0x54];
     PSJSContext ctx;
@@ -4469,7 +4470,7 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" PSJSValue func_000095AC(void *, void *);
+extern "C" PSJSValue func_000095AC(void *, s32);
 extern "C" PSJSValue func_0001B4DC(void *, void *);
 
 extern "C" void func_0000A74C(char *buf, char *obj, void *a2, bool run) {
@@ -4478,7 +4479,7 @@ extern "C" void func_0000A74C(char *buf, char *obj, void *a2, bool run) {
         fn.impl = 0;
         {
             PafDispatchLock lock;
-            fn = func_000095AC(obj, a2);
+            fn = func_000095AC(obj, (s32)a2);
         }
         if (fn.impl != 0 && ((s32 *)fn.impl)[1] != 0) {
             PSJSContext *ctx = (PSJSContext *)(obj + 0xE8);
@@ -4498,16 +4499,14 @@ INCLUDE_ASM("nonmatchings/paf", func_0000A74C);
 
 #if FW_VERSION < 200
 extern "C" void func_0000A8E8(s32 *a0, s32 a1, s32 a2);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0000A8E8(s32 *a0, s32 a1, s32 a2) {
     s32 sp0[4];
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
     s32 t;
-    s32 base = a2 + 0x1A4;
+    s32 base = a2 + 0x1A4 + PAF_P4_150;
     sp30[0] = a0[7];
     func_0000C374(sp0, base, (s32) sp30);
     sp10[0] = 0;
@@ -4634,10 +4633,11 @@ struct Ev_AAB8 {
     void *f1C;
 };
 
+extern "C" void func_0000A74C(char *, char *, void *, bool);
 extern "C" s32 func_0000A9FC(paf::View *, const char *);
 
 struct View_AAB8 {
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     void *f50;
     u8 pad54[0x9C];
     PSJSExec exec;
@@ -4645,7 +4645,7 @@ struct View_AAB8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void View_AAB8::DispatchEv(Ev_AAB8 *ev, u8 *node) {
     s32 tag = ((u32)node[1] << 8) | node[0];
     switch (tag) {
@@ -4980,7 +4980,7 @@ struct View_A614 {
 } while (0)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v, s32 node) {
     const paf::View *self = self_v;
     if (PAF_Resource_DOMGetNodeType((Unk_scePaf_D6CD39AF_0 *)node) != 0x401) {
@@ -5062,7 +5062,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_0000AA2C);
 #endif
 
@@ -5071,7 +5071,7 @@ extern char D_0016ED0C[];
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
     s32 h;
     s32 res = this->resource;
@@ -5111,7 +5111,7 @@ struct Guard_B5AC {
 };
 
 struct View_B5AC {
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     s32 f50;
     s32 pad54;
     void *f58;
@@ -5121,7 +5121,7 @@ struct View_B5AC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 View_B5AC::Method(s32 node) {
     if (__builtin_expect(PAF_Resource_DOMGetNodeType(node) != 0x501, 0)) {
         return 0;
@@ -5236,7 +5236,7 @@ extern const char D_0016EDB8[];
 extern const char D_0016EDD4[];
 
 struct Obj_B914 {
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     void *f50;
     u8 pad54[8];
     void *f5C;
@@ -5252,9 +5252,7 @@ extern "C" void func_000018E4(void *, void *, u8 *, s32);
 extern "C" void func_00001A88(void *, void *, u8 *, s32, u8 *, s32);
 
 struct View_B914 : Obj_B914 { void Method(void *node); };
-#endif
 
-#if FW_VERSION == 100
 void View_B914::Method(void *node) {
     if (this->b1D0 == 0) {
         return;
@@ -5370,8 +5368,8 @@ extern "C" void func_0000B738(s32 *a0);
 extern "C" void func_0000B738(s32 *a0) {
     s32 sp0;
     s32 sp4;
-    if (a0[0x50 / 4] == 0) return;
-    if (PAF_Resource_DOMGetNodeTable(a0[0x50 / 4], 0x600, &sp0) != 0) return;
+    if (a0[(0x50 + PAF_P4_150) / 4] == 0) return;
+    if (PAF_Resource_DOMGetNodeTable(a0[(0x50 + PAF_P4_150) / 4], 0x600, &sp0) != 0) return;
     PAF_Resource_DOMGetNodeFirstChild(sp0, (s32) &sp4);
     while (sp4 != 0) {
         ((void (*)(void *, s32))func_00001CF0)((void *) D_001A4E1C, sp4);

@@ -1878,9 +1878,7 @@ struct Self_3C58C {
     s32 rot;
     s32 Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst, void *t1, void *t2);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Self_3C58C::Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426C *r2, Img_4426C *dst, void *t1, void *t2) {
     if (!func_0004426C(this, src, r1, r2, dst)) {
         return 0;
@@ -1936,7 +1934,7 @@ s32 Self_3C58C::Blit(const Img_4426C *src, const Rect_4426C *r1, const Rect_4426
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C58C);
 #endif
 
@@ -1951,9 +1949,7 @@ struct Dec_3C75C {
     s32 unk8;
     s32 Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
     switch (obj[14]) {
     case 0:
@@ -1975,15 +1971,13 @@ s32 Dec_3C75C::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C75C);
 #endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_00049E60(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0003C814(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16 *dstBuf, s32 rot) {
     Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
@@ -2041,7 +2035,9 @@ extern "C" void func_0003C814(u8 *srcImg, u8 *dstImg, s32 page, u16 *srcBuf, u16
         break;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003CAE4(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
     Size_4A588 sz = func_00049EB8((s32) dstImg, page);
     Rect_4A588 r;
@@ -2167,9 +2163,11 @@ extern "C" void func_0003CDB4(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *
 extern const u32 k_vthdr_127074[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C814);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CAE4);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CDB4);

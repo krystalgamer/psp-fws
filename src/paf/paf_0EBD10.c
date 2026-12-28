@@ -645,7 +645,7 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECC98);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ECD7C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PhNumSpin100::SetStyleFloat(u32 key, s32 prop, float val) {
     u16 cmd = (u16)(key & 0xFFFF);
     s32 r = 0;

@@ -1442,7 +1442,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" PSJSValueImpl *func_0002FEB4(PSJSContext const *ctx, PSJSValueImpl *src) {
     PSJSValueImpl *dst = 0;
     if (ctx->impl != 0) {
@@ -1484,7 +1484,7 @@ extern "C" PSJSValueImpl *func_0002FEB4(PSJSContext const *ctx, PSJSValueImpl *s
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002FEB4);
 #endif
 

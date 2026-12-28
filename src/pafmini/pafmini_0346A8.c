@@ -341,8 +341,8 @@ FmtWStr_34EA4 FormatString(
 
 #if FW_VERSION < 201
 }
-#endif
 
+#endif
 #endif
 
 #if FW_VERSION >= 151
@@ -1238,11 +1238,9 @@ s32 paf::PhSRender::GetStyle(int cxxp1, vec4& cxxp2) const {
     return -1;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEii);
-#endif
-
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEii);
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEib);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEif);
@@ -1265,9 +1263,7 @@ struct PhSPrimStyleFields {
 };
 
 struct W_550F4 { s32 Method(s32 style, s32 v); };
-#endif
 
-#if FW_VERSION == 100
 s32 W_550F4::Method(s32 style, s32 v) {
     PhSPrimStyleFields *s = (PhSPrimStyleFields *)((s32)this);
     if (style < 13) {
@@ -1291,9 +1287,7 @@ s32 W_550F4::Method(s32 style, s32 v) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000551B8(int *p, s32 s, bool v) {
     if (s < 0xD) return ((paf::PhSRender *)p[2])->paf::PhSRender::SetStyle(s, v);
     if (s == 0xD) { *(char *)(p + 3) = v; return 0; }
@@ -1354,15 +1348,19 @@ s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEiRK4vec4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRb);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRf);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
-#else
+#endif
+
+#if FW_VERSION < 152
 extern "C" s32 func_0005537C(char *o, s32 k, s32 *out) {
     if (k < 13) return ((paf::PhSRender const *)(*(void **)(o + 8)))->GetStyle(k, *(int *)(out));
     register s32 v __asm__("$2"); /* stand-in */
@@ -1391,9 +1389,7 @@ extern "C" s32 func_00055438(int *p, s32 s, float *v) {
 
 #if FW_VERSION < 201
 struct W_55480 { s32 Method(s32 style, s32 out); };
-#endif
 
-#if FW_VERSION == 100
 s32 W_55480::Method(s32 style, s32 out) {
     const PhSPrimStyleFields *s = (const PhSPrimStyleFields *)((s32)this);
     vec4 &v = *(vec4 *)out;
@@ -1436,9 +1432,7 @@ s32 W_55480::Method(s32 style, s32 out) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void sceGuTexFunc(s32, s32);
 struct PhSRender_5558C {
     u8 pad0[8];
@@ -1542,13 +1536,13 @@ extern "C" int func_0003D330(int a, void **p) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003D330);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrimC1ERNS_9PhSRenderE);
-#endif
-
-#if FW_VERSION < 201
+#else
 extern M2C_UNK D_000D7548;
 
 struct SurfPtr_557A4 {
@@ -1568,9 +1562,7 @@ struct SurfPtr_557A4 {
 };
 
 static inline void set_vec4(vec4 &v, float a, float b, float c, float d) { v.x = a; v.y = b; v.z = c; v.w = d; }
-#endif
 
-#if FW_VERSION == 100
 paf::PhSPrim::PhSPrim(paf::PhSRender &r) {
     this->flags = -1;
     this->render = &r;
@@ -1596,7 +1588,7 @@ void func_0003D5A4(struct Unk_func_0003D5A4_0 *arg0, s32 *arg1, s32 arg2) {
     arg0->unk60 = arg2;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
 #endif
 
@@ -1621,7 +1613,7 @@ struct W_559E8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 W_559E8::Method(char *parent) {
     if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
         sceGumLoadMatrix(this->mat);
@@ -1659,7 +1651,9 @@ s32 W_559E8::Method(char *parent) {
     this->flags &= 0xFDFA3FFF;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" {
 vec4 func_000A4B28(void *, vec4 *);
 void sceGumPushMatrix(void);
@@ -1916,7 +1910,7 @@ struct Ctx_3DF18 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 Prim_3DF18::Draw(Ctx_3DF18 *ctx) {
     if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
         sceGumLoadMatrix(&this->mat70);

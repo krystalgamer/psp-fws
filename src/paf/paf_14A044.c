@@ -1801,17 +1801,13 @@ extern "C" MallInfo40 func_00109B3C(void) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109B3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00109CB4(void) {
     MallInfo40 mi = func_00109B3C();
     sce_paf_private_printf("max system bytes = %10lu\n", mi.usmblks);
     sce_paf_private_printf("system bytes     = %10lu\n", mi.arena + mi.hblkhd);
     sce_paf_private_printf("in use bytes     = %10lu\n", mi.uordblks + mi.hblkhd);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_00109CB4);
 #endif
 
 #if FW_VERSION == 282

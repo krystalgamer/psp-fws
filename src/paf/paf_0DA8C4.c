@@ -312,9 +312,7 @@ struct Obj_DAEA4 {
     u32 flags38;
     s32 BeginRender();
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Obj_DAEA4::BeginRender() {
     if (this->surf == 0) return 0;
     if (func_000C3338(&this->surf) != 0) {
@@ -377,9 +375,7 @@ struct PhCamera_Ctor : public paf::PhWidget {
     virtual ~PhCamera_Ctor();
     PhCamera_Ctor(paf::PhWidget *parent);
 };
-#endif
 
-#if FW_VERSION == 100
 PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
     : paf::PhWidget(parent, 0),
       f330(480.0f), f334(272.0f), f338(500.0f),
@@ -398,15 +394,13 @@ PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
-#endif
-
-#if FW_VERSION < 200
+#else
 extern "C" s32 func_000EF07C(void *, void *);
 extern "C" void func_000DBAA0(struct PafDListNode **);
 extern "C" void func_000DADE8(char *);
@@ -422,7 +416,9 @@ Class_00199E70::~Class_00199E70() {
     func_000DBAA0((struct PafDListNode **)((char *)this + 0x460));
     func_000DADE8((char *)this + 0x420);
 }
-#else
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB318);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
@@ -430,9 +426,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhCamera16SetVirtualScreenEfff);
-#endif
-
-#if FW_VERSION < 200
+#else
 void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
     f330 = cxxp1;
     f334 = cxxp2;

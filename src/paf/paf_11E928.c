@@ -570,9 +570,7 @@ void func_000CA158(void) {
 
 #if FW_VERSION < 200
 extern "C" void func_000C5DA8(void *, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000C5C00(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         func_000C5DA8(&D_001A7DA8, 0x40);
@@ -592,7 +590,7 @@ extern "C" s32 func_000C5C00(s32 init, s32 prio) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5C00);
 #endif
 

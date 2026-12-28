@@ -403,7 +403,9 @@ void paf::PhXmItem::PlayerStart(float a, float b) {
     v.w = 1.0f;
     SetAnim(0x1000014, a, b, 4, v);
 }
+#endif
 
+#if FW_VERSION < 201
 void paf::PhXmItem::PlayerEnd(float a, float b) {
     vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
     SetAnim(0x1000017, a, b, 4, v);
