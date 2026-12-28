@@ -773,16 +773,17 @@ def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
             idx += 1
         lines.insert(idx, f"/* {key}[{dst_str}]: {override_val} */\n")
         return "".join(lines)
-    m = re.search(rf"/\* {key}\[([0-9,\- ]+)\]: ([^*]*?) \*/", text)
-    if m:
+    for m in re.finditer(rf"/\* {key}\[([0-9,\- ]+)\]: ([^*]*?) \*/", text):
         vers = m.group(1).strip()
         val = m.group(2)
         if key == "cflags" and BADFLAG_RE.search(val):
-            return text
+            continue
         if re.search(rf"\b{dst_str}\b", vers):
             return text
-        new_line = f"/* {key}[{vers},{dst_str}]: {val} */"
-        return text[: m.start()] + new_line + text[m.end() :]
+        # Only extend a version-scoped tag if it applies to src_str (never append 1.x to a 280-352 tag!)
+        if re.search(rf"\b{src_str}\b", vers):
+            new_line = f"/* {key}[{vers},{dst_str}]: {val} */"
+            return text[: m.start()] + new_line + text[m.end() :]
     m2 = re.search(rf"/\* {key}: ([^*]*?) \*/", text)
     if m2:
         val = m2.group(1)
@@ -1266,6 +1267,11 @@ def carry_one_tu(
         new_ents = []
         widened_c = 0
         for e in ents:
+            if e.kind == "asm" and d_ver in e.vers:
+                rest = e.vers - {d_ver}
+                if rest:
+                    new_ents.append(FM.Entry(rest, e.kind, e.name, e.text, dict(e.extra)))
+                continue
             e2 = FM.Entry(e.vers, e.kind, e.name, e.text, dict(e.extra))
             if e.kind == "other" and s_ver in e.vers and d_ver not in e.vers:
                 # Flush any unmatched dst funcs that precede a single-line C definition in this 'other' entry
