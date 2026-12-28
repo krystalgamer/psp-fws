@@ -14,7 +14,15 @@
 void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_0002701C(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0002154C(s32 arg0) {
+    func_0002701C(arg0 - PAF_BASE_SIZE);
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_00064AD8::~Class_00064AD8() {
     func_000418FC((IntrusiveListHead *)((u8 *) this + 8));
 }
@@ -31,22 +39,6 @@ extern u8 D_00064AE0[];
 extern u8 D_00064AF0[];
 extern u8 D_00064B00[];
 extern u8 D_00064B10[];
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0002154C(s32 arg0) {
-    func_0002701C(arg0 - PAF_BASE_SIZE);
-}
-
-Class_00064AD8::~Class_00064AD8() {
-    func_000418FC((IntrusiveListHead *)((u8 *) this + 8));
-}
-
-void func_00029D78(s32 **arg0) {
-    *arg0 = &D_00064AD8;
-    func_000418FC((IntrusiveListHead *)((u8 *) arg0 + 8));
-    _ZN14Class_000644E8D2Ev((s32) arg0);
-}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
