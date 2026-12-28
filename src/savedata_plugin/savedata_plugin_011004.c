@@ -18,45 +18,24 @@ s32 func_00011024(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00011024(void) {
     func_00018D78();
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_0001227C);
 #endif
 
-#if FW_VERSION == 150
-s32 func_00011024(void) {
-    func_00018D78();
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
-#endif
-
-#if FW_VERSION == 103
-s32 func_00011024(void) {
-    func_00018D78();
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
-#endif
-
 #if FW_VERSION == 102
-s32 func_00011024(void) {
-    func_00018D78();
-    return 0;
-}
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct CStr_11044 {
     const char *p;
     bool operator==(const CStr_11044 &o) const {
@@ -84,7 +63,9 @@ struct Obj_11044 {
     s32 count;
     s32 Find(const CStr_11044 &name);
 };
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 152)
 s32 Obj_11044::Find(const CStr_11044 &name) {
     Obj_11044 *self = this;
     s32 n = self->count;
@@ -124,16 +105,12 @@ s32 func_0001351C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000111A4);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_0001351C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011D98);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000111A4);
 #endif

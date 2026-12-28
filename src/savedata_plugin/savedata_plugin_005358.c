@@ -5,7 +5,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace vsh {
 void FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
 }
@@ -15,7 +15,9 @@ struct SdPage5358 { const char *name; s32 len; s32 cap; };
 struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
 
 /* show the free space text, but only while the page on top is the list page */
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
     u16 text[0x100];
     if (o == 0) {

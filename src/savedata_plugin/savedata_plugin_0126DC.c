@@ -41,9 +41,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
 void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
     arg0->unk3C = arg1;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
 {
     Class_000212C0 *p = new Class_000212C0(o->owner, c);
@@ -65,23 +63,11 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_0001276C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_000104AC(void) {
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012868);
-#endif
-
-#if FW_VERSION == 100
 struct Obj_12868 {
     s32 Seek(s32 pos);
     virtual void v00();
@@ -131,9 +117,7 @@ s32 Obj_12868::Seek(s32 pos) {
     self->f08 = pos;
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001060C(Class_000227B8Ex *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
@@ -142,15 +126,7 @@ void func_0001060C(Class_000227B8Ex *o)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021238);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021258);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021270);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021238);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021258);
@@ -159,12 +135,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021270);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021238);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021258);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021270);
-
 void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
@@ -181,9 +151,7 @@ void func_00012A7C(s32 arg0, s32 arg1) {
         func_00012ECC(arg1, 0, 0, arg0);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
     s32 ret = func_00010814(o, idx);
     if (ret < 0) {
@@ -209,10 +177,6 @@ s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012AB0);
 #endif
 
 #if FW_VERSION == 100
@@ -291,7 +255,7 @@ void func_0001099C(Class_000227B8Ex *o)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Virt12D94 {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual s32 vC();
@@ -336,7 +300,9 @@ struct Obj12D94 {
     u8 pad14[0x24];
     Sub38_12D94 *unk38;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj12D94 *a3) {
     if (a3 == 0) {
         a0->KillTimerCB(0x70);
@@ -427,12 +393,6 @@ void func_00010BE0(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010C38);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_000112B4);
-#endif
-
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void VList::Clear() {
     VListNode *n = head->next;
@@ -445,4 +405,10 @@ void VList::Clear() {
     count = 0;
     head->prev = head;
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010C38);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_000112B4);
 #endif

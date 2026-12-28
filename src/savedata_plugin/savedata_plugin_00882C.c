@@ -163,7 +163,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FAC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB0);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FB4);
+#endif
 
+#if FW_VERSION < 201
 /* media state bits (byte at +0x1C of the plugin state) */
 struct SdMediaFlags {
     u8 unk00[0x1C];
@@ -174,7 +176,9 @@ extern "C" void *func_00012D18(void *);
 namespace paf { void Sleep(int ms); }
 
 /* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
     if (ctx == 0) {
         return -1;
@@ -221,7 +225,9 @@ extern "C" s32 func_00008C80(u8 *ctx, s32 job) {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION < 201
 namespace vsh {
 void BusyIcon_Dec();
 class ContentInfo {
@@ -248,7 +254,9 @@ struct SdDelItem {
 };
 
 /* end of the delete job: refresh the list, or report the error */
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
     if (ctx == 0) {
         return;
