@@ -1,11 +1,13 @@
 /* cflags: -O2 */
+/* cflags[100,151,152,150]: -O2 */
 /* lang: c++ */
-/* compiler[100]: 1.3.1 */
+/* compiler[100,151,152,150]: 1.3.1 */
 #include "common.h"
 #include "paf_decls.h"
 
 /* the rest of the wide string functions, behind the two printf objects */
-#if FW_VERSION == 100
+
+#if FW_VERSION < 200
 extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
     u16 *r = 0;
     if (s != 0) {
@@ -20,7 +22,9 @@ extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, int n) {
     for (; n > 0; n--, p++, q++) {
         int lt = *p < *q;
@@ -28,9 +32,13 @@ extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, i
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" void *func_00150844(void *d, const void *s, int n);
+#endif
 
+#if FW_VERSION < 151
 extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
     int bytes = n * 2;
     u16 *r = 0;
@@ -44,8 +52,19 @@ extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_wmemchr", func_00151B8C);
+
+INCLUDE_ASM("nonmatchings/paf_100_wmemchr", func_000F9440);
+#endif
+
+#if FW_VERSION < 200
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
     u16 *p = d;
     const u16 *q = s;
@@ -64,6 +83,7 @@ extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
 }
 
 extern "C" void *func_001508C0(void *d, int c, int n);
+
 extern "C" u16 *func_00151CC0(u16 *d, u16 c, int n) {
     int bytes = n * 2;
     if (d != 0) {
@@ -79,7 +99,9 @@ struct Obj_16B154 {
     Obj_16B154();
     ~Obj_16B154();
 };
+#endif
 
+#if FW_VERSION == 100
 Obj_16B154::Obj_16B154() {
 }
 
@@ -93,6 +115,8 @@ void func_0010E35C(s32 arg0) {
 s32 func_0010E364(void) {
     return -1;
 }
+#endif
 
+#if FW_VERSION == 100
 Obj_16B154 D_0016B154;
 #endif

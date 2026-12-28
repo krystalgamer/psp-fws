@@ -21,10 +21,12 @@ extern "C" {
 s32 func_000CE5EC(PhSText_106F7C *, s32, vec4 *);
 s32 func_000C25D8(PhSPrimExt_106F7C *, s32, s32 *);
 }
+#endif
 
+#if FW_VERSION <= 152
 extern "C" void func_00106DCC(char *p, u8 v);
 
-void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160] = v; }
+void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160 + PAF_P4_150] = v; }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DCC);
 #endif
@@ -4044,16 +4046,22 @@ extern "C" void func_001110AC(Widget_1110AC *w, s32, s32, Data_1110AC *d) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001110AC);
+#endif
 
+#if FW_VERSION <= 152
+void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+#if FW_VERSION >= 150
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001B);
+#else
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
+#endif
+    ((struct PafAnimState *) arg3)->unk788 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011126C);
 #endif
 
 #if FW_VERSION == 100
-void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
-    ((struct PafAnimState *) arg3)->unk788 = 0;
-}
-
 extern "C" {
 }
 

@@ -2492,14 +2492,20 @@ struct PafSTextObj {
     float unk130;
     u8 pad134[0x10 + LAYOUT_150_P4];
     s32 unk144;
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 pad148[0x8];
+#else
     u8 pad148[0x8 - LAYOUT_150_P4];
+#endif
     float unk150;
     float unk154;
     u32 unk158;
     u32 unk15C;
     u8 pad160[0x24];
     s32 unk184;
-    u8 pad188[0xC];
+    s32 unk188;
+    s32 unk18C;
+    s32 unk190;
     s32 unk194;
 };
 
@@ -7674,24 +7680,24 @@ void func_0004B744(s32);
 M2C_UNK func_0004B744(s32);
 #endif
 void func_0004B880(struct Unk_func_0004B880_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhSText_4B9F0;
 struct WStr_4B9F0;
 s32 func_0004B8A0(struct PhSText_4B9F0 *, u32, const struct WStr_4B9F0 *);
 #else
 s32 func_0004B8A0(s32, s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004B99C(struct PhSText_4B9F0 *, s32);
 #else
 s32 func_0004B99C(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004B9F0(struct PhSText_4B9F0 *, u32, u32);
 #else
 s32 func_0004B9F0(s32, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004BB04(struct PhSText_4B9F0 *, u32, u32, const struct WStr_4B9F0 *);
 #else
 s32 func_0004BB04(s32, s32, s32, s32);
@@ -7703,7 +7709,7 @@ void func_0004BF08(u8 *obj);
 #else
 M2C_UNK func_0004BF08(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PhText_4C4D8;
 M2C_UNK func_0004C4D8(struct PhText_4C4D8 *);
 #else
@@ -8636,14 +8642,14 @@ void func_000785E4(struct Unk_func_000785E4_0 *arg0);
 float func_00078614(void *arg0);
 float func_0007862C(void *arg0);
 s32 func_00078644(struct Unk_func_00078644_0 *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1, s32 arg2);
 #else
 s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1);
 #endif
 s32 func_000786E0(struct Unk_func_000786E0_0 *arg0, s32 arg1);
 s32 func_00078714(struct Unk_func_00078714_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00078748(s32, u8);
 #else
 M2C_UNK func_00078748(s32, s32);
@@ -10674,11 +10680,15 @@ extern char D_000D9D38[];
 #if FW_VERSION <= 152
 s32 func_0004B570(char *, u32);
 #endif
-#if FW_VERSION <= 152
+#if FW_VERSION == 100
 u32 func_0004B644(char *, u32);
+#elif FW_VERSION <= 152
+u32 func_0004B644(struct PafSTextObj *, u32);
 #endif
-#if FW_VERSION <= 152
+#if FW_VERSION == 100
 u32 func_0004B6BC(void *, u32);
+#elif FW_VERSION <= 152
+u32 func_0004B6BC(struct PafSTextObj *, u32);
 #endif
 #if FW_VERSION <= 152
 int func_0004C148(void *);

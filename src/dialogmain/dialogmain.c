@@ -767,11 +767,7 @@ s32 func_00001024(s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001024);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000113C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000113C(void) {
     sce_paf_private_sinf();
 }

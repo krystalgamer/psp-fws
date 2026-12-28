@@ -28,7 +28,7 @@ extern "C" s32 func_00078678(char *p) {
 INCLUDE_ASM("nonmatchings/pafmini_078644", func_00078678);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
@@ -36,7 +36,7 @@ extern "C" s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1, s32 arg
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
     if (temp_v0 != 0) {
-        var_v1 = func_0004B9F0(temp_v0, arg1, arg2);
+        var_v1 = func_0004B9F0((struct PhSText_4B9F0 *) temp_v0, arg1, arg2);
     }
     return var_v1;
 }

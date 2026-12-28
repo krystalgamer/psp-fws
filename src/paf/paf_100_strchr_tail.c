@@ -1,12 +1,12 @@
 /* cflags: -O2 */
-/* cflags[100,150]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
-/* compiler[100,150]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 #include "common.h"
 #define PAF_LIBC_IMPL
 #include "paf_decls.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 200
 char *sce_paf_private_strchr(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {
@@ -19,8 +19,9 @@ char *sce_paf_private_strchr(const char *s, int c) {
     } while (*s++ != '\0');
     return NULL;
 }
+#endif
 
-
+#if FW_VERSION < 151
 extern "C" int sce_paf_private_strcmp(const char *a, const char *b) {
     int na = a == 0;
     int nb = b == 0;
@@ -46,9 +47,19 @@ extern "C" int sce_paf_private_strcasecmp(const char *a, const char *b) {
     }
     return sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" char *sce_paf_private_strcpy(char *d, const char *s);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strcmp);
+
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strcasecmp);
+#endif
+
+#if FW_VERSION < 200
 extern "C" char *sce_paf_private_strcpy(char *d, const char *s) {
     char *p = d;
     if (d == 0 || s == 0) return 0;
@@ -57,6 +68,7 @@ extern "C" char *sce_paf_private_strcpy(char *d, const char *s) {
 }
 
 extern "C" int func_0014F3A8(const char *s, const char *set);
+
 extern "C" int func_0014F3A8(const char *s, const char *set) {
     const char *p = s;
     const char *q;
@@ -100,7 +112,6 @@ char *func_0014F444(const char *s, char c) {
     return NULL;
 }
 
-
 extern "C" int sce_paf_private_strlen(const char *s) {
     int n = 0;
     if (s == 0) return 0;
@@ -131,7 +142,9 @@ extern "C" char *sce_paf_private_strncat(char *d, const char *s, int n) {
 }
 
 extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n);
+#endif
 
+#if FW_VERSION < 151
 extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n) {
     int na = a == 0;
     int nb = b == 0;
@@ -157,8 +170,15 @@ extern "C" int func_0010BCF8(const char *a, const char *b, int n) {
     }
     return n < 0 ? 0 : sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strncmp);
 
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_000F6EE0);
+#endif
+
+#if FW_VERSION < 200
 extern "C" char *sce_paf_private_strncpy(char *d, const char *s, int n) {
     char *p = d;
     int i;
@@ -174,6 +194,7 @@ extern "C" char *sce_paf_private_strncpy(char *d, const char *s, int n) {
 }
 
 extern "C" char *func_0010BE38(const char *s, const char *set);
+
 extern "C" char *func_0010BE38(const char *s, const char *set) {
     const char *q;
     const char *p = s;
@@ -286,7 +307,9 @@ extern "C" char *sce_paf_private_strtok_r(char *s1, const char *s2, char **lasts
 }
 
 extern "C" s32 func_0014F078(char);
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 sce_paf_private_strtol(const char *s, char **endptr, s32 base) {
     s32 acc = 0;
     s32 sign = 1;
@@ -335,13 +358,21 @@ extern "C" s32 sce_paf_private_strtol(const char *s, char **endptr, s32 base) {
     }
     return acc * sign;
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strtol);
+#endif
+
+#if FW_VERSION < 200
 extern "C" char *func_0010C228(char *s, s32 *out) {
     char *e;
     *out = sce_paf_private_strtol(s, &e, 10);
     return e;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" u32 func_0010C25C(const char *s, char **endptr, u32 base) {
     u32 acc = 0;
     if (s == 0) return 0;
@@ -384,7 +415,13 @@ extern "C" u32 func_0010C25C(const char *s, char **endptr, u32 base) {
     }
     return acc;
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010C25C);
+#endif
+
+#if FW_VERSION < 200
 extern "C" u16 func_0014FD1C(u16 c) {
     if (c < 0x80) {
         return sce_paf_private_tolower((s8) c);

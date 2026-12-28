@@ -85,7 +85,7 @@ s32 func_00106B4C(s32 arg0) {
     temp_v1 = ((struct PafTextAppear *) arg0)->stext;
     var_v0 = 0;
     if (temp_v1 != NULL) {
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
         var_v0 = (s32) temp_v1->unk15C;
 #else
         var_v0 = (s32) temp_v1->unk158;

@@ -826,14 +826,6 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00008F28);
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006E40);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00007178);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000071BC);
-#endif
-
 #if FW_VERSION == 100
 s32 func_00005F74(s32 a, s32 event) {
     switch (event) {
@@ -1001,7 +993,9 @@ s32 func_000060FC(void) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;
 }

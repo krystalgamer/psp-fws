@@ -49,6 +49,8 @@ public:
 extern "C++" {
 namespace vsh {
 void FormatFileSizeString(wchar_t*, int, unsigned int);
+void FormatFileSizeString_KB(wchar_t*, int, unsigned int);
+void FormatFreeSize_KB(wchar_t*, int, unsigned int);
 int GetMsInfo(unsigned int*, unsigned int*, unsigned int*, unsigned int*);
 void SetDateTimeDisplayType(int, int);
 }
@@ -115,7 +117,11 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
 typedef struct DateTimeDisplayType { s32 time; s32 date; } DateTimeDisplayType;
 
 /* a registry category handle (1.00 layout) */
+#if FW_VERSION >= 150
+typedef struct RegCat100 { u8 open; u8 pad[3]; s32 h; s32 cat; s32 err; u8 flush; } RegCat100;
+#else
 typedef struct RegCat100 { s32 h; s32 cat; s32 err; u8 flush; } RegCat100;
+#endif
 
 typedef struct SceIoStat { u8 pad[0x58]; } SceIoStat;
 
@@ -156,6 +162,10 @@ extern func_ptr D_000088E8[];
 extern u16 D_00008A14[];
 extern const u16 D_00008A24[];
 extern const u16 D_00008A30[];
+extern const u16 D_0000B954[];
+extern const char *D_0000E748[];
+extern s32 D_0000E774;
+extern s32 D_0000E778;
 extern char D_00008A5C[];
 extern char D_00008A7C[];
 extern wchar_t D_00008AD0[];
@@ -205,8 +215,8 @@ extern s32 D_0000E7A4;
 extern s32 D_0000E7A8;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 
-M2C_UNK RebootLock_Lock(...);
-M2C_UNK RebootLock_Unlock(...);
+void RebootLock_Lock(void);
+void RebootLock_Unlock(void);
 M2C_UNK func_00000000(...);
 s32 func_00000168(const char *path, char *dir, char *name);
 int func_00000920(void *value);
@@ -231,6 +241,9 @@ void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
 s32 func_000016F4(RegCat100 *arg0, const char *name, char *buf, s32 size);
 s32 func_00001830(RegCat100 *arg0, const char *name, const char *str);
 void func_00001974(SysFile100 *arg0, const char *path);
+void func_00002368(SysFile100 *arg0, const char *path);
+s32 func_00002600(SysFile100 *arg0, s32 key, u32 *out);
+s32 sceVshCommonUtil_81B52E61(const char *str);
 void func_00001ACC(s32 *arg0);
 void func_00001B24(CuRegHandle *arg0);
 void func_00001CD0(void);
@@ -298,9 +311,11 @@ int sceIoDevctl(const char *, unsigned int, void *, int, void *, int);
 int sceIoGetstat(const char *, SceIoStat *);
 s64 sceIoLseek(s32, s64, s32);
 s32 sceIoOpen(const char *, int, int);
+s32 sceIoMkdir(const char *, int);
 s32 sceIoRead(s32, void *, u32);
 s32 sceIoWrite(s32, void *, u32);
 s32 sceKernelClearEventFlag(s32, u32);
+s32 sceKernelSetEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateVpl(const char *, s32, s32, u32, void *);
 s32 sceKernelDeleteEventFlag(s32);
@@ -339,6 +354,11 @@ void sceVshCommonUtil_107EDCD9(void);
 void sceVshCommonUtil_1EBD43EA(void);
 void sceVshCommonUtil_21EF453A(s32 arg0);
 s32 sceVshCommonUtil_28B6AD3B(RegCat100 *arg0, const char *name, s32 value);
+s32 sceVshCommonUtil_9DF53F2F(void);
+s32 func_00002224(RegCat100 *arg0, const char *name, const char *str);
+s32 func_000020E8(RegCat100 *arg0, const char *name, char *buf, s32 size);
+s32 func_000020D8(RegCat100 *arg0, const char *name, char *buf, s32 size);
+s32 func_00009D78(s32 arg0, s32 arg1);
 void sceVshCommonUtil_2ACAD845(RegCat100 *arg0, const char *path);
 void sceVshCommonUtil_2EC7AF24(void);
 s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize);
