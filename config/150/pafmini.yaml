@@ -66,6 +66,8 @@ segments:
       - [0x2CF1C, asm, pafmini_150_after_pafmini_100_020CB4]
       - [0x2D090, c, pafmini_02C5D0]
       - [0x310B0, asm, pafmini_150_after_pafmini_02C5D0]
+      - [0x33EDC, c, pafmini_000333F8]
+      - [0x341C4, asm, pafmini_150_after_pafmini_000333F8]
       - [0x344B4, c, pafmini_000333F8_t]
       - [0x38088, asm, pafmini_150_after_pafmini_000333F8_t]
       - [0x380DC, c, pafmini_0371AC_t]
