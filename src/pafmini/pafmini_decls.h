@@ -4453,7 +4453,7 @@ public:
     bool ToBool() const;
     int ToInt32() const;
     bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
-#elif FW_VERSION == 150
+#elif FW_VERSION <= 152
     bool ToBool() const;
     int ToInt32() const;
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
@@ -4469,7 +4469,7 @@ public:
 #else
     psjsstring ToString() const;
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     unsigned int ToUint32() const;
 #else
     void ToUint32() const;
@@ -4513,13 +4513,13 @@ public:
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     virtual bool GetAttr(psjsname const&, PSJSValue*) const;
 #else
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
 #endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     virtual void DelAttr(psjsname const&);
     virtual bool GetAttr(int, PSJSValue*) const;
     virtual void SetAttr(int, PSJSValue const&);
@@ -4738,12 +4738,12 @@ public:
 #endif
 };
 }
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct Dim_13C80;
 struct Img_13C80;
 #endif
 namespace paf {
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct ImgStreamObj {
     virtual void v0();
     virtual void v4();
@@ -4779,7 +4779,7 @@ struct ImgOpVector {
 #endif
 class Image {
 public:
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     struct ImageBuffer {
         void *a;
         void *b;
@@ -4791,7 +4791,7 @@ public:
     int SetClip(const paf::ImageRect &);
     int SetSubRect(const paf::ImageRect &);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     static Image *Open(void*, unsigned int, void*, paf::ImageFormat);
 #else
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
@@ -4804,18 +4804,18 @@ public:
     s32 Mirror();
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     int Load(bool);
 #endif
     int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
     s32 Rotation90(int);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     static Image *OpenGIM(void*, unsigned int);
 #else
     static void OpenGIM(void*, unsigned int);
 #endif
     paf::ImageExtent GetOriginalExtent() const;
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     ImgStreamObj *stream;
     ImgMember14 unk4;
     ImgMember14 unk18;
@@ -4828,7 +4828,7 @@ public:
     paf::ImageRect subRect;
     paf::OpResizeType resizeType;
     s32 format;
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
     ImageMode mode64;
     s32 order68;
     u8 unk6C[0x74 - 0x6C];
@@ -6287,7 +6287,7 @@ extern M2C_UNK D_000FE9B8;
 extern M2C_UNK D_000FEAF0;
 extern M2C_UNK D_000FEDB8;
 extern s32 D_000FEE80;
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 extern M2C_UNK D_000FEF30;
 #endif
 extern M2C_UNK D_000FEF60;
@@ -6742,7 +6742,7 @@ void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(struct PafRbTree *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_0000E824(void);
 #else
 M2C_UNK func_0000E824(...);
@@ -6798,7 +6798,7 @@ s32 func_00010FF4(s32 arg0, s32 arg1);
 #endif
 void func_0003E8D0(void **p);
 struct Res_11418;
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_00011418(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 #else
 s32 func_00011418(s32 *, s32, s32, s32, s32, s32);
@@ -6837,7 +6837,7 @@ s32 func_00011928(PSJSObject *arg0, s32 arg1);
 s32 func_00011928(s32 arg0, s32 arg1);
 #endif
 s32 *func_0001195C(void);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_00011C1C(void *arg0);
 #else
 s32 func_00011C1C(s32 arg0);
@@ -7161,7 +7161,7 @@ void func_000217CC(struct V_000217CC *, s32);
 void func_00021804(struct PSJSVec *arg0, s32 arg1);
 void func_000218C4(struct PSJSVec *arg0, s32 arg1);
 void func_000218DC(s32, s32);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct VArr219F4;
 void func_000219F4(struct VArr219F4 *, s32);
 #else
@@ -7243,7 +7243,7 @@ void func_0002A078(s32 arg0);
 void func_0002A094(s32 arg0);
 s32 func_0002A0B0(s32 arg0, s32 arg1);
 s32 func_0002A0B8(s32 arg0, s32 arg1);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_0002A0C0(s32, s32, const u16 *, s32);
 #else
 s32 func_0002A0C0(s32, s32, s32, s32);
@@ -7314,7 +7314,7 @@ u16 *func_0002F084(u16 *d, u16 *s);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_0003032C(s32 *);
 #else
 s32 func_0003032C(s32);
@@ -10468,13 +10468,13 @@ int func_0003419C(int, int, int *);
 #if (!(FW_VERSION == 282)) && (FW_VERSION == 100)
 void func_0000F3F0(s32, s32);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_00021358(u8 *, s32);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_0002A3D8(void *, void *);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct RbTree_2BEAC; struct RbNode_2BEAC;
 void func_0002BEAC_v100(struct RbTree_2BEAC *, struct RbNode_2BEAC *);
 #endif
@@ -10522,7 +10522,7 @@ s32 func_00036144(struct Res_11418 *, s32, void **, u16 *, void **, u32 *);
 s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
 #endif
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_000EC45C(u8 *, s32, u8 *, u32 *);
 #endif
 #if (FW_VERSION == 100)
@@ -11435,7 +11435,7 @@ void *func_000C2074(void *d, const void *s, int n);
 void *func_000C20F0(void *d, int c, int n);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 int sce_paf_private_fread(void *b, int sz, int n, void *fp);
 #endif
 #endif
