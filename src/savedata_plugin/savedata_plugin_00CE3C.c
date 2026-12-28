@@ -81,7 +81,7 @@ s32 func_0000CE9C(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 260)
+#if FW_VERSION < 260
 void func_0000978C(void *arg0, s32 *arg1, s32 *arg2) {
     s32 sp[2];
     sp[0] = 0;
@@ -96,11 +96,11 @@ void func_0000978C(void *arg0, s32 *arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 260 && FW_VERSION < 282)
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000978C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00009804(SdSaveEntry *arg0) {
     s32 a = 0;
     s32 b = 0;
@@ -110,7 +110,7 @@ s32 func_00009804(SdSaveEntry *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009804);
 #endif
 
