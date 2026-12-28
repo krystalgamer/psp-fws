@@ -16,14 +16,14 @@
 #define XMAPP_150_P10 ((FW_VERSION >= 150 && FW_VERSION <= 152) ? 0x10 : 0)
 #define ANIM_150_M20 ((FW_VERSION >= 150 && FW_VERSION <= 152) ? 0x20 : 0)
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 #define PAF_OWN_func_000CE5EC
 #define PAF_OWN_func_000C25D8
 #endif
 
 #include "paf_decls.h"
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 #include "paf_appear_anim.h"
 
 struct PhSText_106F7C;
@@ -32,9 +32,7 @@ extern "C" {
 s32 func_000CE5EC(PhSText_106F7C *, s32, vec4 *);
 s32 func_000C25D8(PhSPrimExt_106F7C *, s32, s32 *);
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_00106DCC(char *p, u8 v);
 
 void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160 + PAF_P4_150] = v; }
@@ -3256,6 +3254,7 @@ static inline float signed_speed(float x, float s) {
 
 
 /* fills in the start and end values of animation `id`; -1 if there is no such animation */
+
 s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     switch (id) {
     case 0x100000A: {
@@ -3767,9 +3766,13 @@ struct O_10FE94 {
     u8 pad[0x1E8];
     void *w;
 };
+#endif
+
 #if FW_VERSION == 100
 #define PAF_F1(sym, lit) (lit)
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
 extern const float D_0019C598, D_0019C59C, D_0019C5A0, D_0019C5A4, D_0019C5A8,
     D_0019C5AC, D_0019C5B0, D_0019C5B4, D_0019C5C4, D_0019C5C8, D_0019C5CC,
@@ -3778,7 +3781,6 @@ extern const float D_0019C598, D_0019C59C, D_0019C5A0, D_0019C5A4, D_0019C5A8,
     D_0019C610, D_0019C614, D_0019C618, D_0019C61C, D_0019C620;
 }
 #define PAF_F1(sym, lit) (sym)
-#endif
 #endif
 
 #if FW_VERSION < 200
@@ -3874,9 +3876,7 @@ static inline vec4 make_vec4_10ffc8(float x, float y, float z, float w) {
 static inline vec4 mul_vec4_10ffc8(const vec4 &a, const vec4 &b) {
     return ((vec4 (*)(const vec4 &, const vec4 &))func_000BF5DC)(a, b);
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0010FFC8(Obj_10FFC8 *obj, Ev_10FFC8 *ev, s32 arg2, Data_10FFC8 *d) {
     float t = ev->f10;
     vec4 *a, *b;
@@ -3983,9 +3983,7 @@ struct A3_110DE0 {
 };
 vec4 operator*(const vec4 &, float);
 vec4 operator+(const vec4 &, const vec4 &);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_00110CD8(void *a0, struct PafAnimParam *a1, s32 a2, vec4 *a3) {
     float f0 = a3->x;
     float f1 = a1->unk10;
@@ -4076,9 +4074,7 @@ struct Data_1110AC {
     float f790;
     float f794;
 };
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_001110AC(Widget_1110AC *w, s32, s32, Data_1110AC *d) {
     s32 n = (s32)d->f780;
     s32 cols = (s32)d->f784;
@@ -4139,9 +4135,7 @@ struct Data_11129C {
     vec4 v460;
     vec4 v470;
 };
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0011129C(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_11129C *data) {
     float t = ev->f10;
     float s = PAF_F1(D_0019C5C8, 1.0f) - t;
@@ -4171,16 +4165,12 @@ extern "C" void func_0011140C(struct PafXmAppear *arg0, struct PafAnimParam *arg
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 6, 0x14, (st->unk480 * (PAF_F1(D_0019C5CC, 1.0f) - temp_f2)) + (st->unk490 * temp_f2));
 }
-#endif
 
-#if FW_VERSION < 200
 struct B_145C { char pad[0x4a0]; vec4 c0, c1; };
 struct W_145C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_145C { char pad[0x1E8]; W_145C *w; };
 extern "C" void func_0011145C(Oo_145C *o, float *a, int, B_145C *b);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0011145C(Oo_145C *o, float *a, int, B_145C *b) {
     vec4 *c1 = &b->c1;
     W_145C *w = o->w;
@@ -4202,9 +4192,7 @@ struct Data_1114FC {
     u8 pad520[0x20];
     vec4 v540, v550, v560, v570, v580, v590, v5A0, v5B0, v5C0, v5D0, v5E0, v5F0;
 };
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_001114FC(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_1114FC *d) {
     float t = ev->f10;
     float s = PAF_F1(D_0019C5D4, 1.0f) - t;
@@ -4258,13 +4246,11 @@ extern "C" void func_001116D0(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_111
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001116D0);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111B94);
-#endif
-#endif
-
-#if FW_VERSION < 200
+#else
 extern "C" void func_00111B94(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st) {
     float temp_f2;
     struct PafAppearVtable **temp_a0;
@@ -4273,9 +4259,7 @@ extern "C" void func_00111B94(struct PafXmAppear *arg0, struct PafAnimParam *arg
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (PAF_F1(D_0019C5E8, 1.0f) - temp_f2)) + (st->unk610 * temp_f2));
 }
-#endif
 
-#if FW_VERSION < 200
 struct A3_111BE4 {
     u8 pad[0x6E0 - ANIM_150_M20];
     vec4 v6E0;
@@ -4333,9 +4317,7 @@ struct B_1FCC { char pad[0x620 - ANIM_150_M20]; vec4 c0, c1; };
 struct W_1FCC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_1FCC { char pad[0x1E8]; W_1FCC *w; };
 extern "C" void func_00111FCC(Oo_1FCC *o, float *a, int, B_1FCC *b);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_00111FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) {
         vec4 *c1 = &b->c1;
     W_1FCC *w = o->w;
@@ -4352,9 +4334,7 @@ struct B_206C { char pad[0x640 - ANIM_150_M20]; vec4 c0, c1; };
 struct W_206C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_206C { char pad[0x1E8]; W_206C *w; };
 extern "C" void func_0011206C(Oo_206C *o, float *a, int, B_206C *b);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0011206C(Oo_206C *o, float *a, int, B_206C *b) {
         vec4 *c1 = &b->c1;
     W_206C *w = o->w;
@@ -4371,9 +4351,7 @@ struct B_210C { char pad[0x660 - ANIM_150_M20]; vec4 c0, c1; };
 struct W_210C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_210C { char pad[0x1E8]; W_210C *w; };
 extern "C" void func_0011210C(Oo_210C *o, float *a, int, B_210C *b);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_0011210C(Oo_210C *o, float *a, int, B_210C *b) {
         vec4 *c1 = &b->c1;
     W_210C *w = o->w;
@@ -4390,9 +4368,7 @@ struct B_21AC { char pad[0x680 - ANIM_150_M20]; vec4 c0, c1; };
 struct W_21AC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_21AC { char pad[0x1E8]; W_21AC *w; };
 extern "C" void func_001121AC(Oo_21AC *o, float *a, int, B_21AC *b);
-#endif
 
-#if FW_VERSION < 200
 extern "C" void func_001121AC(Oo_21AC *o, float *a, int, B_21AC *b) {
         vec4 *c1 = &b->c1;
     W_21AC *w = o->w;
@@ -4545,7 +4521,7 @@ struct Appear_B4B34 {
 };
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 void Appear_B4B34::Update() {
     Widget_B4B34 *w = this->widget;
     if (w == 0) {
@@ -4734,14 +4710,98 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CCDC);
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CCE0);
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CCE4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00113D7C(struct PafXmAppear *arg0, void *arg1, s32 arg2);
+
+extern "C" s32 func_00113DE4(char *p, s32 id, s32 v);
+
+extern "C" s32 func_000CE728(s32, s32, bool);
+
+extern "C" s32 func_000CE728(s32, s32, bool);
+
+extern "C" const float D_0019CCC8;
+extern "C" const float D_0019CCCC;
+extern "C" const float D_0019CCD0;
+
+extern "C" s32 func_000B8E04(s32 *p);
+
+extern "C" s32 func_000B8E4C(s32 *p);
+
+extern "C" s32 func_00113BC8(u8 *arg0, s32 *v, s32 sel) {
+    switch (sel) {
+    case 0x19: {
+        u32 *f = (u32 *) (arg0 + 0x20);
+        s32 t = *v;
+        f[1] |= 0x8000;
+        func_0000C8BC((s32) (arg0 + 0x84), t);
+        *(u8 *) (arg0 + 0x2C) = *v != 0;
+        break;
+    }
+    case 0x1C: {
+        u32 *f = (u32 *) (arg0 + 0xF0);
+        s32 t = *v;
+        f[1] |= 0x8000;
+        func_0000C8BC((s32) (arg0 + 0x154), t);
+        *(u8 *) (arg0 + 0xFC) = *v != 0;
+        break;
+    }
+    case 0x1D: {
+        u32 *f = (u32 *) (arg0 + 0x350);
+        s32 t = *v;
+        f[1] |= 0x8000;
+        func_0000C8BC((s32) (arg0 + 0x3B4), t);
+        *(u8 *) (arg0 + 0x35C) = *v != 0;
+        break;
+    }
+    case 0x1E: {
+        u32 *f = (u32 *) (arg0 + 0x1D0);
+        s32 t = *v;
+        f[1] |= 0x8000;
+        func_0000C8BC((s32) (arg0 + 0x234), t);
+        *(u8 *) (arg0 + 0x1DC) = *v != 0;
+        break;
+    }
+    case 0x1F: {
+        u32 *f = (u32 *) (arg0 + 0x290);
+        s32 t = *v;
+        f[1] |= 0x8000;
+        func_0000C8BC((s32) (arg0 + 0x2F4), t);
+        *(u8 *) (arg0 + 0x29C) = *v != 0;
+        break;
+    }
+    default: return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113BC8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00113D00(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 v;
+    switch (arg2) {
+    case 0x19: v = *(s32 *) (arg0 + 0x84); break;
+    case 0x1C: v = *(s32 *) (arg0 + 0x154); break;
+    case 0x1D: v = *(s32 *) (arg0 + 0x3B4); break;
+    case 0x1E: v = *(s32 *) (arg0 + 0x234); break;
+    case 0x1F: v = *(s32 *) (arg0 + 0x2F4); break;
+    default: return -1;
+    }
+    func_0000C8BC(arg1, v);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-
 vec4 operator*(const vec4 &, float);
 vec4 operator*(const vec4 &, const vec4 &);
 vec4 operator+(const vec4 &, const vec4 &);
@@ -5233,6 +5293,7 @@ struct N_1171F8 {
     s32 a;
 };
 extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r);
+
 extern "C" s32 func_00113D7C(struct PafXmAppear *arg0, void *arg1, s32 arg2) {
     struct PafAppearSubE0 *t;
     if (arg2 != 0x1A) {
@@ -5376,15 +5437,126 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001145E8);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011468C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00114738);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0011519C(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_11519C *d) {
+    float t = ev->f10;
+    float s = D_0019CCC0 - t;
+    vec4 *a, *b;
+    a = &d->v[0]; b = &d->v[1];
+    obj->GetAppear()->SetStyle(0x19, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[2]; b = &d->v[3];
+    obj->GetAppear()->SetStyle(0x19, 0x10, (*a) * s + (*b) * t);
+    a = &d->v[8]; b = &d->v[9];
+    obj->GetAppear()->SetStyle(0x1E, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[12]; b = &d->v[13];
+    obj->GetAppear()->SetStyle(0x1F, 0x12, (*a) * s + (*b) * t);
+    a = &d->v[6]; b = &d->v[7];
+    obj->GetAppear()->SetStyle(0x1E, 0x10, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1F, 0x10, (*a) * s + (*b) * t);
+    a = &d->v[4]; b = &d->v[5];
+    obj->GetAppear()->SetStyle(0x19, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[10]; b = &d->v[11];
+    obj->GetAppear()->SetStyle(0x1E, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[14]; b = &d->v[15];
+    obj->GetAppear()->SetStyle(0x1F, 0x13, (*a) * s + (*b) * t);
+    a = &d->v[18]; b = &d->v[19];
+    obj->GetAppear()->SetStyle(0x1A, 0x25, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1A, 0x26, (*a) * s + (*b) * t);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011519C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_001155CC(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_11519C *d) {
+    float t = ev->f10;
+    float s = D_0019CCC4 - t;
+    vec4 *a, *b;
+    a = &d->v2[0]; b = &d->v2[1];
+    obj->GetAppear()->SetStyle(0x19, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[2]; b = &d->v2[3];
+    obj->GetAppear()->SetStyle(0x19, 0x10, (*a) * s + (*b) * t);
+    a = &d->v2[8]; b = &d->v2[9];
+    obj->GetAppear()->SetStyle(0x1E, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[12]; b = &d->v2[13];
+    obj->GetAppear()->SetStyle(0x1F, 0x12, (*a) * s + (*b) * t);
+    a = &d->v2[6]; b = &d->v2[7];
+    obj->GetAppear()->SetStyle(0x1E, 0x10, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1F, 0x10, (*a) * s + (*b) * t);
+    a = &d->v2[4]; b = &d->v2[5];
+    obj->GetAppear()->SetStyle(0x19, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[10]; b = &d->v2[11];
+    obj->GetAppear()->SetStyle(0x1E, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[14]; b = &d->v2[15];
+    obj->GetAppear()->SetStyle(0x1F, 0x13, (*a) * s + (*b) * t);
+    a = &d->v2[18]; b = &d->v2[19];
+    obj->GetAppear()->SetStyle(0x1A, 0x25, (*a) * s + (*b) * t);
+    obj->GetAppear()->SetStyle(0x1A, 0x26, (*a) * s + (*b) * t);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001155CC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00115A00(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    float s = D_0019CCC8 - t;
+    const vec4 &va = a3->v280;
+    const vec4 &vb = a3->v290;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x1C, 0x14, (va * s + vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1D, 0x14, (va * s + vb * t).w);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115A00);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00115B18(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115A00 *a3) {
+    float t = a1->t;
+    const vec4 &b = a3->v2B0;
+    vec4 v = a3->v2A0 * (D_0019CCCC - t) + b * t;
+    a0->app->v28(0x1C, 0x10, v);
+    float d = D_0019CCD0;
+    v.x += d;
+    v.y -= d;
+    a0->app->v28(0x1D, 0x10, v);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00115BF8(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_115BF8 *a3) {
+    float t = a1->t;
+    float s = D_0019CCD4 - t;
+    const vec4 *va = &a3->v2C0;
+    const vec4 *vb = &a3->v2D0;
+    V24_110CD8 *app1 = a0->app;
+    app1->v24(0x19, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app2 = a0->app;
+    app2->v24(0x1E, 0x14, (*va * s + *vb * t).w);
+    V24_110CD8 *app3 = a0->app;
+    app3->v24(0x1F, 0x14, (*va * s + *vb * t).w);
+    va = &a3->v320;
+    vb = &a3->v330;
+    V24_110CD8 *app4 = a0->app;
+    app4->v24(0x1A, 0x14, (*va * s + *vb * t).w);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
 #endif
 
@@ -5665,9 +5837,27 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001168EC);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011690C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000B8E04(s32 *p) {
+    s32 r = 0;
+    if (p[0x12] == 0) { p[0x12] = 1; } else { sce_paf_private_printf("FONTCACHE> already locked.\n"); r = -1; }
+    return r;
+}
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000B8E4C(s32 *p) {
+    s32 r = 0;
+    if (p[0x12]) { p[0x12] = 0; } else { sce_paf_private_printf("FONTCACHE> already unlocked.\n"); r = -1; }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E4C);
 #endif
 

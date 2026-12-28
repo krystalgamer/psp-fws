@@ -360,6 +360,7 @@ static inline bool rbIsBlack_6E2D8(const RbNode_6E2D8 *n) {
 
 // symbol: func_0006E2D8
 void func_0006D25C(u32 a, u32 b, u32 c, u32 d) { D_001397A0[0] = a; D_001397A0[1] = b; D_001397A8[0] = c; D_001397A8[1] = d; D_00138868 = !(a | c); }
+
 extern "C" void func_0006D290(u32 *d, u32 *s) {
     d[2] = s[2];
     d[0] = 0;
@@ -368,6 +369,7 @@ extern "C" void func_0006D290(u32 *d, u32 *s) {
     d[4] = s[4];
     func_0006DAD8((s32)d);
 }
+
 extern "C" void func_0006D2C8(u32 *d, u32 *s) {
     d[2] = s[2];
     d[0] = 0;
@@ -2627,6 +2629,7 @@ struct VP000CC83C { void **data; s32 n; s32 cap; };
 extern "C" void func_000CCA8C(V_000CCA8C *, int);
 extern "C" void func_000CC83C(VP000CC83C *, s32 *);
 extern "C" void func_000CCB4C(void **a);
+
 extern "C" void func_000C8C20(PafPtrArray *a) {
     void *p = a->data;
     if (p) {
@@ -2863,9 +2866,64 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9A10);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9A34);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern M2C_UNK D_00199AF8;
+
+extern "C" void func_000CC720(PafPtrArray *);
+extern "C" void func_000CC6D0(PafPtrArray *);
+extern "C" void func_000C9788(char *p);
+
+extern "C" void func_000CC720(PafPtrArray *);
+extern "C" void func_000CC6D0(PafPtrArray *);
+extern "C" void func_000C9810(char *p);
+
+extern "C" int func_000C98D8(void *, void *);
+
+extern "C" float func_000C9A10(void *p);
+
+extern "C" int func_00071140(void *p);
+
+struct T_xCA494; struct W_xCA494;
+extern "C" s32 func_000CA50C(char *, s32, s32, char *);
+extern "C" void func_000CA494(void *w, int, int, char *o);
+
+extern "C" s32 func_000C9898(char *obj, s32 arg);
+
+struct Dlg_CB1C8 : Obj_CB0D4 { s32 Method(void *a1); };
+
+extern "C" void func_000CB92C(char *p, float a, float b);
+
+extern "C" s32 scePaf_6840D208(s32, s32, s32, s32, s32, s32, s32, s32, float, s32);
+extern "C" s32 func_000CBC88(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+
+extern "C" void func_000CCB4C(void **a);
+struct N88;
+extern "C" void func_000CCB88(N88 **p);
+
+extern "C" void func_000CCB4C(void **a);
+
+void Obj_C9B0C::Method() {
+    if (__builtin_expect(this->unk8C != 0, 0)) {
+        set_v58_C9B0C((paf::PhWidget *)this->unk8C, vec4(this->unk60, this->unk64, 0.0f, 1.0f));
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x21, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x68 / 4])(this->unk8C, 0x23, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x6C / 4])(this->unk8C, 0x24, 1);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk8C)[0x6C / 4])(this->unk8C, 0xE, 3);
+        ((s32 (*)(void *, s32, float)) (*(void ***) this->unk8C)[0x70 / 4])(this->unk8C, 0x20, this->unkEC->unk48 - this->unkEC->unk4C);
+        ((s32 (*)(void *, s32, float)) (*(void ***) this->unk8C)[0x70 / 4])(this->unk8C, 0x1B, this->unkEC->unk4C);
+        ((s32 (*)(void *, void *, s32)) (*(void ***) this->unk8C)[0xB0 / 4])(this->unk8C, this->unkAC, 0);
+        this->unk80->SetInterval(0, 16.0f, func_00071160, this);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9B0C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9C60);
 #endif
 
@@ -3056,16 +3114,96 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB0D4);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB1C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Obj_CB0D4::Update() {
+    Vec_CB0D4 *v = &this->vecC8;
+    if (this->unk80 == 0 || v->size >= 2) return 0;
+    paf::PhWidget *q = (paf::PhWidget *) ::operator new(0x330);
+    new (q) paf::PhPlane(this->unk80, 0);
+    paf::PhWidget *p = q;
+    if (p == 0) return 0;
+    set_v50_CB2F0(p, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    set_v54_CB2F0(p, 1, 0.0f);
+    set_v58_CB2F0(p, vec4(1.0f, 1.0f, 0.0f, 1.0f));
+    char buf[0x20];
+    sce_paf_private_sprintf(buf, D_001992A0, v->size);
+    func_0000202C((s32) ((u8 *) p + 4), (s32) buf);
+    func_000CC83C((VP000CC83C *) v, (s32 *) &p);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB2F0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Self_CB458::Update() {
+    do {
+        Pack_CB458 pk;
+        if (this->f80 == 0) {
+            break;
+        }
+        if (this->f98 != 0) {
+            break;
+        }
+        this->f98 = new Widget_CB458(this->f84, 0);
+        if (D_001A5BA4 != 0) {
+            ((void (*)(void *))D_001A5BA4)(&pk);
+        }
+        ((void (*)(void *, void *))func_000CC8B0)(this->fA0, &pk.str);
+        Widget_CB458 *w = this->f98;
+        if (w == 0) {
+            break;
+        }
+        Vec4_CB458 v(this->fEC->f50, this->fEC->f54, this->fEC->f58, 1.0f);
+        ((void (*)(Widget_CB458 *, const Vec4_CB458 *))w->vtbl[0x58 / 4])(w, &v);
+        ((paf::PhHandler *)w)->KillTimerCB(0x1000004);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))this->f98->vtbl[0xA8 / 4])(this->f98, &pk.s0, 1);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))this->f98->vtbl[0xA8 / 4])(this->f98, &pk.s1, 2);
+        ((void (*)(Widget_CB458 *, SurfPtr_CB458 *, s32))this->f98->vtbl[0xA8 / 4])(this->f98, &pk.s2, 3);
+        PhText_CB458 *t = new PhText_CB458(this->f84, 0);
+        this->f9C = t;
+        if (t != 0) {
+            ((void (*)(PhText_CB458 *, WStr_CB458 *, s32))t->vtbl[0xB0 / 4])(t, &pk.str, 0);
+            ((void (*)(PhText_CB458 *, s32, s32))this->f9C->vtbl[0x6C / 4])(this->f9C, 0xF, 0x70);
+            ((void (*)(PhText_CB458 *, s32, s32))this->f9C->vtbl[0x6C / 4])(this->f9C, 0x24, 0);
+            ((void (*)(PhText_CB458 *, s32, float))this->f9C->vtbl[0x70 / 4])(this->f9C, 0x1B, this->fEC->f4C);
+        }
+        char buf[0x20];
+        sce_paf_private_sprintf(buf, D_001992B0);
+        ((void (*)(void *, const char *))func_0000202C)((u8 *)this->f98 + 4, buf);
+        return 1;
+    } while (0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB458);
+#endif
 
+#if FW_VERSION >= 150
 void func_000CB824(s32 arg0) {
     func_000CC8B0(arg0 + 0xAC);
     func_000C9B0C(arg0);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void scePaf_6741C662(V_6741 *self, float x, float y) {
+    self->x = x;
+    self->y = y;
+    self->z = 0;
+    self->w = 1.0f;
+    self->b = 0;
+    func_000C9B0C(self);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6741C662);
 #endif
 
@@ -3087,10 +3225,28 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox8SetColorEffff);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072600);
+void Dlg_72600::Method(float x, float y) {
+    float *v = this->v40;
+    *v = x;
+    v[3] = 1.0f;
+    v[1] = y;
+    this->f50 = 0;
+    *(s32 *)(v + 2) = 0;
+    func_000C9B0C(this);
+}
+
+extern "C" void func_000CB92C(char *p, float a, float b) {
+    float *q = (float *)(p + 0x60);
+    *q = a;
+    q[3] = 1.0f;
+    q[1] = b;
+    *(u8 *)(p + 0x70) = 0;
+    *(s32 *)(q + 2) = 0;
+    func_000C9B0C(p);
+}
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB92C);
 #endif
 
@@ -3289,6 +3445,7 @@ extern "C" s32 scePaf_FA05BF7B(Obj_FA05 *self, s32 val) {
     ((void (*)(void *, WStr_FA05 *, s32)) (*(void ***) self->unk9C)[0xB0 / 4])(self->unk9C, &s, 0);
     return 1;
 }
+
 void func_000CC600(s32 initialize_p, s32 priority) {
     s32 tmp[4];
     if (priority == 0xFFFF && initialize_p == 1)
@@ -5387,6 +5544,7 @@ struct Mgr_D5528 {
 extern "C" void func_000D5644(JobList_D527C *l);
 extern "C" void func_000D56A0(Hd *p, s32 *q);
 struct IntList_D5720 : PafList<int> { void Remove(int *key); };
+
 void func_000D1800(Hd *p, s32 *q) {
     Nd *n = (Nd *)sce_paf_private_malloc2(0xC);
     s32 *e = &n->v;
@@ -6096,6 +6254,7 @@ void S_677D0::Push(s32 a1) {
     func_000BF1AC(f28, sp_, D_001999FC);
     f30 = 0;
 }
+
 void S_677D0::Erase(s32 a1) {
     char t[16];
     func_000BF2C4(this, a1, 0x1000, 0);
