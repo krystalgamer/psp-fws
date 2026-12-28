@@ -682,11 +682,150 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000046AC);
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_000046D8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+#define IO_OVERRANGE_PTR_SIZE "iofilemgr.c:%s:Overrange pointer and size: 0x%x %d\n"
+#else
+#define IO_OVERRANGE_PTR_SIZE D_00004780
+#endif
+
+#if FW_VERSION == 150
+s32 sceIoAssign(const char *aliasname, const char *physdevname, const char *fsdevname, s32 mode, void *argp, s32 arglen) {
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    SceIoIob *iob;
+    SceIoAlias *alias;
+    const char *curDev;
+    char *colon;
+    s32 fsset;
+    s32 attr;
+    s32 ret;
+    s32 tmp;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)aliasname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer aliasname: 0x%x\n", "sceIoAssign", aliasname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)physdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer physdevname: 0x%x\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)fsdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer fsdevname: 0x%x\n", "sceIoAssign", fsdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)argp | (u32)arglen | ((u32)argp + (u32)arglen)) < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer and size: 0x%x %d\n", "sceIoAssign", argp, arglen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (aliasname == NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname != NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname == NULL) {
+        physdevname = "dummy_drv_iofile:";
+    }
+    alias = func_00001E20(aliasname);
+    if (alias != NULL) {
+        setK1(oldK1);
+        return 0x80020326;
+    }
+    curDev = physdevname;
+    attr = 0x20;
+    fsset = 0;
+    if (fsdevname != NULL) {
+        attr = 0x10;
+        curDev = fsdevname;
+        fsset = 1;
+    }
+    if (func_00001D20(curDev, &dev, &unit) == NULL) {
+        Kprintf("iofilemgr.c:%s:No such FS(device) name:%s\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    alias = func_0000191C();
+    if (alias == NULL) {
+        setK1(oldK1);
+        return 0x80020320;
+    }
+    ret = func_00001B1C(&iob);
+    if (ret < 0) {
+        func_00001968(alias);
+        setK1(oldK1);
+        return ret;
+    }
+    iob->i_de = dev;
+    tmp = unit;
+    iob->i_unit = tmp;
+    tmp = 0x1000000;
+    iob->i_flgs = tmp;
+    if (fsset) {
+        if (dev->d_dp->dt_func->df_mount == NULL) {
+            ret = 0x80020325;
+        } else {
+            ret = dev->d_dp->dt_func->df_mount(iob, fsdevname, physdevname, mode, argp, arglen);
+        }
+        if (ret < 0) {
+            Kprintf("iofilemgr.c:%s:df_mount():err:0x%x\n", "sceIoAssign", ret);
+            func_00001BF0(iob);
+            func_00001968(alias);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    alias->attr = attr;
+    alias->dev = dev;
+    alias->i_unit = unit;
+    while (*aliasname == ' ') {
+        aliasname++;
+    }
+    colon = strchr(aliasname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        func_00001BF0(iob);
+        func_00001968(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    strncpy(alias->alias, aliasname, colon - aliasname);
+    alias->alias[colon - aliasname] = '\0';
+    strcpy(alias->blockDev, curDev);
+    while (*physdevname == ' ') {
+        physdevname++;
+    }
+    colon = strchr(physdevname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        func_00001BF0(iob);
+        func_00001968(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    colon--;
+    while ((look_ctype_table(*colon) & 4) == 0) {
+        colon--;
+    }
+    strncpy(alias->fs, physdevname, colon - physdevname);
+    alias->fs[colon - physdevname] = '\0';
+    func_00001874(alias);
+    func_00001BF0(iob);
+    setK1(oldK1);
+    return 0;
+}
+#elif FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAssign);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004780);
 #endif
 
@@ -712,7 +851,7 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004A6C);
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004A70);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_000047B4);
 
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_000047C8);
@@ -1313,7 +1452,43 @@ s32 module_bootstart(s32 args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 module_bootstart(s32 args, void *argp) {
+    s32 i;
+
+    if ((g_heap = sceKernelCreateHeap(1, 0x2000, 1, "SceIofile")) < 0) {
+        Kprintf(D_00004B38, "init_iofm", g_heap);
+#if FW_VERSION == 152
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 187);
+#else
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 186);
+#endif
+        sceKernelAssert(0, 0);
+    }
+    memset(g_iob, 0, sizeof(g_iob));
+    for (i = 0; i < 64; i++) {
+        g_iob[i].fd = -1;
+    }
+    if ((g_ktls = sceKernelAllocateKTLS(4, (void *)free_cwd, 0)) < 0) {
+        Kprintf("iofilemgr.c:%s:sceKernelAllocateKTLS failed: 0x%08x\n", "init_iofm", g_ktls);
+#if FW_VERSION == 152
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 195);
+#else
+        Kprintf(D_0000447C, IOFILEMGR_SRC_FILE, "init_iofm", 194);
+#endif
+        sceKernelAssert(0, 0);
+    }
+    sceIoDelDrv(D_00004A9C);
+#if FW_VERSION == 150
+    sceIoAddDrv(&D_00004E20);
+#elif FW_VERSION == 151
+    sceIoAddDrv(&D_00004E10);
+#else
+    sceIoAddDrv(&D_00004F10);
+#endif
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", module_bootstart);
 #endif
 
@@ -1353,7 +1528,27 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000449C);
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004B38);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 module_reboot_before(void) {
+    SceIoDeviceList *p;
+    s32 ret;
+
+    for (p = g_devList; p != NULL; p = p->next) {
+        if (p->arg.d_dp->dt_func->df_exit != NULL) {
+            p->arg.d_dp->dt_func->df_exit(&p->arg);
+        }
+    }
+    ret = sceKernelFreeKTLS(g_ktls);
+    if (ret < 0) {
+        Kprintf("iofilemgr.c:%s:sceKernelFreeKTLS failed 0x%08x\n", "terminate_iofm", ret);
+    }
+    ret = sceKernelDeleteHeap(g_heap);
+    if (ret < 0) {
+        Kprintf("iofilemgr.c:%s:sceKernelDeleteHeap failed 0x%08x\n", "terminate_iofm", ret);
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", module_reboot_before);
 #endif
 
@@ -1983,7 +2178,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)((u32)dir | len | ((u32)dir + len)) < 0) {
-        Kprintf(D_00004780, "sceIoGetThreadCwd", dir, len);
+        Kprintf(IO_OVERRANGE_PTR_SIZE, "sceIoGetThreadCwd", dir, len);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -2388,7 +2583,7 @@ s32 do_read(SceUID fd, void *data, SceSize size, s32 async) {
 
     oldK1 = shiftK1();
     if (!k1BufOk(data, size)) {
-        Kprintf(D_00004780, "do_read", data, size);
+        Kprintf(IO_OVERRANGE_PTR_SIZE, "do_read", data, size);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -2425,7 +2620,7 @@ s32 do_write(SceUID fd, const void *data, SceSize size, s32 async) {
 
     oldK1 = shiftK1();
     if (!k1BufOk(data, size)) {
-        Kprintf(D_00004780, "do_write", data, size);
+        Kprintf(IO_OVERRANGE_PTR_SIZE, "do_write", data, size);
         setK1(oldK1);
         return 0x800200D3;
     }
