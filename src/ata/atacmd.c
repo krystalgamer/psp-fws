@@ -1147,7 +1147,7 @@ s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00002C84(u32 id) {
     s32 cnt = 0;
     s32 timer;
@@ -1163,6 +1163,11 @@ s32 func_00002C84(u32 id) {
     err_to:
         (void)ATA_STATUS;
         return 0xC021A004;
+#if FW_VERSION >= 102
+    err_0003:
+        func_000012D4(timer);
+        return 0x80210003;
+#endif
     } else {
         timer = func_00001274(0x1312D000);
         goto loop;
@@ -1177,7 +1182,31 @@ loop:
     if (func_000012C8() == 1) {
         goto err_to;
     }
+#if FW_VERSION >= 102
+    if (!sceAtaIsNormalDriveStat(id)) {
+        if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+            if (!func_00001218()) {
+                goto err_0003;
+            }
+        }
+        if (!func_00001134(id)) {
+        err_1009:
+            func_000012D4(timer);
+            (void)ATA_STATUS;
+            return 0x80211009;
+        }
+    } else {
+        if (sceAtaGetIntrFlag() == 1) {
+            goto err_1009;
+        }
+        if (sceAtaGetIntrFlag() == 4) {
+            sceAtaSetIntrFlag(0);
+            goto err_1009;
+        }
+    }
+#else
     sceAtaIsNormalDriveStat(id);
+#endif
     if (cnt != 0) {
         sceKernelDelayThread(100);
     }
@@ -1188,10 +1217,6 @@ loop:
     func_000012D4(timer);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_00002C84);
 #endif
 
 #if FW_VERSION >= 282
