@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005F588::~Class_0005F588() {
     if (unk60) {
         delete unk60;
@@ -158,12 +158,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00039A8C", D_0005F4FC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F588D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F588D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F588D0Ev);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_00039DD0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003C528);
@@ -1065,15 +1059,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B1B0);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B014);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B104);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B1B0);
 #endif
 
 #if FW_VERSION == 100
 extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
+#endif
 
+#if FW_VERSION < 150
 Class_0005F600::Class_0005F600() {
     this->buf5C = 0;
     this->unk60 = -1;
@@ -1139,14 +1131,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D0Ev);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D0Ev);
-#endif
-
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D2Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", _ZN14Class_0005F600D1Ev);

@@ -12,9 +12,7 @@ Class_0005F758::Class_0005F758() {
     this->unk80 = 0;
     this->unk58 = 3;
 }
-#endif
 
-#if FW_VERSION == 100
 Class_0005F758::~Class_0005F758() {
     if (unk80) {
         delete unk80;
@@ -24,12 +22,6 @@ Class_0005F758::~Class_0005F758() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F758D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F758D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F758D0Ev);
-
 INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E0A0);
 #endif
 
@@ -727,21 +719,13 @@ Class_0005F860::Class_0005F860() : unk4(0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005F860::~Class_0005F860() {
     if (unk4) {
         delete (Class_0005D078 *) unk4;
         unk4 = 0;
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F860D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F860D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", _ZN14Class_0005F860D0Ev);
 #endif
 
 #if FW_VERSION == 100
