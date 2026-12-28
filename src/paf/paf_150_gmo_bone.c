@@ -139,7 +139,47 @@ SceGmoBone *func_00153890( SceGmoBone *bone, int flags )
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00153B18);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00153FA4);
+SceGmoBone *func_001530A4( SceGmoModel *model, int index );
+SceGmoPart *func_001530D4( SceGmoModel *model, int index );
+const ScePspFMatrix4 *func_00154598( SceGmoBone *bone );
+void func_001559EC( SceGmoPart *part, SceGmoModel *model, SceGmoBone *bone );
+void func_00159C70( int mode, void *extra );
+
+typedef struct {
+ int w[ 8 ] ;
+} BoneExtra ;
+
+extern float D_00138DF0[];
+void func_0015432C( SceGmoBone *bone, int type, int idx, const float *val, int cnt, float weight );
+
+extern vec4 D_00138E40 ;
+const mat4 *func_00152E80( SceGmoModel *model ) ;
+
+static inline vec3 vec3_set( float x, float y, float z ) {
+ vec3 v = { x, y, z } ;
+ return v ;
+}
+
+void func_00153FA4( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return ;
+ func_0015383C( bone->m_initial ) ;
+ bone->m_initial = 0 ;
+ func_00151E1C( bone->m_draw_parts ) ;
+ func_00151E1C( bone->m_morph_weights ) ;
+ func_00151E1C( bone->m_blend_bones ) ;
+ func_00151E1C( bone->m_blend_offsets ) ;
+ func_00151E1C( bone->m_extra ) ;
+ bone->m_draw_parts = 0 ;
+ bone->m_morph_weights = 0 ;
+ bone->m_blend_bones = 0 ;
+ bone->m_blend_offsets = 0 ;
+ bone->m_n_draw_parts = 0 ;
+ bone->m_n_morph_weights = 0 ;
+ bone->m_n_blend_bones = 0 ;
+ bone->m_n_blend_offsets = 0 ;
+ bone->m_extra = 0 ;
+}
 
 void func_00154020( SceGmoBone *bone, SceGmoModel *model )
 {
@@ -149,7 +189,44 @@ void func_00154020( SceGmoBone *bone, SceGmoModel *model )
  func_00154AD0( bone, model ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015406C);
+void func_0015406C( SceGmoBone *bone, SceGmoModel *model )
+{
+ if ( bone == 0 ) return ;
+ if ( bone->m_visibility == 0 ) return ;
+ {
+  int i ;
+  for ( i = 0 ; i < bone->m_n_morph_weights ; i ++ ) {
+   sceGuMorphWeight( i, bone->m_morph_weights[ i ] ) ;
+  }
+ }
+ if ( bone->m_n_blend_bones > 0 ) {
+  SceGmoBone *initial = bone->m_initial ;
+  int i ;
+  for ( i = 0 ; i < bone->m_n_blend_bones ; i ++ ) {
+   int idx = bone->m_blend_bones[ i ] ;
+   SceGmoBone *blend = func_001530A4( model, idx ) ;
+   if ( blend != 0 ) {
+    const ScePspFMatrix4 *m1 = func_00154598( blend ) ;
+    const ScePspFMatrix4 *m2 = &( initial->m_blend_offsets[ i ] ) ;
+    func_00154F30( &( bone->m_blend_offsets[ i ] ), m1, m2 ) ;
+   }
+  }
+ }
+ func_00159C70( 1, bone->m_extra ) ;
+ {
+  SceGmoModel *parent = ( bone == 0 ) ? 0 : (SceGmoModel *)sceGmoBaseGetParent( &( bone->m_base ) ) ;
+  if ( parent != 0 ) model = parent ;
+ }
+ {
+  int i ;
+  for ( i = 0 ; i < bone->m_n_draw_parts ; i ++ ) {
+   if ( ( bone->m_visibility >> i ) & 1 ) {
+    SceGmoPart *part = func_001530D4( model, bone->m_draw_parts[ i ] ) ;
+    func_001559EC( part, model, bone ) ;
+   }
+  }
+ }
+}
 
 void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices )
 {
@@ -186,15 +263,59 @@ void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015432C);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_000FDBC0);
+void func_00110C60(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A1E8();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154584);
+SceGmoModel *func_00154584( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ return (SceGmoModel *)sceGmoBaseGetParent( &( bone->m_base ) ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154598);
+const mat4 *func_00154598( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ if ( !( bone->m_flags & STACK_SCALE_ACTIVE ) ) {
+  return &( bone->m_stack_matrix ) ;
+ } else {
+  mat4 *m = &( bone->m_world_matrix ) ;
+  if ( bone->m_flags & WORLD_MATRIX_DIRTY ) {
+   bone->m_flags &= ~WORLD_MATRIX_DIRTY ;
+   const mat4 *src = &( bone->m_stack_matrix ) ;
+   func_00155100( &( m->x ), &( src->x ), bone->m_stack_scale.x ) ;
+   func_00155100( &( m->y ), &( src->y ), bone->m_stack_scale.y ) ;
+   func_00155100( &( m->z ), &( src->z ), bone->m_stack_scale.z ) ;
+   m->w = src->w ;
+  }
+  return m ;
+ }
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_000FDCBC);
+void func_00110D5C( SceGmoBone *bone, const void *src )
+{
+ if ( bone == 0 ) return ;
+ if ( src == 0 ) {
+  func_00151E1C( bone->m_extra ) ;
+  bone->m_extra = 0 ;
+  return ;
+ }
+ void *dst = bone->m_extra ;
+ if ( dst == 0 ) {
+  dst = func_00151DB4( 0x20 ) ;
+  if ( dst == 0 ) return ;
+  bone->m_extra = dst ;
+ }
+ *(BoneExtra *)dst = *(const BoneExtra *)src ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_000FDD68);
+void *func_00110E08( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ return bone->m_extra ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154718);
 
@@ -222,7 +343,48 @@ void func_001549BC( SceGmoBone *bone )
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154AD0);
+void func_00154AD0( SceGmoBone *bone, SceGmoModel *model )
+{
+ mat4 *stack = &( bone->m_stack_matrix ) ;
+ SceGmoBone *parent = func_001530A4( model, bone->m_parent_bone ) ;
+ *stack = bone->m_local_matrix ;
+
+ int parent_scale = 0 ;
+ if ( parent != 0 ) {
+  parent_scale = parent->m_flags & STACK_SCALE_ACTIVE ;
+  if ( parent_scale != 0 ) {
+   bone->m_flags |= STACK_SCALE_ACTIVE ;
+   bone->m_stack_scale = parent->m_stack_scale ;
+   func_001550C8( (vec3 *)&( stack->w ), (vec3 *)&( stack->w ), &( parent->m_stack_scale ) ) ;
+  }
+ }
+ if ( bone->m_flags & HAS_PIVOT ) {
+  mat4 tmp ;
+  vec3 *p = (vec3 *)&D_00138E40 ;
+  *p = bone->m_pivot ;
+  if ( parent_scale != 0 ) {
+   func_001550C8( p, p, &( parent->m_stack_scale ) ) ;
+  }
+  mat4 *m = (mat4 *)( (char *)&D_00138E40 - 0x30 ) ;
+  func_00154F30( &tmp, m, stack ) ;
+  *p = vec3_set( -p->x, -p->y, -p->z ) ;
+  func_00154F30( stack, &tmp, m ) ;
+ }
+ if ( parent != 0 ) {
+  func_00154F30( stack, &( parent->m_stack_matrix ), stack ) ;
+ } else {
+  func_00154F30( stack, func_00152E80( model ), stack ) ;
+ }
+ if ( bone->m_flags & HAS_SCALE_2 ) {
+  if ( parent_scale != 0 ) {
+   func_001550C8( &( bone->m_stack_scale ), &( bone->m_stack_scale ), &( bone->m_scale ) ) ;
+  } else {
+   bone->m_flags |= STACK_SCALE_ACTIVE ;
+   bone->m_stack_scale = bone->m_scale ;
+  }
+ }
+ bone->m_flags |= WORLD_MATRIX_DIRTY ;
+}
 
 _Bool func_00154D0C( SceGmoBone *bone, const int *bones, int n_bones )
 {

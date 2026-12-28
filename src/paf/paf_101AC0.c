@@ -2226,6 +2226,7 @@ extern "C" void func_0010656C(void **p);
 extern "C" void func_001065B8(void **p);
 extern "C" void func_00106604(void **p);
 struct Scr_106658 { s32 Method(s32 a, u8 b); };
+
 PhApp_1052FC_D::~PhApp_1052FC_D() {
 }
 #endif
@@ -2291,9 +2292,41 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105A04);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105B10);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105C2C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0010656C(void **p);
+
+extern "C" void func_001065B8(void **p);
+
+extern "C" void func_00106604(void **p);
+
+extern "C" s32 func_00105D30(ScrollAppear_Prims *arg0, s32 sel, s32 v, s32 *w) {
+    s32 r;
+    switch (sel) {
+    case 1: return arg0->p20.SetStyle(v, *(vec4 const *)(w));
+    case 2: return arg0->p3E0.SetStyle(v, *(vec4 const *)(w));
+    case 3: return arg0->p7A0.SetStyle(v, *(vec4 const *)(w));
+    case 4:
+        r = arg0->pB60.SetStyle(v, *(vec4 const *)(w));
+        return r | arg0->pCE0.SetStyle(v, *(vec4 const *)(w));
+    case 5:
+        r = arg0->pC20.SetStyle(v, *(vec4 const *)(w));
+        return r | arg0->pDA0.SetStyle(v, *(vec4 const *)(w));
+    case 6: return arg0->pB60.SetStyle(v, *(vec4 const *)(w));
+    case 7: return arg0->pC20.SetStyle(v, *(vec4 const *)(w));
+    case 8: return arg0->pCE0.SetStyle(v, *(vec4 const *)(w));
+    case 9: return arg0->pDA0.SetStyle(v, *(vec4 const *)(w));
+    }
+    return (*(s32 (**)(ScrollAppear_Prims *, s32, s32, s32 *)) (arg0->vt + 0x28))(arg0, sel, v, w);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105D30);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105E3C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105F98);

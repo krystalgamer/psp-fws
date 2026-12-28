@@ -7462,20 +7462,94 @@ void Mod_F5B0::Stop2() {
 INCLUDE_ASM("nonmatchings/paf", func_0000F5B0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00034880(s32, s32, s32 *);
+
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+
+extern s32 D_00138F30;
+
+extern "C" s32 func_0000FDDC(s32, s32);
+extern "C" void func_0000FAD4(s32, s32);
+
+extern "C" void *func_0000FC2C(void *, void *, bool *);
+
+s32 Mod_F5B0::Start(s32 arg, s32 unused, s32 flag) {
+    s32 status;
+    SMOption_F670 opt;
+    opt.size = 0x14;
+    opt.mpidstack = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.attribute = 0;
+    if (flag & 1) {
+        return sceKernelStartModule(this->modid, 4, &arg, &status, &opt);
+    }
+    return sceKernelStartModule(this->modid, 0, 0, &status, &opt);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_0000F670);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_0000F310);
+
+paf::Module::Module(const char *name, const char *arg2, int arg3) {
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    ModIt_E344 it;
+    {
+        ModStr_E344 s(name);
+        ((void (*)(void *, void *, void *))func_0000FCC0)(&it, &D_001A4E20, &s);
+    }
+    ModIt_E344 end;
+    end.node = 0;
+    if (it.node != end.node) {
+        *(void **)this = it.node->impl;
+        (*(s32 *)((char *)it.node->impl + 0x1C))++;
+        sceKernelSignalSema(D_001A4E2C, 1);
+        return;
+    }
+    void *impl = ::operator new(0x20);
+    func_0000F3A4(impl, name);
+    *(void **)this = impl;
+    {
+        ModStr_E344 s(name);
+        *((void **(*)(void *, void *))func_0000F8E8)(&D_001A4E20, &s) = *(void **)this;
+    }
+    sceKernelSignalSema(D_001A4E2C, 1);
+    ((Mod_F5B0 *)(*(void **)this))->Start((s32)this, (s32)arg2, arg3);
+}
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleC1EPKcS2_i);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_0000F5D8);
+extern "C" void func_0000F5D8(void **arg0) {
+    s32 temp_v0;
+    void *temp_s0;
+    struct PafGmoAppear *temp_v1;
+
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    temp_v1 = (struct PafGmoAppear *)*arg0;
+    temp_v0 = temp_v1->unk1C - 1;
+    temp_v1->unk1C = temp_v0;
+    if (temp_v0 == 0) {
+        func_0000FD60(&D_001A4E20, temp_v1);
+        sceKernelSignalSema(D_001A4E2C, 1);
+        temp_s0 = *arg0;
+        if (__builtin_expect(temp_s0 != NULL, 0)) {
+            func_0000F5B0(temp_s0);
+            ::operator delete((void *)(temp_s0));
+        }
+    } else {
+        sceKernelSignalSema(D_001A4E2C, 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -7609,7 +7683,26 @@ s32 *func_0000FDA4(s32 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 RbTree_FDDC::Fn_0000FDDC(s32 key_) {
+    const Str_FDDC &key = *(const Str_FDDC *) key_;
+    RbNode_FDDC *n = this->root;
+    RbLess_FDDC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_0000FDDC);
 #endif
 
@@ -7643,7 +7736,79 @@ extern "C" Pr_0000FA90 func_0000FA90(void *t, void *k) {
 INCLUDE_ASM("nonmatchings/paf", func_0000FA90);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION == 150
+void RbTree_FAD4::Fn_0000FAD4(RbNode_FAD4 *z) {
+    RbNode_FAD4 *y;
+    RbNode_FAD4 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_FAD4 *) func_0000FE24(z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_FAD4 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        this->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            this->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0000FE94((RbTree_FE94 *) this, (RbNode_FE94 *) x, (RbNode_FE94 *) p);
+    }
+
+    ((void (*)(void *)) func_00001DB4)(z->kv);
+    sce_paf_private_free2(z);
+    this->count--;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000FAD4);
 #endif
 
@@ -7651,7 +7816,54 @@ INCLUDE_ASM("nonmatchings/paf", func_0000FAD4);
 INCLUDE_ASM("nonmatchings/paf", func_0000F804);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void * RbTree_FC2C::Fn_0000FC2C(void *kv_, bool *inserted) {
+    const RbPair_FC2C &kv = *(const RbPair_FC2C *) kv_;
+    RbNode_FC2C *parent = 0;
+    s32 dir = 0;
+    RbNode_FC2C *n = this->root;
+    RbLess_FC2C less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_FC2C(n)) {
+            func_00010078(this, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_FC2C *) sce_paf_private_malloc2(sizeof(RbNode_FC2C));
+    if (n != 0) {
+        new (n) RbNode_FC2C(parent, kv);
+    }
+    if (dir == 0) {
+        this->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    this->count++;
+    func_00010078(this, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000FC2C);
 #endif
 
@@ -7676,7 +7888,75 @@ void * RbNode_FAD4::Fn_0000FE24() {
 INCLUDE_ASM("nonmatchings/paf", func_0000FE24);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p) {
+    while (p != 0 && rbIsBlack_FE94(x)) {
+        RbNode_FE94 *w;
+        if (p->left == x) {
+            w = p->right;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_000101EC((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNode_FE94 *wl = w->left;
+            RbNode_FE94 *wr = w->right;
+            if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
+                goto recolor;
+            } else {
+                if (wr == 0 || wr->color == 0) {
+                    if (wl != 0) wl->color = 0;
+                    w->color = 1;
+                    func_0001022C((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wl;
+                    wr = w->right;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (wr != 0) wr->color = 0;
+                func_000101EC((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                break;
+            }
+        } else {
+            w = p->left;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0001022C((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNode_FE94 *wr2;
+            wr2 = w->right;
+            if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
+            recolor:
+                x = p;
+                p = p->parent;
+                w->setColor(1);
+            } else {
+                if (w->left == 0 || w->left->color == 0) {
+                    if (wr2 != 0) wr2->color = 0;
+                    w->color = 1;
+                    func_000101EC((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wr2;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (w->left != 0) w->left->color = 0;
+                func_0001022C((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                p = 0;
+            }
+        }
+    }
+    if (x != 0) {
+        x->color = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000FE94);
 #endif
 
