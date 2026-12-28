@@ -1,2 +1,10 @@
 func_00000438 = _ZN5VWStraSEPKt;
 _ZN5VWStr6AssignEPKti = func_00000488;
+func_0000173C = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00000888;
+func_00003508 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_;
+func_00003528 = _ZN3paf10MiconRCPtrINS_13MovieResourceEEC1EPS1_;
+func_00003548 = _ZN3paf10MiconRCPtrINS_13MusicResourceEEC1EPS1_;
+func_000008A8 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv;
+func_00003588 = _ZN3paf10MiconRCPtrINS_13MovieResourceEE6AddRefEv;
+func_000035B8 = _ZN3paf10MiconRCPtrINS_13MusicResourceEE6AddRefEv;

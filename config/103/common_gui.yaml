@@ -56,6 +56,12 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, common_gui]
       - [0x4B8, c, common_gui_000438]
+      - [0x5BC, c, common_gui_0004C8]
+      - [0x64C, asm, common_gui_103_after_common_gui_0004C8]
+      - [0x4CCC, c, common_gui_100_SetTexture]
+      - [0x52C0, asm, common_gui_103_after_common_gui_100_SetTexture]
+      - [0x5318, c, common_gui_003808]
+      - [0x5388, asm, common_gui_103_after_common_gui_003808]
       - [0x54D0, c, common_gui_0008C8]
       - [0x5FEC, c, common_gui_0016E8]
       - [0x7388, c, common_gui_crtend]
@@ -77,7 +83,8 @@ segments:
       - { start: 0x7A6C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x7A70, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x7A74, type: prxpad, order: .rodata }
-      - [0x7A78, .rodata, common_gui_000438]
+      - [0x7A78, rodata, common_gui_000438_rodata]
+      - [0x7CE0, .rodata, common_gui_100_SetTexture]
       - [0x7D48, .rodata, common_gui_0008C8]
       - [0x7E68, .rodata, common_gui_0016E8]
       - { start: 0x8058, type: prxpad, order: .rodata }

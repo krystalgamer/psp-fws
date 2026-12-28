@@ -682,7 +682,7 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB5C);
 INCLUDE_ASM("nonmatchings/common_util", func_0000089C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 int vshRegSysconfGetParentalLockLevel(void *value) {
     SceRegParam reg;
     u32 h;
@@ -702,11 +702,9 @@ int vshRegSysconfGetParentalLockLevel(void *value) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
-#endif
-
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
+
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B800);
 #endif
 
@@ -978,7 +976,7 @@ int func_00000E84(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 int vshRegSysconfGetDateTimeFormat(void *date, void *time) {
     SceRegParam reg;
     u32 h;
@@ -1001,10 +999,6 @@ int vshRegSysconfGetDateTimeFormat(void *date, void *time) {
     vshRegSysconfCloseRegistry(h, 0);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
 #endif
 
 #if FW_VERSION < 201
@@ -1129,7 +1123,7 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_7EEFA381);
 // symbol: _ZN5VWStr6AppendEPKti
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p;
     s32 len;
@@ -1158,7 +1152,7 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_34AC94F9);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_F67C5B26);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void vsh::FormatFileSizeString(wchar_t *buf, int n, unsigned int size) {
     if (size <= 0x9C3C00) {
         sce_paf_private_swprintf((u16 *) buf, n, D_00008A24, (size + 0x3FF) >> 10);
@@ -1168,7 +1162,7 @@ void vsh::FormatFileSizeString(wchar_t *buf, int n, unsigned int size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh20FormatFileSizeStringEPwij);
 #endif
 
@@ -1942,7 +1936,7 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_799DFDC5);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_394CBE00);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void vsh::SetDateTimeDisplayType(int date, int time) {
     const wchar_t *df;
     const wchar_t *tf;
@@ -1976,7 +1970,7 @@ void vsh::SetDateTimeDisplayType(int date, int time) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh22SetDateTimeDisplayTypeEii);
 #endif
 
