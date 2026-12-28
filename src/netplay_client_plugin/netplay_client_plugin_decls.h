@@ -280,7 +280,7 @@ struct StrArr_00003E08 {
     Str_00003E08 *data;
     s32 count;
     s32 capacity;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     VAlloc alloc;           /* empty: the globals are 0x10 apart */
     StrArr_00003E08(const VAlloc &a = VAlloc());
     ~StrArr_00003E08() {
@@ -313,7 +313,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* vsh::SetButtonNavigationString_Back's by-value result shares the 0x20 frame slot of the 0x14 string wrapper */
 extern "C" NcpWStrLocal NcpSetBackString(const wchar_t *s);
 #endif
@@ -655,7 +655,7 @@ namespace paf {
 namespace vsh {
     Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
     Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     int GetString_Enter(Locale locale);
 #endif
 }
