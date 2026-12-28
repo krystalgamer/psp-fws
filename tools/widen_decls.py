@@ -79,7 +79,7 @@ def widen_pure_100_blocks(text, keep_indices=None):
 
 def is_tu_decl_other(text):
     """True if an FM 'other' entry is a pure declaration block (no INCLUDE_ASM/RODATA or plain C func defs)."""
-    if "INCLUDE_ASM" in text or "INCLUDE_RODATA" in text or "__asm__" in text:
+    if "INCLUDE_ASM" in text or "INCLUDE_RODATA" in text or "__asm__" in text or "k_vthdr_" in text:
         return False
     s = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S).strip()
     if not s:
