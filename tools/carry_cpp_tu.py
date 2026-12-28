@@ -866,12 +866,20 @@ def add_ver_to_header_tag(text, key, src_str, dst_str, override_val=None):
     return text
 
 
-def match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=None, hi_est=None, max_delta=None):
+def relax_seq_key(seq):
+    """Normalise immediate offsets in instruction keys for --recompile matching."""
+    return tuple(
+        re.sub(r"-?\d+(?=\()", "OFF", re.sub(r",-?\d+$", ",IMM", k))
+        for k, _ in seq
+    )
+
+
+def match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med, lo_est=None, hi_est=None, max_delta=None, key_fn=None):
     """Maximum-weight strictly monotonic matching between fns_src and by_dst candidates.
     Avoids greedy last_ad jumps caused by small duplicate functions."""
     pts = []
     for i, (a_s, sz_s, fn_s) in enumerate(fns_src):
-        key = tuple(k for k, _ in ssrc[fn_s][1])
+        key = key_fn(ssrc[fn_s][1]) if key_fn else tuple(k for k, _ in ssrc[fn_s][1])
         cands = by_dst.get(key, [])
         if lo_est is not None:
             cands = [h for h in cands if lo_est <= h[0] <= hi_est]
@@ -934,9 +942,12 @@ def carry_one_tu(
     allow_rodata_lit=False,
     verify_md5=False,
     skip_suspect=False,
+    recompile=False,
 ):
     """Carry a clean SRC TU to DST, or widen it in-place if already in config/DST/MOD.yaml.
     Returns count of newly widened ELF functions."""
+    if recompile:
+        verify_md5 = True
     s_ver = int(src)
     d_ver = int(dst)
     tu_path = Path(f"src/{mod}/{tu}.c")
@@ -1000,6 +1011,18 @@ def carry_one_tu(
         hi_est = dst_in_win[-1][0] + dst_in_win[-1][1]
         med = dst_in_win[0][0] - fns_src[0][0]
         matched = match_monotonic_dp(fns_src, ssrc, sdst, by_dst, med)
+        if recompile:
+            used_src = {x[0] for x in matched}
+            used_dst = {x[3] for x in matched}
+            rem_src = [x for x in fns_src if x[2] not in used_src]
+            by_dst_rel = {}
+            for ad, sz, fn in dst_in_win:
+                if sdst[fn][2] == "asm" and fn not in used_dst:
+                    by_dst_rel.setdefault(relax_seq_key(sdst[fn][1]), []).append((ad, fn))
+            if rem_src and by_dst_rel:
+                extra = match_monotonic_dp(rem_src, ssrc, sdst, by_dst_rel, med, key_fn=relax_seq_key)
+                if extra:
+                    matched = sorted(matched + extra, key=lambda x: x[1])
         if not matched:
             return 0
         lo_dst = dst_in_win[0][0]
@@ -1645,6 +1668,7 @@ def main():
     auto_rodata = "--auto-rodata" in av
     allow_rodata_lit = "--allow-rodata-lit" in av
     verify_md5 = "--verify-md5" in av
+    recompile = "--recompile" in av
     src = "100"
     ro_start = None
     ro_end = None
@@ -1686,7 +1710,7 @@ def main():
                     mod, dst, stem, src=src, dry=dry, apply=apply,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
-                    skip_suspect=True,
+                    skip_suspect=True, recompile=recompile,
                 )
         if apply and not dry:
             for stem, _, _, _ in cands:
@@ -1694,7 +1718,7 @@ def main():
                     mod, dst, stem, src=src, dry=False, apply=True,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
                     auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
-                    skip_suspect=True,
+                    skip_suspect=True, recompile=recompile,
                 )
         print(f"TOTAL {mod} {src}->{dst}: +{total} ELF funcs")
         return
@@ -1706,6 +1730,7 @@ def main():
         ro_start=ro_start, ro_end=ro_end,
         override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
         auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
+        recompile=recompile,
     )
 
 
