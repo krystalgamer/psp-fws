@@ -426,7 +426,16 @@ extern "C" void func_00006A74(void) {
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006ADC);
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006C44);
+// symbol: _ZN3vsh10OptionMenu10SetItemNumEi
+void vsh::OptionMenu::SetItemNum(int n) {
+    bool hd = paf::Framework::Instance()->unk90 != 0;
+
+    if (OM_LIST1 != 0) {
+        OM_LIST1->SetItemNum(n);
+        OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
+        OM_LIST1->SetShadowRender((paf::PhSRender *)OM_SHADOW);
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
