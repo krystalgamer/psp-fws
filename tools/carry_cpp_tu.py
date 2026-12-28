@@ -3,9 +3,11 @@
 
 Usage:
     .venv/bin/python tools/carry_cpp_tu.py MOD DST TU [--src 100] [--dry-run] [--apply]
-        [--ro-start 0xHEX] [--ro-end 0xHEX] [--compiler VER] [--cflags FLAGS] [--rename]
+        [--ro-start 0xHEX] [--ro-end 0xHEX] [--auto-rodata] [--allow-rodata-lit] [--verify-md5]
+        [--compiler VER] [--cflags FLAGS] [--rename]
     .venv/bin/python tools/carry_cpp_tu.py MOD DST --all [--src 100] [--dry-run] [--apply]
-        [--widen-existing] [--sync-cflags] [--min-funcs N]
+        [--widen-existing] [--sync-cflags] [--auto-rodata] [--allow-rodata-lit] [--verify-md5]
+        [--min-funcs N]
 
 By default (without --apply), this tool is read-only and prints a dry-run report of
 matched functions, skipped functions, and proposed vtables.<mod>.ld aliases without
@@ -149,8 +151,120 @@ def load_elf_funcs(ver, mod):
 
 
 @functools.lru_cache(None)
+def load_elf_rodata_mem(ver, mod):
+    """Return list of (sh_addr, sh_size, bytes) for .rodata* sections in tmp/build/ver/mod.elf."""
+    p = f"tmp/build/{ver}/{mod}.elf"
+    if not os.path.exists(p):
+        return []
+    out = []
+    with open(p, "rb") as fp:
+        elf = ELFFile(fp)
+        for sec in elf.iter_sections():
+            if sec.name.startswith(".rodata") and sec["sh_size"] > 0 and sec["sh_type"] != "SHT_NOBITS":
+                out.append((sec["sh_addr"], sec["sh_size"], sec.data()))
+    return out
+
+
+@functools.lru_cache(None)
+def load_elf_syms(ver, mod):
+    """Return {sym_name: vram} from tmp/build/ver/mod.elf."""
+    p = f"tmp/build/{ver}/{mod}.elf"
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for ln in subprocess.check_output(["nm", p], text=True).splitlines():
+        parts = ln.split()
+        if len(parts) == 3:
+            out[parts[2]] = int(parts[0], 16)
+    return out
+
+
+def read_rodata_slice(mem, addr, max_len=64):
+    """Read up to max_len bytes at VRAM addr if it lies inside a .rodata* section, else None."""
+    for base, sz, data in mem:
+        if base <= addr < base + sz:
+            off = addr - base
+            return data[off : min(sz, off + max_len)]
+    return None
+
+
+def rodata_content_matches(src, dst, mod, ad_src, ad_dst, sec_hint=""):
+    """Verify two rodata VRAM addresses hold identical constant data (returns True if either is non-rodata)."""
+    msrc = load_elf_rodata_mem(src, mod)
+    mdst = load_elf_rodata_mem(dst, mod)
+    b1 = read_rodata_slice(msrc, ad_src, 64)
+    b2 = read_rodata_slice(mdst, ad_dst, 64)
+    if b1 is None or b2 is None:
+        return True
+    if "cst8" in sec_hint:
+        return b1[:8] == b2[:8]
+    if "cst4" in sec_hint:
+        return b1[:4] == b2[:4]
+    # If printable ASCII string, compare up to NUL terminator; else compare 4-byte word
+    z1 = b1.find(b"\x00")
+    if z1 >= 2 and all(0x09 <= c <= 0x7E for c in b1[:z1]):
+        return b1[: z1 + 1] == b2[: z1 + 1]
+    return b1[:4] == b2[:4]
+
+
+def detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst):
+    """Auto-detect a safe .rodata ROM start for TU in DST within monotonic prev_max_ref/next_ro bounds."""
+    _, ro_src_list, _, _ = parse_yaml_tus(mod, src)
+    ro_src = {st: rom for rom, st in ro_src_list}
+    if tu not in ro_src:
+        return None
+    c_dst, ro_dst_list, ro_lo, ro_hi = parse_yaml_tus(mod, dst)
+    exist_ro = {st: rom for rom, st in ro_dst_list}
+    exist_ro_addrs = set(exist_ro.values())
+    all_c = sorted(c_dst + [(lo_dst + 0x80, tu)])
+    my_i = next((i for i, (_, st) in enumerate(all_c) if st == tu), None)
+    if my_i is None:
+        return None
+    prev_ro = max((exist_ro[st] for _, st in all_c[:my_i] if st in exist_ro), default=0)
+    next_ro = min((exist_ro[st] for _, st in all_c[my_i + 1 :] if st in exist_ro), default=0xFFFFFFFF)
+
+    syms_src = load_elf_syms(src, mod)
+    syms_dst = load_elf_syms(dst, mod)
+    # Try exact rodata symbol name match first
+    src_ro_vram = ro_src[tu] - 0x80
+    r_syms = [nm for nm, ad in syms_src.items() if ad == src_ro_vram]
+    ra_exact = next((syms_dst[s] + 0x80 for s in r_syms if s in syms_dst), None)
+
+    # Scan DST .s files to find prev_max_ref and this TU's rodata refs
+    prev_max_ref = 0
+    tu_refs = []
+    asm_root = Path(f"tmp/asm/{dst}/{mod}/nonmatchings")
+    if asm_root.exists():
+        for sfile in asm_root.rglob("*.s"):
+            fa = syms_dst.get(sfile.stem)
+            if fa is None:
+                continue
+            f_rom = fa + 0x80
+            in_tu = (lo_dst + 0x80) <= f_rom < (hi_dst + 0x80)
+            in_prev = f_rom < (lo_dst + 0x80)
+            if not in_tu and not in_prev:
+                continue
+            txt = sfile.read_text()
+            for m in re.finditer(r"%(?:hi|lo)\(([^)+ ]+)", txt):
+                ra = syms_dst.get(m.group(1))
+                if ra is not None and ro_lo <= ra < ro_hi:
+                    r_rom = ra + 0x80
+                    if in_tu:
+                        tu_refs.append(r_rom)
+                    elif in_prev and prev_ro <= r_rom < next_ro:
+                        prev_max_ref = max(prev_max_ref, r_rom)
+
+    lo_bound = max(prev_ro, prev_max_ref)
+    if ra_exact is not None and lo_bound < ra_exact < next_ro and ra_exact not in exist_ro_addrs:
+        return ra_exact
+    valid = [x for x in sorted(set(tu_refs)) if lo_bound < x < next_ro and x not in exist_ro_addrs]
+    return valid[0] if valid else None
+
+
+@functools.lru_cache(None)
 def load_rels(ver, mod):
-    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o and .s.o files."""
+    """Return {func_name: {insn_idx: (sym, addend, is_call)}} from built .c.o and .s.o files.
+    Preserves .rodata* local section relocs so literal relocs can be checked by content."""
     out = {}
     objs = sorted(Path(f"tmp/build/{ver}/src/{mod}").glob("*.c.o"))
     asm_dir = Path(f"tmp/build/{ver}/tmp/asm/{ver}/{mod}")
@@ -171,13 +285,16 @@ def load_rels(ver, mod):
             x = re.match(r"\s+([0-9a-f]+): (R_MIPS_\w+)\s+(\S+)", ln)
             if x and fn:
                 k = (int(x[1], 16) - base) // 4
-                if x[3].startswith("."):
+                sym_raw = x[3]
+                if sym_raw.startswith(".") and not sym_raw.startswith(".rodata"):
                     continue
+                sym_base, _, sym_off = sym_raw.partition("+")
+                extra_off = int(sym_off, 16) if sym_off else 0
                 if x[2] == "R_MIPS_26":
-                    out[fn][k] = (x[3], 0, True)
+                    out[fn][k] = (sym_base, extra_off, True)
                 elif x[2] == "R_MIPS_LO16":
                     q = re.search(r",(-?\d+)\(", last or "") or re.search(r",(-?\d+)$", last or "")
-                    out[fn][k] = (x[3], int(q[1]) if q else 0, False)
+                    out[fn][k] = (sym_base, extra_off + (int(q[1]) if q else 0), False)
                 continue
             x = re.match(r"\s+[0-9a-f]+:\t(.*)", ln)
             if x:
@@ -625,6 +742,9 @@ def carry_one_tu(
     override_cc=None,
     override_cf=None,
     do_rename=False,
+    auto_rodata=False,
+    allow_rodata_lit=False,
+    verify_md5=False,
 ):
     """Carry a clean SRC TU to DST, or widen it in-place if already in config/DST/MOD.yaml.
     Returns count of newly widened ELF functions."""
@@ -768,12 +888,26 @@ def carry_one_tu(
         m = re.match(r"(?:D|func|jtbl|jpt)_([0-9A-F]{8})$", nm)
         return int(m.group(1), 16) if m else None
 
+    syms_src = load_elf_syms(src, mod)
     want_aliases = {}
     bad_funcs = set()
     for fn_s, ad_dst, sz_dst, fn_dst in matched:
         ra = rsrc.get(fn_s, {})
         rb = rdst.get(fn_dst, {})
         for idx, (s1, o1, _) in ra.items():
+            # Handle .rodata* local literal relocs
+            if s1.startswith(".rodata"):
+                if tu_in_dst and not allow_rodata_lit:
+                    bad_funcs.add(fn_s)
+                    continue
+                if idx in rb:
+                    s2, o2, _ = rb[idx]
+                    v_dst = vram_dst(s2)
+                    # Check literal content when dst target symbol is known
+                    if v_dst is not None and s1 in syms_src:
+                        if not rodata_content_matches(src, dst, mod, syms_src[s1] + o1, v_dst + o2, s1):
+                            bad_funcs.add(fn_s)
+                continue
             if idx not in rb:
                 continue
             s2, o2, _ = rb[idx]
@@ -786,6 +920,11 @@ def carry_one_tu(
             delta = o2 - o1
             v1 = elf_syms.get(s1)
             v2 = vram_dst(s2)
+            # Cross-TU rodata content check when both endpoints are in .rodata
+            if s1 in syms_src and v2 is not None:
+                if not rodata_content_matches(src, dst, mod, syms_src[s1] + o1, v2 + o2):
+                    bad_funcs.add(fn_s)
+                    continue
             if v1 is not None and v2 is not None and v1 != v2 + delta:
                 bad_funcs.add(fn_s)
                 continue
@@ -862,6 +1001,10 @@ def carry_one_tu(
         m_p = c_segs[parent_idx]
         y = y[: m_p.start()] + "\n".join(new_lines) + y[m_p.end() :]
 
+        if ro_start is None and auto_rodata:
+            ro_start = detect_auto_rodata(mod, src, dst, tu, lo_dst, hi_dst)
+            if ro_start is not None:
+                print(f"  auto-rodata: 0x{ro_start:X}")
         ro_parent_next = None
         if ro_start is not None:
             ro_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (\.rodata|rodata), ([^\]]+)\]$", y, re.M))
@@ -1099,10 +1242,21 @@ def carry_one_tu(
         a for a in rel_aliases
         if a.split("=", 1)[0].strip() in used_rel_syms and a.split("=", 1)[0].strip() not in widened_elfs
     ]
+    orig_vt_txt = vt_txt if vt_p.exists() else None
     all_new_vt = kept_rel_aliases + fn_aliases
     if all_new_vt:
         vt_p.write_text(vt_txt.rstrip("\n") + "\n" + "\n".join(all_new_vt) + "\n")
         print(f"  added {len(all_new_vt)} aliases to {vt_p}")
+    if tu_in_dst and (allow_rodata_lit or verify_md5):
+        if not build_mod_ok(mod, dst):
+            tu_path.write_text(tu_txt)
+            if orig_vt_txt is not None:
+                vt_p.write_text(orig_vt_txt)
+            elif vt_p.exists() and all_new_vt:
+                vt_p.unlink()
+            compile_tu_obj(mod, dst, tu_path)
+            print(f"  REVERTED {tu_path}: full PRX MD5 mismatch (rodata layout shift)")
+            return 0
     if rename_specs:
         subprocess.run([sys.executable, "tools/rename_sym.py", mod, "--scoped", *rename_specs], check=False)
     if tu_in_dst:
@@ -1121,6 +1275,9 @@ def main():
     widen_existing = "--widen-existing" in av
     do_sync_cflags = "--sync-cflags" in av
     do_rename = "--rename" in av
+    auto_rodata = "--auto-rodata" in av
+    allow_rodata_lit = "--allow-rodata-lit" in av
+    verify_md5 = "--verify-md5" in av
     src = "100"
     ro_start = None
     ro_end = None
@@ -1157,6 +1314,7 @@ def main():
                 total += carry_one_tu(
                     mod, dst, stem, src=src, dry=False, apply=True,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
                 )
         if widen_existing:
             c_dst_list, _, _, _ = parse_yaml_tus(mod, dst)
@@ -1164,6 +1322,7 @@ def main():
                 total += carry_one_tu(
                     mod, dst, stem, src=src, dry=dry, apply=apply,
                     override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+                    auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
                 )
         print(f"TOTAL {mod} {src}->{dst}: +{total} ELF funcs")
         return
@@ -1174,6 +1333,7 @@ def main():
         mod, dst, tu, src=src, dry=dry, apply=apply,
         ro_start=ro_start, ro_end=ro_end,
         override_cc=override_cc, override_cf=override_cf, do_rename=do_rename,
+        auto_rodata=auto_rodata, allow_rodata_lit=allow_rodata_lit, verify_md5=verify_md5,
     )
 
 
