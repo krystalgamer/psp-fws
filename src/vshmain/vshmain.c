@@ -16,7 +16,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -24,7 +24,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -32,7 +32,7 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
@@ -466,13 +466,15 @@ void func_00000458(s32 arg0) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00000414);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Iface0464 {
     u8 pad[0x2C];
     void (*fn2C)(s32);
     void (*fn30)(s32, s32);
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00000464(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0xAB);
     if (D_0001A814 != NULL) {
@@ -1441,13 +1443,17 @@ void func_00000700(paf::View *view) {
         it++;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 void sceVshCommonUtil_2ACAD845(void *reg, const char *path);
 s32 sceVshCommonUtil_63FFE887(void *reg, const char *key, s32 *out);
 void sceVshCommonUtil_98E57F6D(void *reg);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000007B4(s32, s32) {
     u8 reg[0x10];
     s32 lang;
@@ -1912,9 +1918,13 @@ void func_00001290(void) {
     param.unk4C = 0xC;
     paf::View::Load(param, 0);
 }
+#endif
 
+#if FW_VERSION < 201
 extern const char D_000285E4[];
+#endif
 
+#if FW_VERSION == 100
 void func_000013C8(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x25B);
     paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
@@ -2063,9 +2073,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000155C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00004024(void *, void *);
+#endif
 
+#if FW_VERSION == 100
 void func_0000166C(void) {
     sce_paf_private_printf(s_trace_fmt, s_bootup_file, 0x2B5);
     s32 r = func_00003E7C();

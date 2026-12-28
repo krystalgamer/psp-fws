@@ -10,7 +10,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -18,7 +18,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
 
@@ -26,13 +26,11 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
-#endif
 
-#if FW_VERSION < 201
 Str_00003E3C::~Str_00003E3C() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -302,17 +300,13 @@ VMapNode *VMap::FindNode(const Str_00003E3C &key) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
 // symbol: func_000045F4
-#endif
 
-#if FW_VERSION < 201
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;

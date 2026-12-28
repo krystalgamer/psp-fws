@@ -1937,7 +1937,7 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_71C15234);
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D258);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VerLine5094;
 extern "C" {
 extern const char D_0002973C[];
@@ -1996,7 +1996,9 @@ struct VerEntryEF3D {
 struct RegEF3D {
     u8 data[0x10];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00003E7C(void) {
     if (func_00014D54() == 4) {
         return 1;
@@ -2205,7 +2207,9 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297AC);
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297C0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297D8);
+#endif
 
+#if FW_VERSION < 201
 struct PbpHdr {
     u32 unk0;
     u32 unk4;
@@ -2213,7 +2217,9 @@ struct PbpHdr {
     u32 icon0Off;
     u32 unk10[6];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 vsh_C0CCA5B1(const char *path) {
     PbpHdr pbpHdr;
     s32 fd = sceIoOpen(path, 1, 0);
@@ -2458,7 +2464,9 @@ void func_00005944(void) {
 void func_00005078(void) {
     sce_paf_private_free();
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize);
 void scePaf_8D3B3587(void *outArr, const Str_00003E3C *text, const Str_00003E3C *delim, s32 maxParts);
@@ -2484,7 +2492,9 @@ struct StrArr5094 {
     inline u32 count() const { return a.count; }
     inline Str_00003E3C &operator[](u32 i) { return ((Str_00003E3C *) a.items)[i]; }
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00005094(VerLine5094 *out) {
     SceIoStat st;
     s32 outSize = 0;
