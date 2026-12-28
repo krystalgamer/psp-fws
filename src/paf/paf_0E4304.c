@@ -462,13 +462,135 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_DECLS
-#include "inc/paf_0E44A0_inc.h"
-#undef PAF_INC_DECLS
+struct PhSRender_Lst {
+    virtual ~PhSRender_Lst();
+    s32 f4, f8, fC, f10, f14, f18, f1C;
+    PhSRender_Lst() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct PhSPrim_Lst {
+    u8 raw[0xC0];
+    PhSPrim_Lst(PhSRender_Lst &r);
+    int SetStyle(int, int);
+    int SetStyle(int, bool);
+    int SetStyle(int, float);
+};
+struct Alloc_Lst { Alloc_Lst() {} ~Alloc_Lst() {} };
+struct Vec_Lst { u8 raw[0x10]; Vec_Lst(const Alloc_Lst &a = Alloc_Lst()); };
 
-#define PAF_INC_FN_11
-#include "inc/paf_0E44A0_inc.h"
-#undef PAF_INC_FN_11
+struct PhList_Ctor : public paf::PhWidget {
+    bool f330, f331;
+    u8 pad332[2];
+    float f334;
+    s32 f338, f33C, f340, f344, f348, f34C, f350;
+    float f354, f358, f35C;
+    s32 f360;
+    u8 pad364[0xC];
+    vec4 f370;
+    vec4 f380;
+    PhSRender_Lst f390;
+    PhSPrim_Lst f3B0;
+    PhSPrim_Lst f470;
+    PhSPrim_Lst f530;
+    PhSPrim_Lst f5F0;
+    paf::PhWidget *f6B0;
+    s32 f6B4;
+    Vec_Lst f6B8;
+    virtual ~PhList_Ctor();
+    PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+extern "C" extern M2C_UNK D_0016EE58;
+struct RefObj_19A6C0 {
+    virtual ~RefObj_19A6C0();
+    s32 refCount;
+};
+struct RCPtr_19A6C0 {
+    RefObj_19A6C0 *ptr;
+    inline ~RCPtr_19A6C0() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_19A6C0 {
+    virtual ~SPrimBase_19A6C0() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_19A6C0 : public SPrimBase_19A6C0 {
+    u8 pad4[0x60];
+    RCPtr_19A6C0 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_19A6C0() {}
+    virtual void key_anchor();
+};
+struct SRender_19A6C0 {
+    void *vt;
+    u8 pad[0x1C];
+    inline ~SRender_19A6C0() { vt = &D_0016EE58; }
+};
+struct PafVec { s32 a, b, c, d; };
+struct M_19A6C0_6B8 : public PafVec {
+    ~M_19A6C0_6B8() { func_000E1520(this); }
+};
+class Class_0019A6C0_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x390 - sizeof(paf::PhWidget)];
+    SRender_19A6C0 sr;
+    PhSPrim_19A6C0 prim0;
+    PhSPrim_19A6C0 prim1;
+    PhSPrim_19A6C0 prim2;
+    PhSPrim_19A6C0 prim3;
+    u8 pad6B0[8];
+    M_19A6C0_6B8 m6B8;
+    virtual ~Class_0019A6C0_Dtor();
+    virtual void key_anchor();
+};
+extern "C" void func_000E7C18(void *, s32);
+extern "C" void func_0008D95C(void *, s32, s32);
+extern "C" void func_000E8348(void *, s32, float);
+extern "C" void func_000E8714(void *);
+extern "C" void func_000E8898(void *);
+
+struct PhSPrimC0 : public paf::PhSPrim {
+    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
+};
+struct PhListView : public paf::PhWidget {
+    virtual void vfuncC8();
+    virtual int vfuncCC(int item);
+    virtual void vD0(s32, s32);
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float itemStep334;
+    s32 itemCount338;
+    s32 numVisible;
+    s32 pageSize340;
+    s32 firstVis;
+    s32 lastVis;
+    s32 topIdx34C;
+    s32 pad350;
+    float scrollPos;
+    u8 pad358[0x58];
+    PhSPrimC0 prim0;
+    PhSPrimC0 prim1;
+    PhSPrimC0 prim2;
+    PhSPrimC0 prim3;
+    u8 pad6B0[8];
+    PafArray<PhListGroup> groups;
+    s32 HandleKeycode(u8 *ev);
+    void HandleFocusOut(paf::PhEvent *ev);
+    void OnSetFocus(paf::PhEvent *ev, bool flag);
+    void UpdateVisible();
+    void DrawThis();
+    int SetStyleFloat(int id, float v);
+};
+extern "C" void func_000E50D4(char *t, s32 ***c);
+extern "C" void func_000E50D4(char *t, s32 ***c) {
+    s32 ty = (s32)paf::PhScroll::WidgetType();
+    if (((s32 (*)(void *, s32))(**c))(c, ty)) {
+        *(s32 *)(t + 0x6B4) = 0;
+    }
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
+}
 #endif
 
 #if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
@@ -492,9 +614,15 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5130);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_13
-#include "inc/paf_0E44A0_inc.h"
-#undef PAF_INC_FN_13
+void PhListView::DrawThis() {
+    vec4 col = this->color;
+    col.w *= this->metaAlpha;
+    this->prim1.Render(this, col);
+    this->prim0.Render(this, col);
+    this->prim3.Render(this, col);
+    this->prim2.Render(this, col);
+    paf::PhWidget::DrawThis();
+}
 #endif
 
 #if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282

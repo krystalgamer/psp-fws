@@ -7188,17 +7188,265 @@ INCLUDE_ASM("nonmatchings/paf", func_0000F3A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_DECLS
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_DECLS
+extern "C" s32 func_00034880(s32, s32, s32 *);
+const float kOne_ED28 = 1.0f;
+extern "C" {
+s32 sceKernelLoadModule(const char *, s32, void *);
+extern s32 D_00138F30;
+extern char D_0016EF1C[];
+}
+struct Comp_EF98 { Comp_EF98() {} ~Comp_EF98() {} };
+struct Alloc_EF98 { Alloc_EF98() {} ~Alloc_EF98() {} };
+struct VStr_EF98 {
+    void *buf;
+    s32 len;
+    s32 cap;
+    VStr_EF98(const char *s) : buf(&D_001ABCF0), len(0) { func_0000202C((s32) this, (s32) s); }
+};
+struct Map_EF98 {
+    u8 pad[0xC];
+    Map_EF98(const Comp_EF98 &c = Comp_EF98(), const Alloc_EF98 &a = Alloc_EF98()) { (void) c; ((void (*)(void *, void *)) func_0000C2D4)(this, (void *) &a); }
+};
+struct SceKernelLMOption_EF98 {
+    u32 size;
+    s32 mpidtext;
+    s32 mpiddata;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 creserved[2];
+};
+struct ModuleImpl_Ctor {
+    VStr_EF98 name;
+    s32 modid;
+    Map_EF98 map;
+    s32 refCount;
+    ModuleImpl_Ctor(const char *path);
+};
+struct StopOpt_F5B0 {
+    s32 size;
+    s32 priority;
+    s32 stacksize;
+    s32 attr;
+    s32 reserved;
+};
+extern "C" s32 sceKernelStopModule(s32, s32, void *, s32 *, StopOpt_F5B0 *);
+extern "C" s32 sceKernelUnloadModule(s32);
 
-#define PAF_INC_FN_26
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_FN_26
+struct Mod_F5B0 {
+    u8 pad0[0xC];
+    s32 modid;
+    u8 sub10[0x10];
+    void Stop1();
+    void Stop2();
+    s32 Start(s32 arg, s32 unused, s32 flag);
+};
+struct SMOption_F670 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
+extern "C" s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, SMOption_F670 *opt);
+extern "C" {
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+void *func_0000F3A4(void *, const char *);
+s32 func_0000F8E8(s32, s32);
+}
+struct ModStr_E344 {
+    void *a;
+    void *b;
+    u8 pad[0x18];
+    ModStr_E344(const char *s) : a(&D_001ABCF0), b(0) { ((void *(*)(void *, const char *))func_0000202C)(this, s); }
+    ~ModStr_E344() { ((void (*)(void *))func_00001DB4)(this); }
+};
+struct ModNode_E344 {
+    u8 pad[0x18];
+    struct Impl {
+        u8 pad[0x1C];
+        s32 ref;
+    } *impl;
+};
+struct ModIt_E344 {
+    ModNode_E344 *node;
+    u8 pad[0xC];
+};
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+extern s32 D_00138F30;
+struct It_0000FA90 { void *n; It_0000FA90(void *p) : n(p) {} It_0000FA90(const It_0000FA90 &o) : n(o.n) {} };
+struct Pr_0000FA90 { It_0000FA90 first; bool second; Pr_0000FA90(const It_0000FA90 &a, const bool &b) : first(a), second(b) {} Pr_0000FA90(const Pr_0000FA90 &o) : first(o.first), second(o.second) {} };
+extern "C" Pr_0000FA90 func_0000FA90(void *, void *);
+extern "C" s32 func_0000F8E8(s32 a0, s32 a1);
+extern "C" s32 func_0000FDDC(s32, s32);
+extern "C" void func_0000FAD4(s32, s32);
+struct Str_FDDC {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
 
-#define PAF_INC_FN_27
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_FN_27
+struct RbLess_FDDC {
+    ~RbLess_FDDC() {}
+    inline bool operator()(const Str_FDDC &a, const Str_FDDC &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_FDDC {
+    RbNode_FDDC *parent;
+    RbNode_FDDC *left;
+    RbNode_FDDC *right;
+    Str_FDDC key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_FDDC {
+    RbNode_FDDC *root;
+    s32 count;
+
+    s32 Fn_0000FDDC(s32 key_);
+};
+extern "C" void *func_0000FC2C(void *, void *, bool *);
+struct RbNode_FAD4 {
+    RbNode_FAD4 *parent;
+    RbNode_FAD4 *left;
+    RbNode_FAD4 *right;
+    u8 kv[0x10];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+
+    void * Fn_0000FE24();
+};
+
+struct RbTree_FAD4 {
+    RbNode_FAD4 *root;
+    s32 count;
+
+    void Fn_0000FAD4(RbNode_FAD4 *z);
+};
+
+struct RbNode_FE94;
+struct RbTree_FE94;
+extern "C" void *func_0000FE24(void *);
+extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p);
+
+// symbol: func_0000FAD4
+struct Str_FC2C {
+    char *buf;
+    s32 len;
+    s32 cap;
+    Str_FC2C() : buf((char *)&D_001ABCF0), len(0) {}
+    Str_FC2C(const Str_FC2C &o) : buf((char *)&D_001ABCF0), len(0) {
+        func_00002AE4((s32) this, (s32) &o);
+    }
+    Str_FC2C &operator=(const Str_FC2C &o) {
+        func_00002AE4((s32) this, (s32) &o);
+        return *this;
+    }
+};
+
+struct RbPair_FC2C {
+    Str_FC2C key;
+    s32 val;
+};
+
+struct RbLess_FC2C {
+    ~RbLess_FC2C() {}
+    inline bool operator()(const Str_FC2C &a, const Str_FC2C &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_FC2C {
+    RbNode_FC2C *parent;
+    RbNode_FC2C *left;
+    RbNode_FC2C *right;
+    RbPair_FC2C kv;
+    s8 red;
+    RbNode_FC2C(RbNode_FC2C *p, const RbPair_FC2C &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_FC2C {
+    RbNode_FC2C *root;
+    s32 count;
+
+    void * Fn_0000FC2C(void *kv_, bool *inserted);
+};
+
+extern "C" void func_00010078(void *, void *);
+
+static inline bool BothRed_FC2C(const RbNode_FC2C *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+struct RbNode_FE94 {
+    RbNode_FE94 *parent;
+    RbNode_FE94 *left;
+    RbNode_FE94 *right;
+    u8 pad[0x10];
+    s8 color;
+    inline void setColor(s32 c) { color = c; }
+};
+
+struct RbTree_FE94 {
+    RbNode_FE94 *root;
+};
+
+static inline bool rbIsBlack_FE94(const RbNode_FE94 *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+
+// symbol: func_0000FE94
+void Mod_F5B0::Stop1() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
+        return;
+    }
+    StopOpt_F5B0 opt;
+    opt.size = 0x14;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
+        return;
+    }
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000C2F0)(&this->sub10);
+    ((void (*)(void *))func_00001DB4)(this);
+}
+void Mod_F5B0::Stop2() {
+    if (this->modid == 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
+        return;
+    }
+    StopOpt_F5B0 opt;
+    opt.size = 0x14;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.attr = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.reserved = 0;
+    s32 status;
+    if (sceKernelStopModule(this->modid, 0, 0, &status, &opt) < 0) {
+        ((void (*)(void *))func_0000C2F0)(&this->sub10);
+        ((void (*)(void *))func_00001DB4)(this);
+        return;
+    }
+    sceKernelUnloadModule(this->modid);
+    ((void (*)(void *))func_0000C2F0)(&this->sub10);
+    ((void (*)(void *))func_00001DB4)(this);
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -7318,9 +7566,12 @@ INCLUDE_ASM("nonmatchings/paf", func_0000FCF8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_48
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_FN_48
+extern "C" void func_0000FD60(s32 a, s32 b) {
+    s32 p = func_0000FDDC(a, b);
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000FAD4(a, p);
+    }
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -7372,9 +7623,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0001059C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_52
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_FN_52
+extern "C" Pr_0000FA90 func_0000FA90(void *t, void *k) {
+    bool b;
+    It_0000FA90 it(func_0000FC2C(t, k, &b));
+    return Pr_0000FA90(it, b);
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250
@@ -7394,9 +7647,20 @@ INCLUDE_ASM("nonmatchings/paf", func_0000FC2C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_57
-#include "inc/paf_00E344_inc.h"
-#undef PAF_INC_FN_57
+void * RbNode_FAD4::Fn_0000FE24() {
+    if (this->right != 0) {
+        RbNode_FAD4 *r = this->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_FAD4 *y = this;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 260
@@ -7609,13 +7873,297 @@ int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_DECLS
-#include "inc/paf_0101EC_inc.h"
-#undef PAF_INC_DECLS
+extern "C" void func_0001071C(struct PafRbTree *arg0);
+extern "C" void func_000102CC(s32 *a0);
+extern "C" void func_00010790(void);
+struct PSJSExecSync { int Post(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync); };
+extern "C" void func_00011590(struct PSJSExecQueue *, M2C_UNK (*)(s32, s32, s32, s32));
+struct L10C00;
+extern "C" void func_00011940(L10C00 *, void *);
+extern "C" void func_000BF280(void *);
+struct Item_112F0 {
+    void *fn;
+    void *obj;
+    void *a1;
+    s32 unk0C;
+    u8 b10;
+    u8 b11;
+};
+struct Q_112F0 { void *d; s32 size; u8 pad[0xC]; };
+struct Obj_112F0 {
+    u8 pad00[8];
+    Q_112F0 q08;
+    s32 state1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    s32 sem2C;
+    u8 ev30[8];
+    u8 ev38[4];
+    int PostHead(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+    int PostTail(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+};
+struct SP00011708;
+extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
+extern "C" void func_000119CC(s32 *t);
+extern "C" s32 func_00011744(struct PSJSExecTask *);
+struct SP000116CC { int a, b, c, d; unsigned char e, f; };
+extern "C" void func_000116CC(SP000116CC *dst, const SP000116CC *src);
+struct SP00011708 { int a, b, c, d; unsigned char e, f; };
+extern "C" void func_00011708(SP00011708 *dst, const SP00011708 *src);
+extern "C" void func_000119CC(s32 *t);
+struct Lk_11FFC {
+    s32 s;
+    Lk_11FFC(s32 s_) : s(s_) {}
+    ~Lk_11FFC() { sceKernelResumeDispatchThread(s); }
+};
 
-#define PAF_INC_FN_15
-#include "inc/paf_0101EC_inc.h"
-#undef PAF_INC_FN_15
+struct Obj_11FFC : PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 node;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+    s32 GetAttr2(const psjsname &name, PSJSValue *out);
+};
+
+extern "C" s32 func_00031EA8(int, int);
+extern "C" PSJSValue func_000097F8(void *, s32);
+extern "C" PSJSValue func_0000999C(void *, s32);
+extern u16 D_001702B4[];
+extern "C" void func_0000C4D0(s32 *, s32 *);
+struct Lock126C8 {
+    long id;
+    Lock126C8() { id = sceKernelSuspendDispatchThread(); }
+    ~Lock126C8() { sceKernelResumeDispatchThread(id); }
+};
+struct Obj126C8 : public PSJSObject {
+    void *f1C;
+    s32 f20;
+    s32 f24;
+    s32 Method_000126C8(const psjsname &name, PSJSValue *out);
+};
+extern "C" PSJSValue func_000095AC(void *, s32);
+struct DispatchLock_12820 {
+    s32 state;
+    DispatchLock_12820() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_12820() { sceKernelResumeDispatchThread(state); }
+};
+struct View_12820 {
+    u8 pad00[0xF4];
+    s32 count;
+};
+struct Page_12820 {
+    u8 pad00[0x1C];
+    View_12820 *view;
+    s32 pad20;
+    void *page;
+    s32 wcount;
+};
+struct ValImpl_12820 {
+    s32 refcnt;
+    s32 type;
+    Page_12820 *ptr;
+};
+struct Val_12820 {
+    ValImpl_12820 *p;
+    static s32 Call(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a4, void *ret_v);
+};
+extern "C" s32 func_00012A94(s32);
+struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
+struct Lock_12E98 {
+    s32 s;
+    Lock_12E98() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_12E98() { sceKernelResumeDispatchThread(s); }
+};
+struct Obj_12E98 {
+    u8 pad00[0x1C];
+    s32 f1C;
+    u8 pad20[4];
+    s32 f24;
+};
+extern "C" s32 func_000324B4(const PSJSValue *, const u16 *);
+extern M2C_UNK D_0016F250;
+extern M2C_UNK D_001704C0;
+
+extern "C" void func_00013698(struct PSJSDomObj *arg0);
+extern M2C_UNK D_0016F250;
+extern M2C_UNK D_001704C0;
+
+extern "C" void func_00013728(struct PSJSDomObj *arg0);
+struct Lock_13E1C {
+    s32 s;
+    Lock_13E1C() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_13E1C() { sceKernelResumeDispatchThread(s); }
+};
+struct Impl_13E1C { s32 ref; };
+struct Val_13E1C {
+    Impl_13E1C *p;
+    Val_13E1C(Impl_13E1C *x) : p(x) { if (p) p->ref++; }
+    ~Val_13E1C() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
+};
+struct Sub_13E1C { u8 pad00[0xE8]; s32 ctx; };
+struct Mgr_13E1C { u8 pad00[0x1C]; Sub_13E1C *sub; s32 list20;     Val_13E1C Create(void *a1, void *a2, s32 a3, void *a4, void *a5);
+};
+extern const float D_00137278;
+struct L13D30;
+struct V13D30;
+extern "C" void *func_00014624(void *, Sub_13E1C *, void *, float, void *, void *, void *);
+extern "C" void func_00014B70(L13D30 *, V13D30 **);
+struct DispatchLock_13F60 {
+    s32 state;
+    DispatchLock_13F60() { state = sceKernelSuspendDispatchThread(); }
+    ~DispatchLock_13F60() { sceKernelResumeDispatchThread(state); }
+};
+
+struct Val_13F60 {
+    u32 f0;
+    s32 type;
+    void *ptr;
+};
+
+struct ListNode_13F60 {
+    ListNode_13F60 *prev;
+    ListNode_13F60 *next;
+    Val_13F60 *val;
+};
+
+struct ListIt_13F60 {
+    ListNode_13F60 *node;
+    ListIt_13F60() {}
+    ListIt_13F60(ListNode_13F60 *n) : node(n) {}
+    bool operator!=(const ListIt_13F60 &o) const { return node != o.node; }
+    ListIt_13F60 &operator++() { node = node->next; return *this; }
+    Val_13F60 *operator*() const { return node->val; }
+} __attribute__((aligned(16)));
+
+struct List_13F60 {
+    ListNode_13F60 *head;
+    ListIt_13F60 begin() { return ListIt_13F60(head->next); }
+    ListIt_13F60 end() { return ListIt_13F60(head); }
+};
+
+struct Owner_13F60 {
+    u8 pad0[0x20];
+    List_13F60 list;
+};
+
+struct Ctx_13F60 {
+    u8 pad0[0xEC];
+    Val_13F60 *fEC;
+};
+
+static inline ListIt_13F60 erase_13F60(List_13F60 *lst, ListIt_13F60 it) {
+    ListIt_13F60 ret;
+    ((void (*)(ListIt_13F60 *, List_13F60 *, ListIt_13F60 *))func_00014C08)(&ret, lst, &it);
+    return ret;
+}
+
+static inline void *getPtr_13F60(Val_13F60 *v) {
+    if (v != 0 && v->type == 9) {
+        return v->ptr;
+    }
+    return 0;
+}
+struct Node_14048 {
+    Node_14048 *prev;
+    Node_14048 *next;
+    PSJSValue val;
+};
+
+struct It_14048 {
+    Node_14048 *p;
+    It_14048(Node_14048 *p_ = 0) : p(p_) {}
+    bool operator!=(const It_14048 &o) const { return p != o.p; }
+    It_14048 &operator++() { p = p->next; return *this; }
+} __attribute__((aligned(16)));
+
+struct List_14048 {
+    Node_14048 *head;
+    It_14048 begin() { return It_14048(head->next); }
+    It_14048 end() { return It_14048(head); }
+};
+
+struct Mgr_14048 : PSJSObject {
+    char *f1C;
+    List_14048 list;
+    u8 pad24[8];
+    bool active;
+
+    void OnExecTick(float dt);
+};
+
+struct A13C38;
+extern "C" int func_00014A78(A13C38 *, float);
+extern "C" void func_00014AD0(char *, int, int, bool);
+struct Lock_14378 {
+    s32 s;
+    Lock_14378() { s = sceKernelSuspendDispatchThread(); }
+    ~Lock_14378() { sceKernelResumeDispatchThread(s); }
+};
+struct Timer_14378 { u8 pad00[0x34]; s32 cancelled; };
+struct Impl_14378 { s32 ref; s32 type; void *ptr; };
+struct Val_14378 {
+    Impl_14378 *p;
+    void *ToObj() const {
+        if (p != 0 && p->type == 9) return p->ptr;
+        return 0;
+    }
+    static s32 Call(void *ctx, Val_14378 *self_v, s32 a2, s32 argc, Val_14378 *argv, void *ret_v);
+};
+struct List_14378 {
+    PafListNode<Val_14378> *head;
+    PafListIter<Val_14378> begin() { return PafListIter<Val_14378>(head->next); }
+    PafListIter<Val_14378> end() { return PafListIter<Val_14378>(head); }
+};
+struct Mgr_14378 { u8 pad00[0x20]; List_14378 list; };
+struct PSJSValueInit_13D58 : PSJSValue {
+    PSJSValueInit_13D58() { impl = 0; }
+};
+
+struct CtxWrap_13D58 {
+    u8 pad0[0xE8];
+    PSJSContext ctx;
+    u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
+    PSJSValue proto;
+};
+
+class PSJSArray : public PSJSObject {
+public:
+    float f1C;
+    s32 f20;
+    PSJSValue f24;
+    PSJSValue f28;
+    s32 f2C;
+    PSJSValue *elems;
+    s32 f34;
+    PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f);
+    virtual ~PSJSArray();
+};
+
+extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
+extern const u16 *PSJS_ClassType_ScriptFunc();
+extern const u16 *PSJS_ClassType_NativeFunc();
+struct Obj_158A8 : PSJSObject {
+    s32 f1C;
+    char *ctx;
+    s32 f24;
+    PSJSValue f28;
+    PSJSValue f2C;
+    s32 GetAttr1(const psjsname &name, PSJSValue *out);
+};
+
+extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
+s32 func_00010904(void **arg0, void (*arg1)(void *, void *, void *, u8), void *arg2, void *arg3, void *arg4) {
+    s32 var_v1;
+    void *temp_v0;
+
+    temp_v0 = *arg0;
+    var_v1 = -1;
+    if (temp_v0 != NULL) {
+        var_v1 = func_00011178(temp_v0, arg1, arg2, arg3, arg4, 1);
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 200
@@ -7802,9 +8350,11 @@ INCLUDE_ASM("nonmatchings/paf", func_000114CC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#define PAF_INC_FN_31
-#include "inc/paf_0101EC_inc.h"
-#undef PAF_INC_FN_31
+#include "paf_psjs_exec.h"
+
+extern "C" void func_00011590(struct PSJSExecQueue *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+    paf_psjs_exec_finish(arg0, arg1);
+}
 #endif
 
 #if FW_VERSION >= 200
