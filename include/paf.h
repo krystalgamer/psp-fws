@@ -606,13 +606,16 @@ public:
     s32 SetMenuStyleFloat(s32, float);
     void SetMenuSize(vec4 const &);
     s32 SetMenuItemStyle(s32, s32, s32);
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
     void SetItemColor(s32 idx, vec4 col);
     vec4 GetCurSize();
+#endif
     bool unk6C8;
     u8 pad6C9[3];
     s32 unk6CC;
     s32 unk6D0;
+#if FW_VERSION == 100
     float unk6D4;
     u8 pad6D8[8];
     float unk6E0;
@@ -623,6 +626,7 @@ public:
     float unk6F4;
     u8 pad6F8[4];
     PhWidget *unk6FC;
+#endif
 #else
     u8 unk350[0x6D0 - sizeof(PhList)];
     s32 unk6D0;
