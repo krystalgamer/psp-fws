@@ -796,7 +796,7 @@ void func_00014588(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014668);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_0002E7AC;
 extern s32 D_0002E7B4;
 extern s32 D_0002E7B8;
@@ -853,10 +853,6 @@ void ip_init(void) {
         ip_mtudisc_timeout_q = (struct rttimer_queue *)func_0000D188(ip_mtudisc_timeout);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_init);
 #endif
 
 #if FW_VERSION >= 282

@@ -3268,7 +3268,7 @@ s32 sceKernelSignalSema(u32, s32);
 s32 sceNetBcmp(const void *b1, const void *b2, u32 len);
 void sceNetBcopy(const void *src, void *dst, s32 len);
 void sceNetBzero(void *p, u32 n);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 struct SceNetArpInfo;
 s32 sceNetConfigAddArp(s32, u8 *);
 s32 sceNetConfigDelArp(s32, u8 *);
@@ -3449,7 +3449,7 @@ s32 udp_output(struct mbuf *m, ...);
 s32 udp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_0002E484[3];
 #endif
 
