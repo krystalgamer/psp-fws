@@ -1090,11 +1090,81 @@ extern "C" float func_0003ABD0(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ABD0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0004A588(int, int, int, int, u8 *, int);
+extern "C" void func_0004A700(int, int, int, int, int, int);
+extern "C" void func_0004A88C(int, int, int, int, u8 *, int);
+extern "C" void func_0004AB6C(int, int, int, int, u32 *, u32 *);
+extern "C" void func_0004AD68(int, int, int, int, u32 *, u32 *);
+
+extern const float D_00126F48;
+extern const float D_00126F4C;
+extern const float D_00126F50;
+extern const float D_00126F54;
+extern "C" int func_0003AEC4(void *, float);
+extern "C" int func_0003BA5C(char *);
+
+extern "C" s32 func_00049E60(s32);
+
+/* vtable header (offset, typeinfo) of D_001717B4 */
+
+extern "C" void func_0003D118(char *t);
+
+extern "C" void func_0003D17C(char *t);
+
+extern "C" void func_0003D1E0(char *t);
+
+extern "C" void func_0003D7B8(char *p);
+
+extern "C" void func_0003D814(char *p);
+
+extern M2C_UNK D_00126EC8;
+extern M2C_UNK D_001270BC;
+
+extern "C" void func_0003D9E8(char *p);
+
+extern "C" void func_0003DA44(char *p);
+
+extern M2C_UNK D_00126EC8;
+extern M2C_UNK D_001270A0;
+#endif
+
+#if FW_VERSION == 151
+extern "C" extern const u32 D_001129A4[1] = {0x3F800000};
+extern "C" extern const u32 D_001129A8[1] = {0x40400000};
+extern "C" float func_0003ABD0(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_001129A4)) r = (x + x - (*(const float*)D_001129A8)) * x * x + (*(const float*)D_001129A4);
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern const u32 D_00114824[1] = {0x3F800000};
+extern "C" extern const u32 D_00114828[1] = {0x40400000};
+extern "C" float func_0003ABD0(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_00114824)) r = (x + x - (*(const float*)D_00114828)) * x * x + (*(const float*)D_00114824);
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern const u32 D_001151A4[1] = {0x3F800000};
+extern "C" extern const u32 D_001151A8[1] = {0x40400000};
+extern "C" float func_0003ABD0(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_001151A4)) r = (x + x - (*(const float*)D_001151A8)) * x * x + (*(const float*)D_001151A4);
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ABD0);
+
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00044944);
 #endif
 
@@ -1110,7 +1180,37 @@ extern "C" float func_0003AC1C(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 151
+extern "C" extern const u32 D_001129AC[1] = {0x3F800000};
+extern "C" float func_0003AC1C(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_001129AC)) r = (*(const float*)D_001129AC) - x;
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern const u32 D_0011482C[1] = {0x3F800000};
+extern "C" float func_0003AC1C(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_0011482C)) r = (*(const float*)D_0011482C) - x;
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern const u32 D_001151AC[1] = {0x3F800000};
+extern "C" float func_0003AC1C(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < (*(const float*)D_001151AC)) r = (*(const float*)D_001151AC) - x;
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC1C);
 #endif
 
@@ -2167,9 +2267,71 @@ extern const u32 k_vthdr_127074[2] = { 0, 0 };
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C814);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CAE4);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0003CAE4(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32 *dstBuf, s32 rot) {
+    Size_4A588 sz = func_00049EB8((s32) dstImg, page);
+    Rect_4A588 r;
+    ((void (*)(Rect_4A588 *, void *, s32)) func_00049F68)(&r, srcImg, page);
+    u32 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_0004A074((s32) srcImg, page) / (func_00049E60(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_0004A074((s32) dstImg, page) / (func_00049E60(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf);
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u32 *sp = (u32 *) ((((r.y + r.h) * 4 - 4) * srcPitch + r.x * 4) + (u32) srcBuf) + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u32 *sp = (u32 *) (((r.y * srcPitch + r.x + r.w) * 4) + (u32) srcBuf) - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u32 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+#endif
 
+#if FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CAE4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CDB4);
 #endif
 
