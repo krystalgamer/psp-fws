@@ -85,33 +85,206 @@ void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE408);
+#endif
 
 #if FW_VERSION == 100
 extern const u32 D_001316D8[1] = {0x3F7FBE77};
 extern "C" s32 func_000BE488(float a, float b);
+
 extern "C" s32 func_000BE488(float a, float b) {
     float r;
     if (a < b) r = a / b; else r = b / a;
     return r > (*(const float*)D_001316D8);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE488);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE488);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C083C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 150
+/* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
+
+struct FontEnt_B94C8;
+struct ItemA8_BE8A4 { u32 w[0xA8 / 4]; };
+extern "C" {
+extern u8 D_00138BB0[];
+extern const float D_001316B8;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000BE5A0(void *, u32, u32 *, u32 *);
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000B993C(u8 *, u8 *, s32);
+}
+
+extern "C" s32 func_000BE2C0(u8);
+
+extern "C" s32 func_000BE488(float a, float b);
+
+struct S_BE4C0 {
+    float f[5];
+    u16 h[6];
+    u8 b20[0x40];
+    u8 b60;
+};
+
+struct RegParam_BE5A0 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" {
+extern const char D_001314E8[];
+extern const char D_0013153C[];
+extern const char D_00131548[];
+extern const char D_00131554[];
+extern const char D_0013156C[];
+extern const char D_00131578[];
+}
+
+struct RegParam_BE828 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_001314E8[];
+
+struct RegEntryC_BE8A4 {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern "C" {
+extern const char D_00131640[];
+extern RegEntryC_BE8A4 D_00138BF0[15];
+extern ItemA8_BE8A4 D_0013B918;
+}
+
+struct RegParam_BEB2C {
+    u32 regtype;
+    char name[0x100];
+    u32 namelen;
+    u32 unk2;
+    u32 unk3;
+};
+extern "C" const char D_0013165C[];
+
+extern "C" void func_00167500(void *, s32, u8 *);
+extern "C" u32 func_000BEC68(void *a);
+
+extern "C" s32 sceIoGetstat(const void *, void *);
+
+struct Stat_BECB0 {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 pad10[0x50];
+};
+
+struct MemStream_BECB0 {
+    u32 size00;
+    u32 pos04;
+    void *ptr08;
+};
+
+struct Lib_BECB0 {
+    void *arg0;
+    u8 pad04[0x8];
+    void *(*alloc0C)(void *, u32);
+    void (*free10)(void *, void *);
+    void *(*open14)(void *, const char *, s32 *);
+};
+
+struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
+extern "C" s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd);
+
+struct Cb44C8 { s32 a0; char pad[0x18]; u32 (*f1C)(s32, s32, void *, u32, u32, s32 *); };
+extern "C" u32 func_000BEF7C(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err);
+
+struct FontStreamCtxBF0B4 {
+    void *userArg;
+    u8 pad04[0x1C];
+    s32 (*seekCb)(void *, s32, u32);
+};
+struct MemStreamBF0B4 {
+    u32 size;
+    u32 pos;
+};
+extern "C" s64 sceIoLseek(s32, s64, s32);
+
+struct Evf_BF170 {
+    s32 &f0;
+    s32 evf;
+    Evf_BF170(s32 &a1, const char *name);
+};
+
+struct ThreadOpt_BF2C4 {
+    s32 size;
+    s32 mpid;
+};
+extern const char D_001316E0[];
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+struct Thread_BF2C4 {
+    void *vt;
+    void *thid;
+    void Init(s32 priority, s32 stackSize, const char *name);
+};
+
+extern "C" u32 func_000BE4C0(const S_BE4C0 *p) {
+    u32 mask = 0;
+    if (p == 0) {
+        return 0;
+    }
+    if (p->f[0] > 0.0f) mask |= 0x1;
+    if (p->f[1] > 0.0f) mask |= 0x2;
+    if (p->f[2] > 0.0f) mask |= 0x4;
+    if (p->f[3] > 0.0f) mask |= 0x8;
+    if (p->f[4] > 0.0f) mask |= 0x10;
+    if (p->h[0] != 0) mask |= 0x20;
+    if (p->h[1] != 0) mask |= 0x40;
+    if (p->h[2] != 0) mask |= 0x80;
+    if (p->h[3] != 0) mask |= 0x100;
+    if (p->h[4] != 0) mask |= 0x200;
+    if (p->h[5] != 0) mask |= 0x400;
+    if (p->b20[0] != 0) mask |= 0x800;
+    if (p->b60 != 0) mask |= 0x1000;
+    return mask;
+}
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE4C0);
 #endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE5A0);
+#endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_000BE828(void *out) {
+    RegParam_BE828 param;
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_001314E8);
+    param.namelen = 0;
+    param.unk108 = 0;
+    param.unk10C = 0;
+    return (((s32 (*)(void *, s32, void *)) sceRegOpenRegistry)(&param, 2, out) != 0) ? (s32) 0x8046000D : 0;
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE828);
+#endif
 
+#if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE8A4);
 #endif
 
@@ -275,21 +448,210 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FFDC);
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_00110004);
 #endif
 
-#if FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEB2C);
+#if FW_VERSION >= 151 && FW_VERSION < 200
+/* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 
-#if FW_VERSION == 100
+struct FontEnt_B94C8;
+struct ItemA8_BE8A4 { u32 w[0xA8 / 4]; };
+extern "C" {
+extern u8 D_00138BB0[];
+extern const float D_001316B8;
+char *sce_paf_private_strncat(char *, const char *, u32);
+s32 func_000BE5A0(void *, u32, u32 *, u32 *);
+s32 func_000B98DC(u8 *, s32 *);
+s32 func_000B993C(u8 *, u8 *, s32);
+}
+
+extern "C" s32 func_000BE2C0(u8);
+
+extern "C" s32 func_000BE488(float a, float b);
+
+struct S_BE4C0 {
+    float f[5];
+    u16 h[6];
+    u8 b20[0x40];
+    u8 b60;
+};
+
+struct RegParam_BE5A0 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" {
+extern const char D_001314E8[];
+extern const char D_0013153C[];
+extern const char D_00131548[];
+extern const char D_00131554[];
+extern const char D_0013156C[];
+extern const char D_00131578[];
+}
+
+struct RegParam_BE828 {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_001314E8[];
+
+struct RegEntryC_BE8A4 {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern "C" {
+extern const char D_00131640[];
+extern RegEntryC_BE8A4 D_00138BF0[15];
+extern ItemA8_BE8A4 D_0013B918;
+}
+
+struct RegParam_BEB2C {
+    u32 regtype;
+    char name[0x100];
+    u32 namelen;
+    u32 unk2;
+    u32 unk3;
+};
+extern "C" const char D_0013165C[];
+
 extern "C" void func_00167500(void *, s32, u8 *);
 extern "C" u32 func_000BEC68(void *a);
+
+extern "C" s32 sceIoGetstat(const void *, void *);
+
+struct Stat_BECB0 {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 pad10[0x50];
+};
+
+struct MemStream_BECB0 {
+    u32 size00;
+    u32 pos04;
+    void *ptr08;
+};
+
+struct Lib_BECB0 {
+    void *arg0;
+    u8 pad04[0x8];
+    void *(*alloc0C)(void *, u32);
+    void (*free10)(void *, void *);
+    void *(*open14)(void *, const char *, s32 *);
+};
+
+struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
+extern "C" s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd);
+
+struct Cb44C8 { s32 a0; char pad[0x18]; u32 (*f1C)(s32, s32, void *, u32, u32, s32 *); };
+extern "C" u32 func_000BEF7C(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err);
+
+struct FontStreamCtxBF0B4 {
+    void *userArg;
+    u8 pad04[0x1C];
+    s32 (*seekCb)(void *, s32, u32);
+};
+struct MemStreamBF0B4 {
+    u32 size;
+    u32 pos;
+};
+extern "C" s64 sceIoLseek(s32, s64, s32);
+
+struct Evf_BF170 {
+    s32 &f0;
+    s32 evf;
+    Evf_BF170(s32 &a1, const char *name);
+};
+
+struct ThreadOpt_BF2C4 {
+    s32 size;
+    s32 mpid;
+};
+extern const char D_001316E0[];
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
+struct Thread_BF2C4 {
+    void *vt;
+    void *thid;
+    void Init(s32 priority, s32 stackSize, const char *name);
+};
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000BEB2C(void) {
+    RegParam_BEB2C reg;
+    char cat[0x101];
+    char key[0x101];
+    s32 hReg;
+    s32 hCat;
+    s32 hKey;
+    u32 type;
+    u32 size;
+    s32 val;
+
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_001314E8);
+    reg.namelen = 0;
+    reg.unk2 = 0;
+    reg.unk3 = 0;
+    if (((s32 (*)(RegParam_BEB2C *, s32, s32 *)) sceRegOpenRegistry)(&reg, 2, &hReg) != 0) {
+        return 0;
+    }
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_strcpy(cat, D_0013153C);
+    if (((s32 (*)(s32, const char *, s32, s32 *)) sceRegOpenCategory)(hReg, cat, 2, &hCat) != 0) {
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    sce_paf_private_memset(key, 0, sizeof(key));
+    sce_paf_private_strcpy(key, D_0013165C);
+    if (((s32 (*)(s32, const char *, s32 *, u32 *, u32 *)) sceRegGetKeyInfo)(hCat, key, &hKey, &type, &size) != 0) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (size > 4) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return 0;
+    }
+    if (__builtin_expect(((s32 (*)(s32, s32, void *, u32)) sceRegGetKeyValue)(hCat, hKey, &val, size) == 0, 0)) {
+        ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+        ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+        return val;
+    }
+    ((s32 (*)(s32)) sceRegCloseCategory)(hCat);
+    ((s32 (*)(s32)) sceRegCloseRegistry)(hReg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEB2C);
+
+extern "C" void func_00167500(void *, s32, u8 *);
+extern "C" u32 func_000BEC68(void *a);
+
 u32 func_000BEC68(void *a) {
     u8 b[32];
     func_00167500(a, 0x10, b);
     return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEC68);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+u32 func_000BEC68(void *a) {
+    u8 b[32];
+    func_00167500(a, 0x10, b);
+    return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
+}
+#endif
+
+#if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BECB0);
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEEE4);
@@ -305,13 +667,17 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BF170);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C3244);
+
+Evf_BF170::Evf_BF170(s32 &a1, const char *name) : f0(a1) {
+    evf = sceKernelCreateEventFlag(name, 0x200, 0, NULL);
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C3280);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BF1AC);
 #endif
 

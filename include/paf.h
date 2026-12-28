@@ -805,6 +805,7 @@ public:
     int AnimIconMove(vec4 const&, float, float);
     void PlayerStart(float, float, vec4 const&);
     void AnimIconPlay(float);
+    void AnimIconStop();
     void FocusOut(float, float);
     void SetSubLabel(bool, float, float);
     void CloseOff(float, float);

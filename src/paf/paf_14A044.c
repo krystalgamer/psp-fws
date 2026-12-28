@@ -1978,6 +1978,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D504);
 
 #if FW_VERSION < 270
 /* __truncdfsf2: results too small for a normal float become 0, too large ones infinity */
+
 extern "C" float func_0014D564(double x) {
     PafDoubleBits in;
     PafFloatBits out;
@@ -2186,19 +2187,220 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_logf);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ceilf);
 #endif
 
+#if FW_VERSION == 151
+extern "C" const Kf D_00121AB0 = {1.0f};
+extern "C" float func_0010A634(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t > 0.0f) r = t + D_00121AB0.v;
+        else r = t;
+    } else {
+        r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" const Kf D_00123930 = {1.0f};
+extern "C" float func_0010A634(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t > 0.0f) r = t + D_00123930.v;
+        else r = t;
+    } else {
+        r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" const Kf D_001242B0 = {1.0f};
+extern "C" float func_0010A634(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t > 0.0f) r = t + D_001242B0.v;
+        else r = t;
+    } else {
+        r = t;
+    }
+    return r;
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010A634);
+extern "C" float func_0014DD34(float x) {
+    float sum = x + 1.0f;
+    float p = x;
+    float f = 1.0f;
+    for (s32 i = 2; i < 15; i++) {
+        p *= x;
+        f *= (float) i;
+        sum += (1.0f / f) * p;
+    }
+    return sum;
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DD34);
+#endif
+
+#if FW_VERSION == 151
+extern "C" const Kf D_00121AB8 = {1.0f};
+extern "C" const Kf D_00121ABC = {2.718281746f};
+extern "C" float func_0014DD80(float x) {
+    if (x < 0.0f) return D_00121AB8.v / func_0014DD80(-x);
+    if (x < D_00121AB8.v) return func_0014DD34(x);
+    int n = (int)x;
+    float r = D_00121AB8.v;
+    for (int i = 0; i < n; i++) r *= D_00121ABC.v;
+    return r * func_0014DD34(x - (float)n);
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" const Kf D_00123938 = {1.0f};
+extern "C" const Kf D_0012393C = {2.718281746f};
+extern "C" float func_0014DD80(float x) {
+    if (x < 0.0f) return D_00123938.v / func_0014DD80(-x);
+    if (x < D_00123938.v) return func_0014DD34(x);
+    int n = (int)x;
+    float r = D_00123938.v;
+    for (int i = 0; i < n; i++) r *= D_0012393C.v;
+    return r * func_0014DD34(x - (float)n);
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" const Kf D_001242B8 = {1.0f};
+extern "C" const Kf D_001242BC = {2.718281746f};
+extern "C" float func_0014DD80(float x) {
+    if (x < 0.0f) return D_001242B8.v / func_0014DD80(-x);
+    if (x < D_001242B8.v) return func_0014DD34(x);
+    int n = (int)x;
+    float r = D_001242B8.v;
+    for (int i = 0; i < n; i++) r *= D_001242BC.v;
+    return r * func_0014DD34(x - (float)n);
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DD80);
+#endif
+
+#if FW_VERSION == 151
+extern "C" const Kf D_00121AC0 = {1.0f};
+extern "C" float sce_paf_private_floorf(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        r = t;
+    } else {
+        if (x - t < 0.0f) r = t - D_00121AC0.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" const Kf D_00123940 = {1.0f};
+extern "C" float sce_paf_private_floorf(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        r = t;
+    } else {
+        if (x - t < 0.0f) r = t - D_00123940.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" const Kf D_001242C0 = {1.0f};
+extern "C" float sce_paf_private_floorf(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        r = t;
+    } else {
+        if (x - t < 0.0f) r = t - D_001242C0.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_floorf);
+#endif
+
+#if FW_VERSION == 151
+extern "C" const Kf D_00121AC4 = {0.5f};
+extern "C" const Kf D_00121AC8 = {1.0f};
+extern "C" const Kf D_00121ACC = {-0.5f};
+extern "C" float func_0014DE90(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t >= D_00121AC4.v) r = t + D_00121AC8.v;
+        else r = t;
+    } else {
+        if (x - t <= D_00121ACC.v) r = t - D_00121AC8.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" const Kf D_00123944 = {0.5f};
+extern "C" const Kf D_00123948 = {1.0f};
+extern "C" const Kf D_0012394C = {-0.5f};
+extern "C" float func_0014DE90(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t >= D_00123944.v) r = t + D_00123948.v;
+        else r = t;
+    } else {
+        if (x - t <= D_0012394C.v) r = t - D_00123948.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" const Kf D_001242C4 = {0.5f};
+extern "C" const Kf D_001242C8 = {1.0f};
+extern "C" const Kf D_001242CC = {-0.5f};
+extern "C" float func_0014DE90(float x) {
+    float t = (float)(int)x;
+    float r;
+    if (x >= 0.0f) {
+        if (x - t >= D_001242C4.v) r = t + D_001242C8.v;
+        else r = t;
+    } else {
+        if (x - t <= D_001242CC.v) r = t - D_001242C8.v;
+        else r = t;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DE90);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DD34);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DD80);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_floorf);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014DE90);
-
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_powf);
 #endif
 

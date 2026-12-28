@@ -480,7 +480,52 @@ void func_000C3580(void)
 	aw_fontcnt[aw_frame] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", reset_static_value);
+extern const float D_0010D5F0;
+
+extern int D_0012B380[];
+
+typedef struct { int size; void *context; } GuListArgs;
+extern int D_0012B374;
+
+static void reset_static_value(void)
+{
+	GuDrawBuffer init = D_000E0314;
+	int i;
+
+	gu_init = 0;
+	__gu_status = 0;
+	FBuf = init;
+	aw_frame = 0;
+	n_bbox = 0;
+	disp_sw = 0;
+	call_mode = 0;
+	for (i = 0; i < 3; i++) {
+		GuContext *context = &_ctx[i];
+
+		context->scissor_enable = 0;
+		context->scissor_start[0] = 0;
+		context->scissor_start[1] = 0;
+		context->scissor_end[0] = 0;
+		context->scissor_end[1] = 0;
+		context->near_plane = 0;
+		context->far_plane = 1;
+		context->depth_offset = 0;
+		context->sprite_mode[0] = 0;
+		context->sprite_mode[1] = 0;
+		context->sprite_mode[2] = 0;
+		context->sprite_mode[3] = 0;
+		context->clear_color = 0;
+		context->clear_stencil = 0;
+		context->clear_depth = 0xffff;
+		context->texture_mode = 0;
+		context->fragment_2x = 0;
+		context->texture_function = 0;
+		context->texture_proj_map_mode = 0;
+		context->texture_map_mode = 0;
+	}
+	D_0012B34C.signal_func = 0;
+	D_0012B34C.finish_func = 0;
+}
 
 void func_000E0CA8(int cmd, float argument)
 {
@@ -598,7 +643,11 @@ void func_000E1404(int mode)
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1410);
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14BC);
+extern int D_00118DDC[];
+void func_000F465C(int mode)
+{
+	sceGeBreak(mode, D_00118DDC);
+}
 
 void sceGuContinue(void)
 {
@@ -719,7 +768,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000FADA4);
 
 const float D_000FADC0 = 1.0f;
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1CC4);
+s32 func_000F4C14(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0 < 0x16) {
+        var_v1 = ((u32) __gu_status >> arg0) & 1;
+    }
+    return var_v1;
+}
 
 unsigned int sceGuGetAllStatus(void)
 {
