@@ -3012,9 +3012,11 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
+#if FW_VERSION < 150
     virtual void v0C();
-    virtual int IsBusy(); /* +0x10 */
-    virtual int v14();    /* +0x14 */
+#endif
+    virtual int IsBusy(); /* +0x10 (1.00) / +0x0C (1.50+) */
+    virtual int v14();    /* +0x14 (1.00) / +0x10 (1.50+) */
 #if FW_VERSION >= 150
     u8 unk4[0x8];
 #else
@@ -4263,7 +4265,7 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
 #else
 s32 func_00003F04(s32, s32, s32);

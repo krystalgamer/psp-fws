@@ -150,15 +150,24 @@ void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
     func_00021ADC(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_000222E0);
+Class_00048C70::Class_00048C70()
+    : Class_00064400((s32) D_00064B70, (s32) D_00064B60),
+      m48(D_00064B80),
+      m74(D_00064B90) {
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    pad59[0] = 1;
+    unk50 = 0;
+    unk54 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk3C = 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022388);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", _ZN14Class_00048C70D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", _ZN14Class_00048C70D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", _ZN14Class_00048C70D0Ev);
+Class_00048C70::~Class_00048C70() {
+}
 
 void func_00022594(s32 arg0) {
     D_0004E518 = arg0;
@@ -483,13 +492,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022BBC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022BE4);
 
-void func_00022C0C(s32 arg0) {
-    ((Class_00048C70 *) (arg0 - PAF_BASE_SIZE))->Class_00048C70::~Class_00048C70();
-}
-
-void func_00022C28(s32 arg0) {
-    _ZN14Class_00048C70D0Ev(arg0 - PAF_BASE_SIZE);
-}
+/* _ZThn60_N14Class_00048C70D1Ev / D0Ev emitted automatically by ~Class_00048C70() */
 
 /* cflags: -O2 -ffunction-sections */
 /* linkonce: last */

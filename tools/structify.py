@@ -290,16 +290,64 @@ def _split_args(args):
     return out + [cur]
 
 
+def _trailing_decls(mod, old_store, new_body, cxx, cur_text):
+    """Preserve hand-added trailing lines (macros, version-gated decls, helpers)
+    between the last generated declaration and the closing #endif of *_decls.h."""
+    cur = cur_text.splitlines()
+    end = len(cur) - 1
+    while end >= 0 and not cur[end].strip():
+        end -= 1
+    if end < 0 or not cur[end].strip().startswith("#endif"):
+        return []
+    old_flat = "\n".join(decls_body(mod, old_store, cxx)).splitlines() if old_store else []
+    new_flat = "\n".join(new_body).splitlines()
+    gen_lines = {l.strip() for l in old_flat + new_flat if l.strip() and not l.strip().startswith("#")}
+    depth = 0
+    last_gen_idx = -1
+    in_guard = False
+    for i in range(end):
+        s = cur[i].strip()
+        if not in_guard:
+            if s.startswith("#define ") and s.endswith("_DECLS_H"):
+                in_guard = True
+            continue
+        if s.startswith(("#if", "#ifdef", "#ifndef")):
+            depth += 1
+        elif s.startswith("#endif"):
+            depth -= 1
+            if cxx and depth == 0 and i >= 2 and cur[i - 1].strip() == "}" and cur[i - 2].strip() == "#ifdef __cplusplus":
+                last_gen_idx = i
+        elif depth == 0 and s in gen_lines:
+            last_gen_idx = i
+    if last_gen_idx < 0 or depth != 0:
+        return []
+    tail = cur[last_gen_idx + 1 : end]
+    while tail and not tail[0].strip():
+        tail.pop(0)
+    while tail and not tail[-1].strip():
+        tail.pop()
+    return tail
+
+
 def write_decls(mod, store):
     src = sdir(mod)
-    (src / f"{mod}_decls.json").write_text(json.dumps(store, indent=1, sort_keys=True))
+    json_path = src / f"{mod}_decls.json"
+    hdr_path = src / f"{mod}_decls.h"
+    old_store = json.loads(json_path.read_text()) if json_path.exists() else None
+    cur_text = hdr_path.read_text() if hdr_path.exists() else None
+    json_path.write_text(json.dumps(store, indent=1, sort_keys=True))
     lines = [f"#ifndef {mod.upper()}_DECLS_H", f"#define {mod.upper()}_DECLS_H", "",
              '#include "common.h"', '#include "m2c_macros.h"', ""]
     # C++ units: the decompiled names keep C linkage (a later definition inherits it)
     cxx = any("/* lang: c++ */" in f.read_text() for f in src.glob("*.c"))
-    lines += decls_body(mod, store, cxx)
+    body = decls_body(mod, store, cxx)
+    lines += body
+    if cur_text is not None:
+        tail = _trailing_decls(mod, old_store, body, cxx, cur_text)
+        if tail:
+            lines += [""] + tail
     lines += ["", "#endif", ""]
-    (src / f"{mod}_decls.h").write_text("\n".join(lines))
+    hdr_path.write_text("\n".join(lines))
 
 
 def body_text(text):

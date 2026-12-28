@@ -2085,7 +2085,9 @@ extern "C" void func_000061FC(s32 status, struct Image67FC *img) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC60);
-#else
+#endif
+
+#if FW_VERSION < 201
 // symbol: func_0001B1CC
 extern const char D_00030474[];
 extern const char D_0003048C[];
@@ -2112,7 +2114,7 @@ void func_0001B1CC(void *v) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 #endif
 
@@ -2247,7 +2249,7 @@ void func_0001B350(void) {
     D_00031C48 = 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 // symbol: func_0001B35C
 extern const char D_00030504[];
 extern const char D_00030520[];
@@ -2279,7 +2281,7 @@ void func_0001B35C(struct Unk_D_00031B40 *obj) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 // symbol: func_0001B4E8
 extern const char D_00030538[];
 extern const char D_00030544[];
@@ -5212,20 +5214,29 @@ extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip) 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void PhListView::OnItemEvent(s32 x, void *ev, s32 y) {
     PhItem *it = items->GetItem(((PhotoObj *)ev)->unk0C);
+#if FW_VERSION >= 150
+    if (it == NULL) {
+        return;
+    }
+#endif
 
     if (__builtin_expect(it->owned != NULL, 1)) {
         delete it->owned;
     }
     if (it->IsBusy() == 0) {
+#if FW_VERSION >= 150
+        func_00004460((PhotoObj *) it);
+#else
         func_00004460((PhJobOwner *) it);
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CF88);
 #endif
 

@@ -171,7 +171,6 @@ s32 Ctx_C8ED4::Fn_000C8ED4(struct Ops_C8ED4 *ops) {
     return 0;
 }
 
-#if FW_VERSION == 100
 union PtrS16_C9040 { u8 *p; s16 h; };
 struct Buf_C9040 {
     s16 f00[5];
@@ -202,6 +201,7 @@ struct Ctx_C9040 {
     s32 Fn_000C9040();
 };
 extern "C" void func_000C9AA0(void *);
+
 s32 Ctx_C9040::Fn_000C9040() {
     Buf_C9040 *p;
     if (D_001A7EE0 == 0) {
@@ -243,9 +243,6 @@ ok:
     func_000C9AA0(this);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_124B74", func_000C9040);
-#endif
 #endif
 
 #if FW_VERSION == 282
@@ -489,7 +486,117 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_0012552C);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001257F0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct AtokState_C9190 {
+    u16 f0, f2, f4, f6, f8;
+    s16 len1;
+    u8 *ptrC;
+    u8 pad10[8];
+    s16 len2;
+    u16 pad1A;
+    u8 *ptr1C;
+    u32 pad20;
+    u8 *ptr24;
+    u16 f28;
+    u16 pad2A;
+    u32 f2C;
+    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+};
+struct AtokEngine_100 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE0];
+    AtokState_C9190 *st;
+    s32 Reset();
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
+    s32 GetDicList(long *outCount, s32 **outLens, char **outBuf);
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+    s32 GetCursor(s32 *o1, s32 *o2);
+    s32 InitDic();
+};
+extern "C" s32 func_000F5BC8(s32, s32, void *);
+extern "C" void func_000F5E38(void *);
+
+extern "C" void func_001220F8(char *);
+extern "C" s32 func_0012203C(s32, s32);
+struct St_124DD0 {
+    u8 pad0[0x18];
+    s16 len18;
+    u16 pad1A;
+    char *buf1C;
+    u8 pad20[0x10];
+    s16 f30;
+    s16 f32;
+};
+
+struct I_124EB8 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_124EB8 { char pad[0xDB4]; I_124EB8 *p; };
+
+extern "C" s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3);
+
+struct DicEntry_C9694 {
+    u8 pad[0x1F];
+    char name[0x64 - 0x1F];
+};
+
+extern "C" s32 func_0012203C(s32, s32);
+
+extern "C" s32 func_0012203C(s32, s32);
+
+extern "C" {
+s32 func_0012597C(const char *path, s32 mode);
+s32 func_00125A04(s32 fd, s32 offset, s32 whence);
+}
+struct AtokIoCb {
+    void *open;
+    void *close;
+    void *read;
+    void *seek;
+};
+struct AtokDicEntry {
+    const char *path;
+    s32 f04;
+    s32 f08;
+    AtokIoCb *io;
+};
+struct AtokInitParam {
+    AtokDicEntry mainDic;
+    s32 numAux;
+    AtokDicEntry *auxList;
+    s32 size18;
+    void *buf1C;
+    s32 size20;
+    void *buf24;
+    s32 size28;
+    void *buf2C;
+    s32 size30;
+    void *buf34;
+    AtokDicEntry userDic;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+};
+
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+
+extern "C" s32 sceKernelPowerLock(s32);
+extern "C" s32 sceKernelPowerUnlock(s32);
+
+s32 func_0012592C(S972 *st, s32 a, s32 b, s32 c, u16 *out) {
+    st->a = a;
+    st->b = b;
+    st->c = c;
+    func_0012698C((s32)st);
+    if (out != NULL) {
+        *out = st->f;
+    }
+    return st->e;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_124B74", func_0012592C);
 #endif
 
@@ -512,7 +619,10 @@ s32 func_001259CC(s32 arg0) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_124B74", func_001259CC);
+s32 func_001259CC(s32 arg0) {
+    bool b = D_001A7EE0->unkE0(D_001A7EE0, arg0) != 0;
+    return -(s32) b;
+}
 #endif
 
 #if FW_VERSION >= 150

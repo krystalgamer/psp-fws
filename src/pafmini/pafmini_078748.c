@@ -9697,7 +9697,97 @@ Class_000DB140::~Class_000DB140() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#include "pafmini_math.h"
+
+extern "C" void func_0008DE0C(struct PafSurfaceObj *arg0);
+extern "C" void sceGuSwapBuffers(void *);
+extern "C" int sceDmacMemcpy(void *, void *, int);
+
+extern const char D_00108118[];
+extern "C" void *func_00090714(u8 *, s32, s32);
+
+extern "C" s32 func_000AAA70(struct PafSurfaceObj *);
+extern s32 D_0010FC54;
+struct Node_90078;
+extern Node_90078 D_0010FC4C;
+struct ClutNode_A9E24 {
+    ClutNode_A9E24 *next;
+    ClutNode_A9E24 *prev;
+    ClutNode_A9E24() { prev = this; next = this; }
+    void LinkBefore(ClutNode_A9E24 *head) {
+        next = head;
+        prev = head->prev;
+        head->prev->next = this;
+        head->prev = this;
+    }
+};
+struct ClutObj_A9E24 : public SurfBase_8E13C, public ClutNode_A9E24 {
+    s32 count;
+    void *f1C;
+    void *buf;
+    s32 f24;
+    virtual ~ClutObj_A9E24();
+    ClutObj_A9E24(ImageMode_8E13C m, void *b, s32 n);
+    ClutObj_A9E24(void *pool_, ImageMode_8E13C m, s32 n);
+    s32 CalcSize();
+};
+
+extern const char D_0010815C[];
+extern "C" void *func_00090714(u8 *, s32, s32);
+
+extern "C" u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+extern const char D_0010819C[];
+
+extern "C" u8 *func_000AA6B8(u32 a);
+struct ScePafMutex_AB14C {
+    s32 id;
+    ScePafMutex_AB14C() { id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL); }
+    ~ScePafMutex_AB14C() { sceKernelDeleteSema(id); }
+};
+struct ScePafMutexArr_AB14C {
+    ScePafMutex_AB14C m[16];
+};
+extern "C" ScePafMutexArr_AB14C D_0010FC74;
+
+/* repeats the last column and the last row of a swizzled image whose size is not a power of two */
+
+extern "C" void func_000AB2F4(void *, s32);
+extern "C" M2C_UNK D_000E20E8;
+
+struct H_000909F8;
+extern "C" {
+u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+void func_000909F8(H_000909F8 *, s32 *);
+extern const char D_000DB154[];
+}
+
+struct H_00090B6C;
+struct H_00090BA8;
+extern "C" void func_00090B6C(H_00090B6C *t, void *);
+extern "C" void func_00090BA8(H_00090BA8 *t);
+extern "C" u32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+extern s32 D_000E20D8[];
+extern s32 D_000E20E4;
+extern const char D_000DB154[];
+
+extern "C" void scePaf_15939BB8(u16 *);
+extern "C" void scePaf_8D736C8F(u16 *);
+
+extern u16 *D_000E2128;
+extern u16 *D_000E212C;
+extern u16 *D_000E2130;
+extern s32 D_000E2134;
+
+extern u16 *D_000E2138;
+extern u16 *D_000E213C;
+extern u16 *D_000E2140;
+extern s32 D_000E2144;
+
+extern "C" u8 *func_000AA6B8(u32 a) { return (u8 *)&D_0010FC74 + ((a >> 4) & 0x3C); }
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6B8);
 #endif
 
@@ -10012,7 +10102,29 @@ s32 func_000AB130(struct PafSurfaceObj *arg0) {
 void func_000AF498(void) {
 
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000AB14C(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        func_000AB2F4(&D_000E20E8, 0x40);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ScePafMutex_AB14C *p = D_0010FC74.m;
+        for (s32 i = 15; i != -1; i--, p++) {
+            p->id = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
+        }
+    }
+    if (prio == 0xFFFF && init == 0) {
+        D_0010FC74.~ScePafMutexArr_AB14C();
+    }
+    if (prio == 0xFFFF && init == 0) {
+        func_000AB364((struct PafSemaPool *) &D_000E20E8);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB14C);
 #endif
 
