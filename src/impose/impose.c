@@ -231,7 +231,29 @@ void func_00000298(u32 flags)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00000298(u32 flags)
+{
+    if (flags & 1)
+        impFill(250, 5, 228, 17);
+    if (flags & 2)
+        func_00003B40(80, 96, 328, 88);
+    if (flags & 4)
+#if FW_VERSION == 102
+        func_00003B40(28, 222, 446, 25);
+#else
+        func_00003B40(28, 222, 446, 29);
+#endif
+    if (flags & 8)
+#if FW_VERSION < 150
+        impFill(184, 254, 140, 16);
+#else
+        impFill(172, 254, 200, 16);
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00000298);
 #endif
 
@@ -2211,7 +2233,31 @@ s32 sceImposeResume(void)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceImposeResume(void)
+{
+    G_IMPOSE->unk74_150_0 = 1;
+    G_IMPOSE->unk70 = 0;
+    G_IMPOSE->unk90 = 0;
+    sceDisplayEnable();
+    G_IMPOSE->unk94 = 0;
+#if FW_VERSION == 152
+    G_IMPOSE->unk74 = 0;
+    G_IMPOSE->unk7C = 0;
+#endif
+    if (G_IMPOSE->unk84 != 0) {
+        func_00001DAC();
+        func_00000120(0);
+        func_00002C10(2, 1);
+        G_IMPOSE->unk98 = 0;
+        G_IMPOSE->unk70 |= 0x40000000;
+    }
+    sceKernelEnableSubIntr(0x1E, 0x14);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/impose", sceImposeResume);
 #endif
 
@@ -2722,7 +2768,24 @@ INCLUDE_ASM("nonmatchings/impose", func_000027AC);
 INCLUDE_ASM("nonmatchings/impose", func_00002D08);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00002B0C(void)
+{
+    if (G_IMPOSE->unkA8 % 20 < 12) {
+#if FW_VERSION < 150
+        impBlit(226, 123, 28, 25, D_00005D80);
+#elif FW_VERSION == 150
+        impBlit(226, 123, 28, 25, D_00007110);
+#else
+        impBlit(226, 123, 28, 25, D_000070B0);
+#endif
+    } else {
+        impFill(226, 123, 28, 25);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_00002B0C);
 #endif
 
