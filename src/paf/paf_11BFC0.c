@@ -1365,17 +1365,23 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E550);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E5F4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" void func_000CA77C(paf::SurfaceCLUT *, void *, s32);
+#endif
 int paf::SurfaceCLUT::Copy(void *src) {
     if (data == 0) {
         return 100;
     }
     sce_paf_private_memcpy(data, src, ((count << bitsPerEntry) + 7) >> 3);
+#if FW_VERSION >= 150
+    func_000CA77C(this, data, *(s32 *)((u8 *)this + 0x24));
+#endif
     return 0;
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUT4CopyEPv);
 #endif
 
