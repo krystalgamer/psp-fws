@@ -131,6 +131,7 @@ typedef struct GameFadeIface {
 typedef struct GameHostFuncs {
     void *unk00[6];
     void (*unk18)(s32 code);    /* +0x18 */
+    void (*unk1C)(s32 code);    /* +0x1C */
 } GameHostFuncs;
 
 /* the interface a page publishes (View::GetInterface(1)) */
@@ -1002,6 +1003,8 @@ extern paf::View *D_00011584;
 #endif
 extern GameFadeIface *D_0001158C;
 extern GameHostFuncs *D_00011590;
+extern GameHostFuncs *D_00012970;
+extern GameHostFuncs *D_00012990;
 extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
@@ -1451,12 +1454,18 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
 void func_00006B24(bool on, float t);
 #endif
 void func_00006B84(float t);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00006BA0(s32 flag);
+#else
 void func_00006BA0(bool flag);
+#endif
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_000065B8(void);
 void func_00006F48(void);
+void func_00006B84_v150(void);
+s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
 void func_000071AC(s32);
