@@ -3208,7 +3208,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CE3C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000034BC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000354C(void) {
     NetconfName8 tmp;
     s32 id;
@@ -5406,6 +5406,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000271C);
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
+
+
 
 
 
