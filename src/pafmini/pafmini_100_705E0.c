@@ -225,13 +225,9 @@ void func_00070A44(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt *
 void func_00070AB4(s32 arg0, s32 arg1, s32 arg2) {
     func_000705F8(arg2, 0);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00070AD4(s32 a, s32 b, Info_705F8 *c);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00070AD4(s32 a, s32 b, Info_705F8 *c) { c->Method(1); }
 
 void func_00070AF4(s32 arg0, s32 arg1, s32 arg2) {
@@ -241,23 +237,13 @@ void func_00070AF4(s32 arg0, s32 arg1, s32 arg2) {
 void func_00070B14(s32 arg0, s32 arg1, s32 arg2) {
     func_000706E4(arg2, 0);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00070B34(s32 arg0, paf::PhEvent *arg1, s32 arg2) {
     func_000708DC(arg2, arg1->unkC);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00070B54(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00070B34);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_00070B54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     char buf[sizeof(paf::PhEvent)];
     paf::PhEvent *e = new (buf) paf::PhEvent(0x200, 0x100000, 0, 0, 0, 0, 0);

@@ -469,9 +469,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
 
 #if FW_VERSION < 200
 struct Mov_FFB04 { void Method(); };
-#endif
 
-#if FW_VERSION == 100
 void Mov_FFB04::Method() {
     u8 *o = (u8 *)((s32)this);
     if (o[0x24]) func_000FFB44((Obj_FFB44 *)((s32)this));
@@ -488,9 +486,7 @@ struct Obj_FFB44 {
     void *unk20;
     u8 unk24;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000FFB44(Obj_FFB44 *obj) {
     void *p = obj->unk1C;
     obj->unk24 = 0;
@@ -615,7 +611,7 @@ void func_000FFCB0(struct Unk_func_000FFCB0_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk3C = var_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_000FFCD8(u8 *p, int v) { return *(int *) (p + 0x3C) & v; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFCD8);

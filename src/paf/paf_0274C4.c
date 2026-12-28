@@ -3418,7 +3418,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028E70);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028FAC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSMathBuiltins::Math_Fn6(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3487,7 +3487,7 @@ s32 PSJSMathBuiltins::Math_Fn7(const PSJSContext &ctx, void *self_v, s32 a2, s32
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029104);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000292A8);

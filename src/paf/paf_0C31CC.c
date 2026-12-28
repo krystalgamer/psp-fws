@@ -13,7 +13,7 @@ extern "C" void func_000C517C(V_000C517C *a, int n);
 Class_00199150::~Class_00199150() {
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -364,7 +364,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36A0);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C5BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct RInsVec_C4094;
 struct RInsIt_C4094;
 extern "C" {
@@ -372,7 +372,9 @@ void func_000C4040(s32 *);
 void func_000C4094(RInsVec_C4094 *, const RInsIt_C4094 &, RInsIt_C4094, RInsIt_C4094);
 void func_000D78D4(void *);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0006B2E4(void) {
     ((void (*)(SceneVec_C3778 *))func_000C4040)(&D_001A53EC);
     ((void (*)(SceneVec_C3778 *, SceneIter_C3778, SceneIter_C3778, SceneIter_C3778))func_000C4094)(
@@ -395,7 +397,7 @@ extern "C" void func_0006B2E4(void) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void sceGuDrawBuffer(s32, void *, s32);
 void func_0011C074(s32, s32);
@@ -419,7 +421,9 @@ struct Hook_C3778 {
     inline void v10() { ((void (*)(Hook_C3778 *))vtbl[0x10 / 4])(this); }
     inline void v14() { ((void (*)(Hook_C3778 *))vtbl[0x14 / 4])(this); }
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000C3778(void) {
     if (D_0013907C == 0) {
         return;
@@ -506,10 +510,12 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C964);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3A88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct O3F408 { void **vt; };
 extern "C" void func_000C3B04(void);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000C3B04(void) {
     O3F408 *o;
     sceDisplayWaitVblankStart();
@@ -712,7 +718,7 @@ extern "C" s32 func_000C3E50(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Alloc_C3E80 {};
 struct Ref_C3E80 {
     virtual ~Ref_C3E80();
@@ -789,7 +795,7 @@ extern "C" void func_000C4040(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4040);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 static inline void rins_construct_C4094(void **p, void *const &v) {
     if (p != 0) {
         *p = v;
@@ -812,7 +818,9 @@ struct RInsIt_C4094 {
 
 struct V_000C44C8;
 extern "C" void func_000C44C8(V_000C44C8 *, s32);
+#endif
 
+#if FW_VERSION < 151
 extern "C" void func_000C4094(RInsVec_C4094 *a, const RInsIt_C4094 &pos, RInsIt_C4094 first, RInsIt_C4094 last) {
     s32 idx;
     if (a->size == 0) {
@@ -859,7 +867,7 @@ extern "C" void func_000C4094(RInsVec_C4094 *a, const RInsIt_C4094 &pos, RInsIt_
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4094);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct V_4258 { void **d; int n; int cap; };
 struct It_4258 { void **p; It_4258(void **q) : p(q) {} It_4258(const It_4258 &o) : p(o.p) {}
     int operator-(const It_4258 &o) const { return p - o.p; }
@@ -888,7 +896,7 @@ extern "C" It_4258 func_000C4258(V_4258 *a, const It_4258 &first, const It_4258 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void func_000C4344(V4344 *v, s32 *x) {
     if (v->cap < v->n + 1) {
         func_000C44C8((V_000C44C8 *)v, v->cap + 10);
@@ -1375,11 +1383,9 @@ DispWidget *DispWidget::FindFocusable(DispWidget *from, s32 unused, s32 dir) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_0006C994(char *p, s32 i);
-#endif
-
 #if FW_VERSION < 200
+extern "C" s32 func_0006C994(char *p, s32 i);
+
 s32 func_0006C994(char *p, s32 i) {
     if (i < *(s32 *) (p + 0x1B8)) {
         return (*(PafArray<s32> const *) (p + 0x1B4))[i];

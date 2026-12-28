@@ -1126,35 +1126,36 @@ void * W54964::Fn_00054964(s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION == 100
+#define PHW_F1(sym, lit) (lit)
+#else
+extern "C" {
+extern const float D_000D7FCC, D_00104E00, D_000D7FD4, D_00104E08, D_000D7FDC, D_00104E10, D_00104E14;
+}
+#define PHW_F1(sym, lit) (sym)
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000549FC(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    w->SetPos_ontimer(*v * (1.0f - t) + *v1 * t, 0);
+    w->SetPos_ontimer(*v * (PHW_F1(D_000D7FCC, 1.0f) - t) + *v1 * t, 0);
 }
 
 extern "C" void func_00054A94(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    w->vfunc50(*v * (1.0f - t) + *v1 * t);
+    w->vfunc50(*v * (PHW_F1(D_00104E00, 1.0f) - t) + *v1 * t);
 }
 
 extern "C" void func_00054B30(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    w->SetRot_ontimer(*v * (1.0f - t) + *v1 * t, 0, 0);
+    w->SetRot_ontimer(*v * (PHW_F1(D_000D7FD4, 1.0f) - t) + *v1 * t, 0, 0);
 }
 #endif
 
 #if FW_VERSION < 201
 extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000549FC);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054A94);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054B30);
 #endif
 
 #if FW_VERSION < 201
@@ -1167,17 +1168,17 @@ extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00054C28(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    w->vfunc58(*v * (1.0f - t) + *v1 * t);
+    w->vfunc58(*v * (PHW_F1(D_00104E08, 1.0f) - t) + *v1 * t);
 }
 
 extern "C" void func_00054CC4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    w->SetScale_ontimer(*v * (1.0f - t) + *v1 * t);
+    w->SetScale_ontimer(*v * (PHW_F1(D_000D7FDC, 1.0f) - t) + *v1 * t);
 }
 #endif
 
@@ -1185,11 +1186,11 @@ extern "C" void func_00054CC4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
 extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
-    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (1.0f - t) + v[4] * t, 1);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (PHW_F1(D_00104E10, 1.0f) - t) + v[4] * t, 1);
 }
 #endif
 
@@ -1208,11 +1209,11 @@ struct W54DA0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00054DA0(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     vec4 *v1 = v + 1;
     float t = p[4];
-    ((W54DA0 *) w)->v29(0x17, *v * (1.0f - t) + *v1 * t);
+    ((W54DA0 *) w)->v29(0x17, *v * (PHW_F1(D_00104E14, 1.0f) - t) + *v1 * t);
 }
 #endif
 
@@ -1272,6 +1273,16 @@ int paf::PhWidget::ShowFade(float t, bool b, int n) {
     f->e = 1.0f;
     scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_00054D58, f);
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054E40);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget8ShowFadeEfbi);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00054E40(paf::PhWidget *w, AnimState54E40 *st, s32 a2, AnimData54E40 *d);
 
 int paf::PhWidget::HideFade(float t, bool b, int n) {
     PafFade *f = (PafFade *) ((u8 *) this + 0x90);
@@ -1395,22 +1406,6 @@ int paf::PhWidget::SetAnim(int animId, float duration, float delay, int ease, co
 
     return scePaf_DDA68BE8(this, animId, duration, delay, ease, cb, slot);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054C28);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054CC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054D58);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054DA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054E40);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget8ShowFadeEfbi);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget8HideFadeEfbi);
 #endif
 
 #if FW_VERSION == 150

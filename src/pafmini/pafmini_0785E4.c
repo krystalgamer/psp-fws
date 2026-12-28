@@ -14,7 +14,7 @@ void func_000785E4(struct Unk_func_000785E4_0 *arg0) {
     }
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0785E4", func_00078614);
 #else
 float func_00078614(void *arg0) {
@@ -30,7 +30,7 @@ float func_00078614(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0785E4", func_0007862C);
 #else
 float func_0007862C(void *arg0) {

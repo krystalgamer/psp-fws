@@ -18,7 +18,7 @@ void func_0002CFF4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_00030400);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct It_0002AA78 { void *n; It_0002AA78(void *p) : n(p) {} It_0002AA78(const It_0002AA78 &o) : n(o.n) {} };
 struct Pr_0002AA78 { It_0002AA78 first; bool second; Pr_0002AA78(const It_0002AA78 &a, const bool &b) : first(a), second(b) {} Pr_0002AA78(const Pr_0002AA78 &o) : first(o.first), second(o.second) {} };
 extern "C" void *func_0002AB6C(void *, void *, bool *);
@@ -31,7 +31,7 @@ extern "C" Pr_0002AA78 func_0002AA78(void *t, void *k) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AA78);
 #endif
 

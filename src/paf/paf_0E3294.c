@@ -13,7 +13,7 @@ Class_0019A3B8::~Class_0019A3B8() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -96,7 +96,7 @@ INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A2B0);
 
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A380);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void func_000F0C3C(void *);
 void func_00118BEC(vec4 *, const vec4 *);
@@ -153,7 +153,9 @@ struct Spin_E32CC {
     struct { Item_E32CC **p; inline Item_E32CC *&operator[](s32 i) { return *(p + i); } } items678;
     void Update();
 };
+#endif
 
+#if FW_VERSION == 100
 void Spin_E32CC::Update() {
     if (this->f348 != this->f344) {
         s32 prev = (this->f348 == -1) ? this->f338 : this->f348;
@@ -196,8 +198,9 @@ void Spin_E32CC::Update() {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
+
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
     register s32 m __asm__("$3"); /* stand-in */
     s32 temp_s0;
@@ -214,7 +217,6 @@ extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3704);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION < 200
 struct Vec_89834 {
     void **data;
@@ -326,7 +328,9 @@ s32 Obj_89834::SetTex2(paf::SurfaceRCPtr<paf::Surface> &tex, u32 key, s32 a3) {
     }
     return func_000F14FC(this, &tex, key, a3);
 }
-#else
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089834);
 
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008993C);
@@ -339,13 +343,11 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089C50);
 
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089D48);
 #endif
-#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3408);
 #endif
 
-#if FW_VERSION < 200
 #if FW_VERSION < 200
 struct Vec_89E40 {
     void **data;
@@ -363,6 +365,7 @@ struct Obj_89E40 {
     void SetVec(const vec4 &v);
 };
 vec4 clamp4(const vec4 &, float, float);
+
 void Obj_89E40::SetVec(const vec4 &v) {
     this->v210 = clamp4(v, 0.0f, 1.0f);
     if (this->b332 != 0) {
@@ -371,13 +374,7 @@ void Obj_89E40::SetVec(const vec4 &v) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089E40);
-#endif
-#endif
 
-#if FW_VERSION < 270
-#if FW_VERSION < 151
 struct Vec_89F00 {
     void **data;
     u32 count;
@@ -402,6 +399,9 @@ struct Lbl_89F00 {
     u8 raw[0x330];
     Lbl_89F00(void *p, void *a) { new (this) paf::PhLabelText((paf::PhWidget *)p, (paf::PhAppear *)a); }
 };
+#endif
+
+#if FW_VERSION < 151
 s32 Obj_89F00::SetCount(s32 count, bool flag) {
     s32 ret = func_000F1840(this, 0, count - 1, flag);
     if (ret != 0) return ret;
@@ -439,9 +439,10 @@ s32 Obj_89F00::SetCount(s32 count, bool flag) {
     func_000F18E8(this);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089F00);
 #endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089F00);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -466,7 +467,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3E90);
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E4064);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vtbl_E40D0 {
     void *pad[0x74 / 4];
     void (*v74)(void *, int, const vec4 *);
@@ -483,7 +484,9 @@ struct Host_E40D0 {
     Sub_E40D0 *sub;
     void Update();
 };
+#endif
 
+#if FW_VERSION == 100
 void Host_E40D0::Update() {
     float x = 0.0f;
     u32 f = this->flags;
@@ -500,6 +503,7 @@ void Host_E40D0::Update() {
     Sub_E40D0 *s = this->sub;
     s->vptr->v74(s, 0x10, &v);
 }
+
 extern const u32 D_0012E8C4_pad[3] = {0, 0, 0};
 #else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E40D0);
@@ -517,14 +521,16 @@ void func_0008A1C8(VecHeader *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A730);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec_8A1D8 {
     void **data;
     s32 size;
     s32 cap;
     void Resize(s32 new_size);
 };
+#endif
 
+#if FW_VERSION < 151
 void Vec_8A1D8::Resize(s32 new_size) {
     if (new_size < this->size) {
         s32 cap = this->cap;
@@ -553,13 +559,11 @@ void Vec_8A1D8::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#elif FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A1D8);
 #endif
 
-#if FW_VERSION < 270
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_0008A2D0 { void **d; int n; int cap; };
+
 extern "C" void func_0008A2D0(V_0008A2D0 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
@@ -585,9 +589,10 @@ extern "C" void func_0008A2D0(V_0008A2D0 *a, int n) {
     a->d = nd;
     a->cap = n;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A2D0);
 #endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A2D0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -618,8 +623,9 @@ s32 func_000E4194(void) {
 s32 func_000E41A0(void) {
     return D_001A47CC;
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 extern M2C_UNK D_0016EE58;
 extern char D_001300B0[];
@@ -650,20 +656,24 @@ struct App_E41AC {
         new ((void *)(sprim)) paf::PhSPrim(*(paf::PhSRender *)(&sr));
     }
 };
+#endif
+
+#if FW_VERSION == 100
 Class_0019A4A0::Class_0019A4A0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_E41AC(this)) {
     this->flags |= 0x100;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E41AC);
-#endif
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 270
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E41AC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A498);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A55C);
 #endif
 

@@ -50,7 +50,7 @@ extern "C" s32 func_0000F204_v100(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD8C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000DDF4(s32 a, s32 b) {
     s32 p = func_0000DE70(a, b);
     if (__builtin_expect(p != 0, 1)) {
@@ -59,7 +59,7 @@ extern "C" void func_0000DDF4(s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DDF4);
 #endif
 
@@ -413,6 +413,7 @@ static inline bool rbIsBlack_F7B0(const RbNode_F7B0 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
 
 
 

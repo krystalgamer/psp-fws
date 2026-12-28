@@ -2202,30 +2202,18 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026844);
 #if FW_VERSION < 201
 Class_000FEAC0::~Class_000FEAC0() {
 }
-#endif
 
-#if FW_VERSION < 151
 Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
     unk1C = a;
     proto = *(PSJSValue *)(*(char **)&c + 0xDC);
 }
-#endif
 
-#if FW_VERSION < 201
 struct PSJSNumber_26AA0 : PSJSObject {
     s32 val;
 
     PSJSValue DefaultValueString(int hint);
 };
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000272A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00026A44);
-#endif
-
-#if FW_VERSION < 201
 PSJSValue PSJSNumber_26AA0::DefaultValueString(int hint) {
     const PSJSContext &ctx = *this->context;
     if (hint == 1) {
@@ -4604,6 +4592,7 @@ static inline bool rbIsBlack_2C278(const RbNode_2C278 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
+
 
 
 

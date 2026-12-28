@@ -5,6 +5,7 @@
 
 #if FW_VERSION < 201
 extern u8 *D_000E15C4;
+
 extern "C" s32 func_000337B0(s32 idx) {
     s32 r = -1;
     if (__builtin_expect(func_000330B8(idx) != 0, 1)) r = func_00033AA0(D_000E15C4 + idx * 8);
@@ -14,7 +15,7 @@ extern "C" s32 func_000337B0(s32 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_000337B0", func_000337B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Job_337B0 {
     s32 f00;
     void *f04;
