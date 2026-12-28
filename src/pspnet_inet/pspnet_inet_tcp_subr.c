@@ -4193,7 +4193,7 @@ void sppp_ipcp_open(struct sppp *sp) {
     }
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void sppp_ipcp_close(struct sppp *sp) {
     const struct cp *cp = &ipcp;
 
@@ -4223,7 +4223,7 @@ void sppp_ipcp_close(struct sppp *sp) {
         sppp_cp_change_state(cp, sp, STATE_CLOSING);
         break;
     }
-    if (sp->pp_saved_mtu) {
+    if (sp->pp_saved_mtu > 0) {
         ((struct ifnet *)sp)->if_mtu = sp->pp_saved_mtu;
         sp->pp_saved_mtu = 0;
     }

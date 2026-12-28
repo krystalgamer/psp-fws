@@ -1739,7 +1739,10 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012A08);
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000129AC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+#if FW_VERSION >= 151
+static
+#endif
 __inline void in_purgemkludge(struct ifnet *ifp) {
     struct in_ifaddr *ia;
 
