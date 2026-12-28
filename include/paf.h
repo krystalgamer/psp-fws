@@ -306,7 +306,7 @@ public:
     PhWidget(PhWidget *parent, PhAppear *appear);
     virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
     PAF_VSLOT(10); PAF_VSLOT(11);
-#if defined(PAF_INTERNAL) && (FW_VERSION == 100 || FW_VERSION == 150)
+#if defined(PAF_INTERNAL) && (FW_VERSION <= 152)
     virtual int vfunc48(PhWidget *child);                   /* +0x48 (1.00/1.50; removes a child) */
 #else
     PAF_VSLOT(12);
@@ -401,7 +401,7 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     void SetRot_ontimer(vec4 const&, paf::PhWidget*, int);
-#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION == 150)
+#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     vec4 GetRot(paf::PhWidget*, vec4 const&, int);
 #endif
     int ReorderChildren(const PhWidget *child, const PhWidget *before, int a);
@@ -414,7 +414,7 @@ public:
     void StartAnim(bool);
     int HideFade(float, bool, int);
     int RemoveChild(int);
-#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION == 150)
+#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     int RemoveChild(const PhWidget*);
 #else
     void RemoveChild(const PhWidget*);
