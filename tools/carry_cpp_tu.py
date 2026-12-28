@@ -681,6 +681,18 @@ def build_mod_ok(mod, ver):
     return r.returncode == 0 and "MISMATCH" not in r.stdout and "OK" in r.stdout
 
 
+def clean_split_and_build_ok(mod, ver):
+    """Run a fresh make split for (ver, mod), then build full PRX and verify byte-identity."""
+    asm_dir = Path(f"tmp/asm/{ver}/{mod}")
+    if asm_dir.exists():
+        import shutil
+        shutil.rmtree(asm_dir)
+    r_sp = subprocess.run(["make", "-s", f"VERSION={ver}", f"MODULE={mod}", "split"], capture_output=True, text=True)
+    if r_sp.returncode != 0:
+        return False
+    return build_mod_ok(mod, ver)
+
+
 def set_ver_cflags(txt, ver_str, new_flags):
     """Add or update cflags[ver_str]: new_flags at top of file (first matching entry wins in cc_of)."""
     lines = txt.splitlines(True)
@@ -1134,9 +1146,13 @@ def carry_one_tu(
 
     allv = sorted({int(re.match(r"\d+", str(x))[0]) for x in sharing_versions(dst, mod)})
 
+    orig_yaml_txt = None
+    orig_parent_txt = None
+    parent_c_path = None
     if not tu_in_dst:
         yp = Path(f"config/{dst}/{mod}.yaml")
-        y = yp.read_text()
+        orig_yaml_txt = yp.read_text()
+        y = orig_yaml_txt
         c_segs = list(re.finditer(r"^      - \[(0x[0-9A-Fa-f]+), (c|asm), ([^\]]+)\]$", y, re.M))
         lo_f, hi_f = lo_dst + 0x80, hi_dst + 0x80
         parent_idx = None
@@ -1192,10 +1208,12 @@ def carry_one_tu(
 
         if parent_kind == "c":
             pp = Path(f"src/{mod}/{parent_name}.c")
+            parent_c_path = pp
+            orig_parent_txt = pp.read_text()
             moved_dst_syms = {fn for fn, tup in sdst.items() if lo_dst <= tup[0] < (parent_next - 0x80)}
             moved_dm = demangle_batch(moved_dst_syms)
             moved_qual = {dm.split("(", 1)[0].strip() for dm in moved_dm.values()}
-            p_ents = FM.parse(pp.read_text(), allv)
+            p_ents = FM.parse(orig_parent_txt, allv)
             pes = []
             dropped = 0
             for e in p_ents:
@@ -1551,6 +1569,19 @@ def carry_one_tu(
         return na, nr, ren_sp
 
     n_added, n_removed, rename_specs = write_vt_for(widened_elfs)
+    if not tu_in_dst and verify_md5:
+        if not clean_split_and_build_ok(mod, dst):
+            Path(f"config/{dst}/{mod}.yaml").write_text(orig_yaml_txt)
+            if parent_c_path is not None and orig_parent_txt is not None:
+                parent_c_path.write_text(orig_parent_txt)
+            tu_path.write_text(tu_txt)
+            if orig_vt_txt is not None:
+                vt_p.write_text(orig_vt_txt)
+            elif vt_p.exists() and (n_added or n_removed):
+                vt_p.unlink()
+            clean_split_and_build_ok(mod, dst)
+            print(f"  REVERTED new TU {tu}: clean-split PRX MD5 mismatch")
+            return 0
     if tu_in_dst and (allow_rodata_lit or verify_md5):
         if not build_mod_ok(mod, dst):
             def bisect_md5(sub):

@@ -136,7 +136,26 @@ s32 func_00000090(s32 unit, const char *drive) {
 INCLUDE_ASM("nonmatchings/mediaman", func_00000090);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000018C(s32 mode, const char *drive) {
+    s32 ret;
+
+    if (D_00000FD0 != 0) {
+        ret = sceIoUnassign(drive);
+    } else {
+        ret = 0;
+    }
+    if (ret == 0) {
+        ret = func_000002C0(mode);
+        D_00000FD0 = 0;
+        memset(D_00000FE0, 0, 0x20);
+        memcpy(D_00000FE0, D_00000F7C, 7);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
 #endif
 
@@ -1433,7 +1452,27 @@ INCLUDE_RODATA("nonmatchings/mediaman", D_00000F5C);
 INCLUDE_RODATA("nonmatchings/mediaman", D_00000F7C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_start(void) {
+    s32 intr;
+    SceUID ef;
+
+    memcpy(D_00000FE0, D_00000F7C, 7);
+    memset(&g_mediaMan, 0, sizeof(g_mediaMan));
+    ef = sceKernelCreateEventFlag("SceMediaManUser", 0x201, 0, NULL);
+    if (ef < 0) {
+        return 1;
+    }
+    D_00000FDC = ef;
+    D_00000FD0 = 0;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSetEventFlag(D_00000FDC, 0);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", module_start);
 #endif
 

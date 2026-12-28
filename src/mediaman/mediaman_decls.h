@@ -83,6 +83,7 @@ static inline u32 pspSetGpMem(u32 gp) {
     return old;
 }
 
+extern const char D_00000F7C[];
 extern s32 D_00000FD0;
 extern s32 D_00000FD4;
 extern s32 D_00000FD8;

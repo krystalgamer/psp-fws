@@ -6,11 +6,13 @@
 #include "msaudio_decls.h"
 #include "msaudio_hand.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00000000(s32 err) {
     s32 ret;
 
+#if FW_VERSION < 151
     Kprintf("MGR ERR Trap ");
+#endif
     switch (err) {
     case (s32)0x80501001:
     case (s32)0x80501003:
@@ -67,7 +69,9 @@ s32 func_00000000(s32 err) {
         ret = (s32)0x80508007;
         break;
     }
+#if FW_VERSION < 151
     Kprintf(": 0x%08x -> 0x%08x\n", err, ret);
+#endif
     return ret;
 }
 #else
@@ -521,7 +525,24 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00001C18);
 INCLUDE_ASM("nonmatchings/msaudio", func_00001C80);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 340
+#if FW_VERSION == 152
+s32 func_000005C4(u32 *dst, u32 *src) {
+    if (src != NULL) {
+        if (k1IsUserMode() && (s32)src < 0)
+            return 0x80000023;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        if (dst[0] != 0) {
+            if (k1IsUserMode() && (s32)(dst[0] | dst[1] | (dst[0] + dst[1])) < 0)
+                return 0x80000023;
+        }
+    } else {
+        dst[0] = 0;
+        dst[1] = 0;
+    }
+    return 0;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/msaudio", func_000005C4);
 #endif
 
@@ -642,8 +663,11 @@ M2C_UNK sceMSAudioEnd(void) {
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceMSAudioAuth(u32 *out) {
+#if FW_VERSION == 152
+    u32 oldK1 = shiftK1();
+#endif
     s32 ret;
     u8 *buf;
 
@@ -655,6 +679,12 @@ s32 sceMSAudioAuth(u32 *out) {
         ret = (s32)0x8050800D;
         goto end;
     }
+#if FW_VERSION == 152
+    if (k1IsUserMode() && (s32)out < 0) {
+        ret = (s32)0x80000023;
+        goto end;
+    }
+#endif
     func_00001A58();
     ret = sceMgrInitSeed(&D_00003080);
     if (ret < 0) {
@@ -713,6 +743,9 @@ done_pool:
     D_00003080.state = 2;
     ret = D_00003080.flags;
 end:
+#if FW_VERSION == 152
+    setK1(oldK1);
+#endif
     return ret;
 }
 #else
@@ -749,11 +782,17 @@ s32 sceMSAudioGetMediaType(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
+#if FW_VERSION == 152
+    SceMSAudioEkb localEkb;
+#endif
     s32 keyreg = -1;
     s32 ret;
     u32 ekbHdr;
+#if FW_VERSION == 152
+    u32 oldK1 = shiftK1();
+#endif
 
     if (D_00003080.state < 2) {
         ret = (s32)0x80508004;
@@ -763,11 +802,23 @@ s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
         ret = (s32)0x80508011;
         goto done;
     }
+#if FW_VERSION == 152
+    ret = func_000005C4((u32 *)&localEkb, (u32 *)param);
+    if (ret < 0) {
+        goto done;
+    }
+    if (localEkb.ekb == NULL || localEkb.size == 0) {
+        ekbHdr = 0;
+    } else {
+        ekbHdr = *localEkb.ekb;
+    }
+#else
     if (param == NULL || param->ekb == NULL || param->size == 0) {
         ekbHdr = 0;
     } else {
         ekbHdr = *param->ekb;
     }
+#endif
     D_00003080.unk12C = 0;
     if (ekbHdr != 0) {
         keyreg = sceMgrAllocKeyReg(0);
@@ -775,7 +826,11 @@ s32 sceMSAudioCheckICV(SceMSAudioEkb *param) {
             ret = func_00000000(keyreg);
             goto cleanup;
         }
+#if FW_VERSION == 152
+        ret = sceMgrDecryptEKB(keyreg, localEkb.ekb, localEkb.size);
+#else
         ret = sceMgrDecryptEKB(keyreg, param->ekb, param->size);
+#endif
         if (ret < 0) {
             if (ret == (s32)0x80501004 || ret == (s32)0x80501002) {
                 ret = (s32)0x80508013;
@@ -808,6 +863,9 @@ done:
     if (ret == (s32)0x80508007 || ret == (s32)0x80508008) {
         D_00003080.state = 1;
     }
+#if FW_VERSION == 152
+    setK1(oldK1);
+#endif
     return ret;
 }
 #else
@@ -1091,7 +1149,55 @@ typedef struct {
 } MsaudioB8;
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+static inline s32 k1DynBufCheck(const void *p, u32 sz) {
+    if (k1IsUserMode() && (s32)((u32)p | sz | ((u32)p + sz)) < 0)
+        return 1;
+    return 0;
+}
+
+s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
+{
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    s32 found;
+    s32 i;
+    u8 *key;
+    u8 *p;
+
+    if (D_00003080.state < 3) {
+        ret = 0x80508005;
+        goto done;
+    }
+    if (out == NULL || list == NULL || n <= 0) {
+        ret = 0x8050800D;
+        goto done;
+    }
+    if (k1IsUserMode() && (s32)out < 0) {
+        ret = 0x80000023;
+        goto done;
+    }
+    if (k1DynBufCheck(list, n * 0x20)) {
+        ret = 0x80000023;
+        goto done;
+    }
+    ret = 0;
+    found = -1;
+    key = (u8 *)&D_00003080 + slot * 0x58 + 0x50;
+    for (p = list, i = 0; i < n; i++, p += 0x20) {
+        if (memcmp(key, p, 0x14) == 0) {
+            *(MsaudioB8 *)out = *(MsaudioB8 *)(p + 0x14);
+            found = i;
+            break;
+        }
+    }
+    if (found < 0)
+        ret = 0x80508001;
+done:
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION < 152
 s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
 {
     s32 ret = 0;

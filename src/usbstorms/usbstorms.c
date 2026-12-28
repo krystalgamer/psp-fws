@@ -269,7 +269,20 @@ s32 func_00000374_v102(s32 cmd, s32 arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000374_v152);
+s32 func_00000374_v152(s32 cmd, s32 arg1) {
+    if ((u32)cmd == 2) {
+        D_00002DF4 = 0;
+    } else if ((u32)cmd < 3) {
+        if (cmd == 1) {
+            if (D_00002D20.flags & 1) {
+                D_00002D20.flags |= 2;
+            }
+            D_00002D20.unk4 = arg1;
+            func_00002138();
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -592,7 +605,7 @@ s32 func_00000700(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION <= 152
 s32 func_00000700(void) {
     static const char str2[] = "%serror - cannot delete thread for command\n";
     static const char str1[] = "%serror - cannot delete thread for medium\n";
@@ -609,7 +622,11 @@ s32 func_00000700(void) {
     } else {
         Kprintf((s32 *) str1, &D_00003460);
     }
+#if FW_VERSION == 152
+    if (D_00002D20.unkC >= 0) {
+#else
     if (D_00002D20.unkC > 0) {
+#endif
         sceIoClose(D_00002D20.unkC);
     }
     D_00002D20.unkC = -1;
@@ -632,10 +649,6 @@ s32 func_00000700(void) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000700);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
@@ -803,7 +816,7 @@ s32 func_00000A9C(u8 *cdb) {
 /* READ (10) */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_00000CA8(u8 *cdb) {
     u32 lba;
     u32 len;
@@ -820,7 +833,11 @@ s32 func_00000CA8(u8 *cdb) {
         msSetSense(2, 0x3A, 0);
         return -1;
     }
+#if FW_VERSION == 152
+    if (lba >= (u32)D_00002D20.unk10 || (u32)D_00002D20.unk10 - lba < len) {
+#else
     if (lba + len > D_00002D20.unk10) {
+#endif
         msSetSense(5, 0x21, 0);
         return -1;
     }
@@ -886,10 +903,6 @@ fail:
     D_00002D00.busy = 0;
     return -1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
 #endif
 
 #if FW_VERSION < 201
@@ -981,7 +994,7 @@ s32 func_000011F0(u8 *cdb) {
 /* VERIFY (10) */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_00001264(u8 *cdb) {
     u32 lba;
     u16 len;
@@ -998,7 +1011,11 @@ s32 func_00001264(u8 *cdb) {
         msSetSense(2, 0x3A, 0);
         return -1;
     }
+#if FW_VERSION == 152
+    if (lba >= (u32)D_00002D20.unk10 || (u32)D_00002D20.unk10 - lba < len) {
+#else
     if (lba + len > D_00002D20.unk10) {
+#endif
         msSetSense(5, 0x21, 0);
         return -1;
     }
@@ -1049,15 +1066,11 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001264);
-#endif
-
 #if FW_VERSION < 201
 /* WRITE (10) */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_000014E0(u8 *cdb) {
     u32 lba;
     u32 len;
@@ -1079,7 +1092,11 @@ s32 func_000014E0(u8 *cdb) {
         msSetSense(7, 0x27, 0);
         return -1;
     }
+#if FW_VERSION == 152
+    if (lba >= (u32)D_00002D20.unk10 || (u32)D_00002D20.unk10 - lba < len) {
+#else
     if (lba + len > D_00002D20.unk10) {
+#endif
         msSetSense(5, 0x21, 0);
         return -1;
     }
@@ -1149,10 +1166,6 @@ fail:
     D_00002D00.busy = 0;
     return -1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstorms", func_000014E0);
 #endif
 
 #if FW_VERSION < 201
@@ -1359,7 +1372,11 @@ static inline void msMediumClose(void) {
     D_00002D20.flags &= ~3;
     sceKernelCpuResumeIntr(intr);
 #endif
+#if FW_VERSION == 152
+    if (D_00002D20.unkC >= 0) {
+#else
     if (D_00002D20.unkC > 0) {
+#endif
         sceIoClose(D_00002D20.unkC);
 #if FW_VERSION == 100
         D_00002D20.unkC = -1;
@@ -1375,7 +1392,7 @@ static inline void msMediumClose(void) {
 /* medium thread: open/close the block device on card insertion and removal */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_000026A8(void) {
     u32 outBits;
     s32 prot;
@@ -1391,7 +1408,11 @@ s32 func_000026A8(void) {
 
             while (1) {
                 D_00002D20.unkC = sceIoOpen(D_00003424, 1, 0);
+#if FW_VERSION == 152
+                if (D_00002D20.unkC >= 0) {
+#else
                 if (D_00002D20.unkC > 0) {
+#endif
                     ret = sceIoIoctl(D_00002D20.unkC, 0x02125008, NULL, 0, &prot, 4);
                     if (ret < 0) {
                         Kprintf("%serror - cannot get medium protect state\n", &D_00003460);
