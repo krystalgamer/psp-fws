@@ -90,6 +90,8 @@
   "func_0000270C": "s32 func_0000270C(s32 arg0, u32 arg1);",
   "func_00002880": "#ifdef __cplusplus\nvoid func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);\n#endif",
   "func_00002918": "#ifdef __cplusplus\nvoid func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);\n#endif",
+  "func_00002434": "#ifdef __cplusplus\nvoid func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);\n#endif",
+  "func_00002800": "#ifdef __cplusplus\nvoid func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);\n#endif",
   "func_000029F0": "void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);",
   "func_00002A60": "#ifdef __cplusplus\nvoid func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);\n#endif",
   "func_00002A98": "void func_00002A98(s32 arg0, GpEvent *arg1);",

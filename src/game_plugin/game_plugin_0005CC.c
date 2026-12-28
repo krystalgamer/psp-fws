@@ -1310,7 +1310,22 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002918);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000028C8);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_0001167C == 0) {
+        w->KillTimerCB(1);
+#if FW_VERSION < 150
+        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_00002434, 0);
+#else
+        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_00002800, 0);
+#endif
+        InputDevice_PspPad_Unlock();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000029F0);
 #endif
 

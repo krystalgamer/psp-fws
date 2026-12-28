@@ -1306,6 +1306,8 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus

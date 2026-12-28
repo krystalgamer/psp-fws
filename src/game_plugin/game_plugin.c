@@ -160,7 +160,7 @@ extern "C" s32 func_0000015C(s32 *out) {
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000015C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled)
 {
     if (err == 0) {
@@ -177,6 +177,9 @@ void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled)
     }
     operator delete(arg);
     vsh::BusyIcon_Dec();
+#if FW_VERSION >= 102
+    InputDevice_PspPad_Unlock();
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin", func_000003DC);

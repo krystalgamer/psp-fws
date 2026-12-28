@@ -1237,7 +1237,24 @@ extern "C" s32 func_0000F72C(const char *arg0) {
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F72C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern void *D_00012954;
+extern void *D_00012958;
+s32 func_000103FC(void *arg0, void *arg1) {
+    s32 ret;
+    if (arg0 == NULL || arg1 == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        D_00012954 = arg0;
+        D_00012958 = arg1;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_000103FC);
 #endif
 
