@@ -145,7 +145,65 @@ INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E5F94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8F1C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F89D0);
+struct E4C { u8 pad0[0x18]; u32 flags; s32 f1C; u8 pad1[0x4C - 0x20]; };
+
+int func_000F89D0(unsigned int ch, void *data, int size, int flags)
+{
+	SceWaveVoice *v;
+
+	if (ch >= 8)
+		return 0x80440005;
+	if ((unsigned int)size > 0x1800000)
+		return 0x80440007;
+	if (func_000F8C84(ch) != 0)
+		return 0x80440009;
+	if (!(flags & 0x400)) {
+		if (data == NULL)
+			return 0x80440006;
+		if (size <= 0)
+			return 0x80440007;
+		v = &D_00106A98[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	} else {
+		if (data != NULL)
+			return 0x80440006;
+		if (size != 0)
+			return 0x80440007;
+		v = &D_00106A98[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	}
+	return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6214);
 
@@ -224,7 +282,38 @@ INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8CB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6658);
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E666C);
+int func_000F8E24(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left > 0x1000)
+		return 0x8044000A;
+	if (right > 0x1000)
+		return 0x8044000A;
+	if (D_00106A98[ch].data == NULL && !(D_00106A98[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_00106A98[ch].stat != 0) {
+		D_00106A98[ch].flags |= 0x110000;
+		D_00134584[ch].stat = 1;
+		D_00134584[ch].vol_l = left;
+		D_00134584[ch].vol_r = right;
+		D_00134584[ch].pos = 0;
+		D_00134584[ch].unk30 = 0;
+		D_00134584[ch].unk34 = 0;
+		D_00134584[ch].unk28 = 0;
+		D_00134584[ch].unk2C = 0;
+	} else {
+		D_00106A98[ch].stat = 1;
+		D_00106A98[ch].vol_l = left;
+		D_00106A98[ch].vol_r = right;
+		D_00106A98[ch].pos = 0;
+		D_00106A98[ch].unk30 = 0;
+		D_00106A98[ch].unk34 = 0;
+		D_00106A98[ch].unk28 = 0;
+		D_00106A98[ch].unk2C = 0;
+	}
+	return 0;
+}
 
 int func_000E6764(unsigned int ch)
 {
