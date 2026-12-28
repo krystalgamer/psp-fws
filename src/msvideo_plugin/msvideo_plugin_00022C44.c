@@ -450,7 +450,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00064BB8D0Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000252A0_h);
+void func_0000FFE4(s32 arg0) {
+    D_00049F20 = arg0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
