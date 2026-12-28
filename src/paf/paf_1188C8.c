@@ -98,6 +98,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6Thread5StartEv);
 #else
 extern "C" s32 sceKernelStartThread(s32, s32, void *);
 extern "C" s32 func_000BF480(u8 *p);
+
 s32 func_000BF480(u8 *p) { s32 v = (s32) p; return sceKernelStartThread(*(s32 *) (p + 4), 4, &v); }
 #endif
 
@@ -273,25 +274,29 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D54);
 float func_00118D54(vec4 *arg0, vec4 *arg1) {
     return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b) {
     return vec4(a.y * b.z - b.y * a.z, a.z * b.x - b.z * a.x, a.x * b.y - b.x * a.y, a.w);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
-#else
+#if FW_VERSION == 100
 extern "C" float func_00118DDC(float *v);
+#endif
 
+#if FW_VERSION < 200
 float func_00118DDC(float *v) {
     return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
-
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
 #endif
 
