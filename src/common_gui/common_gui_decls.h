@@ -313,6 +313,7 @@ public:
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
     int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
     int SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, const paf::SurfaceRCPtr<paf::Surface> &b);
+    int PlayAnimIcon(bool play);
     bool HasTexture();
     void SetDarkShadow();
     void SetLightShadow();

@@ -196,7 +196,18 @@ int vsh::ContentInfo::SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, cons
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004D60);
+extern "C" extern const float D_00007C1C;
+
+int vsh::ContentInfo::PlayAnimIcon(bool play) {
+    if (this->unk10 != 0 && this->unk24 != 0x1000) {
+        if (play) {
+            this->unk10->AnimIconPlay(D_00007C1C);
+        } else {
+            this->unk10->AnimIconStop();
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
