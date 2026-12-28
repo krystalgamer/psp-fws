@@ -1173,9 +1173,17 @@ void func_00005F40(s32 ev);
 extern M2C_UNK func_00005F40;
 #endif
 extern M2C_UNK func_000064F4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000669C(s32);
+#else
 extern M2C_UNK func_0000669C;
+#endif
 extern M2C_UNK func_000068E4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00006B7C(s32);
+#else
 extern M2C_UNK func_00006B7C;
+#endif
 extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
@@ -1473,10 +1481,14 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_000065B8(void);
 void func_00006F48(void);
-void func_00006B84_v150(void);
+void func_00006B84_v150(s32);
 s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
+#ifdef __cplusplus
+s32 func_000081A4(Class_00012158 *);
+void func_00007500(Class_00012158 *);
+#endif
 void func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
