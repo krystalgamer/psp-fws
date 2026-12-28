@@ -106,6 +106,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018C78);
 
 #if FW_VERSION < 201
 struct O18CF4 { s32 p; s32 q; s32 w; s32 h; };
+
 extern "C" s32 func_00018CF4(O18CF4 *o, s32 idx, s32 val) {
     if (idx < 0 || idx >= o->w * o->h) return 0;
     s32 *e = (s32 *) func_00018D50((Unk_func_00018D50_0 *) o, idx);
@@ -146,8 +147,8 @@ extern "C" s32 func_00018D84(char *arg0, P18D84 *arg1) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018D84);
-
 #endif
+
 #if FW_VERSION == 100
 s32 Buf_18::Alloc() {
     if (!this->cleared) return 0;
@@ -173,7 +174,11 @@ s32 Buf_18::Alloc() {
     this->cleared = false;
     return 1;
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018DF0);
+#endif
 
+#if FW_VERSION < 201
 s32 Buf_18::Clear() {
     if (this->cleared) return 1;
     s32 i;
@@ -196,7 +201,5 @@ s32 Buf_18::Clear() {
     return 1;
 }
 #else
-INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018DF0);
-
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018F1C);
 #endif

@@ -241,7 +241,6 @@ extern "C" void sce_paf_private_free(void *ptr) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_free);
 #endif
 
-#if FW_VERSION == 100
 void sce_paf_private_mtrim(void) {
     if (D_000E6038 == 0) {
         func_000BC82C();
@@ -249,6 +248,7 @@ void sce_paf_private_mtrim(void) {
     func_000BD378(D_000E6038);
 }
 
+#if FW_VERSION == 100
 void func_000ED048(s32 arg0, s32 arg1) {
     if (D_000E6038 != 0) {
 
@@ -256,13 +256,6 @@ void func_000ED048(s32 arg0, s32 arg1) {
         func_000BC82C();
     }
     func_000BD488(D_000E6038, arg0, arg1);
-}
-#else
-void sce_paf_private_mtrim(void) {
-    if (D_000E6038 == 0) {
-        func_000BC82C();
-    }
-    func_000BD378(D_000E6038);
 }
 #endif
 
@@ -1969,7 +1962,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEE80);
 
 #if FW_VERSION < 282
 /* __truncdfsf2: results too small for a normal float become 0, too large ones infinity */
-
 extern "C" float func_000BEEE0(double x) {
     PafDoubleBits in;
     PafFloatBits out;
@@ -2401,14 +2393,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fputc);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_ftell);
 #endif
 
-#if FW_VERSION == 150
-void func_000F0914(struct ScePafFile *arg0) {
-    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
-        arg0->err = 0;
-    }
-}
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 282
 void func_000DBA10(struct PafStreamFlags *arg0) {
     if ((arg0 != NULL) && (arg0->unk0 != 0) && (arg0->unk4 >= 0)) {
@@ -2421,7 +2405,7 @@ void func_000DBA10(struct PafStreamFlags *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_feof);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000F093C(struct ScePafFile *arg0) {
     s32 var_v1;
 
@@ -2451,7 +2435,7 @@ s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
     s32 var_v1;
 
@@ -2475,7 +2459,7 @@ extern "C" int func_000C04C4(int *p);
 extern "C" int func_000C04C4(int *p);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 int func_000C04C4(int *p)
 {
     int r = -1;

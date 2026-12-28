@@ -1,11 +1,12 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 void func_0000DC60(PafRbNode **root, PafRbNode *node) {
     PafRbNode *right = node->right;
     PafRbNode *parent = node->parent;
@@ -99,19 +100,33 @@ Class_000D1930::~Class_000D1930() {
 struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; 
     void Fn_0000CAD8(s32 a, s32 b, s32 c);
 };
+#endif
 
+#if FW_VERSION == 100
 void C0_0000CAD8::Fn_0000CAD8(s32 a, s32 b, s32 c) {
     this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
 }
+#endif
 
+#if FW_VERSION < 151
 struct C0_0000CB00 { int a, b, c, d; char e, f; int g; 
     void Fn_0000CB00(s32 a, s32 b, s32 c);
 };
+#endif
 
+#if FW_VERSION == 100
 void C0_0000CB00::Fn_0000CB00(s32 a, s32 b, s32 c) {
     this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
 }
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini_00DC60", func_0000CAD8);
+
+INCLUDE_ASM("nonmatchings/pafmini_00DC60", func_0000CB00);
+#endif
+
+#if FW_VERSION < 151
 void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
     s32 temp_v0;
 

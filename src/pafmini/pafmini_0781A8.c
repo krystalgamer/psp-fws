@@ -44,6 +44,7 @@ struct S_781DC {
 
     void Update();
 };
+
 void S_781DC::Update() {
     if (this->w != 0 && __builtin_expect(this->cb != 0, 0)) {
         Vec4_781DC c = this->w->color;
@@ -55,7 +56,7 @@ void S_781DC::Update() {
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_000781DC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_00078254);
 
 INCLUDE_ASM("nonmatchings/pafmini_0781A8", func_00078294);

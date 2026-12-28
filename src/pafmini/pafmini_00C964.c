@@ -1,12 +1,12 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 struct RbNode_00C964 {
     RbNode_00C964 *parent;
     RbNode_00C964 *left;

@@ -1,14 +1,16 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100,150]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_0001E80C(void *);
 extern "C" void func_000376A4(s32);
 struct PngCtx_1EAD0 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
+
 extern "C" s32 func_0001EAD0(PngCtx_1EAD0 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
     if (sce_paf_private_setjmp(ctx->png) != 0)
         return 0;
@@ -38,6 +40,7 @@ extern "C" s32 func_0001EAD0(PngCtx_1EAD0 *ctx, u8 *buf, s32 stride, s32 (*cb)(v
 }
 
 struct PngCtx_1EBF4 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x14]; u32 width; u32 height; };
+
 extern "C" s32 func_0001EBF4(PngCtx_1EBF4 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
     if (sce_paf_private_setjmp(ctx->png) != 0)
         return 0;
@@ -133,6 +136,7 @@ struct PngReader_3F764 {
     s32 h;
     s32 Read(void *dst, s32 stride);
 };
+
 s32 PngReader_3F764::Read(void *dst, s32 stride) {
     if (ready == 0 && func_0001E80C(this) == 0) {
         return 0;
@@ -150,7 +154,9 @@ s32 PngReader_3F764::Read(void *dst, s32 stride) {
     png_read_end(png, info);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_100_1EAD0", D_000D1FF8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_1EAD0", D_000D2004);
