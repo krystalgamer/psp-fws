@@ -294,6 +294,196 @@ cleanup:
     }
     return ret;
 }
+#elif FW_VERSION == 152
+extern const char D_00001F44[];
+extern const char D_00002134[];
+extern const u8 D_000012B4[];
+extern const u8 D_00002004[];
+extern const s8 D_0000159C[];
+extern u8 D_00001704[];
+extern u8 D_00001854[];
+extern u8 D_00001900[];
+
+#define MEMLMD_MEMCMP(res, a, b, len) do { \
+    const char *_a = (a); \
+    const char *_b = (b); \
+    s32 _i; \
+    (res) = 0; \
+    for (_i = 0; _i < (len); _i++, _a++, _b++) { \
+        if (*_a != *_b) { \
+            (res) = *_a - *_b; \
+            break; \
+        } \
+    } \
+} while (0)
+
+s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
+    s32 ret;
+    s32 r;
+    u32 i;
+    s32 j;
+    const u8 *key;
+    s32 scramble;
+    u32 out_sz;
+
+    if (buf == NULL || newsize == NULL) {
+        ret = -201;
+        goto cleanup;
+    }
+    if (size < 0x160) {
+        ret = -202;
+        goto cleanup;
+    }
+    if (((u32)buf & 0x3F) != 0) {
+        ret = -203;
+        goto cleanup;
+    }
+    if (__builtin_allegrex_ext((u32)buf, 27, 2) != 1 || ((0x35 >> __builtin_allegrex_ext((u32)buf, 29, 3)) & 1) == 0) {
+        ret = -204;
+        goto cleanup;
+    }
+
+    for (i = 0; i < 0x150; i++)
+        D_00001704[i] = buf[i];
+
+    MEMLMD_MEMCMP(ret, D_00001F44, (const char *)(D_00001704 + 0xD0), 4);
+    if (ret == 0) {
+        if (func_0000006C_v152((const s8 *)D_00001704, D_0000159C, 0x100) == 1) {
+            ret = -305;
+            goto cleanup;
+        }
+        key = D_000012B4;
+        scramble = 0x42;
+    } else {
+        MEMLMD_MEMCMP(ret, D_00002134, (const char *)(D_00001704 + 0xD0), 4);
+        if (ret == 0) {
+            key = D_00002004;
+            scramble = 0x43;
+        } else {
+            ret = -301;
+            goto cleanup;
+        }
+    }
+
+    out_sz = ((u32)D_00001704[0xB3] << 24) | ((u32)D_00001704[0xB2] << 16) | ((u32)D_00001704[0xB1] << 8) | D_00001704[0xB0];
+    *newsize = out_sz;
+    if (size - 0x150 < out_sz) {
+        ret = -206;
+    } else {
+        for (i = 0; i < 0x90; i++)
+            (D_00001900 + 0x14)[i] = key[i];
+
+        do {
+            ret = func_00000000((s32 *)D_00001900, 0x90, scramble, poll);
+            if (ret != 0) {
+                if (ret < 0)
+                    ret = -101;
+                else if (ret == 12)
+                    ret = -107;
+                else
+                    ret = -104;
+                break;
+            }
+
+            for (i = 0; i < 0x90; i++)
+                D_00001854[i] = D_00001900[i];
+            for (i = 0; i < 0x80; i++)
+                D_00001900[i] = (D_00001704 + 0xD0)[i];
+            for (i = 0; i < 0x50; i++)
+                (D_00001900 + 0x80)[i] = (D_00001704 + 0x80)[i];
+            for (i = 0; i < 0x80; i++)
+                (D_00001900 + 0xD0)[i] = D_00001704[i];
+
+            D_00002BC0 = (s32 *)D_00001900;
+            *(u32 *)D_00001900 = 0x14C;
+            for (i = 0; i < 0x14; i++)
+                (D_00001900 + 4)[i] = D_00001854[i];
+
+            if (poll != 0)
+                ret = sceUtilsBufferCopyByPollingWithRange(D_00001900, 0x150, D_00001900, 0x150, 0xB);
+            else
+                ret = sceUtilsBufferCopyWithRange(D_00001900, 0x150, D_00001900, 0x150, 0xB);
+
+            if (ret != 0) {
+                if (ret < 0)
+                    ret = -102;
+                else if (ret == 12)
+                    ret = -107;
+                else
+                    ret = -105;
+                break;
+            }
+
+            MEMLMD_MEMCMP(ret, (const char *)D_00001900, (const char *)(D_00001704 + 0xD4), 0x14);
+            if (ret != 0) {
+                ret = -302;
+                goto restore;
+            }
+            {
+                for (j = 0; j < 0x70; j++)
+                    D_00001900[0x40 + j] ^= D_00001854[0x14 + j];
+
+                ret = func_00000000((s32 *)(D_00001900 + 0x2C), 0x70, scramble, poll);
+                if (ret != 0) {
+                    if (ret < 0)
+                        ret = -103;
+                    else if (ret == 12)
+                        ret = -107;
+                    else
+                        ret = -106;
+                    break;
+                }
+
+                for (j = 0; j < 0x70; j++)
+                    buf[0x40 + j] = D_00001900[0x2C + j] ^ D_00001854[0x20 + j];
+
+                for (i = 0; i < 0xA0; i++)
+                    buf[0xB0 + i] = (D_00001900 + 0xB0)[i];
+
+                if (poll != 0)
+                    r = sceUtilsBufferCopyByPollingWithRange(buf, size, buf + 0x40, size - 0x40, 1);
+                else
+                    r = sceUtilsBufferCopyWithRange(buf, size, buf + 0x40, size - 0x40, 1);
+
+                if (r != 0) {
+                    if (r < 0)
+                        ret = -303;
+                    else if (r == 12)
+                        ret = -107;
+                    else
+                        ret = -304;
+                    break;
+                }
+
+                if (*newsize < 0x150) {
+                    u32 k;
+                    for (k = 0; k < 0x150 - *newsize; k++)
+                        (buf + *newsize)[k] = 0;
+                }
+                ret = 0;
+            }
+        } while (0);
+
+        if (ret != 0) {
+        restore:
+            for (i = 0; i < 0x150; i++)
+                buf[i] = D_00001704[i];
+            *newsize = 0;
+        }
+    }
+
+cleanup:
+    {
+        u32 k;
+        for (k = 0; k < 0x90; k++)
+            D_00001854[k] = 0;
+        for (k = 0; k < 0x150; k++)
+            D_00001900[k] = 0;
+        for (k = 0; k < 0x150; k++)
+            D_00001704[k] = 0;
+    }
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/memlmd", func_0000006C);
 #endif
@@ -309,7 +499,7 @@ void memlmd_6A811217(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void sceUtilsGetLoadModuleABLength(u8 *buf, u32 size, u32 *newsize) {
     func_0000006C(buf, size, newsize, 0);
 }
