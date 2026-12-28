@@ -1,12 +1,14 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_0006152C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -49,7 +51,15 @@ Class_000D8990::~Class_000D8990() {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007A33C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN14Class_000D8990D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN14Class_000D8990D0Ev);
+#endif
+
+#if FW_VERSION < 201
 void paf::PhMicon::SetMovie(paf::MiconRCPtr<paf::MovieResource> const &) {
     func_00074E7C((s32)this->appear);
 }

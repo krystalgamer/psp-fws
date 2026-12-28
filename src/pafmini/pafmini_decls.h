@@ -7793,9 +7793,9 @@ s32 func_00052610(void);
 void func_00052638(s32 arg0, s32 arg1, s32 arg2);
 void func_00052658(s32 arg0, s32 arg1);
 void func_00052F88(void *);
-#if (FW_VERSION == 100 || FW_VERSION == 150) && defined(__cplusplus)
+#if (FW_VERSION <= 152) && defined(__cplusplus)
 void func_00054270(paf::PhWidget *, s32);
-#elif FW_VERSION == 100 || FW_VERSION == 150
+#elif FW_VERSION <= 152
 void func_00054270(void *, s32);
 #else
 s32 func_00054270(s32, s32);
@@ -7876,10 +7876,10 @@ s32 func_0003F504(void *);
 void func_00057360(void *);
 void func_000573D8(void *);
 s32 func_00056520(void);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_00056D1C(struct PafSpinObj *arg0, float *arg1, float *arg2, float *arg3);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void func_00056EE8(s32);
 #endif
 M2C_UNK *func_00056F9C(void);
@@ -7922,7 +7922,7 @@ M2C_UNK func_0005A8BC(M2C_UNK, M2C_UNK);
 #endif
 void func_0005A954(void);
 void func_0005A974(struct Unk_func_0005A974_0 *arg0);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_0005A984(struct PafVec *);
 #endif
 void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
@@ -7963,28 +7963,28 @@ void func_0005C1A8(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2);
 void func_0005C1A8(s32 arg0, void *arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 void func_0005C234(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C234(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 void func_0005C260(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C260(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 void func_0005C33C(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_0005C33C(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 void func_0005C368(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
@@ -8333,7 +8333,7 @@ s32 func_0007028C(s32);
 #ifdef __cplusplus
 s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_000705E0(struct PafMenuListObj *arg0);
 #else
 s32 func_000705E0(struct PafClockLayout *arg0);
@@ -8417,7 +8417,7 @@ void func_00073288(struct PafAppearItem24 *arg0, s32 arg1);
 s32 func_00073714(s32, s32);
 void func_000724F8(s32 arg0, M2C_UNK arg1);
 void func_0007286C(struct Unk_func_0007286C_0 *arg0);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct Layout_72EFC;
 void func_00072EFC(struct Layout_72EFC *);
 #else
@@ -8437,7 +8437,7 @@ void func_00073A14(struct ADE34 *, vec4 *);
 #else
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
-#if defined(__cplusplus) && FW_VERSION != 100 && FW_VERSION != 150
+#if defined(__cplusplus) && FW_VERSION > 152
 void func_00074754(paf::PhIPAddr *);
 #else
 void func_00074754(void *);
@@ -8543,7 +8543,7 @@ void func_00075350(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1);
 void func_00075664(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_0007610C(VecHeader *arg0);
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct V_00076214;
 void func_00076214(struct V_00076214 *, s32);
 #else
@@ -10427,32 +10427,32 @@ extern const float D_000D7EF4;
 #if (FW_VERSION == 100)
 float func_00051BF8(void *, float, float);
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 #ifdef __cplusplus
 void *func_0008CE5C(vec4 *, const vec4 *, float, const vec4 *);
 #else
 void *func_0008CE5C(void *, const void *, float, const void *);
 #endif
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 void func_000539F8(s32 *, s32 *, s32);
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 s32 func_00067120(void *, void *);
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 void func_00057818(void *, void *);
 #endif
 #if (FW_VERSION == 100)
 void func_0005A2DC(void *);
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 void func_0005AC54(void *, void *);
 #endif
 #if (FW_VERSION == 100)
 extern char D_00105508[];
 #endif
-#if (FW_VERSION == 100 || FW_VERSION == 150)
+#if (FW_VERSION <= 152)
 void func_00067C90(void *);
 #endif
 #if (FW_VERSION == 100)
@@ -11401,7 +11401,7 @@ u16 func_000E6B98(s32);
 #if (FW_VERSION == 100)
 u8 func_000EA138(s32 *, s32, s32);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 s32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
@@ -11428,10 +11428,10 @@ s32 func_0003316C(s32);
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 void func_0003350C(s32);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void *func_000C2074(void *d, const void *s, int n);
 #endif
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 void *func_000C20F0(void *d, int c, int n);
 #endif
 #ifndef PAF_STDIO_IMPL

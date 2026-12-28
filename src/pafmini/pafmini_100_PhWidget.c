@@ -1,8 +1,10 @@
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150]: -O2 -ffunction-sections */
-/* cst[100,150]: unmerged */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
+/* cst[100,150,151,152]: unmerged */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
+/* compiler[151]: 1.7.1 */
+/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -42,7 +44,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhWidget", D_000D7F68);
 INCLUDE_RODATA("nonmatchings/pafmini_100_PhWidget", D_000D7F74);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Mat4_W {
     vec4 r0, r1, r2, r3;
     Mat4_W()
@@ -136,7 +138,7 @@ PhWidget_Ctor::PhWidget_Ctor(PhWidget_Ctor *p, PhAppear_W *a)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" void func_00040808(void *, void *);
 extern s32 D_0010FA74;
 struct PhW_Dtor_Base {
@@ -205,7 +207,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000523E0);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000524CC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" paf::PhWidgetChildIt func_00040920(paf::PhWidgetChildren *, paf::PhWidgetChildIt, paf::PhWidgetChildIt);
 
 extern "C" void func_00043CC0(paf::PhWidget *);
@@ -213,7 +215,15 @@ extern "C" void func_0003F634(paf::PhWidget *, s32);
 extern "C" void func_00043A40(paf::PhWidget *);
 extern "C" s32 func_00054334(paf::PhWidget *);
 extern "C" void func_0004028C(paf::PhWidget *);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000523E0);
+
+INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000524CC);
+#endif
+
+#if FW_VERSION < 201
 void paf::PhWidget::DestroyWidget() {
     if (this->destroyed == 0) {
         for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
@@ -360,7 +370,9 @@ paf::PhWidget *func_0003F458(s32);
 s32 func_0003F5B4(paf::PhWidget *, s32);
 extern const char D_000D7F74[];
 }
+#endif
 
+#if FW_VERSION < 151
 int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidget *before, int flags) {
     if (child == before) {
         return 1;
@@ -443,7 +455,9 @@ int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidg
     UpdateCameras();
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 struct PhW_Del {
     virtual void v0();
     virtual void v1();
@@ -451,7 +465,13 @@ struct PhW_Del {
 };
 
 struct Wdg_69C78 : public paf::PhWidget { s32 Method(); };
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i);
+#endif
+
+#if FW_VERSION < 201
 s32 Wdg_69C78::Method() {
     paf::PhWidgetChildIt it = this->children.begin();
     while (it != this->children.end()) {
@@ -532,13 +552,13 @@ void PhW_RC_Ops::ResetRecurse() {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00053194);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_0006BE50);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void paf::PhWidget::PauseAnim(bool recurse) {
 #if FW_VERSION == 100
     func_0005BD9C(this);
@@ -585,7 +605,7 @@ void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Wdg_534E0 : public paf::PhWidget {
     void SetCol(u32 rgba);
 };
@@ -602,7 +622,7 @@ void Wdg_534E0::SetCol(u32 rgba) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Col102 { u8 pad[0x210]; float r; float g; float b; float a; };
 #endif
 
@@ -616,7 +636,7 @@ extern "C" u32 func_0006A348(Col102 *c) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000534E0);
@@ -624,7 +644,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000534E0);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_0006A348);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
     if (rel != 0) {
         *(vec4 *) ((u8 *) this + 0x220) = rel->GetPos(*(paf::PhWidget **) ((u8 *) this + 0x1CC), pos);
@@ -673,11 +693,11 @@ vec4 paf::PhWidget::GetPos(paf::PhWidget *rel, vec4 const &pos) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     this->scale = cxxp1;
     func_00054270(this, 1);
@@ -847,7 +867,7 @@ void paf::PhWidget::LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWid
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct Widget_53FF8 : public paf::PhHandler {
     u8 pad18[0x240 - sizeof(paf::PhHandler)];
     vec4 rot240;
@@ -883,7 +903,7 @@ void Widget_53FF8::LookAtRef(const vec4 &dir, const vec4 &up, Widget_53FF8 *ref)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct ChIt_54270 {
     void **p;
     u8 pad[0xC];
@@ -902,7 +922,7 @@ struct ChVec_54270 {
 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_0006A948);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_);
@@ -910,7 +930,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget6LookAtEPS0_RK4
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00053FF8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_00054270(paf::PhWidget *w, s32 flag) {
     if (flag & w->unk204) return;
     if (flag == 1) {
@@ -1011,11 +1031,11 @@ s32 Widget_54334::UpdateMatrix() {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054334);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     u8 temp_a2;
 
@@ -1125,11 +1145,11 @@ extern "C" void func_00054B30(paf::PhWidget *w, float *p, int unused, vec4 *v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_000549FC);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054A94);
@@ -1137,7 +1157,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054A94);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054B30);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d) {
     s32 t1[4];
     s32 t2[4];
@@ -1161,7 +1181,7 @@ extern "C" void func_00054CC4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v);
 #endif
 
@@ -1173,7 +1193,7 @@ extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct W54DA0 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1196,7 +1216,7 @@ extern "C" void func_00054DA0(paf::PhWidget *w, float *p, int unused, vec4 *v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct AnimState54E40 {
     u8 pad0[0x10];
     float t;
@@ -1235,7 +1255,7 @@ extern "C" void func_00054E40(paf::PhWidget *w, AnimState54E40 *st, s32 a2, Anim
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct PafFade { float s; float p[3]; float e; float q[2]; bool flag; };
 #endif
 
@@ -1262,7 +1282,7 @@ int paf::PhWidget::HideFade(float t, bool b, int n) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 struct WSetAnim {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1377,7 +1397,7 @@ int paf::PhWidget::SetAnim(int animId, float duration, float delay, int ease, co
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054C28);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054CC4);
@@ -1391,13 +1411,21 @@ INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", func_00054E40);
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget8ShowFadeEfbi);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget8HideFadeEfbi);
+#endif
 
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_100_PhWidget", D_000F2590);
+#elif FW_VERSION == 151
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhWidget", D_000F0810);
+#elif FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/pafmini_100_PhWidget", D_000F25D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget7SetAnimEiffiRK4vec4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 int paf::PhWidget::SetInterval(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
     paf::PhTimer timer;
 
@@ -1654,10 +1682,13 @@ VecIter_5597C Vec_5597C::Insert(VecIter_5597C pos, void *const &val) {
 s32 func_00055A8C(Class_000D8898 *arg0) {
     return arg0->unk1D4;
 }
+#endif
 
 #if FW_VERSION == 100
 extern const u32 pafmini_phwidget_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 #endif
+
+#if FW_VERSION < 201
 vec4 clamp4(const vec4 &, float, float);
 
 struct Wdg_55A94 {
