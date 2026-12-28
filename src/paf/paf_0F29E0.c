@@ -1264,14 +1264,32 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6334);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F64EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009D268);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct N88;
+extern "C" void func_000FC13C(N88 **);
+extern "C" void func_000FC0A8(N88 **);
+struct RC_F67B8 { virtual ~RC_F67B8(); int refCount; };
+static inline void rel_F67B8(RC_F67B8 *p) {
+    if (p != 0 && --p->refCount <= 0)
+        delete p;
+}
+
+paf::PhXmList::~PhXmList() {
+    func_000FC13C((N88 **) &delItems);
+    func_000FC0A8((N88 **) &items);
+    rel_F67B8((RC_F67B8 *) tex380[3]);
+    rel_F67B8((RC_F67B8 *) tex380[2]);
+    rel_F67B8((RC_F67B8 *) tex380[1]);
+    rel_F67B8((RC_F67B8 *) tex380[0]);
+}
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F69E8);
 #endif

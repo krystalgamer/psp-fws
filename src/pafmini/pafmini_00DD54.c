@@ -1264,7 +1264,52 @@ M2C_UNK *func_00011EA0(void) {
     return &D_000FDBE8;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0002F130(int, int);
+extern u16 D_000FEDB4[];
+extern "C" u16 D_000FEDB4[];
+struct Name_11EAC;
+struct Obj_11EAC {
+    u8 pad[0x18];
+    PSJSContext *ctx;
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 GetAttr1(const Name_11EAC &name, PSJSValue *out);
+    s32 GetAttr2(const Name_11EAC &name, PSJSValue *out);
+};
+
+struct Name_11EAC {
+    psjsname_impl *impl;
+    const u16 *c_str() const { return impl ? *(const u16 **)((u8 *)impl + 8) : D_000FEDB4; }
+};
+
+s32 Obj_11EAC::GetAttr1(const Name_11EAC &name, PSJSValue *out) {
+    s32 node = 0;
+    if (unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(unk24, (s32) &node);
+        while (node != 0) {
+            if (func_0002F130((s32) PAF_Resource_DOMGetNodeID(unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_000FDCC0 *obj = new Class_000FDCC0(unk1C, unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011EAC);
+#endif
 
 void func_00011FD0(void) {
 
@@ -1339,7 +1384,33 @@ M2C_UNK *func_00012348(void) {
     return &D_000FDC14;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 Obj_11EAC::GetAttr2(const Name_11EAC &name, PSJSValue *out) {
+    s32 node = 0;
+    if (unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(unk24, (s32) &node);
+        while (node != 0) {
+            if (func_0002F130((s32) PAF_Resource_DOMGetNodeID(unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_000FDC50 *obj = new Class_000FDC50(unk1C, unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012354);
+#endif
 
 void func_00012478(void) {
 
@@ -1455,6 +1526,7 @@ Class_000FDC88::~Class_000FDC88() {
 Class_000FDC50::~Class_000FDC50() {
 }
 
+
 PSJSAttrMap::~PSJSAttrMap() {
     func_00012DA8(this);
 }
@@ -1463,7 +1535,51 @@ s32 func_00012DA8(void *arg0) {
     func_00012DC4(arg0);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+
+
+struct RbNode_12DC4 {
+    RbNode_12DC4 *parent;
+    RbNode_12DC4 *left;
+    RbNode_12DC4 *right;
+    psjsname key;
+    PSJSValue val;
+};
+
+struct RbTree_12DC4 {
+    RbNode_12DC4 *root;
+    s32 count;
+
+    void Fn_00012DC4();
+};
+
+void RbTree_12DC4::Fn_00012DC4() {
+    RbNode_12DC4 *n = (RbNode_12DC4 *) func_00012E8C((PafRbNode **) this);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_12DC4 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->~RbNode_12DC4();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    this->root = 0;
+    this->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012DC4);
+#endif
 
 PafRbNode *func_00012E8C(PafRbNode **root) {
     PafRbNode *node = *root;

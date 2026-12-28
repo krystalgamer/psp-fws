@@ -911,12 +911,29 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BF14);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C0CC);
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00086728);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct H_00071D1C;
+struct H_00071C88;
+extern "C" void func_00071D1C(H_00071D1C *);
+extern "C" void func_00071C88(H_00071C88 *);
+struct RC_6C398 { virtual ~RC_6C398(); int refCount; };
+static inline void rel_6C398(RC_6C398 *p) {
+    if (p != 0 && --p->refCount <= 0)
+        delete p;
+}
 
+paf::PhXmList::~PhXmList() {
+    func_00071D1C((H_00071D1C *) &delItems);
+    func_00071C88((H_00071C88 *) &items);
+    rel_6C398((RC_6C398 *) tex380[3]);
+    rel_6C398((RC_6C398 *) tex380[2]);
+    rel_6C398((RC_6C398 *) tex380[1]);
+    rel_6C398((RC_6C398 *) tex380[0]);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C5C8);
 
@@ -1539,9 +1556,16 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     func_0006FB54(this, 200.0f);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+struct V_00070550 { char pad[0xC4]; int (*fn)(V_00070550 **, int, int, int); };
+extern "C" int func_00070550(V_00070550 **o, int a) { return (*o)->fn(o, 0x1000010, 4, a); }
+struct V_00070580 { char pad[0xC4]; int (*fn)(V_00070580 **, int, int, int); };
+extern "C" int func_00070580(V_00070580 **o, int a) { return (*o)->fn(o, 0x1000011, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070550);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070580);
+#endif
 #endif
 
 #if FW_VERSION == 282
