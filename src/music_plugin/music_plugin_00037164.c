@@ -1569,6 +1569,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_0003942C);
 
 #if FW_VERSION == 100
 /* go to the next playable track and start it; without one the engine stops at the first track */
+#endif
+
+#if FW_VERSION < 201
 s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 errorEvent, MusicRpcRes *res) {
     s32 track;
     s32 pos;
@@ -1621,13 +1624,7 @@ s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 e
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_000394F8);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_000396B4(s32 *arg0, M2C_UNK arg1) {
     s32 u4 = D_00063070.unk4;
     s32 uC = D_00063070.unkC;

@@ -53,6 +53,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, msaudio]
+      - [0x17A0, c, msaudio_clearmac]
+      - [0x1BD8, c, msaudio_icvn]
       - { start: 0x2C48, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2D80, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x2D84, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +66,7 @@ segments:
       - { start: 0x2E48, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x2F84, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x3020, .rodata, msaudio]
+      - [0x30C8, .rodata, msaudio_icvn]
       - { start: 0x30EC, type: prxpad, order: .rodata }
   - name: msaudio_seg1
     type: code

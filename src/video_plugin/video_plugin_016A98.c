@@ -1020,6 +1020,49 @@ extern "C" s32 func_0001830C(VideoCallbackTable *cb, s32 i, s32 a, s32 b) {
     return 0;
 }
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019DD4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AC0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AE0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AF8);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019EB0);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A0B8);
+
+s32 func_00017F58(void) {
+    ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + (PAF_BASE_SIZE + 0xB8)))->PSJSExec::FinalizeExecSync();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A1C4);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A264);
+
+void func_0001801C(s32 arg0) {
+    func_00010608((paf::View *) arg0);
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A2BC);
+
+void func_000180A0(void) {
+
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042B2C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000180A8);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001830C);
+
+#endif
+
+#if FW_VERSION < 201
 s32 func_00018398(VideoCallbackTable *arg0) {
     arg0->fn[0] = 0;
     arg0->fn[1] = 0;
@@ -1040,6 +1083,9 @@ s32 func_00018398(VideoCallbackTable *arg0) {
     return 0;
 }
 
+#endif
+
+#if FW_VERSION < 150
 s32 func_000183E0(VideoCallbackTable *cb, s32 i) {
     s32 r = 0;
     switch (i) {
@@ -1059,7 +1105,11 @@ s32 func_000183E0(VideoCallbackTable *cb, s32 i) {
 #if FW_VERSION < 201
 typedef s32 (*Cb18454)(s32, void *, s32);
 struct Obj18454 {
+#if FW_VERSION >= 150
+    u8 pad0[0x54];
+#else
     u8 pad0[0x50];
+#endif
     Cb18454 cb[8];
     void *ud[8];
     s32 Invoke(s32 idx, s32 arg2);
@@ -1302,9 +1352,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018C14);
 
 #if FW_VERSION < 201
 struct Names19200 {
+#if FW_VERSION >= 150
+    u8 pad0[0x20];
+    s32 w1C, w20, w24, w28, w2C;
+    u8 pad30[0x38];
+#else
     u8 pad0[0x1C];
     s32 w1C, w20, w24, w28, w2C;
     u8 pad30[0x3C];
+#endif
     s32 w6C, w70, w74;
     u8 pad78[0xC];
     s32 w84, w88, w8C;
@@ -1418,6 +1474,11 @@ extern "C" s32 func_00019494(s32, VidPsjsHolder *);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION >= 150
+#define VOFF_19200_B4 0xB8
+#else
+#define VOFF_19200_B4 0xB4
+#endif
 void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
     Obj19200 *self = this;
     Names19200 *n = self->names;
@@ -1426,25 +1487,25 @@ void Obj19200::SetProp(const s32 *name, const PSJSValue *val) {
         self->v30.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, (void *)func_0001939C, self);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 2, (void *)func_0001939C, self);
         } else {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 2, 0, 0);
         }
     } else if (id == n->w70) {
         self->v34.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, (void *)func_0001939C, self);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 1, (void *)func_0001939C, self);
         } else {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 1, 0, 0);
         }
     } else if (id == n->w74) {
         self->v38.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, (void *)func_0001939C, self);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 0, (void *)func_0001939C, self);
         } else {
-            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
+            ((s32 (*)(void *, s32, void *, void *))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 0, 0, 0);
         }
     } else if (id == n->w84) {
         self->v3C.Assign(*(const PSJSContext *)(*(u8 **)((u8 *)self + 0x1C) + 0xE8), val->impl);
@@ -1482,13 +1543,13 @@ void Obj19200::DelProp(const s32 *name) {
     s32 id = *name;
     if (id == n->w6C) {
         self->v30 = PSJSValueImpl::NewFromPool(*self->ctx);
-        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 2, 0, 0);
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 2, 0, 0);
     } else if (id == n->w70) {
         self->v34 = PSJSValueImpl::NewFromPool(*self->ctx);
-        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 1, 0, 0);
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 1, 0, 0);
     } else if (id == n->w74) {
         self->v38 = PSJSValueImpl::NewFromPool(*self->ctx);
-        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[0xB4 / 4])(self->p2C, 0, 0, 0);
+        ((s32 (*)(void *, s32, s32, s32))(*(void ***)self->p2C)[VOFF_19200_B4 / 4])(self->p2C, 0, 0, 0);
     } else if (id == n->w84) {
         self->v3C = PSJSValueImpl::NewFromPool(*self->ctx);
         func_0001830C(self->p28, 4, 0, 0);
@@ -1518,11 +1579,59 @@ extern "C" void func_00019584(char *, s32, s32, u8);
 extern "C" void func_000196A4(struct Obj196A4 *obj, s32, s32, u8);
 extern "C" void func_000197BC(char *, s32, s32, u8);
 
+#if FW_VERSION >= 150
+struct VidPsjsView { u8 pad0[0xF4]; PSJSExec exec; };
+#else
 struct VidPsjsView { u8 pad0[0xF0]; PSJSExec exec; };
+#endif
 struct VidPsjsHolder { u8 pad0[0x1C]; VidPsjsView *p1C; u8 pad20[0xC]; DevInfoDev *p2C; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000183E0);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018454);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A7E8);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A868);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A8D0);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A938);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A9A0);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018908);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018A64);
+
+s32 func_00018BC0(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_00042D2C;
+}
+
+extern "C" int func_00018BD4(PSJSObject *arg0, const unsigned short *arg1) {
+    if (arg1 == (const unsigned short *) &D_00042D2C) {
+        return 1;
+    }
+    return arg0->IsSubClass(arg1);
+}
+
+s32 *func_00018C08(void) {
+    return &D_00042D2C;
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042D2C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018C14);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018EA8);
+
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019200);
+
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0001939C(s32 a0, VidPsjsHolder *a1, void *a2) {
     switch (a0) {
     case 0: {
@@ -1555,7 +1664,7 @@ extern "C" void func_000199FC(char *, s32, s32, u8);
 extern "C" void func_00019B1C(char *, s32, s32, u8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00019494(s32 a0, VidPsjsHolder *a1) {
     switch (a0) {
     case 4: {
@@ -1584,10 +1693,15 @@ struct NamesPSJS;
 extern "C" void func_0001A2E8(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
 extern "C" void func_0001A770(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
 extern "C" void func_0001ABF4(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+#if FW_VERSION >= 150
+#define PS_SELF_OFF 0x14
+#else
+#define PS_SELF_OFF 0x10
+#endif
 #define PS_EXEC_CB2(NAME, OFF, SUB, DEL) \
 extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
     if (flag) { \
-        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + 0x10)); \
+        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + PS_SELF_OFF)); \
         PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
         PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
         SUB((u8 *)p, ctx, *(struct NamesPSJS **)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
@@ -1608,7 +1722,7 @@ struct Obj196A4 {
     u8 pad0[0x18];
     PSJSContext *ctx;
     u8 pad1C[8];
-    struct { u8 pad[0x10]; PSJSValue val; } *p24;
+    struct { u8 pad[PS_SELF_OFF]; PSJSValue val; } *p24;
     u8 pad28[0xC];
     PSJSValue fn;
 };
@@ -1637,6 +1751,9 @@ PS_EXEC_CB2(func_000199FC, 0x40, func_0001ABF4, func_0001CB24)
 
 PS_EXEC_CB2(func_00019B1C, 0x44, func_0001ABF4, func_0001CB24)
 
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001AE4C(void *, void *);
 extern "C" void func_00019C3C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 
@@ -1700,102 +1817,6 @@ void func_00019DD4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019DD4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AC0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AE0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AF8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019EB0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A0B8);
-
-s32 func_00017F58(void) {
-    ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + (PAF_BASE_SIZE + 0xB8)))->PSJSExec::FinalizeExecSync();
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A1C4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A264);
-
-void func_0001801C(s32 arg0) {
-    func_00010608((paf::View *) arg0);
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A2BC);
-
-void func_000180A0(void) {
-
-}
-
-INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042B2C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000180A8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001830C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018398);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000183E0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018454);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A7E8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A868);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A8D0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A938);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A9A0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018908);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018A64);
-
-s32 func_00018BC0(s32 arg0, s32 arg1) {
-    return arg1 == (s32) &D_00042D2C;
-}
-
-extern "C" int func_00018BD4(PSJSObject *arg0, const unsigned short *arg1) {
-    if (arg1 == (const unsigned short *) &D_00042D2C) {
-        return 1;
-    }
-    return arg0->IsSubClass(arg1);
-}
-
-s32 *func_00018C08(void) {
-    return &D_00042D2C;
-}
-
-INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042D2C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018C14);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018EA8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019200);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001939C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019494);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019584);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000196A4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000197BC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000198DC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000199FC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019B1C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BD4C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BE28);

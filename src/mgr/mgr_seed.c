@@ -240,6 +240,9 @@ s32 sceMgrDecryptKc(s32 arg0, s32 arg1, s32 arg2) {
     return var_s2;
 }
 
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrEncryptKicv);
 
 s32 sceMgrDecryptKicv(s32 arg0, s32 arg1, s32 arg2) {
@@ -272,6 +275,8 @@ s32 sceMgrDecryptKicv(s32 arg0, s32 arg1, s32 arg2) {
     return var_s1;
 }
 #endif
+
+#if FW_VERSION >= 201
 
 #if FW_VERSION >= 151 && FW_VERSION < 340
 s32 sceMgrGenerateKb(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -3391,4 +3396,5 @@ s32 func_00008460(s32 arg0, s32 arg1, s32 start, s32 step) {
     }
     return 0x80504003;
 }
+#endif
 #endif

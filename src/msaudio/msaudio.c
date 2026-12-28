@@ -1015,6 +1015,30 @@ s32 sceMgr_driver_016A843B(s32 id, void *out, void *in);
 s32 sceMgrDecryptKcWithKse(s32 keyreg, void *buf);
 #endif
 
+#if FW_VERSION == 152
+static inline s32 k1CheckDyn(const void *p, u32 sz) {
+    if (k1IsUserMode() && (s32)((u32)p | sz | ((u32)p + sz)) < 0)
+        return (s32)0x80000023;
+    return 0;
+}
+
+static inline s32 k1CheckSta(const void *p, u32 sz) {
+    if (!k1IsUserMode())
+        return 0;
+    if ((s32)((u32)p | ((u32)p + sz)) < 0)
+        return (s32)0x80000023;
+    return 0;
+}
+
+static inline s32 k1CheckPtr(const void *p) {
+    if (!k1IsUserMode())
+        return 0;
+    if ((s32)p < 0)
+        return (s32)0x80000023;
+    return 0;
+}
+#endif
+
 #if FW_VERSION < 152
 s32 sceMSAudioInitTrack(s32 *outSlot, u8 *header, SceMSAudioEkb *ekb, void *mac) {
     u64 kseBuf;
@@ -1158,6 +1182,178 @@ cleanup_k0:
     if (ret == (s32)0x80508007 || ret == (s32)0x80508008) {
         D_00003088 = 1;
     }
+    return ret;
+}
+#elif FW_VERSION == 152
+s32 sceMSAudioInitTrack(s32 *outSlot, u8 *header, SceMSAudioEkb *ekb, void *mac) {
+    SceMSAudioEkb ekbCopy;
+    s32 slot;
+    u64 kseBuf;
+    u64 macBuf;
+    u32 oldK1;
+    s32 keyreg1 = -1;
+    s32 keyreg0 = -1;
+    s32 ret;
+    u32 ekbId;
+    u8 *p;
+    void *cmpPtr;
+
+    slot = -1;
+    oldK1 = shiftK1Noreorder();
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto cleanup_k0;
+    }
+    if (D_00003080.flags & 0x10) {
+        ret = (s32)0x80508014;
+        goto cleanup_k0;
+    }
+    if (outSlot == NULL || header == NULL) {
+        ret = (s32)0x8050800D;
+        goto cleanup_k0;
+    }
+    ret = k1CheckPtr(outSlot);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    ret = k1CheckSta(header, 0x50);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    ret = func_00001ACC(&slot);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    {
+        u8 *dst = D_00003080.slots[slot].unk10;
+        *(SceMSAudioTrackHdr *)dst = *(SceMSAudioTrackHdr *)header;
+        header = dst;
+    }
+    p = header + 4;
+    ekbId = p[3] + (p[2] << 8) + (p[1] << 16) + (header[4] << 24);
+    if (ekbId != 0) {
+        ret = func_000005C4(&ekbCopy, ekb);
+        if (ret < 0) {
+            goto cleanup_k0;
+        }
+        if (ekbCopy.ekb == NULL || ekbCopy.size == 0) {
+            ret = (s32)0x8050800D;
+            goto cleanup_k0;
+        }
+    }
+    if ((header[0x2D] & 0x3F) >= 2) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    if ((s8)header[0x2D] < 0) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    if (header[0x2D] & 0x40) {
+        ret = (s32)0x80508010;
+        goto cleanup_k0;
+    }
+    keyreg1 = sceMgrAllocKeyReg(1);
+    if (keyreg1 < 0) {
+        ret = func_00000000(keyreg1);
+        goto cleanup_k0;
+    }
+    if (ekbId == 0) {
+        if ((D_00003080.flags >> 2) & 1) {
+            ret = (s32)0x80508010;
+            goto cleanup_k0;
+        }
+        ret = sceMgr_driver_016A843B(D_00003080.slots[0].id, &kseBuf, header + 8);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptKcWithKse(keyreg1, &kseBuf);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+    } else {
+        keyreg0 = sceMgrAllocKeyReg(0);
+        if (keyreg0 < 0) {
+            ret = func_00000000(keyreg0);
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptEKB(keyreg0, ekbCopy.ekb, ekbCopy.size);
+        if (ret < 0) {
+            if (ret == (s32)0x80501004 || ret == (s32)0x80501002) {
+                ret = (s32)0x80508013;
+            } else {
+                ret = func_00000000(ret);
+            }
+            goto cleanup_k0;
+        }
+        ret = sceMgrDecryptKc(keyreg1, (s32)(header + 0x10), keyreg0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        ret = sceMgrFreeKeyReg(keyreg0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        keyreg0 = -1;
+    }
+    ret = func_00001820(header, keyreg1, &macBuf);
+    if (ret < 0) {
+        goto cleanup_k0;
+    }
+    if (!((D_00003080.flags >> 2) & 1)) {
+        s32 idx = header[0x2F] + (header[0x2E] << 8);
+        mac = D_000031B8;
+        ret = sceMgrMSReadSeqPage(D_00003080.slots[0].id, mac, D_00003080.unk12C != 0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+            goto cleanup_k0;
+        }
+        if (memcmp(&macBuf, header + 0x18, 8) != 0) {
+            ret = (s32)0x80508006;
+            goto cleanup_k0;
+        }
+        cmpPtr = (u8 *)(idx * 8);
+        cmpPtr += (u32)(D_000031B8 + 0x20);
+    } else {
+        if (mac == NULL) {
+            ret = (s32)0x8050800D;
+            goto cleanup_k0;
+        }
+        ret = k1CheckPtr(mac);
+        if (ret < 0) {
+            goto cleanup_k0;
+        }
+        cmpPtr = mac;
+    }
+    if (memcmp(&macBuf, cmpPtr, 8) != 0) {
+        ret = (s32)0x80508006;
+        goto cleanup_k0;
+    }
+    D_00003080.slots[slot].keyreg = keyreg1;
+    ret = 0;
+cleanup_k0:
+    if (keyreg0 >= 0) {
+        sceMgrFreeKeyReg(keyreg0);
+    }
+    if (ret < 0) {
+        if (keyreg1 >= 0) {
+            sceMgrFreeKeyReg(keyreg1);
+        }
+        if (slot >= 0) {
+            func_00001B78(slot);
+        }
+    } else {
+        *outSlot = slot;
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008) {
+        D_00003080.state = 1;
+    }
+    setK1(oldK1);
     return ret;
 }
 #else
@@ -1331,6 +1527,95 @@ unlock_sema:
         ret = len;
     return ret;
 }
+#elif FW_VERSION == 152
+s32 sceMSAudioDecryptFringe(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5) {
+    extern u32 D_00003050[2];
+    u8 mediaId[16];
+    union {
+        u64 align;
+        u32 w[2];
+    } tmp;
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    s32 keyreg;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto unlock_sema;
+    }
+    if ((slot < 0) | (a1 == NULL) || (a2 == NULL) | (len <= 0)) {
+        ret = (s32)0x8050800D;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)((u32)a1 | (u32)len | ((u32)a1 + (u32)len)) < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)((u32)a2 | (u32)len | ((u32)a2 + (u32)len)) < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)a4 < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    if (k1IsUserMode() && (s32)a5 < 0) {
+        ret = (s32)0x80000023;
+        goto unlock_sema;
+    }
+    ret = func_000003A4(&D_00003080.slots[0]);
+    if (ret < 0)
+        goto unlock_sema;
+    keyreg = sceMgrAllocKeyReg(2);
+    if (keyreg < 0) {
+        ret = (s32)0x80508001;
+        goto free_key;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrMSGetMediaID(D_00003080.slots[0].id, mediaId);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    tmp.w[0] = D_00003050[0];
+    tmp.w[1] = D_00003050[1];
+    ret = sceMgrGenerateKb(keyreg, a5, tmp.w, D_00003080.slots[slot].keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    ret = sceMgrDecryptWithKbCBC(a1, a2, a4, len, keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto free_key;
+    }
+    sceKernelPowerUnlock(0);
+free_key:
+    if (keyreg >= 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0)
+                ret = func_00000000(r);
+        }
+    }
+unlock_sema:
+    func_00000424(&D_00003080.slots[0].unk0);
+    if (ret >= 0)
+        ret = len;
+    setK1(oldK1);
+    return ret;
+}
+
+s32 sceMSAudioEndFringe(void) {
+    u32 temp_v0;
+
+    temp_v0 = shiftK1();
+    setK1(temp_v0);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptFringe);
 
@@ -1407,6 +1692,80 @@ cleanup:
     if (ret >= 0) {
         ret = len;
     }
+    return ret;
+}
+#elif FW_VERSION == 152
+s32 sceMSAudioDecryptTrack(s32 slot, void *a1, void *a2, s32 len, void *a4, void *a5, void *a6) {
+    u8 mediaId[16];
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    s32 keyreg = -1;
+    s32 locked = 0;
+
+    if (D_00003080.state < 3) {
+        ret = (s32)0x80508005;
+        goto cleanup;
+    }
+    if ((slot < 0) | (a1 == NULL) || (a2 == NULL) | (len <= 0) || (a5 == NULL) | (a4 == NULL)) {
+        ret = (s32)0x8050800D;
+        goto cleanup;
+    }
+    if ((ret = k1CheckDyn(a1, len)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckDyn(a2, len)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a4)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a5)) != 0)
+        goto cleanup;
+    if ((ret = k1CheckPtr(a6)) != 0)
+        goto cleanup;
+    ret = func_000003A4(&D_00003080.slots[0].unk0);
+    if (ret < 0) {
+        goto cleanup;
+    }
+    locked = 1;
+    keyreg = sceMgrAllocKeyReg(2);
+    if (keyreg < 0) {
+        ret = func_00000000(keyreg);
+        goto cleanup;
+    }
+    sceKernelPowerLock(0);
+    ret = sceMgrMSGetMediaID(D_00003080.slots[0].id, mediaId);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrGenerateKb(keyreg, a5, a6, D_00003080.slots[slot].keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    ret = sceMgrDecryptWithKbCBC(a1, a2, a4, len, keyreg);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        ret = func_00000000(ret);
+        goto cleanup;
+    }
+    sceKernelPowerUnlock(0);
+cleanup:
+    if (keyreg > 0) {
+        s32 r = sceMgrFreeKeyReg(keyreg);
+        if (r < 0) {
+            if (ret >= 0) {
+                ret = func_00000000(r);
+            }
+        }
+    }
+    if (locked > 0) {
+        func_00000424(&D_00003080.slots[0].unk0);
+    }
+    if (ret >= 0) {
+        ret = len;
+    }
+    setK1(oldK1);
     return ret;
 }
 #else
@@ -1493,6 +1852,47 @@ s32 sceMSAudioReadMACList(void *out)
         D_00003080.state = 1;
     return ret;
 }
+#elif FW_VERSION == 152
+s32 sceMSAudioReadMACList(void *out)
+{
+    extern u8 D_000031B8[];
+    u32 oldK1 = shiftK1Noreorder();
+    MsaudioState *st = &D_00003080;
+    s32 ret;
+
+    if (st->state < 3) {
+        ret = 0x80508005;
+        goto end;
+    }
+    if ((st->flags >> 2) & 1) {
+        ret = 0x80508011;
+        goto end;
+    }
+    if (out == NULL) {
+        ret = 0x8050800D;
+        goto end;
+    }
+    ret = k1CheckSta(out, 0xC80);
+    if (ret < 0)
+        goto end;
+    {
+        /* extra locals: reproduces the original register allocation */
+        s32 flag = D_00003080.unk12C != 0;
+        ret = sceMgrMSReadSeqPage(D_00003080.slots[0].id, D_000031B8, flag);
+    }
+    if (ret < 0) {
+        ret = func_00000000(ret);
+    } else {
+        void *dst = out;
+        *(MsaudioMacList *)dst = *(MsaudioMacList *)(D_000031B8 + 0x28);
+        ret = 0;
+    }
+end:
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    setK1(oldK1);
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioReadMACList);
 #endif
@@ -1517,37 +1917,12 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00003F10);
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudio_driver_2685C036);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioClearMACEntry);
 #endif
 
-#if FW_VERSION == 151
-s32 sceMSAudioCalculateICVn(void)
-{
-    s32 ret = 0x80508004;
 
-    if (D_00003080.state >= 3) {
-        ret = -((D_00003080.flags >> 2) & 1) & -10;
-        ret = 0x80508011 + ret;
-    }
-    return ret;
-}
-#endif
 
-#if FW_VERSION == 152
-s32 sceMSAudioCalculateICVn(void) {
-    u32 oldK1 = shiftK1();
-    s32 ret = 0x80508004;
-
-    if (D_00003080.state >= 3) {
-        ret = 0x80508011;
-        if ((D_00003080.flags >> 2) & 1)
-            ret = 0x80508007;
-    }
-    setK1(oldK1);
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 s32 sceMSAudioCalculateICVn(void) {
@@ -1559,195 +1934,24 @@ s32 sceMSAudioCalculateICVn(void) {
 }
 #endif
 
-#if FW_VERSION == 151
-s32 sceMSAudioUpdateIBD(void)
-{
-    MsaudioState *st = &D_00003080;
-    s32 ret;
 
-    if (st->state < 3)
-        ret = 0x80508004;
-    else if (((st->flags >> 2) & 1) == 0)
-        ret = 0x80508011;
-    else
-        ret = 0x80508007;
-    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
-        D_00003080.state = 1;
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 sceMSAudioUpdateIBD(void) {
-    u32 oldK1 = shiftK1();
-    MsaudioState *st = &D_00003080;
-    s32 ret;
-
-    if (st->state < 3)
-        ret = 0x80508004;
-    else if (((st->flags >> 2) & 1) == 0)
-        ret = 0x80508011;
-    else
-        ret = 0x80508007;
-    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
-        D_00003080.state = 1;
-    setK1(oldK1);
-    return ret;
-}
-#elif FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioUpdateIBD);
 #endif
 
-#if FW_VERSION == 151
-s32 sceMSAudioGetInitialEKB(void *a, void *b)
-{
-    if (a == NULL || b == NULL)
-        return 0x8050800D;
-    return sceMgrGetInitialEKB(a, b);
-}
-#endif
 
-#if FW_VERSION == 152
-s32 sceMSAudioGetInitialEKB(void *a, u32 b) {
-    u32 oldK1 = shiftK1Noreorder();
-    s32 ret;
-
-    if (a == NULL || b == 0) {
-        ret = 0x8050800D;
-    } else if (k1IsUserMode() && (s32)((u32)a | b | ((u32)a + b)) < 0) {
-        ret = 0x80000023;
-    } else {
-        ret = sceMgrGetInitialEKB(a, (void *)b);
-    }
-    setK1(oldK1);
-    return ret;
-}
-#elif FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152
-extern u32 D_00008060;
-#endif
 
-#if FW_VERSION == 151
-extern u8 D_000031B8[];
-s32 func_00005780(s32, u8 *, u8 *, void *);
 
-s32 sceMSAudioFormatICV(void)
-{
-    MsaudioState *st = &D_00003080;
-    s32 ret;
-
-    if (st->state < 2)
-        ret = 0x80508004;
-    else if ((st->flags >> 1) & 1)
-        ret = 0x8050800A;
-    else if (st->flags & 1)
-        ret = 0x8050800B;
-    else if ((st->flags >> 2) & 1)
-        ret = 0x80508007;
-    else {
-        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
-        if (ret < 0) {
-            ret = func_00000000(ret);
-        } else {
-            st->state = 3;
-            ret = 0;
-        }
-    }
-    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
-        D_00003088 = 1;
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 sceMSAudioFormatICV(void) {
-    u32 oldK1 = shiftK1Noreorder();
-    MsaudioState *st = &D_00003080;
-    s32 ret;
-
-    if (st->state < 2)
-        ret = 0x80508004;
-    else if ((st->flags >> 1) & 1)
-        ret = 0x8050800A;
-    else if (st->flags & 1)
-        ret = 0x8050800B;
-    else if ((st->flags >> 2) & 1)
-        ret = 0x80508007;
-    else {
-        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
-        if (ret < 0) {
-            ret = func_00000000(ret);
-        } else {
-            st->state = 3;
-            ret = 0;
-        }
-    }
-    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
-        D_00003488 = 1;
-    setK1(oldK1);
-    return ret;
-}
-#elif FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
 #endif
 
-#if FW_VERSION == 151
-s32 sceMSAudioGetICVInfo(u32 *out) {
-    MsaudioState *st = &D_00003080;
-    u8 *base;
-    u8 *p;
 
-    if (st->state < 2) {
-        return 0x80508004;
-    }
-    if (out == NULL) {
-        return 0x8050800D;
-    }
-    if ((st->flags >> 2) & 1) {
-        return 0x80508007;
-    }
-    base = D_000041B8;
-    p = base + 4;
-    *out = p[3] + (p[2] << 8) + (p[1] << 16) + (base[4] << 24);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 sceMSAudioGetICVInfo(u32 *out) {
-    u32 oldK1 = shiftK1();
-    u8 *base;
-    u8 *p;
-    s32 ret;
-
-    if (D_00003080.state < 2) {
-        ret = 0x80508004;
-        goto out;
-    }
-    if (out == NULL) {
-        ret = 0x8050800D;
-        goto out;
-    }
-    if (k1IsUserMode() && (s32)out < 0) {
-        ret = 0x80000023;
-        goto out;
-    }
-    ret = 0;
-    if ((D_00003080.flags >> 2) & 1) {
-        ret = 0x80508007;
-        goto out;
-    }
-    base = D_000041B8;
-    p = base + 4;
-    *out = p[3] + (p[2] << 8) + (p[1] << 16) + (base[4] << 24);
-out:
-    setK1(oldK1);
-    return ret;
-}
-#elif FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetICVInfo);
 #endif
 
@@ -1863,7 +2067,7 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00005594);
 INCLUDE_ASM("nonmatchings/msaudio", func_000055E8);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 func_0000570C(u32 buf) {
     s32 ret = 0;
     s32 i;
@@ -1891,217 +2095,17 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
-    u32 mac[2];
-    u32 flags = 0;
-#if FW_VERSION != 100
-    u32 seqNum = 0;
-#endif
-    s32 ret;
-
-    ret = sceMgrMSReadSeqPage(a0, seq, 0);
-    if (ret < 0) {
-        if (ret == (s32)0x80505008) {
-            flags = 3;
-        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-            ret = sceMgrMSReadSeqPage(a0, seq, 1);
-            if (ret >= 0) {
-                flags = 1;
-            } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-                flags = 3;
-            } else {
-                goto done;
-            }
-        } else {
-            return ret;
-        }
-    }
-
-    ret = sceMgrMSReadPoolPage(a0, pool, 0);
-    if (ret < 0) {
-        if (ret == (s32)0x80505008) {
-            flags |= 0xC;
-        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-            ret = sceMgrMSReadPoolPage(a0, pool, 1);
-            flags |= 4;
-            if (ret < 0) {
-                if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-                    flags |= 8;
-                } else {
-                    goto done;
-                }
-            }
-        } else {
-            return ret;
-        }
-    }
-
-    if (flags & 2) {
-        memset(seq, 0, 0x1000);
-        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
-        if (ret < 0) {
-            return ret;
-        }
-    } else {
-#if FW_VERSION == 100
-        *(u32 *)(seq + 0xFFC) = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC)) + 1);
-#else
-        seqNum = *(u32 *)(seq + 0xFFC);
-        seqNum = __builtin_allegrex_wsbw(seqNum);
-        seqNum++;
-        seqNum = __builtin_allegrex_wsbw(seqNum);
-        *(u32 *)(seq + 0xFFC) = seqNum;
-#endif
-        memset(seq + 0x20, 0, 0xFD8);
-    }
-
-    if (flags & 8) {
-        memset(pool, 0, 0x200);
-    } else {
-        memset(pool, 0, 0x20);
-    }
-#if FW_VERSION != 100
-    *(u32 *)pool = seqNum;
-#endif
-
-    ret = func_00005A98(a0, (s32)mac, seq, (s32)a3, 1);
-    if (ret < 0) {
-        goto done;
-    }
-
-    sceKernelPowerLock(0);
-#if FW_VERSION == 100
-    ret = sceMgrMSInvalidateICV(a0);
-#else
-    ret = sceMgrMSInvalidateICV(a0, 1);
-#endif
-    if (ret < 0) {
-        switch (ret) {
-        case (s32)0x80504003:
-        case (s32)0x80505003:
-        case (s32)0x80505008:
-            break;
-        default:
-            goto unlock_err;
-        }
-    }
-
-    ret = sceMgrMSWriteSeqPage(a0, seq);
-    if (ret < 0) {
-        goto unlock_err;
-    }
-
-    ret = sceMgrMSWriteICV(a0, mac, 1);
-    if (ret < 0) {
-        if (ret != (s32)0x80505003) {
-            goto unlock_err;
-        }
-        flags |= 0x10;
-    }
-
-    ret = sceMgrMSWritePoolPage(a0, pool);
-    if (ret >= 0) {
-        goto ok;
-    }
-    if ((flags & 0x10) == 0) {
-        if (ret != (s32)0x80504000 && ret != (s32)0x80505003) {
-            goto unlock_err;
-        }
-        goto ok;
-    }
-
-unlock_err:
-    sceKernelPowerUnlock(0);
-    return ret;
-
-ok:
-    sceKernelPowerUnlock(0);
-    ret = 0;
-done:
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00005780);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
-    u64 kc;
-    u64 iv;
-    s32 k1, k2;
-    s32 ret;
-
-    k1 = sceMgrAllocKeyReg(1);
-    if (k1 < 0) {
-        ret = k1;
-        goto free_k1;
-    }
-    k2 = sceMgrAllocKeyReg(2);
-    if (k2 < 0) {
-        ret = k2;
-        goto free_k2;
-    }
-    ((u32 *)&iv)[0] = 0;
-    ((u32 *)&iv)[1] = 0;
-    if (a4 != 0) {
-        ret = sceMgrRandom(buf, a3);
-        if (ret < 0) {
-            goto free_k2;
-        }
-    }
-    if (sceMgr_driver_016A843B(a0, &kc, buf) < 0) {
-        ret = k1;
-        goto free_k2;
-    }
-    sceKernelPowerLock(0);
-    ret = sceMgrDecryptKcWithKse(k1, &kc);
-    if (ret < 0) {
-        goto unlock;
-    }
-    ret = sceMgrGenerateKb(k2, &iv, &iv, k1);
-    if (ret < 0) {
-        goto unlock;
-    }
-    ret = sceMgrGenerateMACWithKbCBC(a1, buf + 0x20, &iv, 0xFE0, k2);
-    if (ret >= 0) {
-        goto ok;
-    }
-unlock:
-    sceKernelPowerUnlock(0);
-    goto free_k2;
-ok:
-    sceKernelPowerUnlock(0);
-    ret = 0;
-free_k2:
-    if (k2 >= 0) {
-        s32 r = sceMgrFreeKeyReg(k2);
-        if (r < 0) {
-            if (ret >= 0) {
-                ret = r;
-            }
-        }
-    }
-free_k1:
-    if (k1 >= 0) {
-        s32 r = sceMgrFreeKeyReg(k1);
-        if (r < 0) {
-            if (ret >= 0) {
-                ret = r;
-            }
-        }
-    }
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00005A98);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
 {
     s32 failed;
@@ -2143,262 +2147,22 @@ out:
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152
-s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
-    u32 mac[2];
-    s32 flag = 0;
-    s32 ret;
-
-    D_00008060 = -1;
-    ret = sceMgrMSReadSeqPage(a0, buf, 0);
-    if (ret == (s32)0x80505008) {
-        ret = 5;
-        goto done;
-    }
-    if (ret >= 0) {
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
-        if (ret < 0) {
-            goto done;
-        }
-        ret = sceMgrMSCheckICV(a0, mac);
-        if (ret > (s32)0x80505007) {
-            return ret;
-        }
-        if (ret >= (s32)0x80505006) {
-            ret = 1;
-            goto done;
-        }
-        if (ret != (s32)0x80503003) {
-            goto done;
-        }
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
-    } else {
-        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-            flag = 1;
-        } else {
-            goto done;
-        }
-    }
-    ret = sceMgrMSReadSeqPage(a0, buf, 1);
-    if (ret >= 0) {
-        if (flag == 1) {
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
-        }
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
-        if (ret < 0) {
-            goto done;
-        }
-        ret = sceMgrMSWriteICV(a0, mac, 0);
-        if (ret < 0) {
-            if (ret == (s32)0x80505006 || ret == (s32)0x80505007 || ret == (s32)0x80505003) {
-                ret = 1;
-            }
-            goto done;
-        }
-        ret = sceMgrMSCompareICV(a0);
-        if (ret == (s32)0x80503003) {
-            ret = 1;
-        } else if (ret >= 0) {
-            ret = 2;
-        }
-    } else {
-        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-            ret = 1;
-        }
-    }
-done:
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00005D30);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152
-s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
-    u8 mediaId[16];
-    u64 mac;
-    s32 flag;
-    s32 ret;
-
-    ret = sceMgrMSReadSeqPage(a0, seq, 0);
-    if (ret >= 0) {
-        flag = 0;
-        ret = sceMgrMSReadPoolPage(a0, pool, 0);
-        if (ret >= 0) {
-            if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-                if (memcmp(seq + 0xFFC, pool, 4) != 0) {
-                    ret = 0x80503003;
-                    goto done;
-                }
-                ret = func_00005C18((s32)&mac, seq, pool, a3, a4, 0);
-                if (ret < 0) {
-                    goto done;
-                }
-                ret = sceMgrMSGetMediaID(a0, mediaId);
-                if (ret < 0) {
-                    goto done;
-                }
-                if (memcmp(pool + 0x18, &mac, 8) == 0) {
-                    ret = 0;
-                    goto done;
-                }
-            } else {
-                if (func_0000570C(seq) == 0) {
-                    ret = 0;
-                    goto done;
-                }
-            }
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
-        } else {
-            if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-                D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
-            } else {
-                goto done;
-            }
-        }
-    } else {
-        if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-            flag = 1;
-        } else {
-            goto done;
-        }
-    }
-
-    ret = sceMgrMSReadSeqPage(a0, seq, 1);
-    if (ret < 0) {
-        goto err1;
-    }
-    if (flag == 1) {
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
-    }
-    ret = sceMgrMSReadPoolPage(a0, pool, 1);
-    if (ret < 0) {
-        goto err1;
-    }
-    if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-        if (memcmp(seq + 0xFFC, pool, 4) != 0) {
-            ret = 0x80503003;
-            goto done;
-        }
-        ret = func_00005C18((s32)&mac, seq, pool, a3, a4, 0);
-        if (ret < 0) {
-            goto done;
-        }
-        ret = sceMgrMSGetMediaID(a0, mediaId);
-        if (ret < 0) {
-            goto done;
-        }
-        if (memcmp(pool + 0x18, &mac, 8) == 0) {
-            ret = 4;
-            goto done;
-        }
-    } else {
-        if (func_0000570C(seq) == 0) {
-            ret = 4;
-            goto done;
-        }
-    }
-    goto err_3003;
-
-err1:
-    if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-        goto err_3003;
-    }
-    goto done;
-err_3003:
-    ret = 0x80503003;
-done:
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00005F4C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
-{
-    extern u32 D_00008060;
-    u32 mac[4];
-    s32 ret;
-#if FW_VERSION != 100
-    s32 flag = 0;
-#endif
-    u32 v;
-
-    ret = sceMgrMSReadSeqPage(id, buf, 1);
-    if (ret < 0)
-        goto end;
-    ret = 0x80503003;
-    if (D_00008060 == -1)
-        goto end;
-    v = __builtin_allegrex_wsbw(D_00008060 + 1);
-    D_00008060 = v;
-    *(u32 *)(buf + 0xFFC) = v;
-    ret = func_00005A98(id, (s32)mac, buf, a3, 1);
-    if (ret < 0)
-        goto end;
-    sceKernelPowerLock(0);
-#if FW_VERSION == 100
-    ret = sceMgrMSInvalidateICV(id);
-    if (ret < 0) {
-        sceKernelPowerUnlock(0);
-        if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
-            ret = 0;
-        goto end;
-    }
-    ret = sceMgrMSWriteSeqPage(id, buf);
-    if (ret >= 0) {
-        ret = sceMgrMSWriteICV(id, mac, 1);
-        if (ret < 0) {
-            if (ret != (s32)0x80505003)
-                goto unlock;
-        }
-        ret = func_0000637C(id, buf, a2, a3, a4, a5);
-    }
-unlock:
-    sceKernelPowerUnlock(0);
-#else
-    ret = sceMgrMSInvalidateICV(id, 1);
-    if (ret < 0) {
-        if (ret != (s32)0x80505003) {
-            sceKernelPowerUnlock(0);
-            if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
-                ret = 0;
-            goto end;
-        }
-    }
-    ret = sceMgrMSWriteSeqPage(id, buf);
-    if (ret < 0) {
-        sceKernelPowerUnlock(0);
-        return ret;
-    }
-    ret = sceMgrMSWriteICV(id, mac, 1);
-    if (ret < 0) {
-        if (ret != (s32)0x80505003) {
-            sceKernelPowerUnlock(0);
-            return ret;
-        }
-        flag = 0x10;
-    }
-    ret = func_0000637C(id, buf, a2, a3, a4, a5);
-    sceKernelPowerUnlock(0);
-    if (flag == 0)
-        ret = 0;
-#endif
-end:
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_000061E4);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 tmp[2];
@@ -2425,46 +2189,6 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/msaudio", D_00003050);
-
-s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 ret = func_00005D30(a0, a1, a3);
-
-    if (ret == 1) {
-        if (a4 < 0 || a5 == 0) {
-            ret = 0x80503003;
-        } else {
-            ret = func_00005F4C(a0, a1, a2, a3, a4);
-        }
-    }
-    if ((u32)ret >= 6) {
-        goto done;
-    }
-    switch (ret) {
-    case 0:
-        ret = 0;
-        break;
-    case 1:
-        break;
-    case 2:
-    case 4:
-        ret = func_000061E4(a0, a1, a2, a3, a4, a5);
-        if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
-            ret = 1;
-        }
-        break;
-    case 5:
-        ret = func_00005780(a0, a1, a2, a3);
-        break;
-    case 3:
-        ret = 0x80503003;
-        break;
-    }
-done:
-    return ret;
-}
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00006414);

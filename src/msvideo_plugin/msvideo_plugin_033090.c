@@ -8,13 +8,48 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
+s32 MsvQueOwner_32F68::Post_00033090() {
+    CMsg msg;
+
+    if (enabled == 0) {
+        return -1;
+    }
+    msg.type = 4;
+    que.Push(&msg);
+    return 0;
+}
+
+// symbol: func_000330CC
+
+s32 MsvQueOwner_32F68::Post_000330CC(s32 a1, s32 a2) {
+    CMsg msg;
+
+    if (enabled == 0) {
+        return -1;
+    }
+    msg.type = 8;
+    msg.arg0 = a1;
+    msg.arg1 = a2;
+    que.Push(&msg);
+    return 0;
+}
+
+s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
+    CMsg msg;
+    register s32 r __asm__("$6") = -1; /* stand-in */
+
+    if (__builtin_expect(enabled != 0, 1)) {
+        msg.type = 7;
+        msg.arg0 = a1;
+        que.Push(&msg);
+        r = 0;
+    }
+    return r;
+}
+#endif
+
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
-
 s32 func_0002B7E4(VideoStateObj *arg0) {
     func_000296D0(arg0->unk98);
     return 0;
@@ -77,12 +112,6 @@ s32 func_0002BC78(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
-
 s32 func_0002B7E4(VideoStateObj *arg0) {
     func_000296D0(arg0->unk98);
     return 0;
@@ -205,45 +234,6 @@ s32 func_0002B100(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 MsvQueOwner_32F68::Post_00033090() {
-    CMsg msg;
-
-    if (enabled == 0) {
-        return -1;
-    }
-    msg.type = 4;
-    que.Push(&msg);
-    return 0;
-}
-
-// symbol: func_000330CC
-
-s32 MsvQueOwner_32F68::Post_000330CC(s32 a1, s32 a2) {
-    CMsg msg;
-
-    if (enabled == 0) {
-        return -1;
-    }
-    msg.type = 8;
-    msg.arg0 = a1;
-    msg.arg1 = a2;
-    que.Push(&msg);
-    return 0;
-}
-
-s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
-    CMsg msg;
-    register s32 r __asm__("$6") = -1; /* stand-in */
-
-    if (__builtin_expect(enabled != 0, 1)) {
-        msg.type = 7;
-        msg.arg0 = a1;
-        que.Push(&msg);
-        r = 0;
-    }
-    return r;
-}
-
 #if FW_VERSION == 100
 s32 func_00028784(Class_00049058 *arg0) {
     func_000296D0((Obj2A8E4 *) arg0->reader);

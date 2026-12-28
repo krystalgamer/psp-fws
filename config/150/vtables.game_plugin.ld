@@ -21,3 +21,4 @@ _ZTV11PageManager = 0;
 GameSetBackString8 = _ZN3vsh30SetButtonNavigationString_BackEPKw;
 _ZN3paf12MiconPointeeD1Ev = _Z15MiconPointee_D1PN3paf12MiconPointeeE;
 _ZN3paf12MiconPointeeD0Ev = _Z15MiconPointee_D0PN3paf12MiconPointeeE;
+func_000081A4 = _ZN14Class_000121588ShutdownEv;

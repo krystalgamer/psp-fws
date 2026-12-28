@@ -3,7 +3,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceMgrGenerateKse(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_s3;
@@ -556,6 +556,9 @@ s32 sceMgrMSReset(void) {
 }
 
 void func_00005F7C(void) {
+#if FW_VERSION >= 152
+    func_00007644(g_mgrMsCtrl.fd);
+#endif
     func_00005B88();
     if (g_mgrMsCtrl.sema > 0) {
         sceKernelDeleteSema(g_mgrMsCtrl.sema);

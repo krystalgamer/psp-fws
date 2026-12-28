@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -mulsw */
+/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -20,8 +20,47 @@ static inline s32 powerK1PtrOk(const void *p) {
    address kept in a register); its initialisation stores plainly. */
 #define g_PowerSwitchV (*(volatile ScePowerSwitch *)&g_PowerSwitch)
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 103
+void func_00000590(s32);
+void func_000005D4(s32);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/power", scePowerInit);
+#elif FW_VERSION == 102 || FW_VERSION == 103
+s32 scePowerInit(void) {
+    u8 buf[0x200];
+    u16 p0, p1;
+
+    _scePowerSwInit();
+    _scePowerBatteryInit();
+    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+        g_Power.isWlanSuppressChargingEnabled = 0;
+        g_Power.backlightMaximumWlanActive = 0;
+        p0 = 0xD8;
+        p1 = 0xD8;
+    } else {
+        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
+        g_Power.backlightMaximumWlanActive = buf[0x1E];
+#if FW_VERSION >= 103
+        g_Power.ledOffTiming = buf[0x1F];
+#endif
+        p0 = *(u16 *)&buf[0x1A];
+        p1 = *(u16 *)&buf[0x1C];
+    }
+    _scePowerBatterySetParam(p0, p1);
+    _scePowerFreqInit();
+    _scePowerIdleInit();
+#if FW_VERSION >= 103
+    sceSysconSetAcSupplyCallback(func_00000590, 0);
+    sceSysconSetLowBatteryCallback(func_000005D4, 0);
+#else
+    sceSysconSetAcSupplyCallback(_scePowerAcSupplyCallback, 0);
+    sceSysconSetLowBatteryCallback(_scePowerLowBatteryCallback, 0);
+#endif
+    sceKernelRegisterSysEventHandler(&g_PowerSysEv);
+    return 0;
+}
 #else
 s32 scePowerInit(void) {
     u8 buf[0x200];
@@ -177,6 +216,31 @@ void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
                 g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg |= oneOff;
             }
             sceKernelNotifyCallback(cbid, arg);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+}
+#elif FW_VERSION >= 102 && FW_VERSION <= 150
+void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
+{
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 state = g_Power.curPowerStateForCallbackArg;
+    s32 i;
+
+    state &= ~clear;
+    state |= set;
+    g_Power.curPowerStateForCallbackArg = state;
+    for (i = 0; i < 32; i++) {
+        SceUID cbid = g_Power.powerCallbackCBs[i].cbid;
+        if (cbid >= 0) {
+            s32 cnt = sceKernelGetCallbackCount(cbid);
+            if (cnt >= 0) {
+                if (cnt == 0) {
+                    g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg = 0;
+                }
+                g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg |= oneOff;
+                sceKernelNotifyCallback(cbid, state | g_Power.powerCallbackCBs[i].delayedCallbacksAccumulatedOneOffArg);
+            }
         }
     }
     sceKernelCpuResumeIntr(intr);
@@ -364,9 +428,23 @@ u8 scePowerGetLedOffTiming(void) {
     return g_Power.ledOffTiming;
 }
 
-INCLUDE_ASM("nonmatchings/power", func_00000590);
+void func_00000590(s32 arg0) {
+    if (arg0 != 0) {
+        _scePowerNotifyCallback(0, 0x1000, 0);
+    } else {
+        _scePowerNotifyCallback(0x1000, 0, 0);
+    }
+    scePowerBatteryUpdateInfo();
+}
 
-INCLUDE_ASM("nonmatchings/power", func_000005D4);
+void func_000005D4(s32 arg0) {
+    if (arg0 != 0) {
+        _scePowerNotifyCallback(0, 0x100, 0);
+    } else {
+        _scePowerNotifyCallback(0x100, 0, 0);
+    }
+    scePowerBatteryUpdateInfo();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1548,7 +1626,9 @@ s32 func_000016D8(u16 val) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
+
 void _scePowerResumePoint(ScePowerResumeInfo *arg) {
     s32 i;
     u8 *dst = (u8 *)&g_Resume.resumeInfo;

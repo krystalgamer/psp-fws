@@ -1457,9 +1457,37 @@ s32 _scePowerBatteryResume(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryResume);
+#if FW_VERSION >= 103 && FW_VERSION <= 152
+static inline void _batteryUpdateInfo(void) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x10000000);
+    sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x10000000);
+    sceKernelCpuResumeIntr(intr);
+}
 
+s32 _scePowerBatteryResume(void) {
+    s32 intr;
+    u32 flags;
+
+    intr = sceKernelCpuSuspendIntr();
+    flags = 0x20000000;
+    if (g_Battery.batteryForbidChargingNetCounter != 0) {
+        flags |= 0x100;
+    }
+    g_Battery.isBatteryPollingSuspended = 0;
+    g_Battery.unk24 = -1;
+    g_Battery.batteryAvailabilityStatus = 0;
+    sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200);
+    sceKernelSetEventFlag(g_Battery.batteryEventFlagId, flags);
+    _batteryUpdateInfo();
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#elif FW_VERSION >= 103 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryResume);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 scePowerBatteryUpdateInfo(void) {
     s32 temp_s1;
 
@@ -1615,7 +1643,21 @@ s32 scePower_driver_680860E3(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 330
+#if FW_VERSION >= 103 && FW_VERSION <= 152
+s32 scePowerBatteryForbidCharging(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (g_Battery.batteryForbidChargingNetCounter == 0) {
+        sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x100);
+        sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200);
+    }
+    g_Battery.batteryForbidChargingNetCounter++;
+    _batteryUpdateInfo();
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#elif FW_VERSION >= 103 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/power_freq", scePowerBatteryForbidCharging);
 #endif
 

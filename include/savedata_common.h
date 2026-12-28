@@ -172,6 +172,9 @@ typedef struct SuEntryTable {
     u8 ready;
     u8 pad06[2];
     s32 count;
+#if FW_VERSION >= 150
+    s32 unk0C;
+#endif
     u8 *entries;
     u8 *curEntry;
     void *unk14;
