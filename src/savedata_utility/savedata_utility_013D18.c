@@ -1309,7 +1309,7 @@ void func_0000E618(SdSaveParam *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E618);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
 void func_00015AAC(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000E794(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
@@ -1323,6 +1323,6 @@ void func_00015AAC(SdSaveEntry *arg0, char *b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00015AAC);
 #endif
