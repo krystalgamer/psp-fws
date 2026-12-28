@@ -8649,7 +8649,7 @@ s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1);
 #endif
 s32 func_000786E0(struct Unk_func_000786E0_0 *arg0, s32 arg1);
 s32 func_00078714(struct Unk_func_00078714_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00078748(s32, u8);
 #else
 M2C_UNK func_00078748(s32, s32);

@@ -67,7 +67,7 @@ segments:
       - [0x2B610, c, paf_02DD14]
       - [0x2BAE0, c, paf_02E200]
       - [0x2BC1C, c, paf_02E344]
-      - [0x2BD5C, asm, paf_151_after_paf_02E344]
+      - [0x2BD5C, c, paf_02E484]
       - [0x2C1DC, c, paf_02E9DC]
       - [0x2D264, c, paf_02CCB4]
       - [0x30AD8, asm, paf_151_after_paf_02CCB4]
