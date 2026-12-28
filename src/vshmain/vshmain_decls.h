@@ -1151,6 +1151,9 @@ typedef struct VmBarItem {
     VmItemLabel *labels;    /* 0xC: name table, ends with an empty name */
     s32 unk10;
     s32 unk14;
+#if FW_VERSION >= 102
+    u8 unk18_102;
+#endif
     u8 unk18;
     u8 unk19;
     char tex1A[0x18];

@@ -767,7 +767,7 @@ s32 func_00015A70(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00015B4C(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
     if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
@@ -781,13 +781,7 @@ s32 func_00015B4C(Unk_D_0003089C *m) {
     }
     return (*it)->unk19;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
     if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
         return 0;
@@ -804,24 +798,19 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
-#endif
-
 #if FW_VERSION < 201
 static inline s32 xmbar_item_count(paf::PhXmBar *bar, s32 col) {
     if (col >= 0 && col < bar->numColumns) return (*(paf::PhXmBar **)((u32)bar->columns + (col << 2)))->unk330;
     return -1;
 }
-#endif
-
-#if FW_VERSION == 100
 static inline void advance_it(VListIter &it, s32 n) {
     for (; n > 0; n--) {
         it.node = it.node->next;
     }
 }
+#endif
 
+#if FW_VERSION < 150
 extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (col < 0 || col >= m->xmbar->numColumns) return 0;
     if (idx < 0 || idx >= xmbar_item_count(m->xmbar, m->xmbar->curList)) return 0;
@@ -829,12 +818,8 @@ extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
     advance_it(it, idx);
     if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) return 0;
-    return ((u8 *)(*it))[0x18];
+    return (*it)->unk18;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
 #endif
 
 #if FW_VERSION == 100
@@ -1265,11 +1250,44 @@ s32 func_00015A70(Unk_D_0003089C *m) {
     return (*it)->labels != 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
+s32 func_00015B4C(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    }
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return (*it)->unk19;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
+s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
+    if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    s32 i = 0;
+    VListIter it = (*(VList *) ((char *) m->lists + ((col * 3) << 2))).begin();
+    for (; it != (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end() && i < n; i++) {
+        it++;
+    }
+    if (it == (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return (*it)->unk19;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
+extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
+    if (col < 0 || col >= m->xmbar->numColumns) return 0;
+    if (idx < 0 || idx >= xmbar_item_count(m->xmbar, m->xmbar->curList)) return 0;
+    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
+    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    advance_it(it, idx);
+    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) return 0;
+    return (*it)->unk18;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
 
