@@ -690,7 +690,6 @@ INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100 || FW_VERSION == 102
 s32 _scePowerOffThread(SceSize args, void *argp) {
     u32 outBits;
     u32 timeout;
@@ -742,14 +741,26 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
 #endif
         if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
             g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
+#if FW_VERSION >= 150
+            func_00000CF4(0);
+#else
             _scePowerSuspendOperation(0);
+#endif
         } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
             if (g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
+#if FW_VERSION >= 150
+                func_00000CF4(2);
+#else
                 _scePowerSuspendOperation(2);
+#endif
             } else {
+#if FW_VERSION >= 150
+                func_00000CF4(1);
+#else
                 _scePowerSuspendOperation(1);
+#endif
             }
             g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
             g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
@@ -762,17 +773,14 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
 #endif
         sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x20000);
         sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x40000);
-#if FW_VERSION >= 102
+#if FW_VERSION == 102
         g_PowerSwitchV.powerLockForUserShouldForceWait = 0;
-#else
+#elif FW_VERSION == 100
         g_PowerSwitch.powerLockForUserShouldForceWait = 0;
 #endif
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
