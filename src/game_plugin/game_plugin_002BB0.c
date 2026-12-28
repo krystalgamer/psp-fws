@@ -252,7 +252,7 @@ void func_000035AC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
 {
     s32 data = e->unkC;
@@ -261,7 +261,11 @@ void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
     if (!(u8) w->KillTimerCB(id + 0x10000000)) {
         func_00002A60(w, func_000029F0, (void *) data);
     } else {
+#if FW_VERSION == 100
         w->SetTimeout(data + 0x10000000, 500.0f, func_000026F0, 0);
+#else
+        w->SetTimeout(data + 0x10000000, 500.0f, func_00002434, 0);
+#endif
     }
 }
 #else
@@ -304,7 +308,16 @@ extern "C" void func_000038FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003988);
+extern "C" void func_00003988(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80) && D_000115B0.unk08 > 0 && func_00002B38() == 0 && D_00012A98 != 0) {
+        s32 f = D_00011674_v100->GetFocus();
+        D_000115B0.unk0C = f;
+        D_000116A4 = 0;
+        InputDevice_PspPad_Lock();
+        w->SetInterval(2, 100.0f, func_00002640, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
