@@ -132,7 +132,6 @@ void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 func_00027168(u8 *a) { u8 *p = a + 0x44; ((void (*)(u8 *))func_0002C600)(p); a[0x4C] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
 // symbol: func_000271B0
-
 s32 VidQueOwner_14::Post_000271B0() {
     CMsg msg;
 
@@ -155,7 +154,6 @@ s32 func_000271E8(VideoWorkerCtrl *arg0) {
 }
 
 // symbol: func_0002722C
-
 s32 VidQueOwner_14::Post_0002722C(s32 a1) {
     CMsg msg;
 
@@ -168,7 +166,6 @@ s32 VidQueOwner_14::Post_0002722C(s32 a1) {
 }
 
 // symbol: func_00027268
-
 s32 VidQueOwner_14::Post_00027268(s32 a1) {
     CMsg msg;
 
@@ -377,7 +374,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028FEC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029030);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000290B4);
+s32 VidQueOwner_14::Post_00028000(s32 a1) {
+    CMsg msg;
+
+    msg.type = 5;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
 
 s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
     arg0->unk44 = arg1;
@@ -461,7 +467,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029F00);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029F44);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029FD8);
+s32 VidQueOwner_14::Post_00028F68(s32 a1) {
+    CMsg msg;
+
+    msg.type = 5;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
 
 s32 func_0002A014(VideoStateObj *arg0, s32 arg1) {
     arg0->unk44 = arg1;
@@ -516,7 +531,7 @@ void func_0002AA88(VideoListHead *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002AAA8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002AC00);
+s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d) { if (c == 1) func_00028F68(a, d); else if (c == 2) func_00028FA4(a, d); }
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002AC4C);
 
@@ -581,7 +596,9 @@ void func_00026F88(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029068);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029518);
+s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 *p) {
+    return ((VidQueOwner_14 *)arg0)->Post_00027FC4(p[0], p[1], p[2]);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029540);
 
@@ -589,9 +606,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029588);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029624);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029668);
+s32 VidQueOwner_14::Post_00027FC4(s32 a1, s32 a2, s32 a3) {
+    CMsg msg;
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000296A4);
+    msg.type = 4;
+    msg.arg0 = a1;
+    msg.arg1 = a2;
+    msg.arg2 = a3;
+    que.Push(&msg);
+    return 0;
+}
+
+s32 VidQueOwner_14::Post_00028000(s32 a1) {
+    CMsg msg;
+
+    msg.type = 5;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000296E0);
 

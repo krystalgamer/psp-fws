@@ -556,7 +556,13 @@ Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E6C4);
+s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 buf;
+    s32 r;
+    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
+    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
+    return r == 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E624);
 #endif
@@ -578,7 +584,13 @@ Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E6C4);
+s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 buf;
+    s32 r;
+    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
+    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
+    return r == 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E704_v150);
 #endif
@@ -591,8 +603,6 @@ s32 func_0002E758(VideoStateObj *arg0, u32 arg1) {
 s32 func_0002E778(VideoStateObj *arg0, s32 arg1) {
     return func_0002CA3C(arg0->unk04, ~arg1) == 0;
 }
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E79C);
 #endif
 
 #if FW_VERSION < 150
@@ -618,7 +628,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00045238D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00045238D0Ev);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DC04);
+s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 buf;
+    s32 r;
+    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
+    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
+    return r == 0;
+}
 
 s32 func_0002DC44(VideoStateObj *arg0, u32 arg1) {
     return func_0002CA10(arg0->unk04, arg1) == 0;
@@ -627,8 +643,14 @@ s32 func_0002DC44(VideoStateObj *arg0, u32 arg1) {
 s32 func_0002DC64(VideoStateObj *arg0, s32 arg1) {
     return func_0002CA3C(arg0->unk04, ~arg1) == 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DC88);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0003F154(s32 arg0) {
+    s32 sp;
+    func_0002CBA8(*(s32 *)(arg0 + 4), &sp);
+    return sp;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1563,5 +1585,5 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D914);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F06C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F0F8);
+s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
 #endif
