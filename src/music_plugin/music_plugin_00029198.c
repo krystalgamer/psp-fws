@@ -210,7 +210,7 @@ extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 /* reads the magic and version from the file header; `ret` also takes the read size */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00025404(const char *path, u32 *id, u16 *ver)
 {
     u8 *buf;
@@ -300,7 +300,7 @@ extern "C" s32 func_00025720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 extern "C" s32 func_0002525C(s32 *);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025404);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025518);
@@ -444,7 +444,7 @@ s32 vshMSAudioCheckICV(void *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00025B28(u32 *outId) {
     u8 *buf;
     s32 st;
@@ -490,7 +490,7 @@ struct IcvBuf25CC8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00025CC8(s32 arg0, u32 *arg1, s32 *outAuth) {
     IcvBuf25CC8 icv;
     u8 *buf;
@@ -536,7 +536,7 @@ extern s32 D_00062BF0;
 extern "C" s32 vshMSAudioInit(void);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00025E0C(s32 arg0) {
     if (__builtin_expect(D_00062BE8 == 0, 0)) {
         if (vshMSAudioInit() != 0) {
@@ -549,7 +549,7 @@ extern "C" s32 func_00025E0C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025B28);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025CC8);
@@ -809,7 +809,19 @@ extern "C" const char D_0005D7E0[];
 extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EBC);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026084);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000263EC);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002647C(s32 arg0, const u8 *arg1) {
     struct { u8 *ptr; s32 len; } info;
     u8 *buf;
@@ -838,17 +850,7 @@ extern "C" s32 func_0002647C(s32 arg0, const u8 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EBC);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026084);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000263EC);
-
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002647C);
 #endif
 
@@ -1072,7 +1074,33 @@ extern "C" s32 func_000202AC(s32);
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7E0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7F4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000266EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D81C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D830);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D838);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D840);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D848);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D850);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D858);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000268E4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026998);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00026A6C(Obj26A6C *a, s32 val) {
     if (a->b18 == 1 && a->p20 != 0) {
         *a->p20 = val;
@@ -1086,15 +1114,13 @@ extern "C" s32 func_00026A6C(Obj26A6C *a, s32 val) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00020400(s32 *);
 struct Msg2703C;
 extern "C" Msg2703C *func_0002703C(u32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00026B20(u32 mask, u32 *outMask, void **outMsg) {
     s32 tid;
     void *mbx;
@@ -1144,7 +1170,7 @@ struct Msg2703C;
 extern "C" Msg2703C *func_0002703C(u32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
     s32 tid;
     void *mbx;
@@ -1177,7 +1203,7 @@ extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026B20);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026CC4);
@@ -1191,7 +1217,7 @@ void func_00026E30(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00026E68(void) {
     s32 tid;
     void *mbx;
@@ -1261,13 +1287,21 @@ struct Msg2703C {
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026E68);
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026B20);
 
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026CC4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026E30);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026E68);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026F98);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" Msg2703C *func_0002703C(u32 flags) {
     Msg2703C *msg;
     if (func_0002A5E4(&msg, 0x44, D_0005D81C, 0x207) != 0) {
@@ -1291,49 +1325,7 @@ extern "C" Msg2703C *func_0002703C(u32 flags) {
     }
     return msg;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7F4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000266EC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D81C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D830);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D838);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D840);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D848);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D850);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D858);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000268E4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026998);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026A6C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026B20);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026CC4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026E30);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026E68);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00026F98);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002703C);
-#endif
-
-#if FW_VERSION < 201
 void func_0002711C(s32 arg0) {
     M2C_VFIELD(&D_000616BC, s32, 4) = arg0;
     M2C_VFIELD(&D_000616BC, s32, 0) = 0x961B;
@@ -1514,7 +1506,11 @@ extern "C" G616C4 D_000616C4;
 extern "C" double D_0005D9B0;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000273D4);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
     if (a0 != 1) {
         D_000616C4.f101 = -1;
@@ -1537,7 +1533,9 @@ extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
     sce_paf_private_strncpy(D_000616C4.buf, a1, 0x100);
     D_000616C4.buf[0xFF] = 0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00027650(u8 *arg0, u8 *arg1) {
     s32 ret = 0;
     *arg1 = 1;
@@ -1572,13 +1570,11 @@ extern "C" s32 func_00027650(u8 *arg0, u8 *arg1) {
 extern "C" s32 func_00024710(void);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000273D4);
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027554);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027554);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027650);
 #endif
 
@@ -1970,7 +1966,25 @@ extern "C" void func_00028B78(MusicStreamState *);
 extern "C" s32 func_00028BEC(MusicStreamState *, u8 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027BB4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9C8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9E0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9F8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA04);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA20);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027F5C);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00028108(MusicAuMsg *req) {
     s32 err = 0x9619;
     if ((u32) D_00062BF4.dir < 2 && (u8)(D_00062BF4.unk4 - 1) < 10) {
@@ -2014,7 +2028,9 @@ extern "C" s32 func_00028108(MusicAuMsg *req) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA64);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA70);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000282CC(s32 arg0) {
     func_0002E638();
     func_0002E724();
@@ -2047,29 +2063,15 @@ extern "C" s32 func_000282CC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027BB4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9C8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9EC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9F8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA04);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA20);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027F5C);
-
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028108);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA64);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA70);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000282CC);
 #endif
 
@@ -2121,7 +2123,7 @@ struct Self28484 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 Self28484::Method_28484(void *buf) {
     s32 ret = 2;
     s32 err = 0;
@@ -2158,7 +2160,7 @@ s32 Self28484::Method_28484(void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028484);
 #endif
 
@@ -2310,7 +2312,7 @@ static inline s32 firstError(s32 err, s32 next) {
 /* Close the track: stop its tasks, release the file and report the first error to whoever waits for the end. */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 void func_000288E4(s32 err, MusicStreamState *st) {
     s32 r;
     if (st->flags & 0x20) {
@@ -2342,7 +2344,9 @@ void func_000288E4(s32 err, MusicStreamState *st) {
         func_00029C78();
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
     s32 a, b;
     if (arg0->unk8 < 0) {
@@ -2376,9 +2380,11 @@ extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000288E4);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028A78);
 #endif
 
@@ -2664,12 +2670,15 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DAD0);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002924C);
 #endif
 
 #if FW_VERSION == 100
 /* Take over the pre-loaded next track if it is the one asked for, otherwise drop it. */
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002924C(MusicStreamState *dst, u8 *slot) {
     s32 ret;
     if (func_000208E8(D_00061828, -1) != 0) {

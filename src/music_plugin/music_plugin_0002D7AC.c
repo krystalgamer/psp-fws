@@ -931,7 +931,7 @@ extern M2C_UNK D_0005E14C;
 extern char D_0005E164[];
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002F08C(void) {
     s32 r = 0;
     func_000208E8(D_00061834, -1);
@@ -960,7 +960,7 @@ extern "C" s32 func_0002F08C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F08C);
 #endif
 
@@ -1141,7 +1141,7 @@ s32 func_000204EC(s32, s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_0002F680(s32 arg0) {
     s32 ptn;
     func_00026E68();
@@ -1193,7 +1193,7 @@ extern "C" s32 func_0002F680(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F680);
 #endif
 
@@ -1892,6 +1892,7 @@ extern "C" s32 func_00030A84(void) {
 extern s32 D_00063058;
 extern s32 D_00063068;
 extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
+
 
 
 

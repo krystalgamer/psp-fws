@@ -629,7 +629,7 @@ extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00022480(void) {
     u8 i;
     for (i = 0; i < 9; i++) {
@@ -651,7 +651,7 @@ extern "C" s32 func_00022480(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022480);
 #endif
 
