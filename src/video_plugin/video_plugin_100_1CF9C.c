@@ -2422,9 +2422,39 @@ s32 func_00020300(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020308);
+s32 Class_00043250::Method_20308(Out20308 *out) {
+    HdlInfo10 info;
+    s32 ret = this->m764->v10(&info);
+    out->f0 = info.f0;
+    out->f4 = info.f4;
+    out->f8 = info.f8;
+    out->fC = info.fC;
+    out->f10 = info.f10;
+    out->f14 = 0;
+    if (ret == 0) {
+        ret = func_0003790C(this->sub40(), &out->f18);
+    } else {
+        out->f18 = 0;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000203A0);
+s32 Class_00043250::Method_203A0(Out20308 *out) {
+    HdlInfo10 info;
+    s32 ret = this->m764->v11(&info);
+    out->f0 = info.f0;
+    out->f4 = info.f4;
+    out->f8 = info.f8;
+    out->fC = info.fC;
+    out->f10 = info.f10;
+    out->f14 = 0;
+    if (ret == 0) {
+        ret = func_0003790C(this->sub40(), &out->f18);
+    } else {
+        out->f18 = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020438);
 #endif

@@ -1454,6 +1454,12 @@ public:
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
     virtual s32 v9(HdlInfo9 *);
+#if FW_VERSION >= 103
+    virtual void v9_103();
+#endif
+#if FW_VERSION >= 150
+    virtual void v9_150();
+#endif
     virtual s32 v10(HdlInfo10 *);
     virtual s32 v11(HdlInfo10 *);
     virtual s32 v12(HdlInfo12 *);
@@ -1580,10 +1586,21 @@ public:
 #else
 class Class_00043250 {
 public:
+#if FW_VERSION == 103
+    u8 pad04[0x40];
+    Class_00043250_Sub m40;
+    u8 pad_m40[0x7A0 - 0x44 - sizeof(Class_00043250_Sub)];
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad04[0x40];
+    Class_00043250_Sub m40;
+    u8 pad_m40[0x7AC - 0x44 - sizeof(Class_00043250_Sub)];
+#else
     u8 pad04[0x3C];
     Class_00043250_Sub m40;
+#endif
     Class_00043250_Hdl *m764;
     Class_00043250_Hdl2 *m768;
+    inline Class_00043250_Sub *sub40() { return &m40; }
     s32 pad76C_unused;
     s32 pad770_unused;
     volatile s32 m774;
@@ -1648,6 +1665,8 @@ public:
     s32 GetPos(s32 *outA, s32 *outB);
     void Method_2087C(s32 a1, s32 a2, s32 a3);
     s32 Method_2091C();
+    s32 Method_20308(Out20308 *out);
+    s32 Method_203A0(Out20308 *out);
 };
 #endif
 extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
