@@ -117,9 +117,7 @@ extern "C" s32 func_00011710(void) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000117A0(void) {
     s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
     if (fd < 0) {
@@ -129,13 +127,7 @@ s32 func_000117A0(void) {
     sceIoAssign((const char *) &D_0001AD94, "msstor0p1:/", (const char *) &D_00020234, 0, 0, 0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000117A0);
-#endif
-
-#if FW_VERSION < 201
 void func_00011814(void) {
     sceIoUnassign(&D_0001AD94);
 }
@@ -197,7 +189,7 @@ extern const char D_0001ADB4[];
 extern "C" s32 func_000119C8(const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_00011834(const char *dirName, s32 a1, const char *a2, u16 a3) {
     char path[0xE0];
     s32 r;
@@ -244,16 +236,12 @@ extern "C" s32 func_00011834(const char *dirName, s32 a1, const char *a2, u16 a3
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011834);
-
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADA0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADB4);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011834);
-
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADA0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADB4);

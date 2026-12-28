@@ -11,10 +11,9 @@ s32 func_0004A9E0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00049000(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00049E98(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_0004A3A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
-#endif
+}
 
-#if FW_VERSION == 100
-s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+extern "C" s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -28,8 +27,22 @@ s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
     return var_v1;
 }
+#endif
 
-s32 func_000406EC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00062550);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00064230);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00063BC8);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_000406EC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -41,7 +54,7 @@ s32 func_000406EC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return var_v1;
 }
 
-s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 var_v1;
 
     var_v1 = 0;
@@ -51,8 +64,6 @@ s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
         var_v1 = func_0004A3A8(arg0 + 0x40DC, arg1, arg2, arg3, arg4);
     }
     return var_v1;
-}
-
 }
 
 extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
@@ -70,7 +81,9 @@ extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F74C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F758);
@@ -161,6 +174,10 @@ extern "C" s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040878);
+#endif
+
 #if FW_VERSION < 201
 extern "C" s32 func_00041260(char *, s32);
 extern "C" s32 func_0004BD18(s32, s32, s32);
@@ -170,9 +187,7 @@ struct Obj_40B88 {
     u8 f40F0[0x90];
     s32 f4180;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err) {
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
         *err = 0x1005;
@@ -189,9 +204,7 @@ extern "C" s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err) {
     *err = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj40C64 {
     u8 pad0[8];
     u8 f08[0x40E8];
@@ -254,6 +267,10 @@ extern "C" s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040C64);
+#endif
+
 #if FW_VERSION < 201
 extern "C" {
 s32 func_0004C958(void *, s32, s32 *);
@@ -267,9 +284,7 @@ struct Self40F30 {
     u8 sub4148[0x38];
     s32 fileSize;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
     if (func_0004CFF8((MusicIoBuf4000 *)obj->sub8) == 0) {
         *outErr = 0x1005;
@@ -339,9 +354,7 @@ extern "C" s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
     *outVal = rem;
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
 extern "C" s32 func_00048E5C(s32, s32);
 #endif
@@ -367,5 +380,17 @@ extern "C" s32 func_00041260(char *a0, s32 a1) {
     }
     *(s32 *)(a0 + 0x4180) = func_0004D008((MusicIoBuf4000 *)(a0 + 8)) - offset;
     return 1;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00041260);
+
+void func_00041384(s32 arg0) {
+    ((Class_0005F880 *) (arg0 - 4))->Class_0005F880::~Class_0005F880();
+}
+
+void func_000413A0(s32 arg0) {
+    _ZN14Class_0005F880D0Ev(arg0 - 4);
 }
 #endif

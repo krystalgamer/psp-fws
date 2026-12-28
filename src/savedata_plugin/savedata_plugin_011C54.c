@@ -1,4 +1,8 @@
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections */
+/* cflags[150]: -O2 -ffunction-sections */
+/* cflags[103]: -O2 -ffunction-sections */
+/* cflags[102]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -48,7 +52,9 @@ s32 func_0000F758(SuStateObj *arg0) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max)
 {
     s32 ret = 0;
@@ -70,7 +76,7 @@ s32 func_0000F7C0(const char *src, s32 flag, u16 *dst, u32 max)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F7C0);
 #endif
 
@@ -224,9 +230,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 
 #if FW_VERSION < 201
 extern "C" void func_0000FCFC(s32, SdPreviewLoader *, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
@@ -331,7 +335,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010DBC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000FDE4(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
     SuPageCtx *p;
@@ -358,17 +362,11 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FED4);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001220C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000123C8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012418);
@@ -388,10 +386,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000227B8_2D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D2Ev);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D2Ev);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000227B8_2D1Ev);
 #endif
@@ -400,31 +394,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000227B8_2D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D1Ev);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D1Ev);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000227B8_2D0Ev);
 #endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D0Ev);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D0Ev);
-
-void SuJobCtx::Reset(s32 arg1, s32 arg2) {
-    unk38 = arg1;
-    unk3C = arg2;
-    unk08 = 0;
-    func_00010C38((s32) this + 0xC);
-    unk54 = -1;
-    unk44 = 0;
-    unk4C = 0;
-    unk40 = 0;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

@@ -1,3 +1,5 @@
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
@@ -83,7 +85,7 @@ s32 func_0000C130(SdPreviewLoader *o, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C130);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -120,13 +122,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C2A0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C1B0);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C2A0);
 #endif
 
@@ -223,7 +219,7 @@ struct Sd_C524 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
     if (id >= 9) {
         return 0;
@@ -242,8 +238,6 @@ extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C524);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C5D0);
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
@@ -258,8 +252,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C6AC);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C524);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C5D0);
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {

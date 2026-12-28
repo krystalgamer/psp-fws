@@ -880,13 +880,7 @@ void func_00015640(void **arg0) {
 void func_00025264(void **arg0) {
     sce_paf_private_free2(*arg0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00018114);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void *vsh::FixedAlloc::Lock(const char *who) {
     if (this->owner != NULL) {
         sce_paf_private_printf("FixedAlloc::Lock : %s already using.\n", (s32) this->owner);
@@ -895,9 +889,7 @@ void *vsh::FixedAlloc::Lock(const char *who) {
     this->owner = who;
     return this->buffer;
 }
-#endif
 
-#if FW_VERSION < 201
 void vsh::FixedAlloc::Unlock(const char *who) {
     this->owner = NULL;
 }

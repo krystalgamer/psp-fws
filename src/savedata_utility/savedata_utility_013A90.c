@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d) {
     SuDevInfo st;
     s32 arg[1];
@@ -23,7 +23,7 @@ s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013A90);
 #endif
 
@@ -38,7 +38,7 @@ struct DbgVtbl13B70 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" s32 func_00013B70(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -96,7 +96,7 @@ extern "C" s32 func_00013B70(const u8 *titleId, const char *saveName, char *outB
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013B70);
 #endif
 

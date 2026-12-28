@@ -63,25 +63,11 @@ extern "C" void func_0001307C(LH12FA0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_0001307C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000130D8);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_0001307C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000130D8);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_0001307C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000130D8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 VWStr178 *VWStr178::CopyFrom(const VWStr178 *o) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -96,9 +82,7 @@ VWStr178 *VWStr178::CopyFrom(const VWStr178 *o) {
     }
     return this;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00013174(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -134,9 +118,11 @@ extern "C" void func_000131D0(LH12FA0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000131D0);
+#endif
 
+#if FW_VERSION == 152
 void func_0001322C(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -171,8 +157,6 @@ void func_00001340(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000131D0);
-
 void func_0001322C(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -207,8 +191,6 @@ void func_00001340(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000131D0);
-
 void func_0001322C(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;

@@ -124,9 +124,7 @@ static inline void list_splice1_16830(VList *l, VList::iterator pos, VList &x, V
         l->splice(pos, x, first, next, 1);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Obj_16830::Seek(s32 pos) {
     Obj_16830 *self = this;
     if (self->f3C == 0) {
@@ -152,7 +150,7 @@ s32 Obj_16830::Seek(s32 pos) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
 #endif
 
@@ -196,7 +194,7 @@ void func_00016A44(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016A78(Class_00025348 *o, s32 idx) {
     s32 ret = func_0000F7E8(o, idx);
     if (ret < 0) {
@@ -224,7 +222,7 @@ s32 func_00016A78(Class_00025348 *o, s32 idx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 #endif
 

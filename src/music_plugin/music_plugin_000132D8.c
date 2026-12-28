@@ -157,13 +157,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0000150C);
-#endif
-
-#if FW_VERSION == 100
 void *VWStr178::Assign(const u16 *s, s32 n) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -179,9 +173,7 @@ void *VWStr178::Assign(const u16 *s, s32 n) {
     len = 0;
     return this;
 }
-#endif
 
-#if FW_VERSION < 201
 struct VStr178 { char *buf; s32 len; };
 #endif
 
@@ -236,9 +228,7 @@ void func_00013794(VArr13794 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
     ListNodeC *p = arg0;
     for (;;) {
@@ -250,13 +240,7 @@ extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
     }
     return p;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013858);
-#endif
-
-#if FW_VERSION < 201
 void func_00013878(MusicList *arg0) {
     MusicListNode *node;
 
@@ -692,9 +676,7 @@ extern "C" s32 func_0001421C(s32 a0, const char *ext) {
 }
 
 extern "C" s32 sceIoDevctl(const char *, u32, void *, s32, void *, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00014300(void) {
     s32 val0;
     s32 val4;
@@ -736,13 +718,7 @@ extern "C" s32 func_00014300(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014300);
-
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015984);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014300);
 #endif
 
 #if FW_VERSION < 201
@@ -764,7 +740,7 @@ s32 sceKernelStartModule(s32, s32, void *, s32 *, void *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00014448(void) {
     s32 ret = (s32) 0x80004005;
     s32 fd = sceIoOpen("flash0:/kd/mebooter_audio.prx", 1, 0);
@@ -788,10 +764,6 @@ extern "C" s32 func_00014448(void) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014448);
 #endif
 
 #if FW_VERSION < 201

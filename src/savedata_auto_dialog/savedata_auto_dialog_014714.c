@@ -56,9 +56,7 @@ struct DbgVtbl147F4 {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000147F4(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
     if (titleId == NULL || saveName == NULL || outBuf == NULL || outSize < 0x20) {
@@ -114,20 +112,12 @@ extern "C" s32 func_000147F4(const u8 *titleId, const char *saveName, char *outB
     }
     return j;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_000147F4);
-#endif
-
-#if FW_VERSION < 201
 struct DbgVtbl14A00 {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00014A00(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -194,8 +184,6 @@ err:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
@@ -204,17 +192,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
 #endif
 
 #if FW_VERSION < 201

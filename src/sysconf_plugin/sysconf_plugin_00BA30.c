@@ -18,7 +18,7 @@ SysconfStrTable::SysconfStrTable()
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011CC8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_00014240(paf::PhNumSpin *spin)
 {
     Str_0000077CLocal name(spin->name);
@@ -37,7 +37,7 @@ void func_00014240(paf::PhNumSpin *spin)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014240);
 #endif
 
@@ -52,7 +52,7 @@ void func_0000BB8C(void) {
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_00014368(s32 result, paf::PhWidget *w)
 {
     if (result == 0) {
@@ -89,8 +89,6 @@ void func_00014368(s32 result, paf::PhWidget *w)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
@@ -101,8 +99,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011D18);
@@ -184,7 +180,7 @@ void func_000144FC(paf::PhNumSpin *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_000144FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001467C(paf::PhNumSpin *spin, s32 v)
 {
     Str_0000077CLocal name(spin->name);
@@ -192,10 +188,6 @@ void func_0001467C(paf::PhNumSpin *spin, s32 v)
 
     D_0001F84C[i] = v;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0001467C);
 #endif
 
 #if FW_VERSION < 150
@@ -526,7 +518,7 @@ void func_0000CC88(paf::PhXmList *list)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000CC88);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000CD10(paf::PhXmList *w, void *arg, s32 index)
 {
     Str_00000B48Local label;
@@ -550,13 +542,7 @@ void func_0000CD10(paf::PhXmList *w, void *arg, s32 index)
         break;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000CD10);
-#endif
-
-#if FW_VERSION < 201
 void func_0000CE70(void) {
 
 }
@@ -712,7 +698,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011E4C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CF48);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 void func_0000D1FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     static const char snd[] = "snd_decide";
@@ -749,13 +735,7 @@ void func_0000D1FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D1FC);
-#endif
-
-#if FW_VERSION < 201
 void func_0000D34C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     func_0000D660(paf::WidgetCast<paf::PhMenuList>(w), arg, e->unkC);
@@ -930,9 +910,7 @@ void func_000162B8(paf::PhMenuList *list, s32 key)
     }
     list->SetSelected(value);
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000D660(paf::PhMenuList *w, void *arg, s32 index)
 {
     u8 work[0x10];
@@ -946,13 +924,7 @@ void func_0000D660(paf::PhMenuList *w, void *arg, s32 index)
     PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
     w->vfuncB0(&Str_00000B48Local(str).str, (index << 16) | 0xC8);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D660);
-#endif
-
-#if FW_VERSION < 201
 void func_0000D738(paf::PhMenuList *list, s32 key, s32 value)
 {
     s32 v = value;
@@ -1061,7 +1033,7 @@ void func_000164D4(paf::PhXmList *list)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_000164D4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out)
 {
     u8 work[0x10];
@@ -1078,11 +1050,7 @@ s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D89C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out)
 {
     u8 work[0x10];
@@ -1110,7 +1078,7 @@ s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D960);
 #endif
 
@@ -1524,56 +1492,16 @@ void func_0000EEA8(void **arg0) {
 
 #if FW_VERSION == 100
 /* the class's vtable is data; the base PageManager's was a discarded COMDAT (its references resolved to 0) */
+#endif
 
+#if FW_VERSION < 201
 SysconfPageMgr::SysconfPageMgr(int a) : PageManager(a), unk30(-1)
 {
     menuPage.Assign(D_00012030);
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC2Ei);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC1Ei);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC2Ei);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC1Ei);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC2Ei);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC1Ei);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC2Ei);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC1Ei);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC2Ei);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", _ZN14SysconfPageMgrC1Ei);
-#endif
-
-#if FW_VERSION < 103
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012030);
-#endif
-
-#if FW_VERSION < 201
 void SysconfPageMgr::Init(paf::View *view)
 {
     PageManager::Init(view);

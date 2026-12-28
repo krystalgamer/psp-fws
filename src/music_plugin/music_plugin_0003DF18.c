@@ -190,7 +190,7 @@ struct Obj3E500 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void *func_0003E500(Obj3E500 *a0, s32 a1) {
     void *res = 0;
     switch (a1) {
@@ -211,13 +211,7 @@ extern "C" void *func_0003E500(Obj3E500 *a0, s32 a1) {
     }
     return res;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E500);
-#endif
-
-#if FW_VERSION < 150
 s32 func_0003E61C(void) {
     return 0x8000FFFF;
 }
@@ -442,13 +436,7 @@ Class_0005F7B8::Class_0005F7B8() : unk4(-1), unk8(0), unkC(0), unk10(0), unk14(0
 Class_0005F7B8::~Class_0005F7B8() {
     Clear();
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EA34);
-#endif
-
-#if FW_VERSION == 100
 s32 Class_0005F7B8::Init(const void *src, s32 len) {
     Clear();
     if (len < 0) {
@@ -468,9 +456,7 @@ s32 Class_0005F7B8::Init(const void *src, s32 len) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0003EAF4(MusicMainObj *arg0) {
     s32 p = arg0->unk14;
     if (__builtin_expect(p != 0, 0)) {
@@ -554,10 +540,6 @@ void func_0003EEB4(MusicPluginVt **arg0, s32 arg1) {
 void func_0003EEDC(MusicPluginVt **arg0, s32 arg1, s32 arg2) {
     ((void (*)(MusicPluginVt **, s32, s32, s32))(*arg0)->fn2C)(arg0, arg1, 1, arg2);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EF04);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F098);
 #endif
 
 #if FW_VERSION == 100
@@ -584,7 +566,9 @@ Class_0005F7B8 *Class_0005F800::Start(s32 type) {
 Class_0005F7B8 *Class_0005F800::StartEx(s32 type, s32 *outOff) {
     return FindEntry(type, 1, outOff);
 }
+#endif
 
+#if FW_VERSION < 150
 Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {
     if (unkC == 0) {
         return 0;
@@ -662,9 +646,7 @@ s32 Class_0005F800::GetString(s32 which, char *buf, s32 len) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0005F848::Class_0005F848() : unk4(0xFF) {
 }
 

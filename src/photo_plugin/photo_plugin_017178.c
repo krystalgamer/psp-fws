@@ -3732,7 +3732,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
 /* SurfaceRCPtr<Surface>(T *) is the out-of-line instance func_00020E98 */
 
 // symbol: func_0001FF2C
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0001FF2C(paf::PhWidget *w) {
     w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
 }

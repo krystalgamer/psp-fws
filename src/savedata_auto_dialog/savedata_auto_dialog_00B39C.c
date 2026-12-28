@@ -70,13 +70,7 @@ void Arr_0000B438::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B4CC);
-#endif
-
-#if FW_VERSION == 100
 void Arr_0000B39C::Clear() {
     if (this->data != 0) {
         if (this->count <= 0) {
@@ -92,9 +86,7 @@ void Arr_0000B39C::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000B554(SuList *l) {
     SuListNode *n;
 

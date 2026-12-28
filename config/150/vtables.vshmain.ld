@@ -15,3 +15,4 @@ _ZN9VStrArray7ReserveEi = func_00023CB8;
 _ZN4VMap4FindERK12Str_00003E3C = func_000041D0;
 PRX_ZERO_W = 0;
 func_00023CB8 = _ZN9VStrArray7ReserveEi;
+func_0001D9BC = _ZN3paf10MiconRCPtrI11Mp_000094E4E6AddRefEv;

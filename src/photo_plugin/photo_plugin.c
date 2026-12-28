@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100-103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1525,7 +1527,7 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 void func_00002704(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
@@ -1806,7 +1808,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EBC);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EE8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 void func_00002F10(paf::PhWidget *w) {
     paf::PhSpin *s = PHOTO_WIDGET_CAST(paf::PhSpin, w);
 

@@ -1945,7 +1945,7 @@ Class_00041598::~Class_00041598() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -1962,27 +1962,7 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
         arg0->DoCallBack(0x80001, &ev);
     }
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009CB4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009D70);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009CB4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009D70);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009CB4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009D70);
-#endif
-
-#if FW_VERSION == 100
 s32 VideoThumbWidget::HandleKeyEvent(paf::PhEvent *ev) {
     this->HandleKeycodeEvent(ev);
     u32 t = (u16)ev->type;
@@ -2000,9 +1980,7 @@ s32 VideoThumbWidget::HandleKeyEvent(paf::PhEvent *ev) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009E84(VideoThumbWidget *arg0, s32 arg1) {
     arg0->unk330 = arg1;
 }

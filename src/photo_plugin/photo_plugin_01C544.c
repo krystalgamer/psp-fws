@@ -41,7 +41,9 @@ void Arr_0001E224::Clear() {
 
 #if FW_VERSION == 100
 // symbol: func_0001E278
+#endif
 
+#if FW_VERSION < 201
 PhPArrIt func_0001E278(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
     typedef void *T;
     PhPArrIt b(a->data);
@@ -61,13 +63,7 @@ PhPArrIt func_0001E278(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &
     }
     return PhPArrIt(a->data) + f;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E278);
-#endif
-
-#if FW_VERSION < 201
 void Arr_0001E364::Clear() {
     VArrElem *p = this->data;
 

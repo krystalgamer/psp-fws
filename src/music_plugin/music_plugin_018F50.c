@@ -649,31 +649,15 @@ extern "C" s32 func_00019A8C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019A8C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019AD0_h);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019A8C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019AD0_h);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019A8C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019AD0_h);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00019AD0_h(void) {
-    return 0x80004001;
-}
 #endif
 
 #if FW_VERSION < 201
+s32 func_00019AD0_h(void) {
+    return 0x80004001;
+}
+
 void func_00019ADC(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -935,7 +919,7 @@ Class_0005CF20::Class_0005CF20() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005CF20::~Class_0005CF20() {
     if (this->unk10) {
         delete[] (char *) this->unk10;
@@ -969,12 +953,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AB24);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", _ZN14Class_0005CF20D0Ev);
-
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A128);
 #endif
 
@@ -1835,7 +1813,9 @@ VecIter_1B074 Vec_1B074::Method_1B214(VecIter_1B074 pos, void *const &val) {
     this->size++;
     return VecIter_1B074(this->data + idx);
 }
+#endif
 
+#if FW_VERSION < 150
 extern "C" void func_0001B324(PushArr *a, s32 n) {
     typedef void *T;
 
@@ -1864,11 +1844,11 @@ extern "C" void func_0001B324(PushArr *a, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B324);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0001B3E4(PushArr *a, s32 n) {
     typedef void *T;
 
@@ -1897,6 +1877,6 @@ extern "C" void func_0001B3E4(PushArr *a, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B3E4);
 #endif

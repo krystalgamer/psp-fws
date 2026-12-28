@@ -10,7 +10,33 @@
 
 #if FW_VERSION == 100
 extern const char D_00043F78[0x20] = "CMsgQue : Queue Full\n";
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B164);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002C684);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B2E8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B164);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002C684);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B2E8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B164);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002C684);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B2E8);
+#endif
+
+#if FW_VERSION == 100
 s32 CMsgQue::Push(CMsg *msg) {
     s32 ret = 0;
     this->mtx.Lock();
@@ -75,4 +101,40 @@ extern "C" M2C_UNK func_0002B36C(s32 *a0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
     a0[5] = 0;
     a0[1] = 0;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B36C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D2Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D1Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D0Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B524);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B36C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D2Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D1Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D0Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B524);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B36C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D2Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D1Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", _ZN14Class_00043F98D0Ev);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B524);
 #endif

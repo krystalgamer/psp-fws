@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -468,13 +471,13 @@ s32 func_00019014(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00063900::Class_00063900(s32 b) : Class_00062640(b, (s32)&D_000638C0, 1, 3) {
     unk20 = 0;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000140E8_h);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000190BC);
@@ -2457,9 +2460,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024E98);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024ED8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024F18);
-#endif
 
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_000493E0D2Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_000493E0D1Ev);

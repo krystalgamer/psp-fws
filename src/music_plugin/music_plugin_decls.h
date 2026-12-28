@@ -1019,7 +1019,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 /* vtable _ZTV14Class_0005CFA0: path buffer with a heap pointer at 0x408 */
 class Class_0005CFA0 {
 public:
@@ -7445,7 +7445,7 @@ s32 vshMSAudioGetICVInfo(...);
 }
 #endif
 
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 struct SceIoStat {
     s32 mode;
     s32 attr;

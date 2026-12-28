@@ -15,9 +15,7 @@ extern const char D_00048630[];
 
 #if FW_VERSION < 201
 extern "C" void func_00018A1C(void *);
-#endif
 
-#if FW_VERSION == 100
 Class_00063F38::~Class_00063F38() {
     func_00018A1C(this);
     if (this->unk1C) {
@@ -29,12 +27,6 @@ Class_00063F38::~Class_00063F38() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D0Ev);
-
 void func_000189E4(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -567,12 +559,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", func_000240E8);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D0Ev);
-
 void func_000189E4(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -1105,12 +1091,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", func_000240E8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000188C8", _ZN14Class_00063F38D0Ev);
-
 void func_000189E4(VideoStateObj *arg0) {
     s32 temp_v0;
 

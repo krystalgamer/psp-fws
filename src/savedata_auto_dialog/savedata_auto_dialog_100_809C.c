@@ -1644,13 +1644,7 @@ void func_0000A6D0(SuStateObj *arg0) {
         sce_paf_private_free2(data);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A710);
-#endif
-
-#if FW_VERSION == 100
 void Arr_0000A670::Clear() {
     VArrElem *p = this->data;
 
@@ -1664,9 +1658,7 @@ void Arr_0000A670::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000A764(SuVec *obj, const void *e)
 {
     SuElem20 *slot;
@@ -1805,30 +1797,14 @@ Class_0001FE50::Class_0001FE50(s32 arg1) {
     unk38 = 0;
     unk28.Clear();
 }
+#endif
 
+#if FW_VERSION < 150
 Class_0001FE50::~Class_0001FE50() {
     unk28.Clear();
     unk8.Clear();
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D0Ev);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", _ZN14Class_0001FE50D0Ev);
-#endif
-
-#if FW_VERSION < 150
 void func_0000ACC8(SuJobCtx *arg0) {
     arg0->vptr = 0;
     arg0->unk04 = 0;

@@ -99,7 +99,7 @@ struct Sd4EB0Obj {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     obj->v8();
     VList::iterator it = obj->list.end();
@@ -130,10 +130,6 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     w50->Start((SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->curIndex);
     return r;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00004EB0);
 #endif
 
 #if FW_VERSION < 201
