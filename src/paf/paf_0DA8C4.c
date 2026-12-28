@@ -2451,9 +2451,118 @@ s32 Obj_E019C::Update() {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E019C);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000DD220(void *, s32, s32);
 
+extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
+
+extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
+
+extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
+
+extern "C" void func_000DE91C(char *t, s32 ***c);
+
+#undef PHL_GR
+#undef PHL_GW
+
+extern "C" void func_000E16BC(s32 **arg0, s32 arg1, s32 *arg2);
+
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_000891FC(char *p);
+
+extern "C" void func_000EFBEC(void *);
+extern "C" void func_0008923C(char *p);
+#endif
+
+#if FW_VERSION == 151
+extern V4_E14 D_00125350[2];
+extern V4_E14 D_00125370[2];
+void Info_E0308::Method(s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        PhLabelText_E0308 *zero = 0;
+        RowVec_E0308 row(2, zero);
+        for (s32 j = 0; j < 2; j++) {
+            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(this->w358, 0);
+            row[j]->vfunc70(0x1B, 7.02f);
+            row[j]->vfunc70(0x20, 1.17f);
+            row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x10, ((vec4 *)D_00125350)[j]);
+            row[j]->vfunc74(0x12, ((vec4 *)D_00125370)[j]);
+            row[j]->vfunc6C(0xE, D_0019A0D0[j]);
+            row[j]->vfunc6C(0xF, D_0019A0D8[j]);
+            row[j]->vfunc68(0x21, D_0019A0E0[j]);
+            row[j]->vfunc6C(0x24, D_0019A0E4[j]);
+            row[j]->vfunc70(0x14, 0.0f);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
+        }
+        func_000E1770((V_1770 *)this->arr370, (E_1770 *)&row);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern V4_E14 D_001271D0[2];
+extern V4_E14 D_001271F0[2];
+void Info_E0308::Method(s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        PhLabelText_E0308 *zero = 0;
+        RowVec_E0308 row(2, zero);
+        for (s32 j = 0; j < 2; j++) {
+            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(this->w358, 0);
+            row[j]->vfunc70(0x1B, 7.02f);
+            row[j]->vfunc70(0x20, 1.17f);
+            row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x10, ((vec4 *)D_001271D0)[j]);
+            row[j]->vfunc74(0x12, ((vec4 *)D_001271F0)[j]);
+            row[j]->vfunc6C(0xE, D_0019A0D0[j]);
+            row[j]->vfunc6C(0xF, D_0019A0D8[j]);
+            row[j]->vfunc68(0x21, D_0019A0E0[j]);
+            row[j]->vfunc6C(0x24, D_0019A0E4[j]);
+            row[j]->vfunc70(0x14, 0.0f);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
+        }
+        func_000E1770((V_1770 *)this->arr370, (E_1770 *)&row);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern V4_E14 D_00127C90[2];
+extern V4_E14 D_00127CB0[2];
+void Info_E0308::Method(s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        PhLabelText_E0308 *zero = 0;
+        RowVec_E0308 row(2, zero);
+        for (s32 j = 0; j < 2; j++) {
+            row[j] = (PhLabelText_E0308 *)new paf::PhLabelText(this->w358, 0);
+            row[j]->vfunc70(0x1B, 7.02f);
+            row[j]->vfunc70(0x20, 1.17f);
+            row[j]->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            row[j]->vfunc74(0x10, ((vec4 *)D_00127C90)[j]);
+            row[j]->vfunc74(0x12, ((vec4 *)D_00127CB0)[j]);
+            row[j]->vfunc6C(0xE, D_0019A0D0[j]);
+            row[j]->vfunc6C(0xF, D_0019A0D8[j]);
+            row[j]->vfunc68(0x21, D_0019A0E0[j]);
+            row[j]->vfunc6C(0x24, D_0019A0E4[j]);
+            row[j]->vfunc70(0x14, 0.0f);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
+        }
+        func_000E1770((V_1770 *)this->arr370, (E_1770 *)&row);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0650);
 #endif
 
@@ -3168,7 +3277,82 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A28C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1EB8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION == 151
+extern V4_890E8 D_001253C0;
+s32 Info_8887C::Method(s32 dir) {
+    Obj_8887C *self = (Obj_8887C *)((s32)this);
+    s32 ok = 0;
+    if (dir > 0) {
+        if (self->cur334 < 3) {
+            self->cur334++;
+            ok = 1;
+        }
+    } else {
+        if (self->cur334 > 0) {
+            self->cur334--;
+            ok = 1;
+        }
+    }
+    if (!ok) return 0;
+    vec4 pos;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_001253C0;
+    self->fields[self->cur334]->SetFocus(0, false);
+    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 150
+extern V4_890E8 D_00127240;
+s32 Info_8887C::Method(s32 dir) {
+    Obj_8887C *self = (Obj_8887C *)((s32)this);
+    s32 ok = 0;
+    if (dir > 0) {
+        if (self->cur334 < 3) {
+            self->cur334++;
+            ok = 1;
+        }
+    } else {
+        if (self->cur334 > 0) {
+            self->cur334--;
+            ok = 1;
+        }
+    }
+    if (!ok) return 0;
+    vec4 pos;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00127240;
+    self->fields[self->cur334]->SetFocus(0, false);
+    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 152
+extern V4_890E8 D_00127D00;
+s32 Info_8887C::Method(s32 dir) {
+    Obj_8887C *self = (Obj_8887C *)((s32)this);
+    s32 ok = 0;
+    if (dir > 0) {
+        if (self->cur334 < 3) {
+            self->cur334++;
+            ok = 1;
+        }
+    } else {
+        if (self->cur334 > 0) {
+            self->cur334--;
+            ok = 1;
+        }
+    }
+    if (!ok) return 0;
+    vec4 pos;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00127D00;
+    self->fields[self->cur334]->SetFocus(0, false);
+    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008887C);
 #endif
 
@@ -3180,9 +3364,118 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2940);
 s32 func_000E2B10(struct Unk_func_000E2B10_0 *arg0) {
     return arg0->unk330 == 0;
 }
+#endif
 
+#if FW_VERSION == 151
+extern V4_890E8 D_00125390;
+extern V4_890E8 D_001253B0;
+extern V4_890E8 D_001253C0;
+s32 Info_E2B1C::Method(s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)((s32)this);
+    vec4 pos;
+    switch (mode) {
+    case 1:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        func_000E2878((paf::PhIPAddr *)self);
+    case 2:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        self->mode330 = mode;
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00125390);
+        self->w38C->SetFocus(0, false);
+        return self->cur334;
+    case 0:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
+        func_00088810((paf::PhIPAddr *)self);
+        self->mode330 = 0;
+        self->cur334 = 0;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_001253C0;
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_001253B0);
+        self->fields[self->cur334]->SetFocus(0, false);
+        return self->cur334;
+    default:
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern V4_890E8 D_00127210;
+extern V4_890E8 D_00127230;
+extern V4_890E8 D_00127240;
+s32 Info_E2B1C::Method(s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)((s32)this);
+    vec4 pos;
+    switch (mode) {
+    case 1:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        func_000E2878((paf::PhIPAddr *)self);
+    case 2:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        self->mode330 = mode;
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00127210);
+        self->w38C->SetFocus(0, false);
+        return self->cur334;
+    case 0:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
+        func_00088810((paf::PhIPAddr *)self);
+        self->mode330 = 0;
+        self->cur334 = 0;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00127240;
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00127230);
+        self->fields[self->cur334]->SetFocus(0, false);
+        return self->cur334;
+    default:
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern V4_890E8 D_00127CD0;
+extern V4_890E8 D_00127CF0;
+extern V4_890E8 D_00127D00;
+s32 Info_E2B1C::Method(s32 mode) {
+    Obj_E2B1C *self = (Obj_E2B1C *)((s32)this);
+    vec4 pos;
+    switch (mode) {
+    case 1:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        func_000E2878((paf::PhIPAddr *)self);
+    case 2:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) == 0) return -1;
+        self->mode330 = mode;
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00127CD0);
+        self->w38C->SetFocus(0, false);
+        return self->cur334;
+    case 0:
+        if (func_000E2B10((Unk_func_000E2B10_0 *)self) != 0) return -1;
+        func_00088810((paf::PhIPAddr *)self);
+        self->mode330 = 0;
+        self->cur334 = 0;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_00127D00;
+        self->w388->SetPos(pos);
+        self->w388->vfunc74(0x12, *(const vec4 *)&D_00127CF0);
+        self->fields[self->cur334]->SetFocus(0, false);
+        return self->cur334;
+    default:
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2B1C);
+#endif
 
+#if FW_VERSION >= 150
 void func_000E2D44(s32 arg0, paf::PhEvent *arg1, paf::PhIPAddr *arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 

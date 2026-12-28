@@ -124,7 +124,36 @@ SceGimPicture *func_0015A630( SceGimPicture *picture, int flags )
  return picture2 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A7B0);
+_Bool func_0015D924( const void *buf, int size ) ;
+SceGimChunk *func_0015D9B0( const void *buf, int size, int index ) ;
+_Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index ) ;
+_Bool func_0015C410( SceGimPicture *picture, const void *buf, int size ) ;
+_Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size ) ;
+
+_Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int index )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( buf == 0 || size < 4 ) return 0 ;
+
+ {
+  int signature = *(int *)buf ;
+  if ( signature == 0x2e47494d ) {
+   SceGimChunk *chunk ;
+   if ( !func_0015D924( buf, size ) ) return 0 ;
+   chunk = func_0015D9B0( buf, size, index ) ;
+   if ( chunk == 0 ) return 0 ;
+   return func_0015A8AC( picture, chunk ) ;
+  } else if ( signature == 0x324d4954 ) {
+   return func_0015D428( picture, buf, size, index ) ;
+  } else if ( ( 0xffff & signature ) == 0x4d42 ) {
+   if ( index != 0 ) return 0 ;
+   return func_0015C410( picture, buf, size ) ;
+  } else {
+   if ( index != 0 ) return 0 ;
+   return func_0015CE68( picture, buf, size ) ;
+  }
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A8AC);
 
@@ -172,9 +201,97 @@ void sceGimPictureAnimate( SceGimPicture *picture, float step )
  picture->m_dissolve = frame - (float)f ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", sceGimPictureActivate);
+void sceGimPictureActivate( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return ;
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00104750);
+ int flags = picture->m_flags ;
+ SceGimImageHeader *image = picture->m_image ;
+ if ( flags == 0 ) {
+  if ( image != 0 ) {
+   sceGuTexMode( image->format, 0, 0, image->order ) ;
+   void **offsets = (void **)( (char *)image + image->offsets ) ;
+   sceGuTexImage( 0, image->width, image->height, picture->m_buf_width, offsets[ 0 ] ) ;
+  }
+  SceGimPaletteHeader *palette = picture->m_palette ;
+  if ( palette != 0 ) {
+   sceGuClutMode( palette->format, 0, 0xff, 0 ) ;
+   void **offsets = (void **)( (char *)palette + palette->offsets ) ;
+   sceGuClutLoad( picture->m_clut_load, offsets[ 0 ] ) ;
+  }
+  return ;
+ }
+
+ if ( image != 0 ) {
+  int w = image->width ;
+  int h = image->height ;
+  int w2 = 1 << ( 32 - __builtin_allegrex_clz( w - 1 ) ) ;
+  int h2 = 1 << ( 32 - __builtin_allegrex_clz( h - 1 ) ) ;
+  int align = image->pitch_align * 8 / image->bpp - 1 ;
+  int n_levels = image->level_count ;
+  int n_frames = image->frame_count ;
+  int frame = picture->m_image_frame % n_frames ;
+  if ( frame & 0x8000 ) frame = ( frame + n_frames ) & 0x7fff ;
+  void **offsets = (void **)( (char *)image + image->offsets ) ;
+
+  if ( !( picture->m_enable_bits & SCEGIM_ENABLE_DISSOLVE ) ) {
+   int mc = 0 ;
+   if ( flags & HAS_PALETTE_LEVELS ) mc = 1 ;
+   sceGuTexMode( image->format, n_levels - 1, mc, image->order ) ;
+   offsets += frame * n_levels ;
+   int i ;
+   for ( i = 0 ; i < n_levels ; i ++, offsets ++ ) {
+    sceGuTexImage( i, w2, h2, ( w + align ) & ~align, *offsets ) ;
+    if ( image->level_type == SCEGIM_TYPE_MIPMAP ) {
+     w = ( w + 1 ) / 2 ;
+     w2 = ( w2 + 1 ) / 2 ;
+     h2 = ( h2 + 1 ) / 2 ;
+    }
+   }
+  } else {
+   int mc = 0 ;
+   if ( flags & HAS_PALETTE_FRAMES ) mc = 1 ;
+   sceGuTexMode( image->format, 1, mc, image->order ) ;
+   w = ( w + align ) & ~align ;
+   sceGuTexImage( 0, w2, h2, w, offsets[ frame * n_levels ] ) ;
+   frame = picture->m_image_frame2 % n_frames ;
+   if ( frame & 0x8000 ) frame = ( frame + n_frames ) & 0x7fff ;
+   sceGuTexImage( 1, w2, h2, w, offsets[ frame * n_levels ] ) ;
+  }
+ }
+
+ SceGimPaletteHeader *palette = picture->m_palette ;
+ if ( palette != 0 ) {
+  sceGuClutMode( palette->format, 0, 0xff, 0 ) ;
+  int n_levels = palette->level_count ;
+  int n_frames = palette->frame_count ;
+  int frame = picture->m_image_frame % n_frames ;
+  if ( frame & 0x8000 ) frame = ( frame + n_frames ) & 0x7fff ;
+  void **offsets = (void **)( (char *)palette + palette->offsets ) ;
+
+  if ( picture->m_enable_bits & SCEGIM_ENABLE_DISSOLVE ) {
+   int size = ( palette->format == SCEGIM_RGBA_8888 ) ? 4 : 2 ;
+   size *= palette->width ;
+   int frame2 = picture->m_palette_frame2 % n_frames ;
+   if ( frame2 & 0x8000 ) frame2 = ( frame2 + n_frames ) & 0x7fff ;
+   if ( frame2 == frame + 1 && n_levels == 1 ) {
+    sceGuClutLoad( size / 16, offsets[ frame * n_levels ] ) ;
+   } else {
+    sceGuClutLoad( size / 16, (char *)offsets[ frame2 * n_levels ] - size ) ;
+    sceGuClutLoad( size / 32, offsets[ frame * n_levels ] ) ;
+   }
+  } else {
+   sceGuClutLoad( picture->m_clut_load, offsets[ frame * n_levels ] ) ;
+  }
+ }
+}
+
+void func_001177F0( SceGimPicture *picture, unsigned int mask, unsigned int value )
+{
+ if ( picture == 0 ) return ;
+ unsigned int *bits = (unsigned int *)( (char *)picture + 0x2C ) ;
+ *bits = ( *bits & ~mask ) | ( mask & value ) ;
+}
 
 int sceGimPictureGetEnableBits( SceGimPicture *picture )
 {

@@ -7166,9 +7166,72 @@ void func_0000EBF8(struct Unk_func_0000EBF8_0 *arg0) {
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE58);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE68);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00034880(s32, s32, s32 *);
+
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+
+extern s32 D_00138F30;
+
+extern "C" s32 func_0000FDDC(s32, s32);
+extern "C" void func_0000FAD4(s32, s32);
+
+extern "C" void *func_0000FC2C(void *, void *, bool *);
+#endif
+
+#if FW_VERSION == 151
+extern "C" extern const char D_00110DA8[40] = "unknown animation function type. - %d\n";
+extern "C" s32 func_0000EC48(u32 arg0) {
+    switch (arg0) {
+    case 0: return 0;
+    case 1: return 2;
+    case 2: return 1;
+    case 3: return 3;
+    case 4: return 4;
+    }
+    sce_paf_private_printf(D_00110DA8, arg0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern const char D_00112C28[40] = "unknown animation function type. - %d\n";
+extern "C" s32 func_0000EC48(u32 arg0) {
+    switch (arg0) {
+    case 0: return 0;
+    case 1: return 2;
+    case 2: return 1;
+    case 3: return 3;
+    case 4: return 4;
+    }
+    sce_paf_private_printf(D_00112C28, arg0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern const char D_001135A8[40] = "unknown animation function type. - %d\n";
+extern "C" s32 func_0000EC48(u32 arg0) {
+    switch (arg0) {
+    case 0: return 0;
+    case 1: return 2;
+    case 2: return 1;
+    case 3: return 3;
+    case 4: return 4;
+    }
+    sce_paf_private_printf(D_001135A8, arg0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_0000ECBC);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000ED28);
@@ -7623,9 +7686,56 @@ void *paf::Module::GetInterface(int id) const {
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf6Module12GetInterfaceEi);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf", func_0000FBD4);
+#if FW_VERSION == 151
+extern "C" extern const char D_00110E94[] = "ScePafMutex";
+extern "C" void func_0000FBD4(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        ((void(*)(void *,void *))func_00010700)(((char*)&D_001A4E20), t);
+        D_001A4E2C = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_00110E94, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_001A4E2C);
+        func_00010774(((char*)&D_001A4E20));
+    }
+}
+#endif
 
+#if FW_VERSION == 150
+extern "C" extern const char D_00112D14[] = "ScePafMutex";
+extern "C" void func_0000FBD4(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        ((void(*)(void *,void *))func_00010700)(((char*)&D_001A4E20), t);
+        D_001A4E2C = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_00112D14, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_001A4E2C);
+        func_00010774(((char*)&D_001A4E20));
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern const char D_00113694[] = "ScePafMutex";
+extern "C" void func_0000FBD4(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        ((void(*)(void *,void *))func_00010700)(((char*)&D_001A4E20), t);
+        D_001A4E2C = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_00113694, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_001A4E2C);
+        func_00010774(((char*)&D_001A4E20));
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf", func_0000FBD4);
+#endif
+
+#if FW_VERSION >= 150
 void func_0000FC80(void) {
     func_0000FBD4(1, 0xFFFF);
 }
