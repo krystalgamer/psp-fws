@@ -2710,7 +2710,7 @@ struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 
     return tt;
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
     char *netmask = (char *)n_arg;
     struct radix_node *x;
@@ -2775,7 +2775,11 @@ struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
     if (cp != cplim) {
         for (j = 0x80; (j & *cp) != 0; j >>= 1)
             b++;
+#if FW_VERSION >= 151
+        if (*cp != ((const char *)&D_0002C6A8)[b] || cp != (cplim - 1))
+#else
         if (*cp != D_0002E4A8[b] || cp != (cplim - 1))
+#endif
             isnormal = 0;
     }
     b += (cp - netmask) << 3;

@@ -820,12 +820,16 @@ s32 tcp_freeq(struct tcpcb *tp) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022F68);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void *func_00022F68(int cmd, struct sockaddr *sa, void *v)
+#else
 void *func_00024C00(int cmd, struct sockaddr *sa, void *v)
+#endif
 {
     struct ip *ip = v;
     struct tcphdr *th;

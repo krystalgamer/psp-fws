@@ -3480,12 +3480,16 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION > 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void func_00018640(struct mbuf *m, ...) {
+#else
 void func_000192B8(struct mbuf *m, ...) {
+#endif
     struct icmp *icp;
     struct ip *ip;
     s32 icmplen;
@@ -4158,7 +4162,7 @@ void icmp_mtudisc_timeout(struct rtentry *rt) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
@@ -4184,8 +4188,12 @@ static __inline struct router_info *rti_find_100(struct ifnet *ifp) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+#if FW_VERSION >= 151
+void func_000197EC(struct mbuf *m, ...) {
+#else
 void func_0001A5A4(struct mbuf *m, ...) {
+#endif
     s32 proto;
     s32 iphlen;
     struct ifnet *ifp = m->m_pkthdr.rcvif;
