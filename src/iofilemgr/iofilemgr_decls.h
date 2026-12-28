@@ -234,7 +234,7 @@ void func_0000184C(s32 arg0);
 void *func_0000191C(void);
 #endif
 void func_00001968(s32 arg0);
-s32 func_00001990(s32, s32, s32, s32, s32);
+s32 func_00001990(SceUID fd, s32 flags, s32 arg2, s32 arg3, SceIoIob **outIob);
 s32 func_00001B1C(SceIoIob **outIob);
 void func_00001B9C(s32 arg0);
 s32 func_00001BF0(SceIoIob *iob);
