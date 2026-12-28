@@ -1,10 +1,10 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* compiler[100]: 1.6.1 */
-/* cflags[100]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* SDK gmo_format.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_format.c */
 #include "common.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_format.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
@@ -35,7 +35,6 @@ _Bool func_00159390( const void *buf, int size )
  return 1 ;
 }
 
-#if FW_VERSION == 100
 s32 func_00115B60(s32 arg0) {
     s32 var_v1;
 
@@ -45,11 +44,7 @@ s32 func_00115B60(s32 arg0) {
     }
     return var_v1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00115B60);
-#endif
 
-#if FW_VERSION == 100
 s32 func_0015941C(s32 arg0) {
     s32 var_v1;
 
@@ -59,7 +54,4 @@ s32 func_0015941C(s32 arg0) {
     }
     return var_v1;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_gmo_format", func_0015941C);
-#endif
 #endif

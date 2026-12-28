@@ -580,10 +580,4 @@ INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegGetKeys);
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegRemoveCategory);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegRemoveKey);
-
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000CCB10);
-
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000CCB88);
-
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000CCCF0);
 #endif

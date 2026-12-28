@@ -218,7 +218,9 @@ void func_0015D88C( void *clut, int format, int width )
      }
  }
 }
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_lib_load_tm2", func_0015D924);
 
 INCLUDE_ASM("nonmatchings/paf_lib_load_tm2", func_001052E4);

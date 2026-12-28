@@ -1,13 +1,13 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
-/* cst[100]: unmerged */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
+/* cst[100,150,151,152]: unmerged */
 #include "common.h"
 #include "paf_decls.h"
 
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+
+#if FW_VERSION < 200
 struct FontEnt_B94C8;
 extern "C" {
 extern u8 D_00138BB0[];
@@ -64,7 +64,9 @@ struct FontLib_B94C8 {
     u16 f48;
     u16 f4A;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000B94C8(const FontParams_B94C8 *params, u32 *errOut) {
     u32 hRes = 0;
     u32 vRes = 0;
@@ -132,9 +134,9 @@ extern "C" s32 func_000B94C8(const FontParams_B94C8 *params, u32 *errOut) {
     }
     return (s32) lib;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B94C8);
 #endif
+
+#if FW_VERSION < 200
 struct Obj_B97C0 {
     void *arg;
     char pad[0xC];
@@ -155,7 +157,7 @@ s32 Obj_B97C0::Fn_000B97C0() {
     }
     return func_000BB308(this);
 }
-#if FW_VERSION == 100
+
 struct ObjB981C {
     u8 pad[0x38];
     float f38;
@@ -163,6 +165,7 @@ struct ObjB981C {
 
     s32 SetRes(float f0, float f1);
 };
+
 s32 ObjB981C::SetRes(float f0, float f1) {
     if (this == 0) {
         return 0x80460002;
@@ -177,10 +180,7 @@ s32 ObjB981C::SetRes(float f0, float f1) {
     this->f3C = f1;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
-#endif
-#if FW_VERSION == 100
+
 extern "C" s32 func_000BEB2C(void);
 struct Lib_B98DC {
     u8 pad00[0x40];
@@ -188,6 +188,7 @@ struct Lib_B98DC {
 
     s32 Fn_000B98DC(s32 *err);
 };
+
 s32 Lib_B98DC::Fn_000B98DC(s32 *err) {
     s32 ret = 0;
     *err = 0;
@@ -204,10 +205,7 @@ s32 Lib_B98DC::Fn_000B98DC(s32 *err) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
-#endif
-#if FW_VERSION == 100
+
 struct ItemA8_BE8A4 {
     u32 w[0xA8 / 4];
 };
@@ -219,6 +217,7 @@ s32 func_000BE8A4(void *, s32, ItemA8_BE8A4 *);
 struct Obj_B993C {
     s32 GetList(u8 *out, s32 maxCount);
 };
+
 s32 Obj_B993C::GetList(u8 *out, s32 maxCount) {
     if (__builtin_expect(this == 0, 0)) {
         return 0x80460002;
@@ -250,7 +249,4 @@ s32 Obj_B993C::GetList(u8 *out, s32 maxCount) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
-#endif
 #endif

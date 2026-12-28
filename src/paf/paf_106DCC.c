@@ -4,11 +4,14 @@
 /* cst[100]: unmerged */
 /* cst4[100]: first */
 #include "common.h"
+
 #if FW_VERSION == 100
 #define PAF_OWN_func_000CE5EC
 #define PAF_OWN_func_000C25D8
 #endif
+
 #include "paf_decls.h"
+
 #if FW_VERSION == 100
 #include "paf_appear_anim.h"
 
@@ -18,16 +21,14 @@ extern "C" {
 s32 func_000CE5EC(PhSText_106F7C *, s32, vec4 *);
 s32 func_000C25D8(PhSPrimExt_106F7C *, s32, s32 *);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00106DCC(char *p, u8 v);
 void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160] = v; }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DCC);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_00106DE4(char *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0x1C) != 0) r = func_000D0888(*(s32 *)(o + 0x1C));
@@ -37,7 +38,7 @@ extern "C" s32 func_00106DE4(char *o) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DE4);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_00106E1C(char *o) {
     s32 r = 0;
     if (*(s32 *)(o + 0x1C) != 0) r = func_000D0A50(*(s32 *)(o + 0x1C));
@@ -115,7 +116,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AD534);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F04);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_00106F18(struct PafTimerOwner *arg0) {
     s32 temp_v0;
     s32 var_v1;
@@ -1253,13 +1254,9 @@ void Obj_108C54::Draw3(s32) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A3C8);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A514);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A95C);
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C53C);
@@ -3201,6 +3198,9 @@ static inline float signed_speed(float x, float s) {
     return x;
 }
 
+
+
+
 /* fills in the start and end values of animation `id`; -1 if there is no such animation */
 s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     switch (id) {
@@ -3532,6 +3532,7 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     }
     return 0;
 }
+
 /* alignment word, then the empty offset/typeinfo header of the vtable that follows */
 extern "C" const u32 paf_106DCC_rodata_pad[3] = {0, 0, 0};
 #endif
@@ -3656,7 +3657,6 @@ struct State_10FC34 {
     float f7BC;
 };
 
-
 void Self_10FC34::OnTimer(s32, s32, State_10FC34 *st) {
     W_10FC34 *w = this->w1E8;
     s32 n1 = w->f280;
@@ -3711,7 +3711,6 @@ struct O_10FE94 {
     u8 pad[0x1E8];
     void *w;
 };
-
 
 extern "C" void func_0010FE94(O_10FE94 *o, float *a, s32, B_10FE94 *b) {
     typedef void (*Fn10FA98)(void *, s32, float);
@@ -3934,7 +3933,6 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110CD8);
 #endif
 
 #if FW_VERSION == 100
-
 extern "C" void func_00110D3C(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_110D3C *a3) {
     float t = a1->t;
     const vec4 &b = a3->v30;
@@ -4005,7 +4003,6 @@ struct Data_1110AC {
     float f794;
 };
 
-
 extern "C" void func_001110AC(Widget_1110AC *w, s32, s32, Data_1110AC *d) {
     s32 n = (s32)d->f780;
     s32 cols = (s32)d->f784;
@@ -4060,8 +4057,6 @@ struct Data_11129C {
     vec4 v460;
     vec4 v470;
 };
-
-
 
 extern "C" void func_0011129C(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_11129C *data) {
     float t = ev->f10;
@@ -4184,9 +4179,7 @@ void func_00111B94(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (1.0f - temp_f2)) + (st->unk610 * temp_f2));
 }
-#endif
 
-#if FW_VERSION == 100
 struct A3_111BE4 {
     u8 pad[0x6E0];
     vec4 v6E0;
@@ -4528,7 +4521,6 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001126DC);
 #endif
 
 #if FW_VERSION == 100
-
 void func_00112AE8(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
         float *p = &D_001A7CC0.x;
@@ -4929,17 +4921,9 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001171F8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B94C8);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B97C0);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD710);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B98DC);
-
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD830);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD90C);
 #endif
 

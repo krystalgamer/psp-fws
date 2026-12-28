@@ -1,15 +1,17 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* cflags: -Os -freorder-blocks */
+/* cflags[100,150,151,152]: -Os -freorder-blocks */
 /* lang: c++ */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Appear_78254 {
     u8 pad0[0x1C];
     s32 stext;
     s32 Method(s32 a, s32 b);
 };
+
 s32 Appear_78254::Method(s32 a, s32 b) {
     s32 w = stext;
     s32 r = -1;

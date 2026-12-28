@@ -347,10 +347,4 @@ quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate )
 }
 
 INCLUDE_RODATA("nonmatchings/paf_150_gmo_motion", D_0012407C);
-
-INCLUDE_ASM("nonmatchings/paf_150_gmo_motion", func_00159390);
-
-INCLUDE_ASM("nonmatchings/paf_150_gmo_motion", func_00102AC0);
-
-INCLUDE_ASM("nonmatchings/paf_150_gmo_motion", func_0015941C);
 #endif

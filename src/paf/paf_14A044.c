@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* compiler[150]: 1.7.1 */
+/* compiler[150]: 1.5.1 */
 /* cflags[152]: -O2 -fno-merge-constants */
 /* cflags[151]: -O2 -fno-merge-constants */
 /* cflags[150]: -O2 -fno-merge-constants */
@@ -245,14 +245,12 @@ extern "C" void sce_paf_private_free(void *ptr) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_free);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 void sce_paf_private_mtrim(void) {
     if (D_001ABCF8 == 0) {
         func_0014AEB0();
     }
     func_0014B9FC(D_001ABCF8);
 }
-#endif
 
 #if FW_VERSION == 100
 void func_00107AF8(s32 arg0, s32 arg1) {
@@ -262,15 +260,6 @@ void func_00107AF8(s32 arg0, s32 arg1) {
         func_0014AEB0();
     }
     func_0014BB0C(D_001ABCF8, arg0, arg1);
-}
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
-void sce_paf_private_mtrim(void) {
-    if (D_001ABCF8 == 0) {
-        func_0014AEB0();
-    }
-    func_0014B9FC(D_001ABCF8);
 }
 #endif
 
@@ -1995,7 +1984,6 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D504);
 
 #if FW_VERSION < 270
 /* __truncdfsf2: results too small for a normal float become 0, too large ones infinity */
-
 extern "C" float func_0014D564(double x) {
     PafDoubleBits in;
     PafFloatBits out;
@@ -2417,31 +2405,11 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fputc);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ftell);
 #endif
 
-#if FW_VERSION == 150
-void func_0010B3C4(struct ScePafFile *arg0) {
-    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
-        arg0->err = 0;
-    }
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 void func_000F65AC(struct PafStreamFlags *arg0) {
     if ((arg0 != NULL) && (arg0->unk0 != 0) && (arg0->unk4 >= 0)) {
         arg0->unk8 = 0;
     }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_0010B3EC(struct ScePafFile *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if ((arg0 != NULL) && (arg0->flags != 0) && (arg0->fd >= 0)) {
-        var_v1 = ((u32) arg0->err >> 1) & 1;
-    }
-    return var_v1;
 }
 #endif
 
@@ -2473,7 +2441,7 @@ s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ferror);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION == 282
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
     s32 var_v1;
 
@@ -2487,57 +2455,19 @@ s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
 
 #if FW_VERSION == 150
 extern "C" int func_0014EC94(int *p);
-
-int func_0014EC94(int *p)
-{
-    int r = -1;
-
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION == 151
 extern "C" int func_0014EC94(int *p);
-
-int func_0014EC94(int *p)
-{
-    int r = -1;
-
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION == 152
 extern "C" int func_0014EC94(int *p);
-
-int func_0014EC94(int *p)
-{
-    int r = -1;
-
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014EC94);
-#endif
 
-#if FW_VERSION >= 151
 void sce_paf_private_atoi(s32 arg0) {
     sce_paf_private_strtol(arg0, 0, 0xA);
 }
@@ -2557,31 +2487,19 @@ s32 sce_paf_private_abs(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 s32 func_000F66A0(s32 arg0) {
     return __builtin_allegrex_max(arg0, -arg0);
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-M2C_UNK sce_paf_private_rand(...)
-{
-    D_001A4BF4 = D_001A4BF4 * 0x41C64E6D + 12345;
-    return ((u32)D_001A4BF4 >> 16) & 0x7FFF;
-}
-#endif
-
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_rand);
-#endif
 
-#if FW_VERSION >= 151
 void sce_paf_private_srand(s32 arg0) {
     D_001A4BF4 = arg0;
 }
-#endif
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014ED3C);
 
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

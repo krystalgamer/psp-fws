@@ -5,6 +5,7 @@
 #include "common.h"
 #define PAF_OWN_func_00010420
 #define PAF_OWN_func_0001071C
+#define PAF_USE_100_DECLS
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
@@ -625,7 +626,7 @@ struct LH11784 {
     LN11784 *head;
     s32 count;
 };
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" void func_00011784(LH11784 *arg0, void *alloc) {
 #else
 extern "C" void func_00011784(LH11784 *arg0);

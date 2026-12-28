@@ -1,10 +1,11 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* text-align: 8 */
 /* cflags: -O2 */
+/* cflags[100,150]: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_0EC670", func_000EC670);
 
 INCLUDE_ASM("nonmatchings/pafmini_0EC670", func_000EC940);

@@ -71,6 +71,9 @@ struct ScriptContext {
     s32 line;                        /* 0x114 */
 };
 
+
+
+
 /* drops what the failed code left on the stack, pushes the exception and jumps to the handler */
 extern "C" s32 func_0001C97C(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *spBase, s32 catchPc, const PSJSValue &err) {
     ScriptStack *stack = &ctx.impl->stack;
@@ -199,6 +202,9 @@ static inline const u16 *PSJS_CStr(const psjsstring &s) {
     }                                                                   \
     continue
 #define THROW_ERROR(kind, msg) THROW(PSJSValue(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) kind, msg)))
+
+
+
 
 /* runs the byte code from `pc` until it returns; the result, or the exception, is on top of the stack */
 extern "C" s32 func_0001BEE8(const PSJSContext &ctx, s32 frame, PSJSValue &thisObj, s32 pc) {
@@ -1444,7 +1450,7 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016FA10);
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B9C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_00024E24();
 
 void func_00024E24() {
@@ -1457,7 +1463,7 @@ void func_00024E24() {
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E24);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" void func_00024E74() {
     s32 *s = D_001A4E30;
     if (__builtin_expect(s != 0, 0)) {
@@ -1467,9 +1473,7 @@ extern "C" void func_00024E74() {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E74);
-#endif
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContext);
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContextP9PSJSValue);
@@ -1563,6 +1567,7 @@ int PSJS_InternalExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
+
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 #endif
 
@@ -1661,7 +1666,6 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_000257A4);
 #endif
 
 #if FW_VERSION == 100
-
 extern "C" s32 func_00025874(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc <= 0) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "parseInt()");
@@ -1836,7 +1840,8 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016FB68);
 INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN11PSJSContext14RegistStandardEv);
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN11PSJSContext21RegistExtensionVectorEv);
-#else
+#endif
+
 #if FW_VERSION == 100
 extern "C" {
 extern u16 D_0016FAC8[];
@@ -2022,12 +2027,13 @@ extern "C" void func_0002013C(PSJSContext *ctx) {
     ctx->RegistGlobal("NaN", PSJSValueImpl::NewFromPool(*ctx, PSJS_TYPE_NAN));
     ctx->RegistGlobal("Infinity", PSJSValueImpl::NewFromPool(*ctx, PSJS_TYPE_INFINITY));
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0002013C);
-#endif
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_01C97C", func_0002013C);
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN14PSJSValueArrayD1Ev);
 
 void func_000272A0(struct Unk_func_000272A0_0 *arg0) {

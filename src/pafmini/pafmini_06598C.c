@@ -148,7 +148,9 @@ void Vec_7D900::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#elif FW_VERSION < 151
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D810);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D900);
@@ -168,13 +170,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065B24);
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065C14);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065D04);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065DC8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00080CD4(void) {
     func_00068F38();
 }

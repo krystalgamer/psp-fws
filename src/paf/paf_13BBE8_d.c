@@ -3,10 +3,10 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 270
 #if FW_VERSION < 200
 s32 func_0010702C(u8 *, u8 *, u8 *, u32 *, u8 **);
 s32 func_00107120(u8 *, s32, u8 *, u8 **);
+
 s32 func_00106F10(u8 *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     u8 cmf;
     u8 flg;
@@ -33,10 +33,13 @@ s32 func_00106F10(u8 *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     }
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00106F10);
 #endif
 
+#if FW_VERSION < 270
 s32 func_00106FE4(u8 *arg0) {
     u16 v = (arg0[0] << 8) | arg0[1];
     return (v % 31) == 0;
@@ -74,7 +77,9 @@ s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001070E8);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00107120);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001073F0);
