@@ -339,13 +339,17 @@ Class_000450B0::Class_000450B0()
     thread.Start(D_0004505C, 0x8000);
     func_0002C3C8((VideoStateObj *)(&thread), 0x23);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
 extern "C" void sceMpegDelete(...);
 extern "C" void func_0003E8F4(void *);
 extern char D_00045158[];
+#endif
 
+#if FW_VERSION == 100
 Class_000450B0::~Class_000450B0() {
     {
         s32 i = 0;
@@ -423,7 +427,9 @@ Class_000450B0::~Class_000450B0() {
 void func_0003A01C(s32 arg0) {
     D_000463A4 = arg0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Obj3A028 {
     u8 pad0[0x128];
     s32 a128[9];
@@ -436,7 +442,9 @@ struct Obj3A028 {
     u8 pad530[0x234];
     u8 b764;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003A028(struct Obj3A028 *obj) {
     for (u32 i = 0; i < 9; i++) { if (obj->a128[i] == 0) break; }
     for (u32 i = 0; i < 8; i++) { if (obj->a14C[i] == 0) break; }
@@ -475,7 +483,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00045048);
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00045054);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_0004505C);
+#endif
 
+#if FW_VERSION < 201
 struct S3EE18;
 struct Obj3B394;
 struct Obj3C270;
@@ -519,7 +529,9 @@ struct Obj3A110 {
     u8 pad944[0xD8];
     u8 subA1C[4];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003A110(struct Obj3A110 *obj, s32 cmd, s32 arg2, s32 arg3) {
     switch (cmd) {
         case 0:
@@ -1051,7 +1063,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A518);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A6B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Msg3A400 { s32 a, b, c, d; };
 struct Obj3A400 {
     u8 pad0[0x68];
@@ -1064,7 +1076,9 @@ struct Obj3A400 {
     volatile u8 m784;
     void Method_3A400(s32 a1, s32 a2, u32 cmd);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj3A400::Method_3A400(s32 a1, s32 a2, u32 cmd) {
     Obj3A400 *self = this;
     func_0002C600((VideoStateObj *)((s32)self->lock9C));
@@ -1113,7 +1127,9 @@ void Obj3A400::Method_3A400(s32 a1, s32 a2, u32 cmd) {
     }
     func_0002C61C((VideoStateObj *)((s32)self->lock9C));
 }
+#endif
 
+#if FW_VERSION < 201
 struct Sub3A518 {
     virtual void v0();
     virtual void v1();
@@ -1149,7 +1165,9 @@ struct Msg3A518 {
     s32 m0, m4, m8, mC;
     Msg3A518(s32 a, s32 b, s32 c, s32 d) : m0(a), m4(b), m8(c), mC(d) {}
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3A518::Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     Obj3A518 *self = this;
     self->m94->v23();
@@ -1175,7 +1193,9 @@ s32 Obj3A518::Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
     func_0002B164(&self->m68, &msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Sub3A6B4 {
     virtual void v0();
     virtual void v1();
@@ -1215,7 +1235,9 @@ struct Obj3A6B4 {
     s32 m790;
     s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3A6B4::Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9) {
     Obj3A6B4 *self = this;
     s32 err = 0;
@@ -1274,7 +1296,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8C4);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00022C18(s32, s32, s32);
 struct Obj3A8F8 {
     u8 pad0[0x94];
@@ -1290,7 +1312,9 @@ struct Obj3A8F8 {
     bool b120;
     s32 Method_3A8F8(s32 idx, s32 a2);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
     Obj3A8F8 *self = this;
     s32 ret = 0;
@@ -1361,14 +1385,16 @@ s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct VidMtx9C {
     u8 pad0[0x9C];
     CMutex mutex;
 };
 
 extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
     a0->mutex.Lock();
     if (*((u8 *)a0 + 0x420) != 0) {
@@ -1400,7 +1426,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DC84);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct StreamInfo_3ABF0 {
     s32 langHi;
     s32 langLo;
@@ -1409,7 +1435,9 @@ struct StreamInfo_3ABF0 {
     s32 extra;
     u8 isFirst;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 VideoStateObj::Method_3AB08(s32 *out) {
     ((CMutex *)((u8 *) this + 0x9C))->Lock();
     s32 i0 = *(s32 *)((u8 *) this + 0x3C0);
@@ -1467,7 +1495,9 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
     out->extra = 0x3031;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Entry3AC80 {
     long f0;
     s32 f4;
@@ -1492,7 +1522,9 @@ struct Out3AC80 {
     long extra;
     bool isFirst;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3AC80::Method_3AC80(Out3AC80 *out) {
     Obj3AC80 *self = this;
     s32 ret = 0;
@@ -1550,7 +1582,9 @@ s32 Obj3AC80::Method_3AC80(Out3AC80 *out) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Entry28C {
     long f0;
     s32 f4;
@@ -1566,7 +1600,9 @@ struct Obj3AE08 {
 };
 
 // symbol: func_0003AE08
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3AE08::Method_3AE08(Out3AC80 *out) {
     s32 ret = 0;
     if (arr16C[0] == 0) {
@@ -1726,7 +1762,9 @@ s32 VidQueOwner_68::Post_0003B044() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct PsArr { s32 *data; s32 cap; volatile s32 count; u8 pad[0xC]; CMutex mx; };
 #define PS_ARR_REMOVE(NAME, AOFF, MASK, MOFF) \
 extern "C" s32 NAME(char *t, char *m) { \
@@ -1756,7 +1794,9 @@ extern "C" s32 NAME(char *t, char *m) { \
     ((CMsgQue *)(t + 0x68))->Push(&msg); \
     return 0; \
 }
+#endif
 
+#if FW_VERSION == 100
 PS_ARR_REMOVE(func_0003B07C, 0x848, 1, 0x10)
 
 PS_ARR_REMOVE(func_0003B17C, 0x8D8, 2, 0x8)
@@ -1786,7 +1826,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B394);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B624);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sub3B394 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual u32 v10(); /* +0x10 (4) */
@@ -1877,7 +1917,9 @@ extern "C" s32 sceIoOpen(const char *, s32, s32);
 struct VidIoWorker;
 extern "C" s32 func_0003ED1C(VidIoWorker *, s32, s32, s32);
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3B394::Method_3B394(s32 seq) {
     if (req.seq != seq) return 0;
     if (m774 == 1) {
@@ -1937,13 +1979,17 @@ s32 Obj3B394::Method_3B394(s32 seq) {
     m774 = 2;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0003D9A4(struct Obj3D9A4 *, struct Param3D9A4 *);
 extern "C" s32 sce_paf_private_strcmp(const char *, const char *);
 extern "C" s32 sceIoClose(s32);
 
 // symbol: func_0003B624
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3B394::Method_3B624() {
     s32 ret = sceMpegFlushAllStream(mpeg);
     if (ret != 0) {
@@ -2027,7 +2073,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003C270);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F544);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Pool3C270 {
     void **arr;
     u32 cap;
@@ -2181,7 +2227,9 @@ extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj);
 // symbol: func_0003B8B0
 
 /* fetches the next picture of the video stream and passes it on */
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3CB64::Method_3B8B0() {
     Msg3B8B0 msg;
     s32 picInfo[0x204];
@@ -2276,7 +2324,9 @@ s32 Obj3CB64::Method_3B8B0() {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Au3C270 {
     s32 w0;
     unsigned long pts4;
@@ -2333,7 +2383,9 @@ struct Obj3BCA4 {
 extern "C" s32 sceMpegGetAtracAu(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
 extern "C" s32 func_0002BF9C(u8 *a0, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3BCA4::Method_3BCA4() {
     Obj3BCA4 *self = this;
     Au3C270 dummyAu;
@@ -2468,7 +2520,9 @@ s32 Obj3BCA4::Method_3BCA4() {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Elem3C270 {
     u32 pts0;
     u32 end4;
@@ -2502,7 +2556,9 @@ struct Obj3C270 {
 extern "C" s32 sceMpeg_D4DD6E75(void *, void *, Au3C270 *, s32);
 extern "C" s32 sceMpegInitAu(void *, s32, Au3C270 *);
 extern "C" s32 func_0002BF9C(u8 *a0, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3C270::Method_3C270() {
     Obj3C270 *self = this;
     Au3C270 dummyAu;
@@ -2596,7 +2652,9 @@ s32 Obj3C270::Method_3C270() {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct S3EE18;
 extern "C" s32 func_0003EE18(S3EE18 *, u8);
 extern "C" s32 func_0003D2A0(struct Obj3CB64 *obj);
@@ -2617,7 +2675,9 @@ struct S_3C674 {
     u8 pad100[0x91C];
     s32 subA1C;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003C674(struct S_3C674 *obj, s32 a1, s32 a2) {
     switch (obj->wE8) {
     case 1:
@@ -2647,9 +2707,13 @@ extern "C" s32 func_0003C674(struct S_3C674 *obj, s32 a1, s32 a2) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceMpegFlushAllStream(s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003C73C(struct Obj3CB64 *obj, s32 a1, s32 a2) {
     s32 ret = 0;
     s32 atStart = 0;
@@ -3147,7 +3211,9 @@ s32 Obj3D364::Method_3D364(Req3D364 *req, Out3D364 *out) {
     out->b340 = 1;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Param3D714 {
     u8 pad0[0x48];
     u32 m48[9];
@@ -3177,7 +3243,9 @@ struct Obj3D714 {
 
 extern "C" void *sceMpegRegistStream(s32, s32, s32);
 extern "C" s32 sceMpegChangeGetAuMode(s32, void *, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3D714::Method_3D714(Param3D714 *p) {
     Obj3D714 *self = this;
     p->m2E0 = -1;
@@ -3242,7 +3310,9 @@ s32 Obj3B394::Method_3D8E0() {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Param3D9A4 {
     u8 pad0[0x48];
     u32 m48[9];
@@ -3276,7 +3346,9 @@ struct Obj3D9A4 {
     void *m99C[32];
     s32 Method_3D9A4(struct Param3D9A4 *p);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Obj3D9A4::Method_3D9A4(Param3D9A4 *p) {
     Obj3D9A4 *self = this;
     if (p->m2DC == self->m3BC) {
@@ -3329,7 +3401,9 @@ s32 Obj3D9A4::Method_3D9A4(Param3D9A4 *p) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct AudInfo3DB84 {
     s32 f0;
     s32 lang;
@@ -3361,7 +3435,9 @@ struct Obj3DB84 {
 extern "C" s32 func_00022014(void *, s32, s32);
 extern "C" void func_000224F8(void *, s32, s32 *);
 extern "C" s32 func_00022204(void *, s32, u8 *);
+#endif
 
+#if FW_VERSION == 100
 void Obj3DB84::Method_3DB84(TitleInfo3DB84 *info) {
     Obj3DB84 *self = this;
     u8 langBuf[0x10];
@@ -3433,7 +3509,9 @@ void Obj3DB84::Method_3DB84(TitleInfo3DB84 *info) {
         info->subIds[n] = 0;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct A3DF10 {
     u8 pad0[0xE0];
     s32 wE0;
@@ -3453,7 +3531,9 @@ struct C3DF10 {
     s32 w2E0;
     u32 w2E4;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003DF10(A3DF10 *a, B3DF10 *b, C3DF10 *c) {
     u32 v = b->w8;
     if (v != 0xFFFE && v != 0xFFFF) {
@@ -3491,7 +3571,9 @@ extern "C" void func_0003DF10(A3DF10 *a, B3DF10 *b, C3DF10 *c) {
     }
     c->w2E4 = c->w2DC & 0xF;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Ent110 { u32 w0; s32 w4; s32 w8; u8 bC; u8 padD[7]; };
 struct A3E018 {
     u8 pad0[0xD8];
@@ -3518,7 +3600,9 @@ struct C3E018 {
     s32 w2EC;
     u32 w2F0;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003E018(A3E018 *a, B3E018 *b, C3E018 *c) {
     if (b->w10 != 0xFFFE && b->w10 != 0xFFFF) {
         for (s32 i = 0; i < 8; i++) {
@@ -3623,7 +3707,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E018);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041348);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct A3E2BC {
     u8 pad0[0xDC];
     u32 wDC;
@@ -3645,7 +3729,9 @@ struct C3E2BC {
     s32 w2F8;
     u32 w2FC;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003E2BC(A3E2BC *a, B3E2BC *b, C3E2BC *c) {
     u32 v = b->w18;
     if (v != 0xFFFE && v != 0xFFFF) {
@@ -3988,10 +4074,12 @@ void func_00041B1C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[];
 extern "C" s32 sceMpegRingbufferDestruct(...);
+#endif
 
+#if FW_VERSION == 100
 Class_00045218::Class_00045218()
     : Class_00043FD0((M2C_UNK) D_000451CC, (M2C_UNK) D_000451C0),
       m3C(D_000451D8),
@@ -4016,7 +4104,9 @@ Class_00045218::~Class_00045218() {
 void func_0003EA2C(s32 arg0) {
     D_000463BC = arg0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Msg3EA38 {
     Msg3EA38() {}
     Msg3EA38(s32 a) : m0(a), m4(0), m8(0), mC(0) {}
@@ -4042,7 +4132,9 @@ struct Obj3EA38 {
 extern "C" s32 sceMpegRingbufferAvailableSize(s32);
 extern "C" s32 sceMpegRingbufferPut(s32, u32, s32);
 extern "C" s64 sceIoLseek(s32, s64, s32);
+#endif
 
+#if FW_VERSION == 100
 void Obj3EA38::Method_3EA38(s32 cmd, u32 a2, u32 a3, s32 a4) {
     Obj3EA38 *self = this;
     s32 avail = sceMpegRingbufferAvailableSize(self->m54);
@@ -4101,7 +4193,9 @@ void Obj3EA38::Method_3EA38(s32 cmd, u32 a2, u32 a3, s32 a4) {
         func_0002BF9C((s32)&self->m5C, 1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 struct VidIoWorker {
     u8 pad0[0x14];
     CMsgQue que;
@@ -4112,7 +4206,9 @@ struct VidIoWorker {
 };
 
 extern "C" s32 sceIoRead(s32, void *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s) {
     s32 n = blocks << 11;
     s->mutex.Lock();
@@ -4212,7 +4308,9 @@ extern "C" s32 func_0003EDB8(VidIoWorker *a0, s32 a1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 struct S3EE18 {
     u8 p0[0x14];
     u8 f14[0x28];
@@ -4224,7 +4322,9 @@ struct S3EE18 {
     u8 f75;
     s32 Method_3EE18(u8 flag);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 S3EE18::Method_3EE18(u8 flag) {
     S3EE18 *self = this;
     func_0002C600((s32)self->f44);
@@ -4247,13 +4347,17 @@ active:
     func_0003F0D0((s32 *)self->f4C, 1, 0x11, -1);
     goto out;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceMpegRingbufferQueryMemSize(s32);
 extern "C" s32 sceMpegRingbufferConstruct(void *, s32, s32, s32, void *, void *);
 extern "C" s32 func_00009920(s32);
 
 extern "C" void func_0003EED8(char *a0);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003EED8(char *a0) {
     s32 sz = sceMpegRingbufferQueryMemSize(0x400);
     *(void **)(a0 + 0x54) = operator new(0x2C);
@@ -4345,13 +4449,13 @@ s32 func_0003F1E0(s32 arg0, s32 *arg1) {
     func_00004FD4(arg0 + 0x84, *arg1);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 struct RC_3F204 { void (**vt)(RC_3F204 *); int cnt; };
 struct O_3F204 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3F204 *p84; };
 extern s32 D_00045248;
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003F204(O_3F204 *t) {
     void **b = &t->vt20;
     t->vt0 = &D_00045248;
@@ -4370,10 +4474,12 @@ extern "C" void func_0003F204(O_3F204 *t) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F204);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RC_3F2A0 { void (**vt)(RC_3F2A0 *); int cnt; };
 struct O_3F2A0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3F2A0 *p84; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0003F2A0(O_3F2A0 *t) {
     void **b = &t->vt20;
     t->vt0 = &D_00045248;

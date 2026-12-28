@@ -4,20 +4,20 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
-
-
 #if FW_VERSION == 100
 void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00035860(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 extern u8 D_00044EF0[];
 extern u8 D_00044F00[];
 extern u8 D_00044F10[];
 extern u8 D_00044F20[];
+#endif
 
+#if FW_VERSION == 100
 Class_00044F70::Class_00044F70()
     : Class_00043FD0((M2C_UNK)D_00044F00, (M2C_UNK)D_00044EF0),
       m44((const char *)D_00044F10),
@@ -36,5 +36,4 @@ Class_00044F70::Class_00044F70()
     m7C = 0;
     func_000369B0((s32)this, 0x800);
 }
-
 #endif

@@ -1258,7 +1258,7 @@ public:
 };
 #endif
 
-#if defined(__cplusplus) && FW_VERSION == 100
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern "C++" {
 namespace paf {
 Str_000038CC FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
@@ -4687,11 +4687,11 @@ M2C_UNK func_00017050(M2C_UNK, M2C_UNK);
 void func_00017138(void);
 void func_00017158(void);
 void func_00017360(struct Unk_func_00017360_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00017660(PhotoObj *arg0);
 #endif
 M2C_UNK func_00017678(...);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000176C0(PhotoObj *arg0);
 #endif
 void func_00017A3C(void);
@@ -4716,18 +4716,18 @@ void func_00018B64(PhotoObj *obj_2);
 void func_00018C2C(PhotoObj *arg0);
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode);
 s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
 void func_000191D0(void);
 void func_000191E0(s32 obj);
 M2C_UNK func_00019258(void *);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000193F8(PhotoObj *obj_2);
 #endif
 s32 func_000194C4(PhVObj *o);
 s32 func_0001951C(PhVObj *o);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00019544(s32 arg0, s32 arg1);
 #endif
 void func_0001A110(void *arg0);
@@ -5113,7 +5113,7 @@ void func_0002BD60(M2C_UNK **arg0);
 void func_0002BD88(M2C_UNK **arg0);
 void func_0002C44C(s32 arg0, M2C_UNK arg1);
 void func_0002C470(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0002CA60(PhotoObj *arg0);
 #endif
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);

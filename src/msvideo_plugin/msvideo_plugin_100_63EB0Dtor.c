@@ -47,7 +47,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C8A4);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C38);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C68);
+#endif
 
+#if FW_VERSION < 201
 struct WidC5D0 : public paf::PhWidget {
     const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
     void ClearCamFlags() { *(bool *)&unk1FE = false; *(bool *)&unk1FF = false; }
@@ -97,7 +99,9 @@ extern "C" const f32 D_00063E7C;
                    this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
                   ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
 } while (0)
+#endif
 
+#if FW_VERSION == 100
 void ObjC5D0::Method_1C5D0() {
     FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
     FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
@@ -122,7 +126,9 @@ void ObjC5D0::Method_1C5D0() {
     func_0001CE9C((ObjCE9C *)this, this->m14);
     func_0001D61C((struct Obj1D61C *)this, this->m14);
 }
+#endif
 
+#if FW_VERSION < 201
 extern const float D_00063E80;
 extern const float D_00063E84;
 extern const float D_00063E88;
@@ -174,7 +180,9 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
+#endif
 
+#if FW_VERSION == 100
 void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
     if (!this->f10) return;
     this->f70 = mode;
@@ -765,7 +773,7 @@ void func_0001D38C(MsvOsdPanel *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001D38C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0001D894(paf::PhWidget *, VideoStateObj *);
 static inline void HideMark(paf::PhWidget *w) {
     if (__builtin_expect(w != 0, 0)) {
@@ -784,7 +792,9 @@ static inline void ShowMark(paf::PhWidget *w) {
 }
 
 /* shows the mark of the player state; false while the player waits for data */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000182E4(MsvPlayMarks *marks) {
     bool ret;
     s32 st;

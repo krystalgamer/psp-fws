@@ -9,7 +9,7 @@ Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
                           const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -566,9 +566,7 @@ extern "C" void func_000032B0(SuJobCtx *obj, SuPageCtx *x, void * y, s32 z) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void *Heap_Alloc(s32, s32, u32);
 extern "C" s32 func_0000D894(void *, void *, void *, u32);
 
@@ -611,7 +609,9 @@ struct Obj4DE4 {
     u32 f2C;
     u32 f30;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     Buf4DE4 tmp;
     u32 iconSize;
@@ -1175,7 +1175,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DC0);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A08);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00010C74(void *, void *, s32);
 extern "C" s32 func_0000EDCC(void *, void *, s32);
 extern "C" void func_000040D0(SuStateObj *);
@@ -1290,7 +1292,9 @@ extern char D_00020A40[];
 extern const float D_00020AC4;
 extern const float D_00020AC8;
 extern const float D_00020ACC;
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     if (o == 0) {
         return 0;
@@ -1721,7 +1725,9 @@ void func_00004980(SuPageCtx *arg0) {
         func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern u16 D_00020A5C[];
 
 struct VWStr49E4 {
@@ -1759,7 +1765,9 @@ struct Ctx49E4 {
     u8 pad24[0xC];
     SuKeyTable *id30;
 };
+#endif
 
+#if FW_VERSION == 100
 void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
     u8 show = (u8) show_;
     if (ctx == NULL) {
@@ -1891,7 +1899,9 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
     w->KillTimerCB(0xD2);
     func_00004E58(w, (Obj4E58 *)o);
 }
+#endif
 
+#if FW_VERSION < 201
 struct VWStr4E58_Big {
     Str_000020C4 s;
     u8 pad[0x18];
@@ -1976,7 +1986,9 @@ extern "C" Item4E58 *func_00012D18(void *);
 extern "C" void func_00006080(const u16 *, VWStr *, u8);
 extern "C" void func_000052DC(paf::PhWidget *, paf::PhTimer *, s32, void *);
 extern "C" void func_00005464(paf::PhWidget *, paf::PhTimer *, s32, void *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
     if (o == 0 || o->f51 != 0) {
         return;

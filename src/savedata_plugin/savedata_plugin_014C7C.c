@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */
 enum SuDevCount { SU_DEV_COUNT_0 };
 struct SuDevInfo {
@@ -14,7 +14,9 @@ struct SuDevInfo {
     long f3;
     long f4;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00014C7C(long *a, long *b, SuDevCount *c, s32 *d) {
     SuDevInfo st;
     s32 arg[1];

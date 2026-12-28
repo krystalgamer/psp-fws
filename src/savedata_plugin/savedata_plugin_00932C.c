@@ -30,31 +30,19 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000932C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009408);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000AAD4);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000932C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009408);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000AAD4);
 #endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00932C", D_00020FC8);
-
-Class_00022488::Class_00022488() {
-    Init();
-}
 #endif
 
 #if FW_VERSION < 150
+Class_00022488::Class_00022488() {
+    Init();
+}
+
 Class_00022488::~Class_00022488() {
     Close();
 }
@@ -106,27 +94,19 @@ s32 func_00009574(SdSaveParam *a0) {
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009574);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009D5C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 s32 func_000095E4(SuStateObj *arg0) {
     s32 out = 0;
 
     func_00012568(arg0->unk04, 2, &out);
     return out;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1) {
     return (func_00017FD4(arg0->unk04, (SuStateObj *)arg1, 2) > 0) - 1;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000B124);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
@@ -141,9 +121,7 @@ s32 Sd0B124::Method_B124(s32 a, s32 b) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00009680(SdSaveParam *arg0) {
     s32 r;
 
@@ -153,13 +131,7 @@ s32 func_00009680(SdSaveParam *arg0) {
     r = func_00013630(arg0->unkA38, arg0->unkA3C, 0, 0);
     return (r < 0) ? r : 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009680);
-#endif
-
-#if FW_VERSION == 100
 s32 func_000096D8(SdSaveParam *arg0) {
     s32 r;
 
@@ -171,6 +143,10 @@ s32 func_000096D8(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000B124);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_00009680);
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_000096D8);
 #endif

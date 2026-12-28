@@ -10,19 +10,23 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-#if FW_VERSION == 100
 
+#if FW_VERSION == 100
 void func_00024A2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002415C(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern char D_00064D20[];
 extern char D_00064D34[];
 extern char D_00064D48[];
 extern char D_00064D5C[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00064D88::Class_00064D88()
     : Class_00064400((s32) D_00064D34, (s32) D_00064D20),
       m44(D_00064D48),
@@ -79,7 +83,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D34);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D48);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D5C);
+#endif
 
+#if FW_VERSION < 201
 struct Node50_24F04 {
     u8 pad0[0x10];
     Node50_24F04 *next;
@@ -132,7 +138,9 @@ struct Obj24F04 {
     void Method_24F04(u32 cmd, Node50_24F04 *item);
 };
 extern "C" s32 func_00025244(struct Obj25244 *, struct Req25244 *);
+#endif
 
+#if FW_VERSION == 100
 void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
     switch (cmd) {
     case 2:
@@ -179,9 +187,13 @@ extern "C" const u32 D_00048E18[2] = { 0, 0 };
 void func_000250C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000251A0(arg0, arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000250DC(MsvQueOwner_18700 *a0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_000250DC(MsvQueOwner_18700 *a0) {
     a0->mutex.Lock();
     *((u8 *)a0 + 0x4C) = 1;
@@ -243,7 +255,9 @@ s32 func_00025218(VideoStateObj *arg0, s32 arg1) {
     func_0001D340((s32) (((u8 *)arg0) + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 struct Pool25244 {
     void **items;
     u32 f04;
@@ -301,7 +315,9 @@ s32 func_0002554C(void *, void *, u32, void *);
 void sceMpeg_988E9E12(s32, void *, void *);
 void func_000247F4(u8 *a0, s32);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Obj25244::DecodeReq(Req25244 *req) {
     Obj25244 *self = this;
     u8 *clut = 0;

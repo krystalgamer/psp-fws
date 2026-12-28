@@ -257,7 +257,7 @@ template <class T> class MiconRCPtr {
 public:
     MiconRCPtr(T *p = 0);
     void AddRef();
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     ~MiconRCPtr() { if (ptr) ptr->Release(); }
 #endif
 
@@ -300,7 +300,7 @@ public:
     Class_00021038();
 #endif
     virtual ~Class_00021038();
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     u8 unk4[0x10];
     s32 unk14;
     s32 unk18;
@@ -1780,7 +1780,7 @@ public:
     virtual ~Class_000226B8();
 
     Arr_00011180 unk4;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 unk10;
 #endif
 };
@@ -2498,40 +2498,40 @@ extern M2C_UNK xp_D_00025498;
 extern const char xp_D_000254A4[];  /* "PARAM.SFO" */
 extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020CD0();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020CE0();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020CEC();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020EEC();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020EFC();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020F08();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK D_00020FE8();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #endif
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
@@ -2554,7 +2554,7 @@ void func_00000348(s32 arg0);
 #endif
 void func_0000036C(M2C_UNK **arg0);
 void func_000003A8(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000764(SpPageFlags *arg0);
 #endif
 s32 func_00000778(SpPageFlags *arg0);
@@ -2619,20 +2619,20 @@ void func_00003234(SuStateObj *arg0, s32 arg1);
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2);
 void func_00003AA0(s32 arg0, s32 arg1);
 void func_00003B18(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003CE8(void *arg0);
 #endif
 M2C_UNK func_00003D14(s32, M2C_UNK);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003D40(s32 **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003DA0(void *arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003DF8(s32 **arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003E58(s32 **arg0);
 #endif
 void func_00003E68(M2C_UNK **arg0);
@@ -2690,7 +2690,7 @@ void func_00005FCC(SuListPage *arg0, paf::PhWidget *w);
 void func_00006048(SuListPage *arg0);
 void func_000060B4(paf::PhWidget *w, s32, s32, SuListPage *ctx);
 void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
 #if FW_VERSION == 100
@@ -2722,7 +2722,7 @@ void func_0000763C(struct Unk_func_0000763C_0 *arg0);
 void func_0000767C(s32 arg0);
 s32 func_00007688(void);
 void func_00007798(s32 arg0, SuStateObj *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00007900(s32 arg0, SuPageCtx *arg1);
 #endif
 #ifdef __cplusplus
@@ -2791,12 +2791,12 @@ s32 func_00009C20(SuStateObj *arg0);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
 void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
 void func_00009D44(void);
 s32 func_00009D4C(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009DE8(s32 **arg0);
 #endif
 void func_00009E10(M2C_UNK **arg0);
@@ -2818,7 +2818,7 @@ s32 func_00009FB4(SuEntryTable *arg0, s32 arg1);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000A408(SuStateObj *arg0, s32 arg1);
 #endif
 s32 func_0000A5F0(SdSaveParam *arg0);
@@ -3229,7 +3229,7 @@ s32 func_00014574(const char *a, const char *b);
 s32 func_000145E0(s32 arg0, u32 arg1);
 s32 func_0001466C(void);
 s32 func_00014900(u8 *out, s32 max, s32 skip);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00014A84(s32 arg0);
 #endif
 s32 func_00014ABC(const char *pDirName);
@@ -3249,7 +3249,7 @@ s32 func_000151EC(const char *a, const char *b, char *out);
 s32 func_00015280(const char *s, s32 n);
 s32 func_000152B4(void);
 void func_000152BC(const char *arg0, s32 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000154C8(const char *name);
 #endif
 s32 func_00015574(void);

@@ -162,14 +162,7 @@ VStrC func_0001E5D8(const PhStrHolder *h) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E5D8);
-
-Class_00025020_2::~Class_00025020_2() {
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E5D8);
 
 Class_00025020_2::~Class_00025020_2() {
@@ -275,7 +268,7 @@ s32 func_0001E80C(void) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001E814(PhotoObj *arg0) {
     return arg0->unk4C;
 }
@@ -289,34 +282,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E97C);
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EDF8);
 #endif
 
-#if FW_VERSION == 150
-s32 func_0001E814(PhotoObj *arg0) {
-    return arg0->unk4C;
+#if FW_VERSION < 150
+Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E81C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E8CC);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E97C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EDF8);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CC7C_v100);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CDD4_v100);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
 #endif
 
 #if FW_VERSION == 100
-Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
-}
-
 /* the scan runs in a job (NULL: none) that can be canceled */
 static inline bool PhJobCanceled(void *job) {
     return job != NULL && Job_isCanceled(job) != 0;
@@ -367,7 +338,6 @@ void PhScanCtx::Scan() {
 }
 
 // symbol: func_0001D1F4
-
 void func_0001D1F4(PhSortOwner *o) {
     Arr_0001E1E4 *arr = &o->items;
     u32 n = arr->count;
@@ -388,7 +358,6 @@ void func_0001D1F4(PhSortOwner *o) {
 
 // symbol: func_0001EF68
 /* (folder number, file number) parsed from the names */
-
 PhSortKey func_0001EF68(struct PhSortItem *it) {
     Str_0000389C dir = it->Parent()->GetName();
     Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
@@ -398,7 +367,7 @@ PhSortKey func_0001EF68(struct PhSortItem *it) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F06C);
@@ -414,45 +383,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F428);
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F570);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F5AC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EF0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F30);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F70);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FA8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025020);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F06C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F178);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F340);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F428);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F570);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F5AC);
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EF0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F30);
@@ -471,16 +408,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F3A4);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
-
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00026030);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EF0);
@@ -492,17 +419,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_000260E8);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FA8);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00026158);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024168);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
 #endif
 
 #if FW_VERSION == 100
 // symbol: func_0001D3F8
-
 s32 func_0001D3F8(void **a, void **b) {
     void *bo = *b;
     PhSortKey x = func_0001EF68(*a);
@@ -539,11 +459,15 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F70);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FA8);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FE0);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024168);
+#endif
 
+#if FW_VERSION < 201
 struct PhOrientItem2;
 extern "C" {
 extern char D_00024168[];
@@ -562,7 +486,9 @@ static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
     PhMapIt it = PhMapFind((PhIntMap *)m, k);
     return (it != PhMapIt(0)) ? it.Value() : 0;
 }
+#endif
 
+#if FW_VERSION == 100
 Str_0000389C Item1D690::GetTag(u32 tag) {
     Item1D690 *self = this;
     Class_000250D0 *exif = *(Class_000250D0 **)((char *)self->ptr + 0x14);
@@ -627,6 +553,22 @@ Str_0000389C Item1D690::GetTag(u32 tag) {
 }
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F3A4);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
+#endif
+
 #if FW_VERSION < 150
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
@@ -642,7 +584,6 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_0001D924
-
 u16 PhOrientItem2::GetOrient2() {
     Class_000250D0 *s = info->state;
 
@@ -661,7 +602,6 @@ u16 PhOrientItem2::GetOrient2() {
 }
 
 // symbol: func_0001D9C8
-
 s32 func_0001D9C8(PhEntryUser *u) {
     s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
     Arr_0001F8C4 list(u->entry->items);
@@ -671,17 +611,7 @@ s32 func_0001D9C8(PhEntryUser *u) {
     }
     return total;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
-#endif
-
-#if FW_VERSION == 100
 s32 Class_00025040::GetCount() {
     Class_00025040 *self = this;
     s32 r;
@@ -737,7 +667,6 @@ s32 func_0001DBF8(void *arg0) {
 }
 
 // symbol: func_0001DC34
-
 bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
         if (func_0001DBF8(u->entry->child->GetName().buf) != 0) {
@@ -755,10 +684,6 @@ bool func_0001DC34(PhEntryUser *u) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
-#endif
-
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 #endif
@@ -773,7 +698,7 @@ VStrN func_0001F6A8(PhNamed *o) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
@@ -787,29 +712,13 @@ void func_0001F814(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0001DDE8
 /* -1: no loader, already loaded or failed; 1: the load ran now */
 extern "C" s32 func_0001DDE8(PhOrientItem2 *o);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0001DDE8(PhOrientItem2 *o) {
     Class_000250D0 *l = o->info->state;
 
@@ -827,6 +736,16 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
+
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DDE8);
 
 void func_0001FCE0(void) {

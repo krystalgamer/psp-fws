@@ -255,7 +255,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AC14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PsLL;
 extern "C" {
     s32 func_0002E4B8(void *, void *);
@@ -265,7 +265,9 @@ extern "C" {
     s32 func_0002A73C(PsLL *, s32);
     s32 func_0002E704(void *, s32, void *);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 Mp4PlaylistMgr::Method_29320(u8 *a1) {
     s32 count = 0;
     s32 i;
@@ -350,7 +352,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002951C);
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002957C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
     void *func_0002A7C0(void *, s32);
     s32 sce_paf_private_memcmp(const void *, const void *, u32);
@@ -360,7 +362,9 @@ struct List2957C {
     s32 unk0;
     long count;
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Mp4PlaylistMgr::Method_2957C(const void *key, s32 *out) {
     err = 0xA;
     List2957C *list = (List2957C *) &list10C;
@@ -447,7 +451,7 @@ void func_0002AF00(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PsLL;
 extern "C" {
     char *sce_paf_private_strcpy(char *, const char *);
@@ -466,7 +470,9 @@ struct DirEnt29694 {
     char name[0x100];
     u8 pad158[0x160 - 0x158];
 };
+#endif
 
+#if FW_VERSION == 100
 s32 Mp4PlaylistMgr::Method_29694() {
     err = 0;
     char path[0x100];
@@ -489,7 +495,9 @@ s32 Mp4PlaylistMgr::Method_29694() {
     }
     return err;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
     s32 func_0002E144(const char *, void *);
     s32 func_0002E3F8(VideoStateObj *, s32 *);
@@ -499,7 +507,9 @@ extern "C" {
     extern const char D_00043BFC[];
     extern const char D_00043C04[];
 }
+#endif
 
+#if FW_VERSION == 100
 void Mp4PlaylistMgr::Method_29768(const char *path) {
     new ((void *)&list10C) Class_00043F60();
     new ((void *)&list118) Class_00043F50();
@@ -595,9 +605,13 @@ void Mp4PlaylistMgr::Method_29910(const char *path) {
 fail:
     func_00029BB8((s32)this);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0002AAC8(PsLL *, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00029AB8(s32 t) {
     PsLL *arr = (PsLL *)(t + 0x124);
     s32 i = arr->count - 1;
@@ -669,11 +683,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002BD24);
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B264);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 *func_00029CE8(s32 t, s32 name);
 extern "C" s32 *func_0002A194(s32 a, s32 b);
 extern "C" s32 func_0002AC68(PsLL *l, s32 v);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
     s32 *r = func_00029CE8(a0, a1);
     if (r != 0) return r;
@@ -682,9 +698,13 @@ extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
     func_0002AC68((PsLL *)(a0 + 0x124), (s32)r);
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 *func_00029CE8(s32 t, s32 name) {
     PsLL *arr = (PsLL *)(t + 0x124);
     s32 i;
@@ -780,7 +800,9 @@ s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a =
 void func_00029EA4(void) {
 
 }
+#endif
 
+#if FW_VERSION < 201
 struct R2F23C_29EAC {
     s32 lo;
     s32 hi;
@@ -790,7 +812,9 @@ extern "C" {
     R2F23C_29EAC func_0002F23C(s32);
     s32 func_0002F268(s32, u32 *);
 }
+#endif
 
+#if FW_VERSION == 100
 void Mp4PlaylistMgr::Method_29EAC(void **a1) {
     u32 out;
     s32 i = 0;
@@ -892,11 +916,11 @@ void func_0002A138(VideoStateObj *obj) {
         obj->unk1C = 0;
     }
 }
+
+extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
-
 extern "C" s32 *func_0002A194(s32 a, s32 b) {
     Mp4PlaylistObj *t = (Mp4PlaylistObj *)operator new(0x54);
     func_0002A43C(t, (void *)a, (void *)b);
@@ -954,7 +978,7 @@ void func_0002B874(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002E8CC(...);
 
 extern "C" s32 func_0002EE78(...);
@@ -964,7 +988,9 @@ extern "C" s32 func_0002AF60(PsLL *, s32);
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 extern const char D_00043BFC[];
 extern const char D_00043C04[];
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_0002A21C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
     s32 a, b, c, d;
     s32 r;
@@ -1152,7 +1178,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C3C);
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043D00);
+#endif
 
+#if FW_VERSION < 201
 struct Node_2A66C {
     void *v;
     Node_2A66C *next;
@@ -1164,7 +1192,9 @@ struct List_2A66C {
     M2C_UNK RemoveAt(s32 i);
 };
 extern const char D_00043D00[];
+#endif
 
+#if FW_VERSION == 100
 M2C_UNK List_2A66C::RemoveAt(s32 i) {
     if (i < 0 || i >= count) {
         func_0002C76C((M2C_UNK *) D_00043D00, (M2C_UNK *) &D_00043C3C, 0x53, (M2C_UNK *) &D_00043C60);
@@ -1330,13 +1360,9 @@ s32 func_0002AA78(void) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002AAC8(PsLL *, s32);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -1423,11 +1449,13 @@ void func_0002ACEC(s32 **arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PsLL_2ACFC : PsLL {
     s32 Remove(s32 i);
 };
+#endif
 
+#if FW_VERSION == 100
 s32 PsLL_2ACFC::Remove(s32 i) {
     PsLL *l = this;
     s32 v;

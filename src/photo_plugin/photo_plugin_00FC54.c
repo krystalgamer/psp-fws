@@ -202,7 +202,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0000FF48);
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00010F64);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* iterator over the image cache */
 struct PhImgMapIt {
     VMapNode *n;
@@ -220,7 +220,9 @@ extern PhTree D_0002554C;       /* the image cache */
 extern Arr_0001362C D_00025558; /* ids of the running jobs */
 
 /* cancel the running jobs, then free the cached images and their heap */
+#endif
 
+#if FW_VERSION == 100
 void func_00011714(void) {
     PhJobVecIt job = D_00025558.begin();
     while (!(job == D_00025558.end())) {
@@ -284,9 +286,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
 s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
     return func_00011910((const char *)a, b, c, q, 0, cb, (void *)x, f);
 }
-#endif
 
-#if FW_VERSION == 100
 struct Rect11910 {
     s32 x, y, w, h;
     Rect11910() : x(0), y(0), w(0), h(0) {}
@@ -306,7 +306,9 @@ struct JobArg11910 {
     void *cbArg;
     u8 a7;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
     void (*cb)(s32, paf::Image *, void *) = (void (*)(s32, paf::Image *, void *)) cb_;
 
@@ -369,9 +371,7 @@ s32 func_0001036C(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
 s32 func_00011B28(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 struct Holder27600 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -385,7 +385,9 @@ static inline Quad ZeroQuad2() {
     Quad q = {{0, 0, 0, 0}};
     return q;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
     paf::ImageExtent sz = func_0001A430(o);
     if (sz.w <= 0) {
@@ -456,7 +458,7 @@ s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011C94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct ImgBuf124CC {
     void *ptr;
     s32 size;
@@ -478,11 +480,15 @@ struct PhMapIter11E20 {
     inline PhMapIter11E20(VMapNode *n) : node(n) {}
     inline PhMapIter11E20(const PhMapIter11E20 &o) : node(o.node) {}
 };
+#endif
 
+#if FW_VERSION == 100
 inline VMapPair::~VMapPair() {
     func_000127FC((s32 *)&entry);
 }
+#endif
 
+#if FW_VERSION < 201
 struct PhEntry11E20 {
     const char *name;
     s32 w0, w1, w2, w3;
@@ -491,7 +497,9 @@ struct PhEntry11E20 {
     u8 unk1C;
     u8 pad[3];
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job) {
     u8 cache = (u8)arg1;
 
@@ -599,12 +607,10 @@ canceled:
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00012168
 extern "C" paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool fit);
-#endif
 
-#if FW_VERSION < 201
 extern "C" paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool fit) {
     bool wide = src.h * dst.w < src.w * dst.h;
 
@@ -754,14 +760,18 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245B8);
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245C0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245D0);
+#endif
 
+#if FW_VERSION < 201
 struct Image124CC : public paf::Image {
     paf::ImageExtent GetSize() const {
         paf::ImageExtent e = info2C.GetExt();
         return e;
     }
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
     if (status != 0) {
         return;

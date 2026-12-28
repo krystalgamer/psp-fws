@@ -19,7 +19,7 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002108C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021120);
@@ -41,43 +41,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002149C);
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021564);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002108C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021120);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002115C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000211E4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D0Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002149C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021564);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001F770);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002184C);
 #endif
 
 #if FW_VERSION == 100
 /* the base dtor is out of line in another TU and inline here */
-
 inline Class_00024EC8::~Class_00024EC8() {
 }
 
@@ -95,14 +62,6 @@ Class_000250E8::~Class_000250E8() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D0Ev);
-#endif
-
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 #endif
@@ -111,6 +70,20 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 // symbol: func_0001FA64_v100
 
 // symbol: func_0001FA64_v100
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001F770);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002184C);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D2Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D1Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D0Ev);
 #endif
 
 #if FW_VERSION < 150
@@ -225,11 +198,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D2Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D1Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D0Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001FD28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void Class_000250D0::LoadExif() {
     Class_000250D0 *self = this;
     void *fp = sce_paf_private_fopen(self->GetName().buf, "rb");
@@ -281,7 +252,9 @@ void Class_000250D0::LoadExif() {
         sce_paf_private_fclose(fp);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_0001FFE4
 #endif
 
@@ -307,11 +280,7 @@ u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002010C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PhPair2010C {
     u32 first;
     u32 second;
@@ -320,7 +289,9 @@ struct PhPair2010C {
 static inline PhPair2010C MakePair2010C(u32 a, u32 b) {
     return PhPair2010C(a, b);
 }
+#endif
 
+#if FW_VERSION < 150
 PhPair2010C Class_000250D0::GetPair() {
     Class_000250D0 *self = this;
     PhOwnedMap *m1 = self->map1;
@@ -361,7 +332,9 @@ PhPair2010C Class_000250D0::GetPair() {
     }
     return MakePair2010C(0, 0);
 }
+#endif
 
+#if FW_VERSION == 100
 static inline paf::Image *OpenImage20378(const char *path, u32 off, u32 size) {
     return paf::Image::Open(path, NULL, (paf::ImageFormat) 0, off, size);
 }

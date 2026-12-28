@@ -40,11 +40,15 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F00);
 INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F10);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F20);
+#endif
 
+#if FW_VERSION < 201
 extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
 
 // symbol: func_0003616C
+#endif
 
+#if FW_VERSION == 100
 void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
     switch (type) {
     case 0:
@@ -132,9 +136,13 @@ s32 func_00036384(VideoWorkerCtrl *arg0) {
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000363C8(s32 a0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_000363C8(s32 a0) {
     s32 o = a0 + 0x44;
     func_0002C600((VideoStateObj *)(o));
@@ -201,9 +209,13 @@ s32 func_000365C8(volatile s32 *arg0) {
     arg0[0x74 / 4] = arg0[0x78 / 4];
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" const s32 D_00044F58[3];
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000365E0(char *a0, u32 a1) {
     s32 t[3];
     s32 r = 0;
@@ -219,10 +231,14 @@ extern "C" s32 func_000365E0(char *a0, u32 a1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00035950(void *);
 extern "C" s32 func_0003664C(VidQueOwner_14 *);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0003664C(VidQueOwner_14 *a) {
     a->mutex.Lock();
     func_00035950(*(void **)((u8 *)a + 0x40));
@@ -331,7 +347,9 @@ void func_0003696C(s32 arg0, s32 arg1) {
 void func_00036994(s32 arg0, s32 arg1) {
     func_000369B0(arg0, arg1);
 }
+#endif
 
+#if FW_VERSION < 201
 struct VidAudioCh {
     u8 pad0[0x44];
     CMutex mutex;
@@ -339,7 +357,9 @@ struct VidAudioCh {
     u8 active;
 };
 extern "C" s32 vshVaudioChReserve(s32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000369B0(VidAudioCh *a0, s32 b1) {
     s32 r = 0;
     a0->mutex.Lock();
@@ -354,9 +374,13 @@ extern "C" s32 func_000369B0(VidAudioCh *a0, s32 b1) {
     a0->mutex.Unlock();
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 vshVaudioChRelease(void);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00036A38(VidAudioCh *a) {
     s32 r = 0;
     a->mutex.Lock();

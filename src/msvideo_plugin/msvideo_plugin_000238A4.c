@@ -9,19 +9,23 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-#if FW_VERSION == 100
 
+#if FW_VERSION == 100
 void func_000238A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00023318(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern char D_00064C88[];
 extern char D_00064C98[];
 extern char D_00064CA8[];
 extern char D_00064CB8[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00064CE0::Class_00064CE0()
     : Class_00064400((s32) D_00064C98, (s32) D_00064C88),
       m44(D_00064CA8),
@@ -231,9 +235,13 @@ void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00024184(MsvQueOwner_18700 *a0);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00024184(MsvQueOwner_18700 *a0) {
     a0->mutex.Lock();
     *((u8 *)a0 + 0x4C) = 1;
@@ -303,9 +311,13 @@ s32 func_00024324(MsvWorkerC *arg0, s32 arg1) {
     func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x18, (s32) arg0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
+#endif
 
+#if FW_VERSION == 100
 s32 MsvPlayer::Method_24350(MsvInfo *info) {
     AvcDetail2 *detail;
     s32 mpeg = info->m28;
@@ -399,9 +411,13 @@ VidPicture *MsvPlayer::Next() {
     pic->b1 = 0;
     return pic;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00024810(char *a0, s32 *a1) {
     s32 r = 0;
     s32 out = 0;
@@ -415,9 +431,13 @@ extern "C" s32 func_00024810(char *a0, s32 *a1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_000247F4(u8 *a0, s32);
+#endif
 
+#if FW_VERSION == 100
 s32 MsvPlayer::SubmitItem(VidPicture *item) {
     MsvPlayer *self = this;
     s32 ret = 1;

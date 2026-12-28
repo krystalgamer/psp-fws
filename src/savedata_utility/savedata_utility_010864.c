@@ -27,7 +27,7 @@ void func_00010898(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* one preallocated work buffer of the pool */
 struct SdPoolBuf {
     void *buf;
@@ -36,7 +36,9 @@ struct SdPoolBuf {
 };
 
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_000108E8(u8 count, u16 reqSize) {
     D_000205BC = 0;
     D_000205C0 = count;

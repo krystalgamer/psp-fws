@@ -6,7 +6,6 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 struct Days12_39FE8 {
     u8 d[12];
 };
@@ -66,15 +65,11 @@ extern "C" s32 func_00039FE8(u32 secs, DateTime39FE8 *out) {
     out->sec = secs;
     return 0;
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 extern "C" s32 func_00013AF0(void *, u32, s32);
 
 s32 VideoStateObj::SeekStream(u32 off) {
@@ -92,7 +87,6 @@ s32 VideoStateObj::SeekStream(u32 off) {
     return (r != 0) ? 2 : 0;
 }
 
-#if FW_VERSION == 100
 extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
     u32 len = (u32) len_;
     u8 *d = dst;
@@ -129,9 +123,6 @@ extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
         sce_paf_private_memcpy(dst, src, len_);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A288);
-#endif
 
 extern "C" s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
@@ -237,15 +228,11 @@ extern "C" s32 func_0002D26C(Outer2D26C *obj) {
     }
     return 0;
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 struct Sub3A404 {
     u8 pad0[0xCC];
     s32 unkCC;
@@ -257,6 +244,7 @@ struct Sub3A404 {
 struct Obj3A404 {
     Sub3A404 *unk0;
 };
+
 s32 func_0003A404(void *a0, s32 arg1, s32 *arg2) {
     Sub3A404 *s = ((Obj3A404 *)a0)->unk0;
     if (s->unkCC == 0) {
@@ -271,15 +259,11 @@ s32 func_0003A404(void *a0, s32 arg1, s32 *arg2) {
     }
     return 0;
 }
-#endif
-#endif
 
-#if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 struct Entry2D440 {
     s32 f0;
     s32 f4;
@@ -366,7 +350,6 @@ s32 func_0003A460(void) {
     if (t != 0) return t; return 0;
 }
 #endif
-#endif
 
 /* compiler[280-352]: 1.9.2 */
 /* cflags[150]: -Os */
@@ -375,8 +358,7 @@ s32 func_0003A460(void) {
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION < 280
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0003DE90(s32, u32, s32, s32, s32, s32);
 
 struct Obj3A47C {
@@ -385,7 +367,9 @@ struct Obj3A47C {
     s32 unk17C;
     s32 unk180;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003A47C(struct Obj3A47C *a0, s32 a1_, s32 *a2, s32 a3, s32 a4, s32 *a5) {
     u32 a1 = (u32)a1_;
     if (a3 == 0 && a1 == 0) {
@@ -410,18 +394,22 @@ extern "C" s32 func_0003A47C(struct Obj3A47C *a0, s32 a1_, s32 *a2, s32 a3, s32 
     (*a2)++;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0004CD8C(s32, u32, s32, s32, s32, s32);
 
 struct Obj3A540 {
     u8 pad0[0x178];
     s32 unk178;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
     u32 a1 = (u32)a1_;
     if (a1 == 0) {
@@ -442,11 +430,13 @@ extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 
     }
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A540);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0003DF58(s32, u32, s32, s32, s32);
 extern "C" s32 func_0003522C(s32, s32, s32);
 
@@ -454,7 +444,9 @@ struct Sub3A5D8 {
     u8 pad0[0x20];
     s32 unk20;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5D8 *a3) {
     u32 a1 = (u32)a1_;
     if (a1 == 0) {
@@ -475,9 +467,10 @@ extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A5D8);
 #endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A5D8);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
@@ -501,7 +494,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A674);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 struct Sub_2D800 {
     void *p0;
 };
@@ -515,7 +507,9 @@ struct Trk_2D800 {
     u8 pad0[0x290];
     void *p290;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
     if ((*arg0)->pE4 != 0) {
         if ((*arg0)->pE4->p0 != 0) {
@@ -532,11 +526,13 @@ extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj2D8C0Item {
     u8 pad[0x2A4];
     s32 p2A4;
@@ -553,7 +549,9 @@ struct Obj2D8C0 {
     Obj2D8C0Inner *p0;
     void Method_2D8C0();
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj2D8C0::Method_2D8C0() {
     if (this != 0 && this->p0 != 0 && this->p0->pFC != 0) {
         func_00041C08(this->p0->pFC);
@@ -566,12 +564,23 @@ void Obj2D8C0::Method_2D8C0() {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
-#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A540);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A5D8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
+#endif
+
+#if FW_VERSION < 152
 s32 func_0002D964(s32 a0, s32 *a1, s32 *a2) {
     s32 r = 0x2003;
     s32 v = func_0003E62C((MsvAtom21C *)(a0 + 0x178), a1, a2);
@@ -581,7 +590,7 @@ s32 func_0002D964(s32 a0, s32 *a1, s32 *a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D964);
 #endif
 
@@ -616,7 +625,7 @@ s32 func_0002D9B4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Sub84_3AC0C {
     s32 unk0;
     s32 unk4;
@@ -654,7 +663,9 @@ extern "C" s32 func_00041DD4(P0_3AC0C *, u32);
 extern "C" s32 func_0003E654(void *, u32 *, s32);
 extern "C" s32 func_0002F0D4(P0_3AC0C *, u32 *, P4_3AC0C *);
 extern "C" s32 func_0003AE0C(void *, P4_3AC0C *);
+#endif
 
+#if FW_VERSION == 100
 s32 func_0002DA04(struct S_3AC0C *arg0, u32 *outFlags, s32 mode) {
     Track_3AC0C *trak;
     u32 i;
@@ -729,7 +740,9 @@ s32 func_0002DA04(struct S_3AC0C *arg0, u32 *outFlags, s32 mode) {
     }
     return 0;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002DA04);
 #endif
 
@@ -771,7 +784,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00022E2C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A7B0);
 #endif
 
-#if FW_VERSION < 280
 #if FW_VERSION == 100
 extern "C" s32 func_0003AC0C(struct S_3AC0C *arg0, u32 *arg1) {
     if (arg0->p4->w14 == 0) {
@@ -800,7 +812,9 @@ extern "C" s32 func_0003AC0C(struct S_3AC0C *arg0, u32 *arg1) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AC0C);
 #endif
 
@@ -832,9 +846,10 @@ extern "C" s32 func_0003AD1C(struct S_3AC0C *arg0, s32 mode, u32 *arg2) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1009,7 +1024,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00023838);
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
 s32 func_0002DF2C(s32 **arg0, s32 *arg1, s32 *arg2) {
     s32 *o = *arg0;
     s32 r = 0x2003;
@@ -1020,5 +1034,4 @@ s32 func_0002DF2C(s32 **arg0, s32 *arg1, s32 *arg2) {
     }
     return r;
 }
-#endif
 #endif

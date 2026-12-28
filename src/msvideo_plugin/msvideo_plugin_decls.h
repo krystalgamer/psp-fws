@@ -1515,7 +1515,7 @@ public:
 /* primary base at 0, secondary at PAF_BASE_SIZE (vptr label+0x2C: 9 primary slots) */
 class Class_00064CE0 : public Class_00064400, public Class_00064420 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 f3C;
     s32 GetErr() const { return f3C; }
     s32 pad40;
@@ -1562,7 +1562,7 @@ public:
 /* vtable _ZTV14Class_00048EF0 is data (vptr = label - 8 + 8) */
 class Class_00048EF0 : public Class_00064CE0 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 f174;
     s32 f178;
     Class_00048EF0();

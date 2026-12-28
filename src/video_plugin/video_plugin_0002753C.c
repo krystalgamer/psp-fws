@@ -8,8 +8,6 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
 #if FW_VERSION == 100
 void func_0002753C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002714C(arg0 - 0x38, arg1, arg2, arg3);
@@ -24,14 +22,18 @@ void func_0002759C(M2C_UNK **arg0) {
     (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern char D_00043AA0[];
 extern char D_00043AB0[];
 extern char D_00043AC0[];
 extern char D_00043AD0[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00043B00::Class_00043B00()
     : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
       m44(D_00043AC0),

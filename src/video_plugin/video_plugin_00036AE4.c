@@ -4,21 +4,22 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
-
-
-
 #if FW_VERSION == 100
 void func_00036AE4(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32))func_000362FC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_00044FA0[];
 extern const char D_00044FB0[];
 extern const char D_00044FC0[];
 extern const char D_00044FCC[];
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00044FE8::Class_00044FE8()
     : Class_00043FD0((M2C_UNK)D_00044FB0, (M2C_UNK)D_00044FA0),
       m58(D_00044FCC), m110(D_00044FC0), m124(D_00044FC0) {
@@ -49,6 +50,4 @@ Class_00044FE8::Class_00044FE8()
     sce_paf_private_memset(m88, 0, 8);
     sce_paf_private_memset(m90, 0, 0x38);
 }
-
-
 #endif
