@@ -2252,7 +2252,20 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_000173A8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", SchemeToProtocol);
+int SchemeToProtocol(const unsigned char *scheme) {
+    int ret = 0;
+    if (scheme == NULL) {
+        return 0x804311FE;
+    }
+    if (func_0000BD18((const char *)scheme, "HTTP") == 0) {
+        ret = 0;
+    } else if (func_0000BD18((const char *)scheme, "HTTPS") == 0) {
+        ret = 1;
+    } else {
+        ret = 0x80431061;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -7254,7 +7267,32 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00004C44);
 INCLUDE_ASM("nonmatchings/libhttp", func_00005004);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000050DC(s32 con) {
+    s32 ret = SSL_write(*(s32 *)((u8 *)con + 0x48));
+    switch (SSL_get_error(*(void **)((u8 *)con + 0x48), ret)) {
+    case 1:
+        if (*(s32 *)((u8 *)con + 0x24) == 0) {
+            *(s32 *)((u8 *)con + 0x24) = 0x80435061;
+        }
+        ret = 0x80431075;
+        break;
+    case 5:
+        if (*(s32 *)((u8 *)con + 0x24) == 0) {
+            *(s32 *)((u8 *)con + 0x24) = 0x80435062;
+        }
+        ret = 0x80431075;
+        break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+        break;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_000050DC);
 #endif
 
@@ -7955,7 +7993,40 @@ end:
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetRecvTimeOut);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+int sceHttpSetResHeaderMaxSize(int id, unsigned int header_size) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->unk24 = header_size;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.unk24 = header_size;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetResHeaderMaxSize);
 #endif
 
@@ -9605,7 +9676,24 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_0000EDF0);
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000EDF4);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000EE04);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int func_0000B068(const unsigned char *scheme) {
+    int ret = 0;
+    if (scheme == NULL) {
+        return 0x804311FE;
+    }
+    if (func_0000BD18((const char *)scheme, "HTTP") == 0) {
+        ret = 0;
+    } else if (func_0000BD18((const char *)scheme, "HTTPS") == 0) {
+        ret = 1;
+    } else {
+        ret = 0x80431061;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B068);
 #endif
 
