@@ -66,6 +66,9 @@ extern u8 D_000E1580;
 
 
 
+
+
+
 /* crtstuff __do_global_dtors_aux */
 extern "C" void func_00000030(void) {
     if (D_000E1580) {
@@ -2273,7 +2276,9 @@ void func_00001CE0(struct PafRbTree *arg0, struct PafRbTree *arg1) {
         arg0->count = arg1->count;
     }
 }
+#endif
 
+#if FW_VERSION < 201
 void func_00002438(void) {
     ((void (*)())func_000024F0)();
 }
@@ -3745,17 +3750,15 @@ extern "C" void func_00005D80(s32 a0, paf::PhHandler *a1, s32 a2) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00005D80);
-
-INCLUDE_ASM("nonmatchings/pafmini", func_00005E10);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini", func_00005E10);
+#else
 void func_00005E10(s32 arg0, s32 arg1, s32 arg2) {
     func_000050EC(arg2, (paf::PhHandler *)arg0);
 }
-#endif
 
-#if FW_VERSION < 201
 void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
     s32 table;
     s32 node;
@@ -3771,7 +3774,9 @@ void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
     }
     func_00005D80((s32) this, widget, node);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
 #endif
 
@@ -4564,15 +4569,13 @@ void paf::View::SetWidgetText(paf::PhWidget *w, s32 id, const PafRef *ref) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00008618);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00008AA0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000087DC(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
 struct Alloc_86DC {
     ~Alloc_86DC() {}
 };
@@ -5425,7 +5428,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000095E0);
 INCLUDE_ASM("nonmatchings/pafmini", func_00009534_v201);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0000A590(s32 arg0) {
     s32 r;
     switch (arg0) {
@@ -5447,10 +5450,6 @@ extern "C" s32 func_0000A590(s32 arg0) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_0000A590);
 #endif
 
 #if FW_VERSION == 282
@@ -5784,11 +5783,11 @@ paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTextureEPKc);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B12C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_0000ADD0(s32 arg0, s32 arg1) {
     return 0;
 }
@@ -5926,10 +5925,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F50);
 
 #if FW_VERSION == 100
 extern "C" void func_00009F74(paf::View *t, const char *s);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00009F74(paf::View *t, const char *s) { void *r = (void *)t->GetSound(s); if (r) ((void(*)(void *,void *))func_00009F50)(t, r); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12StopSoundAllEv);
 
 paf::PhWidget *paf::View::GetWidget(void* cxxp1) const {
@@ -5937,9 +5941,7 @@ paf::PhWidget *paf::View::GetWidget(void* cxxp1) const {
     s32 arg1 = (s32) cxxp1;
     return (paf::PhWidget *) *func_0000ED54(arg1);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 extern "C" void func_0000B054(s32 *a0);
 
 extern "C" void func_0000B054(s32 *a0) {
@@ -5984,7 +5986,9 @@ paf::PhWidget *paf::View::FindWidget(char const *name) const {
     delete ctx;
     return w;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
 #endif
 
@@ -6256,7 +6260,7 @@ s32 *func_0000A808(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0000B84C(s32 arg0, s32 *key) {
     s32 sp0[4];
     s32 sp10[4];
@@ -6273,7 +6277,7 @@ extern "C" s32 func_0000B84C(s32 arg0, s32 *key) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B84C);
 #endif
 
@@ -6579,7 +6583,7 @@ extern "C" void **func_0000ADF0(void *a0, int *key) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000ADF0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" S2B94 *func_00002B94(S2B94 *t, const char *s, int n) {
     if (t->d != (char *)&D_000E6030) sce_paf_private_free2(t->d);
     if (s && *s) {
@@ -6595,7 +6599,7 @@ extern "C" S2B94 *func_00002B94(S2B94 *t, const char *s, int n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
 
@@ -6653,6 +6657,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AF80);
 
 #if FW_VERSION == 100
 extern "C" void func_0000AFD8(void);
+
 extern "C" void func_0000AFD8(void) { ((void (*)(void))func_0000C6C4)(); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AFD8);
@@ -6679,13 +6684,13 @@ void func_0000B024(struct PafRbTree *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B024);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C0E8(void) {
     ((void (*)())func_0000C74C)();
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C0E8);
 #endif
 
@@ -6796,6 +6801,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B298);
 
 #if FW_VERSION == 100
 extern "C" void func_0000B2F0(void *t, const char *s);
+
 extern "C" void func_0000B2F0(void *t, const char *s) { void *r = func_0000B298(t, s); if (r) func_0000C964(t, r); }
 #endif
 
@@ -6859,6 +6865,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C2F0);
 
 #if FW_VERSION == 100
 extern "C" void func_0000B38C(void *t, const char *s);
+
 extern "C" void func_0000B38C(void *t, const char *s) { void *r = func_0000B334(t, s); if (r) ((void(*)(void *,void *))func_0000CC38)(t, r); }
 #endif
 
@@ -6938,7 +6945,7 @@ extern "C" Pr_0000C494 func_0000C494(void *t, void *k) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C494);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
     PafRbNode *n = *(PafRbNode **) arg0;
     s32 key;
@@ -6962,7 +6969,7 @@ extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B6B8);
 #endif
 

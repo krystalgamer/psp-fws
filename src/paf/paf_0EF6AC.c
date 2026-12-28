@@ -1001,7 +1001,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951A4);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 200
 extern "C" s32 func_000F14FC(char *o, s32 a, s32 b);
 
 s32 func_000F14FC(char *o, s32 a, s32 b) {
@@ -1095,11 +1095,11 @@ int paf::PhSpin::ChangeSelected(int val, int dir) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin14ChangeSelectedEii);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetAnimTimeEf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetAnimTimeEf);
+#else
 s32 paf::PhSpin::SetAnimTime(float fparg0) {
     s32 var_v0 = -1;
     if (!(fparg0 <= 0.0f)) {
@@ -1108,7 +1108,9 @@ s32 paf::PhSpin::SetAnimTime(float fparg0) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION == 100
 struct ObjF1840 {
     u8 pad[0x330];
     bool f330, f331, f332;
@@ -1212,7 +1214,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D238);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000F1B14(paf::PhSpin *spin, int unused) {
     if (spin->unk330 != 0 || spin->value < spin->maxVal) {
         func_00069234((s32) &spin->prim0, 0xD, 1);

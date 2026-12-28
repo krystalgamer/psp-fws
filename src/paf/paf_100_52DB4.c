@@ -162,27 +162,16 @@ s32 BmpDec_41A5C::Method(void *dst, s32 stride) {
 }
 
 extern "C" void func_00041B04(s32 *p);
+
 void func_00041B04(s32 *p) { *p = (s32) &D_00171A5C; }
 
 void func_00053690(s32 **arg0) {
     *arg0 = &D_00171A5C;
 }
-#endif
 
-#if FW_VERSION < 151
 Class_00171704_3::~Class_00171704_3() {
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", _ZN16Class_00171704_3D2Ev);
-
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", _ZN16Class_00171704_3D1Ev);
-
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", _ZN16Class_00171704_3D0Ev);
-#endif
-
-#if FW_VERSION < 200
 extern "C" s32 func_00055D34(void *arg0, u32 arg1) {
     s32 var_a2;
 
@@ -382,6 +371,7 @@ extern "C" s32 func_00041D40(void *a0, BmpDec_41D40 *dec, void *a2, void *a3, Im
 }
 
 /* vtable header (offset, typeinfo) following D_001271F0 */
+
 extern const u32 k_vthdr_41D40[2] = { 0, 0 };
 
 struct Bmp_565E8;

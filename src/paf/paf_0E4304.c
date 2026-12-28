@@ -124,18 +124,19 @@ public:
     PhLabelText_Ctor(void *p, void *a);
     virtual void key_anchor();
 };
+
 PhLabelText_Ctor::PhLabelText_Ctor(void *p, void *a)
     : PhWidget_LabelText(p, a ? a : new AppearText_LabelText(this)) {
     flags |= 0x100;
 }
-#else
-#if FW_VERSION < 280
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
@@ -195,11 +196,11 @@ void paf::PhLabelText::SetColumnOffset(float cxxp1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 float paf::PhLabelText::GetTextWidth() const {
     return ((struct PafTextAppear *) this->appear)->stext->unk130;
 }
@@ -384,11 +385,9 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C554);
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A5FC);
 #endif
 
-#if FW_VERSION != 100
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
-#endif
-
 #if FW_VERSION >= 150
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
+
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E44A0);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4728);
@@ -652,7 +651,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList15SetShadowRenderEPNS_9PhSR
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList6RedrawEv);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 void paf::PhList::Redraw() {
     s32 temp_a1;
     s32 var_s0;
@@ -672,24 +671,6 @@ void paf::PhList::Redraw() {
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E7C00);
-#endif
-
-#if FW_VERSION == 282
-void paf::PhList::Redraw() {
-    s32 temp_a1;
-    s32 var_s0;
-
-    var_s0 = this->unk348;
-    if (this->unk34C < var_s0) {
-
-    } else {
-        do {
-            temp_a1 = var_s0;
-            var_s0 += 1;
-            this->vfuncCC(temp_a1);
-        } while (this->unk34C >= var_s0);
-    }
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

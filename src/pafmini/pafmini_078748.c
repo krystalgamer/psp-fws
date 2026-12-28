@@ -6,11 +6,14 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+
 #if FW_VERSION == 100
 #define PAFMINI_OWN_func_00049EAC
 #define PAFMINI_OWN_func_0003DEDC
 #endif
+
 #include "pafmini_decls.h"
+
 #if FW_VERSION == 100
 #include "pafmini_appear_anim.h"
 
@@ -20,11 +23,10 @@ extern "C" {
 s32 func_00049EAC(PhSText_788F8 *, s32, vec4 *);
 s32 func_0003DEDC(PhSPrimExt_788F8 *, s32, s32 *);
 }
-#endif
 
-#if FW_VERSION == 100
 struct Q_00078748 { char pad[0x160]; u8 v; };
 struct P_00078748 { char pad[0x1C]; Q_00078748 *q; };
+
 extern "C" void func_00078748(s32 t_, u8 b) { P_00078748 *t = (P_00078748 *) t_; if (t->q) t->q->v = b; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078748);
@@ -79,7 +81,7 @@ s32 func_00078800(struct Unk_func_00078800_0 *arg0) {
     return var_v1;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078838);
 #else
 float func_00078838(struct PafTimerOwner *arg0) {
@@ -93,16 +95,16 @@ float func_00078838(struct PafTimerOwner *arg0) {
     }
     return var_f0;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00078850(struct PafTimerOwner *arg0) {
     s32 q = (s32) arg0->unk1C;
     if (q != 0) {
         func_0004BF08(q);
     }
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 M2C_UNK func_00078850(struct PafTimerOwner *arg0) {
     s32 var_v0;
 
@@ -1244,13 +1246,9 @@ void Obj_7A5D0::Draw3(s32) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BD44);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BE90);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C2D8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DA2EC);
@@ -1518,10 +1516,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4D88);
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DB4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DD0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_00096A1C);
 #endif
 
 #if FW_VERSION == 100
@@ -1828,7 +1822,9 @@ s32 XmItem_7C2D8::SetTex(const TexPtr_7C2D8 &tex, s32 idx) {
 
 #undef SET_M_7C2D8
 #undef SET_P_7C2D8
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0009339C(u8 *arg0, s32 out, u32 sel) {
     s32 *p;
     switch (sel) {
@@ -1889,7 +1885,9 @@ extern "C" s32 func_0009339C(u8 *arg0, s32 out, u32 sel) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" {
 void func_0007BE90(void *, s32);
 }
@@ -3185,6 +3183,9 @@ static inline float signed_speed(float x, float s) {
     return x;
 }
 
+
+
+
 /* fills in the start and end values of animation `id`; -1 if there is no such animation */
 s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     switch (id) {
@@ -3516,6 +3517,7 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     }
     return 0;
 }
+
 /* alignment word, then the empty offset/typeinfo header of the vtable that follows */
 extern "C" const u32 pafmini_078748_rodata_pad[3] = {0, 0, 0};
 #endif
@@ -3531,7 +3533,7 @@ void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 
     arg0->unk14FC = (s32) arg1->unkC;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00081414);
 #else
 void func_00081414(struct PafXmAppear *arg0, s32 arg1, float arg2) {
@@ -3640,7 +3642,6 @@ struct State_815B0 {
     float f7BC;
 };
 
-
 void Self_815B0::OnTimer(s32, s32, State_815B0 *st) {
     W_815B0 *w = this->w1E8;
     s32 n1 = w->f280;
@@ -3695,7 +3696,6 @@ struct O_81810 {
     u8 pad[0x1E8];
     void *w;
 };
-
 
 extern "C" void func_00081810(O_81810 *o, float *a, s32, B_81810 *b) {
     typedef void (*Fn81414)(void *, s32, float);
@@ -3918,7 +3918,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082654);
 #endif
 
 #if FW_VERSION == 100
-
 extern "C" void func_000826B8(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_826B8 *a3) {
     float t = a1->t;
     const vec4 &b = a3->v30;
@@ -3989,7 +3988,6 @@ struct Data_082A28 {
     float f794;
 };
 
-
 extern "C" void func_00082A28(Widget_082A28 *w, s32, s32, Data_082A28 *d) {
     s32 n = (s32)d->f780;
     s32 cols = (s32)d->f784;
@@ -4044,8 +4042,6 @@ struct Data_82C18 {
     vec4 v460;
     vec4 v470;
 };
-
-
 
 extern "C" void func_00082C18(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_82C18 *data) {
     float t = ev->f10;
@@ -4168,9 +4164,7 @@ void func_00083510(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2
     temp_a0 = arg0->unk1E8;
     (*temp_a0)->v24(temp_a0, 2, 0x14, (st->unk600 * (1.0f - temp_f2)) + (st->unk610 * temp_f2));
 }
-#endif
 
-#if FW_VERSION == 100
 struct A3_83560 {
     u8 pad[0x6E0];
     vec4 v6E0;
@@ -4511,7 +4505,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084058);
 #endif
 
 #if FW_VERSION == 100
-
 void func_00084464(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
         float *p = &D_000E2000.x;

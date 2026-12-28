@@ -1491,8 +1491,6 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CB80);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F48A8);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4964);
 #endif
 
 #if FW_VERSION == 100
@@ -1538,14 +1536,11 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001096C0);
 
 #if FW_VERSION == 100
 extern "C" void func_0010977C(void *p);
-void func_0010977C(void *p) { func_0014C6C4(p); }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010977C);
 #endif
 
 #if FW_VERSION < 200
+void func_0010977C(void *p) { func_0014C6C4(p); }
+
 extern "C" s32 func_0014CDBC(s32 a, s32 b, s32 c);
 
 s32 func_0014CDBC(s32 a, s32 b, s32 c) {
@@ -1558,6 +1553,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 
 #if FW_VERSION < 200
 extern "C" void func_0014CDE8(s32 a, s32 b, s32 c);
+
 void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, (u32 *)b, 0, c); }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
@@ -1704,7 +1700,7 @@ s32 func_0014D0E0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BA5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" u32 func_00109AF4(s32 mem) {
     u32 *c;
     u32 sz;
@@ -1718,7 +1714,7 @@ extern "C" u32 func_00109AF4(s32 mem) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109AF4);
 #endif
 
@@ -1917,6 +1913,7 @@ s8 sce_paf_private_tolower(s8 arg0) {
 #if FW_VERSION < 151
 extern s8 D_001A4B70[];
 extern "C" s32 sce_paf_private_look_ctype_table(s32 c);
+
 s32 sce_paf_private_look_ctype_table(s32 c) { return D_001A4B70[c + 1]; }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_look_ctype_table);
@@ -2172,13 +2169,15 @@ one:
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_cosf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 float sce_paf_private_tanf(float x) {
     return sce_paf_private_sinf(x) / sce_paf_private_cosf(x);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_tanf);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_sqrtf);
 
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1980);
