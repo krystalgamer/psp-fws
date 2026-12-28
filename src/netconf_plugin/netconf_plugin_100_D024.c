@@ -140,9 +140,7 @@ void func_0000D31C(f32 time)
         w->KillTimerCB(0x1000003);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 class NetconfPageIter {
 public:
     NetconfPageEntry *p;
@@ -155,7 +153,9 @@ public:
 
 static inline NetconfPageIter page_begin() { return NetconfPageIter(D_000131C4.items); }
 static inline NetconfPageIter page_end() { return NetconfPageIter(D_000131C4.end()); }
+#endif
 
+#if FW_VERSION == 100
 void func_0000D3B4(NetconfFade *f, void *cb)
 {
     if (D_000131C4.count == 0) {

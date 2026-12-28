@@ -5,3 +5,5 @@ _ZN4VMap5FirstEv = func_00002A24;
 func_000027EC = _ZN4VMap10InsertNodeERK8VMapPairPb;
 _ZN4VMap9RebalanceEP8VMapNode = func_00002A5C;
 func_0000E0BC = _ZN9VStrArray7ReserveEi;
+D_0001307C = D_000142EC;
+func_00002FD8 = func_00002C84;
