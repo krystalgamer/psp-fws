@@ -415,7 +415,7 @@ Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003A5C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00003B10(paf::PhXmList *list)
 {
     D_0001F3FC = list->GetFocus();
@@ -431,7 +431,9 @@ void func_00003B10(paf::PhXmList *list)
         func_0000EAF0(&D_0001F31C, D_0001F3FC, 0);
     }
 }
+#endif
 
+#if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001110C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011128);
@@ -783,9 +785,11 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003B10);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001110C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011128);
