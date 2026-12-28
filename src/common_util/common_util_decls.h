@@ -193,6 +193,8 @@ extern char D_0000ABBC[];
 extern char D_0000ABD8[];
 extern char D_0000ABF4[];
 extern char D_0000AC14[];
+extern char D_0000B800[];
+extern char D_0000B898[];
 extern char D_0000AC68[];
 extern char D_0000ACB0[];
 extern char D_0000AD90[];

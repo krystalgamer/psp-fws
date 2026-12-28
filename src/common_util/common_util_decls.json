@@ -251,6 +251,8 @@
     "D_0000ABD8": "extern char D_0000ABD8[];",
     "D_0000ABF4": "extern char D_0000ABF4[];",
     "D_0000AC14": "extern char D_0000AC14[];",
+    "D_0000B800": "extern char D_0000B800[];",
+    "D_0000B898": "extern char D_0000B898[];",
     "D_0000AC68": "extern char D_0000AC68[];",
     "D_0000ACB0": "extern char D_0000ACB0[];",
     "D_0000AD90": "extern char D_0000AD90[];",

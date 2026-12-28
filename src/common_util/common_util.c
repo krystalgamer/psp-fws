@@ -682,7 +682,7 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB5C);
 INCLUDE_ASM("nonmatchings/common_util", func_0000089C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int vshRegSysconfGetParentalLockLevel(void *value) {
     SceRegParam reg;
     u32 h;
@@ -692,7 +692,11 @@ int vshRegSysconfGetParentalLockLevel(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfGetRegistry(h, D_0000B800, 2, 4, value);
+#else
     r = vshRegSysconfGetRegistry(h, D_0000AB7C, 2, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -703,14 +707,14 @@ int vshRegSysconfGetParentalLockLevel(void *value) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
-
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B800);
 #endif
 
 #if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
+#endif
 
+#if FW_VERSION <= 152
 int func_00000920(void *value) {
     SceRegParam reg;
     u32 h;
@@ -720,7 +724,11 @@ int func_00000920(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfSetRegistry(h, D_0000B800, 4, value);
+#else
     r = vshRegSysconfSetRegistry(h, D_0000AB7C, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -728,10 +736,6 @@ int func_00000920(void *value) {
     vshRegSysconfCloseRegistry(h, 1);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
 #if FW_VERSION < 201
@@ -922,7 +926,7 @@ int func_00000E84(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int vshRegSysconfGetSummerTimeMode(void *value) {
     SceRegParam reg;
     u32 h;
@@ -932,7 +936,11 @@ int vshRegSysconfGetSummerTimeMode(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfGetRegistry(h, D_0000B898, 2, 4, value);
+#else
     r = vshRegSysconfGetRegistry(h, D_0000AC14, 2, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -943,16 +951,14 @@ int vshRegSysconfGetSummerTimeMode(void *value) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
-#endif
-
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B898);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AC14);
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
 int func_00000E84(void *value) {
     SceRegParam reg;
     u32 h;
@@ -962,7 +968,11 @@ int func_00000E84(void *value) {
     if (r != 0) {
         return r;
     }
+#if FW_VERSION == 152
+    r = vshRegSysconfSetRegistry(h, D_0000B898, 4, value);
+#else
     r = vshRegSysconfSetRegistry(h, D_0000AC14, 4, value);
+#endif
     if (r != 0) {
         vshRegSysconfCloseRegistry(h, 0);
         return r;
@@ -970,10 +980,6 @@ int func_00000E84(void *value) {
     vshRegSysconfCloseRegistry(h, 1);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
