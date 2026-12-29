@@ -3,6 +3,7 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
+#if FW_VERSION < 150
 SceKernelPutchar sceKernelGetDebugPutchar(void) {
     return D_0000C82C;
 }
@@ -319,6 +320,7 @@ done:
     putc(work, 0x201);
     return count;
 }
+
 #undef va_arg
 #undef isdigit
 
@@ -434,3 +436,4 @@ s32 sceKernelSm1RegisterOperations(s32 arg0) {
 s32 sceKernelSm1ReferOperations(void) {
     return D_0000C844;
 }
+#endif

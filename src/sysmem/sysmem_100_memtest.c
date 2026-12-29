@@ -3,6 +3,7 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
+#if FW_VERSION < 150
 s32 sceKernelSysMemCheckCtlBlk(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *cb;
@@ -48,7 +49,9 @@ s32 sceKernelSysMemCheckCtlBlk(void) {
     }
     return errors;
 }
+#endif
 
+#if FW_VERSION < 150
 void sceKernelSysMemDump(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *ctl;
@@ -65,7 +68,9 @@ void sceKernelSysMemDump(void) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 150
 void sceKernelSysMemDumpBlock(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *ctl;
@@ -96,3 +101,4 @@ void sceKernelSysMemDumpTail(void) {
         }
     }
 }
+#endif
