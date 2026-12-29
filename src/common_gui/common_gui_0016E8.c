@@ -22,8 +22,6 @@
 #define OM_SHOWCNT D_00008308
 #define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
-extern "C" void func_00006994(float);
-extern "C" void func_00006A74(void);
 #elif FW_VERSION == 103
 #define OM_BASE D_000082D8
 #define OM_TYPE D_0000831C
@@ -32,8 +30,6 @@ extern "C" void func_00006A74(void);
 #define OM_SHOWCNT D_00008328
 #define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
-extern "C" void func_00006994(float);
-extern "C" void func_00006A74(void);
 #elif FW_VERSION >= 150 && FW_VERSION < 200
 #define OM_BASE D_00008284
 #define OM_TYPE D_000082C8
@@ -210,19 +206,7 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003454);
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000060C8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000687C);
-
-extern "C" void func_00006994(float alpha) {
-    if (D_00003934 != 0) {
-        D_00003934->SetAnim(0x1000003, D_000061B0, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, D_000061B4));
-    } else {
-        sce_paf_private_printf("OptionMenu::Show\toptionmenu page not opened\n");
-    }
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_
 void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next) {
     if (D_00003934 == 0 || sce_paf_private_strcmp(D_0000393C, page) != 0) {
@@ -233,20 +217,22 @@ void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next)
     if (next != 0) {
         view->PageActivate(next);
     }
-    if (D_000064F4 != 0) {
-        D_000064F4->SetAnim(0x1000001, 100.0f, 100.0f, 4, vec4(480.0f, 0.0f, 0.0f, 1.0f));
+    if (OM_BASE != 0) {
+#if FW_VERSION == 100
+        OM_BASE->SetAnim(0x1000001, 100.0f, 100.0f, 4, vec4(480.0f, 0.0f, 0.0f, 1.0f));
         D_00003934->SetTimeout(10, 200.0f, func_0000295C, view);
+#else
+        float duration = D_000061A8;
+        OM_BASE->SetAnim(0x1000001, duration, duration, 4, vec4(D_000061A0, 0.0f, 0.0f, D_000061A4));
+        D_00003934->SetTimeout(10, D_000061AC, func_0000295C, view);
+#endif
     } else {
         D_00003934->SetTimeout(10, 0.0f, func_0000295C, view);
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 // symbol: _ZN3vsh10OptionMenu8SetAlphaEf
 void vsh::OptionMenu::SetAlpha(float alpha) {
     if (D_00003934 != 0) {
@@ -394,11 +380,11 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00006A0C(void) {
+void vsh::OptionMenu::Show() {
     paf::View *sys;
     CgSysIface *iface;
 
-    func_00006994(1.0f);
+    SetAlpha(1.0f);
     sys = paf::View::Find(OM_SYS_STR);
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
@@ -409,11 +395,11 @@ extern "C" void func_00006A0C(void) {
     }
 }
 
-extern "C" void func_00006A74(void) {
+void vsh::OptionMenu::Hide() {
     paf::View *sys;
     CgSysIface *iface;
 
-    func_00006994(0.0f);
+    SetAlpha(0.0f);
     sys = paf::View::Find(OM_SYS_STR);
     if (sys != 0) {
         iface = (CgSysIface *) sys->GetInterface(1);
