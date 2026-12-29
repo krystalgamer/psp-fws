@@ -4932,7 +4932,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004708);
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003E9C);
 
-s32 func_00004058(SceModule *mod) {
+s32 func_00000C4C(SceModule *mod) {
     u32 *cur;
     u32 *end;
     u32 *cur2;
