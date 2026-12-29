@@ -599,7 +599,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateClien
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
 {
     SceDlServerNode *node;
@@ -650,7 +650,7 @@ s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 152) || FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadGetServerList);
 #endif
 
