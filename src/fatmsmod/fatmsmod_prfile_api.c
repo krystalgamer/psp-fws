@@ -799,7 +799,31 @@ s32 func_0000D558(s8 drive, PfDiskInfo *info) {
 }
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define PF_CL_HINT D_00027CC4
+#define PF_SCAN_ACTIVE D_00019E24
+#elif FW_VERSION == 102
+extern s8 D_00019F24;
+#define PF_CL_HINT D_00027DC4
+#define PF_SCAN_ACTIVE D_00019F24
+#elif FW_VERSION == 103
+extern s8 D_00019FA4;
+#define PF_CL_HINT D_00027E44
+#define PF_SCAN_ACTIVE D_00019FA4
+#elif FW_VERSION == 150
+extern s8 D_0001BC68;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BC68
+#elif FW_VERSION == 151
+extern s8 D_0001BAA8;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BAA8
+#else
+extern s8 D_0001BAE8;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BAE8
+#endif
 s32 func_0000D67C(void) {
     u32 clus;
     u32 startClus;
@@ -811,8 +835,8 @@ s32 func_0000D67C(void) {
     s32 foundFirst;
 
     maxClus = D_0001BCC4.clusterCount;
-    D_00019E24 = 1;
-    firstFree = D_00027CC4[D_00019E0C - 'A'];
+    PF_SCAN_ACTIVE = 1;
+    firstFree = PF_CL_HINT[D_00019E0C - 'A'];
     D_00019E14[D_00019E0C - 'A'] = 0;
     D_00019E18[D_00019E0C - 'A'] = 0;
     align = D_0002790C.unk18;
@@ -824,7 +848,7 @@ s32 func_0000D67C(void) {
             if (D_00019E04 != 0) {
                 func_0000B5CC();
                 D_00019E08 = D_00019E04;
-                D_00019E24 = 0;
+                PF_SCAN_ACTIVE = 0;
                 return -1;
             }
             break;
@@ -853,13 +877,15 @@ s32 func_0000D67C(void) {
     }
     D_00019E14[D_00019E0C - 'A'] |= 0x80000000;
     D_00019E18[D_00019E0C - 'A'] |= 0x80000000;
-    D_00027CC4[D_00019E0C - 'A'] = firstFree;
-    D_00019E24 = 0;
+    PF_CL_HINT[D_00019E0C - 'A'] = firstFree;
+    PF_SCAN_ACTIVE = 0;
     return 0;
 }
+#undef PF_CL_HINT
+#undef PF_SCAN_ACTIVE
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000D67C);
 #endif
 
@@ -1609,9 +1635,68 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001BB58);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern const u16 D_0001ACEC[0x80];
+extern const u16 D_0001ADEC[0x80];
+extern const u16 D_0001AEEC[0x80];
+extern const u16 D_0001AFEC[0x80];
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010BBC);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010C6C);
+void func_00010C6C(u8 lo, u8 hi, u8 *out0, u8 *out1) {
+    const u16 *tbl;
+    u16 u;
+    s32 i;
+    s32 found;
+
+    if (lo < 0x80 && hi == 0) {
+        *out0 = lo;
+        *out1 = 0;
+        return;
+    }
+    u = (u16)(lo + (hi << 8));
+    switch (D_0001B128) {
+    case 2:
+        tbl = D_0001ACEC;
+        break;
+    case 3:
+        tbl = D_0001ADEC;
+        break;
+    case 4:
+        tbl = D_0001AEEC;
+        break;
+    case 5:
+        tbl = D_0001AFEC;
+        break;
+    default:
+        tbl = D_0001ACEC;
+        break;
+    }
+    found = 0;
+    for (i = 0; i < 0x80; i++) {
+        if (tbl[i] == u) {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1) {
+        *out0 = (u8)(i + 0x80);
+    } else {
+        switch (D_0001B128) {
+        case 2:
+        case 3:
+        case 4:
+            *out0 = 0xFE;
+            break;
+        case 5:
+            *out0 = 0xBF;
+            break;
+        default:
+            *out0 = 0xFE;
+            break;
+        }
+    }
+    *out1 = 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

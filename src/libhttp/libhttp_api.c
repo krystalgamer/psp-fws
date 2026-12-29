@@ -96,7 +96,20 @@ end:
 
 INCLUDE_ASM("nonmatchings/libhttp_api", func_00008C5C);
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_00008E24);
+s32 func_00008E24(SceHttpReq *req, s32 flags) {
+    s32 ret;
+
+    ret = func_0000AF68(req, flags);
+loop:
+    if (ret != 2) {
+        ret = func_0000AF68(req, flags);
+        if (ret >= 0) {
+            goto loop;
+        }
+        return ret;
+    }
+    return 0;
+}
 
 int GetProxyInfoFromSystem(SceHttpTmpl *tmpl) {
     union SceNetApctlInfo info;
@@ -152,7 +165,37 @@ s32 func_00008FA4(void *conn) {
 
 INCLUDE_ASM("nonmatchings/libhttp_api", func_00008FCC);
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_000091B0);
+s32 func_000099C8(int, int, const unsigned char *, const unsigned char *, const unsigned char *, SceULong64, const unsigned char *, const unsigned char *, const unsigned char *);
+
+int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length) {
+    SceSize size = 0;
+    SceUriElement100 elem = {0};
+    void *buf;
+    int ret = 0x80431001;
+
+    if (func_00008510() != 1) {
+        goto end;
+    }
+    ret = sceUriParse(NULL, url, NULL, &size, 0);
+    if (ret < 0) {
+        goto end;
+    }
+    buf = func_00006320(size);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto fail;
+    }
+    sceUriParse(&elem, url, buf, NULL, size);
+    ret = func_000099C8(connection_id, method, (const unsigned char *)elem.path, (const unsigned char *)elem.query,
+                        (const unsigned char *)elem.fragment, content_length, (const unsigned char *)elem.username,
+                        (const unsigned char *)elem.password, (const unsigned char *)elem.hostname);
+fail:
+    if (buf != NULL) {
+        func_00006388(buf);
+    }
+end:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/libhttp_api", func_00009300);
 
@@ -224,12 +267,10 @@ void func_000098F0(void) {
     D_0000F200.id = 0x2000000;
 }
 
-s32 func_000099C8(int, int, const unsigned char *, int, int, SceULong64, int, int, int);
-
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length) {
     int ret = 0x80431001;
     if (HTTP_STATE() == 1) {
-        ret = func_000099C8(connection_id, method, path, 0, 0, content_length, 0, 0, 0);
+        ret = func_000099C8(connection_id, method, path, NULL, NULL, content_length, NULL, NULL, NULL);
     }
     return ret;
 }

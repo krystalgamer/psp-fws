@@ -987,7 +987,7 @@ SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize 
 #endif
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 int func_0000BF6C(const char *s1, const char *s2, int n);
-s32 func_00007C58(void);
+void func_00007C58(void);
 void func_00008360(SceHttpConnObj *arg0);
 s32 func_00008510(void);
 s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
