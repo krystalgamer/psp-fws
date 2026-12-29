@@ -1086,3 +1086,5 @@ func_000F0AC0 = _ZN3paf6PhSpin12SetSpinFocusEPNS_7PhEventEb;
 func_00094A80 = _ZN3paf6PhSpin15GetSpinStyleIntEi;
 func_000F18E8 = _ZN3paf6PhSpin8InitSpinEv;
 _ZN11PhWidget_Sp13UpdateCamerasEv = _ZN3paf8PhWidget13UpdateCamerasEv;
+func_00034170 = _ZNK9PSJSValue8ToUint16Ev;
+func_00033468 = _ZNK9PSJSValue8ToNumberEPiPf;
