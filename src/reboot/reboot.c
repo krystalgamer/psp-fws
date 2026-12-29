@@ -604,7 +604,7 @@ INCLUDE_ASM("nonmatchings/reboot", func_00000554);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000700);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000720);
+INCLUDE_ASM("nonmatchings/reboot", func_00000784);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000A9C);
 #endif
