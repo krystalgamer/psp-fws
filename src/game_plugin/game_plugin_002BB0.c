@@ -582,7 +582,7 @@ template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf10MiconRCPtrI11Mp_00000AA8EaSEPS1_);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Str_00000E88 &Str_00000E88::Assign(const u16 *s, s32 n)
 {
     if (this->buf != &PRX_ZERO) {
@@ -601,7 +601,7 @@ Str_00000E88 &Str_00000E88::Assign(const u16 *s, s32 n)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #endif
 
@@ -1149,7 +1149,34 @@ void func_00004EB0(paf::PhWidget *plane)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004EB0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+GameEntry *func_00007400(Class_00011F38 *list, s32 idx);
+#if FW_VERSION == 152
+u8 func_00002D00(void);
+#define GP_IS_READY func_00002D00
+#else
+#define GP_IS_READY func_00002D08_v150
+#endif
+}
+
+extern "C" void func_000051CC(paf::PhHandler *h)
+{
+    if (func_00002B38() != 0) {
+        return;
+    }
+    if (GP_IS_READY() != 0) {
+        h->KillTimerCB(2);
+        GameEntry *item = func_00007400(&D_000115B0, D_000115B0.unk0C);
+        if (item != 0) {
+            func_00004C54(D_00011688_v100, item);
+            func_00004D08(D_00011690, item);
+            func_00005028(D_0001168C, item);
+        }
+    }
+}
+#undef GP_IS_READY
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000051CC);
 #endif
 
@@ -1508,7 +1535,31 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005C54);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005C68);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern vsh::MessageDialog *D_00012AC0;
+}
+
+extern "C" void func_00005E54(void *w, paf::PhEvent *ev)
+{
+    if (D_00012A80 != 0) {
+        return;
+    }
+    if (((u16 *) ev)[2] == 0x401 && ev->unkC == 0) {
+        paf::View *v = paf::View::Find(D_00011CFC);
+        if (v != 0) {
+            void **iface = (void **) v->GetInterface(1);
+            if (iface != 0) {
+                ((void (*)(void)) iface[1])();
+            }
+        }
+        if (D_00012AC0 != 0) {
+            D_00012AC0->HideDelete();
+            D_00012AC0 = 0;
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005E54);
 #endif
 
@@ -1868,7 +1919,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006198);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006128);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_00006580(void **tree) {
+    func_0000659C(tree);
+}
+#elif FW_VERSION >= 260 && FW_VERSION < 282
 void func_00006580(void) {
     func_0000659C();
 }
@@ -1879,8 +1934,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006290);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-extern "C" s32 func_0000659C(void) {
-    return func_000065B8();
+extern "C" void func_0000659C(void **tree) {
+    func_000065B8(tree);
 }
 #elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000659C);
@@ -1894,8 +1949,43 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000630C);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000062F4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct GpRbPair150 {
+    Str_00000EA0 first;
+    s32 pad0;
+    s32 pad1;
+    Str_00000EA0 second;
+};
+
+extern "C" void func_000065B8(void **tree) {
+    GpRbNode *node = (GpRbNode *) func_00006664(tree);
+    while (node != 0) {
+        if (node->left != 0) {
+            node = node->left;
+        } else if (node->right != 0) {
+            node = node->right;
+        } else {
+            GpRbNode *parent = node->parent;
+            if (parent != 0) {
+                if (parent->left == node) {
+                    parent->left = 0;
+                } else {
+                    parent->right = 0;
+                }
+            }
+            ((GpRbPair150 *) ((u8 *) node + 0x0C))->~GpRbPair150();
+            sce_paf_private_free2(node);
+            node = parent;
+        }
+    }
+    tree[0] = 0;
+    tree[1] = 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000065B8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 
 void *func_00006664(void **arg0) {
     void *temp_v0;

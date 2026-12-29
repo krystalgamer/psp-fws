@@ -1468,9 +1468,17 @@ void func_000062F0(s32 arg0, const char *s);
 void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, const char *, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_00006580(void **);
+#else
 void func_00006580(void);
+#endif
 void func_00006584(void);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_0000659C(void **);
+#else
 s32 func_0000659C(void);
+#endif
 void *func_00006664(void **arg0);
 void func_0000670C(void);
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1497,7 +1505,11 @@ void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_000065B8(void **);
+#else
 s32 func_000065B8(void);
+#endif
 void func_00006F48(void);
 void func_00006B84_v150(s32);
 s32 func_00010660(s32);
