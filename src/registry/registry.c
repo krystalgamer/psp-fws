@@ -2316,7 +2316,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030C0);
 INCLUDE_ASM("nonmatchings/registry", func_0000319C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00003340(SceRegIregHeader *hdr, s32 block)
 {
     s32 byteIdx = block / 8;
