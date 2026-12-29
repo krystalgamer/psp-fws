@@ -251,9 +251,12 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00000658);
 extern u8 D_0000D62C[0x100];
 s32 func_00000FF8(UFatUnit *unit, s32 cluster);
 s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr);
+s32 func_00001258(u8 *name, u8 *sfn, s32 num, s32 clearAttr);
 s32 func_00001620(const u8 *a, const char *b);
 void func_000019E8(UFatUnit *u, u8 *buf);
 s32 func_000017FC(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk);
+s32 func_00001AF0(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk);
+void func_00006894(const u8 *sfn, u8 *dst);
 
 static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
     UFatNode *node = D_0000D614;
@@ -300,12 +303,22 @@ static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
 }
 
 static inline s32 ufat_lfn_checksum(const u8 *p) {
+#if FW_VERSION >= 151
+    u32 chk = 0;
+    s32 i = 0;
+    while (i++ < 11) {
+        chk = ((chk << 7) | (chk >> 1)) & 0xFF;
+        chk = (chk + *p++) & 0xFF;
+    }
+    return chk;
+#else
     u32 chk = 0;
     s32 i = 0;
     while (i++ < 11) {
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
     }
     return chk;
+#endif
 }
 
 /* compares the first component of a path with a long name; returns the rest of the path or NULL */
@@ -5885,7 +5898,7 @@ ret0:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
     u8 ent[0x20];
     UFatNode *node = iob->i_private;
@@ -5916,7 +5929,11 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
             continue;
         }
         if (unit->nameMode != 1 && ent[11] == 0x0F) {
+#if FW_VERSION >= 151
+            lfnChk = func_00001AF0(unit, (u8 *)dir->d_name, ent, lfnChk);
+#else
             lfnChk = func_000017FC(unit, (u8 *)dir->d_name, ent, lfnChk);
+#endif
             continue;
         }
         if (ent[11] & 8) {
@@ -5926,17 +5943,29 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
         break;
     }
     p = ent;
+#if FW_VERSION >= 151
+    chk = ufat_lfn_checksum(p);
+#else
     chk = 0;
     i = 0;
     while (i++ < 11) {
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
     }
+#endif
     if (lfnChk == (s32)chk) {
         func_000019E8(unit, (u8 *)dir->d_name);
     } else {
+#if FW_VERSION >= 151
+        func_00006894(ent, (u8 *)dir->d_name);
+#else
         func_00006098(ent, (u8 *)dir->d_name);
+#endif
     }
+#if FW_VERSION == 152
+    func_00006CD4(iob, unit, ent, &dir->d_stat);
+#else
     func_000061A8(unit, ent, &dir->d_stat);
+#endif
     return sizeof(SceIoDirent);
 ret0:
     return 0;
@@ -7308,7 +7337,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000071FC);
 INCLUDE_ASM("nonmatchings/lfatfs", func_000074F8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00006DFC(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
@@ -7368,7 +7397,7 @@ loop:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
@@ -7509,12 +7538,12 @@ s32 func_00007274(UFatNode *node, s32 cluster) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007C04);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/lfatfs", func_00007F24);
-#endif
-
-#if FW_VERSION < 152
+s32 func_00007F24(SceIoIob *iob, s32 cmd, void *arg) {
+#else
 s32 func_000073B0(SceIoIob *iob, s32 cmd, void *arg) {
+#endif
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
     s32 *out = arg;
@@ -7557,9 +7586,18 @@ s32 func_000073B0(SceIoIob *iob, s32 cmd, void *arg) {
             out[3] = unit->rootEntries - out[4];
         }
         break;
+#if FW_VERSION == 152
+    case 0x208003:
+    case 0x208008:
+    case 0x208020:
+    case 0x208080:
+        ret = 0;
+        break;
+#else
     case 0x8003:
         ret = 0;
         break;
+#endif
     }
     return ret;
 }
@@ -7791,7 +7829,7 @@ s32 func_000077A4(UFatNode *node, s32 grow) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
 
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
@@ -7804,7 +7842,11 @@ s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *n
     s32 num;
     s32 need;
 
+#if FW_VERSION >= 151
+    ret = func_00001258((u8 *)name, (u8 *)ent, 0, 0);
+#else
     ret = func_00000F4C(name, ent, 0, 0);
+#endif
     if (ret == 0) {
         return 0x80010016;
     }
@@ -7845,7 +7887,11 @@ s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *n
     if (ret == 3) {
         /* the short name was shortened: number it until no entry has the same one */
         for (num = 1;; num++) {
+#if FW_VERSION >= 151
+            ret = func_00001258((u8 *)name, (u8 *)ent, num, 0);
+#else
             ret = func_00000F4C(name, ent, num, 0);
+#endif
             if (ret == 0) {
                 return 0x80010016;
             }
@@ -7928,7 +7974,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
 #endif
 
@@ -12009,7 +12055,56 @@ s32 func_0000C350(const char *s, s32 *unit, s32 *part, s32 *single) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+const char *func_0000BD64(const char *s, s32 *out) {
+    s32 base = 10;
+    s32 neg = 0;
+    s32 val;
+    const char *p = s;
+
+    *out = 0;
+    while (*p == '-' || *p == '+') {
+        if (*p == '-') {
+            neg ^= 1;
+        }
+        p++;
+    }
+    if (*p == '0') {
+        if (p[1] != 0) {
+            base = 8;
+            p++;
+            if (*p == 'x') {
+                base = 16;
+                p++;
+            }
+        }
+    }
+    if (*p == 0) {
+        return p;
+    }
+    val = 0;
+    while (*p != 0) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'f') {
+            d = *p - 'a' + 10;
+        } else {
+            break;
+        }
+        if (d >= base) {
+            break;
+        }
+        val = val * base + d;
+        p++;
+    }
+    if (neg) {
+        val = -val;
+    }
+    *out = val;
+    return p;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000BD64);
 #endif
 
