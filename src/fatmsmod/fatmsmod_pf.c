@@ -663,7 +663,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00005444(SceSize args, void *argp) {
     u32 bits;
     s32 ret;
@@ -689,6 +689,11 @@ s32 func_00005444(SceSize args, void *argp) {
             func_00006694(0, 0x20);
             free_heap_all();
             ret = sceIoUnassign("ms0:");
+#if FW_VERSION >= 150
+            if (ret == 0) {
+                sceIoUnassign("msoem0:");
+            }
+#endif
             if (ret != 0 && ret != (s32)0x80020321) {
                 Kprintf("ms_drv/ms_ins.c:%s:Unassign fail, res:0x%x\n", "Check_MS_Ins", ret);
             } else {
@@ -1346,7 +1351,208 @@ s32 func_00006240(void) {
 #undef ALIGN4_PTR
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 200
+#define ALIGN4_PTR_PF(p) (((u32)(p) & 3) ? (void *)((u8 *)(p) + (4 - ((u32)(p) & 3))) : (void *)(p))
+#if FW_VERSION == 102
+extern u8 D_00019C80[];
+extern u8 D_0001A180[];
+extern void *D_0001A144;
+extern u8 D_0001B190[];
+extern void *D_0001BDC0;
+extern u8 D_0001BD94[];
+extern u8 D_0001A148[];
+extern u32 *D_0001A17C;
+extern PfDrive D_0001A170;
+extern PfDrive *D_0001B188[2];
+extern u8 D_000194B4[];
+#define PF_IOBUF D_00019C80
+#define PF_IOBUF_PTR D_00019DC0
+#define PF_DIRBUF_RAW D_0001A180
+#define PF_DIRBUF_PTR D_0001A144
+#define PF_FATBUF_RAW D_0001B190
+#define PF_FATBUF_PTR D_0001BDC0
+#define PF_GEOM_RAW D_0001BD94
+#define PF_GEOM_PTR (*(void **)&D_0001B184)
+#define PF_VOL_RAW D_0001A148
+#define PF_VOL_PTR D_0001A17C
+#define PF_DRV D_0001A170
+#define PF_DRVS D_0001B188
+#define PF_OPS D_000194B4
+#define PF_OPEN_FN func_000041D8
+#elif FW_VERSION == 103
+extern u8 D_00019D00[];
+extern u8 D_0001A200[];
+extern void *D_0001A1C4;
+extern u8 D_0001B210[];
+extern void *D_0001BE40;
+extern u8 D_0001BE14[];
+extern u8 D_0001A1C8[];
+extern u32 *D_0001A1FC;
+extern PfDrive D_0001A1F0;
+extern PfDrive *D_0001B208[2];
+extern u8 D_00019554[];
+#define PF_IOBUF D_00019D00
+#define PF_IOBUF_PTR D_00019DC0
+#define PF_DIRBUF_RAW D_0001A200
+#define PF_DIRBUF_PTR D_0001A1C4
+#define PF_FATBUF_RAW D_0001B210
+#define PF_FATBUF_PTR D_0001BE40
+#define PF_GEOM_RAW D_0001BE14
+#define PF_GEOM_PTR (*(void **)&D_0001B204)
+#define PF_VOL_RAW D_0001A1C8
+#define PF_VOL_PTR D_0001A1FC
+#define PF_DRV D_0001A1F0
+#define PF_DRVS D_0001B208
+#define PF_OPS D_00019554
+#define PF_OPEN_FN func_000041D8
+#elif FW_VERSION == 150
+extern u8 D_0001B9C0[];
+extern void *D_0001BC00;
+extern u8 D_0001BEC4[];
+extern void *D_0001BE88;
+extern u8 D_0001CED4[];
+extern void *D_0001DB04;
+extern u8 D_0001DAD8[];
+extern void *D_0001CEC8;
+extern u8 D_0001BE8C[];
+extern u32 *D_0001BEC0;
+extern PfDrive D_0001BEB4;
+extern PfDrive *D_0001CECC[2];
+extern u8 D_0001B114[];
+#define PF_IOBUF D_0001B9C0
+#define PF_IOBUF_PTR D_0001BC00
+#define PF_DIRBUF_RAW D_0001BEC4
+#define PF_DIRBUF_PTR D_0001BE88
+#define PF_FATBUF_RAW D_0001CED4
+#define PF_FATBUF_PTR D_0001DB04
+#define PF_GEOM_RAW D_0001DAD8
+#define PF_GEOM_PTR D_0001CEC8
+#define PF_VOL_RAW D_0001BE8C
+#define PF_VOL_PTR D_0001BEC0
+#define PF_DRV D_0001BEB4
+#define PF_DRVS D_0001CECC
+#define PF_OPS D_0001B114
+#define PF_OPEN_FN func_000041D8
+#elif FW_VERSION == 151
+extern u8 D_0001B800[];
+extern void *D_0001BA40;
+extern u8 D_0001BD04[];
+extern void *D_0001BCC8_v151;
+extern u8 D_0001CD14[];
+extern void *D_0001D944;
+extern u8 D_0001D918[];
+extern void *D_0001CD08;
+extern u8 D_0001BCCC[];
+extern u32 *D_0001BD00;
+extern PfDrive D_0001BCF4;
+extern PfDrive *D_0001CD0C[2];
+extern u8 D_0001AF54[];
+#define PF_IOBUF D_0001B800
+#define PF_IOBUF_PTR D_0001BA40
+#define PF_DIRBUF_RAW D_0001BD04
+#define PF_DIRBUF_PTR D_0001BCC8_v151
+#define PF_FATBUF_RAW D_0001CD14
+#define PF_FATBUF_PTR D_0001D944
+#define PF_GEOM_RAW D_0001D918
+#define PF_GEOM_PTR D_0001CD08
+#define PF_VOL_RAW D_0001BCCC
+#define PF_VOL_PTR D_0001BD00
+#define PF_DRV D_0001BCF4
+#define PF_DRVS D_0001CD0C
+#define PF_OPS D_0001AF54
+#define PF_OPEN_FN func_00005134
+#elif FW_VERSION == 152
+extern u8 D_0001B840[];
+extern void *D_0001BA40;
+extern u8 D_0001BD44[];
+extern void *D_0001BD08;
+extern u8 D_0001CD54[];
+extern void *D_0001D984;
+extern u8 D_0001D958[];
+extern void *D_0001CD48;
+extern u8 D_0001BD0C[];
+extern u32 *D_0001BD40;
+extern PfDrive D_0001BD34;
+extern PfDrive *D_0001CD4C[2];
+extern u8 D_0001AF64[];
+#define PF_IOBUF D_0001B840
+#define PF_IOBUF_PTR D_0001BA40
+#define PF_DIRBUF_RAW D_0001BD44
+#define PF_DIRBUF_PTR D_0001BD08
+#define PF_FATBUF_RAW D_0001CD54
+#define PF_FATBUF_PTR D_0001D984
+#define PF_GEOM_RAW D_0001D958
+#define PF_GEOM_PTR D_0001CD48
+#define PF_VOL_RAW D_0001BD0C
+#define PF_VOL_PTR D_0001BD40
+#define PF_DRV D_0001BD34
+#define PF_DRVS D_0001CD4C
+#define PF_OPS D_0001AF64
+#define PF_OPEN_FN func_00005134
+#endif
+
+s32 func_00006240(void) {
+    PfVolume *vol;
+
+    D_00019B04 = 0;
+    memset(PF_IOBUF, 0, 0x240);
+    PF_IOBUF_PTR = (void *)((u32)PF_IOBUF & ~0x3F);
+    if ((u32)PF_IOBUF & 0x3F) {
+        PF_IOBUF_PTR = (u8 *)PF_IOBUF_PTR + 0x40;
+    }
+
+    PF_DIRBUF_PTR = ALIGN4_PTR_PF(PF_DIRBUF_RAW);
+    PF_FATBUF_PTR = ALIGN4_PTR_PF(PF_FATBUF_RAW);
+    PF_GEOM_PTR = ALIGN4_PTR_PF(PF_GEOM_RAW);
+    PF_VOL_PTR = (u32 *)ALIGN4_PTR_PF(PF_VOL_RAW);
+
+    memset(PF_FATBUF_PTR, 0, 0xC03);
+    memset(PF_DIRBUF_PTR, 0, 0x1003);
+
+    vol = (PfVolume *)PF_VOL_PTR;
+    vol->flags = 0x4000;
+    vol->fatBufSector = 0;
+    *(u32 *)vol->pad8 = 0;
+    vol->fatBuf = (u8 *)PF_FATBUF_PTR;
+    vol->cwdSector = 0;
+    vol->unk14 = (s32)PF_DIRBUF_PTR;
+    *(u32 *)vol->pad18 = 0;
+    vol->unk1C = 0;
+    vol->fatBufSectors = 6;
+
+    PF_DRV.ops = PF_OPS;
+    PF_DRV.geometry = PF_GEOM_PTR;
+    PF_DRV.vol = vol;
+
+    PF_DRVS[0] = &PF_DRV;
+    PF_DRVS[1] = NULL;
+
+    func_000065E4();
+    if (PF_VOL_PTR[0] & 0x2000) {
+        s32 ret = PF_OPEN_FN();
+        if (ret < 0) {
+            Kprintf("ms_drv/ms_drv.c:%s:Block device Open Error:0x%x\n", "ms_driver", ret);
+            return ret;
+        }
+    }
+    return func_000075CC(PF_DRVS);
+}
+#undef ALIGN4_PTR_PF
+#undef PF_IOBUF
+#undef PF_IOBUF_PTR
+#undef PF_DIRBUF_RAW
+#undef PF_DIRBUF_PTR
+#undef PF_FATBUF_RAW
+#undef PF_FATBUF_PTR
+#undef PF_GEOM_RAW
+#undef PF_GEOM_PTR
+#undef PF_VOL_RAW
+#undef PF_VOL_PTR
+#undef PF_DRV
+#undef PF_DRVS
+#undef PF_OPS
+#undef PF_OPEN_FN
+#elif FW_VERSION >= 200 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006240);
 #endif
 
@@ -1356,12 +1562,8 @@ s32 func_000041D0(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005134);
-#endif
-
-#if FW_VERSION == 100
-s32 func_000041D8(void) {
+#if FW_VERSION >= 151 && FW_VERSION < 200
+s32 func_00005134(void) {
     SceUID fd;
     s32 mode;
 
@@ -1375,7 +1577,7 @@ s32 func_000041D8(void) {
         mode = 1;
         fd = sceIoOpen(&D_00019B04, 1, 0);
         if (fd < 0) {
-            strcpy(&D_00019B04, "msstor0:");
+            __builtin_memcpy(&D_00019B04, D_000241C8, 9);
             mode = 3;
             fd = sceIoOpen(&D_00019B04, 3, 0);
             if (fd < 0) {
@@ -1399,10 +1601,53 @@ s32 func_000041D8(void) {
     }
     return 0;
 }
+#elif FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005134);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
+#if FW_VERSION < 151
+s32 func_000041D8(void) {
+    SceUID fd;
+    s32 mode;
+
+    if (D_0002B5CC != -1) {
+        return 0x80000020;
+    }
+    strcpy(&D_00019B04, "msstor0p1:");
+    mode = 3;
+    fd = sceIoOpen(&D_00019B04, 3, 0);
+    if (fd < 0) {
+        mode = 1;
+        fd = sceIoOpen(&D_00019B04, 1, 0);
+        if (fd < 0) {
+#if FW_VERSION == 100
+            strcpy(&D_00019B04, "msstor0:");
+#else
+            __builtin_memcpy(&D_00019B04, D_000241C8, 9);
+#endif
+            mode = 3;
+            fd = sceIoOpen(&D_00019B04, 3, 0);
+            if (fd < 0) {
+                mode = 1;
+                fd = sceIoOpen(&D_00019B04, 1, 0);
+                if (fd < 0) {
+                    D_0002B5CC = -1;
+                    D_00019B04 = 0;
+                    D_00019B00 = 0;
+                    Kprintf("ms_drv/ms_drv.c:%s:Cannot Open, err=0x%x\n", "open_block_dev", fd);
+                    return fd;
+                }
+            }
+        }
+    }
+    D_0002B5CC = fd;
+    if (mode == 3) {
+        D_00019B00 = 0;
+    } else if (mode == 1) {
+        D_00019B00 = 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1860,25 +2105,23 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000068C8);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006868);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00006918(void) {
     s32 temp_v0;
-    s32 var_v0;
 
     temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
     g_msStubMbx = temp_v0;
-    var_v0 = 0;
     if (temp_v0 <= 0) {
-        var_v0 = 0x80020001;
-        if (temp_v0 != 0) {
-            var_v0 = temp_v0;
+        if (temp_v0 == 0) {
+            return 0x80020001;
         }
+        return temp_v0;
     }
-    return var_v0;
+    return 0;
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006918);
 #endif
 
@@ -2015,7 +2258,41 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006BB0);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000066BC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern s32 D_0001BC44;
+#define FATMS_TOUPPER_BYPASS D_0001BC44
+#elif FW_VERSION == 151
+extern s32 D_0001BA84;
+#define FATMS_TOUPPER_BYPASS D_0001BA84
+#elif FW_VERSION == 152
+extern s32 D_0001BAC4;
+#define FATMS_TOUPPER_BYPASS D_0001BAC4
+#endif
+
+typedef struct {
+    s32 mode;
+    s32 bypass;
+} FatmsCodeMode;
+
+s32 func_000057F0(FatmsCodeMode *codemode) {
+    if (codemode == NULL) {
+        return Kprintf("fcpsrv.c:%s:codemode:NULL\n", "SetCodepageMode");
+    }
+    if (codemode->mode >= 1 && codemode->mode <= 5) {
+        D_0001B128 = codemode->mode;
+    } else {
+        D_0001B128 = 1;
+    }
+    if (codemode->bypass == 1) {
+        FATMS_TOUPPER_BYPASS = codemode->bypass;
+    } else {
+        FATMS_TOUPPER_BYPASS = 0;
+    }
+    return 0;
+}
+#undef FATMS_TOUPPER_BYPASS
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000057F0);
 #endif
 
