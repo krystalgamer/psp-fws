@@ -369,10 +369,19 @@ struct MsvReadMode {
     s32 f14;
 };
 struct MsvReadTrack {
+#if FW_VERSION >= 103
+    void *table;
+    u32 timescale;
+    u32 unk08_103;
+    u32 last;
+    u32 fC;
+    u32 unk14_103;
+#else
     u32 timescale;
     void *table;
     u32 last;
     u32 fC;
+#endif
     struct Pos {
         u32 sync;
         u32 sample;
@@ -384,7 +393,13 @@ struct MsvReadTrack {
     s32 playing;
     s32 f30;
     u16 h34;
+#if FW_VERSION >= 103
+    u8 pad3E[0x12];
+    s32 f50;
+    s32 f54;
+#else
     u8 pad36[0x12];
+#endif
 };
 
 /* one video sample to read: its place in the file and how to show it */
@@ -423,21 +438,30 @@ struct MsvAudioSample {
     s32 f30;
 };
 struct MsvAudioTrack {
+#if FW_VERSION >= 103
+    void *table;
+    u32 timescale;
+    u32 unk08_103;
+#else
     u32 timescale;
     void *table;
+#endif
     u32 last;
     MsvReadTrack::Pos cur;
     MsvReadTrack::Pos next;
     s32 playing;
     s32 pad28[2];
 };
-/* the movie being read (0x198 bytes, cleared by func_0002A8E4) */
+/* the movie being read (0x198 bytes in 1.00, 0x1B0 in 1.03+, cleared by func_0002A8E4) */
 struct MsvReader {
     MsvReadMode mode;
     MsvReadTrack video;
     MsvAudioTrack audio;
     u8 pad90[0x104];
     s32 fd;
+#if FW_VERSION >= 103
+    s32 audioFd;
+#endif
 };
 
 /* one read request for the file thread */
