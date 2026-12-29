@@ -1087,6 +1087,7 @@ public:
     static void Unload(paf::View*, void (*)(char const*));
     static void Unload(char const*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);
+    void StopAnimSequence(paf::PhWidget*);
     void SetVirtualScreenSize(void*, int, int);
     void SetVirtualScreenSize(char const*, int, int);
     int GetBottomPage() const;
