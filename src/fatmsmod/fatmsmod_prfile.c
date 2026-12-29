@@ -1770,7 +1770,11 @@ void func_0000E0BC(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000E0BC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+void func_00010BBC(u8 c1, u8 c2, u8 *out0, u8 *out1);
+#endif
+
 s32 func_000076F4(const u8 *src, u8 *ent) {
     u8 tmp[2];
     u8 *dst;
@@ -1796,7 +1800,24 @@ s32 func_000076F4(const u8 *src, u8 *ent) {
             src++;
             n++;
         }
+#if FW_VERSION < 150
         func_0000F58C(c, lo, &tmp[0], &tmp[1]);
+#else
+        {
+            u8 hi = c;
+            switch (D_0001B128) {
+            case 1:
+                func_0000F58C(hi, lo, &tmp[0], &tmp[1]);
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                func_00010BBC(hi, lo, &tmp[0], &tmp[1]);
+                break;
+            }
+        }
+#endif
         dst[0] = tmp[0];
         dst[1] = tmp[1];
     }
@@ -1809,7 +1830,7 @@ s32 func_000076F4(const u8 *src, u8 *ent) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000076F4);
 #endif
 
@@ -2496,7 +2517,7 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008028);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00008314(u32 cl, u32 *off, u32 *sector) {
     u32 fatOff;
     u32 fatSecIdx;
@@ -2579,7 +2600,7 @@ s32 func_00008314(u32 cl, u32 *off, u32 *sector) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008314);
 #endif
 
@@ -3191,11 +3212,20 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 /* finds a run of step free clusters, searching from the hint of the drive and wrapping once */
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define PF_CL_HINT D_00027CC4
+#elif FW_VERSION == 102
+#define PF_CL_HINT D_00027DC4
+#elif FW_VERSION == 103
+#define PF_CL_HINT D_00027E44
+#else
+#define PF_CL_HINT D_00029D08
+#endif
 s32 func_00009398(u32 *outCl) {
     u32 off;
     u32 sector;
-    u32 cl = D_00027CC4[D_00019E0C - 'A'];
+    u32 cl = PF_CL_HINT[D_00019E0C - 'A'];
     u16 step = D_0002790C.unk18;
     u16 minCl;
     u32 maxCl;
@@ -3260,7 +3290,7 @@ s32 func_00009398(u32 *outCl) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009398);
 #endif
 
@@ -4120,7 +4150,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FF4);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0000A128(void) {
     s32 i;
 
@@ -4139,7 +4169,7 @@ void func_0000A128(void) {
             D_00019E18[i] = 0;
             vol->fatBufSector = -1;
             vol->cwdSector = 0;
-            D_00027CC4[i] = 2;
+            PF_CL_HINT[i] = 2;
             for (j = 0; j < 10; j++) {
                 PfFile *fp = &D_0001BEFC[j];
                 if (fp->drive == (s8)(i + 'A')) {
@@ -4186,13 +4216,14 @@ void func_0000A128(void) {
                 func_00004FAC();
             }
             D_00027DD0[i] = 0;
-            D_00027CC4[i] = 2;
+            PF_CL_HINT[i] = 2;
         }
     }
 }
+#undef PF_CL_HINT
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A128);
 #endif
 
@@ -4938,7 +4969,7 @@ s32 func_0000AFD0(u32 *outSec) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AFD0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 /* Finds the entry of the parsed name (openFlag 1) or creates it. */
 s32 func_0000B1D8(PfFile *file, s32 openFlag) {
     s32 ret;
@@ -5005,7 +5036,7 @@ s32 func_0000B1D8(PfFile *file, s32 openFlag) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B1D8);
 #endif
 
@@ -5807,7 +5838,51 @@ s32 func_0000C108(s32 drv) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_0000D3B8(const char *src, u8 *dst, u32 dstLen, s32 codeMode) {
+    u8 tmp[2];
+    s32 i;
+    s32 len;
+    s32 n;
+    s8 c;
+    u8 lo;
+
+    func_0000793C(dst, 0, dstLen);
+    n = 0;
+    len = strlen(src) + 1;
+    for (i = 0; i < len; i++) {
+        c = *src;
+        if (c == 0)
+            break;
+        if (func_0000A7C0((char *)src)) {
+            lo = src[1];
+            n += 2;
+            src += 2;
+        } else {
+            lo = 0;
+            src++;
+            n++;
+        }
+        {
+            u8 hi = c;
+            switch (codeMode) {
+            case 1:
+                func_0000F58C(hi, lo, &tmp[0], &tmp[1]);
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                func_00010BBC(hi, lo, &tmp[0], &tmp[1]);
+                break;
+            }
+        }
+        *dst++ = tmp[0];
+        *dst++ = tmp[1];
+    }
+    return n;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D3B8);
 #endif
 
