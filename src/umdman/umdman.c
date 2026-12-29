@@ -1479,7 +1479,24 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001A9C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_EFD566A8);
+s32 sceUmdMan_driver_EFD566A8(void) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    s32 stat;
+
+    if (D_0001A47C != 0)
+        goto out;
+    stat = sceUmdGetDriveStatus();
+    if (stat & 2) {
+        if (stat & 8) {
+            func_0000BFF0(2);
+            func_0000DBC0(2, -1);
+        }
+    }
+    D_0001A47C = 1;
+out:
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 void func_00001BE4(s32 arg0) {
     D_00011014 = arg0;
@@ -1656,11 +1673,32 @@ void sceUmdManGetMediaFormat(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00001BB0);
+s32 func_00001BB0(void *func, void *arg) {
+    if (func == NULL)
+        return 0x80010016;
+    D_000131A0 = pspGetGp();
+    D_000131B0 = (s32)arg;
+    D_000131C0 = (s32)func;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001BE4);
+void func_00001BE4(void) {
+    D_000131A0 = 0;
+    D_000131B0 = 0;
+    D_000131C0 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001C00);
+s32 func_00001C00(void) {
+    s32 ret; /* sic: not set without a callback */
+
+    if (D_000131C0 != 0) {
+        u32 oldGp = pspSetGp(D_000131A0);
+
+        ret = ((s32 (*)(s32))D_000131C0)(D_000131B0);
+        pspSetGp(oldGp);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2393,7 +2431,15 @@ s32 func_00002F10(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_94A857C1);
+s32 sceUmdMan_driver_94A857C1(void) {
+    s32 ret = 0;
+
+    if ((sceKernelDipswAll() & 0x10000) == 0) {
+        ret = func_00002884();
+        sceUmdMan_driver_7E2A680C(2);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -5835,7 +5881,28 @@ ok:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
+s32 func_000087C4(u32 *out)
+{
+    u32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    __builtin_allegrex_sync();
+    v = *(volatile u32 *)0xBDF00030;
+    *out = v;
+    if (v == 0)
+        goto ok;
+    if (v == 1)
+        return 0x1023;
+    if (v - 2 < 7 || v == 10)
+        return 0x1021;
+    if (v == 9 || v == 11)
+        return 0xA006;
+    if (v - 12 < 2)
+        return 0x1022;
+ok:
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -7075,7 +7142,26 @@ s32 func_00007F24(u32 *stat, u32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 func_00007F24(u32 *stat, u32 *out) {
+    func_00005F0C(stat);
+    func_000087C4(out);
+    if (*stat & 0x80000) {
+        return 0x100A;
+    } else if (*stat & 0x40000) {
+        return 0x100B;
+    } else if (*stat & 0x10000) {
+        return 0x1006;
+    } else if (*stat & 0x20000) {
+        return 0x100C;
+    } else if (*stat & 1) {
+        return 0;
+    }
+    return 0x1006;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007F24);
 #endif
 

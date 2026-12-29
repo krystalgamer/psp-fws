@@ -331,6 +331,11 @@ extern u32 D_00012CC0[];
 extern s32 D_00012CD0;
 extern s32 D_00012CD4;
 extern s32 D_00012D00;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern s32 D_000131A0;
+extern s32 D_000131B0;
+extern s32 D_000131C0;
+#endif
 extern s32 D_00013280;
 extern s32 D_00013390;
 extern s32 D_000179A0;
@@ -373,6 +378,9 @@ extern s32 D_00019B58;
 #endif
 extern s32 D_00019B5C;
 extern s32 D_00019B60;
+#if FW_VERSION == 152
+extern s32 D_0001A47C;
+#endif
 extern s32 D_00019B64;
 extern s32 *D_00019B70;
 extern s32 D_00019C50;
@@ -439,7 +447,11 @@ s32 func_00001A44(void);
 s32 func_00001B54(void);
 void func_00001B6C(s32 arg0);
 void func_00001BD8(s32 arg0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00001BE4(void);
+#else
 void func_00001BE4(s32 arg0);
+#endif
 void func_00001C40(s32 arg0);
 s32 func_00001C64(void);
 #if FW_VERSION >= 150 && FW_VERSION < 201

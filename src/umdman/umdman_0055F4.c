@@ -1420,11 +1420,29 @@ s32 func_00007DC0(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007DC0);
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    sceUmdManSPKAuthentication();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007DC0);
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    sceUmdManSPKAuthentication();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
