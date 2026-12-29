@@ -40,7 +40,7 @@ s32 _scePowerFreqInit(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 _scePowerFreqInit(void) {
     u32 fuse;
 
@@ -71,8 +71,6 @@ s32 _scePowerFreqInit(void) {
     g_PowerFreq.semaId = sceKernelCreateSema("ScePowerClock", 1, 1, 1, NULL);
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerFreqInit);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
