@@ -543,10 +543,10 @@ public:
 #if FW_VERSION < 201
     /* the destructor of the map (template instance: only this clone is emitted) */
     void Destroy();
-#endif
-#if FW_VERSION < 150
     VMapNode *FindNode(const Str_000032BC &key);
     VMapIter Find(const Str_000032BC &key);
+#endif
+#if FW_VERSION < 150
     /* operator[]: the value of key, inserted (default) if missing */
     VMapVal &Get(const Str_000032BC &key);
 #endif
@@ -2152,7 +2152,11 @@ void func_000071D0(s8 arg0);
 void func_000071D8(paf::PhWidget *arg0);
 u8 func_000071DC(void);
 void func_000071EC(s32 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201 && defined(__cplusplus)
+void func_00007258(paf::PhHandler *arg0);
+#else
 void func_00007258(void);
+#endif
 s32 func_00007294(s32, s32);
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_000073F0(paf::PhWidget *w);

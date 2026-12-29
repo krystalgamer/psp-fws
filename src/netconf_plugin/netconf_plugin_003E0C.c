@@ -157,7 +157,10 @@ void func_00007258(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00007258);
+void func_00007258(paf::PhHandler *arg0) {
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00004350, 0);
+    func_00005C24(0);
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000045E8);
 

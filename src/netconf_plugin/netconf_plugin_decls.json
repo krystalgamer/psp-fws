@@ -380,7 +380,7 @@
     "func_000071D8": "void func_000071D8(s32 arg0);",
     "func_000071DC": "u8 func_000071DC(void);",
     "func_000071EC": "void func_000071EC(s32 arg0);",
-    "func_00007258": "void func_00007258(void);",
+    "func_00007258": "#if FW_VERSION >= 150 && FW_VERSION < 201 && defined(__cplusplus)\nvoid func_00007258(paf::PhHandler *arg0);\n#else\nvoid func_00007258(void);\n#endif",
     "func_00007294": "s32 func_00007294(s32, s32);",
     "func_000073F0": "#if FW_VERSION < 150 && defined(__cplusplus)\nvoid func_000073F0(paf::PhWidget *w);\n#endif",
     "func_00007508": "void func_00007508(void);",

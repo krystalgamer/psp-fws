@@ -327,7 +327,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018A7C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D774);
+extern "C" void func_0000D774(void) {
+    func_0000C038(0);
+    func_0000DBB0(D_0001F564, NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
