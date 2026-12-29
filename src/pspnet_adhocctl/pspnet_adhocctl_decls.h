@@ -248,7 +248,7 @@ s32 func_000022A4(AdhocctlQuad *arg0);
 s32 func_000022D4(void *arg0);
 s32 func_000023B4(s32 *arg0);
 s32 func_00002650(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002984(s32 arg0);
 #else
 void func_00002984(s32 arg0);

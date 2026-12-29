@@ -290,12 +290,12 @@ s32 func_00009E3C(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 void func_000056FC(char *str) {
-    s32 i;
+    s32 i = 0;
     s32 afterSlash = 0;
 
-    for (i = 0; ; i++) {
+    for (; ; i++) {
         if (func_0000A7C0(&str[i]) != 0) {
             if (afterSlash != 0 && (u8)str[i] == 0xE5) {
                 str[i] = 5;
@@ -311,15 +311,19 @@ void func_000056FC(char *str) {
             } else {
                 afterSlash = 0;
             }
+#if FW_VERSION < 150
             if ((u8)(str[i] - 'a') < 26) {
                 str[i] = func_00004BBC(str[i]);
             }
+#else
+            str[i] = func_00004BBC(str[i]);
+#endif
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000056FC);
 #endif
 

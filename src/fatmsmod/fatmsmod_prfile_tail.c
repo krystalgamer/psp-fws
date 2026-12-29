@@ -579,7 +579,7 @@ u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
 #endif
 
 #if FW_VERSION < 150
-typedef struct {
+struct PfFindRec10238 {
     s8 drive; /* 0x0 */
     char pattern[0x100]; /* 0x1 */
     u8 pad101[3];
@@ -606,7 +606,7 @@ typedef struct {
     u16 adate; /* 0x340 */
     u8 ntres; /* 0x342 */
     u8 pad343;
-} PfFindRec10238;
+};
 
 extern PfFindRec10238 *D_00027DD8;
 extern char D_00027DDC[0x104];
@@ -617,9 +617,8 @@ extern char D_00027EE0[0x100];
 #endif
 
 #if FW_VERSION == 100
-s32 func_00010238(char *path, s32 attr_i, s32 rec_i){
+s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     s32 attr = attr_i;
-    PfFindRec10238 *rec = (PfFindRec10238 *)rec_i;
     char shortBuf[12];
     u32 cl;
     s32 savedCwd4;
