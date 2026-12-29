@@ -210,7 +210,7 @@ void *func_00001A3C(void **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 152
+#if FW_VERSION <= 152
 struct RbNode_00001A74 {
     RbNode_00001A74 *parent;
     RbNode_00001A74 *left;
