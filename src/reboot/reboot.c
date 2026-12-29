@@ -62,7 +62,13 @@ s32 func_00000000(BootLoadFile *info) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/reboot", func_00000768);
+#endif
+
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/reboot", func_00000000);
 #endif
 
