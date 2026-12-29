@@ -292,62 +292,7 @@ INCLUDE_ASM("nonmatchings/usb", sceUsbDeactivate);
 #endif
 #endif
 
-#if FW_VERSION < 152
-s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
-    u32 oldK1;
-    s32 ret;
-
-    if (g_usbbd.started == 0) {
-        Kprintf(D_00009608);
-        return (s32)0x80243007;
-    }
-    oldK1 = shiftK1Noreorder();
-    if (sceKernelIsIntrContext()) {
-        Kprintf(D_00009664);
-        setK1(oldK1);
-        return (s32)0x80020064;
-    }
-    if (k1IsUserMode() && (s32)((u32)timeout | ((u32)timeout + 4)) < 0) {
-        setK1(oldK1);
-        return (s32)0x800200D3;
-    }
-    if (waitMode == 0) {
-        u32 s = state;
-        s32 i, j;
-        for (i = 0; i < 4; i++) {
-            s32 cnt = 0;
-            for (j = 0; j < 4; j++) {
-                cnt += s & 1;
-                s >>= 1;
-            }
-            if (cnt >= 2) {
-                Kprintf("usbbd ERROR : sceUsbWaitState() : Impossible combination state=0x%04x, waitmode=AND\n", state);
-                return (s32)0x80243002;
-            }
-        }
-        if ((state & 0x100) && (state & 6)) {
-            Kprintf("usbbd ERROR : sceUsbWaitState() : Impossible combination state=0x%04x, waitmode=AND\n", state);
-            return (s32)0x80243002;
-        }
-    }
-    ret = sceKernelWaitEventFlag(g_usbbd.eventFlag, state, waitMode, NULL, timeout);
-    if (ret < 0) {
-        if (ret == (s32)0x800201A8) {
-            ret = (s32)0x80243008;
-        } else if (ret == (s32)0x800201A9) {
-            ret = (s32)0x80243009;
-        } else {
-            Kprintf("usbbd ERROR : sceUsbWaitState() : error at waiting event 0x%08x\n", ret);
-        }
-        setK1(oldK1);
-        return ret;
-    }
-    setK1(oldK1);
-    return g_usbbd.actState | g_usbbd.cableState | g_usbbd.connState;
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION <= 152
 s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
     u32 oldK1;
     s32 ret;
@@ -406,7 +351,6 @@ s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout) {
 INCLUDE_ASM("nonmatchings/usb", sceUsbRestart);
 #endif
 
-#if FW_VERSION < 152
 void func_000005E4(void *dst, const void *src, s32 size)
 {
     if ((((u32)dst | (u32)src) & 3) == 0) {
@@ -433,34 +377,6 @@ void func_000005E4(void *dst, const void *src, s32 size)
         }
     }
 }
-#else
-void func_000005E4(void *dst, const void *src, s32 size)
-{
-    if ((((u32)dst | (u32)src) & 3) == 0) {
-        s32 rem = size & 3;
-        if (rem == 0) {
-            memcpy(dst, src, size);
-            return;
-        }
-        {
-            s32 aligned = size - rem;
-            memcpy(dst, src, aligned);
-            dst = (u8 *)dst + aligned;
-            src = (const u8 *)src + aligned;
-            size = rem;
-        }
-    }
-    {
-        u8 *dp = (u8 *)dst;
-        const u8 *sp = (const u8 *)src;
-        s32 n = size;
-        while (n > 0) {
-            *dp++ = *sp++;
-            n--;
-        }
-    }
-}
-#endif
 
 #if FW_VERSION < 282
 void func_00000688(void) {
@@ -571,7 +487,7 @@ end:
     return ret;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 300
 s32 func_0000073C(void) {
     s32 map[8];
     SceUsbdDriver *drv;
@@ -650,87 +566,8 @@ s32 func_0000073C(void) {
     } while (sorted->link != NULL);
     return 0;
 }
-#elif FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/usb", func_0000077C);
 #else
-s32 func_0000073C(void) {
-    s32 map[8];
-    SceUsbdDriver *drv;
-    SceUsbdDriver *sorted;
-    s32 i, j;
-
-    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
-        drv->interface->unk4 = -1;
-    }
-    for (i = 0; i < 8; i++) {
-        map[i] = -2;
-    }
-    for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
-        SceUsbdInterface *iface = drv->interface;
-        if (iface->expectNumber != -1) {
-            for (i = iface->expectNumber; i < iface->expectNumber + iface->numInterfaces; i++) {
-                if (map[i] != -2) {
-                    Kprintf("usbbd ERROR : overlap interface #%d\n", i);
-                    return -1;
-                }
-                map[i] = iface->expectNumber;
-            }
-            iface->unk4 = iface->expectNumber;
-        }
-    }
-    for (i = 0; i < g_usbbd.numInterfaces; i++) {
-        if (map[i] == -2) {
-            for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
-                SceUsbdInterface *iface = drv->interface;
-                if (iface->expectNumber == -1 && iface->unk4 == -1) {
-                    for (j = 0; j < iface->numInterfaces; j++) {
-                        if (map[i + j] != -2) {
-                            break;
-                        }
-                    }
-                    if (j < iface->numInterfaces) {
-                        continue;
-                    }
-                    for (j = 0; j < iface->numInterfaces; j++) {
-                        map[i + j] = iface->expectNumber;
-                    }
-                    iface->unk4 = i;
-                    break;
-                }
-            }
-            if (map[i] == -2) {
-                Kprintf("usbbd ERROR : interface number is not continuous\n");
-                return -1;
-            }
-        }
-    }
-    sorted = NULL;
-    i = 0;
-    do {
-        SceUsbdDriver *prev = NULL;
-        drv = (sorted != NULL) ? sorted->link : g_usbbd.drivers;
-        while (drv != NULL) {
-            if (drv->interface->unk4 == i) {
-                break;
-            }
-            prev = drv;
-            drv = drv->link;
-        }
-        if (prev != NULL) {
-            prev->link = drv->link;
-            if (sorted == NULL) {
-                drv->link = g_usbbd.drivers;
-                g_usbbd.drivers = drv;
-            } else {
-                drv->link = sorted->link;
-                sorted->link = drv;
-            }
-        }
-        sorted = drv;
-        i += drv->interface->numInterfaces;
-    } while (sorted->link != NULL);
-    return 0;
-}
+INCLUDE_ASM("nonmatchings/usb", func_0000077C);
 #endif
 
 void func_000009AC(void) {
@@ -1308,79 +1145,6 @@ s32 func_00001AD0(void) {
 INCLUDE_ASM("nonmatchings/usb", func_00001AD0);
 #endif
 
-#if FW_VERSION < 152
-s32 func_00001B54(void) {
-    SceUsbdDriver *drv = g_usbbd.drivers;
-    s32 recip = g_usbbd.setup.bmRequestType & 0x1F;
-    s32 ret = -1;
-
-    switch (recip) {
-    case 1: {
-        s32 iface = g_usbbd.setup.wIndex & 0xFF;
-        while (drv != NULL) {
-            if (iface < drv->interface->unk4 + drv->interface->numInterfaces) {
-                if (drv->processRequest != NULL) {
-                    ret = drv->processRequest(recip, iface - drv->interface->unk4, &g_usbbd.setup);
-                }
-                drv = drv->link;
-                while (drv != NULL) {
-                    if (drv->processRequest != NULL) {
-                        drv->processRequest(recip, -1, &g_usbbd.setup);
-                    }
-                    drv = drv->link;
-                }
-                break;
-            }
-            if (drv->processRequest != NULL) {
-                drv->processRequest(recip, -1, &g_usbbd.setup);
-            }
-            drv = drv->link;
-        }
-        break;
-    }
-    case 2: {
-        s32 ep = g_usbbd.setup.wIndex & 0xF;
-        while (drv != NULL) {
-            SceUsbdEndpoint *eps = drv->endpoints;
-            s32 i;
-            for (i = 0; i < drv->numEndpoints; i++) {
-                if (eps[i].busEndpointNumber == ep) {
-                    if (drv->processRequest != NULL) {
-                        ret = drv->processRequest(recip, eps[i].endpointNumber, &g_usbbd.setup);
-                    }
-                    drv = drv->link;
-                    while (drv != NULL) {
-                        if (drv->processRequest != NULL) {
-                            drv->processRequest(recip, -1, &g_usbbd.setup);
-                        }
-                        drv = drv->link;
-                    }
-                    goto done;
-                }
-            }
-            if (drv->processRequest != NULL) {
-                drv->processRequest(recip, -1, &g_usbbd.setup);
-            }
-            drv = drv->link;
-        }
-        break;
-    }
-    case 0:
-    default:
-        while (drv != NULL) {
-            if (drv->processRequest != NULL) {
-                s32 r = drv->processRequest(recip, 0, &g_usbbd.setup);
-                if (r >= 0)
-                    ret = r;
-            }
-            drv = drv->link;
-        }
-        break;
-    }
-done:
-    return ret;
-}
-#else
 #if FW_VERSION < 282
 s32 func_00001B54(void) {
     SceUsbdDriver *drv = g_usbbd.drivers;
@@ -1455,7 +1219,6 @@ done:
 }
 #else
 INCLUDE_ASM("nonmatchings/usb", func_00001B54);
-#endif
 #endif
 
 #if FW_VERSION < 282
