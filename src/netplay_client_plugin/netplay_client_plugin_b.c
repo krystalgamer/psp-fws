@@ -1525,7 +1525,35 @@ void func_00002CE8(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00002CE8);
+#if FW_VERSION >= 150
+extern "C" const char D_000068E8[];
+#endif
+void func_00002CE8(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    D_00006CE8 = w;
+#if FW_VERSION < 150
+    w->SetCallBack(0x10001, func_000023B0, 0);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000DD4,
+                   D_0000E900->FindWidget(D_0000E2C0));
+#else
+    w->SetCallBack(0x10001, func_000011AC, 0);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000E20,
+                   D_0000E900->FindWidget(D_000068E8));
+#endif
+    D_00006D90 = (__builtin_expect(w->FindChild(D_0000E300, 0) != 0, 0)
+                  && w->FindChild(D_0000E300, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
+                     ? (paf::PhMenuList *) w->FindChild(D_0000E300, 0) : 0;
+#if FW_VERSION < 150
+    D_00006D90->PushBackItem(D_00006B38);
+#else
+    D_00006D90->PushBackItem(D_00006F38);
+#endif
+    D_00006D90->vfunc84(100, 16, vec4(-206.0f, 0.0f, 0.0f, 1.0f));
+    D_00006D90->SetStyle(100, 14, 0x31);
+    D_00006D90->vfunc84(101, 16, vec4(45.0f, 0.0f, 0.0f, 1.0f));
+    D_00006D90->SetStyle(101, 14, 0x31);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1752,7 +1780,54 @@ extern "C" void func_000036E8(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000036E8);
+#if FW_VERSION >= 150
+extern "C" const char D_00006944[];
+#endif
+extern "C" void func_000036E8(paf::PhWidget *w) {
+    u16 buf[5];
+    paf::PhWidget *x;
+    s32 r;
+
+#if FW_VERSION >= 150
+    D_0000E900->FindWidget(D_00006944)->vfunc6C(0xF, 0x20);
+#endif
+    D_00006CE0 = (__builtin_expect(w->FindChild(D_0000E39C, 0) != 0, 0)
+                  && w->FindChild(D_0000E39C, 0)->vIsInherit(paf::PhProgress::WidgetType()))
+                     ? (paf::PhProgress *) w->FindChild(D_0000E39C, 0) : 0;
+    D_00006CDC = 0;
+    D_00006CE0->SetValue(0.0f);
+    D_00006CE4 = (__builtin_expect(w->FindChild(D_0000E3B0, 0) != 0, 0)
+                  && w->FindChild(D_0000E3B0, 0)->vIsInherit(paf::PhText::WidgetType()))
+                     ? (paf::PhText *) w->FindChild(D_0000E3B0, 0) : 0;
+    D_00006CD8 = 0;
+    x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000E3C8);
+    sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
+    {
+        NcpWStrLocal s(buf);
+        D_00006CE4->vfuncB0(&s.str, 0);
+    }
+#if FW_VERSION < 150
+    r = func_00003F00((u8 *) D_00006C04, 0x800000);
+#else
+    r = func_00003F00((u8 *) D_00007004, 0x800000);
+#endif
+    if (r != 0) {
+        func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, x);
+    }
+#if FW_VERSION == 102
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00001318, 0);
+    w->SetInterval(5, 100.0f, func_00000F40, x);
+    w->SetInterval(6, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001144, x);
+#elif FW_VERSION == 103
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000012B0, 0);
+    w->SetInterval(5, 100.0f, func_00000F40, x);
+    w->SetInterval(6, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001144, x);
+#else
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000023B0, 0);
+    w->SetInterval(5, 100.0f, func_00000F40, x);
+    w->SetInterval(6, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001190, x);
+#endif
+}
 #endif
 
 #if FW_VERSION < 201
