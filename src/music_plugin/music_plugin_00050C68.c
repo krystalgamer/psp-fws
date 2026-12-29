@@ -5,7 +5,7 @@
 /* cflags[100]: -O2 */
 /* cst[100]: unmerged */
 /* cst8[100]: first */
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"
 

@@ -3,7 +3,7 @@
 /* cflags[152]: -O2 */
 /* cflags[103]: -O2 */
 /* cflags[100]: -O2 */
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 /* linkonce: after music_plugin_00055C18 */
 #include "common.h"
 #include "music_plugin_decls.h"
