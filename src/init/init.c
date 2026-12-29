@@ -96,7 +96,37 @@ s32 sceKernelReleaseChunk(u32 chunkId) {
 INCLUDE_ASM("nonmatchings/init", sceKernelReleaseChunk);
 #endif
 
-#if (FW_VERSION >= 152 && FW_VERSION < 250) || FW_VERSION == 260
+#if FW_VERSION == 152
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
+
+s32 func_0000013C(const char *path, u8 *buf, s32 max) {
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 chunk;
+
+    fd = sceIoOpen(path, 1, 0xABCD);
+    if (fd < 0) {
+        return 0x80020001;
+    }
+    chunk = 0x200;
+    sceIoLseek(fd, 0, 2);
+    sceIoLseek(fd, 0, 0);
+    do {
+        n = sceIoRead(fd, buf, chunk);
+        if (n < 0) {
+            break;
+        }
+        total += n;
+        buf += n;
+        if (total > max) {
+            break;
+        }
+    } while (n == chunk);
+    sceIoClose(fd);
+    return total;
+}
+#elif (FW_VERSION > 152 && FW_VERSION < 250) || FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/init", func_0000013C);
 #endif
 
