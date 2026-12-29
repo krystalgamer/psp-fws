@@ -11397,9 +11397,37 @@ void func_00011B68(SceThread *th, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_00011C0C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00011C0C(SceThread *thread) {
+    SceExtStack *ext;
+    s32 partId;
+    SceUID blockId;
 
+    while (thread->kStackList != NULL) {
+        void *stack;
+
+        ext = thread->kStackList;
+        if ((s32)thread->attr < 0) {
+            stack = thread->kStack;
+            thread->kStack = ext->stack;
+            thread->kStackSize = ext->stackSize;
+        } else {
+            stack = thread->stack;
+            thread->stack = ext->stack;
+            thread->stackSize = ext->stackSize;
+        }
+        thread->kStackList = ext->next;
+        sceKernelQueryMemoryInfo((u32)stack, &partId, &blockId);
+        sceKernelFreePartitionMemory(blockId);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", func_00011C0C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCheckThreadStack);
 #endif
 
@@ -13254,7 +13282,29 @@ void func_00012478(SceThread *th, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/threadman", func_0001251C);
+void func_0001251C(SceThread *thread) {
+    SceExtStack *ext;
+    s32 partId;
+    SceUID blockId;
+
+    while (thread->kStackList != NULL) {
+        void *stack;
+
+        ext = thread->kStackList;
+        if ((s32)thread->attr >= 0) {
+            stack = thread->stack;
+            thread->stack = ext->stack;
+            thread->stackSize = ext->stackSize;
+        } else {
+            stack = thread->kStack;
+            thread->kStack = ext->stack;
+            thread->kStackSize = ext->stackSize;
+        }
+        thread->kStackList = ext->next;
+        sceKernelQueryMemoryInfo((u32)stack, &partId, &blockId);
+        sceKernelFreePartitionMemory(blockId);
+    }
+}
 
 s32 func_000124A0(void) {
     s32 rem;
