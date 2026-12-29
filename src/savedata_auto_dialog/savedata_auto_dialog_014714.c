@@ -269,15 +269,19 @@ s32 func_000150EC(struct SfoCtx14E0C *obj);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000A734(SuBufHdr *arg0) {
+    static const char kParamSfo[] = "PARAM.SFO";
+#if FW_VERSION >= 102
+    static const char kMs0[] = "ms0:";
+#endif
     char path[0x100];
     s32 ret;
     s32 fd;
     if (arg0 == NULL) {
         return (s32)0x80082007;
     }
-    sce_paf_private_sprintf(path, D_00020610, (char *)arg0 + 0xC, "PARAM.SFO");
+    sce_paf_private_sprintf(path, D_00020610, (char *)arg0 + 0xC, kParamSfo);
     ret = func_00009330(path);
     if (ret == 1) {
         func_00015280((SuStateObj *)(arg0));
@@ -301,14 +305,13 @@ s32 func_0000A734(SuBufHdr *arg0) {
     if (ret < 0) {
         goto fail;
     }
+#if FW_VERSION >= 102
+    sceIoSync(kMs0, 0x10);
+#endif
     func_00015280((SuStateObj *)(arg0));
     return 0;
 fail:
     func_00015280((SuStateObj *)arg0);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_0000A734);
 #endif

@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* compiler[152]: 1.5.1 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -727,11 +728,71 @@ s32 func_00009020(s32 h, u8 *buf) {
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012928);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012A34);
+extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00009278);
+extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s32 len) {
+    void *entry;
+    const char *name;
+    u32 cur;
+    s32 max;
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012BB0);
+    if (__builtin_expect(idx >= 4, 0)) {
+        return 0x8008400D;
+    }
+    if (__builtin_expect(func_0001BC10(obj->file, D_0002097C[idx], &entry) != 0, 0)) {
+        return 0x80083016;
+    }
+    if (__builtin_expect(func_0001CEAC(obj->file, entry, &name, &cur, (u32 *) &max) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(max >= len, 1)) {
+        r = func_00018B90(obj->file, (SfEntryRef *) entry, val, len);
+        r = r == 0;
+        r = -r;
+        r &= 0x7FF7CFEA;
+        return r - 0x7FF7CFEA;
+    }
+    return 0x8008400D;
+}
+
+extern "C" s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **out, s32 *size) {
+    void *entry;
+    const char *name;
+    u32 max;
+    s32 r;
+
+    if (__builtin_expect(func_0001BC10(obj->file, key, &entry) != 0, 0)) {
+        return 0x80083006;
+    }
+    if (__builtin_expect(func_0001BA68(obj->file, entry, out) != 0, 0)) {
+        return 0x80083007;
+    }
+    r = func_0001CEAC(obj->file, entry, &name, (u32 *) size, &max);
+    r = r == 0;
+    r = -r;
+    r &= 0x7FF7CFF9;
+    return r - 0x7FF7CFF9;
+}
+
+extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) {
+    void *entry;
+    const char *name;
+    u32 max;
+    s32 r;
+
+    if (__builtin_expect(func_0001BC10(f, key, &entry) != 0, 0)) {
+        return 0x80083006;
+    }
+    if (__builtin_expect(func_0001BA68(f, entry, out) != 0, 0)) {
+        return 0x80083007;
+    }
+    r = func_0001CEAC(f, entry, &name, size, &max);
+    r = r == 0;
+    r = -r;
+    r &= 0x7FF7CFF9;
+    return r - 0x7FF7CFF9;
+}
 #endif
 
 
