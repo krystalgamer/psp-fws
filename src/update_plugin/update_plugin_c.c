@@ -309,8 +309,13 @@ s32 VStr::Find(const char *s, u32 pos, u32 n) const {
 extern "C" {
 s32 sceIoGetstat(const char *path, void *st);
 void *sce_paf_private_memalign(u32 align, u32 size);
+#if FW_VERSION < 103
 s32 vvvGetVersion(const char *path, void *buf, s32 size, s32 unused);
+#else
+s32 vvvGetVersion(const char *path, void *buf, s32 size, s32 *outSize);
+#endif
 s32 sce_paf_private_atol(const char *s);
+s32 sce_paf_private_strtol(const char *s, char **end, s32 base);
 }
 
 struct UpdIoStat {
@@ -318,6 +323,15 @@ struct UpdIoStat {
     u32 st_attr;
     s64 st_size;
     u8 pad[0x50];
+};
+
+struct UpdVersionInfo {
+    char rel[0x100];
+    s32 build;
+    s32 unk104;
+    s32 unk108;
+    s32 unk10C;
+    s32 sub;
 };
 #endif
 
@@ -394,10 +408,122 @@ extern "C" s32 func_000045D4(const char *path, char *outRel, s32 *outBuild, s32 
     sce_paf_private_free(buf);
     return 1;
 }
-#elif FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_00004848);
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_00004C44);
+#elif FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+extern "C" s32 func_00004848(const char *path, UpdVersionInfo *out) {
+#else
+extern "C" s32 func_00004C44(const char *path, UpdVersionInfo *out) {
+#endif
+    UpdIoStat st;
+    char line[0x100];
+    char rel[0x100];
+    char bld[0x100];
+    char sub[0x100];
+    char f1[0x100];
+    char f2[0x100];
+    char f3[0x100];
+    s32 dummy;
+    s32 r;
+    char *buf;
+    s32 rlen;
+    s32 blen;
+    const char *p;
+
+    r = sceIoGetstat(path, &st);
+    if (r != 0) {
+        sce_paf_private_printf("getstat %x\n", r);
+        return -1;
+    }
+    if (st.st_size == 0) {
+        return -1;
+    }
+    buf = (char *) sce_paf_private_memalign(0x40, (s32) st.st_size);
+    if (buf == NULL) {
+        sce_paf_private_printf("memaligne failed.\n");
+        return -1;
+    }
+#if FW_VERSION < 103
+    r = vvvGetVersion(path, buf, (s32) st.st_size, dummy); /* uninitialised read: reproduces the original source */
+#else
+    r = vvvGetVersion(path, buf, (s32) st.st_size, &dummy);
+#endif
+    if (r < 0) {
+        sce_paf_private_printf("error : vvvGetVersion : %x\n", r);
+        return -1;
+    }
+    rlen = sce_paf_private_strlen("release:");
+    blen = sce_paf_private_strlen("build:");
+    p = buf;
+    while (1) {
+        p = func_00004870(p, line);
+        if (p == NULL) {
+            break;
+        }
+        s32 llen = sce_paf_private_strlen(line);
+        if (sce_paf_private_strncmp(line, "release:", rlen) == 0) {
+            char *q = sce_paf_private_strstr(line + rlen, ":");
+            if (q == NULL) {
+                return -1;
+            }
+            s32 n = llen - sce_paf_private_strlen(q) - rlen;
+            sce_paf_private_strncpy(rel, line + rlen, n);
+            rel[n] = 0;
+        } else if (sce_paf_private_strncmp(line, "build:", blen) == 0) {
+            char *q = sce_paf_private_strstr(line + blen + 1, ",");
+            if (q == NULL) {
+                return -1;
+            }
+            s32 n = llen - sce_paf_private_strlen(q) - blen;
+            sce_paf_private_strncpy(bld, line + blen, n);
+            bld[n] = 0;
+            s32 off = blen + n;
+
+            char *q2 = sce_paf_private_strstr(line + off + 1, ",");
+            if (q2 == NULL) {
+                return -1;
+            }
+            s32 n2 = llen - sce_paf_private_strlen(q2) - off - 1;
+            sce_paf_private_strncpy(f1, line + off + 1, n2);
+            f1[n2] = 0;
+            off += n2 + 1;
+
+            char *q3 = sce_paf_private_strstr(line + off + 1, ",");
+            if (q3 == NULL) {
+                return -1;
+            }
+            s32 n3 = llen - sce_paf_private_strlen(q3) - off - 1;
+            sce_paf_private_strncpy(f2, line + off + 1, n3);
+            f2[n3] = 0;
+            off += n3 + 1;
+
+            char *q4 = sce_paf_private_strstr(line + off + 1, ",");
+            if (q4 == NULL) {
+                return -1;
+            }
+            s32 n4 = llen - sce_paf_private_strlen(q4) - off - 1;
+            sce_paf_private_strncpy(f3, line + off + 1, n4);
+            f3[n4] = 0;
+            off += n4 + 1;
+
+            char *q5 = sce_paf_private_strstr(line + off + 1, ":");
+            if (q5 == NULL) {
+                return -1;
+            }
+            s32 n5 = llen - sce_paf_private_strlen(q5) - off - 1;
+            sce_paf_private_strncpy(sub, line + off + 1, n5);
+            sub[n5] = 0;
+            break;
+        }
+    }
+    sce_paf_private_strcpy(out->rel, rel);
+    out->build = sce_paf_private_atol(bld);
+    out->sub = sce_paf_private_atol(sub);
+    out->unk104 = sce_paf_private_strtol(f1, 0, 16);
+    out->unk108 = sce_paf_private_atol(f2);
+    out->unk10C = sce_paf_private_strtol(f3, 0, 16);
+    sce_paf_private_free(buf);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
