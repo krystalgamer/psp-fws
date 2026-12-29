@@ -807,7 +807,7 @@ void func_0000230C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
     DmMode cur = *m;
     DmMode prev = D_00008950;
@@ -830,10 +830,6 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
     }
     return prev;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -901,7 +897,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000029BC(s32 b, s32 c) {
     DmJob *job;
 
@@ -922,11 +918,7 @@ void func_000029BC(s32 b, s32 c) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00002AA0(s32 a, s32 b, s32 c) {
     DmJob *job;
 
@@ -945,10 +937,6 @@ void func_00002AA0(s32 a, s32 b, s32 c) {
     job->unk0 = 0;
     Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002AA0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -1890,7 +1878,17 @@ void func_00004658(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004EC0);
+extern "C" void func_00004EC0(void *w, paf::PhEvent *ev) {
+    if ((u16)ev->type == 0x400) {
+        s32 cur = ev->unkC;
+        s32 prev = ev->unk10;
+        if ((prev != 1) & (cur == 1)) {
+            func_0000398C();
+        } else if ((prev == 1) & (cur != 1)) {
+            func_00003A6C();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004F34);
 #endif
