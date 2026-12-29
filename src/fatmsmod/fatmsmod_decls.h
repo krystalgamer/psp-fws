@@ -77,10 +77,17 @@ typedef struct {
     u32 size; /* 0x11C */
     s8 attr; /* 0x120 */
     char shortName[13]; /* 0x121 */
+#if FW_VERSION >= 150
+    char longName[0x40E]; /* 0x12E */
+    u16 ctime; /* 0x53C */
+    u16 cdate; /* 0x53E */
+    u16 adate; /* 0x540 */
+#else
     char longName[0x20E]; /* 0x12E */
     u16 ctime; /* 0x33C */
     u16 cdate; /* 0x33E */
     u16 adate; /* 0x340 */
+#endif
 } PfDirInfo;
 
 /* Per-iob private block checked by check_heap_alive: mode 0x10 = file, 2 = directory.
@@ -771,7 +778,7 @@ s32 func_00001FA4(s32);
 #endif
 s32 func_000026FC(void);
 M2C_UNK func_00002708();
-s32 func_00002778(s32);
+s32 func_00002778(SceIoIob *);
 M2C_UNK func_00002880();
 s32 func_00002B48(void);
 s32 func_00002B98(); /* 1.50+: stub cmd 0xB */
