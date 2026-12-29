@@ -744,7 +744,17 @@ void paf::PhXmBar::SelectOut(float t) {
     }
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000FA800(void *, int, int);
+void paf::PhXmBar::CloseUp(int i, int j, bool b1, bool b2, float a, float b) {
+    if (*(s32 *) ((u8 *) this + 0x334) - 1 < i || i < 0) {
+        return;
+    }
+    ((void (*)(void *, int, bool, bool, float, float))func_000FA800)((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], j, b1, b2, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar7CloseUpEiibbff);
+#endif
 
 void paf::PhXmBar::CloseOff(int i, int j, float a, float b) {
     if (*(s32 *) ((u8 *) this + 0x334) - 1 < i || i < 0) {
@@ -1281,9 +1291,15 @@ void paf::PhXmItem::FocusIn(float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem7FocusInEff);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000F535C(void *o, float a, float b) {
+    ((paf::PhWidget *)o)->SetAnim(0x100000B, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F535C);
+#endif
 
+#if FW_VERSION >= 150
 void func_000F53A4(void) {
 }
 
@@ -1350,7 +1366,14 @@ void paf::PhXmItem::CloseOff(float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F55E0);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmItem::PlayerStart(float a, float b, vec4 const &v) {
+    SetAnim(0x1000017, a, b, 4, vec4(v.x, 0.0f, 0.0f, 1.0f));
+    SetAnim(0x1000014, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEffRK4vec4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -1538,10 +1561,21 @@ void func_0009984C(s32 arg0, float a, float b, float c) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5E7C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000F5FF4(void *o, float a, float b) {
+    ((paf::PhWidget *)o)->SetAnim(0x1000025, a, b, 4, vec4(1.0f, 0.5f, 0.0f, 1.0f));
+}
+
+extern const float D_0019B68C;
+extern "C" void func_000F6050(void *o, float a, float b) {
+    ((paf::PhWidget *)o)->SetAnim(0x1000025, a, b, 4, vec4(0.5f, D_0019B68C, 0.0f, D_0019B68C));
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5FF4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6050);
+#endif
+#if FW_VERSION >= 150
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
@@ -3640,7 +3674,12 @@ void func_000FB22C(void *o, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const float D_0019B960;
+extern "C" void func_000FB278(void *o, float a, float b, float c) {
+    ((paf::PhWidget *)o)->SetAnim(0x100000E, b, c, 4, vec4(D_0019B960, D_0019B960, D_0019B960, a));
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB278);
 #endif
 
@@ -4584,9 +4623,23 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B960);
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B970);
 
+#if FW_VERSION < 200
+#include "paf_appear.h"
+namespace paf {
+PhAppearBtnShadow::PhAppearBtnShadow(const PhWidget *w)
+    : PhAppearBase(w), s30(*(PhSRender *)&D_001A53C8), sF0(*(PhSRender *)&D_001A53C8) {
+    s30.fC = false;
+    sF0.fC = false;
+    s30.SetPos(3.0f, -3.0f, 0.0f, 1.0f);
+    sF0.SetPos(0.0f, -0.0f, 0.0f, 1.0f);
+}
+}
+extern const u32 k_vthdr_12FF00[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC474);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

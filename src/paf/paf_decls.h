@@ -8913,7 +8913,7 @@ s32 func_00001114(s32, s32, s32, s32);
 s32 func_00001174(s32, s32, s32, s32);
 s32 func_00001228(s32, s32);
 M2C_UNK func_00001288(s32, s32);
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 s32 func_00001358(s32, s32);
 #endif
 void func_00001614(struct Unk_D_001A4E1C *, void *, int);
@@ -13271,7 +13271,7 @@ void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0010E36C(s32 arg0, s32 arg1);
 void func_0010E3D8(void);
 void func_0010E3F8(void);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 void func_00001CF0(s32);
 #endif
 void func_0000BAC8(void);

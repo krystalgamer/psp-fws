@@ -6580,7 +6580,7 @@ s32 func_000014EC(s32, s32, s32, s32);
 s32 func_000015AC(s32, s32, s32, s32);
 s32 func_00001600(s32, s32);
 M2C_UNK func_000016C0(s32, s32);
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 s32 func_00001790(s32, s32);
 #endif
 void func_00001A4C(struct Unk_D_000E15A8 *, void *, int);
@@ -6678,7 +6678,7 @@ void func_0000AEFC(struct PafRbTree *arg0);
 void func_0000AF54(void);
 void func_0000AF80(struct PafRbTree *arg0);
 #ifdef __cplusplus
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 M2C_UNK func_0000AFD8(...);
 #endif
 #endif
@@ -6692,11 +6692,11 @@ int func_0000B0CC(int arg0, int arg1);
 s32 func_0000B0EC(s32 arg0, s32 *arg1);
 #endif
 s32 func_0000B298(M2C_UNK, M2C_UNK);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B2F0(s32 arg0, s32 arg1);
 #endif
 s32 func_0000B334(M2C_UNK, M2C_UNK);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
 void func_0000B38C(s32 arg0, s32 arg1);
 #endif
 s32 func_0000B3D0(M2C_UNK, M2C_UNK);
@@ -10449,14 +10449,10 @@ s32 func_00011A68(void *p);
 void func_00011A68(void);
 #endif
 #endif
-#if (FW_VERSION == 100) && (FW_VERSION == 100)
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0003635C(struct Res_11418 *, int, void **, u32 *);
-#else
-s32 func_0003635C(int, int, void *, void *);
 #endif
-#endif
-#if (FW_VERSION < 282) && (FW_VERSION == 100)
+#if FW_VERSION < 201
 void func_0000C964(void *, void *);
 #endif
 #if FW_VERSION <= 152

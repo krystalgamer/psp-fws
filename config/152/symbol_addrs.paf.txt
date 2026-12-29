@@ -6710,3 +6710,4 @@ _ZN16Class_00171704_7D0Ev = 0x0003DAA0; // type:func
 png_gamma_shift = 0x001260E4; // size:0x20
 png_decompress_msg = 0x00126104; // size:0x20
 D_00138D4C = 0x001270DC;
+_ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE = 0x000A104C; // type:func

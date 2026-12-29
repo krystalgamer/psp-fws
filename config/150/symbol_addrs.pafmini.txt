@@ -4652,3 +4652,4 @@ _ZN14Class_000FEFB0D1Ev = 0x0002D76C; // type:func
 _ZN14Class_000FEBF0D1Ev = 0x00027C50; // type:func
 _ZN14Class_000D8990D2Ev = 0x0007C974; // type:func
 _ZN3paf6ModuleC2EPKcS2_i = 0x0000F16C; // type:func
+_ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE = 0x0008C230; // type:func

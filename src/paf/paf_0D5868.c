@@ -329,7 +329,7 @@ float func_000D5D08(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const u32 D_0012DF7C[1] = {0x3A83126F};
 extern const u32 D_0012DF80[1] = {0x3F7FFFEF};
 struct Kf { float v; };
@@ -378,7 +378,7 @@ struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PT::Fn_000D5D14(int mode, float a, float b) {
     float f;
     int n;
@@ -471,31 +471,8 @@ extern "C" void func_000D5F18(void *o, s32 f);
 
 #if FW_VERSION < 200
 extern "C" void func_000D5F18(void *o, s32 f) {
-#if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_000D5FD4((Timer_D5FD4 *) o, (*(const float*)D_0012DFC8));
-#else
-    if (__builtin_expect(f != 0, 1)) func_000D5FD4((Timer_D5FD4 *) o, 1.0f);
-#endif
 }
-#if FW_VERSION >= 150
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A84);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A88);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A8C);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A90);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A94);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
-
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
-#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
 
@@ -544,18 +521,6 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0018DD30);
 
 #if FW_VERSION == 200
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0018D420);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0011C2E0);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00119AE0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0011B960);
 #endif
 
 #if FW_VERSION == 282
