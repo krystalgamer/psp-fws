@@ -4563,7 +4563,125 @@ void *func_00005668(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION == 103
+struct RbNode_000056A0 {
+    RbNode_000056A0 *parent;
+    RbNode_000056A0 *left;
+    RbNode_000056A0 *right;
+    u8 pad[0x20];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_000056A0 {
+    RbNode_000056A0 *root;
+};
+
+extern "C" void func_000056A0(RbTree_000056A0 *tree, RbNode_000056A0 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNode_000056A0 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_000056A0 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
+#elif FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_000056A0);
 #endif
 
@@ -8354,5 +8472,121 @@ void func_00020AA8(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_000056A0);
+struct RbNode_000056A0 {
+    RbNode_000056A0 *parent;
+    RbNode_000056A0 *left;
+    RbNode_000056A0 *right;
+    u8 pad[0x20];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_000056A0 {
+    RbNode_000056A0 *root;
+};
+
+extern "C" void func_000056A0(RbTree_000056A0 *tree, RbNode_000056A0 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNode_000056A0 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_000056A0 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNode_000056A0 *g = x->parent->parent;
+            RbNode_000056A0 *p = x->parent;
+            RbNode_000056A0 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
 #endif
