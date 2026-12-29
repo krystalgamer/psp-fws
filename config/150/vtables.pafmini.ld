@@ -958,3 +958,5 @@ func_00001EC0 = _ZN8App_1EC06MethodEPvPhiS1_i;
 _ZN9View_102C12PageCloseAllEv = _ZN3paf4View12PageCloseAllEv;
 _ZN9View_102C12StopSoundAllEv = _ZN3paf4View12StopSoundAllEv;
 _ZN12PhEvent_55E8C1Eji = _ZN3paf7PhEventC1Eji;
+func_000839C4 = _ZN14PhXmList_Focus13OnFocusSwitchEPN3paf7PhEventE;
+func_000703E0 = _ZN16PhXmList_CloseUp7CloseUpEibbf;

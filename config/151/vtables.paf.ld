@@ -1127,3 +1127,5 @@ func_0003F7F0 = _ZN9Res_3F7F06MethodEiPtPmPj;
 func_0003F8E0 = _ZN9Res_3F8E06MethodEiPtPmPj;
 func_0003FA68 = _ZN9Res_3FA686MethodEiPtPmPj;
 func_00034438 = _ZN9Res_344386MethodEPKhPjS2_S2_S2_;
+func_0009A354 = _ZN14PhXmList_Focus13OnFocusSwitchEPN3paf7PhEventE;
+func_000FA800 = _ZN16PhXmList_CloseUp7CloseUpEibbf;

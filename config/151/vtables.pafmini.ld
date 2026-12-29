@@ -931,3 +931,5 @@ func_0000F204 = _ZN8Res_F2046MethodEiPtPmPj;
 func_0000F2F4 = _ZN8Res_F2F46MethodEiPtPmPj;
 func_0000F47C = _ZN8Res_F47C6MethodEiPtPmPj;
 func_00033D54 = _ZN9Res_33D546MethodEPKhPjS2_S2_S2_;
+func_000839C4 = _ZN14PhXmList_Focus13OnFocusSwitchEPN3paf7PhEventE;
+func_000703E0 = _ZN16PhXmList_CloseUp7CloseUpEibbf;
