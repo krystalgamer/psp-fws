@@ -358,12 +358,6 @@ void func_00003B40(s32 x, s32 y, s32 width, s32 height)
     }
 }
 
-extern u8 D_0000C1E8[];
-extern u8 D_0000C8E8[];
-extern u8 D_00017988[];
-extern u8 D_00017B08[];
-extern u8 D_00017C88[];
-
 s32 func_00003BE8(void) {
     s32 i;
 
