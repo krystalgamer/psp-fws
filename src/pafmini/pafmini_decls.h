@@ -6580,7 +6580,7 @@ s32 func_000014EC(s32, s32, s32, s32);
 s32 func_000015AC(s32, s32, s32, s32);
 s32 func_00001600(s32, s32);
 M2C_UNK func_000016C0(s32, s32);
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 s32 func_00001790(s32, s32);
 #endif
 void func_00001A4C(struct Unk_D_000E15A8 *, void *, int);
