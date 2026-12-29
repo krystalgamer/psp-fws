@@ -76,7 +76,17 @@ s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION == 150
+u8 *func_001070E8(u8 *arg0) {
+    u8 *out;
+    if (func_0010702C(arg0, 0, 0, 0, &out) == 0) {
+        return 0;
+    }
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001070E8);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 270
