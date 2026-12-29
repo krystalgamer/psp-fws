@@ -369,19 +369,30 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D838_v150);
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D52C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_00014420;
+#elif FW_VERSION >= 103
+extern s32 D_00013ED8;
+#endif
 void func_0000C97C(NetconfPage *page)
 {
     VWStrLocal msg;
 
+#if FW_VERSION >= 150
+    func_00004BF8(&msg.str, D_00014420);
+#elif FW_VERSION >= 103
+    func_00004BF8(&msg.str, D_00013ED8);
+#else
     func_00004BF8(&msg.str, D_000131A0);
+#endif
+#if FW_VERSION >= 102
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00018DA8, 7, 1, 0);
+#else
     sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00018DA8, 1, 1, 0);
+#endif
     func_00002C90(2);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C97C);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
