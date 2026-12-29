@@ -1376,9 +1376,69 @@ INCLUDE_ASM("nonmatchings/init", func_00001BB4);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/init", func_00001650);
+s32 func_00001650(const char *path) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/init", func_00001764);
+    switch (D_00002620) {
+    case 0x110:
+        ret = sceKernelLoadModuleForLoadExecForUser(path, 0, NULL);
+        break;
+    case 0x120:
+        ret = sceKernelLoadModuleForLoadExecVSHDisc(path, 0, NULL);
+        break;
+    case 0x121:
+        ret = sceKernelLoadModuleForLoadExecVSHDiscUpdater(path, 0, NULL);
+        break;
+    case 0x122:
+        if (sceKernelIsToolMode() == 0) {
+            ret = 0x800200D1;
+        } else {
+            ret = sceKernelLoadModuleForLoadExecVSHDiscDebug(path, 0, NULL);
+        }
+        break;
+    case 0x140:
+        ret = sceKernelLoadModuleForLoadExecVSHMs1(path, 0, NULL);
+        break;
+    case 0x141:
+        ret = sceKernelLoadModuleForLoadExecVSHMs2(path, 0, NULL);
+        break;
+    case 0x142:
+        ret = sceKernelLoadModuleForLoadExecVSHMs3(path, 0, NULL);
+        break;
+    default:
+        ret = 0x800200D1;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00001764(void *buf) {
+    s32 ret = 0x800200D1;
+
+    switch ((u32)D_00002620) {
+    case 0x130:
+        ret = sceKernelLoadModuleBufferForLoadExecBufferVSHUsbWlan(buf, 0, NULL);
+        break;
+    case 0x131:
+        if (sceKernelIsToolMode() != 0) {
+            ret = sceKernelLoadModuleBufferForLoadExecBufferVSHUsbWlanDebug(buf, 0, NULL);
+        }
+        break;
+    case 0x200:
+        ret = sceKernelLoadModuleBufferForExitVSHKernel(buf, 0, NULL);
+        break;
+    case 0x210:
+        ret = sceKernelLoadModuleBufferForExitGame(buf, 0, NULL);
+        break;
+    case 0x220:
+        ret = sceKernelLoadModuleBufferForExitVSHVSH(buf, 0, NULL);
+        break;
+    default:
+        ret = 0x800200D1;
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

@@ -343,7 +343,7 @@ struct Obj_EEE10 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_EEE10::Update() {
     sceGuDisable(10);
     func_0011C128(0xFF404040);

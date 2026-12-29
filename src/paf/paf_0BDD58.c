@@ -984,7 +984,7 @@ extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct ObjC2580 {
     s32 unk0;
     u32 flags;
@@ -992,6 +992,7 @@ struct ObjC2580 {
     s32 unk68;
 };
 
+struct ObjC2B64;
 extern "C" void func_000C2B64(ObjC2B64 *);
 
 struct W_C2580 { s32 Method(s32 id, s32 val); };

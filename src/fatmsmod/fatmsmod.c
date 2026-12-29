@@ -1060,7 +1060,37 @@ s32 check_heap_alive(FatmsPrivate *priv) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 check_heap_alive(FatmsPrivate *priv) {
+    SceUID heap;
+    FatmsHeapEnt *p;
+
+    for (p = D_0001B298; p < &D_0001B298[128]; p++) {
+        if (p->mem == priv) {
+            if (p->heap == 0) {
+                Kprintf("prfile_mod.c:%s:Already Free Heap\n", "check_heap_alive");
+                return -1;
+            }
+            break;
+        }
+    }
+    if (p >= &D_0001B298[128]) {
+        return -1;
+    }
+    if (priv->mode == 0x10) {
+        heap = priv->fileHeap;
+    } else if (priv->mode == 2) {
+        heap = priv->dirHeap;
+    } else {
+        Kprintf("prfile_mod.c:%s:Unknown private mode\n", "check_heap_alive");
+        return -1;
+    }
+    if (p->heap == heap) {
+        return 0;
+    }
+    return -1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", check_heap_alive);
 #endif
 
@@ -2107,9 +2137,13 @@ s32 func_00001834(u32 attr) {
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DA0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dir) {
+#if FW_VERSION >= 150
+    PfDirInfo *info = (PfDirInfo *)((u8 *)priv + 0x568);
+#else
     PfDirInfo *info = &priv->info;
+#endif
     char *name;
     s32 len;
     s32 ret;
@@ -2137,7 +2171,13 @@ s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dir) {
         strncpy((char *)dir->d_private + 13, info->longName, 256);
     }
     dir->d_stat.st_attr = info->attr;
+#if FW_VERSION == 151
+    mode = func_00001CD0_v151(dir->d_stat.st_attr);
+#elif FW_VERSION == 152
+    mode = func_00001CD8(dir->d_stat.st_attr);
+#else
     mode = func_00001834(dir->d_stat.st_attr);
+#endif
     size = info->size;
     dir->d_stat.st_mode = mode;
     dir->d_stat.st_size = size;
@@ -2162,7 +2202,34 @@ s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dir) {
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DCC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00001F8C(FatmsPrivate *priv, void *arg1);
+
+s32 func_00001EA4(SceIoIob *iob, SceIoDirent *dirent, void *arg2) {
+    FatmsPrivate *priv;
+    s32 ret;
+
+    if (iob == NULL || dirent == NULL) {
+        return 0x80010016;
+    }
+    priv = iob->i_private;
+    if (check_reload_status(0, priv) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_dread");
+        return 0x80010013;
+    }
+    if (priv->mode != 2) {
+        return 0x80010016;
+    }
+    ret = func_00001F8C(priv, arg2);
+    if (ret <= 0) {
+        return ret;
+    }
+    if (func_00001DCC(priv, dirent) < 0) {
+        return 0x80010016;
+    }
+    return 1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001EA4);
 #endif
 
@@ -2170,7 +2237,30 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001EA4);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000020A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00001F8C(FatmsPrivate *priv, void *arg1) {
+    s32 ret;
+    s32 err;
+    void *info = (u8 *)priv + 0x568;
+
+    if (priv->unk4 == 0) {
+        ret = ((s32 (*)(void *, s32, void *, void *))stub_pf_find)((u8 *)priv + 0xC, 0x80, info, arg1);
+        priv->unk4 = 0x30;
+    } else if (priv->unk4 == 0x30) {
+        ret = ((s32 (*)(void *, s32, void *, void *))stub_pf_find)(NULL, 0, info, arg1);
+    } else {
+        return 0x80010016;
+    }
+    if (ret < 0) {
+        err = stub_pf_errnum();
+        if (err == 2) {
+            return 0;
+        }
+        return prErr(err);
+    }
+    return 1;
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001F8C);
 #endif
 
@@ -2580,7 +2670,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00002778);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00002874);
 #endif
 
@@ -2880,7 +2972,20 @@ s32 func_00003A50(s32 unit, s32 arg) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
+#if FW_VERSION == 150
+extern s32 D_0001B244;
+#define FATMS_AUTO_ASSIGN_RES D_0001B244
+#elif FW_VERSION == 151
+extern s32 D_0001B084;
+#define FATMS_AUTO_ASSIGN_RES D_0001B084
+#elif FW_VERSION == 152
+extern s32 D_0001B0C4;
+#define FATMS_AUTO_ASSIGN_RES D_0001B0C4
+#else
+#define FATMS_AUTO_ASSIGN_RES g_autoAssignRes
+#endif
+
 s32 auto_assign_func(void)
 {
     s32 blk = func_00004600();
@@ -2892,7 +2997,12 @@ s32 auto_assign_func(void)
         return 0x80010013;
     }
     ret = sceIoAssign("ms0:", (char *)dev, "fatms0:", blk, NULL, 0);
-    g_autoAssignRes = ret;
+#if FW_VERSION >= 150
+    if (ret == 0) {
+        sceIoAssign("msoem0:", (char *)dev, "fatmsOem0:", blk, NULL, 0);
+    }
+#endif
+    FATMS_AUTO_ASSIGN_RES = ret;
     if (ret != 0 && ret != 0x80020326)
         Kprintf("prfile_mod.c:%s:Cannot assign, res:0x%x\n", "auto_assign_func", ret);
     else
@@ -2902,6 +3012,7 @@ s32 auto_assign_func(void)
         Kprintf("prfile_mod.c:%s:Callback fail\n", "auto_assign_func");
     return ret;
 }
+#undef FATMS_AUTO_ASSIGN_RES
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod", auto_assign_func);
 #endif
@@ -3288,10 +3399,22 @@ void func_00003924(s32 arg0) {
 }
 
 void func_00003940(s32 arg0) {
-    func_00002778(arg0);
+    func_00002778((SceIoIob *)arg0);
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_0000395C);
+s32 func_0000395C(SceIoIob *iob, const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    if (cmd == 0x2405852) {
+        D_0001B100[1].unk0 = *(s32 *)indata;
+        return 0;
+    }
+    if (cmd == 0x2405853) {
+        *(s32 *)indata = drv.unk0;
+        return 0;
+    }
+    return func_00002874(iob, dev, cmd, indata, inlen, outdata, outlen, &drv);
+}
 
 s32 func_000039D0(void) {
     return func_00002B48();

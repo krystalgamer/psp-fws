@@ -163,12 +163,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_001716C0 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Dim_4426C;
 #endif
 class Class_001716C0 : public Class_00126EC8 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_001716C0(const Dim_4426C &size, long n);
     s32 w;
     s32 h;
@@ -1164,7 +1164,7 @@ public:
 }
 struct PafWStr;
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -1183,6 +1183,9 @@ public:
     s32 unk358;
     s32 unk35C;
     s32 unk360;
+#if FW_VERSION >= 150
+    s32 unk364_150;
+#endif
     u8 f364[0xC];
     u8 f370[0xC];
     datetime_t dt;
@@ -1302,6 +1305,9 @@ public:
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
     void FocusIn(float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetInsertedItemPos(int, int);
+#endif
     int Redraw(int);
     void DeleteItem(int, float);
     void InsertItem(int);
@@ -1313,6 +1319,9 @@ public:
     void ShowItems(float, float);
     void HideItems(float, float);
     void SetOtherItemAlpha(float, float, float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetFocusItemAlpha(float, float, float);
+#endif
     void IconSize(int, vec4 const&, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
@@ -1416,6 +1425,10 @@ public:
 namespace paf {
 class Thread {
 public:
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    Thread(s32 priority, s32 stackSize, const char *name);
+    void Start();
+#endif
     virtual ~Thread();
     s32 unk4;
     void Join();
@@ -1606,6 +1619,7 @@ inline PSJSAttrMap::PSJSAttrMap() { int cmp[2]; func_0002E9C0(this, cmp); }
 class PSJSHeap {
 public:
     ~PSJSHeap();
+    static void *private_malloc(u32);
     static void private_free(void *);
 };
 struct PSJSValueListNode {
@@ -8932,15 +8946,15 @@ void func_00004F70(paf::View *, s32);
 #else
 void func_00004F70(void *, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_0000515C(s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_0000519C(s32, s32);
 #endif
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000531C(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_00005AF8(s32, s32, s32);
 #endif
 void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
@@ -9733,7 +9747,7 @@ void func_0004EDC4(M2C_UNK **arg0);
 void func_0004EDD4(M2C_UNK **arg0);
 void func_0004EDE4(M2C_UNK **arg0);
 void func_0004EE0C(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004EE30(void *arg0, u32 arg1);
 #endif
 s32 func_0004EFB8(void);
@@ -10739,7 +10753,7 @@ s32 func_000CEF6C(s32, s32, s32, s32, s32);
 void func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 s16 func_000CF374(s16 arg0, s16 arg1, s32 arg2);
 s32 func_000CF66C(s16 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000CFB7C(void *arg0, float fparg0);
 #else
 M2C_UNK func_000CFB7C(s32);

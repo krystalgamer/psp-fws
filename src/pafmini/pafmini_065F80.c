@@ -497,7 +497,7 @@ struct Obj_66EB4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_66EB4::Update() {
     sceGuDisable(10);
     sceGuAmbient(0xFF404040);
@@ -1128,11 +1128,61 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067FB0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern M2C_UNK D_000D1930;
+struct RefObj_D93A0 { virtual ~RefObj_D93A0(); s32 refCount; };
+struct RCPtr_D93A0 {
+    RefObj_D93A0 *ptr;
+    inline ~RCPtr_D93A0() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_D93A0 {
+    virtual ~SPrimBase_D93A0() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_D93A0 : public SPrimBase_D93A0 {
+    u8 pad4[0x60];
+    RCPtr_D93A0 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_D93A0() {}
+    virtual void key_anchor();
+};
+struct SRender_D93A0 {
+    void *vt;
+    u8 pad[0x10];
+    inline ~SRender_D93A0() { vt = &D_000D1930; }
+};
+class Class_000D93A0_Dtor : public paf::PhWidget {
+public:
+    u8 pad[0x35C - sizeof(paf::PhWidget)];
+    SRender_D93A0 sr;
+    PhSPrim_D93A0 prim0;
+    PhSPrim_D93A0 prim1;
+    PhSPrim_D93A0 prim2;
+    PhSPrim_D93A0 prim3;
+    virtual ~Class_000D93A0_Dtor();
+    virtual void key_anchor();
+};
+Class_000D93A0_Dtor::~Class_000D93A0_Dtor() {
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D2Ev);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* emitted by Class_000D93A0_Dtor::~Class_000D93A0_Dtor() */
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D1Ev);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* emitted by Class_000D93A0_Dtor::~Class_000D93A0_Dtor() */
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D0Ev);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1327,6 +1377,7 @@ struct PhSpin_Ctor : public PhWidget_Sp {
     virtual void key_anchor();
     PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
 };
+#if FW_VERSION >= 200
 struct RefObj_D93A0 {
     virtual ~RefObj_D93A0();
     s32 refCount;
@@ -1366,6 +1417,7 @@ public:
     virtual ~Class_000D93A0_Dtor();
     virtual void key_anchor();
 };
+#endif
 extern "C" void func_0006998C(void *);
 static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
     p->flags |= 0x8000;

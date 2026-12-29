@@ -679,7 +679,29 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097924);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097988);
 
+#if FW_VERSION == 150
+struct PhXmChild_979EC_b8 {
+    void **vt;
+};
+s32 paf::PhXmBar::SetBarStyleFloat(u32 style, float v) {
+    u32 lo = style & 0xFFFF;
+    if ((s32) lo < 0x2F) {
+        return paf::PhWidget::SetStyle(lo, (s32) lo);
+    }
+    if ((s32) lo < 0x4F) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_979EC_b8 *c = *(PhXmChild_979EC_b8 **)((u8 *) columns + (hi << 2));
+        return ((s32 (*)(PhXmChild_979EC_b8 *, u32, float)) c->vt[0x70 / 4])(c, (mid << 16) | lo, v);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000979EC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -739,7 +761,12 @@ extern "C" void func_000980A4(char *p, s32 i, s32 v);
 
 extern const float D_0019B534;
 
+#if FW_VERSION < 200
+struct Obj_98A6;
+extern "C" void scePaf_98A6C193(Obj_98A6 *, s32, s32, s32, s32, s32, s32);
+#else
 extern "C" void scePaf_98A6C193(void *, int, int, int, int, int, int);
+#endif
 extern "C" void scePaf_04EF78CD(char *self, int i, int a, int b, int c, int d, int e, int f);
 
 extern "C" void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c);
@@ -835,7 +862,12 @@ extern "C" void scePaf_78192717(char *self, int i, int j, u8 b);
 extern "C" void func_000FB000(void *, s32);
 extern "C" void func_000980A4(char *p, s32 i, s32 v);
 extern const float D_0019B534;
+#if FW_VERSION < 200
+struct Obj_98A6;
+extern "C" void scePaf_98A6C193(Obj_98A6 *, s32, s32, s32, s32, s32, s32);
+#else
 extern "C" void scePaf_98A6C193(void *, int, int, int, int, int, int);
+#endif
 extern "C" void scePaf_04EF78CD(char *self, int i, int a, int b, int c, int d, int e, int f);
 extern "C" void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c);
 extern "C" int func_00098404(paf::PhHandler *h, int i, s32 a, s32 b);
@@ -845,7 +877,11 @@ extern "C" void func_000F4D70(V_000F4DE4 *, void **);
 extern "C" void func_0010770C(void *, s32);
 static inline paf::PhAppear *DefaultXmItemAppear(paf::PhAppear *a, paf::PhXmItem *owner) {
     if (a == 0) {
+#if FW_VERSION >= 150
+        void *p = operator new(0x1610);
+#else
         void *p = operator new(0x1600);
+#endif
         func_0010770C(p, (s32) owner);
         a = (paf::PhAppear *) p;
     }
@@ -928,7 +964,7 @@ extern "C" void scePaf_04EF78CD(char *self, int i, int a, int b, int c, int d, i
     if (i < 0 || *(s32 *) (self + 0x334) - 1 < i) {
         return;
     }
-    scePaf_98A6C193((*(PafArray<void *> *) (self + 0x360))[i], a, b, c, d, e, f);
+    scePaf_98A6C193((Obj_98A6 *) (*(PafArray<void *> *) (self + 0x360))[i], a, b, c, d, e, f);
 }
 #endif
 
@@ -1187,9 +1223,24 @@ const char *paf::PhXmItem::WidgetType() {
     return (const char *) D_001A4828;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+paf::PhXmItem::PhXmItem(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, DefaultXmItemAppear(appear, this)) {
+    func_0000C344(&unk330, 0);
+    func_0000C344(&unk334, 0);
+    func_0000C344(&unk338, 0);
+    unk33C = 0;
+    flags |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4F20);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* emitted by paf::PhXmItem::PhXmItem */
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -1259,13 +1310,43 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem8BlinkEndEf);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int paf::PhXmItem::LabelScrollLoop(vec4 const &v, float t) {
+    return SetAnim(0x100001F, t, 0.0f, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem15LabelScrollLoopERK4vec4f);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int paf::PhXmItem::LabelScrollSet(vec4 const &v, float a, float b) {
+    return SetAnim(0x100001E, a, b, 0, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem14LabelScrollSetERK4vec4ff);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmItem::SetSubLabel(bool flag, float a, float b) {
+    SetAnim(0x1000020, a + a / 3.0f, b + a / 6.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    SetAnim(0x1000022, a, b, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    if (flag) {
+        SetAnim(0x1000017, a + a / 6.0f, b, 0, vec4(-137.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F54B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmItem::CloseOff(float a, float b) {
+    SetAnim(0x1000020, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000022, a, b + a / 6.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000017, a * 0.5f, b, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F55E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEffRK4vec4);
 #endif
@@ -1315,7 +1396,11 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F58C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0009C628(void *o, vec4 const &a, float b, float c) { (*(void (**)(void *, s32, s32, vec4 const &, float, float))(*(char **)o + 0xC4))(o, 0x1000023, 4, a, b, c); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009C628);
+#endif
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION >= 250
@@ -1400,9 +1485,31 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem8IconSizeERK4vec4ff);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_515EE222);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmItem::AnimIconPlay(float t) {
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk330, 8);
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk334, 9);
+    vec4 v(1.0f, 1.0f, 1.0f, 1.0f);
+    SetAnim(0x1000018, 200.0f, 0.0f, 0, v);
+    float r = 1.0f / t;
+    v.x = r;
+    v.y = r;
+    v.z = r;
+    v.w = r;
+    SetAnim(0x100001B, 1000.0f, 0.0f, 0, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem12AnimIconPlayEf);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmItem::AnimIconStop() {
+    SetAnim(0x1000018, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    SetAnim(0x100001C, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem12AnimIconStopEv);
+#endif
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION >= 250
@@ -1434,9 +1541,63 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5FF4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6050);
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60AC);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
+    struct PafBox20 *temp_a1;
+    struct PafXmAppear *temp_v0;
 
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
+    if (temp_v0 == NULL) {
+        arg0->x = 0;
+        goto block_8;
+    }
+    temp_a1 = (struct PafBox20 *) temp_v0->unk280;
+    if (temp_a1 == NULL) {
+        arg0->x = 0;
+block_8:
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
+    } else {
+        arg0->x = temp_a1->x;
+        arg0->y = temp_a1->y;
+        arg0->z = temp_a1->z;
+        arg0->w = temp_a1->w;
+    }
+    return arg0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60AC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
+    struct PafBox20 *temp_a1;
+    struct PafXmAppear *temp_v0;
+
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
+    if (temp_v0 == NULL) {
+        arg0->x = 0;
+        goto block_8;
+    }
+    temp_a1 = (struct PafBox20 *) temp_v0->unk284;
+    if (temp_a1 == NULL) {
+        arg0->x = 0;
+block_8:
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
+    } else {
+        arg0->x = temp_a1->x;
+        arg0->y = temp_a1->y;
+        arg0->z = temp_a1->z;
+        arg0->w = temp_a1->w;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60FC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1878,11 +2039,48 @@ struct Obj_98A6 {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Hd;
+extern "C" void func_000FC214(Hd *, s32 *);
+void paf::PhXmList::DeleteItem(int idx, float t) {
+    int cur = unk33C;
+    int fi = focusIndex;
+    if (idx >= cur - fi && idx <= cur + (itemCount - fi) - 1) {
+        DelIntList *list = (DelIntList *) &delItems;
+        PafListIter<int> it;
+        it.node = list->head->next;
+        int n = list->count;
+        int adj = idx;
+        for (int i = 0; i < n; i++) {
+            PafListIter<int> curIt = it;
+            if (idx >= curIt.node->value) {
+                adj++;
+            }
+            it.node = curIt.node->next;
+        }
+        DispatchEvent(0x80005, idx, 0);
+        IconSize(adj, vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f);
+        deletingIdx = idx;
+        if (t == 0.0f) {
+            DeleteItem_timer(idx);
+        } else {
+            func_000FC214((Hd *) list, (s32 *) &idx);
+            SetTimeout(list->count + 0xC8, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) &paf::PhXmList::DeleteItemTimerCB,
+                       &deletingIdx);
+        }
+    } else {
+        DeleteItem_timer(idx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 150 || FW_VERSION >= 200
 extern "C" { void func_000F60AC(void *, void *); void func_000F60FC(void *, void *); }
+#endif
 extern "C" void func_000FC194(void *, void *);
 
 struct XmNode_F8A70 {
@@ -1995,9 +2193,117 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F7408);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::DeleteItem_timer(int idx) {
+    deletingIdx = -2;
+    if (idx < 0 || idx >= unk330) {
+        return;
+    }
+    {
+        PafListIter<int> dit;
+        dit.node = delItems->next;
+        for (int i = 0; i < delItemsCount; i++, dit++) {
+        }
+    }
+    if (idx < unk33C - focusIndex) {
+        unk33C--;
+        unk330--;
+        func_000F9F74(this, 200.0f);
+    } else if (idx > unk33C + (itemCount - focusIndex) - 1) {
+        unk330--;
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        PafListAdvance(itemIt.node, ItemIndex(idx));
+        scePaf_F577BC82((s32) itemIt.node->value);
+        if (idx < unk33C) {
+            MoveItemToFront(ItemIndex(idx));
+            unk33C--;
+            unk330--;
+            func_000F9F74(this, 200.0f);
+            if (unk33C - focusIndex >= 0) {
+                func_000FBE1C(this, 0x80004, unk33C - focusIndex, 0);
+            }
+        } else if (idx == unk33C) {
+            paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+            int cur;
+            ev.unk10 = cur = unk33C;
+            if (idx == unk330 - 1) {
+                MoveItemToFront(ItemIndex(idx));
+                unk330--;
+                unk33C--;
+                func_000F9F74(this, 200.0f);
+                cur = unk33C;
+                if (cur - focusIndex >= 0) {
+                    func_000FBE1C(this, 0x80004, cur - focusIndex, 0);
+                    cur = unk33C;
+                }
+            } else {
+                MoveItemToBack(ItemIndex(idx));
+                unk330--;
+                func_000F9F74(this, 200.0f);
+                cur = unk33C;
+                int lastVis = cur + (itemCount - focusIndex) - 1;
+                if (lastVis < unk330) {
+                    func_000FBE1C(this, 0x80004, lastVis, 0);
+                    cur = unk33C;
+                }
+            }
+            ev.unkC = cur;
+            DoCallBack(0x80003, &ev);
+        } else {
+            MoveItemToBack(ItemIndex(idx));
+            unk330--;
+            func_000F9F74(this, 200.0f);
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis < unk330) {
+                func_000FBE1C(this, 0x80004, lastVis, 0);
+            }
+        }
+    }
+    if (unk330 == 0) {
+        focusIndex = 0;
+        unk33C = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16DeleteItem_timerEi);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Node_FI_150 { Node_FI_150 *prev; Node_FI_150 *next; void *val; };
+struct Iter_FI_150 {
+    Node_FI_150 *p;
+    u32 pad[3];
+    Iter_FI_150(Node_FI_150 *x = 0) : p(x) {}
+};
+static inline vec4 mkv_FI_150(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a; v.y = b; v.z = c; v.w = d;
+    return v;
+}
+static inline void advance_FI_150(Iter_FI_150 &it, int n) {
+    for (; n > 0; n--) {
+        it.p = it.p->next;
+    }
+}
+void paf::PhXmList::SetInsertedItemPos(int idx, int slot) {
+    if (idx < 0 || unk330 < idx) {
+        return;
+    }
+    Iter_FI_150 it((Node_FI_150 *) items->next);
+    advance_FI_150(it, ItemIndex(idx));
+    float dy = (float) slot * unk340;
+    vec4 pos(0.0f, -dy, 0.0f, 1.0f);
+    vec4 cur = itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    pos.y += dy - cur.y;
+    paf::PhXmItem *item = (paf::PhXmItem *) it.p->val;
+    item->SetPos_ontimer(pos, 0);
+    item->KillTimerCB(0x1000001);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList18SetInsertedItemPosEii);
+#endif
 #endif
 
 #if FW_VERSION >= 250
@@ -2005,7 +2311,175 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10InsertItemEif);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct DelList_InsertItem_150 {
+    PafListNode<int> *head;
+    s32 count;
+    inline PafListIter<int> begin() {
+        PafListIter<int> it;
+        it.node = head->next;
+        return it;
+    }
+    inline s32 size() const { return count; }
+};
+
+static inline void setPosNow_XI_150(paf::PhWidget *w, const vec4 &p) {
+    w->SetPos_ontimer(p, 0);
+    w->KillTimerCB(0x1000001);
+}
+
+#define FINISH_INSERTED_ITEM_150(itemIt, idx, pos) do { \
+    scePaf_F577BC82((s32) (itemIt).node->value); \
+    func_000FBE1C(this, 0x80004, (idx), 0); \
+    (itemIt).node->value->FocusOut(0.0f, 0.0f); \
+    (itemIt).node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f); \
+    setPosNow_XI_150((itemIt).node->value, (pos)); \
+    ((s32 (*)(void *, s32, s32, const vec4 &))(*(void ***)(itemIt).node->value)[0x84 / 4])((itemIt).node->value, 0xA, 0x13, vec4(1.0f, 1.0f, 1.0f, 0.0f)); \
+} while (0)
+
+void paf::PhXmList::InsertItem(int idx) {
+    if (idx < 0 || idx > unk330) {
+        return;
+    }
+    if (idx == 0 && unk330 == 0) {
+        paf::PhWidget *w354 = itemContainer;
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        setPosNow_XI_150(w354, zero);
+        focusIndex = 0;
+        unk330++;
+        unk33C = 0;
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        FINISH_INSERTED_ITEM_150(itemIt, 0, zero);
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        if (idx <= unk33C) {
+            if (focusIndex >= unk344 && idx <= unk33C - focusIndex) {
+                unk33C++;
+                unk330++;
+            } else {
+                int lastVis;
+                if (focusIndex < unk344 && (lastVis = unk33C + (itemCount - focusIndex) - 1) - unk33C > unk348) {
+                    if (lastVis < unk330) {
+                        func_000FBE1C(this, 0x80005, lastVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    MoveItem(itemCount - 1, slot);
+                    focusIndex++;
+                    unk33C++;
+                    unk330++;
+                    vec4 pos;
+                    float y = -((float) idx * unk340);
+                    pos.x = 0.0f;
+                    pos.z = 0.0f;
+                    pos.w = 1.0f;
+                    pos.y = y;
+                    if (idx < unk33C) {
+                        pos.y = y + (unk34C + labelOffset);
+                    }
+                    pos.y += (float) unk33C * unk340 - itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+                    itemIt.node = items->next;
+                    PafListAdvance(itemIt.node, ItemIndex(idx));
+                    FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+                } else {
+                    int firstVis = unk33C - focusIndex;
+                    if (firstVis >= 0) {
+                        func_000FBE1C(this, 0x80005, firstVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    MoveItem(0, slot);
+                    unk33C++;
+                    unk330++;
+                    vec4 pos;
+                    float y = -((float) idx * unk340);
+                    pos.x = 0.0f;
+                    pos.z = 0.0f;
+                    pos.w = 1.0f;
+                    pos.y = y;
+                    if (idx < unk33C) {
+                        pos.y = y + (unk34C + labelOffset);
+                    }
+                    pos.y += (float) unk33C * unk340 - itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+                    itemIt.node = items->next;
+                    PafListAdvance(itemIt.node, ItemIndex(idx));
+                    FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+                }
+            }
+        } else {
+            if (focusIndex < itemCount - unk348 - 1 && idx > unk33C + (itemCount - focusIndex) - 1) {
+                unk330++;
+                return;
+            }
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis - unk33C < unk348) {
+                int firstVis = unk33C - focusIndex;
+                if (firstVis >= 0) {
+                    func_000FBE1C(this, 0x80005, firstVis, 0);
+                }
+                int slot;
+                if (idx == unk330) {
+                    slot = itemCount;
+                } else {
+                    slot = ItemIndex(idx);
+                }
+                MoveItem(0, slot);
+                focusIndex--;
+                unk330++;
+                vec4 pos;
+                float y = -((float) idx * unk340);
+                pos.x = 0.0f;
+                pos.z = 0.0f;
+                pos.w = 1.0f;
+                pos.y = y;
+                if (idx > unk33C) {
+                    pos.y = y - (unk350 + labelOffset);
+                }
+                if (idx == unk33C + 1) {
+                    pos.y -= *(float *) &unk3B0;
+                }
+                itemIt.node = items->next;
+                PafListAdvance(itemIt.node, ItemIndex(idx));
+                FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+            } else {
+                if (lastVis < unk330) {
+                    func_000FBE1C(this, 0x80005, lastVis, 0);
+                }
+                int slot = ItemIndex(idx);
+                MoveItem(itemCount - 1, slot);
+                unk330++;
+                vec4 pos;
+                float y = -((float) idx * unk340);
+                pos.x = 0.0f;
+                pos.z = 0.0f;
+                pos.w = 1.0f;
+                pos.y = y;
+                if (idx > unk33C) {
+                    pos.y = y - (unk350 + labelOffset);
+                }
+                if (idx == unk33C + 1) {
+                    pos.y -= *(float *) &unk3B0;
+                }
+                itemIt.node = items->next;
+                PafListAdvance(itemIt.node, ItemIndex(idx));
+                FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+            }
+        }
+    }
+
+    PafListIter<int> it = ((DelList_InsertItem_150 *) &delItems)->begin();
+    for (int i = 0; i < ((DelList_InsertItem_150 *) &delItems)->size(); i++) {
+        if (it.node->value >= idx) {
+            PafListIter<int> cur = it++;
+            cur.node->value++;
+        }
+    }
+    func_000F9F74(this, 200.0f);
+}
+
+#undef FINISH_INSERTED_ITEM_150
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10InsertItemEi);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -2820,7 +3294,29 @@ void func_000FA414(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::FocusIn(float dur) {
+    SetAnim(0x0100000A, dur, 0.0f, 4, mkv_FI_150(1.0f, 1.0f, 1.0f, 1.0f));
+    SetArrowAlpha(0.0f, dur, 0.0f);
+    ArrowMove(mkv_FI_150(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
+    FocusLocal(dur);
+    SetOtherItemAlpha(1.0f, dur, 0.0f);
+    unk3A9 = 1;
+    if (unk330 > 0) {
+        Iter_FI_150 it;
+        it.p = (Node_FI_150 *) items->next;
+        Iter_FI_150 *ip = &it;
+        for (s32 n = focusIndex; n > 0; n--) {
+            ip->p = ip->p->next;
+        }
+        if (unk3A9 != 0) {
+            ((paf::PhXmItem *) (it.p->val))->BlinkStart(dur);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList7FocusInEf);
+#endif
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION >= 250
@@ -2953,7 +3449,20 @@ void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::SetFocusItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_000F5868(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList17SetFocusItemAlphaEfff);
+#endif
 
 void paf::PhXmList::ShowItems(float a, float b) {
     func_000FABDC(this, 1.0f, a, b);
@@ -3046,7 +3555,20 @@ void paf::PhXmList::SetInfoImageAlpha(float alpha, float a, float b) {
     }
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::SetItemsColor(vec4 const &v, float x, float y) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_000F58C8(*it, v, x, y);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB000);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -3221,7 +3743,18 @@ s32 paf::PhXmList::GetExtendedItemPtr(int i) {
     return *(s32 *) ((u8 *) it->value + 0x33C);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void scePaf_515EE222(void *, s32, s32, s32, s32, s32, s32);
+extern "C" void scePaf_98A6C193(Obj_98A6 *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    It_98A6 it(self->head->next);
+    for (s32 i = 0; i < self->count; i++) {
+        scePaf_515EE222(*it, a1, a2, a3, a4, a5, a6);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_98A6C193);
+#endif
 
 void paf::PhXmList::AnimIconPlay(int i, float t) {
     PafListNode<paf::PhXmItem *> *it;

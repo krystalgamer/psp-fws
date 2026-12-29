@@ -1269,7 +1269,7 @@ extern "C" void func_000BE040(void *mem) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000BE184(PafMallocState *av) {
     PafMallocChunk **fb;
     PafMallocChunk **maxfb;
@@ -1343,7 +1343,7 @@ extern "C" void func_000BE184(PafMallocState *av) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE040);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE184);
 #endif
 

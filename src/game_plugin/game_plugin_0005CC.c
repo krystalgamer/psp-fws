@@ -527,8 +527,56 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011890);
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00010FBC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000007B0);
+#if FW_VERSION == 102
+extern "C" void func_000007B0(paf::View *view)
+{
+    PmListener *l;
+
+    D_000115D4 = 0;
+    D_0001157C.Init(view);
+    l = D_0001157C.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->unkA8 = 0;
+    view->unkBC = 0;
+    view->unkB8 = 0;
+    view->unkB4 = 0;
+    view->SetEventHandler(D_00011AE8_v102);
+    view->SetInterface(1, D_00011C38);
+    func_000089E4();
+    D_00011D98 = vsh::FixedAlloc::Instance()->Lock(D_00010FBC);
+    if (D_00011D98 != 0) {
+        D_00011D9C = new paf::SurfacePool(D_00011D98, 0x400000, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_000007B0(paf::View *view)
+{
+    PmListener *l;
+
+    D_000120E4 = 0;
+    D_0001157C.Init(view);
+    l = D_0001157C.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->unkA8 = 0;
+    view->unkBC = 0;
+    view->unkB8 = 0;
+    view->unkB4 = 0;
+    view->SetEventHandler(D_00011EF8);
+    view->SetInterface(1, D_00012024);
+    func_000089E4();
+    D_00012188 = vsh::FixedAlloc::Instance()->Lock(D_000113BC);
+    if (D_00012188 != 0) {
+        D_0001218C = new paf::SurfacePool(D_00012188, 0x400000, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -629,7 +677,37 @@ extern "C" void func_000006A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00000758(paf::View *view)
+{
+    PmListener *l;
+
+#if FW_VERSION == 152
+    D_000129D4 = 0;
+#else
+    D_000115D4 = 0;
+#endif
+    D_0001157C.Init(view);
+    l = D_0001157C.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->unkA8 = 0;
+    view->unkBC = 0;
+    view->unkB8 = 0;
+    view->unkB4 = 0;
+    view->SetEventHandler(D_000127D8);
+    view->SetInterface(1, D_00012910);
+    func_000089E4(paf::Framework::Instance()->unk90);
+    D_00012A78 = vsh::FixedAlloc::Instance()->Lock(D_00011C6C);
+    if (D_00012A78 != 0) {
+        D_00012A7C = new paf::SurfacePool(D_00012A78, 0x400000, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000758);
 #endif
 
@@ -705,7 +783,25 @@ void func_00000BC8(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000008A0);
+extern "C" void func_000008A0(void)
+{
+    s32 gui = D_00011678;
+
+    if (gui != 0) {
+        sceVshCommonGui_57F57F40(gui);
+        operator delete((void *) gui);
+        D_00011678 = 0;
+    }
+    delete D_0001218C;
+    D_0001218C = 0;
+    if (D_00012188 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_000113BC);
+        D_00012188 = 0;
+    }
+    func_000086AC();
+    func_00007490(&D_0001157C);
+    D_000115B0.Reset();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -717,10 +813,43 @@ void func_00000BC8(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000008D0);
+extern "C" void func_000008D0(void)
+{
+    delete D_00011D9C;
+    D_00011D9C = 0;
+    if (D_00011D98 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_00010FBC);
+        D_00011D98 = 0;
+    }
+    func_00007E08();
+    func_00007490(&D_0001157C);
+    D_000115B0.Reset();
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00000880(void)
+{
+    s32 gui = D_00011678;
+
+    if (gui != 0) {
+        sceVshCommonGui_57F57F40(gui);
+        operator delete((void *) gui);
+        D_00011678 = 0;
+    }
+    delete D_00012A7C;
+    D_00012A7C = 0;
+    if (D_00012A78 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_00011C6C);
+        D_00012A78 = 0;
+    }
+    func_00008EB0();
+    func_00007490(&D_0001157C);
+    D_000115B0.Reset();
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000880);
 #endif
 

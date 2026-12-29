@@ -248,7 +248,17 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA44C);
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0008BB34(char *, s32, s32, u8);
+extern "C" void func_000EA488(char *p, s32 id, s32 x, u8 y) {
+    if (__builtin_expect((u16)id == 0xA, 0)) {
+        char *t = *(char **)(p + 0x700);
+        (*(s32 (***)(void *, s32, s32))t)[0x1A](t, x, y);
+    } else func_0008BB34(p, id, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA488);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250
@@ -345,9 +355,28 @@ void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_0008C600(void *, s32, s32);
+extern "C" s32 func_000EA5BC(char *p, s32 a, s32 c) {
+    if ((u16)c == 0xA) {
+        void *o = *(void **)(p + 0x700);
+        return (*(s32 (**)(void *, s32, s32))(*(char **)o + 0xA8))(o, a, 0);
+    }
+    return func_0008C600(p, a, c);
+}
+extern "C" s32 func_0008C8F4(void *, s32, s32);
+extern "C" s32 func_000EA604(char *p, s32 a, s32 c) {
+    if ((u16)c == 0xA) {
+        void *o = *(void **)(p + 0x700);
+        return (*(s32 (**)(void *, s32, s32))(*(char **)o + 0xB0))(o, a, 0);
+    }
+    return func_0008C8F4(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA5BC);
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA604);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -392,7 +421,22 @@ s32 paf::PhMenuList::SetItemNum(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000EAAE4(u8 *arg0, s32 arg1) {
+    s32 r = -1;
+    if (arg0[0x330] != 0) {
+        if (arg1 >= -1) {
+            if (arg1 < *(s32 *)(arg0 + 0x340)) {
+                *(s32 *)(arg0 + 0x6CC) = arg1;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EAAE4);
+#endif
 #endif
 
 #if FW_VERSION == 100

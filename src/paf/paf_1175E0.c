@@ -84,7 +84,25 @@ void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000BE3A8(u8, u8 *, u16);
+extern "C" void func_000BE334(u8, u8 *, u32);
+extern "C" void func_000BE408(u8 flag, u8 *out, u32 val, u32 size) {
+    switch (size) {
+    case 1:
+        func_00117618((struct Unk_func_00117618_0 *)out, (u8)val);
+        break;
+    case 2:
+        func_000BE3A8(flag, out, val);
+        break;
+    case 4:
+        func_000BE334(flag, out, val);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE408);
+#endif
 #endif
 
 #if FW_VERSION == 100

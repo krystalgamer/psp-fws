@@ -4405,7 +4405,7 @@ end:
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int CreateRequest(int connection_id, int method, const unsigned char *path,
                   const unsigned char *query, const unsigned char *fragment,
                   SceULong64 content_length, const unsigned char *username,
@@ -4483,14 +4483,28 @@ int CreateRequest(int connection_id, int method, const unsigned char *path,
         goto err_req;
     }
 
+#if FW_VERSION == 103
+    {
+        extern const SceUChar8 D_0000E198[];
+        if (hostname != NULL && func_0000BC98(con->hostname, (const char *)hostname) != 0) {
+            ret = CreateHttpExtraHeader(&hdr, D_0000E198, hostname);
+        } else {
+            ret = CreateHttpExtraHeader(&hdr, D_0000E198, (const SceUChar8 *)con->hostname);
+        }
+    }
+#else
     if (hostname != NULL && func_0000BC98(con->hostname, (const char *)hostname) != 0) {
         ret = CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"Host", hostname);
     } else {
         ret = CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"Host", (const SceUChar8 *)con->hostname);
     }
+#endif
     if (ret < 0) {
         goto err_req;
     }
+#if FW_VERSION == 102
+    GetProxyInfoFromSystem(&req->tmpl);
+#endif
 
     {
         _SceHttpReqHeaderList *p = req->tmpl.header_list;
@@ -4566,10 +4580,6 @@ err_strs:
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libhttp", CreateRequest);
 #endif
 
 #if FW_VERSION < 150
