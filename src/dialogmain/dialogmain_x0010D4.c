@@ -1918,7 +1918,123 @@ void func_000049BC(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000049C4);
+#if FW_VERSION >= 150
+extern "C" void func_0000509C(void);
+extern "C" void func_000051AC(void);
+extern paf::View *D_00009B80;
+extern const paf::EventFunctionEntry D_00009C2C[];
+extern void *D_000091EC;
+#define DM_MAIN_VIEW D_00009B80
+#define DM_EVT_TBL D_00009C2C
+#define DM_IFACE_TBL (&D_000091EC)
+#elif FW_VERSION == 103
+extern "C" void func_00004F34(void);
+extern const paf::EventFunctionEntry D_00009AA8[];
+extern void *D_0000907C;
+#define DM_MAIN_VIEW D_00008940_v100
+#define DM_EVT_TBL D_00009AA8
+#define DM_IFACE_TBL (&D_0000907C)
+#else
+extern "C" void func_00004F34(void);
+#define DM_MAIN_VIEW D_00008940_v100
+#define DM_EVT_TBL D_00008998_v100
+#define DM_IFACE_TBL D_00007FBC
+#endif
+
+void func_000049C4(paf::View *view) {
+    DM_MAIN_VIEW = view;
+    view->SetEventHandler(DM_EVT_TBL);
+    view->SetInterface(1, DM_IFACE_TBL);
+    {
+        paf::View::Argument arg = view->GetArg(D_000090D8);
+        D_0000894C = (int) arg;
+        Str_000010D4 &s = *(Str_000010D4 *) arg.str;
+        s.~Str_000010D4();
+    }
+    paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00004BFC);
+    if (D_0000894C == 0) {
+        paf::View::InitParam param;
+        func_000011EC(&param.name, D_000078C4);
+        func_000011EC(&param.module, D_000090E4);
+        param.unk18 = (void (*)(void)) func_00004F48;
+#if FW_VERSION >= 150
+        param.unk1C = (s32) func_0000509C;
+#else
+        param.unk1C = (s32) func_00004604;
+#endif
+        param.unk20 = func_00004650;
+        func_000011EC(&param.rco, D_000078E8);
+        param.unk34 = 0xFD;
+#if FW_VERSION >= 103
+        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B8);
+#else
+        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B4);
+#endif
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    }
+    {
+        paf::View::InitParam param;
+        func_000011EC(&param.name, D_000090F4);
+        func_000011EC(&param.module, D_000090E4);
+        param.unk18 = (void (*)(void)) func_00004658;
+#if FW_VERSION >= 150
+        param.unk1C = (s32) func_000051AC;
+#else
+        param.unk1C = (s32) func_00004F34;
+#endif
+        param.unk20 = func_000049BC;
+        func_000011EC(&param.rco, D_00009108);
+        param.unk34 = 2;
+#if FW_VERSION >= 103
+        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B8);
+#else
+        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B4);
+#endif
+        if (D_0000894C == 0) {
+            param.unk4C = 0xC;
+        } else {
+            param.unk4C = 4;
+        }
+        paf::View::Load(param, 0);
+    }
+    {
+        paf::View::Argument arg = view->GetArg(D_00009134);
+        D_00008950.mode = (int) arg;
+        Str_000010D4 &s = *(Str_000010D4 *) arg.str;
+        s.~Str_000010D4();
+    }
+    func_0000230C();
+    D_00008950.sub = 0;
+#if FW_VERSION == 102
+    extern u8 D_0000976C;
+    extern u8 D_0000976D;
+    D_00009764 = 0;
+    D_0000976C = 1;
+    D_0000976D = 1;
+#elif FW_VERSION == 103
+    extern s32 D_00009A2C;
+    extern s32 D_00009A30;
+    extern s32 D_00009A4C;
+    D_00009A24 = 0;
+    D_00009A2C = -1;
+    D_00009A30 = -1;
+    D_00009A4C = -1;
+#else
+    extern s32 D_00009BAC;
+    extern s32 D_00009BB0;
+    extern s32 D_00009BCC;
+    D_00009BA4 = 0;
+    D_00009BAC = -1;
+    D_00009BB0 = -1;
+    D_00009BCC = -1;
+#endif
+}
+#undef DM_MAIN_VIEW
+#undef DM_EVT_TBL
+#undef DM_IFACE_TBL
 
 void func_00004C64(void) {
 

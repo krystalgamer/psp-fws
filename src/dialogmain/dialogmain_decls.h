@@ -447,6 +447,9 @@ public:
     Str_000010D4 module;
     void (*unk18)(void);
     s32 unk1C;
+#if FW_VERSION >= 103
+    s32 unk20_103;
+#endif
     void (*unk20)(void);
     Str_000010D4 rco;
     s32 unk30;
