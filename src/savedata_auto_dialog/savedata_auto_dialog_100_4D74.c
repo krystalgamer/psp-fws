@@ -165,7 +165,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_0000501C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00005148(SuListPage *o, u8 flag) {
     SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
@@ -186,9 +186,6 @@ s32 func_00005148(SuListPage *o, u8 flag) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005148);
-#endif
 
 #if FW_VERSION < 201
 struct Sd8ADC;
