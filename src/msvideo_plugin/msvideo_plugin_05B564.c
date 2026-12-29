@@ -19,14 +19,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004BBF0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004BC08);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00040D6C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005A1D0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00040F20);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0004105C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000412E8);
 #endif
 
 #if FW_VERSION == 150
@@ -41,13 +33,73 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA6C);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA70);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00040D6C);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005A1D0);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" s32 sce_paf_private_look_ctype_table(int);
+extern "C" s32 func_0005A1D0(void *owner, const char *name, const char *pat) {
+    if (name == NULL || pat == NULL) {
+        return 0;
+    }
+    const char *p = name;
+    s32 num = 0;
+    bool err = false;
+    const char *q = pat;
+    if (sce_paf_private_strlen((s32)p) == sce_paf_private_strlen((s32)q)) {
+        char c, pc;
+        while ((c = *p++) != 0 && (pc = *q++) != 0) {
+            if (pc == '?') {
+                if ((sce_paf_private_look_ctype_table(c) & 7) == 0) {
+                    err = true;
+                    break;
+                }
+                if ((sce_paf_private_look_ctype_table(c) & 3) != 0) {
+                    if (!(sce_paf_private_look_ctype_table(c) & 1)) {
+                        err = true;
+                    }
+                }
+            } else if (pc == 'n') {
+                if ((sce_paf_private_look_ctype_table(c) & 4) != 0) {
+                    num = num * 10 + (c - '0');
+                } else {
+                    err = true;
+                }
+            } else if (__builtin_expect(pc != c, 0)) {
+                err = true;
+            }
+            if (err) {
+                break;
+            }
+        }
+    }
+    return err ? 0 : num;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00040F20);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0004105C);
+#endif
 
+#if FW_VERSION == 103
+struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
+extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
+    if (a && b) {
+        if (a->major < b->major) return 1;
+        if (b->major < a->major) return -1;
+        if (a->b16 < b->b16) return 1;
+        if (b->b16 < a->b16) return -1;
+        if (a->b17 < b->b17) return 1;
+        if (b->b17 < a->b17) return -1;
+        if (a->b18 < b->b18) return 1;
+        if (b->b18 < a->b18) return -1;
+        if (a->b19 < b->b19) return 1;
+        if (b->b19 < a->b19) return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044988);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044A74);
@@ -320,11 +372,8 @@ extern "C" void func_0004105C(struct Obj4105C *obj) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
-#endif
-
 #if FW_VERSION == 100
+struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
 extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
     if (a && b) {
         if (a->major < b->major) return 1;
