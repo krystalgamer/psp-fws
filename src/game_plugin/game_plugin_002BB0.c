@@ -2676,14 +2676,28 @@ void *func_00005E88(void **arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005EC0);
-
 extern "C" {
+extern char D_00011510[];
 extern char D_00011518[];
 extern char D_000115C0[];
-void func_00005EC0(void);
-void func_00006310(void);
+void func_00006BA0(s32 flag);
+void func_00006310(s32 result);
 void InputDevice_PspPad_Unlock(void);
+}
+
+extern "C" void func_00005EC0(s32 result) {
+    if (result == 0) {
+        sce_paf_private_snprintf(D_000115D8, 0x80, D_00011510);
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        }
+        func_00006BA0(4);
+    } else {
+        func_000081A4(&D_0001157C);
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(1, D_00011D94);
+        }
+    }
 }
 
 extern "C" void func_00005F54(void) {
@@ -2710,7 +2724,66 @@ extern "C" void func_0000643C(s32 a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000064AC);
+extern "C" {
+extern char D_00011510[];
+void func_00006338(void);
+void func_00006BA0(s32 flag);
+}
+struct PbpHdr64AC {
+    char magic[4];
+    s32 ver;
+    u32 offsets[8];
+};
+
+extern "C" void func_000064AC(paf::PhWidget *w) {
+    paf::PhScene *scene = (w != 0 && w->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w : 0;
+    PbpHdr64AC hdr;
+    sce_paf_private_memcpy(&hdr, (void *) D_00011D7C, 0x28);
+    s32 err;
+    if (hdr.magic[0] != 0) {
+        goto bad;
+    }
+    if (hdr.magic[1] != 'P') {
+        goto bad;
+    }
+    if (hdr.magic[2] != 'B') {
+        goto bad;
+    }
+    if (hdr.magic[3] != 'P') {
+        goto bad;
+    }
+    D_00011668 = hdr.offsets[7] - hdr.offsets[6];
+    D_0001166C = D_00011D7C + hdr.offsets[6];
+    switch (((s32 (*)(const void *, const char *)) vsh_EF3DAF7D)((const void *) (D_00011D7C + hdr.offsets[0]), "SG")) {
+    case 1:
+    bad:
+        err = 0x80108502;
+        break;
+    case 2:
+        err = 0x80108509;
+        break;
+    case 3:
+        err = 0x80108507;
+        break;
+    case 4:
+        func_00006338();
+        return;
+    case 5:
+        err = 0x80108508;
+        break;
+    case 0:
+    default:
+        sce_paf_private_snprintf(D_000115D8, 0x80, D_00011510);
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        }
+        func_00006BA0(4);
+        return;
+    }
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    func_00006790(scene, err, (void (*)(void)) func_0000643C, 0, 0);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2730,7 +2803,24 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006108);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_000115C0);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006310);
+extern "C" {
+void func_00006BA0(s32 flag);
+}
+extern "C" void func_00006310(s32 result) {
+    if (result == 0) {
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        }
+        func_00006BA0(5);
+    } else {
+        paf::View *v = D_0001157C.view;
+        func_00007500(&D_0001157C);
+        paf::View::Unload(v, 0);
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(1, D_00011D94);
+        }
+    }
+}
 
 extern "C" void func_0000639C(void) {
     paf::View *v = paf::View::Find(D_000115C0);
@@ -2763,7 +2853,66 @@ extern "C" void func_000064FC(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006568);
+struct PbpHdr6568 {
+    char magic[4];
+    s32 ver;
+    u32 offsets[8];
+};
+
+#if FW_VERSION == 103
+extern "C" void func_00006864(s32, s32);
+#define GP_ERR_CB_6568 func_00006864
+#else
+#define GP_ERR_CB_6568 func_000064FC
+#endif
+
+extern "C" void func_00006568(paf::PhWidget *w) {
+    paf::PhScene *scene = (w != 0 && w->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w : 0;
+    PbpHdr6568 hdr;
+    sce_paf_private_memcpy(&hdr, (void *) D_00011D7C, 0x28);
+    s32 err;
+    if (hdr.magic[0] != 0) {
+        goto bad;
+    }
+    if (hdr.magic[1] != 'P') {
+        goto bad;
+    }
+    if (hdr.magic[2] != 'B') {
+        goto bad;
+    }
+    if (hdr.magic[3] != 'P') {
+        goto bad;
+    }
+    D_00011668 = hdr.offsets[7] - hdr.offsets[6];
+    D_0001166C = D_00011D7C + hdr.offsets[6];
+    switch (((s32 (*)(const void *, const char *)) vsh_EF3DAF7D)((const void *) (D_00011D7C + hdr.offsets[0]), "WG")) {
+    case 1:
+    bad:
+        err = 0x80108502;
+        break;
+    case 2:
+        err = 0x80108509;
+        break;
+    case 3:
+    case 4:
+        err = 0x80108507;
+        break;
+    case 5:
+        err = 0x80108508;
+        break;
+    case 0:
+    default:
+        sce_paf_private_snprintf(D_000115D8, 0x80, "wlan:");
+        if (D_00011D90 != 0) {
+            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        }
+        func_00006BA0(5);
+        return;
+    }
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    func_00006790(scene, err, (void (*)(void)) GP_ERR_CB_6568, 0, 0);
+}
 
 void func_00006BA0(s32 flag) {
 #if FW_VERSION == 103
