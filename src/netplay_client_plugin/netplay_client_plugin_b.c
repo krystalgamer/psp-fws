@@ -1065,7 +1065,54 @@ void func_00001658(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001658);
+#if FW_VERSION < 150
+extern "C" s32 D_00006BFC;
+extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
+#else
+extern "C" s32 D_00006FFC;
+#endif
+void func_00001658(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Enter((const wchar_t *) vsh::GetString_Enter((Locale) -1));
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->ShowFade(200.0f, true, 0);
+#if FW_VERSION < 150
+    D_00006B40 = 0;
+    D_00006BFC = 0;
+    D_0000E910 = 0;
+    vshRegSysconfGetParentalLockLevel(&D_00006BFC);
+#else
+    D_00006F40 = 0;
+    D_00006FFC = 0;
+    D_0000E910 = 0;
+    sceVshCommonUtil_5A3449D5(&D_00006FFC);
+#endif
+    func_00003954();
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = D_0000E900->GetTexture(D_0000E274);
+#if FW_VERSION < 150
+        sceVshCommonGui_D4353F96(&tex, scePaf_BB3CBD19(D_0000E900, D_0000E28C, -1), 0);
+#else
+        sceVshCommonGui_D4353F96(&tex, (const wchar_t *) scePaf_BB3CBD19((s32) D_0000E900, (M2C_UNK *) D_0000E28C, -1), 0);
+#endif
+    }
+#if FW_VERSION >= 150
+    if (__builtin_expect(D_00006C9C != 0, 1)) {
+        ((void (*)(s32, float)) D_00006C9C[13])(0, 0.0f);
+    }
+    w->SetCallBack(0x10001, func_000011AC, 0);
+    D_00007004 = vsh::FixedAlloc::Instance()->Lock(D_0000E028);
+    if (D_00007004 == 0) {
+        func_000005D8();
+    }
+#else
+    w->SetCallBack(0x10001, func_000023B0, 0);
+    D_00006C04 = vsh::FixedAlloc::Instance()->Lock(D_0000E028);
+    if (D_00006C04 == 0) {
+        func_00005874();
+    }
+#endif
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1377,7 +1424,49 @@ extern "C" void func_00001F48(paf::PhWidget *w, paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001F48);
+#if FW_VERSION < 150
+extern "C" s32 D_00006BBC[];
+extern "C" paf::PhWidget *D_00006B58;
+#else
+extern "C" s32 D_00006FBC[];
+extern "C" paf::PhWidget *D_00006F58;
+extern "C" const char D_000068E8[];
+#endif
+extern "C" void func_00001F48(paf::PhWidget *w, paf::PhEvent *ev) {
+    if (!((ev->unk8 >> 8) & 0x80)) {
+#if FW_VERSION < 150
+        D_00006AB8 = ev->unkC;
+        if (D_00006BBC[ev->unkC] == 0) {
+            vsh::ShowButtonNavigation_Enter(false);
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E314, -1));
+            paf::PhScene *scene = (D_00006B58 != 0 && D_00006B58->vIsInherit(paf::PhScene::WidgetType()))
+                                      ? (paf::PhScene *) D_00006B58 : 0;
+            paf::PhWidget *menu = (paf::PhWidget *) D_0000E900->FindWidget(D_0000E2C0);
+            menu->HideFade(200.0f, true, 0);
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000AB0, 7, 1, (s32) menu);
+        } else {
+            func_0000052C(D_00006454, D_000065DC);
+        }
+#else
+#if FW_VERSION == 150
+        D_00006EBC_v150 = ev->unkC;
+#else
+        D_00006EBC_v152 = ev->unkC;
+#endif
+        if (D_00006FBC[ev->unkC] == 0) {
+            vsh::ShowButtonNavigation_Enter(false);
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_0000E314, -1));
+            paf::PhScene *scene = (D_00006F58 != 0 && D_00006F58->vIsInherit(paf::PhScene::WidgetType()))
+                                      ? (paf::PhScene *) D_00006F58 : 0;
+            paf::PhWidget *menu = (paf::PhWidget *) D_0000E900->FindWidget(D_000068E8);
+            menu->HideFade(200.0f, true, 0);
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000AB0, 7, 1, (s32) menu);
+        } else {
+            func_0000052C(D_00006454, D_000065DC);
+        }
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION == 100
