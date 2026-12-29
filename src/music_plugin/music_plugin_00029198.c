@@ -527,7 +527,14 @@ extern s32 D_00062BF0;
 extern "C" s32 vshMSAudioInit(void);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025B28);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025CC8);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_00025CC8(s32, u32 *, s32 *);
 extern "C" s32 func_00025E0C(s32 arg0) {
     if (__builtin_expect(D_00062BE8 == 0, 0)) {
         if (vshMSAudioInit() != 0) {
@@ -538,16 +545,6 @@ extern "C" s32 func_00025E0C(s32 arg0) {
     }
     return D_00062BE8;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025B28);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025CC8);
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025E0C);
 #endif
 
 #if FW_VERSION < 201
@@ -595,7 +592,7 @@ extern const char D_0005D7F4[];
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EBC);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_00025EE0(void) {
     char path[0x80];
     struct { u8 *p; s32 len; } info;
@@ -656,10 +653,6 @@ extern "C" {
 s32 func_0002525C(s32 *);
 s32 func_00025864(s32);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EE0);
 #endif
 
 #if FW_VERSION < 201

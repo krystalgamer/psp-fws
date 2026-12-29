@@ -1638,7 +1638,9 @@ extern "C" s32 func_0001EE10(s32 arg0, s32 *arg1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000264EC(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
         new ((void *)&D_000CD70C) Class_00064930();
@@ -1647,10 +1649,6 @@ extern "C" s32 func_000264EC(s32 arg0, s32 arg1) {
         ((Class_00064930 *)&D_000CD70C)->Class_00064930::~Class_00064930();
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000264EC);
 #endif
 
 #if FW_VERSION < 201

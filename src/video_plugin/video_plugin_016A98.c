@@ -2124,6 +2124,7 @@ struct NamesPSJS {
     psjsname f60;
     psjsname f64;
     psjsname f68;
+    psjsname f6C;
 };
 
 static inline void SetIntPSJS(PSJSValue *obj, psjsname const &name, PSJSContext const &ctx, int val) {
@@ -2134,19 +2135,23 @@ static inline void SetStrPSJS(PSJSValue *obj, psjsname const &name, PSJSContext 
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_0001A2E8(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
+#if FW_VERSION == 103
+    SetIntPSJS(obj, n->f64, ctx, *(s32 *)(p + 0x0));
+    SetStrPSJS(obj, n->f68, ctx, (const unsigned short *)(p + 0x8));
+    SetIntPSJS(obj, n->f6C, ctx, *(s32 *)(p + 0x3C));
+    SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x40));
+    SetIntPSJS(obj, n->f58, ctx, *(s32 *)(p + 0x44));
+#else
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x0));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0x8));
     SetIntPSJS(obj, n->f68, ctx, *(s32 *)(p + 0x3C));
     SetIntPSJS(obj, n->f50, ctx, *(s32 *)(p + 0x40));
     SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x44));
+#endif
     *out = *(s32 *)(p + 0x4);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A2E8);
 #endif
 
 #if FW_VERSION < 201
@@ -2156,14 +2161,14 @@ void func_0001A520(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
 struct N1A52C { u8 pad0[0x34]; psjsname name; };
 #else
 struct N1A52C { u8 pad0[0x30]; psjsname name; };
 #endif
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_0001A52C(s32 *p, PSJSContext const &ctx, N1A52C *n, PSJSValue *obj) {
     psjsname const &nm = n->name;
     s32 k = *p;
@@ -2189,10 +2194,6 @@ struct Dst_1A5B0 {
     E40_1A100 f40;
     s32 f44;
 };
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A52C);
 #endif
 
 #if FW_VERSION < 201

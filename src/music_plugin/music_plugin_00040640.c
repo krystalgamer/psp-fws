@@ -1,5 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -27,18 +27,6 @@ extern "C" s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00062550);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00064230);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_00063BC8);
 #endif
 
 #if FW_VERSION < 201
@@ -128,7 +116,7 @@ struct Obj40878 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err) {
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
         *err = 0x1005;
@@ -172,10 +160,6 @@ extern "C" s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err) {
     *err = 0x1000;
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040878);
 #endif
 
 #if FW_VERSION < 201

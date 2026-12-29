@@ -558,7 +558,25 @@ s32 func_00024324(MsvWorkerC *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024350);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024508);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" s32 func_00024810(char *a0, s32 *a1) {
+    s32 r = 0;
+    s32 out = 0;
+    if (*(u8 *)(a0 + 0x50)) {
+        s32 h = *(s32 *)(a0 + 0xE4);
+        if (__builtin_expect(h != 0, 1)) {
+            r = sceMpegAvcDecodeStop(h, 0, 0, &out);
+            if (r) r = 0x302;
+        }
+        if (a1) *a1 = out;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024810);
 #endif
 

@@ -851,20 +851,42 @@ s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
 extern "C" s32 func_00028FE0(s32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 func_0002B1A8(s32 *);
+#endif
+#if FW_VERSION >= 103
+struct VidPlayerThread_103 {
+    u8 pad0[0x44];
+    s32 *p44;
+    u8 pad48[0x14];
+    CMutex mutex;
+    u8 pad[0x8E - 0x5C - sizeof(CMutex)];
+    u8 flag8E;
+};
+#endif
 extern "C" s32 func_00038384(VidPlayerThread *a0) {
+#if FW_VERSION >= 103
+    ((VidPlayerThread_103 *)a0)->mutex.Lock();
+    if (((VidPlayerThread_103 *)a0)->flag8E != 0) {
+#if FW_VERSION >= 150
+        func_0002B1A8(((VidPlayerThread_103 *)a0)->p44);
+#else
+        func_00028FE0(((VidPlayerThread_103 *)a0)->p44);
+#endif
+        ((VidPlayerThread_103 *)a0)->flag8E = 0;
+    }
+    ((VidPlayerThread_103 *)a0)->mutex.Unlock();
+#else
     a0->mutex.Lock();
     if (a0->flag81 != 0) {
         func_00028FE0(a0->p40);
         a0->flag81 = 0;
     }
     a0->mutex.Unlock();
+#endif
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038384);
 #endif
 
 #if FW_VERSION < 201
