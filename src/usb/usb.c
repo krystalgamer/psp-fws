@@ -3174,7 +3174,94 @@ s32 func_00004280(s32 ep, s32 arg1) {
     }
     return ret2 | ret1;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION == 152
+s32 func_00004280(s32 ep, s32 arg1) {
+    UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
+    s32 ret1;
+    s32 ret2;
+
+    if (hw->b8 || hw->b9) {
+        if (arg1 == -1) {
+            hw->b8 = 1;
+        } else {
+            hw->b9 = 1;
+        }
+        return -1;
+    }
+
+    ret2 = 0;
+    if (hw->rec->address != 0x80) {
+        UsbbdDmaDesc *desc = hw->desc[hw->unk18];
+        s32 nextIdx = (hw->unk18 == 0);
+        s32 intr = sceKernelCpuSuspendIntr();
+
+        switch (desc->bs) {
+        case 0:
+            desc->bs = 3;
+            hw->b10 = 0;
+            ((volatile u32 *)0xBD800214)[ep * 8] = __builtin_allegrex_ext((u32)hw->desc[nextIdx], 0, 29);
+            hw->unk18 = nextIdx;
+            /* fall through */
+        case 3:
+            ret1 = 0;
+            break;
+        default:
+            ret1 = -1;
+            break;
+        }
+        sceKernelCpuResumeIntrWithSync(intr);
+        if (ret1 != 0) {
+            if (arg1 == -1) {
+                hw->b8 = 1;
+            } else {
+                hw->b9 = 1;
+            }
+        } else {
+            hw->b8 = 0;
+            hw->b9 = 0;
+        }
+    } else {
+        ret1 = 0;
+    }
+
+    if (ep == 0) {
+        hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+    }
+    if (hw->rec->address != 0) {
+        UsbbdDmaDesc *desc;
+        ((volatile u32 *)0xBD800000)[ep * 8] &= ~8;
+        desc = hw->desc[0];
+        switch (desc->bs) {
+        case 0:
+            desc->bs = 3;
+            hw->b10 = 0;
+            /* fall through */
+        case 3:
+            ret2 = 0;
+            break;
+        default:
+            ret2 = -1;
+            break;
+        }
+        if (ret2 != 0) {
+            if (arg1 == -1) {
+                hw->b8 = 1;
+            } else {
+                hw->b9 = 1;
+            }
+        } else {
+            hw->b8 = 0;
+            hw->b9 = 0;
+        }
+    }
+    return ret2 | ret1;
+}
+
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004280);
 #endif
 
@@ -3618,7 +3705,48 @@ done:
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000526C(s32 ep) {
+    u32 sts = *((volatile u32 *)0xBD800004 + (ep << 3));
+    u32 base = sts & ~0x6C0;
+    UsbbdHwEp *hw = (ep == 0) ? &g_usbbdHw.eps[9] : &g_usbbdHw.eps[ep];
+
+    if ((sts & 0x6C0) == 0)
+        goto done;
+    if (sts & 0x200) {
+        SceUsbdDeviceReq *req = hw->rec->head;
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x200;
+        Kprintf(D_00009FE8, ep, req->data, req->size, req->transmittedBytes);
+    }
+    if (sts & 0x80) {
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x80;
+        Kprintf("usbbd ERROR : EP%d IN : BS is not Host Ready\n", ep);
+    }
+    if (sts & 0x400) {
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x400;
+        func_00006414(hw);
+        sts = 0;
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x40;
+    }
+    if (sts & 0x40) {
+        if (hw->rec->type != 1) {
+            func_000062BC(hw);
+        }
+        *((volatile u32 *)0xBD800004 + (ep << 3)) = base | 0x40;
+    }
+done:
+    if ((s32)hw->unk20 > 0) {
+        sceKernelCancelAlarm(hw->unk20);
+        hw->unk20 = 0;
+    }
+    return 0;
+}
+
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usb", func_0000526C);
 #endif
 
@@ -4293,7 +4421,91 @@ void func_00005E7C(void) {
         }
     }
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION == 152
+void func_00005E7C(void) {
+    s32 i;
+    UsbbdHwEpBf *ep;
+
+    if (*(volatile u32 *)0xBD800408 & 0x8000) {
+        g_usbbdHw.unk21C = 0;
+        g_usbbdHw.unk21E = 0;
+        if (g_usbbdHw.unk220 != 0) {
+            *(volatile u32 *)0xBD800000 |= 0x100;
+            if (g_usbbdHw.unk220 == 1) {
+                *(volatile u32 *)0xBD800414 = 1;
+                __builtin_allegrex_sync();
+                *(volatile u32 *)0xBD800418 &= ~1;
+            }
+            g_usbbdHw.unk220 = 0;
+            g_usbbdHw.eps[9].flags |= 8;
+        }
+        for (i = 0; i < g_usbbd.numEndpoints; i++) {
+            ep = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
+            if (ep->b6 || ep->b7) {
+                if (ep->rec->address != 0x80) {
+                    if (ep->b7) {
+                        ((volatile u32 *)0xBD800200)[i * 8] |= 1;
+                    }
+                    ep->desc[ep->unk18]->bs = 3;
+                    ep->b10 = 0;
+                }
+                if (i == 0) {
+                    ep->b6 = 0;
+                    ep->b7 = 0;
+                    ep = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+                }
+                if (ep->rec->address != 0) {
+                    ((volatile u32 *)0xBD800000)[i * 8] |= 2;
+                    if (ep->b7) {
+                        ((volatile u32 *)0xBD800000)[i * 8] |= 1;
+                    }
+                }
+                ep->b6 = 0;
+                ep->b7 = 0;
+                if (ep->rec->head != NULL) {
+                    if (ep->rec->head->returnCode == 2) {
+                        func_00004100(i);
+                    } else {
+                        func_00003EB8(i);
+                    }
+                }
+            }
+        }
+    } else {
+        for (i = 0; i < g_usbbd.numEndpoints; i++) {
+            ep = (UsbbdHwEpBf *)&g_usbbdHw.eps[i];
+            if (ep->b6) {
+                ep->unkC--;
+                if (ep->unkC == 0) {
+                    g_usbbdHw.unk21C &= ~(1 << i);
+                    ep->desc[ep->unk18]->bs = 3;
+                    ep->b10 = 0;
+                    if (i == 0) {
+                        ep->b6 = 0;
+                        ep = (UsbbdHwEpBf *)&g_usbbdHw.eps[9];
+                    }
+                    if (ep->rec->address == 0xFF) {
+                        ((volatile u32 *)0xBD800000)[i * 8] |= 2;
+                    }
+                    ep->b6 = 0;
+                    if (ep->rec->head != NULL) {
+                        if (ep->rec->head->returnCode == 2) {
+                            func_00004100(i);
+                        } else {
+                            func_00003EB8(i);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00005E7C);
 #endif
 
@@ -4606,7 +4818,145 @@ s32 func_00006694(UsbbdHwEpBf *hw) {
 INCLUDE_ASM("nonmatchings/usb", func_00006414);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION == 152
+s32 func_00006694(UsbbdHwEpBf *hw) {
+    UsbbdEpRec *rec = hw->rec;
+    s32 ep = rec->endpoint->busEndpointNumber;
+    UsbbdDmaDesc *desc = hw->desc[hw->unk18];
+    SceUsbdDeviceReq *req = rec->head;
+    u32 bytes;
+
+    hw->b10 = 0;
+    if (desc->bs != 2) {
+        UsbbdDmaDesc *other = hw->desc[hw->unk18 == 0];
+        s32 ret = -1;
+        if (other->bs == 2) {
+            if (desc->bs == 0) {
+                desc->bs = 0;
+                desc->rxsts = 0;
+                desc->length = 0;
+                desc->last = 1;
+                (void)*(volatile u32 *)desc;
+                ((volatile u32 *)0xBD800214)[ep * 8] = __builtin_allegrex_ext((u32)desc, 0, 29);
+                hw->b10 = 1;
+            }
+            ret = 0;
+        } else {
+            if (desc->bs == 1 && desc->rxsts == 0) {
+                Kprintf("usbbd ERROR : EP %d Invalid Rx DMA COMP interrupt. DMA is Busy\n", ep);
+            } else {
+                Kprintf("usbbd ERROR : EP%d Rx DMA is not done : bs=%d, s=%d\n", ep, desc->bs, desc->rxsts);
+            }
+        }
+        return ret;
+    }
+
+    if (desc->rxsts == 0) {
+        desc->bs = 3;
+        if (((g_usbbdHw.unk21C | g_usbbdHw.unk21E) >> ep) & 1) {
+            func_000048A4((UsbbdHwEp *)hw, 1);
+            return 0;
+        }
+        if (hw->b6 || hw->b7) {
+            if (hw->b9) {
+                func_000026E8(ep);
+            }
+            if (hw->b6) {
+                func_00003A10(ep);
+            } else {
+                func_00003C34(ep);
+            }
+            return 0;
+        }
+        if (hw->b4) {
+            UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
+            UsbbdFifoEnt *ent = &((UsbbdFifoEnt *)fifo->unk10)[fifo->unk8];
+            ent->size = desc->length;
+            fifo->unk8++;
+            if ((s32)fifo->unk8 < 16) {
+                ent[1].buf = ent->buf + (((ent->size - 1) | 3) + 1);
+            }
+            if (req != NULL) {
+                if (hw->b9) {
+                    func_000026E8(ep);
+                } else if (hw->b8) {
+                    sceUsbbdReqCancel(rec->head);
+                } else if (func_00004258(ep) != 0) {
+                    func_00004100(ep);
+                }
+            }
+            return 0;
+        }
+
+        if (ep == 0 && hw->b2) {
+            func_00002808(rec, 0);
+            hw->b2 = 0;
+            return 0;
+        }
+        bytes = desc->length;
+        if (!hw->b8 && !hw->b9) {
+            if (req == NULL) {
+                return -1;
+            }
+            if (bytes > rec->maxPacketSize) {
+                Kprintf("usbbd ERROR : Caution!!! recevied data size is over packet size\n");
+            }
+            req->transmittedBytes += bytes;
+        }
+    } else {
+        if (desc->rxsts == 1) {
+            if (hw->b6 || hw->b7) {
+                desc->bs = 3;
+                desc->last = 1;
+                return 0;
+            }
+            if (req == NULL) {
+                hw->b3 = 0;
+                ((volatile u32 *)0xBD800200)[ep * 8] |= 0x80;
+                if (rec->type == 1) {
+                    func_000048A4((UsbbdHwEp *)hw, 1);
+                } else {
+                    hw->b4 = 1;
+                    func_000048A4((UsbbdHwEp *)hw, 0);
+                }
+                return 0;
+            }
+            Kprintf("usbbd ERROR : EP%d descriptor error\n", ep);
+        } else {
+            Kprintf("usbbd ERROR : EP%d buffer error\n", ep);
+        }
+        desc->bs = 3;
+        bytes = rec->maxPacketSize;
+    }
+
+    if (hw->b9) {
+        func_000026E8(ep);
+        return 0;
+    }
+    if (hw->b8) {
+        sceUsbbdReqCancel(rec->head);
+        return 0;
+    }
+    if (bytes < rec->maxPacketSize || (u32)req->size < (u32)req->transmittedBytes ||
+        ((u32)req->size == (u32)req->transmittedBytes && req->isControlRequest == 0)) {
+        func_00002808(rec, 0);
+        if (ep == 0) {
+            hw->b3 = 1;
+            *(volatile u32 *)0xBD800000 |= 0x100;
+            if (*(volatile u32 *)0xBD800000 & 0x40) {
+                func_00003E5C();
+                g_usbbdHw.unk220 = 2;
+            }
+        }
+        return 0;
+    }
+    func_000044AC((UsbbdHwEp *)hw);
+    return 0;
+}
+
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00006694);
 #endif
 
@@ -5023,7 +5373,6 @@ s32 func_0000751C(void) {
 }
 #endif
 
-
 #if 0
 s32 func_0000751C(void) {
     s32 temp_v0;
@@ -5079,7 +5428,6 @@ s32 func_0000756C(void) {
     return temp_v0;
 }
 #endif
-
 
 #if 0
 s32 func_0000756C(void) {
