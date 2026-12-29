@@ -795,10 +795,23 @@ s32 func_000AD390(struct Unk_func_000935E4_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-struct S_F93D4E1F { u8 pad[0x78]; struct Unk_func_00095D98_0 *f78; s32 f7C; void (*f80)(s32, S_F93D4E1F *); u8 pad2[0x24]; void *fA8; };
+struct S_F93D4E1F { u8 pad[0x78 + PAF_P4_150]; struct Unk_func_00095D98_0 *f78; s32 f7C; void (*f80)(s32, S_F93D4E1F *); u8 pad2[0x24]; void *fA8; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *obj, s32 a1, s32 a2, s32 a3) {
+    if (obj->fA8 != 0) {
+        sceCccSetCTable(0, 0);
+        sceCccSetTable(0, 0);
+    }
+    if (obj->f78 != 0) {
+        ((void (*)(struct Unk_func_00095D98_0 *, s32, s32, s32))func_00095D98)(obj->f78, a1, a2, a3);
+    }
+    obj->f80(0, obj);
+    return 0;
+}
+#else
 extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *self) {
     if (self->fA8 != 0) {
         sceCccSetCTable(0, 0);
@@ -810,6 +823,7 @@ extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *self) {
     self->f80(0, self);
     return 0;
 }
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
 #endif
