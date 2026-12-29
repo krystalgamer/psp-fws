@@ -6610,15 +6610,15 @@ void func_00004EC0(paf::View *, s32);
 #else
 void func_00004EC0(void *, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000053E4(s32);
 #endif
 void func_00005570(s32 arg0, s32 arg1, s32 arg2);
 void func_000055A4(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00005D80(s32, s32, s32);
 #endif
 void func_00005E10(s32 arg0, s32 arg1, s32 arg2);
@@ -8657,13 +8657,17 @@ s32 func_000784E0(s32);
 #if FW_VERSION == 100
 s32 func_00078514(char *, u32);
 #else
+#ifndef PAFMINI_OWN_func_00078514
 s32 func_00078514(s32);
+#endif
 #endif
 s32 func_00078548(s32);
 #if FW_VERSION == 100
 s32 func_0007857C(char *, u32);
 #else
+#ifndef PAFMINI_OWN_func_00078514
 s32 func_0007857C(s32);
+#endif
 #endif
 s32 func_000785B0(s32);
 void func_000785E4(struct Unk_func_000785E4_0 *arg0);
@@ -9619,7 +9623,7 @@ void func_000BE048(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE084(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE094(void *arg0, s32 arg1);
 s32 func_000BE0C8(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000BE184(struct PafMallocState *);
 #else
 s32 func_000BE184(struct PafMallocState *);

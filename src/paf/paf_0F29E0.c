@@ -679,7 +679,29 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097924);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097988);
 
+#if FW_VERSION == 150
+struct PhXmChild_979EC_b8 {
+    void **vt;
+};
+s32 paf::PhXmBar::SetBarStyleFloat(u32 style, float v) {
+    u32 lo = style & 0xFFFF;
+    if ((s32) lo < 0x2F) {
+        return paf::PhWidget::SetStyle(lo, (s32) lo);
+    }
+    if ((s32) lo < 0x4F) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_979EC_b8 *c = *(PhXmChild_979EC_b8 **)((u8 *) columns + (hi << 2));
+        return ((s32 (*)(PhXmChild_979EC_b8 *, u32, float)) c->vt[0x70 / 4])(c, (mid << 16) | lo, v);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000979EC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1434,9 +1456,63 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5FF4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6050);
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60AC);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
+    struct PafBox20 *temp_a1;
+    struct PafXmAppear *temp_v0;
 
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
+    if (temp_v0 == NULL) {
+        arg0->x = 0;
+        goto block_8;
+    }
+    temp_a1 = (struct PafBox20 *) temp_v0->unk280;
+    if (temp_a1 == NULL) {
+        arg0->x = 0;
+block_8:
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
+    } else {
+        arg0->x = temp_a1->x;
+        arg0->y = temp_a1->y;
+        arg0->z = temp_a1->z;
+        arg0->w = temp_a1->w;
+    }
+    return arg0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60AC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1) {
+    struct PafBox20 *temp_a1;
+    struct PafXmAppear *temp_v0;
+
+    temp_v0 = (struct PafXmAppear *) arg1->unk1E8;
+    if (temp_v0 == NULL) {
+        arg0->x = 0;
+        goto block_8;
+    }
+    temp_a1 = (struct PafBox20 *) temp_v0->unk284;
+    if (temp_a1 == NULL) {
+        arg0->x = 0;
+block_8:
+        arg0->y = 0;
+        arg0->z = 0;
+        arg0->w = 0;
+    } else {
+        arg0->x = temp_a1->x;
+        arg0->y = temp_a1->y;
+        arg0->z = temp_a1->z;
+        arg0->w = temp_a1->w;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60FC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1882,7 +1958,9 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 150 || FW_VERSION >= 200
 extern "C" { void func_000F60AC(void *, void *); void func_000F60FC(void *, void *); }
+#endif
 extern "C" void func_000FC194(void *, void *);
 
 struct XmNode_F8A70 {

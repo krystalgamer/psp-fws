@@ -35,6 +35,7 @@ s32 func_000CE9D0(s32, ...);
 s32 func_000CEC8C(s32);
 void func_00116904(void *, s32);
 void func_001169D8(struct PafFontCache *);
+void func_0010A514(void *, s32);
 }
 #endif
 
@@ -573,7 +574,11 @@ void Obj_108C54::Draw1(s32) {
         this->p288->bC = 0;
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_106DCC", func_00108C54);
+#endif
 
+#if FW_VERSION < 200
 void Obj_108C54::Draw2(s32) {
     float one = 1.0f;
     this->f1538 = 1;
@@ -587,7 +592,7 @@ void Obj_108C54::Draw2(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
-        vec4 v(322.0f, 0.0f, 0.0f, one);
+        vec4 v(FW_VERSION >= 150 ? 327.0f : 322.0f, 0.0f, 0.0f, one);
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
@@ -605,8 +610,6 @@ void Obj_108C54::Draw2(s32) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_00108C54);
-
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00108D98);
 #endif
 
@@ -677,7 +680,7 @@ extern "C" void func_00074818(void *, void *, s32);
 extern "C" void func_000C24C8(void *, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_108EF0::Draw1(s32) {
     float one = 1.0f;
     this->f1538 = 2;
@@ -691,12 +694,12 @@ void Obj_108EF0::Draw1(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
-        vec4 v(319.0f, 0.0f, 0.0f, one);
+        vec4 v(FW_VERSION >= 150 ? 324.0f : 319.0f, 0.0f, 0.0f, one);
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
     if (this->p288 == 0) {
-        Sub_108C54 *m = (Sub_108C54 *)::operator new(0x190);
+        Sub_108C54 *m = (Sub_108C54 *)::operator new(FW_VERSION >= 150 ? 0x1A0 : 0x190);
         func_00074818(m, &this->render8, 0);
         this->p288 = m;
     }
@@ -746,11 +749,11 @@ void Obj_108EF0::Draw2(s32) {
     }
     func_0010A514(this, this->f1548 | this->f154C);
     Prim_108EF0 *p0 = &this->sF0;
-    func_00069170((s32)p0, 0xE, 2);
+    ((paf::PhSPrim *)p0)->SetStyle(0xE, 2);
     Prim_108EF0 *p1 = &this->s680;
-    func_00069170((s32)p1, 0xE, 2);
+    ((paf::PhSPrim *)p1)->SetStyle(0xE, 2);
     {
-        this->sF0.v20 = vec4(338.0f, (this->vCB0.y - five) - 3.215f, 0.0f, one);
+        this->sF0.v20 = vec4(FW_VERSION >= 150 ? 337.0f : 338.0f, (this->vCB0.y - five) - 3.215f, 0.0f, one);
         vec4 v = this->sF0.v20 + *vp;
         p0->flags4 |= 0x10000;
         p1->flags4 |= 0x10000;
@@ -1027,7 +1030,7 @@ void Appear_1096C4::Method(s32 unused) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001096C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Prim_109B80 {
     void *vt;
     u32 flags4;
@@ -1075,7 +1078,9 @@ struct Obj_109B80 {
     void Draw2(s32);
     void Draw3(s32);
 };
+#endif
 
+#if FW_VERSION == 100
 void Obj_109B80::Draw1(s32) {
     float one = 1.0f;
     float half = 0.5f;
@@ -1095,9 +1100,9 @@ void Obj_109B80::Draw1(s32) {
     }
     func_0010A514(this, this->f1548 | this->f154C);
     Prim_109B80 *p0 = &this->sF0;
-    func_00069170((s32)p0, 0xE, 2);
+    ((paf::PhSPrim *)p0)->SetStyle(0xE, 2);
     Prim_109B80 *p1 = &this->s680;
-    func_00069170((s32)p1, 0xE, 2);
+    ((paf::PhSPrim *)p1)->SetStyle(0xE, 2);
     this->sF0.v20 = vec4(395.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
     vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
@@ -1138,11 +1143,11 @@ extern "C" void func_0010A514(void *, s32);
 extern "C" void func_00109DAC(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PafXmAppear::Method_00109DAC() {
     func_001096C4(this, 0x10002);
-    this->unk1538 = 10;
-    func_0010A514(this, this->unk1548 | this->unk154C);
+    *(s32 *)((u8 *)this + 0x1538 + XMAPP_150_P10) = 10;
+    func_0010A514(this, *(s32 *)((u8 *)this + 0x1548 + XMAPP_150_P10) | *(s32 *)((u8 *)this + 0x154C + XMAPP_150_P10));
     void *w = this->unk280;
     if (__builtin_expect(w != 0, 0)) {
         ((void (*)(void *, s32, s32))func_000CE7E4)(w, 0x22, 0);
@@ -1168,7 +1173,7 @@ void PafXmAppear::Method_00109DAC() {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00109DAC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_109B80::Draw2(s32) {
     float one = 1.0f;
     this->f1538 = 6;
@@ -1182,15 +1187,15 @@ void Obj_109B80::Draw2(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
-        vec4 v(277.0f, 0.0f, 0.0f, one);
+        vec4 v(FW_VERSION >= 150 ? 287.0f : 277.0f, 0.0f, 0.0f, one);
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
     Prim_109B80 *p0 = &this->sF0;
-    func_00069170((s32)p0, 0xE, 2);
+    ((paf::PhSPrim *)p0)->SetStyle(0xE, 2);
     Prim_109B80 *p1 = &this->s680;
-    func_00069170((s32)p1, 0xE, 2);
-    this->sF0.v20 = vec4(338.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    ((paf::PhSPrim *)p1)->SetStyle(0xE, 2);
+    this->sF0.v20 = vec4(FW_VERSION >= 150 ? 337.0f : 338.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
     vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
     p1->flags4 |= 0x10000;
@@ -1219,7 +1224,7 @@ void Obj_109B80::Draw3(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
-        vec4 v(297.0f, 0.0f, 0.0f, one);
+        vec4 v(FW_VERSION >= 150 ? 302.0f : 297.0f, 0.0f, 0.0f, one);
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
@@ -1283,7 +1288,9 @@ void Obj_108C54::Draw3(s32) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A3C8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A514);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A95C);

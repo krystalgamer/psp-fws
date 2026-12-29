@@ -1139,12 +1139,12 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F07C);
 struct Surf_11F0FC { static void Method(PafList<int> *self, int *key); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Surf_11F0FC::Method(PafList<int> *self, int *key) {
     PafListIter<int> it(self->head->next);
     while (it != PafListIter<int>(self->head)) {
         if (*it == *key) {
-            it = func_0011F188(self, PafListIter<int>(it));
+            it = ((PafListIter<int>(*)(PafList<int> *, PafListIter<int>))func_0011F188)(self, PafListIter<int>(it));
         } else {
             it++;
         }
@@ -1152,7 +1152,7 @@ void Surf_11F0FC::Method(PafList<int> *self, int *key) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F0FC);
 #endif
 

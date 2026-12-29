@@ -1345,7 +1345,7 @@ extern "C" void func_00103960(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
 extern "C" void func_00103984(char *p, s32 id, bool v);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00103984(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
     else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
@@ -1372,7 +1372,7 @@ void func_001039D4(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" void func_00103A18(s32 arg0, s32 arg1, float arg2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00103A18(s32 arg0, s32 arg1, float arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         ((void(*)(s32,s32,float))func_00069280)(arg0 + 0x20, arg1, arg2);
@@ -1505,7 +1505,7 @@ extern "C" void func_00103CE8(struct PafAppearPrim20 *arg0, M2C_UNK arg1) {
 extern "C" void func_00103D0C(char *p, s32 id, bool v);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00103D0C(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
     else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
@@ -1532,7 +1532,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D5C);
 extern "C" void func_00103DA0(s32 arg0, s32 arg1, float arg2);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00103DA0(s32 arg0, s32 arg1, float arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         ((void(*)(s32,s32,float))func_00069280)(arg0 + 0x20, arg1, arg2);
@@ -1739,7 +1739,7 @@ struct Cls104560 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, bool arg3) {
     char *p;
     switch (arg1) {

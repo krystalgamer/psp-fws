@@ -1,12 +1,15 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* cflags[152]: -O2 */
+/* cflags[151]: -O2 */
+/* cflags[150]: -O2 */
 /* cflags[100]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
 void func_0006598C(struct Unk_func_0006598C_0 *arg0) {
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -33,7 +36,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0006599C);
 #endif
 
 void func_000659DC(struct Unk_func_000659DC_0 *arg0) {
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -59,13 +62,13 @@ extern "C" void func_000659EC(S_000659EC *t) {
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_000659EC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007ECC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007EDAC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00065D04(s32, s32);
 extern "C" void func_00065DC8(s32, s32);
 
@@ -148,12 +151,6 @@ void Vec_7D900::Resize(s32 new_size) {
         this->size = new_size;
     }
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D810);
-
-INCLUDE_ASM("nonmatchings/pafmini_06598C", func_0007D900);
 #endif
 
 #if FW_VERSION == 282
