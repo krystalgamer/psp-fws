@@ -212,7 +212,7 @@ public:
     Str_00000480 *data;
     s32 count;
     s32 capacity;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     Arr_00006CF4(const VAlloc &a = VAlloc());
     /* iterator (a class with a user copy ctor: kept in memory) */
     class Iter {
@@ -542,7 +542,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
 class Class_0000E6C0_2 {
 public:
@@ -911,7 +911,7 @@ extern char D_0000E3B0[];
 extern char D_0000E3C8[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern Class_0000E6C0 D_0000E8CC;
 #else
 extern M2C_UNK D_0000E8CC;

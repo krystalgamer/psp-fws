@@ -1,11 +1,12 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
 /* the page manager object (a second "topmenu_plugin" literal starts its rodata) */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_0000E6C0_2::Class_0000E6C0_2(int n)
     : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
     arr.Reserve(n);
@@ -23,7 +24,11 @@ void Class_0000E6C0_2::Init(paf::View *view) {
         unk14 = (NcpSysIface *) unkC->GetInterface(1);
     }
     unk1C = 0;
+#if FW_VERSION == 103
+    unk18 = unk4->res54;
+#else
     unk18 = unk4->resource;
+#endif
     unk1C = 0;
     arr.Clear();
 }
@@ -108,6 +113,7 @@ s32 Class_0000E6C0_2::PopPage() {
 }
 
 // symbol: func_00004FCC
+#if FW_VERSION == 100
 s32 Class_0000E6C0_2::ReplacePage(const char *page) {
     Arr_00006CF4 *a = &arr;
     s32 root;
@@ -143,6 +149,9 @@ s32 Class_0000E6C0_2::ReplacePage(const char *page) {
     }
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/netplay_client_plugin_d", func_00004FCC);
+#endif
 
 // symbol: func_00005110
 void Class_0000E6C0_2::Dump() {
@@ -162,8 +171,10 @@ void Class_0000E6C0_2::Dump() {
     sce_paf_private_printf("----- dump ----------------------A--\n");
 }
 
+#if FW_VERSION == 100
 /* two zero words end this object's rodata */
 __asm__(".section .rodata\n.space 8\n.previous");
+#endif
 
 Arr_00006CF4::Arr_00006CF4(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }
