@@ -7279,7 +7279,7 @@ s32 func_00009918(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
 SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s32 blocks, void *opt) {
     SceSysmemPartitionInfo pinfo;
     SceSysmemUidCB *uid;
@@ -7377,7 +7377,7 @@ SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s3
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateFpl);
 #endif
 
