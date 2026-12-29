@@ -356,7 +356,9 @@ struct RbTree_2C718 {
     void * Fn_0002C718(void *kv_, bool *inserted);
 };
 
-extern "C" void func_0002CB40(void *, void *);
+struct RbTree_0002CB40;
+struct RbNode_0002CB40;
+extern "C" void func_0002CB40(RbTree_0002CB40 *, RbNode_0002CB40 *);
 #endif
 
 #if FW_VERSION < 200
@@ -370,7 +372,7 @@ void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
     while (n != 0) {
         parent = n;
         if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
-            func_0002CB40(this, n);
+            func_0002CB40((RbTree_0002CB40 *) this, (RbNode_0002CB40 *) n);
         }
         if (less(kv.key, n->kv.key)) {
             n = n->left;
@@ -398,7 +400,7 @@ void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
         parent->right = n;
     }
     this->count++;
-    func_0002CB40(this, n);
+    func_0002CB40((RbTree_0002CB40 *) this, (RbNode_0002CB40 *) n);
     if (inserted != 0) {
         *inserted = true;
     }
@@ -529,7 +531,125 @@ extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C95C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RbNode_0002CB40 {
+    RbNode_0002CB40 *parent;
+    RbNode_0002CB40 *left;
+    RbNode_0002CB40 *right;
+    u8 pad[0x8];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_0002CB40 {
+    RbNode_0002CB40 *root;
+};
+
+extern "C" void func_0002CB40(RbTree_0002CB40 *tree, RbNode_0002CB40 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNode_0002CB40 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_0002CB40 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_0002CB40 *g = x->parent->parent;
+            RbNode_0002CB40 *p = x->parent;
+            RbNode_0002CB40 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNode_0002CB40 *g = x->parent->parent;
+            RbNode_0002CB40 *p = x->parent;
+            RbNode_0002CB40 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_0002CB40 *g = x->parent->parent;
+            RbNode_0002CB40 *p = x->parent;
+            RbNode_0002CB40 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNode_0002CB40 *g = x->parent->parent;
+            RbNode_0002CB40 *p = x->parent;
+            RbNode_0002CB40 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CB40);
 #endif
 

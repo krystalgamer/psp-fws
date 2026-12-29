@@ -89,3 +89,4 @@ memcpy = 0x00002280; // type:func rom:0x2300
 memset = 0x000022B4; // type:func rom:0x2334
 func_00001ED8 = 0x0000234C; // type:func rom:0x23CC
 // shared names (tools/add_version.py) end
+func_00001E74 = 0x000022E0; // type:func

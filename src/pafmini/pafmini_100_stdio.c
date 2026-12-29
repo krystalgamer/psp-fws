@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 -fno-if-conversion -fno-if-conversion2 */
+/* cflags[100]: -O2 */
 /* compiler[100]: 1.3.1 */
 /* lang: c++ */
 #define PAF_STDIO_IMPL

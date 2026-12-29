@@ -8,7 +8,7 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner) {
     SceWlanQEnt *start = sc->poolNext;
     SceWlanQEnt *ret = NULL;
@@ -1019,7 +1019,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00000F1C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/wlan", D_00013A14);
+INCLUDE_RODATA("nonmatchings/wlan", D_00018CC8);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

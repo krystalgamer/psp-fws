@@ -125,3 +125,5 @@ g_vplMaxUsed = 0x00006724; // rom:0x67A4
 g_semaId = 0x0000674C;
 g_initialized = 0x00006730;
 g_openMode = 0x00006750;
+regCatRelease = 0x00003260; // type:func
+func_00002B18 = 0x00002A64; // type:func

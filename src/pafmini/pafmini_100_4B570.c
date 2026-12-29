@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
-/* cflags: -Os -ffunction-sections -fno-merge-constants -fno-if-conversion */
+/* cflags: -Os -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"

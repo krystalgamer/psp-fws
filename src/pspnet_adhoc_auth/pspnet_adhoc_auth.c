@@ -277,7 +277,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_start);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int _sce_pspnet_adhoc_prp_stop(void)
 {
 	int ret = 0;
@@ -326,7 +326,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_stop);
 #endif
 
@@ -796,8 +796,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002520);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002700);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 352
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
 {
 	struct mbuf *m;
@@ -827,9 +826,10 @@ struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
 	m->m_pkthdr.len = m->m_len;
 	return m;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000268C);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000268C);
 #endif
 
 #if FW_VERSION >= 102

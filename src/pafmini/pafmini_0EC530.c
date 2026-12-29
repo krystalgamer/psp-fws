@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags: -O2 -fno-if-conversion */
+/* cflags: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 

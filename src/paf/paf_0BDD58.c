@@ -909,19 +909,28 @@ skip:
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
 struct Kf { float v; };
+#if FW_VERSION == 100
 extern "C" const Kf D_0012D640 = {1.0f};
+#endif
 struct ObjC2B64;
 extern "C" void func_000C2B64(ObjC2B64 *);
 extern char D_001990A8[];
 extern "C" void func_00069820(void *, void *);
+#if FW_VERSION >= 150
+extern "C" void PhSPrim_C2(void *, void *);
+#endif
 extern "C" void func_000C2410(O000C2410 *o, void *r);
 
 extern "C" void func_000C2410(O000C2410 *o, void *r) {
+#if FW_VERSION == 100
     func_00069820(o, r);
+#else
+    PhSPrim_C2(o, r);
+#endif
     o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
@@ -938,9 +947,15 @@ extern "C" void func_000C2410(O000C2410 *o, void *r) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
+#if FW_VERSION == 100
         o->r[2][i].c = D_0012D640.v;
         o->r[1][i].c = D_0012D640.v;
         o->r[0][i].c = D_0012D640.v;
+#else
+        o->r[2][i].c = 1.0f;
+        o->r[1][i].c = 1.0f;
+        o->r[0][i].c = 1.0f;
+#endif
     }
     func_000C2B64((ObjC2B64 *)o);
 }
@@ -948,16 +963,22 @@ extern "C" void func_000C2410(O000C2410 *o, void *r) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
+#if FW_VERSION == 100
 extern "C" const Kf D_0012D644 = {1.0f};
+#endif
 extern "C" void func_000C2B64(ObjC2B64 *);
 extern char D_001990A8[];
 extern "C" void func_000C24C8(O000C24C8 *o, void *r);
 
 extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
+#if FW_VERSION == 100
     func_00069820(o, r);
+#else
+    PhSPrim_C2(o, r);
+#endif
     o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
@@ -974,9 +995,15 @@ extern "C" void func_000C24C8(O000C24C8 *o, void *r) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
+#if FW_VERSION == 100
         o->r[2][i].c = D_0012D644.v;
         o->r[1][i].c = D_0012D644.v;
         o->r[0][i].c = D_0012D644.v;
+#else
+        o->r[2][i].c = 1.0f;
+        o->r[1][i].c = 1.0f;
+        o->r[0][i].c = 1.0f;
+#endif
     }
     func_000C2B64((ObjC2B64 *)o);
 }
@@ -1018,11 +1045,18 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2580);
 extern "C" s32 func_000C25D8(s32 *o, s32 k, s32 *out);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" s32 PhSPrim_GetStyle(s32, s32, s32);
+#endif
 s32 func_000C25D8(s32 *o, s32 k, s32 *out) {
     s32 r = 0;
     if (k == 0x19) *out = o[0x68 / 4];
+#if FW_VERSION == 100
     else r = func_000693F8((s32)o, k, (s32)out);
+#else
+    else r = PhSPrim_GetStyle((s32)o, k, (s32)out);
+#endif
     return r;
 }
 #else
@@ -1194,26 +1228,54 @@ struct Obj_C2990 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+vec4 operator*(const vec4 &, const vec4 &);
+vec4 &operator*=(vec4 &, float);
+#endif
 s32 Obj_C2990::Proc(void *arg1, void *arg2) {
     if (this->visible == 0) {
+#if FW_VERSION >= 150
+skip:
+        if (((paf::PhWidget *)arg1)->unk204 & 7) {
+            this->f04 |= 0x205C000;
+        }
+#endif
         return 1;
     }
+#if FW_VERSION == 100
     vec4 col = func_000BF5DC(arg2, &this->col);
+#else
+    vec4 col;
+    col = *(const vec4 *)arg2 * this->col;
+#endif
     col.w = col.w * this->alpha;
     if (col.w < 0.03f) {
+#if FW_VERSION == 100
         return 1;
+#else
+        goto skip;
+#endif
     }
     u16 mode = this->render->f8;
     if (mode == 3 || mode == 9) {
+#if FW_VERSION == 100
         func_000BF7E4(&col, col.w);
+#else
+        col *= col.w;
+#endif
     }
     u32 rgba = (s32) (col.x * 255.0f);
     rgba |= (s32) (col.y * 255.0f) << 8;
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
+#if FW_VERSION == 100
     func_0011C16C(rgba);
     this->render->SetupTexture(this->f64, this->f50);
+#else
+    sceGuColor(rgba);
+    this->render->SetupTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)this->f64, *(const vec4 *)this->f50);
+#endif
     sceGumPushMatrix();
     this->v2C(arg1);
     sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx0);
@@ -1239,7 +1301,7 @@ struct ObjC2B64 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C2B64(ObjC2B64 *obj) {
     u32 flags = obj->flags;
     if (flags & 1) {
