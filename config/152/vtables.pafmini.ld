@@ -799,3 +799,5 @@ _ZN10psjsstringC1Ei = func_00031524;
 _ZN14Class_000FEFB0C1ERK11PSJSContextiht = func_0002C774;
 func_000706E4 = _ZN9Obj_706E46MethodEi;
 func_000708DC = _ZN10Info_708DC6MethodEi;
+func_00077DD0 = _ZN13Obj_77DD0_1507Attach1EPN3paf8PhWidgetE;
+func_00077E5C = _ZN13Obj_77DD0_1507Attach2EPN3paf8PhWidgetE;

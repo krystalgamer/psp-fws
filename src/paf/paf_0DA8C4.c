@@ -1550,9 +1550,122 @@ s32 func_0008469C(struct PafMenuListObj *arg0) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDEDC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct W_DDFC8_150 {
+    void **vt;
+    u8 pad[0x340];
+    s32 unk344;
+};
+struct Obj_DDFC8_150 : public paf::PhWidget {
+    s32 unk330;
+    void *unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x20];
+    u16 unk37C;
+    u8 unk37E;
+    u8 unk37F;
+    u8 unk380;
+    u8 unk381;
+    u8 unk382;
+    u8 pad383[0x45];
+    W_DDFC8_150 *unk3C8;
+    u8 pad3CC[0x10];
+    W_DDFC8_150 *unk3DC[6];
+    W_DDFC8_150 *unk3F4;
+
+    s32 Method(s32 mode);
+};
+
+struct Info_DDFC8_150 { s32 Method(s32 mode); };
+s32 Obj_DDFC8_150::Method(s32 mode) {
+    if (this->unk330 == 0) return -1;
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    switch (mode) {
+    case 1: {
+        if (this->unk35C != 0) return -1;
+        this->unk35C = 1;
+        DoCallBack(0x80000, &ev);
+        this->unk334 = 0;
+        W_DDFC8_150 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
+        return ((s32 (*)(W_DDFC8_150 *, s32, s32)) w->vt[0xB8 / 4])(w, 0, 0);
+    }
+    case 0: {
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        { s32 t = this->unk3DC[0]->unk344; this->unk37C = t; }
+        { s32 t = this->unk3DC[1]->unk344; this->unk37E = t; }
+        { s32 t = this->unk3DC[2]->unk344; this->unk37F = t; }
+        { s32 t = this->unk3DC[3]->unk344; this->unk380 = t; }
+        { s32 t = this->unk3DC[4]->unk344; this->unk381 = t; }
+        { s32 t = this->unk3DC[5]->unk344; this->unk382 = t; }
+        if (this->unk358 == 2) {
+            if (this->unk380 == 12) this->unk380 = 0;
+            if (this->unk3F4->unk344 == 0) this->unk380 += 12;
+        }
+        DoCallBack(0x80001, &ev);
+        break;
+    }
+    case -1: {
+        if (this->unk35C == 0) return -1;
+        this->unk35C = 0;
+        DoCallBack(0x80002, &ev);
+        break;
+    }
+    default:
+        return -1;
+    }
+    W_DDFC8_150 *w = this->unk3DC[this->unk338[(s32) this->unk334]];
+    ((void (*)(W_DDFC8_150 *, s32)) w->vt[0xBC / 4])(w, 1);
+    if (this->unk3C8 != 0) {
+        return ((s32 (*)(W_DDFC8_150 *, s32, s32)) this->unk3C8->vt[0xB8 / 4])(this->unk3C8, 0, 0);
+    }
+    return 0;
+}
+
+struct Spin_DE1C0_150 {
+    u8 pad[0x344];
+    s32 unk344;
+};
+struct Obj_DE1C0_150 {
+    u8 pad0[0x330];
+    s32 unk330;
+    s32 unk334;
+    s32 unk338[8];
+    s32 unk358;
+    s32 unk35C;
+    u8 pad360[0x80];
+    Spin_DE1C0_150 *unk3DC;
+    Spin_DE1C0_150 *unk3E0;
+    paf::PhSpin *unk3E4;
+    paf::PhSpin *unk3E8;
+};
+
+extern "C" s32 func_000DD220(void *, s32, s32);
+struct Info_DE1C0_150 { s32 Method(s32 arg1); };
+s32 Info_DE1C0_150::Method(s32 arg1) {
+    Obj_DE1C0_150 *self = (Obj_DE1C0_150 *) ((s32)this);
+    if (self->unk330 == 0) return -1;
+    if (self->unk35C == 0) return 0;
+    if ((u32) self->unk338[self->unk334] < 2) {
+        s32 m = func_000DD220(self, self->unk3DC->unk344, self->unk3E0->unk344);
+        self->unk3E4->SetMaxSelected(m);
+    }
+    if (self->unk358 == 2 && self->unk338[self->unk334] == 3) {
+        if (arg1 == 0) {
+            self->unk3E8->ChangeSelected(0xC, 1);
+        } else if (arg1 == 0xD) {
+            self->unk3E8->ChangeSelected(1, -1);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDFC8);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE1C0);
+#endif
 
 void func_000DE2B0(s32 arg0, s32 arg1, s32 arg2) {
     func_000DDFC8(arg2, 1);
