@@ -1868,7 +1868,55 @@ s32 sceKernelCheckCallback(void) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCheckCallback);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00001FC4(s32 intr) {
+    SceThread *thread = g_threadmanInfo.currentThread;
+    SceThreadCbObj *cur;
+    SceThreadCbObj *next;
+    SceThreadCbObj *head;
+    s32 called = 0;
+    s32 woke = 0;
+
+    thread->unk58 = 0;
+    head = (SceThreadCbObj *)&thread->callbacks;
+    for (cur = head->next; cur != head; cur = next) {
+        SceSysmemUidCB *uidCb = (SceSysmemUidCB *)((u32)cur - ((u32)g_threadmanInfo.uidCallbackType->size * 4));
+        s32 count = cur->notifyCount;
+        if (count != 0 && cur->unk10 == 0) {
+            s32 arg = cur->notifyArg;
+            s32 ret;
+            cur->notifyCount = 0;
+            cur->unkC++;
+            called++;
+            thread->unk5C = uidCb;
+            cur->notifyArg = 0;
+            ret = func_00000BD8(cur->unk20, cur->callback, count, arg, cur->common, 0, cur->gp);
+            if (ret != 0) {
+                cur->unk10 = 1;
+            }
+            thread->unk5C = NULL;
+            cur->unkC--;
+            next = cur->next;
+            if (cur->unk10 != 0 && cur->unkC == 0) {
+                next->prev = cur->prev;
+                cur->prev->next = next;
+                cur->prev = cur;
+                cur->next = cur;
+                woke += func_000003F0(uidCb, 0);
+            }
+        } else {
+            next = cur->next;
+        }
+    }
+    if (woke != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, intr);
+    }
+    return called;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00001FC4);
 #endif
 
@@ -2996,7 +3044,7 @@ s32 sceKernelSuspendThread(SceUID thid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendThread);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceKernelResumeThread(SceUID thid) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -4279,7 +4327,7 @@ s32 sceKernelDeleteEventFlag(SceUID evid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteEventFlag);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceKernelSetEventFlag(SceUID evid, u32 bits)
 {
     SceSysmemUidCB *uid;
@@ -6514,7 +6562,7 @@ s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00008878(SceSysmemUidCB *cb) {
     SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
     SceMsgPipe *mp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
@@ -6557,7 +6605,7 @@ s32 func_00008878(SceSysmemUidCB *cb) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00008878);
 #endif
 
