@@ -9221,7 +9221,30 @@ extern "C" s32 func_0004B570(char *p, u32 n) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B570);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct TextEdit_4B5D0_150 {
+    u8 pad0[0x38];
+    u32 lim;
+    u8 pad3C[0x15C - 0x3C];
+    u32 cur;
+    u8 pad160[0x188 - 0x160];
+    u32 flags;
+    s32 MoveRight(u32 n);
+};
+s32 TextEdit_4B5D0_150::MoveRight(u32 n) {
+    if (flags & 0x20) return -2;
+    if (n == 0) return 0;
+    u32 c = cur;
+    u32 l = lim;
+    if (l < c + n) n = l - c;
+    cur = c + n;
+    ((void (*)(TextEdit_4B5D0_150 *))func_0004C5FC)(this);
+    D_0010FA54 = 0;
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B5D0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

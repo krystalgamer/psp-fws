@@ -846,3 +846,4 @@ func_0004E470 = _ZN18ClipHost_4E470_1506MethodEii;
 _ZN13Obj_4E50C_1506CreateEPviiiiii = func_000648F8;
 func_0004E50C = _ZN18SurfHost_4E50C_1506MethodEiiii;
 func_00050DE8 = _ZN13Mgr_50DE8_1508ShutdownEv;
+func_0004B5D0 = _ZN18TextEdit_4B5D0_1509MoveRightEj;
