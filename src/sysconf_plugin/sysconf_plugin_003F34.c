@@ -298,17 +298,18 @@ void func_000035A4(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00003624(paf::PhWidget *w)
 {
     D_00014F58 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_00014F58->Redraw(D_00012FBC);
     func_000164D4(D_00014F58);
-}
+#else
+    func_000164D4(D_00014F58);
+    D_00014F58->Redraw(D_00012FBC);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003624);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -597,17 +598,18 @@ void func_0000413C(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00004B64(paf::PhWidget *w)
 {
     D_0001F3F4 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_0001F3F4->Redraw(D_0001F3FC);
     func_000164D4(D_0001F3F4);
-}
+#else
+    func_000164D4(D_0001F3F4);
+    D_0001F3F4->Redraw(D_0001F3FC);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004B64);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1098,12 +1100,23 @@ void func_000052C0(void)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && (e->unk8 & 0xFF) == 0x1A) {
         D_0001F31C.unk8->PlaySound(D_0001B3C0);
+#if FW_VERSION >= 102
+        if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+            D_0001F31C.unk10->unk4();
+        }
+#if FW_VERSION == 103
+        func_0000F4A4(false);
+#else
+        vsh::Infobar_Close(false);
+#endif
+#else
         vsh::Infobar_Close();
+#endif
         vsh::ShowButtonNavigation_Enter(false);
         func_000176EC(&D_0001F31C);
         if (D_00014F1C != 0) {
@@ -1111,10 +1124,6 @@ void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00007228);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1582,17 +1591,18 @@ void func_00006AB8(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000A6B8(paf::PhWidget *w)
 {
     D_0001F57C = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_0001F57C->Redraw(D_0001F584);
     func_000164D4(D_0001F57C);
-}
+#else
+    func_000164D4(D_0001F57C);
+    D_0001F57C->Redraw(D_0001F584);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000A6B8);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1698,12 +1708,23 @@ void func_0000AAA0(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000AAA0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         func_00016F78(paf::WidgetCast<paf::PhClock>(w));
+#if FW_VERSION >= 102
+        if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+            D_0001F31C.unk10->unk4();
+        }
+#if FW_VERSION == 103
+        func_0000F4A4(false);
+#else
+        vsh::Infobar_Close(false);
+#endif
+#else
         vsh::Infobar_Close();
+#endif
         vsh::ShowButtonNavigation_Enter(false);
         func_000176EC(&D_0001F31C);
         if (D_00014F1C != 0) {
@@ -1711,10 +1732,6 @@ void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000731C);
 #endif
 
 #if FW_VERSION < 201
