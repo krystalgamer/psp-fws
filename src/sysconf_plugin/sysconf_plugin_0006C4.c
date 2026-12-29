@@ -70,11 +70,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010958);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010974);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000770);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00000770(void)
 {
     struct RegParam param;
@@ -101,6 +97,12 @@ s32 func_00000770(void)
     for (i = 0; D_00012714[i] != 0; i++) {
         sceIoRemove(D_00012714[i]);
     }
+#if FW_VERSION >= 103
+    err = vshIoDevctl("flashfat1:", 0x5802, 0, 0, 0, 0);
+    if (err != 0) {
+        return err;
+    }
+#endif
     return 0;
 }
 #endif

@@ -1764,7 +1764,7 @@ void func_0000A750(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     switch ((u8) e->unk8) {
@@ -1779,16 +1779,15 @@ void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     case 7:
         if (D_00015248 != 0) {
             D_0001524C->HideFade(200.0f, true, 0);
+#if FW_VERSION >= 150
+            g_sysconfWidget16678->HideFade(200.0f, true, 0);
+#endif
         }
         D_00015248 = false;
         D_00015244 = 0;
         break;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000F450);
 #endif
 
 #if FW_VERSION == 100
