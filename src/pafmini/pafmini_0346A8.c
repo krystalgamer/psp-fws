@@ -2786,7 +2786,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication11CancelEventEP
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern char D_000E1790[];
+extern "C" void func_0006196C(void *, const void *, u32);
+extern "C" void func_00058298(const u8 *ev, u32 a1) {
+    if (*(const u16 *)(ev + 4) == 0x11) {
+        paf::PhEvent e(0x83, 0x100000, 0, 0, 0, 0, 0);
+        if ((u32)(ev[8] - 1) < 4) {
+            func_0006196C(&D_000E1790, &e, a1);
+        }
+    }
+    func_0006196C(&D_000E1790, ev, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058298);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2805,7 +2819,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EFA4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0005D198(void);
+extern "C" void func_0005839C(void) {
+    func_0005D198();
+    for (SceneIter_3F07C it = D_000E1774.begin(); !(it == D_000E1774.end()); it++) {
+        func_000F865C(2);
+        func_000F7A30();
+        func_00066E74((Unk_vt_func_00066E74_arg0 **)(*it));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005839C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2867,14 +2893,21 @@ struct Hook_3F07C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern s32 D_000FCAE8;
 extern "C" void func_0003F07C(s32) {
     if (D_0010F2E8 == 0) {
         return;
     }
+#if FW_VERSION == 100
     if (D_0010ED2C & 0x1000) {
         return;
     }
+#else
+    if ((D_0010ED2C & 0x1000) && D_000FCAE8 == 0) {
+        return;
+    }
+#endif
     if (D_0010ED2C & 0x10) {
         ((void (*)(void))sceGuInit)();
         func_000F7738(D_0010F2F8, 6, 6, 12, 4);
@@ -2947,11 +2980,31 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F07C);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" void func_00056B48(void) {
+    func_00069C78(D_000E1784);
+    ((void (*)(SceneVec_3F07C *))func_0003F944)(&D_000E1774);
+    ((void (*)(SceneVec_3F07C *, SceneIter_3F07C, SceneIter_3F07C, SceneIter_3F07C))func_0003F998)(
+        &D_000E1774,
+        D_000E1774.begin(),
+        D_000E1764.begin(),
+        D_000E1764.end());
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056B48);
+#endif
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058744_v150);
+extern "C" void func_00058744_v150(void) {
+    func_00069C78(D_000E1784);
+    ((void (*)(SceneVec_3F07C *))func_0003F944)(&D_000E1774);
+    ((void (*)(SceneVec_3F07C *, SceneIter_3F07C, SceneIter_3F07C, SceneIter_3F07C))func_0003F998)(
+        &D_000E1774,
+        D_000E1774.begin(),
+        D_000E1764.begin(),
+        D_000E1764.end());
+}
 #endif
 
 #if FW_VERSION == 282
@@ -2967,6 +3020,13 @@ extern "C" void func_0003F408(void);
 extern "C" void func_0003F408(void) {
     O3F408 *o;
     sceDisplayWaitVblankStart();
+    o = (O3F408 *) D_000E17B4;
+    if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0003F408(void) {
+    O3F408 *o;
+    if ((D_0010ED2C & 2) != 0) return;
     o = (O3F408 *) D_000E17B4;
     if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
 }
@@ -13174,7 +13234,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D4500);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F80);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE);

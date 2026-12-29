@@ -340,7 +340,21 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication11CancelEventEPKNS_
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern char D_001A5408[];
+extern "C" void func_00075BD0(void *, const void *, u32);
+extern "C" void func_0006C4B8(const u8 *ev, u32 a1) {
+    if (*(const u16 *)(ev + 4) == 0x11) {
+        paf::PhEvent e(0x83, 0x100000, 0, 0, 0, 0, 0);
+        if ((u32)(ev[8] - 1) < 4) {
+            func_00075BD0(&D_001A5408, &e, a1);
+        }
+    }
+    func_00075BD0(&D_001A5408, ev, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C4B8);
+#endif
 #endif
 
 #if FW_VERSION < 200
@@ -361,7 +375,19 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36A0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000713BC(void);
+extern "C" void func_0006C5BC(void) {
+    func_000713BC();
+    for (SceneIter_C3778 it = D_001A53EC.begin(); !(it == D_001A53EC.end()); it++) {
+        ((void (*)(s32))func_0011E438)(2);
+        ((void (*)(void))func_0011D80C)();
+        func_000EEDD0((Unk_vt_func_000EEDD0_arg0 **)(*it));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C5BC);
+#endif
 #endif
 
 #if FW_VERSION < 200
@@ -400,18 +426,28 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36F0);
 #if FW_VERSION < 200
 extern "C" {
 void sceGuDrawBuffer(s32, void *, s32);
+#if FW_VERSION == 100
 void func_0011C074(s32, s32);
 void func_0011BECC(s32, s32, s32, s32);
 void func_0011BF60(u32, s32);
+void func_0011C6E4(s32, s32);
+void func_0011C708(s32, s32);
+void func_0011C784(s32, s32);
+#else
+extern s32 D_00126A0C;
+void func_00109444(s32, s32);
+void func_00109274(s32, s32, s32, s32);
+void func_0010931C(u32, s32);
+void func_00109C08(s32, s32);
+void func_00109C40(s32, s32);
+void func_00109CD4(s32, s32);
+#endif
 void sceGuClearDepth(u32);
 void sceGuClearStencil(u32);
 void sceGuClearColor(u32);
 void sceGuClear(s32);
 void sceGuDisable(s32);
 void sceGuShadeModel(s32);
-void func_0011C6E4(s32, s32);
-void func_0011C708(s32, s32);
-void func_0011C784(s32, s32);
 void sceGuTexMapMode(s32, s32, s32);
 void func_000EEE10(void *);
 }
@@ -423,14 +459,20 @@ struct Hook_C3778 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C3778(void) {
     if (D_0013907C == 0) {
         return;
     }
+#if FW_VERSION == 100
     if (D_0013885C & 0x1000) {
         return;
     }
+#else
+    if ((D_0013885C & 0x1000) && D_00126A0C == 0) {
+        return;
+    }
+#endif
     if (D_0013885C & 0x10) {
         sceGuInit();
         ((void (*)(void *, s32, s32, s32, s32))sceGumSetMatrixStack)(D_0013908C, 6, 6, 12, 4);
@@ -442,9 +484,15 @@ extern "C" void func_000C3778(void) {
         D_0013885C &= ~0x10;
     }
     paf::PhApplication::StartDispList();
+#if FW_VERSION == 100
     func_0011C074(0x710, 0x778);
     func_0011BECC(0x800, 0x800, 480, 272);
     func_0011BF60(50000, 10000);
+#else
+    func_00109444(0x710, 0x778);
+    func_00109274(0x800, 0x800, 480, 272);
+    func_0010931C(50000, 10000);
+#endif
     if ((D_0013885C & 2) == 0) {
         sceGuClearDepth(0);
         sceGuClearStencil(0);
@@ -471,9 +519,15 @@ extern "C" void func_000C3778(void) {
     sceGuDisable(17);
     sceGuShadeModel(1);
     ((void (*)(s32))sceGuEnable)(9);
+#if FW_VERSION == 100
     func_0011C6E4(1, 1);
     func_0011C708(0, 1);
     func_0011C784(1, 1);
+#else
+    func_00109C08(1, 1);
+    func_00109C40(0, 1);
+    func_00109CD4(1, 1);
+#endif
     sceGuTexMapMode(0, 0, 1);
     ((void (*)(s32))sceGuEnable)(4);
     sceGuBlendFunc(0, 2, 3, 0, 0);
@@ -503,7 +557,19 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3778);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0006C964(void) {
+    func_0007DD34(D_001A53FC);
+    ((void (*)(SceneVec_C3778 *))func_000C4040)(&D_001A53EC);
+    ((void (*)(SceneVec_C3778 *, SceneIter_C3778, SceneIter_C3778, SceneIter_C3778))func_000C4094)(
+        &D_001A53EC,
+        D_001A53EC.begin(),
+        D_001A53DC.begin(),
+        D_001A53DC.end());
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C964);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -519,6 +585,13 @@ extern "C" void func_000C3B04(void);
 extern "C" void func_000C3B04(void) {
     O3F408 *o;
     sceDisplayWaitVblankStart();
+    o = (O3F408 *) D_001A542C;
+    if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000C3B04(void) {
+    O3F408 *o;
+    if ((D_0013885C & 2) != 0) return;
     o = (O3F408 *) D_001A542C;
     if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
 }
