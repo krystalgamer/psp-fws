@@ -8522,11 +8522,33 @@ void LFlashBlockBufferWritePage(LFlashDev *dev, s32 page, u8 *data) {
 }
 #endif
 
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+static inline void *lflashAlloc(u32 size) {
+    void *p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, FW_VERSION == 103 ? 0x1CD : 0x1CA);
+    }
+    return p;
+}
+
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8);
+s32 func_000087F8(LFlashDev *dev) {
+#else
+s32 test_open(LFlashDev *dev) {
+#endif
+    dev->cacheLbn = 0xFFFF;
+    dev->cachePbn = 0xFFFF;
+    dev->segments = lflashAlloc(dev->nSegments * sizeof(LFlashSegment));
+    dev->blockBuf = lflashAlloc(dev->blockSize);
+    dev->spareBuf = lflashAlloc(dev->pagesPerBlock * 12);
+    dev->pageBuf = lflashAlloc(dev->pageSize);
+    dev->pageSpareBuf = lflashAlloc(12);
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", test_open);
 #endif
 
@@ -8649,7 +8671,7 @@ void LFlashBlockBufferWritePage(LFlashDev *dev, s32 page, u8 *data) {
 INCLUDE_ASM("nonmatchings/lfatfs", LFlashBlockBufferWritePage);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
 static inline void *lflashAlloc(u32 size) {
     void *p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
     if (p == NULL) {
@@ -8657,9 +8679,7 @@ static inline void *lflashAlloc(u32 size) {
     }
     return p;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 test_open(LFlashDev *dev) {
     dev->cacheLbn = 0xFFFF;
     dev->cachePbn = 0xFFFF;
@@ -9485,13 +9505,16 @@ void func_000089C8(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern char D_0000CC2C[];
 s32 func_00009848(LFlashDev *dev);
 #define LF_DFC_UMOUNT func_00009848
 #define LF_DFC_UMERR  D_0000CC2C
 #else
+#if FW_VERSION == 152
+extern char D_0000DB20[];
+#endif
 #define LF_DFC_UMOUNT LFlashUmount
 #define LF_DFC_UMERR  D_0000DCE0
 #endif
@@ -9500,6 +9523,14 @@ s32 df_close(SceIoIob *iob) {
     LFlashPart *part;
     s32 ret;
 
+#if FW_VERSION == 152
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            Kprintf(D_0000DB20, "df_close");
+            return 0x8001000D;
+        }
+    }
+#endif
     if (iob == NULL) {
         ret = LF_DFC_UMOUNT(dev);
         if (ret < 0) {
@@ -9561,7 +9592,7 @@ s32 df_close(SceIoIob *iob) {
 #undef LF_DFC_UMERR
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_close);
 #endif
 
