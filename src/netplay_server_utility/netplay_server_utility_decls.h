@@ -596,8 +596,22 @@ extern s32 func_00000FD8;
 
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void LinkDiscoverSkip(s32);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 LinkDiscoverSkip(s32);
+s32 sceWlanGetSwitchState(void);
+s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
+s32 func_00001F3C(s32 arg0);
+s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u32 D_00004280;
+extern void *D_00004310;
+extern s32 D_00004314;
+s32 func_0000204C(void);
+void func_00002060(s32 event, s32 err);
+s32 func_000021D4(s32 arg0, s32 arg1);
+s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize);
 #endif
 #if defined(__cplusplus) && FW_VERSION < 201
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
@@ -877,7 +891,7 @@ void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const u16 *t
 #if defined(__cplusplus) && FW_VERSION == 100
 s32 sceVshCommonUtil_7EEFA381(Str_000017D0 *msg, s32 err);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 sce_paf_private_free(void *p);
 #else
 M2C_UNK sce_paf_private_free(s32);

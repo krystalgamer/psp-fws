@@ -21,6 +21,7 @@ func_000036E8 = _ZN4VStr6AssignEPKc;
 func_00003738 = _ZN12Arr_000035144GrowEi;
 func_0000385C = _ZN4VStraSERKS_;
 g_nsu_cb = D_00003CEC + 4;
+D_00003EB8 = D_00004318;
 NsuSetEnterString = _ZN3vsh31SetButtonNavigationString_EnterEPKw;
 NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;
 func_000007E8 = func_000008EC;

@@ -355,11 +355,11 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000AB8);
 #if FW_VERSION == 103
 void func_00000B70(void) {
     D_0000409C = 0;
-    func_000025AC((s32) &D_00004094_v103);
+    func_000025AC((u8 **) &D_00004094_v103);
 }
 #else
 void func_00000B70(void) {
-    func_000025AC((s32) &D_00003D24);
+    func_000025AC((u8 **) &D_00003D24);
 }
 #endif
 
@@ -487,7 +487,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000C90);
 
 void func_00000D4C(void) {
     D_00004174 = 0;
-    func_000025AC((s32) &D_0000416C);
+    func_000025AC((u8 **) &D_0000416C);
 }
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D74);
