@@ -9,9 +9,17 @@
 
 #if FW_VERSION < 152
 s32 func_0000305C(void);
-extern char D_000095E4[];
-extern char D_00009630[];
+#endif
 
+#if FW_VERSION < 201
+extern char D_000095E4[];
+#endif
+
+#if FW_VERSION < 201
+extern char D_00009630[];
+#endif
+
+#if FW_VERSION < 201
 s32 sceUsbActivate(u32 pid) {
     u32 timeout = 1000000;
     u32 oldK1 = shiftK1Noreorder();
@@ -120,9 +128,13 @@ out:
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivate);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbActivateWithCharging);
 
 INCLUDE_ASM("nonmatchings/usb", func_00000090);
