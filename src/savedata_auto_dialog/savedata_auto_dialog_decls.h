@@ -1479,8 +1479,16 @@ struct VWStr {
 #endif
 
 extern s8 D_00010839;
+extern const char D_000101B4[];
+extern const char D_000101C0[];
+extern const char D_000101C8[];
+extern void *D_00010824;
 extern s32 D_0001083C;
+extern s32 D_00010840;
+extern void *D_00010844;
 extern s32 D_00010848;
+extern u8 D_0001084C;
+extern s32 D_00010850;
 extern M2C_UNK D_0001AD94;
 extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_0001ADEC[];  /* "libsavedata.c" */
@@ -1767,7 +1775,19 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 void func_00000A5C(void);
 void func_00000A64(void);
+s32 func_000001B0(void *);
 s32 func_00000AD8(void);
+void func_0000067C(void);
+void func_00000680(void);
+void func_000008FC(void);
+void func_00000A1C(char *buf, s32 len, u32 bytes);
+void func_00000A78(char *buf, s32 len, u32 kb);
+s32 func_00000AF4(void *ctx);
+s32 func_00002290(void);
+s32 func_00002298(void);
+s32 sceUmdCheckMedium(void);
+s32 sceUmdGetDiscInfo(void *info);
+s32 sce_paf_private_snprintf(char *buf, s32 len, const char *fmt, ...);
 u32 func_00000CE4(s32 arg0, SuStateObj *arg1, u32 arg2);
 #if FW_VERSION == 100
 s32 func_00000FCC(const char *dirName, u8 *param, s32 *outNeeded);
@@ -1780,7 +1800,11 @@ void func_0000143C(void *arg0);
 void func_00001470(void *arg0);
 s32 func_000017C8(void);
 s32 func_00001800(SuStateObj *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001870(s32 arg0);
+#else
 s32 func_00001870(void *arg0);
+#endif
 s32 func_0000189C(SdSaveParam *o, u8 *out);
 void func_0000187C(s32 arg0);
 s32 func_00001888(void);
@@ -1792,7 +1816,11 @@ s32 func_00001F34(s32 err);
 s32 func_00002140(u32 err, s32 a);
 void func_00002490(void);
 void func_000024C4(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000024E8(void);
+#else
 u8 func_000024E8(void);
+#endif
 s32 func_000024F4(void);
 void func_000026EC(s32 arg0);
 void func_00002718(void);
