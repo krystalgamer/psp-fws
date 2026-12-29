@@ -1252,7 +1252,7 @@ s32 sceKernelQueryMemoryPartitionInfo(SceUID mpid, SceSysmemPartitionInfo *info)
         return 0x800200D6;
     }
     if (info == NULL) {
-        Kprintf(D_0000AEE4, D_0000AED8, "sceKernelQueryMemoryPartitionInfo", 0x12E);
+        Kprintf(D_0000AEE4, D_0000AED8, "sceKernelQueryMemoryPartitionInfo", FW_VERSION < 150 ? 0x12E : 0x131);
         sceKernelAssert(0, 0);
         return 0x800200D2;
     }
@@ -4779,7 +4779,41 @@ s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelHoldUID);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelReleaseUID);
+#endif
 
+#if FW_VERSION == 150
+s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
+
+    if (head != NULL) {
+        if (head->count1 > 0) {
+            SceSysmemLink *cur = head->hold0.next;
+            while (cur != &head->hold0) {
+                SceSysmemLink *next = cur->next;
+                linkRemove(&((SceSysmemHoldElement *)cur)->hold1);
+                linkRemove(cur);
+                FreeSceUIDHoldElement((SceSysmemHoldElement *)cur);
+                cur = next;
+            }
+        }
+        if (head->count2 > 0) {
+            SceSysmemLink *cur = head->hold1.next;
+            while (cur != &head->hold1) {
+                SceSysmemHoldElement *elem = (SceSysmemHoldElement *)(cur - 1);
+                SceSysmemLink *next = cur->next;
+                linkRemove(&elem->hold1);
+                linkRemove(&elem->hold0);
+                FreeSceUIDHoldElement(elem);
+                cur = next;
+            }
+        }
+        FreeSceUIDHoldHead(head);
+    }
+    return sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/sysmem", func_00007CF4);
 #endif
 
@@ -6094,15 +6128,64 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000092F0);
 INCLUDE_ASM("nonmatchings/sysmem", func_000095C0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION == 150
+s32 sceKernelSysMemCheckCtlBlk(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *cb;
+    s32 errors = 0;
+    u32 i;
+
+    Kprintf("%s:%s()\n", "memtest.c", "sceKernelSysMemCheckCtlBlk");
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        for (cb = part->firstCtlBlk; cb != NULL; cb = cb->next) {
+            for (i = 0; i < 20; i++) {
+                if (i < 18) {
+                    if (cb->segs[i].next != &cb->segs[i + 1]) {
+                        Kprintf("link error %p\n ", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+                if (i == 19 && cb->next != NULL) {
+                    if (cb->segs[i].next != &cb->next->segs[0]) {
+                        Kprintf("link error(to next SmemCB) %p\n", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+                if (cb->segs[i].used && cb->segs[i].size == 0) {
+                    Kprintf("zero size used block found %p\n", &cb->segs[i]);
+                    errors++;
+                }
+                if (cb->segs[i].next != NULL) {
+                    if (cb->segs[i].next->offset != 0 || cb->segs[i].next->size != 0 || cb->segs[i].next->used != 0) {
+                        if (cb->segs[i].offset + cb->segs[i].size != cb->segs[i].next->offset) {
+                            Kprintf("memory segment not continuous (leak?) %p\n", &cb->segs[i]);
+                            errors++;
+                        }
+                    }
+                }
+                if (cb->segs[i].next != NULL && cb->segs[i].next->next != NULL && cb->segs[i].next->next->next == NULL) {
+                    if (cb->segs[i].size != 0 || cb->segs[i].next->size != 0 || cb->segs[i].next->next->size != 0) {
+                        Kprintf("last 3 segtable use !! %p\n", &cb->segs[i]);
+                        errors++;
+                    }
+                }
+            }
+        }
+    }
+    return errors;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemCheckCtlBlk);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EBD0);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EBEC);
 #endif
+
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EC90);
