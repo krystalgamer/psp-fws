@@ -109,12 +109,17 @@ struct TextFont100 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 TextFont100::GetKern(const float *kern, u16 c1, u16 c2) {
     float scale = this->scale;
     if (kern != NULL && scale > 0.0f) {
+#if FW_VERSION >= 150
+        bool b1 = (c1 < 0x100) || ((u16)(c1 - 0x400) < 0x100);
+        bool b2 = (c2 < 0x100) || ((u16)(c2 - 0x400) < 0x100);
+#else
         bool b1 = (c1 & 0xFF00) == 0;
         bool b2 = (c2 & 0xFF00) == 0;
+#endif
         float val;
         if (b1) {
             val = b2 ? kern[0] : kern[1];
@@ -129,23 +134,23 @@ s32 TextFont100::GetKern(const float *kern, u16 c1, u16 c2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_0007C0CC);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D591C);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" s32 func_000C5BB0(void *, void *, u32, s32, s32 *);
+#else
 extern "C" s32 func_000C5BB0(void *, void *, u32, s32, s32, s32 *);
+#endif
 
 struct WStr_D59E8 {
     u8 *ptr;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000D59E8(void *a0, WStr_D59E8 *str, u32 start, u32 end, TextFont100 *a4, const float *a5) {
     s32 total = 0;
     u16 cur = *(u16 *)(str->ptr + (start << 1));
@@ -154,7 +159,11 @@ extern "C" s32 func_000D59E8(void *a0, WStr_D59E8 *str, u32 start, u32 end, Text
         u32 next_i = i + 1;
         u16 next = *(u16 *)(str->ptr + (next_i << 1));
         s32 w;
+#if FW_VERSION >= 150
+        if (func_000C5BB0(a4, a0, cur, 0, &w) != 0) {
+#else
         if (func_000C5BB0(a4, a0, cur, 0, 0, &w) != 0) {
+#endif
             total += w;
             if (i < end - 1) {
                 total += ((TextFont100 *)a4)->GetKern((const float *)a5, cur, next);
@@ -207,7 +216,7 @@ struct DrawCtx_7C264 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0007C264(void *a0, RCPtr_7C264 *surfPtr_, s32 x, s32 y, const u16 *str, u32 len, Font_7C264 *font, void *kernCtx) {
     RCPtr_7C264 &surfPtr = *surfPtr_;
     Glyph_7C264 g;
@@ -252,10 +261,6 @@ extern "C" s32 func_0007C264(void *a0, RCPtr_7C264 *surfPtr_, s32 x, s32 y, cons
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_0007C264);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5AF8);
 #endif
@@ -266,16 +271,25 @@ extern float D_001A47A4;
 extern float D_001A47A8;
 extern "C" void func_000D5CB0(float f) { f = f * 0.001f; D_001A47A0 = f; D_001A47A8 = f; D_001A47A4 = 1.0f / f; }
 #else
+#if FW_VERSION < 200
+extern float D_001A47A0, D_001A47A4, D_001A47A8;
 #if FW_VERSION == 100
 extern const u32 D_00199A24[1] = {0x3A83126F};
 extern const u32 D_00199A28[1] = {0x3F800000};
-extern float D_001A47A0, D_001A47A4, D_001A47A8;
 extern "C" void func_000D5CB0(float x) {
     x *= (*(const float*)D_00199A24);
     D_001A47A8 = x;
     D_001A47A0 = x;
     D_001A47A4 = (*(const float*)D_00199A28) / x;
 }
+#else
+extern "C" void func_000D5CB0(float x) {
+    x *= 0.001f;
+    D_001A47A8 = x;
+    D_001A47A0 = x;
+    D_001A47A4 = 1.0f / x;
+}
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
 #endif
@@ -455,10 +469,33 @@ extern "C" float func_000D5FD4(Timer_D5FD4 *, float);
 extern "C" void func_000D5F18(void *o, s32 f);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000D5F18(void *o, s32 f) {
+#if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_000D5FD4((Timer_D5FD4 *) o, (*(const float*)D_0012DFC8));
+#else
+    if (__builtin_expect(f != 0, 1)) func_000D5FD4((Timer_D5FD4 *) o, 1.0f);
+#endif
 }
+#if FW_VERSION >= 150
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A84);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A88);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A8C);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A90);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A94);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
 

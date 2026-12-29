@@ -859,11 +859,13 @@ extern const char D_000D2004[];
 extern "C" s32 func_000376A4(s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+extern "C" s32 sce_paf_private_fseek(s32, s32, s32);
+
 void S08_0003EB28::SetPath(int pathArg, int offset) {
     const char **path = (const char **) pathArg;
     const char *name = *path;
-    void *f = sce_paf_private_fopen(name, D_000D2004);
+    void *f = ((void *(*)(const char *, const char *)) sce_paf_private_fopen)(name, D_000D2004);
     fp = f;
     if (f == 0) {
         func_000376A4(5);
@@ -881,7 +883,7 @@ void S08_0003EB28::SetPath(int pathArg, int offset) {
 
 extern "C" void func_0001E788(char *o, const char **path) {
     const char *name = *path;
-    void *fp = sce_paf_private_fopen(name, D_000D2004);
+    void *fp = ((void *(*)(const char *, const char *)) sce_paf_private_fopen)(name, D_000D2004);
     *(void **) (o + 0x20) = fp;
     if (fp == 0) {
         func_000376A4(5);
@@ -918,7 +920,7 @@ extern "C" u32 png_get_IHDR(void *png, void *info, u32 *w, u32 *h, s32 *depth, s
 extern "C" u32 png_get_PLTE(void *png, void *info, void **palette, s32 *num);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E788);

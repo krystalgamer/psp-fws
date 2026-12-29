@@ -1,3 +1,5 @@
+/* compiler[151,152]: 1.6.1 */
+/* cflags[151,152]: -O2 */
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
 /* compiler[152,201,250,260,271,282,300,301,302,303,310,311,330,340,350,351,352]: 1.6.1 */
@@ -6,7 +8,7 @@
 /* library object, the same source as ah/_unpack_df.c */
 /* cflags: -O2 */
 #include "common.h"
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 
 #if FW_VERSION >= 152
 /* upstream: libgcc dp-bit.c (_unpack_df.o), tree: 1.5.1 */

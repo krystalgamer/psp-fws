@@ -1,9 +1,11 @@
+/* compiler[151,152]: 1.6.1 */
+/* cflags[151,152]: -O2 */
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 #define BITS_PER_UNIT 8
 #define ROUND_TOWARDS_ZERO 0
 #define FLOAT_BIT_ORDER_MISMATCH

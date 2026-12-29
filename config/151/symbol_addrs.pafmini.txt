@@ -5745,3 +5745,4 @@ png_gamma_shift = 0x000F9C94; // size:0x20
 png_decompress_msg = 0x000F9CB4; // size:0x20
 D_0010F118 = 0x000FAB88;
 _ZN3paf6ModuleC2EPKcS2_i = 0x0000E570; // type:func
+_ZN14Class_000D8990D2Ev = 0x0007ACB8; // type:func

@@ -1,10 +1,12 @@
+/* compiler[151,152]: 1.6.1 */
+/* cflags[151,152]: -O2 */
 /* compiler[100,150]: 1.5.1 */
 /* cflags[100,150]: -O2 */
 /* library object, the same source as ah/_unpack_df.c */
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 /* upstream: libgcc dp-bit.c (_unpack_df.o), tree: 1.5.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/unpack_df.c"
 # 1 "<built-in>"

@@ -1,7 +1,8 @@
 /* cflags: -O2 */
 /* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
-/* compiler[100,150,151,152]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
+/* compiler[151,152]: 1.6.1 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -21,13 +22,17 @@ extern "C" unsigned short *sce_paf_private_wcschr(const unsigned short *s, unsig
 extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (*a == *b++) {
         if (*a++ == 0) return 0;
@@ -35,12 +40,20 @@ extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned sh
     return a[0] - b[-1];
 }
 
+#if FW_VERSION >= 151
+extern "C" int func_000F7710(const unsigned short *a, const unsigned short *b) {
+#else
 extern "C" int func_0010C52C(const unsigned short *a, const unsigned short *b) {
+#endif
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (func_0014FD1C(*a) == func_0014FD1C(*b++)) {
         if (*a++ == 0) return 0;
@@ -54,9 +67,9 @@ extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsig
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", sce_paf_private_wcscmp);
 
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", func_000F7710);
+
+
 #endif
 
 #if FW_VERSION < 200
@@ -118,13 +131,17 @@ extern "C" unsigned short *func_00150030(unsigned short *d, const unsigned short
 extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && *a == *b++) {
         if (*a++ == 0) return 0;
@@ -132,12 +149,20 @@ extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned s
     return n < 0 ? 0 : a[0] - b[-1];
 }
 
+#if FW_VERSION >= 151
+extern "C" int func_000F799C(const unsigned short *a, const unsigned short *b, int n) {
+#else
 extern "C" int func_0010C7B0(const unsigned short *a, const unsigned short *b, int n) {
+#endif
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && func_0014FD1C(*a) == func_0014FD1C(*b++)) {
         if (*a++ == 0) return 0;
@@ -151,9 +176,9 @@ extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsi
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", sce_paf_private_wcsncmp);
 
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", func_000F799C);
+
+
 #endif
 
 #if FW_VERSION < 200
@@ -190,7 +215,7 @@ extern "C" u16 *func_00150278(const u16 *s, const u16 *set) {
 extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c) {
     const unsigned short *p = s;
     const unsigned short *q;
@@ -210,7 +235,7 @@ extern "C" int func_00150318(const u16 *s, const u16 *set);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", func_0010C948);
+
 #endif
 
 #if FW_VERSION < 200
@@ -304,7 +329,7 @@ extern "C" void func_001504C0(WBuf *o, s32 c) {
 extern "C" s32 func_001512CC(void *, void *, const u16 *, __builtin_va_list);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 sce_paf_private_swprintf(u16 *buf, int n, const u16 *fmt, ...) {
     int s[3];
     __builtin_va_list ap;
@@ -325,9 +350,9 @@ extern "C" void func_00150554(int a, int b, const u16 *fmt, __builtin_va_list ap
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", sce_paf_private_swprintf);
 
-INCLUDE_ASM("nonmatchings/paf_100_wcschr_tail", func_00150554);
+
+
 #endif
 
 #if FW_VERSION < 200

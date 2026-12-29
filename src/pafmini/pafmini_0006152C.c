@@ -46,17 +46,9 @@ paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 Class_000D8990::~Class_000D8990() {
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007A33C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN14Class_000D8990D1Ev);
-
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", _ZN14Class_000D8990D0Ev);
 #endif
 
 #if FW_VERSION < 201

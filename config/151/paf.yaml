@@ -355,7 +355,7 @@ segments:
       - [0x121DA8, .rodata, paf_100_wprnt]
       - [0x121FD4, .rodata, paf_151_gmo_callback]
       - [0x122050, .rodata, paf_151_gmo_model]
-      - [0x1220A4, .rodata, paf_151_gmo_bone]
+      - [0x12205C, .rodata, paf_151_gmo_bone]
       - [0x122108, .rodata, paf_155D20]
       - [0x12212C, .rodata, paf_151_gmo_material]
       - [0x122240, .rodata, paf_151_gmo_motion]

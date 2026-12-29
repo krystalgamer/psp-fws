@@ -545,7 +545,7 @@ func_00103208 = _Z13func_00103208Phi;
 func_000694FC = _ZNK3paf7PhSPrim8GetStyleEiR4vec4;
 func_000D58C4 = _Z13func_000D58C4Pv;
 func_000D5CE4 = _Z13func_000D5CE4f;
-_ZN11TextFont1007GetKernEPKftt = func_0007C0CC;
+func_0007C0CC = _ZN11TextFont1007GetKernEPKftt;
 _ZN14Class_0019D238D2Ev = _ZN3paf6ThreadD2Ev;
 _ZTV14Class_00199A10 = D_00199A10 - 0x8;
 func_0011C7C0 = _ZN14SurfObj_11C7C0C2Eii16ImageMode_11C7C017ImageOrder_11C7C0biPvi;
@@ -1122,3 +1122,4 @@ func_0002D620 = _ZN17PSJSBoolObj_2D5787DelAttrEPK8psjsname;
 
 func_000716C4 = _ZN17IntList_716C4_1506RemoveEPi;
 func_000775A8 = _ZN13Txt_775A8_1506MethodEv;
+
