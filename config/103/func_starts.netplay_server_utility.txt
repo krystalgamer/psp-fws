@@ -10,7 +10,4 @@ func_000015BC = 0x000015BC; // type:func
 func_00001770 = 0x00001A0C; // type:func
 func_000001C4 = 0x000001C4; // type:func
 func_00001B30 = 0x00001BC8; // type:func
-func_00000F08 = 0x00000F08; // type:func
-func_00000F18_h = 0x00000F18; // type:func
-func_00000F28 = 0x00000F28; // type:func
 func_00000000 = 0x00000000; // type:func

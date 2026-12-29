@@ -31,6 +31,7 @@ g_nsu_cb = D_00003CEC + 4;
 NsuSetEnterString = _ZN3vsh31SetButtonNavigationString_EnterEPKw;
 NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;
 g_nsu_state = D_00003CE0 + 0x38;
+D_00003D1C = g_nsu_state + 4;
 D_00003D10 = D_00003CE0 + 0x30;
 D_00003D20 = D_00003CE0 + 0x40;
 g_nsu_abort = D_00003D20 + 8;

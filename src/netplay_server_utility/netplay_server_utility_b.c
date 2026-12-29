@@ -320,17 +320,29 @@ void func_00001360(void) {
 }
 #else
 #if FW_VERSION < 150
-#if FW_VERSION == 102
 void func_000005A4(s32 arg0) {
     vsh::ShowButtonNavigation_Back(0);
+#if FW_VERSION == 102
     g_nsu_state = 7;
+#else
+    g_nsu_state = 8;
+#endif
     Job_Start(0, (M2C_UNK *) func_00000E44, 0, -1, -1, (M2C_UNK *) func_00000E78);
     vsh::Infobar_Close(0);
     D_00003D0C->unk4C = arg0;
-}
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000005A4);
+#if FW_VERSION == 103
+    switch (arg0) {
+    case 1:
+        D_00003D0C->unk1C = 0;
+        break;
+    case 2:
+        D_00003D0C->unk1C = 1;
+        break;
+    case 3: /* empty case: reproduces the original switch tree */
+        break;
+    }
 #endif
+}
 
 void func_00000610(s32 arg0) {
     vsh::ShowButtonNavigation_Enter(0);
@@ -419,7 +431,48 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037E4);
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000381C);
 
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000008D4);
+#else
+void func_000008D4(paf::PhWidget *w) {
+    NsuInfo16 st;
+    s32 ret;
+
+    if (g_nsu_abort == 1) {
+        w->KillTimerCB(2);
+        return;
+    }
+    if (g_nsu_state != 5) {
+        return;
+    }
+    ret = func_00001E08(&st);
+    if (ret != 0) {
+        w->KillTimerCB(2);
+        func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), ret, 0);
+        return;
+    }
+    switch (st.unk0) {
+    case 2:
+        D_00003D1C = (u32) (st.unkC * 100) / (u32) st.unk8;
+        sceVshCommonGui_9F196654(D_00003D20, D_00003D1C);
+        break;
+    case 3:
+        w->KillTimerCB(2);
+        func_00000678(D_000037D0, "page_game_send_complete");
+        break;
+    case 4:
+        g_nsu_state = 6;
+        w->KillTimerCB(2);
+        func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+    case 5:
+        g_nsu_state = 6;
+        w->KillTimerCB(2);
+        func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+    }
+}
+#endif
 
 s32 func_00000A94(void) {
     if (g_nsu_state == 0) {
@@ -493,33 +546,34 @@ void func_00000BC4(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000CBC);
+s32 func_00000CBC(paf::PhWidget *w) {
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    s32 ret;
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C38);
+    ret = func_00001F3C(1);
+    if (g_nsu_abort == 1) {
+        return ret;
+    }
+    if (ret != 0) {
+        func_00000F18(scene, ret, 0);
+        return ret;
+    }
+    ret = func_00001FD8(D_00003D0C->unk40, D_00003D0C->unk44, D_00003D0C->unk48);
+    if (ret != 0) {
+        func_00000F18(scene, ret, 0);
+        return ret;
+    }
+    {
+#if FW_VERSION == 102
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_sending", -1));
 #else
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B58);
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, "msgnetplay_cmn_sending", -1));
 #endif
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B7C);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B94);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BAC);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BD0);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BE8);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C00);
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003CFC);
-#endif
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C18);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C34);
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 4, (void (*)(void)) func_00000740, 4, 0, scene);
+        sceVshCommonGui_9F196654(D_00003D20, D_00003D1C);
+    }
+    return 0;
+}
 
 void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
     if (err == 0) {
@@ -548,23 +602,165 @@ void func_00000E78(void) {
     D_00003D14 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E90);
-
+void func_00000E90(void) {
+    g_nsu_abort = 1;
+    D_00003D10->PageCloseAll();
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000EF8);
+    switch (g_nsu_state) {
+    case 0:
+    case 7:
+    case 8:
+        break;
+    case 1:
+        func_00001F28();
+        func_00000610(2);
+        break;
+    case 3:
+        func_00001FB4();
+        func_00000610(2);
+        break;
+    case 4:
+        func_00001EDC();
+        func_00000610(2);
+        break;
+    case 2:
+    case 5:
+    case 6:
+    default:
+        func_00000610(2);
+        break;
+    }
+#else
+    switch (g_nsu_state) {
+    case 0:
+    case 8:
+    case 9:
+        break;
+    case 1:
+        func_00001F28();
+        func_00000610(2);
+        break;
+    case 3:
+        func_00001F3C(3);
+        func_00000610(2);
+        break;
+    case 4:
+        func_00001FB4();
+        func_00000610(2);
+        break;
+    case 5:
+        func_00001EDC();
+        func_00000610(2);
+        break;
+    case 2:
+    case 6:
+    case 7:
+    default:
+        func_00000610(2);
+        break;
+    }
 #endif
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F08);
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B7C);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B94);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BAC);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BD0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BE8);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C00);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F18_h);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F28);
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003CFC);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F18);
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C18);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D3C);
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C34);
+
+void func_00000F18(paf::PhScene *scene, s32 err, s32 unused) {
+    NsuSetBackString((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    if (D_00003D20 != 0) {
+        D_00003D20->HideDelete();
+        D_00003D20 = 0;
+    }
+#if FW_VERSION == 103
+    D_00003D0C->unk1C = err;
+#endif
+    switch (err) {
+    case (s32) 0x80410B03:
+    case (s32) 0x80410D0C: {
+#if FW_VERSION == 102
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, D_00003B94, -1));
+#else
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003B94, -1));
+#endif
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000818, 7, 1, 0);
+        break;
+    }
+    case (s32) 0x80410C08: {
+#if FW_VERSION == 102
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, D_00003BAC, -1));
+#else
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003BAC, -1));
+#endif
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000818, 7, 1, 0);
+        break;
+    }
+    default: {
+#if FW_VERSION == 102
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, D_00003B7C, -1));
+#else
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003B7C, -1));
+#endif
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000818, 7, 1, 0);
+        break;
+    }
+    }
+}
+
+void func_00000D3C(paf::PhWidget *w) {
+    paf::View *sys;
+
+#if FW_VERSION == 102
+    if (g_nsu_state == 8) {
+#else
+    if (g_nsu_state == 9) {
+#endif
+        g_nsu_state = 0;
+    }
+#if FW_VERSION == 103
+    D_0000409C = 1;
+#endif
+    D_00003D1C = 0;
+    g_nsu_abort = 0;
+    D_00003D20 = 0;
+    if (g_nsu_state == 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = D_00003D10->GetTexture(D_00003BE8);
+        sceVshCommonGui_D4353F96(&tex, scePaf_BB3CBD19(D_00003D10, D_00003C00, -1), 0);
+    }
+    Job_Start(0, (M2C_UNK *) func_00000A94, (s32) w, -1, -1, (M2C_UNK *) func_00000AB8);
+    sys = (paf::View *) paf::View::Find(D_000037C0);
+    NsuSetEnterString((const wchar_t *) vsh::GetString_Enter((Locale) -1));
+    NsuSetBackString((const wchar_t *) scePaf_BB3CBD19(sys, D_000037E4, -1));
+#if FW_VERSION == 102
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, D_00003BD0, -1));
+#else
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003BD0, -1));
+#endif
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 3, 0, 4, 0, scene);
+#if FW_VERSION == 102
+    w->SetInterval(1, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000834, 0);
+#else
+    w->SetInterval(1, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000834, 0);
+#endif
+}
 
 void func_00000F3C(void) {
 
@@ -590,7 +786,38 @@ void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
+void func_00000FC8(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(1);
+#if FW_VERSION == 103
+    g_nsu_state = 3;
+#endif
+    Str_000017D0 msg;
+    u16 name[0x90];
+
+    if (sce_paf_private_strlen((const char *) D_00003D24) == 0) {
+#if FW_VERSION == 102
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000459C.unk4, D_00003C18, -1),
+                                (const wchar_t *) scePaf_BB3CBD19(D_0000459C.unk4, D_00003C34, -1), 0, 0, 0, 0,
+                                0, 0, 0, 0);
+#else
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003C18, -1),
+                                (const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003C34, -1), 0, 0, 0, 0,
+                                0, 0, 0, 0);
+#endif
+    } else {
+        func_000019A0((const char *) D_00003D24, sce_paf_private_strlen((const char *) D_00003D24), name, 0x102);
+#if FW_VERSION == 102
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003CE0, D_00003C18, -1),
+                                (const wchar_t *) name, 0, 0, 0, 0, 0, 0, 0, 0);
+#else
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003C18, -1),
+                                (const wchar_t *) name, 0, 0, 0, 0, 0, 0, 0, 0);
+#endif
+    }
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    sceVshCommonGui_1A6F3382(scene, &msg, 0, (void (*)(void)) func_00000684, 4, 0, scene);
+}
 
 void func_0000116C(void) {
 
@@ -630,7 +857,40 @@ void func_00001360(void) {
 }
 #endif
 #else
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000634);
+void func_00000634(s32 arg0) {
+    vsh::ShowButtonNavigation_Back(0);
+    g_nsu_state = 8;
+    Job_Start(0, (M2C_UNK *) func_00000804, 0, -1, -1, (M2C_UNK *) func_00001054);
+    vsh::Infobar_Close(0);
+    if (g_nsu_mode == 0) {
+        D_00003D0C->unk4C = arg0;
+        switch (arg0) {
+        case 1:
+            D_00003D0C->unk1C = 0;
+            break;
+        case 2:
+            D_00003D0C->unk1C = 1;
+            break;
+        case 3: /* empty case: reproduces the original switch tree */
+            break;
+        }
+    } else {
+        if (D_00003D0C->unk1C != (s32) 0x80110703 && D_00003D0C->unk1C != (s32) 0x80110704 &&
+            D_00003D0C->unk1C != (s32) 0x80110705) {
+            D_00003D0C->unk4C = arg0;
+        }
+        switch (arg0) {
+        case 1:
+            D_00003D0C->unk1C = 0;
+            break;
+        case 2:
+            D_00003D0C->unk1C = 1;
+            break;
+        case 3: /* empty case: reproduces the original switch tree */
+            break;
+        }
+    }
+}
 
 void func_0000072C(s32 arg0) {
     vsh::ShowButtonNavigation_Enter(0);
@@ -701,7 +961,45 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037E4);
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000381C);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000009C4);
+void func_000009C4(paf::PhWidget *w) {
+    NsuInfo16 st;
+    s32 ret;
+
+    if (g_nsu_abort == 1) {
+        w->KillTimerCB(2);
+        return;
+    }
+    if (g_nsu_state != 5) {
+        return;
+    }
+    ret = func_00001E08(&st);
+    if (ret != 0) {
+        w->KillTimerCB(2);
+        func_00001EDC();
+        func_00001104(NSU_WIDGET_CAST(paf::PhScene, w), ret, 0);
+        return;
+    }
+    switch (st.unk0) {
+    case 2:
+        D_00003D1C = (u32) (st.unkC * 100) / (u32) st.unk8;
+        sceVshCommonGui_9F196654(D_00003D20, D_00003D1C);
+        break;
+    case 3:
+        w->KillTimerCB(2);
+        func_00000678(D_000037D0, "page_game_send_complete");
+        break;
+    case 4:
+        g_nsu_state = 6;
+        w->KillTimerCB(2);
+        func_00001104(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+    case 5:
+        g_nsu_state = 6;
+        w->KillTimerCB(2);
+        func_00001104(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+    }
+}
 
 void func_00000B80(paf::PhWidget *w) {
     s32 err = func_0000204C();
@@ -775,7 +1073,57 @@ void func_00000D74(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E6C);
 
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003D30);
+void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    if (err == 0) {
+        g_nsu_state = 5;
+        w->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000009C4, 0);
+    }
+}
+
+s32 func_00000804(void) {
+    paf::Sleep(200);
+    D_00003D10->PageCloseAll();
+    func_00001E4C();
+    return 0;
+}
+
+void func_00001054(void) {
+    g_nsu_state = 9;
+    D_00003D14 = 0;
+}
+
+void func_0000106C(void) {
+    g_nsu_abort = 1;
+    D_00003D10->PageCloseAll();
+    switch (g_nsu_state) {
+    case 0:
+    case 8:
+    case 9:
+        break;
+    case 1:
+        func_000023A8();
+        func_0000072C(2);
+        break;
+    case 3:
+        func_000023BC(3);
+        func_0000072C(2);
+        break;
+    case 4:
+        func_00002468();
+        func_0000072C(2);
+        break;
+    case 5:
+        func_00001EDC();
+        func_0000072C(2);
+        break;
+    case 2:
+    case 6:
+    case 7:
+    default:
+        func_0000072C(2);
+        break;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000041CC);
 
@@ -797,36 +1145,70 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E24);
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E40);
 
-void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
-    if (err == 0) {
-        g_nsu_state = 5;
-        w->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000009C4, 0);
+void func_00001104(paf::PhScene *scene, s32 err, s32 unused) {
+    NsuSetBackString((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    if (D_00003D20 != 0) {
+        D_00003D20->HideDelete();
+        D_00003D20 = 0;
+    }
+    if (err == (s32) 0x8010860D) {
+        err = 0x80110703;
+    } else if (err == (s32) 0x80108609) {
+        err = 0x80110704;
+    } else if (err == (s32) 0x8010860A) {
+        err = 0x80110705;
+    }
+    D_00003D0C->unk1C = err;
+    D_00003D0C->unk4C = err;
+    switch (err) {
+    case (s32) 0x80410B03:
+    case (s32) 0x80410D0C: {
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003D70, -1));
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000908, 7, 1, 0);
+        break;
+    }
+    case (s32) 0x80410C08: {
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003D88, -1));
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000908, 7, 1, 0);
+        break;
+    }
+    case (s32) 0x80410B0E: {
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003DAC, -1));
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000908, 7, 1, 0);
+        break;
+    }
+    default: {
+        NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_000041CC, -1));
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000908, 7, 1, 0);
+        break;
+    }
     }
 }
 
-s32 func_00000804(void) {
-    paf::Sleep(200);
-    D_00003D10->PageCloseAll();
-    func_00001E4C();
-    return 0;
+void func_00000D3C(paf::PhWidget *w) {
+    paf::View *sys;
+
+    if (g_nsu_state == 9) {
+        g_nsu_state = 0;
+    }
+    D_00004174 = 1;
+    D_00003D1C = 0;
+    g_nsu_abort = 0;
+    D_00003D20 = 0;
+    if (g_nsu_state == 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = D_00003D10->GetTexture(D_00003DE8);
+        sceVshCommonGui_D4353F96(&tex, scePaf_BB3CBD19(D_00003D10, D_00003E00, -1), 0);
+    }
+    Job_Start(0, (M2C_UNK *) func_00000C18, (s32) w, -1, -1, (M2C_UNK *) func_00000C90);
+    sys = (paf::View *) paf::View::Find(D_000037C0);
+    NsuSetEnterString((const wchar_t *) vsh::GetString_Enter((Locale) -1));
+    NsuSetBackString((const wchar_t *) scePaf_BB3CBD19(sys, D_000037E4, -1));
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, D_00003DD0, -1));
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 3, 0, 4, 0, scene);
+    w->SetInterval(1, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000924, 0);
 }
-
-void func_00001054(void) {
-    g_nsu_state = 9;
-    D_00003D14 = 0;
-}
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_0000106C);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010D4);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010E4);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010F4);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00001104);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D3C);
 
 void func_00000F3C(void) {
 
@@ -846,7 +1228,26 @@ void func_000014F0(paf::PhWidget *w, NsuEvent *e) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
+void func_00000FC8(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(1);
+    g_nsu_state = 3;
+    Str_000017D0 msg;
+    u16 name[0x90];
+
+    if (sce_paf_private_strlen((const char *) D_00003D24) == 0) {
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003E24, -1),
+                                (const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003E40, -1), 0, 0, 0, 0,
+                                0, 0, 0, 0);
+    } else {
+        func_000019A0((const char *) D_00003D24, sce_paf_private_strlen((const char *) D_00003D24), name, 0x102);
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003D10, D_00003E24, -1),
+                                (const wchar_t *) name, 0, 0, 0, 0, 0, 0, 0, 0);
+    }
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg, 0, (void (*)(void)) func_000007A0, 4, 0, w);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000B80, 0);
+}
 
 void func_0000116C(void) {
 
@@ -864,7 +1265,7 @@ void func_00001790(s32 arg0) {
     D_00004160 = 4;
     vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19((paf::View *) paf::View::Find(D_000037C0), D_000037E4, -1));
     vsh::ShowButtonNavigation_Enter((bool) 0);
-    Job_Start(0, &func_00000E6C, arg0, -1, -1, (M2C_UNK *) func_00000FD8);
+    Job_Start(0, (M2C_UNK *) func_00000E6C, arg0, -1, -1, (M2C_UNK *) func_00000FD8);
 }
 
 void func_0000181C(paf::PhWidget *w, NsuEvent *e) {
