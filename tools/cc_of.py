@@ -11,6 +11,8 @@ for those versions (FW numbers, ranges inclusive):
     /* compiler[100-152]: 1.5.1 */      versions 1.00 to 1.52
     /* cflags: -O2 -frename-registers */      default (-O2 if absent)
     /* cflags[100,150]: -Os */
+    /* lang: c++ */                         default language (c if absent)
+    /* lang[150,151,152]: c */              per-version language override (c or c++)
     /* asflags[100]: -g */                  extra psp-as flags (opt-in, none by default;
                                              -g: no delay-slot swapping by the assembler)
     /* cst: unmerged */  /* cst[100]: unmerged */   float/double constant sections linked unmerged
@@ -113,9 +115,13 @@ def cst4_first(text, ver):
     return _pick(text, "cst4", r"first|last", vnum, "last") == "first"
 
 
-def is_cxx(text):
-    """A `/* lang: c++ */` unit is C++, built by cc1plus."""
-    return "/* lang: c++ */" in text
+def is_cxx(text, ver=None):
+    """A `/* lang: c++ */` unit is C++, built by cc1plus.
+    Per-version `/* lang[VERS]: c */` or `/* lang[VERS]: c++ */` overrides the default."""
+    vnum = int(re.match(r"\d+", str(ver))[0]) if ver is not None else None
+    if vnum is None:
+        return _pick(text, "lang", r"c\+\+|c", -1, "c") == "c++"
+    return _pick(text, "lang", r"c\+\+|c", vnum, "c") == "c++"
 
 
 if __name__ == "__main__":
@@ -126,10 +132,11 @@ if __name__ == "__main__":
     elif "--as" in sys.argv:  # extra assembler flags
         print(asflags(text, sys.argv[2]))
     elif "--cpp" in sys.argv:  # extra preprocessor flags
-        print("-D__cplusplus=1" if is_cxx(text) else "")
+        print("-D__cplusplus=1" if is_cxx(text, sys.argv[2]) else "")
     else:
         c, f = setting(text, sys.argv[2], p.parent.name)
+        cxx = is_cxx(text, sys.argv[2])
         # SCE's C++ was built without exceptions (.eh_frame holds only crt's terminator) and RTTI (vtables
         # have a 0 typeinfo slot);
         # -fpermissive only relaxes diagnostics for the decompiled C-style code
-        print(("cc1plus-" if is_cxx(text) else "cc1-") + c, f + (" -fno-exceptions -fno-rtti -fpermissive" if is_cxx(text) else ""))
+        print(("cc1plus-" if cxx else "cc1-") + c, f + (" -fno-exceptions -fno-rtti -fpermissive" if cxx else ""))

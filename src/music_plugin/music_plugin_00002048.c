@@ -3025,23 +3025,43 @@ struct LIter_6764 {
 };
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
+#define MP_JOB_6764 D_00061DF0
+#define MP_LIST_6764 D_00061DCC
+#elif FW_VERSION == 103
+extern "C" s32 D_00064AF4;
+extern "C" List64B4 D_00064ACC;
+#define MP_JOB_6764 D_00064AF4
+#define MP_LIST_6764 D_00064ACC
+#elif FW_VERSION == 150
+extern "C" s32 D_000667F4;
+extern "C" List64B4 D_000667CC;
+#define MP_JOB_6764 D_000667F4
+#define MP_LIST_6764 D_000667CC
+#elif FW_VERSION == 152
+extern "C" s32 D_00066174;
+extern "C" List64B4 D_0006614C;
+#define MP_JOB_6764 D_00066174
+#define MP_LIST_6764 D_0006614C
+#endif
 extern "C" void func_00006764(void) {
-    if (D_00061DF0 != 0) {
-        Job_Cancel2(0, D_00061DF0);
-        D_00061DF0 = 0;
+    if (MP_JOB_6764 != 0) {
+        Job_Cancel2(0, MP_JOB_6764);
+        MP_JOB_6764 = 0;
     }
-    for (LIter_6764 it(D_00061DCC.head->next); it != LIter_6764(D_00061DCC.head); it++) {
+    for (LIter_6764 it(MP_LIST_6764.head->next); it != LIter_6764(MP_LIST_6764.head); it++) {
+#if FW_VERSION == 100
         func_00017D58(D_00061E34, **it, 0);
         register LNode_6764 *t __asm__("$3") = it.node;
         operator delete(t->data);
-    }
-    func_0001322C((MusicMainList *)(&D_00061DCC));
-}
+#else
+        func_00017C30(D_00061E34, **it, 0x40);
+        operator delete(*it);
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006764);
+    }
+    func_0001322C((MusicMainList *)(&MP_LIST_6764));
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4723,23 +4743,43 @@ struct LIter_A24C {
 };
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
+#define MP_JOB_A24C D_00061DF4
+#define MP_LIST_A24C D_00061DD8
+#elif FW_VERSION == 103
+extern "C" s32 D_00064AF8;
+extern "C" IconJobList D_00064AD8;
+#define MP_JOB_A24C D_00064AF8
+#define MP_LIST_A24C D_00064AD8
+#elif FW_VERSION == 150
+extern "C" s32 D_000667F8;
+extern "C" IconJobList D_000667D8;
+#define MP_JOB_A24C D_000667F8
+#define MP_LIST_A24C D_000667D8
+#elif FW_VERSION == 152
+extern "C" s32 D_00066178;
+extern "C" IconJobList D_00066158;
+#define MP_JOB_A24C D_00066178
+#define MP_LIST_A24C D_00066158
+#endif
 extern "C" void func_0000A24C(void) {
-    if (D_00061DF4 != 0) {
-        Job_Cancel2(0, D_00061DF4);
-        D_00061DF4 = 0;
+    if (MP_JOB_A24C != 0) {
+        Job_Cancel2(0, MP_JOB_A24C);
+        MP_JOB_A24C = 0;
     }
-    for (LIter_A24C it(D_00061DD8.head->next); it != LIter_A24C(D_00061DD8.head); it++) {
+    for (LIter_A24C it(MP_LIST_A24C.head->next); it != LIter_A24C(MP_LIST_A24C.head); it++) {
+#if FW_VERSION == 100
         func_00017D58(D_00061E34, (s32) (*it)->item, 0);
         register LNode_A24C *t __asm__("$3") = it.node;
         operator delete(t->data);
-    }
-    func_00013334((MusicMainList *)(&D_00061DD8));
-}
+#else
+        func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+        operator delete(*it);
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A24C);
+    }
+    func_00013334((MusicMainList *)(&MP_LIST_A24C));
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5056,8 +5096,9 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A6A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+#if FW_VERSION == 100
     char *temp_s0;
     if ((u8) arg1->unk8 == 0x1A) {
         if (D_00061E2C != 0) {
@@ -5069,10 +5110,36 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             func_0001C604((MusicPlayerObj *) D_00061E1C);
         }
     }
+#else
+    if (MP_SEEK_F1 != 0) {
+        switch (arg1->unk8 & 0xFFU) {
+        case 0x1A:
+            MP_SEEK_F1 = 0;
+            break;
+        case 0x52:
+            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            MP_SEEK_F1 = 0;
+            break;
+        case 0x53:
+            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            MP_SEEK_F1 = 0;
+            break;
+        }
+    } else {
+        switch (arg1->unk8 & 0xFFU) {
+        case 0x1A:
+        case 0x52:
+        case 0x53:
+            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            MP_SEEK_F2 = 0;
+            break;
+        }
+    }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A9BC);
 #endif
 

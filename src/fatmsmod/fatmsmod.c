@@ -2471,8 +2471,12 @@ fail:
 INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
 #endif
 
+#if FW_VERSION < 151
 #if FW_VERSION < 150
 s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
+#else
+s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits, s32 arg) {
+#endif
     PfStat st;
     PfTime ctime;
     PfTime mtime;
@@ -2524,7 +2528,7 @@ s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
         mtime.second = stat->st_mtime.second;
     }
     if (bits & 0x28) {
-        if (stub_pf_settime(path, pcdate, pctime, pmdate, pmtime) < 0) {
+        if (stub_pf_settime(path, pcdate, pctime, pmdate, pmtime PF_ARG(arg)) < 0) {
             goto err;
         }
     }
@@ -2532,19 +2536,19 @@ s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
         attr = stat->st_attr;
     } else if (bits & 1) {
         if ((stat->st_mode & 0x92) == 0) {
-            attr = 1;
+            attr |= 1;
         }
     }
-    if (stub_pf_fstat(path, &st) < 0) {
+    if (stub_pf_fstat(path, &st PF_ARG(arg)) < 0) {
         goto err;
     }
     if (bits & 3) {
         if (st.attr & 0x10) {
-            if (stub_pf_chdmod(path, attr) < 0) {
+            if (stub_pf_chdmod(path, attr PF_ARG(arg)) < 0) {
                 goto err;
             }
         } else {
-            if (stub_pf_chmod(path, attr) < 0) {
+            if (stub_pf_chmod(path, attr PF_ARG(arg)) < 0) {
                 goto err;
             }
         }

@@ -1006,10 +1006,30 @@ void func_00011988(VshMainVer150 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain_d2", func_00011988);
+#endif
+
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" u8 D_00020EF9;
+extern "C" u8 D_00020EFA;
+extern "C" u8 D_00020EFB;
+extern "C" s32 D_00020EC4;
+#elif FW_VERSION >= 102
+extern "C" s32 D_0001DF30;
+#endif
 void func_00020B08(u8 show, f32 t) {
     paf::PhWidget *root;
 
+#if FW_VERSION >= 150
+    D_00020EF9 = show;
+#endif
+#if FW_VERSION >= 102
+    if (D_000308B8 == 0) {
+        return;
+    }
+#endif
     if (show) {
         root = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AE48);
         if (root != 0) {
@@ -1026,6 +1046,14 @@ void func_00020B08(u8 show, f32 t) {
 void func_00020B98(u8 a, f32 f) {
     paf::PhWidget *page;
 
+#if FW_VERSION >= 150
+    D_00020EFA = a;
+#endif
+#if FW_VERSION >= 102
+    if (D_000308B8 == 0) {
+        return;
+    }
+#endif
     if (a != 0) {
         page = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AEA8);
         if (page != 0) {
@@ -1048,16 +1076,6 @@ void func_00020B98(u8 a, f32 f) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00011988);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020B08);
-
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020B98);
-#endif
-
 #if FW_VERSION < 201
 void func_00020C5C(u8 a, f32 f) {
     func_00020B08(a, f);
@@ -1065,8 +1083,13 @@ void func_00020C5C(u8 a, f32 f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00020DC0(s32 motion, f32 t) {
+#if FW_VERSION >= 102
+    if (D_000308B8 == 0) {
+        return;
+    }
+#endif
     paf::PhModel *model = (paf::PhModel *) D_000308B8->FindWidget(D_0002B22C);
 
     if (__builtin_expect(model != 0, 0)) {
@@ -1075,15 +1098,35 @@ void func_00020DC0(s32 motion, f32 t) {
 }
 
 void func_00020E2C(u8 show, f32 t) {
+#if FW_VERSION >= 150
+    D_00020EFB = show;
+#endif
+#if FW_VERSION >= 102
+    if (D_000308BC == 0) {
+        return;
+    }
+#endif
     paf::PhWidget *root = (paf::PhWidget *) D_000308BC->PageRoot(D_0002B240);
 
     if (root != 0) {
         if (show) {
+#if FW_VERSION == 100
             if (++D_0001A9FC == 1) {
+#elif FW_VERSION < 150
+            if (++D_0001DF30 == 1) {
+#else
+            if (++D_00020EC4 == 1) {
+#endif
                 root->ShowFade(t, true, 0);
             }
         } else {
+#if FW_VERSION == 100
             if (--D_0001A9FC == 0) {
+#elif FW_VERSION < 150
+            if (--D_0001DF30 == 0) {
+#else
+            if (--D_00020EC4 == 0) {
+#endif
                 root->HideFade(t, true, 0);
             }
         }
@@ -1135,12 +1178,6 @@ void func_00012010(void) {
         func_00020E2C(1, 100.0f);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020DC0);
-
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020E2C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -1699,7 +1699,7 @@ void func_00000348(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000348);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000003F8(void)
 {
     s32 res = 0;
@@ -1713,13 +1713,15 @@ void func_000003F8(void)
         res = 2;
     }
     func_0000CAFC();
+#if FW_VERSION == 100
     D_00012C18 = 0;
+#endif
     D_00012C14 = 0;
     func_00001C4C(res);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000003F8);
 #endif
 
@@ -1759,7 +1761,7 @@ void func_00000490(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000490);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000004B4(void)
 {
     if (D_00012C10 != 0) {
@@ -1768,7 +1770,9 @@ void func_000004B4(void)
             D_00012C14 &= ~8;
             if (D_00012C14 & 2) {
                 func_0000CDF8();
+#if FW_VERSION == 100
                 D_00012C18 = 0;
+#endif
                 D_00012C14 = 0;
                 func_00001C4C(2);
             }
@@ -1777,7 +1781,7 @@ void func_000004B4(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000004B4);
 #endif
 
@@ -2960,12 +2964,14 @@ void func_00000A20(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000A20);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000AA4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000AA4(void) {
+#if FW_VERSION >= 102
+    if (func_0000015C() != 0) {
+        SceUtilityNetconfParams *params = D_00012C18;
+        params->base.result = func_000001BC();
+    }
+#endif
     func_0000CAFC();
     D_00012C18 = 0;
     D_00020404 = 0;
@@ -3424,13 +3430,31 @@ s32 func_00000DE0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000E2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102
+namespace vsh {
+class RebootLock {
+public:
+    RebootLock();
+    ~RebootLock();
+};
+}
+#endif
 s32 func_00000E2C(s32 arg0) {
+#if FW_VERSION == 100
     return sceUtilityDeleteNetParam();
+#elif FW_VERSION == 102
+    vsh::RebootLock rlock;
+    return sceUtilityDeleteNetParam(arg0);
+#else
+    vsh::RebootLock rlock;
+    vsh::PowerLock plock(0);
+    return sceUtilityDeleteNetParam(arg0);
+#endif
 }
 #endif
 
@@ -3983,20 +4007,24 @@ s32 func_000018E8(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000018E8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000013A4(void)
 {
     s32 info[0x20];
 
     func_00000F18(2, info);
+#if FW_VERSION < 150
     if ((u32) (info[0] - 1) < 2 && func_00001878(3) != 0) {
         return 1;
     }
     return 0;
+#else
+    return (u32) (info[0] - 1) < 2U;
+#endif
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A4);
 #endif
 

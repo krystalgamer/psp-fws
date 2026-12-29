@@ -141,7 +141,7 @@
     "func_0000761C": "int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);",
     "func_0000786C": "int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);",
     "func_00007918": "int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);",
-    "func_00007C58": "s32 func_00007C58(void);",
+    "func_00007C58": "void func_00007C58(void);",
     "func_00008360": "void func_00008360(SceHttpConnObj *arg0);",
     "func_00008510": "s32 func_00008510(void);",
     "func_00008AB8": "s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);",
