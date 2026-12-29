@@ -128,7 +128,98 @@ void func_00007578(paf::PhXmList *list, void *arg, s32 item)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00007578);
+#if FW_VERSION < 150
+extern "C" s32 D_000131A8_v102[];
+extern "C" s32 D_0001319C_v102[];
+extern "C" const u16 D_000117C0[];
+#define TBL_7578_TYPE D_000131A8_v102
+#define TBL_7578_KEYS D_0001319C_v102
+#define STR_7578_EMPTY D_000117C0
+#else
+extern "C" s32 D_000144EC[];
+extern "C" const u16 D_000129CC[];
+#define TBL_7578_TYPE D_000144EC
+#define TBL_7578_KEYS D_000130DC
+#define STR_7578_EMPTY D_000129CC
+#endif
+void func_00007578(paf::PhXmList *list, void *arg, s32 item)
+{
+    Str_00000B48 label = Str_00000B48(VAlloc());
+
+    func_0000D89C((s32) arg, item, &label);
+    switch (TBL_7578_TYPE[item]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(TBL_7578_KEYS[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+#if FW_VERSION >= 150
+    case 10: {
+#else
+    case 9: {
+#endif
+        s32 v = 0;
+        s32 err = func_00000AE8(TBL_7578_KEYS[item], 2, 4, &v);
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (D_000130F4[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, idx, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+#if FW_VERSION >= 150
+    case 11: {
+#else
+    case 10: {
+#endif
+        s32 v = 0;
+        s32 err = func_00000AE8(TBL_7578_KEYS[item], 2, 4, &v);
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (D_00013104[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, idx, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    default: {
+        Str_00000B48 value;
+        value = STR_7578_EMPTY;
+        func_0000DAB0(list, item, &label, &value, 0);
+        break;
+    }
+    }
+}
+#undef TBL_7578_TYPE
+#undef TBL_7578_KEYS
+#undef STR_7578_EMPTY
 #endif
 
 #if FW_VERSION < 201

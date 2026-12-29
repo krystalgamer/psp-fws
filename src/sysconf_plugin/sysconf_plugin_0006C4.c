@@ -430,10 +430,22 @@ void func_00000C34(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
+#elif FW_VERSION >= 150
+extern "C" s32 func_00001994(paf::PhWidget *w);
+extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
+#endif
+#if FW_VERSION >= 102
+extern "C" s32 sceKernelCancelEventFlag(s32, u32, s32 *);
+#endif
 void func_00002214(paf::PhWidget *w)
 {
     s32 state = func_000021C4();
+#if FW_VERSION >= 102
+    s32 dummy = 0;
+#endif
 
     if (state == D_00014F28) {
         return;
@@ -457,17 +469,29 @@ void func_00002214(paf::PhWidget *w)
         w->SetInterval(0x3000001, 16.66f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000C34, 0);
         w->SetInterval(7, 533.3f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000283C, 0);
         w->SetInterval(5, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002780, 0);
+#if FW_VERSION == 100
         D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, (void (*)(void)) func_000016C8);
+#elif FW_VERSION < 150
+        D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, (void (*)(void)) func_00001774);
+#else
+        D_00014F50 = Job_Start(0, func_00001994, w, -1, -1, (void (*)(void)) func_00001710);
+#endif
         D_00014F54++;
         break;
     case 2:
         w->KillTimerCB(0x3000001);
         w->KillTimerCB(7);
         w->KillTimerCB(5);
+#if FW_VERSION == 100
         if (D_00014F50 != 0) {
             Job_Cancel(0, D_00014F50);
             D_00014F50 = 0;
         }
+#elif FW_VERSION < 150
+        sceKernelCancelEventFlag(D_00015004, 0, &dummy);
+#else
+        sceKernelCancelEventFlag(D_00014F44, 0, &dummy);
+#endif
         D_00014F3C->HideFade(200.0f, true, 0);
         D_00014F40->ShowFade(200.0f, true, 0);
         D_00014F2C[0]->SetVisible(1, 0.0f);
@@ -481,10 +505,6 @@ void func_00002214(paf::PhWidget *w)
     }
     D_00014F28 = state;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002214);
 #endif
 
 #if FW_VERSION < 201
