@@ -839,18 +839,26 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000D8C;
 #endif
 s32 func_00000F94(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
 #else
 extern s32 func_00001040;
 #endif
+#if FW_VERSION == 103
+void func_00001164(s32 a0, s32 a1, s32 a2, s32 err);
+#else
 extern s32 func_00001164;
+#endif
 #if FW_VERSION < 201
 s32 func_000011A8(void);
 #else
 extern s32 func_000011A8;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001290(s32 a0, s32 a1, s32 a2, s32 err);
+#else
 extern s32 func_00001290;
+#endif
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
 s32 func_00001398(void *);

@@ -1453,10 +1453,111 @@ void func_00000F5C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_000011A8);
+s32 func_000011A8(void) {
+    UpdVersionInfo ver;
+    u16 pscode[8];
+    s32 total;
+    s32 err;
+    UpdApp *app = func_00005364();
+
+    if (func_00004C44(D_00007744, &ver) > 0) {
+        s32 dest;
+        sceUpdateDownloadSetVersion(ver.build);
+        s32 r = vshChkregGetPsCode(pscode);
+        if (r == 0) {
+            dest = pscode[1];
+        } else {
+            sce_paf_private_printf(D_00005D38, r);
+            dest = 3;
+        }
+        if (__builtin_expect(dest < 3, 1)) {
+            dest = 3;
+        }
+        u8 code = (u8) (dest - 3);
+        sceUpdateDownloadSetDestCode(code);
+        sceUpdateDownloadSetServerRegion(code, 0);
+    }
+    if (D_00006368 != 0) {
+        return 0x805F0009;
+    }
+    s32 ret = sceUpdateDownloadConnectServer(&total, &err);
+    if (ret == 0) {
+        app->unk48 = total;
+    } else {
+        func_00005364()->unk6C = err;
+    }
+    return ret;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001290(s32 a0, s32 a1, s32 a2, s32 err) {
+    UpdApp *app;
+    s32 type = 0;
+
+    app = func_00005364();
+    app->unk40 = 0;
+    vsh::BusyIcon_Dec();
+    switch (err) {
+    case 0:
+        if (app->unk70 != 0) {
+            paf::View *view = app->unk0;
+            const char *page = 0;
+            if (app->unk4.count != 0) {
+                VStr *p = app->unk4.data + app->unk4.count;
+                page = (p - 1)->buf;
+            }
+            paf::PhWidget *w = (paf::PhWidget *) view->PageRoot(page);
+#if FW_VERSION == 150
+            w->SetInterval(1, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002874_v150, 0);
+#else
+            w->SetInterval(1, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002870_v152, 0);
+#endif
+        } else {
+            vsh::ShowButtonNavigation_Back(false);
+            func_00004B3C(app, (const char *) &D_00007788);
+        }
+        break;
+    case (s32) 0x805F0001:
+        type = 1;
+        break;
+    case (s32) 0x805F0002:
+        type = 2;
+        break;
+    case (s32) 0x805F0003:
+        type = 9;
+        break;
+    case (s32) 0x805F0004:
+        type = 0xB;
+        break;
+    case (s32) 0x805F0005:
+        type = 4;
+        break;
+    case (s32) 0x805F0006:
+        type = 5;
+        break;
+    case (s32) 0x805F0007:
+        type = 6;
+        break;
+    case (s32) 0x805F0008:
+        type = 7;
+        break;
+    case (s32) 0x805F0009:
+        type = 8;
+        break;
+    case (s32) 0x805F000E:
+        type = 0xD;
+        break;
+    case (s32) 0x805F000F:
+        type = 0xC;
+        break;
+    }
+    app->unk60 = type;
+    app->unk68 = app->unk6C;
+    app->unk64 = 0;
+    func_00002D84();
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001290);
 #endif
 
@@ -1522,7 +1623,7 @@ s32 func_00000F94(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_00001040
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err) {
     UpdApp *app;
@@ -1596,12 +1697,69 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000175C);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001940);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001040);
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001164);
+void func_00001164(s32 a0, s32 a1, s32 a2, s32 err) {
+    UpdApp *app;
+    s32 type = 0;
+
+    app = func_00005364();
+    app->unk40 = 0;
+    vsh::BusyIcon_Dec();
+    switch (err) {
+    case 0:
+        if (app->unk70 != 0) {
+            paf::View *view = app->unk0;
+            const char *page = 0;
+            if (app->unk4.count != 0) {
+                VStr *p = app->unk4.data + app->unk4.count;
+                page = (p - 1)->buf;
+            }
+            paf::PhWidget *w = (paf::PhWidget *) view->PageRoot(page);
+            w->SetInterval(1, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000027C8, 0);
+        } else {
+            vsh::ShowButtonNavigation_Back(false);
+            func_00004B3C(app, (const char *) &D_00007788);
+        }
+        break;
+    case (s32) 0x805F0001:
+        type = 1;
+        break;
+    case (s32) 0x805F0002:
+        type = 2;
+        break;
+    case (s32) 0x805F0003:
+        type = 9;
+        break;
+    case (s32) 0x805F0004:
+        type = 0xB;
+        break;
+    case (s32) 0x805F0005:
+        type = 4;
+        break;
+    case (s32) 0x805F0006:
+        type = 5;
+        break;
+    case (s32) 0x805F0007:
+        type = 6;
+        break;
+    case (s32) 0x805F0008:
+        type = 7;
+        break;
+    case (s32) 0x805F0009:
+        type = 8;
+        break;
+    case (s32) 0x805F000E:
+        type = 0xD;
+        break;
+    case (s32) 0x805F000F:
+        type = 0xC;
+        break;
+    }
+    app->unk60 = type;
+    app->unk68 = app->unk6C;
+    app->unk64 = 0;
+    func_00002D84();
+}
 #endif
 
 #if FW_VERSION < 201
