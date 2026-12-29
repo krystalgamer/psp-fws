@@ -473,7 +473,55 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN14Class_0019A6C0D0Ev);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000E7C18(void *, s32);
+struct PhListView_150 : public paf::PhWidget {
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[6];
+    float itemStep338;
+    s32 itemCount33C;
+    s32 unk340;
+    s32 visCount344;
+    u8 pad348[8];
+    s32 topIdx350;
+    s32 HandleKeycode(u8 *ev);
+    int SetStyleFloat(int id, float v);
+};
+s32 PhListView_150::HandleKeycode(u8 *ev) {
+    HandleKeycodeEvent((paf::PhEvent *) ev);
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 k = *(u32 *) (ev + 8);
+        s32 i;
+        switch (k & 0xFF) {
+        case 1:
+            i = this->topIdx350;
+            if (i > 0) {
+                func_000E7C18(this, i - 1);
+            } else {
+                this->unk331 = 1;
+            }
+            break;
+        case 2:
+            i = this->topIdx350;
+            if (i >= this->itemCount33C - this->visCount344) {
+                this->unk331 = 1;
+            } else {
+                func_000E7C18(this, i + 1);
+            }
+            break;
+        case 0x1B:
+            if (((k >> 8) & 0x80) == 0) {
+                DoCallBack(0x80003, (paf::PhEvent *) ev);
+            }
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4E20);
+#endif
 #endif
 
 #if FW_VERSION == 280
@@ -699,7 +747,22 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5428);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00090268(paf::PhList *);
+int PhListView_150::SetStyleFloat(int id, float v) {
+    if (id != 0x31)
+        return paf::PhWidget::SetStyle(id, v);
+    int r = 0;
+    if (v > 0.0f) {
+        this->itemStep338 = v;
+        ((void (*)(void *))func_00090268)(this);
+        func_000E8898(this);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E54F4);
+#endif
 #endif
 
 #if FW_VERSION == 280
@@ -737,7 +800,21 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5558);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000E55A4(PhListView_150 *arg0, s32 arg1, float *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0x31) {
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
+    } else {
+        *arg2 = arg0->itemStep338;
+    }
+    return var_a5;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E55A4);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

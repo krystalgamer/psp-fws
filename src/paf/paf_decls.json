@@ -1702,7 +1702,7 @@
     "func_000D095C": "void func_000D095C(u8 *arg0, u8 *arg1);",
     "func_000D0A50": "s32 func_000D0A50(s32);",
     "func_000D0C18": "M2C_UNK func_000D0C18(s32);",
-    "func_000D0D3C": "#if FW_VERSION == 100\ns32 func_000D0D3C(s32);\n#endif",
+    "func_000D0D3C": "#if FW_VERSION == 100\nstruct PhText_D0D3C;\ns32 func_000D0D3C(struct PhText_D0D3C *);\n#elif FW_VERSION <= 152\nstruct PhText_D0D3C;\nvoid func_000D0D3C(struct PhText_D0D3C *);\n#endif",
     "func_000D0E94": "M2C_UNK func_000D0E94(s32);",
     "func_000D0EE0": "void func_000D0EE0(struct Unk_func_000D0EE0_0 *arg0);",
     "func_000D0FC4": "void func_000D0FC4(void *);",

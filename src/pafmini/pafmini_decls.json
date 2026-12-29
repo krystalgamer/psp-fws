@@ -1274,7 +1274,7 @@
     "func_0004C148": "#if FW_VERSION <= 152\nint func_0004C148(void *);\n#endif",
     "func_0004C310": "#if FW_VERSION <= 152\nint func_0004C310(void *);\n#endif",
     "func_0004C4D8": "M2C_UNK func_0004C4D8(s32);",
-    "func_0004C5FC": "#if FW_VERSION == 100\ns32 func_0004C5FC(s32);\n#endif",
+    "func_0004C5FC": "#if FW_VERSION == 100\nstruct PhText_4C5FC;\ns32 func_0004C5FC(struct PhText_4C5FC *);\n#elif FW_VERSION <= 152\nstruct PhText_4C5FC;\nvoid func_0004C5FC(struct PhText_4C5FC *);\n#endif",
     "func_0004C754": "M2C_UNK func_0004C754(s32);",
     "func_0004C7A0": "void func_0004C7A0(struct Unk_func_0004C7A0_0 *arg0);",
     "func_0004C884": "void func_0004C884(void *);",

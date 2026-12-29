@@ -10813,9 +10813,12 @@ M2C_UNK func_000D0C18(struct PhText_D0C18 *);
 #else
 M2C_UNK func_000D0C18(s32);
 #endif
-#if FW_VERSION <= 152
+#if FW_VERSION == 100
 struct PhText_D0D3C;
 s32 func_000D0D3C(struct PhText_D0D3C *);
+#elif FW_VERSION <= 152
+struct PhText_D0D3C;
+void func_000D0D3C(struct PhText_D0D3C *);
 #endif
 M2C_UNK func_000D0E94(s32);
 void func_000D0EE0(struct Unk_func_000D0EE0_0 *arg0);
