@@ -2273,15 +2273,197 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DEEB4);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PHL_GR (this->groups)
+#define PHL_GW (*(PhListGrpWrap_DEEF0 *) &this->groups)
+s32 Info_DEEF0::Method(s32 id, s32 val, bool b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = (u32) id >> 16;
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, val, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, val, b);
+            }
+            return ret;
+        }
+    }
+    if (idx == 1) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, val, b);
+            }
+        }
+        return ret;
+    }
+    return paf::PhWidget::SetStyle(id, val, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DEEF0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Info_DF0E8::Method(s32 id, s32 val, s32 b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = (u32) id >> 16;
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, val, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, val, b);
+            }
+            return ret;
+        }
+    }
+    if (idx == 1) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, val, b);
+            }
+        }
+        return ret;
+    }
+    return paf::PhWidget::SetStyle(id, val, (int)(b));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF0E8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Info_DF2E0::Method(s32 id, s32 val, float b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = (u32) id >> 16;
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, float)) w)[0x1C](w, val, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, float)) w)[0x1C](w, val, b);
+            }
+            return ret;
+        }
+    }
+    if (idx == 1) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, float)) w)[0x1C](w, val, b);
+            }
+        }
+        return ret;
+    }
+    return paf::PhWidget::SetStyle(id, val, (float)(b));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF2E0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Info_DF4D4::Method(s32 id, s32 val, void *b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = (u32) id >> 16;
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, void *)) w)[0x1D](w, val, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, void *)) w)[0x1D](w, val, b);
+            }
+            return ret;
+        }
+    }
+    if (idx == 1) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, void *)) w)[0x1D](w, val, b);
+            }
+        }
+        return ret;
+    }
+    return paf::PhWidget::SetStyle(id, val, *(const vec4 *)(b));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF4D4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Info_DF6CC::Method(s32 *val, s32 id) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = (u32) id >> 16;
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32 *, s32)) w)[0x2A](w, val, 0);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32 *, s32)) w)[0x2A](w, val, 0);
+            }
+            return ret;
+        }
+    }
+    if (idx == 1) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32 *, s32)) w)[0x2A](w, val, 0);
+            }
+        }
+        return ret;
+    }
+    return paf::PhWidget::SetTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)(val), id);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DF6CC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -2714,7 +2896,26 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E10F8);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#undef PHL_GR
+#undef PHL_GW
+extern const u32 k_one_E1188[1] = {0x3F800000};
+void Info_E1188::Method(char *self, char *p) {
+    float t = *(float *)(p + 0x10);
+    float r;
+    if (t < (*(const float*)k_one_E1188)) {
+        float lo = *(float *)(self + 0x344);
+        r = (*(float *)(self + 0x348) - lo) * t + lo;
+    } else {
+        r = *(float *)(self + 0x348);
+    }
+    *(float *)(self + 0x33C) = r;
+    func_00086FB8((char *)self);
+    func_000E0E78(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1188);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2724,9 +2925,27 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAA64);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000873CC);
+extern const u32 k_one_873CC[1] = {0x3F800000};
+struct V873CC { float x, y, z, w; };
+extern "C" void func_000873CC(void *a0, float *a1, void *a2, s32 *a3) {
+    float w = a1[4];
+    float one = (*(const float*)k_one_873CC);
+    V873CC v;
+    v.x = one;
+    v.y = one;
+    v.z = one;
+    v.w = w;
+    ((void(*)(void *,s32,V873CC *))func_0008A8A8)(a0, a3[1], &v);
+}
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087408);
+extern const u32 k_one_87408[1] = {0x3F800000};
+struct V87408 { float x, y, z, w; };
+extern "C" void func_00087408(void *a0, float *a1, void *a2, s32 *a3) {
+    float w = a1[4];
+    float one = (*(const float*)k_one_87408);
+    V87408 v = {one, one, one, one - w};
+    ((void(*)(void *,s32,V87408 *))func_0008A8A8)(a0, a3[1], &v);
+}
 #endif
 
 #if FW_VERSION == 282

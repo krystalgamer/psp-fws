@@ -8242,7 +8242,7 @@ s32 func_00067C78(void);
 s32 func_000682D0(s32);
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 200 && defined(__cplusplus)
 s32 func_00068EE0(char *, s32, bool);
 #else
 s32 func_00068EE0(s32, s32, s32);
