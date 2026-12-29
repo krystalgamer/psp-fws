@@ -1,7 +1,8 @@
 /* compiler[100]: 1.5.1 */
+/* compiler[151,152]: 1.7.1 */
 /* lang: c++ */
 /* cflags: -Os */
-/* cflags[100]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -12,7 +13,7 @@ s32 func_00042054(s32 arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s64 sceIoLseek(s32, s64, s32);
 
 struct Res_36A40 {
@@ -24,9 +25,12 @@ struct Res_36A40 {
     s32 GetChunk(s32 kind, void **outBuf, u32 *outSize);
 };
 
-static inline u32 mk4_36A40(u8 b0, u8 b1, u8 b2, u8 b3) {
-    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
-}
+struct ResHdr_36A40 {
+    u8 pad[0x70];
+    u32 o400, s400;
+    u32 o600, s600;
+    u32 o500, s500;
+} __attribute__((packed));
 
 s32 Res_36A40::GetChunk(s32 kind, void **outBuf, u32 *outSize) {
     s32 err;
@@ -39,20 +43,20 @@ s32 Res_36A40::GetChunk(s32 kind, void **outBuf, u32 *outSize) {
         goto fail;
     }
     {
-        const u8 *base = this->hdr + 0x10;
+        const ResHdr_36A40 *h = (const ResHdr_36A40 *)(this->hdr + 0x10);
         u32 ofs, size;
         switch (kind) {
             case 0x400:
-                ofs = mk4_36A40(base[0x70], base[0x71], base[0x72], base[0x73]);
-                size = mk4_36A40(base[0x74], base[0x75], base[0x76], base[0x77]);
+                ofs = h->o400;
+                size = h->s400;
                 break;
             case 0x600:
-                ofs = mk4_36A40(base[0x78], base[0x79], base[0x7A], base[0x7B]);
-                size = mk4_36A40(base[0x7C], base[0x7D], base[0x7E], base[0x7F]);
+                ofs = h->o600;
+                size = h->s600;
                 break;
             case 0x500:
-                ofs = mk4_36A40(base[0x80], base[0x81], base[0x82], base[0x83]);
-                size = mk4_36A40(base[0x84], base[0x85], base[0x86], base[0x87]);
+                ofs = h->o500;
+                size = h->s500;
                 break;
             default:
                 err = -101;
@@ -65,14 +69,40 @@ s32 Res_36A40::GetChunk(s32 kind, void **outBuf, u32 *outSize) {
         void *buf = (void *)sce_paf_private_malloc(size);
         if (buf == 0) {
             err = -3;
+#if FW_VERSION >= 150
+            goto fail_free;
+#else
             goto fail;
+#endif
         }
+#if FW_VERSION >= 150
+        if ((s32)sceIoLseek(this->fd, (s64)(s32)ofs, 0) < 0) {
+            err = -1;
+            goto fail_free;
+        }
+        if (sceIoRead(this->fd, buf, size) != (s32)size) {
+            err = -2;
+            goto fail_free;
+        }
+        if ((s32)sceIoLseek(this->fd, 0, 0) < 0) {
+            err = -1;
+            goto fail_free;
+        }
+#else
         sceIoLseek(this->fd, (s64)(s32)ofs, 0);
         sceIoRead(this->fd, buf, size);
         sceIoLseek(this->fd, 0, 0);
+#endif
         *outBuf = buf;
         *outSize = size;
         return 0;
+#if FW_VERSION >= 150
+    fail_free:
+        if (buf != 0) {
+            sce_paf_private_free(buf);
+        }
+        goto fail;
+#endif
     }
 fail:
     *outBuf = 0;
@@ -81,7 +111,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_042054", func_00036A40);
 #endif
 
@@ -96,7 +126,17 @@ s32 func_00042208(s32 arg0) {
     return 0;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00106F10(void *, s32, void *, s32);
+
+extern "C" s32 func_0004222C(void *a0, s32 a1, void *a2) {
+    s32 r = func_00106F10(a0, a1, a2, 0);
+    if (__builtin_expect(r < 0, 0)) {
+        sce_paf_private_printf("sceGzipDecompress returns 0x%x\n", r);
+    }
+    return r;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_042054", func_0004222C);
 #endif
 
