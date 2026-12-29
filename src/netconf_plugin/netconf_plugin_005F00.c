@@ -402,20 +402,19 @@ void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000065C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000AD80(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     s32 info[0x20];
 
     if (((e->unk8 >> 8) & 0x80) == 0) {
+#if FW_VERSION >= 102
+        func_0000D284(D_0001DA48);
+#endif
         func_00000F18(1, info);
         func_00001EC4(info, 0x21, 2, w, func_0000AE00, (const u16 *) func_0000D230(D_00011720, -1));
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000AD80);
 #endif
 
 #if FW_VERSION < 201
@@ -494,7 +493,7 @@ void func_00006A18(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00006AE4(paf::PhWidget *w) {
     paf::PhItemSpin *spin = (w != 0 && w->vIsInherit(paf::PhItemSpin::WidgetType())) ? (paf::PhItemSpin *) w : 0;
 
@@ -507,27 +506,28 @@ void func_00006AE4(paf::PhWidget *w) {
         break;
     }
     func_00006458();
+#if FW_VERSION >= 102
+    NC_KEY_FLAG = 1;
+#endif
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006AE4);
-#endif
-
-#if FW_VERSION == 100
 void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::PhItemSpin *spin = paf::WidgetCast<paf::PhItemSpin>(w);
 
     if (((e->unk8 >> 8) & 0x80) == 0) {
+#if FW_VERSION == 103
+        func_0000D284(D_0001258C);
+#elif FW_VERSION >= 150
+        func_0000D284(D_00012900);
+#endif
         func_0000653C(spin);
         func_00006458();
+#if FW_VERSION >= 102
+        NC_KEY_FLAG = 1;
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006B60);
 #endif
 
 #if FW_VERSION < 201
@@ -574,20 +574,19 @@ void func_00006D20(s32 arg0, NcVec *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     char buf[0x1B];
 
     if (((e->unk8 >> 8) & 0x80) == 0) {
+#if FW_VERSION >= 102
+        func_0000D284(D_0001DA48);
+#endif
         sce_paf_private_memset(buf, 0, sizeof(buf));
         func_00001EC4(buf, sizeof(buf), 2, w, func_0000B9C8, (const u16 *) func_0000D230(D_0001DC6C, -1));
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000B944);
 #endif
 
 #if FW_VERSION < 150
