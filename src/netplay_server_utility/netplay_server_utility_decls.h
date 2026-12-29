@@ -122,7 +122,11 @@ extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int ShowButtonNavigation_Back(bool);
+#if FW_VERSION == 100
     void Infobar_Close();
+#else
+    void Infobar_Close(bool);
+#endif
 }
 }
 extern "C++" {
@@ -592,7 +596,9 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000E38;
 extern s32 func_00000E6C;
 extern M2C_UNK func_00000F58;
+#if FW_VERSION >= 201
 extern s32 func_00000FD8;
+#endif
 
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
@@ -600,6 +606,14 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 LinkDiscoverSkip(s32);
 s32 sceWlanGetSwitchState(void);
 s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
+void func_000005A4(s32 arg0);
+void func_00000610(s32 arg0);
+void func_00000818(void);
+void func_000008D4(void);
+s32 func_00000A94(void);
+void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+s32 func_00000E44(void);
+void func_00000E78(void);
 s32 func_00001F3C(s32 arg0);
 s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
@@ -607,6 +621,13 @@ s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 extern u32 D_00004280;
 extern void *D_00004310;
 extern s32 D_00004314;
+void func_0000072C(s32 arg0);
+s32 func_00000804(void);
+void func_00000898(s32 arg0, paf::PhWidget *w);
+void func_000009C4(void);
+void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+void func_00001054(void);
+void func_0000181C(paf::PhWidget *w, NsuEvent *e);
 s32 func_0000204C(void);
 void func_00002060(s32 event, s32 err);
 s32 func_000021D4(s32 arg0, s32 arg1);
@@ -659,7 +680,9 @@ M2C_UNK func_000006D4(M2C_UNK);
 void func_0000073C(s32, paf::PhWidget *);
 #endif
 void func_000007E8(void);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 void func_00000804(void);
+#endif
 #if FW_VERSION == 100
 void func_00000820(paf::PhWidget *w);
 #endif
