@@ -1242,7 +1242,7 @@ s32 func_00001200(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceKernelQueryMemoryPartitionInfo(SceUID mpid, SceSysmemPartitionInfo *info) {
     SceSysmemMemoryPartition *part = MpidToCB(mpid);
     SceSysmemPartitionInfo localInfo;
@@ -4781,7 +4781,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelHoldUID);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelReleaseUID);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
 
@@ -4813,7 +4813,7 @@ s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00007CF4);
 #endif
 
@@ -6128,7 +6128,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000092F0);
 INCLUDE_ASM("nonmatchings/sysmem", func_000095C0);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceKernelSysMemCheckCtlBlk(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *cb;
@@ -6176,15 +6176,11 @@ s32 sceKernelSysMemCheckCtlBlk(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 350)
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemCheckCtlBlk);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000EBD0);
 
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000EBEC);
-#endif
 
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
@@ -6832,8 +6828,53 @@ u32 sceKernelSysMemTotalFreeMemSize(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetSysMemoryInfo);
+void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) {
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
 
+    part = MpidToCB(mpid);
+    oldIntr = suspendIntr();
+    if (needsInit != 0) {
+        info->info = part->ctlBlkCount;
+        info->size = part->size;
+        info->gen = part->unk18;
+        info->curSeg = &part->firstCtlBlk->segs[0];
+    } else if (info->gen != part->unk18) {
+        info->info = -1;
+        info->size = -1;
+        info->curSeg = NULL;
+    } else if (info->curSeg == NULL) {
+        info->info = part->size;
+        info->size = 1;
+    } else {
+        SceSysmemSeg *seg = info->curSeg;
+        u32 addr = part->addr + (seg->offset << 8);
+        u32 sz = seg->size << 8;
+        u32 used = seg->used;
+        info->info = addr;
+        info->size = sz;
+        if (used) {
+            SceSysmemCtlBlk *cb = part->firstCtlBlk;
+            while (cb != NULL) {
+                if ((u32)cb == addr) {
+                    info->size |= 2;
+                    break;
+                }
+                cb = cb->next;
+            }
+        } else {
+            info->size = sz | 1;
+        }
+        info->curSeg = seg->next;
+        if (info->curSeg->size == 0) {
+            info->curSeg = NULL;
+        }
+    }
+    resumeIntr(oldIntr);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceKernelDeci2pRegisterOperations(s32 arg0) {
     D_0000C848 = arg0;
     return 0;
