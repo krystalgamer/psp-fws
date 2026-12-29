@@ -256,7 +256,9 @@ void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
     }
     sceKernelCpuResumeIntr(intr);
 }
-#elif FW_VERSION >= 102 && FW_VERSION <= 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
 {
     s32 intr = sceKernelCpuSuspendIntr();
@@ -281,7 +283,9 @@ void _scePowerNotifyCallback(s32 clear, s32 set, s32 oneOff)
     }
     sceKernelCpuResumeIntr(intr);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", _scePowerNotifyCallback);
 #endif
 
@@ -293,7 +297,7 @@ INCLUDE_ASM("nonmatchings/power", func_00000994);
 INCLUDE_ASM("nonmatchings/power", func_00000A3C);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 scePowerGetBacklightMaximum(void) {
     s32 max = scePowerIsPowerOnline() ? 4 : 3;
     if (g_Power.backlightMaximumWlanActive != 0 && g_Power.wlanActivity != 0) {
@@ -302,7 +306,9 @@ s32 scePowerGetBacklightMaximum(void) {
     }
     return max;
 }
-#elif FW_VERSION > 103
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", scePowerGetBacklightMaximum);
 #endif
 
