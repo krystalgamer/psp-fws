@@ -421,7 +421,7 @@ Str_00000B48 &Str_00000B48::operator=(const u16 *s)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
 {
     if (this->buf != (char *) &PRX_ZERO) {
@@ -438,10 +438,6 @@ Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
     }
     return *this;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003A5C);
 #endif
 
 #if FW_VERSION < 201

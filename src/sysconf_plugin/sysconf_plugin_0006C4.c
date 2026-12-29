@@ -598,7 +598,7 @@ void func_00001C9C(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001C9C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
@@ -606,15 +606,15 @@ void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         vshIoDevctl(D_0001A73C, 0x240D81E, 0, 0, 0, 0);
         sceKernelDelayThread(10000);
         D_0001F324->PlaySound(D_0001A744);
+#if FW_VERSION == 100
         vsh::Infobar_Close();
+#else
+        vsh::Infobar_Close(false);
+#endif
         w->KillTimerCB(4);
         func_00001DF0(w, func_00000AC4, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00003708);
 #endif
 
 #if FW_VERSION < 201
@@ -649,7 +649,7 @@ Str_0000077C &Str_0000077C::Assign(const char *s)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_0000077C &Str_0000077C::operator=(const Str_0000077C &o)
 {
     if (buf != &PRX_ZERO) {
@@ -665,20 +665,12 @@ Str_0000077C &Str_0000077C::operator=(const Str_0000077C &o)
     sce_paf_private_memcpy(buf, o.buf, len + 1);
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_000038FC);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00002454(void)
 {
     return func_00002598();
 }
-#endif
 
-#if FW_VERSION == 100
 VMapIter VMap::Find(const Str_0000077C &key)
 {
     return VMapIter(FindNode(key));
@@ -707,28 +699,7 @@ Str_0000077C &Str_0000077C::Assign(const char *s, s32 n)
     }
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00003990);
-
-VMapInsertResult VMap::Insert(const VMapPair &kv) {
-    bool inserted;
-    VMapIter it = InsertNode(kv, &inserted);
-
-    return VMapInsertResult(it, inserted);
-}
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00003BCC);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002598);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002644);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002714);
-#endif
-
-#if FW_VERSION == 100
 void VMap::Clear()
 {
     VMapNode *n = First();
