@@ -276,12 +276,76 @@ void func_00001A08(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001DAC);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" {
+extern paf::DateTime D_00009BB4;
+extern s32 D_00009BC4;
+extern s32 D_00009BC8;
+}
+#define DM_CLK_FN func_00001EC4
+#define DM_LAST_DT D_00009BB4
+#define DM_LAST_TIME D_00009BC4
+#define DM_LAST_DATE D_00009BC8
+#else
+extern "C" {
+extern paf::DateTime D_00009770;
+extern s32 D_00009780;
+extern s32 D_00009784;
+}
+#define DM_CLK_FN func_00001DAC
+#define DM_LAST_DT D_00009770
+#define DM_LAST_TIME D_00009780
+#define DM_LAST_DATE D_00009784
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EC4);
+extern "C" void DM_CLK_FN(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    if (now.month == DM_LAST_DT.month && now.day == DM_LAST_DT.day && now.hour == DM_LAST_DT.hour
+        && now.minute == DM_LAST_DT.minute && g_DmDateFmt.time == DM_LAST_TIME
+        && g_DmDateFmt.date == DM_LAST_DATE) {
+        return;
+    }
+    const wchar_t *fmt = D_000088EC;
+
+    switch (g_DmDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_00008928;
+            break;
+        case 1:
+            fmt = D_00008940;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_000088F0;
+            break;
+        case 1:
+            fmt = D_00008908;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, fmt);
+    {
+        Str_000059C0 text;
+        text = buf;
+        w->vfuncB0(&text, 0);
+    }
+    DM_LAST_DT = now;
+    DM_LAST_TIME = g_DmDateFmt.time;
+    DM_LAST_DATE = g_DmDateFmt.date;
+}
+#undef DM_CLK_FN
+#undef DM_LAST_DT
+#undef DM_LAST_TIME
+#undef DM_LAST_DATE
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -1349,7 +1413,53 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D30);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D00);
+#if FW_VERSION >= 150
+extern "C" extern u8 D_00009BA0;
+#define DM_BANNER_SHOWN D_00009BA0
+#define DM_BANNER_CB func_00003D30
+#else
+#define DM_BANNER_SHOWN D_00008960_v100
+#define DM_BANNER_CB func_00003B08
+#endif
+
+extern "C" void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_0000A288->PageOpen(D_000088C4, 0, 0);
+    icon = (paf::PhWidget *) D_0000A288->FindWidget((const char *) &D_000076E8);
+    text1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    text2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    text2->SetCallBack(0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) DM_BANNER_CB, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_000059C0 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_000059C0 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+#if FW_VERSION >= 150
+    if (((text2->unk10 >> 12) & 1) != 0) {
+        text1->unk1FE = 0;
+        text1->unk1FF = 0;
+        text1->UpdateCameras();
+    }
+#endif
+    if (DM_BANNER_SHOWN == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        float r, g, b;
+        func_00002B90(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_0000A288->PlayAnimSequence(bg, D_00008DE8);
+        func_00003B68(0, 100.0f);
+    }
+    DM_BANNER_SHOWN = 1;
+}
+#undef DM_BANNER_SHOWN
+#undef DM_BANNER_CB
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
