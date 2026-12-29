@@ -9099,7 +9099,7 @@ struct PSJSValueInit_13D58 : PSJSValue {
 };
 
 struct CtxWrap_13D58 {
-    u8 pad0[0xE8];
+    u8 pad0[0xE8 + PAF_P4_150];
     PSJSContext ctx;
     u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
     PSJSValue proto;
@@ -9785,9 +9785,19 @@ M2C_UNK *func_000126BC(void) {
 
 INCLUDE_ASM("nonmatchings/paf", func_000126C8);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00012784(int *p, int *n, void *v) {
+    if (__builtin_expect(n[0] != ((int *)p[7])[0x188 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::SetAttr(*(psjsname const *)(n), *(PSJSValue const *)(v));
+}
+
+extern "C" void func_000127C0(int *p, int *n) {
+    if (__builtin_expect(n[0] != ((int *)p[7])[0x188 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012784);
 
 INCLUDE_ASM("nonmatchings/paf", func_000127C0);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -10345,11 +10355,22 @@ PafRbNode *func_00013570(PafRbNode **root) {
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+Class_0016F3B8::Class_0016F3B8(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)), unk1C(c) {
+    unk2C = 1;
+    proto = *(PSJSValue *)(c + 0x130 + PAF_P4_150);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013D5C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* emitted by Class_0016F3B8::Class_0016F3B8(char *) */
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013614);
+#endif
 #endif
 
 #if FW_VERSION >= 150
@@ -10375,7 +10396,28 @@ INCLUDE_ASM("nonmatchings/paf", func_00013E1C);
 
 INCLUDE_ASM("nonmatchings/paf", func_00013F60);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00014AD0(char *, int, int, bool);
+extern "C" void func_00013F60(void *, void *, void *, bool);
+void Mgr_14048::OnExecTick(float dt) {
+    if (!this->active) {
+        return;
+    }
+    for (It_14048 it = this->list.begin(); it != this->list.end(); ++it) {
+        PSJSObject *o = it.p->val.GetObject();
+        switch (func_00014A78((A13C38 *) o, dt)) {
+        case 1:
+            ((PSJSExec *) (this->f1C + 0xF0 + PAF_P4_150))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
+            break;
+        case 2:
+            ((PSJSExec *) (this->f1C + 0xF0 + PAF_P4_150))->RegistExec(&func_00013F60, o, this->f1C, 0, false);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014048);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F064);
 
@@ -10584,11 +10626,33 @@ INCLUDE_ASM("nonmatchings/paf", func_00014378);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
+PSJSArray::PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f)
+    : PSJSObject(w.ctx), f1C(f), f20(0),
+      f24(func_00030598(&w.ctx, a->impl)),
+      f28(func_00030598(&w.ctx, b->impl)),
+      f2C(n), elems(0), f34(0) {
+    proto = w.proto;
+    if (n != 0) {
+        elems = new PSJSValueInit_13D58[n];
+        for (s32 i = 0; i < f2C; i++) {
+            PSJSValue *p = arr + i;
+            elems[i].Assign(w.ctx, p->impl);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014538);
+#endif
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* emitted by PSJSArray::PSJSArray */
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014624);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -10847,7 +10911,26 @@ M2C_UNK *func_0001589C(void) {
     return &D_0016F3F8;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
+s32 Obj_158A8::GetAttr1(const psjsname &name, PSJSValue *out) {
+    void *nm = *(void **) &name;
+    if (__builtin_expect(nm == *(void **) (ctx + 0x144 + PAF_P4_150), 1)) {
+        if (out != NULL) {
+            *out = f28;
+        }
+    } else if (__builtin_expect(nm == *(void **) (ctx + 0x168 + PAF_P4_150), 1)) {
+        if (out != NULL) {
+            *out = f2C;
+        }
+    } else {
+        return func_00014F44(this, name, out);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000158A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0001590C);
 

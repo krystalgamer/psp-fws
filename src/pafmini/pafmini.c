@@ -2945,6 +2945,9 @@ struct View_2990 {
     u8 f2C[0x0C];
     u8 f38[0x0C];
     u8 f44[0x0C];
+#if FW_VERSION >= 150
+    u32 pad50_150;
+#endif
     void *res;
     u32 f54, f58, f5C;
     u32 f60[12];
@@ -5118,7 +5121,19 @@ static inline void assign_name_9350(psjsname &dst, const psjsname &src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" {
+extern PSJSAPIEntry D_000FAF6C[];
+extern PSJSAPIEntry D_000FB0BC[];
+extern PSJSAPIEntry D_000FB1CC[];
+extern PSJSAPIEntry D_000FB30C[];
+extern PSJSAPIEntry D_000FAEA8[];
+extern PSJSAPIEntry D_000FAEE8[];
+extern PSJSAPIEntry D_000FAF08[];
+extern PSJSAPIEntry D_000FAF3C[];
+}
+#endif
 s32 View_9350::Method(void *a1, u32 a2) {
     func_0001AC68(&this->ctx, a1, a2);
     if (*(void **)&this->ctx == 0) {
@@ -5166,6 +5181,16 @@ s32 View_9350::Method(void *a1, u32 a2) {
     assign_name_9350(this->names[20], psjsname(this->ctx, D_000FD870, 4));
 
     func_0001FA58(&this->ctx);
+#if FW_VERSION >= 150
+    scePaf_DBD69B7B(&this->ctx, &this->fF8, D_000FAF6C);
+    scePaf_DBD69B7B(&this->ctx, &this->fFC, D_000FB0BC);
+    scePaf_DBD69B7B(&this->ctx, &this->f100, D_000FB1CC);
+    scePaf_DBD69B7B(&this->ctx, &this->f104, D_000FB30C);
+    scePaf_DBD69B7B(&this->ctx, &this->f118, D_000FAEA8);
+    scePaf_DBD69B7B(&this->ctx, &this->f120, D_000FAEE8);
+    scePaf_DBD69B7B(&this->ctx, &this->f128, D_000FAF08);
+    scePaf_DBD69B7B(&this->ctx, &this->f130, D_000FAF3C);
+#else
     scePaf_DBD69B7B(&this->ctx, &this->fF8, D_0010D77C);
     scePaf_DBD69B7B(&this->ctx, &this->fFC, D_0010D8CC);
     scePaf_DBD69B7B(&this->ctx, &this->f100, D_0010D9DC);
@@ -5174,6 +5199,7 @@ s32 View_9350::Method(void *a1, u32 a2) {
     scePaf_DBD69B7B(&this->ctx, &this->f120, D_0010D708);
     scePaf_DBD69B7B(&this->ctx, &this->f128, D_0010D728);
     scePaf_DBD69B7B(&this->ctx, &this->f130, D_0010D74C);
+#endif
 
     if (this->f50 != 0) {
         Class_000FDE10 *obj = new Class_000FDE10((char *)this, this->f50);
@@ -5188,11 +5214,7 @@ s32 View_9350::Method(void *a1, u32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00009F68(View_2990 *a) {
     s32 r = func_0001ED90((s32)&a->fE8);
     if (a->fF0 == 0) {
@@ -5202,10 +5224,6 @@ extern "C" s32 func_00009F68(View_2990 *a) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00009F68);
 #endif
 
 #if FW_VERSION == 282

@@ -6,9 +6,9 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_0016F610::Class_0016F610(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0x100);
+    proto = *(PSJSValue *)(c + 0x100 + PAF_P4_150);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F14);
@@ -23,7 +23,7 @@ void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F64);
 #endif
 #else
@@ -244,28 +244,18 @@ void Obj_16360::DelProp(const psjsname &name) {
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016360);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_015F14", func_000164D4);
-#endif
-
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_0016F5D8::Class_0016F5D8(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0x104);
-    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    proto = *(PSJSValue *)(c + 0x104 + PAF_P4_150);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_015F14", func_00015CAC);
-#endif
-#endif
-
-#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000165A4);
 #endif
 

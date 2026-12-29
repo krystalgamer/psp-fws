@@ -808,7 +808,11 @@ struct PSJSValueInit_13674 : PSJSValue {
 };
 
 struct CtxWrap_13674 {
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    u8 pad0[0xEC];
+#else
     u8 pad0[0xE8];
+#endif
     PSJSContext ctx;
     u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
     PSJSValue proto;
@@ -1768,9 +1772,27 @@ extern "C" int func_00011034(char *p, const psjsname &n, PSJSValue *out) {
     return ((PSJSObject *)p)->PSJSObject::GetAttr(n, out);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000110C0(int *p, int *n, void *v) {
+    int *o = (int *)p[7];
+    int k = n[0];
+    if (k == o[0x174 / 4] || k == o[0x178 / 4] || k == o[0x17C / 4]) return;
+    if (__builtin_expect(k != o[0x180 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::SetAttr(*(psjsname const *)(n), *(PSJSValue const *)(v));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000110C0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00011118(int *p, int *n) {
+    int *o = (int *)p[7];
+    int k = n[0];
+    if (k == o[0x174 / 4] || k == o[0x178 / 4] || k == o[0x17C / 4]) return;
+    if (__builtin_expect(k != o[0x180 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011118);
+#endif
 
 Class_000FDDD8::Class_000FDDD8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150)) {
     unk20 = x;
@@ -1865,7 +1887,14 @@ void func_000117A4(void) {
 
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000117E0(paf::View *v, s32 a, s32 b, u8 f);
+void PSJSPageTable::PageCloseAll(paf::View *v) {
+    ((PSJSExec *) ((u8 *) this + 0xF4))->RegistExecTopPriority((void (*)(void *, void *, void *, bool)) func_000117E0, this, 0, 0, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000117E0);
 
@@ -1898,9 +1927,21 @@ M2C_UNK *func_0001195C(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011968);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00011A14(int *p, int *n, void *v) {
+    if (__builtin_expect(n[0] != ((int *)p[7])[0x188 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::SetAttr(*(psjsname const *)(n), *(PSJSValue const *)(v));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A14);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00011A4C(int *p, int *n) {
+    if (__builtin_expect(n[0] != ((int *)p[7])[0x188 / 4], 0)) ((PSJSObject *)(p))->PSJSObject::DelAttr(*(psjsname const *)(n));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK8PSJSPage6IsOpenEv);
 
@@ -2391,7 +2432,30 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012FF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001312C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct A14418;
+extern "C" int func_00014418(A14418 *, float);
+extern "C" void func_00014470(char *, int, int, bool);
+extern "C" void func_0001312C(void *, void *, void *, bool);
+void Mgr_13208::OnExecTick(float dt) {
+    if (!this->active) {
+        return;
+    }
+    for (It_13208 it = this->list.begin(); it != this->list.end(); ++it) {
+        PSJSObject *o = it.p->val.GetObject();
+        switch (func_00014418((A14418 *) o, dt)) {
+        case 1:
+            ((PSJSExec *) (this->f1C + 0xF4))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014470, o, 0, 0, false);
+            break;
+        case 2:
+            ((PSJSExec *) (this->f1C + 0xF4))->RegistExec(&func_0001312C, o, this->f1C, 0, false);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013208);
+#endif
 
 extern "C" int func_0000FD3C(int *p, int a, int b, int c, int d, bool u);
 
@@ -2565,9 +2629,27 @@ int PSJSBuiltins::Dom_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, in
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013538);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" PSJSValueImpl *func_0002FEB4(const PSJSContext *, PSJSValueImpl *);
+PSJSArray::PSJSArray(const CtxWrap_13674 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f)
+    : PSJSObject(w.ctx), f1C(f), f20(0),
+      f24(func_0002FEB4(&w.ctx, a->impl)),
+      f28(func_0002FEB4(&w.ctx, b->impl)),
+      f2C(n), elems(0), f34(0) {
+    proto = w.proto;
+    if (n != 0) {
+        elems = new PSJSValueInit_13674[n];
+        for (s32 i = 0; i < f2C; i++) {
+            PSJSValue *p = arr + i;
+            elems[i].Assign(w.ctx, p->impl);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013E54_h);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013FC4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 PSJSArray::~PSJSArray() {
@@ -2701,7 +2783,14 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014D48);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014EEC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00014FEC(void *, void *, void *, bool);
+extern "C" void func_00014FBC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_00014FEC), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014FBC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00014FEC(void *arg0, void *arg1, void *arg2, bool arg3) {
@@ -2747,15 +2836,48 @@ M2C_UNK *func_00015244(void) {
     return &D_000FDF48;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000148E4(void *, const psjsname &, PSJSValue *);
+s32 Obj_14A58::GetAttr1(const psjsname &name, PSJSValue *out) {
+    void *nm = *(void **) &name;
+    if (__builtin_expect(nm == *(void **) (ctx + 0x148), 1)) {
+        if (out != NULL) {
+            *out = f28;
+        }
+    } else if (__builtin_expect(nm == *(void **) (ctx + 0x16C), 1)) {
+        if (out != NULL) {
+            *out = f2C;
+        }
+    } else {
+        return func_000148E4(this, name, out);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015250);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000152B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015450);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000155D0(void *, void *, void *, bool);
+extern "C" void func_00015538(int *a, int *b, char *c) {
+    if (!(((unsigned) b[2] >> 8) & 0x80)) ((PSJSExec *) (c + 0xF4))->RegistExec((void (*)(void *, void *, void *, bool)) ((void *) func_000155D0), c, (void *) a[7], 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015538);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000156C8(void *, void *, void *, bool);
+extern "C" void func_00015584(int *a, int *b, char *c) {
+    if (!(((unsigned) b[2] >> 8) & 0x80)) ((PSJSExec *) (c + 0xF4))->RegistExec((void (*)(void *, void *, void *, bool)) ((void *) func_000156C8), c, (void *) a[7], 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015584);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000155D0(void *arg0, void *arg1, void *arg2, bool arg3) {
@@ -2882,19 +3004,68 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016314);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000168F0);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00016D6C(void *, void *, void *, bool);
+extern "C" void func_00016C00(int *a, int *b, char *c) {
+    if (!(((unsigned) b[2] >> 8) & 0x80)) ((PSJSExec *) (c + 0xF4))->RegistExec((void (*)(void *, void *, void *, bool)) ((void *) func_00016D6C), c, (void *) a[7], 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016C00);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00016E64(void *, void *, void *, bool);
+extern "C" void func_00016C4C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_00016E64), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016C4C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00016F5C(void *, void *, void *, bool);
+extern "C" void func_00016C7C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_00016F5C), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016C7C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00017054(void *, void *, void *, bool);
+extern "C" void func_00016CAC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_00017054), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016CAC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0001714C(void *, void *, void *, bool);
+extern "C" void func_00016CDC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_0001714C), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016CDC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00017244(void *, void *, void *, bool);
+extern "C" void func_00016D0C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_00017244), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016D0C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0001733C(void *, void *, void *, bool);
+extern "C" void func_00016D3C(struct PSJSDomObj *arg0, s32 arg1, s32 arg2) {
+    ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void *, void *, void *, bool)) ((s32) &func_0001733C), (void *) (arg2), (void *) ((s32) arg0->ref1C), (void *) (0), (bool) 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016D3C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00016D6C(void *arg0, void *arg1, void *arg2, bool arg3) {
