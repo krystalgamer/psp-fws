@@ -9813,7 +9813,9 @@ static inline s32 WritePhysicalPageExtraOnly(LFlashDev *dev, u32 page, void *ext
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 static inline s32 WritePhysicalBlock(LFlashDev *dev, u32 ppn) {
     s32 ret;
 
@@ -10140,11 +10142,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000AA60);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A7C4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern char D_0000E5D8[];
 extern char D_0000E5F8[];
-s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra);
-
 static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
     if (seg == NULL) {
         Kprintf(D_0000E5D8, D_0000E5F8, 0);
@@ -10152,6 +10152,10 @@ static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
     }
     return seg->lpTable[lbn - seg->firstLbn];
 }
+#endif
+
+#if FW_VERSION < 151
+s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra);
 
 static __inline__ s32 SegmentIsInvalidLbn(LFlashSegment *seg, u32 lbn) {
     if (lbn < seg->firstLbn) {
@@ -10247,18 +10251,28 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5D8);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5F8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+s32 func_00009E0C(LFlashSegment *seg);
+s32 func_0000A22C(LFlashDev *dev, u32 pbn);
+s32 func_00009D5C(LFlashSegment *seg, u32 lbn, u32 pbn);
+#define LF_SLC_GETFREE func_00009E0C
+#define LF_SLC_READBLK func_0000A22C
+#define LF_SLC_SETLP   func_00009D5C
+#else
 s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn);
+#define LF_SLC_GETFREE SegmentGetFreeBlock
+#define LF_SLC_READBLK ReadPhysicalBlock
+#define LF_SLC_SETLP   SegmentSetLPEntry
 #endif
-
-#if FW_VERSION == 100
 s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
     u16 lbn;
     u32 newPbn;
     s32 ret;
 
     if (seg->nFree == 0) {
-        lflashAssert(0, D_0000C56C, "SegmentLbnConfirm", 0x7B4);
+        lflashAssert(0, D_0000C56C, "SegmentLbnConfirm",
+            FW_VERSION == 102 ? 0x7C1 : FW_VERSION == 103 ? 0x7C4 : FW_VERSION == 152 ? 0x8E6 : FW_VERSION >= 150 ? 0x8E3 : 0x7B4);
         return 0x8001001C;
     }
     for (lbn = seg->firstLbn; lbn < seg->maxLbn; lbn++) {
@@ -10266,13 +10280,14 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
             u32 ppn;
             u8 *sp;
 
-            newPbn = SegmentGetFreeBlock(seg);
+            newPbn = LF_SLC_GETFREE(seg);
             if (newPbn == 0xFFFF) {
-                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm", 0x7BF);
+                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm",
+                    FW_VERSION == 102 ? 0x7CC : FW_VERSION == 103 ? 0x7CF : FW_VERSION == 152 ? 0x8F1 : FW_VERSION >= 150 ? 0x8EE : 0x7BF);
                 return 0x8001001C;
             }
             Kprintf("lflash.c:%s:Set LBN 0x%04x to PBN 0x%04x\n", "SegmentLbnConfirm", lbn, newPbn);
-            ReadPhysicalBlock(dev, newPbn);
+            LF_SLC_READBLK(dev, newPbn);
             sceNandLock(1);
             sceNandEraseBlock(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
             sceNandUnlock();
@@ -10286,10 +10301,11 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
             sp[3] = lbn;
             ret = WritePhysicalBlock(dev, ppn);
             if (ret != 0) {
-                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm", 0x7CA);
+                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm",
+                    FW_VERSION == 102 ? 0x7D7 : FW_VERSION == 103 ? 0x7DA : FW_VERSION == 152 ? 0x8FC : FW_VERSION >= 150 ? 0x8F9 : 0x7CA);
                 return ret;
             }
-            SegmentSetLPEntry(seg, lbn, newPbn);
+            LF_SLC_SETLP(seg, lbn, newPbn);
             if (seg->nFree == 0) {
                 Kprintf("lflash.c:%s:There is no alternate block\n", "SegmentLbnConfirm");
                 return 0x80270001;
@@ -10298,9 +10314,12 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
     }
     return 0;
 }
+#undef LF_SLC_GETFREE
+#undef LF_SLC_READBLK
+#undef LF_SLC_SETLP
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION == 282
+#if (FW_VERSION >= 201 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentLbnConfirm);
 #endif
 
