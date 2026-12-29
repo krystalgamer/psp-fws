@@ -1289,7 +1289,7 @@ done:
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B37C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 #define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
 
 s32 func_00009C7C(OskStrList *l)
@@ -1362,31 +1362,47 @@ s32 func_00009C7C(OskStrList *l)
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B700);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B788);
+void func_0000B788(OskStrList *lists, s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        OskStrList *l = &lists[i];
+
+        if (l->src != 0) {
+            if (l->items != 0) {
+                D_0000F364.Free(D_0001D780, l->items);
+                l->items = 0;
+            }
+            if (l->items2 != 0) {
+                D_0000F364.Free(D_0001D780, l->items2);
+                l->items2 = 0;
+            }
+        }
+        if (l->wsrc != 0) {
+            if (l->witems != 0) {
+                D_0000F364.Free(D_0001D780, l->witems);
+                l->witems = 0;
+            }
+            if (l->witems2 != 0) {
+                D_0000F364.Free(D_0001D780, l->witems2);
+                l->witems2 = 0;
+            }
+        }
+        l->count = 0;
+        l->count2 = 0;
+    }
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B700);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B788);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000E6A0(OskStrList *lists, s32 n) {
     s32 i;
 
@@ -1395,13 +1411,7 @@ s32 func_0000E6A0(OskStrList *lists, s32 n) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E6A0);
-#endif
-
-#if FW_VERSION == 100
 void func_0000E7F0(OskStrList *lists, s32 n)
 {
     s32 i;
@@ -1424,10 +1434,6 @@ void func_0000E7F0(OskStrList *lists, s32 n)
         l->count2 = 0;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E7F0);
 #endif
 
 #if FW_VERSION < 150

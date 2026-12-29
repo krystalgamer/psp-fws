@@ -257,16 +257,31 @@ typedef struct OskSegment {
     s16 len;
 } OskSegment;
 
-/* two lists of SJIS strings split from double-NUL-terminated sources (func_00009C7C); 0x18 bytes */
+/* two lists of SJIS (and 1.50+: UTF-16) strings split from double-NUL-terminated sources (func_00009C7C) */
 typedef struct OskStrList {
     s32 count;              /* +0x00 */
-    const char **items;     /* +0x04 */
-    const char *src;        /* +0x08 */
-    s32 count2;             /* +0x0C */
-    const char **items2;    /* +0x10 */
-    const char *src2;       /* +0x14 */
+#if FW_VERSION >= 102
+    s32 unk04;              /* +0x04 */
+#endif
+    const char **items;     /* +0x04 (1.02+: +0x08) */
+    const char *src;        /* +0x08 (1.02+: +0x0C) */
+    s32 count2;             /* +0x0C (1.02+: +0x10) */
+    const char **items2;    /* +0x10 (1.02+: +0x14) */
+    const char *src2;       /* +0x14 (1.02+: +0x18) */
+#if FW_VERSION >= 150
+    const u16 **witems;     /* +0x1C */
+    const u16 *wsrc;        /* +0x20 */
+    const u16 **witems2;    /* +0x24 */
+    const u16 *wsrc2;       /* +0x28 */
+#endif
 } OskStrList;
+#if FW_VERSION >= 150
+typedef char chk_OskStrList[(sizeof(OskStrList) == 0x2C) ? 1 : -1];
+#elif FW_VERSION >= 102
+typedef char chk_OskStrList[(sizeof(OskStrList) == 0x1C) ? 1 : -1];
+#else
 typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
+#endif
 
 #ifdef __cplusplus
 /* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
@@ -1201,6 +1216,9 @@ void func_00009A70(s32 key);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(void);
 s32 func_00009C7C(OskStrList *l);
+s32 func_0000B59C(OskStrList *l);
+s32 func_0000B700(OskStrList *lists, s32 n);
+void func_0000B788(OskStrList *lists, s32 n);
 #if FW_VERSION < 250
 void func_00009F7C(void);
 #else
