@@ -7627,9 +7627,9 @@ Class_000D8F40::~Class_000D8F40() {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088F94);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1) {
-    arg0->pad0[0] = (u8) arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00088F94(u8 *arg0, u8 arg1) {
+    arg0[0] = arg1;
 }
 #endif
 
@@ -7675,7 +7675,24 @@ void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" { void func_000A3880(u8, u8 *, u32); void func_000A38F4(u8, u8 *, u16); }
+extern "C" void func_000A3954(u8 flag, void *out, u32 val, u32 size) {
+    switch (size) {
+    case 1:
+        func_00088F94((u8 *) out, val);
+        break;
+    case 2:
+        func_000A38F4(flag, (u8 *) out, val);
+        break;
+    case 4:
+        func_000A3880(flag, (u8 *) out, val);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3954);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A39D4);
 #endif
@@ -9874,7 +9891,7 @@ int paf::Surface::Copy(int page, const void *src, ImageOrder order, int stride) 
         return 0x66;
     }
     PafSemaLock lock((s32 *) func_000AA6B8((u32) this->buf60));
-    u8 *dst = (u8 *) func_0008F7F0((Surf8F7F0 *)this, page);
+    u8 *dst = (u8 *) func_0008F7F0(this, page);
     if (dst == 0) {
         return 0x64;
     }
@@ -9973,7 +9990,7 @@ int paf::Surface::Copy(int page, const paf::SurfaceRCPtr<paf::Surface> &src, int
         src.ptr->height != height) {
         return 0x67;
     }
-    void *row = (void *) func_0008F7F0((Surf8F7F0 *)src.ptr, srcPage);
+    void *row = (void *) func_0008F7F0(src.ptr, srcPage);
     if (row == 0) {
         return 0x64;
     }
@@ -10010,7 +10027,21 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F7AC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_0008F7F0(paf::Surface *surf, int y) {
+    u8 *buf;
+    if (surf->buf58 != 0) {
+        buf = (u8 *) surf->buf58;
+    } else if (surf->buf60 != 0) {
+        buf = (u8 *) surf->buf60;
+    } else {
+        return 0;
+    }
+    return (int) (buf + surf->pageSize * y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F7F0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -10059,7 +10090,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC3C8);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A9CA4);
+extern "C" void func_000A9CA4(s32 thresh, LinkNode_FC30 *p) {
+    if (p == 0) {
+        p = D_0010FC30.b;
+    }
+    while (p != &D_0010FC30) {
+        if (p != &D_0010FC38) {
+            SurfA9CA4 *s = p ? (SurfA9CA4 *) ((u8 *) p - 0x10) : 0;
+            if (s->unk28 >= thresh) {
+                func_000A9C14(p ? (SurfA9CA4 *) ((u8 *) p - 0x10) : 0);
+            }
+        }
+        p = p->b;
+    }
+}
 #endif
 
 #if FW_VERSION == 282
@@ -10785,7 +10829,18 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090714);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Surf_907CC::Method(s32 arg) {
+    PafSemaLock lock(&sema);
+    s32 p = heap;
+    if (p != 0) {
+        Heap_Free(p, 0, arg);
+        count = count - 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000907CC);
+#endif
 #endif
 
 #if FW_VERSION >= 151
@@ -11033,7 +11088,13 @@ void scePaf_C8E7B03F(s32 arg0) {
     D_000E2120 = arg0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void scePaf_15939BB8(u16 *);
+extern "C" void scePaf_8D736C8F(u16 *);
+extern "C" void sceCccSetCTable(s32 a, s32 b) { ((void (*)())scePaf_15939BB8)(); ((void (*)(s32))scePaf_8D736C8F)(b); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", sceCccSetCTable);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

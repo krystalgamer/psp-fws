@@ -6496,7 +6496,7 @@ s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
 s32 Heap_Destroy(void *p);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Heap_Free(s32, s32, s32);
 #else
 s32 Heap_Free(s32, s32, s32);
@@ -8804,7 +8804,7 @@ s32 func_00088DF4(void);
 s32 func_00088E00(void);
 void func_00088F34(M2C_UNK **arg0);
 void func_00088F5C(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00088F94(u8 *, u8);
 #else
 void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1);
@@ -8979,6 +8979,8 @@ void func_0008EE64(s32 arg0);
 struct Surf8F7F0;
 #if FW_VERSION == 100
 int func_0008F7F0(struct Surf8F7F0 *, int);
+#elif FW_VERSION < 200 && defined(__cplusplus)
+int func_0008F7F0(paf::Surface *, int);
 #else
 int func_0008F7F0(void *, int);
 #endif
@@ -9236,7 +9238,7 @@ void func_000A91E4(void *arg0);
 void func_000A9A24(void);
 void func_000A9B48(struct PafSurfaceObj *arg0);
 void func_000A9B98(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000A9C14(void *);
 #else
 void func_000A9C14(void);
@@ -10052,7 +10054,7 @@ s32 sceCccDecodeUTF16(const u16 **str);
 s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void sceCccSetCTable(s32 a, s32 b);
 #else
 M2C_UNK sceCccSetCTable(...);
