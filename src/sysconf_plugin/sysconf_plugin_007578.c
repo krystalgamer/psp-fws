@@ -1058,7 +1058,34 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009420);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CE0C);
+extern "C" {
+extern M2C_UNK g_str_trace_fmt[];
+extern M2C_UNK g_str_psp_config[];
+}
+s32 func_0000CE0C(void)
+{
+    s32 r = func_0000CD40();
+    if (r == 3) return 0;
+    if (r <= 0) {
+        if (r < 0) return r;
+    } else {
+        sce_paf_private_printf(g_str_trace_fmt, g_str_psp_config, 0x31D);
+        s32 i = 0;
+        do {
+            sceKernelDelayThread(100000);
+            if (((s32 (**)(void)) D_0001F31C.unk10)[0x5C / 4]() == 2) {
+                sce_paf_private_printf(g_str_trace_fmt, g_str_psp_config, 0x32C);
+                if (((s32 (*)(void)) vshMSAudioFormatICV)() != 0) {
+                    return 0x80108322;
+                }
+                sce_paf_private_printf(g_str_trace_fmt, g_str_psp_config, 0x333);
+                return 0;
+            }
+        } while (i++ < 31);
+        return 0x80108322;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103

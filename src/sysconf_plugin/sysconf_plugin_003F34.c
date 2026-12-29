@@ -805,7 +805,20 @@ void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004334);
+void func_00004334(paf::PhWidget *w)
+{
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000407C, 0);
+    if (D_0001F3FC == 3) {
+        w->SetVisible(1, 0.0f);
+        w->ShowFade(200.0f, true, 0);
+        D_0001F3F4->HideFade(200.0f, true, 0);
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        func_0000E098();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000443C);
 
