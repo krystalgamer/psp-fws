@@ -728,6 +728,7 @@ s32 func_00007978(const u8 *a, const char *b) {
 #if FW_VERSION == 100
 s32 func_00009C58(UFatNode *node, s32 isDir);
 s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size);
+#endif
 
 s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     UFatUnit *unit = node->unit;
@@ -821,9 +822,6 @@ s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     }
     return total;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000079E4);
-#endif
 
 void func_00007C3C(UFatUnit *u, u8 *buf) {
     u8 *dst;
@@ -1809,7 +1807,6 @@ s32 func_00009BC8(UFatUnit *unit, u32 cluster) {
 }
 #endif
 
-#if FW_VERSION == 100
 /* brings curCluster/clusterOff in line with the file position */
 s32 func_00009C58(UFatNode *node, s32 isDir) {
     UFatUnit *unit = node->unit;
@@ -1839,9 +1836,6 @@ check:
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009C58);
-#endif
 
 s32 func_00009D10(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
     s32 i;
@@ -2967,6 +2961,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C244);
 #if FW_VERSION == 100
 s32 func_00009C58(UFatNode *node, s32 isDir);
 s32 func_0000CEDC(UFatNode *node, s32 isDir);
+#endif
 
 s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     UFatUnit *unit = node->unit;
@@ -3025,9 +3020,6 @@ s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     }
     return total;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C678);
-#endif
 
 #if FW_VERSION == 100
 s32 func_00007350(UFatUnit *unit, s32 cluster);
