@@ -7035,7 +7035,19 @@ void Dlg_4459C::Method() {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004459C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct IntList_5D4A0_150 : PafList<int> { void Remove(int *key); };
+void IntList_5D4A0_150::Remove(int *key) {
+    PafListIter<int> it(head->next);
+    while (it != PafListIter<int>(head)) {
+        if (*it == *key) {
+            it = ((PafListIter<int> (*)(PafList<int> *, PafListIter<int> const &)) func_0005D9A4)(this, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D4A0);
 #endif
 
@@ -10602,12 +10614,84 @@ void Txt_D0CD4_150::Method() {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C594);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Line70_4C5FC_150 {
+    u8 pad0[0x10];
+    u32 start;
+    u32 end;
+    u8 pad18[0x50 - 0x18];
+};
+struct PhText_4C5FC_150 {
+    u8 pad0[0x148];
+    u32 count;
+    u8 pad14C[0x10];
+    u32 curPos;
+    u32 curLine;
+    u8 pad164[8];
+    u32 unk16C;
+    u8 pad170[8];
+    Line70_4C5FC_150 **chunks;
+    u8 pad17C[0xC];
+    u32 flags188;
+};
+extern "C" void func_0004F6EC(void *, u32, void *);
+
+static inline __attribute__((always_inline)) void updateCurLine_4C5FC(PhText_4C5FC_150 *text) {
+    if ((text->flags188 & 0x20) == 0) {
+        u32 n = text->count;
+        text->curLine = (n != 0) ? (n - 1) : 0;
+        for (u32 i = 0; i < n; i++) {
+            u32 curPos = text->curPos;
+            Line70_4C5FC_150 *line = &text->chunks[(s32) i >> 3][i & 7];
+            if (curPos >= line->start && curPos < line->end) {
+                text->curLine = i;
+                break;
+            }
+        }
+        if (text->curLine < n) {
+            func_0004F6EC(&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, &text->unk16C);
+        }
+    }
+}
+
+extern "C" void func_0004C5FC(PhText_4C5FC *text) {
+    updateCurLine_4C5FC((PhText_4C5FC_150 *) text);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C5FC);
+#endif
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00066598(void *entry, void *p, float f);
+
+struct Txt_634EC_150 {
+    u8 pad0[0x148];
+    u32 count;
+    u8 pad14C[0x10];
+    u32 curPos;
+    s32 curLine;
+    u8 pad164[8];
+    float f16C;
+    u8 pad170[8];
+    u8 **chunks;
+    u8 pad17C[0xC];
+    u32 flags188;
+    s32 Method();
+};
+s32 Txt_634EC_150::Method() {
+    s32 idx = this->curLine;
+    if ((u32)idx >= this->count) {
+        return 0;
+    }
+    this->flags188 &= ~0x20;
+    return func_00066598(this->chunks[idx >> 3] + (idx & 7) * 0x50, &this->curPos, this->f16C);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000634EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000634EC);
-
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065238);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065274);
