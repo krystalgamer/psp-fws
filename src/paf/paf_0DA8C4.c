@@ -1155,7 +1155,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 #endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::PhClock::~PhClock() {
     void **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
@@ -1165,7 +1165,7 @@ paf::PhClock::~PhClock() {
     func_000CE0A8(this->slashTex);
     func_000CE0A8(this->colonTex);
     *(void **) this->sr = (void *) &D_0016EE58;
-    if ((char *) this != (char *) -0x364) {
+    if (this->f364 != 0) {
         u8 *e = this->f370 + 0xC;
         u8 *b = this->f364;
         for (;;) {
