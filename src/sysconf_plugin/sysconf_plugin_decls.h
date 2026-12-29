@@ -132,9 +132,13 @@ public:
     static const char *WidgetType();
     int SetTime(const datetime_t &t);
     int SetDateFormat(int fmt);
+    int SetFormat(int dateFmt, int timeFmt);
     int GetTime(datetime_t &t);
 
-    u8 unk004[0x400 - sizeof(paf::PhWidget)];   /* sizeof 0x400 (1.00: sysconf new) */
+    u8 unk004[0x354 - sizeof(paf::PhWidget)];
+    s32 dateFormat;                             /* 0x354 */
+    s32 timeFormat;                             /* 0x358 */
+    u8 unk35C[0x400 - 0x35C];                   /* sizeof 0x400 (1.00: sysconf new) */
 };
 class PhXmList : public PhWidget {
 public:

@@ -936,7 +936,7 @@ s32 func_00004D08(void)
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 const u16 *func_00004D68(void)
 {
     char name[0x31];
@@ -956,7 +956,11 @@ const u16 *func_00004D68(void)
     func_00016C3C(name, &city);
     paf::View *view = D_0001F320;
     s32 lang = paf::Framework::Instance()->unk90;
+#if FW_VERSION == 103
+    s32 res = view->res54;
+#else
     s32 res = view->resource;
+#endif
     PAF_Resource_GetPageNodeByID(res, (s32) D_0001B1D0, &page);
     PAF_Resource_DOMGetNodeChildByPos(res, page, 0, &n1);
     PAF_Resource_DOMGetNodeChildByPos(res, n1, 0, &n2);
@@ -964,10 +968,6 @@ const u16 *func_00004D68(void)
     PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(entry), lang, (void *) &work, &str, &len);
     return str;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004D68);
 #endif
 
 #if FW_VERSION < 201

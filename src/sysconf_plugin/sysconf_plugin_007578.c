@@ -1139,12 +1139,15 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000D09C(s32 result)
 {
     if (result == 0) {
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103
+        D_0001F31C.unk8->PlaySound(D_00011980);
+#endif
         D_0001F31C.Push(D_0001BE38);
         return;
     }
@@ -1163,10 +1166,6 @@ void func_0000D09C(s32 result)
     D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
     D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000D09C);
 #endif
 
 #if FW_VERSION < 201
@@ -1291,12 +1290,15 @@ void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000DC60(s32 result)
 {
     if (result == 0) {
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103
+        D_0001F31C.unk8->PlaySound(D_00011980);
+#endif
         D_0001F31C.Push(D_0001BF94);
         return;
     }
@@ -1315,10 +1317,6 @@ void func_0000DC60(s32 result)
     D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
     D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000DC60);
 #endif
 
 #if FW_VERSION < 201
