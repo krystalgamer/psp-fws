@@ -124,7 +124,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000174);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_000000A0);
+INCLUDE_ASM("nonmatchings/modulemgr", exe_thread);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
