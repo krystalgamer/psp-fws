@@ -559,13 +559,55 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001BF4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002088);
+#if FW_VERSION == 103
+extern "C" {
+extern paf::PhWidget *D_00009A50;
+extern paf::PhWidget *D_00009A5C;
+extern paf::PhWidget *D_00009A64;
+}
+#define DM_W_9788 D_00009A50
+#define DM_W_9794 D_00009A5C
+#define DM_W_979C D_00009A64
+#else
+extern "C" {
+extern paf::PhWidget *D_00009788;
+}
+#define DM_W_9788 D_00009788
+#define DM_W_9794 D_00009794
+#define DM_W_979C D_0000979C
+#endif
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000215C);
+extern "C" void func_00002088(float x) {
+    paf::PhWidget *w = DM_W_979C;
+    if (w->unk1FE) {
+        w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        w = (paf::PhWidget *) D_000097A0;
+        w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+    }
+}
+
+extern "C" void func_0000215C(float x) {
+    paf::PhWidget *w = DM_W_9794;
+    if (w->unk1FE) {
+        w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        w = (paf::PhWidget *) D_00009798;
+        w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        func_00002088(x - 18.0f);
+    } else {
+        func_00002088(x);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000223C);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000022E8);
+extern "C" void func_0000223C(float);
+extern "C" void func_000022E8(void) {
+    func_0000223C(DM_W_9788->unk1FE ? 203.0f : 235.0f);
+}
 
 extern "C" void func_00002328(void) {
     func_000022E8();
@@ -582,7 +624,39 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A8);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002344);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern paf::PhWidget *D_00009BE0;
+extern paf::PhWidget *D_00009BE8;
+}
+
+extern "C" void func_000021A0(float x) {
+    paf::PhWidget *w = D_00009BE8;
+    if (w->unk1FE) {
+        w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        w = (paf::PhWidget *) D_00009BEC;
+        w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+    }
+}
+
+extern "C" void func_00002274(float x) {
+    paf::PhWidget *w = D_00009BE0;
+    if (w->unk1FE) {
+        w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        w = (paf::PhWidget *) D_00009BE4;
+        w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
+        w->KillTimerCB(0x1000001);
+        func_000021A0(x - 18.0f);
+    } else {
+        func_000021A0(x);
+    }
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000021A0);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002274);
@@ -911,8 +985,32 @@ extern u8 D_00009BD2;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
+extern "C" void func_00003824(u8 show, float fade) {
+#if FW_VERSION >= 150
+    D_00009BD1 = show;
+#endif
+    if (D_00008944 != 0) {
+        if (show != 0) {
+            paf::PhScene *root = D_00008944->PageRoot(D_000089B4);
+            if (root != 0) {
+                root->ShowFade(fade, true, 0);
+            }
+        } else {
+            paf::PhScene *root = D_00008944->PageRoot(D_000089B4);
+            if (root != 0) {
+                root->HideFade(fade, true, 0);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 
 void func_000038C4(u8 show, float fade) {
 #if FW_VERSION >= 150
@@ -954,6 +1052,7 @@ void func_00003AFC(s32 motion, float t) {
         }
     }
 }
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 200
 extern "C" {
