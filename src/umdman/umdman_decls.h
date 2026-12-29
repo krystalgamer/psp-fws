@@ -631,7 +631,7 @@ typedef struct {
     u16 writeSpeed;
 } SceUmdSetSpeedParam;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00008F0C(s32 *p);
 s32 func_00006250(s32 *p);
 s32 func_00009970(void *param);
@@ -724,7 +724,7 @@ void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
 void func_0000BA48(s32 arg0);
 void func_0000BBC8(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern s32 D_0000D880;
 extern s32 D_0000EA40;
 extern s32 D_0000EA50;
@@ -950,14 +950,14 @@ s32 sceUmdManGpioIntrStart(void);
 void sceUmdManGpioIntrStop(void);
 void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 150 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceUmdManLPNAssertWakeup(void);
 #else
 void sceUmdManLPNAssertWakeup(void);
 #endif
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 u32 *sceUmdManLPNGetVersion(void);
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 150 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceUmdManLPNNegateWakeup(void);
 #else
 void sceUmdManLPNNegateWakeup(void);
@@ -1019,7 +1019,7 @@ M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));
 s32 sceUmd_0F7E578A();
 s32 sceUmd_3CE40626(void);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct {
     u8 flags;
     u8 page;
