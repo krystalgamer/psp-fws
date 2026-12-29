@@ -4,7 +4,7 @@
   ],
   "funcs": {
     "0_cxx_calls": "",
-    "0_cxx_infobar": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_IsOpened();\n    void Infobar_Close();\n}\n}\n#endif",
+    "0_cxx_infobar": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_IsOpened();\n    void Infobar_Close();\n    void Infobar_Close(bool);\n}\n}\n#endif",
     "RebootLock_Lock": "M2C_UNK RebootLock_Lock();",
     "RebootLock_Unlock": "M2C_UNK RebootLock_Unlock();",
     "func_00000000": "M2C_UNK func_00000000();",

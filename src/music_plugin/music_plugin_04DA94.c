@@ -72,7 +72,7 @@ typedef u32 (*fn_u32_s32_4dab0)(s32);
 typedef s32 (*fn_s32_s32_4dab0)(s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
     float sec;
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
@@ -135,9 +135,6 @@ struct Obj_4DD94 {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
-#endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {

@@ -10,27 +10,75 @@
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043680);
+void func_00043680(s32 a0) {
+    s32 o = *(s32 *)(a0 + 8);
+    if (o != 0) func_00041C08((void *)o);
+    func_00041C08((void *)a0);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D68C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043734);
+void func_00043734(s32 arg0) {
+    func_00043750(arg0 + 8);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043750);
+s32 func_00043750(VideoStateObj *arg0) {
+    s32 var_v0;
+
+    var_v0 = arg0->unk10;
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = func_0005DADC((s32 *)var_v0);
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D648);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D78C);
+void func_0005D78C(VideoStateObj *arg0) {
+    s32 temp_v0;
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043808);
+    temp_v0 = arg0->unk0C;
+    if (temp_v0 != 0) {
+        func_00041C08(temp_v0);
+    }
+    func_00041C08(arg0);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D7EC);
+void func_00043808(s32 arg0) {
+    func_0005D7EC(arg0 + 0x94);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043888);
+void func_0005D7EC(s32 arg0) {
+    s32 *v;
+    func_00043888(arg0 + 0x2C);
+    v = *(s32 **) (arg0 + 0x158);
+    if (v != (s32 *) (arg0 + 0x4C)) {
+        if (__builtin_expect(v != 0, 0)) {
+            func_0005D964((O5D964 *)v);
+        }
+    }
+    *(s32 *) (arg0 + 0x158) = 0;
+    func_00043978(arg0 + 0x4C);
+}
+
+void func_00043888(s32 arg0) {
+    func_000438A4(arg0 + 8);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_000438A4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043948);
+void func_00043948(VideoStateObj *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk0C;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00041C08(temp_v0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043978);
 

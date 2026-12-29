@@ -3447,13 +3447,13 @@ void func_000202FC(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 f32 func_0001F3A8(const f32 *v) {
     return sce_paf_private_sqrtf((v[0] * v[0] + v[1] * v[1]) / 100.0f) * 10.0f;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3A8);
 #endif
 
@@ -5059,7 +5059,7 @@ extern "C" void func_0000C974(PhListOwner2 *o) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CAA8(PhWidgetHolder *h, u8 show) {
     if (show) {
         h->widget->ShowFade(100.0f, true, 0);
@@ -5069,11 +5069,8 @@ void func_0000CAA8(PhWidgetHolder *h, u8 show) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CAA8);
-#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CAFC(PhListHolder *h, u8 global) {
     if (global) {
         h->list->FocusGlobal(400.0f);
@@ -5085,11 +5082,8 @@ void func_0000CAFC(PhListHolder *h, u8 global) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CAFC);
-#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CB80(PhWidgetHolder *h) {
     vec4 c(1.0f, 1.0f, 1.0f, 1.0f);
 
@@ -5097,11 +5091,8 @@ void func_0000CB80(PhWidgetHolder *h) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CB80);
-#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CBD8(PhWidgetHolder *h) {
     vec4 c(0.3f, 0.3f, 0.3f, 0.3f);
 
@@ -5109,9 +5100,6 @@ void func_0000CBD8(PhWidgetHolder *h) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CBD8);
-#endif
 
 #if FW_VERSION < 201
 // symbol: func_0000CC30
@@ -5899,7 +5887,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EF5C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EF8C);
+void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items) {
+    paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+
+    if (l != NULL) {
+        s32 i = ((s32 *) l)[0x330 / 4];
+        s32 n = items->Count();
+        for (; __builtin_expect(i < n, 1); i++) {
+            l->InsertItem(i);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5953,7 +5951,7 @@ extern "C" void func_0000F680(void *p, bool a) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F6C0);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0000F7C0(PhWidgetHolder *h, float x) {
     vec4 p = h->widget->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 
@@ -5961,9 +5959,6 @@ void func_0000F7C0(PhWidgetHolder *h, float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F7C0);
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F710);

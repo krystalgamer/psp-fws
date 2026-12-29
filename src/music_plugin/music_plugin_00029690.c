@@ -15,7 +15,7 @@ s32 func_000266EC(u16 code, s32 task, u8 mode, s32 arg3, MusicAuMsg *msg);
 /* tell the read task which file block is played now and which one it has to read next */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_00029690(MusicStreamState *st) {
     MusicAuMsg *msg;
     if (func_0002A5E4((void **) &msg, sizeof(*msg), D_0005D9C8, 0x86D) != 0) {
@@ -38,9 +38,6 @@ extern "C" void func_00029690(MusicStreamState *st) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_00029690);
-#endif
 
 #if FW_VERSION < 201
 extern "C" {

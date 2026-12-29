@@ -749,7 +749,7 @@ void func_000109A8(s32, s32) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000109A8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00010CE8(VshJob *job, s32) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_0002AEE8, 0, (paf::ImageFormat) 0, 0, 0);
@@ -802,7 +802,7 @@ s32 func_00010CE8(VshJob *job, s32) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 #endif
 
@@ -867,7 +867,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010EDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* its callers pass no arguments (the caller leaves a0/a1 as they were) */
 void func_000111F4(s32 b, s32 c) {
     VshJob *job;
@@ -887,10 +887,6 @@ void func_000111F4(s32 b, s32 c) {
     job->a = 0;
     Job_Start(0, (VmJobFunc) func_00010CE8, (s32) job, -1, -1, (VmJobDoneFunc) func_00010EDC);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000111F4);
 #endif
 
 #if FW_VERSION < 201

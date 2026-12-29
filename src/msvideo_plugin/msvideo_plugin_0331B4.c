@@ -798,7 +798,7 @@ struct Q3470C {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0003470C(Q3470C *obj, s32 key) {
     func_000250D4((VideoStateObj *)((s32)&obj->lock));
     Node3470C *prev = NULL;
@@ -839,7 +839,7 @@ struct NO347C4 { NO347C4 *w0; u8 p[4]; s32 w8; };
 struct O347C4 { u8 p[4]; NO347C4 *w4; u8 q[4]; s32 wC; s32 w10; };
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0003470C);
 #endif
 

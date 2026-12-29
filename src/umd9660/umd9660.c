@@ -1021,7 +1021,7 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002FCC(SceUmdLbnParam *param, u8 *dst, s32 mode) {
     if (param == NULL || dst == NULL || mode >= 8) {
         return 0x80010016;
@@ -1060,11 +1060,11 @@ s32 func_00002FCC(SceUmdLbnParam *param, u8 *dst, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00002FCC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00003120(SceUmdLbnParam *param, u8 *buf, s32 mode) {
     u32 off;
 
@@ -1101,7 +1101,7 @@ s32 func_00003120(SceUmdLbnParam *param, u8 *buf, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003120);
 #endif
 

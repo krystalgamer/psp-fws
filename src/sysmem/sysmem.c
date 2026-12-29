@@ -1105,7 +1105,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE6C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000125C(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) {
     u32 p_membase = g_MemInfo_memAddr.memAddr & 0x1FFFFFFF;
     u32 p_topaddr = addr & 0x1FFFFFFF;
@@ -1139,10 +1139,6 @@ s32 func_0000125C(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) 
     part->firstCtlBlk = (SceSysmemCtlBlk *)func_00003FBC(sceKernelAllocPartitionMemory(1, "Memory Managing Block", 0, 0x100, 0));
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_0000125C);
 #endif
 
 #if FW_VERSION < 150

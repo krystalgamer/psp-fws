@@ -970,6 +970,7 @@ extern "C++" {
 namespace vsh {
     int Infobar_IsOpened();
     void Infobar_Close();
+    void Infobar_Close(bool);
 }
 }
 #endif

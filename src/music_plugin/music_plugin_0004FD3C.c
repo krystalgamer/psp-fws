@@ -372,7 +372,102 @@ void func_00050660(s32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0005031C);
+extern "C" s32 func_0005031C(struct Self5031C *obj) {
+    s32 ret;
+    if (obj->src == 0 || obj->sink == 0) {
+        return 0xF1;
+    }
+    ret = obj->v1C();
+    if (ret != 0) {
+        func_0002DC5C((volatile s32 *) &obj->lock);
+        if (obj->cb != 0) {
+            obj->cb->v8(-1, obj->unk8, ret);
+        }
+        if (func_0004FED0((MusicMainObj *)obj->unk8) != 0) {
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+        }
+        func_0002DC98((s32) &obj->lock);
+        return ret;
+    }
+    void *outBuf;
+    void *inBuf = 0;
+    s32 paused = 0;
+    outBuf = 0;
+    for (;;) {
+        func_0002DC5C((volatile s32 *) &obj->lock);
+        if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
+            func_0002DC98((s32) &obj->lock);
+            break;
+        }
+        if (obj->sink->v20(&outBuf) == 0x42) {
+            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
+            func_0002DC98((s32) &obj->lock);
+            continue;
+        }
+        if (obj->src->v28(&inBuf) == 0x43) {
+            paused = 1;
+            if (obj->cb != 0) {
+                obj->cb->v8(3, obj->unk8, 0);
+            }
+            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
+            func_0002DC98((s32) &obj->lock);
+            continue;
+        }
+        if (paused != 0) {
+            paused = 0;
+            if (obj->cb != 0) {
+                obj->cb->v8(4, obj->unk8, 0);
+            }
+        }
+        func_0002DC98((s32) &obj->lock);
+        ret = obj->v24(inBuf, outBuf);
+        if (ret != 0) {
+            func_0002DC5C((volatile s32 *) &obj->lock);
+            if (obj->cb != 0) {
+                obj->cb->v8(-1, obj->unk8, ret);
+            }
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
+                func_0002DC98((s32) &obj->lock);
+                break;
+            }
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+            func_0002DC98((s32) &obj->lock);
+            continue;
+        }
+        ret = obj->src->v2C(inBuf);
+        if (ret != 0) {
+            func_0002DC5C((volatile s32 *) &obj->lock);
+            if (obj->cb != 0) {
+                obj->cb->v8(-1, obj->unk8, ret);
+            }
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
+                func_0002DC98((s32) &obj->lock);
+                break;
+            }
+            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
+            func_0002DC98((s32) &obj->lock);
+            continue;
+        }
+        ret = obj->sink->v24(outBuf);
+        if (ret != 0) {
+            func_0002DC5C((volatile s32 *) &obj->lock);
+            if (obj->cb != 0) {
+                obj->cb->v8(-1, obj->unk8, ret);
+            }
+            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
+                func_0002DC98((s32) &obj->lock);
+                break;
+            }
+            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
+            func_0002DC98((s32) &obj->lock);
+        }
+    }
+    ret = obj->v20();
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
 
 void func_00050644(s32 arg0) {
     ((Class_00060B50 *) (arg0 - 8))->Class_00060B50::~Class_00060B50();

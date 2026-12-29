@@ -325,7 +325,13 @@ void func_00002A34(void) {
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A70);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002AC8);
+void func_00002AC8(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelSuspendDispatchThread();
+    D_0001D9B8 = arg0;
+    sceKernelResumeDispatchThread(temp_a0);
+}
 #endif
 
 #if FW_VERSION == 102

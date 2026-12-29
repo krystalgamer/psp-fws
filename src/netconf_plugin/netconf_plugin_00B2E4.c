@@ -595,7 +595,7 @@ void func_0000C02C(NetconfPage *page)
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C02C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_00017788(void)
 {
     func_00005BBC();
@@ -604,7 +604,7 @@ void func_00017788(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_00017788);
 #endif
 

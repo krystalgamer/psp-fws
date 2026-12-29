@@ -111,7 +111,7 @@ extern "C" s32 sceIoRead(s32, void *, u32);
 /* Read a whole file into buf. *size is the room in buf on entry and the size of the file on return. */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0002519C(const char *path, void *buf, u32 *size) {
     SceIoStat st;
     s32 ret = sceIoGetstat(path, &st);
@@ -163,9 +163,6 @@ end:
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002519C);
-#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002525C);
@@ -299,7 +296,7 @@ extern "C" s32 func_00025720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 extern "C" s32 func_0002525C(s32 *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000257B4(char *arg0) {
     SceIoStat st;
     s32 out[4];
@@ -323,9 +320,6 @@ extern "C" s32 func_000257B4(char *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000257B4);
-#endif
 
 #if FW_VERSION < 201
 s32 func_00025864(s32 arg0) {
@@ -560,7 +554,7 @@ s32 func_00025EB0(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00025EBC(s32 arg0) {
     s32 var_v0;
 
@@ -588,9 +582,6 @@ extern const char D_0005D7F4[];
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025EBC);
-#endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_00025EE0(void) {
@@ -1429,7 +1420,7 @@ s32 func_000249E4(const char *, const char *);
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
     char buf[0x10];
     u8 outBytes[0x10];
@@ -1484,9 +1475,6 @@ extern "C" G616C4 D_000616C4;
 extern "C" double D_0005D9B0;
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000273D4);
-#endif
 
 #if FW_VERSION < 201
 extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
@@ -2578,7 +2566,7 @@ extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table) {
 /* moves the list cursor to the next (dir == 0) or previous entry of the table at 0x370 */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_000290B8(ListCursor290B8 *cur, s32 dir, s32 pos, u8 *table) {
     s32 target = (dir == 0) ? cur->nextPos : cur->prevPos;
 
@@ -2613,9 +2601,6 @@ typedef struct MusicOmaParser {
     u16 unk15C;
 } MusicOmaParser;
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000290B8);
-#endif
 
 #if FW_VERSION < 201
 void func_00029198(MusicOmaParser *arg0, u8 *arg1) {

@@ -991,7 +991,7 @@ s32 func_0000CCB0(void)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_0000CD40(void)
 {
     u8 info[0x60];
@@ -1019,10 +1019,6 @@ s32 func_0000CD40(void)
 out:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CD40);
 #endif
 
 #if FW_VERSION == 103
@@ -1143,12 +1139,15 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000D09C(s32 result)
 {
     if (result == 0) {
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103
+        D_0001F31C.unk8->PlaySound(D_00011980);
+#endif
         D_0001F31C.Push(D_0001BE38);
         return;
     }
@@ -1169,11 +1168,7 @@ void func_0000D09C(s32 result)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000D09C);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00009264(s32 result, paf::PhXmList *w)
 {
     if (result == 0) {
@@ -1197,10 +1192,6 @@ void func_00009264(s32 result, paf::PhXmList *w)
         D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009264);
 #endif
 
 #if FW_VERSION == 100
@@ -1299,12 +1290,15 @@ void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000DC60(s32 result)
 {
     if (result == 0) {
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103
+        D_0001F31C.unk8->PlaySound(D_00011980);
+#endif
         D_0001F31C.Push(D_0001BF94);
         return;
     }
@@ -1325,11 +1319,7 @@ void func_0000DC60(s32 result)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000DC60);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000973C(s32 result, paf::PhXmList *w)
 {
     if (result == 0) {
@@ -1353,10 +1343,6 @@ void func_0000973C(s32 result, paf::PhXmList *w)
         D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000973C);
 #endif
 
 #if FW_VERSION < 201
@@ -1842,7 +1828,11 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         break;
     }
 }
+#elif FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A92C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000A840(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if ((u16) e->type == 0x401 && e->unkC == 0 && D_00015344 != 0) {
@@ -1856,10 +1846,6 @@ extern "C" void func_0000A840(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_0001F31C.Pop();
     }
 }
-#elif FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A92C);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A840);
 #endif
 
 #if FW_VERSION < 201

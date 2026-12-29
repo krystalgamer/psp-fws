@@ -2285,7 +2285,7 @@ struct ObjB050 {
 };
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_0000B050(void *a0, s32 a1, ObjB050 *self) {
     float v[4];
     if (self == 0) return;
@@ -2307,9 +2307,6 @@ extern "C" void func_0000B050(void *a0, s32 a1, ObjB050 *self) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B050);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0000B130(VideoStateObj *arg0) {

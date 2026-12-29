@@ -485,7 +485,7 @@ void func_00002214(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002214);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00002780(void)
 {
     s32 st = sceUsbstorGetStatus();
@@ -501,10 +501,6 @@ void func_00002780(void)
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002780);
 #endif
 
 #if FW_VERSION < 201
