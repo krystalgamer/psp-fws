@@ -260,7 +260,7 @@ int func_00009700(SceHttpReq *new_request) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_000097C4);
+INCLUDE_ASM("nonmatchings/libhttp_api", func_000041A8);
 
 void func_000098F0(void) {
     memset(&D_0000F200, 0, sizeof(SceHttpReq));
