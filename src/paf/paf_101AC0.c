@@ -2006,9 +2006,91 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C0E0);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+void func_000C24C8(void *, void *);
+vec4 func_00118A84(const vec4 &);
+void func_000A901C(void *);
+extern const float D_0019C100, D_0019C104, D_0019C108, D_0019C10C, D_0019C110, D_0019C114, D_0019C118, D_001306D4, D_0019C11C;
+}
+
+struct Vec4_A6_150 {
+    float x, y, z, w;
+    Vec4_A6_150() {}
+    Vec4_A6_150(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_A6_150 {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    PhSRender_A6_150() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhAppear_Base_A6_150 {
+    void *id;
+    PhSRender_A6_150 r;
+    virtual void key_anchor();
+    PhAppear_Base_A6_150(void *a1) : id(a1), r() {}
+};
+
+struct PhSText_A6_150 : public paf::PhSPrim {
+    u8 pad[0x3C0 - sizeof(paf::PhSPrim)];
+    PhSText_A6_150(void *r) { func_000C24C8(this, r); }
+};
+
+struct PhSPrim_A6_150 : public paf::PhSPrim {
+    PhSPrim_A6_150(paf::PhSRender &r);
+};
+
+struct Appear_104_150 : public PhAppear_Base_A6_150 {
+    PhSText_A6_150 t0;
+    PhSText_A6_150 t1;
+    PhSText_A6_150 t2;
+    PhSPrim_A6_150 p0;
+    PhSPrim_A6_150 p1;
+    PhSPrim_A6_150 p2;
+    PhSPrim_A6_150 p3;
+    float fE60;
+    float fE64;
+    s32 fE68;
+    u8 padE6C[4];
+    Vec4_A6_150 fE70;
+    virtual void key_anchor();
+    Appear_104_150(void *a1);
+    void SetSize(const vec4 &v);
+    void UpdatePos();
+};
+
+Appear_104_150::Appear_104_150(void *a1)
+    : PhAppear_Base_A6_150(a1),
+      t0(&r), t1(&D_001A53C8), t2(&r),
+      p0(*(paf::PhSRender *)&r), p1(*(paf::PhSRender *)&D_001A53C8),
+      p2(*(paf::PhSRender *)&r), p3(*(paf::PhSRender *)&D_001A53C8),
+      fE60(0.0f), fE64(0.0f), fE68(0), fE70(0.0f, 0.0f, 0.0f, 1.0f) {
+    func_000C2580((s32)&t0, 0x19, 2);
+    func_000C2580((s32)&t0, 0xF, 0x10);
+    func_000C2580((s32)&t1, 0x19, 2);
+    func_000C2580((s32)&t1, 0xF, 0x10);
+    Vec4_A6_150 off(3.0f, -3.0f, 0.0f, 1.0f);
+    t1.paf::PhSPrim::SetStyle(0x10, *(const vec4 *)&off);
+    func_000C2580((s32)&t2, 0x19, 2);
+    func_000C2580((s32)&t2, 0xF, 0x10);
+    p0.paf::PhSPrim::SetStyle(0xF, 0x70);
+    p1.paf::PhSPrim::SetStyle(0xF, 0x70);
+    p2.paf::PhSPrim::SetStyle(0xF, 0x70);
+    p2.paf::PhSPrim::SetStyle(0x18, 2);
+    p3.paf::PhSPrim::SetStyle(0xF, 0x70);
+    p3.paf::PhSPrim::SetStyle(0x18, 2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104E84);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001050C0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -2509,7 +2591,30 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106260);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+static inline void set_v4_106380_150(vec4 &v, float x, float y, float z, float w) {
+    v.x = x; v.y = y; v.z = z; v.w = w;
+}
+struct Scr_106380_150 {
+    u8 pad0[0x20];
+    u8 unk20[0x780];
+    u8 unk7A0[0x6C0];
+    float unkE60;
+    float unkE64;
+    s32 Method();
+};
+s32 Scr_106380_150::Method() {
+    vec4 sz;
+    ((const paf::PhSPrim *)(this->unk20))->GetStyle(0x12, sz);
+    vec4 v;
+    set_v4_106380_150(v, 0.0f, sz.y * ((D_001306D4 - this->unkE60) - this->unkE64 * D_001306D4), 0.0f, D_0019C11C);
+    ((paf::PhSPrim *)(this->unk7A0))->SetStyle(0x10, *(const vec4 *)(&v));
+    set_v4_106380_150(v, sz.x, sz.y * this->unkE64, sz.z, D_0019C11C);
+    ((paf::PhSPrim *)(this->unk7A0))->SetStyle(0x12, *(const vec4 *)(&v));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Base_106454_150 {

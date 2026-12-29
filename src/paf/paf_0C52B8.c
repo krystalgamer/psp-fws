@@ -2852,7 +2852,33 @@ It_C8D98_b8 Vec16_C8D98_Ops::Erase(const It_C8D98_b8 &first, const It_C8D98_b8 &
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8D98);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhTimer_C8EA0_150 {
+    virtual ~PhTimer_C8EA0_150();
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+};
+struct Elem48_C8EA0_150 {
+    s32 a;
+    PhTimer_C8EA0_150 sub;
+    void *b;
+    void *c;
+};
+extern "C" void func_000C8EA0(List48_C8EA0 *l, const Elem48_C8EA0 *x) {
+    Node48_C8EA0 *n = (Node48_C8EA0 *) sce_paf_private_malloc2(0x38);
+    Elem48_C8EA0_150 *p = (Elem48_C8EA0_150 *) ((char *) n + 8);
+    if (p != 0) {
+        new (p) Elem48_C8EA0_150(*(const Elem48_C8EA0_150 *) x);
+    }
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+    l->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8EA0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -3207,7 +3233,120 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9B0C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+void func_000C990C(void *, float *, float *);
+void func_000C9A34(void *, float, float);
+}
+struct Cfg_C9C60_150 {
+    u8 pad0[0x18];
+    float unk18;
+    float unk1C;
+    float unk20;
+    float unk24;
+    float unk28;
+    float unk2C;
+    u8 pad30[0x14];
+    float unk44;
+    u8 pad48[0x14];
+    float unk5C;
+    float unk60;
+};
+struct Vec_C9C60_150 {
+    paf::PhWidget **data;
+    s32 size;
+};
+struct W320_C9C60_150 {
+    u8 pad[0x320];
+    vec4 sz;
+};
+struct Obj_C9C60_150 {
+    vec4 unk00;
+    u8 pad10[0x10];
+    vec4 unk20;
+    u8 pad30[0x10];
+    vec4 unk40;
+    u8 unk50;
+    u8 pad51[0xF];
+    vec4 unk60;
+    u8 pad70[0x10];
+    paf::PhWidget *unk80;
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+    paf::PhText *unk8C;
+    u8 pad90[0x8];
+    paf::PhWidget *unk98;
+    paf::PhWidget *unk9C;
+    u8 padA0[0x18];
+    Vec_C9C60_150 vecB8;
+    u8 padC0[0x8];
+    Vec_C9C60_150 vecC8;
+    u8 padD0[0x1C];
+    Cfg_C9C60_150 *unkEC;
+    void Method();
+};
+void Obj_C9C60_150::Method() {
+    float w = 0.0f;
+    float h = 0.0f;
+    ((void (*)(void *, float *, float *)) func_000C990C)(this, &w, &h);
+    ((void (*)(void *)) func_000C99E0)(this);
+    paf::PhText *txt = this->unk8C;
+    if ((u32)txt->GetLineCount() < 8 && txt->GetLineCount() != 0) {
+        float lh = txt->GetLineHeight() + 5.0f;
+        this->unk60.y = lh * (float)((u32)txt->GetLineCount() - 1U) + 16.0f;
+        this->unk8C->paf::PhWidget::SetSize(vec4(this->unk60.x, this->unk60.y, 0.0f, 1.0f));
+    }
+    ((void (*)(void *, float, float)) func_000C9A34)(this, w, h);
+    if (this->unk50 == 1) {
+        this->unk40.y = (this->unk20.y - this->unk60.y) * 0.5f - this->unkEC->unk18;
+        this->unk40.x = 0.0f;
+    }
+    if (this->unk80 == 0) return;
+    this->unk80->SetPos(vec4(this->unk00.x, this->unk00.y, 0.0f, 1.0f));
+    this->unk80->SetSize(vec4(this->unk20.x, this->unk20.y, 0.0f, 1.0f));
+    *(s32 *)((u8 *)this->unk80 + 0x1F0) = 3;
+    this->unk80->UpdateCameras();
+    this->unk84->SetSize(vec4(this->unk20.x, this->unk20.y, 0.0f, 1.0f));
+    this->unk8C->SetPos(vec4(this->unk40.x, this->unk40.y, 1.0f, 1.0f));
+
+    float y = (h - this->unk20.y) * 0.5f + this->unkEC->unk1C;
+    s32 i;
+    Vec_C9C60_150 *vB8 = &this->vecB8;
+    for (i = 0; i < vB8->size; i++) {
+        vec4 sz;
+        paf::PhWidget *b = *(paf::PhWidget **)((u8 *)this->vecB8.data + (i << 2));
+        ((void (*)(paf::PhWidget *, s32, s32, vec4 *))(*(void ***)b)[0xA4 / 4])(b, 1, 0x12, &sz);
+        float x;
+        if (i == 0) {
+            x = -(this->unkEC->unk44 + sz.x) * 0.5f;
+        } else {
+            x = (this->unkEC->unk44 + sz.x) * 0.5f;
+        }
+        (*(paf::PhWidget **)((u8 *)this->vecB8.data + (i << 2)))->SetPos(vec4(x, y, 0.0f, 1.0f));
+    }
+    Vec_C9C60_150 *vC8 = &this->vecC8;
+    for (i = 0; i < vC8->size; i++) {
+        paf::PhWidget *c = *(paf::PhWidget **)((u8 *)this->vecC8.data + (i << 2));
+        c->SetSize(vec4(this->unk20.x - this->unkEC->unk28 - this->unkEC->unk2C, ((W320_C9C60_150 *)c)->sz.y, 0.0f, 1.0f));
+        if (i == 0) {
+            y = this->unk20.y * 0.5f - this->unkEC->unk20;
+        } else {
+            y = this->unkEC->unk24 - this->unk20.y * 0.5f;
+        }
+        (*(paf::PhWidget **)((u8 *)this->vecC8.data + (i << 2)))->SetPos(vec4(0.0f, y, 0.0f, 1.0f));
+    }
+    paf::PhWidget *w98 = this->unk98;
+    if (w98 != 0) {
+        float t = func_000C9A10(this);
+        float py = (t - this->unk20.y) * 0.5f + this->unkEC->unk5C;
+        w98->SetPos(vec4(0.0f, py, 0.0f, 1.0f));
+        py = this->unkEC->unk60 - this->unk20.y * 0.5f;
+        this->unk9C->SetPos(vec4(0.0f, py, 0.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9C60);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -3517,7 +3656,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAD94);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_0000C4D0(void *, const void *);
-extern "C" void func_000CBF80(void *);
+extern "C" void *func_000CBF80(paf::PhWidget *, void *, s32, void *, void *);
 struct RcObj_CAF88 {
     virtual ~RcObj_CAF88();
     s32 ref;
@@ -3869,7 +4008,32 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00074810);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+static inline void set_v50_CBF80_150(paf::PhWidget *w, vec4 const &v) {
+    ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x50 / 4])(w, v);
+    w->KillTimerCB(0x1000002);
+}
+extern "C" void *func_000CBF80(paf::PhWidget *parent, void *a1, s32 a2, void *a3, void *a4) {
+    paf::PhWidget *w = (paf::PhWidget *) ::operator new(0x330);
+    new ((void *)w) paf::PhWidget((paf::PhWidget *)parent, (paf::PhAppear *)0);
+    if (w == 0) return 0;
+    func_0000202C((s32) ((u8 *) w + 4), (s32) D_001992C4);
+    set_v50_CBF80_150(w, vec4(0.1f, 0.1f, 0.1f, 0.7f));
+    Dlg_CB1C8 *mb = (Dlg_CB1C8 *)::operator new(0x100);
+    ((void (*)(void *, void *, void *, void *, s32, void *)) func_000C9540)(mb, w, a3, &D_001A4628, 0, a4);
+    if (__builtin_expect(mb != 0, 0)) {
+        ((void (*)(void *, void *)) func_000CB824)(mb, a1);
+        *(u32 *) ((u8 *) w + 0x14) |= 0x90;
+        w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) Obj_CA670::OnEv1, mb);
+        func_000CBC30((Unk_func_000CBC30_0 *) mb, a2);
+        mb->Method((void *)0);
+        mb->Method((void *)1);
+    }
+    return mb;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CBF80);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -3929,7 +4093,27 @@ void func_000CC2D8(struct Unk_func_000CC2D8_0 *arg0, M2C_UNK *arg1) {
     arg0->unkEC = &D_001A4628;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct MsgBox_Space_150 {
+    float unk0;
+    float unk4;
+    u8 pad8[0x24 - 0x8];
+    float unk24;
+    u8 pad28[0xE8 - 0x28];
+    float unkE8;
+    struct Sub { u8 pad[0x1C]; float unk1C; } *unkEC;
+    void GetSpaceInfo(paf::MessageBox::SpaceInfo *info);
+};
+void MsgBox_Space_150::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
+    float w, h;
+    ((void (*)(void *, float *, float *)) func_000C990C)(this, &w, &h);
+    info->unk0 = this->unk0;
+    info->unk4 = (float)((double)(this->unkE8 - this->unk24) * 0.5 - (double)this->unkEC->unk1C - (double)h - (double)this->unk4);
+    info->unk8 = this->unkE8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox12GetSpaceInfoEPNS0_9SpaceInfoE);
+#endif
 #endif
 
 #if FW_VERSION >= 200
@@ -4216,9 +4400,11 @@ void func_000CCC00(void *p) {
     sce_paf_private_free(p);
 }
 
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199360);
 
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199364);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern s32 D_001A5BAC;

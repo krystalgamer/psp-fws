@@ -6477,7 +6477,7 @@ extern "C" void func_00045110(char *);
 #else
 extern "C" void func_00045110(void *, s32);
 #endif
-extern "C" void func_00047880(void *);
+extern "C" void *func_00047880(paf::PhWidget *, void *, s32, void *, void *);
 extern const char D_000D76F0[];
 extern "C" void func_0006CDC0(void *, void *, void *);
 struct V_80C8;
@@ -6891,7 +6891,41 @@ It_44698_b8 V_44698_b8::Erase(const It_44698_b8 &first, const It_44698_b8 &last)
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044698);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhTimer_447A0_150 {
+    virtual ~PhTimer_447A0_150();
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+};
+struct Elem48_447A0_150 {
+    s32 a;
+    PhTimer_447A0_150 sub;
+    void *b;
+    void *c;
+};
+struct Node48_447A0_150 {
+    Node48_447A0_150 *prev;
+    Node48_447A0_150 *next;
+};
+struct List48_447A0_150 {
+    Node48_447A0_150 *head;
+    s32 count;
+};
+extern "C" void func_000447A0(void *l_, TimerEntry_43DB4 *x) {
+    Node48_447A0_150 *n = (Node48_447A0_150 *) sce_paf_private_malloc2(0x38);
+    Elem48_447A0_150 *p = (Elem48_447A0_150 *) ((char *) n + 8);
+    if (p != 0) {
+        new (p) Elem48_447A0_150(*(const Elem48_447A0_150 *) x);
+    }
+    n->prev = ((List48_447A0_150 *) l_)->head->prev;
+    n->next = ((List48_447A0_150 *) l_)->head;
+    ((List48_447A0_150 *) l_)->head->prev->next = n;
+    ((List48_447A0_150 *) l_)->head->prev = n;
+    ((List48_447A0_150 *) l_)->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000447A0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7316,7 +7350,120 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004540C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+void func_0004520C(void *, float *, float *);
+void func_00045334(void *, float, float);
+}
+struct Cfg_45560_150 {
+    u8 pad0[0x18];
+    float unk18;
+    float unk1C;
+    float unk20;
+    float unk24;
+    float unk28;
+    float unk2C;
+    u8 pad30[0x14];
+    float unk44;
+    u8 pad48[0x14];
+    float unk5C;
+    float unk60;
+};
+struct Vec_45560_150 {
+    paf::PhWidget **data;
+    s32 size;
+};
+struct W320_45560_150 {
+    u8 pad[0x320];
+    vec4 sz;
+};
+struct Obj_45560_150 {
+    vec4 unk00;
+    u8 pad10[0x10];
+    vec4 unk20;
+    u8 pad30[0x10];
+    vec4 unk40;
+    u8 unk50;
+    u8 pad51[0xF];
+    vec4 unk60;
+    u8 pad70[0x10];
+    paf::PhWidget *unk80;
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+    paf::PhText *unk8C;
+    u8 pad90[0x8];
+    paf::PhWidget *unk98;
+    paf::PhWidget *unk9C;
+    u8 padA0[0x18];
+    Vec_45560_150 vecB8;
+    u8 padC0[0x8];
+    Vec_45560_150 vecC8;
+    u8 padD0[0x1C];
+    Cfg_45560_150 *unkEC;
+    void Method();
+};
+void Obj_45560_150::Method() {
+    float w = 0.0f;
+    float h = 0.0f;
+    func_0004520C(this, &w, &h);
+    ((void (*)(void *)) func_000452E0)(this);
+    paf::PhText *txt = this->unk8C;
+    if ((u32)txt->GetLineCount() < 8 && txt->GetLineCount() != 0) {
+        float lh = txt->GetLineHeight() + 5.0f;
+        this->unk60.y = lh * (float)((u32)txt->GetLineCount() - 1U) + 16.0f;
+        this->unk8C->paf::PhWidget::SetSize(vec4(this->unk60.x, this->unk60.y, 0.0f, 1.0f));
+    }
+    func_00045334(this, w, h);
+    if (this->unk50 == 1) {
+        this->unk40.y = (this->unk20.y - this->unk60.y) * 0.5f - this->unkEC->unk18;
+        this->unk40.x = 0.0f;
+    }
+    if (this->unk80 == 0) return;
+    this->unk80->SetPos(vec4(this->unk00.x, this->unk00.y, 0.0f, 1.0f));
+    this->unk80->SetSize(vec4(this->unk20.x, this->unk20.y, 0.0f, 1.0f));
+    *(s32 *)((u8 *)this->unk80 + 0x1F0) = 3;
+    this->unk80->UpdateCameras();
+    this->unk84->SetSize(vec4(this->unk20.x, this->unk20.y, 0.0f, 1.0f));
+    this->unk8C->SetPos(vec4(this->unk40.x, this->unk40.y, 1.0f, 1.0f));
+
+    float y = (h - this->unk20.y) * 0.5f + this->unkEC->unk1C;
+    s32 i;
+    Vec_45560_150 *vB8 = &this->vecB8;
+    for (i = 0; i < vB8->size; i++) {
+        vec4 sz;
+        paf::PhWidget *b = *(paf::PhWidget **)((u8 *)this->vecB8.data + (i << 2));
+        ((void (*)(paf::PhWidget *, s32, s32, vec4 *))(*(void ***)b)[0xA4 / 4])(b, 1, 0x12, &sz);
+        float x;
+        if (i == 0) {
+            x = -(this->unkEC->unk44 + sz.x) * 0.5f;
+        } else {
+            x = (this->unkEC->unk44 + sz.x) * 0.5f;
+        }
+        (*(paf::PhWidget **)((u8 *)this->vecB8.data + (i << 2)))->SetPos(vec4(x, y, 0.0f, 1.0f));
+    }
+    Vec_45560_150 *vC8 = &this->vecC8;
+    for (i = 0; i < vC8->size; i++) {
+        paf::PhWidget *c = *(paf::PhWidget **)((u8 *)this->vecC8.data + (i << 2));
+        c->SetSize(vec4(this->unk20.x - this->unkEC->unk28 - this->unkEC->unk2C, ((W320_45560_150 *)c)->sz.y, 0.0f, 1.0f));
+        if (i == 0) {
+            y = this->unk20.y * 0.5f - this->unkEC->unk20;
+        } else {
+            y = this->unkEC->unk24 - this->unk20.y * 0.5f;
+        }
+        (*(paf::PhWidget **)((u8 *)this->vecC8.data + (i << 2)))->SetPos(vec4(0.0f, y, 0.0f, 1.0f));
+    }
+    paf::PhWidget *w98 = this->unk98;
+    if (w98 != 0) {
+        float t = func_00045310(this);
+        float py = (t - this->unk20.y) * 0.5f + this->unkEC->unk5C;
+        w98->SetPos(vec4(0.0f, py, 0.0f, 1.0f));
+        py = this->unkEC->unk60 - this->unk20.y * 0.5f;
+        this->unk9C->SetPos(vec4(0.0f, py, 0.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045560);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -8012,7 +8159,28 @@ void func_00047BD8(struct Unk_func_00047BD8_0 *arg0, M2C_UNK *arg1) {
     arg0->unkEC = &D_000E1094;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern const double D_000D77C0;
+struct MsgBox_Space_150 {
+    float unk0;
+    float unk4;
+    u8 pad8[0x24 - 0x8];
+    float unk24;
+    u8 pad28[0xE8 - 0x28];
+    float unkE8;
+    struct Sub { u8 pad[0x1C]; float unk1C; } *unkEC;
+    void GetSpaceInfo(paf::MessageBox::SpaceInfo *info);
+};
+void MsgBox_Space_150::GetSpaceInfo(paf::MessageBox::SpaceInfo *info) {
+    float w, h;
+    func_0004520C(this, &w, &h);
+    info->unk0 = this->unk0;
+    info->unk4 = (float)((double)(this->unkE8 - this->unk24) * D_000D77C0 - (double)this->unkEC->unk1C - (double)h - (double)this->unk4);
+    info->unk8 = this->unkE8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox12GetSpaceInfoEPNS0_9SpaceInfoE);
+#endif
 #endif
 
 #if FW_VERSION >= 201
