@@ -37,6 +37,9 @@ typedef struct SdSaveParam {
     s32 unk5F0;
     u32 *unk5F4;
     u8 pad5F8[0x428];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     s32 unkA20;
     s32 unkA24;
     s32 unkA28;
@@ -57,15 +60,15 @@ typedef struct SdSaveEntry {
     u32 nameLen;
     u32 nameCap;
     s32 state;
+#if FW_VERSION == 102
+    u8 pad14_102[0x10];
+#endif
     u16 title[0x80];
     s32 titleLen;
     u16 detail[0x400];
     s32 detailLen;
     u16 subTitle[0x80];
     s32 subTitleLen;
-#if FW_VERSION == 102
-    u8 padA20_102[0x10];
-#endif
     char *iconBuf;
     s32 iconBufSize;
     s32 iconSize;

@@ -707,6 +707,9 @@ struct Data_D338 {
     u8 pad0[0x10];
     s32 f10;
     u8 pad14[0xA1C];
+#if FW_VERSION == 102
+    u8 padA30_102[0x10];
+#endif
     u8 bA30;
 };
 struct Elem_D338 {
@@ -733,10 +736,14 @@ struct Ctx_D338 {
 };
 
 struct Ctx_D48C;
+#if FW_VERSION == 102
+extern "C" void func_0000DF40(s32, Ctx_D48C *, s32);
+#else
 extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
 #endif
+#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
     Class_00025348 *mgr = (Class_00025348 *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -757,7 +764,11 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) 
     {
         s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
+#if FW_VERSION == 102
+            func_0000DF40((s32)w, (Ctx_D48C *)ctx, ctx->f20->f50->f18);
+#else
             func_0000D48C((s32)w, (Ctx_D48C *)ctx, ctx->f20->f50->f18);
+#endif
         }
     }
 kill:
@@ -766,8 +777,6 @@ kill:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D338);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
 #endif
 
