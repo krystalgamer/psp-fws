@@ -101,27 +101,6 @@ s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
     return 0;
 }
 
-typedef struct SceDlServerNode {
-    struct SceDlServerNode *next;
-    u8 pad04[8];
-    u8 mac[6];
-    u8 name[0x80];
-    u8 pad92[2];
-    s32 optLen;
-    u8 *optData;
-    s8 *unk9C;
-} SceDlServerNode;
-
-typedef struct SceDlServerEntry {
-    struct SceDlServerEntry *next;
-    s32 optLen;
-    u8 *optData;
-    u8 name[0x80];
-    s8 *unk8C;
-    u8 mac[6];
-    u8 pad96[2];
-} SceDlServerEntry;
-
 s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
 {
     SceDlServerNode *node;

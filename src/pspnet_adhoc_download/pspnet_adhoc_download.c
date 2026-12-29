@@ -599,7 +599,58 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateClien
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION == 152
+s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
+{
+    SceDlServerNode *node;
+    SceDlServerEntry *prev;
+    SceDlServerEntry *cur;
+    s32 total;
+    s32 entrySize;
+
+    prev = NULL;
+    total = 0;
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 1)
+        return 0x80410C07;
+
+    sceKernelWaitSema(D_000023C8, 1, NULL);
+    for (node = D_00003D64; node != NULL; node = node->next) {
+        entrySize = ((node->optLen + 3) & ~3) + 0x98;
+        if (node->unk9C != NULL)
+            entrySize += 8;
+        if (buf != NULL) {
+            if (*buflen < total + entrySize)
+                break;
+            cur = (SceDlServerEntry *)((u8 *)buf + total);
+            __builtin_memcpy(cur->mac, node->mac, 6);
+            __builtin_memcpy(cur->name, node->name, 0x80);
+            cur->optLen = node->optLen;
+            cur->optData = (u8 *)cur + 0x98;
+            __builtin_memcpy(cur->optData, node->optData, node->optLen);
+            if (node->unk9C != NULL) {
+                cur->unk8C = (s8 *)cur + ((node->optLen + 3) & ~3) + 0x98;
+                __builtin_memcpy(cur->unk8C, node->unk9C, 8);
+            } else {
+                cur->unk8C = NULL;
+            }
+            cur->next = NULL;
+            if (prev != NULL)
+                prev->next = cur;
+            prev = cur;
+        }
+        total += entrySize;
+    }
+    sceKernelSignalSema(D_000023C8, 1);
+    *buflen = total;
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 152) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadGetServerList);
 #endif
 

@@ -110,4 +110,24 @@ s32 sceNetAdhocMatchingStart(s32 id, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 s32 sceNetAdhocMatchingStop(s32 id);
 s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);
 
+typedef struct SceDlServerNode {
+    struct SceDlServerNode *next;
+    u8 pad04[8];
+    u8 mac[6];
+    u8 name[0x80];
+    u8 pad92[2];
+    s32 optLen;
+    u8 *optData;
+    s8 *unk9C;
+} SceDlServerNode;
+
+typedef struct SceDlServerEntry {
+    struct SceDlServerEntry *next;
+    s32 optLen;
+    u8 *optData;
+    u8 name[0x80];
+    s8 *unk8C;
+    u8 mac[6];
+    u8 pad96[2];
+} SceDlServerEntry;
 #endif
