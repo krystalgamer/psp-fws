@@ -247,11 +247,7 @@ INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #if FW_VERSION == 150 || FW_VERSION == 152
 static inline s32 fdgetc_inlined(s32 fd) {
     u8 ch;
-#if FW_VERSION == 150
-    if (D_000012D0 != 0)
-#else
-    if (D_00001290 != 0)
-#endif
+    if (D_00001190 != 0)
         return (sceIoRead(D_00001560, &ch, 1) == 1) ? ch : -1;
     return (sceKernelDebugRead(fd, &ch, 1) == 1) ? ch : -1;
 }
@@ -402,7 +398,7 @@ s32 fdgetc(s32 fd) {
     u8 c;
     s32 ret;
 
-    if (D_000012D0 != 0) {
+    if (D_00001190 != 0) {
         if (sceIoRead(D_00001560, &c, 1) != 1)
             return -1;
     } else if (sceKernelDebugRead(fd, &c, 1) != 1)
@@ -413,7 +409,7 @@ s32 fdgetc(s32 fd) {
 s32 fdgetc(s32 fd) {
     u8 c;
 
-    if (D_00001290 != 0) {
+    if (D_00001190 != 0) {
         if (sceIoRead(D_00001560, &c, 1) == 1)
             return c;
         return -1;
@@ -438,7 +434,7 @@ s32 getchar(void) {
 static inline s32 read_fd150(s32 fd) {
     u8 c;
 
-    if (D_000012D0 != 0) {
+    if (D_00001190 != 0) {
         if (sceIoRead(D_00001560, &c, 1) != 1)
             return -1;
     } else if (sceKernelDebugRead(fd, &c, 1) != 1)
@@ -453,7 +449,7 @@ s32 getchar(void) {
 s32 getchar(void) {
     u8 c;
 
-    if (D_00001290 != 0) {
+    if (D_00001190 != 0) {
         if (sceIoRead(D_00001560, &c, 1) == 1)
             return c;
         return -1;
@@ -741,11 +737,56 @@ s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 150
+void module_bootstart(void) {
+    func_00000C78();
+}
+#endif
+
+#if FW_VERSION <= 152
+s32 func_00000C78(void) {
+    s32 on = 1;
+    if (sceKernelDipsw(14) == on) {
+        if (sceKernelDipsw(15) != on) {
+            if ((D_00001560 = sceIoOpen("tty0:", 3, 0x1FF)) < 0) {
+                if ((D_00001560 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0) {
+                    Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001560);
+                    return D_00001560;
+                }
+            }
+            if ((D_00001564 = sceIoOpen("tty0:", 3, 0x1FF)) < 0) {
+                if ((D_00001564 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0) {
+                    Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001564);
+                    return D_00001564;
+                }
+            }
+            if ((D_00001568 = sceIoOpen("tty0:", 3, 0x1FF)) < 0) {
+                if ((D_00001568 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0) {
+                    Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001568);
+                    return D_00001568;
+                }
+            }
+            D_00001190 = 1;
+            goto end;
+        }
+    } else {
+        Kprintf("stdio.c:%s:STDIO dummy\n", "StdioReInit");
+    }
+    if ((D_00001560 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0)
+        Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001560);
+    if ((D_00001564 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0)
+        Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001560);
+    if ((D_00001568 = sceIoOpen("dummy_drv_iofile:", 3, 0x1FF)) < 0)
+        Kprintf("stdio.c:%s:sceIoOpen failed 0x%x\n", "StdioReInit", D_00001560);
+    D_00001190 = on;
+end:
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", func_00000C78);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void module_bootstart(void) {
     func_00000C78();
 }
@@ -924,7 +965,7 @@ INCLUDE_ASM("nonmatchings/stdio", func_00000E24);
 INCLUDE_ASM("nonmatchings/stdio", func_00000E5C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION < 270
 s32 sceKernelStdin(void) {
     return D_00001560;
 }
@@ -934,7 +975,7 @@ s32 sceKernelStdin(void) {
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdin);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION < 270
 s32 sceKernelStdout(void) {
     return D_00001564;
 }
@@ -944,7 +985,7 @@ s32 sceKernelStdout(void) {
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdout);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION < 270
 s32 sceKernelStderr(void) {
     return D_00001568;
 }
@@ -952,6 +993,29 @@ s32 sceKernelStderr(void) {
 
 #if FW_VERSION >= 270 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStderr);
+#endif
+
+#if FW_VERSION < 150
+s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd);
+s32 Kprintf(const char *fmt, ...);
+
+s32 func_00000C0C(const char *file, s32 flags, s32 mode, s32 id) {
+    s32 ret = 0x800203EB;
+
+    if (id != -1) {
+        ret = sceIoReopen(file, flags, mode, id);
+        Kprintf("stdio.c:%s:id=0x%08x\n", "stdoutReopen", ret);
+    }
+    return ret;
+}
+
+s32 sceKernelStdoutReopen(const char *file, s32 flags, s32 mode) {
+    return func_00000C0C(file, flags, mode, D_00001564);
+}
+
+s32 sceKernelStderrReopen(const char *file, s32 flags, s32 mode) {
+    return func_00000C0C(file, flags, mode, D_00001568);
+}
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 152

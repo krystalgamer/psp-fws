@@ -1726,13 +1726,16 @@ s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     return -10;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 func_00004204(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
     u32 ppb;
     u16 blk;
     s32 page;
     s32 last;
     s32 ret;
+#if FW_VERSION == 152
+    s32 len;
+#endif
 
     if (buf == NULL)
         return -1;
@@ -1746,16 +1749,21 @@ s32 func_00004204(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
             last = page + count - 1;
         ret = func_00003EC8(dev, blk, page, last, buf);
 #if FW_VERSION == 152
+        if (ret != 0)
+            return ret;
+        len = last - page + 1;
+        buf += len * 512;
         count -= last - page + 1;
-        buf += (last - page + 1) << 9;
+        blk++;
+        page = 0;
 #else
         buf += (last - page + 1) << 9;
         count = count + (page - last) - 1;
-#endif
         blk++;
         page = 0;
         if (ret != 0)
             return ret;
+#endif
     }
     return 0;
 }

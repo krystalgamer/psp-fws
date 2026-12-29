@@ -58,7 +58,7 @@ D_00001564 = 0x000015C4; // rom:0x1644
 D_00001568 = 0x000015C8; // rom:0x1648
 D_000015A0 = 0x000015D0;
 D_000015AC = 0x000015DC;
-D_00001290 = 0x000015E8;
+D_00001190 = 0x000015E8;
 func_00000C78 = 0x00000C64; // type:func rom:0xCE4
 D_00001290_v260 = 0x00001290; // rom:0x1310
 // shared names (tools/add_version.py) end
