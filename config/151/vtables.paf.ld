@@ -1123,3 +1123,7 @@ _ZN9View_0F2C12StopSoundAllEv = _ZN3paf4View12StopSoundAllEv;
 _ZN12PhEvent_5360C1Eji = _ZN3paf7PhEventC1Eji;
 func_00036A40 = _ZN9Res_36A408GetChunkEiPPvPj;
 func_000D5D14 = _ZN2PT11Fn_000D5D14Eiff;
+func_0003F7F0 = _ZN9Res_3F7F06MethodEiPtPmPj;
+func_0003F8E0 = _ZN9Res_3F8E06MethodEiPtPmPj;
+func_0003FA68 = _ZN9Res_3FA686MethodEiPtPmPj;
+func_00034438 = _ZN9Res_344386MethodEPKhPjS2_S2_S2_;

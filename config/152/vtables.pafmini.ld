@@ -927,3 +927,7 @@ func_00001EC0 = _ZN8App_1EC06MethodEPvPhiS1_i;
 _ZN9View_102C12PageCloseAllEv = _ZN3paf4View12PageCloseAllEv;
 _ZN9View_102C12StopSoundAllEv = _ZN3paf4View12StopSoundAllEv;
 _ZN12PhEvent_55E8C1Eji = _ZN3paf7PhEventC1Eji;
+func_0000F204 = _ZN8Res_F2046MethodEiPtPmPj;
+func_0000F2F4 = _ZN8Res_F2F46MethodEiPtPmPj;
+func_0000F47C = _ZN8Res_F47C6MethodEiPtPmPj;
+func_00033D54 = _ZN9Res_33D546MethodEPKhPjS2_S2_S2_;
