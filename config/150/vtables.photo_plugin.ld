@@ -42,3 +42,5 @@ _ZN6PhItem7GetNextEv = func_000108FC;
 func_00003F04 = func_000178E0;
 _ZTV11PhItemTask1 = 0x00024580;
 _ZTV11PhItemTask0 = 0x00024590;
+_ZTV12PhSlideView1 = D_000314A8 - 8;
+_ZTV12PhSlideView0 = D_000314B8 - 8;

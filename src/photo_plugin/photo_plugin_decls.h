@@ -2638,7 +2638,7 @@ struct PhListPage {
     u8 menu;                    /* +0xC */
     PhWidgetHolder *holder;     /* +0x10 */
 };
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
 #endif
 #endif
@@ -3063,8 +3063,11 @@ class PhPhoto {
 public:
     virtual void v00(); virtual void v04();
     virtual Str_0000389C GetName(); /* +0x08 */
-    virtual void v0C(); virtual void v10();
-    virtual s32 GetKind();          /* +0x14 */
+#if FW_VERSION < 150
+    virtual void v0C();
+#endif
+    virtual void v10();
+    virtual s32 GetKind();          /* +0x14 (1.00/1.03) / +0x10 (1.50+) */
     virtual u32 GetFileSize();      /* +0x18 */
     virtual Str_0000389C GetInfo(s32 id); /* +0x1C: an information text (1: a date), "" if there is none */
     virtual void v20();
@@ -3074,7 +3077,11 @@ public:
 };
 /* the photo information page (real class unknown) */
 struct PhInfoOwner {
+#if FW_VERSION >= 103
+    u8 unk0[0x8];
+#else
     u8 unk0[0xC];
+#endif
     PhPhoto *photo;
 };
 #endif
@@ -4355,7 +4362,7 @@ s32 func_00009658(s32);
 #endif
 s32 func_00009A68(s32);
 void func_00009B50(s32 arg0, const char *page);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009BCC(void **x);
 #else
 void func_00009BCC(...);
@@ -4499,11 +4506,11 @@ void func_0000CAFC(PhListHolder *h, u8 global);
 void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
 #ifdef __cplusplus
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
 void func_0000CC30(s32 p, s32 a, const vec4 &v);
 #endif
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_0000CD38(PhListPage *pg, bool anim);
 #else
 void func_0000CD38(s32 p, s32 a);
@@ -4947,14 +4954,22 @@ void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, PhotoFlags *arg1);
 u32 func_00020738(const u8 *p, s32 n, u8 big);
+#if FW_VERSION >= 103
+void func_00020778(float t, M2C_UNK *name, s32 arg2);
+#else
 void func_00020778(float t, M2C_UNK *name);
+#endif
 void func_00020954(s32 arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00020D2C(M2C_UNK, M2C_UNK);
 void func_00020E58(void);
 void func_00020E78(void);
 void func_00020E98(s32 *arg0, s32 arg1);
 void func_00020EB8(s32 arg0, void *arg1);
+#if FW_VERSION >= 103
+void func_00020F80(s32 arg0, s32 arg1);
+#else
 void func_00020F80(s32 arg0);
+#endif
 void func_00021004(s32 arg0);
 #ifdef __cplusplus
 PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src);
