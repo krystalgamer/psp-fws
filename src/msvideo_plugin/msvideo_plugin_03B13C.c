@@ -47,7 +47,7 @@ struct S1_3B180 {
 extern "C" s32 func_00042330(void *, void *, void *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0003B180(struct S1_3B180 *a0, u32 tag, u32 idx, void *a3) {
     void *p = a0->m294;
     if (p == NULL) {
@@ -80,9 +80,6 @@ extern "C" s32 func_0003B180(struct S1_3B180 *a0, u32 tag, u32 idx, void *a3) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0003B180);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0002E310(struct Unk_func_00039644_0 *arg0, s32 *arg1) {
@@ -97,7 +94,7 @@ s32 func_0002E310(struct Unk_func_00039644_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0003B240(u8 *obj, s32 arg1, s32 a2, s32 a3, s32 a4) {
     u32 idx = (u32) arg1;
     if (idx == 0) {
@@ -125,9 +122,6 @@ extern "C" s32 func_0003B240(u8 *obj, s32 arg1, s32 a2, s32 a3, s32 a4) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0003B240);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0002E414(struct Unk_func_0003969C_0 *arg0, s32 *arg1) {

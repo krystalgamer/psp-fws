@@ -356,7 +356,7 @@ struct Atom4008C {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004008C(Atom4008C *atom, Writer503E4 *writer) {
     writer->err = 0;
     if (atom == 0) return 0x5001;
@@ -371,9 +371,6 @@ extern "C" s32 func_0004008C(Atom4008C *atom, Writer503E4 *writer) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_4F3E4", func_0004008C);
-#endif
 
 #if FW_VERSION < 201
 struct Ent50678 { u16 a; u16 pad; s32 b; u16 c; u16 d; u8 data[0x20]; };

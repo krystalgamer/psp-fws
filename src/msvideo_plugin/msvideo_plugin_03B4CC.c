@@ -1991,7 +1991,7 @@ extern "C" s32 func_0004056C(struct Mp4TrafBox *, struct Mp4MoofCtx *, struct Mp
    nextPos: offset of the fragment after it, or the file size. */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000311A4(MoofList *list, Mp4ParseCtx *ctx, u32 start, Moof3DAF0 **out, u32 *nextPos) {
     s32 found = 0;
     Moof3DAF0 *moof = NULL;
@@ -2134,9 +2134,6 @@ s32 func_0003EC54(Mp4TrafParse *, u32, Mp4ParseCtx *);
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000311A4);
-#endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_0003E728(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
@@ -2842,7 +2839,7 @@ void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0) {
 struct Ob3FDAC { s32 w0; u8 p4[6]; u8 kA; u8 kB; s32 wC; u8 p10[0xC]; s32 w1C; };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_0003FDAC(Ob3FDAC *o) {
     s32 n = 0;
     o->w0 = 0x10;
@@ -2857,7 +2854,7 @@ extern "C" void func_0003FDAC(Ob3FDAC *o) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FDAC);
 #endif
 
@@ -3325,7 +3322,7 @@ typedef struct Mp4MoofCtx {
 } Mp4MoofCtx;
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004056C(Mp4TrafBox *arg0, Mp4MoofCtx *arg1, Mp4TrafBox *arg2) {
     u32 base[2] = { 0, 0 };
     void *track;
@@ -3419,7 +3416,7 @@ struct P407D4 { u8 pad0[0xB]; u8 bB; u8 pad[0x14]; s32 w20; };
 struct Q407D4 { u8 pad[0x18]; s32 w18; };
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0004056C);
 #endif
 
