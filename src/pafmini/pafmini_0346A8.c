@@ -9566,6 +9566,7 @@ struct Vec_67590 {
     Elem_67590 *data;
     s32 size;
     s32 cap;
+    void CopyFrom(const Vec_67590 *o);
 };
 struct V_00050844 { void **d; int n; int cap; };
 extern "C" void func_00050EC8(void *, void *);
@@ -9909,7 +9910,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00064094);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00064100(FreeArr_64094 *s) {
+    for (u32 i = 0; i < s->count; i++) {
+        ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
+    }
+    ((void (*)(void *)) sce_paf_private_free)(s->data);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00064100);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -10388,11 +10398,34 @@ void func_0005059C(struct Unk_func_0005059C_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000505AC(S_000505AC *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = t->n - 1; i >= 0; i--) {}
+        sce_paf_private_free(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000505AC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000672A0(S_000672A0 *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = 0; i < t->n; i++) {}
+        sce_paf_private_free(p);
+        t->p = 0;
+        t->n = 0;
+        t->z = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000672A0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -10439,9 +10472,51 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000691E4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006751C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Vec_67590::CopyFrom(const Vec_67590 *o) {
+    this->data = (Elem_67590 *) sce_paf_private_malloc(o->cap * sizeof(Elem_67590));
+    this->size = o->size;
+    this->cap = o->cap;
+    for (s32 i = 0; i < this->size; i++) {
+        Elem_67590 *p = &this->data[i];
+        if (p != 0) {
+            *p = o->data[i];
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00069358);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0006762C(V_06E0 *a, int n) {
+    typedef E_06E0 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006762C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -10565,7 +10640,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050F60);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void IntList_50FE0::Remove(int *key) {
+    PafListIter<int> it(head->next);
+    while (it != PafListIter<int>(head)) {
+        if (*it == *key) {
+            it = ((PafListIter<int>(*)(IntList_50FE0 *, PafListIter<int>))func_0005106C)(this, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050FE0);
+#endif
 
 void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg2) {
     struct PafDListNode *temp_s0;
@@ -10680,7 +10768,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000513B8);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00051570(float x) {
+    x *= 0.001f;
+    D_000E1218 = x;
+    D_000E1210 = x;
+    D_000E1214 = 1.0f / x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051570);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -10769,11 +10866,7 @@ extern "C" float func_00051B94(char *t, float a, float b);
 extern "C" extern const u32 D_000F0768[1] = {0x3F800000};
 
 extern "C" void func_000517D8(void *o, s32 f) {
-#if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F0768));
-#else
-    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F0768));
-#endif
 }
 #endif
 
@@ -10781,11 +10874,7 @@ extern "C" void func_000517D8(void *o, s32 f) {
 extern "C" extern const u32 D_000F24E8[1] = {0x3F800000};
 
 extern "C" void func_000517D8(void *o, s32 f) {
-#if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F24E8));
-#else
-    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F24E8));
-#endif
 }
 #endif
 
@@ -10793,11 +10882,7 @@ extern "C" void func_000517D8(void *o, s32 f) {
 extern "C" extern const u32 D_000F2528[1] = {0x3F800000};
 
 extern "C" void func_000517D8(void *o, s32 f) {
-#if FW_VERSION == 100
     if (__builtin_expect(f != 0, 1)) func_00051894((Timer_51894 *)o, (*(const float*)D_000F2528));
-#else
-    if (__builtin_expect(f != 0, 1)) func_00051894((*(const float*)D_000F2528));
-#endif
 }
 #endif
 
@@ -10852,7 +10937,61 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F00);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000517FC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_00051894(Timer_51894 *timer, float dt) {
+    dt *= D_000E121C;
+    if (timer->state == 2) {
+        s32 mode = timer->flags & 0xFF00;
+        if (mode != 0) switch (mode) {
+        case 0x100:
+        case 0x400:
+            timer->state = 1;
+            timer->cur = 0.0f;
+            break;
+        case 0xC00:
+            timer->cur = timer->duration;
+            timer->state = 1;
+            break;
+        }
+    }
+    if ((timer->flags & 0xFF00) == 0xC00) {
+        timer->cur -= D_000E1218 * dt;
+    } else {
+        timer->cur += D_000E1218 * dt;
+    }
+    switch (timer->state) {
+    case 0:
+        if (timer->cur >= timer->delay) {
+            timer->state = 1;
+            timer->cur = 0.0f;
+        }
+        break;
+    case 1: {
+        float v = func_000517FC((char *) timer, timer->cur * timer->invDur, timer->flags & 0xFF);
+        timer->val = v;
+        u32 mode = timer->flags & 0xFF00;
+        if (mode != 0xC00 && v >= D_000D7EDC) {
+            timer->state = 2;
+            timer->val = D_000D7EDC;
+            if (mode == 0x400) {
+                timer->flags = (timer->flags & 0xFFFF00FF) | 0xC00;
+            }
+        } else if (mode == 0xC00 && timer->val <= 0.0f) {
+            timer->flags = (timer->flags & 0xFFFF00FF) | 0x400;
+            timer->state = 2;
+            timer->val = 0.0f;
+        }
+        break;
+    }
+    case 2:
+        timer->cur = timer->duration;
+        break;
+    }
+    return timer->val;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051894);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

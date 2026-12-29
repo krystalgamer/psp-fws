@@ -4036,7 +4036,7 @@ extern "C" void func_000CD8B8(Vec_CD56C *, s32);
 extern "C" s32 func_000CD3B8(ObjCD *a0, s32 a1);
 extern "C" void func_0007B0E4(void);
 extern "C" void func_000D50E0(void *, void *);
-extern "C" void func_000D5170(void *);
+extern "C" s32 func_000D5170(char *);
 extern void *D_001397E4;
 extern "C" s32 func_000CDA98(void *a, void *b);
 extern void *D_001397E4;
@@ -6469,11 +6469,38 @@ void func_000D4CDC(struct Unk_func_000D4CDC_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000D4CEC(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4CEC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0007B35C(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        sce_paf_private_free(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B35C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -6505,7 +6532,11 @@ void func_0007B43C(VecHeader *arg0) {
     arg0->capacity = 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } sce_paf_private_free2(q); } }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B44C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007D448);
 
@@ -6517,9 +6548,51 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4304);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Vec_7B64C::CopyFrom(const Vec_7B64C *o) {
+    data = (Elem_7B64C *) sce_paf_private_malloc(o->cap * sizeof(Elem_7B64C));
+    size = o->size;
+    cap = o->cap;
+    for (s32 i = 0; i < size; i++) {
+        Elem_7B64C *p = &data[i];
+        if (p != 0) {
+            *p = o->data[i];
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B64C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0007B6E8(Vec12_D4E20 *a, s32 n) {
+    typedef V12_D4E20 T;
+    if (a->data == 0) {
+        a->data = (T *)sce_paf_private_malloc(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc(n * sizeof(T));
+    for (int i = 0; i < a->size; i++) {
+        T *src = &a->data[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->size; i++) {
+        a->data[i].~T();
+    }
+    {
+        T *old = a->data;
+        sce_paf_private_free(old);
+    }
+    a->data = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B6E8);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -6563,7 +6636,16 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D50E0);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000BF480(void *);
+extern "C" s32 func_000D5170(char *p) {
+    PafSemaLock l((s32 *)(p + 0x24));
+    func_000BF480(p);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5170);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6634,7 +6716,20 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D56A0);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void IntList_D5720::Remove(int *key) {
+    PafListIter<int> it(head->next);
+    while (it != PafListIter<int>(head)) {
+        if (*it == *key) {
+            it = ((PafListIter<int>(*)(IntList_D5720 *, PafListIter<int>))func_000D57AC)(this, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5720);
+#endif
 
 void ***func_000D57AC(void ***arg0, struct Unk_func_000D57AC_1 *arg1, void **arg2) {
     void **temp_s0;

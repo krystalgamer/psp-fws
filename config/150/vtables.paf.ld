@@ -839,3 +839,5 @@ func_000DF2E0 = _ZN10Info_DF2E06MethodEiif;
 func_000DF4D4 = _ZN10Info_DF4D46MethodEiiPv;
 func_000DF6CC = _ZN10Info_DF6CC6MethodEPii;
 func_000E1188 = _ZN10Info_E11886MethodEPcS0_;
+func_0007B64C = _ZN9Vec_7B64C8CopyFromEPKS_;
+func_000D5720 = _ZN13IntList_D57206RemoveEPi;

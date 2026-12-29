@@ -7681,7 +7681,26 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A5BFC);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3A0C);
+extern "C" u32 func_000A3A0C(const SceFontStyle *p) {
+    u32 mask = 0;
+    if (p == 0) {
+        return 0;
+    }
+    if (p->fontH > 0.0f) mask |= 0x1;
+    if (p->fontV > 0.0f) mask |= 0x2;
+    if (p->hRes > 0.0f) mask |= 0x4;
+    if (p->vRes > 0.0f) mask |= 0x8;
+    if (p->weight > 0.0f) mask |= 0x10;
+    if (p->familyCode != 0) mask |= 0x20;
+    if (p->style != 0) mask |= 0x40;
+    if (p->subStyle != 0) mask |= 0x80;
+    if (p->languageCode != 0) mask |= 0x100;
+    if (p->regionCode != 0) mask |= 0x200;
+    if (p->countryCode != 0) mask |= 0x400;
+    if ((u8) p->fontName[0] != 0) mask |= 0x800;
+    if ((u8) p->fontFileName[0] != 0) mask |= 0x1000;
+    return mask;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7952,7 +7971,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4078);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u32 func_000A41B4(SceFontCacheKey *a) {
+    u8 v[32];
+    func_000CCCF0((s32) a, 0x10, v);
+    return (v[0] << 0x18) | (v[2] << 0x10) | (v[4] << 8) | v[6];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41FC);
 
@@ -8561,9 +8588,29 @@ vec4 operator/(vec4 const &v, float f) {
     return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" vec4 &func_0008A568(vec4 &a, vec4 const &b) {
+    a.x += b.x;
+    a.y += b.y;
+    a.z += b.z;
+    a.w += b.w;
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A568);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" vec4 &func_0008A5B0(vec4 &a, vec4 const &b) {
+    a.x -= b.x;
+    a.y -= b.y;
+    a.z -= b.z;
+    a.w -= b.w;
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5B0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -8591,7 +8638,13 @@ vec4 &operator*=(vec4 &v, float f) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A678);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0008A6D0(vec4 *arg0, vec4 *arg1) {
+    return (arg0->x * arg1->x) + (arg0->y * arg1->y) + (arg0->z * arg1->z);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A6D0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
