@@ -6,7 +6,7 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 int Class_00012158::Shutdown()
 {
     Clear();

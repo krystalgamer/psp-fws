@@ -558,6 +558,12 @@ namespace vsh {
     int BusyIcon_Dec();
     void BusyIcon_Inc();
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+    class FixedAlloc {
+    public:
+        static FixedAlloc *Instance();
+        void *Lock(const char *name);
+        void Unlock(const char *name);
+    };
     class ContentInfo {
     public:
         void DeleteMotion(float time, float delay);
@@ -1015,12 +1021,29 @@ extern const char D_00010DC8[];
 extern const char D_00010DD8[];
 extern s32 D_00010E80;
 extern const float D_00010EA8;
+extern const char D_00010FBC[];
 extern const char D_00010FE4[];
 extern const char D_00011378[];
+extern const char D_000113BC[];
+extern const char D_00011C6C[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
+extern const paf::EventFunctionEntry D_00011AE8_v102[];
+extern const paf::EventFunctionEntry D_00011EF8[];
+extern const paf::EventFunctionEntry D_000127D8[];
+extern paf::SurfacePool *D_00011D9C;
+extern paf::SurfacePool *D_0001218C;
+extern paf::SurfacePool *D_00012A7C;
 #endif
 extern u8 D_0001152C[];
+extern u8 D_00011C38[];
+extern u8 D_00012024[];
+extern u8 D_00012910[];
+extern void *D_00011D98;
+extern void *D_00012188;
+extern void *D_00012A78;
+extern s32 D_000120E4;
+extern s32 D_000129D4;
 extern M2C_UNK D_00011530;
 extern u8 D_0001153C;
 extern func_ptr D_00011564[];
@@ -1637,6 +1660,7 @@ s32 func_000089E4(s32 arg0);
 #else
 s32 func_000089E4(void);
 #endif
+s32 func_000086AC(void);
 s32 func_00008A50(void);
 s32 func_00008BB0(s32 idx);
 s32 func_00008D30(s32 idx);
