@@ -3101,7 +3101,32 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009018);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FDA0);
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define PF_CL_HINT D_00027CC4
+#define PF_SCAN_ACTIVE D_00019E24
+#elif FW_VERSION == 102
+extern s8 D_00019F24;
+#define PF_CL_HINT D_00027DC4
+#define PF_SCAN_ACTIVE D_00019F24
+#elif FW_VERSION == 103
+extern s8 D_00019FA4;
+#define PF_CL_HINT D_00027E44
+#define PF_SCAN_ACTIVE D_00019FA4
+#elif FW_VERSION == 150
+extern s8 D_0001BC68;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BC68
+#elif FW_VERSION == 151
+extern s8 D_0001BAA8;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BAA8
+#else
+extern s8 D_0001BAE8;
+#define PF_CL_HINT D_00029D08
+#define PF_SCAN_ACTIVE D_0001BAE8
+#endif
+
 s32 func_000090A8(u32 startClus, u32 *outClus) {
     u32 off;
     u32 sector;
@@ -3123,7 +3148,7 @@ s32 func_000090A8(u32 startClus, u32 *outClus) {
     if (startClus >= 2 && startClus < D_0001BCC4.clusterCount) {
         cl = startClus;
     } else {
-        cl = D_00027CC4[D_00019E0C - 'A'];
+        cl = PF_CL_HINT[D_00019E0C - 'A'];
         if (cl >= D_0001BCC4.clusterCount) {
             cl = 2;
         }
@@ -3141,7 +3166,7 @@ s32 func_000090A8(u32 startClus, u32 *outClus) {
                     cl = 2;
                     off = bufBytes;
                 }
-                if (D_00019E24 != 0 || func_00009018(cl) != 0) {
+                if (PF_SCAN_ACTIVE != 0 || func_00009018(cl) != 0) {
                     break;
                 }
                 skip = step - cl % step;
@@ -3168,7 +3193,7 @@ s32 func_000090A8(u32 startClus, u32 *outClus) {
             cl++;
             if (cl >= D_0001BCC4.clusterCount) {
                 cl = 2;
-                if (D_00019E24 != 0) {
+                if (PF_SCAN_ACTIVE != 0) {
                     goto fail;
                 }
                 off = bufBytes;
@@ -3188,7 +3213,7 @@ s32 func_000090A8(u32 startClus, u32 *outClus) {
             checked++;
             if (cl >= D_0001BCC4.clusterCount) {
                 cl = 2;
-                if (D_00019E24 != 0) {
+                if (PF_SCAN_ACTIVE != 0) {
                     goto fail;
                 }
             }
@@ -3204,7 +3229,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 #endif
 
@@ -3213,15 +3238,6 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000090A8);
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 100
-#define PF_CL_HINT D_00027CC4
-#elif FW_VERSION == 102
-#define PF_CL_HINT D_00027DC4
-#elif FW_VERSION == 103
-#define PF_CL_HINT D_00027E44
-#else
-#define PF_CL_HINT D_00029D08
-#endif
 s32 func_00009398(u32 *outCl) {
     u32 off;
     u32 sector;
@@ -4221,6 +4237,7 @@ void func_0000A128(void) {
     }
 }
 #undef PF_CL_HINT
+#undef PF_SCAN_ACTIVE
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 271

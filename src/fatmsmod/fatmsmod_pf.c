@@ -715,9 +715,17 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
+#if FW_VERSION < 150
 extern void *D_00019DC0;
+#elif FW_VERSION == 150
+extern void *D_0001BC00;
+#define D_00019DC0 D_0001BC00
+#else
+extern void *D_0001BA40;
+#define D_00019DC0 D_0001BA40
+#endif
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
 
 s32 func_00005614(u8 *buf, s32 sector, s32 count) {
@@ -725,10 +733,18 @@ s32 func_00005614(u8 *buf, s32 sector, s32 count) {
     s32 noTail;
 
     if (D_0002B5CC < 0) {
+#if FW_VERSION < 150
         return -4;
+#else
+        return 0x80010013;
+#endif
     }
     {
+#if FW_VERSION < 151
         s64 off = sceIoLseek(D_0002B5CC, (s64)sector << 9, 0);
+#else
+        s64 off = sceIoLseek(D_0002B5CC, (s64)sector * 0x200, 0);
+#endif
         if (off < 0) {
             return (s32)off;
         }
@@ -794,20 +810,28 @@ ret_err:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 310
+#if FW_VERSION >= 200 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
     s32 ret;
     s32 noTail;
 
     if (D_0002B5CC < 0) {
+#if FW_VERSION < 150
         return -4;
+#else
+        return 0x80010013;
+#endif
     }
     {
+#if FW_VERSION < 151
         s64 off = sceIoLseek(D_0002B5CC, (s64)sector << 9, 0);
+#else
+        s64 off = sceIoLseek(D_0002B5CC, (s64)sector * 0x200, 0);
+#endif
         if (off < 0) {
             return (s32)off;
         }
@@ -868,9 +892,12 @@ s32 func_000037AC(u8 *buf, s32 sector, s32 count) {
 ret_err:
     return ret;
 }
+#if FW_VERSION >= 150
+#undef D_00019DC0
+#endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
 #endif
 
@@ -910,7 +937,7 @@ s32 func_00005D18(s32 *flag) {
 INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 #define BE16(p) ((u16)(((u32)(p)[0] << 8) | (p)[1]))
 
 /* reads the volume geometry from the boot sector and asks the Memory Stick driver for the boundary the clusters are aligned to */
@@ -1154,7 +1181,20 @@ s32 func_00005DA4(void) {
     return 0;
 }
 #else
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern void *D_0001CEC8;
+#define D_0001A1FC D_0001BEC0
+#define D_0001B204 ((PfGeometry *)D_0001CEC8)
+#elif FW_VERSION == 151
+extern void *D_0001CD08;
+#define D_0001A1FC D_0001BD00
+#define D_0001B204 ((PfGeometry *)D_0001CD08)
+#elif FW_VERSION == 152
+extern void *D_0001CD48;
+#define D_0001A1FC D_0001BD40
+#define D_0001B204 ((PfGeometry *)D_0001CD48)
+#endif
 s32 func_00005DA4(void) {
     u8 buf[0x200];
     s32 wp;
@@ -1169,7 +1209,11 @@ s32 func_00005DA4(void) {
 
     if ((*D_0001A1FC & 0x2000) && D_0002B5CC == -1) {
         Kprintf("ms_drv/ms_drv.c:%s:Driver Not Mounted\n", "build_a");
+#if FW_VERSION < 150
         return -4;
+#else
+        return 0x80010013;
+#endif
     }
     ret = func_00005614(buf, 0, 1);
     if (ret != 0) {
@@ -1272,6 +1316,10 @@ s32 func_00005DA4(void) {
     }
     return 0;
 }
+#if FW_VERSION >= 150
+#undef D_0001A1FC
+#undef D_0001B204
+#endif
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
 #endif
