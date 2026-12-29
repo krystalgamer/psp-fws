@@ -884,35 +884,55 @@ void func_00004638(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_0000465C(GameDelReq *req)
 {
+#if FW_VERSION >= 103
+    vsh::PowerLock lock(0);
+#else
     vsh::PowerLock lock;
+#endif
     s32 r;
 
     r = func_00004154();
     if (r > 0) {
+#if FW_VERSION == 100
         return 0x80108507;
+#else
+        return 0x80108506;
+#endif
     }
     if (r < 0) {
         return r;
     }
     r = func_00004248();
     if (r > 0) {
+#if FW_VERSION == 100
         return 0x80108505;
+#else
+        return 0x80108504;
+#endif
     }
     if (r < 0) {
         return r;
     }
     r = func_000041B4();
     if (r > 0) {
+#if FW_VERSION == 100
         return 0x80108507;
+#else
+        return 0x80108506;
+#endif
     }
     if (r < 0) {
         return r;
     }
     if (func_000094D4(req->item->id) != 0) {
+#if FW_VERSION == 100
         return 0x80108506;
+#else
+        return 0x80108505;
+#endif
     }
     return 0;
 }
@@ -1729,15 +1749,70 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000059D4);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005D34);
+extern "C" void func_00005D34(void)
+{
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.unk8->PlaySound((const char *) &D_00011D88);
+    func_000074B4(1);
+    func_00002BB0(200.0f, 0.0f);
+    paf::View *v = D_0001157C.view;
+    v->PageClose(D_00011D08);
+    if (D_000116A4 == 0) {
+        v->PageActivate(D_00011D18);
+    } else {
+        v->PageActivate(D_00011D20);
+    }
+}
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+extern "C" void func_00006028(void)
+{
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.unk8->PlaySound((const char *) &D_00011D88);
+    paf::View *v = D_0001157C.view;
+    if (D_000116A4 == 0) {
+        func_00006BA0(true);
+        func_00002BB0(200.0f, 0.0f);
+        D_00011674_v100->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        v->PageClose(D_00011D08);
+        v->PageActivate(D_00011D18);
+    } else {
+        func_00006BA0(true);
+        func_00002BB0(200.0f, 0.0f);
+        v->PageClose(D_00011D08);
+        v->PageActivate(D_00011D20);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006028);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006030_v150);
+extern "C" void func_00006030_v150(void)
+{
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.unk8->PlaySound((const char *) &D_00011D88);
+    paf::View *v = D_0001157C.view;
+    if (D_000116A4 == 0) {
+        func_00006BA0(true);
+        func_00002BB0(200.0f, 0.0f);
+        D_00011674_v100->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        v->PageClose(D_00011D08);
+        v->PageActivate(D_00011D18);
+    } else {
+        func_00006BA0(true);
+        func_00002BB0(200.0f, 0.0f);
+        v->PageClose(D_00011D08);
+        v->PageActivate(D_00011D20);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
