@@ -825,3 +825,6 @@ func_000FCEE4 = _ZN9Obj_FCEE412SetStyleBoolEib;
 func_000FCFFC = _ZN9Obj_FCEE411SetStyleIntEii;
 func_000FD138 = _ZN12Appear_FD1386MethodEif;
 func_000FDEC8 = _ZN12Appear_FDEC84DrawEv;
+func_001167FC = _ZN13Appear_1167FC6MethodEi;
+func_0011689C = _ZN13Appear_11689C6MethodEv;
+func_00105E3C = _ZN10Obj_105E3C6SetTexEPPvi;

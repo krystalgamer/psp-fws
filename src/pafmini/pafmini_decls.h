@@ -8753,11 +8753,13 @@ void func_000881D4(char *);
 void func_00088280(void *, s32);
 void func_00088354(struct PafFontCache *arg0);
 #else
+#ifndef PAFMINI_OWN_func_000881D4
 s32 func_000881D4(s32);
+#endif
 #endif
 void func_000883D0(void *arg0, s32 arg1);
 void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0008841C(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 void func_0008CFE0(void *);
 void func_0008E568(void *);
