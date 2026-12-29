@@ -452,21 +452,25 @@ void func_000152B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CC88(paf::PhXmList *list)
 {
     D_0001319C = list->GetFocus();
     if ((u32) D_0001319C >= 2) {
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
+#if FW_VERSION >= 150
+        if (vsh::OptionMenu::IsOpen()) {
+            return;
+        }
+        func_00016A7C(list, 1);
+        func_0000EAF0((s32) &D_0001F31C, D_0001319C, 0, 0);
+#else
         func_00016A7C(list, 1);
         func_0000EAF0(&D_0001F31C, D_0001319C, 0);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000CC88);
 #endif
 
 #if FW_VERSION < 201
@@ -936,10 +940,12 @@ void func_0000DED0(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000DEF4(s32 err, SysconfListReq *req, s32 a, s32 code)
 {
+#if FW_VERSION == 100
     InputDevice_PspPad_Unlock();
+#endif
     if (err == 0) {
         if (code != 0) {
             func_0000D430(req->list->unk1D0, code, func_0000D3C8, 0);
@@ -953,11 +959,10 @@ void func_0000DEF4(s32 err, SysconfListReq *req, s32 a, s32 code)
     }
     delete req;
     vsh::BusyIcon_Dec();
-}
+#if FW_VERSION >= 102
+    InputDevice_PspPad_Unlock();
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000DEF4);
+}
 #endif
 
 #if FW_VERSION == 100

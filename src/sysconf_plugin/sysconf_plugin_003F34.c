@@ -815,10 +815,13 @@ void func_00006688(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
+#if FW_VERSION >= 103
+        vsh::PowerLock lock(0);
+#endif
         func_00016F78(paf::WidgetCast<paf::PhClock>(w));
         PmListener *l = D_0001F31C.unk10;
         if (l != 0) {
@@ -827,10 +830,6 @@ void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_00017A18(&D_0001F31C);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004A78);
 #endif
 
 #if FW_VERSION < 201
@@ -1526,21 +1525,27 @@ void func_000067E0(void) {
 void func_0000680C(void) {
 
 }
+#endif
 
+#if FW_VERSION < 201
 void func_00006814(paf::PhXmList *list)
 {
     D_0001F584 = list->GetFocus();
     if (D_0001F584 != 0) {
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
+#if FW_VERSION >= 150
+        if (vsh::OptionMenu::IsOpen()) {
+            return;
+        }
+        func_00016A7C(list, 1);
+        func_0000EAF0((s32) &D_0001F31C, D_0001F584, 0, 0);
+#else
         func_00016A7C(list, 1);
         func_0000EAF0(&D_0001F31C, D_0001F584, 0);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006814);
 #endif
 
 #if FW_VERSION < 201
@@ -1792,22 +1797,28 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000074F0(paf::PhXmList *list)
 {
     D_0001F5A8 = list->GetFocus();
     if ((u32) D_0001F5A8 >= 3) {
         func_0000D430(list->unk1D0, 0x80108302, 0, 0);
     } else {
+#if FW_VERSION >= 150
+        if (vsh::OptionMenu::IsOpen()) {
+            return;
+        }
+        func_00016A7C(list, 1);
+        func_0000EAF0((s32) &D_0001F31C, D_0001F5A8, 0, 0);
+#else
         func_00016A7C(list, 1);
         func_0000EAF0(&D_0001F31C, D_0001F5A8, 0);
+#endif
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000074F0);
-
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00012930);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00012934);

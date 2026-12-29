@@ -424,8 +424,10 @@ public:
 
 #ifdef __cplusplus
 /* func_0000EAF0 (1.00) with the three arguments the list callbacks pass */
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags);
+#elif FW_VERSION < 201
+extern "C" s32 func_0000EAF0(s32, s32, s32, s32);
 #endif
 /* func_0000DFD8 for the callers that leave the time in $f12 as it is */
 #endif
