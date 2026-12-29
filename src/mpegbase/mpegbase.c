@@ -268,7 +268,81 @@ INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscVme);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION <= 152
+static inline s32 avcDecode(u32 dst, u32 dst2, SceMpegBaseAvcBuf *src) {
+    s32 ret;
+
+    ret = sceDmacplusAvcDoAVCdec(dst, dst2, src);
+    if (ret != 0) {
+        goto out;
+    }
+    ret = sceDmacplusAvcSync(0, 0);
+out:
+    return ret;
+}
+
+int sceMpegBaseCscAvcRange(void *dst, void *dst2, unsigned int *range, int width, CscAvcParam *p)
+{
+	register unsigned int k1 asm("$27");
+	unsigned int oldk1;
+	int ret;
+	unsigned int sz1, sz2, size;
+
+	K1_SAVE(oldk1);
+	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	{
+		unsigned int total = (unsigned int)(p->width * p->height) << 8;
+		sz1 = total >> 2;
+		sz2 = total >> 3;
+		size = width ? width : D_00002080.unk18;
+		size = size * p->height * 4;
+		if (staBufBad((unsigned int)p, sizeof(CscAvcParam))
+		    || dynBufBad(p->buf[0], sz1)
+		    || dynBufBad(p->buf[2], sz1)
+		    || dynBufBad(p->buf[4], sz2)
+		    || dynBufBad(p->buf[6], sz2)
+		    || dynBufBad(p->buf[1], sz1)
+		    || dynBufBad(p->buf[3], sz1)
+		    || dynBufBad(p->buf[5], sz2)
+		    || dynBufBad(p->buf[7], sz2)
+		    || dynBufBad((unsigned int)dst, size)
+		    || (dst2 != 0 && K1_USER() && !dynBufOk((unsigned int)dst2, size))) {
+			ret = 0x80000023;
+			goto end;
+		}
+		if (range[0] + range[2] > p->height || range[1] + range[3] > p->width) {
+			ret = 0x800001FE;
+			goto end;
+		}
+		if (width != 0) {
+			ret = sceDmacplusAvcSetDestConf(D_00002080.unk1C, width, &D_00002080);
+			if (ret != 0)
+				goto end;
+		}
+		switch (func_00000D48((s32 *)range, (s32 *)p)) {
+		case 1:
+			ret = avcDecode((u32)dst, (u32)dst2, (SceMpegBaseAvcBuf *)p);
+			break;
+		case 3:
+			ret = func_00000E34((u32)dst, (u32)dst2, range, (SceMpegBaseAvcBuf *)p);
+			break;
+		case 2:
+			ret = func_00000D74((u32)dst, (u32)dst2, range, (SceMpegBaseAvcBuf *)p);
+			break;
+		}
+end:
+		sceKernelSignalSema(D_00002080.sema, 1);
+	}
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvcRange);
+#endif
 #endif
 
 #if FW_VERSION < 250
@@ -363,7 +437,51 @@ out:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000E34);
+s32 func_00000E34(u32 a0, u32 a1, u32 *a2, SceMpegBaseAvcBuf *a3) {
+    SceMpegBaseAvcBuf dst;
+    SceMpegBaseAvcOff off;
+    u32 p0, p1;
+    u32 step;
+    u32 height;
+    u32 width;
+    u32 i;
+    s32 ret;
+
+    p0 = a0;
+    p1 = a1;
+    ret = func_000010FC(&p0, &p1, a2, a3, &off, &step);
+    if (ret != 0) {
+        goto out;
+    }
+    dst.u8 = a3->u8;
+    dst.uC = a3->uC;
+    dst.u0 = a2[3];
+    dst.u4 = 2;
+    height = a2[2] - step;
+    width = a3->u0;
+    for (i = 0; i < height / 2; i++) {
+        func_00000FEC(&dst, a3, &off, 0);
+        ret = avcDecode(p0, p1, &dst);
+        if (ret != 0) {
+            goto out;
+        }
+        p0 += 0x80;
+        if (p1 != 0) {
+            p1 += 0x80;
+        }
+        off.o0 += width * 0x80;
+        off.o2 += width * 0x80 / 2;
+        off.o1 += width * 0x80;
+        off.o3 += width * 0x80 / 2;
+    }
+    if (height & 1) {
+        dst.u4 = 1;
+        func_00000FEC(&dst, a3, &off, 0);
+        ret = avcDecode(p0, p1, &dst);
+    }
+out:
+    return ret;
+}
 
 s32 func_00000FEC(SceMpegBaseAvcBuf *dst, SceMpegBaseAvcBuf *src, SceMpegBaseAvcOff *off, u32 flags) {
     if (flags & 2) {
@@ -391,7 +509,42 @@ s32 func_00000FEC(SceMpegBaseAvcBuf *dst, SceMpegBaseAvcBuf *src, SceMpegBaseAvc
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_000010FC);
+s32 func_000010FC(u32 *p0, u32 *p1, u32 *a2, SceMpegBaseAvcBuf *a3, SceMpegBaseAvcOff *off, u32 *outStep) {
+    SceMpegBaseAvcBuf dst;
+    s32 ret = 0;
+    u32 width = a3->u0;
+    u32 pitch;
+
+    dst.u4 = 0;
+    if ((a2[0] & 1) == 0) {
+        off->o0 = off->o1 = width * 16 / 2 * (a2[0] / 2) * 16;
+        off->o3 = off->o2 = off->o1 / 2;
+    } else {
+        dst.u4 = 1;
+        pitch = width * 16 / 2;
+        off->o0 = pitch * ((a2[0] + 1) / 2) * 16;
+        off->o2 = off->o0 / 2;
+        off->o1 = pitch * (a2[0] / 2) * 16;
+        off->o3 = off->o1 / 2;
+        dst.u8 = a3->u8;
+        dst.uC = a3->uC;
+        dst.u0 = a2[3];
+        func_00000FEC(&dst, a3, off, 2);
+        ret = avcDecode(*p0, *p1, &dst);
+        if (ret != 0) {
+            goto out;
+        }
+        *p0 += 0x40;
+        if (*p1 != 0) {
+            *p1 += 0x40;
+        }
+        off->o1 += pitch * 16;
+        off->o3 += pitch * 16 / 2;
+    }
+out:
+    *outStep = dst.u4;
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -418,7 +571,7 @@ INCLUDE_ASM("nonmatchings/mpegbase", func_00001130);
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000EA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 static inline s32 pesDynBufOk(u32 addr, u32 size) {
     if (!k1IsUserMode())
         return 1;
@@ -430,7 +583,9 @@ static inline u32 pesToPhysAddr(u32 addr) {
         return __builtin_allegrex_ins(0x40000000U, addr, 0, 29);
     return __builtin_allegrex_ext(addr, 0, 29);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceMpegBasePESpacketCopy(SceMpegBasePesLli *src) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret;
@@ -507,6 +662,72 @@ s32 sceMpegBasePESpacketCopy(SceMpegBasePesLli *src) {
     ret = sceDmacplusSc2MeLLI(lliBase);
     sceDmacplusSc2MeSync(0, 0);
     sceKernelSignalSema(D_00002710, 1);
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION <= 150
+s32 sceMpegBasePESpacketCopy(SceMpegBasePesLli *src) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+    SceMpegBasePesLli *lli;
+    SceMpegBasePesLli *pSrc;
+    u32 count;
+
+    if (sceSysregGetTachyonVersion() <= 0x13FFFF) {
+#if FW_VERSION >= 103
+        sceKernelDcacheWritebackInvalidateAll();
+#endif
+        ret = sceMeCore_driver_3D5F109C(7, src);
+        setK1(oldK1);
+        return ret;
+    }
+
+    {
+        s32 r = sceKernelWaitSema(g_pesBuf.sema, 1, NULL);
+        if (r < 0) {
+            setK1(oldK1);
+            return r;
+        }
+    }
+
+    lli = g_pesBuf.lli;
+    pSrc = src;
+    count = 0;
+    do {
+        u32 size = pSrc->attr & 0xFFF;
+        u32 s = pSrc->src;
+        u32 d;
+
+        if (!pesDynBufOk(s, size)
+            || (d = pSrc->dst, k1IsUserMode() && (s32)(d | (d + size)) < 0)) {
+            sceKernelSignalSema(g_pesBuf.sema, 1);
+            setK1(oldK1);
+            return 0x80000023;
+        }
+        lli->src = pesToPhysAddr(s);
+        lli->dst = pesToPhysAddr(d);
+        lli->next = __builtin_allegrex_ext((u32)(lli + 1), 0, 29);
+        lli->attr = size | 0x0A909000;
+        if (pSrc->next == 0) {
+            lli->attr |= 0x80000000;
+            lli->next = 0;
+            break;
+        }
+        pSrc++;
+        lli++;
+        count++;
+    } while (count < 100);
+
+    if (count >= 99 && g_pesBuf.lli[99].next != 0) {
+        sceKernelSignalSema(g_pesBuf.sema, 1);
+        setK1(oldK1);
+        return 0x80000104;
+    }
+
+    sceKernelDcacheWritebackInvalidateRange(g_pesBuf.lli, (count + 1) * sizeof(SceMpegBasePesLli));
+    ret = sceDmacplusSc2MeLLI(g_pesBuf.lli);
+    sceDmacplusSc2MeSync(0, 0);
+    sceKernelSignalSema(g_pesBuf.sema, 1);
     setK1(oldK1);
     return ret;
 }

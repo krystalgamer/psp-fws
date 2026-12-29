@@ -5059,7 +5059,7 @@ s32 func_0002B640(const char *ethname) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 /* unaligned big-endian read that advances p (NetBSD PPPOE_ADD_16 in reverse) */
 #define PPPOE_GET_16(p, v) (v) = ((p)[0] << 8) | (p)[1]; (p) += 2
 
@@ -5084,14 +5084,12 @@ static __inline struct pppoe_softc *pppoe_find_softc_by_hunique(u8 *token, u32 l
 }
 
 /* SCE: sc->unk504 is the furthest connection step reached so far, it never goes back */
-#define PPPOE_REACHED(sc, step) { \
-    s32 cur = (sc)->unk504; \
-    if (cur <= (step)) \
-        cur = (step); \
-    (sc)->unk504 = cur; \
+static __inline s32 pppoe_max_step(s32 cur, s32 step) {
+    if (cur >= step) {
+        return cur;
+    }
+    return step;
 }
-
-
 
 /* NetBSD 1.6 pppoe_dispatch_disc_pkt(); SCE reads the header bytewise and keeps the error tags in the softc */
 void func_00029C28(struct mbuf *m, s32 off) {
@@ -5195,10 +5193,10 @@ void func_00029C28(struct mbuf *m, s32 off) {
             sc->unk508 = err;
             switch (code) {
             case 0x07: /* PADO */
-                PPPOE_REACHED(sc, 2);
+                sc->unk504 = pppoe_max_step(sc->unk504, 2);
                 break;
             case 0x65: /* PADS */
-                PPPOE_REACHED(sc, 4);
+                sc->unk504 = pppoe_max_step(sc->unk504, 4);
                 break;
             }
             if (len != 0 && *p != 0) {
@@ -5240,7 +5238,7 @@ breakbreak:
         memcpy_i(sc->sc_dest, eh->ether_shost, sizeof(sc->sc_dest));
         _sce_pspnet_callout_stop(sc->sc_timeout);
         sc->sc_state = 2;
-        PPPOE_REACHED(sc, 3);
+        sc->unk504 = pppoe_max_step(sc->unk504, 3);
         sc->sc_padr_retried = 0;
         func_00029460(sc);
         _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
@@ -5252,22 +5250,16 @@ breakbreak:
         sc->sc_session = session;
         _sce_pspnet_callout_stop(sc->sc_timeout);
         sc->sc_state = 3;
-        PPPOE_REACHED(sc, 5);
+        sc->unk504 = pppoe_max_step(sc->unk504, 5);
         sc->sc_sppp.pp_up(&sc->sc_sppp); /* notify upper layers */
         break;
-    case 0xA7: { /* PADT */
-        s32 cur;
-
+    case 0xA7: /* PADT */
         if (sc == NULL) {
             goto done;
         }
         _sce_pspnet_callout_stop(sc->sc_timeout);
         sc->sc_state = 0;
-        cur = sc->unk504;
-        if (cur < 6) {
-            cur = 6;
-        }
-        sc->unk504 = cur;
+        sc->unk504 = pppoe_max_step(sc->unk504, 6);
         memset(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
         if (sc->sc_ac_cookie) {
             sceNetFreeInternal(sc->sc_ac_cookie);
@@ -5277,14 +5269,13 @@ breakbreak:
         sc->sc_session = 0;
         sc->sc_sppp.pp_down(&sc->sc_sppp); /* signal upper layer */
         break;
-    }
     default:
         break;
     }
 done:
     sceNetMFreem(m);
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 282
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029C28);
 #endif
 
