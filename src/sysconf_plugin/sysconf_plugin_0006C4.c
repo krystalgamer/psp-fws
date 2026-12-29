@@ -303,15 +303,67 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001DF0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000B64);
+extern "C" const char D_00011B54[];
+extern "C" s32 D_00016368;
+extern "C" s32 D_0001636C;
+extern "C" void func_00000BC0(s32 arg0);
+extern "C" void func_00000B64(void) {
+    paf::View *v = paf::View::Find(D_00011B54);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, s32, void (*)(s32), s32)) iface[4])(D_0001636C, D_00016368, func_00000BC0, 0);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000BC0);
+extern "C" void func_00000BC0(s32 arg0) {
+    if (arg0 == 0) {
+        func_0000E0F8(200.0f);
+    } else {
+        if (D_00016368 != 0) {
+            vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
+            D_00016368 = 0;
+        }
+        D_00014F28 = 0;
+        func_0000E0B4(500.0f);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_0001F31C.ReturnTopmenu(2);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000BEC);
+extern "C" const char D_00010B04[];
+extern "C" s32 D_00015008;
+extern "C" s32 D_0001500C;
+extern "C" void func_00000C48(s32 arg0);
+extern "C" void func_00000BEC(void) {
+    paf::View *v = paf::View::Find(D_00010B04);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, s32, void (*)(s32), s32)) iface[4])(D_0001500C, D_00015008, func_00000C48, 0);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000C48);
+extern "C" void func_00000C48(s32 arg0) {
+    if (arg0 == 0) {
+#if FW_VERSION == 103
+        func_0000E0F8(200.0f);
+#endif
+    } else {
+        if (D_00015008 != 0) {
+            vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
+            D_00015008 = 0;
+        }
+        D_00014F28 = 0;
+        func_0000E0B4(500.0f);
+        D_0001F31C.ReturnTopmenu(2);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
