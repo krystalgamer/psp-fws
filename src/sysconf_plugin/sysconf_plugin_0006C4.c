@@ -296,7 +296,7 @@ extern "C" s32 D_00015004;
 extern "C" s32 D_00015008;
 #elif FW_VERSION >= 150
 extern "C" const char D_00011B34[];
-extern "C" s32 D_00016364;
+extern "C" s32 D_00014F44;
 extern "C" s32 D_00016368;
 #endif
 void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg)
@@ -326,9 +326,9 @@ void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *
         D_00015008 = 0;
     }
 #else
-    sceUsbstorBootUnregisterNotify(D_00016364);
+    sceUsbstorBootUnregisterNotify(D_00014F44);
     sceUsbStop(D_0001A690, 0, 0);
-    sceKernelDeleteEventFlag(D_00016364);
+    sceKernelDeleteEventFlag(D_00014F44);
     sceUsbStop(D_00011B34, 0, 0);
     vsh_2695A5B8(1);
     vsh_3E00F3B4();
@@ -669,16 +669,33 @@ void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001C9C(paf::PhWidget *w)
 {
     D_00014F28 = 0;
     D_00014F50 = 0;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    D_00015008 = (s32) vsh::FixedAlloc::Instance()->Lock(D_0001A6A0);
+#elif FW_VERSION >= 150
+    D_00016368 = (s32) vsh::FixedAlloc::Instance()->Lock(D_0001A6A0);
+#endif
     vsh_4A619A1D();
     vsh_2695A5B8(0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    sceUsbStart(D_00010AE4, 0, 0);
+    D_00015004 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
+    sceUsbStart(D_0001A690, 0, 0);
+    sceUsbstorBootRegisterNotify(D_00015004);
+#elif FW_VERSION >= 150
+    sceUsbStart(D_00011B34, 0, 0);
     D_00014F44 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
     sceUsbStart(D_0001A690, 0, 0);
     sceUsbstorBootRegisterNotify(D_00014F44);
+#else
+    D_00014F44 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
+    sceUsbStart(D_0001A690, 0, 0);
+    sceUsbstorBootRegisterNotify(D_00014F44);
+#endif
     sceUsbstorBootSetCapacity(0x800000);
     sceUsbActivate(0x1C8);
     D_00014F3C = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A758));
@@ -702,10 +719,6 @@ void func_00001C9C(paf::PhWidget *w)
     w->SetInterval(4, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002214, 0);
     w->SetCallBack(0x10001, func_00002F34, 0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001C9C);
 #endif
 
 #if FW_VERSION < 201

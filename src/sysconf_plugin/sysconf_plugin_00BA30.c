@@ -229,7 +229,7 @@ void func_0000C060(paf::PhXmList *w)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C220(paf::PhXmList *list, void *arg, s32 item)
 {
     Str_00000B48 label = Str_00000B48(VAlloc());
@@ -247,9 +247,14 @@ void func_0000C220(paf::PhXmList *list, void *arg, s32 item)
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
+#if FW_VERSION >= 150
+    case 12: {
+#else
     case 11: {
+#endif
         s32 v = 0;
         s32 err = func_00000AE8(D_0001315C[item], 2, 4, &v);
+#if FW_VERSION == 100
         if (err != 0) {
             func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
         }
@@ -266,6 +271,28 @@ void func_0000C220(paf::PhXmList *list, void *arg, s32 item)
         }
         Str_00000B48 value;
         func_0000D960(list, item, v, &value);
+#else
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 12; i++) {
+            if (D_0001316C[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            if (v < 0) {
+                idx = 0;
+            }
+            if (v >= 12) {
+                idx = 1;
+            }
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, idx, &value);
+#endif
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
@@ -291,10 +318,6 @@ void func_0000C220(paf::PhXmList *list, void *arg, s32 item)
     }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000C220);
 #endif
 
 #if FW_VERSION < 201
