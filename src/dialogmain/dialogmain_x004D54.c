@@ -1,4 +1,4 @@
-/* compiler[152]: 1.5.1 */
+/* compiler[152]: 1.6.1 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1202,12 +1202,10 @@ extern "C" void func_00006BB8(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a3 == (s32) 0x80020321) {
         sce_paf_private_printf(D_00008F28, a3);
         func_00006AA4(0);
+    } else if (a3 < 0) {
+        func_00006AA4(2);
     } else {
-        s32 v = 2;
-        if (a3 >= 0) {
-            v = a3;
-        }
-        func_00006AA4(v);
+        func_00006AA4(a3);
     }
 }
 #endif
@@ -1250,12 +1248,10 @@ extern "C" void func_00006C48(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a3 == (s32) 0x80020321) {
         sce_paf_private_printf(D_00008F28, a3);
         func_00006AA4(0);
+    } else if (a3 < 0) {
+        func_00006AA4(2);
     } else {
-        s32 v = 2;
-        if (a3 >= 0) {
-            v = a3;
-        }
-        func_00006AA4(v);
+        func_00006AA4(a3);
     }
 }
 
@@ -1305,7 +1301,138 @@ void func_00006E24(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00008F28);
 
+#if FW_VERSION == 150
+extern "C" {
+extern char D_00008FF0[];
+extern char D_00009028_v150[];
+extern char D_0000904C[];
+}
+#define DM_UMD_MISMATCH_FMT D_00008FF0
+#define DM_UMD_OPEN_FMT D_00009028_v150
+#define DM_UMD_UNKN_FMT D_0000904C
+#define DM_UMD_CHK_FN ((void (*)(u32, u32 *)) D_00009CB0)
+#elif FW_VERSION == 152
+extern "C" {
+extern char D_00008FF0[];
+extern char D_00008FE8[];
+extern char D_0000904C[];
+}
+#define DM_UMD_MISMATCH_FMT D_00008FF0
+#define DM_UMD_OPEN_FMT D_00008FE8
+#define DM_UMD_UNKN_FMT D_0000904C
+#define DM_UMD_CHK_FN ((void (*)(u32, u32 *)) D_00009C70)
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sceIoRead(s32, void *, s32);
+extern "C" s32 func_00006E40(void) {
+    u32 devctl[2];
+    char buf[0x30];
+    u32 mask;
+
+    s32 ret = sceIoDevctl("umd0:", 0x1F20001, 0, 0, devctl, sizeof(devctl));
+    if (ret < 0) {
+        sce_paf_private_printf("sceIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    u32 discType = devctl[1];
+    if ((discType & 0x7070) == 0) {
+        sce_paf_private_printf(DM_UMD_UNKN_FMT, discType);
+        return 2;
+    }
+    mask = 0;
+    if (DM_UMD_CHK_FN != 0) {
+        DM_UMD_CHK_FN(discType, &mask);
+    }
+    if (mask == 0) {
+        return 8;
+    }
+    u32 expected = discType & 0x70;
+    if (discType & 0x1000) expected |= 0x10;
+    if (discType & 0x2000) expected |= 0x40;
+    if (discType & 0x4000) expected |= 0x20;
+    s32 fd = sceIoOpen("disc0:/UMD_DATA.BIN", 1, 0);
+    if (fd < 0) {
+        sce_paf_private_printf(DM_UMD_OPEN_FMT, fd);
+        return fd;
+    }
+    {
+        DmGuard g;
+        g.fn = (void (*)(void *)) func_00006E24;
+        g.arg = (void *) fd;
+        ret = sceIoRead(fd, buf, sizeof(buf));
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret < 0x30) {
+            return 2;
+        }
+    }
+    u32 type = 0;
+    u32 found = 0;
+    for (s32 i = 0x21; i < 0x2F; i++) {
+        switch (buf[i]) {
+        case 'G':
+            if (type == 0 && (mask & 0x1010) != 0) type = 'G';
+            found |= 0x10;
+            break;
+        case 'A':
+            if (type == 0 && (mask & 0x2040) != 0) type = 'A';
+            found |= 0x40;
+            break;
+        case 'V':
+            if (type == 0 && (mask & 0x4020) != 0) type = 'V';
+            found |= 0x20;
+            break;
+        }
+    }
+    if (expected != found) {
+        sce_paf_private_printf(DM_UMD_MISMATCH_FMT, expected, found);
+        return 2;
+    }
+    s32 res = 0;
+    if (mask & 0x1010) res |= 0x10;
+    if (mask & 0x2040) res |= 0x20;
+    if (mask & 0x4020) res |= 0x40;
+    switch (type) {
+    case 'G': res |= 0x100; break;
+    case 'A': res |= 0x200; break;
+    case 'V': res |= 0x400; break;
+    }
+    s32 hasUpdate;
+    DmIoStat st;
+    ret = sceIoGetstat("disc0:/PSP_GAME/SYSDIR/UPDATE/PARAM.SFO", &st);
+    if (ret == 0) {
+        hasUpdate = 1;
+        res |= 0x80;
+    } else if (ret == (s32) 0x80010002) {
+        hasUpdate = 0;
+    } else {
+        return ret;
+    }
+    if (res & 0x10) {
+        ret = sceIoGetstat(D_00009674, &st);
+        if (ret != 0) {
+            if (ret != (s32) 0x80010002) {
+                return ret;
+            }
+            res &= ~0x10;
+            res &= ~0x100;
+            if (!hasUpdate) {
+                sce_paf_private_printf(D_00009690, expected, found);
+                return 4;
+            }
+        }
+    }
+    return res;
+}
+#undef DM_UMD_MISMATCH_FMT
+#undef DM_UMD_OPEN_FMT
+#undef DM_UMD_UNKN_FMT
+#undef DM_UMD_CHK_FN
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006E40);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1446,7 +1573,134 @@ extern "C" void func_00006D04(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006BB0);
+extern "C" {
+#if FW_VERSION == 103
+s32 func_000072D8_v103(s32, void *, s32);
+#define DM_IO_READ func_000072D8_v103
+#else
+s32 sceIoRead(s32, void *, s32);
+#define DM_IO_READ sceIoRead
+#endif
+extern char D_00008BFC[];
+extern char D_00008C34[];
+#if FW_VERSION == 103
+extern char D_00008ED8_v103[];
+#endif
+}
+
+extern "C" s32 func_00006BB0(void) {
+    u32 devctl[2];
+    char buf[0x30];
+    u32 mask;
+
+    s32 ret = sceIoDevctl("umd0:", 0x1F20001, 0, 0, devctl, sizeof(devctl));
+    if (ret < 0) {
+        sce_paf_private_printf("sceIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    u32 discType = devctl[1];
+    if ((discType & 0x7070) == 0) {
+#if FW_VERSION == 103
+        sce_paf_private_printf(D_00008ED8_v103, discType);
+#endif
+        return 2;
+    }
+    mask = 0;
+#if FW_VERSION == 103
+    if (D_00009B2C != 0) {
+        ((void (*)(u32, u32 *)) D_00009B2C)(discType, &mask);
+    }
+#else
+    if (D_00008A20 != 0) {
+        ((void (*)(u32, u32 *)) D_00008A20)(discType, &mask);
+    }
+#endif
+    if (mask == 0) {
+        return 8;
+    }
+    u32 expected = discType & 0x70;
+    if (discType & 0x1000) expected |= 0x10;
+    if (discType & 0x2000) expected |= 0x40;
+    if (discType & 0x4000) expected |= 0x20;
+    s32 fd = sceIoOpen("disc0:/UMD_DATA.BIN", 1, 0);
+    if (fd < 0) {
+        sce_paf_private_printf(D_00008C34, fd);
+        return fd;
+    }
+    {
+        DmGuard g;
+#if FW_VERSION == 103
+        g.fn = (void (*)(void *)) func_00006D04;
+#else
+        g.fn = (void (*)(void *)) func_00006B94;
+#endif
+        g.arg = (void *) fd;
+        ret = DM_IO_READ(fd, buf, sizeof(buf));
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret < 0x30) {
+            return 2;
+        }
+    }
+    u32 type = 0;
+    u32 found = 0;
+    for (s32 i = 0x21; i < 0x2F; i++) {
+        switch (buf[i]) {
+        case 'G':
+            if (type == 0 && (mask & 0x1010) != 0) type = 'G';
+            found |= 0x10;
+            break;
+        case 'A':
+            if (type == 0 && (mask & 0x2040) != 0) type = 'A';
+            found |= 0x40;
+            break;
+        case 'V':
+            if (type == 0 && (mask & 0x4020) != 0) type = 'V';
+            found |= 0x20;
+            break;
+        }
+    }
+    if (expected != found) {
+        sce_paf_private_printf(D_00008BFC, expected, found);
+        return 2;
+    }
+    s32 res = 0;
+    if (mask & 0x1010) res |= 0x10;
+    if (mask & 0x2040) res |= 0x20;
+    if (mask & 0x4020) res |= 0x40;
+    switch (type) {
+    case 'G': res |= 0x100; break;
+    case 'A': res |= 0x200; break;
+    case 'V': res |= 0x400; break;
+    }
+    s32 hasUpdate;
+    DmIoStat st;
+    ret = sceIoGetstat("disc0:/PSP_GAME/SYSDIR/UPDATE/PARAM.SFO", &st);
+    if (ret == 0) {
+        hasUpdate = 1;
+        res |= 0x80;
+    } else if (ret == (s32) 0x80010002) {
+        hasUpdate = 0;
+    } else {
+        return ret;
+    }
+    if (res & 0x10) {
+        ret = sceIoGetstat(D_00009674, &st);
+        if (ret != 0) {
+            if (ret != (s32) 0x80010002) {
+                return ret;
+            }
+            res &= ~0x10;
+            res &= ~0x100;
+            if (!hasUpdate) {
+                sce_paf_private_printf(D_00009690, expected, found);
+                return 4;
+            }
+        }
+    }
+    return res;
+}
 #endif
 
 #if FW_VERSION == 100
