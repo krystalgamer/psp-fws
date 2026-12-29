@@ -4643,14 +4643,15 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011224C);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001126DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" extern const float D_0019C654, D_0019C658, D_0019C65C, D_0019C660;
 void func_00112AE8(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
         float *p = &D_001A7CC0.x;
-        p[0] = 0.73f;
-        p[1] = 0.78f;
-        p[2] = 0.82f;
-        p[3] = 1.0f;
+        p[0] = PAF_F1(D_0019C654, 0.73f);
+        p[1] = PAF_F1(D_0019C658, 0.78f);
+        p[2] = PAF_F1(D_0019C65C, 0.82f);
+        p[3] = PAF_F1(D_0019C660, 1.0f);
     }
 }
 #else

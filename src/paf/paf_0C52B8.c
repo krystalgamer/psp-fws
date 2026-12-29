@@ -1157,7 +1157,83 @@ extern "C" void func_0006E2D8(RbTree_6E2D8 *tree, RbNode_6E2D8 *x, RbNode_6E2D8 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006E2D8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RbNode_6E4BC_150 {
+    RbNode_6E4BC_150 *parent;
+    RbNode_6E4BC_150 *left;
+    RbNode_6E4BC_150 *right;
+    u8 pad[0x8];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_6E4BC_150 {
+    RbNode_6E4BC_150 *root;
+};
+
+static inline __attribute__((always_inline)) void rbInsertFixup_6E4BC(RbTree_6E4BC_150 *tree, RbNode_6E4BC_150 *x) {
+    x->color = 1;
+    if (x->left != 0) x->left->color = 0;
+    if (x->right != 0) x->right->color = 0;
+    if (x->parent == 0) { x->color = 0; return; }
+    if (x->parent->color == 0) return;
+    RbNode_6E4BC_150 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_6E4BC_150 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_6E4BC_150 *g = x->parent->parent;
+            RbNode_6E4BC_150 *p = x->parent;
+            RbNode_6E4BC_150 *t = p->right;
+            g->parent = p; p->right = g; g->left = t;
+            if (t != 0) t->parent = g;
+            g->color = 1; p->color = 0; top = p;
+        } else {
+            RbNode_6E4BC_150 *g = x->parent->parent;
+            RbNode_6E4BC_150 *p = x->parent;
+            RbNode_6E4BC_150 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) x->left->parent = p;
+            x->left = p; p->parent = x; x->right = g; g->parent = x; g->left = t;
+            if (t != 0) t->parent = g;
+            g->color = 1; x->color = 0; top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_6E4BC_150 *g = x->parent->parent;
+            RbNode_6E4BC_150 *p = x->parent;
+            RbNode_6E4BC_150 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) x->right->parent = p;
+            x->right = p; p->parent = x; x->left = g; g->parent = x; g->right = t;
+            if (t != 0) t->parent = g;
+            g->color = 1; x->color = 0; top = x;
+        } else {
+            RbNode_6E4BC_150 *g = x->parent->parent;
+            RbNode_6E4BC_150 *p = x->parent;
+            RbNode_6E4BC_150 *t = p->left;
+            p->left = g; g->parent = p; g->right = t;
+            if (t != 0) t->parent = g;
+            g->color = 1; p->color = 0; top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top; top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) gg->left = top; else gg->right = top;
+    }
+}
+
+extern "C" void func_0006E4BC(void *tree, void *x) {
+    rbInsertFixup_6E4BC((RbTree_6E4BC_150 *) tree, (RbNode_6E4BC_150 *) x);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006E4BC);
 #endif
 
@@ -5912,11 +5988,11 @@ struct Ss_4CE60;
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_00077DC8(void *, u32, u32);
+extern "C" void *func_00077DC8(void *, u32, u32);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-extern "C" void func_00077FB8(void *, u32, u32);
+extern "C" void *func_00077FB8(void *, u32, u32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -6521,7 +6597,27 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00077FB8);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00077DC8);
+struct Ss_77DC8_150 { u16 *d; s32 n; };
+
+static inline void *wstrErase_77DC8(Ss_77DC8_150 *t, u32 pos, u32 n) {
+    u32 off = pos << 1;
+    u32 len = t->n - pos;
+    if (len < n) n = len;
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n - n + 1) << 1);
+    s32 newlen = t->n - n;
+    sce_paf_private_memcpy(buf, t->d, off);
+    sce_paf_private_memcpy((char *)buf + off, (char *)(((pos + n) << 1) + (s32) t->d), (len - n) << 1);
+    len -= n;
+    buf[pos + len] = 0;
+    if (t->d != (u16 *)&D_001ABCF4) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = newlen;
+    return t;
+}
+
+extern "C" void *func_00077DC8(void *t, u32 pos, u32 n) {
+    return wstrErase_77DC8((Ss_77DC8_150 *) t, pos, n);
+}
 #endif
 
 #if FW_VERSION == 282

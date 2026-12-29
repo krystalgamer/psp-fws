@@ -1109,3 +1109,7 @@ PhSPrim_GetStyle = _ZNK3paf7PhSPrim8GetStyleEiRi;
 func_00016008 = _ZN9Obj_160087GetPropERK8psjsnameP9PSJSValue;
 func_000161B0 = _ZN10Self_161B07SetPropEPPvP9Val_161B0;
 func_00016360 = _ZN9Obj_163607DelPropERK8psjsname;
+
+
+func_0008E09C = _ZN13Vec_8E09C_1506ResizeEi;
+
