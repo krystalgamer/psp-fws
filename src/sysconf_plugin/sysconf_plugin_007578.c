@@ -517,7 +517,7 @@ void func_0000C280(Str_00000B48 *out)
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BC58);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000C354(Str_00000B48 *out)
 {
     static const char hourKey[] = "msgshare_time_hour";
@@ -538,10 +538,6 @@ void func_0000C354(Str_00000B48 *out)
         out->Append(quote, sce_paf_private_wcslen(quote));
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C354);
 #endif
 
 #if FW_VERSION == 100
@@ -1363,7 +1359,7 @@ void func_0000973C(s32 result, paf::PhXmList *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000973C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_000098E0(paf::PhWidget *w)
 {
     if (D_000152D0.result == 2) {
@@ -1384,10 +1380,6 @@ void func_000098E0(paf::PhWidget *w)
         w->KillTimerCB(0x3000003);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000098E0);
 #endif
 
 #if FW_VERSION < 201
@@ -1829,7 +1821,42 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    switch ((u8) e->unk8) {
+    case 3:
+        if (D_00015244 >= 0x29) {
+            D_00015248 = true;
+        } else {
+            D_00015248 = false;
+        }
+        D_00015244 = 0;
+        break;
+    case 7:
+        if (D_00015248) {
+            D_0001524C->HideFade(200.0f, true, 0);
+        }
+        D_00015248 = false;
+        D_00015244 = 0;
+        break;
+    }
+}
+
+extern "C" void func_0000A840(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0 && D_00015344 != 0) {
+        Job_Cancel(0, D_00015344);
+        D_00015344 = 0;
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        func_0000E054(true);
+        D_0001F5C0->ShowFade(200.0f, true, 0);
+        D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        D_0001F31C.Pop();
+    }
+}
+#elif FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A92C);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A840);
