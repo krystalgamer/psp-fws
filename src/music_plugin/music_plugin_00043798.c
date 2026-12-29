@@ -1073,7 +1073,7 @@ extern "C" s32 func_00043E88(char *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00043EF4(MusicCommonObj *arg0) {
     s32 ret = 4;
     void *p = arg0->unk58;
@@ -1086,9 +1086,6 @@ extern "C" s32 func_00043EF4(MusicCommonObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043EF4);
-#endif
 
 #if FW_VERSION < 201
 s32 func_00043F38(MusicCommonObj *arg0) {

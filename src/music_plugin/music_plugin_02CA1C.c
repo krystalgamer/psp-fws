@@ -209,7 +209,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CDB0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CE34);
 
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CE88);
+extern "C" s32 func_0002CE88(s32 arg0, s32 off, s32 whence) {
+    s64 r = sceIoLseek(((s32 *)arg0)[2], off, whence);
+    return r < 0 ? -0x7FFFBFFB : 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -5,7 +5,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0002126C(void) {
     s32 r = func_00021A28();
     if (r == 0x961E) {
@@ -24,9 +24,6 @@ extern "C" s32 func_0002126C(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002126C", func_0002126C);
-#endif
 
 #if FW_VERSION < 201
 extern "C" void func_00021318(void) {

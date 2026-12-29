@@ -460,7 +460,7 @@ extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 extern const char D_0005D33C[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_000220F8(s32 arg0) {
     static const char fn[] = "ms_au_wait_buffer";
     s32 x;
@@ -476,7 +476,7 @@ extern "C" s32 func_000220F8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 152 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_000220F8);
 #endif
 
@@ -915,7 +915,7 @@ extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00022B40(const char *arg0) {
     static const char fn[] = "ms_au_file_close";
     s8 idx;
@@ -942,7 +942,7 @@ extern "C" s32 func_00022B40(const char *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 152 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022B40);
 #endif
 
@@ -953,7 +953,7 @@ extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00022C84(s32 arg0) {
     static const char fn[] = "ms_au_file_del_close";
     s8 idx;
@@ -985,7 +985,7 @@ extern "C" s32 func_00022C84(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 152 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022C84);
 #endif
 
@@ -1140,7 +1140,7 @@ extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_00023290(char *arg0, char *arg1) {
     static const char fn[] = "ms_au_file_read_head_page";
     s8 idx;
@@ -1177,7 +1177,7 @@ extern "C" s32 func_00023290(char *arg0, char *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 152 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023290);
 #endif
 
