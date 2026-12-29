@@ -971,3 +971,4 @@ func_000C8ED0 = _ZN13ClutObj_C48D8C2E16ImageMode_11C7C0Pvi;
 _ZN3paf11SurfaceCLUTC1E9ImageModePvi = _ZN13ClutObj_C48D8C1E16ImageMode_11C7C0Pvi;
 func_000C4A90 = _ZN13ClutObj_C48D8C2EPv16ImageMode_11C7C0i;
 _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei = _ZN13ClutObj_C48D8C1EPv16ImageMode_11C7C0i;
+func_000004A0 = _ZN3paf9FrameworkC2ERKNS0_9InitParamE;

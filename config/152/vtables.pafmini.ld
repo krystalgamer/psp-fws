@@ -770,3 +770,5 @@ _ZN3paf11SurfaceCLUTC1E9ImageModePvi = _ZN13ClutObj_AE210C1E15ImageMode_8E13CPvi
 func_000A9FDC = _ZN13ClutObj_AE210C2EPv15ImageMode_8E13Ci;
 _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei = _ZN13ClutObj_AE210C1EPv15ImageMode_8E13Ci;
 surf_get_bpp_8E13C = func_000AB680;
+func_0000055C = _ZN3paf9FrameworkC2ERKNS0_9InitParamE;
+func_0000EC2C = _ZN3paf6ModuleC2EPKcS2_i;
