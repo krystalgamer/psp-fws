@@ -867,18 +867,20 @@ extern "C" s32 func_00038384(VidPlayerThread *a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038384);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000383E0(s32 arg0, s32 arg1) {
     s32 b;
+#if FW_VERSION >= 103
+    *(s32 *)(arg0 + 0x4C) = arg1;
+    b = arg1 + 4;
+    func_0002B9C0(arg0 + 0x3C, b, 2);
+#else
     *(s32 *)(arg0 + 0x48) = arg1;
     b = arg1 + 4;
     func_0002B9C0(arg0 + 0x38, b, 2);
+#endif
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000383E0);
 #endif
 
 #if FW_VERSION == 100

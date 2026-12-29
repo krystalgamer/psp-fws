@@ -95,7 +95,7 @@ extern s32 D_00044388[];
 extern "C" s32 func_0002DB58(s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);
@@ -106,14 +106,16 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
         }
         return 0;
     }
+#if FW_VERSION >= 103
+    func_0002C76C((s32 *) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", D_0004432C, 0x15F, D_00044388);
+#else
     func_0002C76C((s32 *) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", D_0004432C, 0x15D, D_00044388);
+#endif
     return -5;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002DB58);
-
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F2A0);
 #endif
 
@@ -1133,16 +1135,16 @@ extern "C" R2F23C func_0002F23C(s32 a0) {
 extern "C" s32 func_0002F268(u8 *a0, u32 *a1);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002F268(u8 *a0, u32 *a1) {
     u32 t = a0[0] >> 6;
+#if FW_VERSION >= 103
+    *a1 = ((u32)func_0002F2C8((s32)a0) >> 1) & 0x7FF;
+#else
     *a1 = ((u32)func_0002F2C8((s32)a0) >> 1) & 0xFFF;
+#endif
     return t;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F268);
 #endif
 
 #if FW_VERSION < 201

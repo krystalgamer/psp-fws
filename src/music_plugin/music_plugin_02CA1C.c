@@ -8,13 +8,19 @@
 extern "C" void func_0001A128(void *, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002CA1C(s32 *arg0) {
     s32 *obj;
     s32 r = func_0002C894((MusicMainObj *)(arg0));
     if (r < 0) return r;
     func_0002CA9C((s32)arg0);
+#if FW_VERSION >= 150
+    obj = (s32 *)operator new(0x90);
+#elif FW_VERSION >= 103
+    obj = (s32 *)operator new(0x8C);
+#else
     obj = (s32 *)operator new(0x88);
+#endif
     func_0003266C((char *)obj);
     r = 0x8007000E;
     if (obj != 0) goto ok;
@@ -25,10 +31,6 @@ ok:
     obj[2] = (s32)arg0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CA1C);
 #endif
 
 #if FW_VERSION < 201

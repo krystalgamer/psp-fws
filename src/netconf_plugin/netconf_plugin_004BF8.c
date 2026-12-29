@@ -310,19 +310,30 @@ void func_000053E4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_0001435C;
+#elif FW_VERSION >= 103
+extern s32 D_00013E1C;
+#endif
 void func_00005414(NetconfPage *page)
 {
     VWStrLocal msg;
 
+#if FW_VERSION >= 150
+    func_00004BF8(&msg.str, D_0001435C);
+#elif FW_VERSION >= 103
+    func_00004BF8(&msg.str, D_00013E1C);
+#else
     func_00004BF8(&msg.str, D_000130E8);
+#endif
+#if FW_VERSION >= 102
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00008D44, 7, 1, 0);
+#else
     sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00008D44, 1, 1, 0);
+#endif
     func_00002C90(2);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00005414);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

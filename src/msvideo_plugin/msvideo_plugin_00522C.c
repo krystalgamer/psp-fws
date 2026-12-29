@@ -634,19 +634,26 @@ s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00001DB8(s32, s32, s32);
+#elif FW_VERSION >= 103
+extern "C" void func_00001DA8(s32, s32, s32);
+#endif
 s32 func_00005DA8(struct Unk_func_00005DA8_0 *a0) {
+#if FW_VERSION >= 150
+    func_00001DB8(0, 0, 0);
+#elif FW_VERSION >= 103
+    func_00001DA8(0, 0, 0);
+#else
     func_00001B80(0, 0);
+#endif
     a0->unk20 = 0;
     a0->unk24 = 0;
     a0->unk28 = 0;
     func_00000AD0();
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005DA8);
 #endif
 
 #if FW_VERSION < 201
@@ -3575,15 +3582,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009B78);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009BE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void *func_00009C54(s32 arg0, s32 arg1) {
     s32 var_v0;
     void *temp_v0;
 
     var_v0 = D_000663E8;
     if (var_v0 == 0) {
+#if FW_VERSION >= 150
+        temp_v0 = ::operator new(0x1C0);
+        func_00009E70((s32) temp_v0, arg0, arg1);
+#elif FW_VERSION >= 103
+        temp_v0 = ::operator new(0x1B0);
+        func_00009E70((s32) temp_v0, arg0, arg1);
+#else
         temp_v0 = ((s32) operator new((unsigned int) (0x1A0)));
         new ((void *) (temp_v0)) Class_00062608((int) (arg0), (int) (arg1));
+#endif
         D_000663E8 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -3591,7 +3606,7 @@ extern "C" void *func_00009C54(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009C54);
 #endif
 
@@ -6659,14 +6674,18 @@ void PArr_0000F20C::Reserve(s32 n) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F36C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000F42C(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
     var_v0 = D_000663F8;
     if (var_v0 == 0) {
+#if FW_VERSION >= 103
+        temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
+#else
         temp_v0 = ((s32) operator new((unsigned int) (0x40)));
+#endif
         func_0000F51C((s32 *) temp_v0, arg0, arg1);
         D_000663F8 = temp_v0;
         var_v0 = temp_v0;
@@ -6675,7 +6694,7 @@ s32 func_0000F42C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F42C);
 #endif
 

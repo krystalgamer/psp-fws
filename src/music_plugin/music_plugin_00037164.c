@@ -905,14 +905,18 @@ struct Arg0_3884C {
     s32 f08;
 };
 struct Out_3884C {
+#if FW_VERSION >= 103
+    u32 pad[12];
+#else
     u32 pad[11];
+#endif
     s32 f2C;
     s32 f30;
     s32 f34;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0003884C(Arg0_3884C *a0, s32 a1, s32 *a2, Out_3884C *a3) {
     Global_3884C &g = *(Global_3884C *)&D_00063070;
     *a2 = 0;
@@ -932,10 +936,6 @@ extern "C" s32 func_0003884C(Arg0_3884C *a0, s32 a1, s32 *a2, Out_3884C *a3) {
     func_00038F5C((s32 *)((s32)a3), ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_0003884C);
 #endif
 
 #if FW_VERSION < 201

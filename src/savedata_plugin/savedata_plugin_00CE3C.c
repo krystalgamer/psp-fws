@@ -377,19 +377,27 @@ s32 func_0000A7C8(SpPage1C_271 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
+#if FW_VERSION >= 150
+        if (arg0[0x24] & 1) {
+#else
         if (arg0[0x1D] & 1) {
+#endif
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
             s32 r = ((s32 (*)(void))arg2->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00009C84(arg1, &ev, arg0);
         }
+#if FW_VERSION >= 150
+        if (arg0[0x24] & 2) {
+#else
         if (arg0[0x1D] & 2) {
+#endif
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
             s32 r = ((s32 (*)(void))arg2->fn58)();
             ev.unkC = r;
@@ -401,7 +409,7 @@ s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009A10);
 #endif
 
@@ -794,18 +802,18 @@ s32 SuTable10::Load(s32 x, s32 n0)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A0AC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n) {
     if (n == -1) {
         n = arg0->unk08;
     }
+#if FW_VERSION >= 150
+    func_0000C898(*(u8 **)((u8 *)arg0 + 0x14) + idx * 0x34, n, 0x34, func_0000D588);
+#else
     func_0000C898(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000D588);
+#endif
     return arg0->unk08;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A168);
 #endif
 
 #if FW_VERSION >= 282
@@ -1125,16 +1133,20 @@ extern "C" s32 func_0000A724(Obj_A724 *obj, const char *dir, const char (*names)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A724);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 SuEntry34 *func_0000A958(SuTable10 *t, s32 i) {
     if (t->count < i) {
         return &D_00020FF4;
     }
+#if FW_VERSION >= 150
+    return &(*(SuEntry34 **)((u8 *)t + 0x14))[i];
+#else
     return &t->items[i];
+#endif
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A958);
 #endif
 
@@ -1234,7 +1246,7 @@ struct SaveDirEntry {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000ABAC(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
@@ -1244,16 +1256,16 @@ s32 func_0000ABAC(struct SaveDirEntry *arr, s32 b, const char *name) {
         }
     }
     for (; i < (u32)b; i++) {
+#if FW_VERSION >= 150
+        sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x34);
+#else
         sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x20);
+#endif
     }
     b--;
     arr[b].name[0] = '\0';
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ABAC);
 #endif
 
 #if FW_VERSION < 201

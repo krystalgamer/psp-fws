@@ -27,13 +27,13 @@ public:
 extern "C" void func_000228E0(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00015E28(Cls15E28 *a0, Blk28 b) {
+#if FW_VERSION >= 103
+    if (b.w[8] != -1) func_000228E0((char *)a0 + 0x180, b.w[8] != 0);
+#else
     if (b.w[8] != -1) func_000228E0((char *)a0 + 0x178, b.w[8] != 0);
+#endif
     a0->v68(-1, b.w[9], 0, 2, &b);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00015E28", func_00015E28);
 #endif

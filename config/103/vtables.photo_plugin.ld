@@ -50,3 +50,6 @@ func_00015E08 = _ZN9Self15E0810UpdateInfoEP9Item15E08;
 func_00019484 = func_000179C8;
 _ZTV11PhItemTask1 = 0x00025678;
 _ZTV11PhItemTask0 = 0x00025688;
+_ZTV12PhSlideView1 = D_000314A8 - 8;
+_ZTV12PhSlideView0 = D_000314B8 - 8;
+_ZN13PhAsyncLoader9LoadStageEPFviEi = func_0000529C;

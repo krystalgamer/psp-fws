@@ -1839,7 +1839,7 @@ extern s32 D_00043658;
 extern s32 D_00043748;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00021694(u8 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s1;
@@ -1852,7 +1852,11 @@ extern "C" void func_00021694(u8 *arg0, s32 arg1) {
     do {
         var_s1 -= 1;
         func_00025FC8((VecHeader *)var_s0);
+#if FW_VERSION >= 103
+        var_s0 += 0x5C;
+#else
         var_s0 += 0x40;
+#endif
     } while (var_s1 != -1);
     *(s32 *) (arg0 + 8) = 0;
     temp_v0 = func_00021A54((Mp4StreamCtx *)(arg0), arg1);
@@ -1865,11 +1869,11 @@ extern "C" void func_00021694(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021694);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00021748(u8 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s1;
@@ -1882,7 +1886,11 @@ extern "C" void func_00021748(u8 *arg0, s32 arg1) {
     do {
         var_s1 -= 1;
         func_00025FC8((VecHeader *)var_s0);
+#if FW_VERSION >= 103
+        var_s0 += 0x5C;
+#else
         var_s0 += 0x40;
+#endif
     } while (var_s1 != -1);
     *(s32 *) (arg0 + 8) = 0;
     temp_v0 = func_00021A54((Mp4StreamCtx *)(arg0), arg1);
@@ -1895,7 +1903,7 @@ extern "C" void func_00021748(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021748);
 #endif
 
@@ -1970,9 +1978,13 @@ public:
 extern "C" void func_00021748(u8 *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" V219 *func_000219E4(s32 a) {
+#if FW_VERSION >= 103
+    V219 *t = (V219 *)operator new(0x12C);
+#else
     V219 *t = (V219 *)operator new(0xD8);
+#endif
     func_00021748((u8 *)t, a);
     V219 *o = t;
     if (o) {
@@ -1985,7 +1997,7 @@ extern "C" V219 *func_000219E4(s32 a) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000219E4);
 #endif
 

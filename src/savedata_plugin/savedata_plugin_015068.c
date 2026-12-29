@@ -52,7 +52,7 @@ extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00015094(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -61,10 +61,6 @@ s32 func_00015094(const char *a, const char *b, s32 len) {
     sce_paf_private_sprintf(buf, "%s/", a);
     return func_000151EC(buf, D_000213EC, b);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00015094);
 #endif
 
 #if FW_VERSION < 201
@@ -129,22 +125,6 @@ s32 func_00013528(void) {
 void func_00013530(const char *arg0, s32 *arg1) {
     func_0001445C(arg0, (const char *) &D_000213EC, arg1);
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00021ADC);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022180);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022A4C_v150);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/savedata_plugin_015068", D_00022A3C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

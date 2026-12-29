@@ -1,5 +1,3 @@
-/* cflags[152]: -O2 -ffunction-sections */
-/* cflags[150]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
@@ -824,9 +822,16 @@ struct View21B78 {
 };
 
 struct Item21B78 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v0(); virtual void v4(); virtual void v8();
+#if FW_VERSION < 150
+    virtual void vC();
+#endif
     virtual s32 v10();
+#if FW_VERSION >= 150
+    u8 pad[0xC];
+#else
     u8 pad[0x10];
+#endif
     View21B78 *view14;
 };
 
@@ -859,7 +864,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
     if (obj->w20 == 0) return;
 
@@ -887,11 +892,7 @@ extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021B78);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00021E58(PhListModel *m, s32 arg1) {
     s32 e;
     PhotoTask *t;
@@ -900,7 +901,7 @@ void func_00021E58(PhListModel *m, s32 arg1) {
         return;
     }
     e = m->items.Word(arg1);
-    t = (PhotoTask *)(void *)((PhotoObj *)e)->unk14;
+    t = (PhotoTask *)(void *)((PhItem *)e)->owned;
     if (t == NULL) {
         return;
     }
@@ -908,10 +909,6 @@ void func_00021E58(PhListModel *m, s32 arg1) {
     delete t;
     func_0001A2C0((void *) e, 0);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021E58);
 #endif
 
 #if FW_VERSION < 150
@@ -1557,7 +1554,7 @@ void Self15E08::UpdateInfo(Item15E08 *item) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 static inline vec4 getSize320_23834(const paf::PhWidget *w) {
     const vec4 *p = (const vec4 *)((const char *)w + 0x320);
     return *p;
@@ -1578,10 +1575,6 @@ extern "C" void func_00023834(paf::PhWidget *w1, paf::PhWidget *w2, float width)
         w2->SetSize(vec4(width + 20.0f, s2.y, s2.z, 1.0f));
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023834);
 #endif
 
 #if FW_VERSION < 201
@@ -1663,7 +1656,7 @@ extern "C" void func_00023A5C(paf::PhWidget *arg0, paf::PhTimer *arg1, s32 arg2,
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00023E24
 void func_00023E24(void) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
@@ -1675,13 +1668,7 @@ void func_00023E24(void) {
     w->SetAnim(0x1000001, 150.0f, 0.0f, 0, vec4(200.0f, p.y, p.z, 1.0f));
     w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 1);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023E24);
-#endif
-
-#if FW_VERSION == 100
 // symbol: func_00023F14
 void func_00023F14(void) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
@@ -1696,8 +1683,6 @@ void func_00023F14(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023F14);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
 #endif
 

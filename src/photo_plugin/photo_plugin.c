@@ -717,7 +717,10 @@ void func_000009D0(paf::PhHandler *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" void func_00003E9C(M2C_UNK **);
+#endif
+#if FW_VERSION < 201
 void func_000009FC(s32 widget, PhotoObj *event) {
     paf::View *v;
 
@@ -725,9 +728,19 @@ void func_000009FC(s32 widget, PhotoObj *event) {
         return;
     }
     if (__builtin_expect(D_00031DE0 != 0, 1)) {
+#if FW_VERSION >= 103
+        func_00020F80(0, 0);
+#else
         func_00020F80(0);
+#endif
     } else if (D_00031B40 != NULL) {
+#if FW_VERSION == 100
         func_00004028((M2C_UNK **) D_00031B40);
+#elif FW_VERSION == 103
+        func_00003E9C((M2C_UNK **) D_00031B40);
+#else
+        func_00017AA0((struct Unk_func_00017AA0_0 *) D_00031B40);
+#endif
         delete (PhOwned *) D_00031B40;
         D_00031B40 = NULL;
     }
@@ -736,10 +749,6 @@ void func_000009FC(s32 widget, PhotoObj *event) {
         v->PlaySound(D_0002E570);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
 #endif
 
 #if FW_VERSION >= 201
