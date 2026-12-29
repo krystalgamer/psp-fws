@@ -293,6 +293,10 @@ typedef struct CscBufs {
 typedef struct Buf694 {
 	CscBufs bufs;
 	int unk20;
+#if FW_VERSION >= 150
+	int unk24;
+	int unk28;
+#endif
 } Buf694;
 
 typedef struct CscAvcParam {

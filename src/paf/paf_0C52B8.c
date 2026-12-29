@@ -73,7 +73,7 @@ void func_000C5434(s32 arg0) {
     Heap_Alloc(D_001A5B80, 0, arg0);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C545C(s32 arg0, s32 arg1) {
     Heap_Free(D_001A5B80, 0, arg1);
 }

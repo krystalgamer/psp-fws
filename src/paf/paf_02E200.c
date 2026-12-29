@@ -1,11 +1,11 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
 /* lang: c++ */
-/* cflags[100]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0002E200(struct Unk_func_0002E200_0 *arg0) {
     s32 p;
     ((void (*)(void *)) func_00013BF8)((u8 *) arg0 + 8);
@@ -34,7 +34,7 @@ void func_0002E248(s32 arg0) {
     func_00013BF8(arg0 + 8);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" PSJSValue func_00031F70(const PSJSValue &, const PSJSContext &);
 
 static inline bool psjs_is_type(const PSJSValue &v, s32 t) { return v.impl != NULL && v.impl->type == t; }

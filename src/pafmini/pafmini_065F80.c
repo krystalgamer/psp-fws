@@ -60,7 +60,7 @@ struct App_65FC4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::PhPlane::PhPlane(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_65FC4(this)) {
     flags |= 0x100;
@@ -290,7 +290,7 @@ struct Ev_66980 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00066980(PhBar_66980 *arg0, Ev_66980 *arg1) {
     float t = arg1->t;
     if (t < D_000D8F2C) {

@@ -725,7 +725,7 @@ s32 sceMpegAvcDecodeDetail(SceMpeg *mp, int *detail){
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 typedef struct AvcCscParam {
     u32 height;
     u32 width;
@@ -741,7 +741,11 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
     u8 *esBuf;
     u32 *vctx;
     u32 *vinfo;
+#if FW_VERSION < 150
     u32 *vbufs;
+#else
+    Buf694 *vbufs;
+#endif
     s32 i;
 
     ret = func_00001FC8(mp);
@@ -750,7 +754,11 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
     }
     sys = mp->sys;
     vctx = *(u32 **)((u8 *)sys + 0x68C);
+#if FW_VERSION < 150
     vbufs = *(u32 **)((u8 *)sys + 0x694);
+#else
+    vbufs = sys->buf694;
+#endif
     vinfo = *(u32 **)((u8 *)sys + 0x690);
     esBuf = (u8 *)func_00005A28(mp, au->pEsBuf);
     if (*(s32 *)((u8 *)sys + 0x6A4) == 0) {
@@ -785,6 +793,7 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
             csc.width = vinfo[2] >> 4;
             csc.unk8 = 0;
             csc.unkC = 0;
+#if FW_VERSION < 150
             csc.bufs[0] = (void *)vbufs[0];
             csc.bufs[2] = (void *)vbufs[2];
             csc.bufs[4] = (void *)vbufs[4];
@@ -793,6 +802,17 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
             csc.bufs[3] = (void *)vbufs[3];
             csc.bufs[5] = (void *)vbufs[5];
             csc.bufs[7] = (void *)vbufs[7];
+#else
+            csc.bufs[0] = (void *)vbufs->bufs.p[0];
+            csc.bufs[2] = (void *)vbufs->bufs.p[2];
+            csc.bufs[4] = (void *)vbufs->bufs.p[4];
+            csc.bufs[6] = (void *)vbufs->bufs.p[6];
+            csc.bufs[1] = (void *)vbufs->bufs.p[1];
+            csc.bufs[3] = (void *)vbufs->bufs.p[3];
+            csc.bufs[5] = (void *)vbufs->bufs.p[5];
+            csc.bufs[7] = (void *)vbufs->bufs.p[7];
+            vbufs++;
+#endif
             ret = sceMpegBaseCscAvc(dst, 0, iFrameWidth, &csc);
             if (ret != 0) {
 #if FW_VERSION >= 102
@@ -807,20 +827,27 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecode);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 	void **bufs = (void **)_bufs;
+#if FW_VERSION < 150
 	MpegSys *sys;
 	VideoInfo *info;
 	Buf694 *buf694;
+#else
+	MpegSys *sys = mp->sys;
+	Buf694 *buf694 = sys->buf694;
+	VideoInfo *info = sys->info;
+#endif
 	CscAvcParam param;
 	int ret;
 	int i;
 
+#if FW_VERSION < 150
 	ret = func_00001FC8(mp);
 	if (ret != 0) {
 		return ret;
@@ -832,6 +859,12 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 	if (ret != 0) {
 		return ret;
 	}
+#else
+	ret = sceMpegAvcDecodeFlush(mp);
+	if (ret != 0) {
+		return ret;
+	}
+#endif
 	*num = info->unk20;
 	if (sys->mode != 3) {
 		for (i = 0; i < *num; i++) {
@@ -853,6 +886,9 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 			param.buf[3] = (void *)buf694->bufs.p[3];
 			param.buf[5] = (void *)buf694->bufs.p[5];
 			param.buf[7] = (void *)buf694->bufs.p[7];
+#if FW_VERSION >= 150
+			buf694++;
+#endif
 			ret = sceMpegBaseCscAvc(dst, 0, width, &param);
 			if (ret != 0) {
 #if FW_VERSION >= 102
@@ -867,9 +903,11 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStop);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 271
 #if FW_VERSION <= 152
 s32 sceMpegAvcDecodeFlush(void **mpeg) {
     s32 ret = func_00001FC8((s32 *)mpeg);

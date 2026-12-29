@@ -173,7 +173,7 @@ float func_00078838(struct PafTimerOwner *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00078850(struct PafTimerOwner *arg0) {
     s32 q = (s32) arg0->unk1C;
     if (q != 0) {
@@ -3695,7 +3695,7 @@ struct Obj_814CC {
 struct Appear_814CC { void Method(int which); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_814CC::Method(int which) {
     switch (which) {
     case 4:

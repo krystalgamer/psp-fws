@@ -152,7 +152,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_0000487C(SceNetDhcpCtx * dc, void * spa, SceNetInAddrPacked *tpa) {
     struct {
         SceNetEtherHdr eh;
@@ -164,9 +164,15 @@ s32 func_0000487C(SceNetDhcpCtx * dc, void * spa, SceNetInAddrPacked *tpa) {
     s32 i;
     s32 *pbpf;
 
+#if FW_VERSION < 151
     D_000081FC = __builtin_allegrex_wsbw(tpa->s_addr);
     pbpf = &dc->arpBpf; /* FAKE */
     ret = sceNetBpfIoctl(*pbpf, 0x80084267, D_00008210);
+#else
+    D_00007ECC = __builtin_allegrex_wsbw(tpa->s_addr);
+    pbpf = &dc->arpBpf; /* FAKE */
+    ret = sceNetBpfIoctl(*pbpf, 0x80084267, D_00007EE0);
+#endif
     if (ret < 0)
         return 0;
     ah->hrd = (u16)__builtin_allegrex_wsbh(1);
@@ -206,7 +212,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #endif
 
@@ -467,7 +473,7 @@ s32 func_00006C50(s8 *opt, SceNetDhcpLease *l) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004CDC);
 #endif
 
@@ -477,14 +483,12 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000068D4);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006948);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004DE0);
-
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004E50);
-#endif
-
+#if FW_VERSION < 201
 #if FW_VERSION < 151
 s32 func_00004EBC(s8 *opt, SceNetDhcpLease *l) {
+#else
+s32 func_00004CDC(s8 *opt, SceNetDhcpLease *l) {
+#endif
     s32 len = opt[1];
 
     if (len >= 0x100) {
@@ -510,7 +514,11 @@ s32 func_00004EBC(s8 *opt, SceNetDhcpLease *l) {
     return 0;
 }
 
+#if FW_VERSION < 151
 s32 func_00004FC4(s8 *opt, SceNetDhcpLease *l) {
+#else
+s32 func_00004DE0(s8 *opt, SceNetDhcpLease *l) {
+#endif
     switch (opt[0]) {
     case 1:
         __builtin_memcpy(&l->netmask, opt + 2, 4);
@@ -525,7 +533,11 @@ s32 func_00004FC4(s8 *opt, SceNetDhcpLease *l) {
     return 0;
 }
 
+#if FW_VERSION < 151
 s32 func_00005064(s8 *opt, SceNetDhcpLease *l) {
+#else
+s32 func_00004E50(s8 *opt, SceNetDhcpLease *l) {
+#endif
     s32 n = (u32)opt[1] >> 2;
 
     switch (opt[0]) {
@@ -830,7 +842,7 @@ s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload ar
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007358);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);
 #endif
 
@@ -847,8 +859,12 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 /* type: 3 selecting, 5 renewing, 6 rebinding (the client states) */
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION < 151
 s32 func_00005678(SceNetDhcpCtx *dc, s32 type) {
+#else
+s32 func_00005434(SceNetDhcpCtx *dc, s32 type) {
+#endif
     u16 hw[8];
     u16 maxsize;
     s32 now;
@@ -1441,7 +1457,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006A14);
 /* the PPPoE client thread: brings the link up, polls it and reports events (1 up, 2 down, 3 error) */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006D34(SceSize args, void *argp) {
     s32 ret = 0;
     SceNetInAddrPacked addr;
@@ -1527,6 +1543,9 @@ up:
     ret = sceNetConfigSetDNS(&primdns, &secdns);
     if (ret < 0)
         goto error;
+#if FW_VERSION == 152
+    sceNetConfigAddMRoute(&addr);
+#endif
     if (D_00013F20->cb != NULL)
         D_00013F20->cb(1, 0);
     for (;;) {
@@ -1557,10 +1576,6 @@ down:
         D_00013F20->cb(2, ret);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006D34);
 #endif
 
 #if FW_VERSION < 201
