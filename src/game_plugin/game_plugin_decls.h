@@ -252,7 +252,12 @@ public:
 struct GamePluginIface {
     void (*unk0)(void);
     void (*unk4)(void);
+#if FW_VERSION >= 103
     void (*unk8)(void);
+    void (*unkC)(void);
+#else
+    void (*unk8)(void);
+#endif
 };
 #endif
 
@@ -513,12 +518,23 @@ public:
     void Clear();
 };
 void func_00000E6C(VMap *map);
+#if FW_VERSION == 103
+extern "C" void func_00005E1C(s32);
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00006580(void **tree);
+#endif
 /* 1.00 layout (as dialogmain's) */
 class paf::View::InitParam {
 public:
     InitParam();
     ~InitParam() {
+#if FW_VERSION == 103
+        func_00005E1C((s32)&this->map);
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+        func_00006580((void **)&this->map);
+#else
         func_00000E6C(&this->map);
+#endif
     }
     Str_00000EA0 name;
     Str_00000EA0 module;
@@ -1468,9 +1484,17 @@ void func_000062F0(s32 arg0, const char *s);
 void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, const char *, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_00006580(void **);
+#else
 void func_00006580(void);
+#endif
 void func_00006584(void);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_0000659C(void **);
+#else
 s32 func_0000659C(void);
+#endif
 void *func_00006664(void **arg0);
 void func_0000670C(void);
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1497,7 +1521,11 @@ void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_000065B8(void **);
+#else
 s32 func_000065B8(void);
+#endif
 void func_00006F48(void);
 void func_00006B84_v150(s32);
 s32 func_00010660(s32);

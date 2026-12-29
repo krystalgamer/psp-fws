@@ -1278,7 +1278,6 @@ static inline void clear_obj_19b48(const PSJSValue &v) {
     ((void (*)(void *))func_00030238)((self)->f08); \
     ((void (*)(void *))func_000275D4)((self)->f04); \
 } while (0)
-#undef DTOR_BODY_19B48
 struct FrameVec_1A7E4 {
     PSJSValue *data;
     s32 size;
@@ -2457,7 +2456,6 @@ extern "C" void func_00014D74(int *a, int *b, char *c);
 
 extern "C" void func_000163A4(int *a, int *b, char *c);
 
-#undef DTOR_BODY_19B48
 
 struct S22064;
 extern "C" void func_00022064(S22064 *);
@@ -2548,9 +2546,33 @@ extern "C" void func_00013C90(char *o, int, int, bool b) {
     }
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void H_00013CF4::Fn_00013CF4(void *unused) {
+    this->b = 0;
+    this->a = (N_00013CF4 *) ((void *(*)(u32))func_0002767C)(0xC);
+    this->a->a = this->a;
+    this->a->b = this->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000144D4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00014510(L13D30 *l, V13D30 **val) {
+    N13D30 *n = (N13D30 *) ((void *(*)(u32))func_0002767C)(0xC);
+    V13D30 **pl = (V13D30 **) ((void *(*)(u32,void *))func_00032DF8)(4, (char *) n + 8);
+    V13D30 *v = *val;
+    *pl = v;
+    if (v) v->rc++;
+    n->next = l->head->next;
+    l->count++;
+    n->prev = l->head;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014510);
+#endif
 
 extern "C" N13DC8 **func_00013DC8(N13DC8 **ret, L13DC8 *l, N13DC8 **it) {
     N13DC8 *n = *it;
@@ -2931,11 +2953,21 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00018D88);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00019468);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void CtxImpl_19B48::Destroy() {
+    DTOR_BODY_19B48(this);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00019B48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001A17C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_0001A7B0(unsigned *p) { int r = 0; if (p[0] == 0x584D5356) { int x = p[1] > 0x1FFFF; r = !x; } return r; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001A7B0);
+#endif
 
 s32 CtxImpl_1A7E4::CallScript(const PSJSContext &ctx, int argc, PSJSValue *argv, const PSJSValue &callee, ScriptFunc_1A7E4 *sf) {
     FrameVec_1A7E4 *locals = &this->locals;
@@ -2975,7 +3007,32 @@ s32 CtxImpl_1A7E4::CallScript(const PSJSContext &ctx, int argc, PSJSValue *argv,
     return base;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0001AA40(u8 *arg0, s32 arg1) {
+    u8 *used = arg0 + 0x84;
+    void **slot = (void **) (*(u8 **) (arg0 + 0x74) + arg1 * 4);
+    u8 *e;
+    S22064 *t;
+
+    if (*(u32 *) (used + 4) < 5) {
+        e = (u8 *) *slot;
+        t = 0;
+        if (e != 0 && *(s32 *) e == 1) {
+            if (*(s32 *) (e + 4) == 9) {
+                t = *(S22064 **) (e + 8);
+            }
+        } else if (e != 0) {
+            goto out;
+        }
+        func_00022064(t);
+        func_00021250((struct V_1250 *)used, (struct R_1250 **)slot);
+    }
+out:
+    func_00021358(arg0 + 0x74, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001AA40);
+#endif
 
 void func_0001AAE8(s32 *arg0) {
     *arg0 = 0;
@@ -3063,7 +3120,29 @@ void func_0001AC14(s32 **arg0) {
     }
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_1AC68::Release(void *arg1) {
+    Impl_1AC68 *old = impl;
+    if (old != 0) {
+        if (--old->ref <= 0) {
+            ((void (*)(void *))func_0001A17C)(old);
+            ::operator delete(old);
+        }
+    }
+    if (((s32 (*)(void *))func_0001A7B0)(arg1) != 0) {
+        Impl_1AC68 *p = (Impl_1AC68 *)::operator new(0x118);
+        func_00019468(p, this, arg1);
+        impl = p;
+    } else {
+        impl = 0;
+    }
+    if (impl != 0) {
+        impl->ref++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001AC68);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl);
 
@@ -3081,7 +3160,17 @@ extern "C" PSJSValue func_0001ADF8(const PSJSContext &ctx, const char *name) {
     return PSJSValue(PSJSValueImpl::NewFromPool(ctx));
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void scePaf_DBD69B7B(const PSJSContext *ctx, PSJSValue *obj, const Entry_DBD69B7B *tbl) {
+    for (s32 i = 0; tbl[i].name != 0 && tbl[i].fn != 0; i++) {
+        PSJSValue val(((PSJSValueImpl *(*)(const void *, void *, u8))func_0001B4D0)(ctx, tbl[i].fn, tbl[i].b0C));
+        psjsname nm(*ctx, tbl[i].name, tbl[i].len);
+        obj->SetAttr(nm, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", scePaf_DBD69B7B);
+#endif
 
 void *PSJSContext::GetUserData() const {
     void *r = 0;
@@ -3161,7 +3250,13 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EBAC4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f) {
+    PSJSValueImpl::NewFromPool(ctx, new Class_000FEE50(ctx, x, f));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
@@ -3228,7 +3323,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B708);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B804);
 
 extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
-extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
 
 #undef THROW
 #undef THROW_ERROR
@@ -3299,7 +3393,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z21PSJS_InternalExecFuncRK11PSJSCont
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
-extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
 union ScriptOperand {
     s32 i;
     float f;
@@ -3377,7 +3470,6 @@ s32 func_0003281C(const PSJSContext &, const PSJSValue &, const PSJSValue &);
 psjsstring func_00031610(int);
 int func_0002EED4(psjsstring *, psjsstring *);
 s32 func_0001A7E4(void *, const PSJSContext *, int, PSJSValue *, const PSJSValue *, void *);
-void func_0001AA40(void *, s32);
 s32 func_0002A834(void *, const PSJSContext *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
 u16 *func_0002F084(u16 *, u16 *);
 bool func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
@@ -3486,7 +3578,6 @@ extern "C" void func_0001F1E0(void) { sceKernelWaitSema(*D_0010F1B8, 1, 0); }
 
 #if FW_VERSION == 150
 extern "C" void func_0001B4D0(PSJSContext const &, int, u8);
-extern "C" void scePaf_DBD69B7B(const void *, void *, const void *);
 union ScriptOperand {
     s32 i;
     float f;
@@ -3564,7 +3655,6 @@ s32 func_0003281C(const PSJSContext &, const PSJSValue &, const PSJSValue &);
 psjsstring func_00031610(int);
 int func_0002EED4(psjsstring *, psjsstring *);
 s32 func_0001A7E4(void *, const PSJSContext *, int, PSJSValue *, const PSJSValue *, void *);
-void func_0001AA40(void *, s32);
 s32 func_0002A834(void *, const PSJSContext *, PSJSValue *, int, int, PSJSValue *, PSJSValue *);
 u16 *func_0002F084(u16 *, u16 *);
 bool func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);

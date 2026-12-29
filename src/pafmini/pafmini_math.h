@@ -135,13 +135,13 @@ extern "C" Mat4Ops func_0008B1D8(const Mat4Ops &a, float f) {
 extern "C" vec4 func_0008B54C(const Mat4Ops &m, const float *v, float w);
 extern "C" void *func_0008B328(void *o) { ((void(*)(float))func_0008B54C)(1.0f); return o; }
 
-extern "C" void func_0008A568(char *, char *);
+extern "C" vec4 &func_0008A568(vec4 &, const vec4 &);
 extern "C" char *func_0008B358(char *d, char *s);
-extern "C" char *func_0008B358(char *d, char *s) { func_0008A568(d, s); func_0008A568(d + 0x10, s + 0x10); func_0008A568(d + 0x20, s + 0x20); func_0008A568(d + 0x30, s + 0x30); return d; }
+extern "C" char *func_0008B358(char *d, char *s) { func_0008A568(*(vec4 *)d, *(const vec4 *)s); func_0008A568(*(vec4 *)(d + 0x10), *(const vec4 *)(s + 0x10)); func_0008A568(*(vec4 *)(d + 0x20), *(const vec4 *)(s + 0x20)); func_0008A568(*(vec4 *)(d + 0x30), *(const vec4 *)(s + 0x30)); return d; }
 
-extern "C" void func_0008A5B0(char *, char *);
+extern "C" vec4 &func_0008A5B0(vec4 &, const vec4 &);
 extern "C" char *func_0008B3B4(char *d, char *s);
-extern "C" char *func_0008B3B4(char *d, char *s) { func_0008A5B0(d, s); func_0008A5B0(d + 0x10, s + 0x10); func_0008A5B0(d + 0x20, s + 0x20); func_0008A5B0(d + 0x30, s + 0x30); return d; }
+extern "C" char *func_0008B3B4(char *d, char *s) { func_0008A5B0(*(vec4 *)d, *(const vec4 *)s); func_0008A5B0(*(vec4 *)(d + 0x10), *(const vec4 *)(s + 0x10)); func_0008A5B0(*(vec4 *)(d + 0x20), *(const vec4 *)(s + 0x20)); func_0008A5B0(*(vec4 *)(d + 0x30), *(const vec4 *)(s + 0x30)); return d; }
 
 
 Mat4Ops * Mat4Ops::Mul(const Mat4Ops *x) {

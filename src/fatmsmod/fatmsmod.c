@@ -1717,7 +1717,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000CE4);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000E00);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 /* seek in an open file (only 32-bit offsets) */
 
 SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence) {
@@ -3001,9 +3001,15 @@ void func_000032D0(s32 arg0, s32 arg1, s32 arg2) {
     df_write(arg0, arg1, arg2);
 }
 
+#if FW_VERSION < 200
+SceOff func_000032EC(SceIoIob *iob, SceOff offset, s32 whence) {
+    return func_00000EF8(iob, offset, whence);
+}
+#else
 void func_000032EC(void) {
     func_00000EF8();
 }
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -3203,9 +3209,15 @@ void func_000036E0(s32 arg0, s32 arg1, s32 arg2) {
     df_write(arg0, arg1, arg2);
 }
 
+#if FW_VERSION < 200
+SceOff func_000036FC(SceIoIob *iob, SceOff offset, s32 whence) {
+    return func_00000EF8(iob, offset, whence);
+}
+#else
 void func_000036FC(void) {
     func_00000EF8();
 }
+#endif
 
 s32 func_00003718(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     FatmsDrvArg drv = D_0001B100[1];
@@ -3357,9 +3369,15 @@ void func_00004800(void) {
     func_00000E00();
 }
 
+#if FW_VERSION < 200
+SceOff func_0000481C(SceIoIob *iob, SceOff offset, s32 whence) {
+    return func_00000EF8(iob, offset, whence);
+}
+#else
 void func_0000481C(void) {
     func_00000EF8();
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00004838);
 
