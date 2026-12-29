@@ -749,7 +749,7 @@ void func_000004B8(void);
 s32 func_0000058C(FatmsPrivate *priv);
 M2C_UNK func_00000CE4();
 M2C_UNK func_00000E00();
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 SceOff func_00000EF8(SceIoIob *iob, SceOff offset, s32 whence);
 #else
 M2C_UNK func_00000EF8();
@@ -779,13 +779,21 @@ void func_0000326C(void);
 void func_00003298(SceIoIob *iob);
 void func_000032B4(s32 arg0, s32 arg1, s32 arg2);
 void func_000032D0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 200
+SceOff func_000032EC(SceIoIob *iob, SceOff offset, s32 whence);
+#else
 void func_000032EC(void);
+#endif
 void func_0000340C(SceIoIob *iob);
 void func_00003530(s32 arg0);
 void func_000036A8(SceIoIob *iob);
 void func_000036C4(s32 arg0, s32 arg1, s32 arg2);
 void func_000036E0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 200
+SceOff func_000036FC(SceIoIob *iob, SceOff offset, s32 whence);
+#else
 void func_000036FC(void);
+#endif
 void func_0000381C(SceIoIob *iob);
 void func_00003940(s32 arg0);
 s32 func_000039E8(void);
@@ -804,7 +812,11 @@ void func_00004778(void);
 void func_000047C8(SceIoIob *iob);
 void func_000047E4(void);
 void func_00004800(void);
+#if FW_VERSION < 200
+SceOff func_0000481C(SceIoIob *iob, SceOff offset, s32 whence);
+#else
 void func_0000481C(void);
+#endif
 void func_000048B8(SceMsStubMsg *msg); /* run one stub request */
 void func_00004950(SceIoIob *iob);
 void func_00004A58(void);
@@ -957,7 +969,7 @@ s32 func_0000BBAC(const char *a, const char *b);
 void func_0000BC38(s32 a0, const char *path);
 void func_0000BC84(void);
 s32 func_0000BCF0(void);
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffset);
 #endif
 u32 func_0000C03C(u32 x);
@@ -1008,7 +1020,7 @@ s32 func_000118E4(const char *s);
 u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012280(void);
 void func_000122FC(void);
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00012480(const char *path);
 #else
 s32 func_00012480(s32);

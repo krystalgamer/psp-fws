@@ -1730,7 +1730,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001C468);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001C594);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 PfFile *func_0000F95C(const char *path, const char *mode) {
     char buf[0x104];
     s32 flags = 0;
@@ -1882,7 +1882,7 @@ after_open:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F95C);
 #endif
 
@@ -2765,7 +2765,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011AB4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00012480(const char *path) {
     u8 flagsBuf[0x10];
     char pathBuf[0x110];
@@ -2853,7 +2853,7 @@ s32 func_00012480(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012480);
 #endif
 
