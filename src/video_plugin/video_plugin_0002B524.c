@@ -190,39 +190,7 @@ extern "C" s32 func_0002BBA0(L202 *l, R202 *src) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
-#endif
-
-#if FW_VERSION == 150
-extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
-#endif
-
-#if FW_VERSION == 103
-extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043F98);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FA8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FB0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FD0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FF0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BC78);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044028);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BD90);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BE1C_h);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043F98);
@@ -254,7 +222,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 _OBSERVERREC ObserverList::Remove(int i) {
     if (i < 0 || i >= count) {
         func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) D_00044028, 0x51, 0);
@@ -301,8 +269,12 @@ _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
     n->r = rec;
     return old;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440AC);
+#elif FW_VERSION < 201
+extern const u32 s_0002B524_rodata_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION < 201
