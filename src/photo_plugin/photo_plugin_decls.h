@@ -809,8 +809,10 @@ public:
     virtual void v10();
     virtual void v14();
     virtual void v18();
+#if FW_VERSION < 150 || FW_VERSION >= 201
     virtual void v1C();
-    virtual void Detach(void *node); /* +0x20 */
+#endif
+    virtual void Detach(void *node); /* +0x20 (100/103), +0x1C (150/152) */
 };
 /* a chain of nodes (next at +0x10, each with an optional notifier at +0x14; real class unknown) */
 struct PhNotifyNode {
@@ -4596,6 +4598,12 @@ M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(PhotoObj *arg0);
 #if FW_VERSION == 100
 void func_0000F680(void *p, s32 a);
+#elif FW_VERSION < 201
+#ifdef __cplusplus
+void func_0000F680(void *p, bool a);
+#else
+void func_0000F680(void *p, u8 a);
+#endif
 #else
 void func_0000F680(void);
 #endif
@@ -4845,7 +4853,11 @@ void func_0001B718(PhotoObj *obj_2);
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
 s32 func_0001B778(s32 arg0);
 void func_0001B7B4(struct Unk_D_00031B40 *);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
 void func_0001B880(s32 arg0, s32 arg1);
+#endif
 void func_0001B8BC(void);
 #ifdef __cplusplus
 VStrC func_0001BA0C(PhStrObj *o);
