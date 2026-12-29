@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-reorder-blocks */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -11,10 +11,10 @@ s32 func_00011F2C(SfFile *f, const char *key, void **out, s32 *size) {
     u32 max;
     s32 r;
 
-    if (func_0001B830(f, key, &entry) != 0) {
+    if (__builtin_expect(func_0001B830(f, key, &entry) != 0, 0)) {
         return 0x80083006;
     }
-    if (func_0001B688(f, entry, out) != 0) {
+    if (__builtin_expect(func_0001B688(f, entry, out) != 0, 0)) {
         return 0x80083007;
     }
     r = func_0001CACC(f, entry, &name, (u32 *) size, &max);
