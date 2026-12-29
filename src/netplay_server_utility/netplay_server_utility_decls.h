@@ -189,6 +189,7 @@ struct Unk_D_00003D0C {
     s32 unk44;
     s32 unk48;
     s32 unk4C;
+    s32 unk50;
 };
 
 struct Unk_func_00001EC8_0 {
@@ -491,7 +492,7 @@ extern const char D_000037C0[];
 #else
 extern M2C_UNK D_000037C0;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000037D0[];
 #endif
 #if FW_VERSION < 201
@@ -502,7 +503,7 @@ extern M2C_UNK D_000037E4;
 #if FW_VERSION == 100
 extern const char D_000037F8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0000381C[];
 #endif
 #if FW_VERSION < 201
@@ -574,7 +575,7 @@ extern s8 D_0000409C;
 extern s8 D_00004154;
 extern s32 D_00004160;
 extern M2C_UNK D_0000416C;
-extern s8 D_00004174;
+extern u8 D_00004174;
 #if FW_VERSION == 100
 extern const char D_000041CC[];
 #endif
@@ -603,34 +604,57 @@ extern s32 func_00000FD8;
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
+extern s32 g_nsu_abort;
+extern const char D_00003AEC[];
 s32 LinkDiscoverSkip(s32);
 s32 sceWlanGetSwitchState(void);
 s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
 void func_000005A4(s32 arg0);
 void func_00000610(s32 arg0);
+void func_00000684(s32 accept, paf::PhScene *scene);
+void func_00000740(s32 arg0, paf::PhWidget *w);
 void func_00000818(void);
+void func_00000834(paf::PhWidget *w);
 void func_000008D4(void);
 s32 func_00000A94(void);
+void func_00000AB8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+void func_00000BC4(void);
+void func_00000CBC(void);
 void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 s32 func_00000E44(void);
 void func_00000E78(void);
+void func_00000F18(paf::PhScene *scene, s32 err, s32 unused);
+void func_00000F44(paf::PhWidget *w, NsuEvent *e);
+void func_000014C4(s32 arg0);
 s32 func_00001F3C(s32 arg0);
 s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 g_nsu_mode;
+extern const char D_00003CC4[];
+extern const char D_00003E18[];
 extern u32 D_00004280;
 extern void *D_00004310;
 extern s32 D_00004314;
 void func_0000072C(s32 arg0);
+void func_000007A0(s32 accept, paf::PhWidget *w);
 s32 func_00000804(void);
 void func_00000898(s32 arg0, paf::PhWidget *w);
+void func_00000924(paf::PhWidget *w);
 void func_000009C4(void);
+void func_00000B80(paf::PhWidget *w);
+s32 func_00000C18(void);
+void func_00000C90(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+void func_00000D74(void);
 void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 void func_00001054(void);
+void func_00001104(paf::PhScene *scene, s32 err, s32 unused);
+void func_000014F0(paf::PhWidget *w, NsuEvent *e);
 void func_0000181C(paf::PhWidget *w, NsuEvent *e);
 s32 func_0000204C(void);
 void func_00002060(s32 event, s32 err);
 s32 func_000021D4(s32 arg0, s32 arg1);
+s32 func_000023BC(s32 arg0);
 s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize);
 #endif

@@ -30,4 +30,6 @@ D_00003D0C = D_00004150 - 4;
 D_00003D14 = D_00004154;
 g_nsu_state = D_00004160;
 D_00003D20 = g_nsu_state + 8;
+g_nsu_abort = D_00003D20 + 8;
+g_nsu_mode = D_00003D14 + 4;
 func_00001E28 = func_0000192C;

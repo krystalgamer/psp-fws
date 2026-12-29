@@ -44,6 +44,7 @@ NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;
 D_00003D10 = D_00003F80;
 g_nsu_state = D_00003D10 + 8;
 D_00003D20 = g_nsu_state + 8;
+g_nsu_abort = D_00003D20 + 8;
 sceNetAdhocDownloadAbortReplySession = func_00003294;
 sce_paf_private_malloc = func_0000331C;
 Job_Start = func_00003414;
