@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100,102,103,150]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -938,6 +938,42 @@ void func_00003AFC(s32 motion, float t) {
     }
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 200
+extern "C" {
+#if FW_VERSION == 102
+extern s32 D_0000895C;
+#define DM_SHOW_CNT D_0000895C
+#elif FW_VERSION == 103
+extern s32 D_0000975C;
+#define DM_SHOW_CNT D_0000975C
+#else
+extern s32 D_00009B9C;
+extern u8 D_00009BD3;
+#define DM_SHOW_CNT D_00009B9C
+#endif
+}
+
+void func_00003B68(u8 show, float fade) {
+#if FW_VERSION >= 150
+    D_00009BD3 = show;
+#endif
+    if (D_0000A288 != 0) {
+        paf::PhWidget *w = (paf::PhWidget *) D_0000A288->PageRoot(D_00008DAC);
+        if (w != 0) {
+            if (show != 0) {
+                if (++DM_SHOW_CNT == 1) {
+                    w->ShowFade(fade, true, 0);
+                }
+            } else {
+                if (--DM_SHOW_CNT == 0) {
+                    w->HideFade(fade, true, 0);
+                }
+            }
+        }
+    }
+}
+#undef DM_SHOW_CNT
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B68);
 #endif
 
@@ -954,11 +990,47 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D00);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003DCC);
+extern "C" {
+extern char D_00008438[];
+extern u8 D_00008960_v100;
+}
+
+extern "C" void func_00003DCC(u8 flag) {
+    if (D_0000A288->PageRoot(D_000088C4) != 0) {
+        paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        if (flag != 0) {
+            D_0000A288->PlayAnimSequence(w, D_00008438);
+        } else {
+            D_0000A288->PlayAnimSequence(w, D_00008E1C);
+        }
+        D_00008960_v100 = 0;
+        func_00003B68(1, 100.0f);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern char D_0000878C[];
+}
+
+extern "C" void func_0000402C(u8 flag) {
+    if (D_0000A288->PageRoot(D_000088C4) != 0) {
+        paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        if (flag != 0) {
+            D_0000A288->PlayAnimSequence(w, D_0000878C);
+        } else {
+            D_0000A288->PlayAnimSequence(w, D_00008E1C);
+        }
+        D_00009BA0 = 0;
+        func_00003B68(1, 100.0f);
+    }
+}
+#elif FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000402C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000402C);
 
 u8 func_00003850(void) {
     return D_00009BA0;
@@ -1002,16 +1074,103 @@ Str_000059C0 func_0000409C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern s32 D_00009BA4;
+#if FW_VERSION == 152
+extern s32 D_00009B68_v152;
+extern paf::PhWidget *D_00009BB0_v152;
+#define DM_TIMER_TICK D_00009B68_v152
+#define DM_TIMER_W D_00009BB0_v152
+#else
+extern s32 D_00009BA8;
+extern paf::PhWidget *D_00009BF0;
+#define DM_TIMER_TICK D_00009BA8
+#define DM_TIMER_W D_00009BF0
+#endif
+}
+
+extern "C" void func_0000420C(void) {
+    if (++D_00009BA4 == 1) {
+        if (DM_TIMER_W != 0) {
+            DM_TIMER_TICK = 0;
+            DM_TIMER_W->ShowFade(100.0f, true, 0);
+            DM_TIMER_W->SetInterval(100, 66.6666f, func_00001BF4, 0);
+            func_00001BF4(DM_TIMER_W, 0, 0, 0);
+            ((paf::PhWidget *) D_00009BF4)->ShowFade(100.0f, true, 0);
+        }
+    }
+}
+
+extern "C" void func_000042CC(void) {
+    if (--D_00009BA4 == 0) {
+        if (DM_TIMER_W != 0) {
+            DM_TIMER_W->HideFade(100.0f, true, 0);
+            ((paf::PhWidget *) D_00009BF4)->HideFade(100.0f, true, 0);
+            DM_TIMER_W->KillTimerCB(100);
+        }
+    }
+}
+#undef DM_TIMER_TICK
+#undef DM_TIMER_W
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000420C);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000042CC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000398C);
+extern "C" {
+#if FW_VERSION == 102
+extern s32 D_00009764;
+extern s32 D_00008968;
+extern paf::PhWidget *D_000097A4;
+#define DM_T_CNT D_00009764
+#define DM_T_TICK D_00008968
+#define DM_T_W1 D_000097A4
+#define DM_T_W2 ((paf::PhWidget *) D_000097A8)
+#else
+extern s32 D_00009A24;
+extern s32 D_00009A28;
+extern paf::PhWidget *D_00009A6C;
+#define DM_T_CNT D_00009A24
+#define DM_T_TICK D_00009A28
+#define DM_T_W1 D_00009A6C
+#define DM_T_W2 ((paf::PhWidget *) D_000097A8)
+#endif
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003A6C);
+extern "C" void func_0000398C(void) {
+    if (++DM_T_CNT == 1) {
+#if FW_VERSION == 103
+        if (DM_T_W1 != 0)
+#endif
+        {
+            DM_T_TICK = 0;
+            DM_T_W1->ShowFade(100.0f, true, 0);
+            DM_T_W1->SetInterval(100, 66.6666f, func_00001BF4, 0);
+            func_00001BF4(DM_T_W1, 0, 0, 0);
+            DM_T_W2->ShowFade(100.0f, true, 0);
+        }
+    }
+}
+
+extern "C" void func_00003A6C(void) {
+    if (--DM_T_CNT == 0) {
+#if FW_VERSION == 103
+        if (DM_T_W1 != 0)
+#endif
+        {
+            DM_T_W1->HideFade(100.0f, true, 0);
+            DM_T_W2->HideFade(100.0f, true, 0);
+            DM_T_W1->KillTimerCB(100);
+        }
+    }
+}
+#undef DM_T_CNT
+#undef DM_T_TICK
+#undef DM_T_W1
+#undef DM_T_W2
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
