@@ -326,6 +326,13 @@ struct VMapNode {
     VMapPair kv;
     s8 red;                 /* +0x2C */
     VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+    /* which child of its parent this is: -1 left, 1 right, 0 none */
+    s32 Side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
 };
 #endif
 
@@ -390,6 +397,7 @@ extern "C++" {
 namespace paf {
 class DateTime {
 public:
+    DateTime() : year(0), month(0), day(0), hour(0), minute(0), second(0), microsecond(0) {}
     static DateTime Now();
     int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
 
@@ -705,7 +713,11 @@ extern paf::View *D_00008944;
 extern s32 D_0000894C;
 extern DmMode D_00008950;
 extern s32 D_0000895C;
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern const DmBattLevels D_00008960;
+#else
 extern char D_00008960[];
+#endif
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_00008968;
@@ -805,6 +817,21 @@ extern char D_00008EA0[];
 extern char D_00008EB0[];
 extern char D_00008EC4[];
 extern char D_00008ED8[];
+extern char D_000088EC_v150[];
+extern char D_000088DC[];
+extern char D_000088CC[];
+extern char D_000088BC[];
+extern char D_000088AC[];
+extern char D_0000889C[];
+extern char D_0000886C[];
+extern char D_00008630[];
+extern char D_00008628[];
+extern char D_0000861C[];
+extern char D_00008614[];
+extern char D_000085FC[];
+extern char D_000085F4[];
+extern char D_000085B0[];
+extern char D_000085A4[];
 extern char D_00008EE8[];
 extern char D_00008FE0[];
 extern char D_00008FF4[];
@@ -1010,7 +1037,7 @@ void func_00002170(void);
 void func_0000230C(void);
 void func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_00002440(void);
+void func_00002440(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 void func_00002468(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_000024B0(DmJob *job);
 s32 func_000024C0(s32);

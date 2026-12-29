@@ -4,9 +4,12 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2b", D_000043B8);
+#endif
 
+#if FW_VERSION < 150
 s32 func_00002110(void) {
     char nick[128];
     s32 ret;
@@ -46,7 +49,11 @@ s32 func_00002110(void) {
         goto fail;
     }
     D_00003ED4 = 1;
+#if FW_VERSION == 100
     ret = sceNetAdhocMatchingInit(0x1000);
+#else
+    ret = sceNetAdhocMatchingInit(0x4000);
+#endif
     if (ret >= 0) {
         return 0;
     }
@@ -58,6 +65,9 @@ fail:
 
 s32 func_00002248(void) {
     if (D_00003ED4 != 0) {
+#if FW_VERSION >= 102
+        D_00003ED0 = 0;
+#endif
         sceNetAdhocctlDisconnect();
         func_000023E0();
         D_00003ED4 = 0;
@@ -129,6 +139,76 @@ s32 func_000023E0(void) {
     D_00003ED0 &= ~4;
     return D_00004600;
 }
+#else
+typedef struct NsuPbpHeader {
+    char magic[4];
+    s32 version;
+    s32 off[8];
+} NsuPbpHeader;
+
+s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize) {
+    u8 stat[0x60];
+    NsuPbpHeader hdr;
+    void *buf = 0;
+    s32 ret;
+    s32 fd;
+    s32 size;
+
+    ret = sceIoGetstat((const char *) arg0, stat);
+    if (ret != 0) {
+        goto out;
+    }
+    ret = sceIoOpen((const char *) arg0, 1, 0);
+    if (ret < 0) {
+        goto out;
+    }
+    fd = ret;
+    ret = sceIoRead(fd, &hdr, sizeof(hdr));
+    if (ret != (s32) sizeof(hdr)) {
+        goto fail;
+    }
+    if (hdr.magic[0] != 0) {
+        goto bad;
+    }
+    if (hdr.magic[1] != 'P') {
+        goto bad;
+    }
+    if (hdr.magic[2] != 'B') {
+        goto bad;
+    }
+    if (hdr.magic[3] != 'P') {
+        goto bad;
+    }
+    if (hdr.version != 0x10000) {
+        goto bad;
+    }
+    size = hdr.off[1] - hdr.off[0];
+    buf = sce_paf_private_malloc(size);
+    if (buf == 0) {
+        ret = 0x80108601;
+        goto fail;
+    }
+    if (sceIoRead(fd, buf, size) < 0) {
+        ret = 0x8010860E;
+        goto fail;
+    }
+    sceIoClose(fd);
+    *outBuf = buf;
+    *outSize = size;
+    return 0;
+bad:
+    ret = 0x8010860D;
+fail:
+    if (fd >= 0) {
+        sceIoClose(fd);
+    }
+    if (buf != 0) {
+        sce_paf_private_free(buf);
+    }
+out:
+    return ret;
+}
+#endif
 
 Class_00004490_2::Class_00004490_2(int n)
     : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
@@ -146,7 +226,11 @@ void Class_00004490_2::Init(paf::View *view) {
         unk14 = (NsuHandler *) unkC->GetInterface(1);
     }
     unk1C = 0;
+#if FW_VERSION == 103
+    unk18 = unk4->res54;
+#else
     unk18 = unk4->resource;
+#endif
     unk1C = 0;
     arr.Clear();
 }

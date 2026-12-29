@@ -130,7 +130,14 @@ s32 sceAudioOutputPanned(u32 chanId, s32 leftVol, s32 rightVol, void *buf) {
 INCLUDE_ASM("nonmatchings/audio_channel", sceAudioOutputPanned);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
+#if FW_VERSION >= 150
+/* a user-mode caller's buffer must not reach kernel memory */
+static inline s32 audioBufBad(void *buf, u32 size) {
+    return k1IsUserMode() && (s32)((u32)buf | ((u32)buf + size)) < 0;
+}
+#endif
+
 s32 sceAudioOutputPannedBlocking(u32 chanId, s32 leftVol, s32 rightVol, void *buf) {
     u32 oldK1;
     s32 oldIntr;
@@ -144,27 +151,56 @@ s32 sceAudioOutputPannedBlocking(u32 chanId, s32 leftVol, s32 rightVol, void *bu
         return 0x80260003;
     oldK1 = pspShiftK1();
     chan = &g_audio.chans[chanId];
+#if FW_VERSION == 100
     ret = (u32)buf; /* FAKE: reuses ret as a temp */
+#endif
     size = chan->sampleCount * 4;
+#if FW_VERSION == 100
     if (k1IsUserMode() && (s32)((u32)buf | (ret + size)) < 0) {
+#elif FW_VERSION < 150
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + size)) < 0) {
+#else
+    if (audioBufBad(buf, size)) {
+#endif
         setK1(oldK1);
         return 0x80260004;
     }
     oldIntr = sceKernelCpuSuspendIntr();
     ret = audioOutput(chan, leftVol, rightVol, buf);
+#if FW_VERSION == 100 || FW_VERSION >= 150
     if (ret == 0x80260002 && chan->unk10 == 0) {
+#else
+    if (ret == 0x80260002) {
+        if (chan->unk10 != 0) {
+            goto resume;
+        }
+#endif
+#if FW_VERSION == 100
         chan->unk10 = 1;
+#else
+        chan->unk10 = (buf != NULL) ? 1 : -1;
+#endif
         do {
             sceKernelCpuResumeIntr(oldIntr);
             ret = sceKernelWaitEventFlag(g_audio.evFlagId[0], 2 << chanId, 0x20, 0, 0);
             if (ret < 0)
+#if FW_VERSION >= 150
+                goto err;
+#else
                 break;
+#endif
             oldIntr = sceKernelCpuSuspendIntr();
             ret = audioOutput(chan, leftVol, rightVol, buf);
         } while (ret == 0x80260002);
         chan->unk10 = 0;
     }
+#if FW_VERSION == 102 || FW_VERSION == 103
+resume:
+#endif
     sceKernelCpuResumeIntr(oldIntr);
+#if FW_VERSION >= 150
+err:
+#endif
     setK1(oldK1);
     return ret;
 }

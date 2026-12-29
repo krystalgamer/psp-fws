@@ -4,7 +4,7 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002C18(s32 arg0, const void *mac, const void *data) {
     if (mac != 0) {
         sce_paf_private_memcpy(&D_00003E30, mac, 6);
@@ -13,6 +13,9 @@ void func_00002C18(s32 arg0, const void *mac, const void *data) {
     }
 }
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netplay_server_utility_dl", func_00002C88);
+#else
 s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *out) {
     s32 ret;
 
@@ -29,6 +32,7 @@ s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *out) {
     D_000046A0.unkC += *out;
     return 0;
 }
+#endif
 
 s32 func_00002DB4(NsuSendJob *job) {
     s32 ret;

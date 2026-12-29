@@ -56,6 +56,12 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netplay_server_utility_crtbegin]
       - [0x18C, c, netplay_server_utility]
+      - [0x51C, c, netplay_server_utility_b]
+      - [0x17AC, c, netplay_server_utility_wstr]
+      - [0x17FC, c, netplay_server_utility_o2a]
+      - [0x22AC, c, netplay_server_utility_dl]
+      - [0x2458, c, netplay_server_utility_o2b]
+      - [0x2F40, c, netplay_server_utility_o2c]
       - [0x3148, c, netplay_server_utility_str]
       - [0x3258, c, netplay_server_utility_crtend]
       - { start: 0x32B0, type: asm, name: fini, linker_section: .fini }
@@ -72,11 +78,18 @@ segments:
       - { start: 0x3770, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x3898, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x3944, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x3948, type: .rodata, name: netplay_server_utility, linker_section: .ctors }
+      - { start: 0x394C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x3950, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x3954, type: .rodata, name: netplay_server_utility, linker_section: .dtors }
+      - { start: 0x3958, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x395C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x3960, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x3964, type: prxpad, order: .rodata }
       - [0x3968, .rodata, netplay_server_utility]
+      - [0x3B48, .rodata, netplay_server_utility_b]
+      - [0x3CEC, .rodata, netplay_server_utility_o2a]
+      - [0x3DB0, .rodata, netplay_server_utility_o2b]
       - [0x3E60, .rodata, netplay_server_utility_crtend]
       - { start: 0x3EB8, type: prxpad, order: .rodata }
   - name: netplay_server_utility_seg1
@@ -86,6 +99,8 @@ segments:
     bss_size: 0x220
     subsegments:
       - [0x3EC0, data, netplay_server_utility_data]
-      - { start: 0x3FB0, type: bss, vram: 0x3F30 }
+      - { start: 0x3FB0, type: bss, vram: 0x3F30, name: bss_3F30 }
+      - { start: 0x3FB0, type: .bss, vram: 0x3F4C, name: netplay_server_utility }
+      - { start: 0x3FB0, type: bss, vram: 0x3F78, name: bss_3F78 }
   - [0x3FB0, bin, elf_trailer]
   - [0x6974]

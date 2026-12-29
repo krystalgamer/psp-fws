@@ -2672,7 +2672,7 @@ void func_000027C8(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
-    if (temp_v0->pad50[0x20] != 0) {
+    if (temp_v0->unk70 != 0) {
 
     } else {
         arg0->paf::PhHandler::KillTimerCB(1);
@@ -2749,7 +2749,7 @@ void func_00002870_v152(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
-    if (temp_v0->pad50[0x20] != 0) {
+    if (temp_v0->unk70 != 0) {
 
     } else {
         arg0->paf::PhHandler::KillTimerCB(1);
@@ -2763,7 +2763,7 @@ void func_00002874_v150(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
-    if (temp_v0->pad50[0x20] != 0) {
+    if (temp_v0->unk70 != 0) {
 
     } else {
         arg0->paf::PhHandler::KillTimerCB(1);

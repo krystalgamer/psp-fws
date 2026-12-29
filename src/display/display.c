@@ -850,7 +850,9 @@ INCLUDE_ASM("nonmatchings/display", func_00000724);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/display", func_00000890);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -889,8 +891,12 @@ s32 func_00000468(s32 id, char *name, void *param, s32 *result)
 }
 #endif
 
+#if FW_VERSION <= 152
 #if FW_VERSION < 150
 s32 func_00000578(void)
+#else
+s32 func_00000890(void)
+#endif
 {
     s32 i;
     s32 found;
@@ -899,8 +905,15 @@ s32 func_00000578(void)
     s32 pixelFormat;
     s32 diff;
     s32 level;
-    SceDisplayFrameBuf *fb;
 
+#if FW_VERSION >= 150
+    if (g_display.unk5C == 1) {
+        i = func_00001F08(); /* i reused for the result: reproduces the original source */
+        if (i != 0) {
+            g_display.unk5C = 2;
+        }
+    }
+#endif
     if (g_display.curModeIdx != g_display.modeIdx) {
         if (g_display.modeChangeWait >= 2) {
             g_display.modeChangeWait--;
@@ -920,14 +933,13 @@ s32 func_00000578(void)
     } else {
         found = -1;
         addr = NULL;
-        fb = g_display.fb;
-        for (i = 0; i < 4; i++, fb++) {
-            if (fb->changed) {
-                fb->changed = 0;
-                fb->curTopaddr = fb->topaddr;
+        for (i = 0; i < 4; i++) {
+            if (g_display.fb[i].changed) {
+                g_display.fb[i].changed = 0;
+                g_display.fb[i].curTopaddr = g_display.fb[i].topaddr;
             }
-            if (found == -1 && fb->curTopaddr != NULL) {
-                addr = fb->curTopaddr;
+            if (found == -1 && g_display.fb[i].curTopaddr != NULL) {
+                addr = g_display.fb[i].curTopaddr;
                 found = i;
             }
         }
@@ -944,6 +956,11 @@ s32 func_00000578(void)
                 g_display.fb[found].changed = 1;
                 g_display.fb[found].topaddr = g_display.fb[found].curTopaddr;
                 found = g_display.foregroundLevel;
+#if FW_VERSION >= 150
+                if (found == -2) {
+                    goto lcd;
+                }
+#endif
                 addr = NULL;
                 if (found >= 0) {
 #if FW_VERSION == 100
@@ -960,10 +977,13 @@ s32 func_00000578(void)
             }
         }
     }
+#if FW_VERSION >= 150
+lcd:
+#endif
     if (g_display.lcdOn != g_display.enabled) {
         g_display.lcdOn = g_display.enabled;
         if (g_display.lcdOn) {
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
             g_display.suspendWait = 11;
 #endif
             sceGpioPortSet(1);
@@ -971,7 +991,7 @@ s32 func_00000578(void)
             sceGpioPortClear(1);
         }
     }
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
     if (g_display.suspendWait > 0) {
         g_display.suspendWait--;
     }
@@ -2100,12 +2120,15 @@ s32 sceDisplayGetCurrentHcount(void)
     setK1(oldK1);
     return acc;
 }
-#elif FW_VERSION >= 151 && FW_VERSION <= 152
+#elif FW_VERSION >= 150 && FW_VERSION <= 152
 s32 sceDisplayGetCurrentHcount(void)
 {
     s32 i = 0;
     s32 intr;
     u32 cur, acc;
+#if FW_VERSION == 150
+    u32 hcount;
+#endif
 
     intr = sceKernelCpuSuspendIntr();
     do {
@@ -2118,7 +2141,13 @@ s32 sceDisplayGetCurrentHcount(void)
         acc = *(volatile u32 *)0xBE740004;
     } while (*(volatile u32 *)0xBE740004 != acc || cur != *(volatile u32 *)0xBE740008);
     sceKernelCpuResumeIntr(intr);
+#if FW_VERSION == 150
+    hcount = acc - cur;
+    hcount = __builtin_allegrex_ext(hcount - 1, 0, 27);
+    acc = hcount + 4;
+#else
     acc = __builtin_allegrex_ext(acc - cur - 1, 0, 27) + 4;
+#endif
     if (acc >= (u32)g_Vblank.hcountPerFrame) {
         acc -= g_Vblank.hcountPerFrame;
     }

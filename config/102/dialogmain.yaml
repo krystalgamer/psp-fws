@@ -72,7 +72,11 @@ segments:
       - { start: 0x78A8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x7B10, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x7C24, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x7C28, type: .rodata, name: dialogmain_x0010D4, linker_section: .ctors }
+      - { start: 0x7C2C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x7C30, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x7C34, type: .rodata, name: dialogmain_x0010D4, linker_section: .dtors }
+      - { start: 0x7C38, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x7C3C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x7C40, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x7C44, .rodata, dialogmain]
@@ -86,6 +90,8 @@ segments:
     bss_size: 0xA20
     subsegments:
       - [0x8D80, data, dialogmain_data]
-      - { start: 0x8EEC, type: bss, vram: 0x8E80 }
+      - { start: 0x8EEC, type: bss, vram: 0x8E80, name: bss_8E80 }
+      - { start: 0x8EEC, type: .bss, vram: 0x9770, name: dialogmain_x0010D4 }
+      - { start: 0x8EEC, type: bss, vram: 0x97E0, name: bss_97E0 }
   - [0x8EEC, bin, elf_trailer]
   - [0xE5C8]
