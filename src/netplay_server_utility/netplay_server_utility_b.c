@@ -431,9 +431,6 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037E4);
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000381C);
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000008D4);
-#else
 void func_000008D4(paf::PhWidget *w) {
     NsuInfo16 st;
     s32 ret;
@@ -442,7 +439,11 @@ void func_000008D4(paf::PhWidget *w) {
         w->KillTimerCB(2);
         return;
     }
+#if FW_VERSION == 102
+    if (g_nsu_state != 4) {
+#else
     if (g_nsu_state != 5) {
+#endif
         return;
     }
     ret = func_00001E08(&st);
@@ -460,6 +461,18 @@ void func_000008D4(paf::PhWidget *w) {
         w->KillTimerCB(2);
         func_00000678(D_000037D0, "page_game_send_complete");
         break;
+#if FW_VERSION == 102
+    case 5:
+        g_nsu_state = 5;
+        w->KillTimerCB(2);
+        func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+    case 4:
+        g_nsu_state = 5;
+        w->KillTimerCB(2);
+        func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
+        break;
+#else
     case 4:
         g_nsu_state = 6;
         w->KillTimerCB(2);
@@ -470,9 +483,9 @@ void func_000008D4(paf::PhWidget *w) {
         w->KillTimerCB(2);
         func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), st.unk4, 0);
         break;
+#endif
     }
 }
-#endif
 
 s32 func_00000A94(void) {
     if (g_nsu_state == 0) {
