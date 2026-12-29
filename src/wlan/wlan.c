@@ -4489,7 +4489,11 @@ INCLUDE_ASM("nonmatchings/wlan", func_000053CC);
 INCLUDE_ASM("nonmatchings/wlan", func_000057D4);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan", func_0000598C);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/wlan", func_00005AD4);
 #endif
 

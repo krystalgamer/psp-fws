@@ -359,3 +359,4 @@ func_00016F70 = 0x00012590; // type:func rom:0x12610
 func_00017048 = 0x00012668; // type:func rom:0x126E8
 func_00012630 = 0x0001274C; // type:func rom:0x127CC
 // shared names (tools/add_version.py) end
+func_0000598C = 0x00005AD4; // type:func
