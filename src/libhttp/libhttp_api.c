@@ -162,9 +162,52 @@ s32 func_00008FA4(void *conn) {
 
     return func_00008AB8(conn, buf, 0, 0) == 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/libhttp_api", ConnectNonblock);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int ConnectNonblock(int sock_id, const struct SceNetInetSockaddrIn *sin_addr, int usec) {
+    SceNetInetFdSet rset;
+    SceNetInetFdSet wset;
+    struct SceNetInetTimeval tv;
+    int err;
+    int optlen;
+    int ret;
+    u32 i;
+    u8 *p;
 
+    ret = sceNetInetConnect(sock_id, sin_addr, sizeof(*sin_addr));
+    if (ret < 0) {
+        if (sceNetInetGetErrno() != 0x77)
+            return 0x80431063;
+    }
+    if (ret != 0) {
+        p = (u8 *)&rset;
+        for (i = 0; i < sizeof(rset); i++)
+            *p++ = 0;
+        rset.fds_bits[(u32)sock_id >> 5] |= 1 << (sock_id & 31);
+        wset = rset;
+        tv.tv_sec = usec / 1000000;
+        tv.tv_usec = usec % 1000000;
+        ret = sceNetInetSelect(sock_id + 1, &rset, &wset, NULL, usec ? &tv : NULL);
+        if (ret == 0) {
+            sceNetInetClose(sock_id);
+            return 0x80431068;
+        }
+        if ((rset.fds_bits[(u32)sock_id >> 5] & (1 << (sock_id & 31))) ||
+            (wset.fds_bits[(u32)sock_id >> 5] & (1 << (sock_id & 31)))) {
+            optlen = sizeof(err);
+            ret = sceNetInetGetsockopt(sock_id, 0xFFFF, 0x1007, &err, &optlen);
+            if (err != 0 || ret < 0)
+                return 0x80431068;
+        } else {
+            return 0x80431063;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 CreateRequest(int, int, const unsigned char *, const unsigned char *, const unsigned char *, SceULong64, const unsigned char *, const unsigned char *, const unsigned char *);
 
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length) {

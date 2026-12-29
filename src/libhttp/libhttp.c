@@ -5672,7 +5672,80 @@ end:
 INCLUDE_ASM("nonmatchings/libhttp", func_000027A4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity) {
+    static const char k_eq_quote[] = "=\"";
+    static const char k_space[] = " ";
+    static const char k_quote[] = "\"";
+    u64 tick;
+    SceSize path_len = 0;
+    SceSize total = 0;
+    SceSize len = 0;
+    int write_out = 0;
+    int ret;
+
+    if (path != NULL)
+        path_len = func_0000BE38((const char *)path);
+    if (buf != NULL) {
+        write_out = 1;
+        total = 1;
+        buf[0] = '\0';
+    } else if (size == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    ret = sceRtcGetCurrentTick(&tick);
+    if (ret < 0)
+        goto end;
+    while (list != NULL) {
+        if (path_len != 0 && list->path != NULL) {
+            SceSize lp = func_0000BE38(list->path);
+            if (path_len >= lp && func_0000BED4(list->path, (const char *)path, lp) != 0) {
+                list = list->next;
+                continue;
+            }
+        }
+        if (list->expires < tick) {
+            list = list->next;
+            continue;
+        }
+        len += func_0000BE38(list->name);
+        if (list->value != NULL) {
+            len += 2;
+            len += func_0000BE38(list->value);
+            len += 1;
+        }
+        len += 1;
+        if (write_out == 1) {
+            if (len < capacity - total) {
+                ret = 0x80431022;
+                goto end;
+            }
+            if (capacity < total + len) {
+                ret = 0x80431104;
+                goto end;
+            }
+            func_0000BBF8(buf, list->name);
+            if (list->value != NULL) {
+                func_0000BBF8(buf, k_eq_quote);
+                func_0000BBF8(buf, list->value);
+                func_0000BBF8(buf, k_quote);
+            }
+            func_0000BBF8(buf, k_space);
+        }
+        total += len;
+        list = list->next;
+    }
+    if (write_out && total > 1)
+        buf[total - 1] = '\0';
+    if (size != NULL)
+        *size = total;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/libhttp", func_0000907C);
 #endif
 
