@@ -937,7 +937,7 @@ s32 func_00000E7C(SceWlanSoftc *sc) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00000F1C(SceWlanSoftc *sc) {
     struct {
         u32 id;
@@ -1014,7 +1014,9 @@ s32 func_00000F1C(SceWlanSoftc *sc) {
     func_0000A98C(sc->mac, 9, &val58);
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00000F1C);
 #endif
 
@@ -4205,7 +4207,7 @@ s32 func_000037CC(SceWlanSoftc *sc, u32 cmd, SceWlanCmdReq *req) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000509C(SceWlanSoftc *sc, s32 mode) {
     s32 ret = 0;
     SceWlanHalReq *req = (SceWlanHalReq *)func_0000840C(sc, 0xC);
@@ -4238,7 +4240,9 @@ s32 func_0000509C(SceWlanSoftc *sc, s32 mode) {
     func_000067B8(sc, req->data);
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000509C);
 #endif
 
@@ -4489,15 +4493,9 @@ INCLUDE_ASM("nonmatchings/wlan", func_000053CC);
 INCLUDE_ASM("nonmatchings/wlan", func_000057D4);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan", func_0000598C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/wlan", func_00005AD4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/wlan", func_00006E24);
 #endif
 
@@ -4509,7 +4507,6 @@ INCLUDE_ASM("nonmatchings/wlan", func_00007950);
 INCLUDE_ASM("nonmatchings/wlan", func_00006FD8);
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION == 100
 s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg) {
     SceWlanBssParam *in = msg->data;
@@ -4570,11 +4567,13 @@ s32 func_00005688(SceWlanSoftc *sc, SceWlanMsg *msg) {
     func_000067B8(sc, cfg);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/wlan", func_00005688);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {
     SceWlanBssParam *in = msg->data;
     SceWlanAdhocCfg *cfg;
@@ -4617,9 +4616,6 @@ s32 func_0000598C(SceWlanSoftc *sc, SceWlanMsg *msg) {
     func_000067B8(sc, cfg);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan", func_0000598C);
-#endif
 #endif
 
 #if FW_VERSION < 201
