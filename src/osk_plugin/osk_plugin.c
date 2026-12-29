@@ -3015,203 +3015,199 @@ void func_00001CF8(paf::PhWidget *root)
     rep->active0 = 0;
     rep->count = 0;
 }
+#endif
 
+#if FW_VERSION < 150
 void func_000021E4(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->vfunc6C(6, 9);
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000021E4);
-#endif
-
-#if FW_VERSION == 100
 void func_0000225C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->vfunc6C(6, 3);
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000225C);
-#endif
-
-#if FW_VERSION == 100
 void func_000022D4(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->vfunc6C(0x18, 3);
         w->vfunc6C(6, 9);
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000022D4);
-#endif
-
-#if FW_VERSION == 100
 void func_00002364(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.2f));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002364);
-#endif
-
-#if FW_VERSION == 100
 void func_000023CC(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         vec4 c = D_0000F0C0[0];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000023CC);
-#endif
-
-#if FW_VERSION == 100
 void func_0000243C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F0D0;
+        vec4 c = D_0000F0C0[1];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000243C);
-#endif
-
-#if FW_VERSION == 100
 void func_000024AC(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F0E0;
+        vec4 c = D_0000F0C0[2];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000024AC);
-#endif
-
-#if FW_VERSION == 100
 void func_0000251C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F0F0;
+        vec4 c = D_0000F0C0[3];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000251C);
-#endif
-
-#if FW_VERSION == 100
 void func_0000258C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F100;
+        vec4 c = D_0000F0C0[4];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000258C);
-#endif
-
-#if FW_VERSION == 100
 void func_000025FC(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F110;
+        vec4 c = D_0000F0C0[5];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000025FC);
-#endif
-
-#if FW_VERSION == 100
 void func_0000266C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
-        vec4 c = D_0000F120;
+        vec4 c = D_0000F0C0[6];
         w->SetColor(c);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000266C);
-#endif
-
-#if FW_VERSION == 100
 void func_000026DC(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000026DC);
-#endif
-
-#if FW_VERSION == 100
 void func_0000273C(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     if (w != 0) {
         w->SetColor(vec4(0.47f, 0.47f, 0.47f, 1.0f));
     }
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000273C);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 void func_000027A4(paf::PhWidget *root)
 {
+#if FW_VERSION == 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     paf::PhWidget *w = (paf::PhWidget *) root->FindChild(D_000118B4, 0);
 
     if (w != 0) {
+#if FW_VERSION == 100
         w->SetColor(vec4(D_0000F294, D_0000F298, D_0000F29C, 1.0f));
+#else
+        w->SetColor(vec4(D_00010434, D_00010438, D_0001043C, 1.0f));
+#endif
     }
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000027A4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
