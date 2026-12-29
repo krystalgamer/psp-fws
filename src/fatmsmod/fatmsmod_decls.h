@@ -841,9 +841,7 @@ s32 func_00004D24(s32 a0, s32 a1, s32 a2);
 s32 func_00004DAC(s32 a0, s32 a1);
 s32 func_00004E68(s8 *arg0);
 s32 func_00004F40(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
-#if FW_VERSION < 150
 void func_00004FAC(void);
-#endif
 s32 func_00004FD4(s32 a0, s32 a1, s32 a2);
 s32 func_00005068(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000050E4(); /* FcpSendMsg wrapper; 1.50+ take one more argument */

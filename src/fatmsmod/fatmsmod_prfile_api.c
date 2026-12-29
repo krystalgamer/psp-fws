@@ -697,7 +697,212 @@ s32 func_0000CC94(s8 drive, s32 arg) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000CC94(s8 drive, s32 arg) {
+    s8 no;
+    s32 freeCl;
+    s32 idx;
+    s32 d;
+    s32 ret;
+    s32 mounted;
+    PfGeometry *geo;
+    u8 *buf;
+    u8 *p;
+    u32 sector;
+    u32 n;
+    u32 done;
+    u32 cur;
+    u32 numSectors;
+    u32 i;
+    s32 j;
+    PfFile *f;
+    u32 v;
+    u16 step;
+
+    func_0000A128();
+    if (func_0000B50C(drive, (u8 *)&no) == -1) {
+        return -1;
+    }
+    idx = no;
+    if (!(D_00027CC8[idx]->vol->flags & 0x2021)) {
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    mounted = D_00027CC8[idx]->vol->flags & 1;
+    D_00027CC8[idx]->vol->flags |= 1;
+    if (func_0000AAC4() == -1) {
+        D_00027CC8[idx]->vol->flags |= mounted;
+        return -1;
+    }
+    D_00027CC8[idx]->vol->flags |= mounted;
+    D_00019E10[idx] = 0;
+    ret = D_000276E8.unk8(arg);
+    if (ret == 0) {
+        ret = D_000276E8.unkC();
+    }
+    func_0000793C(&D_0001BCE8, 0, 0x214);
+    if (ret != 0) {
+        D_00027CC8[idx]->vol->flags &= ~1;
+        D_00027CC8[idx]->vol->flags |= 0x20;
+        func_0000B5CC();
+        D_00019E10[idx] = ret;
+        D_00019E08 = 0x1000;
+        return -1;
+    }
+    if (D_00027CC8[idx]->vol->flags & 0x800) {
+        D_00027CC8[idx]->vol->flags &= ~1;
+        D_00027CC8[idx]->vol->flags |= 0x20;
+        func_0000B5CC();
+        D_00019E08 = 0xD;
+        return -1;
+    }
+    geo = D_00027CC8[idx]->geometry;
+    func_0000AB38(geo, D_000276E4);
+    func_00007718(&D_0002790C, geo, 0x28);
+    func_00004FAC();
+    D_00027934.sector = 0;
+    D_00027934.unk4C = 0;
+    if (D_0002790C.unk1E & 1) {
+        D_000276E4->fatBufSector = -1;
+    } else {
+        D_000276E4->fatBufSector = D_0002790C.fatStart;
+        buf = D_000276E4->fatBuf;
+        p = buf;
+        for (i = 0; i < D_0002790C.bytesPerSector * D_0001BCC4.cacheSectors; i++) {
+            *p++ = 0;
+        }
+        sector = D_000276E4->fatBufSector + D_0001BCC4.cacheSectors;
+        done = D_0001BCC4.cacheSectors;
+        n = D_0001BCC4.cacheSectors;
+        while (done < D_0002790C.fatSectors) {
+            if (D_0002790C.fatSectors - done < n) {
+                n = D_0002790C.fatSectors - done;
+            }
+            for (j = 0; j < D_0002790C.numFats; j++) {
+                if (func_0000A744(buf, sector + D_0002790C.fatSectors * j, n) == -1) {
+                    goto err;
+                }
+            }
+            done += n;
+            sector += n;
+        }
+        buf[0] = D_0002790C.media;
+        buf[1] = 0xFF;
+        buf[2] = 0xFF;
+        if (D_000276E4->flags & 0x8000) {
+            buf[3] = 0xFF;
+        }
+        if (D_000276E4->flags & 0x1000) {
+            buf[3] = 0xF;
+            func_0000B418(buf + 4, 0xFFFFFFF);
+            geo->rootCluster = 0;
+            D_0002790C.rootCluster = 0;
+        }
+        sector = D_000276E4->fatBufSector;
+        n = D_0001BCC4.cacheSectors;
+        while (1) {
+            if (n == 0) {
+                break;
+            }
+            cur = n;
+            for (j = 0; j < D_0002790C.numFats; j++) {
+                if (func_0000A744(buf, sector + D_0002790C.fatSectors * j, n) == -1) {
+                    goto err;
+                }
+            }
+            n -= cur;
+            sector += cur;
+            buf += D_0002790C.bytesPerSector * cur;
+        }
+    }
+    d = D_00019E0C - 'A';
+    D_00019E14[d] = (D_0001BCC4.clusterCount - 2) | 0x80000000;
+    step = D_0002790C.unk18;
+    if (step >= 2) {
+        v = D_0001BCC4.clusterCount - step;
+        D_00019E18[d] = (v / step * step) | 0x80000000;
+        if ((D_0002790C.unk1E & 1) && (D_000276E4->flags & 0x1000)) {
+            if (step == 2) {
+                D_00019E18[d]--;
+            }
+        }
+    } else {
+        v = D_0001BCC4.clusterCount - 2;
+        if ((D_0002790C.unk1E & 1) && (D_000276E4->flags & 0x1000)) {
+            v = D_0001BCC4.clusterCount - 3;
+        }
+        D_00019E18[d] = v | 0x80000000;
+    }
+#if FW_VERSION == 100
+    D_00027CC4[d] = 2;
+#elif FW_VERSION == 102
+    D_00027DC4[d] = 2;
+#else
+    D_00027E44[d] = 2;
+#endif
+    if (D_0002790C.unk1E & 1) {
+        D_000276E4->cwdSector = 0;
+    } else if (!(D_000276E4->flags & 0x1000)) {
+        sector = D_0001BCC4.rootStart;
+        numSectors = D_0001BCC4.dataStart - D_0001BCC4.rootStart;
+        ret = D_0001BCC4.rootSectors;
+        func_0000793C(D_00027DD4, 0, 0x1000);
+        D_00027934.sector = sector;
+        for (i = 0; i < numSectors; ) {
+            if ((u16)ret > (u16)(numSectors - i)) {
+                ret = numSectors - i;
+            }
+            if (func_0000A744(D_00027DD4, sector, ret) == -1) {
+                goto err;
+            }
+            i += ret;
+            sector += ret;
+        }
+    } else {
+        if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
+            goto err;
+        }
+        func_0000B418((u8 *)(D_00027DD4 + 0x1EC), 0);
+        func_0000B418((u8 *)(D_00027DD4 + 0x1E8), -1);
+        for (i = 0, j = -1; i < 2; i++) { /* j holds the error value */
+            if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == j) {
+                goto err;
+            }
+        }
+        if (func_0000AFD0(&freeCl) == -1) {
+        err:
+            D_00027CC8[idx]->vol->flags &= ~1;
+            D_00027CC8[idx]->vol->flags |= 0x20;
+            func_0000B5CC();
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+    }
+    D_000276E4->unk1C = 0;
+    D_000276E4->flags |= 1;
+    /* `done` is reused as the file index */
+    for (done = 0; done < 10; done++) {
+        f = &D_0001BEFC[done];
+        if (f->drive == D_00019E0C) {
+            f->unk54 = 0;
+            f->flags = 0;
+        }
+    }
+    D_00027DD0[d] = 0;
+    if (D_00019E0C != (s8)D_000193F8) {
+        if (func_0000B5CC() == -1) {
+            D_00027CC8[idx]->vol->flags &= ~1;
+            D_00027CC8[idx]->vol->flags |= 0x20;
+        }
+    }
+    D_00027804[0] = '\\';
+    D_00027804[1] = '\0';
+    D_00019E20[0] = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000CC94);
 #endif
 
@@ -1729,12 +1934,11 @@ void func_0001A630(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 200
-
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024D84);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_0000EA3C(s8 drive) {
     static const char kSlash[] = "\\";
     static const char kEmpty[] = "";
@@ -1788,8 +1992,9 @@ s32 func_0000EA3C(s8 drive) {
     func_0000B5CC();
     return ret;
 }
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 static const char kEc18Slash[];
 static const char kEc18Empty[];
 
@@ -2006,14 +2211,230 @@ s32 func_0000EC18(s8 drive, char *label) {
     func_0000B5CC();
     return ret;
 }
+
 static const char kEc18Slash[] = "\\";
 static const char kEc18Empty[4] = "";
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DAC);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EC18);
+s32 func_0000EC18(s8 drive, char *label) {
+    FatDirEnt de;
+    char name[12] = "           ";
+    u32 len;
+    u32 next;
+    u32 newClus;
+    s32 got;
+    u32 clus;
+    FatDirEnt *ent;
+    u32 sector;
+    u32 numSectors;
+    s32 step;
+    u32 freeSector;
+    s32 freeIdx;
+    u32 i;
+    s32 j;
+    s32 mb;
+    s32 ret;
+    s32 perSector;
+    PfGeometry *geo;
+    char c;
+    u32 end;
+
+    func_0000A128();
+    if (label == NULL || func_00004E68(label) == 0) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (label[0] == ' ') {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (label[0] == (char)0xE5) {
+        label[0] = 5;
+    }
+    mb = 0;
+    for (i = 0; i < 12; i++, label++) {
+        step = *label;      /* step reused for the raw character: reproduces the original source */
+        c = step;
+        if (c == '\0') {
+            break;
+        }
+        if (mb == 0 && func_0000A7C0((const u8 *)label) != 0) {
+            if (i == 7) {
+                D_00019E08 = 0x16;
+                return -1;
+            }
+            mb = 2;
+        }
+        if (func_000060D4(c) == -1 && mb == 0) {
+            D_00019E08 = 0x16;
+            return -1;
+        }
+        if (mb == 0) {
+            name[i] = func_00004BBC(c);
+        } else {
+            name[i] = c;
+            mb--;
+        }
+    }
+    if (i >= 12) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    if (func_00018570(drive) == -1) {
+        return -1;
+    }
+    if (D_000276E4->flags & 0x800) {
+        D_00019E08 = 0xD;
+        func_0000B5CC();
+        return -1;
+    }
+    if (D_000276E4->flags & 0x1000) {
+        if (D_0002790C.rootCluster == 0) {
+            D_00019E08 = 0xD;
+            func_0000B5CC();
+            return -1;
+        }
+        sector = func_00007BB0(D_0002790C.rootCluster);
+        numSectors = D_0002790C.sectorsPerCluster;
+        clus = D_0002790C.rootCluster;
+        newClus = 0;
+    } else {
+        numSectors = D_0001BCC4.dataStart - D_0001BCC4.rootStart;
+        sector = D_0001BCC4.rootStart;
+    }
+    step = D_0001BCC4.rootSectors;
+    func_0000BAF8(sector);
+    freeSector = 0;
+    geo = &D_0002790C;
+    i = 0;
+    while (i < numSectors) {
+        step = numSectors - i < step ? numSectors - i : step;
+        if (func_00007C30(0, 0, 0, 0, sector, &len) == -1) {
+            D_00019E08 = D_00019E04;
+            func_0000B5CC();
+            func_0000793C(&D_0001BCE8, 0, 0x214);
+            return -1;
+        }
+        if (D_000276E4->flags & 0x1000) {
+            /* geo here, but the variable itself elsewhere: the only matching form */
+            func_0000BC38(geo->rootCluster, "\\");
+        } else {
+            func_0000BC38(0, "\\");
+        }
+        ent = (FatDirEnt *)D_00027DD4;
+        for (j = 0; j < (s16)(D_0002790C.bytesPerSector * step) / 32; j++, ent++) {
+            c = ent->name[0];
+            if (ent->attr & 8) {
+                if ((s8)ent->attr != 0xF) {
+                    freeSector = sector;
+                    freeIdx = j;
+                    break;
+                }
+            }
+            if (c == '\0' || c == (char)0xE5) {
+                if (freeSector == 0) {
+                    freeSector = sector;
+                    freeIdx = j;
+                }
+                if (c == '\0') {
+                    break;
+                }
+            }
+        }
+        if (j < (s16)(D_0002790C.bytesPerSector * step) / 32) {
+            break;
+        }
+        end = i + step;
+        if (D_000276E4->flags & 0x1000) {
+            if (end == numSectors) {
+                if (func_000086E8(clus, &next) == -1) {
+                    break;
+                }
+                if (next == 0xFFFFFFF) {
+                    if (func_000095BC(clus, 1, &newClus, &got) == -1) {
+                        break;
+                    }
+                    func_0000793C(D_00027DD4, 0, 0x1000);
+                    freeSector = func_00007BB0(newClus);
+                    D_00027934.sector = freeSector;
+                    step = D_0001BCC4.rootSectors;
+                    for (j = 0; (u16)j < D_0002790C.sectorsPerCluster; j += step) {
+                        if (D_0002790C.sectorsPerCluster - j < step) {
+                            step = D_0002790C.sectorsPerCluster;
+                        }
+                        if (func_0000A744(D_00027DD4, freeSector + j, step) == -1) {
+                            func_00008954(clus, 0xFFFFFFF);
+                            func_00008954(newClus, 0);
+                            D_00027934.sector = 0;
+                            func_0000793C(&D_0001BCE8, 0, 0x214);
+                            D_00019E08 = D_00019E04;
+                            func_0000B5CC();
+                            return -1;
+                        }
+                    }
+                    clus = newClus;
+                    freeIdx = 0;
+                    func_00009BF0();
+                    break;
+                }
+                if (func_00008EFC(clus, 1, &clus) == -1) {
+                    break;
+                }
+                sector = func_00007BB0(clus);
+                end = 0;
+                goto next;
+            }
+        }
+        sector += step;
+    next:
+        i = end;
+    }
+    if (freeSector == 0) {
+        func_0000793C(&D_0001BCE8, 0, 0x214);
+        D_00019E08 = 0x1C;
+        func_0000B5CC();
+        return -1;
+    }
+    func_0000793C(&de, 0, 0x20);
+    func_00007718(&de, name, 11);
+    de.attr = 8;
+    func_00009F90(&de, 1);
+    perSector = D_0002790C.bytesPerSector / 32;
+    freeSector += freeIdx / perSector;
+    freeIdx %= perSector;
+    freeIdx *= 32;
+    if (func_00007C30(1, freeIdx, 0x20, &de, freeSector, &len) == -1) {
+        func_0000793C(&D_0001BCE8, 0, 0x214);
+        D_00019E08 = D_00019E04;
+        func_0000B5CC();
+        return -1;
+    }
+    func_0000BC38(D_0001BCE8.unk0, "\\");
+    if (D_000276E4->flags & 0x1000) {
+        func_00007718(&de, name, 11);
+                for (i = 0; i < 2; i++) {
+            if (func_00007C30(1, 0x47, 11, &de, D_0002790C.unk1C * i, &len) == -1) {
+                func_0000793C(&D_0001BCE8, 0, 0x214);
+                D_00019E08 = D_00019E04;
+                func_0000B5CC();
+                return -1;
+            }
+            func_0000BC38(0, "");
+        }
+    }
+    ret = func_00009DC0();
+    if (ret != 0) {
+        D_00019E08 = D_00019E04;
+    }
+    func_0000B5CC();
+    return ret;
+}
 #endif
-#elif FW_VERSION >= 200 && FW_VERSION < 271
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024D84);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EA3C);
