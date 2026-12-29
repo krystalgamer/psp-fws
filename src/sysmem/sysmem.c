@@ -250,7 +250,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB60);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelCreateHeap(s32 mpid, u32 size, u32 flag, const char *name) {
     SceSysmemUidCB *uid;
     SceSysmemHeapBlock *block = NULL;
@@ -295,7 +295,9 @@ SceUID sceKernelCreateHeap(s32 mpid, u32 size, u32 flag, const char *name) {
     resumeIntr(intr);
     return uid->uid;
 }
-#elif FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 350)
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateHeap);
 #endif
 
@@ -1139,7 +1141,7 @@ s32 func_0000125C(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000125C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00001458(const char *name, u32 attr, u32 addr, u32 size) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryPartition *part;
@@ -1165,10 +1167,6 @@ s32 func_00001458(const char *name, u32 attr, u32 addr, u32 size) {
     resumeIntr(oldIntr);
     return uid->uid;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00001458);
 #endif
 
 #if FW_VERSION < 201
@@ -1289,7 +1287,7 @@ s32 func_00001200(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 sceKernelQueryMemoryPartitionInfo(SceUID mpid, SceSysmemPartitionInfo *info) {
     SceSysmemMemoryPartition *part = MpidToCB(mpid);
     SceSysmemPartitionInfo localInfo;
@@ -2014,7 +2012,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000184C);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000F3F0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 SceUID sceKernelAllocPartitionMemory(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryPartition *part;
@@ -2061,7 +2059,9 @@ SceUID sceKernelAllocPartitionMemory(s32 mpid, const char *name, s32 type, u32 s
     resumeIntr(oldIntr);
     return uid->uid;
 }
-#elif FW_VERSION < 150 || FW_VERSION >= 201
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocPartitionMemory);
 #endif
 
