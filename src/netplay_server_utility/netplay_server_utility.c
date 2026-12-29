@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -35,12 +35,26 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_0000015C(void) {
+    if (D_00003D14 == 1) {
+        D_00003D10->PageOpen(D_0000375C, 0, 0);
+        D_00003D10->PageActivate(D_0000375C);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001C4);
+void func_000001C4(void) {
+#if FW_VERSION < 150
+    func_00000E90();
+#else
+    func_0000106C();
+#endif
+    D_00003D0C->unk1C = 2;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001F0);
+u8 func_000001F0(void) {
+    return D_00003D14;
+}
 
 s32 func_000001FC(void) {
     func_0000015C();
@@ -59,7 +73,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001C4);
@@ -261,16 +275,12 @@ void func_00000388(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 void func_000003CC(void) {
     D_0000459C.Term();
     D_00003D0C = 0;
     D_00003D14 = 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000003CC);
 #endif
 
 #if FW_VERSION >= 282

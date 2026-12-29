@@ -541,10 +541,16 @@ void func_00000F3C(void) {
 
 }
 
-#if FW_VERSION == 102
 void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
+#if FW_VERSION == 102
     if (!((e->unk8 >> 8) & 0x80) && g_nsu_state == 1) {
+#else
+    if (!((e->unk8 >> 8) & 0x80) && g_nsu_state == 1 && D_0000409C == 0) {
+#endif
         w->KillTimerCB(1);
+#if FW_VERSION == 103
+        ((paf::View *) paf::View::Find(D_000037C0))->PlaySound(D_00003CFC);
+#endif
         g_nsu_state = 2;
         func_00001F28();
         if (D_00003D20 != 0) {
@@ -554,9 +560,6 @@ void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
         func_000005A4(2);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F44);
-#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
 
@@ -585,7 +588,11 @@ void func_000014C4(s32 arg0) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000015BC);
+void func_000015BC(paf::PhWidget *w, NsuEvent *e) {
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00001FB4();
+    }
+}
 #endif
 
 #if FW_VERSION == 102

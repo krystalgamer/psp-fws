@@ -5,7 +5,7 @@
   "funcs": {
     "Job_Cancel": "s32 Job_Cancel(s32, s32);",
     "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);",
-    "LinkDiscoverSkip": "#if FW_VERSION >= 102 && FW_VERSION < 201\nextern s32 g_nsu_abort;\nextern const char D_00003AEC[];\ns32 LinkDiscoverSkip(s32);\ns32 sceWlanGetSwitchState(void);\ns32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);\nvoid func_000005A4(s32 arg0);\nvoid func_00000610(s32 arg0);\nvoid func_00000684(s32 accept, paf::PhScene *scene);\nvoid func_00000740(s32 arg0, paf::PhWidget *w);\nvoid func_00000818(void);\nvoid func_00000834(paf::PhWidget *w);\nvoid func_000008D4(void);\ns32 func_00000A94(void);\nvoid func_00000AB8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);\nvoid func_00000BC4(void);\nvoid func_00000CBC(void);\nvoid func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);\ns32 func_00000E44(void);\nvoid func_00000E78(void);\nvoid func_00000F18(paf::PhScene *scene, s32 err, s32 unused);\nvoid func_00000F44(paf::PhWidget *w, NsuEvent *e);\nvoid func_000014C4(s32 arg0);\ns32 func_00001F3C(s32 arg0);\ns32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);\n#endif",
+    "LinkDiscoverSkip": "#if FW_VERSION >= 102 && FW_VERSION < 201\nextern s32 g_nsu_abort;\nextern const char D_00003AEC[];\nextern const char D_00003CFC[];\ns32 LinkDiscoverSkip(s32);\ns32 sceWlanGetSwitchState(void);\ns32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);\nvoid func_000001C4(void);\nu8 func_000001F0(void);\nvoid func_000003CC(void);\nvoid func_000005A4(s32 arg0);\nvoid func_00000610(s32 arg0);\nvoid func_00000684(s32 accept, paf::PhScene *scene);\nvoid func_00000740(s32 arg0, paf::PhWidget *w);\nvoid func_00000818(void);\nvoid func_00000834(paf::PhWidget *w);\nvoid func_000008D4(void);\ns32 func_00000A94(void);\nvoid func_00000AB8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);\nvoid func_00000BC4(void);\nvoid func_00000CBC(void);\nvoid func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);\ns32 func_00000E44(void);\nvoid func_00000E78(void);\nvoid func_00000E90(void);\nvoid func_00000F18(paf::PhScene *scene, s32 err, s32 unused);\nvoid func_00000F44(paf::PhWidget *w, NsuEvent *e);\nvoid func_0000106C(void);\nvoid func_000014C4(s32 arg0);\nvoid func_000015BC(paf::PhWidget *w, NsuEvent *e);\ns32 func_00001F3C(s32 arg0);\ns32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);\n#endif",
     "NsuSetEnterString": "#if defined(__cplusplus) && FW_VERSION < 201\n/* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */\nNsuWStrLocal NsuSetEnterString(const wchar_t *s) __asm__(\"_ZN3vsh31SetButtonNavigationString_EnterEPKw\");\nNsuWStrLocal NsuSetBackString(const wchar_t *s) __asm__(\"_ZN3vsh30SetButtonNavigationString_BackEPKw\");\n#endif",
     "_ZN14Class_00004490D0Ev": "void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);",
     "_ZN14Class_00004490D1Ev": "void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);",
@@ -15,7 +15,7 @@
     "func_0000015C": "void func_0000015C(void);",
     "func_000001AC": "void func_000001AC(void);",
     "func_000001E4": "u8 func_000001E4(void);",
-    "func_000001F0": "s32 func_000001F0(void);",
+    "func_000001F0": "#if FW_VERSION == 100 || FW_VERSION >= 201\ns32 func_000001F0(void);\n#endif",
     "func_000001FC": "s32 func_000001FC(void);",
     "func_0000021C": "#if FW_VERSION == 100\nvoid func_0000021C(paf::View *view);\n#endif",
     "func_000002F8": "#if defined(__cplusplus) && FW_VERSION == 100\nvoid func_000002F8(paf::View *view);\n#endif",
@@ -226,7 +226,7 @@
     "hand_func_00003A00": "typedef void (*func_ptr)(void);"
   },
   "vars": {
-    "D_0000375C": "#if FW_VERSION == 100\nextern const char D_0000375C[];\n#else\nextern s8 D_0000375C;\n#endif",
+    "D_0000375C": "#if FW_VERSION < 201\nextern const char D_0000375C[];\n#else\nextern s8 D_0000375C;\n#endif",
     "D_00003770": "#if FW_VERSION == 100\nextern const char D_00003770[];\n#else\nextern s8 D_00003770;\n#endif",
     "D_000037C0": "#if FW_VERSION < 201\nextern const char D_000037C0[];\n#else\nextern M2C_UNK D_000037C0;\n#endif",
     "D_000037D0": "#if FW_VERSION < 201\nextern const char D_000037D0[];\n#endif",
@@ -260,7 +260,7 @@
     "D_00003ED4": "#if FW_VERSION < 201\nextern s32 D_00003ED4;\n#endif",
     "D_00004068": "extern func_ptr D_00004068[];",
     "D_00004094_v103": "extern M2C_UNK D_00004094_v103;",
-    "D_0000409C": "extern s8 D_0000409C;",
+    "D_0000409C": "extern u8 D_0000409C;",
     "D_00004154": "extern s8 D_00004154;",
     "D_00004160": "extern s32 D_00004160;",
     "D_0000416C": "extern M2C_UNK D_0000416C;",

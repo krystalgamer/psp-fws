@@ -477,7 +477,7 @@ struct VStr {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0000375C[];
 #else
 extern s8 D_0000375C;
@@ -571,7 +571,7 @@ extern s32 D_00003ED4;
 #endif
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
-extern s8 D_0000409C;
+extern u8 D_0000409C;
 extern s8 D_00004154;
 extern s32 D_00004160;
 extern M2C_UNK D_0000416C;
@@ -606,9 +606,13 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern s32 g_nsu_abort;
 extern const char D_00003AEC[];
+extern const char D_00003CFC[];
 s32 LinkDiscoverSkip(s32);
 s32 sceWlanGetSwitchState(void);
 s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
+void func_000001C4(void);
+u8 func_000001F0(void);
+void func_000003CC(void);
 void func_000005A4(s32 arg0);
 void func_00000610(s32 arg0);
 void func_00000684(s32 accept, paf::PhScene *scene);
@@ -623,9 +627,12 @@ void func_00000CBC(void);
 void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 s32 func_00000E44(void);
 void func_00000E78(void);
+void func_00000E90(void);
 void func_00000F18(paf::PhScene *scene, s32 err, s32 unused);
 void func_00000F44(paf::PhWidget *w, NsuEvent *e);
+void func_0000106C(void);
 void func_000014C4(s32 arg0);
+void func_000015BC(paf::PhWidget *w, NsuEvent *e);
 s32 func_00001F3C(s32 arg0);
 s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
@@ -667,7 +674,9 @@ M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_000001AC(void);
 u8 func_000001E4(void);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_000001F0(void);
+#endif
 s32 func_000001FC(void);
 #if FW_VERSION == 100
 void func_0000021C(paf::View *view);
