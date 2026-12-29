@@ -714,17 +714,21 @@ extern s32 D_00005ACC;
 #if FW_VERSION < 201
 extern UpdApp *D_00005AD0;
 #endif
+extern const char D_00005758[];
 extern const char D_000058D8[];
 extern const char D_0000598C[];
 extern const char D_000059EC[];
 extern M2C_UNK D_00005A84;
+extern const char D_00005AA4[];
 extern const char D_00005B18[];
 extern const char D_00005B78[];
 extern M2C_UNK D_00005BB0;
+extern const char D_00005BD0[];
 extern const char D_00005C14[];
 extern const char D_00005C18[];
 extern M2C_UNK D_00005C24;
 extern M2C_UNK D_00005C30;
+extern const char D_00005C70[];
 extern const char D_00005D38[];
 extern s32 D_00005DA8;
 #ifdef __cplusplus
@@ -839,18 +843,26 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000D8C;
 #endif
 s32 func_00000F94(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
 #else
 extern s32 func_00001040;
 #endif
+#if FW_VERSION == 103
+void func_00001164(s32 a0, s32 a1, s32 a2, s32 err);
+#else
 extern s32 func_00001164;
+#endif
 #if FW_VERSION < 201
 s32 func_000011A8(void);
 #else
 extern s32 func_000011A8;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001290(s32 a0, s32 a1, s32 a2, s32 err);
+#else
 extern s32 func_00001290;
+#endif
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
 s32 func_00001398(void *);
@@ -956,7 +968,33 @@ void func_0000217C(void);
 s32 func_00002188(void);
 s32 func_00002204(s32, s32);
 void func_0000226C(void);
+void func_00000694(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000071C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000748(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000E3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00001810(paf::View *arg0);
+void func_00001B28(paf::View *arg0);
 s32 func_00002288(void);
+s32 func_000022E8(void);
+s32 func_00002378(void);
+s32 func_00002404(void);
+s32 func_0000268C(void);
+s32 func_000026EC(void);
+s32 func_0000277C(void);
+s32 func_00002808(void);
+s32 sceIoChstat(const char *file, void *stat, s32 bits);
+s32 sceRtcGetCurrentClockLocalTime(void *time);
+#ifdef __cplusplus
+extern "C++" { namespace vsh { s32 GetMsInfo(u32 *, u32 *, u32 *, u32 *); } }
+#endif
+typedef struct UpdIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 unk10[0x20];
+    u8 st_mtime[0x10];
+    u8 unk40[0x20];
+} UpdIoStat;
 void func_0000228C(void);
 void func_000022C0(void);
 void func_00002360(paf::View *arg0);

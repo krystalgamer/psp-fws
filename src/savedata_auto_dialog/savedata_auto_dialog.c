@@ -365,11 +365,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000408);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
+void func_00000680(void) {
+    Job_Start(0, (void *) func_000001B0, D_00010824, -1, -1, (void *) &func_00000474);
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000067C);
+void func_0000067C(void) {
+    Job_Start(0, (void *) func_000001B0, D_00010844, -1, -1, (void *) &func_00000474);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -640,16 +644,44 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000101C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000008FC);
+void func_000008FC(void) {
+    s32 out;
+    s32 r = sceIoDevctl(D_000101B4, 0x2025806, 0, 0, &out, 4);
+    s32 val;
+    if (r < 0) {
+        val = r;
+    } else {
+        val = (out == 1);
+    }
+    D_0001084C = (val != 0);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000954);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A1C);
+void func_00000A1C(char *buf, s32 len, u32 bytes) {
+    if (bytes <= 0x9C3C00) {
+        sce_paf_private_snprintf(buf, len, D_000101C0, (bytes + 0x3FF) >> 10);
+    } else {
+        sce_paf_private_snprintf(buf, len, D_000101C8, (bytes + 0xFFFFF) >> 20);
+    }
+}
+
+void func_00000A78(char *buf, s32 len, u32 kb) {
+    if (kb < 10000) {
+        sce_paf_private_snprintf(buf, len, D_000101C0, kb);
+    } else if (kb <= 0x9C3C00) {
+        sce_paf_private_snprintf(buf, len, D_000101C8, kb >> 10);
+    } else {
+        sce_paf_private_snprintf(buf, len, "%d GB", kb >> 20);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A78);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A78);
-
 s32 func_00000AD8(void) {
     return D_0001083C * D_00010848;
 }
@@ -1196,7 +1228,29 @@ extern "C" s32 func_000155C4(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000AF4);
+s32 func_00000AF4(void *ctx) {
+    struct SdaMsFree {
+        s32 clusters;
+        s32 csize;
+        u32 kb;
+        char str[8];
+    };
+    if (ctx == 0) {
+        return 0x8010300A;
+    }
+    SdaMsFree *p = *(SdaMsFree **) ((u8 *) ctx + 0x5D0);
+    if (__builtin_expect(p != 0, 0)) {
+        s32 clusters = func_00000AD8();
+        s32 csize = D_00010840;
+        p->clusters = clusters;
+        p->csize = csize;
+        u32 kb = (u32) (clusters * csize + 0x3FF) >> 10;
+        p->kb = kb;
+        func_00000A78(p->str, 8, kb);
+        return 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000B6C);
 
@@ -9214,17 +9268,49 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001DE4);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002298);
+s32 func_00002298(void) {
+    u32 info[2];
+    if (sceUmdCheckMedium() == 0) {
+        return -1;
+    }
+    info[0] = 8;
+    s32 r = sceUmdGetDiscInfo(info);
+    if (r != 0) {
+        return r;
+    }
+    if ((info[1] & 0x10) == 0) {
+        return -2;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002290);
+s32 func_00002290(void) {
+    u32 info[2];
+    if (sceUmdCheckMedium() == 0) {
+        return -1;
+    }
+    info[0] = 8;
+    s32 r = sceUmdGetDiscInfo(info);
+    if (r != 0) {
+        return r;
+    }
+    if ((info[1] & 0x10) == 0) {
+        return -2;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001870);
+void func_00001870(s32 arg0) {
+    D_00010850 = arg0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024E8);
+s32 func_000024E8(void) {
+    return D_00010850;
+}
 
 void *func_00007F74(u32 size) {
     if (D_00047D24.alloc == NULL) {

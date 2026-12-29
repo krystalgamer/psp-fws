@@ -317,13 +317,6 @@ s32 vvvGetVersion(const char *path, void *buf, s32 size, s32 *outSize);
 s32 sce_paf_private_atol(const char *s);
 s32 sce_paf_private_strtol(const char *s, char **end, s32 base);
 }
-
-struct UpdIoStat {
-    s32 st_mode;
-    u32 st_attr;
-    s64 st_size;
-    u8 pad[0x50];
-};
 #endif
 
 #if FW_VERSION == 100
