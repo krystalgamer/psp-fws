@@ -734,11 +734,13 @@ extern u8 D_00005E5D;
 #endif
 extern u8 D_00005E74;
 extern u8 D_00005E75;
+extern s32 D_00005E7C;
 extern const char D_00006068[];
 extern const char D_00006104[];
 extern const char D_00006108[];
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
+extern s32 D_00006200;
 extern s32 D_00006298;
 #ifdef __cplusplus
 extern bool D_0000634C;
@@ -748,6 +750,8 @@ extern u8 D_0000634C;
 extern u8 D_0000634D;
 #endif
 extern u8 D_00006368;
+extern u8 D_00006369;
+extern s32 D_00006370;
 extern s32 D_00006364;
 extern func_ptr D_00007280[];
 extern const char D_000073BC[];
@@ -1113,6 +1117,9 @@ s32 vshChkregGetPsCode(void *out);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+s32 sceVshCommonUtil_7EEFA381(VWStr *str, s32 err);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_B296D591(u32 *a, u32 *b, u32 *c, u32 *d);
 M2C_UNK sce_paf_private_free(...);

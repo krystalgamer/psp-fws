@@ -1111,7 +1111,31 @@ void func_00000EE8(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000984(void) {
+    UpdApp *app = func_00005364();
+    VStrArray *stack = &app->unk4;
+    const char *page = 0;
+
+    if (stack->count != 0) {
+        VStr *top = app->unk4.data + stack->count;
+        page = top[-1].buf;
+    }
+    if (sce_paf_private_strcmp(page, D_0000742C) == 0 && app->unk40 != 0) {
+        paf::View *view = app->unk0;
+        const char *page2 = 0;
+        if (stack->count != 0) {
+            VStr *top = app->unk4.data + stack->count;
+            page2 = top[-1].buf;
+        }
+        ((paf::PhWidget *) view->PageRoot(page2))->SetInterval(3, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000028D4, 0);
+    } else {
+        func_000028A8((s32) func_00002870);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000984);
 #endif
 
@@ -1136,7 +1160,27 @@ void func_00000EE8(paf::PhWidget *w) {
     w->SetInterval(2, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000214C, 0);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000958);
+void func_00000958(void) {
+    UpdApp *app = func_00005364();
+    VStrArray *stack = &app->unk4;
+    const char *page = 0;
+
+    if (stack->count != 0) {
+        VStr *top = app->unk4.data + stack->count;
+        page = top[-1].buf;
+    }
+    if (sce_paf_private_strcmp(page, D_0000598C) == 0 && app->unk40 != 0) {
+        paf::View *view = app->unk0;
+        const char *page2 = 0;
+        if (stack->count != 0) {
+            VStr *top = app->unk4.data + stack->count;
+            page2 = top[-1].buf;
+        }
+        ((paf::PhWidget *) view->PageRoot(page2))->SetInterval(3, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002828, 0);
+    } else {
+        func_000028A8((s32) func_00002870);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
@@ -2334,55 +2378,6 @@ void func_00002B24(s32 arg0, s32 *result) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
 #endif
 
-#if FW_VERSION == 100
-// symbol: func_000019CC
-void func_000019CC(const char *msg, s32 err, s32 flag) {
-    UpdApp *app;
-    paf::View *view;
-    const char *page;
-    paf::PhWidget *w;
-
-    if (D_00005AC5 != 0) {
-        return;
-    }
-    if (flag == 0) {
-        D_00005AC5 = 1;
-    }
-    app = func_00005364();
-    view = app->unk0;
-    page = 0;
-    if (app->unk4.count != 0) {
-        VStr *top = app->unk4.data + app->unk4.count;
-        page = top[-1].buf;
-    }
-    if (page == 0) {
-        page = D_0000743C;
-    }
-    w = (paf::PhWidget *) view->PageRoot(page);
-    D_00005ACC = flag;
-    UpdWStrLocal text((const u16 *) scePaf_BB3CBD19(view, msg, -1));
-    if (err != 0) {
-        u16 buf[0xC];
-        text.str.Append(D_00005584, sce_paf_private_wcslen((s32) D_00005584));
-        sce_paf_private_swprintf(buf, 0xC, D_00005588, err);
-        VWStr num(buf);
-        text.str.Append(num.buf, num.len);
-    }
-    D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
-    D_00005AAC = vsh::ShowButtonNavigation_Enter(false);
-    D_00005AAD = vsh::ShowButtonNavigation_Back(true);
-    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 0, 0, &D_00005ACC);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
-#endif
-
 #if FW_VERSION == 102
 extern "C" void func_00001810(paf::View *v) {
     UpdSysIface *iface = (UpdSysIface *) v->GetInterface(1);
@@ -2394,7 +2389,24 @@ extern "C" void func_00001810(paf::View *v) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001B28);
+extern "C" void func_00001B28(paf::View *v) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_000073F8);
+    if (sys != 0) {
+        UpdSysIface *sysIf = (UpdSysIface *) sys->GetInterface(1);
+        if (sysIf != 0) {
+            ((void (*)(s32, float)) sysIf->unk0[13])(0, 100.0f);
+        }
+    }
+    UpdSysIface *iface = (UpdSysIface *) v->GetInterface(1);
+    if (iface != 0) {
+        vsh::Infobar_Close(false);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        UpdApp *app = func_00005364();
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot((const char *) &D_00005224));
+        ((void (*)(void *, s32, s32)) iface->unk0[3])(&D_00005A84, 0, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2420,8 +2432,97 @@ void func_00002B24(s32 arg0, s32 *result) {
         break;
     }
 }
+#endif
 
+#if FW_VERSION < 201
+// symbol: func_000019CC
+void func_000019CC(const char *msg, s32 err, s32 flag) {
+    UpdApp *app;
+    paf::View *view;
+    const char *page;
+    paf::PhWidget *w;
+
+#if FW_VERSION == 100
+    if (D_00005AC5 != 0) {
+        return;
+    }
+    if (flag == 0) {
+        D_00005AC5 = 1;
+    }
+#elif FW_VERSION < 150
+    if (D_00005E75 != 0) {
+        return;
+    }
+    if (flag == 0) {
+        D_00005E75 = 1;
+    }
+#else
+    if (D_00006369 != 0) {
+        return;
+    }
+    if (flag == 0) {
+        D_00006369 = 1;
+    }
+#endif
+    app = func_00005364();
+    view = app->unk0;
+    page = 0;
+    if (app->unk4.count != 0) {
+        VStr *top = app->unk4.data + app->unk4.count;
+        page = top[-1].buf;
+    }
+    if (page == 0) {
+        page = D_0000743C;
+    }
+    w = (paf::PhWidget *) view->PageRoot(page);
+#if FW_VERSION == 100
+    D_00005ACC = flag;
+#elif FW_VERSION == 102
+    D_00005E7C = flag;
+#elif FW_VERSION == 103
+    D_00006200 = flag;
+#else
+    D_00006370 = flag;
+#endif
+    UpdWStrLocal text((const u16 *) scePaf_BB3CBD19(view, msg, -1));
+    if (err != 0) {
+#if FW_VERSION < 103
+        u16 buf[0xC];
+        text.str.Append(D_00005584, sce_paf_private_wcslen((s32) D_00005584));
+        sce_paf_private_swprintf(buf, 0xC, D_00005588, err);
+        VWStr num(buf);
+        text.str.Append(num.buf, num.len);
+#else
+        sceVshCommonUtil_7EEFA381(&text.str, err);
+#endif
+    }
+    D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+#if FW_VERSION == 100
+    D_00005AAC = vsh::ShowButtonNavigation_Enter(false);
+    D_00005AAD = vsh::ShowButtonNavigation_Back(true);
+    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 0, 0, &D_00005ACC);
+#elif FW_VERSION == 102
+    D_00005E5C = vsh::ShowButtonNavigation_Enter(false);
+    D_00005E5D = vsh::ShowButtonNavigation_Back(true);
+    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 7, 0, &D_00005E7C);
+#elif FW_VERSION == 103
+    D_00005E5C = vsh::ShowButtonNavigation_Enter(false);
+    D_00005E5D = vsh::ShowButtonNavigation_Back(true);
+    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 7, 0, &D_00006200);
+#else
+    D_0000634C = vsh::ShowButtonNavigation_Enter(false);
+    D_0000634D = vsh::ShowButtonNavigation_Back(true);
+    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 7, 0, &D_00006370);
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 #endif
 
 #if FW_VERSION < 201
