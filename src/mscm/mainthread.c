@@ -72,9 +72,11 @@ s32 func_0000179C(SceSize args, void *argp) {
 INCLUDE_ASM("nonmatchings/mainthread", func_00001B88);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000018B8(s32 slot) {
+#if FW_VERSION < 150
     s32 st;
+#endif
     s32 buf[1];
     s32 ret;
     s32 i;
@@ -83,7 +85,11 @@ s32 func_000018B8(s32 slot) {
     u32 entry;
     s32 (*cmd)(SceMScmHC *hc, s32 cmd, s32 *result, s32 unk, void *arg);
 
+#if FW_VERSION < 150
     st = 0;
+#else
+    ret = 0;
+#endif
     sceLedSetMode(0, 0, 0);
 #if FW_VERSION == 100
     ret = func_00005C8C(slot, &st);
@@ -93,7 +99,7 @@ s32 func_000018B8(s32 slot) {
     sceKernelPowerLock(0);
     sceMScmSetSlotPower(&D_00006F14[slot], 1);
     sceKernelDelayThread(100000);
-#else
+#elif FW_VERSION < 150
     func_00005C8C(slot, &st);
     if (st != 0) {
         return 0;
@@ -106,6 +112,10 @@ s32 func_000018B8(s32 slot) {
         sceKernelPowerUnlock(0);
         return 0;
     }
+#else
+    sceKernelPowerLock(0);
+    sceMScmSetSlotPower(&D_00006F14[slot], 1);
+    sceKernelDelayThread(100000);
 #endif
     intr = sceKernelSuspendDispatchThread();
     for (i = 0; i < 32; i++) {
@@ -121,7 +131,11 @@ s32 func_000018B8(s32 slot) {
     sceKernelResumeDispatchThread(intr);
     cb = &D_00006ED8[slot];
     if (cb->attached == 0) {
+#if FW_VERSION >= 150
+        D_00007334[slot] = 1;
+#else
         D_00006ED4[slot] = 1;
+#endif
         sceKernelPowerUnlock(0);
         return 0;
     }
@@ -147,15 +161,20 @@ s32 func_000018B8(s32 slot) {
     }
     sceKernelResumeDispatchThread(intr);
     memset(&D_00006ED8[slot], 0, 0x20);
+#if FW_VERSION >= 150
+    D_00006F90[slot] = 0;
+    D_00007334[slot] = 1;
+#else
     D_00006B40[slot] = 0;
     D_00006ED4[slot] = 1;
+#endif
     _sceMScmReinitializeHC(slot);
     sceKernelPowerUnlock(0);
     return ret;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mainthread", func_000018B8);
 #endif
 
@@ -419,7 +438,31 @@ s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000244C(SceSize args, void *argp) {
+    s32 index = ((SceMScmHC *)argp)->index;
+    SceUID evf = D_00006F14[index].evf;
+    u32 bits;
+    s32 both;
+
+    for (;;) {
+        bits = 0;
+        sceKernelWaitEventFlag(g_mediaEvf[index], 0xC0000000, 0x11, &bits, NULL);
+        both = ((bits & 0xC0000000) == 0xC0000000);
+        sceKernelPowerLock(0);
+        if ((s32)bits < 0) {
+            sceKernelSetEventFlag(evf, 0x80000000);
+            func_000018B8(index);
+        }
+        if ((!both && (bits & 0x40000000)) || (both && (bits & 0x40000000) && g_ejectTime[index] < g_insertTime[index])) {
+            D_00007334[index] = 2;
+            sceKernelSetEventFlag(evf, 0x40000000);
+            func_00001BA0(index);
+        }
+        sceKernelPowerUnlock(0);
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mainthread", func_0000244C);
 #endif
 

@@ -2156,7 +2156,7 @@ s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00004D30(s32 intno, SceMScmHC *hc) {
     s32 ret;
     s32 index;
@@ -2177,8 +2177,14 @@ s32 func_00004D30(s32 intno, SceMScmHC *hc) {
     func_00005C58(index);
     if (ret > 0) {
         if (intno == 0x3C) {
+#if FW_VERSION >= 150
+            g_insertTime[index] = sceKernelGetSystemTimeWide();
+#endif
             sceKernelSetEventFlag(g_mainEvf[index], 0x40000000);
         } else {
+#if FW_VERSION >= 150
+            g_ejectTime[index] = sceKernelGetSystemTimeWide();
+#endif
             sceSysregMsifIoDisable(index);
             sceKernelSetEventFlag(g_mainEvf[index], 0x80000000);
         }
@@ -2187,7 +2193,7 @@ s32 func_00004D30(s32 intno, SceMScmHC *hc) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00004D30);
 #endif
 

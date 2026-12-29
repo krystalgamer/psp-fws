@@ -238,8 +238,8 @@ extern s32 D_0000786C;
 extern s32 D_00007880;
 extern SceKernelSysClock D_00007A74;
 extern s32 D_00007AF4;
-extern u64 g_ejectTime[1]; /* 1.50+: time of the last ejection */
-extern u64 g_insertTime[1]; /* 1.50+: time of the last insertion */
+extern volatile u64 g_ejectTime[1]; /* 1.50+: time of the last ejection (written in ISR, read in worker thread) */
+extern volatile u64 g_insertTime[1]; /* 1.50+: time of the last insertion (written in ISR, read in worker thread) */
 extern s32 g_irqMissCount[1];
 extern SceUID g_mainEvf[1];
 extern SceUID g_mediaEvf[1];
@@ -263,6 +263,7 @@ s32 func_00001BA0(s32 slot);
 s32 func_00001D18(s32 slot);
 s32 func_00002194(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5);
 s32 func_00002238(SceSize args, void *argp);
+s32 func_0000244C(SceSize args, void *argp);
 s32 func_0000254C(s32 (*arg0)(SceMScmHC *, s32, s32 *, s32, void *), SceMScmHC *arg1, s32 arg2, s32 *arg3, s32 arg4, void *arg5);
 s32 func_000029F8(SceMScmHC *hc, s32 timeout);
 s32 func_00002FE0(SceMScmHC *hc, s32 timeout);
