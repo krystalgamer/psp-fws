@@ -1996,7 +1996,7 @@ timeout:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002898);
 #endif
 
@@ -2196,8 +2196,12 @@ timeout:
 }
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION <= 150
 s32 func_00002818(SceNetDhcpCtx *dc) {
+#else
+s32 func_00002898(SceNetDhcpCtx *dc) {
+#endif
     s32 ret;
     s32 i;
     s32 now;
@@ -2207,7 +2211,11 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION <= 150
     ret = func_000042D0(dc);
+#else
+    ret = func_00004190(dc);
+#endif
     if (ret < 0) {
         return ret;
     }
@@ -2219,7 +2227,11 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
         goto add_arp;
     } else {
         __builtin_memcpy(dc->arpHw, &lease->router, 4);
+#if FW_VERSION <= 150
         ret = func_00006340(dc, &dc->lease->router);
+#else
+        ret = func_00004314(dc, &dc->lease->router);
+#endif
         if (ret == 0) {
             func_00005D14(dc, 4, 0);
             goto add_arp;
@@ -2247,7 +2259,11 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
     }
 #endif
     if (now < dc->unkF98 + dc->lease->unk3E4) {
+#if FW_VERSION <= 150
         ret = func_00005678(dc, 5);
+#else
+        ret = func_00005434(dc, 5);
+#endif
         if (ret < 0) {
             return ret;
         }
@@ -2268,7 +2284,11 @@ s32 func_00002818(SceNetDhcpCtx *dc) {
     } else if (__builtin_expect(now >= dc->unkF98 + dc->lease->unk3DC, 1)) {
         return 0x80410504;
     } else {
+#if FW_VERSION <= 150
         ret = func_00005678(dc, 6);
+#else
+        ret = func_00005434(dc, 6);
+#endif
         if (ret < 0) {
             return ret;
         }
@@ -3813,7 +3833,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00003CD0(SceNetDhcpCtx *dc) {
     struct {
         u32 src;
@@ -3842,7 +3862,11 @@ s32 func_00003CD0(SceNetDhcpCtx *dc) {
     if ((u16)__builtin_allegrex_wsbh(rx->udp->len) < 0xF8) {
         goto fail;
     }
+#if FW_VERSION >= 151
+    if (ipsum != func_00005E90((u16 *)rx->ip, rx->ip->hl * 2)) {
+#else
     if (ipsum != func_00005E90((u16 *)rx->ip, (((u8 *)rx->ip)[0] & 0xF) * 2)) {
+#endif
         goto fail;
     }
     if (rx->udp->sum != 0) {
@@ -3955,7 +3979,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003CD0);
 #endif
 
@@ -4093,7 +4117,7 @@ u16 func_00005E90(u16 *p, s32 nwords) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000059B0);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
     s32 ret;
     SceNetInAddrPacked addr;
@@ -4108,14 +4132,18 @@ s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
     current_brdaddr.s_addr = 0;
     ret = sceNetConfigGetIfaddr(ifname, &current_addr, &current_brdaddr, &current_mask);
     if (ret < 0)
-        return ret;
+        goto out;
     addr.s_addr = l->yiaddr.s_addr;
     mask.s_addr = 0;
     brdaddr.s_addr = 0;
     if (l->netmask != 0)
         mask.s_addr = l->netmask;
     else
+#if FW_VERSION < 151
         mask.s_addr = func_00004270(&addr);
+#else
+        mask.s_addr = func_00004150(&addr);
+#endif
     if (l->broadcast != 0)
         brdaddr.s_addr = l->broadcast;
     else
@@ -4124,12 +4152,12 @@ s32 func_0000407C(const char *ifname, SceNetDhcpLease *l) {
         && current_brdaddr.s_addr == brdaddr.s_addr)
         return 0;
     ret = sceNetConfigSetIfaddr(ifname, &addr, &brdaddr, &mask);
+#if FW_VERSION == 152
+    sceNetConfigAddMRoute(&addr);
+#endif
+out:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000407C);
 #endif
 
 #if FW_VERSION >= 282
@@ -4171,14 +4199,18 @@ s32 func_00006050(s32 sock)
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00006050);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004150);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004190);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION < 151
 u32 func_00004270(SceNetInAddrPacked *addr) {
+#else
+u32 func_00004150(SceNetInAddrPacked *addr) {
+#endif
     u32 a = addr->s_addr;
 
     if ((a & 0x80000000) == 0) {
@@ -4190,7 +4222,11 @@ u32 func_00004270(SceNetInAddrPacked *addr) {
     return __builtin_allegrex_wsbw(0xFFFFFF00);
 }
 
+#if FW_VERSION < 151
 s32 func_000042D0(SceNetDhcpCtx *dc)
+#else
+s32 func_00004190(SceNetDhcpCtx *dc)
+#endif
 {
     SceNetInAddrPacked dns1;
     SceNetInAddrPacked dns2;
@@ -4258,7 +4294,34 @@ s32 func_00004424(const char *ifname) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00004314(SceNetDhcpCtx *dc, void *addr) {
+    u32 spa;
+    s32 tries;
+    s32 n;
+    u8 *buf;
+
+    spa = dc->lease->yiaddr.s_addr;
+    if (func_0000487C(dc, &spa, addr) < 0)
+        return -1;
+    for (tries = 4, buf = dc->unk5F8; tries > 0; tries--) {
+        n = sceNetBpfRead(dc->arpBpf, buf, dc->unkBD4);
+        if (n < 0)
+            return -1;
+        if (sceKernelPollSema(dc->sema, 1) == 0)
+            return 0;
+        if (n > 0) {
+            __builtin_memcpy(dc->arpAddr, (u8 *)dc + *(u16 *)(buf + 0x10) + 0x60E, 6);
+            break;
+        }
+    }
+    if (tries == 0)
+        return -1;
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004314);
 #endif
 
