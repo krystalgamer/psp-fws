@@ -4234,7 +4234,7 @@ void func_00010D00(s32 **arg0);
 void *func_00010D44(s32 arg0, s32 arg1);
 s32 func_00010DB8(s32 arg0);
 void func_00011068(VideoStateObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 void func_000110E0(s32 a0);
 #else
 void func_000110E0(void);
