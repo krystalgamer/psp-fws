@@ -672,7 +672,7 @@ static inline SceUID create_lock(const char *name) {
    (units, nodes, buffer headers, sector data) and registers the driver */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103 || FW_VERSION == 150
 s32 func_00000604(s32 argc, char **argv) {
     s32 nUnits = 2;
     s32 nNodes = 40;
@@ -800,7 +800,7 @@ usage:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION == 103 || (FW_VERSION >= 151 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000604);
 #endif
 
