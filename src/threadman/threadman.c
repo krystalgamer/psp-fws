@@ -1,9 +1,10 @@
+/* cflags[151,152]: -O2 -g -frename-registers -fno-builtin -mext */
 /* compiler[270,271]: 1.9.2 */
 /* cflags[270,271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -g -fno-builtin */
-/* cflags[150,151,152]: -O2 -g -frename-registers -fno-builtin */
+/* cflags[150]: -O2 -g -frename-registers -fno-builtin */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "threadman_decls.h"

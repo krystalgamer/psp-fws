@@ -1,4 +1,6 @@
-/* cflags[100,150,152]: -Os -fno-builtin-strlen */
+/* cflags[151]: -O2 -frename-registers -mext */
+/* cflags[152]: -Os -fno-builtin-strlen -mext */
+/* cflags[100,150]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
