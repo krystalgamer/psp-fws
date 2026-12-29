@@ -1468,7 +1468,7 @@ extern unsigned short D_00170848[];
 class psjsstring {
 public:
     psjsstring() {}
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     psjsstring(int i);
 #else
     psjsstring(int i) { func_00034394(this, i); }

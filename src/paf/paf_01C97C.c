@@ -1,6 +1,6 @@
-/* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
-/* cst[100]: unmerged */
+/* compiler[100,150]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
+/* cst[100,150,151,152]: unmerged */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -212,7 +212,7 @@ static inline const u16 *PSJS_CStr(const psjsstring &s) {
 /* runs the byte code from `pc` until it returns; the result, or the exception, is on top of the stack */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0001BEE8(const PSJSContext &ctx, s32 frame, PSJSValue &thisObj, s32 pc) {
     ScriptContext *impl = ctx.impl;
     ScriptStack *stack = &impl->stack;
@@ -1440,10 +1440,6 @@ extern "C" s32 func_0001BEE8(const PSJSContext &ctx, s32 frame, PSJSValue &thisO
 #undef THROW_ERROR
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001BEE8);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001CA78);
 
@@ -1515,7 +1511,7 @@ struct PSJSObjV_Exec {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int PSJS_ExecFunc(const PSJSContext &ctx, const PSJSValue &fn, PSJSValue &self, int argc, PSJSValue *argv, PSJSValue *ret) {
     if (*(void **)&ctx != NULL) {
         int rc = -4;
@@ -1634,7 +1630,7 @@ static inline bool is_nan_val(const PSJSValue &v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_000256E4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc > 0) {
         if (is_nan_val(func_00032134(argv[0], ctx))) {
@@ -1674,7 +1670,7 @@ extern "C" s32 func_000257A4(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_000257A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00025874(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc <= 0) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "parseInt()");
@@ -1741,7 +1737,7 @@ extern "C" s32 func_00025874(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, c
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00025874);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00025B20(const PSJSContext &ctx, s32 a1, s32 a2, s32 argc, const PSJSValue *argv, PSJSValue &ret) {
     if (argc <= 0) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "parseFloat()");
@@ -1891,7 +1887,8 @@ void func_000288E0();
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 func_000256E4(const PSJSContext &, s32, s32, s32, const PSJSValue *, PSJSValue &);
 extern "C" void func_0002013C(PSJSContext *ctx) {
     ctx->impl->protos[0] = PSJS_BuildValueImpl_Object(*ctx);
     ctx->impl->protos[1] = PSJS_BuildValueImpl_Object(*ctx);
@@ -2036,10 +2033,6 @@ extern "C" void func_0002013C(PSJSContext *ctx) {
     ctx->RegistGlobal("NaN", PSJSValueImpl::NewFromPool(*ctx, PSJS_TYPE_NAN));
     ctx->RegistGlobal("Infinity", PSJSValueImpl::NewFromPool(*ctx, PSJS_TYPE_INFINITY));
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0002013C);
 #endif
 
 #if FW_VERSION >= 200
