@@ -844,7 +844,7 @@ s32 func_00000F7C(void) {
         }
         if (ret == 0) {
             memcpy(D_00002C00, D_00002BC0, strlen(D_00002BC0));
-            sceUmdClearDriveStatus(0x18);
+            sceUmdClearDriveStatus(FW_VERSION < 103 ? 0x18 : 0x19);
             if (sceKernelGetThreadmanIdType(cbid) == 8) {
                 sceKernelNotifyCallback(cbid, 0x22);
             }
