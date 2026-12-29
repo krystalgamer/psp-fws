@@ -1181,7 +1181,11 @@ void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009408);
+extern "C" void func_0000F5F4(void);
+
+void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    func_0000F5F4();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

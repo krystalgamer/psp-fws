@@ -837,7 +837,12 @@ void func_00004128(paf::PhHandler *arg0) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004154);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004360);
+extern "C" void func_00004360(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_0001AEC8);
+        func_00017A18((s32) &D_0001F31C);
+    }
+}
 
 void func_000043B4(void) {
 

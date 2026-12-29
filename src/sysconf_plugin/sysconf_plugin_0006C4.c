@@ -42,15 +42,20 @@ PmPageArray::~PmPageArray()
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 150
+s32 func_0000075C(void) {
+    func_00000A94();
+    s32 ret = vsh::RemoveConfig(3);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000075C(void) {
     func_00000A94();
     vsh::RemoveConfig(3);
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_0000075C);
 #endif
 
 #if FW_VERSION < 150
@@ -164,7 +169,10 @@ s32 func_00000AE8(s32 a, s32 b, s32 c, void *out)
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000AE8);
+s32 func_00000AE8(s32 a, s32 b, s32 c, void *out)
+{
+    return sceVshCommonUtil_53CF01CA(D_00014F20, a, b, c, out);
+}
 #endif
 
 #if FW_VERSION < 151
@@ -401,15 +409,11 @@ void func_00000C00(void) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_000021C4(void)
 {
     return ((sceUsbGetState() & 0xF0) == 0x20) ? 1 : 2;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_000021C4);
 #endif
 
 #if FW_VERSION == 100
@@ -418,14 +422,10 @@ void func_00000C34(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00000C34(void) {
     sceKernelPowerTick(1);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000C34);
 #endif
 
 #if FW_VERSION == 100

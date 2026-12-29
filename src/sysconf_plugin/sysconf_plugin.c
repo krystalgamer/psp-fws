@@ -246,7 +246,19 @@ s32 func_000001D8(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000001D8(void)
+{
+    s32 unused[4];
+    paf::CriticalSection *cs = (paf::CriticalSection *) &PRX_ZERO;
+    cs->Enter();
+    s32 v = D_0001632C;
+    cs->Leave();
+    return func_00000A34(v);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000001D8);
 #endif
 
