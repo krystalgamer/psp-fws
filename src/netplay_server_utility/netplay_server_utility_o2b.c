@@ -4,9 +4,12 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2b", D_000043B8);
+#endif
 
+#if FW_VERSION < 150
 s32 func_00002110(void) {
     char nick[128];
     s32 ret;
@@ -46,7 +49,11 @@ s32 func_00002110(void) {
         goto fail;
     }
     D_00003ED4 = 1;
+#if FW_VERSION == 100
     ret = sceNetAdhocMatchingInit(0x1000);
+#else
+    ret = sceNetAdhocMatchingInit(0x4000);
+#endif
     if (ret >= 0) {
         return 0;
     }
@@ -58,6 +65,9 @@ fail:
 
 s32 func_00002248(void) {
     if (D_00003ED4 != 0) {
+#if FW_VERSION >= 102
+        D_00003ED0 = 0;
+#endif
         sceNetAdhocctlDisconnect();
         func_000023E0();
         D_00003ED4 = 0;
@@ -129,6 +139,9 @@ s32 func_000023E0(void) {
     D_00003ED0 &= ~4;
     return D_00004600;
 }
+#else
+INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_000028AC);
+#endif
 
 Class_00004490_2::Class_00004490_2(int n)
     : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
@@ -146,7 +159,11 @@ void Class_00004490_2::Init(paf::View *view) {
         unk14 = (NsuHandler *) unkC->GetInterface(1);
     }
     unk1C = 0;
+#if FW_VERSION == 103
+    unk18 = unk4->res54;
+#else
     unk18 = unk4->resource;
+#endif
     unk1C = 0;
     arr.Clear();
 }

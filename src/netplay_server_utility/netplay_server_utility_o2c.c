@@ -4,7 +4,7 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 VStr &VStr::Assign(const char *s) {
     s32 n = 0;
 

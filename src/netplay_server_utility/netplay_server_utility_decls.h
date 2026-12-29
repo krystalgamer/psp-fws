@@ -252,7 +252,7 @@ public:
     char *buf;
     s32 len;
     VStr &Assign(const char *s, s32 n);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VStr &Assign(const char *s);
 #endif
     VStr &operator=(const VStr &o);
@@ -260,7 +260,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a VStr with one more word: the page-stack element (only its D1 is in the binary) */
 class Str_000005CC : public VStr {
 public:
@@ -293,7 +293,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 typedef Str_000005CC VArrElem;
 #else
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
@@ -315,7 +315,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_00003514(const VAlloc &a = VAlloc());
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     /* iterator (a class with a user copy ctor: kept in memory) */
     class Iter {
     public:
@@ -363,7 +363,7 @@ public:
 #else
     virtual ~Class_00004490_2() {}
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     virtual void Init(paf::View *view);
     virtual void Term();
     virtual void CloseAll();
@@ -545,11 +545,11 @@ extern u8 D_00003E38[0x80];
 #if FW_VERSION == 100
 extern s32 D_00003EB8;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00003ECC;
 #endif
 extern s32 D_00003ED0;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00003ED4;
 #endif
 extern func_ptr D_00004068[];
@@ -573,7 +573,7 @@ extern s32 D_000045E4;
 extern paf::View *D_000045F0;
 extern s32 D_00004600;
 extern s32 D_00004608;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern NsuInfo16 D_000046A0;
 #endif
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
@@ -755,11 +755,11 @@ void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
 s32 func_00001FB4(void);
 s32 func_00002110(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002248(void);
 #endif
 void func_000022D4(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000022E8(s32, s32);
 #endif
 s32 func_00002370(void);
@@ -774,20 +774,20 @@ void func_000025E4(NsuPageMgr *arg0);
 s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002C18(s32 arg0, const void *mac, const void *data);
 #else
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002DB4(NsuSendJob *job);
 #else
 void func_00002DB4(s32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002E64(s32 arg0, void *p);
 #else
 void func_00002E64(s32 arg0, s32 arg1);
