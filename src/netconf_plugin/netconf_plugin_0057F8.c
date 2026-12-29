@@ -88,7 +88,15 @@ void func_000092E8(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000092E8);
+void func_000092E8(paf::PhHandler *arg0) {
+#if FW_VERSION < 150
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005CB8, 0);
+#else
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E70, 0);
+#endif
+    func_00005C24(2);
+    func_00002C90(4);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -200,7 +208,15 @@ void func_00009688(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009688);
+void func_00009688(paf::PhHandler *arg0) {
+#if FW_VERSION < 150
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005CB8, 0);
+#else
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E70, 0);
+#endif
+    func_00005C24(1);
+    func_00002C90(5);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -315,20 +331,20 @@ void func_00009838(s32 back)
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00005E40(s32 v)
 {
     s32 old = D_000206E4;
 
+#if FW_VERSION == 152
+    D_000206E4 = (v < 0) ? old : v;
+#else
     if (v >= 0) {
         D_000206E4 = v;
     }
+#endif
     return old;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00005E40);
 #endif
 
 #if FW_VERSION < 201

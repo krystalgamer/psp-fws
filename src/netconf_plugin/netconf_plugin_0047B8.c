@@ -215,7 +215,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_000078A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00005160);
+extern "C" void func_00005160(void) {
+    func_00005BBC();
+    func_00001C4C(0x80110403);
+    func_0000D92C(NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -227,23 +231,33 @@ void func_00007D58(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00007D58);
+#if FW_VERSION == 102
+extern const char D_00011E04[];
+#endif
+void func_00007D58(void) {
+#if FW_VERSION == 102
+    func_0000D284(D_00011E04);
+#endif
+    func_00005BBC();
+    func_00001C4C(1);
+    func_0000D92C(NETCONF_FADE_MS);
+}
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004BD4(s32 v)
 {
     s32 old = D_000130D4;
 
+#if FW_VERSION == 152
+    D_000130D4 = (v < 0) ? old : v;
+#else
     if (v >= 0) {
         D_000130D4 = v;
     }
+#endif
     return old;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00004BD4);
 #endif
 
 #if FW_VERSION < 150

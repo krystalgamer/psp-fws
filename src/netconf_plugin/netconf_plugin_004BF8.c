@@ -345,7 +345,16 @@ void func_00008D44(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00008D44);
+#if FW_VERSION == 102
+extern const char D_00012014[];
+#endif
+void func_00008D44(void) {
+#if FW_VERSION == 102
+    func_0000D284(D_00012014);
+#endif
+    func_00002C90(0);
+    func_0000D9FC(NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION < 201

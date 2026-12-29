@@ -540,11 +540,13 @@ public:
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     void Rebalance(VMapNode *n);
     VMapInsertResult Insert(const VMapPair &kv);
-#if FW_VERSION < 150
-    VMapNode *FindNode(const Str_000032BC &key);
-    VMapIter Find(const Str_000032BC &key);
+#if FW_VERSION < 201
     /* the destructor of the map (template instance: only this clone is emitted) */
     void Destroy();
+    VMapNode *FindNode(const Str_000032BC &key);
+    VMapIter Find(const Str_000032BC &key);
+#endif
+#if FW_VERSION < 150
     /* operator[]: the value of key, inserted (default) if missing */
     VMapVal &Get(const Str_000032BC &key);
 #endif
@@ -1942,7 +1944,11 @@ s32 func_000040B4(s32 arg0);
 M2C_UNK func_00004128(...);
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004190(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 201
+s32 func_000041B0(s32 v);
+#else
 s32 func_000041B0(void);
+#endif
 #ifdef __cplusplus
 void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1953,7 +1959,11 @@ void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000428C(void);
 s32 func_000042F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00004350(s32 arg0, NcEvent *arg1);
+#if FW_VERSION < 201
+s32 func_00004388(s32 v);
+#else
 s32 func_00004388(void);
+#endif
 void func_00004390(paf::PhWidget *w);
 s32 func_000043F0(void);
 s32 func_00004484(s32 mask);
@@ -2142,7 +2152,11 @@ void func_000071D0(s8 arg0);
 void func_000071D8(paf::PhWidget *arg0);
 u8 func_000071DC(void);
 void func_000071EC(s32 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201 && defined(__cplusplus)
+void func_00007258(paf::PhHandler *arg0);
+#else
 void func_00007258(void);
+#endif
 s32 func_00007294(s32, s32);
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_000073F0(paf::PhWidget *w);
@@ -2241,7 +2255,11 @@ void func_000091FC_v100(NetconfPage *page);
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(NcWidget *arg0);
+#if FW_VERSION == 100
 void func_000092E8(void);
+#elif defined(__cplusplus)
+void func_000092E8(paf::PhHandler *arg0);
+#endif
 #ifdef __cplusplus
 void func_00009324(paf::PhWidget *w);
 #endif
@@ -2277,7 +2295,11 @@ void func_00009640(void);
 #ifdef __cplusplus
 void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
+#if FW_VERSION == 100
 void func_00009688(void);
+#elif defined(__cplusplus)
+void func_00009688(paf::PhHandler *arg0);
+#endif
 void func_000096C4(s32 arg0, NcEvent *arg1);
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 #ifdef __cplusplus
