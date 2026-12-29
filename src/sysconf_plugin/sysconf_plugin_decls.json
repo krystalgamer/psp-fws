@@ -597,6 +597,8 @@
     "vshImposeSetParam": "s32 vshImposeSetParam(s32 id, s32 value);",
     "vshIoDevctl": "s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);",
     "vshMSAudioFormatICV": "s32 vshMSAudioFormatICV(s32 a);",
+    "vshRegSysconfGetAuthPassword": "s32 vshRegSysconfGetAuthPassword(char *pin);",
+    "vshRegSysconfSetAuthPassword": "s32 vshRegSysconfSetAuthPassword(const char *pin);",
     "vshRtcSetConf": "s32 vshRtcSetConf(s32 dateFormat, s32 timeFormat, s32 tz, s32 summer);",
     "vshRtcSetCurrentTick": "s32 vshRtcSetCurrentTick(u64 *tick);",
     "vshUsbstorMsUnregisterEventFlag": "M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);",
