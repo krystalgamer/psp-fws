@@ -87,7 +87,7 @@ segments:
       - { start: 0x7A60, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x7A64, type: prxpad, order: .rodata }
       - [0x7A68, rodata, common_gui_000438_rodata]
-      - [0x7CD0, .rodata, common_gui_100_SetTexture]
+      - [0x7CA0, .rodata, common_gui_100_SetTexture]
       - [0x7D38, .rodata, common_gui_0008C8]
       - [0x7E50, .rodata, common_gui_0016E8]
   - name: common_gui_seg1

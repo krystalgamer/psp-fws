@@ -16,7 +16,6 @@ func_00003B70 = 0x00003B70; // type:func
 func_00003EF4 = 0x00003EF4; // type:func
 func_000041A0 = 0x000041A0; // type:func
 func_00004634 = 0x00004634; // type:func
-func_000049F4 = 0x000049F4; // type:func
 func_00004CBC = 0x00004CBC; // type:func
 func_00004D60 = 0x00004D60; // type:func
 _ZN3vsh11ContentInfo10HasTextureEv = 0x00004DC4; // type:func

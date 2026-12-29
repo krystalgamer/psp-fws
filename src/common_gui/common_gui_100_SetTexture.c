@@ -13,7 +13,7 @@ static inline bool HasPixels(const paf::Surface *s) {
 // symbol: _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 int vsh::ContentInfo::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type) {
     bool has;
     int ret;
@@ -99,7 +99,7 @@ int vsh::ContentInfo::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_000049F4);
+INCLUDE_RODATA("nonmatchings/common_gui_100_SetTexture", D_00007C40);
 #endif
 
 #if FW_VERSION < 201
