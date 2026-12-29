@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* compiler[152]: 1.5.1 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -215,7 +216,7 @@ extern s32 (*D_00021CD0)(const char *, ...);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00011F30(const char *arg0) {
     const char *p = arg0;
     s32 i;
@@ -223,22 +224,22 @@ extern "C" s32 func_00011F30(const char *arg0) {
         s32 n = func_00015280(p, D_00021C04[i]);
         if (n <= 0 || n > D_00021C04[i]) {
             if ((u32)i < 2) {
+#if FW_VERSION == 100
                 D_00022F0C.printf("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
-                return (s32)0x8008400D;
+#endif
+                goto err;
             }
         }
         p += D_00021C04[i];
     }
     if ((u8)arg0[0x500] >= 12) {
         D_00021CD0("parental lock level : %d.\n", (u8)arg0[0x500]);
-        return (s32)0x8008400D;
+        goto err;
     }
     return 0;
+err:
+    return (s32)0x8008400D;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011F30);
 #endif
 
 #if FW_VERSION < 201
@@ -396,17 +397,33 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000220CC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022838);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001445C(const char *pDirName, const char *pFileName, s32 *size) {
     u8 st[0x60];
     char path[0x100];
     s32 r;
 
     if (pFileName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_00022838, 0x2DF, "sceSdGetFileSize2", "pFileName != NULL");
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_00022838, 0x2E0, "sceSdGetFileSize2", "pFileName != NULL");
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_00022838, 0x2E2, "sceSdGetFileSize2", "pFileName != NULL");
+#else
+        sce_paf_private___assert(D_00022838, 0x31A, "sceSdGetFileSize2", "pFileName != NULL");
+#endif
     }
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_00022838, 0x2E0, "sceSdGetFileSize2", D_0002287C);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_00022838, 0x2E1, "sceSdGetFileSize2", D_0002287C);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_00022838, 0x2E3, "sceSdGetFileSize2", D_0002287C);
+#else
+        sce_paf_private___assert(D_00022838, 0x31B, "sceSdGetFileSize2", D_0002287C);
+#endif
     }
     sce_paf_private_sprintf(path, D_000213F8, D_000227EC, pDirName, pFileName);
     r = sceIoGetstat(path, st);
@@ -419,10 +436,6 @@ s32 func_0001445C(const char *pDirName, const char *pFileName, s32 *size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_0001445C);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213F8);
 #endif
@@ -431,14 +444,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213F8);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_0002287C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00012568(const char *pDirName, s32 type, s32 *size) {
     char path[0x100];
     s32 sz;
     s32 r;
 
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_00022838, 0x2FC, "sceSdGetExtFileSize", D_0002287C);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_00022838, 0x2FD, "sceSdGetExtFileSize", D_0002287C);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_00022838, 0x2FF, "sceSdGetExtFileSize", D_0002287C);
+#else
+        sce_paf_private___assert(D_00022838, 0x337, "sceSdGetExtFileSize", D_0002287C);
+#endif
     }
     sce_paf_private_sprintf(path, D_000213F8, D_000227EC, pDirName, D_00021C54[type]);
     r = func_000143D4(path, &sz);
@@ -448,10 +469,6 @@ s32 func_00012568(const char *pDirName, s32 type, s32 *size) {
     *size = sz;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012568);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -702,13 +719,94 @@ s32 func_00014D58(s32 h, u8 *buf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012E90);
+extern "C" s32 func_0001BF30(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012F9C);
+extern "C" s32 func_00012E90(struct SuSfoWrap *obj, const u8 *buf) {
+    void *entry;
+    s32 i;
+    const u8 *p = buf;
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014FB0);
+    for (i = 0; i < 3; i++) {
+        if (func_0001E0CC(obj->file, D_00021C24[i], &entry) != 0) {
+            continue;
+        }
+        s32 n = func_00015280((const char *) p, D_00021C04[i]);
+        if (n > 0 && n < D_00021C04[i]) {
+            if (func_0001BF30(obj->file, (SfEntryRef *) entry, p, n) != 0) {
+                continue;
+            }
+        }
+        p += D_00021C04[i];
+    }
+    if (buf[0x500] < 12) {
+        func_0001BF30(obj->file, (SfEntryRef *) entry, &buf[0x500], D_00021C04[3]);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00013118);
+extern "C" s32 func_00012F9C(struct SuSfoWrap *obj, u32 idx, const void *val, s32 len) {
+    void *entry;
+    const char *name;
+    u32 cur;
+    s32 max;
+    s32 r;
+
+    if (__builtin_expect(idx >= 4, 0)) {
+        return 0x8008400D;
+    }
+    if (__builtin_expect(func_0001E0CC(obj->file, D_00021C24[idx], &entry) != 0, 0)) {
+        return 0x80083016;
+    }
+    if (__builtin_expect(func_0001DCB8(obj->file, entry, &name, &cur, (u32 *) &max) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(max >= len, 1)) {
+        r = func_0001BF30(obj->file, (SfEntryRef *) entry, val, len);
+        r = r == 0;
+        r = -r;
+        r &= 0x7FF7CFEA;
+        return r - 0x7FF7CFEA;
+    }
+    return 0x8008400D;
+}
+
+extern "C" s32 func_00014FB0(struct SuSfoWrap *obj, const char *key, void **out, s32 *size) {
+    void *entry;
+    const char *name;
+    u32 max;
+    s32 r;
+
+    if (__builtin_expect(func_0001E0CC(obj->file, key, &entry) != 0, 0)) {
+        return (s32) 0x80083006;
+    }
+    if (__builtin_expect(func_0001C874(obj->file, (SfEntryRef *) entry, out) != 0, 0)) {
+        return (s32) 0x80083007;
+    }
+    r = func_0001DCB8(obj->file, (SfEntryRef *) entry, &name, (u32 *) size, &max);
+    r = r == 0;
+    r = -r;
+    r &= 0x7FF7CFF9;
+    return r - 0x7FF7CFF9;
+}
+
+extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size) {
+    void *entry;
+    const char *name;
+    u32 max;
+    s32 r;
+
+    if (__builtin_expect(func_0001E0CC(f, key, &entry) != 0, 0)) {
+        return (s32) 0x80083006;
+    }
+    if (__builtin_expect(func_0001C874(f, (SfEntryRef *) entry, out) != 0, 0)) {
+        return (s32) 0x80083007;
+    }
+    r = func_0001DCB8(f, (SfEntryRef *) entry, &name, size, &max);
+    r = r == 0;
+    r = -r;
+    r &= 0x7FF7CFF9;
+    return r - 0x7FF7CFF9;
+}
 #endif
 
 #if FW_VERSION < 201
