@@ -4,9 +4,9 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers -fno-guess-branch-probability */
-/* cflags[150]: -O2 -frename-registers -fno-guess-branch-probability */
-/* cflags[102,103]: -O2 -frename-registers -fno-guess-branch-probability */
+/* cflags[152]: -O2 -frename-registers */
+/* cflags[150]: -O2 -frename-registers */
+/* cflags[102,103]: -O2 -frename-registers */
 /* cflags[100]: -O2 -frename-registers */
 #include "common.h"
 #include "pspnet_adhoc_download_decls.h"
@@ -402,28 +402,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartServer
 
 s32 sceNetAdhocDownloadAbortReplySession(void)
 {
-    s32 ret;
     s32 intr;
 
-    ret = 0x80410C01;
     if (D_00002390 == 0)
-        goto end;
-    ret = 0x80410C05;
+        return 0x80410C01;
     if (D_00002394 == NULL)
-        goto end;
+        return 0x80410C05;
     intr = sceKernelCpuSuspendIntr();
-    if (D_00002394->state == 3) {
-        D_00002394->state = 5;
-        sceKernelSetEventFlag(D_00002394->unk18, 2);
+    if (D_00002394->state != 3) {
         sceKernelCpuResumeIntr(intr);
-        ret = 0;
-    } else {
-        ret = intr; /* FAKE: temp reuse, steers regalloc */
-        sceKernelCpuResumeIntr(ret);
-        ret = 0x80410C07;
+        return 0x80410C07;
     }
-end:
-    return ret;
+    D_00002394->state = 5;
+    sceKernelSetEventFlag(D_00002394->unk18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
 }
 #endif
 
@@ -434,23 +427,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReplyS
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortSend(void)
 {
-    s32 ret;
-
-    ret = 0x80410C01;
     if (D_00002390 == 0)
-        goto end;
-    ret = 0x80410C05;
+        return 0x80410C01;
     if (D_00002394 == NULL)
-        goto end;
-    ret = 0x80410C07;
-    if (D_00002394->state != 4)
-        goto end;
-    if (D_00002394->sock <= 0)
-        goto end;
+        return 0x80410C05;
+    if (D_00002394->state != 4 || D_00002394->sock <= 0)
+        return 0x80410C07;
     sceNetAdhocSetSocketAlert(D_00002394->sock, 0x3F0);
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 #endif
 
@@ -613,28 +597,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient
 
 s32 sceNetAdhocDownloadAbortRequestSession(void)
 {
-    s32 ret;
     s32 intr;
 
-    ret = 0x80410C01;
     if (D_000023C0 == 0)
-        goto end;
-    ret = 0x80410C05;
+        return 0x80410C01;
     if (D_000023C4 == NULL)
-        goto end;
+        return 0x80410C05;
     intr = sceKernelCpuSuspendIntr();
-    if (D_000023C4->state == 2) {
-        D_000023C4->state = 4;
-        sceKernelSetEventFlag(D_000023C4->unk18, 2);
+    if (D_000023C4->state != 2) {
         sceKernelCpuResumeIntr(intr);
-        ret = 0;
-    } else {
-        ret = intr; /* FAKE: temp reuse, steers regalloc */
-        sceKernelCpuResumeIntr(ret);
-        ret = 0x80410C07;
+        return 0x80410C07;
     }
-end:
-    return ret;
+    D_000023C4->state = 4;
+    sceKernelSetEventFlag(D_000023C4->unk18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
 }
 #endif
 
@@ -645,23 +622,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReques
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortRecv(void)
 {
-    s32 ret;
-
-    ret = 0x80410C01;
     if (D_000023C0 == 0)
-        goto end;
-    ret = 0x80410C05;
+        return 0x80410C01;
     if (D_000023C4 == NULL)
-        goto end;
-    ret = 0x80410C07;
-    if (D_000023C4->state != 3)
-        goto end;
-    if (D_000023C4->sock <= 0)
-        goto end;
+        return 0x80410C05;
+    if (D_000023C4->state != 3 || D_000023C4->sock <= 0)
+        return 0x80410C07;
     sceNetAdhocSetSocketAlert(D_000023C4->sock, 0x3F0);
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 #endif
 
