@@ -28,3 +28,7 @@ D_00003ED4 = D_00003ED0 + 4;
 D_00003CA8 = D_000044E4 + 0xD4;
 D_00003CB8 = D_000044E4 + 0xE4;
 g_nsu_cb = D_00003CEC + 4;
+NsuSetEnterString = _ZN3vsh31SetButtonNavigationString_EnterEPKw;
+NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;
+g_nsu_state = D_00003CE0 + 0x38;
+D_00003D20 = D_00003CE0 + 0x40;

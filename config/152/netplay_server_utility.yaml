@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netplay_server_utility_crtbegin]
       - [0x18C, c, netplay_server_utility]
+      - [0x5AC, c, netplay_server_utility_b]
       - [0x1AA4, c, netplay_server_utility_wstr]
       - [0x1AF4, c, netplay_server_utility_o2a]
       - [0x277C, c, netplay_server_utility_dl]
@@ -81,6 +82,7 @@ segments:
       - { start: 0x3B18, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x3B1C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x3B20, .rodata, netplay_server_utility]
+      - [0x3D10, .rodata, netplay_server_utility_b]
       - [0x3EEC, .rodata, netplay_server_utility_o2a]
       - [0x3FB0, .rodata, netplay_server_utility_o2b]
       - [0x4030, .rodata, netplay_server_utility_crtend]

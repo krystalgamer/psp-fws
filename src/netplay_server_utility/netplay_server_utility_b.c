@@ -5,7 +5,7 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_000005CC::~Str_000005CC() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -28,13 +28,20 @@ Arr_00003514::~Arr_00003514() {
 }
 
 void func_00000678(const char *close, const char *open) {
+#if FW_VERSION < 103
     paf::View *v = D_00003CE0;
 
     v->PageClose(close);
     v->PageOpen(open, 0, 0);
     v->PageActivate(open);
+#else
+    D_00003D10->PageClose(close);
+    D_00003D10->PageOpen(open, 0, 0);
+    D_00003D10->PageActivate(open);
+#endif
 }
 
+#if FW_VERSION == 100
 void func_000005F4(s32 arg0) {
     vsh::ShowButtonNavigation_Enter(0);
     vsh::ShowButtonNavigation_Back(0);
@@ -311,12 +318,271 @@ void func_00001184(paf::PhWidget *w) {
 void func_00001360(void) {
 
 }
+#else
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000005A4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000610);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000684);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000740);
+
+void func_000007E8(void) {
+    func_000005F4(1);
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000818);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000834);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037C0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037D0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003AEC);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037E4);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000381C);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000008D4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000A94);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000AB8);
+
+#if FW_VERSION == 103
+void func_00000B70(void) {
+    D_0000409C = 0;
+    func_000025AC((s32) &D_00004094_v103);
+}
+#else
+void func_00000B70(void) {
+    func_000025AC((s32) &D_00003D24);
+}
+#endif
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000BC4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000CBC);
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C38);
+#else
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B58);
+#endif
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B7C);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003B94);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BAC);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BD0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003BE8);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C00);
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003CFC);
+#endif
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C18);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003C34);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000DFC);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E44);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E78);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E90);
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000EF8);
+#endif
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F08);
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F18_h);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F28);
+#endif
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F18);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D3C);
+
+void func_00000F3C(void) {
+
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000F44);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
+
+void func_0000116C(void) {
+
+}
+
+void func_00001174(void) {
+
+}
+
+void func_0000117C(void) {
+
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000014C4);
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000015BC);
+#endif
+
+#if FW_VERSION == 102
+void func_00001360(void) {
+
+}
+#endif
+#else
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000634);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_0000072C);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000007A0);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000898);
+
+void func_000008EC(void) {
+    func_00000634(1);
+}
+
+void func_00000908(void) {
+    func_00000634(3);
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000924);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037C0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037D0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003CC4);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000037E4);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000381C);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000009C4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000B80);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000C18);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000C90);
+
+void func_00000D4C(void) {
+    D_00004174 = 0;
+    func_000025AC((s32) &D_0000416C);
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D74);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E6C);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003D30);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_000041CC);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003D70);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003D88);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003DAC);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003DD0);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003DE8);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E00);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E18);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E24);
+
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00003E40);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FD8);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000804);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00001054);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_0000106C);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010D4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010E4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000010F4);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00001104);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D3C);
+
+void func_00000F3C(void) {
+
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_000014F0);
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
+
+void func_0000116C(void) {
+
+}
+
+void func_00001174(void) {
+
+}
+
+void func_0000117C(void) {
+
+}
+
+void func_00001790(s32 arg0) {
+    D_00004160 = 4;
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19((paf::View *) paf::View::Find(D_000037C0), D_000037E4, -1));
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_0000181C);
+#endif
+#endif
 
 void func_00001368(paf::PhWidget *w) {
+#if FW_VERSION >= 103
+    g_nsu_state = 6;
+#elif FW_VERSION == 102
+    g_nsu_state = 5;
+#endif
     NsuSetBackString((const wchar_t *) vsh::GetString_Back((Locale) -1));
+#if FW_VERSION < 103
     NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_send", -1));
+#else
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, "msgnetplay_cmn_send", -1));
+#endif
     paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+#if FW_VERSION == 100
     sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000007E8, 1, 0, scene);
+#else
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000007E8, 4, 0, scene);
+#endif
 }
 
 void func_00001430(void) {

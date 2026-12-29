@@ -115,7 +115,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 enum Locale {};
 #endif
 extern "C++" {
@@ -137,7 +137,7 @@ namespace paf {
 }
 extern "C++" {
 namespace vsh {
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     Str_000017D0 SetButtonNavigationString_Enter(wchar_t const*);
     int GetString_Enter(Locale locale);
     Str_000017D0 SetButtonNavigationString_Back(wchar_t const*);
@@ -148,7 +148,7 @@ namespace vsh {
 }
 }
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 extern "C++" {
 namespace paf {
 /* fills in up to nine arguments of the format; returns the result string */
@@ -482,7 +482,7 @@ extern const char D_00003770[];
 #else
 extern s8 D_00003770;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000037C0[];
 #else
 extern M2C_UNK D_000037C0;
@@ -490,7 +490,7 @@ extern M2C_UNK D_000037C0;
 #if FW_VERSION == 100
 extern const char D_000037D0[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000037E4[];
 #else
 extern M2C_UNK D_000037E4;
@@ -515,7 +515,7 @@ extern u8 D_00003C8C;
 #endif
 extern u8 D_00003CA8[];
 extern u8 D_00003CB8[];
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern paf::View *D_00003CE0;
 #endif
 #if FW_VERSION < 201
@@ -528,13 +528,16 @@ extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
 extern u8 D_00003D14;
+#if FW_VERSION < 201
+extern s32 g_nsu_state;
+#endif
 #if FW_VERSION == 100
 extern s32 D_00003D18;
 #endif
 #if FW_VERSION == 100
 extern u32 D_00003D1C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #ifdef __cplusplus
 extern vsh::MessageDialog *D_00003D20;
 #endif
@@ -596,7 +599,7 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void LinkDiscoverSkip(s32);
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
 extern "C" NsuWStrLocal NsuSetEnterString(const wchar_t *s);
 extern "C" NsuWStrLocal NsuSetBackString(const wchar_t *s);
@@ -629,7 +632,7 @@ void func_000005F4(s32);
 s32 func_000005F4(s32);
 #endif
 s32 func_00000634(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000678(const char *close, const char *open);
 #else
 void func_00000678(s32 arg0, s32 arg1);
@@ -686,15 +689,15 @@ void func_0000117C(void);
 void func_00001184(paf::PhWidget *w);
 #endif
 void func_00001360(void);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void func_00001368(paf::PhWidget *w);
 #endif
 void func_00001430(void);
 void func_00001438(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001440(paf::PhWidget *w);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000149C(paf::PhWidget *w);
 #else
 void func_0000149C(void);
@@ -854,7 +857,7 @@ s32 sceNetAdhocctlInit(s32, s32, void *);
 s32 sceNetAdhocctlTerm(void);
 s32 sceNetInit(s32, s32, s32, s32, s32);
 s32 sceNetTerm(void);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #else
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
