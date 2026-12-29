@@ -4742,7 +4742,6 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetUIDcontrolBlock);
 
 #if FW_VERSION >= 102 && FW_VERSION < 270
 s32 suspendIntr(void);
-void resumeIntr(s32);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
