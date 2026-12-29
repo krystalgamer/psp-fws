@@ -2,7 +2,8 @@
 /* cflags[270,271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103]: -O2 -fno-builtin */
+/* cflags[100,102,103]: -O2 -g -fno-builtin */
+/* cflags[150,151,152]: -O2 -g -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "threadman_decls.h"
@@ -8292,8 +8293,28 @@ s32 sceKernelSysClock2USec(SceKernelSysClock *clock, u32 *sec, u32 *usec) {
     setK1(oldK1);
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USecWide);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceKernelSysClock2USecWide(u64 clock, u32 *low, u32 *high) {
+    SceKernelSysClock tmp;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if ((k1IsUserMode() && IS_USER_ADDR((u32)low | ((u32)low + 4)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)high | ((u32)high + 4)) == 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (low == NULL) {
+        *high = (u32)clock;
+    } else {
+        u64ToSysClock(&tmp, clock);
+        sysClockDivMod(&tmp, &tmp, 1000000, high);
+        *low = tmp.low;
+    }
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -8309,7 +8330,6 @@ u64 func_0000B634(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-#if FW_VERSION == 102
 s32 sceKernelGetSystemTime(SceKernelSysClock *clock) {
     void *ra = getRa();
     u32 oldK1 = shiftK1Noreorder();
@@ -8328,9 +8348,6 @@ s32 sceKernelGetSystemTime(SceKernelSysClock *clock) {
     setK1(oldK1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", sceKernelGetSystemTime);
-#endif
 
 s64 sceKernelGetSystemTimeWide(void) {
     void *ra = getRa();
@@ -8632,9 +8649,44 @@ s32 func_0000BDC8(u32 *clock, void *handler, void *arg) {
     timerUpdate();
     return cb->uid;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/threadman", func_0000BEBC);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000BEBC(SceUID uid, s32 remaining_i) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceKernelSysClock tmp;
 
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidDelayType, &cb) != 0) {
+        return -1;
+    }
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    if (remaining_i == 0)
+        goto unlink;
+    {
+        u64 now = func_0000B634();
+        s64 diff = (s64)(((u64)timer->time.hi << 32) + timer->time.low) - (s64)now;
+        if (diff < 0) {
+            diff = 0;
+        }
+        u64ToSysClock(&tmp, diff);
+        sceKernelSysClock2USec(&tmp, NULL, (u32 *)remaining_i);
+    }
+unlink:
+    {
+        SceTimer *next = timer->next;
+        next->prev = timer->prev;
+        timer->prev->next = next;
+        timer->prev = timer;
+        timer->next = timer;
+    }
+    func_0000C048(cb);
+    timerUpdate();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 SceSysmemUidCB *func_0000BFC0(void) {
     SceSysmemUidCB *uid;
     SceThread *node;
@@ -9176,7 +9228,66 @@ s64 sceKernelGetVTimerTimeWide(SceUID vtid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetVTimerTimeWide);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 152
+s32 sceKernelSetVTimerTime(SceUID vtid, SceKernelSysClock *time) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceVTimer *vt;
+    SceTimer *tm;
+    s64 oldTime;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && (s32)((u32)time | ((u32)time + 8)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(vtid, g_threadmanInfo.uidVTimerType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x78, ra, 3, vtid, time->hi, time->low);
+    }
+    vt = UID_CB_TO_DATA(uid, g_threadmanInfo.uidVTimerType, SceVTimer);
+    tm = UID_CB_TO_DATA(uid, g_threadmanInfo.uidTimerType, SceTimer);
+    if (vt->active != 0) {
+        oldTime = func_0000B634() - sysClockToU64(&vt->base);
+        u64ToSysClock(&vt->base, func_0000B634() - sysClockToU64(time));
+        if (__builtin_expect(vt->handler != NULL, 0)) {
+            tm->next->prev = tm->prev;
+            tm->prev->next = tm->next;
+            u64ToSysClock(&tm->time, sysClockToU64(&vt->schedule) + sysClockToU64(&vt->base));
+            tm->next = tm;
+            tm->prev = tm;
+            func_0000B258(tm);
+            timerUpdate();
+        }
+    } else {
+        oldTime = sysClockToU64(&vt->base);
+        vt->base = *time;
+    }
+    u64ToSysClock(time, oldTime);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetVTimerTime);
 #endif
 
@@ -9238,13 +9349,259 @@ s64 sceKernelSetVTimerTimeWide(SceUID vtid, s64 time) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetVTimerTimeWide);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceKernelStartVTimer(SceUID uid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceVTimer *vt;
+    SceTimer *timer;
+    s32 prev;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (g_threadmanInfo.unk440 == uid) {
+        setK1(oldK1);
+        return 0x800201BF;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidVTimerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x79, ra, 1, uid);
+    }
+    cb = tmpUid;
+    vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    prev = 1;
+    if (vt->active == 0) {
+        prev = 0;
+        vt->active = 1;
+        u64ToSysClock(&vt->base, func_0000B634() - sysClockToU64(&vt->base));
+        if (vt->handler != NULL) {
+            u64ToSysClock(&timer->time, sysClockToU64(&vt->schedule) + sysClockToU64(&vt->base));
+            func_0000B258(timer);
+            timerUpdate();
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return prev;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelStartVTimer);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
+s32 sceKernelStopVTimer(SceUID uid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceVTimer *vt;
+    SceTimer *timer;
+    s32 prev;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (g_threadmanInfo.unk440 == uid) {
+        setK1(oldK1);
+        return 0x800201BF;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidVTimerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x7A, ra, 1, uid);
+    }
+    cb = tmpUid;
+    vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    prev = 0;
+    if (vt->active != 0) {
+        prev = 1;
+        vt->active = 0;
+        u64ToSysClock(&vt->base, func_0000B634() - sysClockToU64(&vt->base));
+        if (vt->handler != NULL) {
+            SceTimer *next = timer->next;
+            next->prev = timer->prev;
+            timer->prev->next = next;
+            timer->prev = timer;
+            timer->next = timer;
+            timerUpdate();
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return prev;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/threadman", sceKernelStopVTimer);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceKernelSetVTimerHandler(SceUID uid, SceKernelSysClock *time, u32 (*handler)(SceUID, SceKernelSysClock *, SceKernelSysClock *, void *), void *common) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceVTimer *vt;
+    SceTimer *timer;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (g_threadmanInfo.unk440 == uid) {
+        setK1(oldK1);
+        return 0x800201BF;
+    }
+    if (k1IsUserMode() && IS_USER_ADDR((u32)time | ((u32)time + sizeof(SceKernelSysClock))) == 0) {
+        goto err_addr;
+    }
+    if (k1IsUserMode() && (s32)handler < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (!k1IsUserMode()) {
+        s32 u = IS_USER_ADDR(handler);
+        if (u) {
+            setK1(oldK1);
+            return 0x800200D3;
+        }
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidVTimerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x7B, ra, 5, uid, time->hi, time->low, handler, common);
+    }
+    cb = tmpUid;
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    timer->next->prev = timer->prev;
+    timer->prev->next = timer->next;
+    timer->prev = timer;
+    timer->next = timer;
+    vt->handler = handler;
+    if (handler != NULL) {
+        vt->schedule = *time;
+        vt->unk14 = k1IsUserMode() != 0;
+        vt->common = common;
+        vt->gp = (u32)getGp();
+        if (vt->active != 0) {
+            u64ToSysClock(&timer->time, sysClockToU64(&vt->schedule) + sysClockToU64(&vt->base));
+            func_0000B258(timer);
+        }
+    }
+    timerUpdate();
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+
+err_addr:
+    setK1(oldK1);
+    return 0x800200D3;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetVTimerHandler);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
+s32 sceKernelSetVTimerHandlerWide(SceUID uid, u64 time, u32 (*handler)(SceUID, SceKernelSysClock *, SceKernelSysClock *, void *), void *common) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *tmpUid;
+    SceVTimer *vt;
+    SceTimer *timer;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (g_threadmanInfo.unk440 == uid) {
+        setK1(oldK1);
+        return 0x800201BF;
+    }
+    if (k1IsUserMode() && (s32)handler < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (!k1IsUserMode()) {
+        s32 u = IS_USER_ADDR(handler);
+        if (u) {
+            setK1(oldK1);
+            return 0x800200D3;
+        }
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidVTimerType, &tmpUid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BE;
+    }
+    cb = tmpUid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x80, ra, 4, uid, (u32)time, handler, common);
+    }
+    cb = tmpUid;
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    vt = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    timer->next->prev = timer->prev;
+    timer->prev->next = timer->next;
+    timer->prev = timer;
+    timer->next = timer;
+    vt->handler = handler;
+    if (handler != NULL) {
+        u64ToSysClock(&vt->schedule, time);
+        vt->unk14 = k1IsUserMode() != 0;
+        vt->common = common;
+        vt->gp = (u32)getGp();
+        if (vt->active != 0) {
+            u64ToSysClock(&timer->time, sysClockToU64(&vt->schedule) + sysClockToU64(&vt->base));
+            func_0000B258(timer);
+        }
+    }
+    timerUpdate();
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetVTimerHandlerWide);
 #endif
 
@@ -9502,7 +9859,73 @@ s32 sceKernelSysClock2USec(SceKernelSysClock *clock, u32 *sec, u32 *usec) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USec);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 sceKernelSysClock2USecWide(u64 clock, u32 *low, u32 *high) {
+    SceKernelSysClock tmp;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if ((k1IsUserMode() && IS_USER_ADDR((u32)low | ((u32)low + 4)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)high | ((u32)high + 4)) == 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (low == NULL) {
+        *high = (u32)clock;
+    } else {
+        u64ToSysClock(&tmp, clock);
+        sysClockDivMod(&tmp, &tmp, 1000000, high);
+        *low = tmp.low;
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 sceKernelSysClock2USecWide(u64 clock, u32 *low, u32 *high) {
+    SceKernelSysClock tmp;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if ((k1IsUserMode() && IS_USER_ADDR((u32)low | ((u32)low + 4)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)high | ((u32)high + 4)) == 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (low == NULL) {
+        *high = (u32)clock;
+    } else {
+        u64ToSysClock(&tmp, clock);
+        sysClockDivMod(&tmp, &tmp, 1000000, high);
+        *low = tmp.low;
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 sceKernelSysClock2USecWide(u64 clock, u32 *low, u32 *high) {
+    SceKernelSysClock tmp;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if ((k1IsUserMode() && IS_USER_ADDR((u32)low | ((u32)low + 4)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)high | ((u32)high + 4)) == 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (low == NULL) {
+        *high = (u32)clock;
+    } else {
+        u64ToSysClock(&tmp, clock);
+        sysClockDivMod(&tmp, &tmp, 1000000, high);
+        *low = tmp.low;
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USecWide);
 #endif
 
@@ -9616,7 +10039,79 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSetSysClockAlarm);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_0000D994);
+#endif
 
+#if FW_VERSION == 150
+s32 func_0000BEBC(SceUID uid, s32 remaining_i) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceKernelSysClock tmp;
+
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidDelayType, &cb) != 0) {
+        return -1;
+    }
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    if (remaining_i == 0)
+        goto unlink;
+    {
+        u64 now = func_0000B634();
+        s64 diff = (s64)(((u64)timer->time.hi << 32) + timer->time.low) - (s64)now;
+        if (diff < 0) {
+            diff = 0;
+        }
+        u64ToSysClock(&tmp, diff);
+        sceKernelSysClock2USec(&tmp, NULL, (u32 *)remaining_i);
+    }
+unlink:
+    {
+        SceTimer *next = timer->next;
+        next->prev = timer->prev;
+        timer->prev->next = next;
+        timer->prev = timer;
+        timer->next = timer;
+    }
+    func_0000C048(cb);
+    timerUpdate();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 func_0000BEBC(SceUID uid, s32 remaining_i) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceKernelSysClock tmp;
+
+    if (sceKernelGetUIDcontrolBlockWithType(uid, g_threadmanInfo.uidDelayType, &cb) != 0) {
+        return -1;
+    }
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    if (remaining_i == 0)
+        goto unlink;
+    {
+        u64 now = func_0000B634();
+        s64 diff = (s64)(((u64)timer->time.hi << 32) + timer->time.low) - (s64)now;
+        if (diff < 0) {
+            diff = 0;
+        }
+        u64ToSysClock(&tmp, diff);
+        sceKernelSysClock2USec(&tmp, NULL, (u32 *)remaining_i);
+    }
+unlink:
+    {
+        SceTimer *next = timer->next;
+        next->prev = timer->prev;
+        timer->prev->next = next;
+        timer->prev = timer;
+        timer->next = timer;
+    }
+    func_0000C048(cb);
+    timerUpdate();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_0000BEBC);
 #endif
 
