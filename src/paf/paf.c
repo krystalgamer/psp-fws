@@ -2112,7 +2112,26 @@ INCLUDE_ASM("nonmatchings/paf", scePaf_8860B0FD);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_00002820);
+extern "C" void func_00002820(s32 *t) {
+    PafLess cmp;
+    s32 *vt = (s32 *)&D_001ABCF0;
+    t[0] = (s32)vt;
+    t[0xC / 4] = (s32)vt;
+    t[0x28 / 4] = (s32)vt;
+    t[0x38 / 4] = 0x64;
+    t[1] = 0;
+    t[0x10 / 4] = 0;
+    t[0x18 / 4] = 0;
+    t[0x1C / 4] = 0;
+    t[0x20 / 4] = 0;
+    t[0x24 / 4] = 0;
+    t[0x2C / 4] = 0;
+    t[0x34 / 4] = 0;
+    t[0x3C / 4] = 0;
+    t[0x40 / 4] = 0;
+    func_0000C280((void *)((s32)t + 0x44), cmp);
+    t[0x50 / 4] = 0xC;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2679,7 +2698,12 @@ extern "C" void func_000050B0(paf::View *t) {
 INCLUDE_ASM("nonmatchings/paf", func_000050B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00004980(void *p) {
+    void (*fn)(void *) = *(void (**)(void *))((char *)p + 0x24);
+    if (__builtin_expect(fn != 0, 0)) fn(p);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00004980);
 #endif
 
@@ -2767,12 +2791,25 @@ void func_0000531C(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" s32 func_000C33A0(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+struct PhEvent_5360 {
+    void *vt;
+    u8 pad[0x1C];
+    PhEvent_5360(u32 a, s32 b);
+    ~PhEvent_5360() { void *v = &D_0016EE68; vt = v; }
+};
+#endif
 extern "C" s32 func_00005360(s32 a) {
     s32 *p = (s32 *) *func_0003F340(a);
     if (p != 0) {
+#if FW_VERSION >= 150
+        PhEvent_5360 ev(0x103, (s32) p);
+        ((s32 (*)(void *))func_000C33A0)(&ev);
+#else
         paf::PhEvent ev(0x103, (s32) p);
         func_000C33A0(&ev);
+#endif
     }
     return 1;
 }
@@ -5825,7 +5862,35 @@ void paf::View::SetInterface(int id, void *p) {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetInterfaceEiPv);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Ctx_BEC8 {
+    u8 pad00[0x14];
+    void (*lock)(void);
+    void (*unlock)(void);
+};
+struct View_BEC8 {
+    u8 pad00[0x54];
+    s32 res;
+    void *f58;
+    void *f5C;
+    void *f60;
+    u8 pad64[0x1E4 - 0x64];
+    s32 f1E4;
+};
+extern "C" void func_00036A40(s32, s32, void *, void *);
+
+extern "C" void func_0000BEC8(View_BEC8 *p) {
+    u32 sz;
+    if (p->f1E4 != 0) return;
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->lock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->lock();
+    }
+    func_00036A40(p->res, 0x400, &p->f58, &sz);
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock();
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000BEC8);
 #endif
 
@@ -5857,7 +5922,19 @@ void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000BF9C(View_BEC8 *p) {
+    u32 sz;
+    if (p->f1E4 != 0) return;
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->lock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->lock();
+    }
+    func_00036A40(p->res, 0x500, &p->f5C, &sz);
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock();
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000BF9C);
 #endif
 
@@ -5894,7 +5971,19 @@ void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000C070(View_BEC8 *p) {
+    u32 sz;
+    if (p->f1E4 != 0) return;
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->lock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->lock();
+    }
+    func_00036A40(p->res, 0x600, &p->f60, &sz);
+    if (((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock != NULL) {
+        ((Ctx_BEC8 *(*)(void))func_000103D4)()->unlock();
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000C070);
 #endif
 
