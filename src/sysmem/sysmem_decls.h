@@ -603,7 +603,11 @@ s32 resumeIntr(s32);
 #else
 void resumeIntr(s32);
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void *sceKernelAllocHeapMemory(SceUID id, u32 size);
+#else
 void sceKernelAllocHeapMemory(s32 arg0, s32 arg1);
+#endif
 void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt);
 SceUID sceKernelAllocPartitionMemory(s32 mpid, const char *name, s32 type, u32 size, u32 addr);
 SceUID sceKernelAllocPartitionMemoryForUser(s32 mpid, const char *name, s32 type, u32 size, u32 addr);

@@ -226,7 +226,22 @@ void func_000007B0(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00000824);
+s32 _CreateHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out) {
+    SceSysmemHeapBlock *blk;
+
+    if (flag & 2) {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 1, size, 0);
+    } else {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 0, size, 0);
+    }
+    if (blk == NULL)
+        return 0x800200DC;
+    *out = blk;
+    blk->next = blk;
+    blk->prev = blk;
+    func_000049E0((SceSysmemLowheap *)(blk + 1), size - 8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -812,11 +827,41 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000E9C);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00000E0C);
+s32 func_00000E0C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    s32 *out = __builtin_va_arg(ap, s32 *);
+    SceSysmemHeapBlock *cur;
+    s32 total = 0;
+
+    cur = heap->firstBlock->next;
+    for (;;) {
+        total += func_000048E0((SceSysmemObj *)(cur + 1));
+        if (cur == heap->firstBlock)
+            break;
+        cur = cur->next;
+    }
+    *out = total;
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00000E18_v150);
+s32 func_00000E18_v150(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    s32 *out = __builtin_va_arg(ap, s32 *);
+    SceSysmemHeapBlock *cur;
+    s32 total = 0;
+
+    cur = heap->firstBlock->next;
+    for (;;) {
+        total += func_000048E0((SceSysmemObj *)(cur + 1));
+        if (cur == heap->firstBlock)
+            break;
+        cur = cur->next;
+    }
+    *out = total;
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1382,7 +1427,71 @@ u32 SysMemForKernel_E6581468(s32 mpid) {
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_E6581468);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 151 && FW_VERSION < 201
+static inline u32 partitionMaxFree(SceSysmemMemoryPartition *part) {
+    SceSysmemSeg *seg = part->firstCtlBlk->segs;
+    u32 max = 0;
+
+    while (seg != NULL) {
+        if (!seg->used) {
+            max = (max < seg->size) ? seg->size : max;
+        }
+        seg = seg->next;
+    }
+    return max << 8;
+}
+
+static inline u32 userMaxFree(s32 mpid) {
+    s32 oldIntr = suspendIntr();
+    u32 ret = partitionMaxFree(MpidToCB(mpid));
+
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+u32 sceKernelMaxFreeMemSize(void) {
+    u32 oldK1 = shiftK1();
+    u32 ret = userMaxFree(2);
+
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
+static inline u32 partitionMaxFree(SceSysmemMemoryPartition *part) {
+    SceSysmemSeg *seg = part->firstCtlBlk->segs;
+    u32 max = 0;
+
+    while (seg != NULL) {
+        if (!seg->used) {
+            if (max < seg->size) {
+                max = seg->size;
+            }
+        }
+        seg = seg->next;
+    }
+    return max << 8;
+}
+
+static inline u32 userMaxFree(s32 mpid) {
+    s32 oldIntr = suspendIntr();
+    u32 ret = partitionMaxFree(MpidToCB(mpid));
+
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+u32 sceKernelMaxFreeMemSize(void) {
+    u32 oldK1 = shiftK1();
+    u32 ret = userMaxFree(2);
+
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelMaxFreeMemSize);
 #endif
 
@@ -1474,7 +1583,38 @@ u32 SysMemForKernel_9697CD32(s32 mpid) {
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_9697CD32);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline u32 partitionTotalFree(SceSysmemMemoryPartition *part) {
+    SceSysmemSeg *seg = part->firstCtlBlk->segs;
+    u32 total = 0;
+
+    while (seg != NULL) {
+        if (!seg->used) {
+            total += seg->size;
+        }
+        seg = seg->next;
+    }
+    return total << 8;
+}
+
+static inline u32 userTotalFree(s32 mpid) {
+    s32 oldIntr = suspendIntr();
+    u32 ret = partitionTotalFree(MpidToCB(mpid));
+
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+u32 sceKernelTotalFreeMemSize(void) {
+    u32 oldK1 = shiftK1();
+    u32 ret = userTotalFree(2);
+
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelTotalFreeMemSize);
 #endif
 
@@ -1623,9 +1763,43 @@ s32 func_00001B74(SceSysmemObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00001B64);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    u32 *out = __builtin_va_arg(ap, u32 *);
+    SceSysmemMemoryPartition *part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+    SceSysmemSeg *seg;
+    u32 max = 0;
 
+    for (seg = part->firstCtlBlk->segs; seg != NULL; seg = seg->next) {
+        if (!seg->used) {
+            max = (max < seg->size) ? seg->size : max;
+        }
+    }
+    *out = max << 8;
+    return uid->uid;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    u32 *out = __builtin_va_arg(ap, u32 *);
+    SceSysmemMemoryPartition *part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+    SceSysmemSeg *seg;
+    u32 max = 0;
+
+    for (seg = part->firstCtlBlk->segs; seg != NULL; seg = seg->next) {
+        if (!seg->used) {
+            if (max < seg->size) {
+                max = seg->size;
+            }
+        }
+    }
+    *out = max << 8;
+    return uid->uid;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001BCC);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocPartitionMemory);
@@ -4452,7 +4626,22 @@ s32 sceKernelGetUIDtype(SceUID id) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetUIDtype);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 300
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000710C(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
+    linkAddTail(&type->link, &uid->link);
+    uid->name = name;
+    uid->uid = (((u32)(uid) << 5) | ((g_uidTypeList.count & 0x3F) << 1) | 1);
+    uid->attr = attr;
+    g_uidTypeList.count++;
+    uid->childSize = type->childSize;
+    uid->meta = type;
+    uid->size = type->size;
+    sceKernelCallUIDObjFunction(uid, 0xD310D2D9);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/sysmem", func_0000710C);
 #endif
 
@@ -6182,9 +6371,6 @@ s32 sceKernelSysMemCheckCtlBlk(void) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemCheckCtlBlk);
 #endif
 
-
-
-
 #if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EC90);
 #endif
@@ -6324,7 +6510,30 @@ s32 sceKernelSm1ReferOperations(void) {
     return D_0000FB8C;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000AAD8);
+s32 func_0000AAD8(u32 bit, s32 set) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    if (bit >= 0x20) {
+        return 0x80020001;
+    }
+    if (k1IsUserMode() && bit != 10) {
+        setK1(oldK1);
+        return 0x80020001;
+    }
+    if (set != 0) {
+        D_0000FB84 |= 1 << bit;
+    } else {
+        D_0000FB84 &= ~(1 << bit);
+    }
+    if (k1IsUserMode()) {
+        ret = D_0000FB84 & 0xF0FF04FF;
+    } else {
+        ret = D_0000FB84;
+    }
+    setK1(oldK1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000AB74);
 

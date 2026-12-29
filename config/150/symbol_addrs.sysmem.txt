@@ -219,3 +219,4 @@ sceKernelFillBlock64 = 0x00005628; // type:func
 g_PartFuncs = 0x0000F370;
 _DeleteMemoryPartition = 0x000013E4; // type:func
 _DeleteHeap = 0x00000EA0; // type:func
+_CreateHeap = 0x00000824; // type:func
