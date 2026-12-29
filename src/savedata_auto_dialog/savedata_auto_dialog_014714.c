@@ -213,13 +213,18 @@ s32 func_00014E0C(void *sfo);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00014BE0(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
     s32 ret;
 
+#if FW_VERSION >= 102
+    ret = func_00009448(name);
+    if (__builtin_expect(ret == 0, 0)) {
+#else
     if (__builtin_expect(func_00009448(name) == 0, 0)) {
+#endif
         sce_paf_private_sprintf(path, D_00020610, "ms0:/PSP/SAVEDATA", name);
         ret = func_00009330(path);
         if (ret != 1) {
@@ -234,6 +239,11 @@ s32 func_00014BE0(const char *name, u16 mode) {
         ret = func_00008DEC(sfo, path);
         if (ret != 0) {
             func_00015280((SuStateObj *)(sfo));
+#if FW_VERSION >= 102
+            if (ret == (s32)0x80082009) {
+                return (s32)0x80083009;
+            }
+#endif
             return ret;
         }
         sce_paf_private_sprintf((char *)sfo + 0xC, D_00020618, path);
@@ -252,10 +262,6 @@ s32 func_00014BE0(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
 #endif
 
 #if FW_VERSION < 201

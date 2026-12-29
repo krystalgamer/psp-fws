@@ -223,7 +223,7 @@ extern s32 (*D_00020A44)(const char *, ...);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000119C8(const char *arg0) {
     const char *p = arg0;
     s32 i;
@@ -231,22 +231,22 @@ extern "C" s32 func_000119C8(const char *arg0) {
         s32 n = func_00009548(p, D_0002095C[i]);
         if (n <= 0 || n > D_0002095C[i]) {
             if ((u32)i < 2) {
+#if FW_VERSION == 100
                 D_00047D24.printf("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
-                return (s32)0x8008400D;
+#endif
+                goto err;
             }
         }
         p += D_0002095C[i];
     }
     if ((u8)arg0[0x500] >= 12) {
         D_00020A44("parental lock level : %d.\n", (u8)arg0[0x500]);
-        return (s32)0x8008400D;
+        goto err;
     }
     return 0;
+err:
+    return (s32)0x8008400D;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000119C8);
 #endif
 
 #if FW_VERSION < 201
@@ -424,17 +424,33 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0002123C);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADEC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size) {
     u8 st[0x60];
     char path[0x100];
     s32 r;
 
     if (pFileName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0001ADEC, 0x2DF, "sceSdGetFileSize2", "pFileName != NULL");
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_0001ADEC, 0x2E0, "sceSdGetFileSize2", "pFileName != NULL");
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_0001ADEC, 0x2E2, "sceSdGetFileSize2", "pFileName != NULL");
+#else
+        sce_paf_private___assert(D_0001ADEC, 0x31A, "sceSdGetFileSize2", "pFileName != NULL");
+#endif
     }
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0001ADEC, 0x2E0, "sceSdGetFileSize2", D_0001AE30);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_0001ADEC, 0x2E1, "sceSdGetFileSize2", D_0001AE30);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_0001ADEC, 0x2E3, "sceSdGetFileSize2", D_0001AE30);
+#else
+        sce_paf_private___assert(D_0001ADEC, 0x31B, "sceSdGetFileSize2", D_0001AE30);
+#endif
     }
     sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, pDirName, pFileName);
     r = sceIoGetstat(path, st);
@@ -447,10 +463,6 @@ s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008724);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000202C8);
 #endif
@@ -459,14 +471,22 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000202C8);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001AE30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00012000(const char *pDirName, s32 type, s32 *size) {
     char path[0x100];
     s32 sz;
     s32 r;
 
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0001ADEC, 0x2FC, "sceSdGetExtFileSize", D_0001AE30);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_0001ADEC, 0x2FD, "sceSdGetExtFileSize", D_0001AE30);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_0001ADEC, 0x2FF, "sceSdGetExtFileSize", D_0001AE30);
+#else
+        sce_paf_private___assert(D_0001ADEC, 0x337, "sceSdGetExtFileSize", D_0001AE30);
+#endif
     }
     sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, pDirName, D_000209AC[type]);
     r = func_0000869C(path, &sz);
@@ -476,10 +496,6 @@ s32 func_00012000(const char *pDirName, s32 type, s32 *size) {
     *size = sz;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012000);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -726,9 +742,30 @@ s32 func_00009020(s32 h, u8 *buf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012928);
-
 extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
+
+extern "C" s32 func_00012928(struct SuSfoWrap *obj, const u8 *buf) {
+    void *entry;
+    s32 i;
+    const u8 *p = buf;
+
+    for (i = 0; i < 3; i++) {
+        if (func_0001BC10(obj->file, D_0002097C[i], &entry) != 0) {
+            continue;
+        }
+        s32 n = func_00009548((const char *) p, D_0002095C[i]);
+        if (n > 0 && n < D_0002095C[i]) {
+            if (func_00018B90(obj->file, (SfEntryRef *) entry, p, n) != 0) {
+                continue;
+            }
+        }
+        p += D_0002095C[i];
+    }
+    if (buf[0x500] < 12) {
+        func_00018B90(obj->file, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
+    }
+    return 0;
+}
 
 extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s32 len) {
     void *entry;
