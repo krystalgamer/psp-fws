@@ -680,30 +680,28 @@ void func_00001290(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001144);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_00001144(void) {
     sceKernelPowerTick(0);
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" const char D_000066A0[];
+#endif
 void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 ev = e->unk8;
 
     if (!((ev >> 8) & 0x80)) {
         if ((u32) ((ev & 0xFF) - 5) < 2U) {
+#if FW_VERSION == 103
+            ((paf::View *) paf::View::Find(D_00006588))->PlaySound(D_000066A0);
+#endif
             func_00005874();
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000023B0);
 #endif
 
 #if FW_VERSION < 150
@@ -1025,13 +1023,16 @@ void func_00001884(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 #if FW_VERSION >= 150
 extern "C" const char D_00006804[];
 #endif
 void func_0000188C(s32 arg0, NcpEvent *arg1) {
     if (!(((u32) arg1->flags >> 8) & 0x80)) {
 #if FW_VERSION < 103
+        func_00005874();
+#elif FW_VERSION == 103
+        ((paf::View *) paf::View::Find(D_00006588))->PlaySound(D_000066A0);
         func_00005874();
 #else
         ((paf::View *) paf::View::Find(D_0000E25C))->PlaySound(D_00006804);
@@ -1041,12 +1042,8 @@ void func_0000188C(s32 arg0, NcpEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_0000188C);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-#if FW_VERSION == 102
+#if FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 103
 extern "C" const char D_000063D0[];
 #elif FW_VERSION == 150
 extern "C" const char D_00006784_v150[];
@@ -1058,7 +1055,7 @@ void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         if (paf::WidgetCast<paf::PhMenuList>(w)->unk6D0 == 0) {
 #if FW_VERSION == 100
             func_0000052C(D_000064AC, D_0000643C);
-#elif FW_VERSION == 102
+#elif FW_VERSION == 102 || FW_VERSION == 103
             vsh::ShowButtonNavigation_Enter(false);
             func_0000052C(D_000063D0, D_0000643C);
 #elif FW_VERSION == 150
@@ -1079,14 +1076,14 @@ void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000018C0);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00001950(paf::PhWidget *list, NcpListItem *item, s32 node) {
     u8 work[0x10];
+#if FW_VERSION == 103
+    s32 res = D_0000E900->res54;
+#else
     s32 res = D_0000E900->resource;
+#endif
     s32 pos = item->unkC;
     s32 child;
     const u16 *str;
@@ -1099,10 +1096,6 @@ void func_00001950(paf::PhWidget *list, NcpListItem *item, s32 node) {
     NcpWStrLocal text(str);
     list->vfuncB0(&text.str, (pos << 16) | 0xC8);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001950);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1202,10 +1195,13 @@ void func_00001D44(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00001D4C(s32 arg0, NcpEvent *arg1) {
     if (!(((u32) arg1->flags >> 8) & 0x80)) {
 #if FW_VERSION < 103
+        func_00005874();
+#elif FW_VERSION == 103
+        ((paf::View *) paf::View::Find(D_00006588))->PlaySound(D_000066A0);
         func_00005874();
 #else
         ((paf::View *) paf::View::Find(D_0000E25C))->PlaySound(D_00006804);
@@ -1213,10 +1209,6 @@ void func_00001D4C(s32 arg0, NcpEvent *arg1) {
 #endif
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001D4C);
 #endif
 
 #if FW_VERSION == 100
@@ -1472,9 +1464,15 @@ extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000025B4);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 #if FW_VERSION == 102
 extern "C" void func_000041D0(s32, void *, void *);
+extern "C" void func_000006A4(void);
+extern "C" s32 D_00006C0C;
+extern "C" s32 D_00006C10;
+#elif FW_VERSION == 103
+extern "C" void func_00004344(s32, void *, void *);
+extern "C" void _sce_pspnet_adhoc_prp_stop(void);
 extern "C" void func_000006A4(void);
 extern "C" s32 D_00006C0C;
 extern "C" s32 D_00006C10;
@@ -1492,6 +1490,10 @@ void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         func_00000680();
 #elif FW_VERSION == 102
         func_000041D0(D_00006B7C[D_00006AB8], &D_00006C0C, &D_00006C10);
+        func_000006A4();
+#elif FW_VERSION == 103
+        func_00004344(D_00006B7C[D_00006AB8], &D_00006C0C, &D_00006C10);
+        _sce_pspnet_adhoc_prp_stop();
         func_000006A4();
 #elif FW_VERSION == 150
         func_00004504(D_00006F7C[D_00006EBC_v150], &D_0000700C, &D_00007010);
@@ -1512,10 +1514,6 @@ void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         D_0000E900->PageClose(D_0000E250);
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000026E4);
 #endif
 
 #if FW_VERSION == 100

@@ -16,3 +16,7 @@ func_00006C30 = _ZN16Class_0000E6C0_27PopPageEv;
 func_00005110 = _ZN16Class_0000E6C0_24DumpEv;
 func_000004B0 = _ZN12Arr_00006CF4D1Ev;
 _ZN15StrArr_00003E08C1ERK6VAlloc = func_00003664;
+Job_Start = func_00005824;
+sceKernelPowerTick = func_00005834;
+_ZN3paf10PhMenuList10WidgetTypeEv = func_00005724;
+_ZN3vsh13Infobar_CloseEb = func_00005864;
