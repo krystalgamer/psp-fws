@@ -1,5 +1,5 @@
 /* cflags[100,102,103]: -Os */
-/* cflags: -Os -fno-sched-interblock */
+/* cflags: -Os */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
 #include "usbstormgr_decls.h"

@@ -2560,11 +2560,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CF8);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FE8);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00002F1C);
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00002F1C(void *arg0, u8 *sense) {
     u8 mediaId[16];
     u64 buf1;
@@ -2852,7 +2848,39 @@ void func_00003B58(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00003B84(void)
+{
+    UsbstormgrState *s;
+    void *p;
+
+    func_00003610();
+    s = &D_00004B00;
+    s->flags = 0;
+    s->fpl = sceKernelCreateFpl("SceUsbstorMgr", 1, 0, 0x223F, 1, NULL);
+    if (s->fpl < 0)
+        return 0x8024310A;
+    if (sceKernelTryAllocateFpl(s->fpl, &p) < 0) {
+        sceKernelDeleteFpl(s->fpl);
+        return 0x8024310A;
+    }
+    memset(p, 0, 0x223F);
+    p = (void *)((((u32)p - 1) | 0x3F) + 1);
+    s->buf = (u8 *)p;
+    s->page = (s32)p + 0x1000;
+    s->pool = (s32)p + 0x2000;
+    if (sceMgrInit() < 0) {
+        s->flags |= 8;
+    } else if (sceMgrMSInit() < 0) {
+        s->flags |= 8;
+    } else if (sceMgrInitSeed(s) < 0) {
+        s->flags |= 8;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003B84);
 #endif
 
@@ -3245,7 +3273,7 @@ done:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004338);
 #endif
 
-#if FW_VERSION == 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00004554(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
     u8 mediaId[16];
     u64 mac;
@@ -3330,11 +3358,11 @@ s32 func_00004554(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
             goto done;
         }
     }
-    ret = 0x80503003;
-    goto done;
-
+    /* shares the error constant with the read-error path below */
+    goto bad;
 err1:
     if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+bad:
         ret = 0x80503003;
     }
 done:
@@ -3342,7 +3370,7 @@ done:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004554);
 #endif
 

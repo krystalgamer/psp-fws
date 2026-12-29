@@ -1,4 +1,4 @@
-/* cflags: -Os -fno-sched-interblock */
+/* cflags: -Os */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
 #include "usbstormgr_decls.h"
@@ -31,8 +31,13 @@ s32 func_00003B84(void)
     s->buf = (u8 *)p;
     s->page = (s32)p + 0x1000;
     s->pool = (s32)p + 0x2000;
-    if (sceMgrInit() < 0 || sceMgrMSInit() < 0 || sceMgrInitSeed(s) < 0)
+    if (sceMgrInit() < 0) {
         s->flags |= 8;
+    } else if (sceMgrMSInit() < 0) {
+        s->flags |= 8;
+    } else if (sceMgrInitSeed(s) < 0) {
+        s->flags |= 8;
+    }
     return 0;
 }
 
