@@ -165,7 +165,7 @@ s32 func_00008FA4(void *conn) {
 
 INCLUDE_ASM("nonmatchings/libhttp_api", ConnectNonblock);
 
-s32 func_000099C8(int, int, const unsigned char *, const unsigned char *, const unsigned char *, SceULong64, const unsigned char *, const unsigned char *, const unsigned char *);
+s32 CreateRequest(int, int, const unsigned char *, const unsigned char *, const unsigned char *, SceULong64, const unsigned char *, const unsigned char *, const unsigned char *);
 
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length) {
     SceSize size = 0;
@@ -186,7 +186,7 @@ int func_000091B0(int connection_id, int method, const unsigned char *url, SceUL
         goto fail;
     }
     sceUriParse(&elem, url, buf, NULL, size);
-    ret = func_000099C8(connection_id, method, (const unsigned char *)elem.path, (const unsigned char *)elem.query,
+    ret = CreateRequest(connection_id, method, (const unsigned char *)elem.path, (const unsigned char *)elem.query,
                         (const unsigned char *)elem.fragment, content_length, (const unsigned char *)elem.username,
                         (const unsigned char *)elem.password, (const unsigned char *)elem.hostname);
 fail:
@@ -270,12 +270,12 @@ void func_000098F0(void) {
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length) {
     int ret = 0x80431001;
     if (HTTP_STATE() == 1) {
-        ret = func_000099C8(connection_id, method, path, NULL, NULL, content_length, NULL, NULL, NULL);
+        ret = CreateRequest(connection_id, method, path, NULL, NULL, content_length, NULL, NULL, NULL);
     }
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_000099C8);
+INCLUDE_ASM("nonmatchings/libhttp_api", CreateRequest);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
