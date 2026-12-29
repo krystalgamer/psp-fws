@@ -798,7 +798,7 @@ extern "C" void func_000008A0(void)
         vsh::FixedAlloc::Instance()->Unlock(D_000113BC);
         D_00012188 = 0;
     }
-    func_000086AC();
+    func_00008EB0();
     func_00007490(&D_0001157C);
     D_000115B0.Reset();
 }

@@ -2876,7 +2876,7 @@ extern "C" void func_00006310(s32 result) {
     }
 }
 
-extern "C" void func_0000639C(void) {
+extern "C" void func_00006BF4(void) {
     paf::View *v = paf::View::Find(D_000115C0);
     if (v != 0) {
         void *iface = v->GetInterface(1);
@@ -2897,7 +2897,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000063F8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006864);
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F7C);
 #endif
 
 #if FW_VERSION == 102
@@ -2918,14 +2918,18 @@ struct PbpHdr6568 {
     s32 ver;
     u32 offsets[8];
 };
+#endif
 
 #if FW_VERSION == 103
-extern "C" void func_00006864(s32, s32);
-#define GP_ERR_CB_6568 func_00006864
-#else
+extern "C" void func_00006F7C(s32, s32);
+#define GP_ERR_CB_6568 func_00006F7C
+#endif
+
+#if FW_VERSION == 102
 #define GP_ERR_CB_6568 func_000064FC
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00006568(paf::PhWidget *w) {
     paf::PhScene *scene = (w != 0 && w->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w : 0;
     PbpHdr6568 hdr;
