@@ -946,7 +946,7 @@ public:
     PSJSContext();
     PSJSContext(PSJSContext const&);
     ~PSJSContext();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     int RegistGlobal(char const*, PSJSValueImpl*);
 #endif
     s32 GetUserData() const;
