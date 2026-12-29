@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[100,150,151,152]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -155,7 +155,92 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList10UpdateItemEi);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9AF0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhMenuRow_150 {
+    paf::PhWidget **items;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    u32 size() const { return count; }
+    paf::PhWidget *&operator[](u32 i) { return items[i]; }
+};
+
+struct PhMenuRows_150 {
+    PhMenuRow_150 *data;
+    PhMenuRow_150 &operator[](s32 i) { return data[i]; }
+};
+
+struct PhMenuList_150 : public paf::PhWidget {
+    u8 unk330;
+    u8 unk331;
+    u8 pad332[2];
+    float unk334;
+    float itemStep338;
+    s32 itemNum33C;
+    s32 maxShow340;
+    s32 showNum344;
+    s32 unk348;
+    s32 unk34C;
+    u8 pad350[0x364 - 0x350];
+    s32 unk364;
+    u8 pad368[0x6B8 - 0x368];
+    PhMenuRows_150 rows;
+    u8 pad6BC[0xC];
+    u8 unk6C8;
+    u8 unk6C9;
+    u8 pad6CA[2];
+    s32 unk6CC;
+    s32 selIdx;
+    s32 selSlot;
+    float unk6D8;
+    u8 pad6DC[8];
+    float unk6E4;
+    float unk6E8;
+    float unk6EC;
+    float unk6F0;
+    float unk6F4;
+    float unk6F8;
+    u8 pad6FC[4];
+    paf::PhWidget *cursor;
+
+    s32 HandleFocusOut(paf::PhEvent *ev);
+    s32 SetFocus150(paf::PhEvent *ev, bool b);
+    s32 SetStyleFloat(int style, float val);
+    void SetSizeOntimer(vec4 const &sz);
+    s32 Create150(s32 a1, s32 a2, s32 a3);
+    s32 UpdateItem150(s32 idx);
+    void UpdateRange(s32 from, s32 to);
+    void SetItemColor(vec4 col);
+    vec4 GetCurSize();
+    void UpdateCursorAlign();
+};
+
+extern "C" s32 func_0008B430(void *, paf::PhEvent *);
+extern "C" s32 func_0008B5B0(void *, paf::PhEvent *, bool);
+extern "C" s32 func_000E54F4(void *, s32, float);
+extern "C" s32 func_0008CE10(void *, s32, s32, s32);
+extern "C" s32 func_000E700C(void *, s32);
+extern "C" void func_0008D798(void *, s32, s32);
+extern "C" void func_0008A8A8(void *, s32, s32);
+
+s32 PhMenuList_150::HandleFocusOut(paf::PhEvent *ev) {
+    this->cursor->SetAnim(0x1000002, 100.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    if (this->unk330 != 0) {
+        if (this->unk331 != 0) {
+            this->DoCallBack(0x80008, ev);
+            this->SetItemColor(vec4(0.9f, 0.9f, 0.9f, 1.0f));
+        }
+        if (this->unk6C8 != 0) {
+            this->rows[this->selSlot][0]->KillTimerCB(0x1000009);
+            ((paf::PhLabelText *)this->rows[this->selSlot][0])->SetColumnOffset(-5.0f);
+            this->rows[this->selSlot][0]->vfunc6C(0x22, 1);
+            vec4 col(2.0f, -2.5f, 0.0f, 1.0f);
+            this->rows[this->selSlot][0]->vfunc74(0x2C, col);
+        }
+    }
+    return func_0008B430(this, ev);
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008EDEC);
 #endif
 
@@ -163,7 +248,21 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008EDEC);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9CA8);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 PhMenuList_150::SetFocus150(paf::PhEvent *ev, bool b) {
+    paf::PhWidget *c = this->cursor;
+    c->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    c->KillTimerCB(0x1000002);
+    this->cursor->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if (this->unk330 != 0) {
+        s32 sel = this->selIdx;
+        if (sel >= this->unk348 && sel <= this->unk34C) {
+            this->SetItemColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+    }
+    return func_0008B5B0(this, ev, b);
+}
+#elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9ED8);
 #endif
 
@@ -239,7 +338,18 @@ s32 func_000EA314(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 PhMenuList_150::SetStyleFloat(int style, float val) {
+    func_000E54F4(this, style, val);
+    if (style == 0x31 && val > 0.0f) {
+        float y = -val * (float)this->selIdx;
+        this->unk6D8 = y;
+        vec4 pos(0.0f, y, 0.0f, 1.0f);
+        this->cursor->SetPos_ontimer(pos, 0);
+    }
+    return 0;
+}
+#elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA3B4);
 #endif
 
@@ -379,7 +489,58 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA604);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void PhMenuList_150::SetSizeOntimer(vec4 const &sz) {
+    this->paf::PhWidget::SetSize_ontimer(sz);
+    float x = sz.x;
+    if (x != 0.0f) {
+        this->unk6EC = x;
+        this->unk6E8 = x;
+        this->unk6E4 = x;
+        float y = sz.y;
+        this->unk6F8 = y;
+        this->unk6F4 = y;
+        this->unk6F0 = y;
+        this->cursor->vfunc68(0xD, true);
+        vec4 curSz(this->unk6E4 + 40.0f, this->unk6F0, 0.0f, 1.0f);
+        this->cursor->vfunc74(0x12, curSz);
+        this->unk6C9 = 0;
+    }
+}
+
+s32 PhMenuList_150::Create150(s32 a1, s32 a2, s32 a3) {
+    s32 r = func_0008CE10(this, a1, a2, a3);
+    if (r != 0) {
+        return r;
+    }
+    this->selIdx = a3;
+    this->selSlot = a3 % (this->maxShow340 + 1);
+    this->unk6C9 = 1;
+    float y = -this->itemStep338 * (float)a3;
+    this->unk6D8 = y;
+    vec4 pos(0.0f, y, 0.0f, 1.0f);
+    this->cursor->SetPos_ontimer(pos, 0);
+    func_00092C78((s32)this);
+    return 0;
+}
+
+s32 PhMenuList_150::UpdateItem150(s32 idx) {
+    s32 r = func_000E700C(this, idx);
+    if (r != 0) {
+        return r;
+    }
+    if (idx == this->selIdx) {
+        this->unk6C9 = 1;
+        if (this->unk6C8 != 0) {
+            this->rows[this->selSlot][0]->KillTimerCB(0x1000009);
+            ((paf::PhLabelText *)this->rows[this->selSlot][0])->SetColumnOffset(-5.0f);
+            vec4 col(2.0f, -2.5f, 0.0f, 1.0f);
+            this->rows[this->selSlot][0]->vfunc74(0x2C, col);
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_00091F10);
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_00091FE0);
@@ -573,7 +734,22 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000924FC);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList8ShowItemEii);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void PhMenuList_150::UpdateRange(s32 from, s32 to) {
+    func_0008D798(this, from, to);
+    if ((this->unk10 >> 4) & 1) {
+        s32 sel = this->selIdx;
+        if (sel < from) {
+            return;
+        }
+        if (sel > to) {
+            return;
+        }
+        vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
+        this->SetItemColor(col);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_00092934);
 #endif
 
@@ -582,10 +758,35 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E4B54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000929C8);
-#endif
+void PhMenuList_150::SetItemColor(vec4 col) {
+    for (u32 i = 0; i < this->rows[this->selSlot].size(); i++) {
+        paf::PhWidget *w = this->rows[this->selSlot][i];
+        if (w->unk1EC == 2) {
+            func_0008A8A8(w, 0, (s32)&col);
+        }
+    }
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+vec4 PhMenuList_150::GetCurSize() {
+    vec4 res(0.0f, 0.0f, 0.0f, 1.0f);
+    paf::PhWidget *w = this->rows[this->selSlot][0];
+    if (((w->unk10 >> 12) & 1) == 0) {
+        this->cursor->vfunc68(0xD, true);
+        this->rows[this->selSlot][0]->vfunc94(0x12, res.x);
+        if (this->unk6C8 != 0) {
+            res.x += -10.0f;
+            if (((paf::PhLabelText *)this->rows[this->selSlot][0])->GetTextWidth() < res.x) {
+                res.x = ((paf::PhLabelText *)this->rows[this->selSlot][0])->GetTextWidth();
+            }
+        }
+    }
+    float f = this->unk320.x;
+    if (f != 0.0f) {
+        res.x = f;
+    }
+    return res;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_00092AA8);
 #endif
 
@@ -745,6 +946,18 @@ void Obj_EB508::Fn_000EB508() {
     }
     ((void (*)(W_EB508 *, s32, const V4_EB508 &))this->w6FC->vt[0x74 / 4])(this->w6FC, 0x10, v);
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+void PhMenuList_150::UpdateCursorAlign() {
+    float z = 0.0f;
+    vec4 pos(z, 6.0f, z, 1.0f);
+    u32 align = this->unk364 & 0xF;
+    if (align == 1) {
+        pos.x = z - 20.0f;
+    } else if (align == 2) {
+        pos.x = 20.0f;
+    }
+    this->cursor->vfunc74(0x10, pos);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB508);
 #endif
@@ -763,7 +976,38 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E8BF4);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EB88C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const float D_0019AA10;
+struct Timer_930C8 {
+    u8 pad00[0xC];
+    float f0C;
+    float t10;
+    u8 pad14[8];
+    s32 f1C;
+};
+
+extern "C" void func_000930C8(paf::PhLabelText *lbl, Timer_930C8 *timer) {
+    float t = timer->t10;
+    if (t < 1.0f) {
+        vec4 sz;
+        lbl->vfunc94(0x12, sz.x);
+        float total = lbl->GetTextWidth() + sz.x;
+        float off = total * t + (-5.0f);
+        if (off > lbl->GetTextWidth()) {
+            off -= total;
+        }
+        lbl->SetColumnOffset(off);
+    } else {
+        lbl->SetColumnOffset(-5.0f);
+        float dur = 0.0f;
+        if (timer->f1C != 0) {
+            dur = timer->f0C * D_0019AA10;
+        }
+        ((void (*)(void *, s32, s32, float, float, void *, s32))scePaf_DDA68BE8)(
+            lbl, 0x1000009, 0, dur, 0.0f, (void *)func_000930C8, 0);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000930C8);
 #endif
 
