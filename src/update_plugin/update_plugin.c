@@ -472,7 +472,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB0);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 // symbol: func_00000320
 void func_00000320(paf::PhWidget *w) {
     paf::View *sys;
@@ -488,10 +488,13 @@ void func_00000320(paf::PhWidget *w) {
     vsh::ShowButtonNavigation_Back(true);
     vsh::BusyIcon_Inc();
     w->SetCallBack(0x10001, func_00001DE0, 0);
+#if FW_VERSION >= 150
+    w->FindChild("update_network_check_version_text", 0)->vfunc6C(0xF, 0x20);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000320);
 #endif
 
@@ -870,22 +873,6 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A0C);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005294);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005E6C);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005EB0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005710);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005754);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005B78);
-#endif
-
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A34);
 #endif
@@ -922,29 +909,21 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_0000716C);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000071B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005FE0);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00006024);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006068);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AD8);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007ADC);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AE8);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AF4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005800);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005828);
@@ -952,19 +931,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00005828);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005850);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C14);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C18);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C24);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C30);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006104);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006108);
@@ -978,7 +945,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007248);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000005AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 // symbol: func_000003D4
 void func_000003D4(s32 arg) {
     UpdApp *app = func_00005364();
@@ -993,25 +960,32 @@ void func_000003D4(s32 arg) {
         w = (paf::PhWidget *) app->unk0->PageRoot(page);
         w->SetFocus(0, false);
         D_00005AB0 = vsh::SetButtonNavigationString_Back((const wchar_t *) D_00005AB0.buf);
+#if FW_VERSION == 100
         vsh::ShowButtonNavigation_Enter(D_00005AAC);
         vsh::ShowButtonNavigation_Back(D_00005AAD);
+#else
+        vsh::ShowButtonNavigation_Enter(D_00005E5C);
+        vsh::ShowButtonNavigation_Back(D_00005E5D);
+#endif
     } else {
+#if FW_VERSION == 100
         D_00005AC4 = 1;
+#else
+        D_00005E74 = 1;
+#endif
         sceUpdateDownloadAbort();
         const char *page = 0;
         if (app->unk4.count != 0) {
             VStr *top = app->unk4.data + app->unk4.count;
             page = top[-1].buf;
         }
-        w = (paf::PhWidget *) app->unk0->PageRoot(page);
+        paf::PhWidget *w = (paf::PhWidget *) app->unk0->PageRoot(page);
         func_00004714(app, w);
         w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008A4, 0);
     }
     app->unk6C = 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_000003D4);
 #endif
 
@@ -1206,23 +1180,36 @@ void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001018);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_000010B0(paf::PhWidget *w) {
     UpdApp *app = func_00005364();
     paf::PhWidget *status;
 
     status = (paf::PhWidget *) w->FindChild(D_00007624, 0);
+#if FW_VERSION < 103
     app->unk40 = status;
+#else
+    app->unk44 = status;
+#endif
     {
         UpdWStrLocal text;
 
         text.str.Assign(D_00007648);
         status->vfuncB0(&text.str, 0);
     }
+#if FW_VERSION < 103
     Job_Start(0, (void *) func_00001210, w, -1, -1, (void *) func_00001404);
+#elif FW_VERSION == 103
+    Job_Start(0, (void *) func_00001398, w, -1, -1, (void *) func_00001404);
+#else
+    Job_Start(0, (void *) func_000014C4, w, -1, -1, (void *) func_00001404);
+#endif
     vsh::ShowButtonNavigation_Back(true);
     w->SetCallBack(0x80004, func_00002F68, 0);
     w->SetCallBack(0x10001, func_00001DE0, 0);
+#if FW_VERSION >= 150
+    w->FindChild(D_00005C14, 0)->vfunc6C(0xF, 0x20);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000010B0);
@@ -1315,7 +1302,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001328);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000013D8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000015D8(paf::PhWidget *w) {
     VWStr text = paf::FormatString(scePaf_BB3CBD19(func_00005364()->unk0, D_0000541C, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
@@ -1323,6 +1310,9 @@ void func_000015D8(paf::PhWidget *w) {
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION >= 150
+    w->FindChild(D_00005430, 0)->vfunc6C(0xF, 0x20);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000015D8);
@@ -2393,7 +2383,48 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_00001810(paf::View *v) {
+    UpdSysIface *iface = (UpdSysIface *) v->GetInterface(1);
+
+    if (iface != 0) {
+        ((void (*)(const char *, s32, s32)) iface->unk0[3])(D_000076AC, 0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001B28);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00002B24(s32 arg0, s32 *result) {
+    UpdApp *app = func_00005364();
+    const char *page = 0;
+
+    switch (*result) {
+    case 0:
+        if (app->unk4.count != 0) {
+            VStr *top = app->unk4.data + app->unk4.count;
+            page = top[-1].buf;
+        }
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(page));
+        func_000028A8((s32) func_00002870);
+        D_00005E75 = 0;
+        break;
+    case 1:
+    case 2:
+        vsh::SetButtonNavigationString_Back((const wchar_t *) D_00005AB0.buf);
+        vsh::ShowButtonNavigation_Enter(D_00005E5C);
+        vsh::ShowButtonNavigation_Back(D_00005E5D);
+        break;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
+#endif
+
+#if FW_VERSION < 201
 // symbol: func_00002D84
 void func_00002D84(void) {
     UpdApp *app = func_00005364();
@@ -2401,13 +2432,24 @@ void func_00002D84(void) {
     s32 type;
     s32 err;
 
+#if FW_VERSION < 103
     type = app->unk5C;
     err = app->unk64;
+#else
+    type = app->unk60;
+    err = app->unk68;
+#endif
     if (app->unk4.count != 0) {
         VStr *top = app->unk4.data + app->unk4.count;
         page = top[-1].buf;
     }
+#if FW_VERSION < 103
     if (sce_paf_private_strcmp(page, D_0000551C) == 0) {
+#elif FW_VERSION == 103
+    if (sce_paf_private_strcmp(page, D_0000598C) == 0) {
+#else
+    if (sce_paf_private_strcmp(page, D_0000742C) == 0) {
+#endif
         switch (type) {
         case 1:
             func_000019CC((const char *) D_00005594, 0, 0);
@@ -2479,15 +2521,26 @@ void func_00002D84(void) {
         case 14:
         case 15:
         case 16:
+#if FW_VERSION < 150
             func_000019CC((const char *) &D_00005294, 0, 0);
+#else
+            func_000019CC((const char *) &D_00007A34, 0, 0);
+#endif
             break;
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 /* the unit rodata is in function order: what follows 2D84's strings and jump tables */
-
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A34);
+#elif FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005B78);
+#else
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00006068);
+#endif
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AD8);
 
@@ -2495,115 +2548,51 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007ADC);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AE8);
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007AF4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005800);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005828);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005850);
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
-#endif
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C14);
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C18);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FC0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FCC);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FE0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FF0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002004);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    if (*(u16 *)&e->type == 0x401) {
-        if (e->unkC == 0) {
-            sceUpdateDownloadAbort();
-            func_000019CC((const char *) &D_00007A34, 0, 0);
-        }
-    }
-}
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C24);
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_00001810(paf::View *v) {
-    UpdSysIface *iface = (UpdSysIface *) v->GetInterface(1);
-
-    if (iface != 0) {
-        ((void (*)(const char *, s32, s32)) iface->unk0[3])(D_000076AC, 0, 0);
-    }
-}
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C30);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001B28);
+#if FW_VERSION >= 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00006104);
+
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00006108);
+
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00006114);
+#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002B24(s32 arg0, s32 *result) {
-    UpdApp *app = func_00005364();
-    const char *page = 0;
-
-    switch (*result) {
-    case 0:
-        if (app->unk4.count != 0) {
-            VStr *top = app->unk4.data + app->unk4.count;
-            page = top[-1].buf;
-        }
-        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(page));
-        func_000028A8((s32) func_00002870);
-        D_00005E75 = 0;
-        break;
-    case 1:
-    case 2:
-        vsh::SetButtonNavigationString_Back((const wchar_t *) D_00005AB0.buf);
-        vsh::ShowButtonNavigation_Enter(D_00005E5C);
-        vsh::ShowButtonNavigation_Back(D_00005E5D);
-        break;
-    }
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
-
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FC0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FCC);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FE0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001FF0);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002004);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (*(u16 *)&e->type == 0x401) {
         if (e->unkC == 0) {
             sceUpdateDownloadAbort();
+#if FW_VERSION == 100 || FW_VERSION >= 150
+            func_000019CC((const char *) &D_00007A34, 0, 0);
+#else
             func_000019CC((const char *) &D_00005294, 0, 0);
+#endif
         }
     }
 }
@@ -2831,7 +2820,7 @@ extern "C" s32 func_00002404(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_0000244C(void) {
     sce_paf_private_malloc();
 }
@@ -2842,10 +2831,6 @@ void func_00002468(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000244C);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
-
 void func_000027C8(paf::PhHandler *arg0) {
     struct UpdApp *temp_v0;
 

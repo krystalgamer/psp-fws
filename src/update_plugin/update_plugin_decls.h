@@ -512,30 +512,27 @@ struct UpdApp {
 #endif
 #if FW_VERSION < 103
     paf::PhWidget *unk40;   /* the status text widget */
+    s32 unk44;
+#elif FW_VERSION < 201
+    u8 unk40;
+    u8 pad41[0x3];
+    paf::PhWidget *unk44;   /* the status text widget */
 #else
     u8 unk40;
     u8 pad41[0x3];
-#endif
     s32 unk44;
+#endif
 #if FW_VERSION < 201
     s32 unk48;
 #else
     u8 pad48[0x4];
 #endif
     s32 unk4C;
-#if FW_VERSION == 100
+#if FW_VERSION < 103
     VStr unk50;
     s32 unk5C;      /* error type */
     s32 unk60;
     s32 unk64;
-    s32 unk68;
-    bool unk6C;
-    u8 pad6D[0x13];
-#elif FW_VERSION == 102
-    VStr unk50;
-    u8 pad5C[0x5];
-    u8 unk61;
-    u8 pad62[0x6];
     s32 unk68;
     bool unk6C;
     u8 pad6D[0x3];
@@ -544,9 +541,9 @@ struct UpdApp {
 #elif FW_VERSION < 201
     s32 unk50;
     VStr unk54;
-    u8 pad60;
-    u8 unk61;
-    u8 pad62[0xA];
+    s32 unk60;      /* error type */
+    s32 unk64;
+    s32 unk68;
     s32 unk6C;
     bool unk70;
     u8 pad71[0xF];
@@ -743,6 +740,13 @@ extern const char D_00006108[];
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
 extern s32 D_00006298;
+#ifdef __cplusplus
+extern bool D_0000634C;
+extern bool D_0000634D;
+#else
+extern u8 D_0000634C;
+extern u8 D_0000634D;
+#endif
 extern u8 D_00006368;
 extern s32 D_00006364;
 extern func_ptr D_00007280[];
@@ -841,6 +845,8 @@ extern s32 func_000011A8;
 extern s32 func_00001290;
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
+s32 func_00001398(void *);
+s32 func_000014C4(void *);
 #if FW_VERSION < 201
 void func_000016A4(s32 mode);
 #else
@@ -968,7 +974,7 @@ void func_00002960(paf::View *arg0);
 void func_000029A0(void);
 void func_00002B24(s32 arg0, s32 *result);
 void *func_00002C28(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002D84(void);
 #else
 s32 func_00002D84(void);
