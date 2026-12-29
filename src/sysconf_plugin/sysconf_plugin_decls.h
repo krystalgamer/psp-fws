@@ -1993,6 +1993,8 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_1815FB1F(s32 *value);
 s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);
+s32 vshRegSysconfGetAuthPassword(char *pin);
+s32 vshRegSysconfSetAuthPassword(const char *pin);
 s32 sceVshCommonUtil_36BA6A54(s32 *dateFormat, s32 *timeFormat);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);

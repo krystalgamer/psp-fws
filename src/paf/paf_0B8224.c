@@ -349,7 +349,17 @@ s32 func_000B8C4C(void) {
     return 1;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sceCtrlGetSamplingMode(s32 *);
+extern "C" s32 InputDevice_PspPad_IsAnalogMode(void) {
+    s32 mode;
+    s32 r = sceCtrlGetSamplingMode(&mode);
+    if (r < 0) {
+        return r;
+    }
+    return mode == 1;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_IsAnalogMode);
 #endif
 

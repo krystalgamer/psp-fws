@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
-/* cflags: -O2 -fno-if-conversion */
+/* cflags: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 

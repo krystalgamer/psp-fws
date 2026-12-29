@@ -880,3 +880,6 @@ func_0003E294 = _ZN9Obj_3E2946MethodEPvS0_;
 PhSPrim_C2 = _ZN3paf7PhSPrimC2ERNS_9PhSRenderE;
 PhSPrim_SetStyle = _ZN3paf7PhSPrim8SetStyleEii;
 PhSPrim_GetStyle = _ZNK3paf7PhSPrim8GetStyleEiRi;
+
+func_0000CB00 = _ZN11C0_0000CB0011Fn_0000CB00Eiii;
+func_0000CAD8 = _ZN11C0_0000CAD811Fn_0000CAD8Eiii;
