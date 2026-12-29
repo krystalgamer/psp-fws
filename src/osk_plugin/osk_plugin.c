@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags[100]: -O2 -ffunction-sections */
-/* cst[100,102,103]: unmerged */
+/* cst[100,102,103,150,152]: unmerged */
 /* cst8[100,102,103]: first */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -2457,7 +2457,31 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002120);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000022FC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000029E8(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->vfunc6C(6, 9);
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+
+void func_00002A6C(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->vfunc6C(6, 3);
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000029E8);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002A6C);
@@ -2467,7 +2491,29 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002A6C);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003230);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002AF0(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->vfunc6C(0x18, 3);
+        w->vfunc6C(6, 9);
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+
+void func_00002B8C(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.2f));
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002AF0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
@@ -2478,10 +2524,103 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003374);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C00);
-#endif
+void func_00002C00(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[0];
+        w->SetColor(c);
+    }
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+void func_00002C7C(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[1];
+        w->SetColor(c);
+    }
+}
+
+void func_00002CF8(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[2];
+        w->SetColor(c);
+    }
+}
+
+void func_00002D74(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[3];
+        w->SetColor(c);
+    }
+}
+
+void func_00002DF0(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[4];
+        w->SetColor(c);
+    }
+}
+
+void func_00002E6C(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[5];
+        w->SetColor(c);
+    }
+}
+
+void func_00002EE8(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        vec4 c = D_0000F0C0[6];
+        w->SetColor(c);
+    }
+}
+
+void func_00002F64(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+
+void func_00002FD0(paf::PhWidget *w)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (w != 0) {
+        w->SetColor(vec4(0.47f, 0.47f, 0.47f, 1.0f));
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C7C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002CF8);
@@ -2497,7 +2636,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002EE8);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002F64);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FD0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003340);

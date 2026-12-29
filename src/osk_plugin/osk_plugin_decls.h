@@ -1044,7 +1044,23 @@ void func_000027A4(paf::PhWidget *w);
 void func_00002830(OskWidget *w, s32 idx);
 #endif
 void func_00002D00(s32 arg, s32 idx);
+#if FW_VERSION < 150
 void func_00002EE8(s32 arg);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+void func_000029E8(paf::PhWidget *w);
+void func_00002A6C(paf::PhWidget *w);
+void func_00002AF0(paf::PhWidget *w);
+void func_00002B8C(paf::PhWidget *w);
+void func_00002C00(paf::PhWidget *w);
+void func_00002C7C(paf::PhWidget *w);
+void func_00002CF8(paf::PhWidget *w);
+void func_00002D74(paf::PhWidget *w);
+void func_00002DF0(paf::PhWidget *w);
+void func_00002E6C(paf::PhWidget *w);
+void func_00002EE8(paf::PhWidget *w);
+void func_00002F64(paf::PhWidget *w);
+void func_00002FD0(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
