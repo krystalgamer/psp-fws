@@ -80,15 +80,14 @@ void func_00009750(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009750);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000104E4(void) {
+#if FW_VERSION >= 102
+    func_0000D284("snd_system_ok");
+#endif
     func_00005C24(0);
     func_00002C90(3);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_000104E4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -389,20 +388,20 @@ void func_0000A048(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A048);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000A090(s32 v)
 {
     s32 old = D_00013184;
 
+#if FW_VERSION == 152
+    D_00013184 = (v < 0) ? old : v;
+#else
     if (v >= 0) {
         D_00013184 = v;
     }
+#endif
     return old;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A090);
 #endif
 
 #if FW_VERSION < 201

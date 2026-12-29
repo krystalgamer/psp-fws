@@ -230,20 +230,20 @@ void func_00007D58(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00007D58);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004BD4(s32 v)
 {
     s32 old = D_000130D4;
 
+#if FW_VERSION == 152
+    D_000130D4 = (v < 0) ? old : v;
+#else
     if (v >= 0) {
         D_000130D4 = v;
     }
+#endif
     return old;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00004BD4);
 #endif
 
 #if FW_VERSION < 150

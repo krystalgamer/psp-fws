@@ -455,7 +455,11 @@ void func_00009358(NetconfPage *page)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00009FDC);
+extern "C" s32 func_00009FDC(s32 v) {
+    s32 old = D_0001316C;
+    D_0001316C = (v < 0) ? old : v;
+    return old;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

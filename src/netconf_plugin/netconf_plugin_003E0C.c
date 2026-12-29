@@ -62,15 +62,31 @@ void func_00004350(s32 arg0, NcEvent *arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_0000434C);
+extern "C" s32 func_0000434C(s32 v) {
+    s32 old = D_0001FFE4;
+    D_0001FFE4 = (v < 0) ? old : v;
+    return old;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004388);
+extern "C" s32 func_00004388(s32 v) {
+    s32 old = D_0001FFE4;
+    if (v >= 0) {
+        D_0001FFE4 = v;
+    }
+    return old;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000041B0);
+extern "C" s32 func_000041B0(s32 v) {
+    s32 old = D_0001FFE4;
+    if (v >= 0) {
+        D_0001FFE4 = v;
+    }
+    return old;
+}
 #endif
 
 #if FW_VERSION < 201

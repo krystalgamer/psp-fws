@@ -540,11 +540,13 @@ public:
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     void Rebalance(VMapNode *n);
     VMapInsertResult Insert(const VMapPair &kv);
+#if FW_VERSION < 201
+    /* the destructor of the map (template instance: only this clone is emitted) */
+    void Destroy();
+#endif
 #if FW_VERSION < 150
     VMapNode *FindNode(const Str_000032BC &key);
     VMapIter Find(const Str_000032BC &key);
-    /* the destructor of the map (template instance: only this clone is emitted) */
-    void Destroy();
     /* operator[]: the value of key, inserted (default) if missing */
     VMapVal &Get(const Str_000032BC &key);
 #endif
@@ -1942,7 +1944,11 @@ s32 func_000040B4(s32 arg0);
 M2C_UNK func_00004128(...);
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004190(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 201
+s32 func_000041B0(s32 v);
+#else
 s32 func_000041B0(void);
+#endif
 #ifdef __cplusplus
 void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1953,7 +1959,11 @@ void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000428C(void);
 s32 func_000042F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00004350(s32 arg0, NcEvent *arg1);
+#if FW_VERSION < 201
+s32 func_00004388(s32 v);
+#else
 s32 func_00004388(void);
+#endif
 void func_00004390(paf::PhWidget *w);
 s32 func_000043F0(void);
 s32 func_00004484(s32 mask);
