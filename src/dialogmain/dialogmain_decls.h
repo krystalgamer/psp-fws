@@ -130,6 +130,9 @@ typedef struct DmPluginIface {
     void (*unk0)(void);
     void (*unk4)(void);
     s32 (*unk8)(void);
+#if FW_VERSION >= 103
+    s32 unkC;
+#endif
 } DmPluginIface;
 
 typedef struct DmRegDir {
