@@ -1077,7 +1077,7 @@ extern "C" void func_00067BEC(paf::PhScroll *scroll, Ev_66980 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1104,6 +1104,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9150);
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9220);
 #endif
+
+#if FW_VERSION >= 201
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5AD0);
@@ -2075,4 +2077,6 @@ float paf::PhText::GetLineHeight() const {
     }
     return r;
 }
+#endif
+
 #endif
