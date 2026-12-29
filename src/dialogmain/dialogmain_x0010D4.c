@@ -753,14 +753,21 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002354);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 152
+extern "C" extern u8 *D_00009B94;
+#define DM_W_2400 D_00009B94
+#else
+#define DM_W_2400 D_00009BD4
+#endif
 extern "C" void func_00002400(void) {
-    if (D_00009BD4[0x1FE] != 0) {
+    if (DM_W_2400[0x1FE] != 0) {
         func_00002354(203.0f);
     } else {
         func_00002354(235.0f);
     }
 }
+#undef DM_W_2400
 #else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002400);
 #endif

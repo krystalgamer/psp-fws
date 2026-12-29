@@ -407,17 +407,70 @@ s32 func_00005420(void) {
 }
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION < 103
+#define DM_APCTL_CNT D_000089AC
+#define DM_APCTL_M0 D_000089E0
+#define DM_APCTL_M1 D_000089E4
+#define DM_APCTL_M2 D_000089E8
+#define DM_APCTL_M3 D_000089EC
+#define DM_APCTL_M4 D_000089F0
+#elif FW_VERSION == 103
+extern "C" {
+extern s32 D_00009ABC;
+extern paf::Module *D_00009AF0;
+extern paf::Module *D_00009AF4;
+extern paf::Module *D_00009AF8;
+extern paf::Module *D_00009AFC;
+extern paf::Module *D_00009B00;
+}
+#define DM_APCTL_CNT D_00009ABC
+#define DM_APCTL_M0 D_00009AF0
+#define DM_APCTL_M1 D_00009AF4
+#define DM_APCTL_M2 D_00009AF8
+#define DM_APCTL_M3 D_00009AFC
+#define DM_APCTL_M4 D_00009B00
+#elif FW_VERSION == 150
+extern "C" {
+extern s32 D_00009C40;
+extern paf::Module *D_00009C74;
+extern paf::Module *D_00009C78;
+extern paf::Module *D_00009C7C;
+extern paf::Module *D_00009C80;
+extern paf::Module *D_00009C84;
+}
+#define DM_APCTL_CNT D_00009C40
+#define DM_APCTL_M0 D_00009C74
+#define DM_APCTL_M1 D_00009C78
+#define DM_APCTL_M2 D_00009C7C
+#define DM_APCTL_M3 D_00009C80
+#define DM_APCTL_M4 D_00009C84
+#else
+extern "C" {
+extern s32 D_00009C00_v152;
+extern paf::Module *D_00009C34;
+extern paf::Module *D_00009C38;
+extern paf::Module *D_00009C40;
+extern paf::Module *D_00009C44;
+}
+#define DM_APCTL_CNT D_00009C00_v152
+#define DM_APCTL_M0 D_00009C34
+#define DM_APCTL_M1 D_00009C38
+#define DM_APCTL_M2 (*(paf::Module **)&D_00009C3C)
+#define DM_APCTL_M3 D_00009C40
+#define DM_APCTL_M4 D_00009C44
+#endif
+
 s32 func_00006174(void) {
     s32 ret = 0;
 
-    sce_paf_private_printf("_NetApctl_Attach %d\n", ++D_000089AC);
-    if (D_000089AC == 1) {
-        D_000089E0 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
-        D_000089E4 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
-        D_000089F0 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
-        D_000089EC = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
-        D_000089E8 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
+    sce_paf_private_printf("_NetApctl_Attach %d\n", ++DM_APCTL_CNT);
+    if (DM_APCTL_CNT == 1) {
+        DM_APCTL_M0 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
+        DM_APCTL_M1 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
+        DM_APCTL_M4 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
+        DM_APCTL_M3 = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
+        DM_APCTL_M2 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
         ret = sceNetApctlInit(0x8000, 0x21);
         if (ret != 0) {
             sce_paf_private_printf("sceNetApctlInit() failed. ret = %d\n", ret);
@@ -427,40 +480,42 @@ s32 func_00006174(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
-#endif
-
-#if FW_VERSION < 103
 s32 func_000062D8(void) {
     s32 ret = 0;
 
-    if (D_000089AC == 1) {
+    if (DM_APCTL_CNT == 1) {
         ret = sceNetApctlTerm();
         if (ret != 0) {
             sce_paf_private_printf("sceNetApctlTerm() failed. ret = %d\n", ret);
             return ret;
         }
         sce_paf_private_printf("sceNetApctlTerm() OK.\n");
-        delete D_000089E8;
-        D_000089E8 = 0;
-        delete D_000089EC;
-        D_000089EC = 0;
-        delete D_000089F0;
-        D_000089F0 = 0;
-        delete D_000089E4;
-        D_000089E4 = 0;
-        delete D_000089E0;
-        D_000089E0 = 0;
+        delete DM_APCTL_M2;
+        DM_APCTL_M2 = 0;
+        delete DM_APCTL_M3;
+        DM_APCTL_M3 = 0;
+        delete DM_APCTL_M4;
+        DM_APCTL_M4 = 0;
+        delete DM_APCTL_M1;
+        DM_APCTL_M1 = 0;
+        delete DM_APCTL_M0;
+        DM_APCTL_M0 = 0;
     }
-    sce_paf_private_printf("_NetApctl_Detach %d\n", --D_000089AC);
+    sce_paf_private_printf("_NetApctl_Detach %d\n", --DM_APCTL_CNT);
     return ret;
 }
+#undef DM_APCTL_CNT
+#undef DM_APCTL_M0
+#undef DM_APCTL_M1
+#undef DM_APCTL_M2
+#undef DM_APCTL_M3
+#undef DM_APCTL_M4
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
+
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000062D8);
 #endif
 
