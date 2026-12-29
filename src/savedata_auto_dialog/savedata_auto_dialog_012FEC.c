@@ -549,18 +549,6 @@ s32 func_0001400C(const char *a, const char *b) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_0001409C(const char *name) {
-    if (name[0] == '.') {
-        return 0;
-    }
-    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
-        return 0;
-    }
-    return name[0] == '_' ? 2 : 1;
-}
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014A7C);
 
@@ -571,8 +559,23 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000148B0);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014DF4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_0001409C);
+#if FW_VERSION < 150
+s32 func_0001409C(const char *name) {
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
+        return 0;
+    }
+#if FW_VERSION == 100
+    return name[0] == '_' ? 2 : 1;
+#else
+    if (name[0] == '_') {
+        return 2;
+    }
+    return func_00009548(name, 0x20) != -1;
+#endif
+}
 #endif
 
 #if FW_VERSION < 150
@@ -780,13 +783,53 @@ s32 func_000145F4(const char *pDirName, const char *pFileName) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014554);
+s32 func_00014554(const char *pDirName) {
+    char path[0xE0];
+
+    if (pDirName == NULL) {
+#if FW_VERSION == 102
+        sce_paf_private___assert(D_0002056C, 0x5C7, "sceSdIsExistDir", D_00020558);
+#else
+        sce_paf_private___assert(D_0002056C, 0x5DA, "sceSdIsExistDir", D_00020558);
+#endif
+    }
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, pDirName);
+    if (func_00009330(path) != 1 || func_0001409C((s32) pDirName) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020558);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0002056C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000145F4);
+s32 func_000145F4(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+#if FW_VERSION == 102
+        sce_paf_private___assert(D_0002056C, 0x5E0, "sceSdIsExistFile", D_00020558);
+#else
+        sce_paf_private___assert(D_0002056C, 0x5F3, "sceSdIsExistFile", D_00020558);
+#endif
+    }
+    if (pFileName == NULL) {
+#if FW_VERSION == 102
+        sce_paf_private___assert(D_0002056C, 0x5E1, "sceSdIsExistFile", "pFileName != NULL");
+#else
+        sce_paf_private___assert(D_0002056C, 0x5F4, "sceSdIsExistFile", "pFileName != NULL");
+#endif
+    }
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, pDirName, pFileName);
+    if (func_00009330(path) != 1) {
+        if (func_00014A00((const u8 *) pFileName) < 0) {
+            return -1;
+        }
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150

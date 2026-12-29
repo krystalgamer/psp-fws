@@ -433,6 +433,10 @@ public:
     inline Str_00003E3C &operator=(const Str_00003E3C &o) { return *(Str_00003E3C *)&VStr::operator=(o); }
     Str_00003E3C &operator=(const char *s);
     Str_00003E3C &Assign(const char *s, s32 n);
+#if FW_VERSION >= 102
+    Str_00003E3C &Append(const char *s, u32 n);
+    Str_00003E3C &Append(u32 n, char c);
+#endif
 };
 #endif
 

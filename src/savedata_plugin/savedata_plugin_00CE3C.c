@@ -657,7 +657,7 @@ Class_000224F8::~Class_000224F8() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D1FC);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D214);
 #else
 void func_0000D214(SuEntryTable *arg0) {
@@ -675,8 +675,13 @@ void func_0000D214(SuEntryTable *arg0) {
         arg0->unk14 = 0;
     }
     arg0->loaded = 0;
+#if FW_VERSION >= 102
+    arg0->ready = 0;
+#endif
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009F38(SuEntryTable *arg0) {
     s32 r = func_000156D4((s32)arg0);
     arg0->loaded = 1;
@@ -1570,7 +1575,7 @@ void func_0000E83C(SuVec *obj) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Arr_0000E83C::~Arr_0000E83C() {
     VArrElem *d = data;
 
@@ -1584,7 +1589,7 @@ Arr_0000E83C::~Arr_0000E83C() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 

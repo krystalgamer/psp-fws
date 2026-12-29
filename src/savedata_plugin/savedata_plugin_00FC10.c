@@ -1186,13 +1186,7 @@ template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00011738);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00011770);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 Class_000226D0::Class_000226D0() {
     Init();
 }

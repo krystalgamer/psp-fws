@@ -10,7 +10,11 @@
 
 #if FW_VERSION == 100
 extern const char D_00043F78[0x20] = "CMsgQue : Queue Full\n";
+#elif FW_VERSION < 201
+extern const char D_00043F78[0x28] = "CMsgQue : Queue Full[%s]\n";
+#endif
 
+#if FW_VERSION < 201
 s32 CMsgQue::Push(CMsg *msg) {
     s32 ret = 0;
     this->mtx.Lock();
@@ -23,7 +27,11 @@ s32 CMsgQue::Push(CMsg *msg) {
         ret = 1;
         func_0002CA10(this->ev.id, 1);
     } else {
+#if FW_VERSION == 100
         func_0002B754(D_00043F78);
+#else
+        func_0002B754(D_00043F78, *(const char **) ((u8 *) this + 0x24));
+#endif
     }
     this->mtx.Unlock();
     return ret;
@@ -33,10 +41,6 @@ s32 CMsgQue::Push(CMsg *msg) {
 #if FW_VERSION < 201
 struct Item2B240 { long a, b, c, d; };
 struct Q2B240 { u8 p0[4]; s32 head; u8 p8[8]; Item2B240 *buf; s32 tail; s32 cap; CMutex mtx; };
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B164", func_0002B164);
 #endif
 
 #if FW_VERSION < 201

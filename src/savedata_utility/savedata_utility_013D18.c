@@ -1159,13 +1159,13 @@ template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E29C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00015738);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_000252B8::Class_000252B8() {
     Init();
 }
@@ -1177,19 +1177,19 @@ Class_000252B8::~Class_000252B8() {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
 void func_000157FC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
+#if FW_VERSION == 102
+    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
+#else
     sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
+#endif
     func_00015834((SdSaveEntry *) arg0);
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_000157FC);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
 void func_00015834(SdSaveEntry *arg0)
 {
     func_0000E618((SdSaveParam *) arg0);
@@ -1202,14 +1202,13 @@ void func_00015834(SdSaveEntry *arg0)
     arg0->subTitle[0] = 0;
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
+#if FW_VERSION == 102
+    sce_paf_private_memset(((u8 *) arg0) + 0x14, 0, 0x10);
+#endif
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00015834);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
 void func_0000E454(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -1222,8 +1221,6 @@ void func_0000E454(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E454);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000EE2C);
 #endif
 

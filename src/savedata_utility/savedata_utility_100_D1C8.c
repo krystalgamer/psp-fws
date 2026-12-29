@@ -640,7 +640,7 @@ void Class_000250E0::Init() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008E40(SuEntryTable *arg0) {
     u8 *temp_v0;
     void *var_v0;
@@ -656,10 +656,13 @@ void func_00008E40(SuEntryTable *arg0) {
         arg0->unk14 = NULL;
     }
     arg0->loaded = 0;
+#if FW_VERSION >= 102
+    arg0->ready = 0;
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008E40);
 #endif
 

@@ -317,7 +317,33 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000005E8);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000001B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" {
+s32 func_00001AF8(s32);
+s32 func_00001DE4(s32, s32);
+}
+
+void func_00000474(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
+    s32 *out = &obj->unk1C;
+    if (D_00010839 != 0) {
+        obj->unk1C = 2;
+        out = (s32 *) ((u8 *) obj + 0x5CC);
+        if (func_000024E8() == 0) {
+            obj->unk1C = 2;
+            D_00020A00 = 0;
+            return;
+        }
+    }
+    if (err < 0) {
+        *out = func_00001DE4(func_00001AF8(err), obj->unk30);
+    } else {
+        *out = 0;
+    }
+    D_00020A00 = 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000474);
 #endif
 

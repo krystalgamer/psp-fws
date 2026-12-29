@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* compiler[152]: 1.5.1 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -178,9 +179,27 @@ err:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005AE0);
+extern "C" const char D_00010480[];
+extern "C" s32 func_00005AE0(void) {
+    s32 val = 0;
+    s32 ret = sceIoDevctl(D_00010480, 0x2015807, 0, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00005B2C);
+extern "C" s32 func_00005B2C(s32 mode) {
+    if (__builtin_expect((u32) (mode - 1) >= 2U, 0)) {
+        return 0x8008400D;
+    }
+    s32 val = mode;
+    s32 ret = sceIoDevctl(D_00010480, 0x2025808, &val, 4, 0, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00010480);
 #endif

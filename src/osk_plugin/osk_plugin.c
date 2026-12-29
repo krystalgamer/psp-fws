@@ -2882,19 +2882,20 @@ void func_000017EC(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     paf::PhWidget *w = (paf::PhWidget *) root->FindChild(name, 0);
 
     if (w != 0 && text->len != 0) {
         w->vfuncB0(text, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000192C);
 #endif
 
 #if FW_VERSION == 100
@@ -3446,7 +3447,15 @@ s32 func_00002FA8(s32 id)
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000033C4);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000037C4);
+extern "C" void func_000061FC(OskInputBox *box, float x, float y);
+
+extern "C" void func_000037C4(OskWidget *w, paf::PhEvent *e, void *arg) {
+    if (D_00010450 != 0) {
+        return;
+    }
+    func_000061FC(D_000102E0, (float) *(s32 *) ((u8 *) e + 0xC), (float) *(s32 *) ((u8 *) e + 0x10));
+    func_00007B78(D_0000F144, D_000102E0->unkC, *(float *) ((u8 *) D_000102E0 + 4), *(float *) ((u8 *) D_000102E0 + 8));
+}
 
 void func_0000382C(void) {
     if (D_00010450 == 0) {

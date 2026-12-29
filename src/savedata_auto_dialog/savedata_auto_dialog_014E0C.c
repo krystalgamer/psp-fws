@@ -730,20 +730,19 @@ s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000071C4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016CE4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 extern const char D_0001AFEC[];
 s32 func_0000C3C4(const char *path, s32 buf, s32 size);
 
-s32 func_00016170(const char *a0, s32 a1, s32 a2) {
+#if FW_VERSION == 100
+s32 func_00016170(const char *a0, s32 a1, s32 a2)
+#elif FW_VERSION < 150
+s32 func_00016CE4(const char *a0, s32 a1, s32 a2)
+#else
+s32 func_000071C4(const char *a0, s32 a1, s32 a2)
+#endif
+{
     if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
         return 0x8008400D;
     }

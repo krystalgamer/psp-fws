@@ -4157,7 +4157,19 @@ void func_00004D84(VStr *arg0, const char *s) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+VWStr &VWStr::Assign(const u16 *s) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (s != 0) {
+        var_v0 = sce_paf_private_wcslen((s32) s);
+    }
+    return this->Assign(s, var_v0);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000BDFC);
 #endif
 

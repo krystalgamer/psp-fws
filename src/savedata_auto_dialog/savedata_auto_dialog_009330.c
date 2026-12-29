@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,102,103]: -O2 -ffunction-sections */
+/* compiler[152]: 1.5.1 */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -15,7 +16,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00009330(const char *path) {
     u8 stat[0x58];
     s32 ret;
@@ -26,10 +27,6 @@ s32 func_00009330(const char *path) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00009330);
 #endif
 
 #if FW_VERSION < 201
@@ -297,7 +294,18 @@ s32 func_00013C3C(s32 a, s32 b) {
     return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013C6C);
+s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b) {
+    u32 t[2];
+    char path[0xE0];
+
+    do {
+        while (sceKernelGetSystemTime(t) != 0) {
+        }
+        sce_paf_private_sprintf(out, "%s%010d%010d", tag, t[1], t[0]);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, out);
+    } while (func_00009330(path) == 1);
+    return 0;
+}
 
 s32 func_00004AD0(const char *a, const char *b) {
     char path[0x100];
@@ -318,7 +326,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004C2C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004E48);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0001409C);
+s32 func_0001409C(const char *name) {
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
+        return 0;
+    }
+    if (name[0] == '_') {
+        return 2;
+    }
+    return func_00009548(name, 0x20) != -1;
+}
 
 s32 func_00014104(void) {
     s32 temp_v0;
@@ -378,7 +397,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000528C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000541C);
+extern "C" s32 func_0000541C(s32 arg0) {
+    return (-(func_0001409C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -390,13 +411,46 @@ s32 func_0001451C(s32 arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020530);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00014554);
+s32 func_00014554(const char *pDirName) {
+    char path[0xE0];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x5F6, "sceSdIsExistDir", D_00020558);
+    }
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, pDirName);
+    if (func_00009330(path) != 1 || func_0001409C((s32) pDirName) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_00020558);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_009330", D_0002056C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000145F4);
+s32 func_000145F4(const char *pDirName, const char *pFileName) {
+    char path[0x100];
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000146CC);
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x60F, "sceSdIsExistFile", D_00020558);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x610, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, pDirName, pFileName);
+    if (func_00009330(path) != 1) {
+        if (func_00014A00((const u8 *) pFileName) < 0) {
+            return -1;
+        }
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_000146CC(s32 arg0) {
+    char path[0xE0];
+
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, arg0, "PARAM.SFO");
+    return func_00009330(path) == 1;
+}
 #endif

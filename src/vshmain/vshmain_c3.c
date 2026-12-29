@@ -333,11 +333,42 @@ VList::~VList() {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Str_00003E3C &Str_00003E3C::Append(const char *s, u32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    u32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+// symbol: func_0000F19C
+VListIter VList::Insert(VListIter pos, VmBarItem *const &value) {
+    VListNode *at = pos.node;
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    VmBarItem **vp = &n->value;
+    if (vp != 0) {
+        *vp = value;
+    }
+    n->next = at;
+    n->prev = at->prev;
+    this->count++;
+    at->prev->next = n;
+    at->prev = n;
+    return VListIter(n);
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_000135B0);
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F19C);
-
 void func_00013700(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00013BE8((s32) arg0);
@@ -345,10 +376,6 @@ void func_00013700(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00010C4C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F19C);
-
 void func_00010D9C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00011194((s32) arg0);
@@ -393,7 +420,9 @@ void func_0000F360(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_0001D9BC();
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
     AddRef();
 }
@@ -424,11 +453,35 @@ void func_00013894(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001D944);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001392C);
+Str_00003E3C &Str_00003E3C::Append(u32 n, char c) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    u32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, this->buf, this->len);
+    for (u32 i = 0; i < n; i++) {
+        p[this->len + i] = c;
+    }
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
