@@ -2374,7 +2374,7 @@ s32 func_00005868(SceMsStubMsg *msg) {
         break;
     case 0x06:
         func_000057F0(msg->p7);
-        msg->ret = func_00010238(msg->p2, msg->p0, msg->p3);
+        msg->ret = func_00010238((char *)msg->p2, msg->p0, (PfFindRec10238 *)msg->p3);
         break;
     case 0x07:
         func_000057F0(msg->p7);
@@ -2498,7 +2498,7 @@ void func_000048B8(SceMsStubMsg *msg) {
         msg->ret = func_00011910((PfFile *)msg->p2, msg->p1, msg->p0);
         break;
     case 0x06:
-        msg->ret = func_00010238(msg->p2, msg->p0, msg->p3);
+        msg->ret = func_00010238((char *)msg->p2, msg->p0, (PfFindRec10238 *)msg->p3);
         break;
     case 0x07:
         msg->ret = func_00012480((const char *)msg->p2);

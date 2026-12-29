@@ -243,7 +243,7 @@
   "func_0000FD04": "void func_0000FD04(PfFile *fp);",
   "func_0000FD3C": "PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */",
   "func_0000FE34": "s32 func_0000FE34(PfDirCursor *cur);",
-  "func_00010238": "s32 func_00010238(char *path, s32 attr_i, s32 rec_i);",
+  "func_00010238": "typedef struct PfFindRec10238 PfFindRec10238;\ns32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec);",
   "func_00010A64": "#if FW_VERSION < 150\ns32 func_00010A64(PfDirCursor *cur);\n#else\ns32 func_00010A64(s32);\n#endif",
   "func_00010BB0": "void func_00010BB0(u16 *date, u16 *time);",
   "func_00011318": "s32 func_00011318(s32);",

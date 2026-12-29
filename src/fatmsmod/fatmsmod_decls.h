@@ -1016,7 +1016,8 @@ s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
 PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
-s32 func_00010238(char *path, s32 attr_i, s32 rec_i);
+typedef struct PfFindRec10238 PfFindRec10238;
+s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec);
 #if FW_VERSION < 150
 s32 func_00010A64(PfDirCursor *cur);
 #else
