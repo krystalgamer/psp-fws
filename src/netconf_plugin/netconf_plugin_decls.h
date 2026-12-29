@@ -1294,6 +1294,8 @@ extern NetconfFade D_000131E0;
 #endif
 extern NetconfEntry44 D_00013220[];
 extern s32 D_000134C8;
+extern const char D_0001258C[];
+extern const char D_00012900[];
 extern u8 D_0001387C;
 extern NetconfDoneCb D_00013888;
 extern s32 D_00013DAC;
@@ -1787,6 +1789,7 @@ s32 func_000019B0(void);
 u32 func_00001A24(s32 arg0);
 s32 func_00001B90(const u16 *s, s32 n);
 void func_00001B98(s32 oldState, s32 newState, s32 event, s32 error, void *arg);
+s32 func_00001AFC(void);
 s32 func_00001C08(void);
 void func_00001C10(paf::Module *arg0);
 s32 func_00001C24(void);
@@ -2066,7 +2069,7 @@ s32 func_00006014(VWStr *s);
 void func_0000608C(void);
 void func_000060D4(void);
 void func_00006108(void);
-void func_00006120(void);
+void func_00006120(paf::PhHandler *arg0);
 void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006220(paf::PhWidget *w, NetconfListItem *item);
@@ -2086,6 +2089,7 @@ void func_00006480(void);
 s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a);
 s32 func_00006538(paf::PhWidget *w, s32 v, s32 a);
 void func_0000653C(paf::PhWidget *w);
+void func_00006574(s32 arg0, NcEvent *arg1);
 s32 func_000065A0(s32, s32);
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -2155,7 +2159,11 @@ void func_00007940(s32 arg0);
 void func_000079D0(s32 arg0);
 void func_00007A60(s32 arg0);
 void func_00007AF0(s32 arg0);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00007BA4(void);
+#else
 void func_00007BA4(NcWidget *arg0);
+#endif
 void func_00007D58(void);
 void func_00007F54(s8 arg0);
 u8 func_00007F60(void);
@@ -2178,6 +2186,8 @@ void func_00008914(paf::PhWidget *w);
 #endif
 void func_000089C0(void);
 void func_00008A34(paf::PhWidget *w);
+void func_00008C54(paf::PhWidget *w, NcEvent *e, void *arg);
+void func_00008F9C(paf::PhWidget *w, NcEvent *e, void *arg);
 s32 func_00008A40(s32 v);
 s32 func_00008A58(void);
 void func_00008A64(s32 a);
@@ -2393,7 +2403,7 @@ void func_0000B478(paf::PhHandler *arg0);
 void func_0000B500(paf::PhWidget *w);
 #endif
 void func_0000B7FC(void);
-void func_0000B82C(void);
+void func_0000B82C(paf::PhHandler *arg0);
 void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000B8DC(s32 w, s32 a);
 void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1);
@@ -2405,7 +2415,7 @@ void func_0000B9C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000BBD0(s32 arg0, struct Unk_func_0000BBD0_1 *arg1);
 void func_0000BC0C(NetconfDoneCb cb);
 void func_0000BD9C(void);
-void func_0000BE2C(void);
+void func_0000BE2C(paf::PhHandler *arg0);
 void func_0000BE74(paf::PhWidget *w);
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_0000BEE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -2429,7 +2439,7 @@ void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_0000C3A0(void);
-void func_0000C3D8(void);
+void func_0000C3D8(paf::PhHandler *arg0);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION < 150
 #ifdef __cplusplus
@@ -2456,7 +2466,7 @@ void func_0000C6C0(s32 job, s32 a, s32 b, s32 err);
 void func_0000C6E0(paf::PhHandler *arg0, s32 arg1, s32 arg2);
 void func_0000C74C(s32 arg0);
 void func_0000C77C(void);
-void func_0000C7B4(void);
+void func_0000C7B4(paf::PhHandler *arg0);
 void func_0000C7F4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C87C(void);
 void func_0000C8A8(void);
@@ -2549,7 +2559,7 @@ void func_0000D5B4(NetconfFade *f, void *cb);
 void func_0000D5C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000D674(void);
 void func_0000D6D4(void);
-void func_0000D6D8(void);
+void func_0000D6D8(paf::PhHandler *arg0);
 void func_0000D6DC(s8 arg0);
 u8 func_0000D6E8(void);
 void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -2560,7 +2570,7 @@ void func_0000D7E0(void *arg);
 #else
 M2C_UNK func_0000D7E0(void *);
 #endif
-void func_0000D838(void);
+void func_0000D838(paf::PhHandler *arg0);
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D910(void);
 void func_0000D92C(f32 time);
