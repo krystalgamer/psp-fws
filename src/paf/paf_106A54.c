@@ -31,6 +31,8 @@ void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0) {
 
 #if FW_VERSION == 100
 float func_00106ABC(s32 p_) { char *p = (char *) p_; char *q = *(char **)(p + 0x1C); if (q == 0) return 0.0f; return *(float *)(q + 0x14C); }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_00106ABC(s32 p) { char *q = *(char **)(p + 0x1C); if (q == 0) return 0.0f; return *(float *)(q + 0x150); }
 #else
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106ABC);
 #endif

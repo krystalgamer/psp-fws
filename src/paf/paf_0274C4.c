@@ -2921,7 +2921,48 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
+
+INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027BB0);
+
+struct PSJSHeap_150 {
+    PSJSHeap_150(void *buf, u32 size);
+    ~PSJSHeap_150();
+};
+
+PSJSHeap_150::PSJSHeap_150(void *buf, u32 size) {
+    if (D_001268D4 == 0) {
+        D_001A4E38 = size;
+        D_001A4E3C = (s32) buf;
+        D_001A4E44 = Heap_Create(0, size, (s32) buf);
+        D_001A4E48 = 0;
+        D_001268EC = Heap_Alloc(D_001A4E44, 0, 0x2800);
+    }
+    D_001268D4 = D_001268D4 + 1;
+}
+
+PSJSHeap_150::~PSJSHeap_150() {
+    s32 temp_v0;
+
+    temp_v0 = D_001268D4 - 1;
+    D_001268D4 = temp_v0;
+    if (temp_v0 == 0) {
+        if (D_001A4E48 == 0) {
+            Heap_Free(D_001A4E44, 0, D_001268EC);
+        }
+        Heap_Destroy(D_001A4E44);
+        if (D_001268E0 != 0) {
+            sce_paf_private_free(D_001A4E3C);
+            D_001268E0 = 0;
+        }
+        D_001A4E3C = 0;
+        D_001A4E38 = 0;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
+#endif
 #else
 extern "C" void func_00027B24(void) {
     if (D_00138F4C == 0) {
@@ -2952,12 +2993,6 @@ extern "C" void func_00027BB0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027BB0);
-
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002851C);
-#endif
-
 #if FW_VERSION == 100
 void func_00027C3C(s32 arg0) {
     s32 temp_v0;
@@ -2973,11 +3008,11 @@ void func_00027C3C(s32 arg0) {
         D_001A4E3C = 0;
     }
 }
-#else
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapC1EPvj);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002862C);
 
 PSJSHeap::~PSJSHeap() {
