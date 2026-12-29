@@ -6403,35 +6403,56 @@ err:
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern UFatBuf *D_0000D618;
+#if FW_VERSION == 152
+extern s32 D_0000EA74;
+extern UFatUnit *D_0000EA78;
+#define LF_UM_NUNITS D_0000EA74
+#define LF_UM_UNITS  D_0000EA78
+#else
+#define LF_UM_NUNITS D_0000D604
+#define LF_UM_UNITS  D_0000D608
+#endif
 
 s32 ufat_umount(SceIoIob *iob) {
+#if FW_VERSION < 152
     u32 oldK1 = shiftK1Noreorder();
+#endif
     s32 unitNum;
     UFatUnit *unit;
     UFatBuf *buf;
 
+#if FW_VERSION == 152
+    func_000005EC();
+#else
     if (k1IsUserMode()) {
         Kprintf("lfatfs.c:%s:returns SCE_ERROR_ERRNO_EACCESS\n", "ufat_umount");
         setK1(oldK1);
         return 0x8001000D;
     }
+#endif
     unitNum = iob->i_unit;
-    if (unitNum < 0 || unitNum >= D_0000D604) {
+    if (unitNum < 0 || unitNum >= LF_UM_NUNITS) {
         Kprintf("lfatfs.c:%s:EMFILE: illegal unit %d\n", "ufat_umount", unitNum);
+#if FW_VERSION < 152
         setK1(oldK1);
+#endif
         return 0x80010018;
     }
-    unit = &D_0000D608[unitNum];
+    unit = &LF_UM_UNITS[unitNum];
     if (!(unit->flags & 1)) {
         Kprintf("lfatfs.c:%s:SCE_KERNEL_ERROR_NODEV\n", "ufat_umount");
+#if FW_VERSION < 152
         setK1(oldK1);
+#endif
         return 0x80010013;
     }
     if (unit->nodeCount > 0) {
         Kprintf("lfatfs.c:%s:EMFILE\n", "ufat_umount");
+#if FW_VERSION < 152
         setK1(oldK1);
+#endif
         return 0x80010018;
     }
     sceIoClose(unit->fd);
@@ -6441,12 +6462,16 @@ s32 ufat_umount(SceIoIob *iob) {
         }
     }
     unit->flags &= ~1;
+#if FW_VERSION < 152
     setK1(oldK1);
+#endif
     return 0;
 }
+#undef LF_UM_NUNITS
+#undef LF_UM_UNITS
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
 #endif
 
@@ -9034,7 +9059,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00009514);
 #if FW_VERSION >= 152 && FW_VERSION < 282
 s32 func_0000955C(SceIoIob *iob) {
     if (k1IsUserMode()) {
-        if (sceKernelGetUserLevel(iob) < 4) {
+        if (sceKernelGetUserLevel() < 4) {
             return 0x8001000D;
         }
     }
@@ -10179,7 +10204,7 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentLbnConfirm);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 201
 #if FW_VERSION == 103
 s32 func_00009848(LFlashDev *dev) {
 #else
@@ -10187,8 +10212,16 @@ s32 LFlashUmount(LFlashDev *dev) {
 #endif
     u32 i;
     LFlashSegment *seg;
+#if FW_VERSION >= 150
+    s32 ret;
 
+    ret = func_00008C9C(dev);
+    if (ret < 0) {
+        Kprintf((const char *)&D_0000D360, "LFlashUmount", ret);
+    }
+#else
     func_00008C9C(dev);
+#endif
     if (dev->unk1B4 != 0) {
         dev->unk1B4--;
         if (dev->unk1B4 != 0) {
@@ -10268,9 +10301,6 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E1DC);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009BF4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", LFlashUmount);
-#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A314);
@@ -10545,11 +10575,23 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A024);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A308);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 152
+extern char D_0000DB20[];
+#endif
 s32 df_init(SceIoDeviceEntry *de) {
-    LFlashDev *dev = &D_0000EED0;
+    LFlashDev *dev;
     s32 ret;
 
+#if FW_VERSION == 152
+    if (k1IsUserMode()) {
+        if (sceKernelGetUserLevel() < 4) {
+            Kprintf(D_0000DB20, "df_init");
+            return 0x8001000D;
+        }
+    }
+#endif
+    dev = &D_0000EED0;
     ret = Initialize(dev);
     if (ret < 0) {
         Kprintf("lflash.c:%s:Initialize failed\n", "df_init");
@@ -10569,7 +10611,7 @@ s32 df_init(SceIoDeviceEntry *de) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_init);
 #endif
 
@@ -11283,11 +11325,19 @@ s32 df_write(SceIoIob *iob, u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
     LFlashDev *dev = &D_0000EED0;
     s32 ret;
 
+#if FW_VERSION == 152
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            Kprintf(D_0000DB20, "df_lseek");
+            return 0x8001000D;
+        }
+    }
+#endif
     ret = sceKernelWaitSema(dev->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -11300,12 +11350,12 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
             iob->i_fpos += ofs;
             break;
         case 2:
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCB : FW_VERSION == 103 ? 0xDE7 : FW_VERSION >= 150 ? 0xF10 : 0xDBE);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCB : FW_VERSION == 103 ? 0xDE7 : FW_VERSION == 152 ? 0xF58 : FW_VERSION >= 150 ? 0xF10 : 0xDBE);
             sceKernelAssert(0, 0);
             break;
         default:
             Kprintf("lflash.c:%s:whence:INVALID Value\n", "df_lseek");
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCF : FW_VERSION == 103 ? 0xDEB : FW_VERSION >= 150 ? 0xF14 : 0xDC2);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCF : FW_VERSION == 103 ? 0xDEB : FW_VERSION == 152 ? 0xF5C : FW_VERSION >= 150 ? 0xF14 : 0xDC2);
             sceKernelAssert(0, 0);
             break;
     }
@@ -11317,7 +11367,7 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
 

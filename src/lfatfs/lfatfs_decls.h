@@ -820,7 +820,7 @@ s32 sceKernelDeleteVpl(SceUID uid);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelExtendKernelStack(s32 size, void *cb, void *arg);
 s32 sceKernelFreeHeapMemory(SceUID heapid, void *block);
-s32 sceKernelGetUserLevel(SceIoIob *iob);
+s32 sceKernelGetUserLevel(void);
 s32 sceKernelLockMutex(s32, s32, void *);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);

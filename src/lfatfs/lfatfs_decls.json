@@ -217,7 +217,7 @@
     "sceKernelExitDeleteThread": "s32 sceKernelExitDeleteThread(s32 status);",
     "sceKernelExtendKernelStack": "s32 sceKernelExtendKernelStack(s32 size, void *cb, void *arg);",
     "sceKernelFreeHeapMemory": "s32 sceKernelFreeHeapMemory(SceUID heapid, void *block);",
-    "sceKernelGetUserLevel": "s32 sceKernelGetUserLevel(SceIoIob *iob);",
+    "sceKernelGetUserLevel": "s32 sceKernelGetUserLevel(void);",
     "sceKernelLockMutex": "s32 sceKernelLockMutex(s32, s32, void *);",
     "sceKernelPowerLock": "s32 sceKernelPowerLock(s32);",
     "sceKernelPowerUnlock": "s32 sceKernelPowerUnlock(s32);",
