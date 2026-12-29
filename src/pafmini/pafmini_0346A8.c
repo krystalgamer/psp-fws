@@ -7336,7 +7336,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Ctx45D94_Sub_150 {
+    u8 pad0[0x64];
+    float unk64;
+};
+struct Ctx45D94_150 {
+    u8 pad0[0xEC];
+    Ctx45D94_Sub_150 *unkEC;
+};
+extern "C" void func_00045D94(void *wp, int, int, char *op) {
+    ((paf::PhWidget *) wp)->SetTimeout(1, 0.0f, 0, 0);
+    ((paf::PhWidget *) wp)->ShowFade(((Ctx45D94_150 *) op)->unkEC->unk64, true, 0);
+    ((paf::PhWidget *) wp)->SetTimeout(2, ((Ctx45D94_150 *) op)->unkEC->unk64, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00045E0C, op);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045D94);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -10991,7 +11007,28 @@ void func_0004D5E8(void *arg0) {
     func_0004D604(arg0);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Elem16_4D604_150 {
+    u32 w[4];
+};
+struct Obj_4D604_150 {
+    u32 pad0;
+    u32 count;
+    Elem16_4D604_150 *arr;
+};
+extern "C" void func_0004D604(void *vp) {
+    if (((Obj_4D604_150 *) vp)->arr) {
+        for (u32 i = 0; i < ((Obj_4D604_150 *) vp)->count; i++) {
+            func_0000AC60((s32) &((Obj_4D604_150 *) vp)->arr[i], 0);
+        }
+        sce_paf_private_free2(((Obj_4D604_150 *) vp)->arr);
+        ((Obj_4D604_150 *) vp)->arr = 0;
+    }
+    ((Obj_4D604_150 *) vp)->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D604);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -11123,7 +11160,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F414);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y) {
+    s32 r = t[4] < x;
+    if (x < t[5]) t[5] += y;
+    if (x < t[4]) t[4] += y;
+    ((void (*)(void *, s32)) func_00050290)(t, 0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F574);
+#endif
 
 s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
     u32 var_v1;
@@ -11442,7 +11489,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00067390);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000691E4);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Pair_6751C_150 { void *a; void *b; };
+struct Vec_6751C_150 { Pair_6751C_150 *d; int n; int cap; };
+extern "C" void func_0006751C(V_751C *a, E_751C *x) {
+    if (a->cap < a->n + 1) func_00050844((V_00050844 *) a, a->cap + 10);
+    Pair_6751C_150 *p = &((Vec_6751C_150 *) a)->d[a->n];
+    if (p) *p = *(Pair_6751C_150 *) x;
+    a->n++;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006751C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void Vec_67590::CopyFrom(const Vec_67590 *o) {
@@ -11496,7 +11554,35 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050764);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00050844(V_00050844 *a, int n) {
+    typedef Pair_6751C_150 T;
+    if (a->d == 0) {
+        ((Vec_6751C_150 *) a)->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &((Vec_6751C_150 *) a)->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        ((Vec_6751C_150 *) a)->d[i].~T();
+    }
+    {
+        T *old = ((Vec_6751C_150 *) a)->d;
+        sce_paf_private_free2(old);
+    }
+    ((Vec_6751C_150 *) a)->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050844);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -11559,7 +11645,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050B3C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050C88);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00050D54(void *pp, void *v) {
+    SemaLk50C88 lock(&((Obj50C88 *) pp)->sema);
+    ((void (*)(void *, void **)) func_00050FE0)(&((Obj50C88 *) pp)->list, &v);
+    ((void (*)(void *, void **)) func_00050FE0)(((Obj50C88 *) pp)->f14, &v);
+    if (((Obj50C88 *) pp)->f20 == v) {
+        *(bool *) &((Obj50C88 *) pp)->f28[9] = true;
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050D54);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050DE8);
 #endif
