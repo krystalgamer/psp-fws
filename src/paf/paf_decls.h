@@ -12041,14 +12041,14 @@ s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION <= 152
 void func_00106210(struct PafGmoAppear *arg0, float fparg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00106230(struct PafGmoAppear *arg0, float fparg0);
 #endif
 M2C_UNK func_00106250(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00106380(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_001066D0(struct PafGmoAppear *arg0, s32 arg1, float fparg0);
 #endif
 s32 func_00106744(struct Unk_func_00106744_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -12147,7 +12147,7 @@ s32 func_0011591C(s32, s32);
 s32 func_00116678(s32, s32);
 s32 func_001167F4(s32 arg0);
 s32 func_001167FC(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00116858(char *p);
 void func_00116904(void *, s32);
 void func_001169D8(struct PafFontCache *arg0);
@@ -12155,7 +12155,7 @@ void func_001169D8(struct PafFontCache *arg0);
 s32 func_00116858(s32);
 #endif
 void func_00116A60(struct Unk_func_00116A60_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00116AA0(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 #else
 s32 func_00116AA0(s32, s32);
