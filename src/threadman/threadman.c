@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -g -fno-builtin */
-/* cflags[150,151,152]: -O2 -g -frename-registers */
+/* cflags[150,151,152]: -O2 -g -frename-registers -fno-builtin */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "threadman_decls.h"
@@ -5802,19 +5802,7 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSendMsgPipe);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSendMsgPipeCB);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_00006D30);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/threadman", func_00006D30);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_00006D30);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* body shared by sceKernelSendMsgPipe and sceKernelSendMsgPipeCB (two asm entry stubs) */
 s32 func_00006D30(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *resultSize, s32 *timeout) {
     SceKernelSysClock clock;
@@ -6537,27 +6525,11 @@ s32 sceKernelReferMsgPipeStatus(SceUID msgpipeid, SceKernelMppInfo *info) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferMsgPipeStatus);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_0000860C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00008828);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_000088FC);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/threadman", D_000154C0);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000875C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000860C(SceMsgPipe *mpp, u8 *src, u32 len) {
     u32 n;
     if (mpp->writePtr >= mpp->readPtr) {
@@ -6580,11 +6552,23 @@ void func_0000860C(SceMsgPipe *mpp, u8 *src, u32 len) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_0000860C);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_000086E4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", func_000088FC);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/threadman", D_000154C0);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", func_0000875C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 151
 void func_000086E4(SceMsgPipe *mpp, u8 *dst, u32 len) {
     u32 n;
     if (mpp->readPtr >= mpp->writePtr) {
@@ -6605,10 +6589,6 @@ void func_000086E4(SceMsgPipe *mpp, u8 *dst, u32 len) {
     mpp->readPtr += len;
     mpp->usedSize -= len;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_000086E4);
 #endif
 
 #if FW_VERSION == 150
@@ -8789,7 +8769,7 @@ void func_0000C048(SceSysmemUidCB *cb) {
 INCLUDE_ASM("nonmatchings/threadman", func_0000C638);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceKernelReferAlarmStatus(SceUID alarmid, SceKernelAlarmInfo *info) {
     SceKernelAlarmInfo *tmp;
     SceSysmemUidCB *cb;
@@ -8843,7 +8823,7 @@ s32 sceKernelReferAlarmStatus(SceUID alarmid, SceKernelAlarmInfo *info) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferAlarmStatus);
 #endif
 
