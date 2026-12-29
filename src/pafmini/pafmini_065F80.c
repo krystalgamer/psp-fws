@@ -497,7 +497,7 @@ struct Obj_66EB4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_66EB4::Update() {
     sceGuDisable(10);
     sceGuAmbient(0xFF404040);

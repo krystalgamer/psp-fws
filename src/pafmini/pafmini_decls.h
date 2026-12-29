@@ -8657,13 +8657,17 @@ s32 func_000784E0(s32);
 #if FW_VERSION == 100
 s32 func_00078514(char *, u32);
 #else
+#ifndef PAFMINI_OWN_func_00078514
 s32 func_00078514(s32);
+#endif
 #endif
 s32 func_00078548(s32);
 #if FW_VERSION == 100
 s32 func_0007857C(char *, u32);
 #else
+#ifndef PAFMINI_OWN_func_00078514
 s32 func_0007857C(s32);
+#endif
 #endif
 s32 func_000785B0(s32);
 void func_000785E4(struct Unk_func_000785E4_0 *arg0);
@@ -9619,7 +9623,7 @@ void func_000BE048(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE084(s16 arg0, s16 arg1, s16 arg2);
 void func_000BE094(void *arg0, s32 arg1);
 s32 func_000BE0C8(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000BE184(struct PafMallocState *);
 #else
 s32 func_000BE184(struct PafMallocState *);

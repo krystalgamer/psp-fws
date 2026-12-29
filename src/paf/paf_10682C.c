@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 */
+/* cflags[151]: -O2 */
+/* cflags[150]: -O2 */
 /* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
@@ -11,7 +14,7 @@ s32 func_0010682C(struct Unk_func_0010682C_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     if (__builtin_expect(temp_v0 != 0, 1)) {
 #else
     if (temp_v0 != 0) {
@@ -21,7 +24,7 @@ s32 func_0010682C(struct Unk_func_0010682C_0 *arg0) {
     return var_v1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec4_106860 {
     float x, y, z, w;
 };
@@ -66,7 +69,11 @@ s32 func_00106950(struct Unk_func_00106950_0 *arg0, s32 arg1, s32 arg2, s32 arg3
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION < 200
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CED9C(temp_v0, arg1, arg2, arg3);
     }
     return var_v1;
@@ -78,7 +85,11 @@ s32 func_00106984(struct Unk_func_00106984_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION < 200
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CE480(temp_v0);
     }
     return var_v1;
@@ -90,7 +101,11 @@ s32 func_001069B8(struct Unk_func_001069B8_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION < 200
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CE4E4(temp_v0);
     }
     return var_v1;
@@ -102,7 +117,11 @@ s32 func_001069EC(struct Unk_func_001069EC_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION < 200
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CE548(temp_v0);
     }
     return var_v1;
@@ -114,7 +133,11 @@ s32 func_00106A20(struct Unk_func_00106A20_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
+#if FW_VERSION < 200
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+#else
     if (temp_v0 != 0) {
+#endif
         var_v1 = func_000CE5EC(temp_v0);
     }
     return var_v1;
