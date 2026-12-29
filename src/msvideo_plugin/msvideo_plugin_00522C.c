@@ -1996,13 +1996,17 @@ s32 PAF_Resource_ResolveRefWString(s32, void *, s32, void *, const u16 **, s32 *
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
     MsvPageCtl *g = D_00065FB8;
     if (g == 0 || g->view == 0) {
         return 0;
     }
+#if FW_VERSION == 103
+    s32 res = *(s32 *)((u8 *)g->view + 0x54);
+#else
     s32 res = g->view->resource;
+#endif
     s16 work;
     void *child;
     const u16 *ret = 0;
@@ -2022,7 +2026,7 @@ extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007A00);
 #endif
 
@@ -5805,19 +5809,25 @@ void func_0000D938(Unk_D_000663E8 *o, s32 mode) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D938);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000DA00(void) {
     paf::View *sys = (paf::View *) paf::View::Find(D_00062330);
     if (sys != 0) {
         MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
         if (i != 0) {
+#if FW_VERSION >= 150
+            (*(void (**)(s32))((u8 *)i + 0x1C))(12);
+#elif FW_VERSION >= 103
+            i->unk18(12);
+#else
             i->unk18(10);
+#endif
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DA00);
 #endif
 

@@ -1181,7 +1181,7 @@ struct SaveDirEntry {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
@@ -1191,7 +1191,11 @@ s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
         }
     }
     for (; i < (u32)b; i++) {
+#if FW_VERSION >= 150
+        sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x34);
+#else
         sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x20);
+#endif
     }
     b--;
     arr[b].name[0] = '\0';
@@ -1199,7 +1203,7 @@ s32 func_00009B10(struct SaveDirEntry *arr, s32 b, const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009B10);
 #endif
 

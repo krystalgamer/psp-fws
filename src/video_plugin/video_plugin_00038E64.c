@@ -3563,14 +3563,14 @@ void func_0003E430(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0003E44C(s32 arg0) {
-    func_00039D7C((char *)(arg0 - (0x8C + LAYOUT_150_M36)));
-}
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E44C);
+    func_00039D7C((char *)(arg0 - 0x90));
+#else
+    func_00039D7C((char *)(arg0 - (0x8C + LAYOUT_150_M36)));
+#endif
+}
 #endif
 
 #if FW_VERSION < 201

@@ -1667,9 +1667,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001948);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000198C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000193C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001980);
+#endif
+
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern MsvPageCtl *D_0004CE68;
+#elif FW_VERSION >= 103
+extern MsvPageCtl *D_0004BFE8;
+#endif
 extern "C" void func_00001A2C(s32 a0) {
+#if FW_VERSION >= 150
+    MsvPageCtl *o = D_0004CE68;
+#elif FW_VERSION >= 103
+    MsvPageCtl *o = D_0004BFE8;
+#else
     MsvPageCtl *o = D_00065DE4;
+#endif
     if (__builtin_expect(o != 0, 0)) {
         o->f14 = a0;
         o->v1C();
@@ -1677,13 +1694,7 @@ extern "C" void func_00001A2C(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000193C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001980);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001A2C);
 #endif
 

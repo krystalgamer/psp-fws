@@ -962,7 +962,7 @@ void func_0000D504(ObjD6FC *a0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000D56C(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
@@ -973,11 +973,19 @@ void func_0000D56C(VideoPlayerCtrl *arg0) {
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
+#if FW_VERSION == 103
+    if (((s32 (*)(VideoPluginVt **, void *))((s32 *)(*temp_v0))[0x100 / 4])(temp_v0, &sp0) != 0) {
+#else
     if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
+#endif
 
     } else {
         temp_v0_2 = arg0->iface08;
+#if FW_VERSION == 103
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))((s32 *)(*temp_v0_2))[0x11C / 4])(temp_v0_2, (s32)sp0, &sp4) == 0) {
+#else
         if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+#endif
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
@@ -999,10 +1007,6 @@ void func_0000D56C(VideoPlayerCtrl *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D650);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D56C);
 #endif
 
 #if FW_VERSION < 150
@@ -1830,7 +1834,7 @@ void func_0000E5C4(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000E62C(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
@@ -1841,11 +1845,19 @@ void func_0000E62C(VideoPlayerCtrl *arg0) {
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
+#if FW_VERSION == 103
+    if (((s32 (*)(VideoPluginVt **, void *))((s32 *)(*temp_v0))[0x100 / 4])(temp_v0, &sp0) != 0) {
+#else
     if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
+#endif
 
     } else {
         temp_v0_2 = arg0->iface08;
+#if FW_VERSION == 103
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))((s32 *)(*temp_v0_2))[0x11C / 4])(temp_v0_2, (s32)sp0, &sp4) == 0) {
+#else
         if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+#endif
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
@@ -1865,10 +1877,6 @@ void func_0000E62C(VideoPlayerCtrl *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E62C);
-#endif
-
 #if FW_VERSION < 201
 extern "C" void func_0000E770(VideoPlayerCtrl *);
 typedef s32 (*VFAC_E708)(void *);
@@ -1886,7 +1894,7 @@ void func_0000E708(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000E770(VideoPlayerCtrl *arg0) {
     void *sp0;
     s32 sp4;
@@ -1897,11 +1905,19 @@ void func_0000E770(VideoPlayerCtrl *arg0) {
 
     temp_v0 = arg0->iface08;
     sp4 = 0;
+#if FW_VERSION == 103
+    if (((s32 (*)(VideoPluginVt **, void *))((s32 *)(*temp_v0))[0x100 / 4])(temp_v0, &sp0) != 0) {
+#else
     if (((s32 (*)(VideoPluginVt **, void *))(*temp_v0)->fnFC)(temp_v0, &sp0) != 0) {
+#endif
 
     } else {
         temp_v0_2 = arg0->iface08;
+#if FW_VERSION == 103
+        if (((s32 (*)(VideoPluginVt **, s32, s32 *))((s32 *)(*temp_v0_2))[0x11C / 4])(temp_v0_2, (s32)sp0, &sp4) == 0) {
+#else
         if (((s32 (*)(VideoPluginVt **, s32, s32 *))(*temp_v0_2)->fn118)(temp_v0_2, sp0, &sp4) == 0) {
+#endif
             if ((sp4 == 1) || (arg0->unk4C != 0)) {
                 func_000001DC(2);
             } else {
@@ -1919,10 +1935,6 @@ void func_0000E770(VideoPlayerCtrl *arg0) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E770);
 #endif
 
 #if FW_VERSION < 201
