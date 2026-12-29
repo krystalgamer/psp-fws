@@ -609,7 +609,26 @@ check_next:
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 150
+extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
+    s32 sp[4];
+    s32 temp_s0;
+
+    sp[0] = 0;
+    sp[1] = 0;
+    sp[2] = 4;
+    temp_s0 = func_0001BE08(arg0, arg1, sp, arg2 & 0xFF, 0, 1);
+    if (D_00061FC8 != 0) {
+        ((void (*)(s32))D_00061FC8)(4);
+    }
+    if (D_00061FC4 != 0) {
+        ((void (*)(void *))D_00061FC4)(sp);
+    }
+    return temp_s0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D56C);
 #endif
 
@@ -631,25 +650,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DFD0);
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E0B8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E360);
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
-    s32 sp[4];
-    s32 temp_s0;
-
-    sp[0] = 0;
-    sp[1] = 0;
-    sp[2] = 4;
-    temp_s0 = func_0001BE08(arg0, arg1, sp, arg2 & 0xFF, 0, 1);
-    if (D_00061FC8 != 0) {
-        ((void (*)(s32))D_00061FC8)(4);
-    }
-    if (D_00061FC4 != 0) {
-        ((void (*)(void *))D_00061FC4)(sp);
-    }
-    return temp_s0;
-}
 #endif
 
 #if FW_VERSION < 201
