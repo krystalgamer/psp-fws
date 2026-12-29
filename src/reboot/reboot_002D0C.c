@@ -164,7 +164,7 @@ s32 func_00001F84(const char *s1, const char *s2) {
     return *s1 - *(s2 - 1);
 }
 #else
-s32 func_00002F5C(const char *s1, const char *s2) {
+s32 strcmp(const char *s1, const char *s2) {
     if (s1 == NULL || s2 == NULL) {
         if (s1 == s2)
             return 0;

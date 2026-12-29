@@ -4385,7 +4385,7 @@ s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
         return -1;
     }
     p++;
-    if (func_00002F5C("single", p) == 0) {
+    if (strcmp("single", p) == 0) {
         *single = 1;
         return 0;
     }

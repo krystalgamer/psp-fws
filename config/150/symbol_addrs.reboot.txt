@@ -434,3 +434,4 @@ sprintf = 0x00003994; // type:func
 vsprintf = 0x000039E0; // type:func
 sprintf_putc = 0x00003A14; // type:func
 sceKernelAssert = 0x000003C8; // type:func
+strcmp = 0x00002F5C; // type:func
