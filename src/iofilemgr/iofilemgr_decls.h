@@ -153,13 +153,8 @@ extern char D_00004B38[];
 extern SceIoDeviceTable D_00004E10;
 extern SceIoDeviceTable D_00004E20;
 extern SceIoDeviceTable D_00004F10;
-#if FW_VERSION < 150
 extern char s_iofilemgr_c[];
 #define IOFILEMGR_SRC_FILE s_iofilemgr_c
-#else
-extern char D_0000449C[];
-#define IOFILEMGR_SRC_FILE D_0000449C
-#endif
 extern char D_00004594[];
 extern char D_0000466C[];
 extern char D_000046F0[];

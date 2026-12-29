@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, update_plugin]
       - [0x25AC, c, update_plugin_b]
       - [0x3194, c, update_plugin_00439C]
+      - [0x4044, c, update_plugin_c]
       - [0x4D44, c, update_plugin_crtend]
       - { start: 0x4D9C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x4DB8, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -72,11 +73,16 @@ segments:
       - { start: 0x52A8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x5430, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x553C, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x5540, type: .rodata, name: update_plugin, linker_section: .ctors }
+      - { start: 0x5544, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x5548, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x554C, type: .rodata, name: update_plugin, linker_section: .dtors }
+      - { start: 0x5550, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x5554, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5558, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x555C, .rodata, update_plugin]
       - [0x5CE8, .rodata, update_plugin_00439C]
+      - [0x5D48, .rodata, update_plugin_c]
   - name: update_plugin_seg1
     type: code
     start: 0x5E20
@@ -84,6 +90,8 @@ segments:
     bss_size: 0x48
     subsegments:
       - [0x5E20, data, update_plugin_data]
-      - { start: 0x5EBC, type: bss, vram: 0x5E40 }
+      - { start: 0x5EBC, type: bss, vram: 0x5E40, name: bss_5E40 }
+      - { start: 0x5EBC, type: .bss, vram: 0x5E60, name: update_plugin }
+      - { start: 0x5EBC, type: bss, vram: 0x5E68, name: bss_5E68 }
   - [0x5EBC, bin, elf_trailer]
   - [0x9014]

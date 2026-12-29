@@ -213,4 +213,4 @@ func_000005CC_v152 = 0x000005CC; // type:func rom:0x64C
 // shared names (tools/add_version.py) end
 _ZN14Class_00008148D1Ev = 0x0000720C; // type:func
 _ZN14Class_00008148D0Ev = 0x0000721C; // type:func
-D_00008140 = 0x00008140;
+g_optionMenuShadow = 0x0000826C;

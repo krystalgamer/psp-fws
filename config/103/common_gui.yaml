@@ -79,7 +79,11 @@ segments:
       - { start: 0x78F0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x7A24, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x7A54, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x7A58, type: .rodata, name: common_gui_0016E8, linker_section: .ctors }
+      - { start: 0x7A5C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x7A60, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x7A64, type: .rodata, name: common_gui_0016E8, linker_section: .dtors }
+      - { start: 0x7A68, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x7A6C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x7A70, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x7A74, type: prxpad, order: .rodata }
@@ -95,6 +99,8 @@ segments:
     bss_size: 0x25C
     subsegments:
       - [0x8060, data, common_gui_data]
-      - { start: 0x8154, type: bss, vram: 0x80E0 }
+      - { start: 0x8154, type: bss, vram: 0x80E0, name: bss_80E0 }
+      - { start: 0x8154, type: .bss, vram: 0x8100, name: common_gui_0016E8 }
+      - { start: 0x8154, type: bss, vram: 0x82D4, name: bss_82D4 }
   - [0x8154, bin, elf_trailer]
   - [0xC100]

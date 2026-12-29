@@ -16,4 +16,4 @@ _ZN4VStr6AppendEPKci = 0x000028FC; // type:func
 func_00004848 = 0x00004848; // type:func
 func_00003C64 = 0x00003FBC; // type:func
 func_0000309C = 0x000033DC; // type:func
-func_00003AB4 = 0x00003E0C; // type:func
+_ZN6UpdAppC2Ev = 0x00003E0C; // type:func
