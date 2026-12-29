@@ -5,6 +5,31 @@
 #include "common.h"
 #include "dialogmain_decls.h"
 
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+/* title bar state (defined at the end of this file) */
+extern "C" {
+extern paf::DateTime g_lastDate;
+extern s32 g_lastTimeFmt;
+extern s32 g_lastDateFmt;
+#if FW_VERSION >= 103
+extern s32 g_holdState;
+#endif
+extern paf::PhWidget *g_battery;
+extern paf::PhWidget *g_batteryShadow;
+extern paf::PhWidget *g_clock;
+extern paf::PhWidget *g_mute;
+extern paf::PhWidget *g_muteShadow;
+extern paf::PhWidget *g_hold;
+extern paf::PhWidget *g_holdShadow;
+extern paf::PhWidget *g_busyIcon;
+extern paf::PhWidget *g_busyIconShadow;
+extern paf::PhWidget *g_crossShadow;
+extern paf::PhWidget *g_circleShadow;
+extern paf::PhWidget *g_triangleShadow;
+extern Str_000059C0 g_naviStr[3];
+}
+#endif
+
 template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::operator=(Rc_00005B74 *p);
 
 /* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
@@ -211,62 +236,43 @@ void *func_00001A3C(void **arg0) {
 #endif
 
 #if FW_VERSION <= 152
-struct RbNode_00001A74 {
-    RbNode_00001A74 *parent;
-    RbNode_00001A74 *left;
-    RbNode_00001A74 *right;
-    u8 pad[0x20];
-    s8 color;
-    /* which child of its parent this is: -1 left, 1 right, 0 none */
-    inline s32 side() const {
-        if (parent == 0) {
-            return 0;
-        }
-        return (parent->left == this) ? -1 : 1;
-    }
-};
-
-struct RbTree_00001A74 {
-    RbNode_00001A74 *root;
-};
-
 /* rebalance the tree after inserting X (double red: rotate and recolour) */
-extern "C" void func_00001A74(RbTree_00001A74 *tree, RbNode_00001A74 *x) {
-    x->color = 1;
+void VMap::Rebalance(VMapNode *x) {
+    x->red = 1;
     if (x->left != 0) {
-        x->left->color = 0;
+        x->left->red = 0;
     }
     if (x->right != 0) {
-        x->right->color = 0;
+        x->right->red = 0;
     }
     if (x->parent == 0) {
-        x->color = 0;
+        x->red = 0;
         return;
     }
-    if (x->parent->color == 0) {
+    if (x->parent->red == 0) {
         return;
     }
-    RbNode_00001A74 *gg = x->parent->parent->parent;
-    s32 dir = x->parent->parent->side();
-    RbNode_00001A74 *top;
+    VMapNode *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->Side();
+    VMapNode *top;
     if (x->parent->parent->left == x->parent) {
         if (x->parent->left == x) {
-            RbNode_00001A74 *g = x->parent->parent;
-            RbNode_00001A74 *p = x->parent;
-            RbNode_00001A74 *t = p->right;
+            VMapNode *g = x->parent->parent;
+            VMapNode *p = x->parent;
+            VMapNode *t = p->right;
             g->parent = p;
             p->right = g;
             g->left = t;
             if (t != 0) {
                 t->parent = g;
             }
-            g->color = 1;
-            p->color = 0;
+            g->red = 1;
+            p->red = 0;
             top = p;
         } else {
-            RbNode_00001A74 *g = x->parent->parent;
-            RbNode_00001A74 *p = x->parent;
-            RbNode_00001A74 *t = x->right;
+            VMapNode *g = x->parent->parent;
+            VMapNode *p = x->parent;
+            VMapNode *t = x->right;
             p->right = x->left;
             if (x->left != 0) {
                 x->left->parent = p;
@@ -279,15 +285,15 @@ extern "C" void func_00001A74(RbTree_00001A74 *tree, RbNode_00001A74 *x) {
             if (t != 0) {
                 t->parent = g;
             }
-            g->color = 1;
-            x->color = 0;
+            g->red = 1;
+            x->red = 0;
             top = x;
         }
     } else {
         if (x->parent->left == x) {
-            RbNode_00001A74 *g = x->parent->parent;
-            RbNode_00001A74 *p = x->parent;
-            RbNode_00001A74 *t = x->left;
+            VMapNode *g = x->parent->parent;
+            VMapNode *p = x->parent;
+            VMapNode *t = x->left;
             p->left = x->right;
             if (x->right != 0) {
                 x->right->parent = p;
@@ -300,26 +306,26 @@ extern "C" void func_00001A74(RbTree_00001A74 *tree, RbNode_00001A74 *x) {
             if (t != 0) {
                 t->parent = g;
             }
-            g->color = 1;
-            x->color = 0;
+            g->red = 1;
+            x->red = 0;
             top = x;
         } else {
-            RbNode_00001A74 *g = x->parent->parent;
-            RbNode_00001A74 *p = x->parent;
-            RbNode_00001A74 *t = p->left;
+            VMapNode *g = x->parent->parent;
+            VMapNode *p = x->parent;
+            VMapNode *t = p->left;
             p->left = g;
             g->parent = p;
             g->right = t;
             if (t != 0) {
                 t->parent = g;
             }
-            g->color = 1;
-            p->color = 0;
+            g->red = 1;
+            p->red = 0;
             top = p;
         }
     }
     if (dir == 0) {
-        tree->root = top;
+        root = top;
         top->parent = 0;
     } else {
         top->parent = gg;
@@ -398,33 +404,17 @@ void func_00001A08(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150
-extern "C" {
-extern paf::DateTime D_00009BB4;
-extern s32 D_00009BC4;
-extern s32 D_00009BC8;
-}
 #define DM_CLK_FN func_00001EC4
-#define DM_LAST_DT D_00009BB4
-#define DM_LAST_TIME D_00009BC4
-#define DM_LAST_DATE D_00009BC8
 #else
-extern "C" {
-extern paf::DateTime D_00009770;
-extern s32 D_00009780;
-extern s32 D_00009784;
-}
 #define DM_CLK_FN func_00001DAC
-#define DM_LAST_DT D_00009770
-#define DM_LAST_TIME D_00009780
-#define DM_LAST_DATE D_00009784
 #endif
 
 extern "C" void DM_CLK_FN(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 buf[100];
     paf::DateTime now = paf::DateTime::Now();
-    if (now.month == DM_LAST_DT.month && now.day == DM_LAST_DT.day && now.hour == DM_LAST_DT.hour
-        && now.minute == DM_LAST_DT.minute && g_DmDateFmt.time == DM_LAST_TIME
-        && g_DmDateFmt.date == DM_LAST_DATE) {
+    if (now.month == g_lastDate.month && now.day == g_lastDate.day && now.hour == g_lastDate.hour
+        && now.minute == g_lastDate.minute && g_DmDateFmt.time == g_lastTimeFmt
+        && g_DmDateFmt.date == g_lastDateFmt) {
         return;
     }
     const wchar_t *fmt = D_000088EC;
@@ -458,14 +448,11 @@ extern "C" void DM_CLK_FN(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         text = buf;
         w->vfuncB0(&text, 0);
     }
-    DM_LAST_DT = now;
-    DM_LAST_TIME = g_DmDateFmt.time;
-    DM_LAST_DATE = g_DmDateFmt.date;
+    g_lastDate = now;
+    g_lastTimeFmt = g_DmDateFmt.time;
+    g_lastDateFmt = g_DmDateFmt.date;
 }
 #undef DM_CLK_FN
-#undef DM_LAST_DT
-#undef DM_LAST_TIME
-#undef DM_LAST_DATE
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -756,19 +743,15 @@ extern "C" {
 #if FW_VERSION == 102
 extern s32 D_00008968;
 #define DM_BUSY_FRAME D_00008968
-#define DM_BUSY_W2 ((paf::PhWidget *) D_000097A8)
 #elif FW_VERSION == 103
 extern s32 D_00009A28;
 #define DM_BUSY_FRAME D_00009A28
-#define DM_BUSY_W2 ((paf::PhWidget *) D_000097A8)
 #elif FW_VERSION == 150
 extern s32 D_00009BA8;
 #define DM_BUSY_FRAME D_00009BA8
-#define DM_BUSY_W2 ((paf::PhWidget *) D_00009BF4)
 #else
 extern s32 D_00009B68_v152;
 #define DM_BUSY_FRAME D_00009B68_v152
-#define DM_BUSY_W2 ((paf::PhWidget *) D_00009BF4)
 #endif
 }
 
@@ -777,8 +760,8 @@ void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     float u = (float)(frame / 30) * 0.5f;
     float v = (float)(frame % 30) * (1.0f / 30.0f);
     w->vfunc74(0x17, vec4(u, v, 0.5f, 1.0f / 30.0f));
-    if (DM_BUSY_W2 != 0) {
-        DM_BUSY_W2->vfunc74(0x17, vec4(u, v, 0.5f, 1.0f / 30.0f));
+    if (g_busyIconShadow != 0) {
+        g_busyIconShadow->vfunc74(0x17, vec4(u, v, 0.5f, 1.0f / 30.0f));
     }
     DM_BUSY_FRAME++;
     if (DM_BUSY_FRAME >= 60) {
@@ -786,48 +769,29 @@ void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     }
 }
 #undef DM_BUSY_FRAME
-#undef DM_BUSY_W2
 #else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001BF4);
 #endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-#if FW_VERSION == 103
-extern "C" {
-extern paf::PhWidget *D_00009A50;
-extern paf::PhWidget *D_00009A5C;
-extern paf::PhWidget *D_00009A64;
-}
-#define DM_W_9788 D_00009A50
-#define DM_W_9794 D_00009A5C
-#define DM_W_979C D_00009A64
-#else
-extern "C" {
-extern paf::PhWidget *D_00009788;
-}
-#define DM_W_9788 D_00009788
-#define DM_W_9794 D_00009794
-#define DM_W_979C D_0000979C
-#endif
-
 extern "C" void func_00002088(float x) {
-    paf::PhWidget *w = DM_W_979C;
+    paf::PhWidget *w = g_hold;
     if (w->unk1FE) {
         w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
-        w = (paf::PhWidget *) D_000097A0;
+        w = g_holdShadow;
         w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
     }
 }
 
 extern "C" void func_0000215C(float x) {
-    paf::PhWidget *w = DM_W_9794;
+    paf::PhWidget *w = g_mute;
     if (w->unk1FE) {
         w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
-        w = (paf::PhWidget *) D_00009798;
+        w = g_muteShadow;
         w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
         func_00002088(x - 18.0f);
@@ -836,18 +800,17 @@ extern "C" void func_0000215C(float x) {
     }
 }
 
-extern "C" extern paf::PhWidget *D_00009790;
 extern "C" void func_0000223C(float x) {
-    paf::PhWidget *w = D_00009790;
+    paf::PhWidget *w = g_clock;
     vec4 v(x, 123.0f, 0.0f, 1.0f);
     w->SetPos_ontimer(v, 0);
     w->KillTimerCB(0x1000001);
-    D_00009790->vfunc94(0x12, v.x);
+    g_clock->vfunc94(0x12, v.x);
     func_0000215C(x - v.x - 5.0f);
 }
 
 extern "C" void func_000022E8(void) {
-    func_0000223C(DM_W_9788->unk1FE ? 203.0f : 235.0f);
+    func_0000223C(g_battery->unk1FE ? 203.0f : 235.0f);
 }
 
 extern "C" void func_00002328(void) {
@@ -858,27 +821,25 @@ extern "C" void func_00002328(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
-extern paf::PhWidget *D_00009BE0;
-extern paf::PhWidget *D_00009BE8;
 }
 
 extern "C" void func_000021A0(float x) {
-    paf::PhWidget *w = D_00009BE8;
+    paf::PhWidget *w = g_hold;
     if (w->unk1FE) {
         w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
-        w = (paf::PhWidget *) D_00009BEC;
+        w = g_holdShadow;
         w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
     }
 }
 
 extern "C" void func_00002274(float x) {
-    paf::PhWidget *w = D_00009BE0;
+    paf::PhWidget *w = g_mute;
     if (w->unk1FE) {
         w->SetPos_ontimer(vec4(x, 124.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
-        w = (paf::PhWidget *) D_00009BE4;
+        w = g_muteShadow;
         w->SetPos_ontimer(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f), 0);
         w->KillTimerCB(0x1000001);
         func_000021A0(x - 18.0f);
@@ -896,14 +857,13 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002274);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
-extern paf::PhWidget *D_00009BDC;
 void func_00002274(float x);
 }
 
 extern "C" void func_00002354(float x) {
     vec4 v(x, 123.0f, 0.0f, 1.0f);
-    D_00009BDC->SetPos(v);
-    D_00009BDC->vfunc94(0x12, v.x);
+    g_clock->SetPos(v);
+    g_clock->vfunc94(0x12, v.x);
     func_00002274(x - v.x - 5.0f);
 }
 #elif FW_VERSION == 200
@@ -913,20 +873,13 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002354);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-#if FW_VERSION == 152
-extern "C" extern u8 *D_00009B94;
-#define DM_W_2400 D_00009B94
-#else
-#define DM_W_2400 D_00009BD4
-#endif
 extern "C" void func_00002400(void) {
-    if (DM_W_2400[0x1FE] != 0) {
+    if (g_battery->unk1FE != 0) {
         func_00002354(203.0f);
     } else {
         func_00002354(235.0f);
     }
 }
-#undef DM_W_2400
 #else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002400);
 #endif
@@ -948,8 +901,6 @@ extern u8 D_0000976C;
 extern u8 D_0000976D;
 #define DM_BATT_CHARGING D_0000976C
 #define DM_BATT_EXIST D_0000976D
-#define DM_W_BATTERY D_00009788
-#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_0000978C)
 #define DM_BATT_LAYOUT func_000022E8
 #elif FW_VERSION == 103
 extern s32 D_00009A2C;
@@ -958,8 +909,6 @@ extern const DmBattLevels D_000081C4;
 #define DM_BATT_CHARGING D_00009A2C
 #define DM_BATT_EXIST D_00009A30
 #define DM_BATT_LEVELS_IDLE D_000081C4
-#define DM_W_BATTERY D_00009A50
-#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_0000978C)
 #define DM_BATT_LAYOUT func_000022E8
 #else
 extern s32 D_00009BAC;
@@ -967,12 +916,6 @@ extern s32 D_00009BB0;
 #define DM_BATT_CHARGING D_00009BAC
 #define DM_BATT_EXIST D_00009BB0
 #define DM_BATT_LEVELS_IDLE D_00008960
-#if FW_VERSION == 152
-#define DM_W_BATTERY ((paf::PhWidget *) D_00009B94)
-#else
-#define DM_W_BATTERY ((paf::PhWidget *) D_00009BD4)
-#endif
-#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_00009BD8)
 #define DM_BATT_LAYOUT func_00002400
 #endif
 
@@ -994,19 +937,19 @@ void func_0000245C(void) {
 #else
         if ((DM_BATT_EXIST = exist) != 0) {
 #endif
-            D_0000A288->StopAnimSequence(DM_W_BATTERY);
+            D_0000A288->StopAnimSequence(g_battery);
 #if FW_VERSION >= 150
             DM_BATT_CHARGING = 0;
 #endif
-            dmShowWidgetEarly(DM_W_BATTERY);
-            dmShowWidgetEarly(DM_W_BATTERY_SHADOW);
+            dmShowWidgetEarly(g_battery);
+            dmShowWidgetEarly(g_batteryShadow);
         } else {
-            D_0000A288->StopAnimSequence(DM_W_BATTERY);
+            D_0000A288->StopAnimSequence(g_battery);
 #if FW_VERSION >= 150
             DM_BATT_CHARGING = 0;
 #endif
-            dmHideWidgetEarly(DM_W_BATTERY);
-            dmHideWidgetEarly(DM_W_BATTERY_SHADOW);
+            dmHideWidgetEarly(g_battery);
+            dmHideWidgetEarly(g_batteryShadow);
         }
         DM_BATT_LAYOUT();
     }
@@ -1020,9 +963,9 @@ void func_0000245C(void) {
     }
     if (charging != DM_BATT_CHARGING) {
         if ((DM_BATT_CHARGING = charging) != 0) {
-            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008980);
+            D_0000A288->PlayAnimSequence(g_battery, D_00008980);
         } else {
-            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008998);
+            D_0000A288->PlayAnimSequence(g_battery, D_00008998);
         }
     }
 #endif
@@ -1041,8 +984,8 @@ void func_0000245C(void) {
     for (s32 i = 0; i < 4; i++) {
         if (percent >= v[i]) {
             f32 y = i * 0.25f;
-            DM_W_BATTERY->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
-            DM_W_BATTERY_SHADOW->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            g_battery->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            g_batteryShadow->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
             break;
         }
     }
@@ -1053,9 +996,9 @@ void func_0000245C(void) {
     }
     if (charging != DM_BATT_CHARGING) {
         if ((DM_BATT_CHARGING = (charging != 0)) != 0) {
-            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008980);
+            D_0000A288->PlayAnimSequence(g_battery, D_00008980);
         } else {
-            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008998);
+            D_0000A288->PlayAnimSequence(g_battery, D_00008998);
         }
     }
 #endif
@@ -1064,19 +1007,18 @@ void func_0000245C(void) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" extern s32 D_00009A4C;
 extern "C" void func_000026A8(void) {
     DmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
-    if (hold != D_00009A4C) {
-        D_00009A4C = hold;
+    if (hold != g_holdState) {
+        g_holdState = hold;
         if (hold != 0) {
-            dmShowWidgetEarly(D_00009A64);
-            dmShowWidgetEarly((paf::PhWidget *) D_000097A0);
+            dmShowWidgetEarly(g_hold);
+            dmShowWidgetEarly(g_holdShadow);
         } else {
-            dmHideWidgetEarly(D_00009A64);
-            dmHideWidgetEarly((paf::PhWidget *) D_000097A0);
+            dmHideWidgetEarly(g_hold);
+            dmHideWidgetEarly(g_holdShadow);
         }
         func_000022E8();
     }
@@ -1086,19 +1028,18 @@ extern "C" void func_000026A8(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-extern "C" extern s32 D_00009BCC;
 extern "C" void func_000026F0(void) {
     DmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
-    if (hold != D_00009BCC) {
-        D_00009BCC = hold;
+    if (hold != g_holdState) {
+        g_holdState = hold;
         if (hold != 0) {
-            dmShowWidgetEarly(D_00009BE8);
-            dmShowWidgetEarly((paf::PhWidget *) D_00009BEC);
+            dmShowWidgetEarly(g_hold);
+            dmShowWidgetEarly(g_holdShadow);
         } else {
-            dmHideWidgetEarly(D_00009BE8);
-            dmHideWidgetEarly((paf::PhWidget *) D_00009BEC);
+            dmHideWidgetEarly(g_hold);
+            dmHideWidgetEarly(g_holdShadow);
         }
         func_00002400();
     }
@@ -1795,40 +1736,35 @@ extern "C" {
 extern s32 D_00009BA4;
 #if FW_VERSION == 152
 extern s32 D_00009B68_v152;
-extern paf::PhWidget *D_00009BB0_v152;
 #define DM_TIMER_TICK D_00009B68_v152
-#define DM_TIMER_W D_00009BB0_v152
 #else
 extern s32 D_00009BA8;
-extern paf::PhWidget *D_00009BF0;
 #define DM_TIMER_TICK D_00009BA8
-#define DM_TIMER_W D_00009BF0
 #endif
 }
 
 extern "C" void func_0000420C(void) {
     if (++D_00009BA4 == 1) {
-        if (DM_TIMER_W != 0) {
+        if (g_busyIcon != 0) {
             DM_TIMER_TICK = 0;
-            DM_TIMER_W->ShowFade(100.0f, true, 0);
-            DM_TIMER_W->SetInterval(100, 66.6666f, func_00001BF4, 0);
-            func_00001BF4(DM_TIMER_W, 0, 0, 0);
-            ((paf::PhWidget *) D_00009BF4)->ShowFade(100.0f, true, 0);
+            g_busyIcon->ShowFade(100.0f, true, 0);
+            g_busyIcon->SetInterval(100, 66.6666f, func_00001BF4, 0);
+            func_00001BF4(g_busyIcon, 0, 0, 0);
+            g_busyIconShadow->ShowFade(100.0f, true, 0);
         }
     }
 }
 
 extern "C" void func_000042CC(void) {
     if (--D_00009BA4 == 0) {
-        if (DM_TIMER_W != 0) {
-            DM_TIMER_W->HideFade(100.0f, true, 0);
-            ((paf::PhWidget *) D_00009BF4)->HideFade(100.0f, true, 0);
-            DM_TIMER_W->KillTimerCB(100);
+        if (g_busyIcon != 0) {
+            g_busyIcon->HideFade(100.0f, true, 0);
+            g_busyIconShadow->HideFade(100.0f, true, 0);
+            g_busyIcon->KillTimerCB(100);
         }
     }
 }
 #undef DM_TIMER_TICK
-#undef DM_TIMER_W
 #elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000420C);
 
@@ -1840,33 +1776,27 @@ extern "C" {
 #if FW_VERSION == 102
 extern s32 D_00009764;
 extern s32 D_00008968;
-extern paf::PhWidget *D_000097A4;
 #define DM_T_CNT D_00009764
 #define DM_T_TICK D_00008968
-#define DM_T_W1 D_000097A4
-#define DM_T_W2 ((paf::PhWidget *) D_000097A8)
 #else
 extern s32 D_00009A24;
 extern s32 D_00009A28;
-extern paf::PhWidget *D_00009A6C;
 #define DM_T_CNT D_00009A24
 #define DM_T_TICK D_00009A28
-#define DM_T_W1 D_00009A6C
-#define DM_T_W2 ((paf::PhWidget *) D_000097A8)
 #endif
 }
 
 extern "C" void func_0000398C(void) {
     if (++DM_T_CNT == 1) {
 #if FW_VERSION == 103
-        if (DM_T_W1 != 0)
+        if (g_busyIcon != 0)
 #endif
         {
             DM_T_TICK = 0;
-            DM_T_W1->ShowFade(100.0f, true, 0);
-            DM_T_W1->SetInterval(100, 66.6666f, func_00001BF4, 0);
-            func_00001BF4(DM_T_W1, 0, 0, 0);
-            DM_T_W2->ShowFade(100.0f, true, 0);
+            g_busyIcon->ShowFade(100.0f, true, 0);
+            g_busyIcon->SetInterval(100, 66.6666f, func_00001BF4, 0);
+            func_00001BF4(g_busyIcon, 0, 0, 0);
+            g_busyIconShadow->ShowFade(100.0f, true, 0);
         }
     }
 }
@@ -1874,19 +1804,17 @@ extern "C" void func_0000398C(void) {
 extern "C" void func_00003A6C(void) {
     if (--DM_T_CNT == 0) {
 #if FW_VERSION == 103
-        if (DM_T_W1 != 0)
+        if (g_busyIcon != 0)
 #endif
         {
-            DM_T_W1->HideFade(100.0f, true, 0);
-            DM_T_W2->HideFade(100.0f, true, 0);
-            DM_T_W1->KillTimerCB(100);
+            g_busyIcon->HideFade(100.0f, true, 0);
+            g_busyIconShadow->HideFade(100.0f, true, 0);
+            g_busyIcon->KillTimerCB(100);
         }
     }
 }
 #undef DM_T_CNT
 #undef DM_T_TICK
-#undef DM_T_W1
-#undef DM_T_W2
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -1958,35 +1886,13 @@ static inline bool StrNe(const Str_000059C0 &a, const u16 *s) {
     return !StrEq(a, s);
 }
 
-#if FW_VERSION < 150
-#define DM_NAV_STR0 D_00008974[0]
-#define DM_NAV_STR1 D_00008974[1]
-#define DM_NAV_STR2 D_00008974[2]
-#elif FW_VERSION == 150
-extern "C" {
-extern Str_000059C0 D_00009C08;
-extern Str_000059C0 D_00009C14;
-extern Str_000059C0 D_0000898C;
-}
-#define DM_NAV_STR0 D_00009C08
-#define DM_NAV_STR1 D_00009C14
-#define DM_NAV_STR2 D_0000898C
-#else
-extern "C" {
-extern Str_000059C0 D_00009C08;
-extern Str_000059C0 D_00009BE0_v152;
-}
-#define DM_NAV_STR0 D_00009C08
-#define DM_NAV_STR1 (*(Str_000059C0 *)&D_00009BD4)
-#define DM_NAV_STR2 D_00009BE0_v152
-#endif
 
 Str_000059C0 func_0000452C(const u16 *s) {
     Str_000059C0 old;
 
     switch (InputDevice_PspPad_GetKeyAssign()) {
     case 1:
-        old = DM_NAV_STR0;
+        old = g_naviStr[0];
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -1997,10 +1903,10 @@ Str_000059C0 func_0000452C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        DM_NAV_STR0 = s;
+        g_naviStr[0] = s;
         break;
     case 0:
-        old = DM_NAV_STR1;
+        old = g_naviStr[1];
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -2011,7 +1917,7 @@ Str_000059C0 func_0000452C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        DM_NAV_STR1 = s;
+        g_naviStr[1] = s;
         break;
     }
     return old;
@@ -2022,7 +1928,7 @@ Str_000059C0 func_0000475C(const u16 *s) {
 
     switch (InputDevice_PspPad_GetKeyAssign()) {
     case 1:
-        old = DM_NAV_STR1;
+        old = g_naviStr[1];
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -2033,10 +1939,10 @@ Str_000059C0 func_0000475C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        DM_NAV_STR1 = s;
+        g_naviStr[1] = s;
         break;
     case 0:
-        old = DM_NAV_STR0;
+        old = g_naviStr[0];
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -2047,14 +1953,14 @@ Str_000059C0 func_0000475C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        DM_NAV_STR0 = s;
+        g_naviStr[0] = s;
         break;
     }
     return old;
 }
 
 Str_000059C0 func_0000498C(const u16 *s) {
-    Str_000059C0 old(DM_NAV_STR2);
+    Str_000059C0 old(g_naviStr[2]);
 
     if (StrNe(old, s)) {
         paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008EA0);
@@ -2066,12 +1972,9 @@ Str_000059C0 func_0000498C(const u16 *s) {
             text->vfuncB0(&tmp, 0);
         }
     }
-    DM_NAV_STR2 = s;
+    g_naviStr[2] = s;
     return old;
 }
-#undef DM_NAV_STR0
-#undef DM_NAV_STR1
-#undef DM_NAV_STR2
 #endif
 
 #if FW_VERSION == 200
@@ -2204,38 +2107,36 @@ static inline void dmHideWidget(paf::PhWidget *w) {
 #if FW_VERSION == 102
 extern "C" void func_00004BB8(u8 show) {
     if (show != 0) {
-        dmShowWidget(D_0000979C);
-        dmShowWidget((paf::PhWidget *) D_000097A0);
+        dmShowWidget(g_hold);
+        dmShowWidget(g_holdShadow);
     } else {
-        dmHideWidget(D_0000979C);
-        dmHideWidget((paf::PhWidget *) D_000097A0);
+        dmHideWidget(g_hold);
+        dmHideWidget(g_holdShadow);
     }
     func_000022E8();
 }
 
 extern "C" void func_00004C4C(u8 show) {
     if (show != 0) {
-        dmShowWidget(D_00009794);
-        dmShowWidget((paf::PhWidget *) D_00009798);
+        dmShowWidget(g_mute);
+        dmShowWidget(g_muteShadow);
     } else {
-        dmHideWidget(D_00009794);
-        dmHideWidget((paf::PhWidget *) D_00009798);
+        dmHideWidget(g_mute);
+        dmHideWidget(g_muteShadow);
     }
     func_000022E8();
 }
 #endif
 
 #if FW_VERSION == 103
-extern "C" extern paf::PhWidget *D_00009A5C;
-
 extern "C" void func_00004BB8(u8 show) {
-    if (D_00009A5C != 0) {
+    if (g_mute != 0) {
         if (show != 0) {
-            dmShowWidget(D_00009A5C);
-            dmShowWidget((paf::PhWidget *) D_00009798);
+            dmShowWidget(g_mute);
+            dmShowWidget(g_muteShadow);
         } else {
-            dmHideWidget(D_00009A5C);
-            dmHideWidget((paf::PhWidget *) D_00009798);
+            dmHideWidget(g_mute);
+            dmHideWidget(g_muteShadow);
         }
         func_000022E8();
     }
@@ -2244,71 +2145,69 @@ extern "C" void func_00004BB8(u8 show) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00004CE0(s32 arg0) {
-    if (D_0000978C == NULL) {
+    if (g_batteryShadow == NULL) {
 
     } else {
-        D_0000978C->vtable->v6C(D_0000978C, 6, arg0);
+        g_batteryShadow->vfunc6C(6, arg0);
     }
-    if (D_00009798 != NULL) {
-        D_00009798->vtable->v6C(D_00009798, 6, arg0);
+    if (g_muteShadow != NULL) {
+        g_muteShadow->vfunc6C(6, arg0);
     }
-    if (D_000097A0 != NULL) {
-        D_000097A0->vtable->v6C(D_000097A0, 6, arg0);
+    if (g_holdShadow != NULL) {
+        g_holdShadow->vfunc6C(6, arg0);
     }
-    if (D_000097A8 != NULL) {
-        D_000097A8->vtable->v6C(D_000097A8, 6, arg0);
+    if (g_busyIconShadow != NULL) {
+        g_busyIconShadow->vfunc6C(6, arg0);
     }
-    if (D_000097AC != NULL) {
-        D_000097AC->vtable->v6C(D_000097AC, 6, arg0);
+    if (g_crossShadow != NULL) {
+        g_crossShadow->vfunc6C(6, arg0);
     }
-    if (D_000097B0 != NULL) {
-        D_000097B0->vtable->v6C(D_000097B0, 6, arg0);
+    if (g_circleShadow != NULL) {
+        g_circleShadow->vfunc6C(6, arg0);
     }
-    if (D_000097B4 != NULL) {
-        D_000097B4->vtable->v6C(D_000097B4, 6, arg0);
+    if (g_triangleShadow != NULL) {
+        g_triangleShadow->vfunc6C(6, arg0);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" extern paf::PhWidget *D_00009BE0;
-
 extern "C" void func_00004EAC(u8 show) {
-    if (D_00009BE0 != 0) {
+    if (g_mute != 0) {
         if (show != 0) {
-            dmShowWidget(D_00009BE0);
-            dmShowWidget((paf::PhWidget *) D_00009BE4);
+            dmShowWidget(g_mute);
+            dmShowWidget(g_muteShadow);
         } else {
-            dmHideWidget(D_00009BE0);
-            dmHideWidget((paf::PhWidget *) D_00009BE4);
+            dmHideWidget(g_mute);
+            dmHideWidget(g_muteShadow);
         }
         func_00002400();
     }
 }
 
 void func_00004F38(s32 arg0) {
-    if (D_00009BD8 == NULL) {
+    if (g_batteryShadow == NULL) {
 
     } else {
-        D_00009BD8->vtable->v6C(D_00009BD8, 6, arg0);
+        g_batteryShadow->vfunc6C(6, arg0);
     }
-    if (D_00009BE4 != NULL) {
-        D_00009BE4->vtable->v6C(D_00009BE4, 6, arg0);
+    if (g_muteShadow != NULL) {
+        g_muteShadow->vfunc6C(6, arg0);
     }
-    if (D_00009BEC != NULL) {
-        D_00009BEC->vtable->v6C(D_00009BEC, 6, arg0);
+    if (g_holdShadow != NULL) {
+        g_holdShadow->vfunc6C(6, arg0);
     }
-    if (D_00009BF4 != NULL) {
-        D_00009BF4->vtable->v6C(D_00009BF4, 6, arg0);
+    if (g_busyIconShadow != NULL) {
+        g_busyIconShadow->vfunc6C(6, arg0);
     }
-    if (D_00009BF8 != NULL) {
-        D_00009BF8->vtable->v6C(D_00009BF8, 6, arg0);
+    if (g_crossShadow != NULL) {
+        g_crossShadow->vfunc6C(6, arg0);
     }
-    if (D_00009BFC != NULL) {
-        D_00009BFC->vtable->v6C(D_00009BFC, 6, arg0);
+    if (g_circleShadow != NULL) {
+        g_circleShadow->vfunc6C(6, arg0);
     }
-    if (D_00009C00 != NULL) {
-        D_00009C00->vtable->v6C(D_00009C00, 6, arg0);
+    if (g_triangleShadow != NULL) {
+        g_triangleShadow->vfunc6C(6, arg0);
     }
 }
 #endif
@@ -2501,19 +2400,17 @@ void func_000049C4(paf::View *view) {
 #elif FW_VERSION == 103
     extern s32 D_00009A2C;
     extern s32 D_00009A30;
-    extern s32 D_00009A4C;
-    D_00009A24 = 0;
+        D_00009A24 = 0;
     D_00009A2C = -1;
     D_00009A30 = -1;
-    D_00009A4C = -1;
+    g_holdState = -1;
 #else
     extern s32 D_00009BAC;
     extern s32 D_00009BB0;
-    extern s32 D_00009BCC;
-    D_00009BA4 = 0;
+        D_00009BA4 = 0;
     D_00009BAC = -1;
     D_00009BB0 = -1;
-    D_00009BCC = -1;
+    g_holdState = -1;
 #endif
 }
 #undef DM_MAIN_VIEW

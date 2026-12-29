@@ -326,6 +326,13 @@ struct VMapNode {
     VMapPair kv;
     s8 red;                 /* +0x2C */
     VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+    /* which child of its parent this is: -1 left, 1 right, 0 none */
+    s32 Side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
 };
 #endif
 
