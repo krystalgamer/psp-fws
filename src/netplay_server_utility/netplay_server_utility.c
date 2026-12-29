@@ -833,6 +833,7 @@ Str_000017D0::~Str_000017D0() {
 }
 #endif
 
+#if FW_VERSION >= 201
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001528(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -903,12 +904,6 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A20);
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A78);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_0000192C(void) {
-    func_00001A78(0);
-}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1101,51 +1096,12 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000021C0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002448);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_00002534(s32 a, s32 b, s32 c) {
-    s32 ret;
-
-    if (D_00004600 < 0) {
-        return D_00004600;
-    }
-    ret = sceNetAdhocDownloadCreateServer(b, a, c, func_00002C18, 0);
-    if (ret >= 0) {
-        ret = sceNetAdhocDownloadStartServer(0x40, 0x1000, 0x40, 0x1000);
-        ret = (ret < 0) ? ret : 0;
-    }
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002534);
 #endif
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000025AC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00001F28(void) {
-    D_00003E2C = 2;
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F3C);
-#endif
-
-#if FW_VERSION == 102
-s32 func_00001FB4(void) {
-    return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001FB4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001FD8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1183,6 +1139,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E4C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001EDC);
+#endif
 #endif
 
 #if FW_VERSION >= 282

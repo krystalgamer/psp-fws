@@ -38,9 +38,15 @@ extern "C++" {
 
 /* callback table handed in by the caller (D_00003CF0, D_00003CEC) */
 typedef struct NsuCallbacks {
+#if FW_VERSION < 150
     void *unk0[6];
     void (*unk18)(s32 event);
     void *unk1C[4];
+#else
+    void *unk0[7];
+    void (*unk18)(s32 event);
+    void *unk20[3];
+#endif
     void (*unk2C)(u8, float);
     void *unk30;
     void (*unk34)(u8);
@@ -77,7 +83,7 @@ typedef struct NsuViewHooks {
 } NsuViewHooks;
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" char PRX_ZERO;
 /* a wide string (VWStr; empty = the PRX_ZERO sentinel); real name unknown */
 class Str_000017D0 {
@@ -153,7 +159,7 @@ Str_000017D0 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
 class NsuWStrLocal {
 public:
@@ -394,7 +400,7 @@ class Class_00004490 : public Class_00004490_2 {
 public:
     Class_00004490(int n);
     virtual ~Class_00004490();
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     virtual void Init(paf::View *view);
     virtual void Term();
 #endif
@@ -495,10 +501,10 @@ extern const char D_000037F8[];
 #if FW_VERSION == 100
 extern const char D_0000381C[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u16 D_00003A24[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const u16 D_00003A3C[];
 #endif
 #if FW_VERSION == 100
@@ -512,8 +518,11 @@ extern u8 D_00003CB8[];
 #if FW_VERSION == 100
 extern paf::View *D_00003CE0;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern NsuCallbacks *D_00003CEC;
+#endif
+#if FW_VERSION < 201
+extern NsuCallbacks *g_nsu_cb;
 #endif
 extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
@@ -536,13 +545,13 @@ extern u8 *D_00003D24;
 extern M2C_UNK D_00003D24;
 #endif
 extern s32 D_00003D28;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u16 D_00003D2C[];
 #endif
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
 extern u8 D_00003E38[0x80];
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern s32 D_00003EB8;
 #endif
 #if FW_VERSION < 201
@@ -584,6 +593,9 @@ extern s32 func_00000FD8;
 
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void LinkDiscoverSkip(s32);
+#endif
 #if defined(__cplusplus) && FW_VERSION == 100
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
 extern "C" NsuWStrLocal NsuSetEnterString(const wchar_t *s);
@@ -739,7 +751,7 @@ void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
 s32 func_00001ED8(struct Unk_func_00001ED8_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00001EDC(void);
 #endif
 s32 func_00001EE0(struct Unk_func_00001EE0_0 *arg0);
@@ -848,7 +860,7 @@ const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 #endif
 s32 sceUtilityGetSystemParamString(s32 id, char *buf, s32 len);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_000017D0 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
 #endif
 #if defined(__cplusplus) && FW_VERSION == 100
@@ -880,7 +892,7 @@ s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_strlen(s32);
 #endif
 s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 sce_paf_private_wcslen(const u16 *s);
 #else
 s32 sce_paf_private_wcslen(s32);
