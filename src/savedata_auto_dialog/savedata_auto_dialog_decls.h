@@ -1478,7 +1478,7 @@ struct VWStr {
 };
 #endif
 
-extern s8 D_00010839;
+extern u8 D_00010839;
 extern const char D_000101B4[];
 extern const char D_000101C0[];
 extern const char D_000101C8[];
@@ -1679,7 +1679,7 @@ extern s32 D_0007AA98;
 extern M2C_UNK D_00082BA0;
 extern s32 D_00082CAC;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_00000474;
+void func_00000474(s32 arg0, struct SuStateObj *obj, s32 arg2, s32 err);
 extern M2C_UNK func_000005D0;
 extern M2C_UNK func_000005E8;
 extern M2C_UNK func_000007FC;

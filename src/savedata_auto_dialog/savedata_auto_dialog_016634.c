@@ -1334,7 +1334,22 @@ extern "C" s32 func_0001343C(const char *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0000EBB4);
+extern s32 D_000107F0;
+extern s32 D_000107F4;
+
+s32 func_0000EBB4(s32 a0, s32 a1) {
+    s32 ret;
+
+    if (a0 == 0 || a1 == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        D_000107F0 = a0;
+        D_000107F4 = a1;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

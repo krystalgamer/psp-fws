@@ -16,7 +16,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00009330(const char *path) {
     u8 stat[0x58];
     s32 ret;
@@ -27,10 +27,6 @@ s32 func_00009330(const char *path) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00009330);
 #endif
 
 #if FW_VERSION < 201
@@ -298,7 +294,18 @@ s32 func_00013C3C(s32 a, s32 b) {
     return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013C6C);
+s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b) {
+    u32 t[2];
+    char path[0xE0];
+
+    do {
+        while (sceKernelGetSystemTime(t) != 0) {
+        }
+        sce_paf_private_sprintf(out, "%s%010d%010d", tag, t[1], t[0]);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, out);
+    } while (func_00009330(path) == 1);
+    return 0;
+}
 
 s32 func_00004AD0(const char *a, const char *b) {
     char path[0x100];
@@ -390,7 +397,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000528C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000541C);
+extern "C" s32 func_0000541C(s32 arg0) {
+    return (-(func_0001409C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
 #endif
 
 #if FW_VERSION == 150
