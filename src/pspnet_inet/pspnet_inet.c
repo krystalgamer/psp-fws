@@ -1429,7 +1429,7 @@ static __inline u32 ulmin_sosend(u32 a, u32 b) { return a < b ? a : b; }
 #define snderr(errno) { error = (errno); _sce_pspnet_splunlock(s); goto release; }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sosend(struct socket *so, struct mbuf *addr, struct uio *uio, struct mbuf *top, struct mbuf *control, s32 flags) {
     struct mbuf **mp, *m;
     s32 space, len, resid;
@@ -1583,7 +1583,7 @@ out:
 #undef snderr
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet", sosend);
 #endif
 

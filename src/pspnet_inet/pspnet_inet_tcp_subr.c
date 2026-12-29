@@ -6066,7 +6066,7 @@ s32 func_0002CC78(const char *s) {
     return n;
 }
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 s32 func_0002CCAC(char *buf, const char *fmt, ...) {
     __builtin_va_list ap;
     char *p[4];
