@@ -4369,7 +4369,7 @@ s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
     *single = 0;
     *part = 0;
     *unit = 0;
-    p = func_00011160(s, unit);
+    p = func_0000FC60_v100(s, unit);
     if (*p == '\0') {
         return 0;
     }
@@ -4381,7 +4381,7 @@ s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
         *single = 1;
         return 0;
     }
-    p = func_00011160(p, part);
+    p = func_0000FC60_v100(p, part);
     ret = -1;
     if (*p == '\0') {
         ret = 0;
@@ -4534,7 +4534,7 @@ s32 func_00010EC8(void) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010F48);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011160);
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FC60_v100);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandSetWriteProtect);
 
