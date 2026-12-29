@@ -766,7 +766,11 @@ void func_00000FD4(void *arg0, void *arg1)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000FD4);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/usbstormgr", func_0000105C);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001088);
 #endif
 
