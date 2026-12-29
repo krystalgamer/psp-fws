@@ -165,19 +165,27 @@ void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000C824(SuStateObj *arg0) {
     s32 var_v0;
 
+#if FW_VERSION >= 103
+    var_v0 = ((SuUtilDlg103 *)arg0)->unk0C;
+    if (var_v0 != 0) {
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
+        ((SuUtilDlg103 *)arg0)->unk0C = 0;
+    }
+#else
     var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk0C = 0;
     }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C824);
 #endif
 
@@ -699,6 +707,9 @@ struct Data_D338 {
     u8 pad0[0x10];
     s32 f10;
     u8 pad14[0xA1C];
+#if FW_VERSION == 102
+    u8 padA30_102[0x10];
+#endif
     u8 bA30;
 };
 struct Elem_D338 {
@@ -725,10 +736,14 @@ struct Ctx_D338 {
 };
 
 struct Ctx_D48C;
+#if FW_VERSION == 102
+extern "C" void func_0000DF40(s32, Ctx_D48C *, s32);
+#else
 extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
 #endif
+#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
     Class_00025348 *mgr = (Class_00025348 *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -749,7 +764,11 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) 
     {
         s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
+#if FW_VERSION == 102
+            func_0000DF40((s32)w, (Ctx_D48C *)ctx, ctx->f20->f50->f18);
+#else
             func_0000D48C((s32)w, (Ctx_D48C *)ctx, ctx->f20->f50->f18);
+#endif
         }
     }
 kill:
@@ -758,8 +777,6 @@ kill:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D338);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
 #endif
 

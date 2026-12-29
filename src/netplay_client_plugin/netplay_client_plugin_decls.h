@@ -625,6 +625,7 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     void Infobar_Close();
+    void Infobar_Close(bool);
 }
 }
 extern "C++" {

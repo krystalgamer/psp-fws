@@ -543,7 +543,7 @@ close_ret:
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00016CC0);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 201
 extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_0001538C();
     if (bufId < 0) {
@@ -599,10 +599,6 @@ err_2003:
     ret = (s32) 0x80082003;
     goto done;
 }
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015064);
 #endif
 
 #if FW_VERSION < 250

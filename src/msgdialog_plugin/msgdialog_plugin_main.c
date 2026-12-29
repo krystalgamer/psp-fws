@@ -125,8 +125,8 @@ void func_00000244(paf::View *view) {
     paf::View *sys;
     SysPluginIface *iface;
 
-#if FW_VERSION == 103
-    D_00001314 = view->res54;
+#if FW_VERSION == 103 && PAF_P4_150 == 0
+    D_00001314 = *(s32 *)((u8 *)view + 0x54);
 #else
     D_00001314 = view->resource;
 #endif

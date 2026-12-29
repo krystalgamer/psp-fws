@@ -1325,7 +1325,7 @@ void func_00022E30(s32 a) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
     u32 i;
 
@@ -1335,14 +1335,14 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
     }
     list->SetItemNum(o->items.Size());
     for (i = 0; i < o->items.Size(); i++) {
+#if FW_VERSION >= 150
+        delete (PhOwned *)((PhotoObj *)o->items.At(i))->unk10;
+#else
         delete (PhOwned *)((PhotoObj *)o->items.At(i))->unk14;
+#endif
     }
     o->list->Redraw(((s32 (*)(s32)) func_00022F64)((s32) o));
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00022EB8);
 #endif
 
 #if FW_VERSION == 100

@@ -5,7 +5,7 @@
 /* cst[100]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define PAF_PHEVENT_INLINE_DTOR 1
 #endif
 
@@ -23,7 +23,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf8PhScroll16SetVisibleAmountEf);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf8PhScroll8SetValueEf);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::PhScroll::SetMaxValue(float max) {
     float f = max;
     if (f <= 0.0f) {
@@ -86,7 +86,7 @@ int paf::PhScroll::SetValue(float v) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093450);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00093514);
@@ -651,7 +651,7 @@ s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0AC0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhSpin::ReleaseSpinFocus() {
     if (prevVal != value) {
         {
@@ -702,7 +702,9 @@ s32 paf::PhSpin::GetSpinStyleInt(s32 id) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094A80);
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00097E48);
 #endif
 
@@ -720,8 +722,12 @@ s32 func_000F0DB8(struct Unk_func_000F0DB8_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
 extern "C" s32 func_000F0E3C(char *a0, s32 a1, bool a2) {
+#else
+extern "C" s32 func_00097E48(char *a0, s32 a1, bool a2) {
+#endif
     switch (a1) {
     case 0x30:
         a0[0x330] = a2;
@@ -1072,7 +1078,7 @@ int paf::PhSpin::SetMaxSelected(int n) {
     return r;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::PhSpin::SetSelected(int val) {
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     if (unk332 == 0 || val < minVal || val > maxVal) {
@@ -1089,7 +1095,7 @@ int paf::PhSpin::SetSelected(int val) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetSelectedEi);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::PhSpin::ChangeSelected(int val, int dir) {
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
     if (unk332 == 0 || val < minVal || val > maxVal || dir < -1 || dir > 1) {

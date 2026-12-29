@@ -45,6 +45,8 @@ FontMemStream *func_000BECB0(FontLib *lib, s32 mode, const char *path, void *add
 s32 func_000BEEE4(FontLib *lib, s32 mode, FontMemStream *stream);
 u32 func_000BEF7C(FontLib *lib, s32 mode, FontMemStream *stream, void *buf, u32 size, u32 count, s32 *err);
 s32 func_000BF0B4(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset);
+s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+s32 func_000BE2C0(u8);
 }
 #endif
 
@@ -76,7 +78,78 @@ s32 func_0011744C(paf::PhWidget *arg0, s32 arg1) {
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_117408", func_000B9A44);
 
+#if FW_VERSION == 150
+extern "C" s32 func_000B9D98(FontLib *lib, SceFontStyle *req, s32 *err) {
+    float reqH = 0.0f;
+    float reqV = 0.0f;
+    s32 count;
+    s32 i;
+    u32 mask;
+    SceFontStyle *st;
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0;
+    }
+    if (req == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+        return 0;
+    }
+    count = func_000B98DC(lib, err);
+    if (*err != 0) {
+        return 0;
+    }
+    mask = func_000BE4C0(req);
+    if (mask & 0x1) {
+        if (mask & 0x4) {
+            reqH = req->hRes * req->fontH;
+        } else {
+            reqH = lib->hRes * req->fontH;
+        }
+    } else {
+        mask &= ~0x4;
+    }
+    if (mask & 0x2) {
+        if (mask & 0x8) {
+            reqV = req->hRes * req->fontH;
+        } else {
+            reqV = lib->vRes * req->fontH;
+        }
+    } else {
+        mask &= ~0x8;
+    }
+    if (mask == 0) {
+        return 0;
+    }
+    for (i = 0; i < count; i++) {
+        if (lib->fontList == NULL) {
+            *err = SCE_FONT_ERROR_NO_FONT_LIST;
+            return -1;
+        }
+        st = &lib->fontList[i];
+        if ((mask & 0x10) && func_000BE488(req->weight, st->weight) == 0) continue;
+        if ((mask & 0x20) && req->familyCode != st->familyCode) continue;
+        if ((mask & 0x40) && req->style != st->style) continue;
+        if ((mask & 0x80) && req->subStyle != st->subStyle) continue;
+        if ((mask & 0x100) && req->languageCode != st->languageCode) continue;
+        if ((mask & 0x200) && req->regionCode != st->regionCode) continue;
+        if ((mask & 0x400) && req->countryCode != st->countryCode) continue;
+        if ((mask & 0x800) && sce_paf_private_strncmp(req->fontName, st->fontName, 0x40) != 0) continue;
+        if ((mask & 0x1000) && sce_paf_private_strncmp(req->fontFileName, st->fontFileName, 0x40) != 0) continue;
+        if ((mask & 0x1) == 0) {
+        } else if (func_000BE488(reqH, st->hRes * st->fontH) == 0) {
+            continue;
+        }
+        if (mask & 0x2) {
+            if (func_000BE488(reqV, st->vRes * st->fontV) == 0) continue;
+        }
+        return i;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000B9D98);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
@@ -558,7 +631,6 @@ void *sce_paf_private_memcpy(void *d, const void *s, int n);
 int sce_paf_private_strlen(const char *s);
 char *sce_paf_private_strncpy(char *d, const char *s, int n);
 char *sce_paf_private_strncat(char *d, const char *s, u32 n);
-s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 
 extern char D_00138BB0[];           /* directory of the listed fonts */
 extern const char D_001314E8[];     /* "" */
@@ -1297,7 +1369,21 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BE2C0);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BE334);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000BE3A8(u8 flag, u8 *out, u16 val) {
+    u16 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000BE2C0(flag)) {
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[0] = b[0];
+        out[1] = val >> 8;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BE3A8);
+#endif
 #endif
 
 #if FW_VERSION == 282

@@ -129,7 +129,7 @@ INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscInit);
 #endif
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 200
 int sceMpegBaseCscAvc(unsigned int dst, unsigned int dst2, int width, CscAvcParam *p)
 {
 	register unsigned int k1 asm("$27");
@@ -143,8 +143,16 @@ int sceMpegBaseCscAvc(unsigned int dst, unsigned int dst2, int width, CscAvcPara
 		K1_RESTORE(oldk1);
 		return ret;
 	}
+#if FW_VERSION >= 150
+	{
+		unsigned int total = (unsigned int)(p->width * p->height) << 8;
+		sz1 = total >> 2;
+		sz2 = total >> 3;
+	}
+#else
 	sz1 = (unsigned int)(p->width * p->height) / 4;
 	sz2 = (unsigned int)(p->width * p->height) / 8;
+#endif
 	size = width ? width : D_00002080.unk18;
 	size = size * p->height * 4;
 	if (staBufBad((unsigned int)p, sizeof(CscAvcParam))
@@ -178,7 +186,7 @@ end:
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvc);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 200
 int sceMpegBaseCscVme(unsigned int dst, unsigned int dst2, int width, CscVmeParam *p)
 {
 	register unsigned int k1 asm("$27");
@@ -188,6 +196,39 @@ int sceMpegBaseCscVme(unsigned int dst, unsigned int dst2, int width, CscVmePara
 
 	K1_SAVE(oldk1);
 	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+#if FW_VERSION >= 150
+	if (ret >= 0) {
+		unsigned int total = (unsigned int)(p->width * p->height) << 8;
+		sz1 = total >> 1;
+		sz2 = total >> 3;
+		size = width ? width : D_00002080.unk18;
+		size = size * p->height * 4;
+		if (staBufBad((unsigned int)p, sizeof(CscVmeParam))
+		    || dynBufBad(p->buf[0], sz1)
+		    || dynBufBad(p->buf[1], sz1)
+		    || dynBufBad(p->buf[2], sz2)
+		    || dynBufBad(p->buf[3], sz2)
+		    || dynBufBad(p->buf[4], sz2)
+		    || dynBufBad(p->buf[5], sz2)
+		    || dynBufBad(dst, size)
+		    || (dst2 != 0 && K1_USER() && !dynBufOk(dst2, size))) {
+			ret = 0x80000023;
+		} else {
+			if (width != 0) {
+				ret = sceDmacplusAvcSetDestConf(D_00002080.unk1C, width, &D_00002080);
+				if (ret != 0)
+					goto end;
+			}
+			ret = sceDmacplusAvcDoVME((void *)dst, (void *)dst2, p);
+			if (ret == 0)
+				ret = sceDmacplusAvcSync(0, 0);
+		}
+end:
+		sceKernelSignalSema(D_00002080.sema, 1);
+	}
+	K1_RESTORE(oldk1);
+	return ret;
+#else
 	if (ret < 0) {
 		K1_RESTORE(oldk1);
 		return ret;
@@ -220,6 +261,7 @@ end:
 	sceKernelSignalSema(D_00002080.sema, 1);
 	K1_RESTORE(oldk1);
 	return ret;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscVme);
@@ -377,13 +419,6 @@ INCLUDE_ASM("nonmatchings/mpegbase", func_00000EA4);
 #endif
 
 #if FW_VERSION == 100
-typedef struct {
-    u32 src;
-    u32 dst;
-    u32 next;
-    u32 attr;
-} SceMpegBasePesLli;
-
 static inline s32 pesDynBufOk(u32 addr, u32 size) {
     if (!k1IsUserMode())
         return 1;
@@ -604,7 +639,7 @@ out_sema:
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 102 && FW_VERSION <= 150
+#elif FW_VERSION >= 102 && FW_VERSION <= 152
 static inline s32 k1StaBufOk(const void *p, u32 size) {
     if (!k1IsUserMode())
         return 1;
@@ -769,7 +804,7 @@ out_sema:
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseYCrCbCopy);
 #endif
 
-#if FW_VERSION > 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseYCrCbCopyVme);
 #endif
 

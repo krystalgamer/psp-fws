@@ -2945,6 +2945,9 @@ struct View_2990 {
     u8 f2C[0x0C];
     u8 f38[0x0C];
     u8 f44[0x0C];
+#if FW_VERSION >= 150
+    u32 pad50_150;
+#endif
     void *res;
     u32 f54, f58, f5C;
     u32 f60[12];
@@ -4792,11 +4795,35 @@ extern "C" s32 func_00008918(void *, const char *path, Str_8918 *out1, Str_8918 
 INCLUDE_ASM("nonmatchings/pafmini", func_00008918);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" void *func_0000D35C(void *);
+struct ViewCsLock_150 {
+    ViewCsLock_150() { D_000FD410.Enter(); }
+    ~ViewCsLock_150() { D_000FD410.Leave(); }
+};
+struct ViewTreeNode_150 {
+    u8 pad[0x10];
+    struct PafAnimTimer *val;
+};
+struct ViewTreeIt_150 {
+    ViewTreeNode_150 *n;
+    ViewTreeIt_150(ViewTreeNode_150 *p = 0) : n(p) {}
+    ViewTreeIt_150(const ViewTreeIt_150 &o) : n(o.n) {}
+    ~ViewTreeIt_150() {}
+    bool operator!=(const ViewTreeIt_150 &o) const { return n != o.n; }
+    static inline ViewTreeIt_150 begin(PafRbNode **r) { return ViewTreeIt_150((ViewTreeNode_150 *) func_0000D178(r)); }
+} __attribute__((aligned(16)));
+#endif
+
 void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
+#if FW_VERSION >= 150
+        ViewCsLock_150 lk;
+#else
         PafDispatchLock lk;
+#endif
         s32 table;
         s32 node;
         if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
@@ -4813,6 +4840,13 @@ void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag
         if (d) {
             d[0x2C] = 0;
         }
+#if FW_VERSION >= 150
+        ViewTreeIt_150 it((ViewTreeNode_150 *) func_0000D178((PafRbNode **) ((u8 *) v + 0x48)));
+        while (it != ViewTreeIt_150(0)) {
+            func_0000E2E8(it.n->val);
+            it.n = (ViewTreeNode_150 *) func_0000D35C(it.n);
+        }
+#endif
     }
     if (func) {
         ((void (*)(void *)) func)(arg);
@@ -4822,7 +4856,11 @@ void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag
 void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
+#if FW_VERSION >= 150
+        ViewCsLock_150 lk;
+#else
         PafDispatchLock lk;
+#endif
         s32 table;
         s32 node;
         if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
@@ -4839,6 +4877,13 @@ void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag)
         if (d) {
             d[0x2C] = 1;
         }
+#if FW_VERSION >= 150
+        ViewTreeIt_150 it((ViewTreeNode_150 *) func_0000D178((PafRbNode **) ((u8 *) v + 0x48)));
+        while (it != ViewTreeIt_150(0)) {
+            func_0000E33C(it.n->val);
+            it.n = (ViewTreeNode_150 *) func_0000D35C(it.n);
+        }
+#endif
     }
 }
 #else
@@ -5118,7 +5163,19 @@ static inline void assign_name_9350(psjsname &dst, const psjsname &src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" {
+extern PSJSAPIEntry D_000FAF6C[];
+extern PSJSAPIEntry D_000FB0BC[];
+extern PSJSAPIEntry D_000FB1CC[];
+extern PSJSAPIEntry D_000FB30C[];
+extern PSJSAPIEntry D_000FAEA8[];
+extern PSJSAPIEntry D_000FAEE8[];
+extern PSJSAPIEntry D_000FAF08[];
+extern PSJSAPIEntry D_000FAF3C[];
+}
+#endif
 s32 View_9350::Method(void *a1, u32 a2) {
     func_0001AC68(&this->ctx, a1, a2);
     if (*(void **)&this->ctx == 0) {
@@ -5166,6 +5223,16 @@ s32 View_9350::Method(void *a1, u32 a2) {
     assign_name_9350(this->names[20], psjsname(this->ctx, D_000FD870, 4));
 
     func_0001FA58(&this->ctx);
+#if FW_VERSION >= 150
+    scePaf_DBD69B7B(&this->ctx, &this->fF8, D_000FAF6C);
+    scePaf_DBD69B7B(&this->ctx, &this->fFC, D_000FB0BC);
+    scePaf_DBD69B7B(&this->ctx, &this->f100, D_000FB1CC);
+    scePaf_DBD69B7B(&this->ctx, &this->f104, D_000FB30C);
+    scePaf_DBD69B7B(&this->ctx, &this->f118, D_000FAEA8);
+    scePaf_DBD69B7B(&this->ctx, &this->f120, D_000FAEE8);
+    scePaf_DBD69B7B(&this->ctx, &this->f128, D_000FAF08);
+    scePaf_DBD69B7B(&this->ctx, &this->f130, D_000FAF3C);
+#else
     scePaf_DBD69B7B(&this->ctx, &this->fF8, D_0010D77C);
     scePaf_DBD69B7B(&this->ctx, &this->fFC, D_0010D8CC);
     scePaf_DBD69B7B(&this->ctx, &this->f100, D_0010D9DC);
@@ -5174,6 +5241,7 @@ s32 View_9350::Method(void *a1, u32 a2) {
     scePaf_DBD69B7B(&this->ctx, &this->f120, D_0010D708);
     scePaf_DBD69B7B(&this->ctx, &this->f128, D_0010D728);
     scePaf_DBD69B7B(&this->ctx, &this->f130, D_0010D74C);
+#endif
 
     if (this->f50 != 0) {
         Class_000FDE10 *obj = new Class_000FDE10((char *)this, this->f50);
@@ -5188,11 +5256,7 @@ s32 View_9350::Method(void *a1, u32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00009F68(View_2990 *a) {
     s32 r = func_0001ED90((s32)&a->fE8);
     if (a->fF0 == 0) {
@@ -5202,10 +5266,6 @@ extern "C" s32 func_00009F68(View_2990 *a) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00009F68);
 #endif
 
 #if FW_VERSION == 282

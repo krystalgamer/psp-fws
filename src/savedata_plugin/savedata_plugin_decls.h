@@ -2736,7 +2736,7 @@ void func_00008494(SuPageCtx *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00008804(void *arg0, void *arg1, s32 arg2);
 #else
 void func_00008804(void);
@@ -2777,7 +2777,7 @@ s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32);
 void func_00009A60(SuPageCtx *arg0);
 void func_00009AB8(SuPageCtx *arg0);
 s32 func_00009B04(SuStateObj *arg0, u32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009B10(SuPageCtx *arg0);
 #else
 M2C_UNK func_00009B10(SuPageCtx *);
@@ -3193,6 +3193,9 @@ void func_000139B8(SuStateObj *arg0, M2C_UNK arg1, void * arg2);
 s32 func_000139C4(SuPair120 *arg0);
 void func_00013A3C(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
 s32 func_00013B3C(SuRdr *p);
+s32 func_00013C44(SuRdr *p, void *buf, s32 c, s32 d);
+s32 func_00013DE0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
+s32 func_00014218(SuRdr *p);
 s32 func_00013C24(struct Unk_func_00013C24_0 *arg0, struct Unk_func_00013C24_1 *arg1);
 s32 func_00013C5C(void *arg0);
 void func_00013C88(void);
@@ -3548,6 +3551,9 @@ struct Sd0B124 {
     u8 pad[4];
     const char *unk4;
     u8 pad8[0xA30];
+#if FW_VERSION == 102
+    u8 padA38_102[0x10];
+#endif
     s32 unkA38;
     s32 unkA3C;
     s32 unkA40;

@@ -20,11 +20,18 @@ one() {
     rm -rf tmp/asm/$v/$m tmp/build/$v/tmp/asm/$v/$m tmp/build/$v/$S
     log=$(mktemp)
     if ! make split VERSION=$v MODULE=$m >"$log" 2>&1; then
-        echo "$vm: SPLIT FAILED: $(grep -m1 -E 'Error|error' "$log")"; rm -f "$log"; return 1
+        err=$(grep -m1 -E 'undefined reference|multiple definition|cannot find|No such file|(^|[: ])([Ee]rror|ERROR):' "$log" || tail -n1 "$log")
+        echo "$vm: SPLIT FAILED: $err"; rm -f "$log"; return 1
     fi
     rm -f "$log"
     out=$(make -j"${MAKE_JOBS:-4}" VERSION=$v MODULE=$m 2>&1)
-    if grep -q ": OK" <<<"$out"; then echo "$vm: OK"; else echo "$vm: FAIL $(grep -m1 -E 'MISMATCH|rror' <<<"$out")"; return 1; fi
+    if grep -q ": OK" <<<"$out"; then
+        echo "$vm: OK"
+    else
+        err=$(grep -m1 -E 'MISMATCH|undefined reference|multiple definition|cannot find|No such file|(^|[: ])([Ee]rror|ERROR):' <<<"$out" || tail -n1 <<<"$out")
+        echo "$vm: FAIL $err"
+        return 1
+    fi
 }
 export -f one
 printf '%s\n' "$@" | xargs -P "${REGRESS_JOBS:-4}" -I{} bash -c 'one {}'

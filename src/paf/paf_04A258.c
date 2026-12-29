@@ -2466,7 +2466,7 @@ struct ImgCodec_3D2A0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0003D2A0(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, ImgCodec_3D2A0 *codec, void *stream, s32 a5, s32 a6, void *data, s32 size, s32 a9, s32 a10) {
     s32 ok;
     clut->SetCLUTSizes(info);
@@ -2548,7 +2548,7 @@ extern "C" s32 func_0003D2A0(paf::ImgMember14 *image, paf::ImgMember14 *clut, Im
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D2A0);
 #endif
 
@@ -2586,15 +2586,11 @@ struct Obj_3D6B8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Obj_3D6B8::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D6B8 s(this->str4);
     return func_0003D2A0(image, clut, info, this->unk18, &s, this->unk10, this->unk14, 0, 0, a5, a6);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D6B8);
 #endif
 
 #if FW_VERSION < 200
@@ -2680,15 +2676,11 @@ struct Obj_3D928 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Obj_3D928::Proc(paf::ImgMember14 *image, paf::ImgMember14 *clut, Img_4426C *info, s32 a4, s32 a5, s32 a6) {
     Str_3D928 tmp;
     return func_0003D2A0(image, clut, info, this->unkC, &tmp, 0, 0, this->unk4, this->unk8, a5, a6);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D928);
 #endif
 
 #if FW_VERSION < 200

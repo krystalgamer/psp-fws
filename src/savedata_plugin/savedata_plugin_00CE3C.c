@@ -53,15 +53,9 @@ s32 func_0000CE94(struct Unk_func_0000CE94_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 260)
+#if FW_VERSION < 260
 s32 func_0000CE9C(SdSaveParam *arg0) {
     return func_00013E50(arg0->unkA38) != 0;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 func_0000CE9C(SdSaveParam *arg0) {
-    return func_00013E50(arg0->unkA48) != 0;
 }
 #endif
 

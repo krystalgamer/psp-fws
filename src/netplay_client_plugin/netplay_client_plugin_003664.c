@@ -348,7 +348,7 @@ s32 func_00003C60(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00003CC0(s32 *count) {
     s32 size;
     s32 n = 0;
@@ -367,7 +367,11 @@ s32 func_00003CC0(s32 *count) {
     if (__builtin_expect(size != 0, 1)) {
         buf = (NcpServerEntry *) sce_paf_private_malloc(size);
         if (buf == 0) {
+#if FW_VERSION >= 150
+            ret = 0x80108601;
+#else
             ret = 0x80108501;
+#endif
             goto fail;
         }
         ret = sceNetAdhocDownloadGetServerList(&size, buf);
@@ -391,10 +395,6 @@ err:
     *count = 0;
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00003CC0);
 #endif
 
 #if FW_VERSION < 201

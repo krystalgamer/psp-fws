@@ -1450,6 +1450,9 @@ public:
     void InitPos();
     void DeleteMotion(float, float);
     void SetOnplayFunc(void (*)(void *), void *);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+    ~ContentInfo();
+#endif
 };
 class FixedAlloc {
 public:
@@ -1606,57 +1609,76 @@ struct Unk_D_0003089C {
 #endif
 #else
 struct Unk_D_0003089C {
-    u8 pad0[0xC];
-    s32 unk0C;
-    u8 pad10[0x4];
-    s32 unk14;
-    u8 pad18[0xC];
+    union {
+        struct {
+            s32 slotCount;
+            VmSlot slots[4];
+        };
+        u8 pad0[0x24];
+    };
     s32 unk24;
     u8 pad28[0x4];
     s32 unk2C;
-    u8 pad30[0x1C];
+    u8 pad30[0xC];
+    s32 unk3C;
+    u8 pad40[0xC];
     s32 unk4C;
     u8 pad50[0x8];
     s32 unk58;
     u8 pad5C[0x4];
     s32 unk60;
 #if FW_VERSION == 150 || FW_VERSION == 151
-    u8 pad64[0x3];
+    u8 flag64;
+    u8 pad65[0x2];
     bool unk67;
     u8 pad68[0x4];
     s32 unk6C;
     u8 pad70[0x14];
 #elif FW_VERSION == 152
     s32 unk64;
-    u8 pad68[0x3];
+    u8 flag64;
+    u8 pad69[0x2];
     bool unk6B;
     u8 pad6C[0x4];
     s32 unk70;
     u8 pad74[0x10];
 #elif FW_VERSION == 102
-    s32 unk64;
-    u8 pad68[0x10];
+    u8 flag64;
+    u8 pad65[0xB];
+    s32 unk70;
+    u8 pad74[0x4];
 #ifdef __cplusplus
     paf::PhXmBar *xmbar;
 #else
     void *xmbar;
 #endif
-    u8 pad7C[0x8];
-#elif FW_VERSION == 103
-    s32 unk64;
-    u8 pad68[0x14];
-#ifdef __cplusplus
-    paf::PhXmBar *xmbar;
-#else
-    void *xmbar;
-#endif
+    VshMainVer150 *content;
     u8 pad80[0x4];
+#elif FW_VERSION == 103
+    u8 flag64;
+    u8 pad65[0xB];
+    s32 unk70;
+    u8 pad74[0x8];
+#ifdef __cplusplus
+    paf::PhXmBar *xmbar;
+#else
+    void *xmbar;
+#endif
+    VshMainVer150 *content;
 #else
     s32 unk64;
     u8 pad68[0x1C];
 #endif
     s32 unk84;
+#if FW_VERSION == 102
+    VshDims dims;
+    u8 pad9C[0x4];
+#elif FW_VERSION == 103
+    u8 pad88[0x4];
+    VshDims dims;
+#else
     u8 pad88[0x18];
+#endif
     s32 unkA0;
 #if (FW_VERSION == 150 || FW_VERSION == 151) && defined(__cplusplus)
     union { s32 unkA4; paf::PhXmBar *xmbar; };
@@ -1681,39 +1703,58 @@ struct Unk_D_0003089C {
     s32 unkE0;
     s32 unkE4;
     s32 unkE8;
+#if FW_VERSION == 102
+    u8 padEC[0x14];
+    VmMainIfaceB8 *unkB8;
+    u8 pad104[0xC];
+    VmMainC0 *unkC0;
+    u8 pad114[0x4];
+#elif FW_VERSION == 103
+    u8 padEC[0x18];
+    VmMainIfaceB8 *unkB8;
+    u8 pad108[0xC];
+    VmMainC0 *unkC0;
+#else
     u8 padEC[0x2C];
+#endif
     struct Unk_func_0001AE48_temp_v1 *unk118;
     u8 pad11C[0x4];
     s32 unk120;
 #if FW_VERSION == 102 && defined(__cplusplus)
     VList lists[6];
-    u8 pad16C[0x340];
+    u8 unk11C;
+    u8 pad16D[0x33F];
 #elif FW_VERSION == 103 && defined(__cplusplus)
     s32 unk124;
     VList lists[6];
-    u8 pad170[0x33C];
+    u8 unk11C;
+    u8 pad171[0x33B];
 #elif (FW_VERSION == 150 || FW_VERSION == 151) && defined(__cplusplus)
     s32 unk124;
-    u8 pad128[0x204];
+    u8 pad128[0x200];
+    VmMainIfaceB8 *unkB8;
     VmMainIfaceBC *unk32C;
     u8 pad330[0x1C];
     VList lists[6];
     u8 pad394[0x118];
 #elif FW_VERSION == 152 && defined(__cplusplus)
     s32 unk124;
-    u8 pad128[0x208];
+    u8 pad128[0x204];
+    VmMainIfaceB8 *unkB8;
     VmMainIfaceBC *unk330;
     u8 pad334[0x1C];
     VList lists[6];
     u8 pad398[0x114];
 #elif FW_VERSION == 150 || FW_VERSION == 151
     s32 unk124;
-    u8 pad128[0x204];
+    u8 pad128[0x200];
+    VmMainIfaceB8 *unkB8;
     VmMainIfaceBC *unk32C;
     u8 pad330[0x17C];
 #elif FW_VERSION == 152
     s32 unk124;
-    u8 pad128[0x208];
+    u8 pad128[0x204];
+    VmMainIfaceB8 *unkB8;
     VmMainIfaceBC *unk330;
     u8 pad334[0x178];
 #else
@@ -2772,6 +2813,13 @@ void func_000090F0(M2C_UNK **arg0);
 void func_00009100(M2C_UNK **arg0);
 void func_00009464(s32 *arg0, s32 arg1);
 void func_00009484(s32 *arg0, s32 arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_000074D0(s32 a, s32 b);
+void func_00007CF0(s32 a, s32 b);
+void func_0000F608(struct Unk_D_0003089C *m);
+void func_00011C28(struct Unk_D_0003089C *m);
+void func_00015394(struct Unk_D_0003089C *m);
+#endif
 void func_000094A4(s32 *arg0, s32 arg1);
 M2C_UNK func_000094C4(...);
 M2C_UNK func_000094E4(...);
@@ -2905,7 +2953,7 @@ void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 void func_0000DCC0(Unk_D_0003089C *m);
 #endif
 void func_0000DD70(void);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 150 && defined(__cplusplus)
 void func_0000DD94(Unk_D_0003089C *arg0);
 #else
 void func_0000DD94(VshMainVer150_C0 *arg0);

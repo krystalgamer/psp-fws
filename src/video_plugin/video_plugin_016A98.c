@@ -731,16 +731,12 @@ s32 func_00019CE0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00017C80(s32 arg0, Msg28 arg1) {
     s32 p = *(s32 *) arg0;
     if (__builtin_expect(p != 0, 0)) return func_0000D030(p, arg1);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00017C80);
 #endif
 
 #if FW_VERSION < 201
@@ -2300,13 +2296,20 @@ extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
     out->w18 = 0;
     if (b.w20 == 1) out->w18 = b.w20;
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
     DevInfoA a;
     DevInfoB b;
     d->vt->f0AC(d);
+#if FW_VERSION >= 150
+    ((void (*)(DevInfoDev *, DevInfoA *))((s32 *)d->vt)[0xFC / 4])(d, &a);
+    ((void (*)(DevInfoDev *, DevInfoB *))((s32 *)d->vt)[0xF4 / 4])(d, &b);
+#else
     d->vt->f0F8(d, &a);
     d->vt->f0F0(d, &b);
+#endif
     d->vt->f0B0(d);
     out->w0 = a.w8;
     out->w4 = a.wC;
@@ -2324,10 +2327,6 @@ extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
     out->w18 = 0;
     if (b.w20 == 1) out->w18 = b.w20;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AAC8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -2459,15 +2458,17 @@ void func_0001AF38(s32 arg0, VideoStateObj *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0001AF58(void *arg0, void *arg1) {
+#if FW_VERSION == 100
     return func_00017C80(*(s32 *) ((u8 *) arg1 + 0x28), *(Msg28 *) arg0);
+#else
+    return func_00017C80(*(s32 *) ((u8 *) arg1 + 0x28), *(Msg28 *) ((u8 *) arg0 + 8));
+#endif
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF58);
-
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CF2C);
 #endif
 

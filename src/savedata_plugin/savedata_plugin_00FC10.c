@@ -696,6 +696,9 @@ struct Data_E364 {
     u8 pad0[0x10];
     s32 f10;
     u8 pad14[0xA1C];
+#if FW_VERSION == 102
+    u8 padA30_102[0x10];
+#endif
     u8 bA30;
 };
 struct Elem_E364 {
@@ -722,10 +725,14 @@ struct Ctx_E364 {
 };
 
 struct Ctx_E4B8;
+#if FW_VERSION == 102
+extern "C" void func_0000EB50(s32, Ctx_E4B8 *, s32);
+#else
 extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
 #endif
+#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_E364 *ctx) {
     Class_000227B8Ex *mgr = (Class_000227B8Ex *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -746,7 +753,11 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
     {
         s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
+#if FW_VERSION == 102
+            func_0000EB50((s32)w, (Ctx_E4B8 *)ctx, ctx->f20->f50->f18);
+#else
             func_0000E4B8((s32)w, (Ctx_E4B8 *)ctx, ctx->f20->f50->f18);
+#endif
         }
     }
 kill:
@@ -967,12 +978,14 @@ struct Param10C74 {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad14[0xA1C];
+#if FW_VERSION == 102
+    u8 padA30_102[0x10];
+#endif
     u8 unkA30;
 };
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E364);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1004,7 +1017,7 @@ extern "C" s32 func_00010C74(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00010C74);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
@@ -1017,7 +1030,7 @@ extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EDCC);
 #endif
 
@@ -1191,18 +1204,10 @@ Class_000226D0::~Class_000226D0() {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00011834(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-    func_0001186C((SdSaveEntry *) arg0);
-}
-#endif
-
-#if FW_VERSION == 102
-void func_00011834(SdSaveParam *arg0) {
-    arg0->unkA44 = 0;
-    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_0001186C((SdSaveEntry *) arg0);
 }
 #endif
@@ -1211,7 +1216,7 @@ void func_00011834(SdSaveParam *arg0) {
 extern const char D_000226C0[];
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_0001186C(SdSaveEntry *arg0) {
     func_0000F644((SdSaveParam *) arg0);
     ((VStr *) &arg0->name)->Assign(D_000226C0);
@@ -1223,14 +1228,13 @@ extern "C" void func_0001186C(SdSaveEntry *arg0) {
     arg0->subTitle[0] = 0;
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
+#if FW_VERSION == 102
+    sce_paf_private_memset(arg0->pad14_102, 0, 0x10);
+#endif
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0001186C);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000F480(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -1238,18 +1242,6 @@ void func_0000F480(SdSaveParam *arg0) {
     if (temp_v0 != 0) {
         func_0001646C(temp_v0);
         arg0->unkA34 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-void func_0000F480(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA44;
-    if (temp_v0 != 0) {
-        func_0001646C(temp_v0);
-        arg0->unkA44 = 0;
     }
 }
 #endif
@@ -1333,7 +1325,7 @@ clr:
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_000119F0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000F644(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -1347,21 +1339,7 @@ void func_0000F644(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
-void func_0000F644(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA30;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        ((SpSaveA40 *)arg0)->unkA30 = 0;
-        arg0->unkA34 = 0;
-        arg0->unkA38 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00011AE4(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000F7C0(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
@@ -1373,8 +1351,4 @@ void func_00011AE4(SdSaveEntry *arg0, char *b) {
         arg0->subTitle[0] = 0;
     }
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00011AE4);
 #endif
