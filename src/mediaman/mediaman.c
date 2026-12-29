@@ -1071,7 +1071,13 @@ s32 sceUmdGetAssignedFlag(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000016E0);
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00001758);
 #endif
 
