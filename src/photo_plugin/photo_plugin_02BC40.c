@@ -758,7 +758,30 @@ void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A8A8);
+void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
+    if (o->result == 0) {
+        if (cb != 0) {
+            PhWaiter *w = new PhWaiter;
+
+            w->next = 0;
+            w->cb = cb;
+            w->arg = arg;
+            if (o->waiters != 0) {
+                PhWaiter *p = o->waiters;
+
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                p->next = w;
+            } else {
+                o->waiters = w;
+            }
+        }
+        func_0001A7F0((u8 *) o, Job_Start(0, (void (*)(void ***)) func_0001AE90, o, -1, -1, (M2C_UNK *) func_0001AEAC));
+    } else if (cb != 0) {
+        cb(o->result, arg);
+    }
+}
 #endif
 
 #if FW_VERSION == 103

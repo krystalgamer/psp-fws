@@ -911,7 +911,7 @@ void func_00021E58(PhListModel *m, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00021EC4(PhListOwner *obj) {
     if (obj->list != NULL) {
         obj->list->ScrollUp(500.0f, NULL);
@@ -920,8 +920,6 @@ void func_00021EC4(PhListOwner *obj) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021EC4);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021EFC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014750);
@@ -1726,7 +1724,7 @@ void Self13D8C::SetDateTime(Quad q, s32 dir) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00024208(void *ret, Quad a, Quad b) {
 #if FW_VERSION == 100
     ((Self13D8C *)ret)->SetDateTime(b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
@@ -1736,9 +1734,6 @@ void func_00024208(void *ret, Quad a, Quad b) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024208);
-#endif
 
 #if FW_VERSION < 201
 extern const char D_00030E64[];
