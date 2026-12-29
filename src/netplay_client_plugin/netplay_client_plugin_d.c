@@ -1,4 +1,3 @@
-/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
 /* cflags: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -112,19 +111,22 @@ s32 Class_0000E6C0_2::PopPage() {
     return 0;
 }
 
+static inline bool ArrIsEmpty(const Arr_00006CF4 *a) {
+    return a->count == 0;
+}
+
 // symbol: func_00004FCC
-#if FW_VERSION == 100
 s32 Class_0000E6C0_2::ReplacePage(const char *page) {
     Arr_00006CF4 *a = &arr;
     s32 root;
 
-    if (__builtin_expect(a->count != 0, 0)) {
+    if (__builtin_expect(!ArrIsEmpty(a), 0)) {
         Str_00000480 *top = arr.data + a->count;
         unk4->PageClose(top[-1].buf);
         func_00006E54(a);
     }
 
-    if (a->count == 0) {
+    if (ArrIsEmpty(a)) {
         NcpStrLocal s;
         s.str.Assign(page);
         func_00006DC0(a, s.str);
@@ -149,9 +151,6 @@ s32 Class_0000E6C0_2::ReplacePage(const char *page) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_d", func_00004FCC);
-#endif
 
 // symbol: func_00005110
 void Class_0000E6C0_2::Dump() {
