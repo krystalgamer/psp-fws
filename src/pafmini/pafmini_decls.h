@@ -7696,7 +7696,7 @@ s32 func_0004A54C(s32);
 #endif
 s32 func_0004A5A4(s32, ...);
 s32 func_0004A65C(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004A6D8(struct PafDequeOwner *p, s32 idx, s32 a);
 void func_0004C958(struct PafDequeRef *d, s32 count, struct PafDequeOwner *p);
 void func_00062E08(struct PafDequeOwner *p);
@@ -7706,7 +7706,7 @@ s32 func_00066598(void *entry, void *p, float f);
 M2C_UNK func_0004A6D8(s32);
 #endif
 s32 func_0004A76C(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0004B43C(char *p, float x);
 #else
 M2C_UNK func_0004B43C(s32);

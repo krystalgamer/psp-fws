@@ -8777,7 +8777,31 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060560);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Chunk50_CDBF8 { u8 data[0x50]; };
+struct Deque170_CDBF8 {
+    u32 unk0;
+    u32 unk4;
+    Chunk50_CDBF8 **chunks;
+};
+struct PhText150_CDBF8 {
+    u8 pad0[0x148];
+    u32 count;
+    u8 pad14C[0x24];
+    Deque170_CDBF8 deq;
+    u8 pad17C[0xC];
+    u32 flags188;
+};
+extern "C" void func_000494B8(void *text_v, s32 a1) {
+    for (u32 i = 0; i < ((PhText150_CDBF8 *) text_v)->count; i++) {
+        Deque170_CDBF8 *deq = &((PhText150_CDBF8 *) text_v)->deq;
+        ((s32 (*)(void *, s32)) func_00050290)(&deq->chunks[(s32) i >> 3][i & 7], a1);
+    }
+    ((PhText150_CDBF8 *) text_v)->flags188 |= 0x8001;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000494B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D77D0);
 
@@ -8879,7 +8903,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049898);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000498FC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern void *D_0010FA50;
+struct PhTextDestroy_150 {
+    void (**vt)(void *);
+    u8 pad4[0x18C - 4];
+    bool dead18C;
+    void Destroy();
+};
+void PhTextDestroy_150::Destroy() {
+    if (this) {
+        this->dead18C = true;
+        void *g = D_0010FA50;
+        if (g == 0 || ((s32 (*)(void *, void *)) func_00050D54)(g, this)) {
+            this->vt[1](this);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049968);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -8957,13 +9000,83 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00062EB8);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A290);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+void func_0004C594(void *);
+s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+}
+extern "C" s32 func_0004A54C(s32 o_v) {
+    char *p = (char *) o_v + 0x40;
+    ((void (*)(char *)) func_0004177C)(p);
+    *(float *) ((char *) o_v + 0x158) = ((float (*)(void *)) func_00041D80)(p);
+    ((void (*)(void *)) func_0004C594)((void *) o_v);
+    ((void (*)(void *, s32)) func_000494B8)((void *) o_v, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A54C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct WStr_CECE4_150 {
+    u16 *p;
+    bool operator==(const WStr_CECE4_150 &o) const {
+        return *p == *o.p && sce_paf_private_wcscmp(p, o.p) == 0;
+    }
+    bool operator!=(const WStr_CECE4_150 &o) const {
+        return !(*this == o);
+    }
+};
+struct Obj_CECE4_150 {
+    u8 pad0[0x34];
+    WStr_CECE4_150 str;
+    u8 pad38[0x124];
+    s32 f15C;
+    u8 pad160[0x28];
+    u32 flags;
+    u8 pad18C[0x4];
+    s32 sema;
+    s32 SetText(WStr_CECE4_150 *str);
+};
+s32 Obj_CECE4_150::SetText(WStr_CECE4_150 *str) {
+    sceKernelWaitSema(this->sema, 1, 0);
+    if (this->str != *str) {
+        ((void (*)(WStr_CECE4_150 *, WStr_CECE4_150 *)) func_000481B0)(&this->str, str);
+        this->f15C = 0;
+        this->flags &= ~0x20;
+        ((void (*)(Obj_CECE4_150 *, s32)) func_000494B8)(this, 0);
+    }
+    sceKernelSignalSema(this->sema, 1);
+    ((void (*)(Obj_CECE4_150 *)) func_0004C4D8)(this);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A5A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A65C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct DeqRef_CEE18_150 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+};
+struct DeqOwner_CEE18_150 {
+    u8 pad[0x170];
+    DeqRef_CEE18_150 dq;
+};
+extern "C" s32 func_0004A6D8(struct PafDequeOwner *p_v, s32 idx, s32 a) {
+    DeqRef_CEE18_150 *d = &((DeqOwner_CEE18_150 *) p_v)->dq;
+    if ((u32) idx >= d->count) {
+        ((void (*)(DeqRef_CEE18_150 *, s32, void *)) func_0004C958)(d, idx + 1, p_v);
+    }
+    ((void (*)(void *, s32)) func_00050144)(d->blocks[idx >> 3] + (idx & 7) * 0x50, a);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A6D8);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -8981,7 +9094,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004AC28);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B354);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0004B43C(char *arg0, float fparg0) {
+    float var_f12;
+
+    var_f12 = fparg0;
+    if (var_f12 < 0.0f) {
+        var_f12 = 0.0f;
+    }
+    if (*(float *) ((u8 *) arg0 + 0x150) == var_f12) {
+
+    } else {
+        *(float *) ((u8 *) arg0 + 0x150) = var_f12;
+        ((void (*)(void *)) func_0004C594)(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B43C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9237,7 +9367,96 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004BB04);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct H_0004D0C0;
+struct Itq_0004D140;
+struct Lsq_0004D140;
+extern "C" {
+s32 func_0004F574(u32 *, u32, s32, u32);
+void func_0004D0C0(H_0004D0C0 *, s32 *);
+Itq_0004D140 *func_0004D140(Itq_0004D140 *, Lsq_0004D140 *, Itq_0004D140 *, s32 *);
+}
+struct DeqElem_76C80_150 {
+    u8 pad[0x50];
+};
+struct Deque_76C80_150 {
+    u32 f00;
+    u32 f04;
+    DeqElem_76C80_150 **map;
+    DeqElem_76C80_150 &operator[](s32 i) {
+        return map[i >> 3][i & 7];
+    }
+};
+struct Span_76C80_150 {
+    u32 id;
+    u32 start;
+    u32 end;
+};
+struct SpanNode_76C80_150 {
+    SpanNode_76C80_150 *prev;
+    SpanNode_76C80_150 *next;
+    Span_76C80_150 *val;
+};
+struct SpanIt_76C80_150 {
+    SpanNode_76C80_150 *node;
+    SpanIt_76C80_150(SpanNode_76C80_150 *n) : node(n) {}
+    SpanIt_76C80_150(const SpanIt_76C80_150 &o) : node(o.node) {}
+    SpanIt_76C80_150 operator++(int) { SpanIt_76C80_150 tmp(*this); node = node->next; return tmp; }
+    bool operator!=(const SpanIt_76C80_150 &o) const { return node != o.node; }
+    Span_76C80_150 *operator*() const { return node->val; }
+};
+struct SpanList_76C80_150 {
+    SpanNode_76C80_150 *head;
+    SpanIt_76C80_150 begin() { return SpanIt_76C80_150(head->next); }
+    SpanIt_76C80_150 end() { return SpanIt_76C80_150(head); }
+};
+struct Obj_76C80_150 {
+    u8 pad[0x146];
+    u8 b146;
+    u8 pad147;
+    s32 f148;
+    u8 pad14C[0x170 - 0x14C];
+    Deque_76C80_150 deq170;
+    SpanList_76C80_150 list17C;
+    u8 pad180[0x188 - 0x180];
+    u32 flags188;
+};
+extern s32 D_0010FA54;
+struct Txt_76C80_150 : Obj_76C80_150 { void Method(u32 arg1, u32 arg2, s32 arg3); };
+void Txt_76C80_150::Method(u32 arg1, u32 arg2, s32 arg3) {
+    D_0010FA54 = 0;
+    if (this->b146 != 0) {
+        ((void (*)(void *, s32)) func_000494B8)(this, 0);
+    } else {
+        s32 i = this->f148;
+        while (i-- > 0) {
+            if (((s32 (*)(DeqElem_76C80_150 *, u32, u32, s32)) func_0004F574)(&this->deq170[i], arg1, arg2, arg3) != 0) {
+                break;
+            }
+        }
+        this->flags188 |= 0x8001;
+    }
+    SpanIt_76C80_150 it = this->list17C.begin();
+    while (it != this->list17C.end()) {
+        if ((*it)->start > arg1) {
+            s32 v = (s32)(*it)->start + arg3;
+            (*it)->start = (v > (s32)arg1) ? v : (s32)arg1;
+        }
+        if ((*it)->end > arg1) {
+            s32 v = (s32)(*it)->end + arg3;
+            (*it)->end = (v > (s32)arg1) ? v : (s32)arg1;
+        }
+        if ((*it)->start == (*it)->end) {
+            sce_paf_private_free(*it);
+            it = ((SpanIt_76C80_150 (*)(SpanList_76C80_150 *, SpanIt_76C80_150))func_0004D058)(&this->list17C, it);
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00062BC4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -9269,11 +9488,168 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004BFE4);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct SemaLock_D0888_150 {
+    SceUID *s;
+    SemaLock_D0888_150(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_D0888_150() { sceKernelSignalSema(*s, 1); }
+};
+struct Chunk50_D07D8 { u8 data[0x50]; };
+struct Deque170_D07D8 {
+    u32 unk0;
+    u32 unk4;
+    Chunk50_D07D8 **chunks;
+};
+struct SpanIt_D0888_150 {
+    SpanNode_76C80_150 *node;
+    SpanIt_D0888_150() {}
+    SpanIt_D0888_150(SpanNode_76C80_150 *n) : node(n) {}
+    ~SpanIt_D0888_150() {}
+    SpanIt_D0888_150 operator++(int) { SpanIt_D0888_150 tmp = *this; node = node->next; return tmp; }
+    bool operator!=(const SpanIt_D0888_150 &o) const { return node != o.node; }
+    bool operator==(const SpanIt_D0888_150 &o) const { return node == o.node; }
+    Span_76C80_150 *operator*() const { return node->val; }
+};
+struct SpanList_D0888_150 {
+    SpanNode_76C80_150 *head;
+    SpanIt_D0888_150 begin() { return SpanIt_D0888_150(head->next); }
+    SpanIt_D0888_150 end() { return SpanIt_D0888_150(head); }
+};
+struct PhText150_D07D8 {
+    u8 pad0[0x38];
+    u32 strLen;
+    u8 pad3C[0x148 - 0x3C];
+    s32 count;
+    u8 pad14C[0x24];
+    Deque170_D07D8 deq;
+    SpanList_D0888_150 list17C;
+    u8 pad180[0x8];
+    u32 flags188;
+    u8 pad18C[0x4];
+    SceUID sema190;
+    void SetRange(u32 a1, u32 a2);
+};
+void PhText150_D07D8::SetRange(u32 a1, u32 a2) {
+    s32 i = this->count;
+    while (i-- > 0) {
+        Deque170_D07D8 *deq = &this->deq;
+        if (((s32 (*)(void *, u32, u32)) func_0004F5D4)(&deq->chunks[i >> 3][i & 7], a1, a2) != 0) {
+            break;
+        }
+    }
+    this->flags188 |= 0x8001;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C098);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+static inline SpanIt_D0888_150 erase_D0888_150(SpanList_D0888_150 *lst, SpanIt_D0888_150 it) {
+    SpanIt_D0888_150 ret;
+    ((void (*)(SpanIt_D0888_150 *, SpanList_D0888_150 *, SpanIt_D0888_150 *))func_0004D058)(&ret, lst, &it);
+    return ret;
+}
+static inline SpanIt_D0888_150 insert_D0888_150(SpanList_D0888_150 *lst, SpanIt_D0888_150 it, Span_76C80_150 * const &val) {
+    SpanIt_D0888_150 ret;
+    ((void (*)(SpanIt_D0888_150 *, SpanList_D0888_150 *, SpanIt_D0888_150 *, Span_76C80_150 **))func_0004D140)(&ret, lst, &it, (Span_76C80_150 **)&val);
+    return ret;
+}
+struct Txt_D0888_150 : PhText150_D07D8 { s32 Method(u32 id, u32 start, u32 len); };
+s32 Txt_D0888_150::Method(u32 id, u32 start, u32 len) {
+    SemaLock_D0888_150 lock(&this->sema190);
+    u32 end = start + len;
+    if (start >= this->strLen) {
+        return 0;
+    }
+    if (end > this->strLen) {
+        end = this->strLen;
+    }
+    SpanIt_D0888_150 it = this->list17C.begin();
+    while (it != this->list17C.end()) {
+        Span_76C80_150 *sp = *it;
+        if (sp->id == id) {
+            if (end >= sp->start && start <= sp->end) {
+                if (sp->start < start) {
+                    start = sp->start;
+                }
+                if (end < sp->end) {
+                    end = sp->end;
+                }
+                sce_paf_private_free(sp);
+                it = erase_D0888_150(&this->list17C, it);
+                continue;
+            }
+            if ((*it)->start < end) {
+                break;
+            }
+        }
+        it++;
+    }
+    Span_76C80_150 *ns = (Span_76C80_150 *)sce_paf_private_malloc(0xC);
+    if (ns == 0) {
+        return 0;
+    }
+    ns->id = id;
+    ns->start = start;
+    ns->end = end;
+    if (it == this->list17C.end()) {
+        ((void (*)(SpanList_D0888_150 *, Span_76C80_150 **)) func_0004D0C0)(&this->list17C, &ns);
+    } else {
+        insert_D0888_150(&this->list17C, it, ns);
+    }
+    this->SetRange(start, end);
+    return 1;
+}
+struct Txt_D0A50_150 : PhText150_D07D8 { s32 Method(u32 id, u32 start, u32 len); };
+s32 Txt_D0A50_150::Method(u32 id, u32 start, u32 len) {
+    SemaLock_D0888_150 lock(&this->sema190);
+    u32 end = start + len;
+    if (start >= this->strLen) {
+        return 0;
+    }
+    if (end > this->strLen) {
+        end = this->strLen;
+    }
+    SpanIt_D0888_150 it = this->list17C.begin();
+    while (it != this->list17C.end()) {
+        Span_76C80_150 *sp = *it;
+        if (sp->id == id) {
+            if (sp->start < end && start < sp->end) {
+                if (sp->start >= start) {
+                    if (end < sp->end) {
+                        sp->start = end;
+                    } else {
+                        sce_paf_private_free(sp);
+                        it = erase_D0888_150(&this->list17C, it);
+                        continue;
+                    }
+                } else {
+                    if (end < sp->end) {
+                        Span_76C80_150 *ns = (Span_76C80_150 *)sce_paf_private_malloc(0xC);
+                        if (ns == 0) {
+                            return 0;
+                        }
+                        ns->end = start;
+                        ns->id = id;
+                        ns->start = (*it)->start;
+                        (*it)->start = end;
+                        it = insert_D0888_150(&this->list17C, it, ns);
+                    } else {
+                        sp->end = start;
+                    }
+                }
+            }
+        }
+        it++;
+    }
+    this->SetRange(start, end);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C148);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C310);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9324,7 +9700,33 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C4D8);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Txt_D0CD4_150 {
+    u8 pad0[0x78];
+    float f78;
+    u8 pad7C[0x124 - 0x7C];
+    float f124;
+    u8 pad128[0x150 - 0x128];
+    float f150;
+    float f154;
+    float f158;
+    void Method();
+};
+void Txt_D0CD4_150::Method() {
+    float fl = sce_paf_private_floorf(this->f150);
+    float fr = this->f150 - fl;
+    float w = this->f158;
+    float t = w * fr;
+    if (0.0f < w) {
+        float k = this->f78;
+        this->f154 = (this->f124 + k + t) / (w + k);
+    } else {
+        this->f154 = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C594);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C5FC);
 #endif
@@ -9352,9 +9754,28 @@ void func_0004C7A0(struct Unk_func_0004C7A0_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PafDequeElem_150 {
+    u8 pad[0x50];
+    ~PafDequeElem_150() { ((void (*)(void *)) func_0004EC48)(this); }
+} __attribute__((aligned(16)));
+struct PafDeque_150 {
+    u32 count;
+    u32 numBlocks;
+    PafDequeElem_150 **blocks;
+    ~PafDeque_150();
+};
+PafDeque_150::~PafDeque_150() {
+    for (u32 i = 0; i < numBlocks; i++) {
+        delete[] blocks[i];
+    }
+    delete[] blocks;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C7B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C884);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C958);
 #endif
