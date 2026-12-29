@@ -7616,7 +7616,7 @@ s32 func_000057C0(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_000057C0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_00005828(u32 size) {
     s32 leaves;
     s32 i;
@@ -7640,7 +7640,7 @@ s32 func_00005828(u32 size) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005828);
 #endif
 
