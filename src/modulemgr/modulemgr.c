@@ -59,7 +59,7 @@ s32 module_bootstart(SceSize argSize, void *argp) {
     modMgrCB.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
     if (modMgrCB.semaId < 0) {
         Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
-        Kprintf(D_00006D34, D_00006D64, "ModuleMgrInit", 0xC8);
+        Kprintf(D_00006D34, D_00006D64, "ModuleMgrInit", FW_VERSION < 152 ? 0xC8 : 0x12F);
         sceKernelAssert(0, 0);
     }
     evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
