@@ -2300,13 +2300,20 @@ extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
     out->w18 = 0;
     if (b.w20 == 1) out->w18 = b.w20;
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
     DevInfoA a;
     DevInfoB b;
     d->vt->f0AC(d);
+#if FW_VERSION >= 150
+    ((void (*)(DevInfoDev *, DevInfoA *))((s32 *)d->vt)[0xFC / 4])(d, &a);
+    ((void (*)(DevInfoDev *, DevInfoB *))((s32 *)d->vt)[0xF4 / 4])(d, &b);
+#else
     d->vt->f0F8(d, &a);
     d->vt->f0F0(d, &b);
+#endif
     d->vt->f0B0(d);
     out->w0 = a.w8;
     out->w4 = a.wC;
@@ -2324,10 +2331,6 @@ extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
     out->w18 = 0;
     if (b.w20 == 1) out->w18 = b.w20;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AAC8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
