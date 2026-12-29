@@ -1541,7 +1541,40 @@ void func_00000D8C(s32 arg) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000D8C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000E3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    if (((s32 (*)(UpdApp *)) func_00004010)(func_00005364()) != 2) {
+        func_000019CC(D_0000756C, 0, 1);
+        return;
+    }
+    paf::View *v = paf::View::Find(D_00005C70);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(const char *, void (*)(s32), s32)) iface[3])((const char *) &D_00005BB0, func_00000D8C, 0);
+        }
+        return;
+    }
+    paf::Module m(D_00005398, 0, 0);
+    UpdPluginIface *iface = (UpdPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_00005C70);
+    param.module.Assign(D_000053C8);
+    param.unk18 = iface->unk0;
+    param.unk1C = iface->unk4;
+    param.unk24 = iface->unkC;
+    param.rco.Assign(D_000076B8);
+    {
+        UpdStrLocal key(D_000076E0);
+        param.map[key.str] = VMapVal(0, 3);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00001C64);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 #endif
 
@@ -1608,8 +1641,78 @@ void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000C3C);
+#if FW_VERSION == 102
+void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::View *v = paf::View::Find(D_00005758);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(const char *, s32, s32)) iface[3])(D_000076AC, 0, 0);
+        }
+        return;
+    }
+    paf::Module m(D_00005398, 0, 0);
+    UpdPluginIface *iface = (UpdPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_00005758);
+    param.module.Assign(D_000053C8);
+    *(UpdPluginIface *) &param.unk18 = *iface;
+    param.rco.Assign(D_000076B8);
+    {
+        UpdStrLocal key(D_000076E0);
+        param.map[key.str] = VMapVal(0, 3);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00001810);
+}
+#elif FW_VERSION == 103
+void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    UpdApp *app = func_00005364();
+    if (((s32 (*)(UpdApp *)) func_00004010)(app) != 2) {
+        func_000019CC(D_0000756C, 0, 1);
+        return;
+    }
+    paf::View *v = paf::View::Find(D_00005758);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            vsh::Infobar_Close(false);
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot((const char *) &D_00005224));
+            ((void (*)(const char *, s32, s32)) iface[3])((const char *) &D_00005A84, 0, 0);
+        }
+        paf::View *sys = paf::View::Find(D_000073F8);
+        if (sys != 0) {
+            void **siface = (void **) sys->GetInterface(1);
+            if (siface != 0) {
+                ((void (*)(s32, float)) siface[13])(0, 100.0f);
+            }
+        }
+        return;
+    }
+    paf::Module m(D_00005398, 0, 0);
+    UpdPluginIface *iface = (UpdPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_00005758);
+    param.module.Assign(D_000053C8);
+    param.unk18 = iface->unk0;
+    param.unk1C = iface->unk4;
+    param.unk24 = iface->unkC;
+    param.rco.Assign(D_000076B8);
+    {
+        UpdStrLocal key(D_000076E0);
+        param.map[key.str] = VMapVal(0, 3);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00001B28);
+}
 #endif
 
 #if FW_VERSION >= 282

@@ -714,6 +714,7 @@ extern s32 D_00005ACC;
 #if FW_VERSION < 201
 extern UpdApp *D_00005AD0;
 #endif
+extern const char D_00005758[];
 extern const char D_000058D8[];
 extern const char D_0000598C[];
 extern const char D_000059EC[];
@@ -727,6 +728,7 @@ extern const char D_00005C14[];
 extern const char D_00005C18[];
 extern M2C_UNK D_00005C24;
 extern M2C_UNK D_00005C30;
+extern const char D_00005C70[];
 extern const char D_00005D38[];
 extern s32 D_00005DA8;
 #ifdef __cplusplus
@@ -969,6 +971,9 @@ void func_0000226C(void);
 void func_00000694(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000071C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000748(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000E3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00001810(paf::View *arg0);
+void func_00001B28(paf::View *arg0);
 s32 func_00002288(void);
 s32 func_000022E8(void);
 s32 func_00002378(void);

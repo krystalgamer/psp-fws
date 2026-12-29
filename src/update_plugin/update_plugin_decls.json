@@ -254,7 +254,10 @@
     "func_0000277C": "s32 func_0000277C(void);",
     "func_00002808": "s32 func_00002808(void);",
     "sceIoChstat": "s32 sceIoChstat(const char *file, void *stat, s32 bits);",
-    "sceRtcGetCurrentClockLocalTime": "s32 sceRtcGetCurrentClockLocalTime(void *time);"
+    "sceRtcGetCurrentClockLocalTime": "s32 sceRtcGetCurrentClockLocalTime(void *time);",
+    "func_00000E3C": "void func_00000E3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
+    "func_00001810": "void func_00001810(paf::View *arg0);",
+    "func_00001B28": "void func_00001B28(paf::View *arg0);"
   },
   "types": {
     "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Cancel();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int Infobar_Close();\n    int ShowButtonNavigation_Back(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#if FW_VERSION < 260\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    const wchar_t *GetString_Enter(Locale locale);\n    const wchar_t *GetString_Back(Locale locale);\n    int ShowButtonNavigation_Enter(bool);\n    VWStr SetButtonNavigationString_Back(wchar_t const*);\n    VWStr SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#else\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif\n#endif",
@@ -465,6 +468,8 @@
     "func_00002614": "extern s32 func_00002614;",
     "func_0000269C": "extern s32 func_0000269C;",
     "D_00005AA4": "extern const char D_00005AA4[];",
-    "D_00005BD0": "extern const char D_00005BD0[];"
+    "D_00005BD0": "extern const char D_00005BD0[];",
+    "D_00005758": "extern const char D_00005758[];",
+    "D_00005C70": "extern const char D_00005C70[];"
   }
 }
