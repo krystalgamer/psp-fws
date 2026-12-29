@@ -2741,14 +2741,14 @@ void InputDevice_PspPad_Unlock(void);
 extern "C" void func_00005EC0(s32 result) {
     if (result == 0) {
         sce_paf_private_snprintf(D_000115D8, 0x80, D_00011510);
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
         }
         func_00006BA0(4);
     } else {
         func_000081A4(&D_0001157C);
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(1, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(1, D_00012A74);
         }
     }
 }
@@ -2772,8 +2772,8 @@ extern "C" void func_0000643C(s32 a0, s32 a1) {
     func_00006768();
     D_0001157C.unk8->PlaySound("snd_cancel");
     func_000081A4(&D_0001157C);
-    if (D_00011D90 != 0) {
-        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
     }
 }
 
@@ -2827,8 +2827,8 @@ extern "C" void func_000064AC(paf::PhWidget *w) {
     case 0:
     default:
         sce_paf_private_snprintf(D_000115D8, 0x80, D_00011510);
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
         }
         func_00006BA0(4);
         return;
@@ -2845,8 +2845,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005FB0);
 extern "C" void func_000060B4(s32 a0, s32 a1) {
     func_00006768();
     func_000081A4(&D_0001157C);
-    if (D_00011D90 != 0) {
-        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
     }
 }
 
@@ -2862,16 +2862,16 @@ void func_00006BA0(s32 flag);
 
 extern "C" void func_00006310(s32 result) {
     if (result == 0) {
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
         }
         func_00006BA0(5);
     } else {
         paf::View *v = D_0001157C.view;
         func_00007500(&D_0001157C);
         paf::View::Unload(v, 0);
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(1, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(1, D_00012A74);
         }
     }
 }
@@ -2906,8 +2906,8 @@ extern "C" void func_000064FC(s32 a0, s32 a1) {
     paf::View *v = D_0001157C.view;
     func_00007500(&D_0001157C);
     paf::View::Unload(v, 0);
-    if (D_00011D90 != 0) {
-        ((void (*)(s32, s32))D_00011D90)(a1, D_00011D94);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
     }
 }
 #endif
@@ -2967,8 +2967,8 @@ extern "C" void func_00006568(paf::PhWidget *w) {
     case 0:
     default:
         sce_paf_private_snprintf(D_000115D8, 0x80, "wlan:");
-        if (D_00011D90 != 0) {
-            ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
         }
         func_00006BA0(5);
         return;

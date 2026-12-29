@@ -462,8 +462,8 @@ void func_000005E4(void) {
 #if FW_VERSION == 102
 void func_00000618(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_snprintf(D_000115D8, 0x80, (const char*) (s32 *) arg0);
-    D_00011D90 = arg1;
-    D_00011D94 = arg2;
+    D_00012A70 = arg1;
+    D_00012A74 = arg2;
     func_000075F4(&D_0001157C);
 }
 
@@ -471,8 +471,8 @@ void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sce_paf_private_snprintf(D_000115D8, 0x80, "usb:");
     D_00011D78 = arg0;
     D_00011D7C = arg1;
-    D_00011D90 = arg2;
-    D_00011D94 = arg3;
+    D_00012A70 = arg2;
+    D_00012A74 = arg3;
     func_000075F4(&D_0001157C);
 }
 #endif
@@ -480,11 +480,11 @@ void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 103
 extern "C" void func_00000678(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_snprintf(D_000115D8, 0x80, (const char *) arg0);
-    D_00011D90 = arg1;
-    D_00011D94 = arg2;
+    D_00012A70 = arg1;
+    D_00012A74 = arg2;
     func_00006BA0(3);
-    if (D_00011D90 != 0) {
-        ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
     }
 }
 
@@ -492,8 +492,8 @@ void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sce_paf_private_snprintf(D_000115D8, 0x80, "usb:");
     D_00011D78 = arg0;
     D_00011D7C = arg1;
-    D_00011D90 = arg2;
-    D_00011D94 = arg3;
+    D_00012A70 = arg2;
+    D_00012A74 = arg3;
     func_000075F4(&D_0001157C);
 }
 #endif
@@ -505,8 +505,8 @@ extern "C" void func_00000700(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
     D_00011D7C = arg1;
     D_00011660 = arg2;
     D_00011664_v100 = arg3;
-    D_00011D90 = arg4;
-    D_00011D94 = arg5;
+    D_00012A70 = arg4;
+    D_00012A74 = arg5;
     func_000075F4(&D_0001157C);
 }
 #endif
