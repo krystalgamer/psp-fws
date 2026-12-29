@@ -4346,7 +4346,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FFF8);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000167A4);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000101D4);
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ED28);
 
 void func_00010328(s32 arg0) {
     s32 var_a1;
