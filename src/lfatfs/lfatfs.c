@@ -10391,7 +10391,7 @@ s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
             if ((st & 0x60) != 0x60) {
                 Kprintf("lflash.c:%s:PS for pbn(%d,0x%x, %02X %02X %02X %02X is not OK\n",
                         "SegmentCreateLpt", pbn, pbn, extra[2], extra[3], extra[4], extra[5]);
-                Kprintf(D_0000D874, D_0000C56C, "SegmentCreateLpt", 0x73B);
+                Kprintf(D_0000D874, D_0000C56C, "SegmentCreateLpt", FW_VERSION < 150 ? 0x73B : 0x86A);
                 sceKernelAssert(0, 0);
                 continue;
             }
@@ -10423,11 +10423,11 @@ s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
                 }
             } else if ((extra[10] & 0x10) != 0) {
                 Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: X=0x%x\n",
-                        "SegmentCreateLpt", 0x764, pbn);
+                        "SegmentCreateLpt", FW_VERSION < 150 ? 0x764 : 0x893, pbn);
                 EraseAndFreeBlock(dev, seg, pbn);
             } else {
                 Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: pbn_d=0x%x\n",
-                        "SegmentCreateLpt", 0x768, prevPbn);
+                        "SegmentCreateLpt", FW_VERSION < 150 ? 0x768 : 0x897, prevPbn);
                 EraseAndFreeBlock(dev, seg, prevPbn);
                 SegmentSetLPEntry(seg, lbn, pbn);
             }
