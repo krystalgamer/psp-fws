@@ -47,7 +47,24 @@ void func_0000052C(const char *close, const char *open) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000005D8);
+extern "C" void **D_00006C9C;
+void func_000005D8(void) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    if (D_00007004 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0000E028);
+    }
+    vsh::Infobar_Close(false);
+    if (__builtin_expect(D_00006C9C != 0, 1)) {
+        ((void (*)(s32, float)) D_00006C9C[13])(1, 0.0f);
+    }
+    if (D_00006F40 == 1) {
+        vsh::BusyIcon_Dec();
+    }
+    Job_Start(0, (void *) func_00001700, 0, -1, -1, (void *) func_00001720);
+    D_0000E900->PageCloseAll();
+}
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_b", D_0000E028);
 
@@ -91,7 +108,20 @@ s32 func_00005874(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00005874);
+void func_00005874(void) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    if (D_00006C04 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0000E028);
+    }
+    vsh::Infobar_Close(false);
+    if (D_00006B40 == 1) {
+        vsh::BusyIcon_Dec();
+    }
+    Job_Start(0, (void *) func_000015E8, 0, -1, -1, (void *) func_00001608);
+    D_0000E900->PageCloseAll();
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1020,19 +1050,32 @@ void func_0000181C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000018EC);
+extern "C" void func_000018EC(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    paf::PhWidget *target = D_0000E900->FindWidget(D_0000E2AC);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000E20, target);
+    D_0000E900->FindWidget(D_0000E2C0)->vfunc6C(0xF, 0x20);
+    w->SetCallBack(0x10001, func_000011AC, 0);
+}
 #endif
 
 #if FW_VERSION == 100
-void func_00001824(paf::PhHandler *arg0) {
+void func_00001824(paf::PhWidget *w) {
     vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
     vsh::ShowButtonNavigation_Enter((bool) 1);
-    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000023B0), (void*) (0));
+    w->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000023B0), (void*) (0));
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001824);
+void func_00001824(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    paf::PhWidget *target = D_0000E900->FindWidget(D_0000E2AC);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000DD4, target);
+    w->SetCallBack(0x10001, func_000023B0, 0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1152,7 +1195,23 @@ void func_00001A28(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001A28);
+extern "C" const char D_0000648C[];
+extern "C" s32 D_00006B38;
+extern "C" s32 D_00006B3C;
+extern "C" void func_00001430(void);
+extern "C" void func_00000AB0_v102(void);
+void func_00001A28(paf::PhWidget *w) {
+    void *bar = D_0000E900->FindWidget(D_0000648C);
+
+    func_00002CC4(&D_00006CEC);
+    func_00002CC4(&D_00006CFC);
+    Job_Start(0, (void *) func_000013E4, w, -1, -1, (void *) func_00001430);
+    D_00006B3C = 0;
+    D_00006B38 = 0;
+    vsh::BusyIcon_Inc();
+    w->SetInterval(3, 7000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000AB0_v102, bar);
+    w->SetCallBack(0x10001, func_00001260, 0);
+}
 #endif
 
 #if FW_VERSION < 201

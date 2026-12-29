@@ -1000,7 +1000,7 @@ s32 func_000004B0(s32);
 void func_000004BC(void);
 void func_0000052C(const char *close, const char *open);
 M2C_UNK func_00000588(...);
-s32 func_000005D8(void);
+void func_000005D8(void);
 void func_00000680(void);
 void func_0000082C(s32 arg0);
 void func_00000854(void);
@@ -1053,7 +1053,7 @@ s32 func_00001700(void);
 void func_00001720(void);
 void func_00001814(void);
 void func_0000181C(void);
-void func_00001824(paf::PhHandler *arg0);
+void func_00001824(paf::PhWidget *arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, NcpEvent *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1228,7 +1228,11 @@ s32 func_0000544C(void);
 void func_000054E4(void);
 M2C_UNK func_00005568(...);
 s32 func_00005748(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00005874(void);
+#else
 s32 func_00005874(void);
+#endif
 void func_00005930(void);
 M2C_UNK func_0000594C(...);
 void func_00006060(void);
