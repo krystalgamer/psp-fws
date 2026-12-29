@@ -620,8 +620,9 @@ def main():
         print(f"note: {', '.join(called)}: no prototype before {name} in the real file (implicit int f(), as in "
               f"the build); add one to the decls if the original was compiled with it")
     # drop the decls' own prototype/vars that the hand decls redefine
+    import cc_of
     hdr = mod.header()
-    if "/* lang: c++ */" not in Path(mod.file_of(name)).read_text():
+    if not cc_of.is_cxx(Path(mod.file_of(name)).read_text(), mod.ver):
         hdr = hdr.replace("/* lang: c++ */\n", "")  # a C file of a module with C++ units compiles as C
     # only file-scope lines count (struct members and statements inside bodies don't)
     top = "\n".join(top_level_lines(extra))
@@ -717,7 +718,7 @@ def main():
         if dang_own and before.endswith(dang_own):
             before = before[:-len(dang_own)]
         text = (f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n#define PERMUTER 1\n#define INCLUDE_ASM(F, N)\n"
-                f"#define INCLUDE_RODATA(F, N)\n" + ("/* lang: c++ */\n" if "/* lang: c++ */" in src else "")
+                f"#define INCLUDE_RODATA(F, N)\n" + ("/* lang: c++ */\n" if cc_of.is_cxx(src, mod.ver) else "")
                 + before + "\n" + extra + "\n" + body)
         print(f"--infile: {Path(mod.file_of(name)).name} up to {name} as the context")
     srcfile = mod.file_of(name)
