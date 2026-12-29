@@ -1132,7 +1132,7 @@ struct Root92F0 {
 extern M2C_UNK D_000222F4;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     vsh::BusyIcon_Dec();
     if (self == 0) {
@@ -1163,7 +1163,11 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
         *(u16 **) &s = (u16 *) &PRX_ZERO;
         *((s32 *) &s + 1) = 0;
         s.Assign(msg);
+#if FW_VERSION >= 102
+        func_0000D7B0(dlg, parent, (s32) &s, 2, (s32) func_00009438, 5, 0, (s32) self);
+#else
         func_0000D7B0(dlg, parent, (s32) &s, 2, (s32) func_00009438, 2, 0, (s32) self);
+#endif
     } else {
         func_00010104(1, 0);
         func_0000B22C(self->f14, 0x80101013, (s32) func_00008494);
@@ -1171,7 +1175,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
 #endif
 
