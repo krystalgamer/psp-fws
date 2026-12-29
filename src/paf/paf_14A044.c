@@ -242,7 +242,7 @@ extern "C" M2C_UNK sce_paf_private_calloc(s32 nmemb, s32 size) {
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_calloc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sce_paf_private_free(void *ptr) {
     Heap_Free((s32) D_001ABCF8, 0, (s32) ptr);
 }
@@ -402,7 +402,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4DD8);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B428);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void sce_paf_private_free2(void *ptr) {
     Heap_Free((s32) D_001ABCFC, 0, (s32) ptr);
 }

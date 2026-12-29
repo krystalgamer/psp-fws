@@ -1666,16 +1666,12 @@ extern const u32 k_vthdr_3B43C[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1EB0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 201
 Class_000FF78C::Class_000FF78C(int a) : rot(a % 4) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BD70);
-#endif
-
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BDC8);
 #endif
 

@@ -14,9 +14,11 @@
 #define PAF_0FEF54_OWN 1
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_001024B4(void *, void *);
 extern "C" s32 func_00102510(void *, void *);
+#endif
+#if FW_VERSION == 100
 extern "C" float func_00100D54(char *);
 #endif
 
@@ -380,7 +382,7 @@ s32 func_000FF924(struct Unk_func_000FF924_0 *arg0, s32 arg1) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000FF94C(struct PafMiconPlayer *arg0, s32 *arg1) {
     s32 temp_s1;
     void *temp_v0;
@@ -399,13 +401,13 @@ extern "C" s32 func_000FF94C(struct PafMiconPlayer *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF94C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000FF9BC(u8 *p, s32 a) { ((s32 (*)(s32, s32))func_001024B4)(a, *(s32 *) (p + 0x48)); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9BC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000FF9E4(struct PafMiconPlayer *arg0, s32 *arg1) {
     s32 temp_s1;
     void *temp_v0;
@@ -424,7 +426,7 @@ extern "C" s32 func_000FF9E4(struct PafMiconPlayer *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000FFA54(u8 *p, s32 a) { ((s32 (*)(s32, s32))func_00102510)(a, *(s32 *) (p + 0x4C)); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA54);

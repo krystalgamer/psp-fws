@@ -1271,7 +1271,7 @@ extern const char D_000D1268[];
 namespace paf {
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 inline Framework::Map00::Map00() {
     Alloc1 a;
     ((void (*)(void *, const void *))func_0000221C)(this, &a);
@@ -1321,7 +1321,7 @@ Framework::Framework(const InitParam &param)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000055C);
 #endif
 
@@ -1329,7 +1329,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000055C);
 INCLUDE_ASM("nonmatchings/pafmini", func_00000970);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
 #endif
 
