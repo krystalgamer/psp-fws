@@ -1564,7 +1564,14 @@ void func_00008BC4(void)
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006808);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006890);
+extern "C" void func_00006890(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        vsh::ShowButtonNavigation_Back(false);
+        D_00014F74->ShowFade(0.0f, true, 0);
+        D_00014F64->ShowFade(0.0f, true, 0);
+        D_00014F6C->ShowFade(0.0f, true, 0);
+    }
+}
 
 Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 {

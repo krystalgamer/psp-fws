@@ -937,7 +937,7 @@ s32 func_0000CB08(void)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_0000CBBC(void)
 {
     s32 type;
@@ -946,15 +946,15 @@ s32 func_0000CBBC(void)
     if (ret == 0) {
         ret = 1;
         if (type != 0x11) {
+#if FW_VERSION < 151
             ret = (type == 0x41) << 1;
+#else
+            ret = (type == 0x41) ? 2 : 0;
+#endif
         }
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CBBC);
 #endif
 
 #if FW_VERSION < 201
@@ -1208,21 +1208,21 @@ void func_00009974(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00009458(void) {
     s32 temp_s0;
 
     paf::Sleep(0x1F4);
     {
+#if FW_VERSION < 103
         vsh::PowerLock sp0;
+#else
+        vsh::PowerLock sp0(0);
+#endif
         temp_s0 = func_00000770();
     }
     return temp_s0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009458);
 #endif
 
 #if FW_VERSION == 100
@@ -1550,7 +1550,34 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A9D4);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000AB24);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000AD14);
+extern "C" {
+#if FW_VERSION == 151
+extern s32 D_000165D4;
+#define SC_AD14_STATE D_000165D4
+#elif FW_VERSION == 152
+extern s32 D_00016614;
+#define SC_AD14_STATE D_00016614
+#else
+extern s32 D_00016644;
+#define SC_AD14_STATE D_00016644
+#endif
+extern paf::SurfaceRCPtr<paf::Surface> D_00016650;
+}
+
+extern "C" void func_0000AD14(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    if (a0 == 0) {
+        if (err != 0) {
+            SC_AD14_STATE = 0;
+            D_00016650 = (paf::Surface *) 0;
+        } else {
+            SC_AD14_STATE = -1;
+        }
+    }
+    w->SetTimeout(2, 400.0f, func_0000A3F8, 0);
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+}
+#undef SC_AD14_STATE
 #endif
 
 #if FW_VERSION < 150
@@ -1762,7 +1789,11 @@ void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B440);
+extern "C" void func_0000A4EC(paf::PhXmList *list, s32 arg, s32 idx);
+
+extern "C" void func_0000B440(paf::PhWidget *w, paf::PhEvent *e, s32 arg) {
+    func_0000A4EC(paf::WidgetCast<paf::PhXmList>(w), arg, e->unkC);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1983,7 +2014,19 @@ void func_00012A08(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C170);
+extern "C" s32 D_0001665C;
+
+extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_00011980);
+        D_0001665C = 1 - D_0001665C;
+        if (D_0001665C != 0) {
+            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->PauseTimerAll();
+        } else {
+            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->StartTimerAll();
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
