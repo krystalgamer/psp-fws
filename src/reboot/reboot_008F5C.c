@@ -4695,7 +4695,7 @@ s32 func_00010EC8(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010F48);
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAC4);
 #endif
 
 #if FW_VERSION >= 150
