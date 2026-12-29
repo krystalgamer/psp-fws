@@ -338,7 +338,7 @@ struct Dim_13C80;
 #endif
 class Class_000D1EB0 : public Class_000FF5D8 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_000D1EB0(const Dim_13C80 &size, long n);
     s32 w;
     s32 h;

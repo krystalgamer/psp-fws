@@ -2193,7 +2193,82 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F7408);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::DeleteItem_timer(int idx) {
+    deletingIdx = -2;
+    if (idx < 0 || idx >= unk330) {
+        return;
+    }
+    {
+        PafListIter<int> dit;
+        dit.node = delItems->next;
+        for (int i = 0; i < delItemsCount; i++, dit++) {
+        }
+    }
+    if (idx < unk33C - focusIndex) {
+        unk33C--;
+        unk330--;
+        func_000F9F74(this, 200.0f);
+    } else if (idx > unk33C + (itemCount - focusIndex) - 1) {
+        unk330--;
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        PafListAdvance(itemIt.node, ItemIndex(idx));
+        scePaf_F577BC82((s32) itemIt.node->value);
+        if (idx < unk33C) {
+            MoveItemToFront(ItemIndex(idx));
+            unk33C--;
+            unk330--;
+            func_000F9F74(this, 200.0f);
+            if (unk33C - focusIndex >= 0) {
+                func_000FBE1C(this, 0x80004, unk33C - focusIndex, 0);
+            }
+        } else if (idx == unk33C) {
+            paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+            int cur;
+            ev.unk10 = cur = unk33C;
+            if (idx == unk330 - 1) {
+                MoveItemToFront(ItemIndex(idx));
+                unk330--;
+                unk33C--;
+                func_000F9F74(this, 200.0f);
+                cur = unk33C;
+                if (cur - focusIndex >= 0) {
+                    func_000FBE1C(this, 0x80004, cur - focusIndex, 0);
+                    cur = unk33C;
+                }
+            } else {
+                MoveItemToBack(ItemIndex(idx));
+                unk330--;
+                func_000F9F74(this, 200.0f);
+                cur = unk33C;
+                int lastVis = cur + (itemCount - focusIndex) - 1;
+                if (lastVis < unk330) {
+                    func_000FBE1C(this, 0x80004, lastVis, 0);
+                    cur = unk33C;
+                }
+            }
+            ev.unkC = cur;
+            DoCallBack(0x80003, &ev);
+        } else {
+            MoveItemToBack(ItemIndex(idx));
+            unk330--;
+            func_000F9F74(this, 200.0f);
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis < unk330) {
+                func_000FBE1C(this, 0x80004, lastVis, 0);
+            }
+        }
+    }
+    if (unk330 == 0) {
+        focusIndex = 0;
+        unk33C = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16DeleteItem_timerEi);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Node_FI_150 { Node_FI_150 *prev; Node_FI_150 *next; void *val; };
@@ -2236,7 +2311,175 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10InsertItemEif);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct DelList_InsertItem_150 {
+    PafListNode<int> *head;
+    s32 count;
+    inline PafListIter<int> begin() {
+        PafListIter<int> it;
+        it.node = head->next;
+        return it;
+    }
+    inline s32 size() const { return count; }
+};
+
+static inline void setPosNow_XI_150(paf::PhWidget *w, const vec4 &p) {
+    w->SetPos_ontimer(p, 0);
+    w->KillTimerCB(0x1000001);
+}
+
+#define FINISH_INSERTED_ITEM_150(itemIt, idx, pos) do { \
+    scePaf_F577BC82((s32) (itemIt).node->value); \
+    func_000FBE1C(this, 0x80004, (idx), 0); \
+    (itemIt).node->value->FocusOut(0.0f, 0.0f); \
+    (itemIt).node->value->IconSize(vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f); \
+    setPosNow_XI_150((itemIt).node->value, (pos)); \
+    ((s32 (*)(void *, s32, s32, const vec4 &))(*(void ***)(itemIt).node->value)[0x84 / 4])((itemIt).node->value, 0xA, 0x13, vec4(1.0f, 1.0f, 1.0f, 0.0f)); \
+} while (0)
+
+void paf::PhXmList::InsertItem(int idx) {
+    if (idx < 0 || idx > unk330) {
+        return;
+    }
+    if (idx == 0 && unk330 == 0) {
+        paf::PhWidget *w354 = itemContainer;
+        vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+        setPosNow_XI_150(w354, zero);
+        focusIndex = 0;
+        unk330++;
+        unk33C = 0;
+        PafListIter<paf::PhXmItem *> itemIt;
+        itemIt.node = items->next;
+        FINISH_INSERTED_ITEM_150(itemIt, 0, zero);
+    } else {
+        PafListIter<paf::PhXmItem *> itemIt;
+        if (idx <= unk33C) {
+            if (focusIndex >= unk344 && idx <= unk33C - focusIndex) {
+                unk33C++;
+                unk330++;
+            } else {
+                int lastVis;
+                if (focusIndex < unk344 && (lastVis = unk33C + (itemCount - focusIndex) - 1) - unk33C > unk348) {
+                    if (lastVis < unk330) {
+                        func_000FBE1C(this, 0x80005, lastVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    MoveItem(itemCount - 1, slot);
+                    focusIndex++;
+                    unk33C++;
+                    unk330++;
+                    vec4 pos;
+                    float y = -((float) idx * unk340);
+                    pos.x = 0.0f;
+                    pos.z = 0.0f;
+                    pos.w = 1.0f;
+                    pos.y = y;
+                    if (idx < unk33C) {
+                        pos.y = y + (unk34C + labelOffset);
+                    }
+                    pos.y += (float) unk33C * unk340 - itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+                    itemIt.node = items->next;
+                    PafListAdvance(itemIt.node, ItemIndex(idx));
+                    FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+                } else {
+                    int firstVis = unk33C - focusIndex;
+                    if (firstVis >= 0) {
+                        func_000FBE1C(this, 0x80005, firstVis, 0);
+                    }
+                    int slot = ItemIndex(idx);
+                    MoveItem(0, slot);
+                    unk33C++;
+                    unk330++;
+                    vec4 pos;
+                    float y = -((float) idx * unk340);
+                    pos.x = 0.0f;
+                    pos.z = 0.0f;
+                    pos.w = 1.0f;
+                    pos.y = y;
+                    if (idx < unk33C) {
+                        pos.y = y + (unk34C + labelOffset);
+                    }
+                    pos.y += (float) unk33C * unk340 - itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
+                    itemIt.node = items->next;
+                    PafListAdvance(itemIt.node, ItemIndex(idx));
+                    FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+                }
+            }
+        } else {
+            if (focusIndex < itemCount - unk348 - 1 && idx > unk33C + (itemCount - focusIndex) - 1) {
+                unk330++;
+                return;
+            }
+            int lastVis = unk33C + (itemCount - focusIndex) - 1;
+            if (lastVis - unk33C < unk348) {
+                int firstVis = unk33C - focusIndex;
+                if (firstVis >= 0) {
+                    func_000FBE1C(this, 0x80005, firstVis, 0);
+                }
+                int slot;
+                if (idx == unk330) {
+                    slot = itemCount;
+                } else {
+                    slot = ItemIndex(idx);
+                }
+                MoveItem(0, slot);
+                focusIndex--;
+                unk330++;
+                vec4 pos;
+                float y = -((float) idx * unk340);
+                pos.x = 0.0f;
+                pos.z = 0.0f;
+                pos.w = 1.0f;
+                pos.y = y;
+                if (idx > unk33C) {
+                    pos.y = y - (unk350 + labelOffset);
+                }
+                if (idx == unk33C + 1) {
+                    pos.y -= *(float *) &unk3B0;
+                }
+                itemIt.node = items->next;
+                PafListAdvance(itemIt.node, ItemIndex(idx));
+                FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+            } else {
+                if (lastVis < unk330) {
+                    func_000FBE1C(this, 0x80005, lastVis, 0);
+                }
+                int slot = ItemIndex(idx);
+                MoveItem(itemCount - 1, slot);
+                unk330++;
+                vec4 pos;
+                float y = -((float) idx * unk340);
+                pos.x = 0.0f;
+                pos.z = 0.0f;
+                pos.w = 1.0f;
+                pos.y = y;
+                if (idx > unk33C) {
+                    pos.y = y - (unk350 + labelOffset);
+                }
+                if (idx == unk33C + 1) {
+                    pos.y -= *(float *) &unk3B0;
+                }
+                itemIt.node = items->next;
+                PafListAdvance(itemIt.node, ItemIndex(idx));
+                FINISH_INSERTED_ITEM_150(itemIt, idx, pos);
+            }
+        }
+    }
+
+    PafListIter<int> it = ((DelList_InsertItem_150 *) &delItems)->begin();
+    for (int i = 0; i < ((DelList_InsertItem_150 *) &delItems)->size(); i++) {
+        if (it.node->value >= idx) {
+            PafListIter<int> cur = it++;
+            cur.node->value++;
+        }
+    }
+    func_000F9F74(this, 200.0f);
+}
+
+#undef FINISH_INSERTED_ITEM_150
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10InsertItemEi);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

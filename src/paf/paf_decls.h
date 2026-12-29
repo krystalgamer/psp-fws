@@ -163,12 +163,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_001716C0 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct Dim_4426C;
 #endif
 class Class_001716C0 : public Class_00126EC8 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Class_001716C0(const Dim_4426C &size, long n);
     s32 w;
     s32 h;
@@ -1164,7 +1164,7 @@ public:
 }
 struct PafWStr;
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -1183,6 +1183,9 @@ public:
     s32 unk358;
     s32 unk35C;
     s32 unk360;
+#if FW_VERSION >= 150
+    s32 unk364_150;
+#endif
     u8 f364[0xC];
     u8 f370[0xC];
     datetime_t dt;
@@ -9744,7 +9747,7 @@ void func_0004EDC4(M2C_UNK **arg0);
 void func_0004EDD4(M2C_UNK **arg0);
 void func_0004EDE4(M2C_UNK **arg0);
 void func_0004EE0C(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0004EE30(void *arg0, u32 arg1);
 #endif
 s32 func_0004EFB8(void);
