@@ -694,12 +694,17 @@ extern s32 D_00005ACC;
 #if FW_VERSION < 201
 extern UpdApp *D_00005AD0;
 #endif
+extern const char D_000058D8[];
+extern const char D_0000598C[];
+extern M2C_UNK D_00005A84;
 extern M2C_UNK D_00005BB0;
 extern M2C_UNK D_00005C24;
+extern M2C_UNK D_00005C30;
 extern s32 D_00005DA8;
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
 extern s32 D_00006298;
+extern u8 D_00006368;
 extern s32 D_00006364;
 extern func_ptr D_00007280[];
 extern const char D_000073BC[];
@@ -793,7 +798,7 @@ extern s32 func_000011A8;
 extern s32 func_00001290;
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000016A4(s32 mode);
 #else
 extern M2C_UNK func_000016A4;
@@ -838,6 +843,8 @@ void func_0000086C(s32 arg0);
 #endif
 void func_000008A4(void);
 void func_000008C4(void);
+void func_00000958(void);
+void func_00000984(void);
 #if FW_VERSION == 100
 void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
@@ -855,7 +862,7 @@ void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001210(paf::PhWidget *w);
 #endif
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000142C(paf::PhProgress *bar, paf::PhWidget *text);
 #else
 s32 func_0000142C(s32, s32);
@@ -1022,6 +1029,7 @@ M2C_UNK sceIoClose(s32);
 s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoDopen(const char *path);
+s32 sceIoGetstat(const char *path, void *st);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceIoRename(const char *from, const char *to);
@@ -1043,6 +1051,7 @@ M2C_UNK sceUpdateDownloadAbort(...);
 s32 sceUpdateDownloadConnectServer(s32 *info, s32 *err);
 s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
+s32 sceUpdateDownloadInitEx(void (*alloc)(void), void (*free_fn)(void));
 s32 sceUpdateDownloadReadData(void *buf, s32 size, s32 *info);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
