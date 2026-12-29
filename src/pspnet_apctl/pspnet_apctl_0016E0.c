@@ -393,7 +393,67 @@ s32 func_0000251C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 func_00001440(SceNetApctlCtx *ctx, u32 *bits) {
+    s32 type;
+    s32 arg;
+    s32 n = 0;
+    s32 ret;
+
+    for (;;) {
+        ret = sceNetConfigGetIfEvent(ctx, &type, &arg);
+        if (ret == 0x80410184) {
+            ret = 0;
+            break;
+        }
+        if (ret < 0) {
+            break;
+        }
+        switch (type) {
+        case 4:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A06;
+            break;
+        case 5:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A07;
+            break;
+        case 6:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A08;
+            break;
+        case 7:
+            n++;
+            *bits |= 8;
+            ctx->error = 0x80410A0A;
+            ctx->linkUp = 1;
+            {
+                s32 st = ctx->state;
+                sceKernelWaitSema(ctx->sema, 1, NULL);
+                if (D_00008B98[0].func == NULL) {
+                    sceKernelSignalSema(ctx->sema, 1);
+                } else {
+                    D_00008B98[0].func(st, st, 7, 0, D_00008B98[0].arg);
+                    sceKernelSignalSema(ctx->sema, 1);
+                }
+            }
+            break;
+        case 8:
+            ctx->linkUp = 0;
+        default:
+            *bits &= ~0x20;
+            break;
+        }
+    }
+    if (n == 0) {
+        *bits &= ~0x20;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001440);
 #endif
 
@@ -962,7 +1022,87 @@ void func_00001E14(s32 arg0, s32 arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *a
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+static inline s32 apctlParseStaticIp(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
+    s32 ret;
+
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.ip, ip);
+    if (ret <= 0) {
+        return 0x80410A03;
+    }
+    ret = sceNetInetInetPton(2, ctx->conf.addr.s.netmask, mask);
+    if (ret <= 0) {
+        return 0x80410A03;
+    }
+    sceNetInetInetPton(2, ctx->conf.addr.s.route, route);
+    dns1->s_addr = 0;
+    dns2->s_addr = 0;
+    ret = sceNetInetInetAton(ctx->conf.primaryDns, dns1);
+    if (dns1->s_addr != 0) {
+        ret = sceNetInetInetAton(ctx->conf.secondaryDns, dns2);
+    }
+    return ret;
+}
+
+#if FW_VERSION == 152
+static inline s32 apctlApplyStaticIp152(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
+    s32 ret;
+
+    ret = sceNetConfigSetIfaddr(ctx, ip, NULL, mask);
+    if (ret >= 0) {
+        sceNetConfigSetDefaultRoute(route);
+        ret = sceNetConfigSetDNS(dns1, dns2);
+        if (ret >= 0) {
+            sceNetConfigAddMRoute(ip);
+        }
+    }
+    return ret;
+}
+#endif
+
+s32 func_00001E6C(SceNetApctlCtx *ctx) {
+    SceNetInAddrPacked ip[4];
+    SceNetInAddrPacked mask[4];
+    SceNetInAddrPacked route[4];
+    SceNetInAddrPacked dns1[4];
+    SceNetInAddrPacked dns2[4];
+    s32 ret;
+
+    ret = apctlResetDns();
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = apctlParseStaticIp(ctx, ip, mask, route, dns1, dns2);
+    if (ret < 0) {
+        goto fail;
+    }
+#if FW_VERSION == 152
+    ret = apctlApplyStaticIp152(ctx, ip, mask, route, dns1, dns2);
+    if (ret >= 0) {
+        goto out;
+    }
+#else
+    ret = sceNetConfigSetIfaddr(ctx, ip, NULL, mask);
+    if (ret < 0) {
+        goto fail;
+    }
+    sceNetConfigSetDefaultRoute(route);
+    ret = sceNetConfigSetDNS(dns1, dns2);
+    if (ret < 0) {
+        goto fail;
+    }
+    return ret;
+#endif
+fail:
+    if (sceNetConfigDelIfaddr(ctx) >= 0) {
+        apctlResetDns();
+    }
+#if FW_VERSION == 152
+out:
+#endif
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E6C);
 #endif
 

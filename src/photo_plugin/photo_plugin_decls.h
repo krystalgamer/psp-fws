@@ -3214,18 +3214,31 @@ public:
     virtual void Start(PhItem *it);
     virtual void Term();        /* +0x4 */
     s32 unk4;
+#if FW_VERSION < 103
     paf::PhXmList *list;        /* +0x8 */
     s32 unkC;
     PhItemTask(paf::PhXmList *l) : unk4(0), list(l) {}
+#else
+    s32 unk8;
+    PhItemTask() : unk4(0) {}
+#endif
 };
 class PhItemTask0 : public PhItemTask {
 public:
+#if FW_VERSION < 103
     PhItemTask0(paf::PhXmList *l) : PhItemTask(l) {}
+#else
+    PhItemTask0() : PhItemTask() {}
+#endif
     virtual void Start(PhItem *it);
 };
 class PhItemTask1 : public PhItemTask {
 public:
+#if FW_VERSION < 103
     PhItemTask1(paf::PhXmList *l) : PhItemTask(l) {}
+#else
+    PhItemTask1() : PhItemTask() {}
+#endif
     virtual void Start(PhItem *it);
 };
 /* the item views attached to an item (vtables D_00024578 / D_00024568; real classes unknown) */
@@ -4474,7 +4487,7 @@ void func_0000C650(void);
 void func_0000C6D4(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C974(PhListOwner2 *o);
 #else
 void func_0000C974(...);
@@ -4513,7 +4526,7 @@ void func_0000DBD0(PhListOwner2 *o);
 #else
 s32 func_0000DBD0(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000DDC0(PhListOwner2 *o);
 #else
 M2C_UNK func_0000DDC0(s32);

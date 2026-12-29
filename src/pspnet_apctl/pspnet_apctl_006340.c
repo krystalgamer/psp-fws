@@ -3,11 +3,10 @@
 /* cflags[250,260,201]: -O2 -frename-registers */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103,151]: -O2 -frename-registers -msoft-float */
+/* cflags[100,102,103,150,151,152]: -O2 -frename-registers -msoft-float */
 /* -msoft-float is inferred, not proven: with it loop.c leaves the constants inside the loops of func_000070E8 and
    func_00007358, as the target does; no hard-float form found does. The rest of this file matches either way, but
    func_00001250 in pspnet_apctl_0016E0.c only matches with hard float. */
-/* cflags[150,152]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "pspnet_apctl_decls.h"
@@ -634,7 +633,7 @@ void func_000070C0(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 151
+#if FW_VERSION < 201
 static inline s32 optRemains(const s8 *optp, const s8 *endofopt)
 {
     if (optp >= endofopt)
@@ -765,7 +764,7 @@ s8 *func_00007244(void *pkt, s32 len, s8 tag, enum overload area, u32 *overload)
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007244);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 151
+#if FW_VERSION < 201
 /* stores the options of one area into the lease */
 s32 func_00007358(SceNetBootp *bp, s32 len, SceNetDhcpLease *l, enum overload area, u32 *overload)
 {

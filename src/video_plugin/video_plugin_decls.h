@@ -1454,6 +1454,12 @@ public:
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
     virtual s32 v9(HdlInfo9 *);
+#if FW_VERSION >= 103
+    virtual void v9_103();
+#endif
+#if FW_VERSION >= 150
+    virtual void v9_150();
+#endif
     virtual s32 v10(HdlInfo10 *);
     virtual s32 v11(HdlInfo10 *);
     virtual s32 v12(HdlInfo12 *);
@@ -1580,10 +1586,21 @@ public:
 #else
 class Class_00043250 {
 public:
+#if FW_VERSION == 103
+    u8 pad04[0x40];
+    Class_00043250_Sub m40;
+    u8 pad_m40[0x7A0 - 0x44 - sizeof(Class_00043250_Sub)];
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad04[0x40];
+    Class_00043250_Sub m40;
+    u8 pad_m40[0x7AC - 0x44 - sizeof(Class_00043250_Sub)];
+#else
     u8 pad04[0x3C];
     Class_00043250_Sub m40;
+#endif
     Class_00043250_Hdl *m764;
     Class_00043250_Hdl2 *m768;
+    inline Class_00043250_Sub *sub40() { return &m40; }
     s32 pad76C_unused;
     s32 pad770_unused;
     volatile s32 m774;
@@ -1648,6 +1665,8 @@ public:
     s32 GetPos(s32 *outA, s32 *outB);
     void Method_2087C(s32 a1, s32 a2, s32 a3);
     s32 Method_2091C();
+    s32 Method_20308(Out20308 *out);
+    s32 Method_203A0(Out20308 *out);
 };
 #endif
 extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
@@ -3725,7 +3744,7 @@ extern void *D_00045A80;
 extern void *D_00045A84;
 extern s32 D_00045A88;
 extern s32 D_00045A8C;
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern PageCtl *D_00045A90;
 #else
 extern s32 D_00045A90;
@@ -3831,7 +3850,7 @@ extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 extern s32 func_00004268;
 void func_000045E0(s32 a0, u16 *a1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00010074(s32 arg0, s32 arg1);
 #else
 extern s32 func_00010074;
@@ -4128,7 +4147,10 @@ s32 func_0000D4C8(struct VideoStateObj *obj);
 void func_0000D56C(VideoPlayerCtrl *arg0);
 #endif
 s32 func_0000D650(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+struct ObjD6FC;
+void func_0000D6FC(struct ObjD6FC *, u8);
+#elif FW_VERSION < 201
 struct ObjD6FC;
 void func_0000D6FC(struct ObjD6FC *);
 #else
@@ -4212,7 +4234,7 @@ void func_00010D00(s32 **arg0);
 void *func_00010D44(s32 arg0, s32 arg1);
 s32 func_00010DB8(s32 arg0);
 void func_00011068(VideoStateObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 void func_000110E0(s32 a0);
 #else
 void func_000110E0(void);
@@ -5840,10 +5862,21 @@ struct VObj1FF50 {
     virtual s32 v20(s32, s32);
     virtual s32 v21(s32, s32);
     virtual s32 v22(s32, s32);
+#if FW_VERSION >= 103
+    virtual s32 v22_103();
+#endif
     virtual s32 v23();
     virtual s32 v24();
 };
-struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; 
+struct Q1FF50 {
+#if FW_VERSION == 100
+    u8 pad0[0x768];
+#elif FW_VERSION == 103
+    u8 pad0[0x7A4];
+#else
+    u8 pad0[0x7B0];
+#endif
+    VObj1FF50 *obj;
     s32 Method_1FF50(s32 a1, s32 a2);
     s32 Method_20004(s32 a1, s32 a2);
     s32 Method_20120(s32 a1, s32 a2);
