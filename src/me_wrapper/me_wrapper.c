@@ -648,7 +648,7 @@ void sceMePowerSelectAvcClock(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00001070(void) {
     s32 ret;
 
@@ -666,7 +666,7 @@ s32 func_00001070(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001070);
 #endif
 
@@ -694,11 +694,11 @@ INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_3D5F109C);
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_D1EA3DFD);
 
 void sceMeCore_driver_04AFF68E(void) {
-    sceKernelWaitSema(D_00001F60, 1, NULL);
+    sceKernelWaitSema(D_00001A30, 1, NULL);
 }
 
 void sceMeCore_driver_B97B15D7(void) {
-    sceKernelSignalSema(D_00001F60, 1);
+    sceKernelSignalSema(D_00001A30, 1);
 }
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001460);

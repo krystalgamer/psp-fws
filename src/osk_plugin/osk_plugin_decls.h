@@ -849,6 +849,9 @@ extern OskKeyChars *D_0000F3B8;
 extern OskInputBox *D_000102E0;
 extern s8 D_00010440;
 extern s32 D_0001044C;
+extern float D_00010434;
+extern float D_00010438;
+extern float D_0001043C;
 extern s32 D_00010450;
 extern s32 D_00010538;
 extern M2C_UNK D_00010920;
@@ -1041,7 +1044,23 @@ void func_000027A4(paf::PhWidget *w);
 void func_00002830(OskWidget *w, s32 idx);
 #endif
 void func_00002D00(s32 arg, s32 idx);
+#if FW_VERSION < 150
 void func_00002EE8(s32 arg);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+void func_000029E8(paf::PhWidget *w);
+void func_00002A6C(paf::PhWidget *w);
+void func_00002AF0(paf::PhWidget *w);
+void func_00002B8C(paf::PhWidget *w);
+void func_00002C00(paf::PhWidget *w);
+void func_00002C7C(paf::PhWidget *w);
+void func_00002CF8(paf::PhWidget *w);
+void func_00002D74(paf::PhWidget *w);
+void func_00002DF0(paf::PhWidget *w);
+void func_00002E6C(paf::PhWidget *w);
+void func_00002EE8(paf::PhWidget *w);
+void func_00002F64(paf::PhWidget *w);
+void func_00002FD0(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif

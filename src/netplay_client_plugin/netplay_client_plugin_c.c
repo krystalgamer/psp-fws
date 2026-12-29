@@ -4,6 +4,14 @@
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Str_00003E08::~Str_00003E08() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+#endif
+
 #if FW_VERSION < 201
 void func_000029F8(VMap *m) {
     func_00002D4C(m);
@@ -319,11 +327,127 @@ void *func_000034B8(void **arg0) {
     }
     return var_v0;
 }
+
+struct RbNode_000034F0 {
+    RbNode_000034F0 *parent;
+    RbNode_000034F0 *left;
+    RbNode_000034F0 *right;
+    u8 pad[0x20];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_000034F0 {
+    RbNode_000034F0 *root;
+};
+
+extern "C" void func_000034F0(RbTree_000034F0 *tree, RbNode_000034F0 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNode_000034F0 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_000034F0 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_000034F0 *g = x->parent->parent;
+            RbNode_000034F0 *p = x->parent;
+            RbNode_000034F0 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNode_000034F0 *g = x->parent->parent;
+            RbNode_000034F0 *p = x->parent;
+            RbNode_000034F0 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_000034F0 *g = x->parent->parent;
+            RbNode_000034F0 *p = x->parent;
+            RbNode_000034F0 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNode_000034F0 *g = x->parent->parent;
+            RbNode_000034F0 *p = x->parent;
+            RbNode_000034F0 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000034F0);
-
 void func_00003664(NcpPageMgr *arg0) {
     arg0->unk0 = 0;
     arg0->view = 0;

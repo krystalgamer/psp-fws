@@ -16,3 +16,13 @@ sceKernelWaitSema  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *C
 sceKernelAllocateVpl  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
 sceKernelReceiveMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
 sceKernelDelaySysClockThread  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelDelayThreadCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_0000357C that follows it
+sceKernelDelaySysClockThreadCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003784 that follows it
+sceKernelWaitThreadEndCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003298 that follows it
+sceKernelAllocateFplCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00009E20 that follows it
+sceKernelAllocateVplCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00008E8C that follows it
+sceKernelWaitSemaCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00003F3C that follows it
+sceKernelReceiveMbxCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00005FD4 that follows it
+sceKernelWaitEventFlagCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00004FD4 that follows it
+sceKernelSendMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00006D30 that follows it
+sceKernelReceiveMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00007750 that follows it

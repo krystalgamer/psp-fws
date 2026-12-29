@@ -344,7 +344,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011AB8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00002D00);
+s32 func_00002D00(const char *name, void *out) {
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, name);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -373,13 +385,21 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000202BC);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000202C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000869C(const char *pFilePath, s32 *size) {
     u8 st[0x60];
     s32 r;
 
     if (pFilePath == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0001ADEC, 0x2CB, "sceSdGetFileSize", "pFilePath != NULL");
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_0001ADEC, 0x2CC, "sceSdGetFileSize", "pFilePath != NULL");
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_0002123C, 0x2CE, "sceSdGetFileSize", "pFilePath != NULL");
+#else
+        sce_paf_private___assert(D_0001027C, 0x306, "sceSdGetFileSize", "pFilePath != NULL");
+#endif
     }
     r = sceIoGetstat(pFilePath, st);
     if (r != 0) {
@@ -389,10 +409,6 @@ s32 func_0000869C(const char *pFilePath, s32 *size) {
     *size = *(s32 *) (st + 8);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0000869C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

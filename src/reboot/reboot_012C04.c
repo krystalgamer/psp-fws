@@ -344,7 +344,6 @@ s32 sceSysregGpioIoDisable(s32 a0) {
     return func_00013A60(a0, 0);
 }
 
-#if FW_VERSION < 151
 s32 func_00013A60(u32 bit, s32 on) {
     u32 v;
 
@@ -359,9 +358,6 @@ s32 func_00013A60(u32 bit, s32 on) {
     }
     return (v >> bit) & 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_00013A60);
-#endif
 
 s32 func_00013AAC(u32 mask, s32 on) {
     u32 v = *(volatile u32 *)0xBC100078;

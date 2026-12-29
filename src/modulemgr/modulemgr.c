@@ -4888,7 +4888,7 @@ s32 func_000036B0(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSM
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000037C8);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003B34);
+INCLUDE_ASM("nonmatchings/modulemgr", func_00000E7C);
 
 s32 func_00003DBC(SceModule *mod) {
     SceResidentLibraryEntryTable *ent;
@@ -4914,7 +4914,7 @@ s32 func_00003DBC(SceModule *mod) {
     if ((s32)mod->stubTop != -1) {
         sceKernelUnLinkLibraryEntries(mod->stubTop, mod->stubSize);
     }
-    func_000041DC(mod);
+    ModuleReleaseLibraries(mod);
 end:
     if (ret < 0) {
         Kprintf("modulemgr.c:%s:finish with error: 0x%08x\n", "EpilogueModule", ret);
@@ -4932,7 +4932,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004708);
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003E9C);
 
-s32 func_00004058(SceModule *mod) {
+s32 func_00000C4C(SceModule *mod) {
     u32 *cur;
     u32 *end;
     u32 *cur2;
@@ -5021,7 +5021,7 @@ s32 func_00004058(SceModule *mod) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000041DC(SceModule *mod) {
+s32 ModuleReleaseLibraries(SceModule *mod) {
     u32 *cur;
     u32 *end;
     SceResidentLibraryEntryTable *ent;

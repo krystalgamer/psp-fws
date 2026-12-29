@@ -18,7 +18,7 @@ SysconfStrTable::SysconfStrTable()
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011CC8);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00014240(paf::PhNumSpin *spin)
 {
     Str_0000077CLocal name(spin->name);
@@ -27,7 +27,11 @@ void func_00014240(paf::PhNumSpin *spin)
     s32 err;
 
     sce_paf_private_memset(pin, 0, 5);
+#if FW_VERSION == 102 || FW_VERSION == 103
+    err = vshRegSysconfGetAuthPassword(pin);
+#else
     err = sceVshCommonUtil_3412B578(pin);
+#endif
     if (err != 0) {
         func_0000D430(spin->unk1D0, err, func_0000D3C8, 0);
         sce_paf_private_snprintf(pin, 5, "0000");
@@ -35,10 +39,6 @@ void func_00014240(paf::PhNumSpin *spin)
     D_0001F84C[i] = pin[i] - '0';
     spin->SetSelected(pin[i] - '0');
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014240);
 #endif
 
 #if FW_VERSION < 201
@@ -52,7 +52,7 @@ void func_0000BB8C(void) {
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC14);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00014368(s32 result, paf::PhWidget *w)
 {
     if (result == 0) {
@@ -66,7 +66,11 @@ void func_00014368(s32 result, paf::PhWidget *w)
         }
         sce_paf_private_memset(buf, 0, sizeof(buf));
         sce_paf_private_snprintf(buf, sizeof(buf), "%04d", code);
+#if FW_VERSION == 102 || FW_VERSION == 103
+        err = vshRegSysconfSetAuthPassword(buf);
+#else
         err = sceVshCommonUtil_CFB4A59E(buf);
+#endif
         if (err != 0) {
             func_0000D430(w, err, func_0000D3C8, 0);
         }
@@ -88,10 +92,6 @@ void func_00014368(s32 result, paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014368);
-#endif
-
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC74);
 
@@ -102,7 +102,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC80);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CC8C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000144FC(paf::PhNumSpin *w)
 {
     s32 code = 0;
@@ -117,17 +117,18 @@ void func_000144FC(paf::PhNumSpin *w)
 
     sce_paf_private_swprintf(num, 0x10, D_0001CC8C, code);
     msg.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_security_pswd_change_ask", -1), num, 0, 0, 0, 0, 0, 0, 0, 0);
+#if FW_VERSION == 100
     vsh::SetButtonNavigationString_Enter(sceVshCommonGui_473110B6((Locale) -1));
     vsh::SetButtonNavigationString_Back(sceVshCommonGui_CC7BFDB1((Locale) -1));
+#else
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+#endif
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
     D_0001F31C.unk8->PlaySound(D_0001CC74);
     sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 0, (void (*)(void)) func_00014368, 0, 1, (s32) w->unk1D0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_000144FC);
 #endif
 
 #if FW_VERSION < 201

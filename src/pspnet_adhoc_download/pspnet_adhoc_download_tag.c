@@ -185,7 +185,7 @@ void *func_00001D60(void *dst, const void *src, s32 n) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 int func_00001DD4(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
     const unsigned char *b = s2;
@@ -199,10 +199,6 @@ int func_00001DD4(const void *s1, const void *s2, int n) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_00001DD4);
 #endif
 
 #if FW_VERSION < 201
@@ -248,15 +244,7 @@ void *func_00001E48(void *s, int c, int n) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_000022E0);
-
-void func_00002328(const void *src, void *dst, s32 n) {
-    func_00001D60(dst, src, n);
-}
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 int func_00001E74(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
     const unsigned char *b = s2;
@@ -270,7 +258,15 @@ int func_00001E74(const void *s1, const void *s2, int n) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+void func_00002328(const void *src, void *dst, s32 n) {
+    func_00001D60(dst, src, n);
+}
+#endif
+
+#if FW_VERSION < 152
 void func_00001EB4(const void *src, void *dst, s32 n) {
     func_00001D60(dst, src, n);
 }

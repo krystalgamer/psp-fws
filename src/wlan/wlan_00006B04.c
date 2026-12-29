@@ -93,7 +93,7 @@ s32 func_00006D74(SceWlanMac *mac) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006DFC(SceWlanMac *mac) {
     u8 *buf;
     s32 i;
@@ -155,11 +155,7 @@ s32 func_00006DFC(SceWlanMac *mac) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00006DFC);
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00007060(SceWlanMac *mac, s32 dir, void *buf, s32 len) {
     s32 dmaOp;
     u32 dst, src, ctrl, attr;
@@ -205,10 +201,6 @@ s32 func_00007060(SceWlanMac *mac, s32 dir, void *buf, s32 len) {
     }
     return (sceKernelDmaOpEnQueue(dmaOp) == 0) ? 0 : -1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007060);
 #endif
 
 #if FW_VERSION < 201

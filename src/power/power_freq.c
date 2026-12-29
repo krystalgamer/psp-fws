@@ -40,7 +40,7 @@ s32 _scePowerFreqInit(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 _scePowerFreqInit(void) {
     u32 fuse;
 
@@ -71,8 +71,6 @@ s32 _scePowerFreqInit(void) {
     g_PowerFreq.semaId = sceKernelCreateSema("ScePowerClock", 1, 1, 1, NULL);
     return 0;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerFreqInit);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -821,9 +819,9 @@ INCLUDE_ASM("nonmatchings/power_freq", func_00003140);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/power_freq", D_00004E08);
+INCLUDE_RODATA("nonmatchings/power_freq", D_000040A0);
 
-INCLUDE_RODATA("nonmatchings/power_freq", D_00004E0C);
+INCLUDE_RODATA("nonmatchings/power_freq", D_000040A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1199,7 +1197,7 @@ INCLUDE_ASM("nonmatchings/power_freq", scePowerBatteryEnableUsbCharging);
 INCLUDE_ASM("nonmatchings/power_freq", scePowerBatteryDisableUsbCharging);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 scePowerGetBatteryChargingStatus(void) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret;
@@ -1218,7 +1216,9 @@ s32 scePowerGetBatteryChargingStatus(void) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION > 103
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power_freq", scePowerGetBatteryChargingStatus);
 #endif
 

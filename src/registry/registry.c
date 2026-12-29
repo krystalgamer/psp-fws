@@ -1560,7 +1560,7 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
 #endif
 
 #if FW_VERSION == 103
-void func_00001CC8(SceRegIregHeader *hdr) {
+void regClearOpenedCategories(SceRegIregHeader *hdr) {
     SceRegIndexEntry *e;
     u32 i;
     u32 n;
@@ -1632,7 +1632,7 @@ void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00001E30);
+INCLUDE_ASM("nonmatchings/registry", func_00001EC4);
 
 INCLUDE_ASM("nonmatchings/registry", func_00001FD0);
 #endif
@@ -1982,7 +1982,7 @@ s32 regCloseCategory(SceRegIndexEntry *cat) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size) {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
     s32 freeSlots;
@@ -2022,8 +2022,6 @@ err_space:
     ret = 0x80082720;
     goto err;
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/registry", func_0000236C);
 #endif
 
 #if FW_VERSION >= 282
@@ -2226,7 +2224,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00002948);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/registry", func_00002A64);
+INCLUDE_ASM("nonmatchings/registry", func_00002B18);
 
 INCLUDE_ASM("nonmatchings/registry", func_00002B44);
 #endif
@@ -2316,7 +2314,7 @@ INCLUDE_ASM("nonmatchings/registry", func_000030C0);
 INCLUDE_ASM("nonmatchings/registry", func_0000319C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00003340(SceRegIregHeader *hdr, s32 block)
 {
     s32 byteIdx = block / 8;
@@ -2481,7 +2479,9 @@ INCLUDE_ASM("nonmatchings/registry", func_000031D4);
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003228);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003260);
 #endif
 
@@ -2489,7 +2489,9 @@ INCLUDE_ASM("nonmatchings/registry", func_00003260);
 void regCatAddRef(SceRegIndexEntry *cat) {
     cat->opened->refCount++;
 }
+#endif
 
+#if FW_VERSION < 201
 u16 regCatRelease(SceRegIndexEntry *cat) {
     return --cat->opened->refCount;
 }

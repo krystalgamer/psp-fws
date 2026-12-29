@@ -153,7 +153,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000040AC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004334);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_000044D4);
+s32 func_000044D4(void *p) {
+    char path[0xE0];
+    if (p == 0) {
+        return 0x80084002;
+    }
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, (const char *) ((u8 *) p + 0xEC));
+    return (func_00009330(path) == 1);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_0000452C);
 
@@ -292,7 +299,18 @@ s32 func_00013C3C(s32 a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013C6C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00004AD0);
+s32 func_00004AD0(const char *a, const char *b) {
+    char path[0x100];
+    u8 st[0x60];
+
+    if (__builtin_expect(a == 0 || b == 0, 0)) {
+        return 0x8008400D;
+    }
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, a, b);
+    *(s32 *) st = 0x1FF;
+    sceIoChstat(path, st, 1);
+    return sceIoRemove(path);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00013D80);
 

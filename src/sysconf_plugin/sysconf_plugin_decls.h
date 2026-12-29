@@ -867,9 +867,23 @@ extern const u16 D_00011DFC[];
 extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
 extern const paf::EventFunctionEntry D_000121A8[];
+extern const paf::EventFunctionEntry D_00012268[];
+extern const paf::EventFunctionEntry D_00012BD8[];
+extern const paf::EventFunctionEntry D_00013578[];
 #endif
 extern u8 D_00012700[];
+extern u8 D_000127C0[];
+extern u8 D_0001313C[];
+extern u8 D_00013AE8[];
+extern s32 D_0001632C;
 extern M2C_UNK D_00012708;
 extern const char *D_00012714[];
 extern s32 D_0001272C;
@@ -1979,6 +1993,8 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_1815FB1F(s32 *value);
 s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);
+s32 vshRegSysconfGetAuthPassword(char *pin);
+s32 vshRegSysconfSetAuthPassword(const char *pin);
 s32 sceVshCommonUtil_36BA6A54(s32 *dateFormat, s32 *timeFormat);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
