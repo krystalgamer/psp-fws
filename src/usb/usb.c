@@ -3425,11 +3425,16 @@ INCLUDE_ASM("nonmatchings/usb", func_000048A4);
 INCLUDE_ASM("nonmatchings/usb", func_00004908);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern s32 func_00004F58(UsbbdHwEpBf *arg);
+#endif
+
+#if FW_VERSION < 152
 extern s32 func_0000526C(s32 ep);
 extern s32 func_00005400(s32 ep);
+#endif
 
+#if FW_VERSION < 201
 void func_000047AC(void) {
     u32 epIntr = *(volatile u32 *)0xBD800414;
     u32 epMask = *(volatile u32 *)0xBD800418;
@@ -3536,8 +3541,6 @@ void func_000047AC(void) {
         func_000061EC();
     }
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usb", func_000047AC);
 #endif
 
 #if FW_VERSION >= 282
@@ -3839,10 +3842,19 @@ INCLUDE_ASM("nonmatchings/usb", func_00005400);
 INCLUDE_RODATA("nonmatchings/usb", D_00009FE8);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 extern UsbbdDmaDesc D_0000ACC0[];
+#endif
+
+#if FW_VERSION < 201
 extern s32 func_00006B4C(void);
+#endif
+
+#if FW_VERSION < 201
 extern s32 func_00007188(void);
+#endif
+
+#if FW_VERSION < 152
 extern s32 sceKernelRegisterIntrHandler(s32 intr, s32 sub, void *handler, void *arg, void *opt);
 extern s32 sceKernelReleaseIntrHandler(s32 intr);
 extern s32 sceKernelEnableIntr(s32 intr);
@@ -3852,7 +3864,9 @@ extern s32 sceSysregUsbIoEnable(void);
 extern s32 sceSysregUsbGetConnectStatus(void);
 extern s32 sceKernelPowerLock(s32 lockType);
 extern s32 sceKernelPowerUnlock(s32 lockType);
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000574C(void) {
     s32 i, j;
     s32 ret;

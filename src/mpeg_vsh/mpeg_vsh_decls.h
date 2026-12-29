@@ -508,11 +508,11 @@ s32 sceMpeg_B27711A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
 s32 sceMpeg_C2F02CDD(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceMpeg_C345DED2(s32 arg0, s32 arg1);
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 s32 sceMpeg_D4DD6E75(struct SceMpeg *mp, struct MpegStream *stream, struct SceMpegAu *au, s32 *outPtr);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION >= 201
+#if FW_VERSION >= 201
 void sceMpeg_D4DD6E75(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
 

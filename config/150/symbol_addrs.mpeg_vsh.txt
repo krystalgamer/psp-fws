@@ -74,7 +74,7 @@ D_00009B68 = 0x000087A4; // rom:0x8824
 D_00009B88 = 0x000087AC; // rom:0x882C
 D_00009B98 = 0x000087BC; // rom:0x883C
 D_00009BC8 = 0x000087E4; // rom:0x8864
-D_00007B08 = 0x000087F4; // rom:0x8874
+D_00007C04 = 0x000087F4; // rom:0x8874
 D_00009C58 = 0x00008874; // rom:0x88F4
 D_00009CB8 = 0x000088AC; // rom:0x892C
 D_00007BC4 = 0x000088B0; // rom:0x8930
@@ -179,3 +179,4 @@ func_00009530 = 0x000082FC; // type:func rom:0x837C
 func_00009548 = 0x00008314; // type:func rom:0x8394
 func_00009568 = 0x00008334; // type:func rom:0x83B4
 // shared names (tools/add_version.py) end
+func_00005250 = 0x00005D9C; // type:func

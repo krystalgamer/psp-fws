@@ -1068,7 +1068,7 @@ INCLUDE_RODATA("nonmatchings/mpeg_vsh_008B10", D_00009ACC);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
-INCLUDE_RODATA("nonmatchings/mpeg_vsh_008B10", D_00007B08);
+INCLUDE_RODATA("nonmatchings/mpeg_vsh_008B10", D_00007C04);
 #endif
 
 #if FW_VERSION == 282
