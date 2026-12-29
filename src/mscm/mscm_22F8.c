@@ -2742,7 +2742,7 @@ INCLUDE_ASM("nonmatchings/mscm_22F8", func_00006630);
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_000057F8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #include "k1_buf.h"
 
 typedef struct {
@@ -2765,10 +2765,18 @@ static inline void mscmIomanAssert(s32 ok, const char *file, const char *func, s
 static inline u8 mscmUidOk(MScmUidCB *cb) {
     s32 ok;
     if (k1IsUserMode()) {
+#if FW_VERSION < 152
         ok = 0;
         if (cb->attr & 2) {
             ok = 1;
         }
+#else
+        if (cb->attr & 2) {
+            ok = 1;
+        } else {
+            ok = 0;
+        }
+#endif
     } else {
         ok = 1;
     }
@@ -2788,7 +2796,11 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
     s32 oldDisp;
 
     unit = iob->i_unit;
+#if FW_VERSION < 150
     mscmIomanAssert(iob != NULL, D_00006950, "_sceMScmIomanDevctl", 0x96);
+#else
+    mscmIomanAssert(iob != NULL, D_00006950, "_sceMScmIomanDevctl", 0x97);
+#endif
     if (unit != 0) {
         return 0x80220081;
     }
@@ -2836,7 +2848,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
             if (g_notifyEvf[unit][i] == 0) {
                 SceUID evf = *(SceUID *)indata;
                 g_notifyEvf[unit][i] = evf;
-                if (D_00006ED4[unit] == 5) {
+                if (g_slotStatus[unit] == 5) {
                     sceKernelSetEventFlag(evf, 1);
                 }
                 break;
@@ -2884,7 +2896,7 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
             if (g_notifyCb[unit][i] == 0) {
                 SceUID cbid = *(SceUID *)indata;
                 g_notifyCb[unit][i] = cbid;
-                if (D_00006ED4[unit] == 5) {
+                if (g_slotStatus[unit] == 5) {
                     if (sceKernelNotifyCallback(cbid, 1) == (s32)0x800201A1) {
                         g_notifyCb[unit][i] = 0;
                     }
@@ -2918,14 +2930,70 @@ s32 _sceMScmIomanDevctl(MScmIob *iob, const char *devname, s32 cmd, void *indata
         sceKernelResumeDispatchThread(oldDisp);
         if (i < 32) return 0;
         return 0x80220081;
+#if FW_VERSION >= 150
+    case 0x0200D804: {
+        s32 connected;
+        s32 status;
+
+        if (k1IsUserMode()) {
+            return 0x80220081;
+        }
+        func_00005C8C(0, &connected);
+        if (connected == 0) {
+            return 0x80220084;
+        }
+        sceMScmQueryMSCMStatus(0, &status);
+        if (status != 1 && status != 2) {
+            return 0x80220086;
+        }
+        sceKernelSetEventFlag(g_mainEvf[0], 0x40000000);
+        return 0;
+    }
+    case 0x02025808: {
+        s32 mode;
+        s32 ret;
+
+        if (inlen < 4 || indata == NULL) {
+            return 0x80220081;
+        }
+        if (outdata != NULL) {
+            return 0x80220081;
+        }
+        if (!k1PtrOk(indata)) {
+            return 0x80220081;
+        }
+        mode = *(s32 *)indata;
+        if (mode != 1 && mode != 2) {
+            return 0x80220081;
+        }
+        ret = 0x80220086;
+        sceKernelPowerLock(0);
+        if (D_00006F14[unit].unk280 == 0x400000) {
+            D_00006F14[unit].unk27C = mode;
+            ret = 0;
+        }
+        sceKernelPowerUnlock(0);
+        return ret;
+    }
+    case 0x02015807:
+        if (outlen < 4 || outdata == NULL) {
+            return 0x80220081;
+        }
+        if (indata != NULL) {
+            return 0x80220081;
+        }
+        if (!k1PtrOk(outdata)) {
+            return 0x80220081;
+        }
+        sceKernelPowerLock(0);
+        *(s32 *)outdata = D_00006F14[unit].unk27C;
+        sceKernelPowerUnlock(0);
+        return 0;
+#endif
     default:
         return 0x80220081;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/mscm_22F8", _sceMScmIomanDevctl);
 #endif
 
 #if FW_VERSION < 250

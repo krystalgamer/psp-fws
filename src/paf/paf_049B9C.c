@@ -1,7 +1,7 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O1 */
-/* cflags[100]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -13,7 +13,7 @@ s32 func_00049B9C(struct Unk_func_00049B9C_0 *arg0) {
     if (arg0->unk11 != 0) {
         var_a1 = 1;
         if ((arg0->unk8 * arg0->unkC) != 0) {
-#if FW_VERSION == 100
+#if FW_VERSION < 200
             arg0->unk10 = 0;
             arg0->unk11 = 0U;
 #else
@@ -26,7 +26,7 @@ s32 func_00049B9C(struct Unk_func_00049B9C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0004A158(s32, s32);
 extern "C" void func_00049800(s32, s32, s32);
 struct Extent_388C4 { s32 w, h; };
@@ -51,7 +51,7 @@ s32 Obj_388C4::SetSrc(s32 src) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_000388C4);
 #endif
 
@@ -59,7 +59,7 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_000388C4);
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049BD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Img_49CB0;
 struct Obj_49CB0 {
     u8 pad[8];
@@ -85,7 +85,20 @@ s32 Obj_49CB0::Attach(Img_49CB0 *img) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_00049AA4(void *);
+extern void operator delete[](void *);
+extern "C" int func_00049D58(void **p) {
+    func_00049AA4(p);
+    if (*p != 0) {
+        operator delete[](*p);
+    }
+    *p = 0;
+    return 1;
+}
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049CB0);
 
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049D58);
@@ -93,7 +106,6 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049D58);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_00038A98(struct Unk_func_00049E00_0 *arg0) {
-    arg0->unk50 = -1;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -114,6 +126,7 @@ void func_00038A98(struct Unk_func_00049E00_0 *arg0) {
     arg0->unk48 = 0;
     arg0->unk4A = 0;
     arg0->unk4C = 0;
+    arg0->unk50 = -1;
 }
 #endif
 
@@ -123,7 +136,6 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049E00);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_00049E00(struct Unk_func_00049E00_0 *arg0) {
-    arg0->unk50 = -1;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -144,6 +156,7 @@ void func_00049E00(struct Unk_func_00049E00_0 *arg0) {
     arg0->unk48 = 0;
     arg0->unk4A = 0;
     arg0->unk4C = 0;
+    arg0->unk50 = -1;
 }
 #endif
 

@@ -513,12 +513,14 @@ extern char D_0000CDC8[];
 extern char D_0000CE20[];
 extern char D_0000CE50[];
 #endif
-#if FW_VERSION < 151
-extern UFatUnit *D_0000D600; /* pool block of the driver tables */
+#if FW_VERSION < 201
 extern UFatBuf *D_0000D618; /* buffer list: first */
 extern UFatBuf *D_0000D61C; /* buffer list: last */
 extern UFatBuf *D_0000D620; /* buffer array: start */
 extern UFatBuf *D_0000D624; /* buffer array: end */
+#endif
+#if FW_VERSION < 151
+extern UFatUnit *D_0000D600; /* pool block of the driver tables */
 extern SceUID D_0000D350; /* VPL of the driver tables */
 extern const char D_0000CA1C[];
 extern SceIoDeviceTable D_0000D5BC;
@@ -582,7 +584,6 @@ extern SceUID D_0000D904;
 extern volatile SceUID D_0000D910;
 extern s32 D_0000D980;
 extern s32 D_0000D984;
-extern SceUID D_0000D9C4;
 extern M2C_UNK D_0000DA50;
 extern char D_0000DA98[];
 extern char D_0000DB20[];
@@ -652,7 +653,7 @@ s32 df_remove(SceIoIob *iob, char *name);
 s32 df_rename(SceIoIob *iob, const char *oldname);
 s32 df_rmdir(SceIoIob *iob, char *name);
 s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000000(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
 #else
 s32 func_00000000(s32 arg0);
@@ -716,7 +717,7 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir);
 s32 func_00004458(SceIoIob *iob, const u8 *buf, s32 len);
 s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat);
 s32 func_000045C8(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000464C(SceIoIob *, const char *, SceIoStat *, s32);
 #else
 s32 func_0000464C(s32, s32, s32, s32);

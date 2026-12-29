@@ -236,7 +236,7 @@ LbnToPbn = 0x00008664; // type:func rom:0x86E4
 EraseAndFreeBlock = 0x00008730; // type:func rom:0x87B0
 CreateLPTable = 0x00008828; // type:func rom:0x88A8
 func_00008A68 = 0x00008A0C; // type:func rom:0x8A8C
-func_00008AC8 = 0x00008A88; // type:func rom:0x8B08
+LFlashBlockBufferWritePage = 0x00008A88; // type:func rom:0x8B08
 test_open = 0x00008B18; // type:func rom:0x8B98
 func_00008E38 = 0x00008DF8; // type:func rom:0x8E78
 df_open = 0x00008E90; // type:func rom:0x8F10
@@ -301,3 +301,7 @@ D_0000D09C_v151 = 0x0000D09C; // rom:0xD11C
 D_0000DCF8_v151 = 0x0000DCF8; // rom:0xDD78
 // shared names (tools/add_version.py) end
 lflash_read_only_mode = 0x000090CC; // type:func
+D_0000D62C = 0x0000E2FC;
+D_0000D61C = 0x0000E2EC;
+D_0000D624 = 0x0000E2F4;
+ReadPhysicalPageExtraOnly = 0x0000A4DC; // type:func

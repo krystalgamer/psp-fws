@@ -58,7 +58,6 @@ segments:
       - [0x7518, c, wlan_000091D4]
       - [0x80EC, c, wlan_0000806C]
       - [0x8760, c, wlan_000086E0]
-      - [0x97BC, c, wlan_b450]
       - [0x9890, c, wlan_9810]
       - [0x111E0, c, wlan_00011160]
       - [0x11808, c, wlan_00011788]

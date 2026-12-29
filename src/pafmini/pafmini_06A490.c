@@ -358,7 +358,9 @@ s32 func_0006AED4(void* arg0, void* arg1) {
     return 1;
 }
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D947C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9490);
 

@@ -1,7 +1,7 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O1 */
-/* cflags[100]: -O2 */
+/* cflags[100,150,151,152]: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -12,7 +12,7 @@ s32 func_00019014(struct Unk_func_00019014_0 *arg0) {
     if (arg0->unk11 != 0) {
         var_a1 = 1;
         if ((arg0->unk8 * arg0->unkC) != 0) {
-#if FW_VERSION == 100
+#if FW_VERSION < 201
             arg0->unk10 = 0;
             arg0->unk11 = 0U;
 #else
@@ -24,7 +24,7 @@ s32 func_00019014(struct Unk_func_00019014_0 *arg0) {
     return var_a1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000195D0(s32, s32);
 extern "C" void func_00018C78(s32, s32, s32);
 struct Extent_381E0 { s32 w, h; };
@@ -49,7 +49,7 @@ s32 Obj_381E0::SetSrc(s32 src) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000381E0);
 #endif
 
@@ -57,7 +57,7 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_000381E0);
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019048);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Img_19128;
 struct Obj_19128 {
     u8 pad[8];
@@ -81,7 +81,22 @@ s32 Obj_19128::Attach(Img_19128 *img) {
     }
     return 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" int func_00018F1C(void *);
+extern void operator delete[](void *);
+extern "C" int func_000191D0(void **p) {
+    func_00018F1C(p);
+    if (*p != 0) {
+        operator delete[](*p);
+    }
+    *p = 0;
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019128);
 
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000191D0);
@@ -89,7 +104,6 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_000191D0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000383B4(struct Unk_func_00019278_0 *arg0) {
-    arg0->unk50 = -1;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -110,6 +124,7 @@ void func_000383B4(struct Unk_func_00019278_0 *arg0) {
     arg0->unk48 = 0;
     arg0->unk4A = 0;
     arg0->unk4C = 0;
+    arg0->unk50 = -1;
 }
 #endif
 
@@ -119,7 +134,6 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019278);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00019278(struct Unk_func_00019278_0 *arg0) {
-    arg0->unk50 = -1;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -140,6 +154,7 @@ void func_00019278(struct Unk_func_00019278_0 *arg0) {
     arg0->unk48 = 0;
     arg0->unk4A = 0;
     arg0->unk4C = 0;
+    arg0->unk50 = -1;
 }
 #endif
 
