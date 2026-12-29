@@ -2436,18 +2436,22 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022110);
 extern "C" s32 func_00022138(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00022138(s32 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 sp[12];
     func_00025670((VideoStateObj *)(sp));
+#if FW_VERSION == 100
     s32 r = func_000261F8((s32 *)((u8 *)a0 + (a0[3] << 6) + 0x18), (s32 *)sp, a1);
+#else
+    s32 r = func_000261F8((s32 *)((u8 *)a0 + (a0[3] * 0x5C) + 0x18), (s32 *)sp, a1);
+#endif
     a0[1] = r;
     if (r != 0) return r;
     return func_00025D94((s32)sp, a2, a3, a4);
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022138);
 #endif
 
@@ -2701,7 +2705,10 @@ struct Buf_22610 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 func_00027E04(Mp4PsTag *, u8 *);
+#endif
 extern "C" s32 func_00022610(u8 *a, s32 b, s32 c, s32 d) {
     Buf_22610 buf;
     s32 tmp[4];
@@ -2709,21 +2716,31 @@ extern "C" s32 func_00022610(u8 *a, s32 b, s32 c, s32 d) {
     s32 r;
     args[0] = c;
     func_00025670((VideoStateObj *)(&buf));
+#if FW_VERSION == 100
     r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), (s32 *)&buf, b);
+#else
+    r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) * 0x5C) + 0x18), (s32 *)&buf, b);
+#endif
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
-    func_000257E4((s32)&buf, args[0]);
+    func_000257E4((struct Obj257E4 *)&buf, args[0]);
     r = func_0002EBD0(&args[0], &args[1]);
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
     if (args[1] != 0x1B) return 2;
     func_000267F4((VideoStateObj *)((s32)tmp));
     buf.set(tmp, args[0], args[1]);
+#if FW_VERSION == 100
     return func_00026880((Mp4PsTag *)buf.f0C, (u8 *)d);
+#elif FW_VERSION == 103
+    return func_00027E04((Mp4PsTag *)buf.f0C, (u8 *)d);
+#else
+    return func_00028614((s32)buf.f0C, d);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022610);
 #endif
 
@@ -2859,7 +2876,12 @@ extern "C" s32 func_000228D8(u8 *a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000228D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 func_00027FF4(Mp4PsTag *, u8 *);
+#elif FW_VERSION >= 150
+extern "C" s32 func_00028804(Mp4PsTag *, u8 *);
+#endif
 extern "C" s32 func_00022978(u8 *a, s32 b, s32 c, s32 d) {
     Buf_22610 buf;
     s32 tmp[4];
@@ -2867,21 +2889,31 @@ extern "C" s32 func_00022978(u8 *a, s32 b, s32 c, s32 d) {
     s32 r;
     args[0] = c;
     func_00025670((VideoStateObj *)(&buf));
+#if FW_VERSION == 100
     r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) << 6) + 0x18), (s32 *)&buf, b);
+#else
+    r = func_000261F8((s32 *)(a + (*(s32 *)(a + 0xC) * 0x5C) + 0x18), (s32 *)&buf, b);
+#endif
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
-    func_000257E4((s32)&buf, args[0]);
+    func_000257E4((struct Obj257E4 *)&buf, args[0]);
     r = func_0002EBD0(&args[0], &args[1]);
     *(s32 *)(a + 4) = r;
     if (r != 0) return r;
     if (args[1] != 0xB1) return 2;
     func_000269E0((Mp4PsTag *)tmp);
     buf.set(tmp, args[0], args[1]);
+#if FW_VERSION == 100
     return func_00026A6C((Mp4PsTag *)buf.f1C, (u8 *)d);
+#elif FW_VERSION == 103
+    return func_00027FF4((Mp4PsTag *)buf.f1C, (u8 *)d);
+#else
+    return func_00028804((Mp4PsTag *)buf.f1C, (u8 *)d);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022978);
 #endif
 
@@ -3363,7 +3395,9 @@ s32 func_000234C0(O234 *a0, s32 a1, s32 a2) {
     if (r != 0) return r;
     return a0->vt->f28(a0, sp0, a1, a2);
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00023548(O2304C *o, s32 a, s32 b, s32 c) {
     s32 x, y;
     s32 r = o->v13(a, &x, &y);

@@ -1116,30 +1116,21 @@ extern "C" s32 func_0000896C(s32 sel, VidPsjsObj896C *o) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000896C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008A34);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008B1C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CEC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008DD4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A478);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
 void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &, PSJSValue &);
+#if FW_VERSION == 100
+#define PS_SELF_OFF 0x18
+#else
+#define PS_SELF_OFF 0x1C
+#endif
 #define PS_EXEC_CB(NAME, OFF) \
 extern "C" void NAME(char *t, s32 a1, s32 a2, u8 flag) { \
     if (flag) { \
-        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x20) + 0x18)); \
+        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x20) + PS_SELF_OFF)); \
         PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
         PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
         PSJSValue ret; \
@@ -1151,24 +1142,45 @@ extern "C" void NAME(char *t, s32 a1, s32 a2, u8 flag) { \
 
 PS_EXEC_CB(func_00008A34, 0x2C)
 
+#if FW_VERSION < 150
 PS_EXEC_CB(func_00008B1C, 0x30)
 
 PS_EXEC_CB(func_00008C04, 0x34)
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008B1C);
+
+INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
+#endif
 
 PS_EXEC_CB(func_00008CEC, 0x38)
 
+#if FW_VERSION == 103
+extern "C" void func_00019C0C(s32);
+#elif FW_VERSION >= 150
+extern "C" void func_0001A264(s32);
+#endif
 extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     if (arg3 != 0) {
-        PSJSValue self(*(PSJSValue *)((char *)arg0->tbl + 0x18));
+        PSJSValue self(*(PSJSValue *)((char *)arg0->tbl + PS_SELF_OFF));
         PSJSContext &ctx = *arg0->ctx;
         PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx);
         PSJSValue ret;
         ret.impl = 0;
         PSJS_ExecFunc(ctx, arg0->v3C, self, 1, &arg, &ret);
         PSJS_RecycleValue_TemporaryObject(ctx, arg);
+#if FW_VERSION == 100
         func_00018000(arg0->unk24);
+#elif FW_VERSION == 103
+        func_00019C0C(arg0->unk24);
+#else
+        func_0001A264(arg0->unk24);
+#endif
     }
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A478);
 #endif
 
 #if FW_VERSION == 103
