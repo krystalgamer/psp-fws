@@ -508,7 +508,7 @@ s32 func_0000EC3C(NcVec *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000EC74(s32 req)
 {
     s32 status = 0;
@@ -551,9 +551,6 @@ s32 func_0000EC74(s32 req)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000EC74);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0000ED7C(s32 arg0) {

@@ -1435,7 +1435,7 @@ void func_0000878C(void *arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00022378);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2) {
     static const char str1[] = "ope_title_name";
     static const char str2[] = "ope_size";
@@ -1446,7 +1446,7 @@ void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009CC8);
 #endif
 

@@ -2022,11 +2022,28 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013080);
+void func_00013080(u32 id) {
+    if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
+        if (Job_isCanceled(D_0003089C->slots[id].unk0) == 0) {
+            Job_Cancel(0, D_0003089C->slots[id].unk0);
+        }
+        D_0003089C->slots[id].unk0 = 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007EA0);
+void func_00007EA0(s32 id) {
+    while (D_0003089C->slots[id].state == 3) {
+        paf::Sleep(500);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013170);
+void func_00013170(s32 id) {
+    Unk_D_0003089C *m = D_0003089C;
+    s32 n = m->slotCount;
+
+    m->slots[id].unk0 = 0;
+    m->slotCount = n - 1;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A328);
 
@@ -2114,11 +2131,28 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013080);
+void func_00013080(u32 id) {
+    if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
+        if (Job_isCanceled(D_0003089C->slots[id].unk0) == 0) {
+            Job_Cancel(0, D_0003089C->slots[id].unk0);
+        }
+        D_0003089C->slots[id].unk0 = 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007EA0);
+void func_00007EA0(s32 id) {
+    while (D_0003089C->slots[id].state == 3) {
+        paf::Sleep(500);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013170);
+void func_00013170(s32 id) {
+    Unk_D_0003089C *m = D_0003089C;
+    s32 n = m->slotCount;
+
+    m->slots[id].unk0 = 0;
+    m->slotCount = n - 1;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A328);
 
@@ -2367,7 +2401,9 @@ void func_00008AD0(s32 idx, s32 mode, float f) {
         D_0003089C->xmbar->AnimIconPlay(idx, item, f);
     }
 }
+#endif
 
+#if FW_VERSION < 150
 vec4 func_00014154(s32 kind) {
     vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
 
@@ -2393,7 +2429,7 @@ vec4 func_00014154(s32 kind) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00014154);
 #endif
 

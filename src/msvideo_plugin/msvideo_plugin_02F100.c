@@ -194,7 +194,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F364);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F56C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1) {
     s32 var_v0;
 
@@ -209,7 +209,7 @@ s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F954);
 #endif
 

@@ -369,7 +369,7 @@
     "func_00010EDC": "void func_00010EDC(s32 result, s32 b, s32 c, void *arg);",
     "func_00010F10": "void func_00010F10(s32 *arg0, s32 arg1);",
     "func_00011194": "void func_00011194(void **arg0);",
-    "func_000111F4": "void func_000111F4(void);",
+    "func_000111F4": "#if FW_VERSION < 201\nvoid func_000111F4(s32 b, s32 c);\n#else\nvoid func_000111F4(void);\n#endif",
     "func_000112D8": "void func_000112D8(s32 a, s32 b, s32 c);",
     "func_000113C8": "void func_000113C8(f32 *r, f32 *g, f32 *b, s32 idx);",
     "func_000114BC": "void func_000114BC(f32 *r, f32 *g, f32 *b, s32 idx);",

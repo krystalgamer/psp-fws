@@ -921,7 +921,7 @@ static inline bool IsLeapYear(u16 year) {
 /* converts a date to seconds since 1904-01-01, the time base of MP4 files */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
     MsvMonthDays month = D_00065454;
     u16 i;                          /* the year, then the month */
@@ -966,7 +966,7 @@ extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039CC4);
 #endif
 

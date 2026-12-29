@@ -217,7 +217,7 @@ void func_000031C8(paf::PhMenuList *list, s32 key)
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_00003278(paf::PhMenuList *w, void *arg, s32 index) {
     char buf[0x40];
     s32 unk60;
@@ -243,10 +243,6 @@ void func_00003278(paf::PhMenuList *w, void *arg, s32 index) {
     Str_00000B48Local s(out);
     w->vfuncB0(&s.str, (index << 16) | 0xC8);
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003278);
 #endif
 
 #if FW_VERSION < 201
@@ -667,13 +663,19 @@ void func_00004C48(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001AEC8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00004334(paf::PhWidget *w)
 {
+#if FW_VERSION == 100
     w->SetCallBack(0x10001, func_0000407C, 0);
     if (D_0001F3FC == 3) {
         w->vfunc54(1, 0.0f);
         w->KillTimerCB(0x1000003);
+#else
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000407C, 0);
+    if (D_0001F3FC == 3) {
+        w->SetVisible(1, 0.0f);
+#endif
         w->ShowFade(200.0f, true, 0);
         D_0001F3F4->HideFade(200.0f, true, 0);
         vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
@@ -804,45 +806,6 @@ void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00004334(paf::PhWidget *w)
-{
-    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000407C, 0);
-    if (D_0001F3FC == 3) {
-        w->SetVisible(1, 0.0f);
-        w->ShowFade(200.0f, true, 0);
-        D_0001F3F4->HideFade(200.0f, true, 0);
-        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
-        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
-        vsh::ShowButtonNavigation_Enter(true);
-        vsh::ShowButtonNavigation_Back(true);
-        func_0000E098();
-    }
-}
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000443C);
-
-void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg)
-{
-    if (((e->unk8 >> 8) & 0x80) == 0) {
-        D_0001F31C.unk8->PlaySound(D_0001AEC8);
-        if (D_0001F3FC != 3) {
-            func_00017A18(&D_0001F31C);
-        } else {
-            func_0000E054(true);
-            vsh::ShowButtonNavigation_Enter(false);
-            vsh::ShowButtonNavigation_Back(false);
-            D_0001F3F4->ShowFade(200.0f, true, 0);
-            D_0001F31C.Pop();
-        }
-    }
-}
-
-void func_000046F4(void) {
-
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004128(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
@@ -864,7 +827,7 @@ void func_000043B4(void) {
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001AEC8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000046FC);
 #endif
 
@@ -973,7 +936,7 @@ s32 func_00004D08(void)
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 const u16 *func_00004D68(void)
 {
     char name[0x31];
@@ -993,7 +956,11 @@ const u16 *func_00004D68(void)
     func_00016C3C(name, &city);
     paf::View *view = D_0001F320;
     s32 lang = paf::Framework::Instance()->unk90;
+#if FW_VERSION == 103
+    s32 res = view->res54;
+#else
     s32 res = view->resource;
+#endif
     PAF_Resource_GetPageNodeByID(res, (s32) D_0001B1D0, &page);
     PAF_Resource_DOMGetNodeChildByPos(res, page, 0, &n1);
     PAF_Resource_DOMGetNodeChildByPos(res, n1, 0, &n2);
@@ -1001,10 +968,6 @@ const u16 *func_00004D68(void)
     PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(entry), lang, (void *) &work, &str, &len);
     return str;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004D68);
 #endif
 
 #if FW_VERSION < 201
@@ -1045,19 +1008,21 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001242C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011260);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006D38);
-#endif
-
+#if FW_VERSION < 201
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011284);
+#endif
 
 void func_00006D38(void)
 {
     if (D_0001309C == 0) {
         D_00014F64->HideFade(0.0f, true, 0);
         D_00014F6C->ShowFade(0.0f, true, 0);
+#if FW_VERSION < 150
         D_00014F74->vfuncB0(&Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgsysconf_initsetup_lang_direction_r", -1)).str, 0);
+#else
+        D_00014F74->vfuncB0(&Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F320, D_0001249C, -1)).str, 0);
+#endif
         D_00014F74->vfunc6C(0x24, 0);
     } else if (D_0001309C == 4) {
         D_00014F64->ShowFade(0.0f, true, 0);
@@ -1254,11 +1219,11 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4C8);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4DC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000077BC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::PhWidget *child = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(paf::WidgetCast<paf::PhScene>(w), D_0001309C);
@@ -1371,7 +1336,7 @@ void func_00007E28(paf::PhWidget *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -1424,7 +1389,7 @@ void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00005D50);
 #endif
 
@@ -1775,7 +1740,7 @@ void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000AAA0(paf::PhWidget *w)
 {
     vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
@@ -1817,7 +1782,7 @@ void func_0000AAA0(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000AAA0);
 #endif
 

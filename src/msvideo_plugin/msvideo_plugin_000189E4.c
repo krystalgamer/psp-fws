@@ -660,7 +660,7 @@ struct Info199A0 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000199A0(s32 ctx) {
     Info199A0 info;
     s32 ret = -1;
@@ -700,7 +700,7 @@ struct AudioInfo19AAC {
 /* 0: exactly one playable AAC track, 1: unsupported parameters, -1: error */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00019AAC(s32 mp4) {
     AudioInfo19AAC info;
     if (((s32 (*)(s32, s32, AudioInfo19AAC *)) func_0002CA5C)(mp4, 1, &info) != 0) return -1;
@@ -735,9 +735,7 @@ static inline void SwapUtf16Bytes(u8 *p, u32 count) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000199A0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019AAC);
 #endif
 
 #if FW_VERSION < 201

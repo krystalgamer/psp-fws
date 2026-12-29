@@ -121,7 +121,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000069A8);
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000069B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00005684(OskEdit *o, s32 mode) {
     s32 pos = o->unk460;
     if (o->unk468 > 0) {
@@ -138,7 +138,11 @@ s32 func_00005684(OskEdit *o, s32 mode) {
     o->unk464 = pos;
     o->unk470 = 0;
     o->unk468 = 0;
+#if FW_VERSION == 100
     if ((u32)o->unk460 > o->text418->GetTextLength()) {
+#else
+    if (o->unk460 > (s32)o->text418->GetTextLength()) {
+#endif
         o->unk460 = o->text418->GetTextLength();
     }
     o->unk464 = o->unk460;
@@ -148,10 +152,6 @@ s32 func_00005684(OskEdit *o, s32 mode) {
     func_00008408(o, o->unk454);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00005684);
 #endif
 
 #if FW_VERSION < 201

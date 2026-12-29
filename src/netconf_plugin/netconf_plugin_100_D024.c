@@ -238,7 +238,7 @@ void func_0000D92C(f32 time) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000CE80() == 0) {
         func_0000D7E0(arg3);
@@ -249,9 +249,6 @@ void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D9AC);
-#endif
 
 #if FW_VERSION < 150
 void func_0000D9FC(f32 time) {
@@ -303,7 +300,7 @@ void func_0000DAD8(s32 arg, f32 time) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DAD8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
     if (func_0000CF24(arg3->name) == 0) {
         func_0000D7E0(arg3);
@@ -314,9 +311,6 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DB5C);
-#endif
 
 #if FW_VERSION < 150
 void func_0000DBB0(const char *page, f32 time) {
@@ -334,7 +328,7 @@ void func_0000DBB0(const char *page, f32 time) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DBB0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
     if (func_0000D024((const char *) arg3->arg, arg3->mode) == 0) {
         func_0000D7E0(arg3);
@@ -345,9 +339,6 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DC48);
-#endif
 
 #if FW_VERSION < 150
 void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
@@ -377,7 +368,7 @@ void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
 INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DCA0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000D180() == 0) {
         func_0000D7E0(arg3);
@@ -388,9 +379,6 @@ void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DD58);
-#endif
 
 #if FW_VERSION < 150
 void func_0000DDA8(const vec4 &color, float time) {

@@ -292,9 +292,56 @@ extern "C" void func_00038C04(void);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003696C);
+s32 func_0003696C(u32 arg0, s32 arg1) {
+    s32 r = 4;
+    switch (arg0) {
+    case 3: case 4: case 5: case 9: case 10: case 11: case 12: case 14: case 15: case 16: case 17: case 20: case 21:
+        if (arg1 >= 2) {
+            r = 1;
+        } else {
+            r = (arg1 < 1) << 1;
+        }
+        break;
+    case 0: case 1: case 2: case 6:
+        r = 4;
+        break;
+    case 7: case 8: case 13: case 18: case 19: case 22: case 23:
+        r = 3;
+        break;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000369C0);
+extern "C" s32 func_000369C0(s32 cmd, MusicCmd *arg1, MusicRpcRes *out) {
+    s32 state = D_00062D74;
+    s32 err = 0x500E;
+    s32 tmp0;
+    s32 idx;
+    *(s32 *) out = 0x500E;
+    tmp0 = 0;
+    if (state != 0) {
+        DispatchEnt369C0 *tbl = D_00061B68[state - 1];
+        s32 handled = 0;
+        for (s32 i = 0; tbl[i].cmd != 0; i++) {
+            if (tbl[i].cmd == cmd) {
+                err = tbl[i].fn(arg1, &tmp0, &idx, out);
+                if (err == 0) {
+                    state = tbl[i].nextState[idx];
+                }
+                handled = 1;
+                break;
+            }
+        }
+        if (handled == 0) {
+            func_00038F5C((s32 *)((s32) out), 0x500D);
+        }
+        D_00062D74 = state;
+    } else {
+        err = 0x5002;
+    }
+    *(s32 *) out = func_0003696C(D_00062D74, D_00063070.unk18);
+    return err;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -590,11 +637,79 @@ Class_00060540::Class_00060540() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036E4C);
+extern "C" s32 func_00036E4C(MusicCmd *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    s32 r = func_00038CD4(arg0->unk4, arg0->unk0, arg0->unk8);
+    if (r == 0) {
+        if (D_00063070.unk3C == 1) {
+            D_00063070.unk3C = 0;
+            D_00063070.unk4 = arg0->unk8;
+            r = func_000394F8(D_00063070.unk18, *(s32 *)((char *)&D_00063070 + 0x40), 1, arg2, 2, 1, (MusicRpcRes *) arg3);
+        } else {
+            r = func_0003942C(arg2, 1);
+            if (r != 0) {
+                D_00063070.unk4 = 1;
+            }
+        }
+    } else {
+        *arg2 = 1;
+    }
+    func_00038F5C((s32 *)(arg3), r);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036F2C);
+extern "C" s32 func_00036F2C(Obj36F2C *a0, s32 a1, s32 *a2, s32 a3) {
+    *a2 = 0;
+    s32 ret = 0x5001;
+    if (a0->unkC < 2) {
+        s32 x, lo;
+        if (a0->unkC == 0) {
+            lo = D_00063070.unk8;
+            x = D_00063070.unk4;
+            if (lo == 0) {
+                lo = -1;
+            }
+        } else {
+            x = a0->unk8;
+            lo = -1;
+        }
+        s32 hi = -1;
+        ret = func_00039228(1, x, 1, lo, hi, 1);
+        if (ret == 0) {
+            D_00063070.unk4 = x;
+            D_00063070.unk8 = (lo == hi) ? 0 : lo;
+            D_00063070.unk24 = lo;
+            D_00063070.unk28 = hi;
+            D_00063070.unk18 = 1;
+        } else {
+            D_00063070.unk4 = x;
+            D_00063070.unk8 = 0;
+        }
+    }
+    func_00038F5C((s32 *)(a3), ret);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00037024);
+extern "C" s32 func_00037024(Obj37024 *a0, s32 a1, s32 *a2, s32 *a3) {
+    s32 one = 1;
+    *a2 = 0;
+    s32 x = a0->unk8;
+    s32 lo = a0->unk10;
+    s32 hi = a0->unk14;
+    s32 ret = func_00039228(one, x, one, lo, hi, one);
+    if (ret == 0) {
+        D_00063070.unk4 = x;
+        D_00063070.unk8 = (lo == -1) ? 0 : lo;
+        D_00063070.unk24 = lo;
+        D_00063070.unk28 = hi;
+        D_00063070.unk18 = one;
+    } else {
+        D_00063070.unk4 = x;
+        D_00063070.unk8 = 0;
+    }
+    func_00038F5C(a3, ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000370F0);
 

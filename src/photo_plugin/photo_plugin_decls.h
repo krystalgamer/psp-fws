@@ -4822,7 +4822,7 @@ s32 func_0001A738_v100(void **a, void **b);
 void func_0001A7F0(u8 *obj, s32 v);
 struct PhJobVecOwner;
 void func_0001A814(struct PhJobVecOwner *, s32);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg);
 #else
 s32 func_0001A8A8(s32, s32, s32);

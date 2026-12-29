@@ -2166,7 +2166,7 @@ void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00007704(s32 arg0);
 void func_0000777C(void);
 void func_00007794(s32 arg0);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000078A4(s32 arg0);
 #endif
 void func_00007940(s32 arg0);
@@ -2463,14 +2463,14 @@ void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C3A0(void);
 void func_0000C3D8(paf::PhHandler *arg0);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #ifdef __cplusplus
 void func_0000C4A0(paf::PhWidget *w, s32 code);
 #endif
 #else
 s32 func_0000C4A0(s32, s32);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #ifdef __cplusplus
 void func_0000C544(paf::PhWidget *w, s32 code);
 #endif
@@ -2525,7 +2525,7 @@ s32 func_0000CC68(void);
 void func_0000CCAC(void);
 void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CCF0(void);
-#if FW_VERSION < 150 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_0000CD6C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 s32 func_0000CDF8(void);
@@ -2562,7 +2562,7 @@ void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000D2BC(void);
 s32 func_0000D2DC(s32 arg0);
 void func_0000D31C(f32 time);
-#if FW_VERSION < 150 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_0000D328(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_0000D368(void);
@@ -2596,7 +2596,7 @@ void func_0000D838(paf::PhHandler *arg0);
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D910(void);
 void func_0000D92C(f32 time);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
 void func_0000D9FC(f32 time);
@@ -2604,17 +2604,17 @@ void func_0000D9FC(f32 time);
 void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3);
 #endif
 void func_0000DAD8(s32 arg, f32 time);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3);
 #endif
 void func_0000DBB0(const char *page, f32 time);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3);
 #endif
 #ifdef __cplusplus
 void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
 void func_0000DDA8(const vec4 &color, float time);

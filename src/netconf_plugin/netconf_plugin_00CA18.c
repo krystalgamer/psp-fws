@@ -164,7 +164,7 @@ done:
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CCF0);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0000CDF8(void)
 {
     s32 ret = 0x80110400;
@@ -187,9 +187,6 @@ s32 func_0000CDF8(void)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CDF8);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0000CE80(void)

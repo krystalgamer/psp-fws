@@ -2346,7 +2346,7 @@ void func_000006D8(const u16 *text)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00000790(void)
 {
     D_0000F0C0[0] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
@@ -2360,11 +2360,11 @@ void func_00000790(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000790);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00000914(void)
 {
     D_0000F0C0[0] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
@@ -2378,7 +2378,7 @@ void func_00000914(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000914);
 #endif
 
@@ -4252,7 +4252,7 @@ void func_000048D8(void)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00004998(void) {
     D_0000F170 = 0;
     D_0000F140->paf::View::PageClose((char const*) (&D_000120FC));
@@ -4265,7 +4265,7 @@ void func_00004998(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004998);
 #endif
 
@@ -4477,7 +4477,7 @@ s32 func_00004FE8(s32 kind, const char *name) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000503C(void)
 {
     D_0000F334 = 0;
@@ -4494,11 +4494,15 @@ void func_0000503C(void)
         }
     }
     D_0000F334 = 1;
+#if FW_VERSION == 100
     vsh::Infobar_Close();
+#else
+    vsh::Infobar_Close(false);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
 #endif
 

@@ -74,7 +74,7 @@ void func_00023FA4(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
     SceIoStat st;
     s32 r = sceIoGetstat(arg0, &st);
@@ -93,9 +93,6 @@ extern "C" s32 func_0002476C(void);
 struct StatOut24044 { u8 attr; u8 pad[7]; s64 size; };
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00023FC8);
-#endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_00024044(StatOut24044 *out, const char *path) {
