@@ -12,11 +12,83 @@
 #include "mediaman_decls.h"
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v103);
+s32 func_00000000_v103(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
+    s32 mode;
+    s32 ret = 0;
+
+    sceUmd_0F7E578A();
+    switch (ev) {
+    case 0x10000:
+        break;
+    case 0x400:
+        while (sceUmdNegateLeptonWakeup() != 0)
+            ;
+        mode = sceUmdGetSuspendResumeMode();
+        if (mode == 1 && sceUmdCheckMedium() == mode)
+            sceKernelNotifyCallback(sceUmdGetDetectUMDCallBackId(), 1);
+        func_00001448(0x80000021);
+        func_0000198C(3);
+        func_00001C60(arg3);
+        break;
+    case 0x402:
+        ret = func_00001C98();
+        sceUmdDisableUMDDetectIntr();
+        if (ret == 0)
+            sceUmdUnuseUMDDetectIntr();
+        break;
+    case 0x100000:
+        func_00001524(0x80000021);
+        func_0000198C(4);
+        ret = func_00001CA4(arg2);
+        func_00002480();
+        sceUmdEnableUMDDetectIntr();
+        while (sceUmdNegateLeptonWakeup() != 0)
+            ;
+        break;
+    case 0x100002:
+        ret = func_00001CDC();
+        if (ret == 0)
+            sceUmdEnableUMDDetectIntr();
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v102);
+s32 func_00000000_v102(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ef;
+    s32 ret = 0;
+
+    ef = sceUmd_0F7E578A();
+    switch (ev) {
+    case 0x10000:
+        break;
+    case 0x400:
+        func_00001448(0x80000021);
+        func_0000198C(3);
+        sceKernelClearEventFlag(ef, 0xFFC8FFFF);
+        func_00001C60(arg3);
+        break;
+    case 0x402:
+        ret = func_00001C98();
+        if (ret == 0)
+            sceUmdUnuseUMDDetectIntr();
+        break;
+    case 0x100000:
+        func_00001524(0x80000021);
+        func_0000198C(4);
+        sceKernelClearEventFlag(ef, 0xFFC8FFFF);
+        ret = func_00001CA4(arg2);
+        break;
+    case 0x100002:
+        ret = func_00001CDC();
+        if (ret == 0)
+            sceUmdEnableUMDDetectIntr();
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -404,7 +476,53 @@ err_thread:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000002E0);
+s32 func_000002E0(void) {
+    s32 ret;
+
+    ret = sceKernelCreateThread("SceMediaManUMD", func_000004AC, 0x28, 0x1000, 0x200001, 0);
+    if (ret >= 0)
+        D_00002B70 = ret;
+    ret = sceKernelCreateSema("SceMediaManUMD", 0, 1, 1, 0);
+    if (ret < 0)
+        goto err_thread;
+    D_00002B80 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManUMD", 0, 0, 0);
+    if (ret < 0)
+        goto err_sema;
+    D_00002B90 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManUser", 0x200, 0, 0);
+    if (ret < 0)
+        goto err_ef;
+    D_00002B50 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManIntr", 0x200, 0, 0);
+    if (ret < 0)
+        goto err_user;
+    D_00002B60 = ret;
+    __builtin_memcpy(D_00002BC0, D_000028FC, 7);
+    __builtin_memcpy(D_00002C00, D_000028FC, 7);
+    D_00002E20 = -1;
+    sceKernelStartThread(D_00002B70, 0, 0);
+    return 0;
+
+err_user:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteEventFlag(D_00002B90);
+    sceKernelDeleteEventFlag(D_00002B50);
+    return ret;
+err_ef:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteEventFlag(D_00002B90);
+    return ret;
+err_sema:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    return ret;
+err_thread:
+    sceKernelDeleteThread(D_00002B70);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -546,8 +664,59 @@ s32 func_000007C4(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000007C4);
+#if FW_VERSION == 102
+s32 func_000007C4(void) {
+    s32 cbid;
+    s32 ret = 0;
+    s32 i;
+    u32 oldGp;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceKernelGetThreadmanIdType(cbid) == 8) {
+        sceUmdSetDriveStatus(1);
+        sceKernelNotifyCallback(cbid, 1);
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slotState[0][i] == 0x10) {
+            if (D_00002980.slotFunc[0][i] != 0) {
+                oldGp = pspSetGp(D_00002980.slotGp[0][i]);
+                ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(1, D_00002980.slotArg[0][i]);
+                pspSetGp(oldGp);
+            }
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000007C4(void) {
+    s32 cbid;
+    s32 ret = 0;
+    s32 i;
+    u32 oldGp;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceKernelGetThreadmanIdType(cbid) == 8) {
+        sceUmdClearDriveStatus(2);
+        sceUmdSetDriveStatus(1);
+        sceKernelNotifyCallback(cbid, 1);
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slotState[0][i] == 0x10) {
+            if (D_00002980.slotFunc[0][i] != 0) {
+                oldGp = pspSetGp(D_00002980.slotGp[0][i]);
+                ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(1, D_00002980.slotArg[0][i]);
+                pspSetGp(oldGp);
+            }
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -575,12 +744,82 @@ s32 func_000008B4(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000008B4);
+#if FW_VERSION == 102
+s32 func_000008B4(void) {
+    s32 cbid;
+    s32 ret;
+    s32 st;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    sceUmdSetDriveStatus(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8)
+        sceKernelNotifyCallback(cbid, 2);
+    ret = func_00001758(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8 && ret == 0) {
+        if ((u32)(D_000012F8 - 1) < 2)
+            st = 0x22;
+        else
+            st = 0x12;
+        sceUmdClearDriveStatus(9);
+        sceUmdSetDriveStatus(st);
+        sceKernelNotifyCallback(cbid, st);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000008B4(void) {
+    s32 cbid;
+    s32 ret;
+    s32 st;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    sceUmdClearDriveStatus(1);
+    sceUmdSetDriveStatus(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8)
+        sceKernelNotifyCallback(cbid, 2);
+    ret = func_000015A0(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8 && ret == 0) {
+        if (D_000012F8 == 2)
+            st = 0x22;
+        else
+            st = 0x12;
+        sceUmdClearDriveStatus(9);
+        sceUmdSetDriveStatus(st);
+        sceKernelNotifyCallback(cbid, st);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00000A00);
+s32 func_00000A00(void) {
+    s32 var_v1;
+
+    if (func_00001980() != 3) {
+        if (sceUmdIsUMD() != 0) {
+            func_0000198C(1);
+            sceKernelClearEventFlag(D_00002B90, -0x11U);
+            sceKernelSetEventFlag(D_00002B90, 0x10U);
+            var_v1 = 0x10;
+        } else {
+            func_0000198C(0);
+            sceKernelClearEventFlag(D_00002B90, -0x21U);
+            sceKernelSetEventFlag(D_00002B90, 0x20U);
+            do {
+
+            } while (sceUmdNegateLeptonWakeup() != 0);
+            var_v1 = 0x20;
+        }
+        D_00002AE0 = var_v1;
+    } else if (sceUmdIsUMD() == 0) {
+        do {
+
+        } while (sceUmdNegateLeptonWakeup() != 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -591,19 +830,19 @@ s32 func_00000A00(void) {
         if (sceUmdIsUMD() != 0) {
             func_0000198C(1);
             sceKernelClearEventFlag(D_00002B90, -0x11U);
-            sceKernelPollSema(D_00002D70, 1);
+            sceKernelPollSema(D_00002B80, 1);
             sceKernelSetEventFlag(D_00002B90, 0x10U);
-            sceKernelSignalSema(D_00002D70, 1);
+            sceKernelSignalSema(D_00002B80, 1);
             var_v1 = 0x10;
         } else {
             func_0000198C(0);
             sceKernelClearEventFlag(D_00002B90, -0x21U);
-            sceKernelPollSema(D_00002D70, 1);
+            sceKernelPollSema(D_00002B80, 1);
             sceKernelSetEventFlag(D_00002B90, 0x20U);
             do {
 
             } while (sceUmdNegateLeptonWakeup() != 0);
-            sceKernelSignalSema(D_00002D70, 1);
+            sceKernelSignalSema(D_00002B80, 1);
             var_v1 = 0x20;
         }
         D_00002AE0 = var_v1;
@@ -668,7 +907,27 @@ s32 sceUmdIsUMD(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
+s32 sceUmdIsUMD(void) {
+    s32 ret = 0;
+    u32 port;
+    s32 intr;
+
+    if (sceKernelDipswAll() & 0x10000) {
+        SceUmdCbState *st = &D_00002980;
+
+        if (st->f6acFunc != NULL) {
+            u32 oldGp = pspSetGpMem(st->f6acGp);
+
+            ret = ((s32 (*)(void *))st->f6acFunc)(st->f6acArg);
+            pspSetGp(oldGp);
+        }
+        return ret;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    port = sceGpioPortRead();
+    sceKernelCpuResumeIntr(intr);
+    return (port >> 26) & 1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -769,7 +1028,18 @@ s32 sceUmdUnRegisterPowerOnOffUMDCallBack(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_00000EF8);
+s32 func_00000EF8(void) {
+    SceUmdCbState *st = &D_00002980;
+    s32 ret = 0;
+
+    if (st->powerOnOffFunc != NULL) {
+        u32 oldGp = pspSetGpMem(st->powerOnOffGp);
+
+        ret = ((s32 (*)(s32, void *))st->powerOnOffFunc)(1, st->powerOnOffArg);
+        pspSetGp(oldGp);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -820,7 +1090,27 @@ void sceUmdUnRegisterActivateDVDCallBack(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
+s32 func_00000000(s32 *out) {
+    SceUmdCbState *st;
+    s32 ret = 0;
+    u32 oldGp;
+    s32 *arg;
+    s32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    st = &D_00002980;
+    if (st->infoFunc != NULL) {
+        oldGp = pspSetGpMem(st->infoGp);
+        ret = ((s32 (*)(void *))st->infoFunc)(st->infoArg);
+        arg = (s32 *)st->infoArg;
+        pspSetGp(oldGp);
+        v = arg[1];
+        out[0] = 8;
+        out[1] = v;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -889,7 +1179,6 @@ s32 func_00000F7C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 s32 func_00000F7C(void) {
     s32 info[3];
@@ -950,9 +1239,68 @@ s32 func_00000F7C(void) {
     sceUmdSetDriveStatus(8);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
 #endif
+
+#if FW_VERSION == 103
+s32 func_00000F7C(void) {
+    s32 info[3];
+    s32 unit;
+    s32 cbid;
+    s32 ret;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceUmdCheckMedium() != 0) {
+        if (strcmp(D_00002BC0, D_00002C00) == 0) {
+            ret = func_000015A0(0x100);
+        } else {
+            unit = 2;
+            ret = sceIoAssign(D_00002BC0, "umd0:", "isofs0:", 1, &unit, 4);
+        }
+        if (ret == 0) {
+            memcpy(D_00002C00, D_00002BC0, strlen(D_00002BC0));
+            sceUmdClearDriveStatus(0x19);
+            if (sceKernelGetThreadmanIdType(cbid) == 8) {
+                sceKernelNotifyCallback(cbid, 0x22);
+            }
+            sceUmdSetDriveStatus(0x22);
+            sceUmdGetDiscInfo(info);
+            D_000012F8 = 2;
+            return 0;
+        }
+        D_000012F8 = 0;
+        if (sceKernelGetThreadmanIdType(cbid) == 8) {
+            sceKernelNotifyCallback(cbid, 0xA);
+        }
+        sceUmdSetDriveStatus(0xA);
+        sceUmdClearDriveStatus(0x30);
+    } else {
+        unit = 1;
+        if (strcmp(D_00002BC0, D_00002C00) != 0) {
+            ret = sceIoAssign(D_00002BC0, "umd0:", "isofs0:", 1, &unit, 4);
+        } else {
+            ret = func_000015A0(0x100);
+        }
+        if (ret < 0) {
+            sceUmdSetDriveStatus(9);
+            D_000012F8 = 0;
+        } else {
+            memcpy(D_00002C00, D_00002BC0, strlen(D_00002BC0));
+            D_000012F8 = 1;
+        }
+        if (sceKernelGetThreadmanIdType(cbid) == 8) {
+            sceKernelNotifyCallback(cbid, 9);
+        }
+        sceUmdClearDriveStatus(0x30);
+        sceUmdSetDriveStatus(9);
+        return ret;
+    }
+    if (sceKernelGetThreadmanIdType(cbid) == 8) {
+        sceKernelNotifyCallback(cbid, 8);
+    }
+    D_000012F8 = 1;
+    sceUmdSetDriveStatus(8);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -987,7 +1335,36 @@ s32 func_000011DC(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000011DC);
+s32 func_000011DC(void) {
+    s32 ret;
+    s32 cbid;
+    SceUmdCbState *st;
+    u32 oldGp;
+
+    if (sceUmdGetAssignedFlag() != 0)
+        ret = sceIoUnassign(D_00002BC0);
+    else
+        ret = 0;
+    if (ret == 0) {
+        D_000012F8 = 0;
+        sceUmdClearDriveStatus(0x30);
+        __builtin_memset(D_00002C00, 0, 32);
+        __builtin_memcpy(D_00002C00, D_000028FC, 7);
+        if (D_00002B10 == 0) {
+            st = &D_00002980;
+            if (st->powerOnOffFunc != NULL) {
+                oldGp = pspSetGpMem(st->powerOnOffGp);
+                ((s32 (*)(s32, void *))st->powerOnOffFunc)(0, st->powerOnOffArg);
+                pspSetGp(oldGp);
+            }
+        }
+    }
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceKernelGetThreadmanIdType(cbid) == 8)
+        sceKernelNotifyCallback(cbid, 8);
+    sceUmdSetDriveStatus(8);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1006,7 +1383,25 @@ void sceUmdSetDriveStatus(u32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000014C4);
+s32 func_000014C4(void) {
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < D_00002980.suspendCount; i++) {
+        if ((D_00002980.slotState[1][i] & 0x10) && (D_00002980.slotState[1][i] & 0x10000)) {
+            if (D_00002980.slotFunc[1][i] != 0) {
+                u32 oldGp = pspSetGpMem(D_00002980.slotGp[1][i]);
+
+                ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x10000, &D_00002980.slotArg[1][i]);
+                pspSetGp(oldGp);
+            }
+            sceKernelSetEventFlag(D_00002B60, 0x100000);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1037,8 +1432,49 @@ void func_00001448(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000015CC);
+#if FW_VERSION == 102
+s32 func_000015CC(void) {
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < D_00002980.suspendCount; i++) {
+        if ((D_00002980.slotState[1][i] & 0x10) && (D_00002980.slotState[1][i] & 0x20000)) {
+            if (D_00002980.slotFunc[1][i] != 0) {
+                u32 oldGp = pspSetGpMem(D_00002980.slotGp[1][i]);
+
+                ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x20000, &D_00002980.slotArg[1][i]);
+                pspSetGp(oldGp);
+            }
+            sceKernelSetEventFlag(D_00002B60, 0x200000);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000015CC(void) {
+    s32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < D_00002980.suspendCount; i++) {
+        if ((D_00002980.slotState[1][i] & 0x10) && (D_00002980.slotState[1][i] & 0x20000)) {
+            if (D_00002980.slotFunc[1][i] != 0) {
+                u32 oldGp = pspSetGpMem(D_00002980.slotGp[1][i]);
+
+                ret = ((s32 (*)(s32, void *))D_00002980.slotFunc[1][i])(0x20000, &D_00002980.slotArg[1][i]);
+                pspSetGp(oldGp);
+            }
+            if (func_00001980() != 3)
+                sceKernelSetEventFlag(D_00002B60, 0x200000);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1070,11 +1506,90 @@ s32 sceUmdGetAssignedFlag(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000016E0);
+s32 sceUmdGetUMDPower(void) {
+    s32 ret = 1;
+    s32 r = 0;
+    SceUmdCbState *st;
+
+    if ((sceKernelDipswAll() & 0x10000) == 0) {
+        st = &D_00002980;
+        if (st->getPowerFunc != NULL) {
+            u32 oldGp = pspSetGpMem(st->getPowerGp);
+
+            r = ((s32 (*)(void *))st->getPowerFunc)(st->getPowerArg);
+            pspSetGp(oldGp);
+        }
+        ret = r;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
+s32 func_000015A0(s32 mode) {
+    s32 ret = 0;
+    s32 dip;
+    s32 cbid;
+    s32 i;
+    u32 oldGp;
+
+    dip = sceKernelDipswAll();
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (dip & 0x10000) {
+        SceUmdCbState *st = &D_00002980;
+
+        if (st->activateFunc != NULL) {
+            oldGp = pspSetGpMem(st->activateGp);
+            ret = ((s32 (*)(void *))st->activateFunc)(st->activateArg);
+            pspSetGp(oldGp);
+        }
+        sceKernelSetEventFlag(D_00002B60, 0x40000);
+        if (ret < 0) {
+            if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+                sceUmdClearDriveStatus(0x12);
+                sceUmdSetDriveStatus(9);
+                sceKernelNotifyCallback(cbid, 9);
+            } else {
+                sceUmdClearDriveStatus(0x10);
+                sceUmdSetDriveStatus(8);
+                sceKernelNotifyCallback(cbid, 8);
+            }
+            return ret;
+        }
+        return ret;
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slotState[0][i] == 0x10) {
+            if (D_00002980.slotFunc[0][i] != 0) {
+                oldGp = pspSetGpMem(D_00002980.slotGp[0][i]);
+                ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(mode, D_00002980.slotArg[0][i]);
+                pspSetGp(oldGp);
+            }
+            if (mode == 0x100) {
+                if (func_00001980() != 3)
+                    sceKernelSetEventFlag(D_00002B60, 0x40000);
+            } else if (mode == 2) {
+                if (func_00001980() != 3)
+                    sceKernelSetEventFlag(D_00002B60, 0x10000);
+            }
+            if (ret == 0 && i == 0) {
+                sceKernelNotifyCallback(cbid, 0x12);
+            } else if (ret < 0) {
+                if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+                    sceUmdClearDriveStatus(0x12);
+                    sceUmdSetDriveStatus(9);
+                    sceKernelNotifyCallback(cbid, 9);
+                } else {
+                    sceUmdClearDriveStatus(0x10);
+                    sceUmdSetDriveStatus(8);
+                    sceKernelNotifyCallback(cbid, 8);
+                }
+                return ret;
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1082,7 +1597,10 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00001758);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001980);
+s32 func_00001980(void) {
+    return D_00002E20;
+}
+
 #endif
 
 #if FW_VERSION == 103
@@ -1092,7 +1610,10 @@ s32 func_00001980(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_0000198C);
+void func_0000198C(s32 arg0) {
+    D_00002E20 = arg0;
+}
+
 #endif
 
 #if FW_VERSION == 103
@@ -1101,7 +1622,7 @@ void func_0000198C(s32 arg0) {
 }
 
 void func_00001998(void) {
-    sceKernelDeleteSema(D_00002D70);
+    sceKernelDeleteSema(D_00002B80);
     sceKernelDeleteThread(D_00002B70);
     sceKernelDeleteEventFlag(D_00002B50);
     sceKernelDeleteEventFlag(D_00002B90);
@@ -1282,7 +1803,18 @@ s32 sceUmdRegisterPowerOnOffUMDCallBack(void *func, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_00001BC0);
+s32 func_00001BC0(void) {
+    SceUmdCbState *st = &D_00002980;
+    s32 ret = 0;
+
+    if (st->powerOnOffFunc != NULL) {
+        u32 oldGp = pspSetGpMem(st->powerOnOffGp);
+
+        ret = ((s32 (*)(s32, void *))st->powerOnOffFunc)(0, st->powerOnOffArg);
+        pspSetGp(oldGp);
+    }
+    return ret;
+}
 
 s32 func_00001C24(void) {
     sceGpioPortSet(0x02000000);
@@ -1715,38 +2247,6 @@ s32 sceUmdGetDriveStatus(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 func_00001F2C(void) {
-    s32 temp_s1;
-
-    func_00001448(0x80000021);
-    sceKernelPollSema(D_00002D70, 1);
-    temp_s1 = sceKernelSetEventFlag(D_00002B90, 0x100U);
-    sceKernelSignalSema(D_00002D70, 1);
-    return temp_s1;
-}
-#endif
-
-#if FW_VERSION == 102
-void func_00001C60(void) {
-    sceUmdDisableUMDDetectIntr();
-    func_00001448(0x80000021);
-    sceKernelSetEventFlag(D_00002B90, 0x100U);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00001C98(void) {
-    return D_00002B40;
-}
-
-INCLUDE_ASM("nonmatchings/mediaman", func_00001CA4);
-
-s32 func_00001CDC(void) {
-    return D_00002B30;
-}
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", func_00000254);
 
@@ -1765,18 +2265,10 @@ s32 sceUmdGetAssignedFlag(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 void sceUmdSetAssignedFlag(s32 arg0) {
     D_000012F8 = arg0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmd_0F7E578A(void) {
-    return D_00002B60;
-}
-
-INCLUDE_ASM("nonmatchings/mediaman", func_00001E9C);
 #endif
 
 #if FW_VERSION >= 282
@@ -1912,31 +2404,6 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-    u32 t;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    t = timeout;
-    if (timeout == 0)
-        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
-    else
-        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, &t);
-    sceKernelClearEventFlag(evf, ~stat);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 282
 s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     u32 oldK1;
@@ -1956,31 +2423,6 @@ s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
         ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
     else
         ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, &t);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-    u32 t;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    t = timeout;
-    if (timeout == 0)
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, NULL);
-    else
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
-    sceKernelClearEventFlag(evf, ~stat);
     setK1(oldK1);
     return ret;
 }
@@ -2007,24 +2449,6 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
         ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
     setK1(oldK1);
     return ret;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdRegisterUMDCallBack(SceUID cbId) {
-    u32 oldK1;
-    s32 intr;
-
-    oldK1 = shiftK1Noreorder();
-    if (cbId < 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    intr = sceKernelCpuSuspendIntr();
-    D_0000132C = cbId;
-    sceKernelCpuResumeIntr(intr);
-    setK1(oldK1);
-    return 0;
 }
 #endif
 
@@ -2032,7 +2456,7 @@ s32 sceUmdRegisterUMDCallBack(SceUID cbId) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterUMDCallBack);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 void sceUmdSetDetectUMDCallBackId(s32 arg0) {
     s32 temp_a0;
 
@@ -2042,7 +2466,7 @@ void sceUmdSetDetectUMDCallBackId(s32 arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 282
+#if FW_VERSION == 282
 s32 sceUmdUnRegisterUMDCallBack(s32 arg0) {
     s32 var_a0;
     u32 temp_v1;
@@ -2059,24 +2483,7 @@ s32 sceUmdUnRegisterUMDCallBack(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdDeactivate(s32 mode, const char *aliasName) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-
-    oldK1 = shiftK1Noreorder();
-    evf = func_00001940();
-    sceUmdSetDeactivateData(mode, aliasName);
-    func_000018DC(0x2000);
-    sceKernelSetEventFlag(evf, 0x2000);
-    ret = func_00001928();
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 330)
+#if FW_VERSION >= 282 && FW_VERSION < 330
 s32 sceUmdGetDiscInfo(s32 *arg0) {
     s32 var_a1;
     u32 temp_s0;
@@ -2095,20 +2502,9 @@ s32 sceUmdGetDiscInfo(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDiscInfo);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 s32 sceUmdGetDetectUMDCallBackId(void) {
     return D_0000132C;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdCheckMedium(void) {
-    s32 ret;
-    u32 oldK1 = shiftK1Noreorder();
-
-    ret = sceUmdIsUMD();
-    setK1(oldK1);
-    return ret;
 }
 #endif
 
@@ -2125,26 +2521,6 @@ s32 sceUmdCheckMedium(void) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdWaitDriveStat(s32 stat) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
-    sceKernelClearEventFlag(evf, ~stat);
-    setK1(oldK1);
-    return ret;
-}
 #endif
 
 #if FW_VERSION >= 150
@@ -2164,100 +2540,6 @@ s32 sceUmdWaitDriveStat(s32 stat) {
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceUmdGetDriveStat(void) {
-    s32 ret;
-    u32 oldK1 = shiftK1Noreorder();
-
-    ret = sceUmdGetDriveStatus();
-    setK1(oldK1);
-    return ret;
-}
-
-s32 sceUmdGetErrorStat(void) {
-    s32 ret;
-    u32 oldK1 = shiftK1Noreorder();
-
-    ret = func_00001928();
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceUmdGetSuspendResumeMode(void) {
-    return D_00003000;
-}
-
-void sceUmdSetSuspendResumeMode(s32 arg0) {
-    D_00003000 = arg0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000221C(void) {
-    s32 ret;
-
-    ret = func_0000235C();
-    if (ret != 0)
-        return ret;
-    return 0;
-}
-
-s32 func_00002248(void) {
-    s32 ret = sceKernelReleaseSubIntrHandler(4, 26);
-
-    if (ret != 0)
-        return ret;
-    return 0;
-}
-
-s32 sceUmdEnableUMDDetectIntr(void) {
-    s32 temp_s0;
-    s32 temp_s1;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelEnableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
-}
-
-s32 sceUmdDisableUMDDetectIntr(void) {
-    s32 temp_s0;
-    s32 temp_s1;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelDisableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
-}
-
-s32 func_00002480(void) {
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceGpioSetPortMode(0x1A, 1);
-    var_s0 = temp_v0;
-    if (temp_v0 >= 0) {
-        temp_v0_2 = sceGpioSetIntrMode(0x1A, 4);
-        var_s0 = temp_v0_2;
-        if (temp_v0_2 >= 0) {
-            sceKernelCpuResumeIntr(temp_s1);
-        }
-    }
-    return var_s0;
-}
-
-void sceUmdUnuseUMDDetectIntr(void) {
-    sceGpioSetPortMode(0x1A, 2);
-}
-
-INCLUDE_ASM("nonmatchings/mediaman", func_0000235C);
 #endif
 
 #if FW_VERSION >= 150
