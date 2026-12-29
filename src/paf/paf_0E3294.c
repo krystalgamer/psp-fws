@@ -658,18 +658,18 @@ struct App_E41AC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_0019A4A0::Class_0019A4A0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new App_E41AC(this)) {
     this->flags |= 0x100;
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E41AC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A498);
 #endif
 
