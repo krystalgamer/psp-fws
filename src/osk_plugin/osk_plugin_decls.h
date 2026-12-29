@@ -1198,7 +1198,11 @@ void func_000079F0(OskEdit *o, VWStr *out);
 void func_000079F0(OskInputBox *arg0, s32 arg1);
 #endif
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00007B78(OskEdit *o, s32 z, float x, float y);
+#else
 s32 func_00007B78(void);
+#endif
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
 s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);
 s32 func_00007C94(OskEdit *o, const void *src);

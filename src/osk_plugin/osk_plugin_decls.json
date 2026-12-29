@@ -165,7 +165,7 @@
     "func_00007944": "void func_00007944(void);",
     "func_000079F0": "#if FW_VERSION == 100\n#ifdef __cplusplus\nvoid func_000079F0(OskEdit *o, VWStr *out);\n#endif\n#else\nvoid func_000079F0(OskInputBox *arg0, s32 arg1);\n#endif",
     "func_00007ADC": "s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);",
-    "func_00007B78": "s32 func_00007B78(void);",
+    "func_00007B78": "#if FW_VERSION >= 102 && FW_VERSION < 150\ns32 func_00007B78(OskEdit *o, s32 z, float x, float y);\n#else\ns32 func_00007B78(void);\n#endif",
     "func_00007B90": "s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);",
     "func_00007C0C": "s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);",
     "func_00007C94": "s32 func_00007C94(OskEdit *o, const void *src);",
