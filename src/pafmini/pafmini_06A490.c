@@ -475,7 +475,14 @@ void paf::PhXmItem::CloseOff(float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B1C0);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::PhXmItem::PlayerStart(float a, float b, vec4 const &v) {
+    SetAnim(0x1000017, a, b, 4, vec4(v.x, 0.0f, 0.0f, 1.0f));
+    SetAnim(0x1000014, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem11PlayerStartEffRK4vec4);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -727,6 +734,10 @@ void paf::PhXmItem::InfoEnter(float a, float b) {
     V6BBD4 v = {one, one, one, one};
     ((void (*)(paf::PhXmItem *, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(this, 0x1000024, a, b, 4, &v);
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0006BBD4(void *o, float a, float b) {
+    ((paf::PhWidget *)o)->SetAnim(0x1000025, a, b, 4, vec4(1.0f, 0.5f, 0.0f, 1.0f));
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
 #endif
@@ -741,6 +752,10 @@ void paf::PhXmItem::InfoExit(float a, float b) {
     float one = D_000D95D4;
     V6BC30 v = {one, one, one, one};
     ((void (*)(paf::PhXmItem *, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(this, 0x1000025, a, b, 4, &v);
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0006BC30(void *o, float a, float b) {
+    ((paf::PhWidget *)o)->SetAnim(0x1000025, a, b, 4, vec4(0.5f, D_000D95D4, 0.0f, D_000D95D4));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BC30);
@@ -2799,7 +2814,12 @@ extern "C" void func_00070E0C(int *p, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const float D_000D98A8;
+extern "C" void func_00070E58(void *o, float a, float b, float c) {
+    ((paf::PhWidget *)o)->SetAnim(0x100000E, b, c, 4, vec4(D_000D98A8, D_000D98A8, D_000D98A8, a));
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E58);
 #endif
 
@@ -3953,14 +3973,24 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D98A8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D98B8);
 
+#if FW_VERSION < 201
+#include "paf_appear.h"
+namespace paf {
+PhAppearBtnShadow::PhAppearBtnShadow(const PhWidget *w)
+    : PhAppearBase(w), s30(*(PhSRender *)&D_000E1750), sF0(*(PhSRender *)&D_000E1750) {
+    s30.fC = false;
+    sF0.fC = false;
+    s30.SetPos(3.0f, -3.0f, 0.0f, 1.0f);
+    sF0.SetPos(0.0f, -0.0f, 0.0f, 1.0f);
+}
+}
+extern const u32 k_vthdr_1069C0[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00072054);
 #endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000F4240);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidgetE);
 #endif
 

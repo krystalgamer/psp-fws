@@ -1158,3 +1158,4 @@ _ZN3paf9PhNumSpinC1EPNS_8PhWidgetEPNS_8PhAppearE = _ZN14PhNumSpin_CtorC1EPvS0_;
 func_0009156C = _ZN12PhNumSpin1008SetColorERK4vec4;
 _ZN3paf9PhNumSpin15SetVisibleDigitEi = _ZN12PhNumSpin10015SetVisibleDigitEi;
 func_000ECA00 = _ZN8ObjECA0015Method_000ECA00Ev;
+func_000FC474 = _ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE;

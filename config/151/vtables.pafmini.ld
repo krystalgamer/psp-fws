@@ -913,3 +913,4 @@ func_00069340 = _ZN3paf6PhSpin20SetSpinItemStyleVec4EiiPv;
 func_00069454 = _ZN3paf6PhSpin14SetSpinTextureEPii;
 func_0006998C = _ZN3paf6PhSpin8InitSpinEv;
 _ZN11PhWidget_Sp13UpdateCamerasEv = _ZN3paf8PhWidget13UpdateCamerasEv;
+func_00072054 = _ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE;
