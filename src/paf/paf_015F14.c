@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-cse-skip-blocks */
+/* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
