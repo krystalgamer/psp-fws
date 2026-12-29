@@ -10189,7 +10189,7 @@ s32 func_0000AA80(void) {
     *(volatile u32 *)0xBC600008 = 0x30;
     *(volatile u32 *)0xBC600010 = 0;
     __asm__ __volatile__("sync");
-    *(volatile u32 *)0xBC600000 = D_00015E00;
+    *(volatile u32 *)0xBC600000 = D_00015510;
     __asm__ __volatile__("sync");
     *(volatile u32 *)0xBC600004 = g_threadmanInfo.nextTimerEvent.low;
     __asm__ __volatile__("sync");
