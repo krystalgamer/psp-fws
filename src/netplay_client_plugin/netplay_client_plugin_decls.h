@@ -507,9 +507,16 @@ public:
     }
     Str_00000480 name;
     Str_00000480 module;
+#if FW_VERSION >= 103
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+#else
     void (*unk18)(void);
     s32 unk1C;
     void (*unk20)(void);
+#endif
     Str_00000480 rco;
     s32 unk30;
     s32 unk34;
@@ -519,11 +526,18 @@ public:
     s32 unk48;
     s32 unk4C;
 };
-/* the 3 words a plugin module's interface 1 starts with */
+/* the words a plugin module's interface 1 starts with */
 struct NcpPluginIface {
+#if FW_VERSION >= 103
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+#else
     void (*unk0)(void);
     s32 unk4;
     void (*unk8)(void);
+#endif
 };
 #endif
 
@@ -967,7 +981,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 #if FW_VERSION >= 201
 extern s32 func_00001210;
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
 extern s32 func_00001374;

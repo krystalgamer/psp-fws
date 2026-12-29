@@ -26,3 +26,4 @@ _ZN3vsh10FixedAlloc8InstanceEv = func_000058EC;
 _ZN3vsh10FixedAlloc6UnlockEPKc = func_000058E4;
 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_ = func_00005744;
 D_00006B58 = D_00006DC8;
+NcpSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;

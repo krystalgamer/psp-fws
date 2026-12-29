@@ -16,3 +16,4 @@ func_00006C30 = _ZN16Class_0000E6C0_27PopPageEv;
 func_00005110 = _ZN16Class_0000E6C0_24DumpEv;
 func_000004B0 = _ZN12Arr_00006CF4D1Ev;
 _ZN15StrArr_00003E08C1ERK6VAlloc = func_00003664;
+NcpSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;

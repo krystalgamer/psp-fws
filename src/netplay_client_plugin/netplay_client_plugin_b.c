@@ -68,7 +68,28 @@ void func_000005D8(void) {
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_b", D_0000E028);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000006C4);
+extern "C" const char D_000066DC[];
+extern "C" void func_00000874(void);
+extern "C" void func_000006C4(void);
+
+void func_000006C4(void) {
+    paf::Module m("flash0:/vsh/module/game_plugin.prx", 0, 0);
+    NcpPluginIface *iface = (NcpPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_0000E140);
+    param.module.Assign(D_0000E028);
+    param.unk18 = iface->unk0;
+    param.unk1C = iface->unk4;
+    param.unk24 = iface->unkC;
+    param.rco.Assign((const char *) &D_0000E158);
+    {
+        NcpStrLocal key(D_000066DC);
+        param.map[key.str] = VMapVal(0, 5);
+    }
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00000874);
+}
 
 void func_0000084C(s32 arg0) {
     if (arg0 == 0) {
@@ -129,7 +150,32 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin_b", D_0000E028);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000006A4);
+extern "C" const char D_0000634C[];
+extern "C" void func_00000854(void);
+extern "C" void func_000006A4(void);
+
+void func_000006A4(void) {
+    paf::Module m("flash0:/vsh/module/game_plugin.prx", 0, 0);
+    NcpPluginIface *iface = (NcpPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_0000E140);
+    param.module.Assign(D_0000E028);
+#if FW_VERSION >= 103
+    param.unk18 = iface->unk0;
+    param.unk1C = iface->unk4;
+    param.unk24 = iface->unkC;
+#else
+    *(NcpPluginIface *) &param.unk18 = *iface;
+#endif
+    param.rco.Assign((const char *) &D_0000E158);
+    {
+        NcpStrLocal key(D_0000634C);
+        param.map[key.str] = VMapVal(0, 5);
+    }
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00000854);
+}
 
 void func_0000082C(s32 arg0) {
     if (arg0 == 0) {
@@ -894,8 +940,83 @@ void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001374);
+#if FW_VERSION == 102
+void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            NcpSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(true);
+            vsh::ShowButtonNavigation_Back(true);
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_00006560, -1));
+            paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+            paf::PhWidget *x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000657C);
+            x->HideFade(200.0f, true, 0);
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 0, (void (*)(void)) func_000008DC, 4, 1, (s32) x);
+        }
+    }
+}
+#elif FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 D_00006AB8;
+extern "C" s32 D_00006B7C[];
+extern "C" s32 D_00006C0C;
+extern "C" s32 D_00006C10;
+#elif FW_VERSION == 150
+extern "C" s32 D_00006EBC_v150;
+extern "C" s32 D_00006F7C[];
+extern "C" s32 D_0000700C;
+extern "C" s32 D_00007010;
+#else
+extern "C" s32 D_00006EBC_v152;
+extern "C" s32 D_00006F7C[];
+extern "C" s32 D_0000700C;
+extern "C" s32 D_00007010;
+#endif
+void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        u32 code = ev & 0xFF;
+        if (code < 5) {
+            return;
+        }
+        if (code < 7) {
+            NcpSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(true);
+            vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION == 103
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_00006560, -1));
+#else
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006560, -1));
+#endif
+            paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+            paf::PhWidget *x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000657C);
+            x->HideFade(200.0f, true, 0);
+#if FW_VERSION == 103
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 0, (void (*)(void)) func_000008DC, 4, 1, (s32) x);
+#else
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 7, (void (*)(void)) func_000008FC, 4, 1, (s32) x);
+#endif
+        } else if (code == 0x1A) {
+#if FW_VERSION == 103
+            func_00004344((NcpSession *) D_00006B7C[D_00006AB8], (void **) &D_00006C0C, &D_00006C10);
+            func_000006A4();
+#elif FW_VERSION == 150
+            func_00004504((NcpSession *) D_00006F7C[D_00006EBC_v150], (void **) &D_0000700C, &D_00007010);
+            func_000006C4();
+#else
+            func_00004504((NcpSession *) D_00006F7C[D_00006EBC_v152], (void **) &D_0000700C, &D_00007010);
+            func_000006C4();
+#endif
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            vsh::Infobar_Close(false);
+            D_0000E900->PageClose(D_0000E250);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
