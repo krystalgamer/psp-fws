@@ -1701,7 +1701,26 @@ extern "C" void func_00010B74(L10B74 *l, void *val) {
     l->head->prev = n;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Nd_11264_150 { Nd_11264_150 *prev; Nd_11264_150 *next; char v[0x14]; };
+struct It_11264_150 { Nd_11264_150 *n; };
+struct Ls_11264_150 { Nd_11264_150 *head; int cnt; };
+extern "C" It_11264_150 *func_00011264(It_11264_150 *out, Ls_11264_150 *l, It_11264_150 *pos, void *x) {
+    Nd_11264_150 *at = pos->n;
+    Nd_11264_150 *n = (Nd_11264_150 *)PSJSHeap::private_malloc(0x1C);
+    void *p = n->v;
+    if (p) ((void(*)(void *, void *))func_00010A6C)(p, x);
+    n->prev = at->prev;
+    n->next = at;
+    l->cnt = l->cnt + 1;
+    at->prev->next = n;
+    at->prev = n;
+    out->n = n;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011264);
+#endif
 
 extern "C" void func_00010C00(L10C00 *l, void *val) {
     N10C00 *n = (N10C00 *) ((void *(*)(u32))func_0002767C)(0x1C);
