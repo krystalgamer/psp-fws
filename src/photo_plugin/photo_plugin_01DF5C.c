@@ -140,14 +140,14 @@ Class_00025040::~Class_00025040() {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0001FCBC(PhotoVer150M8 *arg0) {
-    return arg0->unk54;
-}
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FCBC);
+    return *(s32 *)((u8 *)arg0 + 0x50);
+#else
+    return arg0->unk54;
+#endif
+}
 #endif
 
 #if FW_VERSION < 201

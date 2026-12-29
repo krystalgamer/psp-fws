@@ -53,3 +53,4 @@ _ZTV11PhItemTask0 = 0x00025688;
 _ZTV12PhSlideView1 = D_000314A8 - 8;
 _ZTV12PhSlideView0 = D_000314B8 - 8;
 _ZN13PhAsyncLoader9LoadStageEPFviEi = func_0000529C;
+_ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev;

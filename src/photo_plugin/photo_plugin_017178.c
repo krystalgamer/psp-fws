@@ -3847,16 +3847,16 @@ void func_00009BCC(void **x) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C28);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1) {
     if (((s32 (*)(PhotoVtVer150M4 **))(*arg1)->fn10)(arg1) != 0) {
 
     } else {
+#if FW_VERSION == 103
+        *(PhotoVtVer150M4 ***)((u8 *)arg0 + 0x8) = arg1;
+#else
         arg0->unk0C = arg1;
+#endif
         func_0001A8A8((s32) arg1, (s32) &func_00009CB8, (s32) arg0);
     }
 }
@@ -3997,18 +3997,22 @@ paf::PhInfoList *func_0000A49C(PhInfoOwner *o) {
 }
 #endif
 
+#if FW_VERSION < 150
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A550);
+extern "C" void func_0000A648(PhotoObj *);
 #endif
-
-#if FW_VERSION == 100
 void func_0000A550(PhotoObj *arg0, PhotoVt **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
     if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
 
     } else {
+#if FW_VERSION == 103
+        arg0->unk08 = (s32)(arg1);
+        func_0000A648(arg0);
+#else
         arg0->unk0C = (s32)(arg1);
         func_0000A584(arg0);
+#endif
     }
 }
 #endif
