@@ -900,6 +900,7 @@ extern u8 D_00013AE8[];
 extern s32 D_0001632C;
 extern M2C_UNK D_00012708;
 extern const char *D_00012714[];
+extern const char D_0001249C[];
 extern s32 D_0001272C;
 extern s32 D_00012730;
 extern const char *D_00012734[];

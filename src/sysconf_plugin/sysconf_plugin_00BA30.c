@@ -689,7 +689,7 @@ void func_00015C5C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
 {
     if (D_000155F8 != 0) {
@@ -731,63 +731,45 @@ s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D430);
+#if FW_VERSION < 150
+s32 func_0000D530(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
+#else
+s32 func_0000E0C0(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
 #endif
+{
+    if (D_000155F8 != 0) {
+        return D_000155F8;
+    }
+    Str_00000B48Local msg;
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013238);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013248);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013264);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001327C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013294);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132B4);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132A8);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00013268);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_000132D8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E0C0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F2C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F3C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F58);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F70);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011F88);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011FA8);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00012934);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011FCC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000D530);
+    switch (err) {
+    case (s32) 0x80108322:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_mg", -1);
+        break;
+    case (s32) 0x80108324:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_no_ms", -1);
+        break;
+    case (s32) 0x80108325:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_locked", -1);
+        break;
+    case (s32) 0x80108326:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_no_access", -1);
+        break;
+    default:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format", -1);
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        break;
+    }
+    if (cb == 0) {
+        cb = (__typeof__(cb)) func_00015C5C;
+    }
+    if (arg == 0) {
+        arg = (__typeof__(arg)) err;
+    }
+    D_0001F31C.unk8->PlaySound("snd_system_ng");
+    D_000155F8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(void)) cb, 0, 0, (s32) arg);
+    return D_000155F8;
+}
 #endif
 
 #if FW_VERSION < 201

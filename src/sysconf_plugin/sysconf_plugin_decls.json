@@ -962,6 +962,7 @@
     "func_0000576C": "extern s32 func_0000576C;",
     "func_00006098": "extern M2C_UNK func_00006098;",
     "func_00009750": "extern s32 func_00009750;",
-    "func_00009B00": "extern M2C_UNK func_00009B00;"
+    "func_00009B00": "extern M2C_UNK func_00009B00;",
+    "D_0001249C": "extern const char D_0001249C[];"
   }
 }
