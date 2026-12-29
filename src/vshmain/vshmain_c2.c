@@ -2165,7 +2165,17 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C9CC);
+s32 func_0000C9CC(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
+    if (temp_v0 != 0) {
+        var_v1 = func_0000E770(temp_v0, arg1);
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFC0);
 #endif
@@ -2318,25 +2328,37 @@ void func_0000D354(Unk_D_0003089C *m) {
     m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (item << 16) | 0xA);
     m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (item << 16) | 0xB);
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_0001AC5C(Unk_D_0003089C *m) {
+#if FW_VERSION == 100
     VmMainContent *content = m->unk70;
+#else
+    VshMainVer150 *content = m->content;
+#endif
 
     if (__builtin_expect(content != 0, 0)) {
+#if FW_VERSION == 100
         sceVshCommonGui_57F57F40(content);
         operator delete(content);
         m->unk70 = 0;
+#else
+        ((vsh::ContentInfo *)content)->~ContentInfo();
+        operator delete(content);
+        m->content = 0;
+#endif
     }
     m->unk11C = 0;
+#if FW_VERSION == 100
     m->unk68 = 0;
     m->unk6C = 0;
+#endif
     func_0000DD94(m);
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001AC5C);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EE14);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EE64);
@@ -2775,7 +2797,9 @@ void func_0000DCC0(Unk_D_0003089C *m) {
         m->unk34 = 0;
     }
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_0000DD94(Unk_D_0003089C *obj) {
     s32 temp_s0;
 
@@ -2849,8 +2873,6 @@ void func_00011DE4(VshMainVer152 *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DD94);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F9D0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7C0);

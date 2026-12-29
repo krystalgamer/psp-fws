@@ -2261,20 +2261,39 @@ extern "C" void func_00000500(paf::PhWidget *, paf::PhEvent *, void *) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000500);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+#if FW_VERSION >= 102
+extern "C" const u16 D_00010458[];
+extern "C" s32 D_0001030C;
+extern "C" paf::PhWidget *D_00010454;
+#endif
 void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
+#if FW_VERSION >= 102
+    if (D_00010450 != 0) {
+        return;
+    }
+#endif
     {
         VWStr s;
 
+#if FW_VERSION == 100
         s.Assign(D_0000F2B4);
         func_0000192C(D_0000F174, D_0001175C, &s);
+#else
+        s.Assign(D_00010458);
+        func_0000192C(D_0001030C, D_0001175C, &s);
+#endif
     }
+#if FW_VERSION == 100
     D_0000F2B0->SetCallBack(0x2000C, func_00000500, 0);
+#else
+    D_00010454->SetCallBack(0x2000C, func_00000500, 0);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 #endif
 
@@ -3373,21 +3392,41 @@ void func_0000326C(s32 arg0)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg)
 {
-    paf::PhWidget *plane = w->unk1D0;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    if (D_00010450 != 0) {
+        return;
+    }
+#elif FW_VERSION >= 150
+    if (D_000160F0 != 0) {
+        return;
+    }
+#endif
+#if FW_VERSION >= 103
+    if (((e->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+#endif
+    paf::PhWidget *plane = ((paf::PhWidget *)w)->unk1D0;
     VWStr msg(scePaf_BB3CBD19(D_0000F140, D_000118E8, -1));
 
+#if FW_VERSION == 100
     sceVshCommonGui_1A6F3382(plane, &msg, 0, func_0000326C, 7, 1, w);
+#else
+    sceVshCommonGui_1A6F3382(plane, &msg, 0, func_0000326C, 4, 1, w);
+#endif
     D_0000F2A8 = 0;
     D_0000F2A9 = 0;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000032F0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000338C);
 #endif
 
@@ -3703,15 +3742,26 @@ void func_00003BAC(OskWidget *w)
 }
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
+#endif
 
+#if FW_VERSION < 201
 void func_00003E90(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    if (D_00010450 != 0) {
+        return;
+    }
+#elif FW_VERSION >= 150
+    if (D_000160F0 != 0) {
+        return;
+    }
+#endif
     w->SetStyle(0, 0x19, 3);
     w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #endif
 

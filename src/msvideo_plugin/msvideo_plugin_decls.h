@@ -109,6 +109,7 @@ extern "C++" {
 namespace vsh {
     int BusyIcon_Inc();
     void Infobar_Close();
+    void Infobar_Close(bool);
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     void FormatFileSizeString(wchar_t *, int, unsigned int);
@@ -2819,11 +2820,21 @@ typedef struct MsvPlayerCtrl {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad4F[0x39];
+    u8 unk88;
+    u8 pad89[0x401 + LAYOUT_103_P8 - 0x3A];
+#else
     u8 pad4F[0x401 + LAYOUT_103_P8];
+#endif
     s32 unk450;
     u8 pad454[0x28 - LAYOUT_103_P8];
     void (*cb47C)(void);
     u8 unk480;
+#if FW_VERSION == 103
+    u8 pad481[0xB];
+    u8 unk48C;
+#endif
 #if FW_VERSION < 201 && defined(__cplusplus)
     void Method_3798();
 #endif
@@ -6579,7 +6590,7 @@ extern s32 D_000CD754;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00005C64;
 extern M2C_UNK func_00006258;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3);
 #else
 extern s32 func_000064B0;

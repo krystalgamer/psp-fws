@@ -287,7 +287,7 @@ s32 func_000001E0(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000001E0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000025C);
 #endif
 
@@ -353,8 +353,23 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E000);
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_00006278);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 102
+extern "C" const paf::EventFunctionEntry D_000068F8[];
+extern "C" void *D_00006A9C;
+#elif FW_VERSION >= 150
+extern "C" const paf::EventFunctionEntry D_00006CF8[];
+extern "C" void *D_00006E9C;
+#endif
+#if FW_VERSION >= 102
+struct NcpListener102 {
+    u8 pad0[0x1C];
+    void (*unk1C)(paf::View *);
+    void (*unk20)(paf::View *);
+};
+#endif
 void func_0000025C(paf::View *view) {
+#if FW_VERSION == 100
     Class_0000E6C0_2::NcpListener *l;
 
     sce_paf_private_printf("netplay_init\n");
@@ -367,6 +382,24 @@ void func_0000025C(paf::View *view) {
     }
     view->SetEventHandler(D_00006A88);
     view->SetInterface(1, D_00006C2C);
+#else
+    NcpListener102 *l;
+
+    D_0000E900 = view;
+    ((void (*)(void *, paf::View *)) func_000039D0)(&D_0000E8CC, view);
+    l = *(NcpListener102 **) ((u8 *) &D_0000E8CC + 0x10);
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+#if FW_VERSION == 102
+    view->SetEventHandler(D_000068F8);
+    view->SetInterface(1, &D_00006A9C);
+#else
+    view->SetEventHandler(D_00006CF8);
+    view->SetInterface(1, &D_00006E9C);
+#endif
+#endif
 }
 #endif
 
@@ -395,9 +428,9 @@ void func_000002C0(paf::View *view) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000002C0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000368(void) {
-    func_00005134(&D_0000E8CC);
+    func_00005134((Class_0000E6C0_2 *) &D_0000E8CC);
     D_0000E8FC = 0;
 }
 #else

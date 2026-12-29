@@ -2736,7 +2736,7 @@ void func_00008494(SuPageCtx *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00008804(void *arg0, void *arg1, s32 arg2);
 #else
 void func_00008804(void);
@@ -2777,7 +2777,7 @@ s32 func_00009A10(u8 *arg0, paf::PhWidget *arg1, s32);
 void func_00009A60(SuPageCtx *arg0);
 void func_00009AB8(SuPageCtx *arg0);
 s32 func_00009B04(SuStateObj *arg0, u32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009B10(SuPageCtx *arg0);
 #else
 M2C_UNK func_00009B10(SuPageCtx *);

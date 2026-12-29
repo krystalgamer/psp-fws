@@ -1288,20 +1288,24 @@ void func_000074EC(const char *arg0) {
     }
     D_0003089C->unk57 = 0;
 }
+#endif
 
+#if FW_VERSION < 150
 void func_00007554(s32 arg0, VshMainObj *arg1) {
+#if FW_VERSION == 100
     if (!(((u32) arg1->unk08 >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (arg1->unk10 >= 0)) {
-        if (func_00015A70(D_0003089C) == 0) {
-
-        } else {
+        if (func_00015A70(D_0003089C) != 0) {
             func_00006378(1, 4);
         }
     }
-}
+#else
+    if (!(((u32) arg1->unk08 >> 8) & 0x80) && (D_0003089C->unk70 <= 0) && (arg1->unk10 >= 0)) {
+        if (func_00015A70(D_0003089C) != 0) {
+            func_000074D0(1, 5);
+        }
+    }
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007554);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1540,19 +1544,21 @@ s32 func_00007B00(s32 a, s32 job) {
     }
     return 0;
 }
-
-s32 func_00007BE0(s32 arg0, s32 arg1) {
-    if (Job_isCanceled(arg1) != 0) {
-
-    } else {
-        func_0001BF38(D_0003089C);
-    }
-    return 0;
-}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007BE0);
+#if FW_VERSION < 150
+s32 func_00007BE0(s32 arg0, s32 arg1) {
+#if FW_VERSION == 100
+    if (Job_isCanceled(arg1) == 0) {
+        func_0001BF38(D_0003089C);
+    }
+#else
+    if (Job_isCanceled(arg1) == 0 && D_0003089C->flag64 != 0) {
+        func_0000F608(D_0003089C);
+    }
+#endif
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1645,7 +1651,7 @@ void func_00007CDC(s32 id) {
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00013080(u32 id) {
     if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
         if (Job_isCanceled(D_0003089C->slots[id].unk0) == 0) {
@@ -1654,25 +1660,13 @@ void func_00013080(u32 id) {
         D_0003089C->slots[id].unk0 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013080);
-#endif
-
-#if FW_VERSION == 100
 void func_00007EA0(s32 id) {
     while (D_0003089C->slots[id].state == 3) {
         paf::Sleep(500);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007EA0);
-#endif
-
-#if FW_VERSION == 100
 void func_00013170(s32 id) {
     Unk_D_0003089C *m = D_0003089C;
     s32 n = m->slotCount;
@@ -1680,10 +1674,6 @@ void func_00013170(s32 id) {
     m->slots[id].unk0 = 0;
     m->slotCount = n - 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013170);
 #endif
 
 #if FW_VERSION < 150
@@ -2181,15 +2171,13 @@ void func_0000A658(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 void func_000082CC(s32 a, s32 b) {
     D_0003089C->xmbar->Redraw(a, b);
+#if FW_VERSION == 100
     func_0000840C(10);
-}
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000082CC);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -2340,9 +2328,13 @@ extern "C" void func_0000840C(s32 mode) {
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000840C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00013780(void) {
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    return D_0003089C->unk58;
+#else
     return ((VshMainVer150_48 *)D_0003089C)->unk48;
+#endif
 }
 #endif
 
@@ -2351,8 +2343,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000AE84);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00013780);
-
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A4A0);
 #endif
 
