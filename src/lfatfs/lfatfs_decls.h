@@ -502,11 +502,18 @@ extern char D_0000CBE4[]; /* "lfatfs.c:%s:numThreads %d\n" */
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 typedef struct {
     char *argv[4]; /* "usbfat" and its options */
 } LfatfsInitCfg;
 extern const LfatfsInitCfg D_0000CD34;
+s32 func_00000604(s32 argc, char **argv);
+extern char D_0000CDBC[];
+extern char D_0000CDC8[];
+extern char D_0000CE20[];
+extern char D_0000CE50[];
+#endif
+#if FW_VERSION < 151
 extern UFatUnit *D_0000D600; /* pool block of the driver tables */
 extern UFatBuf *D_0000D618; /* buffer list: first */
 extern UFatBuf *D_0000D61C; /* buffer list: last */
@@ -516,11 +523,8 @@ extern SceUID D_0000D350; /* VPL of the driver tables */
 extern const char D_0000CA1C[];
 extern SceIoDeviceTable D_0000D5BC;
 void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single);
-s32 func_00000604(s32 argc, char **argv);
-extern char D_0000CDBC[];
-extern char D_0000CDC8[];
-extern char D_0000CE20[];
-extern char D_0000CE50[];
+#endif
+#if FW_VERSION < 150
 void assign_thread(void);
 #endif
 extern char D_0000CF5C[];

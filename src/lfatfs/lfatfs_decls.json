@@ -320,7 +320,7 @@
     "g_lfatfsEaccessFmt": "extern char g_lfatfsEaccessFmt[];",
     "D_0000D218": "#if FW_VERSION < 201\nextern char D_0000D218[];\n#endif",
     "D_0000D244": "#if FW_VERSION < 201\nextern char D_0000D244[];\n#endif",
-    "D_0000CD34": "#if FW_VERSION < 151\nextern const LfatfsInitCfg D_0000CD34;\n#endif",
+    "D_0000CD34": "#if FW_VERSION < 201\nextern const LfatfsInitCfg D_0000CD34;\n#endif",
     "D_0000D600": "#if FW_VERSION < 151\nextern UFatUnit *D_0000D600;\n#endif",
     "D_0000D618": "#if FW_VERSION < 151\nextern UFatBuf *D_0000D618;\n#endif",
     "D_0000D61C": "#if FW_VERSION < 151\nextern UFatBuf *D_0000D61C;\n#endif",
