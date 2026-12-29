@@ -543,18 +543,28 @@ s32 func_00000AF4(SceRebootBtcnfEntry *info, const char *key, char *out1, char *
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern void func_0000477C(void);
-extern char D_00016EB0[];
-extern char D_00016AA8[];
+#endif
 
+#if FW_VERSION < 151
+extern char D_00016EB0[];
+#endif
+
+#if FW_VERSION < 151
+extern char D_00016AA8[];
+#endif
+
+#if FW_VERSION < 151
 typedef struct {
     const char *path;
     u32 unk4;
     u32 size;
     u32 unkC;
 } RebootFileInfo;
+#endif
 
+#if FW_VERSION < 151
 s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
     RebootFileInfo info;
     s32 ret;
