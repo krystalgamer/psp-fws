@@ -735,31 +735,6 @@ extern "C" void func_00002328(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002424);
-
-extern "C" extern s32 D_00009A4C;
-extern "C" void func_000026A8(void) {
-    DmCtrlData pad;
-    sceCtrlPeekBufferPositive(&pad, 1);
-    s32 hold = (pad.buttons >> 17) & 1;
-    if (hold != D_00009A4C) {
-        D_00009A4C = hold;
-        if (hold != 0) {
-            dmShowWidgetEarly(D_00009A64);
-            dmShowWidgetEarly((paf::PhWidget *) D_000097A0);
-        } else {
-            dmHideWidgetEarly(D_00009A64);
-            dmHideWidgetEarly((paf::PhWidget *) D_000097A0);
-        }
-        func_000022E8();
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002344);
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
@@ -840,7 +815,155 @@ void func_00002440(void) {
     func_00002400();
 }
 
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000245C);
+#endif
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+extern "C" {
+s32 scePowerIsBatteryExist(void);
+#if FW_VERSION == 102
+extern u8 D_0000976C;
+extern u8 D_0000976D;
+#define DM_BATT_CHARGING D_0000976C
+#define DM_BATT_EXIST D_0000976D
+#define DM_W_BATTERY D_00009788
+#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_0000978C)
+#define DM_BATT_LAYOUT func_000022E8
+#elif FW_VERSION == 103
+extern s32 D_00009A2C;
+extern s32 D_00009A30;
+extern const DmBattLevels D_000081C4;
+#define DM_BATT_CHARGING D_00009A2C
+#define DM_BATT_EXIST D_00009A30
+#define DM_BATT_LEVELS_IDLE D_000081C4
+#define DM_W_BATTERY D_00009A50
+#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_0000978C)
+#define DM_BATT_LAYOUT func_000022E8
+#else
+extern s32 D_00009BAC;
+extern s32 D_00009BB0;
+#define DM_BATT_CHARGING D_00009BAC
+#define DM_BATT_EXIST D_00009BB0
+#define DM_BATT_LEVELS_IDLE D_00008960
+#if FW_VERSION == 152
+#define DM_W_BATTERY ((paf::PhWidget *) D_00009B94)
+#else
+#define DM_W_BATTERY ((paf::PhWidget *) D_00009BD4)
+#endif
+#define DM_W_BATTERY_SHADOW ((paf::PhWidget *) D_00009BD8)
+#define DM_BATT_LAYOUT func_00002400
+#endif
+
+/* battery icon: existence, charge animation and level */
+#if FW_VERSION == 102
+void func_00002344(void) {
+#elif FW_VERSION == 103
+void func_00002424(void) {
+#else
+void func_0000245C(void) {
+#endif
+    s32 exist = scePowerIsBatteryExist();
+    if (exist < 0) {
+        return;
+    }
+    if (exist != DM_BATT_EXIST) {
+#if FW_VERSION == 102
+        if ((DM_BATT_EXIST = (exist != 0)) != 0) {
+#else
+        if ((DM_BATT_EXIST = exist) != 0) {
+#endif
+            D_0000A288->StopAnimSequence(DM_W_BATTERY);
+#if FW_VERSION >= 150
+            DM_BATT_CHARGING = 0;
+#endif
+            dmShowWidgetEarly(DM_W_BATTERY);
+            dmShowWidgetEarly(DM_W_BATTERY_SHADOW);
+        } else {
+            D_0000A288->StopAnimSequence(DM_W_BATTERY);
+#if FW_VERSION >= 150
+            DM_BATT_CHARGING = 0;
+#endif
+            dmHideWidgetEarly(DM_W_BATTERY);
+            dmHideWidgetEarly(DM_W_BATTERY_SHADOW);
+        }
+        DM_BATT_LAYOUT();
+    }
+    if (exist == 0) {
+        return;
+    }
+#if FW_VERSION >= 103
+    s32 charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    if (charging != DM_BATT_CHARGING) {
+        if ((DM_BATT_CHARGING = charging) != 0) {
+            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008980);
+        } else {
+            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008998);
+        }
+    }
+#endif
+    s32 percent = scePowerGetBatteryLifePercent();
+    if (percent < 0) {
+        return;
+    }
+#if FW_VERSION == 102
+    DmBattLevels levels = D_00008970;
+    const s32 *v = levels.v;
+#else
+    DmBattLevels idle = DM_BATT_LEVELS_IDLE;
+    DmBattLevels levels = D_00008970;
+    const s32 *v = DM_BATT_CHARGING ? idle.v : levels.v;
+#endif
+    for (s32 i = 0; i < 4; i++) {
+        if (percent >= v[i]) {
+            f32 y = i * 0.25f;
+            DM_W_BATTERY->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            DM_W_BATTERY_SHADOW->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            break;
+        }
+    }
+#if FW_VERSION == 102
+    s32 charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    if (charging != DM_BATT_CHARGING) {
+        if ((DM_BATT_CHARGING = (charging != 0)) != 0) {
+            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008980);
+        } else {
+            D_0000A288->PlayAnimSequence(DM_W_BATTERY, D_00008998);
+        }
+    }
+#endif
+}
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" extern s32 D_00009A4C;
+extern "C" void func_000026A8(void) {
+    DmCtrlData pad;
+    sceCtrlPeekBufferPositive(&pad, 1);
+    s32 hold = (pad.buttons >> 17) & 1;
+    if (hold != D_00009A4C) {
+        D_00009A4C = hold;
+        if (hold != 0) {
+            dmShowWidgetEarly(D_00009A64);
+            dmShowWidgetEarly((paf::PhWidget *) D_000097A0);
+        } else {
+            dmHideWidgetEarly(D_00009A64);
+            dmHideWidgetEarly((paf::PhWidget *) D_000097A0);
+        }
+        func_000022E8();
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" extern s32 D_00009BCC;

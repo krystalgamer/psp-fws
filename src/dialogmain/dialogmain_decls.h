@@ -705,7 +705,11 @@ extern paf::View *D_00008944;
 extern s32 D_0000894C;
 extern DmMode D_00008950;
 extern s32 D_0000895C;
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern const DmBattLevels D_00008960;
+#else
 extern char D_00008960[];
+#endif
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_00008968;

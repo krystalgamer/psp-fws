@@ -378,7 +378,7 @@ func_000072D8_v103 = 0x000072D8; // type:func rom:0x7358
 sceIoGetstat = 0x000072E0; // type:func rom:0x7360
 sceIoClose = 0x000072F0; // type:func rom:0x7370
 _ZdaPv = 0x00007490; // type:func rom:0x7510
-func_00007558_v103 = 0x00007558; // type:func rom:0x75D8
+_ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE = 0x00007558; // type:func rom:0x75D8
 // shared names (tools/add_version.py) end
 
 // NID-derived names

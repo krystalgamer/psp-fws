@@ -407,7 +407,7 @@
     "D_0000894C": "extern s32 D_0000894C;",
     "D_00008950": "extern DmMode D_00008950;",
     "D_0000895C": "extern s32 D_0000895C;",
-    "D_00008960": "extern char D_00008960[];",
+    "D_00008960": "#if FW_VERSION == 150 || FW_VERSION == 152\nextern const DmBattLevels D_00008960;\n#else\nextern char D_00008960[];\n#endif",
     "D_00008960_v100": "extern u8 D_00008960_v100;",
     "D_00008964": "extern s32 D_00008964;",
     "D_00008968": "extern s32 D_00008968;",
