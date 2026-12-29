@@ -184,3 +184,4 @@ sysregSubIntrSuspend = 0x00002214; // type:func rom:0x2294
 sysregSubIntrResume = 0x0000224C; // type:func rom:0x22CC
 sysregSubIntrIsOccured = 0x00002268; // type:func rom:0x22E8
 // shared names (tools/add_version.py) end
+D_00002BA0 = 0x00002BC0;

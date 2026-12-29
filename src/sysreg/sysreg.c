@@ -107,7 +107,45 @@ s32 sceSysregGetTachyonVersion(void) {
     sceKernelCpuResumeIntr(intr);
     return ver;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceSysregGetTachyonVersion(void) {
+    s32 intr;
+    s32 ret;
+    s32 ver;
+    u32 v;
+    u32 x;
+
+    ret = D_00002BA0;
+    if (ret != -1) {
+        return ret;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    v = *(volatile u32 *)0xBC100068 & 0xFFFF0000;
+    if (v == 0) {
+        v = *(volatile u32 *)0xBC100040 & 0xFF000000;
+        x = v >> 8;
+        if (v != 0) {
+            ver = x;
+        } else {
+            ver = 0x100000;
+        }
+    } else {
+        x = *(volatile u32 *)0xBFC00FFC;
+        if (x == 0x20040224) {
+            ver = 0;
+        } else {
+            ver = 0x10000;
+        }
+    }
+    D_00002BA0 = ver;
+    sceKernelCpuResumeIntr(intr);
+    return ver;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregGetTachyonVersion);
 #endif
 
