@@ -834,6 +834,18 @@ extern const char D_000069F0[];
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
 extern s32 D_00006C48;
+extern const char D_000066A0[];
+extern const char D_00006804[];
+extern s32 D_00006B40;
+extern s32 D_00006C04;
+extern s32 D_00006C08;
+extern s32 D_00006C0C;
+extern s32 D_00006C10;
+extern s32 D_00006F40;
+extern s32 D_00007004;
+extern s32 D_00007008;
+extern s32 D_0000700C;
+extern s32 D_00007010;
 extern u8 D_00006ABC[];
 extern u8 D_00006ACC[];
 extern u8 D_00006C4C[];
@@ -958,7 +970,9 @@ void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
 extern s32 func_00001374;
 #endif
+#if FW_VERSION >= 201
 extern M2C_UNK func_000014F4;
+#endif
 extern M2C_UNK func_00001540;
 
 s32 Job_Cancel(M2C_UNK, s32);
@@ -987,6 +1001,22 @@ M2C_UNK func_00000588(...);
 s32 func_000005D8(void);
 void func_00000680(void);
 void func_0000082C(s32 arg0);
+void func_00000854(void);
+void func_00000874(void);
+#ifdef __cplusplus
+void func_000008DC(s32 arg0, paf::PhWidget *w);
+void func_000008FC(s32 arg0, paf::PhWidget *w);
+void func_000012B0(s32 arg0, NcpEvent *arg1);
+void func_0000232C(paf::PhWidget *w, NcpEvent *arg1);
+void func_000026C4(paf::PhWidget *w, NcpEvent *arg1);
+#endif
+s32 func_000013E4(void);
+#if FW_VERSION < 201
+s32 func_000014F4(void);
+#endif
+void func_0000156C(s32 a0, s32 a1, s32 a2, s32 err);
+s32 func_000015E8(void);
+void func_00001684(s32 a0, s32 a1, s32 a2, s32 err);
 void func_0000083C(s32 arg0);
 void func_0000084C(s32 arg0);
 void func_000008D0(void);
@@ -1031,14 +1061,22 @@ void func_00001D44(void);
 void func_00001D4C(s32 arg0, NcpEvent *arg1);
 void func_0000209C(paf::PhHandler *arg0);
 void func_00002138(void);
+#if FW_VERSION < 201
+void func_00002140(paf::PhWidget *w, NcpEvent *arg1);
+#else
 void func_00002140(s32 arg0, NcpEvent *arg1);
+#endif
 void func_00002204(void);
 void func_0000220C(void);
 void func_00002210(void);
 void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000023F8(void);
 void func_00002478(void);
+#if FW_VERSION < 201
+void func_00002480(paf::PhWidget *w, NcpEvent *arg1);
+#else
 void func_00002480(s32 arg0, NcpEvent *arg1);
+#endif
 void func_000024C8(paf::PhWidget *arg0);
 s32 func_00002528(void);
 void func_00002530(void);
