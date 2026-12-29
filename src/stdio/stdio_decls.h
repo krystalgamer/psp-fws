@@ -26,7 +26,6 @@ extern char D_00000F8C[];
 extern char D_000010A8[];
 extern s32 D_00001190;
 extern s32 D_00001194;
-extern s32 D_00001290;
 extern s32 D_00001294;
 #if FW_VERSION == 150 || FW_VERSION == 152
 extern const char D_00001298[];
@@ -34,7 +33,6 @@ extern const char D_00001298[];
 #if FW_VERSION == 150 || FW_VERSION == 152
 extern const char D_000012B0[];
 #endif
-extern s32 D_000012D0;
 extern s32 D_000012D4;
 extern s32 D_00001560;
 extern s32 D_00001564;
