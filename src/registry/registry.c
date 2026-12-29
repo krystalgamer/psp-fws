@@ -1560,7 +1560,7 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
 #endif
 
 #if FW_VERSION == 103
-void func_00001CC8(SceRegIregHeader *hdr) {
+void regClearOpenedCategories(SceRegIregHeader *hdr) {
     SceRegIndexEntry *e;
     u32 i;
     u32 n;

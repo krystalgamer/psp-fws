@@ -134,3 +134,4 @@ sceKernelCreateSema = 0x00006F74; // type:func
 sceKernelCreateVpl = 0x00006F94; // type:func
 sceKernelUtilsSha1Digest = 0x00006FBC; // type:func
 func_00001EC4 = 0x00001E30; // type:func
+regClearOpenedCategories = 0x00001CC8; // type:func
