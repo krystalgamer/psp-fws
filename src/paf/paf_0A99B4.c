@@ -1077,7 +1077,30 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B19EC);
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000B1BF4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000B7554(const char *, u32 *);
+extern "C" s32 File_Save(const char *path, const void *buf, u32 size, s32 noOverwrite) {
+    u32 tmp;
+    void *fp;
+    if (path == 0 || buf == 0) {
+        return 0;
+    }
+    if ((noOverwrite & 1) && func_000B7554(path, &tmp) == 1) {
+        return 0;
+    }
+    fp = (void *)sce_paf_private_fopen((char *)path, (char *)"w");
+    if (fp == 0) {
+        return 0;
+    }
+    tmp = sce_paf_private_fwrite((void *)buf, size, 1, fp);
+    if (tmp != 1) {
+        sce_paf_private_fclose(fp);
+        return 0;
+    }
+    sce_paf_private_fclose(fp);
+    return 1;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0A99B4", File_Save);
 #endif
 

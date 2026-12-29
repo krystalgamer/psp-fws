@@ -691,8 +691,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconStopEv);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 250
-int paf::PhXmItem::AnimIconMove(vec4 const &v, float a, float b) {
-    return SetAnim(0x1000019, a, b, 4, v);
+void paf::PhXmItem::AnimIconMove(vec4 const &v, float a, float b) {
+    SetAnim(0x1000019, a, b, 4, v);
 }
 #endif
 

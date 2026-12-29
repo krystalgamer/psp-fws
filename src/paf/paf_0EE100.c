@@ -82,6 +82,12 @@ INCLUDE_ASM("nonmatchings/paf_0EE100", func_000EE17C);
 INCLUDE_ASM("nonmatchings/paf_0EE100", func_000EE258);
 #endif
 
-#if FW_VERSION > 100 && FW_VERSION < 250
+#if FW_VERSION > 100 && FW_VERSION < 200
+extern "C" void PhWidget_D2(void *);
+extern "C" void func_00092408(void **o) {
+    *o = &D_0019AE48;
+    PhWidget_D2(o);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0EE100", func_00092408);
 #endif

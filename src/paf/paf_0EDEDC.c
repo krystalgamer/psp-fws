@@ -61,5 +61,9 @@ INCLUDE_ASM("nonmatchings/paf_0EDEDC", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAp
 #endif
 
 #if FW_VERSION > 100 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EDEDC", func_000921EC);
+extern "C" void PhWidget_D2(void *);
+extern "C" void func_000921EC(void **o) {
+    *o = &D_0019AD38;
+    PhWidget_D2(o);
+}
 #endif

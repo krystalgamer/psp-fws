@@ -802,7 +802,7 @@ public:
     int IconSize(vec4 const&, float, float);
     void PlayerStart(float, float);
     void PlayerEnd(float, float);
-    int AnimIconMove(vec4 const&, float, float);
+    void AnimIconMove(vec4 const&, float, float);
     void PlayerStart(float, float, vec4 const&);
     void AnimIconPlay(float);
     void AnimIconStop();

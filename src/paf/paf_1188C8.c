@@ -16,7 +16,11 @@ Class_0019D238::~Class_0019D238() {
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+paf::Thread::~Thread() {
+    sceKernelDeleteThread(unk4);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
 #endif
 
@@ -86,7 +90,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 void func_001188A0(struct Unk_func_001188A0_0 *arg0) {
     arg0->unk0 = &D_0019D238;
     sceKernelDeleteThread(arg0->unk4);
@@ -276,7 +280,23 @@ extern "C" float *func_00118CFC(float *v, float s) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float *func_00118CFC(float *v, float s);
+extern "C" float *func_00118CFC(float *v, float s) {
+    if (s != 0.0f) {
+        float x = v[0];
+        float y = v[1];
+        float z = v[2];
+        float w = v[3];
+        s = 1.0f / s;
+        v[3] = w * s;
+        v[1] = y * s;
+        v[2] = z * s;
+        v[0] = x * s;
+    }
+    return v;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118CFC);
 #endif
 
@@ -306,7 +326,16 @@ float func_00118DDC(float *v) {
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" vec4 func_00118E14(const vec4 &v) {
+    float len = sce_paf_private_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+    if (len == 0.0f) {
+        return v;
+    }
+    len = 1.0f / len;
+    return vec4(v.x * len, v.y * len, v.z * len, v.w);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
 #endif
 

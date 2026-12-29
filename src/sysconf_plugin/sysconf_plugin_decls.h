@@ -867,9 +867,23 @@ extern const u16 D_00011DFC[];
 extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
 extern const paf::EventFunctionEntry D_000121A8[];
+extern const paf::EventFunctionEntry D_00012268[];
+extern const paf::EventFunctionEntry D_00012BD8[];
+extern const paf::EventFunctionEntry D_00013578[];
 #endif
 extern u8 D_00012700[];
+extern u8 D_000127C0[];
+extern u8 D_0001313C[];
+extern u8 D_00013AE8[];
+extern s32 D_0001632C;
 extern M2C_UNK D_00012708;
 extern const char *D_00012714[];
 extern s32 D_0001272C;
