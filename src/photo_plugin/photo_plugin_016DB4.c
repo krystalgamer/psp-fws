@@ -1,6 +1,5 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections -fno-gcse */
-/* cflags[100]: -O2 -ffunction-sections -fno-gcse -fno-cse-skip-blocks */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
