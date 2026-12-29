@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants -fno-if-conversion */
+/* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"

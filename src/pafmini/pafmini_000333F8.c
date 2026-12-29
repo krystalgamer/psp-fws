@@ -25,7 +25,17 @@ s32 func_00033440(u8 *p, u8 **out) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_00033EEC);
+extern "C" s32 func_00033EEC(s32 a0, s32 a1, s32 *out) {
+    s32 sp0;
+    u8 *p = func_000334B8(a0);
+    s32 r = func_00035DCC(a0, a1, p, (s32)&sp0, 0x800);
+    if (r == 0) {
+        *out = sp0;
+        return 0;
+    }
+    *out = 0;
+    return r;
+}
 #endif
 
 #if FW_VERSION < 151

@@ -1,9 +1,12 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-cse-skip-blocks */
+/* cflags[100,150,151,152]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" paf::CriticalSection D_00129380;
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION < 200
@@ -53,9 +56,9 @@ M2C_UNK *func_00015FFC(void) {
     return &D_0016F410;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct CtxTbl_16008 {
-    u8 pad0[0x50];
+    u8 pad0[0x50 + PAF_P4_150];
     s32 res50;
     u8 pad54[0xF4];
     s32 sym148;
@@ -83,9 +86,14 @@ struct RcPtr_16008 {
     bool IsValid() const { return p != 0; }
 };
 struct Lock_16008 {
+#if FW_VERSION == 100
     s32 saved;
     Lock_16008() { saved = sceKernelSuspendDispatchThread(); }
     ~Lock_16008() { sceKernelResumeDispatchThread(saved); }
+#else
+    Lock_16008() { D_00129380.Enter(); }
+    ~Lock_16008() { D_00129380.Leave(); }
+#endif
 };
 struct W_16008 {
     void **vtbl;
@@ -131,11 +139,16 @@ s32 Obj_16008::GetProp(const psjsname &name, PSJSValue *out) {
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016008);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Lock_161B0 {
+#if FW_VERSION == 100
     s32 s;
     Lock_161B0() { s = sceKernelSuspendDispatchThread(); }
     ~Lock_161B0() { sceKernelResumeDispatchThread(s); }
+#else
+    Lock_161B0() { D_00129380.Enter(); }
+    ~Lock_161B0() { D_00129380.Leave(); }
+#endif
 };
 struct RcObj_161B0 {
     void (**vt)(RcObj_161B0 *);
@@ -163,7 +176,7 @@ struct Val_161B0 {
         return 0;
     }
 };
-struct SymTbl_161B0 { u8 pad00[0x148]; void *sym148; };
+struct SymTbl_161B0 { u8 pad00[0x148 + PAF_P4_150]; void *sym148; };
 struct Self_161B0 {
     u8 pad00[0x18];
     void *ctx18;
@@ -205,11 +218,16 @@ void Self_161B0::SetProp(void **name, Val_161B0 *val) {
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000161B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Lk_16360 {
+#if FW_VERSION == 100
     s32 s;
-    Lk_16360(s32 s_) : s(s_) {}
+    Lk_16360() { s = sceKernelSuspendDispatchThread(); }
     ~Lk_16360() { sceKernelResumeDispatchThread(s); }
+#else
+    Lk_16360() { D_00129380.Enter(); }
+    ~Lk_16360() { D_00129380.Leave(); }
+#endif
 };
 
 struct Obj_16360 : PSJSObject {
@@ -224,9 +242,8 @@ struct Obj_16360 : PSJSObject {
 extern "C" void func_00015538(char *, int *);
 
 void Obj_16360::DelProp(const psjsname &name) {
-    if (__builtin_expect(*(void **) &name == *(void **) (this->f20 + 0x148), 1)) {
-        s32 s = sceKernelSuspendDispatchThread();
-        Lk_16360 lk(s);
+    if (__builtin_expect(*(void **) &name == *(void **) (this->f20 + 0x148 + PAF_P4_150), 1)) {
+        Lk_16360 lk;
         paf::PhWidget *w = *(paf::PhWidget **) func_0003F340(this->key);
         if (w != NULL) {
             {

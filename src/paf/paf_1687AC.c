@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -frename-registers */
-/* cflags: -O2 -frename-registers -fno-if-conversion */
+/* cflags: -O2 -frename-registers */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
