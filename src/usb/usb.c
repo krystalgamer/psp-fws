@@ -2164,9 +2164,8 @@ s32 func_00003164(SceUsbdDeviceReq *req) {
 INCLUDE_ASM("nonmatchings/usb", func_00003164);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
 #if FW_VERSION == 152
-s32 func_000030D4(void) {
+s32 func_0000305C(void) {
     u32 count = 1;
     u32 ptr;
     s32 i;
@@ -2217,9 +2216,10 @@ s32 func_000030D4(void) {
     sceSysregUsbBusClockEnable();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/usb", func_000030D4);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/usb", func_000030D4);
 #endif
 
 #if FW_VERSION < 152
