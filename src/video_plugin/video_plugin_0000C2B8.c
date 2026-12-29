@@ -708,7 +708,7 @@ struct ObjD0B4 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0000D0B4(ObjD0B4 *a, ArgD0B4 *b) {
     s32 ret = 2;
     if (a->p8 != 0 && a->p8->vAC() == 0) {
@@ -728,9 +728,6 @@ extern "C" s32 func_0000D0B4(ObjD0B4 *a, ArgD0B4 *b) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D0B4);
-#endif
 
 #if FW_VERSION < 201
 struct Dev0D1FC;
@@ -1774,7 +1771,7 @@ struct ObjE420 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0000E420(struct ObjE420 *a0, s32 a1, s32 a2) {
     bool ok = false;
     if (a0->unk8 != 0 && a0->unk8->vAC() == 0) {
@@ -1814,9 +1811,6 @@ extern "C" s32 func_0000E420(struct ObjE420 *a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E420);
-#endif
 
 #if FW_VERSION < 201
 typedef s32 (*VFAC_E5C4)(void *);

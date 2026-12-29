@@ -1986,7 +1986,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B6B8);
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B794);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_00019FF4(ResumeInfo1C268 *info, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 *out = (s32 *)info->w;
     if (a1 < a7) a1 = -1;
@@ -2026,9 +2026,6 @@ extern "C" void func_00019FF4(ResumeInfo1C268 *info, s32 a1, s32 a2, s32 a3, s32
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019FF4);
-#endif
 
 #if FW_VERSION < 201
 enum E40_1A100 { E40_1A100_1 = 1, E40_1A100_2 = 2 };
