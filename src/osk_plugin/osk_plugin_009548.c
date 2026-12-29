@@ -1516,10 +1516,29 @@ void func_0000EAD8(s32 a)
         D_0000F364.cb10(D_0001D780, a);
     }
 }
-#endif
+#elif FW_VERSION < 201
+extern "C" {
+extern s32 D_000101F0[];
+extern const char D_0000F404[];
+extern const char D_0000F408[];
+}
+void func_0000EAD8(s32 a)
+{
+    OskHostFuncs *f = &D_0000F364;
+    char buf[64];
+    const char *str = D_000101F0[D_0000F398] != 0 ? D_0000F408 : D_0000F404;
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000EAD8);
+    if (f->cb0C != 0) {
+        if (f->Convert != 0) {
+            f->cb0C(D_0001D780, func_0000A240(buf, sizeof(buf), str));
+        } else {
+            f->cb0C(D_0001D780, str);
+        }
+    }
+    if (D_0000F364.cb10 != 0) {
+        D_0000F364.cb10(D_0001D780, a);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

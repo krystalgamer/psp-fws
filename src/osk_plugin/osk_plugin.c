@@ -516,15 +516,23 @@ void func_000003E4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000440(void)
 {
+#if FW_VERSION == 100
     OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget("btnfcs_11"))->SetFocus(0, false);
     func_000035EC(D_0000F140->FindWidget("btnfcs_11"));
+#else
+    paf::PhButton *btn = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget("btnfcs_11"));
+    if (btn != 0) {
+        btn->SetFocus(0, false);
+        func_000035EC(D_0000F140->FindWidget("btnfcs_11"));
+    }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000440);
 #endif
 
@@ -2301,19 +2309,22 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000750);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000006D8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000006D8(const u16 *text)
 {
     const float time = 300.0f;
 
     sce_paf_private_wcscpy(D_0000F2B4, text);
     D_0000F2B0 = (paf::PhWidget *) D_0000F140->FindWidget(D_0001175C);
+#if FW_VERSION >= 102
+    if (D_0000F2B0 != 0) {
+        D_0000F2B0->SetAnim(0x1000002, time, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_0000F2B0->SetTimeout(0xF, time, func_00000664, 0);
+    }
+#else
     D_0000F2B0->SetAnim(0x1000002, time, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
     D_0000F2B0->SetTimeout(0xF, time, func_00000664, 0);
+#endif
 }
 #endif
 
@@ -2680,40 +2691,45 @@ void func_00004044(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000010E4(void)
 {
     D_0000F290 = 1;
-    OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C010))->SetFocus(0, false);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000010E4);
-#endif
-
 #if FW_VERSION == 100
+    OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C010))->SetFocus(0, false);
+#else
+    paf::PhButton *btn = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C010));
+    if (btn != 0) {
+        btn->SetFocus(0, false);
+    }
+#endif
+}
+
 void func_00001194(void)
 {
     D_0000F290 = 1;
-    OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C020))->SetFocus(0, false);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001194);
-#endif
-
 #if FW_VERSION == 100
+    OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C020))->SetFocus(0, false);
+#else
+    paf::PhButton *btn = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C020));
+    if (btn != 0) {
+        btn->SetFocus(0, false);
+    }
+#endif
+}
+
 void func_00001244(void)
 {
     D_0000F290 = 1;
+#if FW_VERSION == 100
     OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C02C))->SetFocus(0, false);
-}
+#else
+    paf::PhButton *btn = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C02C));
+    if (btn != 0) {
+        btn->SetFocus(0, false);
+    }
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001244);
+}
 #endif
 
 #if FW_VERSION < 150

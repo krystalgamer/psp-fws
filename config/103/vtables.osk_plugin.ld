@@ -9,3 +9,6 @@ sceUtilityDialogPowerLock = func_0000C9C8;
 sceUtilityDialogPowerUnlock = func_0000C9D0;
 RebootLock_Lock = func_0000CA20;
 RebootLock_Unlock = func_0000CA28;
+func_00007020 = _ZN7OskEditD1Ev;
+D_0000F2B0 = D_00010454;
+D_0000F2B4 = D_00010458;

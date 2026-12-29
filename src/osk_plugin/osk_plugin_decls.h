@@ -1409,11 +1409,14 @@ s32 scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 #endif
 s32 scePaf_D6CDB3BB(const void *src, u16 *dst, s32 n);
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 void scePaf_F93D4E1F(OskIme *ime);
+#elif FW_VERSION < 201
+void scePaf_F93D4E1F(OskIme *ime, s32 a1, void (*lockCb)(void), void (*unlockCb)(void));
 #else
 M2C_UNK scePaf_F93D4E1F(s32);
 #endif
+s32 sceUtility_private_19461966(void);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
 #ifdef __cplusplus
