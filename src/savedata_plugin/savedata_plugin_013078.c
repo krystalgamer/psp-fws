@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-reorder-blocks */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -11,10 +11,10 @@ extern "C" s32 func_00014FB0(struct SuSfoWrap *obj, const char *key, void **out,
     u32 max;
     s32 r;
 
-    if (func_0001E0CC(obj->file, key, &entry) != 0) {
+    if (__builtin_expect(func_0001E0CC(obj->file, key, &entry) != 0, 0)) {
         return 0x80083006;
     }
-    if (func_0001C874(obj->file, entry, out) != 0) {
+    if (__builtin_expect(func_0001C874(obj->file, entry, out) != 0, 0)) {
         return 0x80083007;
     }
     r = func_0001DCB8(obj->file, entry, &name, (u32 *) size, &max);

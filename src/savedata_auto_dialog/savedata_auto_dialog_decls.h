@@ -2666,6 +2666,7 @@ s32 sceGumLoadIdentity(void);
 s32 sceGumMatrixMode(s32);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+s32 sceIoSync(const char *dev, u32 flag);
 s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoDopen(const char *dir);

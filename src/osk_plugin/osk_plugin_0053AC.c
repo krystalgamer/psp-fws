@@ -279,10 +279,6 @@ void func_00007920(void) {
 void func_00007944(void) {
     sceKernelPowerUnlock(0);
 }
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007960);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007A14);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -514,19 +510,30 @@ void func_000063F0(OskInputBox *arg0) {
     scePaf_F93D4E1F(arg0->unk420);
 }
 
+#endif
+
+#if FW_VERSION < 201
 OskEdit::~OskEdit() {
+#if FW_VERSION >= 103
+    text418->SetCallBack(0x2000C, 0, 0);
+    text410->SetCallBack(0x2000C, 0, 0);
+#endif
     if (sub != 0) {
         delete sub;
     }
     func_0000967C();
+#if FW_VERSION == 100
     scePaf_F93D4E1F(ime);
-}
+#elif FW_VERSION < 150
+    scePaf_F93D4E1F(ime, sceUtility_private_19461966(),
+                    unk414_150 != 0 ? func_00006F1C : func_00006F40,
+                    unk414_150 != 0 ? func_00006F5C : func_00006F80);
+#else
+    scePaf_F93D4E1F(ime, sceUtility_private_19461966(),
+                    unk414_150 != 0 ? func_000078E0 : func_00007904,
+                    unk414_150 != 0 ? func_00007920 : func_00007944);
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditD1Ev);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007020);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1009,7 +1016,14 @@ extern "C" s32 func_00008668(void *arg0, OskCountWStr *s) {
     return cnt;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000086A4);
+extern "C" s32 func_000086A4(OskEdit *o, s32 pos) {
+    VWStr s;
+    scePaf_D1EE972C(o->text418, &s, pos, 1);
+    if (func_00008668(o, (OskCountWStr *) &s) != 0) {
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1618,7 +1632,7 @@ void func_0000AB98(OskEdit *o)
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00008164(OskEdit *o)
 {
     if (o->view == 0) {
@@ -1655,10 +1669,6 @@ void func_00008164(OskEdit *o)
     o->unk464 = o->unk460;
     o->unk46C = o->unk460;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008164);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1836,7 +1846,7 @@ s32 func_00008618(OskInputBox *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text)
 {
     s32 len = o->text418->GetTextLength();
@@ -1856,10 +1866,6 @@ s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text)
     }
     return n;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008658);
 #endif
 
 #if FW_VERSION < 201
@@ -1941,7 +1947,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A1EC);
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000969C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_000089A4(OskSub *s)
 {
     if (s->text == 0) {
@@ -1975,10 +1981,6 @@ void func_000089A4(OskSub *s)
         s->onEnable(s->cbArg, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000089A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2129,7 +2131,7 @@ s32 func_00008E68(OskEdit *o) {
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008E68);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00008F78(OskEdit *o) {
     s32 cur = o->unk460;
     if (cur <= 0) {
@@ -2152,11 +2154,7 @@ s32 func_00008F78(OskEdit *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008F78);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0000C2D4(OskEdit *o) {
     s32 len = o->text418->GetTextLength();
     s32 cur = o->unk460;
@@ -2177,10 +2175,6 @@ s32 func_0000C2D4(OskEdit *o) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C2D4);
 #endif
 
 #if FW_VERSION < 201

@@ -3409,6 +3409,7 @@ u32 sceCccDecodeUTF8(const char **src);
 void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+s32 sceIoSync(const char *, u32);
 typedef struct ScePspDateTime {
     u16 year;
     u16 month;
