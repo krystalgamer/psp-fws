@@ -13182,14 +13182,51 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E1C4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00068010);
+s32 TextFont100::GetKern(const float *kern, u16 c1, u16 c2) {
+    float scale = this->scale;
+    if (kern != NULL && scale > 0.0f) {
+        bool b1 = (c1 < 0x100) || ((u16)(c1 - 0x400) < 0x100);
+        bool b2 = (c2 < 0x100) || ((u16)(c2 - 0x400) < 0x100);
+        float val;
+        if (b1) {
+            val = b2 ? kern[0] : kern[1];
+        } else {
+            val = b2 ? kern[2] : kern[3];
+        }
+        if (val != 0.0f) {
+            return (s32)((val / scale) * 64.0f);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000511DC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000414B0(void *, void *, u32, s32, s32 *);
+extern "C" s32 func_000512A8(void *a0, WStr_512A8 *str, u32 start, u32 end, TextFont100 *a4, const float *a5) {
+    s32 total = 0;
+    u16 cur = *(u16 *)(str->ptr + (start << 1));
+    u32 i = start;
+    while (i < end) {
+        u32 next_i = i + 1;
+        u16 next = *(u16 *)(str->ptr + (next_i << 1));
+        s32 w;
+        if (func_000414B0(a4, a0, cur, 0, &w) != 0) {
+            total += w;
+            if (i < end - 1) {
+                total += ((TextFont100 *)a4)->GetKern((const float *)a5, cur, next);
+            }
+        }
+        cur = next;
+        i = next_i;
+    }
+    return total;
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000512A8);
 #endif
 
@@ -13198,7 +13235,48 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E3A0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000681A8);
+extern "C" s32 func_000681A8(void *a0, RCPtr_681A8 *surfPtr_, s32 x, s32 y, const u16 *str, u32 len, Font_681A8 *font, void *kernCtx) {
+    RCPtr_681A8 &surfPtr = *surfPtr_;
+    Glyph_681A8 g;
+    DrawCtx_681A8 dc;
+    void *buf = (void *)surfPtr->Lock();
+    if (buf != 0) {
+        dc.buf = buf;
+        paf::Surface *s = surfPtr.p;
+        s32 sw = s->width;
+        s32 sh = s->height;
+        s32 ss = *(s32 *)((u8 *)s + 0x44);
+        dc.f00 = 0;
+        dc.w = sw;
+        dc.h = sh;
+        dc.stride = ss;
+        s32 asc = font->ascender;
+        if (len != 0) {
+            s32 cy = y + asc;
+            u32 n = len;
+            for (; n != 0; n--, str++) {
+                if (func_000413B4(font, a0, *str, &g) != 0) {
+                    if (g.w != 0) {
+                        s32 gx = x + (g.left << 6);
+                        s32 gy = cy - (g.top << 6);
+                        dc.y = gy;
+                        dc.x = gx;
+                        if (gx > ((s32)dc.w << 6)) goto skip_blit;
+                        if ((gx + (g.w << 6)) < 0) goto skip_blit;
+                        func_00041604(font, a0, *str, &dc);
+                    skip_blit:;
+                    }
+                    x += g.advance;
+                    if (n > 1) {
+                        x += ((TextFont100 *)font)->GetKern((const float *)kernCtx, str[0], str[1]);
+                    }
+                }
+            }
+        }
+        surfPtr->Unlock();
+    }
+    return x;
+}
 #endif
 
 #if FW_VERSION == 282
