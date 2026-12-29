@@ -513,12 +513,14 @@ extern char D_0000CDC8[];
 extern char D_0000CE20[];
 extern char D_0000CE50[];
 #endif
-#if FW_VERSION < 151
-extern UFatUnit *D_0000D600; /* pool block of the driver tables */
+#if FW_VERSION < 201
 extern UFatBuf *D_0000D618; /* buffer list: first */
 extern UFatBuf *D_0000D61C; /* buffer list: last */
 extern UFatBuf *D_0000D620; /* buffer array: start */
 extern UFatBuf *D_0000D624; /* buffer array: end */
+#endif
+#if FW_VERSION < 151
+extern UFatUnit *D_0000D600; /* pool block of the driver tables */
 extern SceUID D_0000D350; /* VPL of the driver tables */
 extern const char D_0000CA1C[];
 extern SceIoDeviceTable D_0000D5BC;

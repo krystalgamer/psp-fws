@@ -83,6 +83,23 @@ static inline void fat_store_le16(u8 *p, u32 v) {
     p[1] = v >> 8;
 }
 
+/* moves a buffer to the head of the buffer list */
+static inline void buf_move_to_head(UFatBuf *b) {
+    if (b->prev != NULL) {
+        UFatBuf *next = b->next;
+        if (next != NULL) {
+            next->prev = b->prev;
+        } else {
+            D_0000D61C = b->prev;
+        }
+        b->prev->next = next;
+        D_0000D618->prev = b;
+        b->prev = NULL;
+        b->next = D_0000D618;
+        D_0000D618 = b;
+    }
+}
+
 /* takes a node off the list of open nodes */
 static inline void node_detach(UFatNode *node) {
     if (node != NULL) {
@@ -4834,7 +4851,7 @@ s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
             n = 0x200 - off;
         }
         size -= n;
-        ret = func_00005E68(&b, unit, sector, 1);
+        ret = buf_lookup(&b, unit, sector, 1);
         if (ret < 0) {
             Kprintf("lfatfs.c:%s:buf_lookup(%d) -> %d\n", "buf_read", sector, ret);
             return ret;
@@ -4959,7 +4976,7 @@ s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
             if (0x200 - ofs < size) {
                 n = 0x200 - ofs;
             }
-            ret = func_00005E68(&b, unit, sec, (ofs > 0) | (n < 0x200));
+            ret = buf_lookup(&b, unit, sec, (ofs > 0) | (n < 0x200));
             if (ret < 0) {
                 return ret;
             }
@@ -4986,7 +5003,7 @@ s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
             if ((s32)unit->devSectorSize - ofs < size) {
                 n = unit->devSectorSize - ofs;
             }
-            ret = func_00005E68(&b, unit, sec << shift, (ofs > 0 || n < (s32)unit->devSectorSize));
+            ret = buf_lookup(&b, unit, sec << shift, (ofs > 0 || n < (s32)unit->devSectorSize));
             if (ret < 0) {
                 return ret;
             }
@@ -5076,6 +5093,101 @@ s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
     return ret;
 }
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003A84(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
+    UFatBuf *b;
+    UFatBuf *p;
+    s32 shift;
+    s32 n;
+    s32 i;
+    s32 ret = 0;
+
+    for (b = D_0000D618; b != NULL; b = b->next) {
+        if (b->unit == unit && b->sector == sector) {
+            if (out != NULL) {
+                *out = b;
+            }
+            buf_move_to_head(b);
+            return 0;
+        }
+    }
+    b = D_0000D61C;
+    if (b == NULL) {
+        return 0x80010005;
+    }
+    shift = 9 - unit->devShift;
+    if (shift >= 0) {
+        if (b->flags & 1) {
+            return 0x8001000B;
+        }
+        b->sector = -1;
+        b->flags |= 1;
+        if (readFlag != 0) {
+            ret = disk_read(unit, b->data, sector << shift, 1 << shift);
+            if (ret < 0) {
+                b->flags &= ~1;
+                return ret;
+            }
+        }
+        b->unit = unit;
+        b->sector = sector;
+        b->flags &= ~1;
+        if (out != NULL) {
+            *out = b;
+        }
+        buf_move_to_head(b);
+        return 0;
+    } else {
+        shift = -shift;
+        n = 1 << shift;
+        while (b != NULL) {
+            for (i = 0, p = b; i < n && p < D_0000D624; i++, p++) {
+                if (b->flags & 1) {
+                    return 0x8001000B;
+                }
+            }
+            if (i >= n) {
+                goto found;
+            }
+            b = b->prev;
+        }
+        return 0x80010005;
+    found:
+        for (i = 0, p = b; i < n; i++, p++) {
+            p->sector = -1;
+            p->flags |= 1;
+        }
+        if (readFlag != 0) {
+            s32 devSec = sector >> shift;
+            Kprintf("lfatfs.c:%s:->disk_read-2(%d)\n", "buf_lookup", devSec);
+            ret = disk_read(unit, b->data, devSec, 1);
+            if (ret < 0) {
+                goto unlock;
+            }
+        }
+        for (i = 0, p = b; i < n; i++, p++) {
+            s32 s = (sector & (-1 << shift)) + i;
+            UFatBuf **dst;
+            p->unit = unit;
+            p->sector = s;
+            dst = (s == sector) ? out : NULL;
+            if (dst != NULL) {
+                *dst = p;
+            }
+            buf_move_to_head(p);
+        }
+    unlock:
+        for (i = 0, p = b; i < n; i++, p++) {
+            p->flags &= ~1;
+        }
+        return ret;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003A84);
 #endif
 
@@ -6711,7 +6823,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 #endif
 
 #if FW_VERSION < 201
-extern UFatBuf *D_0000D618;
 #if FW_VERSION == 152
 extern s32 D_0000EA74;
 extern UFatUnit *D_0000EA78;
@@ -6804,14 +6915,6 @@ s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00005E68);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/lfatfs", buf_lookup);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006768);
 #endif
@@ -6820,28 +6923,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00006768);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006600_v201);
 #endif
 
-#if FW_VERSION < 151
-extern UFatBuf *D_0000D61C;
-extern UFatBuf *D_0000D624;
-
-static inline void buf_move_to_head(UFatBuf *b) {
-    if (b->prev != NULL) {
-        UFatBuf *next = b->next;
-        if (next != NULL) {
-            next->prev = b->prev;
-        } else {
-            D_0000D61C = b->prev;
-        }
-        b->prev->next = next;
-        D_0000D618->prev = b;
-        b->prev = NULL;
-        b->next = D_0000D618;
-        D_0000D618 = b;
-    }
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 buf_lookup(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
     UFatBuf *b;
     UFatBuf *p;
@@ -6931,7 +7013,9 @@ s32 buf_lookup(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
         return ret;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
     UFatBuf *b;
     s32 shift;
