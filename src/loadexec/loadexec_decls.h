@@ -57,7 +57,11 @@ s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags);
 s32 func_00001A98(void);
 s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags);
 void func_00001C70(s32 arg0);
+#if FW_VERSION == 151
+s32 func_00001D6C(s32, s32, void *, void *, s32);
+#else
 s32 func_00001D6C(s32, s32, s32, s32, s32);
+#endif
 s32 func_00001FA8(s32, s32, s32, s32);
 s32 func_00002190(s32, s32, s32, s32, s32);
 s32 func_00002288(s32, s32);
