@@ -225,3 +225,4 @@ __HttpI64toa = 0x0000B5DC; // type:func
 func_00003E34 = 0x00007ED0; // type:func
 func_000041A8 = 0x000097C4; // type:func
 ConnectNonblock = 0x00008FCC; // type:func
+CopyHttpTmpl = 0x0000ACC8; // type:func

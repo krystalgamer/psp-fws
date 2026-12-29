@@ -605,7 +605,7 @@ int func_0000AC04(SceHttpTmpl *new_template) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000ACC8);
+INCLUDE_ASM("nonmatchings/libhttp_api", CopyHttpTmpl);
 
 void func_0000AF34(void) {
     memset(&D_0000F50C, 0, sizeof(SceHttpTmpl));
