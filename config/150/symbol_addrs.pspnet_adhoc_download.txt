@@ -85,3 +85,11 @@ func_00001E74 = 0x00002290; // type:func rom:0x2310
 func_00001EB4 = 0x000022D0; // type:func rom:0x2350
 func_00001ED8 = 0x000022F4; // type:func rom:0x2374
 // shared names (tools/add_version.py) end
+func_00001CC8_v100 = 0x000020E4; // type:func
+func_00000A74 = 0x00000A9C; // type:func
+func_00000A58 = 0x00000A80; // type:func
+func_00000A9C = 0x00000AC4; // type:func
+func_00000AF4 = 0x00000B1C; // type:func
+func_000006F0 = 0x00000718; // type:func
+D_00002398 = 0x000027B8;
+D_000023D0 = 0x00002878;

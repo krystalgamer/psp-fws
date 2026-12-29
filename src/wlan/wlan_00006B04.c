@@ -315,9 +315,9 @@ INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00007C78);
 
 INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00008AF8);
 
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_0000868C);
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00008CC8);
 
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000088CC);
+INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00008FBC);
 
 void func_0000806C(SceWlanMac *obj) {
     void *temp_s1;

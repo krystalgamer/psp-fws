@@ -302,3 +302,4 @@ func_00005FD4 = 0x000061B4; // type:func
 func_00004FD4 = 0x00005294; // type:func
 func_00006D30 = 0x00006FC8; // type:func
 func_00007750 = 0x000079E0; // type:func
+D_00015510 = 0x00015E00;

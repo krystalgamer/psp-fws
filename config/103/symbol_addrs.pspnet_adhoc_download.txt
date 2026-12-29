@@ -87,3 +87,4 @@ sceKernelDeleteEventFlag = 0x00002374; // type:func
 sceKernelWaitEventFlag = 0x00002384; // type:func
 sceNetAdhocMatchingSelectTarget = 0x00002424; // type:func
 sceNetAdhocMatchingCancelTarget = 0x0000242C; // type:func
+D_00002398 = 0x000027C8;

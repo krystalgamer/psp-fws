@@ -338,4 +338,13 @@ u32 sceKernelGetSystemTimeLow(void);
 s32 scePowerIsPowerOnline(void);
 s32 scePowerRequestSuspend(void);
 
+extern u8 D_00017C88[];
+
+extern u8 D_0000C1E8[];
+
+extern u8 D_0000C8E8[];
+
+extern u8 D_00017988[];
+
+extern u8 D_00017B08[];
 #endif

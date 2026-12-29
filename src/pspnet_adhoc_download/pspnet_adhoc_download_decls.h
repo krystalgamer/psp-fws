@@ -4,13 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct AdhocDlQueue {
-    u8 pad0[0xA8];
-    void *head;
-    s32 tail;
-} AdhocDlQueue;
-
-
 #if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 #define func_00001D28 memchr
 #endif
@@ -27,6 +20,14 @@ typedef struct AdhocDlQueue {
 #define func_00001E48 memset
 #endif
 
+/* session request of another peer while one is being served */
+typedef struct SceDlReq {
+    struct SceDlReq *next;
+    char nick[0x80];  /* 0x04 */
+    s32 unk84;        /* 0x84: address */
+    u16 unk88;
+} SceDlReq;
+
 typedef struct {
     s32 state;        /* 0x00 */
     s32 unk4;
@@ -36,23 +37,66 @@ typedef struct {
     s32 matchingId;   /* 0x14 */
     s32 unk18;
     s32 sock;         /* 0x1C */
-    s32 unk20;
+    s32 unk20;        /* 0x20: address of the peer */
     u16 unk24;
+#if FW_VERSION > 102
+    char nick[0x80];  /* 0x26: its nickname */
+    SceDlReq *reqHead;/* 0xA8: peers waiting for a reply */
+    SceDlReq *reqTail;
+#endif
 } SceDlCtx;
+
+typedef struct DlBuf {
+    struct DlBuf *next;
+    s32 unk4;
+    void *buf;
+} DlBuf;
+
+typedef struct SceDlServer1950 {
+    struct SceDlServer1950 *next;
+    s32 optlen;
+    void *opt;
+    u8 mac[6];
+    char nick[0x80];
+    u8 pad92[2];
+    s32 dataLen;
+    void *data;
+    void *extra;
+} SceDlServer1950;
+
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
 
 extern s32 D_00002390;
 extern SceDlCtx *D_00002394;
 extern s32 D_000023C0;
 extern SceDlCtx *D_000023C4;
 extern s32 D_000023C8;
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern SceDlCtx D_00002398;
 extern SceDlCtx D_000023D0;
+void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+#endif
+#if FW_VERSION < 103
+void func_00000590(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+#else
+void func_000006F0(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+void func_00000A58(SceDlCtx *ctx, SceDlReq *req);
+SceDlReq *func_00000A74(SceDlCtx *ctx);
+SceDlReq *func_00000A9C(SceDlCtx *ctx, const u8 *mac);
+void func_00000AF4(SceDlCtx *ctx, SceDlReq *req);
+#endif
+
+
+#if FW_VERSION < 150
 s32 func_00002150(u32 size);
 char *func_00001B1C(u8 tag0, void *buf, int buflen, int *datalen);
 u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf);
-void func_00000590(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
-void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+#endif
+
+
+#if FW_VERSION < 150
 s32 sceUtilityGetSystemParamString(s32 id, char *str, s32 len);
 s32 sceNetAdhocMatchingCreate(s32 mode, s32 maxpeers, u16 port, s32 bufsize, u32 hellodelay, u32 pingdelay, s32 initcount, u32 msgdelay, void *callback);
 s32 sceNetGetLocalEtherAddr(u8 *mac);
@@ -68,9 +112,9 @@ s32 sceKernelDelayThread(u32 usec);
 s32 sceKernelWaitSema(s32 id, s32 count, void *timeout);
 s32 sceKernelSignalSema(s32 id, s32 count);
 void *func_00001CC8(const u8 *mac);
-struct SceDlServer1950;
 s32 func_0000158C(struct SceDlServer1950 *srv, u8 *mac, s32 optlen, void *opt);
 #endif
+
 extern s32 D_000023FC;
 extern s32 D_00002904;
 extern void *D_00003D64;
@@ -79,7 +123,8 @@ extern s32 D_00003D90;
 #if FW_VERSION < 150
 M2C_UNK D_00003BEC();
 #endif
-s32 *func_00000A9C(AdhocDlQueue *arg0);
+void func_00001D24(DlNode *n);
+void func_00001D68(DlNode *n);
 void *func_00001D28(const void *s, int c, int n);
 void *func_00001D60(void *dst, const void *src, s32 n);
 int func_00001DD4(const void *s1, const void *s2, int n);
@@ -110,4 +155,24 @@ s32 sceNetAdhocMatchingStart(s32 id, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
 s32 sceNetAdhocMatchingStop(s32 id);
 s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);
 
+typedef struct SceDlServerNode {
+    struct SceDlServerNode *next;
+    u8 pad04[8];
+    u8 mac[6];
+    u8 name[0x80];
+    u8 pad92[2];
+    s32 optLen;
+    u8 *optData;
+    s8 *unk9C;
+} SceDlServerNode;
+
+typedef struct SceDlServerEntry {
+    struct SceDlServerEntry *next;
+    s32 optLen;
+    u8 *optData;
+    u8 name[0x80];
+    s8 *unk8C;
+    u8 mac[6];
+    u8 pad96[2];
+} SceDlServerEntry;
 #endif

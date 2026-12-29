@@ -1,6 +1,5 @@
 /* compiler[340]: 1.9.2 */
 /* cflags[340]: -Os -mext */
-/* cflags[100,102,103,151,152]: -O2 -fno-reorder-blocks */
 /* cflags: -Os */
 #include "common.h"
 #include "mgr_decls.h"
@@ -46,61 +45,49 @@ s32 func_00008584(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00008604(s32 ctx, s32 *a, s32 *b)
 {
     u32 x, y;
     s32 ret;
 
-    if (b[0] < 0) {
-        if (b[1] < 0)
-            ret = 0x80504003;
-        else
-            ret = 1;
-        goto end;
-    }
-    ret = 0;
+    if (b[0] < 0 && b[1] < 0)
+        return 0x80504003;
+    if (b[0] < 0)
+        return 1;
     if (b[1] < 0)
-        goto end;
+        return 0;
     ret = func_00008504(ctx, a[0], b[0], &x);
     if (ret < 0)
-        goto end;
+        return ret;
     ret = func_00008504(ctx, a[1], b[1], &y);
     if (ret < 0)
-        goto end;
-    ret = x < y;
-end:
-    return ret;
+        return ret;
+    return x < y;
 }
 #else
 INCLUDE_ASM("nonmatchings/mgr_ms", func_00008604);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000086AC(s32 ctx, s32 *a, s32 *b)
 {
     s32 x, y;
     s32 ret;
 
-    if (b[0] < 0) {
-        if (b[1] < 0)
-            ret = 0x80504003;
-        else
-            ret = 1;
-        goto end;
-    }
-    ret = 0;
+    if (b[0] < 0 && b[1] < 0)
+        return 0x80504003;
+    if (b[0] < 0)
+        return 1;
     if (b[1] < 0)
-        goto end;
+        return 0;
     ret = func_00006D2C(ctx, a[0], b[0], &x);
     if (ret < 0)
-        goto end;
+        return ret;
     ret = func_00006D2C(ctx, a[1], b[1], &y);
     if (ret < 0)
-        goto end;
-    ret = (u32)x < (u32)y;
-end:
-    return ret;
+        return ret;
+    return (u32)x < (u32)y;
 }
 #else
 INCLUDE_ASM("nonmatchings/mgr_ms", func_000086AC);

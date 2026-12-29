@@ -336,16 +336,6 @@ out:
 INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStop);
 #endif
 
-typedef struct SceUsbDrvList {
-    u32 size;
-    char name[32];
-    u32 state;
-    u32 unk28;
-    u32 unk2C;
-} SceUsbDrvList;
-
-extern char D_0000A6B0[];
-
 s32 sceUsbGetDrvList(u32 flag, SceUsbDrvList *list, s32 cnt) {
     u32 timeout = 1000000;
     u32 oldK1;

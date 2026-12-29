@@ -32,4 +32,7 @@ static inline void fordvdAssert(s32 ok, const char *file, const char *func, s32 
 #define UMD9660_ENAMETOOLONG 0x80010024
 #endif
 
+extern u8 D_00007B00[];
+
+extern u8 D_00007300[];
 #endif

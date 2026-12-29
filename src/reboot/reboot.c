@@ -62,7 +62,13 @@ s32 func_00000000(BootLoadFile *info) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/reboot", func_00000768);
+#endif
+
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/reboot", func_00000000);
 #endif
 
@@ -537,18 +543,28 @@ s32 func_00000AF4(SceRebootBtcnfEntry *info, const char *key, char *out1, char *
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern void func_0000477C(void);
-extern char D_00016EB0[];
-extern char D_00016AA8[];
+#endif
 
+#if FW_VERSION < 151
+extern char D_00016EB0[];
+#endif
+
+#if FW_VERSION < 151
+extern char D_00016AA8[];
+#endif
+
+#if FW_VERSION < 151
 typedef struct {
     const char *path;
     u32 unk4;
     u32 size;
     u32 unkC;
 } RebootFileInfo;
+#endif
 
+#if FW_VERSION < 151
 s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
     RebootFileInfo info;
     s32 ret;
@@ -604,9 +620,9 @@ INCLUDE_ASM("nonmatchings/reboot", func_00000554);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000700);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000720);
+INCLUDE_ASM("nonmatchings/reboot", func_00000784);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000A9C);
+INCLUDE_ASM("nonmatchings/reboot", func_00000AF4);
 #endif
 
 INCLUDE_RODATA("nonmatchings/reboot", D_0001484C);

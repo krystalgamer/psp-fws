@@ -122,3 +122,6 @@ sceGpioSetIntrMode = 0x000026C0; // type:func
 sceUmdWaitDriveStatCB = 0x00002014; // type:func
 D_00002B80 = 0x00002D70;
 D_00002C00 = 0x00002E00;
+sceUmdGetUMDPower = 0x000016E0; // type:func
+sceUmdActivate = 0x00001E9C; // type:func
+func_00001980 = 0x00001980; // type:func

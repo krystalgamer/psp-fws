@@ -833,8 +833,8 @@ INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_000059A8);
 INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005BD4);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 151
-s32 func_00005E10(s32 arg0) {
+#if FW_VERSION >= 150
+s32 func_00003AC8(s32 arg0) {
     D_00017334 = arg0;
     return 0;
 }

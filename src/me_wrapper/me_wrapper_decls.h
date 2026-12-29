@@ -10,12 +10,44 @@ typedef struct {
     s32 buf1;
 } SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */
 
+/* sample rate and frame size of the ATRAC3 modes */
+typedef struct {
+    long a;
+    s32 b;
+} MeAtrac3Param;
+
+extern const MeAtrac3Param D_00001F8C[];
 extern s32 D_000019F0;
 extern s32 D_00001A30;
 extern SceUID D_00001A34;
 extern s32 D_00001F60;
 extern s32 D_000020A0;
 
+#if FW_VERSION > 100 && FW_VERSION < 201
+#if FW_VERSION >= 150
+#define sceMeWrapper_driver_3D5F109C sceMeCore_driver_3D5F109C
+#define sceMeWrapper_driver_D1EA3DFD sceMeCore_driver_D1EA3DFD
+#endif
+#ifndef ME_WRAPPER_RPC_IMPL
+s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
+#endif
+s32 func_00000CE4(s32 *ctx, s32 err);
+s32 func_00000D10(s32 *ctx, s32 err);
+s32 func_00000D38(u32 codec, s32 *ctx, s32 err);
+s32 func_000010AC(void);
+s32 func_0000111C(s32 freq);
+s32 func_00001498(void);
+s32 func_00001368(void);
+s32 func_0000145C(void);
+s32 sceMePowerControlAvcPower(s32 on);
+void sceMePowerControlDmacplusClock(s32 enable);
+s32 sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
+s32 sceKernelPollSema(SceUID id, s32 count);
+s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+void *sceKernelGetMEeDramSaveAddr(void);
+s32 sceSysregInterruptToOther(void);
+float sceSysregPllGetFrequency(void);
+#endif
 s32 func_00001070(void);
 s32 func_00001624(s32 unused, SceUID *evf);
 s32 sceDdrFlush(s32 mask);
