@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants -fno-reorder-blocks */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1

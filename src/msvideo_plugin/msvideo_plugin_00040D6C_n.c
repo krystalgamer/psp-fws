@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 -fno-reorder-blocks */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 
