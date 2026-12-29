@@ -15,18 +15,12 @@ Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capa
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000E7C0);
-#endif
-
 #if FW_VERSION < 201
 struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
-#endif
 
-#if FW_VERSION == 100
 Arr_0000E7B0::~Arr_0000E7B0() {
     if (this->data != 0) {
         s32 i = this->count - 1;
