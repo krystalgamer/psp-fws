@@ -1,4 +1,5 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150,151,152]: 1.5.1 */
+/* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -67,13 +68,9 @@ INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJ
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7DelAttrERK8psjsname);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PSJSObject::DelAttr(psjsname const &name) {
     func_0002EAC8(&attrs, name);
-}
-#elif FW_VERSION < 200
-int PSJSObject::DelAttr(psjsname const &name) {
-    return func_0002EAC8(&attrs, name);
 }
 #endif
 
@@ -84,7 +81,7 @@ int PSJSObject::DelAttr(psjsname const &name) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 bool PSJSObject::GetAttr(int i, PSJSValue *out) const {
 #else
 int PSJSObject::GetAttr(int i, PSJSValue *out) const {
@@ -108,7 +105,7 @@ void PSJSObject::SetAttr(int i, PSJSValue const &val) {
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrEiRK9PSJSValue);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PSJSObject::DelAttr(int i) {
     psjsstring s(i);
     psjsname n;

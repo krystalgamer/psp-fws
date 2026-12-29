@@ -938,7 +938,7 @@ class PSJSValueImpl;
 struct ScriptContext;
 class PSJSContext {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     ScriptContext *impl;
 #else
     s32 *impl;                  /* its reference count comes first */
@@ -1670,12 +1670,12 @@ public:
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
 #endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     virtual void DelAttr(psjsname const&);
 #else
     virtual int DelAttr(psjsname const&);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     virtual bool GetAttr(int, PSJSValue*) const;
 #else
     virtual int GetAttr(int, PSJSValue*) const;

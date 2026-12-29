@@ -77,7 +77,7 @@ struct ScriptContext {
 /* drops what the failed code left on the stack, pushes the exception and jumps to the handler */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0001C97C(const PSJSContext &ctx, s32 *pc, s32 *depth, s32 *spBase, s32 catchPc, const PSJSValue &err) {
     ScriptStack *stack = &ctx.impl->stack;
     s32 diff = stack->size() - *spBase;
@@ -1487,7 +1487,8 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContext);
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContextP9PSJSValue);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 func_0001BEE8(const PSJSContext &ctx, s32 frame, PSJSValue &thisObj, s32 pc);
 extern "C" s32 func_0001F474(int ctx_) {
     const PSJSContext &ctx = *(const PSJSContext *) ctx_;
     if (*(void **) &ctx == NULL) {
@@ -1500,10 +1501,6 @@ extern "C" s32 func_0001F474(int ctx_) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F474);
 #endif
 
 #if FW_VERSION < 200
