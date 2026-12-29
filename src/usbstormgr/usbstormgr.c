@@ -774,7 +774,11 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001088);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000105C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 340
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/usbstormgr", func_000012E8);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000012B4);
 #endif
 
