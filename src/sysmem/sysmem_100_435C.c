@@ -858,11 +858,10 @@ s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
         if (head->count1 > 0) {
             SceSysmemLink *cur = head->hold0.next;
             while (cur != &head->hold0) {
-                SceSysmemHoldElement *elem = (SceSysmemHoldElement *)cur;
                 SceSysmemLink *next = cur->next;
-                linkRemove(&elem->hold1);
-                linkRemove(&elem->hold0);
-                FreeSceUIDHoldElement(elem);
+                linkRemove(&((SceSysmemHoldElement *)cur)->hold1);
+                linkRemove(cur);
+                FreeSceUIDHoldElement((SceSysmemHoldElement *)cur);
                 cur = next;
             }
         }

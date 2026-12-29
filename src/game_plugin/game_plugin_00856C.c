@@ -248,11 +248,7 @@ end:
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000089E4);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000086AC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00008EB0(void) {
     s32 i;
 
@@ -280,7 +276,9 @@ s32 func_00008EB0(void) {
     D_000116D0 = -1;
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008EB0);
 #endif
 

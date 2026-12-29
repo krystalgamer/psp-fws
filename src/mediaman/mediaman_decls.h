@@ -114,12 +114,7 @@ extern s32 D_00002B90;
 extern char D_00002BC0[] __attribute__((aligned(4)));
 extern char D_00002C00[] __attribute__((aligned(4)));
 extern const char D_000028FC[] __attribute__((aligned(4)));
-#if FW_VERSION == 103
-extern s32 D_00002D70;
-#endif
-#if FW_VERSION == 103
 extern s32 D_00002E20;
-#endif
 #if FW_VERSION == 103
 extern s32 D_00003000;
 #endif
@@ -130,9 +125,7 @@ s32 func_00000138(void);
 s32 func_0000042C(void);
 s32 func_000004AC(s32 args, void *argp);
 s32 func_0000098C();
-#if FW_VERSION == 103
 s32 func_00000A00(void);
-#endif
 void func_00001448(s32 arg0);
 void func_00001524(s32 arg0);
 void func_000018DC(s32 arg0);
@@ -154,13 +147,20 @@ void func_00001B2C(s32 arg0);
 #if FW_VERSION == 103
 s32 func_00001C24(void);
 #endif
-void func_00001C60(void);
-s32 func_00001C98(void);
-void func_00001CA4(void);
-s32 func_00001CDC(void);
 #if FW_VERSION == 103
-s32 func_00001F2C(void);
+s32 func_00001C60(s32 mode);
+#elif FW_VERSION == 102
+void func_00001C60(s32 mode);
+#else
+void func_00001C60(void);
 #endif
+s32 func_00001C98(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00001CA4(s32 mode);
+#else
+void func_00001CA4(void);
+#endif
+s32 func_00001CDC(void);
 #if FW_VERSION == 103
 s32 func_00002480(void);
 #endif

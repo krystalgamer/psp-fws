@@ -1,12 +1,12 @@
 // function starts pinned by tools/split_tu.py
-func_00000000 = 0x00000000; // type:func
+func_00000768 = 0x00000000; // type:func
 func_0000015C = 0x0000015C; // type:func
 sceKernelRegisterAssertHandler = 0x000003BC; // type:func
 func_00000450 = 0x00000450; // type:func
 func_00000554 = 0x00000554; // type:func
 func_00000700 = 0x00000700; // type:func
-func_00000720 = 0x00000720; // type:func
-func_00000A9C = 0x00000A9C; // type:func
+func_00000784 = 0x00000720; // type:func
+func_00000AF4 = 0x00000A9C; // type:func
 func_00000E48 = 0x00000E48; // type:func
 func_000010CC = 0x000010CC; // type:func
 func_000011B4 = 0x000011B4; // type:func
@@ -52,7 +52,7 @@ func_00002D2C = 0x00002D2C; // type:func
 func_00002D50 = 0x00002D50; // type:func
 get_ctype_table = 0x00002D84; // type:func
 memmove = 0x00002EA0; // type:func
-func_00002F5C = 0x00002F5C; // type:func
+strcmp = 0x00002F5C; // type:func
 func_00002FDC = 0x00002FDC; // type:func
 strncmp = 0x0000311C; // type:func
 prnt = 0x0000327C; // type:func

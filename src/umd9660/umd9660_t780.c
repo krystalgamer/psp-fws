@@ -861,8 +861,6 @@ end:
 }
 
 #if FW_VERSION <= 103
-extern u8 D_00007300[];
-extern u8 D_00007B00[];
 
 typedef struct {
     u64 lbn;
@@ -1054,9 +1052,6 @@ s32 func_00002F24(void *buf, SceUmdLbnParam *param)
         return func_00003120(param, buf, mode);
     return func_00002FCC(param, buf, mode);
 }
-
-extern u8 D_00007300[];
-extern u8 D_00007B00[];
 
 s32 func_00002FCC(SceUmdLbnParam *param, u8 *dst, s32 mode) {
     if (param == NULL || dst == NULL || mode >= 8) {

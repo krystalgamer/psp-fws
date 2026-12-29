@@ -98,7 +98,7 @@ void func_000021C4(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-u8 *func_000020E4(u8 tag, u8 *data, int len, u8 *buf)
+u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf)
 {
     u16 l;
     u8 *p = buf + 3;
