@@ -126,7 +126,38 @@ s32 func_00018F10(struct Unk_func_00018F10_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E580);
+
+void func_0000E5F0(NcVec *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        arg0->unk4 = 0;
+        Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_0000E630(NcVec *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000E580();
+    arg0->unk4 = temp_v0;
+    return (temp_v0 != 0) * 2;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000E630(NcVec *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000E580();
+    arg0->unk4 = temp_v0;
+    return (temp_v0 == 0) ? 0 : 2;
+}
+#endif
+
+#if FW_VERSION < 201
 s32 func_00019090(s32 id, const void *in)
 {
     if (in == 0) {
@@ -171,20 +202,18 @@ s32 func_0000E580(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E580);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 void func_0000E5F0(NcVec *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4 = 0;
         Job_Start(0, func_0000E630, arg0, -1, -1, arg1);
     }
 }
-#endif
 
-#if FW_VERSION < 152
 s32 func_0000E630(NcVec *arg0) {
     s32 temp_v0;
 
@@ -192,20 +221,6 @@ s32 func_0000E630(NcVec *arg0) {
     arg0->unk4 = temp_v0;
     return (temp_v0 != 0) * 2;
 }
-#endif
-
-#if FW_VERSION == 152
-s32 func_0000E630(NcVec *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_0000E580();
-    arg0->unk4 = temp_v0;
-    return (temp_v0 == 0) ? 0 : 2;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_00019090);
 #endif
 
 #if FW_VERSION < 201

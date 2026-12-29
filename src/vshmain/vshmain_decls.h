@@ -893,7 +893,7 @@ class VListIter {
 public:
     VListNode *node;
     VListIter(VListNode *n) : node(n) {}
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
     VListIter(const VListIter &o) : node(o.node) {}
 #endif
     ~VListIter() {}
@@ -1132,9 +1132,13 @@ typedef struct VmIface1A814 {
     s32 (*unk30)(s32, s32);
 } VmIface1A814;
 
-/* a 0x20-byte label (resource name) entry of the bar item tables */
+/* a label (resource name) entry of the bar item tables (1.00: 0x20, 1.02+: 0x24) */
 typedef struct VmItemLabel {
+#if FW_VERSION == 100
     char name[0x18];
+#else
+    char name[0x1C];
+#endif
     s32 unk18;
     s32 unk1C;
 } VmItemLabel;
@@ -1147,6 +1151,9 @@ typedef struct VmBarItem {
     VmItemLabel *labels;    /* 0xC: name table, ends with an empty name */
     s32 unk10;
     s32 unk14;
+#if FW_VERSION >= 102
+    u8 unk18_102;
+#endif
     u8 unk18;
     u8 unk19;
     char tex1A[0x18];
@@ -1626,6 +1633,24 @@ struct Unk_D_0003089C {
     u8 pad6C[0x4];
     s32 unk70;
     u8 pad74[0x10];
+#elif FW_VERSION == 102
+    s32 unk64;
+    u8 pad68[0x10];
+#ifdef __cplusplus
+    paf::PhXmBar *xmbar;
+#else
+    void *xmbar;
+#endif
+    u8 pad7C[0x8];
+#elif FW_VERSION == 103
+    s32 unk64;
+    u8 pad68[0x14];
+#ifdef __cplusplus
+    paf::PhXmBar *xmbar;
+#else
+    void *xmbar;
+#endif
+    u8 pad80[0x4];
 #else
     s32 unk64;
     u8 pad68[0x1C];
@@ -1633,8 +1658,16 @@ struct Unk_D_0003089C {
     s32 unk84;
     u8 pad88[0x18];
     s32 unkA0;
+#if (FW_VERSION == 150 || FW_VERSION == 151) && defined(__cplusplus)
+    union { s32 unkA4; paf::PhXmBar *xmbar; };
+    s32 unkA8;
+#elif FW_VERSION == 152 && defined(__cplusplus)
+    s32 unkA4;
+    union { s32 unkA8; paf::PhXmBar *xmbar; };
+#else
     s32 unkA4;
     s32 unkA8;
+#endif
     s32 unkAC;
     s32 unkB0;
     u8 padB4[0x10];
@@ -1652,16 +1685,39 @@ struct Unk_D_0003089C {
     struct Unk_func_0001AE48_temp_v1 *unk118;
     u8 pad11C[0x4];
     s32 unk120;
+#if FW_VERSION == 102 && defined(__cplusplus)
+    VList lists[6];
+    u8 pad16C[0x340];
+#elif FW_VERSION == 103 && defined(__cplusplus)
     s32 unk124;
-#if FW_VERSION == 150 || FW_VERSION == 151
+    VList lists[6];
+    u8 pad170[0x33C];
+#elif (FW_VERSION == 150 || FW_VERSION == 151) && defined(__cplusplus)
+    s32 unk124;
+    u8 pad128[0x204];
+    VmMainIfaceBC *unk32C;
+    u8 pad330[0x1C];
+    VList lists[6];
+    u8 pad394[0x118];
+#elif FW_VERSION == 152 && defined(__cplusplus)
+    s32 unk124;
+    u8 pad128[0x208];
+    VmMainIfaceBC *unk330;
+    u8 pad334[0x1C];
+    VList lists[6];
+    u8 pad398[0x114];
+#elif FW_VERSION == 150 || FW_VERSION == 151
+    s32 unk124;
     u8 pad128[0x204];
     VmMainIfaceBC *unk32C;
     u8 pad330[0x17C];
 #elif FW_VERSION == 152
+    s32 unk124;
     u8 pad128[0x208];
     VmMainIfaceBC *unk330;
     u8 pad334[0x178];
 #else
+    s32 unk124;
     u8 pad128[0x384];
 #endif
 #ifdef __cplusplus
@@ -1697,6 +1753,11 @@ struct Unk_D_0003089C {
     s32 unk8F4;
     u8 pad8F8[0x80];
     s32 unk978;
+#endif
+#ifdef __cplusplus
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+    VList &CurList() { return lists[xmbar->curList]; }
+#endif
 #endif
 };
 #endif

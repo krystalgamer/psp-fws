@@ -4951,9 +4951,58 @@ void func_0000C974(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
     ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
 }
-#endif
+#elif FW_VERSION == 103
+extern "C" void func_0000D110(s32, s32);
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0000C974(PhListOwner2 *o) {
+    func_00005100((struct Unk_func_00003DCC_0 *) o->items);
+    o->list->KillTimerCB(2);
+    func_0000D110((s32) o, 0);
+    for (u32 i = 0; i < o->items->Count(); i++) {
+        PhItem *it = o->items->GetItem(i);
+        PhotoTask *t = (PhotoTask *) it->owned;
+
+        if (t != NULL) {
+            t->Term();
+            operator delete(t);
+            func_0001A2C0(it, 0);
+        }
+        if (it->IsBusy() == 0) {
+            func_00004460((PhJobOwner *) it);
+        }
+    }
+    paf::PhXmList *l = o->list;
+    ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+}
+#elif FW_VERSION == 150 || FW_VERSION == 152
+extern "C" void func_0000C734(s32, s32);
+
+extern "C" void func_0000C974(PhListOwner2 *o) {
+    func_00005100((PhotoObj *) o->items);
+    o->list->KillTimerCB(2);
+    if (((u8 *) o)[0x14] != 0) {
+        vsh::BusyIcon_Dec();
+        InputDevice_PspPad_Unlock();
+        ((u8 *) o)[0x14] = 0;
+    }
+    func_0000C734((s32) o, 0);
+    for (u32 i = 0; i < o->items->Count(); i++) {
+        PhItem *it = o->items->GetItem(i);
+        PhotoTask *t = (PhotoTask *) it->owned;
+
+        if (t != NULL) {
+            t->Term();
+            operator delete(t);
+            func_0001A2C0(it, 0);
+        }
+        if (it->IsBusy() == 0) {
+            func_00004460((PhotoObj *) it);
+        }
+    }
+    paf::PhXmList *l = o->list;
+    ((s32 *) o->items)[0x20 / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
 #endif
 
@@ -5397,7 +5446,7 @@ void func_0000DBD0(PhListOwner2 *o) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0000DDC0
 void func_0000DDC0(PhListOwner2 *o) {
     PhItem *it = func_0000EE48(o);
@@ -5406,17 +5455,21 @@ void func_0000DDC0(PhListOwner2 *o) {
         return;
     }
     if (it->IsBusy() == 0) {
+#if FW_VERSION < 103
         D_00031B48 = (PhotoTask *) new PhItemTask0(o->list);
+#else
+        D_00031B48 = (PhotoTask *) new PhItemTask0();
+#endif
         ((PhItemTask *) D_00031B48)->Start(it);
     } else if (it->IsBusy() == 1) {
+#if FW_VERSION < 103
         D_00031B48 = (PhotoTask *) new PhItemTask1(o->list);
+#else
+        D_00031B48 = (PhotoTask *) new PhItemTask1();
+#endif
         ((PhItemTask *) D_00031B48)->Start(it);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DDC0);
 #endif
 
 #if FW_VERSION == 100

@@ -2884,7 +2884,10 @@ typedef struct MsvAvFilter {
     u8 base[PAF_BASE_SIZE];
     u8 pad00[0x10];
     VideoPluginVt **sink;
-#ifdef __cplusplus
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+    struct V4C_26E08_103 *f4C;
+    MsvEventSink *f50;
+#elif defined(__cplusplus)
     MsvDemuxDev *f4C;
     MsvEventSink *f50;
 #else
@@ -2893,7 +2896,11 @@ typedef struct MsvAvFilter {
 #endif
     void *f54;
     u8 pad58[8];
+#ifdef __cplusplus
+    volatile VidPlayState st60;
+#else
     volatile s32 st60;
+#endif
     u8 pad64[0x24];
     MsvDimPair *dimPtr;
     u8 pad54[8];
@@ -2904,10 +2911,32 @@ typedef struct MsvAvFilter {
     u8 padA8[0x34];
     volatile s32 unkA4;
     s32 fE0;
-    u8 padE4[8];
+    u8 padE4[4];
+    volatile s32 mEC;
     s32 unkB4;
-    u8 padB8[0xC];
+    u32 mF4;
+    s32 mF8;
+#ifdef __cplusplus
+    bool mFC;
+#else
+    u8 mFC;
+#endif
+    u8 padFD[3];
     s32 unkC4;
+    u32 m104;
+    s32 m108;
+#ifdef __cplusplus
+    bool m10C;
+#else
+    u8 m10C;
+#endif
+    u8 pad10D[3];
+    volatile s32 m110;
+#ifdef __cplusplus
+    s32 Method_20B70(s32 mode, s32 a2, s32 a3);
+    void Method_212D0(struct Arg_212D0 *arg);
+    void Method_213E4(struct Arg_213E4 *arg);
+#endif
 } MsvAvFilter;
 #endif
 
