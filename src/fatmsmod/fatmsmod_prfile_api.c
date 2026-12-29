@@ -1317,7 +1317,94 @@ void func_0001A630(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 200
+#if FW_VERSION == 102
+extern s8 D_00027C94;
+extern s32 D_00027A20;
+#define PF_VOL_SLOT D_00027C94
+#define PF_VOL_CLUS D_00027A20
+#elif FW_VERSION == 103
+extern s8 D_00027D14;
+extern s32 D_00027A20;
+#define PF_VOL_SLOT D_00027D14
+#define PF_VOL_CLUS D_00027A20
+#elif FW_VERSION == 150
+extern s8 D_00029BD8;
+extern s32 D_00029964;
+#define PF_VOL_SLOT D_00029BD8
+#define PF_VOL_CLUS D_00029964
+#elif FW_VERSION == 151
+extern s8 D_00029A18;
+extern s32 D_000297A4;
+#define PF_VOL_SLOT D_00029A18
+#define PF_VOL_CLUS D_000297A4
+#elif FW_VERSION == 152
+extern s8 D_00029A58;
+extern s32 D_000297A4;
+#define PF_VOL_SLOT D_00029A58
+#define PF_VOL_CLUS D_000297A4
+#endif
+
+INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024D84);
+
+s32 func_0000EA3C(s8 drive) {
+    static const char kSlash[] = "\\";
+    static const char kEmpty[] = "";
+    u8 buf[0x20];
+    FatDirEnt *de;
+    u32 sector;
+    u32 done;
+    s32 i;
+    s32 ret;
+
+    func_0000A128();
+    if (func_00018570(drive) == -1) {
+        return -1;
+    }
+    if (D_000276E4->flags & 0x800) {
+        D_00019E08 = 0xD;
+        func_0000B5CC();
+        return -1;
+    }
+    if (func_0000D950(&de, &sector) == -1) {
+        func_0000B5CC();
+        return -1;
+    }
+    buf[0] = 0xE5;
+    if (func_00007C30(1, PF_VOL_SLOT << 5, 0x20, buf, sector, &done) == -1) {
+        D_00019E08 = D_00019E04;
+        func_0000B5CC();
+        return -1;
+    }
+    if (D_000276E4->flags & 0x1000) {
+        func_0000BC38(PF_VOL_CLUS, kSlash);
+    } else {
+        func_0000BC38(0, kSlash);
+    }
+    if (D_000276E4->flags & 0x1000) {
+        func_0000793C(buf, 0x20, 0xB);
+        for (i = 0; i < 2; i++) {
+            if (func_00007C30(1, 0x47, 0xB, buf, D_0002790C.unk1C * i, &done) == -1) {
+                D_00019E08 = D_00019E04;
+                func_0000793C(&D_0001BCE8, 0, 0x214);
+                func_0000B5CC();
+                return -1;
+            }
+            func_0000BC38(0, kEmpty);
+        }
+    }
+    ret = func_00009DC0();
+    if (ret != 0) {
+        D_00019E08 = D_00019E04;
+    }
+    func_0000B5CC();
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DAC);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EC18);
+#elif FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024D84);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EA3C);

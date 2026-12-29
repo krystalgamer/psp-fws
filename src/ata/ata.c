@@ -203,7 +203,21 @@ s32 sceAtaEnableClkIo(u32 flags) {
     return 0;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_0000025C(void) {
+    s32 neg1 = -1;
+    g_ataDrive.driveId = neg1;
+    g_ataDrive.protocol = neg1;
+    g_ataDrive.semaId = neg1;
+    g_ataDrive.byteLimit = neg1;
+    g_ataDrive.cmd = NULL;
+    g_ataDrive.unk20 = NULL;
+    g_ataDrive.unk8 = 0;
+    g_ataDrive.driveStat = 0x10;
+    g_ataDrive.state = 0;
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/ata", func_0000025C);
 #endif
 
@@ -1586,11 +1600,44 @@ void func_00001810(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00001810(void) {
+    SceAtaAhbBlock *b = func_00002160();
+    func_00001EC0(b->pioMode, b->pioArg);
+    if (b->flags & 0x20) {
+        func_00001F20(b->pioMode, b->flags & 7);
+    } else if (b->flags & 0x40) {
+        func_00002120(b->pioMode, 0);
+    }
+    if (b->pioCtl != 0) {
+        func_00001E28(b->pioCtl, 1, 2);
+    } else {
+        func_00001E28(0, 0, 0);
+    }
+    func_00001FFC(b->ahb0, b->ahb1, b->ahb2);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/ata", func_00001810);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 sceAtaAhbSetupBus(void) {
+    SceAtaAhbBlock *b = &D_00004280;
+    func_00001EC0(b->pioMode, b->pioArg);
+    if (b->pioCtl != 0) {
+        func_00001E28(b->pioCtl, 1, 2);
+    } else {
+        func_00001E28(0, 0, 0);
+    }
+    if (b->flags & 0x20) {
+        func_00001F20(b->pioMode, b->flags & 7);
+    } else if (b->flags & 0x40) {
+        return func_00002120(b->pioMode, 0);
+    }
+    func_00001FFC(b->ahb0, b->ahb1, b->ahb2);
+    return 0;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
 #endif
 
@@ -1612,7 +1659,38 @@ s32 func_00001EC0(s32 mode, s32 arg) {
 
 INCLUDE_ASM("nonmatchings/ata", func_00001F20);
 
+#if FW_VERSION == 150
+s32 func_00001FFC(s32 a0, s32 a1, s32 a2) {
+    u32 val, b;
+    b = a1 != 0;
+    val = b << 24;
+    val = 0x3020002 + val;
+    switch (a2) {
+    case 1:
+        val |= 0x4000;
+        break;
+    case 2:
+        val |= 0x8000;
+        break;
+    case 3:
+        val |= 0xC000;
+        break;
+    default:
+        val &= 0xFFFF3FFF;
+        break;
+    }
+    if (a0 == 0) {
+        val |= 0x01000000;
+    } else {
+        val &= ~0x01000000;
+    }
+    ATA_AHB_REG(0x04) = val;
+    asm volatile("sync");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", func_00001FFC);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1741,7 +1819,9 @@ INCLUDE_ASM("nonmatchings/ata", sceAta_driver_E3E1EED7);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_00002120(void) {
+s32 func_00002120(s32 mode, s32 arg) {
+    (void)mode;
+    (void)arg;
     return 0x80211004;
 }
 
