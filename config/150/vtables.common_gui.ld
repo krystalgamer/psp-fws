@@ -1,4 +1,3 @@
-_ZTV14Class_00008148 = 0x00008140;
 func_00000438 = _ZN5VWStraSEPKt;
 func_00000488 = _ZN5VWStr6AssignEPKti;
 func_0000173C = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_;

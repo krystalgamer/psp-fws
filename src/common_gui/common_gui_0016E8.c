@@ -2,9 +2,26 @@
 /* cflags[100]: -O2 -ffunction-sections */
 /* cflags[102,103,150,152]: -O2 -fno-merge-constants -ffunction-sections */
 /* cst[100]: unmerged */
+/* linkonce: last */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+/* the shadow renderer of the option menu lists: a paf::PhSRender with its constructor and destructor
+   (defined before the headers: their #pragma interface would keep its vtable and destructors from being emitted) */
+class Class_00008148 {
+public:
+    Class_00008148() : unk4(1), unk8(1), unkC(0x1110140), unk10(0) {}
+    virtual ~Class_00008148() {}
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+extern Class_00008148 g_optionMenuShadow;
+#endif
+
 #include "common_gui_decls.h"
 
 #if FW_VERSION == 100
@@ -20,7 +37,6 @@
 #define OM_LIST1 D_0000653C
 #define OM_LIST2 D_00006540
 #define OM_SHOWCNT D_00008308
-#define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
 #elif FW_VERSION == 103
 #define OM_BASE D_000082D8
@@ -28,7 +44,6 @@
 #define OM_LIST1 D_0000653C
 #define OM_LIST2 D_00006540
 #define OM_SHOWCNT D_00008328
-#define OM_SHADOW (&D_000082A0)
 #define OM_SYS_STR D_00003438
 #elif FW_VERSION >= 150 && FW_VERSION < 200
 #define OM_BASE D_00008284
@@ -36,7 +51,6 @@
 #define OM_LIST1 D_000082CC
 #define OM_LIST2 D_000082D0
 #define OM_SHOWCNT D_000082D4
-#define OM_SHADOW (&D_0000826C)
 #define OM_SYS_STR D_00003438
 #endif
 
@@ -410,34 +424,18 @@ void vsh::OptionMenu::Hide() {
     }
 }
 
-#if FW_VERSION == 102
-extern "C" {
-extern const vec4 D_000080E0[2][3];
-extern const vec4 D_00008140[2][3];
-extern const char D_0000614C[];
-}
-#define OM_BASE_POS_TBL D_000080E0
-#define OM_LIST_POS_TBL D_00008140
-#elif FW_VERSION == 103
-extern "C" {
-extern const vec4 D_00008100[2][3];
-extern const vec4 D_00008160[2][3];
-extern const char D_0000614C[];
-}
-#define OM_BASE_POS_TBL D_00008100
-#define OM_LIST_POS_TBL D_00008160
-#endif
+extern "C" extern const char D_0000614C[];
 
 extern "C" void func_00006ADC(s32 mode) {
     if (mode != OM_TYPE && OM_BASE != 0) {
         bool hd = paf::Framework::Instance()->unk90 != 0;
         OM_TYPE = mode;
-        OM_BASE->SetAnim(0x1000001, 100.0f, 0.0f, 4, OM_BASE_POS_TBL[hd][mode]);
+        OM_BASE->SetAnim(0x1000001, 100.0f, 0.0f, 4, D_00006330[hd][mode]);
         if (OM_LIST1 != 0) {
-            OM_LIST1->SetAnim(0x1000004, 100.0f, 0.0f, 4, OM_LIST_POS_TBL[hd][OM_TYPE]);
+            OM_LIST1->SetAnim(0x1000004, 100.0f, 0.0f, 4, D_00006390[hd][OM_TYPE]);
         }
         if (OM_LIST2 != 0) {
-            OM_LIST2->SetAnim(0x1000004, 100.0f, 0.0f, 4, OM_LIST_POS_TBL[hd][OM_TYPE]);
+            OM_LIST2->SetAnim(0x1000004, 100.0f, 0.0f, 4, D_00006390[hd][OM_TYPE]);
         }
     } else {
         sce_paf_private_printf(D_0000614C);
@@ -451,7 +449,7 @@ void vsh::OptionMenu::SetItemNum(int n) {
     if (OM_LIST1 != 0) {
         OM_LIST1->SetItemNum(n);
         OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
-        OM_LIST1->SetShadowRender((paf::PhSRender *)OM_SHADOW);
+        OM_LIST1->SetShadowRender((paf::PhSRender *)&g_optionMenuShadow);
     }
 }
 #endif
@@ -574,7 +572,7 @@ void vsh::OptionMenu::SetItemNum(int n) {
         OM_LIST1->SetItemNum(n);
         OM_LIST1->vfunc80(3, 0x1B, D_00003768[hd]);
 #if FW_VERSION >= 150
-        OM_LIST1->SetShadowRender((paf::PhSRender *)OM_SHADOW);
+        OM_LIST1->SetShadowRender((paf::PhSRender *)&g_optionMenuShadow);
 #endif
     }
 }
@@ -629,15 +627,13 @@ s32 vsh::OptionMenu::IsOpen() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 *func_00006DB8(void) {
-    return &D_000082A0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 *vsh::OptionMenu::ShadowRender() {
+#if FW_VERSION <= 152
+    return (s32 *) &g_optionMenuShadow;
+#else
     return &D_0000826C;
+#endif
 }
 #endif
 
@@ -700,30 +696,20 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_429664DE);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu18SetTheme_ColorModeEi);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008140);
-#endif
-
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002C7C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007FB8);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 #endif
 
 #if FW_VERSION == 100
 /* list style 0x1B value ([hd]) */
 extern const float D_00003768[2] = {7.0199995f, 7.0199995f};
+#endif
 
+#if FW_VERSION < 150
 /* the OptionMenu layout tables ([hd][type]): their constructors are this TU's static initialization
    (func_00002C7C, called by _GLOBAL__I func_00002CE8 from .ctors); the unit owns their .bss and .ctors entry */
 vec4 D_00006330[2][3] = {
@@ -746,31 +732,25 @@ vec4 D_00006470[2][4] = {
     {vec4(46.0f, 272.0f, 0.0f, 1.0f), vec4(74.0f, 272.0f, 0.0f, 1.0f), vec4(286.0f, 272.0f, 0.0f, 1.0f),
      vec4(74.0f, 272.0f, 0.0f, 1.0f)},
 };
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+Class_00008148 g_optionMenuShadow;
+#endif
+
+#if FW_VERSION >= 201
 void func_00002CE8(void) {
     func_00002C7C(1, 0xFFFF);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000072AC(void) {
-    func_00002C7C(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 150
-void func_000071F0(void) {
-    func_00002C7C(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000071EC(void) {
     func_00002C7C(0, 0xFFFF);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 Class_00008148::~Class_00008148() {
 }
 #endif
