@@ -106,3 +106,4 @@ D_000060A8_v150 = 0x000060A8; // rom:0x6128
 D_00006100_v150 = 0x00006100; // rom:0x6180
 // shared names (tools/add_version.py) end
 func_00000E7C = 0x00003B34; // type:func
+ModuleReleaseLibraries = 0x000041DC; // type:func
