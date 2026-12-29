@@ -283,3 +283,4 @@ D_0000D984_v150 = 0x0000D984; // rom:0xDA04
 // shared names (tools/add_version.py) end
 lflash_read_only_mode = 0x0000910C; // type:func
 WriteLogicalPageWithCache = 0x0000BBC4; // type:func
+D_0000D620 = 0x0000E360;
