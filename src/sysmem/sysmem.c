@@ -757,7 +757,7 @@ s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
     if (heap->firstBlock != NULL) {
-        func_00000EA0(heap);
+        _DeleteHeap(heap);
     }
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
     return uid->uid;
@@ -820,7 +820,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000E18_v150);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00000EA0);
+INCLUDE_ASM("nonmatchings/sysmem", _DeleteHeap);
 #endif
 
 #if FW_VERSION < 150
@@ -1053,7 +1053,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE6C);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000013E4);
+INCLUDE_ASM("nonmatchings/sysmem", _DeleteMemoryPartition);
 
 s32 func_000014A8(s32 arg0) {
     s32 temp_s1;
@@ -1602,7 +1602,7 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    s32 ret = func_000013E4(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
+    s32 ret = _DeleteMemoryPartition(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
     if (ret != 0) {
         return ret;
     }
