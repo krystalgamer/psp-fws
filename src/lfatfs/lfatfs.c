@@ -1434,7 +1434,7 @@ s32 func_00001620(const u8 *a, const char *b) {
 s32 func_00003674(UFatNode *node, s32 isDir);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     UFatUnit *unit = node->unit;
     s32 total = 0;
@@ -1459,7 +1459,11 @@ s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
             if (n != 0x20) {
                 return 0x80010005;
             }
+#if FW_VERSION >= 150
+            if (node->pos < 0x40) {
+#else
             if ((u32)node->pos < 0x40) {
+#endif
                 u32 clus;
                 u32 rootSize;
                 u8 *p;
@@ -1470,7 +1474,11 @@ s32 func_0000168C(UFatNode *node, u8 *buf, s32 len, s32 isDir){
                 p = buf + 0x1C;
                 if (clus != 0) {
                     s32 cnt = 0;
+#if FW_VERSION >= 150
+                    while ((s32)(clus | ~unit->fatMask) < -10) {
+#else
                     while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+#endif
                         clus = func_00000FF8(unit, clus);
                         cnt++;
                     }
@@ -6988,7 +6996,7 @@ s32 func_00003674(UFatNode *node, s32 isDir);
 s32 func_000077A4(UFatNode *node, s32 isDir);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00006718(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     UFatUnit *unit = node->unit;
     s32 total = 0;
@@ -7009,7 +7017,11 @@ s32 func_00006718(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
             if (n != 0x20) {
                 return 0x80010005;
             }
+#if FW_VERSION >= 150
+            if (node->pos < 0x40) {
+#else
             if ((u32)node->pos < 0x40) {
+#endif
                 return 0x80010005;
             }
             ret = func_00005BE4(unit, 0, node->pos, (void *)buf, 0x20);
@@ -7044,7 +7056,7 @@ s32 func_00006718(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006718);
 #endif
 
@@ -8677,7 +8689,7 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000DBE8);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008E24);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 152)
 s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
     LFlashDev *dev = &D_0000EED0;
     void *buf;
@@ -8686,7 +8698,8 @@ s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
 
     buf = sceKernelAllocHeapMemory(dev->heapId, 0x1000);
     if (buf == NULL) {
-        Kprintf(D_0000D874, D_0000C56C, D_0000D8C0, 0x1CA);
+        Kprintf(D_0000D874, D_0000C56C, D_0000D8C0,
+            FW_VERSION == 103 ? 0x1CD : (FW_VERSION == 150 || FW_VERSION == 151) ? 0x2D1 : FW_VERSION == 152 ? 0x2D4 : 0x1CA);
         sceKernelAssert(0, 0);
         Kprintf("lflash.c:%s:Mallocfailed: 0x%08x\n", "df_open", 0);
         return 0x8001000C;
@@ -8707,7 +8720,7 @@ s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
@@ -10418,7 +10431,7 @@ s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009E0C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 SegmentGetFreeBlock(LFlashSegment *seg) {
     LFlashFreeBlock *blk;
     u16 pbn;
@@ -10426,12 +10439,12 @@ s32 SegmentGetFreeBlock(LFlashSegment *seg) {
 
     if (seg->nFree == 0) {
         Kprintf("lflash.c:%s:No free block. segno %d\n", __FUNCTION__, seg->segno);
-        lflashAssert(0, D_0000C56C, __FUNCTION__, 0x440);
+        lflashAssert(0, D_0000C56C, __FUNCTION__, FW_VERSION >= 152 ? 0x55B : FW_VERSION >= 150 ? 0x558 : 0x440);
         return 1;
     }
     blk = seg->freeHead;
     pbn = blk->pbn;
-    lflashAssert(blk != 0, D_0000C56C, __FUNCTION__, 0x446);
+    lflashAssert(blk != 0, D_0000C56C, __FUNCTION__, FW_VERSION >= 152 ? 0x561 : FW_VERSION >= 150 ? 0x55E : 0x446);
     if (seg->freeHead->next != 0) {
         seg->freeHead->next->prev = 0;
     }
@@ -10481,10 +10494,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A024);
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A308);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", SegmentGetFreeBlock);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
@@ -10591,7 +10600,7 @@ s32 IsBadBlock(LFlashDev *dev, s32 block) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
     u32 ppn = pbn * dev->pagesPerBlock;
     s32 ret;
@@ -10617,7 +10626,7 @@ s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
         }
         default:
             Kprintf("lflash.c:%s:sceNandReadPage failed 0x%x, pbn 0x%x\n", "ReadPhysicalBlock", ret, pbn);
-            lflashAssert(0, D_0000C56C, "ReadPhysicalBlock", 0x353);
+            lflashAssert(0, D_0000C56C, "ReadPhysicalBlock", FW_VERSION >= 152 ? 0x46F : FW_VERSION >= 150 ? 0x46C : 0x353);
             return ret;
         }
     }
@@ -10625,7 +10634,7 @@ s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalBlock);
 #endif
 
@@ -10849,7 +10858,7 @@ s32 SegmentInit(LFlashSegment *seg, s32 segno) {
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentInit);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 Initialize(LFlashDev *dev) {
     sceNandLock(0);
     sceNandReadStatus();
@@ -10885,7 +10894,7 @@ s32 Initialize(LFlashDev *dev) {
         dev->pageShift = 16;
         break;
     default:
-        lflashAssert(0, D_0000C56C, "Initialize", FW_VERSION == 102 ? 0x890 : 0x883);
+        lflashAssert(0, D_0000C56C, "Initialize", FW_VERSION == 102 ? 0x890 : FW_VERSION == 152 ? 0x9A4 : FW_VERSION >= 150 ? 0x9A1 : 0x883);
         break;
     }
 
@@ -10907,10 +10916,6 @@ s32 Initialize(LFlashDev *dev) {
     dev->unk1B4 = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
 #endif
 
 #if FW_VERSION < 201
@@ -11203,7 +11208,7 @@ s32 df_write(SceIoIob *iob, u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
     LFlashDev *dev = &D_0000EED0;
     s32 ret;
@@ -11220,12 +11225,12 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
             iob->i_fpos += ofs;
             break;
         case 2:
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCB : FW_VERSION == 103 ? 0xDE7 : FW_VERSION == 150 ? 0xF10 : 0xDBE);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCB : FW_VERSION == 103 ? 0xDE7 : FW_VERSION >= 150 ? 0xF10 : 0xDBE);
             sceKernelAssert(0, 0);
             break;
         default:
             Kprintf("lflash.c:%s:whence:INVALID Value\n", "df_lseek");
-            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCF : FW_VERSION == 103 ? 0xDEB : FW_VERSION == 150 ? 0xF14 : 0xDC2);
+            Kprintf(D_0000D874, D_0000C56C, "df_lseek", FW_VERSION == 102 ? 0xDCF : FW_VERSION == 103 ? 0xDEB : FW_VERSION >= 150 ? 0xF14 : 0xDC2);
             sceKernelAssert(0, 0);
             break;
     }
@@ -11237,7 +11242,7 @@ s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
 
