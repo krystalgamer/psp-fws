@@ -323,6 +323,7 @@ segments:
       - [0x11AD8C, .rodata, paf_0A99B4]
       - [0x11ADC8, .rodata, paf_0B8224]
       - [0x11AF84, .rodata, paf_0BDD58]
+      - [0x11B040, rodata, paf_150_0BDD58_pad]
       - [0x11B048, .rodata, paf_0C2FA4]
       - [0x11B0D8, .rodata, paf_0C315C]
       - [0x11B0F0, .rodata, paf_0C31CC]

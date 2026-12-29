@@ -10,6 +10,7 @@
 #define PAF_PHEVENT_INLINE_DTOR 1
 #if FW_VERSION >= 150 && FW_VERSION < 200
 #define PAF_PHEVENT_ARRAY_PARAMS
+#define PAFMINI_OWN_func_0003DEDC
 #endif
 #include "pafmini_decls.h"
 
@@ -1908,15 +1909,24 @@ skip:
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiRK4vec4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+struct Obj3E468;
 struct R0003DD14 { float a, b, c, d[3], pad[2]; };
 struct O0003DD14 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R0003DD14 r[3][8]; };
 struct Kf { float v; };
+#if FW_VERSION == 100
 extern "C" const Kf D_0010437C = {1.0f};
+#else
+extern "C" void PhSPrim_C2(void *, void *);
+#endif
 extern "C" void func_0003DD14(O0003DD14 *o, void *r);
 
 extern "C" void func_0003DD14(O0003DD14 *o, void *r) {
+#if FW_VERSION == 100
     func_000557A4(o, r);
+#else
+    PhSPrim_C2(o, r);
+#endif
     o->vt = D_000D7508;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
@@ -1933,9 +1943,15 @@ extern "C" void func_0003DD14(O0003DD14 *o, void *r) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
+#if FW_VERSION == 100
         o->r[2][i].c = D_0010437C.v;
         o->r[1][i].c = D_0010437C.v;
         o->r[0][i].c = D_0010437C.v;
+#else
+        o->r[2][i].c = 1.0f;
+        o->r[1][i].c = 1.0f;
+        o->r[0][i].c = 1.0f;
+#endif
     }
     func_0003E468((Obj3E468 *)o);
 }
@@ -1943,14 +1959,20 @@ extern "C" void func_0003DD14(O0003DD14 *o, void *r) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DD14);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct R0003DDCC { float a, b, c, d[3], pad[2]; };
 struct O0003DDCC { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R0003DDCC r[3][8]; };
+#if FW_VERSION == 100
 extern "C" const Kf D_00104380 = {1.0f};
+#endif
 extern "C" void func_0003DDCC(O0003DDCC *o, void *r);
 
 extern "C" void func_0003DDCC(O0003DDCC *o, void *r) {
+#if FW_VERSION == 100
     func_000557A4(o, r);
+#else
+    PhSPrim_C2(o, r);
+#endif
     o->vt = D_000D7508;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
@@ -1967,9 +1989,15 @@ extern "C" void func_0003DDCC(O0003DDCC *o, void *r) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
+#if FW_VERSION == 100
         o->r[2][i].c = D_00104380.v;
         o->r[1][i].c = D_00104380.v;
         o->r[0][i].c = D_00104380.v;
+#else
+        o->r[2][i].c = 1.0f;
+        o->r[1][i].c = 1.0f;
+        o->r[0][i].c = 1.0f;
+#endif
     }
     func_0003E468((Obj3E468 *)o);
 }
@@ -1988,7 +2016,10 @@ struct Obj3DE84 {
 struct W_3DE84 { s32 Method(s32 id, s32 val); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" s32 PhSPrim_SetStyle(Obj3DE84 *, s32, s32);
+#endif
 s32 W_3DE84::Method(s32 id, s32 val) {
     Obj3DE84 *self = (Obj3DE84 *) ((s32)this);
     s32 r;
@@ -1998,7 +2029,11 @@ s32 W_3DE84::Method(s32 id, s32 val) {
         self->flags |= 0x02000000;
         r = 0;
     } else {
+#if FW_VERSION == 100
         r = ((s32 (*)(Obj3DE84 *, s32, s32)) func_000550F4)(self, id, val);
+#else
+        r = PhSPrim_SetStyle(self, id, val);
+#endif
     }
     return r;
 }
@@ -2006,10 +2041,17 @@ s32 W_3DE84::Method(s32 id, s32 val) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DE84);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" s32 PhSPrim_GetStyle(char *, s32, s32 *);
+#endif
 extern "C" int func_0003DEDC(int *p, int a, int *b) {
     if (a == 0x19) { *b = p[0x68 / 4]; return 0; }
+#if FW_VERSION == 100
     return func_0005537C((char *) p, a, (s32 *) b);
+#else
+    return PhSPrim_GetStyle((char *) p, a, (s32 *) b);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DEDC);
@@ -2144,9 +2186,11 @@ s32 Prim_3DF18::Draw(Ctx_3DF18 *ctx) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DF18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
+#if FW_VERSION == 100
 vec4 func_000A4B28(void *, vec4 *);
+#endif
 void sceGumPushMatrix(void);
 void sceGumPopMatrix(void);
 }
@@ -2182,25 +2226,53 @@ struct Obj_3E294 {
 
 struct W_3E294 { s32 Method(void *arg1, void *arg2); };
 
+#if FW_VERSION >= 150
+vec4 operator*(const vec4 &, const vec4 &);
+vec4 &operator*=(vec4 &, float);
+#endif
 s32 Obj_3E294::Method(void *arg1, void *arg2) {
     if (this->visible == 0) {
+#if FW_VERSION >= 150
+skip:
+        if (((paf::PhWidget *)arg1)->unk204 & 7) {
+            this->f04 |= 0x205C000;
+        }
+#endif
         return 1;
     }
+#if FW_VERSION == 100
     vec4 col = func_000A4B28(arg2, &this->col);
+#else
+    vec4 col;
+    col = *(const vec4 *)arg2 * this->col;
+#endif
     col.w = col.w * this->alpha;
     if (col.w < 0.03f) {
+#if FW_VERSION == 100
         return 1;
+#else
+        goto skip;
+#endif
     }
     u16 mode = this->render->f8;
     if (mode == 3 || mode == 9) {
+#if FW_VERSION == 100
         func_000A4D30(&col, col.w);
+#else
+        col *= col.w;
+#endif
     }
     u32 rgba = (s32) (col.x * 255.0f);
     rgba |= (s32) (col.y * 255.0f) << 8;
     rgba |= (s32) (col.z * 255.0f) << 16;
     rgba |= (s32) (col.w * 255.0f) << 24;
+#if FW_VERSION == 100
     func_000F6390(rgba);
     this->render->SetupTexture(this->f64, this->f50);
+#else
+    sceGuColor(rgba);
+    this->render->SetupTexture(*(const paf::SurfaceRCPtr<paf::Surface> *)this->f64, *(const vec4 *)this->f50);
+#endif
     sceGumPushMatrix();
     this->v2C(arg1);
     sceGumDrawArray(4, 0x1E3, 8, 0, this->vtx0);
@@ -2226,8 +2298,14 @@ struct Obj3E468 {
 };
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
 extern "C" void func_0003E468(Obj3E468 *obj) {
+#else
+extern "C" void func_0003E468(void *obj_) {
+    Obj3E468 *obj;
+    obj = (Obj3E468 *)obj_;
+#endif
     u32 flags = obj->flags;
     if (flags & 1) {
         for (s32 i = 0; i < 4; i++) {
@@ -2264,6 +2342,10 @@ extern "C" void func_0003E468(Obj3E468 *obj) {
         }
     }
 }
+#if FW_VERSION >= 150
+/* 8-byte vtable header before D_000D7508 */
+extern const u32 s_ztv_hdr_3E468[2] = { 0, 0 };
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E468);
 #endif
