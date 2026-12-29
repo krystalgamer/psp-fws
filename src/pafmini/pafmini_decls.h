@@ -4416,7 +4416,7 @@ public:
     ~PSJSContext();
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     int RegistGlobal(char const*, PSJSValueImpl*);
 #else
     void RegistGlobal(char const*, PSJSValueImpl*);
@@ -5119,6 +5119,9 @@ public:
     void UpdateItem(int);
     void ItemScale(int, vec4 const&, float, float);
     void SetOtherItemAlpha(float, float, float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetFocusItemAlpha(float, float, float);
+#endif
     void SetOtherLabelAlpha(float, float, float);
     void FocusOut(float);
     void SetItemAlpha(float, float, float);
@@ -5130,6 +5133,10 @@ public:
 namespace paf {
 class Thread {
 public:
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    Thread(s32 priority, s32 stackSize, const char *name);
+    void Start();
+#endif
     virtual ~Thread();
     s32 unk4;
     void Join();
@@ -5238,7 +5245,7 @@ int PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int,
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 #else
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
@@ -6496,7 +6503,7 @@ s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
 s32 Heap_Destroy(void *p);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Heap_Free(s32, s32, s32);
 #else
 s32 Heap_Free(s32, s32, s32);
@@ -7528,7 +7535,11 @@ void func_0004175C(void *arg0, float fparg0);
 #endif
 void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 *arg1);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION < 200
+s32 func_000417AC(struct PafFontSlot *, s32);
+#else
 s32 func_000417AC(s32);
+#endif
 #endif
 s32 func_00041838(s32, s32);
 #if FW_VERSION != 100
@@ -7545,12 +7556,16 @@ s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
 s32 func_00042048(struct PafPngStruct *arg0);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION < 200
+void func_00042054(u32, u32);
+#else
 M2C_UNK func_00042054(M2C_UNK, M2C_UNK);
+#endif
 #endif
 void func_00042100(void);
 void func_00042120(void);
 s32 *func_00042140(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 void func_000421A8(s32 arg0, s32 arg1);
 #else
 void func_000421A8(void *t, const char *s);
@@ -8689,7 +8704,11 @@ M2C_UNK func_00078748(s32, s32);
 s32 func_00078760(s32);
 s32 func_00078798(s32);
 void func_000787D0(struct Unk_func_000787D0_0 *arg0);
+#if FW_VERSION < 200
+s32 func_00078800(struct Unk_func_00078800_0 *arg0, s32 arg1);
+#else
 s32 func_00078800(struct Unk_func_00078800_0 *arg0);
+#endif
 float func_00078838(struct PafTimerOwner *arg0);
 #if FW_VERSION == 100
 void func_00078850(struct PafTimerOwner *arg0);
@@ -8804,7 +8823,7 @@ s32 func_00088DF4(void);
 s32 func_00088E00(void);
 void func_00088F34(M2C_UNK **arg0);
 void func_00088F5C(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00088F94(u8 *, u8);
 #else
 void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1);
@@ -8979,6 +8998,8 @@ void func_0008EE64(s32 arg0);
 struct Surf8F7F0;
 #if FW_VERSION == 100
 int func_0008F7F0(struct Surf8F7F0 *, int);
+#elif FW_VERSION < 200 && defined(__cplusplus)
+int func_0008F7F0(paf::Surface *, int);
 #else
 int func_0008F7F0(void *, int);
 #endif
@@ -9236,7 +9257,7 @@ void func_000A91E4(void *arg0);
 void func_000A9A24(void);
 void func_000A9B48(struct PafSurfaceObj *arg0);
 void func_000A9B98(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000A9C14(void *);
 #else
 void func_000A9C14(void);
@@ -10052,7 +10073,7 @@ s32 sceCccDecodeUTF16(const u16 **str);
 s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void sceCccSetCTable(s32 a, s32 b);
 #else
 M2C_UNK sceCccSetCTable(...);
@@ -10357,7 +10378,11 @@ void func_0008D878(void **t);
 void func_0004CDAC(void *);
 void func_0004C884(void *);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0004132C(s32 *);
+#else
 void func_0004132C(void *);
+#endif
 #endif
 void func_000608A8(char *p);
 extern s32 D_0010F070[];
