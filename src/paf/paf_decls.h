@@ -1164,7 +1164,7 @@ public:
 }
 struct PafWStr;
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -1183,6 +1183,9 @@ public:
     s32 unk358;
     s32 unk35C;
     s32 unk360;
+#if FW_VERSION >= 150
+    s32 unk364_150;
+#endif
     u8 f364[0xC];
     u8 f370[0xC];
     datetime_t dt;

@@ -943,3 +943,6 @@ func_000D0EF0 = _ZN12PafDeque_150D2Ev;
 func_000D0FC4 = _ZN12PafDeque_150D1Ev;
 func_000CE0A8 = _ZN17PhTextDestroy_1507DestroyEv;
 func_000CECE4 = _ZN13Obj_CECE4_1507SetTextEP14WStr_CECE4_150;
+_ZTVN3paf7PhClockE = D_00199FF0 - 8;
+func_000DCDD8 = _ZN14PhClockMid_15010SetAmPmStrEii;
+func_000DDB1C = _ZN13Obj_841B0_1509SyncSpinsEv;

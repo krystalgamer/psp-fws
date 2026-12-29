@@ -1,9 +1,12 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[152]: -O2 -fno-merge-constants */
-/* cflags[151]: -O2 -fno-merge-constants */
-/* cflags[150]: -O2 -fno-merge-constants */
+/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -fno-merge-constants */
 /* lang: c++ */
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#endif
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
@@ -1108,7 +1111,48 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC0FC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern M2C_UNK D_0016EE58;
+extern M2C_UNK D_001ABCF4;
+}
+struct PhClockAlloc_150 {
+    PhClockAlloc_150() {}
+    ~PhClockAlloc_150() {}
+};
+struct PhClockWStr_150 {
+    void *vt;
+    s32 len;
+    u32 pad;
+    inline PhClockWStr_150(const PhClockAlloc_150 & = PhClockAlloc_150()) : vt(&D_001ABCF4), len(0) {}
+};
+struct PhClockSR_150 {
+    void *vt;
+    s32 f4, f8, fC, f10;
+    inline PhClockSR_150() : vt(&D_0016EE58), f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
+    PhClockAlloc_150 a;
+    (void) &a;
+    unk330 = 0;
+    unk334 = 0;
+    dateFormat = -1;
+    unk358 = -1;
+    unk35C = 1;
+    unk360 = 1;
+    unk364_150 = 0;
+    new (f364) PhClockWStr_150(a);
+    new (f370) PhClockWStr_150(a);
+    new (sr) PhClockSR_150();
+    unk3C8 = 0;
+    flags |= 0x590;
+    for (s32 i = 0; i < 7; i++) {
+        order[i] = i;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1151,6 +1195,91 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199F40);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_16033F84);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct WDCD28_150 { void **vt; };
+struct ObjDCD28_150 {
+    u8 pad0[0x330];
+    s32 f330;
+    u8 pad334[0x2C];
+    s32 f360;
+    s32 f364;
+    u8 f368[0xC];
+    u8 f374[0xC];
+    u8 pad380[0x3F8 - 0x380];
+    WDCD28_150 *f3F8;
+};
+extern "C" s32 func_000DCD28(ObjDCD28_150 *a0, void *a1, s32 a2) {
+    if (a0->f330 == 0) return -1;
+    switch (a2) {
+    case 0xE:
+        ((void (*)(void *, void *)) func_000CC8B0)(a0->f374, a1);
+        ((void (*)(WDCD28_150 *, void *, s32))a0->f3F8->vt[0xB0 / 4])(a0->f3F8, a0->f374, 0x10009);
+        break;
+    case 0xF:
+        ((void (*)(void *, void *)) func_000CC8B0)(a0->f368, a1);
+        ((void (*)(WDCD28_150 *, void *, s32))a0->f3F8->vt[0xB0 / 4])(a0->f3F8, a0->f368, 0x9);
+        break;
+    default:
+        return 0;
+    }
+    a0->f360 = 1;
+    return 1;
+}
+
+typedef s32 (*PhXmVf_150)(void *, s32, s32);
+struct PhClockMid_150 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[0x28];
+    s32 unk35C;
+    s32 dirty360;
+    s32 unk364;
+    u8 str368[0xC];
+    u8 str374[0xC];
+    u8 pad380[0x3F8 - 0x380];
+    void *ampm3F8;
+    s32 SetAmPmStr(s32 a, s32 b);
+};
+s32 PhClockMid_150::SetAmPmStr(s32 a, s32 b) {
+    s32 r = -1;
+    void *o;
+
+    if (__builtin_expect(this->unk330 != 0, 1)) {
+        ((void (*)(u8 *, s32)) func_000CC8B0)(this->str368, b);
+        ((void (*)(u8 *, s32)) func_000CC8B0)(this->str374, a);
+        o = this->ampm3F8;
+        (*(PhXmVf_150 **) o)[0xB0 / 4](o, (s32) this->str368, 9);
+        o = this->ampm3F8;
+        (*(PhXmVf_150 **) o)[0xB0 / 4](o, (s32) this->str374, 0x10009);
+        r = 1;
+        this->dirty360 = 1;
+    }
+    return r;
+}
+
+extern "C" s32 func_000859C0(void *);
+s32 paf::PhClock::SetTime(const paf::PhClock::datetime_t &dt) {
+    s32 ret = -1;
+    if (this->unk330 != 0 && this->unk35C == 0) {
+        if (this->dt.year == dt.year && this->dt.month == dt.month && this->dt.day == dt.day &&
+            this->dt.hour == dt.hour && this->dt.min == dt.min && this->dt.sec == dt.sec) {
+            ret = 0;
+        } else {
+            this->dt = dt;
+            ret = func_000859C0(this);
+        }
+    }
+    return ret;
+}
+
+int paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
+    if (this->unk330 == 0) {
+        return -1;
+    }
+    out = this->dt;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCD28);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCDD8);
@@ -1158,6 +1287,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCDD8);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1311,6 +1441,27 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_841B0_150 : public paf::PhWidget {
+    s32 f330;
+    s32 focusIdx334;
+    u8 pad338[0x20];
+    s32 mode358;
+    s32 f35C;
+    s32 dirty360;
+    s32 f364;
+    u8 pad368[0x18];
+    u16 year380;
+    u8 month382;
+    u8 day383;
+    u8 hour384;
+    u8 min385;
+    u8 sec386;
+    u8 pad387[0x49];
+    paf::PhWidget *a3D0[4];
+    paf::PhSpin *a3E0[6];
+    paf::PhSpin *w3F8;
+    s32 SyncSpins();
+};
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
 #endif
 
@@ -1322,7 +1473,34 @@ void func_000DDAF0(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Obj_841B0_150::SyncSpins() {
+    if (this->dirty360 == 0) return 0;
+    if (this->f330 == 0) return -1;
+    if (this->f35C != 0) return -1;
+    this->a3E0[0]->SetSelected(this->year380);
+    this->a3E0[1]->SetSelected(this->month382);
+    this->a3E0[2]->SetSelected(this->day383);
+    u8 h0 = this->hour384;
+    s32 hour = h0;
+    if (this->mode358 == 2) {
+        hour = hour % 12;
+        if (hour == 0) hour = 12;
+        if ((u32)h0 / 12 != 0) {
+            this->w3F8->SetSelected(0);
+        } else {
+            this->w3F8->SetSelected(1);
+        }
+    }
+    this->a3E0[3]->SetSelected(hour);
+    this->a3E0[4]->SetSelected(this->min385);
+    this->a3E0[5]->SetSelected(this->sec386);
+    this->dirty360 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDB1C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
