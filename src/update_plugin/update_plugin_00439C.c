@@ -188,9 +188,6 @@ void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app) {
     paf::View *v2 = app->unk0;
     func_000046B4(app, (paf::PhWidget *) v2->PageRoot(page));
 }
-#endif
-
-#if FW_VERSION == 100
 void func_00004B3C(UpdApp *app, const char *page) {
     const char *top = 0;
     paf::PhWidget *w;
@@ -201,17 +198,14 @@ void func_00004B3C(UpdApp *app, const char *page) {
         top = e[-1].buf;
     }
     w = (paf::PhWidget *) app->unk0->PageRoot(top);
+#if FW_VERSION >= 102
+    app->unk0->PageInactivate(top);
+#endif
     func_00004714(app, w);
     app->unk14.Assign(page);
     w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004AB8, app);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004B3C);
-#endif
-
-#if FW_VERSION < 201
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
     func_000043D4((UpdApp *) arg3, arg3->unk14.buf);
     func_0000493C((UpdApp *) arg3);
