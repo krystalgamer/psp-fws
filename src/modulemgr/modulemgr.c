@@ -4888,7 +4888,7 @@ s32 func_000036B0(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSM
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000037C8);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003B34);
+INCLUDE_ASM("nonmatchings/modulemgr", func_00000E7C);
 
 s32 func_00003DBC(SceModule *mod) {
     SceResidentLibraryEntryTable *ent;
