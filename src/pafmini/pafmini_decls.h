@@ -7018,7 +7018,7 @@ s32 func_00018D50(struct Unk_func_00018D50_0 *arg0, s32 arg1);
 s32 func_00019014(struct Unk_func_00019014_0 *arg0);
 s32 func_00019054(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int func_000191D0(void **p);
 #else
 M2C_UNK func_000191D0(...);

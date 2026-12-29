@@ -46,7 +46,9 @@ const char *paf::PhXmBar::WidgetType() {
     return (const char *) D_001A4824;
 }
 
+#if FW_VERSION < 150 || FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B384);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B398);
 

@@ -103,7 +103,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_PhText", D_000D93A0);
 INCLUDE_RODATA("nonmatchings/pafmini_100_PhText", D_000D9470);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::PhText::SetSize(float x, float y, float z) {
     vec4 v;
     v.x = x;
