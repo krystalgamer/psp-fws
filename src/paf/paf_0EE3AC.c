@@ -691,10 +691,15 @@ static inline paf::PhAppear *mkApp_EF504(void *self, paf::PhAppear *appear) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_0019B058::Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, mkApp_EF504(this, appear)) {
+    : paf::PhWidget(parent, mkApp_EF504(this, appear))
+#if FW_VERSION >= 150
+    , f330(0), f334(100.0f), f338(100.0f), f33C(0), f340(0), f344(0), f348(250.0f)
+#endif
+{
     this->flags |= 0x100;
+#if FW_VERSION == 100
     this->f334 = 100.0f;
     this->f338 = 100.0f;
     this->f348 = 250.0f;
@@ -702,6 +707,7 @@ Class_0019B058::Class_0019B058(paf::PhWidget *parent, paf::PhAppear *appear)
     this->f340 = 0;
     this->f344 = 0;
     this->f330 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF504);
@@ -716,7 +722,9 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
-
-INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000933C8);
+extern "C" void PhWidget_D2(void *);
+extern "C" void func_000933C8(void **o) {
+    *o = &D_0019B058;
+    PhWidget_D2(o);
+}
 #endif

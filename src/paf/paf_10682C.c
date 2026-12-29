@@ -59,9 +59,31 @@ INCLUDE_ASM("nonmatchings/paf_10682C", func_00106860);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+extern "C" s32 func_001068D8(struct Unk_func_0010682C_0 *arg0, s32 arg1, s32 arg2) {
+    s32 r = -1;
+    if (__builtin_expect(arg0->unk1C != 0 && arg2 == 0, 0)) {
+        r = func_000CECE4(arg0->unk1C, arg1);
+    }
+    return r;
+}
+
+extern "C" s32 func_00106918(struct Unk_func_0010682C_0 *arg0, s32 arg1, s32 arg2) {
+    s32 r = -1;
+    s32 p = arg0->unk1C;
+    if (p != 0) {
+        if (__builtin_expect(arg2 == 0, 1)) {
+            ((void (*)(s32, s32))func_000CC8B0)(arg1, p + 0x34);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_10682C", func_001068D8);
 
 INCLUDE_ASM("nonmatchings/paf_10682C", func_00106918);
+#endif
 
 s32 func_00106950(struct Unk_func_00106950_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
