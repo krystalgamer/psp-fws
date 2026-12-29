@@ -614,6 +614,157 @@ s32 sceAtaCheckXferReady(s32 id, s32 mode, s32 proto)
 	sceKernelCancelAlarm(alarm);
 	return 0;
 }
+#elif FW_VERSION < 150
+s32 sceAtaCheckXferReady(s32 id, s32 mode, s32 proto)
+{
+	s32 ret = 0;
+	s32 i = 0;
+	s32 alarm = 0;
+	s32 intr;
+	u8 ir, st;
+	s32 r;
+	u32 gp;
+
+	sceAtaWaitBusBusy1();
+	if (mode == 1) {
+		intr = sceKernelCpuSuspendIntr();
+		*(volatile s32 *)&D_00004260 = 0;
+		sceKernelCpuResumeIntr(intr);
+		alarm = sceKernelSetAlarm(1000000, func_000018B8, &D_00004260);
+		do {
+			st = ATA_ALTSTATUS;
+			__asm__ volatile("sync");
+			if (sceAtaIsNormalDriveStat(id) == 0) {
+				if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+					if (callAtaCb() == 0) {
+						ret = 0x80210003;
+						break;
+					}
+				}
+				if (func_00001134(id) == 0) {
+					ret = 0x80211009;
+					break;
+				}
+			} else {
+				if (sceAtaGetIntrFlag() == 1) {
+					ret = 0x80211009;
+					break;
+				}
+				if (sceAtaGetIntrFlag() == 4) {
+					sceAtaSetIntrFlag(0);
+					ret = 0x80211017;
+					break;
+				}
+			}
+			if (ATA_ALTSTATUS & 1) {
+				ret = 0x8021101D;
+				break;
+			}
+			if (i != 0)
+				sceKernelDelayThread(50);
+			i++;
+		} while (!(st & 8));
+	} else if (mode == 2) {
+		intr = sceKernelCpuSuspendIntr();
+		*(volatile s32 *)&D_00004260 = 0;
+		sceKernelCpuResumeIntr(intr);
+		alarm = sceKernelSetAlarm(5000000, func_000018B8, &D_00004260);
+		if (proto == 2 || proto == 8) {
+			do {
+				ir = ATA_NSECTOR;
+				st = ATA_ALTSTATUS;
+				__asm__ volatile("sync");
+				if (st & 1) {
+					ret = 0x8021100F;
+					break;
+				}
+				if (ir == 3 && st == 0x40) {
+					ret = 0x80211017;
+					break;
+				}
+				if (*(volatile s32 *)&D_00004260 == 1)
+					return 0xC021A004;
+				if (sceAtaIsNormalDriveStat(id) == 0) {
+					if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+						if (callAtaCb() == 0) {
+							ret = 0x80210003;
+							break;
+						}
+					}
+					if (func_00001134(id) == 0) {
+						ret = 0x80211009;
+						break;
+					}
+				} else {
+					if (sceAtaGetIntrFlag() == 1) {
+						ret = 0x80211009;
+						break;
+					}
+					if (sceAtaGetIntrFlag() == 4) {
+						sceAtaSetIntrFlag(0);
+						ret = 0x80211009;
+						break;
+					}
+				}
+			} while ((ir & 7) != 2 || (st & 0x80) || !(st & 8));
+		} else {
+			intr = sceKernelCpuSuspendIntr();
+			D_00004260 = 0;
+			sceKernelCpuResumeIntr(intr);
+			alarm = sceKernelSetAlarm(5000000, func_000018B8, &D_00004260);
+			do {
+				ir = ATA_NSECTOR;
+				st = ATA_ALTSTATUS;
+				__asm__ volatile("sync");
+				if (st & 1) {
+					ret = 0x8021100F;
+					break;
+				}
+				if (*(volatile s32 *)&D_00004260 == 1)
+					return 0xC021A004;
+				if (sceAtaIsNormalDriveStat(id) == 0) {
+					if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+						/* callAtaCb() written out here: reproduces the original source */
+						if (D_000046A8.func != NULL) {
+							gp = pspSetGp(D_000046A8.gp);
+							r = D_000046A8.func();
+							pspSetGp(gp);
+							if (r == 0) {
+								ret = 0x80210003;
+								break;
+							}
+						} else {
+							ret = 0x80210003;
+							break;
+						}
+					}
+					if (func_00001134(id) == 0) {
+						ret = 0x80211009;
+						break;
+					}
+				} else {
+					if (sceAtaGetIntrFlag() == 1) {
+						ret = 0x80211009;
+						break;
+					}
+					if (sceAtaGetIntrFlag() == 4) {
+						sceAtaSetIntrFlag(0);
+						ret = 0x80211009;
+						break;
+					}
+				}
+				if (i != 0)
+					sceKernelDelayThread(50);
+				i++;
+			} while ((ir & 7) != 0 || (st & 0x80) || !(st & 8));
+		}
+	}
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	sceKernelCancelAlarm(alarm);
+	return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckXferReady);
 #endif
