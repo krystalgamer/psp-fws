@@ -47,12 +47,24 @@ extern SceDlCtx *D_000023C4;
 extern s32 D_000023C8;
 #if FW_VERSION < 150
 extern SceDlCtx D_00002398;
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION == 152
 extern SceDlCtx D_000023D0;
+#endif
+
+#if FW_VERSION < 150
 s32 func_00002150(u32 size);
 char *func_00001B1C(u8 tag0, void *buf, int buflen, int *datalen);
 u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf);
 void func_00000590(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION == 152
 void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt);
+#endif
+
+#if FW_VERSION < 150
 s32 sceUtilityGetSystemParamString(s32 id, char *str, s32 len);
 s32 sceNetAdhocMatchingCreate(s32 mode, s32 maxpeers, u16 port, s32 bufsize, u32 hellodelay, u32 pingdelay, s32 initcount, u32 msgdelay, void *callback);
 s32 sceNetGetLocalEtherAddr(u8 *mac);
@@ -71,6 +83,7 @@ void *func_00001CC8(const u8 *mac);
 struct SceDlServer1950;
 s32 func_0000158C(struct SceDlServer1950 *srv, u8 *mac, s32 optlen, void *opt);
 #endif
+
 extern s32 D_000023FC;
 extern s32 D_00002904;
 extern void *D_00003D64;

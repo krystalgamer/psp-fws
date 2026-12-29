@@ -546,7 +546,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermServer)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
 s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
 {
     char nick[0x80];
@@ -591,7 +591,7 @@ s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateClient);
 #endif
 
