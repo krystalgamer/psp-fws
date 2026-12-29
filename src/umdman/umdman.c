@@ -8740,7 +8740,7 @@ void func_00007BD4(s32 arg0) {
 }
 
 s32 func_00007BE8(void) {
-    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000110A0, &D_00018940, NULL), 0);
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000110A0, &D_0000EC80, NULL), 0);
 }
 #endif
 
@@ -8748,7 +8748,7 @@ s32 func_00007BE8(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_000076F8);
 
 s32 func_00007894(void) {
-    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_00018940, NULL), 0);
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_0000EC80, NULL), 0);
 }
 #endif
 
