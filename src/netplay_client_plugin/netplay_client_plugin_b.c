@@ -1761,18 +1761,15 @@ extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 #if FW_VERSION < 201
 #if FW_VERSION == 102
-extern "C" void func_000041D0(s32, void *, void *);
 extern "C" void func_000006A4(void);
 extern "C" s32 D_00006C0C;
 extern "C" s32 D_00006C10;
 #elif FW_VERSION == 103
-extern "C" void func_00004344(s32, void *, void *);
 extern "C" void _sce_pspnet_adhoc_prp_stop(void);
 extern "C" void func_000006A4(void);
 extern "C" s32 D_00006C0C;
 extern "C" s32 D_00006C10;
 #elif FW_VERSION >= 150
-extern "C" void func_00004504(s32, void *, void *);
 extern "C" void _sce_pspnet_adhoc_prp_stop(void);
 extern "C" void func_000006C4(void);
 extern "C" s32 D_0000700C;
@@ -1784,18 +1781,18 @@ void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 #if FW_VERSION == 100
         func_00000680();
 #elif FW_VERSION == 102
-        func_000041D0(D_00006B7C[D_00006AB8], &D_00006C0C, &D_00006C10);
+        func_000041D0((NcpSession *) D_00006B7C[D_00006AB8], (void **) &D_00006C0C, &D_00006C10);
         func_000006A4();
 #elif FW_VERSION == 103
-        func_00004344(D_00006B7C[D_00006AB8], &D_00006C0C, &D_00006C10);
+        func_00004344((NcpSession *) D_00006B7C[D_00006AB8], (void **) &D_00006C0C, &D_00006C10);
         _sce_pspnet_adhoc_prp_stop();
         func_000006A4();
 #elif FW_VERSION == 150
-        func_00004504(D_00006F7C[D_00006EBC_v150], &D_0000700C, &D_00007010);
+        func_00004504((NcpSession *) D_00006F7C[D_00006EBC_v150], (void **) &D_0000700C, &D_00007010);
         _sce_pspnet_adhoc_prp_stop();
         func_000006C4();
 #else
-        func_00004504(D_00006F7C[D_00006EBC_v152], &D_0000700C, &D_00007010);
+        func_00004504((NcpSession *) D_00006F7C[D_00006EBC_v152], (void **) &D_0000700C, &D_00007010);
         _sce_pspnet_adhoc_prp_stop();
         func_000006C4();
 #endif
