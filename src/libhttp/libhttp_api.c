@@ -163,7 +163,7 @@ s32 func_00008FA4(void *conn) {
     return func_00008AB8(conn, buf, 0, 0) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_00008FCC);
+INCLUDE_ASM("nonmatchings/libhttp_api", ConnectNonblock);
 
 s32 func_000099C8(int, int, const unsigned char *, const unsigned char *, const unsigned char *, SceULong64, const unsigned char *, const unsigned char *, const unsigned char *);
 
