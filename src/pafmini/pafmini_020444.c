@@ -1512,7 +1512,29 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", File_Save);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" { s32 sce_paf_private_fseek(s32, s32, s32); s32 sce_paf_private_ftell(s32); s32 func_0003316C(s32); }
+extern char D_000D6B88[];
+extern "C" s32 func_00032E48(s32 path, s32 *out);
+extern "C" s32 func_00032E48(s32 path, s32 *out) {
+    if (path == 0 || out == 0) {
+        return 0;
+    }
+    s32 f = (s32)((void *(*)(const char *, const char *))sce_paf_private_fopen)((const char *)path, D_000D6B88);
+    if (f == 0) {
+        return 0;
+    }
+    if (sce_paf_private_fseek(f, 0, 2) != 0) {
+        sce_paf_private_fclose(f);
+        return 0;
+    }
+    *out = sce_paf_private_ftell(f);
+    sce_paf_private_fclose(f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00032E48);
+#endif
 #endif
 
 #if FW_VERSION >= 201
@@ -1520,11 +1542,61 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", File_Load);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00052E8C(const char *path, s32 offset, void *buf, s32 size, s32 *outRead) {
+    if (path == 0 || buf == 0 || outRead == 0) {
+        return 0;
+    }
+    struct ScePafFile *fp = ((struct ScePafFile *(*)(const char *, const char *))sce_paf_private_fopen)(path, D_000D6B88);
+    if (fp == 0) {
+        return 0;
+    }
+    if (offset != 0) {
+        if (sce_paf_private_fseek((s32)fp, offset, 0) != 0) {
+            sce_paf_private_fclose((s32)fp);
+            return 0;
+        }
+    }
+    *outRead = sce_paf_private_fread(buf, 1, size, fp);
+    if (__builtin_expect(func_000F0970(fp) == 0, 0)) {
+        sce_paf_private_fclose((s32)fp);
+        return 1;
+    }
+    sce_paf_private_fclose((s32)fp);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00052E8C);
+#endif
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void *File_AllocLoad(const char *path, s32 a1, s32 heap, s32 *outSize, s32 align) {
+    if (path == 0 || outSize == 0) {
+        return 0;
+    }
+    if (func_00032E48((s32)path, outSize) == 0) {
+        return 0;
+    }
+    void *buf = (void *)Heap_Alloc(heap, align, *outSize);
+    if (buf == 0) {
+        return 0;
+    }
+    s32 readSize;
+    if (func_00052E8C(path, a1, buf, *outSize, &readSize) == 0) {
+        Heap_Free(heap, align, (s32)buf);
+        return 0;
+    }
+    if (readSize != *outSize) {
+        Heap_Free(heap, align, (s32)buf);
+        return 0;
+    }
+    return buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", File_AllocLoad);
+#endif
 
 s32 func_000330B8(s32 arg0) {
     s32 var_a1;
@@ -1609,7 +1681,31 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_000330E0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003316C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const char D_000D6B8C[];
+extern char *D_000E15C4;
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" s32 func_00033320(s32 n);
+extern "C" s32 func_00033320(s32 n) {
+    if (n < 0) {
+        return 0;
+    }
+    void *m = sce_paf_private_malloc(n << 3);
+    if (m == 0) {
+        return 0;
+    }
+    D_000E15C4 = (char *)m;
+    D_000E15C8 = n;
+    for (s32 i = 0; i < D_000E15C8; i++) {
+        ((void(*)(void *))func_00033A7C)(D_000E15C4 + (i << 3));
+    }
+    s32 s = sceKernelCreateSema(D_000D6B8C, 0x100, 1, 1, 0);
+    D_000E15C0 = s;
+    return s > 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00033320);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_020444", D_000D6B88);
 
@@ -1686,7 +1782,43 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003350C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000335A0);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct JobItem_JS_b8 {
+    void *fn;
+    void *arg;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    void *cb;
+    s32 f18;
+};
+struct JobNode_JS_b8 {
+    void *prev;
+    void *next;
+    JobItem_JS_b8 item;
+};
+extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb) {
+    void *ret = 0;
+    if (!((s32 (*)(s32))func_000330B8)(id)) return ret;
+    if (fn == 0 || a3 >= 0x14) return ret;
+    if (cb == 0) return ret;
+    JobNode_JS_b8 *node = (JobNode_JS_b8 *)sce_paf_private_malloc(0x28);
+    if (node == 0) return ret;
+    JobItem_JS_b8 *item = &node->item;
+    item->fn = fn;
+    item->arg = arg;
+    item->f08 = a3;
+    item->f0C = a4;
+    item->cb = cb;
+    item->f18 = 0;
+    ((void (*)(void *, void *))func_00033AC0)(node, item);
+    ((void (*)(void *, void *))func_00033A88)((u8 *)D_000E15C4 + id * 8, node);
+    if (!((s32 (*)(s32))func_0003316C)(id)) return 0;
+    return item;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", Job_Start);
+#endif
 
 s32 func_000337A4(void) {
     return D_000E15C8;
