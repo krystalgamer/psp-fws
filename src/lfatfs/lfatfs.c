@@ -10359,13 +10359,6 @@ s32 LFlashUmount(LFlashDev *dev) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00009990);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
-#endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000DDE0);
@@ -10402,11 +10395,11 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00009BF4);
 #endif
 
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A314);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 /* 0 if the partition exists */
 static inline s32 check_part(LFlashDev *dev, s32 part) {
     if (dev->parts[part].dev == NULL) {
@@ -10414,10 +10407,22 @@ static inline s32 check_part(LFlashDev *dev, s32 part) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 151
+#if FW_VERSION == 103
+s32 func_0000A3A4(LFlashDev *dev);
+s32 func_00009990(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+#define fn "df_open_locked"
+#elif FW_VERSION == 152
+extern char D_0000DB20[];
+s32 func_0000A314(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+#define fn "df_open_locked"
+#elif FW_VERSION == 102 || FW_VERSION == 150
 s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+#define fn __FUNCTION__
+#else
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+#define fn "df_open_locked"
+#endif
     LFlashDev *dev = &D_0000EED0;
     LFlashPart *p;
     s32 unit;
@@ -10425,9 +10430,21 @@ s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, voi
     s32 single;
     s32 ret;
 
+#if FW_VERSION == 152
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            Kprintf(D_0000DB20, fn);
+            return 0x8001000D;
+        }
+    }
+#endif
+#if FW_VERSION == 103
+    ret = func_0000A3A4(dev);
+#else
     ret = BootSequence(dev);
+#endif
     if (ret < 0) {
-        Kprintf("lflash.c:%s:BootSequence failed, res=0x%x\n", "df_open_locked", ret);
+        Kprintf("lflash.c:%s:BootSequence failed, res=0x%x\n", fn, ret);
         return ret;
     }
     if (file == NULL) {
@@ -10483,14 +10500,12 @@ s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, voi
     iob->i_private = &dev->parts[part];
     return 0;
 }
+#ifdef fn
+#undef fn
+#endif
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/lfatfs", df_open_locked);
-#endif
-
-#if FW_VERSION < 151
-extern char D_0000D798[];
+#if FW_VERSION < 201
 typedef struct {
     void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
     void *remove, *mkdir, *rmdir, *dopen, *dclose, *dread, *getstat, *chstat;
@@ -10503,23 +10518,32 @@ typedef struct {
     char *name2;
     FatDrvFuncs *funcs;
 } FatIoDrv;
+#if FW_VERSION >= 151
+extern char D_0000E468[];
+extern FatDrvFuncs D_0000E410;
+#define LF_DRV_NAME  D_0000E468
+#define LF_DRV_FUNCS D_0000E410
+#else
+extern char D_0000D798[];
 extern FatDrvFuncs D_0000D740;
+#define LF_DRV_NAME  D_0000D798
+#define LF_DRV_FUNCS D_0000D740
+#endif
 s32 df_init(SceIoDeviceEntry *de);
+s32 df_open();
 s32 df_read(SceIoIob *iob, u8 *buf, u32 len);
 s32 df_write();
 s64 df_lseek(SceIoIob *iob, s64 ofs, s32 whence);
 s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd);
-#endif
 
-#if FW_VERSION == 100
 s32 func_000097A8(void) {
     FatIoDrv *drv = (FatIoDrv *)&D_0000D72C;
-    FatDrvFuncs *f = &D_0000D740;
+    FatDrvFuncs *f = &LF_DRV_FUNCS;
 
     bzero(drv, sizeof(FatIoDrv));
-    bzero(D_0000D798, 0x20);
-    __builtin_memcpy(D_0000D798, "lflash", sizeof("lflash"));
-    drv->name = D_0000D798;
+    bzero(LF_DRV_NAME, 0x20);
+    __builtin_memcpy(LF_DRV_NAME, "lflash", sizeof("lflash"));
+    drv->name = LF_DRV_NAME;
     drv->dev_type = 4;
     drv->unk2 = 0x200;
     drv->funcs = f;
@@ -10547,14 +10571,12 @@ s32 func_000097A8(void) {
     f->unk21 = func_0000AF98;
     return 0;
 }
+#undef LF_DRV_NAME
+#undef LF_DRV_FUNCS
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB54);
 #endif
 
 #if FW_VERSION == 103
