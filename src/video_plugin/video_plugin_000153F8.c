@@ -202,7 +202,7 @@ extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00015950(VideoCtrlHost *arg0, s32 arg1, VideoStateObj *arg2, s32 arg3) {
     void *o = (void *)arg0->unk20;
     if (__builtin_expect(o != 0, 0)) {
@@ -216,9 +216,7 @@ extern "C" s32 func_00015950(VideoCtrlHost *arg0, s32 arg1, VideoStateObj *arg2,
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj159E0 {
     u8 pad0[0x24];
     W155BC *p24;
@@ -233,10 +231,6 @@ struct Obj159E0 {
     W155BC *p84;
     W155BC *p88;
 };
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015950);
 #endif
 
 #if FW_VERSION < 201

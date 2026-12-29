@@ -84,15 +84,95 @@ template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 102
+#define NET_CNT D_000089A4
+#define ADHOC_CNT D_000089A8
+#define ADHOC_PROD D_000089B0
+#define NET_MOD_IFHANDLE D_000089C0
+#define NET_MOD_UNK D_000089C4
+#define NET_MOD_PSPNET D_000089C8
+#define NET_MOD_INET D_000089CC
+#define NET_MOD_ADHOCCTL D_000089D0
+#define NET_MOD_MEMAB D_000089D4
+#define NET_MOD_ADHOC D_000089D8
+#define NET_MOD_ADHOC_AUTH (*(paf::Module **)&D_00009824)
+#elif FW_VERSION == 103
+extern s32 D_00009AB4;
+extern DmAdhocctlProduct D_00009AC0;
+extern paf::Module *D_00009AD0;
+extern paf::Module *D_00009AD4;
+extern paf::Module *D_00009AD8;
+extern paf::Module *D_00009ADC;
+#define NET_CNT D_00009AB4
+#define ADHOC_CNT D_00009AB8
+#define ADHOC_PROD D_00009AC0
+#define NET_MOD_IFHANDLE D_00009AD0
+#define NET_MOD_UNK D_00009AD4
+#define NET_MOD_PSPNET D_00009AD8
+#define NET_MOD_INET D_00009ADC
+#define NET_MOD_ADHOCCTL (*(paf::Module **)&D_00009AE0)
+#define NET_MOD_MEMAB (*(paf::Module **)&D_00009AE4)
+#define NET_MOD_ADHOC (*(paf::Module **)&D_00009AE8)
+#define NET_MOD_ADHOC_AUTH (*(paf::Module **)&D_00009AEC)
+#elif FW_VERSION == 150
+extern s32 D_00009C38;
+extern DmAdhocctlProduct D_00009C44;
+extern paf::Module *D_00009C54;
+extern paf::Module *D_00009C58;
+extern paf::Module *D_00009C5C;
+extern paf::Module *D_00009C60;
+#define NET_CNT D_00009C38
+#define ADHOC_CNT D_00009C3C
+#define ADHOC_PROD D_00009C44
+#define NET_MOD_IFHANDLE D_00009C54
+#define NET_MOD_UNK D_00009C58
+#define NET_MOD_PSPNET D_00009C5C
+#define NET_MOD_INET D_00009C60
+#define NET_MOD_ADHOCCTL (*(paf::Module **)&D_00009C64)
+#define NET_MOD_MEMAB (*(paf::Module **)&D_00009C68)
+#define NET_MOD_ADHOC (*(paf::Module **)&D_00009C6C)
+#define NET_MOD_ADHOC_AUTH (*(paf::Module **)&D_00009C70)
+#elif FW_VERSION == 152
+extern s32 D_00009BF8_v152;
+extern DmAdhocctlProduct D_00009C04;
+extern paf::Module *D_00009C14;
+extern paf::Module *D_00009C18;
+extern paf::Module *D_00009C1C;
+extern paf::Module *D_00009C20;
+#define NET_CNT D_00009BF8_v152
+#define ADHOC_CNT D_00009BFC_v152
+#define ADHOC_PROD D_00009C04
+#define NET_MOD_IFHANDLE D_00009C14
+#define NET_MOD_UNK D_00009C18
+#define NET_MOD_PSPNET D_00009C1C
+#define NET_MOD_INET D_00009C20
+#define NET_MOD_ADHOCCTL (*(paf::Module **)&D_00009C24)
+#define NET_MOD_MEMAB (*(paf::Module **)&D_00009C28)
+#define NET_MOD_ADHOC (*(paf::Module **)&D_00009C2C_v152)
+#define NET_MOD_ADHOC_AUTH (*(paf::Module **)&D_00009C30)
+#else
+#define NET_CNT D_000089A4
+#define ADHOC_CNT D_000089A8
+#define ADHOC_PROD D_000089B0
+#define NET_MOD_IFHANDLE D_000089C0
+#define NET_MOD_UNK D_000089C4
+#define NET_MOD_PSPNET D_000089C8
+#define NET_MOD_INET D_000089CC
+#define NET_MOD_ADHOCCTL D_000089D0
+#define NET_MOD_MEMAB D_000089D4
+#define NET_MOD_ADHOC D_000089D8
+#define NET_MOD_ADHOC_AUTH D_000089DC
+#endif
+
 s32 func_00005C48(void) {
     s32 ret = 0;
 
-    sce_paf_private_printf("_Net_Attach %d\n", ++D_000089A4);
-    if (D_000089A4 == 1) {
-        D_000089C0 = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
-        D_000089C8 = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
-        D_000089CC = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
+    sce_paf_private_printf("_Net_Attach %d\n", ++NET_CNT);
+    if (NET_CNT == 1) {
+        NET_MOD_IFHANDLE = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
+        NET_MOD_PSPNET = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
+        NET_MOD_INET = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
         ret = sceNetInit(0x20000, 0x1E, 0x1000, 0x1E, 0x1000);
         if (ret != 0) {
             sce_paf_private_printf("sceNetInit() failed. ret = 0x%x\n", ret);
@@ -112,7 +192,7 @@ s32 func_00005C48(void) {
 s32 func_00005130(void) {
     s32 ret = 0;
 
-    if (D_000089A4 == 1) {
+    if (NET_CNT == 1) {
         ret = sceNetInetTerm();
         if (ret != 0) {
             sce_paf_private_printf("sceNetInetTerm() failed. ret = 0x%x\n", ret);
@@ -125,55 +205,53 @@ s32 func_00005130(void) {
             return ret;
         }
         sce_paf_private_printf("sceNetTerm() OK.\n");
-        delete D_000089CC;
-        D_000089CC = 0;
-        delete D_000089C8;
-        D_000089C8 = 0;
-        delete D_000089C4;
-        D_000089C4 = 0;
-        delete D_000089C0;
-        D_000089C0 = 0;
+        delete NET_MOD_INET;
+        NET_MOD_INET = 0;
+        delete NET_MOD_PSPNET;
+        NET_MOD_PSPNET = 0;
+        delete NET_MOD_UNK;
+        NET_MOD_UNK = 0;
+        delete NET_MOD_IFHANDLE;
+        NET_MOD_IFHANDLE = 0;
     }
-    sce_paf_private_printf("_Net_Detach %d\n", --D_000089A4);
+    sce_paf_private_printf("_Net_Detach %d\n", --NET_CNT);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005C48);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00007A6C);
-
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005130);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00005EB0(const char *product) {
     s32 ret = 0;
 
-    D_000089A8++;
-    if (D_000089A8 == 1) {
-        D_000089D4 = new paf::Module("flash0:/kd/memab.prx", 0, 0);
-        D_000089D8 = new paf::Module("flash0:/kd/pspnet_adhoc.prx", 0, 0);
-        D_000089DC = new paf::Module("flash0:/kd/pspnet_adhoc_auth.prx", 0, 0);
-        D_000089D0 = new paf::Module("flash0:/kd/pspnet_adhocctl.prx", 0, 0);
-        sce_paf_private_memset(&D_000089B0, 0, sizeof(D_000089B0));
+    ADHOC_CNT++;
+    if (ADHOC_CNT == 1) {
+        NET_MOD_MEMAB = new paf::Module("flash0:/kd/memab.prx", 0, 0);
+        NET_MOD_ADHOC = new paf::Module("flash0:/kd/pspnet_adhoc.prx", 0, 0);
+        NET_MOD_ADHOC_AUTH = new paf::Module("flash0:/kd/pspnet_adhoc_auth.prx", 0, 0);
+        NET_MOD_ADHOCCTL = new paf::Module("flash0:/kd/pspnet_adhocctl.prx", 0, 0);
+        sce_paf_private_memset(&ADHOC_PROD, 0, sizeof(ADHOC_PROD));
         if (product != 0) {
-            sce_paf_private_strncpy(D_000089B0.name, product, 9);
+            sce_paf_private_strncpy(ADHOC_PROD.name, product, 9);
         } else {
-            sce_paf_private_strncpy(D_000089B0.name, "testID", 9);
+            sce_paf_private_strncpy(ADHOC_PROD.name, "testID", 9);
         }
-        ret = sceNetAdhocctlInit(0x80000, 0x1E, &D_000089B0);
+        ret = sceNetAdhocctlInit(0x80000, 0x1E, &ADHOC_PROD);
         if (ret != 0) {
             sce_paf_private_printf("sceNetAdhocctlInit() failed. ret = %d\n", ret);
         }
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005EB0);
+#undef NET_CNT
+#undef ADHOC_CNT
+#undef ADHOC_PROD
+#undef NET_MOD_IFHANDLE
+#undef NET_MOD_UNK
+#undef NET_MOD_PSPNET
+#undef NET_MOD_INET
+#undef NET_MOD_ADHOCCTL
+#undef NET_MOD_MEMAB
+#undef NET_MOD_ADHOC
+#undef NET_MOD_ADHOC_AUTH
 #endif
 
 #if FW_VERSION == 152
@@ -407,17 +485,70 @@ s32 func_00005420(void) {
 }
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION < 103
+#define DM_APCTL_CNT D_000089AC
+#define DM_APCTL_M0 D_000089E0
+#define DM_APCTL_M1 D_000089E4
+#define DM_APCTL_M2 D_000089E8
+#define DM_APCTL_M3 D_000089EC
+#define DM_APCTL_M4 D_000089F0
+#elif FW_VERSION == 103
+extern "C" {
+extern s32 D_00009ABC;
+extern paf::Module *D_00009AF0;
+extern paf::Module *D_00009AF4;
+extern paf::Module *D_00009AF8;
+extern paf::Module *D_00009AFC;
+extern paf::Module *D_00009B00;
+}
+#define DM_APCTL_CNT D_00009ABC
+#define DM_APCTL_M0 D_00009AF0
+#define DM_APCTL_M1 D_00009AF4
+#define DM_APCTL_M2 D_00009AF8
+#define DM_APCTL_M3 D_00009AFC
+#define DM_APCTL_M4 D_00009B00
+#elif FW_VERSION == 150
+extern "C" {
+extern s32 D_00009C40;
+extern paf::Module *D_00009C74;
+extern paf::Module *D_00009C78;
+extern paf::Module *D_00009C7C;
+extern paf::Module *D_00009C80;
+extern paf::Module *D_00009C84;
+}
+#define DM_APCTL_CNT D_00009C40
+#define DM_APCTL_M0 D_00009C74
+#define DM_APCTL_M1 D_00009C78
+#define DM_APCTL_M2 D_00009C7C
+#define DM_APCTL_M3 D_00009C80
+#define DM_APCTL_M4 D_00009C84
+#else
+extern "C" {
+extern s32 D_00009C00_v152;
+extern paf::Module *D_00009C34;
+extern paf::Module *D_00009C38;
+extern paf::Module *D_00009C40;
+extern paf::Module *D_00009C44;
+}
+#define DM_APCTL_CNT D_00009C00_v152
+#define DM_APCTL_M0 D_00009C34
+#define DM_APCTL_M1 D_00009C38
+#define DM_APCTL_M2 (*(paf::Module **)&D_00009C3C)
+#define DM_APCTL_M3 D_00009C40
+#define DM_APCTL_M4 D_00009C44
+#endif
+
 s32 func_00006174(void) {
     s32 ret = 0;
 
-    sce_paf_private_printf("_NetApctl_Attach %d\n", ++D_000089AC);
-    if (D_000089AC == 1) {
-        D_000089E0 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
-        D_000089E4 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
-        D_000089F0 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
-        D_000089EC = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
-        D_000089E8 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
+    sce_paf_private_printf("_NetApctl_Attach %d\n", ++DM_APCTL_CNT);
+    if (DM_APCTL_CNT == 1) {
+        DM_APCTL_M0 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
+        DM_APCTL_M1 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
+        DM_APCTL_M4 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
+        DM_APCTL_M3 = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
+        DM_APCTL_M2 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
         ret = sceNetApctlInit(0x8000, 0x21);
         if (ret != 0) {
             sce_paf_private_printf("sceNetApctlInit() failed. ret = %d\n", ret);
@@ -427,40 +558,42 @@ s32 func_00006174(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
-#endif
-
-#if FW_VERSION < 103
 s32 func_000062D8(void) {
     s32 ret = 0;
 
-    if (D_000089AC == 1) {
+    if (DM_APCTL_CNT == 1) {
         ret = sceNetApctlTerm();
         if (ret != 0) {
             sce_paf_private_printf("sceNetApctlTerm() failed. ret = %d\n", ret);
             return ret;
         }
         sce_paf_private_printf("sceNetApctlTerm() OK.\n");
-        delete D_000089E8;
-        D_000089E8 = 0;
-        delete D_000089EC;
-        D_000089EC = 0;
-        delete D_000089F0;
-        D_000089F0 = 0;
-        delete D_000089E4;
-        D_000089E4 = 0;
-        delete D_000089E0;
-        D_000089E0 = 0;
+        delete DM_APCTL_M2;
+        DM_APCTL_M2 = 0;
+        delete DM_APCTL_M3;
+        DM_APCTL_M3 = 0;
+        delete DM_APCTL_M4;
+        DM_APCTL_M4 = 0;
+        delete DM_APCTL_M1;
+        DM_APCTL_M1 = 0;
+        delete DM_APCTL_M0;
+        DM_APCTL_M0 = 0;
     }
-    sce_paf_private_printf("_NetApctl_Detach %d\n", --D_000089AC);
+    sce_paf_private_printf("_NetApctl_Detach %d\n", --DM_APCTL_CNT);
     return ret;
 }
+#undef DM_APCTL_CNT
+#undef DM_APCTL_M0
+#undef DM_APCTL_M1
+#undef DM_APCTL_M2
+#undef DM_APCTL_M3
+#undef DM_APCTL_M4
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006174);
+
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000062D8);
 #endif
 

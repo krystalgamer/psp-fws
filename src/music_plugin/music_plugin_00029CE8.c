@@ -1150,11 +1150,78 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002B454);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", _ZN14Class_0005DFA0D2Ev);
+Class_0005DFA0::~Class_0005DFA0() {
+    if (this->unk94) {
+        delete this->unk94;
+        this->unk94 = 0;
+    }
+    if (this->unk98) {
+        delete this->unk98;
+        this->unk98 = 0;
+    }
+    if (this->unk9C) {
+        delete this->unk9C;
+        this->unk9C = 0;
+    }
+    if (this->unkA0) {
+        delete this->unkA0;
+        this->unkA0 = 0;
+    }
+    if (this->unkA4) {
+        delete this->unkA4;
+        this->unkA4 = 0;
+    }
+    if (this->unk8C) {
+        delete[] this->unk8C;
+        this->unk8C = 0;
+    }
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", _ZN14Class_0005DFA0D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", _ZN14Class_0005DFA0D0Ev);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct VItem2C38C_150 {
+    virtual void v0();
+    virtual ~VItem2C38C_150();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v18();
+};
+struct VObj2C38C_150 {
+    virtual ~VObj2C38C_150();
+};
+struct VecIter2C38C_150 {
+    VItem2C38C_150 **p;
+    VecIter2C38C_150(VItem2C38C_150 **q) : p(q) {}
+    VecIter2C38C_150(const VecIter2C38C_150 &o) : p(o.p) {}
+    VecIter2C38C_150 operator++(int) { VecIter2C38C_150 t(*this); p++; return t; }
+    bool operator!=(const VecIter2C38C_150 &o) const { return p != o.p; }
+    VItem2C38C_150 *&operator*() { return *p; }
+};
+struct Vec2C38C_150 {
+    VItem2C38C_150 **data;
+    s32 count;
+    VecIter2C38C_150 begin() { return VecIter2C38C_150(data); }
+    VecIter2C38C_150 end() { return VecIter2C38C_150(data + count); }
+};
+struct Self2C38C_150 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual void vC(); virtual void vD(); virtual void vE(); virtual void vF();
+    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual void v4C();
+    u8 pad4[0x5C];
+    Vec2C38C_150 vec;
+    u8 pad68[0x2C];
+    s32 unk94;
+    VObj2C38C_150 *unk98;
+    VObj2C38C_150 *unk9C;
+    VObj2C38C_150 *unkA0;
+    VObj2C38C_150 *unkA4;
+    VObj2C38C_150 *unkA8;
+    s32 Method_2C38C();
+};
 #endif
 
 #if FW_VERSION == 152
@@ -1170,7 +1237,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002E9B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EB38);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C38C);
+s32 Self2C38C_150::Method_2C38C() {
+    for (VecIter2C38C_150 it = this->vec.begin(); it != this->vec.end(); it++) {
+        (*it)->v18();
+    }
+    this->unk94 = -1;
+    if (this->unk98 != 0) { delete this->unk98; this->unk98 = 0; }
+    if (this->unk9C != 0) { delete this->unk9C; this->unk9C = 0; }
+    if (this->unkA0 != 0) { delete this->unkA0; this->unkA0 = 0; }
+    if (this->unkA4 != 0) { delete this->unkA4; this->unkA4 = 0; }
+    if (this->unkA8 != 0) { delete this->unkA8; this->unkA8 = 0; }
+    this->v4C();
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_000621F8);
 #endif
@@ -1188,7 +1267,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EC70);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EDF8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EF04);
+s32 Self2C38C_150::Method_2C38C() {
+    for (VecIter2C38C_150 it = this->vec.begin(); it != this->vec.end(); it++) {
+        (*it)->v18();
+    }
+    this->unk94 = -1;
+    if (this->unk98 != 0) { delete this->unk98; this->unk98 = 0; }
+    if (this->unk9C != 0) { delete this->unk9C; this->unk9C = 0; }
+    if (this->unkA0 != 0) { delete this->unkA0; this->unkA0 = 0; }
+    if (this->unkA4 != 0) { delete this->unkA4; this->unkA4 = 0; }
+    if (this->unkA8 != 0) { delete this->unkA8; this->unkA8 = 0; }
+    this->v4C();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

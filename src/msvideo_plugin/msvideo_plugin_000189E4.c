@@ -942,7 +942,14 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00003AA0(s32);
+extern "C" void func_0000399C(s32, s32);
+#elif FW_VERSION >= 103
+extern "C" void func_000039B4(s32);
+extern "C" void func_000038B0(s32, s32);
+#endif
 void func_0001FC14(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -951,15 +958,23 @@ void func_0001FC14(VideoStateObj *arg0) {
     if (temp_v0 == 0) {
 
     } else if (func_00004B24(temp_v0) == 0) {
+#if FW_VERSION >= 150
+        func_00003AA0(arg0->unk0C);
+#elif FW_VERSION >= 103
+        func_000039B4(arg0->unk0C);
+#else
         func_00003238(arg0->unk0C);
+#endif
     } else {
+#if FW_VERSION >= 150
+        func_0000399C(arg0->unk0C, 0);
+#elif FW_VERSION >= 103
+        func_000038B0(arg0->unk0C, 0);
+#else
         func_00003194(arg0->unk0C);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001FC14);
 #endif
 
 #if FW_VERSION < 201

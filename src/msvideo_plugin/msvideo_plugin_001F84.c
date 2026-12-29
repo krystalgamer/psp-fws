@@ -300,12 +300,35 @@ extern s32 D_000496D4;
 void *operator new(unsigned int);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_0004CE98;
+extern "C" void func_00002A14(void *, s32);
+#elif FW_VERSION >= 103
+extern s32 D_0004C018;
+extern "C" void func_00002A14(void *, s32);
+#endif
 extern "C" s32 func_000028A8(s32 arg0) {
+#if FW_VERSION >= 150
+    if (D_0004CE98 == 0 && __builtin_expect(arg0 != 0, 1)) {
+        void *p = ::operator new(0x90);
+        func_00002A14(p, arg0);
+        D_0004CE98 = (s32) p;
+    }
+    return D_0004CE98;
+#elif FW_VERSION >= 103
+    if (D_0004C018 == 0 && __builtin_expect(arg0 != 0, 1)) {
+        void *p = ::operator new(0x494);
+        func_00002A14(p, arg0);
+        D_0004C018 = (s32) p;
+    }
+    return D_0004C018;
+#else
     if (D_000496D4 == 0 && __builtin_expect(arg0 != 0, 1)) {
         D_000496D4 = (s32) new Class_00061910(arg0);
     }
     return D_000496D4;
+#endif
 }
 #endif
 
@@ -714,8 +737,6 @@ struct Out36E8 {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000028A8);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
@@ -896,8 +917,6 @@ extern "C" void func_00003948(MsvPlayerCtrl *obj) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000028A8);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
@@ -1829,18 +1848,22 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_001F84", D_000A0C1C);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_001F84", D_000A0C3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00004D58(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 0x8);
     s32 x = 0;
     if (o != 0) {
+#if FW_VERSION >= 103
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xF8 / 4])(o, &x);
+#else
         ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xF4 / 4])(o, &x);
+#endif
     }
     return x;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004D58);
 #endif
 

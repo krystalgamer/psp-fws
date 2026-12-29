@@ -997,9 +997,29 @@ void func_0000E038(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern u8 *D_00016310;
+#endif
 void func_0000E054(bool flag)
 {
+#if FW_VERSION >= 150
+    if (D_00016310 != 0) {
+        if (flag) {
+            (*(void (**)(s32))(D_00016310 + 0x1C))(12);
+        } else {
+            (*(void (**)(s32))(D_00016310 + 0x1C))(13);
+        }
+    }
+#elif FW_VERSION >= 102
+    if (D_00014EF0 != 0) {
+        if (flag) {
+            D_00014EF0->unk18(12);
+        } else {
+            D_00014EF0->unk18(13);
+        }
+    }
+#else
     if (D_00014EF0 != 0) {
         if (flag) {
             D_00014EF0->unk18(10);
@@ -1007,11 +1027,8 @@ void func_0000E054(bool flag)
             D_00014EF0->unk18(11);
         }
     }
-}
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E054);
+}
 #endif
 
 #if FW_VERSION < 201

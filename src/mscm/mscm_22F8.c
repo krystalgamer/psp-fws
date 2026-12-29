@@ -883,7 +883,7 @@ s32 func_00003020(u32 addr, u32 size, s32 wb) {
 INCLUDE_ASM("nonmatchings/mscm_22F8", func_00003624);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 static inline u32 mscmToDmaAddr(void *p) {
     u32 a = (u32)p;
     return __builtin_allegrex_ins((((a >> 31) ^ 1) << 30), a, 0, 29);
@@ -1095,7 +1095,7 @@ again:
 INCLUDE_ASM("nonmatchings/mscm_22F8", sceMScmWaitAndEndDMA);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 sceMScmStartWriteDataDMA(SceMScmHCDesc *hc, void *buf0, s32 size0, void *buf1, s32 size1, u32 flags, s32 burst, u32 timeout) {
     u32 dst[2];
     u32 src[2];

@@ -55,7 +55,7 @@ void func_00004FAC(void)
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00005118(void) {
     char name[0x104];
     char outPath[0x104];
@@ -201,7 +201,7 @@ s32 func_00005118(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 151 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00005118);
 #endif
 
@@ -2669,7 +2669,7 @@ s32 func_000086E8(u32 cl, u32 *next) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00008878(u8 *buf, u32 len) {
     u16 n = D_0002790C.unk18;
     u16 stride;
@@ -2710,7 +2710,7 @@ s32 func_00008878(u8 *buf, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
 #endif
 
@@ -3636,7 +3636,7 @@ s32 func_00009B3C(u32 cl) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_00009B3C(u32 cl) {
     u32 next;
     s32 hinted = 0;
@@ -3644,7 +3644,15 @@ s32 func_00009B3C(u32 cl) {
 
     while (1) {
         if (func_000086E8(cl, &next) == -1) {
+#if FW_VERSION == 150
             ret = next != 0; ret = -ret;
+#else
+            if (next == 0) {
+                ret = 0;
+            } else {
+                ret = -1;
+            }
+#endif
             break;
         }
         if (func_00008954(cl, 0) == -1) {
@@ -3711,7 +3719,7 @@ s32 func_00009B3C(u32 cl) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
 #endif
 
@@ -5638,7 +5646,7 @@ s32 func_0000BCF0(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffset) {
     u32 entriesPerSec = D_0002790C.bytesPerSector >> 5;
     u32 secPerClus = D_0002790C.sectorsPerCluster;
@@ -5672,11 +5680,11 @@ s32 func_0000BD30(u32 startCluster, u32 targetCluster, u32 sector, u32 *outOffse
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BD30);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_0000BE6C(const char *path) {
     u8 flagsBuf[0x10];
     char pathBuf[0x110];
@@ -5731,7 +5739,7 @@ s32 func_0000BE6C(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BE6C);
 #endif
 

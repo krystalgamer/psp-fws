@@ -3095,7 +3095,16 @@ void func_00002160(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00001E78);
+void func_00001E78(s32 arg0) {
+    if (arg0 & 0x80000) {
+        G_IMPOSE->unk40 = 1;
+    } else {
+        G_IMPOSE->unk40 = 0;
+    }
+    if (G_IMPOSE->unk74_102 == 0) {
+        func_00000000(0x20U);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

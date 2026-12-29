@@ -3,7 +3,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000213D8(s32 arg0, s32 arg1) {
     s16 a, b;
     s32 ret;
@@ -24,28 +24,4 @@ extern "C" s32 func_000213D8(s32 arg0, s32 arg1) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0213D8", func_000213D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D268);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D26C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0213D8", func_000213D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D268);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D26C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0213D8", func_000213D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D268);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0213D8", D_0005D26C);
 #endif

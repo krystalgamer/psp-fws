@@ -184,27 +184,15 @@ void func_00011EE0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_00011EFC(s32 a) {
-    return ((s32 (*)(s32, s32))func_00022190)(a + 0x200, 0x800);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011EFC);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00011F1C(s32 a) {
-    return ((s32 (*)(s32, s32))func_00022190)(a + 0x200, 0x800);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011F1C);
-#endif
-
 #if FW_VERSION < 201
+s32 func_00011EFC(s32 a) {
+    return ((s32 (*)(s32, s32))func_00022190)(a + (0x200 + LAYOUT_103_P12), 0x800);
+}
+
+s32 func_00011F1C(s32 a) {
+    return ((s32 (*)(s32, s32))func_00022190)(a + (0x200 + LAYOUT_103_P12), 0x800);
+}
+
 void func_00011F3C(s32 arg0) {
     func_00022218(arg0 + (0x200 + LAYOUT_103_P12));
 }

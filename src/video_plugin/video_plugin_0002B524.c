@@ -422,7 +422,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C234);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C310);
+s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[2]; if (o) { func_0002D828(o); a[2] = 0; r = 1; } return r; }
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E290);
 
@@ -1487,7 +1487,7 @@ extern s32 D_0004432C[];
 extern s32 D_00044388[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002D828(s32 arg0) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);
@@ -1497,22 +1497,18 @@ extern "C" s32 func_0002D828(s32 arg0) {
         delete (char *) obj;
         return 0;
     }
+#if FW_VERSION >= 103
+    func_0002C76C((s32 *) "OSW_ER osw_task_kill(long unsigned int)", D_0004432C, 0xC4, D_00044388);
+#else
     func_0002C76C((s32 *) "OSW_ER osw_task_kill(long unsigned int)", D_0004432C, 0xC2, D_00044388);
+#endif
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D828);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelSuspendThread(s32);
 extern s32 D_0004432C[];
 extern s32 D_00044388[];
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D8B0(s32 arg0) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);
@@ -1524,24 +1520,20 @@ extern "C" s32 func_0002D8B0(s32 arg0) {
             r = 0;
         }
     } else {
+#if FW_VERSION >= 103
+        func_0002C76C((s32 *) "OSW_ER osw_task_suspend(long unsigned int)", D_0004432C, 0xD7, D_00044388);
+#else
         func_0002C76C((s32 *) "OSW_ER osw_task_suspend(long unsigned int)", D_0004432C, 0xD5, D_00044388);
+#endif
         r = 0;
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D8B0);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelResumeThread(s32);
 extern "C" s32 sceKernelStartThread(s32, s32, s32 *);
 extern "C" s32 func_0002D914(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D914(s32 arg0) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);
@@ -1559,7 +1551,11 @@ extern "C" s32 func_0002D914(s32 arg0) {
         }
         r = 0;
             } else {
+#if FW_VERSION >= 103
+        func_0002C76C((s32 *) "OSW_ER osw_task_resume(long unsigned int)", D_0004432C, 0xF3, D_00044388);
+#else
         func_0002C76C((s32 *) "OSW_ER osw_task_resume(long unsigned int)", D_0004432C, 0xF1, D_00044388);
+#endif
         r = 0;
     }
     done:
@@ -1568,8 +1564,6 @@ extern "C" s32 func_0002D914(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D914);
-
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F06C);
 
 s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }

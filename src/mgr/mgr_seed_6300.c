@@ -1681,11 +1681,17 @@ s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 
-#if FW_VERSION == 151
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 sceMgrMSMount(void) {
+#if FW_VERSION == 152
+    s32 fd;
+    s32 *info = (s32 *)&g_mgrMsCtrl.info;
+    s32 ret;
+#else
     s32 *info = (s32 *)&g_mgrMsCtrl.info;
     s32 ret;
     s32 fd;
+#endif
 
     ret = func_00006030();
     if (ret < 0) {
@@ -1696,10 +1702,13 @@ s32 sceMgrMSMount(void) {
     if (ret >= 0 && (*info & 8)) {
         ret = fd;
     } else {
+#if FW_VERSION == 151
         s32 newFd;
+#endif
         *info = 0;
         func_00005B88();
         ret = func_00004358((MgrMsInfo *)info);
+#if FW_VERSION == 151
         newFd = ret;
         if (ret < 0) {
             goto fail;
@@ -1713,6 +1722,20 @@ s32 sceMgrMSMount(void) {
         }
         g_mgrMsCtrl.fd = newFd;
         ret = newFd;
+#else
+        if (ret < 0) {
+            goto fail;
+        }
+        g_mgrMsCtrl.fd = ret;
+        if (*info & 0x10) {
+            ret = func_0000A070(ret, (u64 *)((u8 *)info + 0x3C));
+            if (ret < 0) {
+                goto fail;
+            }
+            *info |= 8;
+        }
+        ret = g_mgrMsCtrl.fd;
+#endif
     }
     if (ret < 0) {
 fail:
@@ -1723,7 +1746,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mgr_seed_6300", sceMgrMSMount);
 #endif
 
