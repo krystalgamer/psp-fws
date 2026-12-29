@@ -696,8 +696,26 @@ void func_0001A7F0(u8 *obj, s32 v) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct PhJobVecOwner {
+#if FW_VERSION >= 150
+    u8 pad[0x3C];
+#else
+    u8 pad[0x40];
+#endif
+    Arr_0001362C vec;
+};
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A814);
+void func_0001A814(PhJobVecOwner *obj, s32 val) {
+    for (PhJobVecIt it = obj->vec.begin(); it != obj->vec.end(); ++it) {
+        if (*it == val) {
+            obj->vec.erase(it);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1237,17 +1255,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC4);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC8);
 
 /* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
-#endif
-
-#if FW_VERSION < 201
-struct PhJobVecOwner {
-#if FW_VERSION >= 150
-    u8 pad[0x3C];
-#else
-    u8 pad[0x40];
-#endif
-    Arr_0001362C vec;
-};
 #endif
 
 #if FW_VERSION == 100

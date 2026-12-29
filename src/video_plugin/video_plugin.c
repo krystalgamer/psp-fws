@@ -1608,7 +1608,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
     u8 flag = flag_arg;
     if (flag != 0) {
@@ -1624,7 +1624,11 @@ extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
                 }
             }
         }
+#if FW_VERSION >= 103
+        ((void (*)(u8))func_00011418)(0);
+#else
         func_00011418();
+#endif
     } else {
         if (p->b10 && p->w14 != 0) {
             p->w14->SetVis(true);
@@ -1643,7 +1647,7 @@ extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D88);
 #endif
 
@@ -2151,7 +2155,38 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000279C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001D88);
+extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
+    u8 flag = flag_arg;
+    if (flag != 0) {
+        if (p->b10 && p->w14 != 0) {
+            p->w14->SetVis(false);
+            if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
+                Obj1D88 *q = (Obj1D88 *)func_0001729C(p);
+                if (q != 0 && func_000171C8((struct PageItem1729C *)q) == 0) {
+                    q->v5();
+                    if (q->view != 0 && q->page != 0) {
+                        q->view->PageActivate(q->page);
+                    }
+                }
+            }
+        }
+        ((void (*)(u8))func_00011418)(0);
+    } else {
+        if (p->b10 && p->w14 != 0) {
+            p->w14->SetVis(true);
+            if (p->b18 && func_000171C8((struct PageItem1729C *)p) == 0) {
+                p->v5();
+                if (p->view != 0 && p->page != 0) {
+                    p->view->PageActivate(p->page);
+                }
+            }
+        }
+        func_000114F0();
+    }
+    if (p->w28 != 0) {
+        p->w28->SetVis(false);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271

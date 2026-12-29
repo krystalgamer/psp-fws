@@ -357,7 +357,12 @@ s32 func_0001961C(const u16 *name, s32 size, s32 id)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 func_0000FA1C(void);
+#elif FW_VERSION >= 102
+extern "C" s32 func_0000F568(void);
+#endif
 s32 func_0000E9C4(void)
 {
     s32 ret = sceNetResolverInit();
@@ -365,17 +370,23 @@ s32 func_0000E9C4(void)
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION >= 102
+    ret = sceHttpInit(0x8000);
+#else
     ret = sceHttpInit(0xA000);
+#endif
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION >= 150
+    D_00012BE0 = func_0000FA1C();
+#elif FW_VERSION >= 102
+    D_00012BE0 = func_0000F568();
+#else
     D_00012BE0 = func_0000EA70();
+#endif
     return D_00012BE0 < 0 ? D_00012BE0 : 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E9C4);
 #endif
 
 #if FW_VERSION < 201

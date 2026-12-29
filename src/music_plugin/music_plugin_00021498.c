@@ -1,4 +1,5 @@
 /* cflags: -O2 */
+/* cflags[152]: -O2 -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -9,7 +10,7 @@ extern "C" double func_00058AB0(double, double);
 extern "C" s32 func_00059128(double);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00021498(s32 *arg0, s32 arg1) {
     s32 ret = 0;
     if (arg1 == 0) {
@@ -30,18 +31,8 @@ zero:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021498);
-#endif
-
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022A24);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D270);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D274);
 #endif
 
 #if FW_VERSION == 152

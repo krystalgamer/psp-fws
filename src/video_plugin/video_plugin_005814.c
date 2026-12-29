@@ -355,13 +355,43 @@ void func_00007B24(VObj_7B24 *obj, s32 w, s32 h) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007B24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" u8 func_00019EB0(void *, const char *);
+#elif FW_VERSION >= 103
+extern "C" u8 func_00019950(void *, const char *);
+#endif
 u8 func_00007BDC(VideoPlayerApp *arg0, const char *arg1) {
     u8 temp_v0;
     void **temp_a0;
     void **temp_a0_2;
     void **temp_v0_2;
 
+#if FW_VERSION >= 150
+    temp_v0 = func_00019EB0(*(void **)((u8 *)arg0 + 0x9C), arg1);
+    *((u8 *)arg0 + 0xA8) = temp_v0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_v0_2)))[0xB8 / 4])(temp_v0_2, 2, 0, 0);
+        temp_a0 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0)))[0xB8 / 4])(temp_a0, 1, 0, 0);
+        temp_a0_2 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0_2)))[0xB8 / 4])(temp_a0_2, 0, 0, 0);
+    }
+    return *((u8 *)arg0 + 0xA8);
+#elif FW_VERSION >= 103
+    temp_v0 = func_00019950(*(void **)((u8 *)arg0 + 0xA0), arg1);
+    arg0->unkAC = temp_v0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_v0_2)))[0xB8 / 4])(temp_v0_2, 2, 0, 0);
+        temp_a0 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0)))[0xB8 / 4])(temp_a0, 1, 0, 0);
+        temp_a0_2 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0_2)))[0xB8 / 4])(temp_a0_2, 0, 0, 0);
+    }
+    return arg0->unkAC;
+#else
     temp_v0 = func_00017DEC(arg0->unk98, arg1);
     arg0->unkAC = temp_v0;
     if (temp_v0 == 0) {
@@ -375,11 +405,8 @@ u8 func_00007BDC(VideoPlayerApp *arg0, const char *arg1) {
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0_2)))->fnB4)(temp_a0_2, 0, 0, 0);
     }
     return arg0->unkAC;
-}
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007BDC);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1173,15 +1200,17 @@ struct Sub8EC4 {
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
     virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
     virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8();
+    virtual void vB0();
+#if FW_VERSION >= 103
+    virtual void vB4_103();
+#endif
+    virtual void vB4(); virtual void vB8();
     virtual s32 vBC(s32 *, s32);
 };
 struct Obj8EC4 { u8 pad[0x20]; u8 *p20; void *p24; Sub8EC4 *p28; };
 struct Impl8EC4 { s32 w0; s32 type; Obj8EC4 *obj; };
 struct Val8EC4 { Impl8EC4 *impl; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00008EC4(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
     if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.setUserData()")));
@@ -1192,7 +1221,11 @@ extern "C" s32 func_00008EC4(const PSJSContext &ctx, const PSJSValue &selfVal, s
         Obj8EC4 *obj = (selfVal.impl && selfVal.impl->type == 9) ? (Obj8EC4 *)selfVal.impl->obj : 0;
         ArrObj8EC4 *arr = (argv[0].impl && argv[0].impl->type == 9) ? (ArrObj8EC4 *)argv[0].impl->obj : 0;
         PSJSValInit8EC4 lenVal;
+#if FW_VERSION == 103
+        arr->v18(obj->p20 + 0x60, &lenVal);
+#else
         arr->v18(obj->p20 + 0x5C, &lenVal);
+#endif
         s32 len = ((const PSJSValue *)(&lenVal))->ToInt32();
         if (len <= 0x40) {
             s32 buf[64];
@@ -1209,10 +1242,6 @@ extern "C" s32 func_00008EC4(const PSJSContext &ctx, const PSJSValue &selfVal, s
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (int)(res))));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EC4);
 #endif
 
 #if FW_VERSION < 201
@@ -1239,7 +1268,11 @@ struct Sub90C0 {
     virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
     virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
     virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vB0();
+#if FW_VERSION >= 103
+    virtual void vB4_103();
+#endif
+    virtual void vB4(); virtual void vB8(); virtual void vBC();
     virtual s32 vC0(s32 *buf, u32 *len);
 };
 
@@ -1252,9 +1285,7 @@ struct Obj90C0 {
 
 struct Impl90C0 { s32 w0; s32 type; Obj90C0 *obj; };
 struct Val90C0 { Impl90C0 *impl; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000090C0(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
     if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.getUserData()")));
@@ -1278,10 +1309,6 @@ extern "C" s32 func_000090C0(const PSJSContext &ctx, const PSJSValue &selfVal, s
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000090C0);
 #endif
 
 #if FW_VERSION < 201
@@ -1419,7 +1446,7 @@ void func_000096A4(s32 arg0) {
 void func_000096C0(void *a) { func_000096DC(a); }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PAN96DC { PAN96DC *parent, *left, *right; psjsname_impl *name; PSJSValueImpl *val; };
 struct PAM96DC { PAN96DC *root; s32 count; };
 
@@ -1445,10 +1472,6 @@ extern "C" void func_000096DC(struct PAM96DC *m) {
     m->root = 0;
     m->count = 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000096DC);
 #endif
 
 #if FW_VERSION < 201
