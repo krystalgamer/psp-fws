@@ -1064,7 +1064,7 @@ void func_000003F4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000428);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00000400(paf::View *view)
 {
     PmListener *l;
@@ -1077,6 +1077,9 @@ void func_00000400(paf::View *view)
         l->unk20(view);
     }
     view->unk90 = 0;
+#if FW_VERSION >= 103
+    view->unk94 = 0;
+#endif
     view->sound98 = 0;
     view->sound9C = 0;
     view->unkA8 = 0;
@@ -1084,14 +1087,21 @@ void func_00000400(paf::View *view)
     view->unkB8 = 0;
     view->unkB4 = 0;
     view->unkD0 = 0;
+#if FW_VERSION == 100
     view->SetEventHandler(D_000121A8);
     view->SetInterface(1, D_00012700);
     sceUsbStart(D_000108D4, 0, 0);
-}
+#elif FW_VERSION == 102
+    view->SetEventHandler(D_00012268);
+    view->SetInterface(1, D_000127C0);
+#elif FW_VERSION == 103
+    view->SetEventHandler(D_00012BD8);
+    view->SetInterface(1, D_0001313C);
+#else
+    view->SetEventHandler(D_00013578);
+    view->SetInterface(1, D_00013AE8);
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000400);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1153,7 +1163,7 @@ void func_000005EC(paf::Module *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the page manager is constructed and destroyed by this TU's static initialization (func_000005D8, called by
    _GLOBAL__I/_D func_00000684/func_000006A4 from .ctors/.dtors); its destructor is inline here */
 inline SysconfPageMgr::~SysconfPageMgr() {}
@@ -1161,7 +1171,7 @@ inline SysconfPageMgr::~SysconfPageMgr() {}
 SysconfPageMgr D_0001F31C(8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005D8);
 
 void func_00000684(void) {

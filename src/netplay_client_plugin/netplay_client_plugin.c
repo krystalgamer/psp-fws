@@ -447,7 +447,7 @@ void func_00000390(paf::Module *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* D_0000E8CC is constructed and destroyed by this TU's static initialization (func_000003B4, called by
    _GLOBAL__I/_D func_0000049C/func_000004BC from .ctors/.dtors); the derived dtor is inline here (out of line in
    netplay_client_plugin_b.c, with the vtable) */
@@ -458,11 +458,11 @@ Class_0000E6C0 D_0000E8CC(8);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000003B4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* _GLOBAL__I/_D: emitted by the compiler */
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000049C(void) {
     func_000003B4(1, 0xFFFF);
 }

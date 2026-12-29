@@ -75,7 +75,11 @@ segments:
       - { start: 0x10954, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x10C8C, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x10EC0, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x10EC4, type: .rodata, name: sysconf_plugin, linker_section: .ctors }
+      - { start: 0x10EC8, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x10ED0, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x10ED4, type: .rodata, name: sysconf_plugin, linker_section: .dtors }
+      - { start: 0x10ED8, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x10EE0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x10EE4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x10EE8, .rodata, sysconf_plugin]
@@ -91,6 +95,8 @@ segments:
     bss_size: 0x750
     subsegments:
       - [0x135C0, data, sysconf_plugin_data]
-      - { start: 0x16328, type: bss, vram: 0x162B0 }
+      - { start: 0x16328, type: bss, vram: 0x162B0, name: bss_162B0 }
+      - { start: 0x16328, type: .bss, vram: 0x162CC, name: sysconf_plugin }
+      - { start: 0x16328, type: bss, vram: 0x1630C, name: bss_1630C }
   - [0x16328, bin, elf_trailer]
   - [0x214A8]

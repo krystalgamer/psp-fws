@@ -56,8 +56,9 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netplay_client_plugin]
       - [0x550, c, netplay_client_plugin_b]
-      - [0x2C50, c, netplay_client_plugin_c]
+      - [0x2C20, c, netplay_client_plugin_c]
       - [0x3918, c, netplay_client_plugin_003664]
+      - [0x4EA0, c, netplay_client_plugin_d]
       - [0x5768, c, netplay_client_plugin_pmbase]
       - [0x57CC, c, netplay_client_plugin_crtend]
       - { start: 0x5824, type: asm, name: fini, linker_section: .fini }
@@ -73,12 +74,20 @@ segments:
       - { start: 0x5E6C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x601C, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x6118, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x611C, type: .rodata, name: netplay_client_plugin, linker_section: .ctors }
+      - { start: 0x6120, type: .rodata, name: netplay_client_plugin_b, linker_section: .ctors }
+      - { start: 0x6124, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x6128, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x612C, type: .rodata, name: netplay_client_plugin, linker_section: .dtors }
+      - { start: 0x6130, type: .rodata, name: netplay_client_plugin_b, linker_section: .dtors }
+      - { start: 0x6134, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x6138, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x613C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x6140, .rodata, netplay_client_plugin]
       - [0x65AC, .rodata, netplay_client_plugin_b]
       - [0x6908, .rodata, netplay_client_plugin_003664]
+      - [0x6B04, .rodata, netplay_client_plugin_d]
+      - { start: 0x6B7C, type: rodata, name: vtable_pad }
       - [0x6B88, .rodata, netplay_client_plugin_crtend]
   - name: netplay_client_plugin_seg1
     type: code
@@ -87,6 +96,10 @@ segments:
     bss_size: 0x298
     subsegments:
       - [0x6BE0, data, netplay_client_plugin_data]
-      - { start: 0x6DC8, type: bss, vram: 0x6D50 }
+      - { start: 0x6DC8, type: bss, vram: 0x6D50, name: bss_6D50 }
+      - { start: 0x6DC8, type: .bss, vram: 0x6D6C, name: netplay_client_plugin }
+      - { start: 0x6DC8, type: bss, vram: 0x6D98, name: bss_6D98 }
+      - { start: 0x6DC8, type: .bss, vram: 0x6DCC, name: netplay_client_plugin_b }
+      - { start: 0x6DC8, type: bss, vram: 0x6DEC, name: bss_6DEC }
   - [0x6DC8, bin, elf_trailer]
   - [0xACB8]

@@ -212,7 +212,7 @@ public:
     Str_00000480 *data;
     s32 count;
     s32 capacity;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     Arr_00006CF4(const VAlloc &a = VAlloc());
     /* iterator (a class with a user copy ctor: kept in memory) */
     class Iter {
@@ -542,7 +542,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
 class Class_0000E6C0_2 {
 public:
@@ -834,8 +834,32 @@ extern const char D_000069F0[];
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
 extern s32 D_00006C48;
+extern const char D_000066A0[];
+extern const char D_00006804[];
+extern s32 D_00006B40;
+extern s32 D_00006C04;
+extern s32 D_00006C08;
+extern s32 D_00006C0C;
+extern s32 D_00006C10;
+extern s32 D_00006F40;
+extern s32 D_00007004;
+extern s32 D_00007008;
+extern s32 D_0000700C;
+extern s32 D_00007010;
+extern u8 D_00006ABC[];
+extern u8 D_00006ACC[];
 extern u8 D_00006C4C[];
 extern u8 D_00006C5C[];
+extern s32 D_00006D20;
+extern u8 D_00006D30[];
+extern void *D_00006D3C;
+extern u8 D_00006D40_v103[];
+extern u8 D_00006EC0_v150[];
+extern u8 D_00006ED0_v150[];
+extern u8 D_00006EC0_v152[];
+extern u8 D_00006ED0_v152[];
+extern s32 D_00007128;
+extern void *D_00007144;
 extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CC8;
 extern s32 D_00006CCC;
@@ -911,7 +935,7 @@ extern char D_0000E3B0[];
 extern char D_0000E3C8[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern Class_0000E6C0 D_0000E8CC;
 #else
 extern M2C_UNK D_0000E8CC;
@@ -940,13 +964,17 @@ extern s32 D_0000EB00;
 extern s32 D_0000EB04;
 extern s32 D_0000EB08;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 201
 extern s32 func_00001210;
+#endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
 extern s32 func_00001374;
 #endif
+#if FW_VERSION >= 201
 extern M2C_UNK func_000014F4;
+#endif
 extern M2C_UNK func_00001540;
 
 s32 Job_Cancel(M2C_UNK, s32);
@@ -975,6 +1003,27 @@ M2C_UNK func_00000588(...);
 s32 func_000005D8(void);
 void func_00000680(void);
 void func_0000082C(s32 arg0);
+void func_00000854(void);
+void func_00000874(void);
+#ifdef __cplusplus
+void func_000008DC(s32 arg0, paf::PhWidget *w);
+void func_000008FC(s32 arg0, paf::PhWidget *w);
+void func_000011AC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#if FW_VERSION < 201
+void func_00001210(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+void func_00001290(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_000012B0(s32 arg0, NcpEvent *arg1);
+void func_0000232C(paf::PhWidget *w, NcpEvent *arg1);
+void func_000026C4(paf::PhWidget *w, NcpEvent *arg1);
+#endif
+s32 func_000013E4(void);
+#if FW_VERSION < 201
+s32 func_000014F4(void);
+#endif
+void func_0000156C(s32 a0, s32 a1, s32 a2, s32 err);
+s32 func_000015E8(void);
+void func_00001684(s32 a0, s32 a1, s32 a2, s32 err);
 void func_0000083C(s32 arg0);
 void func_0000084C(s32 arg0);
 void func_000008D0(void);
@@ -1019,14 +1068,22 @@ void func_00001D44(void);
 void func_00001D4C(s32 arg0, NcpEvent *arg1);
 void func_0000209C(paf::PhHandler *arg0);
 void func_00002138(void);
+#if FW_VERSION < 201
+void func_00002140(paf::PhWidget *w, NcpEvent *arg1);
+#else
 void func_00002140(s32 arg0, NcpEvent *arg1);
+#endif
 void func_00002204(void);
 void func_0000220C(void);
 void func_00002210(void);
 void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000023F8(void);
 void func_00002478(void);
+#if FW_VERSION < 201
+void func_00002480(paf::PhWidget *w, NcpEvent *arg1);
+#else
 void func_00002480(s32 arg0, NcpEvent *arg1);
+#endif
 void func_000024C8(paf::PhWidget *arg0);
 s32 func_00002528(void);
 void func_00002530(void);
@@ -1104,12 +1161,16 @@ s32 func_00003CC0(s32 *count);
 s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, NcpServerEntry **entry);
 s32 func_00003E08(s32);
 s32 func_00003E44(void);
+void func_00003E58(s32 event, s32 value);
+s32 func_00004428(void);
+s32 func_00004B40(void);
 s32 func_00003E94(NcpSession *s);
 s32 func_00003ECC(void);
 s32 func_00003F00(u8 *buf, u32 size);
 void func_00003F24(StrArr_00003E08 *a, const VWStr &s);
 s32 func_00004008(void);
 s32 func_00004080(NcpVersion *out);
+s32 func_000040F4(void);
 s32 func_000040C4(void);
 s32 func_00004178(NcpSession *s, void **out, s32 *outSize);
 s32 func_000042AC(void *sfo, const char **title, s32 *level);
