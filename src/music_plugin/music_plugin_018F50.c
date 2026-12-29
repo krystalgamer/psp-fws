@@ -1087,12 +1087,16 @@ struct Self1A80C {
     PAF_VSLOT(0C); PAF_VSLOT(0D); PAF_VSLOT(0E); PAF_VSLOT(0F);
     PAF_VSLOT(10);
     virtual s32 GetCount();
+#if FW_VERSION >= 150
+    u8 pad4[0x7C];
+#else
     u8 pad4[0x78];
+#endif
     s32 *order;
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 enable_) {
     u8 enable = (u8) enable_;
     if (obj->order != 0) {
@@ -1141,10 +1145,6 @@ struct Obj1A970 {
     s32 *table;
     s32 GetIndex(s32 idx);
 };
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001A80C);
 #endif
 
 #if FW_VERSION < 201
