@@ -2859,6 +2859,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_000115C0);
 extern "C" {
 void func_00006BA0(s32 flag);
 }
+
 extern "C" void func_00006310(s32 result) {
     if (result == 0) {
         if (D_00011D90 != 0) {
@@ -2885,7 +2886,13 @@ extern "C" void func_0000639C(void) {
     }
     InputDevice_PspPad_Unlock();
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006C50);
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000063F8);
 #endif
 
