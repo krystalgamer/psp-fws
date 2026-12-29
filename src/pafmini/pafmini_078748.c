@@ -40,6 +40,7 @@ s32 func_0004A54C(s32);
 void func_000881D4(char *);
 void func_00088280(void *, s32);
 void func_00088354(struct PafFontCache *arg0);
+s32 sce_paf_private_strncmp(const char *, const char *, u32);
 s32 func_0009EE28(FontLib *lib, s32 *err);
 FontHandle *func_000A04BC(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err);
 FontHandle *func_000A05D8(FontLib *lib);
@@ -68,6 +69,7 @@ u32 func_000A3794(u8 *buf, s32 pos, u32 n);
 void func_000A3954(u8 bigEndian, void *out, u32 val, u32 size);
 s32 func_000A39D4(float a, float b);
 u32 func_000A3A0C(const SceFontStyle *style);
+u32 func_000A5BFC(const SceFontStyle *style);
 u32 func_000A41B4(SceFontCacheKey *key);
 FontMemStream *func_000A41FC(FontLib *lib, s32 mode, const char *path, void *addr, u32 size, s32 *err);
 s32 func_000A4430(FontLib *lib, s32 mode, FontMemStream *stream);
@@ -6901,7 +6903,78 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EF90);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" s32 func_0009F2E4(FontLib *lib, SceFontStyle *req, s32 *err) {
+    float reqH = 0.0f;
+    float reqV = 0.0f;
+    s32 count;
+    s32 i;
+    u32 mask;
+    SceFontStyle *st;
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0;
+    }
+    if (req == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+        return 0;
+    }
+    count = func_0009EE28(lib, err);
+    if (*err != 0) {
+        return 0;
+    }
+    mask = ((FW_VERSION == 150) ? func_000A3A0C(req) : func_000A5BFC(req));
+    if (mask & 0x1) {
+        if (mask & 0x4) {
+            reqH = req->hRes * req->fontH;
+        } else {
+            reqH = lib->hRes * req->fontH;
+        }
+    } else {
+        mask &= ~0x4;
+    }
+    if (mask & 0x2) {
+        if (mask & 0x8) {
+            reqV = req->hRes * req->fontH;
+        } else {
+            reqV = lib->vRes * req->fontH;
+        }
+    } else {
+        mask &= ~0x8;
+    }
+    if (mask == 0) {
+        return 0;
+    }
+    for (i = 0; i < count; i++) {
+        if (lib->fontList == NULL) {
+            *err = SCE_FONT_ERROR_NO_FONT_LIST;
+            return -1;
+        }
+        st = &lib->fontList[i];
+        if ((mask & 0x10) && func_000A39D4(req->weight, st->weight) == 0) continue;
+        if ((mask & 0x20) && req->familyCode != st->familyCode) continue;
+        if ((mask & 0x40) && req->style != st->style) continue;
+        if ((mask & 0x80) && req->subStyle != st->subStyle) continue;
+        if ((mask & 0x100) && req->languageCode != st->languageCode) continue;
+        if ((mask & 0x200) && req->regionCode != st->regionCode) continue;
+        if ((mask & 0x400) && req->countryCode != st->countryCode) continue;
+        if ((mask & 0x800) && sce_paf_private_strncmp(req->fontName, st->fontName, 0x40) != 0) continue;
+        if ((mask & 0x1000) && sce_paf_private_strncmp(req->fontFileName, st->fontFileName, 0x40) != 0) continue;
+        if ((mask & 0x1) == 0) {
+        } else if (func_000A39D4(reqH, st->hRes * st->fontH) == 0) {
+            continue;
+        }
+        if (mask & 0x2) {
+            if (func_000A39D4(reqV, st->vRes * st->fontV) == 0) continue;
+        }
+        return i;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F2E4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -7117,7 +7190,85 @@ extern "C" s32 func_0009F8B8(FontHandle *font) {
     return ret;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_0009F91C(FontHandle *font, SceFontInfo *info) {
+    FontFile *file;
+    PgfHeader *header;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (info == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    file = font->file;
+    if (file == NULL) {
+        return SCE_FONT_ERROR_INVALID_FONT_DATA;
+    }
+    header = &file->header;
+    info->max26.width = header->maxWidth;
+    info->max26.height = header->maxHeight;
+    info->max26.ascender = header->maxAscender;
+    info->max26.descender = header->maxDescender;
+    info->max26.bearingHX = header->maxLeftXAdjust;
+    info->max26.bearingHY = header->maxBaseYAdjust;
+    info->max26.bearingVX = header->minCenterXAdjust;
+    info->max26.bearingVY = header->maxTopYAdjust;
+    info->max26.advanceH = header->maxAdvanceH;
+    info->max26.advanceV = header->maxAdvanceV;
+    func_000A3640(&info->maxF, &info->max26);
+    info->maxGlyphWidth = header->maxGlyphWidth;
+    info->numGlyphs = header->charPointerLength;
+    info->maxGlyphHeight = header->maxGlyphHeight;
+    info->fontStyle.fontH = (float)header->hSize * 0.015625f;
+    info->fontStyle.fontV = (float)header->vSize * 0.015625f;
+    info->fontStyle.hRes = (float)header->hRes * 0.015625f;
+    info->fontStyle.vRes = (float)header->vRes * 0.015625f;
+    info->bpp = header->bpp;
+    info->numShadowGlyphs = 0;
+    switch (font->file->openMode) {
+    case FONT_OPEN_USER_FILE:
+    case FONT_OPEN_USER_FILE_MEMORY:
+    case FONT_OPEN_ADDRESS:
+        info->fontStyle.weight = 0.0f;
+        info->fontStyle.familyCode = 0;
+        info->fontStyle.style = 0;
+        info->fontStyle.subStyle = 0;
+        info->fontStyle.languageCode = 0;
+        info->fontStyle.regionCode = 0;
+        info->fontStyle.countryCode = 0;
+        info->fontStyle.fontName[0] = 0;
+        info->fontStyle.fontFileName[0] = 0;
+        info->fontStyle.attributes = 0;
+        info->fontStyle.expire = 0;
+        break;
+    case FONT_OPEN_LIST:
+    case FONT_OPEN_LIST_MEMORY: {
+        FontLib *lib = font->file->lib;
+        s32 index = font->file->fontIndex;
+        SceFontStyle *st;
+        if (index >= lib->numListed) {
+            return SCE_FONT_ERROR_ARG;
+        }
+        st = &lib->fontList[index];
+        info->fontStyle.weight = st->weight;
+        info->fontStyle.familyCode = st->familyCode;
+        info->fontStyle.style = st->style;
+        info->fontStyle.subStyle = st->subStyle;
+        info->fontStyle.languageCode = st->languageCode;
+        info->fontStyle.regionCode = st->regionCode;
+        info->fontStyle.countryCode = st->countryCode;
+        sce_paf_private_memcpy(info->fontStyle.fontName, st->fontName, 0x40);
+        sce_paf_private_memcpy(info->fontStyle.fontFileName, st->fontFileName, 0x40);
+        info->fontStyle.attributes = st->attributes;
+        info->fontStyle.expire = st->expire;
+        break;
+    }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F91C);
+#endif
 
 extern "C" s32 func_0009FBC8(FontHandle *font, u16 charCode, SceFontCharInfo *info);
 
@@ -7209,13 +7360,65 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0198);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A02F0);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_000373B0(FontLib *lib, s32 *err, float pixels) {
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0.0f;
+    }
+    if (func_000A39D4(lib->hRes, 0.0f) != 0) {
+        *err = SCE_FONT_ERROR_RESOLUTION;
+        return 0.0f;
+    }
+    return pixels * 72.0f / lib->hRes;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003743C(FontLib *lib, s32 *err, float pixels) {
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0.0f;
+    }
+    if (func_000A39D4(lib->vRes, 0.0f) != 0) {
+        *err = SCE_FONT_ERROR_RESOLUTION;
+        return 0.0f;
+    }
+    return pixels * 72.0f / lib->vRes;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_000374C8(FontLib *lib, s32 *err, float points) {
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0.0f;
+    }
+    return points * lib->hRes * (1.0f / 72.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_000374FC(FontLib *lib, s32 *err, float points) {
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+        return 0.0f;
+    }
+    return points * lib->vRes * (1.0f / 72.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374FC);
+#endif
 
 extern "C" s32 func_000A049C(FontLib *lib, u16 charCode);
 
@@ -7777,7 +7980,22 @@ extern "C" s32 func_000A3380(u8 *src, u8 *image, s32 w, s32 h, u32 packing, s32 
     return 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000A3640(SceFontMetricsF *dst, const SceFontMetrics26 *src) {
+    dst->width = (float) src->width * 0.015625f;
+    dst->height = (float) src->height * 0.015625f;
+    dst->ascender = (float) src->ascender * 0.015625f;
+    dst->descender = (float) src->descender * 0.015625f;
+    dst->bearingHX = (float) src->bearingHX * 0.015625f;
+    dst->bearingHY = (float) src->bearingHY * 0.015625f;
+    dst->bearingVX = (float) src->bearingVX * 0.015625f;
+    dst->bearingVY = (float) src->bearingVY * 0.015625f;
+    dst->advanceH = (float) src->advanceH * 0.015625f;
+    dst->advanceV = (float) src->advanceV * 0.015625f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3640);
+#endif
 
 extern "C" s32 func_000A3738(u8 *buf, s32 pos, s32 n);
 
@@ -8899,7 +9117,24 @@ vec4 &operator*=(vec4 &v, float f) {
     return v;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float *func_0008A678(float *v, float s) {
+    if (s != 0.0f) {
+        float x = v[0];
+        float y = v[1];
+        float z = v[2];
+        float w = v[3];
+        s = 1.0f / s;
+        v[3] = w * s;
+        v[1] = y * s;
+        v[2] = z * s;
+        v[0] = x * s;
+    }
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A678);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" float func_0008A6D0(vec4 *arg0, vec4 *arg1) {

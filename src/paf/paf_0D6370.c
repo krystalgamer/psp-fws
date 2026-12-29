@@ -1,6 +1,12 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
 /* cst[100]: unmerged */
+/* cflags[150]: -O2 */
+/* cst[150]: unmerged */
+/* cflags[151]: -O2 */
+/* cst[151]: unmerged */
+/* cflags[152]: -O2 */
+/* cst[152]: unmerged */
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
@@ -71,18 +77,6 @@ INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0018DDB0);
 
 #if FW_VERSION == 200
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0018D4A0);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0011C360);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00119B60);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_0D6370", D_0011B9E0);
 #endif
 
 #if FW_VERSION == 282
@@ -615,13 +609,25 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8DrawThisEv);
 
 #if FW_VERSION < 200
 extern "C" s32 func_0006FCA0(paf::PhWidget *);
-
-struct PhW_RC_Ops : public paf::PhWidget { void ResetRecurse(); };
+#if FW_VERSION >= 150
+extern "C" s32 func_00071258(paf::PhWidget *);
+extern "C" s32 func_00071190(paf::PhWidget *);
 #endif
 
-#if FW_VERSION == 100
+struct PhW_RC_Ops : public paf::PhWidget {
+    void ResetRecurse();
+    void ResetRecurse2();
+};
+#endif
+
+#if FW_VERSION < 200
 void PhW_RC_Ops::ResetRecurse() {
+#if FW_VERSION == 100
     func_0006FCA0(this);
+#else
+    if (this->destroyed != 0) return;
+    func_00071258(this);
+#endif
     for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
         ((PhW_RC_Ops *)(*it))->ResetRecurse();
     }
@@ -631,7 +637,17 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D78D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+void PhW_RC_Ops::ResetRecurse2() {
+    if (this->destroyed != 0) return;
+    func_00071190(this);
+    for (paf::PhWidgetChildIt it = this->children.begin(); it != this->children.end(); it++) {
+        ((PhW_RC_Ops *)(*it))->ResetRecurse2();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000800B4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -813,7 +829,7 @@ struct Wdg_D8138 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Wdg_D8138::Method(s32 *v_, void *ref) {
     const vec4 &v = *(const vec4 *)v_;
     if (ref != 0) {
@@ -821,7 +837,7 @@ void Wdg_D8138::Method(s32 *v_, void *ref) {
     } else {
         this->f240 = ((vec4 (*)(const vec4 &))func_0011B410)(v);
     }
-    func_000D89B0((s32)this, 1);
+    ((void (*)(Wdg_D8138 *, s32))func_000D89B0)(this, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);
@@ -1041,8 +1057,19 @@ struct Mat4_D8A74 {
 };
 
 extern "C" {
+#if FW_VERSION == 100
 extern u32 D_0013980C;
 extern u32 D_00139810;
+#elif FW_VERSION == 150
+extern u32 D_001271B8;
+extern u32 D_001271BC;
+#elif FW_VERSION == 151
+extern u32 D_00125338;
+extern u32 D_0012533C;
+#elif FW_VERSION == 152
+extern u32 D_00127C78;
+extern u32 D_00127C7C;
+#endif
 Mat4_D8A74 func_0011A57C(const vec4 &);
 Mat4_D8A74 *func_00119A94(Mat4_D8A74 *, const Mat4_D8A74 &);
 Mat4_D8A74 func_0011AD08(const vec4 &);
@@ -1068,10 +1095,18 @@ struct Widget_D8A74 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Widget_D8A74::UpdateMatrix() {
     if (this->dirty204 & 1) {
+#if FW_VERSION == 100
         D_0013980C++;
+#elif FW_VERSION == 150
+        D_001271B8++;
+#elif FW_VERSION == 151
+        D_00125338++;
+#elif FW_VERSION == 152
+        D_00127C78++;
+#endif
         u32 fl = this->flags200;
         float x = this->pos220.x;
         if (fl & 1) x = -x;
@@ -1094,7 +1129,15 @@ s32 Widget_D8A74::UpdateMatrix() {
     }
 
     if (this->dirty204 & 2) {
+#if FW_VERSION == 100
         D_00139810++;
+#elif FW_VERSION == 150
+        D_001271BC++;
+#elif FW_VERSION == 151
+        D_0012533C++;
+#elif FW_VERSION == 152
+        D_00127C7C++;
+#endif
         Mat4_D8A74 pmat;
         pmat.SetIdentity();
         vec4 pquat;
@@ -1417,7 +1460,7 @@ static inline const vec4 &vec4_at(const void *p, int off) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::PhWidget::SetAnim(int animId, float duration, float delay, int ease, const vec4 &target) {
     bool immediate = false;
     if (delay <= 0.0f && duration <= 0.0f) {

@@ -286,11 +286,13 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION >= 201
 /* vtable _ZTV14Class_00008148 is data (vptr = label - 8 + 8) */
 class Class_00008148 {
 public:
     virtual ~Class_00008148();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
