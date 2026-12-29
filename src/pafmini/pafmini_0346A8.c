@@ -3133,7 +3133,7 @@ extern "C" s32 func_0003F754(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F754);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Alloc_3F784 {};
 struct Ref_3F784 {
     virtual ~Ref_3F784();
@@ -3148,14 +3148,14 @@ struct Obj_3F784 {
 };
 struct S_0003FF08;
 extern "C" void func_0003FF08(S_0003FF08 *);
-extern "C" void func_00048AB8(void *, s32);
+extern "C" void func_00048AB8(int *, void *);
 
 extern "C" void func_0003F784(int init, int prio) {
     if (prio == 0xFFFF && init == 1) {
         Alloc_3F784 a;
         ((void (*)(void *, const Alloc_3F784 *))func_0003FEF8)(&D_000E1764, &a);
         ((void (*)(void *, const Alloc_3F784 *))func_0003FEF8)(&D_000E1774, &a);
-        func_00048AB8(&D_000E1790, 0x10);
+        ((void (*)(void *, s32))func_00048AB8)(&D_000E1790, 0x10);
         ((void (*)(void *, s32))func_0000A7CC)(&D_000E17B0, 0);
         ((void (*)(void *, s32))func_0000A7CC)(&D_000E17B4, 0);
     }

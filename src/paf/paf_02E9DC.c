@@ -359,7 +359,7 @@ struct RbTree_2C718 {
 extern "C" void func_0002CB40(void *, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
     const RbPair_2C718 &kv = *(const RbPair_2C718 *) kv_;
     RbNode_2C718 *parent = 0;
@@ -406,7 +406,7 @@ void * RbTree_2C718::Fn_0002C718(void *kv_, bool *inserted) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
 #endif
 
