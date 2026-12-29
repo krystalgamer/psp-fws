@@ -2285,7 +2285,19 @@ void func_00006974(void) {
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011DEC);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+extern "C" void func_00006760(s32 a0, s32 a1) {
+    static const char kSndCancel[] = "snd_cancel";
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.unk8->PlaySound(kSndCancel);
+    func_000081A4(&D_0001157C);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006760);
 #endif
 
@@ -2294,7 +2306,17 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006748);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006768_v150);
+extern "C" void func_00006768_v150(s32 a0, s32 a1) {
+    static const char kSndCancel[] = "snd_cancel";
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.unk8->PlaySound(kSndCancel);
+    func_000081A4(&D_0001157C);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2644,13 +2666,44 @@ void func_00005E1C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00005DDC(void *arg0);
+struct GpRbPair102 {
+    Str_00000EA0 first;
+    s32 pad0;
+    s32 pad1;
+    Str_00000EA0 second;
+};
+
+extern "C" void *func_00005E88(void **arg0);
+extern "C" void func_00005DDC(void **tree);
 
 extern "C" void func_00005DC0(void *arg0) {
-    func_00005DDC(arg0);
+    func_00005DDC((void **)arg0);
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DDC);
+extern "C" void func_00005DDC(void **tree) {
+    GpRbNode *node = (GpRbNode *) func_00005E88(tree);
+    while (node != 0) {
+        if (node->left != 0) {
+            node = node->left;
+        } else if (node->right != 0) {
+            node = node->right;
+        } else {
+            GpRbNode *parent = node->parent;
+            if (parent != 0) {
+                if (parent->left == node) {
+                    parent->left = 0;
+                } else {
+                    parent->right = 0;
+                }
+            }
+            ((GpRbPair102 *) ((u8 *) node + 0x0C))->~GpRbPair102();
+            sce_paf_private_free2(node);
+            node = parent;
+        }
+    }
+    tree[0] = 0;
+    tree[1] = 0;
+}
 
 void *func_00005E88(void **arg0) {
     void *temp_v0;

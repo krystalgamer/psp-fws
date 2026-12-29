@@ -938,7 +938,7 @@ class PSJSValueImpl;
 struct ScriptContext;
 class PSJSContext {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     ScriptContext *impl;
 #else
     s32 *impl;                  /* its reference count comes first */
@@ -946,7 +946,7 @@ public:
     PSJSContext();
     PSJSContext(PSJSContext const&);
     ~PSJSContext();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     int RegistGlobal(char const*, PSJSValueImpl*);
 #endif
     s32 GetUserData() const;
@@ -1468,7 +1468,7 @@ extern unsigned short D_00170848[];
 class psjsstring {
 public:
     psjsstring() {}
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     psjsstring(int i);
 #else
     psjsstring(int i) { func_00034394(this, i); }
@@ -1670,12 +1670,12 @@ public:
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
 #endif
     virtual void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     virtual void DelAttr(psjsname const&);
 #else
     virtual int DelAttr(psjsname const&);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     virtual bool GetAttr(int, PSJSValue*) const;
 #else
     virtual int GetAttr(int, PSJSValue*) const;
@@ -8813,7 +8813,7 @@ s32 Heap_Destroy(void *p);
 #else
 s32 Heap_Destroy(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Heap_Free(s32, s32, s32);
 #else
 s32 Heap_Free(s32, s32, s32);
@@ -9382,7 +9382,7 @@ void func_00027D40(struct V_00027D40 *, s32);
 s32 func_00027D60(s32);
 #endif
 void func_00027E50(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VArr27F68;
 void func_00027F68(struct VArr27F68 *, s32);
 #else
@@ -10800,7 +10800,7 @@ s32 func_000D0550(s32, s32, s32);
 s32 func_000D0574(struct Unk_func_000D0574_0 *arg0);
 M2C_UNK func_000D0580(s32);
 s32 func_000D05A0(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000D0648(u8 *obj);
 extern void *D_001397E4;
 #else
@@ -12108,7 +12108,7 @@ s32 func_00106E1C(char *);
 void func_00106E54(struct Unk_func_00106E54_0 *arg0);
 s32 func_00106E84(struct Unk_func_00106E84_0 *arg0);
 float func_00106EBC(struct PafTimerOwner *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00106ED4(struct PafTimerOwner *arg0);
 #else
 s32 func_00106ED4(struct PafTimerOwner *arg0);
@@ -13023,7 +13023,7 @@ s32 sceGuMaterial(s32, s32);
 void sceGuPatchFrontFace(s32 arg0);
 void sceGuPixelMask(u32 arg0);
 s32 sceGuSetCallback(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void sceGuStart(s32, void *, s32);
 #else
 s32 sceGuStart(s32, void *, s32);

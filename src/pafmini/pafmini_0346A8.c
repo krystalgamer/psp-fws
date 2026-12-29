@@ -2443,10 +2443,10 @@ extern "C" void func_0003EA60(void *arg0);
 extern "C" int sceDisplaySetMode(int, int, int);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0003E8D0(void **p) {
     *p = &D_000D75B0;
-    void *q = operator new(0x7C);
+    void *q = operator new(FW_VERSION >= 150 ? 0x84 : 0x7C);
     func_000A80E4(q, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000AC60((s32)&D_000E17B4, (s32)q);
     sceDisplaySetMode(0, 0x1E0, 0x110);
@@ -2461,10 +2461,10 @@ extern "C" int sceDisplaySetMode(int, int, int);
 extern "C" void func_0003E954(char **t);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0003E954(char **t) {
     *t = ((char*)&D_000D75B0);
-    void *p = (void *)(::operator new((unsigned int)(0x7C)));
+    void *p = (void *)(::operator new((unsigned int)(FW_VERSION >= 150 ? 0x84 : 0x7C)));
     func_000A80E4(p, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000AC60(((char*)&D_000E17B4), p);
     sceDisplaySetMode(0, 0x1E0, 0x110);
@@ -2573,13 +2573,13 @@ extern "C" s32 func_0003EB54(s32 a, s32 b, u8 c) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EB54);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhApplication::StartDispList() {
     sceGuStart(0, (void *) D_0010F2E8, D_0010F2EC);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication13StartDispListEv);
 #endif
 
@@ -3133,7 +3133,7 @@ extern "C" s32 func_0003F754(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F754);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Alloc_3F784 {};
 struct Ref_3F784 {
     virtual ~Ref_3F784();
@@ -3148,14 +3148,14 @@ struct Obj_3F784 {
 };
 struct S_0003FF08;
 extern "C" void func_0003FF08(S_0003FF08 *);
-extern "C" void func_00048AB8(void *, s32);
+extern "C" void func_00048AB8(int *, void *);
 
 extern "C" void func_0003F784(int init, int prio) {
     if (prio == 0xFFFF && init == 1) {
         Alloc_3F784 a;
         ((void (*)(void *, const Alloc_3F784 *))func_0003FEF8)(&D_000E1764, &a);
         ((void (*)(void *, const Alloc_3F784 *))func_0003FEF8)(&D_000E1774, &a);
-        func_00048AB8(&D_000E1790, 0x10);
+        ((void (*)(void *, s32))func_00048AB8)(&D_000E1790, 0x10);
         ((void (*)(void *, s32))func_0000A7CC)(&D_000E17B0, 0);
         ((void (*)(void *, s32))func_0000A7CC)(&D_000E17B4, 0);
     }
@@ -3448,7 +3448,7 @@ extern "C" void func_0003FF08(S_0003FF08 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF08);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF48);
 #else
 Class_000D75C0::~Class_000D75C0() {
@@ -3456,7 +3456,7 @@ Class_000D75C0::~Class_000D75C0() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF70);
 #endif
 
@@ -3928,7 +3928,7 @@ struct It_0920 { void **p; It_0920(void **q) : p(q) {} It_0920(const It_0920 &o)
 extern "C" It_0920 func_00040920(V_0920 *a, const It_0920 &first, const It_0920 &last);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" It_0920 func_00040920(V_0920 *a, const It_0920 &first, const It_0920 &last) {
     typedef void *T;
     It_0920 b(a->d);
@@ -3967,7 +3967,7 @@ void V_0A0C::Fn_00040A0C(E_0A0C *x) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040A0C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00040A80(V_0A0C *a, int n) {
     typedef E_0A0C T;
     if (a->d == 0) {

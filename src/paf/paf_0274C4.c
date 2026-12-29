@@ -405,7 +405,7 @@ struct VArrE27F68 { s32 v; ~VArrE27F68() {} };
 struct VArr27F68 { VArrE27F68 *data; s32 count; s32 capacity; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00027F68(VArr27F68 *a, s32 n) {
     if (a->data == 0) {
         a->data = (VArrE27F68 *) func_00027D60(n * 4);
@@ -1073,7 +1073,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260C4);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260E4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260F4);
 #endif
 
@@ -1081,7 +1081,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260F4);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001651C8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126100);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126108);
@@ -1091,7 +1091,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126108);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126114);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126124);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126130);
@@ -1990,16 +1990,16 @@ int PSJSBuiltins::Array_Splice(const PSJSContext &ctx, const PSJSValue &self, in
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000257FC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_00126170::~Class_00126170() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B8C);
 #endif
 
@@ -2249,16 +2249,16 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00111CCC);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00113B4C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00026064);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_00126230::~Class_00126230() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 #endif
 
@@ -2472,14 +2472,14 @@ extern "C" int func_000288E0(PSJSContext const *ctx, int, int, int argc, PSJSVal
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000288E0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002897C);
 #else
 Class_0016FCD0::~Class_0016FCD0() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000289CC);
 #endif
 
@@ -2682,14 +2682,14 @@ int PSJSBuiltins::Number_ValueOf(const PSJSContext &ctx, const PSJSValue &self, 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000292A0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002939C);
 #else
 Class_0016FE50::~Class_0016FE50() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000293EC);
 #endif
 
@@ -2909,16 +2909,18 @@ int PSJSBuiltins::String_ToString(const PSJSContext &ctx, const PSJSValue &self,
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029CF8);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029DF4);
 #else
 Class_0016FFC0::~Class_0016FFC0() {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
 #else
 extern "C" void func_00027B24(void) {
@@ -3079,7 +3081,9 @@ extern "C" s32 func_00027D60(s32 n) {
     }
     return (s32)p;
 }
+#endif
 
+#if FW_VERSION < 200
 void PSJSHeap::private_free(void *p) {
     Heap_Free(D_001A4E44, 0, (s32) p);
 }

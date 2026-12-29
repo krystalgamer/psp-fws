@@ -176,7 +176,7 @@ extern s32 D_000046EC;
 extern SceAtaAhbBlock D_00004700;
 extern s32 D_00004728;
 extern char D_0000510C[];
-extern M2C_UNK func_00003D3C;
+u32 func_00003D3C(void *common);
 extern SceAtaDrive g_ataDrive;
 
 s32 Kprintf(const char *fmt, ...);
@@ -206,7 +206,11 @@ s32 func_00002074(SceAtaDrive *drive, u8 features, s8 dev, s32 a3, u32 a4, SceAt
 s32 func_00002074(SceAtaDrive *drive, s32 features, s32 dev, s32 a3, u32 a4, SceAtaCmd *cmd, s32 a6);
 #endif
 s32 func_000020F8(SceAtaDrive *drive, SceAtaCmd *cmd, void *buf);
-s32 func_00002120(void);
+s32 func_00001E28(s32 a0, s32 a1, s32 a2);
+s32 func_00001EC0(s32 mode, s32 arg);
+s32 func_00001F20(s32 mode, s32 arg);
+s32 func_00001FFC(s32 a0, s32 a1, s32 a2);
+s32 func_00002120(s32 mode, s32 arg);
 s32 func_00002124(SceAtaTaskFile *tf);
 s32 func_0000212C(void);
 void func_00002134(void);

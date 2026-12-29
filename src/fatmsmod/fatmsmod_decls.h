@@ -771,7 +771,7 @@ s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);
 #else
 s32 func_00001FA4(s32);
@@ -1016,7 +1016,8 @@ s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
 PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
-s32 func_00010238(char *path, s32 attr_i, s32 rec_i);
+typedef struct PfFindRec10238 PfFindRec10238;
+s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec);
 #if FW_VERSION < 150
 s32 func_00010A64(PfDirCursor *cur);
 #else

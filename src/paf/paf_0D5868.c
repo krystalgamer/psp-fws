@@ -21,7 +21,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_00199A10::~Class_00199A10() {
     func_000BF204(this->unk28);
     sceKernelDeleteSema(this->unk24);
@@ -30,7 +30,7 @@ Class_00199A10::~Class_00199A10() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5868);

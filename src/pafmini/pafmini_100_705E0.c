@@ -84,7 +84,7 @@ struct Obj_706E4 : public paf::PhWidget {
     s32 unk338[8];
     s32 unk358;
     s32 unk35C;
-    u8 pad360[0x1C];
+    u8 pad360[0x1C + (FW_VERSION >= 150 ? 4 : 0)];
     u16 unk37C;
     u8 unk37E;
     u8 unk37F;
@@ -103,7 +103,11 @@ struct Obj_706E4 : public paf::PhWidget {
 struct Info_706E4 { s32 Method(s32 mode); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_000705F8);
+#endif
+
+#if FW_VERSION < 200
 s32 Obj_706E4::Method(s32 mode) {
     if (this->unk330 == 0) return -1;
     paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -162,7 +166,7 @@ struct Obj_708DC {
     s32 unk338[8];
     s32 unk358;
     s32 unk35C;
-    u8 pad360[0x7C];
+    u8 pad360[0x7C + (FW_VERSION >= 150 ? 4 : 0)];
     Spin_708DC *unk3DC;
     Spin_708DC *unk3E0;
     paf::PhSpin *unk3E4;
@@ -172,7 +176,7 @@ struct Obj_708DC {
 struct Info_708DC { s32 Method(s32 arg1); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Info_708DC::Method(s32 arg1) {
     Obj_708DC *self = (Obj_708DC *) ((s32)this);
     if (self->unk330 == 0) return -1;
@@ -190,14 +194,6 @@ s32 Info_708DC::Method(s32 arg1) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_000705F8);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_000706E4);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_000708DC);
 #endif
 
 #if FW_VERSION < 201

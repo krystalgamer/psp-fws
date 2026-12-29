@@ -735,7 +735,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoRename);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_0000098C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 151
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 extern char D_00004670[];
 extern char D_000046AC[];
 extern char D_000046D8[];
@@ -779,10 +779,15 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata
         if (res < 0) {
             goto set_ret;
         }
+#if FW_VERSION == 152
+        ret = func_00001D08(iob, res, de, 0x01000000, unit);
+        if (ret >= 0) {
+#else
         p->d_type = res;
         p->i_de = de;
         p->i_unit = unit;
         p->i_flgs = 0x1000000;
+#endif
         if (de->d_dp->dt_func->df_devctl != NULL) {
             res = de->d_dp->dt_func->df_devctl(p, path, cmd, indata, inlen, outdata, outlen);
         set_ret:
@@ -790,6 +795,9 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata
         } else {
             ret = 0x80020325;
         }
+#if FW_VERSION == 152
+        }
+#endif
         func_00001BF0(iob);
     }
     if (buf != NULL) {
@@ -798,7 +806,7 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDevctl);
 #endif
 

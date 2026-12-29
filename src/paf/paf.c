@@ -332,7 +332,7 @@ extern const char D_0016E54C[];
 namespace paf {
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 inline Framework::Map00::Map00() {
     Alloc1 a;
     ((void (*)(void *, const void *))func_00001DE4)(this, &a);
@@ -387,7 +387,7 @@ Framework::Framework(const InitParam &param)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_000004A0);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
@@ -4414,7 +4414,7 @@ static inline void assign_name_9768(psjsname &dst, const psjsname &src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 View_9768::Method(void *a1, u32 a2) {
     func_0001B34C(&this->ctx, a1, a2);
     if (*(void **)&this->ctx == 0) {
@@ -4484,7 +4484,7 @@ s32 View_9768::Method(void *a1, u32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00009768);
 #endif
 

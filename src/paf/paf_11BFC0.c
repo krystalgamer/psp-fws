@@ -62,11 +62,12 @@ Class_0019D328::~Class_0019D328() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2D68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 sceDisplaySetFrameBuf(s32, s32, s32, s32);
 void func_000C2D68(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
@@ -282,7 +283,7 @@ struct SurfObj_11C7C0 : public SurfBase_11C7C0, public SurfLink_11C7C0 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
     : SurfBase_11C7C0(mode_),
       SurfLink_11C7C0(),
@@ -311,7 +312,7 @@ extern const char D_001317F0[];
 extern "C" void *func_0011ED98(u8 *, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 SurfObj_11C7C0::SurfObj_11C7C0(void *pool_, s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_)
     : SurfBase_11C7C0(mode_),
       SurfLink_11C7C0(),
@@ -329,30 +330,28 @@ SurfObj_11C7C0::SurfObj_11C7C0(void *pool_, s32 w_, s32 h_, ImageMode_11C7C0 mod
     func_000C354C((Surf_C354C *)this, 0);
     if (pool_ != NULL) {
         buf = func_0011ED98((u8 *)pool_, 1 << f5C, f40 * numBuf_);
+#if FW_VERSION == 100
         if (buf == NULL) {
             sce_paf_private_printf(D_001317F0, this, f40 * numBuf_, w_, h_, mode_);
         }
+#endif
     } else {
         buf = NULL;
     }
 }
 #endif
 
-#if (FW_VERSION >= 151 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C7C0);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C5AC4);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C782C_h);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
 #endif
 
@@ -1218,12 +1217,8 @@ void Surf11DFF8::Method() {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DFF8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C717C_h);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C8ED0);
 #endif
 
 #if FW_VERSION < 200
@@ -1253,7 +1248,7 @@ struct ClutObj_C48D8 : public SurfBase_11C7C0, public ClutNode_C48D8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(0), buf(b) {
     f24 = func_000C5524(this);
@@ -1267,26 +1262,28 @@ extern const char D_00131834[];
 extern "C" void *func_0011ED98(u8 *, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 ClutObj_C48D8::ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(pool_) {
     f24 = func_000C5524(this);
     SemaLk_11C7C0 lk(&D_0013BA44);
     if (pool_ != NULL) {
         buf = func_0011ED98((u8 *)pool_, 0x10, f24);
+#if FW_VERSION == 100
         if (buf == NULL) {
             sce_paf_private_printf(D_00131834, this, f24, n, m);
         }
+#endif
     }
     LinkBefore((ClutNode_C48D8 *)&D_0013BA3C);
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4A90);
 #endif
 
@@ -1302,7 +1299,7 @@ void func_0011E2A8(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E2C4);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
 #endif
 

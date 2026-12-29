@@ -215,9 +215,29 @@ s32 func_00002124(SceAtaTaskFile *tf) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/atacmd", func_00002618);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00002618(SceAtaTaskFile *tf) {
+    s32 intr;
 
+    intr = sceKernelCpuSuspendIntr();
+    ATA_DEVCTL = tf->devctl;
+    ATA_FEATURES = tf->features;
+    ATA_NSECTOR = tf->nsector;
+    ATA_SELECT = tf->select;
+    ATA_SECTOR = 0;
+    ATA_LCYL = tf->lcyl;
+    ATA_HCYL = tf->hcyl;
+    ATA_COMMAND = 0xA0;
+    sceKernelCpuResumeIntr(intr);
+    asm volatile("sync");
+    sceKernelDelayThread(20);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/atacmd", func_00002618);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_000026D0);
 #endif
 
@@ -1660,12 +1680,13 @@ void sceAtaDisplayReqSense(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 typedef struct { char c[8]; } IpdS8;
 typedef struct { char c[20]; } IpdS20;
 
 void sceAtaDisplayIPD(u8 *p)
 {
+#if FW_VERSION < 152
 	char a[8] = {0};
 
 	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
@@ -1674,6 +1695,13 @@ void sceAtaDisplayIPD(u8 *p)
 
 		*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
 	}
+#else
+	char a[8] = {0};
+	char b[20] = {0};
+
+	*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
+	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaDisplayIPD);
@@ -1722,7 +1750,14 @@ s32 func_00003D30(void) {
     return D_00004370;
 }
 
+#if FW_VERSION < 200
+u32 func_00003D3C(void *common) {
+    *(s32 *)common = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", func_00003D3C);
+#endif
 #endif
 
 #if FW_VERSION >= 282

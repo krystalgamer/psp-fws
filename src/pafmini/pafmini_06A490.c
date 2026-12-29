@@ -6618,9 +6618,54 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077BDC);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077CFC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Base_77DD0_150 {
+    void *vt;
+    paf::PhWidget *parent;
+    inline Base_77DD0_150(paf::PhWidget *a1) : parent(a1) {}
+};
+
+struct Sub_77DD0_150 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline Sub_77DD0_150() {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x1110140;
+        f10 = 0;
+    }
+};
+
+struct Obj_77DD0_150 : Base_77DD0_150 {
+    Sub_77DD0_150 sub;
+    void *f1C;
+    inline Obj_77DD0_150(paf::PhWidget *a1) : Base_77DD0_150(a1) {
+        vt = &D_000DA040;
+        void *p = operator new(0x1A0);
+        func_0006075C(p, &sub, 0);
+        f1C = p;
+    }
+    void Attach1(paf::PhWidget *a1);
+    void Attach2(paf::PhWidget *a1);
+    s32 SetStyleBool(s32 a, u8 b);
+};
+
+void Obj_77DD0_150::Attach1(paf::PhWidget *a1) {
+    new (this) Obj_77DD0_150(a1);
+}
+
+void Obj_77DD0_150::Attach2(paf::PhWidget *a1) {
+    new (this) Obj_77DD0_150(a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077DD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077E5C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00077EE8(struct PafTextAppear *arg0) {

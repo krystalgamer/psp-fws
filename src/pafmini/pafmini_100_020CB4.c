@@ -2566,13 +2566,13 @@ void *func_0002767C(unsigned int n) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PSJSHeap::private_free(void *p) {
     Heap_Free(D_0010F1C4, 0, (s32) p);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZN8PSJSHeap12private_freeEPv);
 #endif
 
@@ -4069,7 +4069,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_020CB4", D_000FEF60);
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     PafMapRef it(0);
     PafMapRef tmp;
@@ -4086,7 +4086,7 @@ bool PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue);
 #endif
 
@@ -4160,7 +4160,7 @@ extern "C" s32 func_0002B5FC(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
     PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
@@ -4174,11 +4174,7 @@ extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, PSJSValue
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B6D4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, PSJSValue *out) {
     int *impl = v[0];
     PSJSObject *o = (impl && impl[1] == 9) ? (PSJSObject *) impl[2] : 0;
@@ -4192,16 +4188,12 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, PSJSValue
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B774);
-#endif
-
 #if FW_VERSION < 201
 extern "C" int func_000305F0(const PSJSValue *, int *, float *);
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B6D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002B774);

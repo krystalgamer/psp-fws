@@ -2511,9 +2511,53 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106260);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Base_106454_150 {
+    void *vt;
+    paf::PhWidget *parent;
+    inline Base_106454_150(paf::PhWidget *a1) : parent(a1) {}
+};
+
+struct Sub_106454_150 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline Sub_106454_150() {
+        vt = &D_0016EE58;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x1110140;
+        f10 = 0;
+    }
+};
+
+struct Obj_106454_150 : Base_106454_150 {
+    Sub_106454_150 sub;
+    void *f1C;
+    inline Obj_106454_150(paf::PhWidget *a1) : Base_106454_150(a1) {
+        vt = D_0019C290;
+        void *p = operator new(0x1A0);
+        func_00074818(p, &sub, 0);
+        f1C = p;
+    }
+    void Attach1(paf::PhWidget *a1);
+    void Attach2(paf::PhWidget *a1);
+};
+
+void Obj_106454_150::Attach1(paf::PhWidget *a1) {
+    new (this) Obj_106454_150(a1);
+}
+
+void Obj_106454_150::Attach2(paf::PhWidget *a1) {
+    new (this) Obj_106454_150(a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106454);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001064E0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

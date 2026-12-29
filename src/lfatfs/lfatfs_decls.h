@@ -713,7 +713,7 @@ s32 func_00003F94(SceIoIob *iob, const char *path);
 s32 func_00004268(UFatUnit *unit, s32 sector);
 s32 func_000042D8(s32, s32, s32, s32);
 s32 func_00004398(SceIoIob *iob, SceIoDirent *dir);
-s32 func_00004458(s32, s32, s32);
+s32 func_00004458(SceIoIob *iob, const u8 *buf, s32 len);
 s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat);
 s32 func_000045C8(s32);
 #if FW_VERSION == 100

@@ -2084,7 +2084,7 @@ static inline paf::PhAppear *DefaultAppear(paf::PhAppear *a, paf::PhButton *owne
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::PhButton::PhButton(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, DefaultAppear(appear, this)) {
     *(u8 *) ((u8 *) this + 0x330) = 0;
@@ -2099,8 +2099,4 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhButtonC2EPNS_8PhWidgetEPNS_8PhA
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhButtonC1EPNS_8PhWidgetEPNS_8PhAppearE);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0D6370", func_00080E7C);
 #endif

@@ -431,7 +431,7 @@ struct ModIt_CC38 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 paf::Module::Module(const char *name, const char *arg2, int arg3) {
     sceKernelWaitSema(D_000E15B8, 1, 0);
     ModIt_CC38 it;
@@ -459,11 +459,7 @@ paf::Module::Module(const char *name, const char *arg2, int arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EC2C);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
 #endif
 

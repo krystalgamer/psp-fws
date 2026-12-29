@@ -149,7 +149,7 @@ extern "C" s32 func_00018D84(char *arg0, P18D84 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018D84);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Buf_18::Alloc() {
     if (!this->cleared) return 0;
     if (this->sz.x * this->sz.y == 0) return 1;

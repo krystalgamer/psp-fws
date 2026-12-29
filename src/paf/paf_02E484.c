@@ -17,7 +17,7 @@ static inline const u16 *str_cstr_2e484(const psjsstring &s) {
     return p;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_0002E484(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     bool found = false;
     if (argc > 0) {
