@@ -580,12 +580,12 @@ s32 func_000006AC(s32 arg0) {
     if (arg0 != 0x200) {
 
     } else {
-        temp_v0 = sceKernelWaitSema(D_0000E094, 1, NULL);
+        temp_v0 = sceKernelWaitSema(D_0000D354, 1, NULL);
         if (temp_v0 != 0) {
             Kprintf(D_0000C5B4, "_sceLfatfsSysEventHandler", temp_v0);
         } else {
             func_000005EC();
-            sceKernelSignalSema(D_0000E094, 1);
+            sceKernelSignalSema(D_0000D354, 1);
         }
     }
     return 0;
@@ -1159,14 +1159,14 @@ s32 module_reboot_phase(s32 phase) {
 
     switch (phase) {
     case 2:
-        ret = sceKernelWaitSema(D_0000E094, 1, NULL);
+        ret = sceKernelWaitSema(D_0000D354, 1, NULL);
         if (ret < 0) {
             Kprintf(D_0000C990, D_0000C9C0, ret);
             Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
         }
         break;
     case 1:
-        ret = sceKernelSignalSema(D_0000E094, 1);
+        ret = sceKernelSignalSema(D_0000D354, 1);
         if (ret < 0) {
             Kprintf("lfatfs.c:%s:sceKernelSignalSema failed 0x%08x\n", "UnlockSema", ret);
             Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
@@ -2025,7 +2025,7 @@ s32 UFatOpen(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
     s32 args[4];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatOpen", ret);
         return 0x80010005;
@@ -2036,7 +2036,7 @@ s32 UFatOpen(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
     args[3] = mode;
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002D98, args);
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2087,7 +2087,7 @@ s32 UFatOpen(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
 s32 UFatClose(SceIoIob *iob) {
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatClose", ret);
         return 0x80010005;
@@ -2095,7 +2095,7 @@ s32 UFatClose(SceIoIob *iob) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002DC4, iob);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2139,7 +2139,7 @@ s32 UFatRead(SceIoIob *iob, void *data, SceSize size) {
     s32 args[3];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatRead", ret);
         return 0x80010005;
@@ -2149,7 +2149,7 @@ s32 UFatRead(SceIoIob *iob, void *data, SceSize size) {
     args[2] = (s32)size;
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002DE0, args);
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2224,7 +2224,7 @@ s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
     s32 args[3];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatWrite", ret);
         return 0x80010005;
@@ -2235,7 +2235,7 @@ s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002E0C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2250,7 +2250,7 @@ s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
         Kprintf(D_0000D13C, "UFatWrite", ret);
         return ret;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatWrite", ret);
         return 0x80010005;
@@ -2261,7 +2261,7 @@ s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002E0C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2380,13 +2380,13 @@ SceOff UFatLseek(SceIoIob *iob, SceOff offset, s32 whence) {
     if ((offset >> 31) > 0) {
         return 0x80010016;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatLseek", ret);
         return 0x80010005;
     }
     ret = ufat_lseek(iob, (s32)offset, whence);
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2500,7 +2500,7 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
     s32 args[6];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatIoctl2", ret);
         return 0x80010005;
@@ -2514,7 +2514,7 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00003B3C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2528,7 +2528,7 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
         Kprintf(g_lfatfsEaccessFmt, "UFatIoctl2");
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatIoctl2", ret);
         return 0x80010005;
@@ -2542,7 +2542,7 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00003B3C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2656,7 +2656,7 @@ s32 UFatRemove(SceIoIob *iob, char *name) {
     s32 args[2];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatRemove", ret);
         return 0x80010005;
@@ -2666,7 +2666,7 @@ s32 UFatRemove(SceIoIob *iob, char *name) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00003B70, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2679,7 +2679,7 @@ s32 UFatRemove(SceIoIob *iob, char *name) {
     if (iob->i_unit == 0 && func_00009514(iob) != 0) {
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatRemove", ret);
         return 0x80010005;
@@ -2689,7 +2689,7 @@ s32 UFatRemove(SceIoIob *iob, char *name) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00003B70, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2790,7 +2790,7 @@ s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
     s32 args[3];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatMkdir", ret);
         return 0x80010005;
@@ -2801,7 +2801,7 @@ s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002E88, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2814,7 +2814,7 @@ s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
     if (iob->i_unit == 0 && func_00009514(iob) != 0) {
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatMkdir", ret);
         return 0x80010005;
@@ -2825,7 +2825,7 @@ s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002E88, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2932,7 +2932,7 @@ s32 UFatRmdir(SceIoIob *iob, char *name) {
     s32 args[2];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatRmdir", ret);
         return 0x80010005;
@@ -2942,7 +2942,7 @@ s32 UFatRmdir(SceIoIob *iob, char *name) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002EB0, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -2955,7 +2955,7 @@ s32 UFatRmdir(SceIoIob *iob, char *name) {
     if (iob->i_unit == 0 && func_00009514(iob) != 0) {
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatRmdir", ret);
         return 0x80010005;
@@ -2965,7 +2965,7 @@ s32 UFatRmdir(SceIoIob *iob, char *name) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002EB0, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3075,7 +3075,7 @@ s32 UFatDopen(SceIoIob *iob, char *dirname) {
     s32 args[2];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatDopen", ret);
         return 0x80010005;
@@ -3085,7 +3085,7 @@ s32 UFatDopen(SceIoIob *iob, char *dirname) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002ED0, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3294,7 +3294,7 @@ s32 UFatDclose(UFatIob *arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_s0 = D_0000E094;
+    temp_s0 = D_0000D354;
     sceKernelPowerLock(0);
     temp_v0 = sceKernelWaitSema(temp_s0, 1, NULL);
     if (temp_v0 != 0) {
@@ -3306,7 +3306,7 @@ s32 UFatDclose(UFatIob *arg0) {
         func_00009150();
         node_detach(arg0->priv);
         func_00009150();
-        sceKernelSignalSema(D_0000E094, 1);
+        sceKernelSignalSema(D_0000D354, 1);
         sceKernelPowerUnlock(0);
         var_v0 = 0;
     }
@@ -3390,7 +3390,7 @@ s32 UFatDread(SceIoIob *iob, SceIoDirent *dir) {
     s32 args[2];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatDread", ret);
         return 0x80010005;
@@ -3399,7 +3399,7 @@ s32 UFatDread(SceIoIob *iob, SceIoDirent *dir) {
     args[1] = (s32)dir;
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002EF0, args);
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3490,7 +3490,7 @@ s32 UFatGetstat(SceIoIob *iob, char *file, SceIoStat *stat) {
     s32 args[3];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatGetstat", ret);
         return 0x80010005;
@@ -3500,7 +3500,7 @@ s32 UFatGetstat(SceIoIob *iob, char *file, SceIoStat *stat) {
     args[2] = (s32)stat;
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002F10, args);
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3723,7 +3723,7 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
     s32 args[4];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatChstat", ret);
         return 0x80010005;
@@ -3735,7 +3735,7 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002F38, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3748,7 +3748,7 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
     if (iob->i_unit == 0 && func_00009514(iob) != 0) {
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatChstat", ret);
         return 0x80010005;
@@ -3760,7 +3760,7 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
     func_00009150();
     ret = sceKernelExtendKernelStack(0x1000, func_00002F38, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3958,7 +3958,7 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
     s32 args[6];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatMount", ret);
         return 0x80010005;
@@ -3971,7 +3971,7 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
     args[5] = (s32)len;
     ret = sceKernelExtendKernelStack(0x1000, func_00003C6C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -3985,7 +3985,7 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
         Kprintf(g_lfatfsEaccessFmt, "UFatMount");
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatMount", ret);
         return 0x80010005;
@@ -3998,7 +3998,7 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
     args[5] = (s32)len;
     ret = sceKernelExtendKernelStack(0x1000, func_00003C6C, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -4039,7 +4039,7 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
     s32 args[6];
     s32 ret;
 
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatUmount", ret);
         return 0x80010005;
@@ -4048,7 +4048,7 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
     args[1] = (s32)blockDev;
     ret = sceKernelExtendKernelStack(0x1000, func_00003CA0, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -4061,7 +4061,7 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
     if (func_00009514(iob) != 0) {
         return 0x8001000D;
     }
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatUmount", ret);
         return 0x80010005;
@@ -4070,7 +4070,7 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
     args[1] = (s32)blockDev;
     ret = sceKernelExtendKernelStack(0x1000, func_00003CA0, args);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
 #endif
@@ -4123,7 +4123,7 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
 INCLUDE_ASM("nonmatchings/lfatfs", UFatUmount);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002DAC(SceIoIob *iob, const char *devname, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
     s32 ret;
 
@@ -4133,7 +4133,7 @@ s32 func_00002DAC(SceIoIob *iob, const char *devname, u32 cmd, void *indata, s32
         return 0x8001000D;
     }
 #endif
-    ret = wait_sema(D_0000E094);
+    ret = wait_sema(D_0000D354);
     if (ret != 0) {
         Kprintf(D_0000CF9C, "UFatDevctl", ret);
         return 0x80010005;
@@ -4141,10 +4141,12 @@ s32 func_00002DAC(SceIoIob *iob, const char *devname, u32 cmd, void *indata, s32
     func_00009150();
     ret = func_000035AC(iob, devname, cmd, indata, inlen, outdata, outlen);
     func_00009150();
-    signal_sema(D_0000E094);
+    signal_sema(D_0000D354);
     return ret;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002DAC);
 #endif
 
@@ -4654,7 +4656,7 @@ s32 func_000035AC(SceIoIob *iob, s32 arg1, s32 cmd) {
         n = 0;
         Kprintf(D_0000CBD4, D_0000CBC8);
         func_00008E38();
-        sceKernelCancelSema(D_0000E094, 1, &n);
+        sceKernelCancelSema(D_0000D354, 1, &n);
         Kprintf(D_0000CBE4, D_0000CBC8, n);
         if (n > 0)
             sceKernelPowerUnlock(0);
