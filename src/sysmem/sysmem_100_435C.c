@@ -495,7 +495,7 @@ s32 sceKernelLookupUIDFunction(SceSysmemUidCB *uid, s32 id, SceSysmemUidFunc *fu
 #define MAKE_UID(cb, count) (((u32)(cb) << 5) | (((count) & 0x3F) << 1) | 1)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
     s32 oldIntr = suspendIntr();
 
@@ -528,11 +528,7 @@ void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot,
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", InitUidRoot);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
     parent->meta->next.numChild++;
     uidType->meta = metaUidType;
@@ -560,10 +556,6 @@ s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *u
     metaUidType->funcTable = metaFuncTable;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", _sceKernelCreateUIDtypeInherit_sub);
 #endif
 
 #if FW_VERSION < 150
@@ -1502,7 +1494,36 @@ s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysEventDispatch);
+s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler) {
+    SceSysEventHandler *cur;
+    s32 oldGp;
+    s32 oldIntr;
+    s32 ret;
+
+    oldGp = sysEventGetGp();
+    oldIntr = suspendIntr();
+    ret = 0;
+    for (cur = g_sysEventHandlers; cur != NULL; cur = cur->next) {
+        if ((cur->typeMask & typeMask) != 0) {
+            cur->busy = 1;
+            resumeIntr(oldIntr);
+            sysEventSetGp(cur->gp);
+            ret = cur->handler(id, name, param, result);
+            oldIntr = suspendIntr();
+            cur->busy = 0;
+            if (ret < 0 && breakNonzero != 0) {
+                if (breakHandler != NULL) {
+                    *breakHandler = cur;
+                }
+                break;
+            }
+            ret = 0;
+        }
+    }
+    resumeIntr(oldIntr);
+    sysEventSetGp(oldGp);
+    return ret;
+}
 
 SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
     return g_sysEventHandlers;
