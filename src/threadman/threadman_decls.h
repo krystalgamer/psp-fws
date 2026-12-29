@@ -795,7 +795,9 @@ typedef struct SceThreadmanInfo {
     s32 unk6E4; /* 0x6E4 */
     s32 unk6E8; /* 0x6E8: system timer interrupt number */
     s32 profilerMode; /* 0x6EC: 1 per-thread, 2 global (sceKernelRefer*Profiler) */
-    u8 unk6F0[THREADMAN_LOG_OFF - 0x6F0];
+#if FW_VERSION != 100
+    s32 unk6F0; /* 0x6F0: set by sceKernelSuspendAllUserThreads() */
+#endif
 #elif FW_VERSION < 330
     /* 1.50-3.20: same uid type block as 1.00 (Mutex added in 2.70) */
 #if FW_VERSION < 282
@@ -1014,6 +1016,9 @@ s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *
 void func_0000017C(SceThreadQueue *queue, s32 waitType);
 void func_000001B4(SceThread *thread, SceSysmemUidCB *cb);
 void func_000001D0(SceThread *thread);
+void func_00000A74(void *ctx);
+void func_00000B88(void *ctx);
+void func_00000C98(void);
 s32 func_0000022C(s32);
 s32 func_00000268(SceThread *thread);
 void func_00000344(SceThread *thread, s32 isIntr, s32 intr);

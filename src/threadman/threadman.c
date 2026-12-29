@@ -3179,9 +3179,70 @@ s32 sceKernelSuspendAllUserThreads(void)
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceKernelSuspendAllUserThreads(void)
+{
+    SceSysmemUidCB *type;
+    SceSysmemUidCB *cb;
+    SceThread *thread;
+    SceThread *queue;
+    s32 intr;
+    s32 ok;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    type = g_threadmanInfo.uidThreadType;
+    for (cb = type->PARENT0; cb != type; cb = cb->PARENT0) {
+        thread = UID_CB_TO_DATA(cb, type, SceThread);
+        if ((s32)thread->attr >= 0)
+            continue;
+        ok = thread != g_threadmanInfo.currentThread;
+        if (!ok) {
+            /* thsleep.c was its own object: its assert strings are not merged with this unit's */
+            static const char file[] = "thsleep.c";
+            static const char fmt[] = "Assertion failed at %s:%s:%04d\n";
+            Kprintf(fmt, file, "sceKernelSuspendAllUserThreads", 0x19C);
+            sceKernelAssert(ok, 0);
+        }
+        switch (thread->status) {
+        case 1:
+            break;
+        case 2:
+            func_0000F0E4(thread, thread->currentPriority);
+            queue = (SceThread *)&g_threadmanInfo.suspendedThreads;
+            thread->status = 8;
+            thread->prev = queue->prev;
+            thread->next = queue;
+            queue->prev = thread;
+            thread->prev->next = thread;
+            break;
+        case 4:
+            thread->status = 0xC;
+            break;
+        case 8:
+        case 0x10:
+        case 0x20:
+            break;
+        }
+    }
+    g_threadmanInfo.unk6F0 = 1;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendAllUserThreads);
 #endif
+
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitThreadEnd);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitThreadEndCB);
@@ -12046,7 +12107,30 @@ SceThreadContext *func_0000F570(SceThreadContext *ctx) {
     return thread->context;
 }
 
-INCLUDE_ASM("nonmatchings/threadman", func_0000F880);
+void func_0000F880(SceThread *thread) {
+    u32 mode;
+
+    if (g_threadmanInfo.vfpuContext == thread->vfpuContext) {
+        return;
+    }
+    mode = thread->attr >> 31;
+    if (g_threadmanInfo.vfpuKernelMode != mode) {
+        func_00000C98();
+        if (mode != 0) {
+            *(volatile u32 *)0xBC000044 &= ~0x20;
+        } else {
+            *(volatile u32 *)0xBC000044 |= 0x20;
+        }
+        __asm__ __volatile__("sync");
+        g_threadmanInfo.vfpuKernelMode = mode;
+    }
+    if (g_threadmanInfo.vfpuContext != NULL) {
+        func_00000A74(g_threadmanInfo.vfpuContext);
+    }
+    g_threadmanInfo.vfpuContext = thread->vfpuContext;
+    func_00000B88(g_threadmanInfo.vfpuContext);
+    g_threadmanInfo.vfpuSwitchCount++;
+}
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
