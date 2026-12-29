@@ -845,7 +845,6 @@ void func_00007C3C(UFatUnit *u, u8 *buf) {
     *dst = 0;
 }
 
-#if FW_VERSION == 100
 s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
     u8 seq = ent[0];
     s32 idx = seq & 0x3F;
@@ -882,9 +881,6 @@ s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
     }
     return chk;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006AB4);
-#endif
 
 s32 func_00007E50(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
     UFatUnit *unit;
@@ -2299,7 +2295,6 @@ out:
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A7F4);
 #endif
 
-#if FW_VERSION == 100
 s32 func_0000ABCC(SceIoIob *iob, const char *path){
     u8 ent[0x20];
     u32 tmp[2];
@@ -2385,9 +2380,6 @@ detach:
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ABCC);
-#endif
 
 #if FW_VERSION < 151
 s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
