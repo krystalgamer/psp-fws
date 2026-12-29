@@ -424,7 +424,39 @@ extern "C" void func_00006A74(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006ADC);
+#if FW_VERSION == 102
+extern "C" {
+extern const vec4 D_000080E0[2][3];
+extern const vec4 D_00008140[2][3];
+extern const char D_0000614C[];
+}
+#define OM_BASE_POS_TBL D_000080E0
+#define OM_LIST_POS_TBL D_00008140
+#elif FW_VERSION == 103
+extern "C" {
+extern const vec4 D_00008100[2][3];
+extern const vec4 D_00008160[2][3];
+extern const char D_0000614C[];
+}
+#define OM_BASE_POS_TBL D_00008100
+#define OM_LIST_POS_TBL D_00008160
+#endif
+
+extern "C" void func_00006ADC(s32 mode) {
+    if (mode != OM_TYPE && OM_BASE != 0) {
+        bool hd = paf::Framework::Instance()->unk90 != 0;
+        OM_TYPE = mode;
+        OM_BASE->SetAnim(0x1000001, 100.0f, 0.0f, 4, OM_BASE_POS_TBL[hd][mode]);
+        if (OM_LIST1 != 0) {
+            OM_LIST1->SetAnim(0x1000004, 100.0f, 0.0f, 4, OM_LIST_POS_TBL[hd][OM_TYPE]);
+        }
+        if (OM_LIST2 != 0) {
+            OM_LIST2->SetAnim(0x1000004, 100.0f, 0.0f, 4, OM_LIST_POS_TBL[hd][OM_TYPE]);
+        }
+    } else {
+        sce_paf_private_printf(D_0000614C);
+    }
+}
 
 // symbol: _ZN3vsh10OptionMenu10SetItemNumEi
 void vsh::OptionMenu::SetItemNum(int n) {
@@ -500,7 +532,46 @@ extern "C" void sceVshCommonGui_ADB52779(s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern const float D_00007E94[][4];
+extern const float D_00007F24[][4];
+extern const char D_0000614C[];
+}
+
+extern "C" void sceVshCommonGui_ADB52779(s32 mode) {
+    if (mode != OM_TYPE) {
+        if (OM_BASE != 0) {
+            s32 hd = paf::Framework::Instance()->unk90;
+            OM_TYPE = mode;
+            vec4 v;
+            v.x = D_00007E94[hd][mode];
+            v.y = 0.0f;
+            v.z = 0.0f;
+            v.w = 1.0f;
+            OM_BASE->SetAnim(0x1000001, 100.0f, 0.0f, 4, v);
+            if (OM_LIST1 != 0) {
+                v.x = D_00007F24[hd][OM_TYPE];
+                v.y = 0.0f;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                OM_LIST1->SetAnim(0x1000004, 100.0f, 0.0f, 4, v);
+            }
+            if (OM_LIST2 != 0) {
+                v.x = D_00007F24[hd][OM_TYPE];
+                v.y = 0.0f;
+                v.z = 0.0f;
+                v.w = 1.0f;
+                OM_LIST2->SetAnim(0x1000004, 100.0f, 0.0f, 4, v);
+            }
+        } else {
+            sce_paf_private_printf(D_0000614C);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
 #endif
 
