@@ -10060,7 +10060,7 @@ M2C_UNK *func_00008E58(void) {
     return &D_00019940;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008E28);
+INCLUDE_ASM("nonmatchings/umdman", func_0000B5A4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
