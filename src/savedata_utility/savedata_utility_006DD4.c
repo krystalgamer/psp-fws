@@ -962,7 +962,7 @@ Class_0001F908::~Class_0001F908() {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
 s32 func_00005D44(SdSaveParam *arg0) {
     s32 r;
 
@@ -979,7 +979,7 @@ s32 func_00005D44(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 250 && FW_VERSION < 271)
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005D44);
 #endif
 
@@ -1076,7 +1076,7 @@ extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006AC4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 282)
+#if FW_VERSION < 282
 void func_00006064(void *arg0, void *arg1) {
     if (arg1 != NULL) {
         ((SdSaveParam *)arg0)->unkA30 = ((SuSfoData *)arg1)->unk500;
@@ -1089,15 +1089,12 @@ void func_00006064(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006064);
-#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B64C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
 void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
     SdNewData *p = (SdNewData *)(x->newData);
     if (p != 0 && p->title != 0 && *p->title != 0) {
@@ -1113,7 +1110,7 @@ void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000608C);
 #endif
 
@@ -1433,7 +1430,7 @@ err:
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006C30);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006A98(void *arg0, u16 *dst, u16 *src, u32 size) {
     s32 n = size >> 1;
     s32 i = 0;
@@ -1449,7 +1446,7 @@ s32 func_00006A98(void *arg0, u16 *dst, u16 *src, u32 size) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006A98);
 #endif
 
@@ -1815,7 +1812,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F60);
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F74);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEC0, (void *) arg0);
@@ -1838,7 +1835,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BBB0);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007638);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE34);
 #endif
 
