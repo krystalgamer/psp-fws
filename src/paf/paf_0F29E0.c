@@ -2195,7 +2195,40 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F7408);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16DeleteItem_timerEi);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Node_FI_150 { Node_FI_150 *prev; Node_FI_150 *next; void *val; };
+struct Iter_FI_150 {
+    Node_FI_150 *p;
+    u32 pad[3];
+    Iter_FI_150(Node_FI_150 *x = 0) : p(x) {}
+};
+static inline vec4 mkv_FI_150(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a; v.y = b; v.z = c; v.w = d;
+    return v;
+}
+static inline void advance_FI_150(Iter_FI_150 &it, int n) {
+    for (; n > 0; n--) {
+        it.p = it.p->next;
+    }
+}
+void paf::PhXmList::SetInsertedItemPos(int idx, int slot) {
+    if (idx < 0 || unk330 < idx) {
+        return;
+    }
+    Iter_FI_150 it((Node_FI_150 *) items->next);
+    advance_FI_150(it, ItemIndex(idx));
+    float dy = (float) slot * unk340;
+    vec4 pos(0.0f, -dy, 0.0f, 1.0f);
+    vec4 cur = itemContainer->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    pos.y += dy - cur.y;
+    paf::PhXmItem *item = (paf::PhXmItem *) it.p->val;
+    item->SetPos_ontimer(pos, 0);
+    item->KillTimerCB(0x1000001);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList18SetInsertedItemPosEii);
+#endif
 #endif
 
 #if FW_VERSION >= 250
@@ -3018,7 +3051,29 @@ void func_000FA414(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::PhXmList::FocusIn(float dur) {
+    SetAnim(0x0100000A, dur, 0.0f, 4, mkv_FI_150(1.0f, 1.0f, 1.0f, 1.0f));
+    SetArrowAlpha(0.0f, dur, 0.0f);
+    ArrowMove(mkv_FI_150(10.0f, 0.0f, 0.0f, 1.0f), dur, 0.0f);
+    FocusLocal(dur);
+    SetOtherItemAlpha(1.0f, dur, 0.0f);
+    unk3A9 = 1;
+    if (unk330 > 0) {
+        Iter_FI_150 it;
+        it.p = (Node_FI_150 *) items->next;
+        Iter_FI_150 *ip = &it;
+        for (s32 n = focusIndex; n > 0; n--) {
+            ip->p = ip->p->next;
+        }
+        if (unk3A9 != 0) {
+            ((paf::PhXmItem *) (it.p->val))->BlinkStart(dur);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList7FocusInEf);
+#endif
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION >= 250

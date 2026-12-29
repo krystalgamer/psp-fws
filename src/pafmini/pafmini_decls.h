@@ -5017,6 +5017,9 @@ public:
     void ScrollDown(float, paf::PhEvent*);
     s32 SetKeyMask(int);
     void FocusIn(float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetInsertedItemPos(int, int);
+#endif
     int Redraw(int);
     int SetArrowAlpha(float, float, float);
     void ArrowMove(vec4 const&, float, float);

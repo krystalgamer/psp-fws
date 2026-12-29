@@ -4028,11 +4028,35 @@ struct ViewNodeHolder {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" void *func_0000DA40(void *);
+struct ViewCsLock_150 {
+    ViewCsLock_150() { D_00129380.Enter(); }
+    ~ViewCsLock_150() { D_00129380.Leave(); }
+};
+struct ViewTreeNode_150 {
+    u8 pad[0x10];
+    struct PafAnimTimer *val;
+};
+struct ViewTreeIt_150 {
+    ViewTreeNode_150 *n;
+    ViewTreeIt_150(ViewTreeNode_150 *p = 0) : n(p) {}
+    ViewTreeIt_150(const ViewTreeIt_150 &o) : n(o.n) {}
+    ~ViewTreeIt_150() {}
+    bool operator!=(const ViewTreeIt_150 &o) const { return n != o.n; }
+    static inline ViewTreeIt_150 begin(PafRbNode **r) { return ViewTreeIt_150((ViewTreeNode_150 *) func_0000D85C(r)); }
+} __attribute__((aligned(16)));
+#endif
+
 void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
+#if FW_VERSION >= 150
+        ViewCsLock_150 lk;
+#else
         PafDispatchLock lk;
+#endif
         s32 table;
         s32 node;
         if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
@@ -4049,6 +4073,13 @@ void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag
         if (d) {
             d[0x2C] = 0;
         }
+#if FW_VERSION >= 150
+        ViewTreeIt_150 it((ViewTreeNode_150 *) func_0000D85C((PafRbNode **) ((u8 *) v + 0x48)));
+        while (it != ViewTreeIt_150(0)) {
+            func_0000E9CC(it.n->val);
+            it.n = (ViewTreeNode_150 *) func_0000DA40(it.n);
+        }
+#endif
     }
     if (func) {
         ((void (*)(void *)) func)(arg);
@@ -4058,7 +4089,11 @@ void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag
 void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
+#if FW_VERSION >= 150
+        ViewCsLock_150 lk;
+#else
         PafDispatchLock lk;
+#endif
         s32 table;
         s32 node;
         if (PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
@@ -4075,6 +4110,13 @@ void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag)
         if (d) {
             d[0x2C] = 1;
         }
+#if FW_VERSION >= 150
+        ViewTreeIt_150 it((ViewTreeNode_150 *) func_0000D85C((PafRbNode **) ((u8 *) v + 0x48)));
+        while (it != ViewTreeIt_150(0)) {
+            func_0000EA20(it.n->val);
+            it.n = (ViewTreeNode_150 *) func_0000DA40(it.n);
+        }
+#endif
     }
 }
 #else

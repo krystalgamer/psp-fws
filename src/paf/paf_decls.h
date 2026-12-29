@@ -1302,6 +1302,9 @@ public:
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
     void FocusIn(float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetInsertedItemPos(int, int);
+#endif
     int Redraw(int);
     void DeleteItem(int, float);
     void InsertItem(int);
