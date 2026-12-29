@@ -4416,7 +4416,7 @@ public:
     ~PSJSContext();
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     int RegistGlobal(char const*, PSJSValueImpl*);
 #else
     void RegistGlobal(char const*, PSJSValueImpl*);
@@ -5130,6 +5130,10 @@ public:
 namespace paf {
 class Thread {
 public:
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    Thread(s32 priority, s32 stackSize, const char *name);
+    void Start();
+#endif
     virtual ~Thread();
     s32 unk4;
     void Join();
@@ -5238,7 +5242,7 @@ int PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int,
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 #else
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
