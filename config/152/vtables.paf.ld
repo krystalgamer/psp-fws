@@ -1143,3 +1143,5 @@ _ZN3paf6PhList15SetShadowRenderEPNS_9PhSRenderE = _ZN18PhListLayout_8D5B815SetSh
 func_0008FC50 = _ZN18PhListLayout_8D5B811PopBackColsEi;
 func_000E8E64 = _ZN14PafArr2D_E8E645ClearEv;
 func_000909C8 = _ZN14PafArr1D_909C88PushBackERKPv;
+func_000349F4 = _ZN12ResObj_3594C10GetSectionEt;
+func_00034C08 = func_00035744;

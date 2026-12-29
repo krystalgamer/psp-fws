@@ -942,3 +942,5 @@ _ZN13PhXmList_Ctor11SetItemTypeEii = _ZN3paf8PhXmList11SetItemTypeEii;
 func_0005AFB0 = _ZN14Class_00105508C2EPN3paf8PhWidgetE;
 func_0005B034 = _ZN14Class_00105508C1EPN3paf8PhWidgetE;
 _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE = _ZN15PhInfoList_Pool21SetPrivateSurfacePoolEPN3paf11SurfacePoolE;
+func_0003436C = _ZN12ResObj_3526810GetSectionEt;
+func_00034580 = func_00035060;
