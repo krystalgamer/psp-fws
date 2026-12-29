@@ -648,7 +648,7 @@ void sceMePowerSelectAvcClock(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00001070(void) {
     s32 ret;
 
@@ -666,7 +666,7 @@ s32 func_00001070(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001070);
 #endif
 
