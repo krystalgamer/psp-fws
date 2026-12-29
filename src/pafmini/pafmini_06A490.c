@@ -1049,7 +1049,96 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9770);
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9788);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char D_000D96C4[];
+struct H_00071C4C;
+struct H_00071CE0;
+extern "C" void func_00071C4C(H_00071C4C *);
+extern "C" void func_00071CE0(H_00071CE0 *);
+
+struct PhXmList_Appear {
+    u8 pad[0xBB0];
+    PhXmList_Appear(paf::PhWidget *w);
+};
+
+struct PhXmList_Surf {
+    void *p;
+    PhXmList_Surf() { func_0000A7CC((s32) this, 0); }
+};
+
+struct PhXmList_Alloc1 {
+    u8 pad[0x10];
+    PhXmList_Alloc1() {}
+};
+
+struct PhXmList_Alloc2 {
+    u8 pad[0x10];
+    PhXmList_Alloc2() {}
+};
+
+struct PhXmList_List1 {
+    u8 pad[0xC];
+    PhXmList_List1(const PhXmList_Alloc1 &a = PhXmList_Alloc1()) { ((void (*)(void *, const PhXmList_Alloc1 &)) func_00071C4C)(this, a); }
+};
+
+struct PhXmList_List2 {
+    u8 pad[0xC];
+    PhXmList_List2(const PhXmList_Alloc2 &a = PhXmList_Alloc2()) { ((void (*)(void *, const PhXmList_Alloc2 &)) func_00071CE0)(this, a); }
+};
+
+class PhXmList_Ctor : public paf::PhWidget {
+public:
+    s32 f330;
+    s32 f334;
+    s32 f338;
+    s32 f33C;
+    float f340;
+    s32 f344;
+    s32 f348;
+    float f34C;
+    float f350;
+    paf::PhWidget *f354;
+    s32 f358;
+    s32 f35C;
+    s32 f360;
+    u8 pad364[0xC];
+    vec4 f370;
+    vec4 f380;
+    PhXmList_Surf f390;
+    PhXmList_Surf f394;
+    PhXmList_Surf f398;
+    PhXmList_Surf f39C;
+    PhXmList_List1 f3A0;
+    PhXmList_List2 f3AC;
+    u8 f3B8;
+    u8 f3B9;
+    u8 pad3BA[2];
+    s32 f3BC;
+    float f3C0;
+
+    PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+    virtual ~PhXmList_Ctor();
+    s32 SetItemType(int, int);
+};
+
+PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new PhXmList_Appear(this)),
+      f330(0), f334(0), f338(0), f33C(0),
+      f340(63.0f), f344(2), f348(2), f34C(20.0f), f350(15.0f),
+      f358(-2), f35C(0), f360(9),
+      f370(0.76f, 0.94f, 1.0f, 1.0f),
+      f380(1.0f, 1.0f, 1.0f, 1.0f),
+      f390(), f394(), f398(), f39C(),
+      f3A0(), f3AC(),
+      f3B8(0), f3B9(0), f3BC(0), f3C0(0.0f) {
+    f354 = new paf::PhWidget(this, 0);
+    func_00002464((s32) f354 + 4, (s32) D_000D96C4);
+    *((u8 *) this + 0x1FD) = 0;
+    UpdateCameras();
+    SetItemType(0, 0xFFFF);
+    *(u32 *) ((u8 *) this + 0x14) |= 0x590;
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BF14);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C0CC);
@@ -1129,7 +1218,43 @@ s32 paf::PhXmList::SetItemNum(int arg1) {
     return var_v0;
 }
 
+#if FW_VERSION < 201
+struct H_00071D74;
+extern "C" void func_00071D74(H_00071D74 *, s32 *);
+extern "C" void func_0008BCBC(paf::PhXmItem *, s32, paf::PhXmList *);
+extern const char D_000D9744[];
+
+typedef void (*XmCB_6C834)(paf::PhWidget *, paf::PhEvent *, void *);
+
+struct PhXmList_VisNum : paf::PhXmList {
+    s32 SetVisNum(int above, int below);
+};
+
+s32 PhXmList_VisNum::SetVisNum(int above, int below) {
+    focusIndex = above;
+    unk344 = above;
+    unk348 = below;
+    itemCount = above + below + 1;
+    PafList<paf::PhXmItem *> *lst = (PafList<paf::PhXmItem *> *) &items;
+    for (s32 i = lst->count; i < itemCount; i++) {
+        paf::PhXmItem *item = new paf::PhXmItem(itemContainer, 0);
+        func_00071D74((H_00071D74 *) lst, (s32 *) &item);
+    }
+    PafListIter<paf::PhXmItem *> it(items->next);
+    for (s32 i = 0; i < itemCount; i++, it++) {
+        char buf[0x40];
+        sce_paf_private_sprintf(buf, D_000D9744, i);
+        func_00002464((s32) *it + 4, (s32) buf);
+        (*it)->SetCallBack(0x2000C, (XmCB_6C834) &func_0008BCBC, this);
+        ((s32 (*)(void *, s32, const vec4 &))(*(void ***) *it)[0x74 / 4])(*it, 0x38, *(vec4 *) ((u8 *) this + 0x380));
+        ((s32 (*)(void *, s32, s32))(*(void ***) *it)[0x6C / 4])(*it, 0x39, *(s32 *) ((u8 *) this + 0x360));
+    }
+    func_0006FB54(this, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C834);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11SetItemTypeEii);
 

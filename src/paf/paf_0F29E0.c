@@ -469,7 +469,20 @@ static inline s32 xm_vB8(void *w, s32 a, s32 b) {
 }
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define XMBAR_F_1_L D_0012F9E0
+#define XMBAR_F_200_L D_0012F9E4
+#define XMBAR_F_1_R D_0012F9E8
+#define XMBAR_F_200_R D_0012F9EC
+#define XMBAR_F_1_RD D_0012F9F0
+#else
+#define XMBAR_F_1_L 1.0f
+#define XMBAR_F_200_L 200.0f
+#define XMBAR_F_1_R 1.0f
+#define XMBAR_F_200_R 200.0f
+#define XMBAR_F_1_RD 1.0f
+#endif
 void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     s32 oldIdx = *(s32 *) ((u8 *) this + 0x338);
     if (oldIdx <= 0) {
@@ -480,7 +493,7 @@ void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     pos.x = 0.0f - (float) (oldIdx - 1) * *(float *) ((u8 *) this + 0x33C);
     pos.y = 0.0f;
     pos.z = 0.0f;
-    pos.w = D_0012F9E0;
+    pos.w = XMBAR_F_1_L;
     xm_vC4(*(void **) ((u8 *) this + 0x330), 0x1000001, t, 0.0f, 4, pos);
     pos.x = -pos.x;
     pos.y = 0.0f;
@@ -489,7 +502,7 @@ void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     xm_vC4((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)], 0x1000001, t, 0.0f, 4, pos);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->FocusOut(t);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->HideItems(t, 0.0f);
-    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->BlinkEnd(D_0012F9E4);
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->BlinkEnd(XMBAR_F_200_L);
     *(s32 *) ((u8 *) this + 0x338) -= 1;
     xm_vB8((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)], 0, 0);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->FocusIn(t);
@@ -521,7 +534,7 @@ void paf::PhXmBar::ScrollRight(float t, paf::PhEvent *ev) {
     pos.x = 0.0f - (float) (oldIdx + 1) * *(float *) ((u8 *) this + 0x33C);
     pos.y = 0.0f;
     pos.z = 0.0f;
-    pos.w = D_0012F9E8;
+    pos.w = XMBAR_F_1_R;
     xm_vC4(*(void **) ((u8 *) this + 0x330), 0x1000001, t, 0.0f, 4, pos);
     pos.x = -pos.x;
     pos.y = 0.0f;
@@ -530,7 +543,7 @@ void paf::PhXmBar::ScrollRight(float t, paf::PhEvent *ev) {
     xm_vC4((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)], 0x1000001, t, 0.0f, 4, pos);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->FocusOut(t);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->HideItems(t, 0.0f);
-    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->BlinkEnd(D_0012F9EC);
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->BlinkEnd(XMBAR_F_200_R);
     *(s32 *) ((u8 *) this + 0x338) += 1;
     xm_vB8((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)], 0, 0);
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->FocusIn(t);
@@ -561,7 +574,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEven
 extern const float D_0012F9F0;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhXmBar::Redraw(int idx, int itemIdx) {
     s32 all = 0;
     if (idx == -1) {
@@ -577,7 +590,7 @@ void paf::PhXmBar::Redraw(int idx, int itemIdx) {
     pos.x = 0.0f - (float) idx * *(float *) ((u8 *) this + 0x33C);
     pos.y = 0.0f;
     pos.z = 0.0f;
-    pos.w = D_0012F9F0;
+    pos.w = XMBAR_F_1_RD;
     bar->SetPos_ontimer(pos, 0);
     bar->KillTimerCB(0x1000001);
     pos.y = 0.0f;
@@ -1969,7 +1982,95 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B828);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B840);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const char D_0019B77C[];
+struct LH_FC06C;
+extern "C" void func_000FC06C(LH_FC06C *);
+void func_000FC100(LH_FC06C *);
+
+struct PhXmList_Appear {
+    u8 pad[0xBB0];
+    PhXmList_Appear(paf::PhWidget *w);
+};
+
+struct PhXmList_Surf {
+    void *p;
+    PhXmList_Surf() { func_0000C344((s32) this, 0); }
+};
+
+struct PhXmList_Alloc1 {
+    u8 pad[0x10];
+    PhXmList_Alloc1() {}
+};
+
+struct PhXmList_Alloc2 {
+    u8 pad[0x10];
+    PhXmList_Alloc2() {}
+};
+
+struct PhXmList_List1 {
+    u8 pad[0xC];
+    PhXmList_List1(const PhXmList_Alloc1 &a = PhXmList_Alloc1()) { ((void (*)(void *, const PhXmList_Alloc1 &)) func_000FC06C)(this, a); }
+};
+
+struct PhXmList_List2 {
+    u8 pad[0xC];
+    PhXmList_List2(const PhXmList_Alloc2 &a = PhXmList_Alloc2()) { ((void (*)(void *, const PhXmList_Alloc2 &)) func_000FC100)(this, a); }
+};
+
+class PhXmList_Ctor : public paf::PhWidget {
+public:
+    s32 f330;
+    s32 f334;
+    s32 f338;
+    s32 f33C;
+    float f340;
+    s32 f344;
+    s32 f348;
+    float f34C;
+    float f350;
+    paf::PhWidget *f354;
+    s32 f358;
+    s32 f35C;
+    s32 f360;
+    u8 pad364[0xC];
+    vec4 f370;
+    vec4 f380;
+    PhXmList_Surf f390;
+    PhXmList_Surf f394;
+    PhXmList_Surf f398;
+    PhXmList_Surf f39C;
+    PhXmList_List1 f3A0;
+    PhXmList_List2 f3AC;
+    u8 f3B8;
+    u8 f3B9;
+    u8 pad3BA[2];
+    s32 f3BC;
+    float f3C0;
+
+    PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+    virtual ~PhXmList_Ctor();
+    s32 SetItemType(int, int);
+};
+
+PhXmList_Ctor::PhXmList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear ? appear : (paf::PhAppear *) new PhXmList_Appear(this)),
+      f330(0), f334(0), f338(0), f33C(0),
+      f340(63.0f), f344(2), f348(2), f34C(20.0f), f350(15.0f),
+      f358(-2), f35C(0), f360(9),
+      f370(0.76f, 0.94f, 1.0f, 1.0f),
+      f380(1.0f, 1.0f, 1.0f, 1.0f),
+      f390(), f394(), f398(), f39C(),
+      f3A0(), f3AC(),
+      f3B8(0), f3B9(0), f3BC(0), f3C0(0.0f) {
+    f354 = new paf::PhWidget(this, 0);
+    func_0000202C((s32) f354 + 4, (s32) D_0019B77C);
+    *((u8 *) this + 0x1FD) = 0;
+    UpdateCameras();
+    SetItemType(0, 0xFFFF);
+    *(u32 *) ((u8 *) this + 0x14) |= 0x590;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6334);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F64EC);
@@ -2048,7 +2149,40 @@ s32 paf::PhXmList::SetItemNum(int arg1) {
     return var_v0;
 }
 
+#if FW_VERSION < 200
+extern "C" void func_000FC194(void *, void *);
+extern "C" void func_000A27FC(paf::PhXmItem *, s32, paf::PhXmList *);
+extern const char D_0019B7FC[];
+
+struct PhXmList_VisNum : paf::PhXmList {
+    s32 SetVisNum(int above, int below);
+};
+
+s32 PhXmList_VisNum::SetVisNum(int above, int below) {
+    focusIndex = above;
+    unk344 = above;
+    unk348 = below;
+    itemCount = above + below + 1;
+    PafList<paf::PhXmItem *> *lst = (PafList<paf::PhXmItem *> *) &items;
+    for (s32 i = lst->count; i < itemCount; i++) {
+        paf::PhXmItem *item = new paf::PhXmItem(itemContainer, 0);
+        func_000FC194(lst, &item);
+    }
+    PafListIter<paf::PhXmItem *> it(items->next);
+    for (s32 i = 0; i < itemCount; i++, it++) {
+        char buf[0x40];
+        sce_paf_private_sprintf(buf, D_0019B7FC, i);
+        func_0000202C((s32) *it + 4, (s32) buf);
+        (*it)->SetCallBack(0x2000C, (XmCB_SetListNum) &func_000A27FC, this);
+        ((s32 (*)(void *, s32, const vec4 &))(*(void ***) *it)[0x74 / 4])(*it, 0x38, *(vec4 *) ((u8 *) this + 0x380));
+        ((s32 (*)(void *, s32, s32))(*(void ***) *it)[0x6C / 4])(*it, 0x39, *(s32 *) ((u8 *) this + 0x360));
+    }
+    func_000F9F74(this, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6C54);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11SetItemTypeEii);
 
