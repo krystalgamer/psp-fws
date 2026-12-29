@@ -1201,12 +1201,12 @@ s32 func_0009363C(struct Unk_func_0009363C_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-struct Q_00093668 { char pad[0xD8C]; int (*fn)(Q_00093668 *, int, int, int, int, int, int, int, int); };
+struct Q_00093668 { char pad[0xD8C + (FW_VERSION >= 150 ? 8 : 0)]; int (*fn)(Q_00093668 *, int, int, int, int, int, int, int, int); };
 extern "C" int func_00093668(char *o, int a, int b, int c, int d, int e, int g, int h, int i);
 #endif
 
-#if FW_VERSION == 100
-extern "C" int func_00093668(char *o, int a, int b, int c, int d, int e, int g, int h, int i) { Q_00093668 *q = **(Q_00093668 ***)(o + 0x78); q->fn(q, a, b, c, d, e, g, h, i); return 0; }
+#if FW_VERSION < 200
+extern "C" int func_00093668(char *o, int a, int b, int c, int d, int e, int g, int h, int i) { Q_00093668 *q = **(Q_00093668 ***)(o + 0x78 + PAF_P4_150); q->fn(q, a, b, c, d, e, g, h, i); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093668);
 #endif
@@ -1862,10 +1862,10 @@ s32 func_00095E08(void **arg0) {
 }
 
 #if FW_VERSION < 201
-struct V_00095E30 { char pad[0xD9C]; int (*fn)(V_00095E30 *, int, int, int, int); };
+struct V_00095E30 { char pad[0xD9C + (FW_VERSION >= 150 ? 8 : 0)]; int (*fn)(V_00095E30 *, int, int, int, int); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_00095E30(V_00095E30 **o, int a, int b, int c, int d, int e) { V_00095E30 *q = *o; q->fn(q, a, b, d, e); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E30);
@@ -2484,9 +2484,68 @@ s32 func_0009671C(struct PafJpegDecObj *arg0) {
     return 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct AtokState_150 {
+    u16 f0, f2, f4, f6, f8;
+    s16 len1;
+    u8 *ptrC;
+    u8 pad10[8];
+    s16 len2;
+    u16 pad1A;
+    u8 *ptr1C;
+    u32 pad20;
+    u8 *ptr24;
+    u16 f28;
+    u16 pad2A;
+    u32 f2C;
+    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+};
+struct AtokEngine_150 {
+    u8 pad0[0xDBC];
+    AtokState_150 *st;
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+    s32 GetCursor(s32 *o1, s32 *o2);
+};
+
+s32 AtokEngine_150::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
+    if (out != 0) {
+        AtokState_150 *st = this->st;
+        s32 n = outSize - 1;
+        if (n > st->len2) n = st->len2;
+        sce_paf_private_memcpy(out, st->ptr1C, n);
+        out[n] = 0;
+        if (n < this->st->len2) {
+            func_00093A74((u8 *) out);
+        }
+    }
+    AtokState_150 *st = this->st;
+    s32 len = st->f32;
+    s32 pos = st->f30;
+    if (len > 0) {
+        len = func_000939B8((u8 *) (st->ptr1C + pos), len);
+    }
+    if (pos > 0) {
+        pos = func_000939B8((u8 *) this->st->ptr1C, pos);
+    }
+    if (outPos != 0) *outPos = pos;
+    if (outLen != 0) *outLen = len;
+    return 0;
+}
+struct I_EB8_150 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_96834 { char pad[0xDBC]; I_EB8_150 *p; };
+extern "C" s32 func_00096834(O_96834 *t, char *dst, s32 max) {
+    I_EB8_150 *i = t->p;
+    s32 n = __builtin_allegrex_min(max - 1, i->len);
+    sce_paf_private_memcpy(dst, i->buf, n);
+    dst[n] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009674C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096834);
+#endif
 
 s32 func_00096888(void) {
     return 0;
@@ -2584,9 +2643,94 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096C04);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 AtokEngine_150::GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34) {
+    AtokState_150 *st = this->st;
+    if (out36 != 0) {
+        if (st->f3A == 7) {
+            *out36 = st->f36;
+        } else {
+            *out36 = 0;
+        }
+    }
+    if (out34 != 0) {
+        if (st->f3A == 7) {
+            *out34 = st->f34;
+        } else {
+            *out34 = 0;
+        }
+    }
+    s32 len1 = st->len1;
+    if (outLen1 != 0) {
+        if (len1 != 0) {
+            *outLen1 = func_000939B8(st->ptrC, len1);
+        } else {
+            *outLen1 = 0;
+        }
+    }
+    if (outBuf1 != 0) {
+        if (buf1Size < len1) {
+            len1 = buf1Size - 1;
+            if (outLen1 != 0) {
+                if (len1 != 0) {
+                    *outLen1 = func_000939B8(st->ptrC, len1);
+                } else {
+                    *outLen1 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf1, (char *) st->ptrC, len1);
+        outBuf1[len1] = 0;
+    }
+    s32 len2 = st->len2;
+    if (outLen2 != 0) {
+        if (len2 != 0) {
+            *outLen2 = func_000939B8(st->ptr1C, len2);
+        } else {
+            *outLen2 = 0;
+        }
+    }
+    if (outBuf2 != 0) {
+        if (buf2Size < len2) {
+            len2 = buf2Size - 1;
+            if (outLen2 != 0) {
+                if (len2 != 0) {
+                    *outLen2 = func_000939B8(st->ptr1C, len2);
+                } else {
+                    *outLen2 = 0;
+                }
+            }
+        }
+        sce_paf_private_strncpy(outBuf2, (char *) st->ptr1C, len2);
+        outBuf2[len2] = 0;
+    }
+    if (out34 != 0 && out36 != 0) {
+        if (*out34 < 2) {
+            *out36 = 0;
+        }
+    }
+    return 0;
+}
+
+s32 AtokEngine_150::GetCursor(s32 *o1, s32 *o2) {
+    AtokState_150 *p = this->st;
+    s32 x = p->f32;
+    s32 y = p->f30;
+    if (x > 0) {
+        x = func_000939B8(p->ptr1C + y, x);
+    }
+    if (y > 0) {
+        y = func_000939B8(p->ptr1C, y);
+    }
+    if (o1) *o1 = y;
+    if (o2) *o2 = x;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096C4C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096E18);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB1EC);
 #endif
@@ -2627,7 +2771,9 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009716C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+#if FW_VERSION < 150 || FW_VERSION >= 200
 struct O_96834 { char pad[0xDB4]; I_96834 *p; };
+#endif
 
 struct DicEntry_AEBE0 {
     u8 pad[0x1F];

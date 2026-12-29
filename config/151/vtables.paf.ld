@@ -861,3 +861,7 @@ func_000F54B0 = _ZN3paf8PhXmItem11SetSubLabelEbff;
 func_000F55E0 = _ZN3paf8PhXmItem8CloseOffEff;
 func_000FB000 = _ZN3paf8PhXmList13SetItemsColorERK4vec4ff;
 _ZTVN3paf8PhXmItemE = D_0019B6A0 - 8;
+func_0010FC34 = _ZN11Self_10FC347OnTimerEiiP12State_10FC34;
+func_00124DD0 = _ZN14AtokEngine_15010GetCompStrEPciPiS1_;
+func_001252D0 = _ZN14AtokEngine_15010GetConvStrEiPcPiiS0_S1_S1_S1_;
+func_0012549C = _ZN14AtokEngine_1509GetCursorEPiS0_;

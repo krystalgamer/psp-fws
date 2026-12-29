@@ -3709,7 +3709,7 @@ void Obj_10FB50::Method(int which) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FB50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct W_10FC34 {
     u8 pad[0x280];
     s32 f280;
@@ -3734,39 +3734,50 @@ struct State_10FC34 {
     float f7BC;
 };
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern const float D_0019C594;
+#define PAF_F1_ONT(sym, lit) (sym)
+#else
+#define PAF_F1_ONT(sym, lit) (lit)
+#endif
 void Self_10FC34::OnTimer(s32, s32, State_10FC34 *st) {
     W_10FC34 *w = this->w1E8;
     s32 n1 = w->f280;
     s32 n2 = w->f284;
     if (st->f7B8 != 0.0f) {
         ((void (*)(W_10FC34 *, s32, float))func_0010FA98)(w, 4, st->f7B0);
-        st->f7B0 += 1.0f;
+        st->f7B0 += PAF_F1_ONT(D_0019C594, 1.0f);
     }
     if (st->f7BC != 0.0f) {
         ((void (*)(W_10FC34 *, s32, float))func_0010FA98)(this->w1E8, 5, st->f7B4);
-        st->f7B4 += 1.0f;
+        st->f7B4 += PAF_F1_ONT(D_0019C594, 1.0f);
     }
     if (n1 != 0 && n2 != 0) {
         if (st->f7B0 == 0.0f && st->f7B8 > 0.0f) {
-            st->f7B8 -= 1.0f;
+            st->f7B8 -= PAF_F1_ONT(D_0019C594, 1.0f);
         }
         if (st->f7B4 == 0.0f && st->f7BC > 0.0f) {
-            st->f7BC -= 1.0f;
+            st->f7BC -= PAF_F1_ONT(D_0019C594, 1.0f);
         }
-        if (st->f7A0 + 1.0f < st->f7B0 && st->f7A4 + 1.0f < st->f7B4) {
+        if (st->f7A0 + PAF_F1_ONT(D_0019C594, 1.0f) < st->f7B0 && st->f7A4 + PAF_F1_ONT(D_0019C594, 1.0f) < st->f7B4) {
             float m = (st->f7A8 > st->f7AC) ? st->f7A8 : st->f7AC;
             st->f7B0 = -m;
             st->f7B4 = -m;
-        } else if (st->f7A0 + 1.0f < st->f7B0 && st->f7B4 == 0.0f && st->f7BC == 0.0f) {
+        } else if (st->f7A0 + PAF_F1_ONT(D_0019C594, 1.0f) < st->f7B0 && st->f7B4 == 0.0f && st->f7BC == 0.0f) {
             st->f7B0 = -st->f7A8;
-        } else if (st->f7A4 + 1.0f < st->f7B4 && st->f7B0 == 0.0f && st->f7B8 == 0.0f) {
+        } else if (st->f7A4 + PAF_F1_ONT(D_0019C594, 1.0f) < st->f7B4 && st->f7B0 == 0.0f && st->f7B8 == 0.0f) {
             st->f7B4 = -st->f7AC;
         }
     }
     if (st->f7A8 == 0.0f && st->f7AC == 0.0f) {
+#if FW_VERSION >= 150
+        this->KillTimerCB(0x0100001D);
+#else
         this->KillTimerCB(0x0100001C);
+#endif
     }
 }
+#undef PAF_F1_ONT
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FC34);
 #endif
@@ -4303,30 +4314,32 @@ static inline vec4 lerp_111BE4(const vec4 &a, const vec4 &b, float t, float one)
 #if FW_VERSION == 100
 extern "C" void func_00111BE4(Obj_11129C *obj, Ev_11129C *ev, s32, A3_111BE4 *d) {
     float t = ev->f10;
+    float one = PAF_F1(D_0019C5EC, 1.0f);
     const vec4 *from = &d->v6E0;
     const vec4 *to = &d->v6F0;
-    vec4 pos = lerp_111BE4(*from, *to, t, 1.0f);
+    vec4 pos = lerp_111BE4(*from, *to, t, one);
     obj->GetAppear()->SetStyle(0xA, 0x10, pos);
-    obj->GetAppear()->SetStyle(0xB, 0x10, pos + vec4(-11.0f, -2.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0xB, 0x10, pos + vec4(PAF_F1(D_0019C5F0, -11.0f), PAF_F1(D_0019C5F4, -2.0f), 0.0f, one));
     from = &d->v700;
     to = &d->v710;
-    pos = lerp_111BE4(*from, *to, t, 1.0f);
+    pos = lerp_111BE4(*from, *to, t, one);
     obj->GetAppear()->SetStyle(0xA, 0x12, pos);
-    obj->GetAppear()->SetStyle(0xB, 0x12, pos + vec4(26.0f, 16.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0xB, 0x12, pos + vec4(PAF_F1(D_0019C5F8, 26.0f), PAF_F1(D_0019C5FC, 16.0f), 0.0f, one));
 }
 
 extern "C" void func_00111DD8(Obj_11129C *obj, Ev_11129C *ev, s32, A3_111BE4 *d) {
     float t = ev->f10;
+    float one = PAF_F1(D_0019C600, 1.0f);
     const vec4 *from = &d->v720;
     const vec4 *to = &d->v730;
-    vec4 pos = lerp_111BE4(*from, *to, t, 1.0f);
+    vec4 pos = lerp_111BE4(*from, *to, t, one);
     obj->GetAppear()->SetStyle(0xA, 0x10, pos);
-    obj->GetAppear()->SetStyle(0xB, 0x10, pos + vec4(-11.0f, -2.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0xB, 0x10, pos + vec4(PAF_F1(D_0019C604, -11.0f), PAF_F1(D_0019C608, -2.0f), 0.0f, one));
     from = &d->v740;
     to = &d->v750;
-    pos = lerp_111BE4(*from, *to, t, 1.0f);
+    pos = lerp_111BE4(*from, *to, t, one);
     obj->GetAppear()->SetStyle(0xA, 0x12, pos);
-    obj->GetAppear()->SetStyle(0xB, 0x12, pos + vec4(26.0f, 16.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0xB, 0x12, pos + vec4(PAF_F1(D_0019C60C, 26.0f), PAF_F1(D_0019C610, 16.0f), 0.0f, one));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111BE4);
