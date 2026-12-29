@@ -332,7 +332,7 @@ extern const char D_0016E54C[];
 namespace paf {
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 inline Framework::Map00::Map00() {
     Alloc1 a;
     ((void (*)(void *, const void *))func_00001DE4)(this, &a);
@@ -387,7 +387,7 @@ Framework::Framework(const InitParam &param)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", func_000004A0);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);

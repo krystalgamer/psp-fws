@@ -159,7 +159,7 @@ extern "C" s32 func_0004990C(char *arg0, P18D84 *arg1) {
 INCLUDE_ASM("nonmatchings/paf_04953C", func_0004990C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Buf_18::Alloc() {
     if (!this->cleared) return 0;
     if (this->sz.x * this->sz.y == 0) return 1;
@@ -186,7 +186,7 @@ s32 Buf_18::Alloc() {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_04953C", func_00049978);
 #endif
 

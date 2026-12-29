@@ -2834,6 +2834,8 @@ typedef struct MsvPlayerCtrl {
 #if FW_VERSION == 103
     u8 pad481[0xB];
     u8 unk48C;
+    u8 pad48D[3];
+    s32 unk490;
 #endif
 #if FW_VERSION < 201 && defined(__cplusplus)
     void Method_3798();
@@ -6817,7 +6819,11 @@ void func_00005420(MsvPlayerCtrl *arg0);
 #else
 s32 func_00005420(MsvPlayerCtrl *arg0);
 #endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2);
+#else
 void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2);
+#endif
 s32 func_00005648(s32 a);
 s32 func_00005684(s32 a);
 s32 func_000056C0(s32 a);

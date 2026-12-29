@@ -9669,21 +9669,65 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8484);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008E078);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void *func_00090714(u8 *, s32, s32);
+
+SurfObj_8E13C::SurfObj_8E13C(s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
+    : SurfBase_8E13C(mode_),
+      SurfLink_8E13C(),
+      w(w_),
+      h(h_),
+      order(order_),
+      swizzled(swizzled_),
+      flags((buf_ != 0) ? 2 : 0),
+      numBuf(numBuf_),
+      f6C(),
+      f70(),
+      pool(0)
+{
+    SemaLock_8A790 lk(&D_0010FC40);
+    func_000A8A98((Surf_A8A98 *) this, stride_);
+    buf = buf_;
+    if (buf_ == 0) {
+        func_000A9CA4(1, 0);
+        AllocVram();
+    }
+}
+
+SurfObj_8E13C::SurfObj_8E13C(void *pool_, s32 w_, s32 h_, ImageMode_8E13C mode_, ImageOrder_8E13C order_, bool swizzled_, s32 numBuf_)
+    : SurfBase_8E13C(mode_),
+      SurfLink_8E13C(),
+      w(w_),
+      h(h_),
+      order(order_),
+      swizzled(swizzled_),
+      flags(2),
+      numBuf(numBuf_),
+      f6C(),
+      f70(),
+      pool(pool_)
+{
+    SemaLock_8A790 lk(&D_0010FC40);
+    func_000A8A98((Surf_A8A98 *) this, 0);
+    if (pool_ != NULL) {
+        buf = func_00090714((u8 *) pool_, 1 << f5C, f40 * numBuf_);
+    } else {
+        buf = NULL;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008E13C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AAE84);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000ACB6C);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
 #endif
 
@@ -10147,19 +10191,55 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F8DC);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F974);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct ClutNode_AE210 {
+    ClutNode_AE210 *next;
+    ClutNode_AE210 *prev;
+    ClutNode_AE210() { prev = this; next = this; }
+    void LinkBefore(ClutNode_AE210 *head) {
+        next = head;
+        prev = head->prev;
+        head->prev->next = this;
+        head->prev = this;
+    }
+};
+struct ClutObj_AE210 : public SurfBase_8E13C, public ClutNode_AE210 {
+    s32 count;
+    void *f1C;
+    void *buf;
+    s32 f24;
+    virtual ~ClutObj_AE210();
+    ClutObj_AE210(ImageMode_8E13C m, void *b, s32 n);
+    ClutObj_AE210(void *pool_, ImageMode_8E13C m, s32 n);
+};
+
+ClutObj_AE210::ClutObj_AE210(ImageMode_8E13C m, void *b, s32 n)
+    : SurfBase_8E13C(m), ClutNode_AE210(), count(n), f1C(0), buf(b) {
+    f24 = ((s32 (*)(void *)) func_000AAA70)(this);
+    SemaLock_8A790 lk(&D_0010FC54);
+    LinkBefore((ClutNode_AE210 *) &D_0010FC4C);
+}
+
+ClutObj_AE210::ClutObj_AE210(void *pool_, ImageMode_8E13C m, s32 n)
+    : SurfBase_8E13C(m), ClutNode_AE210(), count(n), f1C(pool_) {
+    f24 = ((s32 (*)(void *)) func_000AAA70)(this);
+    SemaLock_8A790 lk(&D_0010FC54);
+    if (pool_ != NULL) {
+        buf = func_00090714((u8 *) pool_, 0x10, f24);
+    }
+    LinkBefore((ClutNode_AE210 *) &D_0010FC4C);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC53C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AE210);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A9FDC);
 #endif
 
@@ -10175,7 +10255,7 @@ void func_0008FC24(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008FC40);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
 #endif
 
@@ -10205,7 +10285,19 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008FECC);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008FF70);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000AFABC(paf::SurfaceCLUT *, void *, s32);
+int paf::SurfaceCLUT::Copy(void *src) {
+    if (data == 0) {
+        return 100;
+    }
+    sce_paf_private_memcpy(data, src, ((count << bitsPerEntry) + 7) >> 3);
+    func_000AFABC(this, data, *(s32 *) ((u8 *) this + 0x24));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf11SurfaceCLUT4CopyEPv);
 #endif
 
