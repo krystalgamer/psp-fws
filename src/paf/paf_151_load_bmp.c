@@ -5,15 +5,35 @@
 
 #if FW_VERSION == 151
 #include "common.h"
-#define read_header func_0015C748
 #define read_short func_0015C824
 #include "paf_load_bmp_sdk.h"
 
 _Bool sceGimPictureLoadBmp( SceGimPicture *picture, const void *buf, int size );
-void *read_header( void *src, BmpHeader *header );
+void *func_0015C748( void *src, BmpHeader *header );
 void *read_short( void *src, short *val );
+void *func_0015C854( void *src, int *val );
 
-INCLUDE_ASM("nonmatchings/paf_151_load_bmp", func_0015C748);
+void *func_0015C748( void *src, BmpHeader *header )
+{
+ src = func_0015C824( src, &header->type ) ;
+ src = func_0015C854( src, &header->size ) ;
+ src = func_0015C824( src, &header->res1 ) ;
+ src = func_0015C824( src, &header->res2 ) ;
+ src = func_0015C854( src, &header->bits ) ;
+
+ src = func_0015C854( src, &header->size2 ) ;
+ src = func_0015C854( src, &header->width ) ;
+ src = func_0015C854( src, &header->height ) ;
+ src = func_0015C824( src, &header->plane_count ) ;
+ src = func_0015C824( src, &header->bit_count ) ;
+ src = func_0015C854( src, &header->compress ) ;
+ src = func_0015C854( src, &header->image_size ) ;
+ src = func_0015C854( src, &header->xppm ) ;
+ src = func_0015C854( src, &header->yppm ) ;
+ src = func_0015C854( src, &header->used_cols ) ;
+ src = func_0015C854( src, &header->important ) ;
+ return src ;
+}
 
 void *func_0015C824( void *src, short *val )
 {
