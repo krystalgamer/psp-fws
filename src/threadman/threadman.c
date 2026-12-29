@@ -181,7 +181,7 @@ void func_00000344(SceThread *thread, s32 isIntr, s32 intr) {
     }
     thread->status = THREAD_READY;
     if (!isIntr) {
-        func_0001313C(thread, intr);
+        func_0000F13C(thread, intr);
     } else {
         func_0000F034(thread);
         g_threadmanInfo.nextThread = NULL;
@@ -2373,7 +2373,11 @@ s32 func_0000245C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00002574);
 #endif
 
@@ -6380,9 +6384,15 @@ s32 sceKernelReferMsgPipeStatus(SceUID msgpipeid, SceKernelMppInfo *info) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferMsgPipeStatus);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_00008828);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_0000860C);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", func_00008828);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000088FC);
 #endif
 
@@ -10954,9 +10964,17 @@ void func_0000F0E4(SceThread *thread, u32 prio) {
     next->prev = prev;
     thread->prev->next = next;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_0000F13C);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_0001313C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00013224);
 #endif
 

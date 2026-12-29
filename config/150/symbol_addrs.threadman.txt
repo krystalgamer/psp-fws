@@ -290,3 +290,5 @@ timerUpdate = 0x0000B304; // type:func
 sysClockDivMod = 0x0000DEC0; // type:func
 g_threadEventHandlerUidFuncs = 0x00015CB0;
 g_callbackUidFuncs = 0x00015CC8;
+func_00000BD8 = 0x00002574; // type:func
+func_0000F13C = 0x0001313C; // type:func
