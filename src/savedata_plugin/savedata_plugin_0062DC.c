@@ -860,7 +860,7 @@ extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000076E0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00007798(s32 arg0, SuStateObj *arg1) {
     if (arg1 != NULL) {
         if (D_00021CB0 == 0) {
@@ -868,13 +868,12 @@ void func_00007798(s32 arg0, SuStateObj *arg1) {
         } else {
             Job_Cancel(0, D_00021CB0);
         }
+#if FW_VERSION >= 102
+        func_00010260((s32) arg1->unk2C);
+#endif
         func_0000BDF0((SuJobCtx *)arg1->unk18, (s32) &func_000077F8, (s32) arg1, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007798);
 #endif
 
 #if FW_VERSION < 201
@@ -1379,7 +1378,7 @@ void func_00009AB8(SuPageCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009B10(SuPageCtx *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
@@ -1390,10 +1389,6 @@ void func_00009B10(SuPageCtx *arg0) {
         func_00008E98(temp_v0, (s32) arg0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009B10);
 #endif
 
 #if FW_VERSION < 201
@@ -1476,7 +1471,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009528);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009E30);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009F20);
+s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
+    if (arg1 == NULL) {
+        return 0;
+    }
+    if (arg2 == 0x80101003 && *(u8 *)&D_00023078 != 0) {
+        func_0000D850(arg1->unk2C);
+        func_0000E180(arg0, (s32) arg1, 0);
+        func_00009E30((s32) arg1, 1);
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009FA8);
 
@@ -1578,7 +1584,11 @@ s32 func_000096D8(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008804);
+void func_00008804(void *arg0, void *arg1, s32 arg2) {
+    if (__builtin_expect(arg2 != 0, 1)) {
+        func_00009E30(arg2, 1);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000223B4);
 
