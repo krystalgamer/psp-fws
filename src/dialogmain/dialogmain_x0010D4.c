@@ -1466,7 +1466,7 @@ u8 func_0000449C(u8 state) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 200
 static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
     bool eq = false;
     if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
@@ -1478,15 +1478,36 @@ static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
 static inline bool StrNe(const Str_000059C0 &a, const u16 *s) {
     return !StrEq(a, s);
 }
+
+#if FW_VERSION < 150
+#define DM_NAV_STR0 D_00008974[0]
+#define DM_NAV_STR1 D_00008974[1]
+#define DM_NAV_STR2 D_00008974[2]
+#elif FW_VERSION == 150
+extern "C" {
+extern Str_000059C0 D_00009C08;
+extern Str_000059C0 D_00009C14;
+extern Str_000059C0 D_0000898C;
+}
+#define DM_NAV_STR0 D_00009C08
+#define DM_NAV_STR1 D_00009C14
+#define DM_NAV_STR2 D_0000898C
+#else
+extern "C" {
+extern Str_000059C0 D_00009C08;
+extern Str_000059C0 D_00009BE0_v152;
+}
+#define DM_NAV_STR0 D_00009C08
+#define DM_NAV_STR1 (*(Str_000059C0 *)&D_00009BD4)
+#define DM_NAV_STR2 D_00009BE0_v152
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 Str_000059C0 func_0000452C(const u16 *s) {
     Str_000059C0 old;
 
     switch (InputDevice_PspPad_GetKeyAssign()) {
     case 1:
-        old = D_00008974[0];
+        old = DM_NAV_STR0;
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -1497,10 +1518,10 @@ Str_000059C0 func_0000452C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        D_00008974[0] = s;
+        DM_NAV_STR0 = s;
         break;
     case 0:
-        old = D_00008974[1];
+        old = DM_NAV_STR1;
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -1511,7 +1532,7 @@ Str_000059C0 func_0000452C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        D_00008974[1] = s;
+        DM_NAV_STR1 = s;
         break;
     }
     return old;
@@ -1522,7 +1543,7 @@ Str_000059C0 func_0000475C(const u16 *s) {
 
     switch (InputDevice_PspPad_GetKeyAssign()) {
     case 1:
-        old = D_00008974[1];
+        old = DM_NAV_STR1;
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -1533,10 +1554,10 @@ Str_000059C0 func_0000475C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        D_00008974[1] = s;
+        DM_NAV_STR1 = s;
         break;
     case 0:
-        old = D_00008974[0];
+        old = DM_NAV_STR0;
         if (StrNe(old, s)) {
             paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
             paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
@@ -1547,14 +1568,14 @@ Str_000059C0 func_0000475C(const u16 *s) {
                 text->vfuncB0(&tmp, 0);
             }
         }
-        D_00008974[0] = s;
+        DM_NAV_STR0 = s;
         break;
     }
     return old;
 }
 
 Str_000059C0 func_0000498C(const u16 *s) {
-    Str_000059C0 old(D_00008974[2]);
+    Str_000059C0 old(DM_NAV_STR2);
 
     if (StrNe(old, s)) {
         paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008EA0);
@@ -1566,18 +1587,23 @@ Str_000059C0 func_0000498C(const u16 *s) {
             text->vfuncB0(&tmp, 0);
         }
     }
-    D_00008974[2] = s;
+    DM_NAV_STR2 = s;
     return old;
 }
+#undef DM_NAV_STR0
+#undef DM_NAV_STR1
+#undef DM_NAV_STR2
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000452C);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000475C);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000498C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004B98);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C18);
@@ -1657,7 +1683,31 @@ void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     w->LookAt((paf::PhWidget *) arg, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 200
+void func_00004CE4(u32 id) {
+    if (D_00008944 == 0) {
+        return;
+    }
+    paf::PhScene *root = D_00008944->PageRoot(D_000089B4);
+    if (root == 0) {
+        return;
+    }
+    paf::PhWidget *cam = root->GetCamera(0);
+    paf::PhWidget *target = D_00008944->FindWidget(D_00009004);
+    if (id == 0) {
+        cam->KillTimerCB(0x64);
+    } else if (id < 0x64) {
+        char buf[0x40];
+        sce_paf_private_snprintf(buf, 0x40, D_00009014, id);
+        D_00008944->PlayAnimSequence(cam, buf);
+        sce_paf_private_snprintf(buf, 0x40, D_00009028, id);
+        D_00008944->PlayAnimSequence(target, buf);
+        cam->SetInterval(0x64, 33.3333f, func_00004C98, target);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
+#endif
 
 static inline void dmShowWidget(paf::PhWidget *w) {
     *((u8 *) w + 0x1FE) = 1;
