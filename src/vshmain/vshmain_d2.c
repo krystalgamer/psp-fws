@@ -948,14 +948,18 @@ s32 func_000115B0(void) {
 }
 
 struct VmTexSet {
+#if FW_VERSION >= 103
+    u8 pad[0x64];
+#else
     u8 pad[0x60];
+#endif
     paf::SurfaceRCPtr<paf::Surface> tex[12];
 };
 extern "C" char D_0002B0AC[], D_0002B0C4[], D_0002B0E0[], D_0002B104[], D_0002B120[];
 extern "C" char D_0002B138[], D_0002B158[], D_0002B174[], D_0002B190[], D_0002B1B4[], D_0002B1D0[];
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 extern "C" void func_00020578(struct VmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = D_000308B4->GetTexture(D_0002B0AC).ptr;
@@ -971,10 +975,6 @@ extern "C" void func_00020578(struct VmTexSet *arg0) {
         arg0->tex[11] = D_000308B4->GetTexture(D_0002B1D0).ptr;
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020578);
 #endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
