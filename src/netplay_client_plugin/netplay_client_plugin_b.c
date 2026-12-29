@@ -12,11 +12,7 @@ Str_00000480::~Str_00000480() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000004B0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Arr_00006CF4::~Arr_00006CF4() {
     if (data != NULL) {
         s32 i = count - 1;
