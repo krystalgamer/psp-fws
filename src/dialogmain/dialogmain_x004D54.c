@@ -608,7 +608,7 @@ s32 func_00005838(s32 n) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 struct BmpHeader {
     u16 bfType;
     u32 bfSize;
@@ -676,10 +676,6 @@ s32 func_00005874(s32 path, s32 width, s32 height, const u8 *src) {
     sce_paf_private_fclose(fp);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
 #endif
 
 #if FW_VERSION < 201

@@ -587,11 +587,11 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00006574);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006588);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000050C(void) {
     s32 one = 1;
 
-    func_00006A6C(D_00008900 == 1, 0, 0, 0);
+    func_00006A6C(DM_TYPE == 1, 0, 0, 0);
     paf::View::InitParam param;
     param.name = "system_plugin";
     param.module = D_00008604;
@@ -1091,12 +1091,10 @@ void func_0000113C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" float func_00001314(float x) {
     return sce_paf_private_sinf(x);
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001314);
 #endif
 
 #if FW_VERSION < 201
