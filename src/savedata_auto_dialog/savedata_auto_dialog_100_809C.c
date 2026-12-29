@@ -783,7 +783,7 @@ void Class_0001FDF8::Init() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00009220(SuEntryTable *arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -799,11 +799,10 @@ void func_00009220(SuEntryTable *arg0) {
         arg0->unk14 = 0;
     }
     arg0->loaded = 0;
-}
+#if FW_VERSION >= 102
+    arg0->ready = 0;
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009220);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1525,14 +1524,14 @@ void func_0000A670(SuVec *arg0) {
     arg0->count = 0;
     arg0->capacity = 0;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A680);
 #endif
 
 #if FW_VERSION == 100
 Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {
 }
+#endif
 
+#if FW_VERSION < 150
 Arr_0000A670::~Arr_0000A670() {
     VArrElem *d = data;
 

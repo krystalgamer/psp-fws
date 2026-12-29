@@ -327,11 +327,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018A7C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D774);
+extern "C" void func_0000D774(void) {
+    func_0000C038(0);
+    func_0000DBB0(D_0001F564, NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D348);
+extern "C" void func_0000D348(void) {
+#if FW_VERSION == 102
+    func_0000D284(D_0001F42C);
+#endif
+    func_0000BC0C(0);
+    func_0000DBB0(D_0001F564, NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -404,5 +413,11 @@ void func_00018DA8(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018DA8);
+void func_00018DA8(void) {
+#if FW_VERSION == 102
+    func_0000D284(D_0001F42C);
+#endif
+    func_00002C90(0);
+    func_0000D9FC(NETCONF_FADE_MS);
+}
 #endif

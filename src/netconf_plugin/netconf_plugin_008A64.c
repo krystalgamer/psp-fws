@@ -455,11 +455,23 @@ void func_00009358(NetconfPage *page)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00009FDC);
+extern "C" s32 func_00009FDC(s32 v) {
+    s32 old = D_0001316C;
+    D_0001316C = (v < 0) ? old : v;
+    return old;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00009334);
+#if FW_VERSION == 102
+extern const char D_00012860[];
+#endif
+void func_00009334(void) {
+#if FW_VERSION == 102
+    func_0000D284(D_00012860);
+#endif
+    func_0000D9FC(NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION == 102

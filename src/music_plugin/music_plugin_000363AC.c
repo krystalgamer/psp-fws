@@ -1,11 +1,11 @@
 /* lang: c++ */
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-cse-skip-blocks */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Class_0005E798::Load() {
     s32 r = Class_0005E718::Read(0x4000);
     if (r >= 0) {
@@ -99,7 +99,11 @@ s32 Class_0005E798::GetString(s32 which, char *buf, s32 len) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003667C);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000363AC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036448);

@@ -1318,7 +1318,7 @@ const char *func_00017728(SysconfPageMgr *mgr)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000177D0(SysconfPageMgr *mgr)
 {
     const char *page = func_00017728(mgr);
@@ -1334,17 +1334,17 @@ s32 func_000177D0(SysconfPageMgr *mgr)
     case 5:
     case 6:
     case 7:
+#if FW_VERSION < 150
         mgr->callbacks->unk18(1);
+#else
+        ((void (*)(s32)) ((void **) mgr->callbacks)[0x1C / 4])(1);
+#endif
     case 4:
         break;
     }
     mgr->Push(page);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_000177D0);
 #endif
 
 #if FW_VERSION < 201

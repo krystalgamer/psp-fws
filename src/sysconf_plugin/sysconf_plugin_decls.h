@@ -1256,7 +1256,11 @@ void func_00000684(void);
 void func_000006A4(void);
 void func_0000070C(void);
 void func_0000073C(void);
+#if FW_VERSION == 150
+s32 func_0000075C(void);
+#else
 void func_0000075C(void);
+#endif
 void func_0000075C_v271(void);
 s32 func_00000770(void);
 void func_00000824(void **arg0);
