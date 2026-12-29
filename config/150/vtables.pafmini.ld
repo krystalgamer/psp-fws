@@ -727,3 +727,6 @@ func_0007AACC = _ZN9Obj_7A86C5Draw2Ei;
 func_0007AD9C = _ZN9Obj_7A86C5Draw3Ei;
 func_0007B818 = _ZN9Obj_7B4FC5Draw2Ei;
 func_0007BB34 = _ZN9Obj_7B4FC5Draw3Ei;
+func_0007B728 = _ZN11PafXmAppear15Method_0007B728Ev;
+func_000082A4 = _ZN3paf4View13SetWidgetDataEiPNS_8PhWidgetEPK13PafWidgetDataPKc;
+func_0000853C = _ZN3paf4View12SetWidgetTexEPNS_8PhWidgetEiPK6PafRefRKNS_12SurfaceRCPtrINS_7SurfaceEEE;

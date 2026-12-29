@@ -3776,35 +3776,44 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EE40);
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE44);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00008214);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern const u32 k_one_8658[4] = { 0x3F800000, 0, 0, 0 };
+#endif
 void paf::View::SetWidgetData(s32 node, paf::PhWidget *w, const PafWidgetData *d, const char *name) {
     if (name != NULL) {
         func_0000202C((s32) &w->name, (s32) name);
     }
 
-    w->SetPos_ontimer(vec4(d->pos[0], d->pos[1], d->pos[2], 1.0f), (paf::PhWidget *)NULL);
+#if FW_VERSION >= 150
+    float one = ((const float *)k_one_8658)[0];
+#else
+    float one = 1.0f;
+#endif
+    w->SetPos_ontimer(vec4(d->pos[0], d->pos[1], d->pos[2], one), (paf::PhWidget *)NULL);
     w->KillTimerCB(0x1000001);
 
     w->vfunc50(vec4(d->color[0], d->color[1], d->color[2], d->color[3]));
     w->KillTimerCB(0x1000002);
 
-    w->vfunc58(vec4(d->size[0], d->size[1], d->size[2], 1.0f));
+    w->vfunc58(vec4(d->size[0], d->size[1], d->size[2], one));
     w->KillTimerCB(0x1000004);
 
-    w->SetScale_ontimer(vec4(d->scale[0], d->scale[1], d->scale[2], 1.0f));
+    w->SetScale_ontimer(vec4(d->scale[0], d->scale[1], d->scale[2], one));
     w->KillTimerCB(0x1000005);
 
     w->vfunc6C(0xE, d->style);
+#if FW_VERSION >= 150
+    extern const char D_0016E768[];
+    SetWidgetEvent(node, w, D_0016E768, &jsNames[18], 0x2000A, &d->onInit);
+#else
     SetWidgetEvent(node, w, "onInit", &jsNames[18], 0x2000A, &d->onInit);
-}
 #endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf", func_00008658);
+}
 #endif
 
 #if FW_VERSION == 282

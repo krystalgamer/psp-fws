@@ -1171,11 +1171,11 @@ extern "C" void func_0007BE90(void *, s32);
 extern "C" void func_0007B728(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void PafXmAppear::Method_0007B728() {
     func_0007B040(this, 0x10002);
-    this->unk1538 = 10;
-    func_0007BE90(this, this->unk1548 | this->unk154C);
+    *(s32 *)((u8 *)this + 0x1538 + XMAPP_150_P10) = 10;
+    func_0007BE90(this, *(s32 *)((u8 *)this + 0x1548 + XMAPP_150_P10) | *(s32 *)((u8 *)this + 0x154C + XMAPP_150_P10));
     void *w = this->unk280;
     if (__builtin_expect(w != 0, 0)) {
         ((void (*)(void *, s32, s32))func_0004A0A4)(w, 0x22, 0);
@@ -1316,7 +1316,9 @@ void Obj_7A5D0::Draw3(s32) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BD44);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BE90);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C2D8);
