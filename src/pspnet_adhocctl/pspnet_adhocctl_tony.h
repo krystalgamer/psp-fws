@@ -306,6 +306,11 @@ extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
 extern struct gm_channel D_00006BAC[3];
 extern char D_00006BD4[0x400];
 extern unsigned char D_00006FD4[0xA80];
+#if FW_VERSION == 150
+extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
+extern struct gm_channel D_000063B0[3];
+extern unsigned char D_000067D8[0xA80];
+#endif
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
 extern struct gm_channel D_000062F0[3];

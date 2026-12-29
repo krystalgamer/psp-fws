@@ -554,7 +554,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetThreadExitDeleteEventFlag);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int sceNetAdhocctlAddInternalHandler(sceNetAdhocctlHandler handler, void *arg)
 {
 	int ret;
@@ -563,13 +563,17 @@ int sceNetAdhocctlAddInternalHandler(sceNetAdhocctlHandler handler, void *arg)
 	if (D_000062B0 != 0) {
 		ret = ERR_INVALID_ARG;
 		if (handler != NULL)
+#if FW_VERSION < 150
+			ret = func_00002484(handler, arg);
+#else
 			ret = func_000024FC(handler, arg);
+#endif
 	}
 	return ret;
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddInternalHandler);
 #endif
 
@@ -2113,7 +2117,10 @@ s32 func_000022A4(AdhocctlQuad *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000022A4);
+s32 func_000022A4(AdhocctlQuad *arg0) {
+    *(struct SceNetAdhocctlAdhocId *)arg0 = ((struct adhocctl_ctx *)&D_000063F4)->adhoc_id;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2438,7 +2445,7 @@ int func_000023D8(SceSize args, void *argp)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_000028B0(SceUID *evfId) {
     u32 event;
     u32 unk4;
@@ -2463,7 +2470,7 @@ s32 func_000028B0(SceUID *evfId) {
     }
 wait:
     for (;;) {
-#if FW_VERSION < 150
+#if FW_VERSION < 103
         ret = sceKernelWaitEventFlag(*evfId, 8, 0x11, &pat, NULL);
         if (ret < 0)
             goto out;
@@ -2759,7 +2766,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003A74);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000044B0);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
 {
     if (limit == 0) {
@@ -2767,7 +2774,11 @@ static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
         return 0;
     }
     {
+#if FW_VERSION < 150
         u64 now = sceNetGetSystemClockUsec();
+#else
+        u64 now = sceKernelGetSystemTimeWide();
+#endif
         if (now - start >= (u64)limit)
             return 0x80410B05;
         *out = limit - (u32)(now - start);
@@ -3286,7 +3297,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004D48);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000515C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 int func_000051D0(struct adhocctl_ctx *p, struct gm_request *req)
 {
 	int unk;
@@ -3310,18 +3321,25 @@ int func_000051D0(struct adhocctl_ctx *p, struct gm_request *req)
 	}
 	sceNetConfigDownInterface(D_00006284);
 	sceWlanDevDetach();
+#if FW_VERSION == 102
+	p->unk24 = 0;
+#endif
 	p->state = 0;
 end:
 	return ret;
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051D0);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
-#if FW_VERSION >= 151
+#if FW_VERSION < 201
+#if FW_VERSION == 150
+#define D_00006140 D_000059F0
+#define D_00006BAC D_000063B0
+#define D_00006FD4 D_000067D8
+#elif FW_VERSION >= 151
 #define D_00006140 D_000059F0
 #define D_00006BAC D_000062F0
 #define D_00006FD4 D_00006718
@@ -3435,13 +3453,11 @@ int func_00003ED4(struct gm_request *gm, unsigned char *out_ch, unsigned char *o
 end:
     return ret;
 }
-#if FW_VERSION >= 151
+#if FW_VERSION >= 150
 #undef D_00006140
 #undef D_00006BAC
 #undef D_00006FD4
 #endif
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003ED4);
 #endif
 
 #if FW_VERSION < 201
@@ -3497,7 +3513,7 @@ void func_000047F4(struct adhocctl_ctx *p, u8 *info)
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 s32 func_000052A8(struct gm_request *req, u64 start, s32 listenId, void *buf, s32 len)
 {
     u16 port;
@@ -3592,7 +3608,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 s32 func_00005640(struct gm_request *req, u64 start, s32 sock, char *buf, s32 len)
 {
     u32 timeout;
