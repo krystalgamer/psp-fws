@@ -9,6 +9,9 @@
 #if FW_VERSION < 200
 #define PAF_MALLOC_IMPL 1
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_STDIO_IMPL 1
+#endif
 
 #include "common.h"
 
@@ -417,7 +420,11 @@ void sce_paf_private_mtrim2(void) {
     func_0014B9FC(D_001ABCFC);
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000F4EDC_h(void) {
+    return D_001ABCFC;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4EDC_h);
 #else
 void func_00107E80(s32 arg0, s32 arg1) {
@@ -462,10 +469,14 @@ extern "C" void *func_0014C220(u32);
 extern "C" void func_0014C6C4(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 Heap_Create(s32 unused, s32 size, s32 opt) {
     if (__builtin_expect((u32) size >= 0x400, 1)) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         u32 alloc_sz;
         s32 heap = func_0014BC14((u32) size & ~0x3FF, &alloc_sz, opt);
         if (__builtin_expect(heap != 0, 1)) {
@@ -476,7 +487,11 @@ extern "C" s32 Heap_Create(s32 unused, s32 size, s32 opt) {
             D_001ABD08 = 0;
             D_001ABD04 = 0;
         }
+#if FW_VERSION == 100
         sceKernelResumeDispatchThread(D_0013F6FC);
+#else
+        sceKernelResumeDispatchThread(oldState);
+#endif
         return heap;
     }
     return 0;
@@ -498,11 +513,15 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Destroy);
 extern "C" void *func_0014C220(u32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
     void *p;
     if (heap != 0) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         p = func_0014C220((u32)size);
         D_001ABD00 = 0;
@@ -511,7 +530,11 @@ s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
         if ((((u32)flags >> 1) & 1) & (p != NULL)) {
             sce_paf_private_memset(p, 0, (u32)size);
         }
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
     } else {
         p = sce_paf_private_malloc((u32)size);
         if ((((u32)flags >> 1) & 1) & (p != NULL)) {
@@ -526,10 +549,14 @@ s32 Heap_Alloc(s32 heap, s32 flags, s32 size) {
 extern "C" void *func_001092E8(void *, u32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0014B760(int heap, int flags, int oldp, int size) {
     if (heap != 0) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         void *p = func_001092E8((void *)oldp, (u32)size);
         D_001ABD00 = 0;
@@ -538,7 +565,11 @@ extern "C" void *func_0014B760(int heap, int flags, int oldp, int size) {
         if ((((u32)flags >> 1) & 1) & (p != NULL)) {
             sce_paf_private_memset(p, 0, (u32)size);
         }
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
         return p;
     } else {
         void *p = (void *)func_00107960(oldp, size);
@@ -554,16 +585,24 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Alloc);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B760);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Heap_Free(s32 heap, s32 unused, s32 ptr) {
     if (heap != 0) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         func_0014C6C4((void *)ptr);
         D_001ABD00 = 0;
         D_001ABD08 = 0;
         D_001ABD04 = 0;
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
     } else {
         sce_paf_private_free((void *)ptr);
     }
@@ -578,10 +617,14 @@ INCLUDE_ASM("nonmatchings/paf_14A044", Heap_MemAlign);
 extern "C" void *func_0014CB80(u32, u32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
     if (heap != 0) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         void *p = func_0014CB80((u32)align, (u32)size);
         D_001ABD00 = 0;
@@ -590,7 +633,11 @@ extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
         if ((((u32)flags >> 1) & 1) & (p != NULL)) {
             sce_paf_private_memset(p, 0, (u32)size);
         }
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
         return p;
     } else {
         void *p = (void *)sce_paf_private_memalign(align, size);
@@ -602,20 +649,24 @@ extern "C" void *func_0010825C(int heap, int flags, int align, int size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010825C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0014B9FC(s32 heap) {
     if (heap != 0) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         func_0014D0E0(0);
         D_001ABD00 = 0;
         D_001ABD08 = 0;
         D_001ABD04 = 0;
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
     } else {
         sce_paf_private_mtrim();
     }
@@ -642,17 +693,25 @@ struct MallInfo40 {
 extern "C" MallInfo40 func_00109B3C(void);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_001083F0(s32 heap, s32 *out) {
     MallInfo40 info;
     if (__builtin_expect(heap != 0, 1)) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)heap;
         ((void (*)(MallInfo40 *))func_00109B3C)(&info);
         D_001ABD00 = 0;
         D_001ABD08 = 0;
         D_001ABD04 = 0;
+#if FW_VERSION == 100
         ((void (*)(s32))sceKernelResumeDispatchThread)(D_0013F6FC);
+#else
+        ((void (*)(s32))sceKernelResumeDispatchThread)(oldState);
+#endif
     }
     out[0] = info.fordblks;
     out[1] = info.ordblks + info.smblks;
@@ -660,21 +719,26 @@ s32 func_001083F0(s32 heap, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_001083F0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 func_0014BCE0(int, void *);
 s32 func_0014BB0C(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = 0;
     if (__builtin_expect(arg0 != 0, 1)) {
+#if FW_VERSION == 100
         D_0013F6FC = sceKernelSuspendDispatchThread();
+#else
+        s32 oldState = sceKernelSuspendDispatchThread();
+#endif
         D_001ABD00 = (PafMallocState *)arg0;
         r = func_0014BCE0(arg1, (void *)arg2);
         D_001ABD00 = 0;
         D_001ABD08 = 0;
         D_001ABD04 = 0;
+#if FW_VERSION == 100
         sceKernelResumeDispatchThread(D_0013F6FC);
+#else
+        sceKernelResumeDispatchThread(oldState);
+#endif
     }
     return r;
 }
@@ -2669,16 +2733,71 @@ void func_0014E438(void) {
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A19D0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" long long sceIoLseek(s32 fd, long long off, s32 whence);
+extern "C" s32 sce_paf_private_fseek(ScePafFile *f, s32 off, s32 whence);
+static inline s32 paf150_is_empty_mode(const char *mode) {
+    return mode == NULL || *mode == '\0';
+}
+extern "C" void *sce_paf_private_fopen(const char *path, const char *mode) {
+    s32 i, ioFlags, rw, fflags;
+    ScePafFile *fp;
+    if (path == NULL || mode == NULL) return NULL;
+    s32 oldState = sceKernelSuspendDispatchThread();
+    for (i = 0; i < 20; i++) {
+        if ((D_001AF50C[i].flags & 0xFF) == 0) break;
+    }
+    if (i >= 20) {
+        sceKernelResumeDispatchThread(oldState);
+        return NULL;
+    }
+    ioFlags = 0;
+    if (paf150_is_empty_mode(mode)) {
+        sceKernelResumeDispatchThread(oldState);
+        return NULL;
+    }
+    while (sce_paf_private_tolower(*mode) == 'b') mode++;
+    switch (sce_paf_private_tolower(*mode)) {
+    case 'r': rw = 1; fflags = 0x8000; break;
+    case 'w': rw = 2; ioFlags = 0x600; fflags = 0x4000; break;
+    case 'a': rw = 2; ioFlags = 0x300; fflags = 0x6000; break;
+    default: sceKernelResumeDispatchThread(oldState); return NULL;
+    }
+    mode++;
+    while (sce_paf_private_tolower(*mode) == 'b') mode++;
+    if (*mode == '+') { rw |= 3; fflags |= 0xC000; }
+    if (rw == 3) ioFlags |= 3;
+    else if (rw == 2) ioFlags |= 2;
+    else ioFlags |= 1;
+    D_001AF50C[i].flags = fflags | 1;
+    sceKernelResumeDispatchThread(oldState);
+    D_001AF50C[i].err = 0;
+    D_001AF50C[i].fd = sceIoOpen((void *)path, ioFlags, 0x180);
+    D_001AF50C[i].ungot = -1;
+    if (D_001AF50C[i].flags & 0x2000) sce_paf_private_fseek(&D_001AF50C[i], 0, 2);
+    else sce_paf_private_fseek(&D_001AF50C[i], 0, 0);
+    fp = &D_001AF50C[i];
+    if (fp->fd < 0) {
+        sce_paf_private_printf("fopen failed : %s - 0x%x\n", path, fp->fd);
+        fp->flags = 0;
+        return NULL;
+    }
+    return fp;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6190);
+extern "C" s32 func_000F6190(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
+extern "C" s32 func_000F7FDC(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2705,7 +2824,129 @@ s32 func_0014E7FC(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sce_paf_private_fread(char *buf, s32 size, s32 n, ScePafFile *f) {
+    char *p = buf;
+    if (!f || __builtin_expect(!f->flags, 1)) {
+        return 0;
+    }
+    if (!(f->flags & 0x8000)) {
+        f->err |= 1;
+        return 0;
+    }
+    if (f->fd < 0 || f->err != 0) {
+        return 0;
+    }
+    int total = size * n;
+    if (total == 0) {
+        return 0;
+    }
+    int got = 0;
+    if (f->ungot != -1) {
+        *p++ = f->ungot;
+        total--;
+        got++;
+        f->ungot = -1;
+    }
+    if (total != 0) goto rd;
+done:
+    return got / size;
+rd:
+    {
+        int r = sceIoRead(f->fd, p, total);
+        int pos = sceIoLseek(f->fd, 0, 1);
+        if (pos >= 0) f->pos = pos;
+        if (r < 0) {
+            f->err |= 1;
+            return 0;
+        }
+        got += r;
+        if (r < total) f->err |= 2;
+    }
+    goto done;
+}
+
+INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fwrite);
+
+extern "C" s32 sce_paf_private_fclose(ScePafFile *f) {
+    int ret = -1;
+    if (f && f->flags) {
+        ret = 0;
+        if ((f->flags & 0xFF) != 2) {
+            int fd = f->fd;
+            ret = -1;
+            if (fd >= 0) {
+                sceIoClose(fd);
+                ret = 0;
+                fd = -1;
+                f->fd = fd;
+            }
+            f->flags = 0;
+        }
+    }
+    return ret;
+}
+
+extern "C" s32 sce_paf_private_fseek(ScePafFile *f, s32 off, s32 whence) {
+    if (__builtin_expect(!f || !f->flags || f->fd < 0, 0)) return -1;
+    int fd = f->fd;
+    f->ungot = -1;
+    int p = sceIoLseek(fd, off, whence);
+    int r2 = -1;
+    if (p >= 0) { f->err &= ~2; f->pos = p; r2 = 0; }
+    return r2;
+}
+
+extern "C" s32 sce_paf_private_printf(const char *fmt, ...) {
+    return 0;
+}
+
+extern "C" s32 sce_paf_private_wprintf(const u16 *fmt, ...) {
+    return 0;
+}
+
+extern "C" s32 sce_paf_private_fgetc(ScePafFile *fp) {
+    char c;
+    int r = -1;
+    if (__builtin_expect(sce_paf_private_fread(&c, 1, 1, fp) == 1, 1)) {
+        r = c;
+    }
+    return r;
+}
+
+extern "C" s32 func_0014EB5C(s32 c, ScePafFile *f) {
+    if (f->ungot != -1) {
+        return -1;
+    }
+    f->ungot = c;
+    return c;
+}
+
+extern "C" s32 sce_paf_private_fwrite(void *buf, s32 size, s32 n, ScePafFile *f);
+extern "C" s32 sce_paf_private_fputc(s32 ch, ScePafFile *fp) {
+    char c[2];
+    c[0] = ch;
+    int r = -1;
+    if (__builtin_expect(sce_paf_private_fwrite(c, 1, 1, fp) == 1, 1)) {
+        r = c[1];
+    }
+    return r;
+}
+
+extern "C" s32 sce_paf_private_ftell(ScePafFile *f) {
+    s32 r = -1;
+    if (f != 0 && f->flags != 0 && f->fd >= 0) {
+        r = f->ungot;
+        if (r != -1) {
+            s32 p = f->pos;
+            r = (p > 0) ? (p - 1) : 0;
+        } else {
+            r = f->pos;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fread);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fwrite);
