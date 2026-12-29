@@ -6552,10 +6552,6 @@ void func_0000860C(SceMsgPipe *mpp, u8 *src, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_000086E4);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000088FC);
 #endif
@@ -6568,7 +6564,7 @@ INCLUDE_RODATA("nonmatchings/threadman", D_000154C0);
 INCLUDE_ASM("nonmatchings/threadman", func_0000875C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000086E4(SceMsgPipe *mpp, u8 *dst, u32 len) {
     u32 n;
     if (mpp->readPtr >= mpp->writePtr) {
