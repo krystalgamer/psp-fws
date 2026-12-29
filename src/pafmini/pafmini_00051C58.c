@@ -305,7 +305,7 @@ extern "C" void func_000564BC(V_000564BC **o, char *b);
 extern "C" const float D_000D8174;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
     (*(struct PafWidgetVt50 **) this)->vAC(this, &tex, 2);
@@ -317,10 +317,6 @@ int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
     }
     return this->paf::PhWidget::SetFocus(e, force);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 #endif
 
 #if FW_VERSION < 201

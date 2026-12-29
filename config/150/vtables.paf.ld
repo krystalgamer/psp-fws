@@ -1109,3 +1109,16 @@ PhSPrim_GetStyle = _ZNK3paf7PhSPrim8GetStyleEiRi;
 func_00016008 = _ZN9Obj_160087GetPropERK8psjsnameP9PSJSValue;
 func_000161B0 = _ZN10Self_161B07SetPropEPPvP9Val_161B0;
 func_00016360 = _ZN9Obj_163607DelPropERK8psjsname;
+
+
+func_0008E09C = _ZN13Vec_8E09C_1506ResizeEi;
+
+
+func_0002D478 = _ZN13PSJSNativeObj4CallERK11PSJSContextiiiiR9PSJSValue;
+func_0002D578 = _ZN17PSJSBoolObj_2D5787GetAttrEPK8psjsnameP9PSJSValue;
+func_0002D5E0 = _ZN17PSJSBoolObj_2D5787SetAttrEPK8psjsnamePK9PSJSValue;
+func_0002D620 = _ZN17PSJSBoolObj_2D5787DelAttrEPK8psjsname;
+
+
+func_000716C4 = _ZN17IntList_716C4_1506RemoveEPi;
+func_000775A8 = _ZN13Txt_775A8_1506MethodEv;

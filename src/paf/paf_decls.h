@@ -13082,7 +13082,7 @@ void scePaf_541F36E9(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 scePaf_6141934B(struct Unk_scePaf_6141934B_0 *arg0, s32 arg1);
 void scePaf_6DD28F44(void);
 s32 scePaf_7796B70B(void **arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void scePaf_78219D10(s32 arg0);
 #else
 s32 scePaf_78219D10(s32 arg0);
