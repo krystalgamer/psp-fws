@@ -1,5 +1,5 @@
 /* cflags[102,103,150,152]: -O2 -fno-merge-constants -ffunction-sections */
-/* cflags: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
