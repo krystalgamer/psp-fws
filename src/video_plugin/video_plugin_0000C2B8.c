@@ -3530,7 +3530,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010160);
 extern "C" void func_00010390(s32 a, s32 b) { void *r = (void *)func_00010DB8(a); if (r) func_00010F58((s32)r, b); }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 typedef void (*PhCB)(paf::PhWidget *, paf::PhEvent *, void *);
 extern "C" void func_00010160(paf::PhWidget *, paf::PhEvent *, void *);
 
@@ -3559,10 +3559,6 @@ extern "C" void func_000103C8(paf::View *view, void *name) {
         h->SetCallBack(0x10002, (PhCB)func_00010390, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000103C8);
 #endif
 
 #if FW_VERSION == 100

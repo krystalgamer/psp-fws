@@ -355,13 +355,43 @@ void func_00007B24(VObj_7B24 *obj, s32 w, s32 h) {
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007B24);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" u8 func_00019EB0(void *, const char *);
+#elif FW_VERSION >= 103
+extern "C" u8 func_00019950(void *, const char *);
+#endif
 u8 func_00007BDC(VideoPlayerApp *arg0, const char *arg1) {
     u8 temp_v0;
     void **temp_a0;
     void **temp_a0_2;
     void **temp_v0_2;
 
+#if FW_VERSION >= 150
+    temp_v0 = func_00019EB0(*(void **)((u8 *)arg0 + 0x9C), arg1);
+    *((u8 *)arg0 + 0xA8) = temp_v0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_v0_2)))[0xB8 / 4])(temp_v0_2, 2, 0, 0);
+        temp_a0 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0)))[0xB8 / 4])(temp_a0, 1, 0, 0);
+        temp_a0_2 = *(void ***)((u8 *)arg0 + 0xA4);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0_2)))[0xB8 / 4])(temp_a0_2, 0, 0, 0);
+    }
+    return *((u8 *)arg0 + 0xA8);
+#elif FW_VERSION >= 103
+    temp_v0 = func_00019950(*(void **)((u8 *)arg0 + 0xA0), arg1);
+    arg0->unkAC = temp_v0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_v0_2)))[0xB8 / 4])(temp_v0_2, 2, 0, 0);
+        temp_a0 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0)))[0xB8 / 4])(temp_a0, 1, 0, 0);
+        temp_a0_2 = *(void ***)((u8 *)arg0 + 0xA8);
+        ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((s32 *)(*(void **)(temp_a0_2)))[0xB8 / 4])(temp_a0_2, 0, 0, 0);
+    }
+    return arg0->unkAC;
+#else
     temp_v0 = func_00017DEC(arg0->unk98, arg1);
     arg0->unkAC = temp_v0;
     if (temp_v0 == 0) {
@@ -375,11 +405,8 @@ u8 func_00007BDC(VideoPlayerApp *arg0, const char *arg1) {
         ((M2C_UNK (*)(void **, M2C_UNK, M2C_UNK, M2C_UNK))((VideoPluginVt *)(*(void **)(temp_a0_2)))->fnB4)(temp_a0_2, 0, 0, 0);
     }
     return arg0->unkAC;
-}
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00007BDC);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
