@@ -3468,7 +3468,7 @@ s32 func_00004E94(UsbbdHwEp *ep) {
     return 0;
 }
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00004F58(UsbbdHwEpBf *hw) {
     s32 n = hw->rec->endpoint->busEndpointNumber;
     u32 sts = *(volatile u32 *)(0xBD800204 + n * 32);
@@ -4378,7 +4378,7 @@ out:
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00006414(UsbbdHwEp *hw) {
     UsbbdEpRec *rec = hw->rec;
     UsbbdDmaDesc *desc = (UsbbdDmaDesc *)hw->unk10;
@@ -4451,7 +4451,9 @@ finish:
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_00006694(UsbbdHwEpBf *hw) {
     UsbbdEpRec *rec = hw->rec;
     s32 ep = rec->endpoint->busEndpointNumber;
@@ -4586,9 +4588,13 @@ s32 func_00006694(UsbbdHwEpBf *hw) {
     func_000044AC((UsbbdHwEp *)hw);
     return 0;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/usb", func_00006414);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/usb", func_00006414);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/usb", func_00006694);
 #endif
 
