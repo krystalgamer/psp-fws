@@ -82,7 +82,7 @@ void func_000076CC(void) {
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011F38);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
 {
     if (D_000116C8 != 0) {
@@ -91,6 +91,7 @@ s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     Str_00000E88Local msg;
 
     switch (err) {
+#if FW_VERSION == 100
     case (s32) 0x80108508:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_notload_disc", -1);
         break;
@@ -112,6 +113,34 @@ s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     case (s32) 0x8010850A:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_update_require", -1);
         break;
+#else
+    case (s32) 0x80108507:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msggame_error_start_ms", -1);
+        break;
+    case (s32) 0x80108501:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msggame_error_no_game", -1);
+        break;
+    case (s32) 0x80108502:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_content_corrupted_game", -1);
+        break;
+    case (s32) 0x80108503:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_memory_low_update", -1);
+        break;
+    case (s32) 0x80108508:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_wrong_region_game", -1);
+        break;
+    case (s32) 0x80108509:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_update_require", -1);
+        break;
+#if FW_VERSION >= 150
+    case (s32) 0x8010850A:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_same_installed", -1);
+        break;
+    case (s32) 0x8010850B:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_new_installed", -1);
+        break;
+#endif
+#endif
     default:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_internal", -1);
         sceVshCommonUtil_7EEFA381(&msg.str, err);
@@ -129,11 +158,11 @@ s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006790);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FE4);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FF4);
@@ -147,7 +176,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011058);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000076E8);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012038);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012050);
@@ -199,33 +228,11 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011894);
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011914);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110B8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011C40);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011830);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000124D8);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000124F0);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000124E8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012508);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
 {
     if (D_000116C8 != 0) {
@@ -234,6 +241,7 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     Str_00000E88Local msg;
 
     switch (err) {
+#if FW_VERSION == 100
     case (s32) 0x80108505:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_locked", -1);
         break;
@@ -243,6 +251,17 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     case (s32) 0x80108507:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_no_access", -1);
         break;
+#else
+    case (s32) 0x80108504:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_locked", -1);
+        break;
+    case (s32) 0x80108505:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del", -1);
+        break;
+    case (s32) 0x80108506:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_no_access", -1);
+        break;
+#endif
     default:
         msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del", -1);
         sceVshCommonUtil_7EEFA381(&msg.str, err);
@@ -257,7 +276,7 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
 #endif
 
