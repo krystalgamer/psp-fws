@@ -11543,13 +11543,18 @@ typedef struct SceThreadLink {
     struct SceThreadLink *next;
     struct SceThreadLink *prev;
 } SceThreadLink;
+
+static inline void tmLinkAddTail(SceThreadLink *head, SceThreadLink *node) {
+    node->prev = head->prev;
+    node->next = head;
+    head->prev = node;
+    node->prev->next = node;
+}
 #endif
 
 #if FW_VERSION == 100
 s32 func_0000F378(SceSysmemUidCB *cb) {
     SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
-    SceThreadLink *deadHead;
-    SceThreadLink *node = (SceThreadLink *)th;
     s32 i;
 
     if (g_threadmanInfo.dispatchDisabled != 0) {
@@ -11562,11 +11567,7 @@ s32 func_0000F378(SceSysmemUidCB *cb) {
     func_0000E524(th);
     func_000022E4(th);
 
-    deadHead = (SceThreadLink *)&g_threadmanInfo.unk5F4;
-    node->prev = deadHead->prev;
-    node->next = deadHead;
-    deadHead->prev = node;
-    node->prev->next = node;
+    tmLinkAddTail((SceThreadLink *)&g_threadmanInfo.unk5F4, (SceThreadLink *)th);
     th->exitStatus = 0x800201A2;
     th->status = 0x20;
     g_threadmanInfo.nextThread = NULL;
