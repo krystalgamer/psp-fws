@@ -303,11 +303,8 @@ void func_00012C88(void *arg0, s8 arg1) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00013CAC);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void *func_00013CAC(u32 size) {
     if (D_00022F0C.alloc == NULL) {
         return 0;
@@ -316,11 +313,8 @@ void *func_00013CAC(u32 size) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00013CD8);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void *func_00013CD8(u32 align, u32 size) {
     if (D_00022F10 == NULL) {
         return 0;
