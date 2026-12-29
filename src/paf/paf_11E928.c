@@ -1023,7 +1023,7 @@ struct Surf_11EE50 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Surf_11EE50::Method(s32 arg) {
     PafSemaLock lock(&sema);
     s32 p = heap;
@@ -1034,7 +1034,7 @@ void Surf_11EE50::Method(s32 arg) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EE50);
 #endif
 

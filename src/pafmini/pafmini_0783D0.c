@@ -3,7 +3,8 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 func_0004A290(s32, s32, s32);
 extern "C" void func_000783D0(int *p, int a);
 extern "C" void func_000783D0(int *p, int a) {
     int x = p[0x1C / 4];
