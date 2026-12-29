@@ -1078,20 +1078,31 @@ s32 func_00008F64(void)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
 {
+#if FW_VERSION < 150
     InputDevice_PspPad_Unlock();
+#endif
     D_00015344 = 0;
     if (result == 0) {
         if (D_0001521C != 0) {
             D_0001521C->HideDelete();
+#if FW_VERSION >= 102
+            D_0001521C = 0;
+#endif
         }
         if (err != 0) {
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION == 100
             func_0000D430(w, err, (void (*)(s32, s32)) func_0000C994, 0);
+#elif FW_VERSION < 150
+            func_0000D530(w, err, (void (*)(s32, s32)) func_0000C994, 0);
+#else
+            func_0000E0C0(w, err, (void (*)(s32, s32)) func_0000C994, 0);
+#endif
         } else {
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
@@ -1100,12 +1111,13 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
             sceVshCommonGui_1A6F3382(w, &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BE10, -1), VAlloc()), 2, func_0000CA48, 1, 0, 0);
         }
     }
+#if FW_VERSION >= 150
+    InputDevice_PspPad_Unlock();
+    scePowerCancelRequest();
+    sceKernelPowerUnlock(0);
+#endif
     vsh::BusyIcon_Dec();
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008FCC);
 #endif
 
 #if FW_VERSION < 103
@@ -1225,19 +1237,28 @@ s32 func_00009458(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
 {
+#if FW_VERSION < 150
     InputDevice_PspPad_Unlock();
+#endif
     if (result == 0) {
         if (D_0001521C != 0) {
             D_0001521C->HideDelete();
+#if FW_VERSION >= 102
+            D_0001521C = 0;
+#endif
         }
         if (err != 0) {
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION < 103
             func_0000D430(w, err, 0, 0);
+#else
+            func_0000D430(w, err, func_0000D3C8, 0);
+#endif
         } else {
             vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
             vsh::ShowButtonNavigation_Enter(true);
@@ -1246,12 +1267,13 @@ void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
             sceVshCommonGui_1A6F3382(w, &SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BF70, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0), 6, (void (*)(void)) func_0000DA98, 1, 0, (s32) w);
         }
     }
+#if FW_VERSION >= 150
+    InputDevice_PspPad_Unlock();
+    scePowerCancelRequest();
+    sceKernelPowerUnlock(0);
+#endif
     vsh::BusyIcon_Dec();
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000DB34);
 #endif
 
 #if FW_VERSION < 103
@@ -1620,7 +1642,48 @@ void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_00015220 == 0) {
+        InputDevice_PspPad_Unlock();
+    }
+    if (D_00015220 < 2) {
+        D_00015224->SetTexture(D_00015228[D_00015220], 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00015228[D_00015220] = 0;
+        D_00015220++;
+        w->SetTimeout(2, 2400.0f, func_0000F1B8, 0);
+    } else {
+        func_0000E0B4(100.0f);
+        D_0001F31C.Pop();
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_00015220 == -1) {
+        D_00015224->SetTexture(D_00015C6C, 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00015C6C = 0;
+        D_00015220++;
+        w->SetTimeout(2, 3400.0f, func_0000F1B8, 0);
+    } else if (D_00015220 < 2) {
+        D_00015224->SetTexture(D_00015228[D_00015220], 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00015228[D_00015220] = 0;
+        D_00015220++;
+        w->SetTimeout(2, 2400.0f, func_0000F1B8, 0);
+    } else {
+        func_0000E0B4(100.0f);
+        D_0001F31C.Pop();
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A3F8);
 #endif
 
