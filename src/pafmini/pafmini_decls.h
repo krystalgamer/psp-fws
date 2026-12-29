@@ -6610,15 +6610,15 @@ void func_00004EC0(paf::View *, s32);
 #else
 void func_00004EC0(void *, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000050EC(s32, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_000053E4(s32);
 #endif
 void func_00005570(s32 arg0, s32 arg1, s32 arg2);
 void func_000055A4(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION != 100 || !defined(PAFMINI_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAFMINI_MAIN_OWN)
 s32 func_00005D80(s32, s32, s32);
 #endif
 void func_00005E10(s32 arg0, s32 arg1, s32 arg2);

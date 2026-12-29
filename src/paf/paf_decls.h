@@ -8932,15 +8932,15 @@ void func_00004F70(paf::View *, s32);
 #else
 void func_00004F70(void *, s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_0000515C(s32);
 #endif
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_0000519C(s32, s32);
 #endif
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000531C(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION != 100 || !defined(PAF_MAIN_OWN)
+#if FW_VERSION >= 200 || !defined(PAF_MAIN_OWN)
 s32 func_00005AF8(s32, s32, s32);
 #endif
 void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
