@@ -586,8 +586,25 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002344);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000021A0);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002274);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern paf::PhWidget *D_00009BDC;
+void func_00002274(float x);
+}
+
+extern "C" void func_00002354(float x) {
+    vec4 v(x, 123.0f, 0.0f, 1.0f);
+    D_00009BDC->SetPos(v);
+    D_00009BDC->vfunc94(0x12, v.x);
+    func_00002274(x - v.x - 5.0f);
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002354);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 #if FW_VERSION == 150
 extern "C" void func_00002400(void) {
@@ -981,7 +998,23 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B68);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00003D30(paf::PhWidget *w) {
+    vec4 sz;
+    w->vfunc94(0x12, sz.x);
+    paf::PhWidget *target = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    if (target != 0) {
+        float width = 470.0f - sz.x - 20.0f;
+        if (width < 0.0f) {
+            width = 0.0f;
+        }
+        target->SetSize(vec4(width, sz.y, 1.0f, 1.0f));
+        ((u8 *) target)[0x1FE] = 1;
+        ((u8 *) target)[0x1FF] = 1;
+        target->UpdateCameras();
+    }
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D30);
 #endif
 
