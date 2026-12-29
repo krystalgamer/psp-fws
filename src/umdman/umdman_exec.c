@@ -836,7 +836,39 @@ void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007CF4);
+s32 func_00007CF4(s32 arg0) {
+    u32 *p1 = (u32 *)func_00006D6C();
+    u32 *p2 = (u32 *)func_0000995C();
+    SceUmdManSpkInit st;
+    s32 ret;
+
+    st.addr0[0] = p1++;
+    st.addr0[1] = p1++;
+    st.addr0[2] = p1++;
+    st.addr0[3] = p1++;
+    st.addr0[4] = p1++;
+    st.addr0[5] = p1;
+    st.len0[0] = 0x1C;
+    st.len0[1] = 0;
+    st.len0[2] = 0;
+    st.len0[3] = 0;
+    st.len0[4] = 0;
+    st.len0[5] = 0;
+    st.addr1[0] = p2++;
+    st.addr1[1] = p2++;
+    st.addr1[2] = p2++;
+    st.addr1[3] = p2;
+    st.len1[0] = 0x1C;
+    st.len1[1] = 0;
+    st.len1[2] = 0;
+    st.len1[3] = 0;
+
+    ret = func_00005BE8(arg0);
+    if (ret < 0) {
+        return ret;
+    }
+    return func_000081EC(&st);
+}
 
 s32 func_00007DC0(void) {
     func_000058D8();

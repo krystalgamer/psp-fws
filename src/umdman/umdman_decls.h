@@ -1080,4 +1080,11 @@ typedef struct {
 s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out);
 #endif
 
+/* DMA lists of the first two SPK commands */
+typedef struct {
+    u32 *addr0[6];              /* 0x00 */
+    u32 len0[6];                /* 0x18 */
+    u32 *addr1[4];              /* 0x30 */
+    u32 len1[4];                /* 0x40 */
+} SceUmdManSpkInit;
 #endif

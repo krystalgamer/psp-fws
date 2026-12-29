@@ -15,13 +15,6 @@
 #include "umdman_decls.h"
 
 #if FW_VERSION < 150
-/* DMA lists of the first two SPK commands */
-typedef struct {
-    u32 *addr0[6];              /* 0x00 */
-    u32 len0[6];                /* 0x18 */
-    u32 *addr1[4];              /* 0x30 */
-    u32 len1[4];                /* 0x40 */
-} SceUmdManSpkInit;
 
 /* creates the semaphore and the event flag of the SPK interface */
 static inline s32 spkCreateSync(void) {
@@ -208,7 +201,6 @@ s32 sceUmdManSPKStartCmd(s32 cmd) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartCmd);
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdManSPKStartCmd(s32 cmd) {
@@ -701,8 +693,6 @@ s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPai
 }
 #endif
 
-
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep1);
 #endif
@@ -732,7 +722,6 @@ s32 sceUmdManSPKStartStep2(void) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep2);
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdManSPKStartStep2(void) {
@@ -780,7 +769,6 @@ s32 sceUmdManSPKStartStep3(void) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep3);
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdManSPKStartStep3(void) {
@@ -851,7 +839,6 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep4);
 #endif
-
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep4);
@@ -936,7 +923,6 @@ M2C_UNK *func_0000998C(void) {
 }
 #endif
 
-
 #if FW_VERSION == 100
 void func_00009998(s64 arg) {
     s32 mediaType;
@@ -984,11 +970,9 @@ void func_00009998(s64 arg) {
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00009998);
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00009998);
 #endif
-
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000AD58(s32 arg0) {
@@ -1130,7 +1114,6 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 func_000073D4(s32 unused, s32 *arg) {
     void *sp0;
@@ -1180,7 +1163,6 @@ void sceUmdManSPKInitConfiguration(void) {
 }
 #endif
 
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000B128);
 #endif
@@ -1196,7 +1178,6 @@ s32 func_00009FC4(void) {
     return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 func_00009FC4(void) {
@@ -1299,7 +1280,6 @@ s32 sceUmdManSPKStartStep0(void) {
 }
 #endif
 
-
 #if FW_VERSION == 100
 s32 sceUmdManSPKStartStep1(void) {
     u8 buf[0x10];
@@ -1328,7 +1308,6 @@ s32 sceUmdManSPKStartStep1(void) {
     return sceUmdManSPKEndCmd(3, buf, 0);
 }
 #endif
-
 
 #if FW_VERSION < 150
 s32 func_00007B94(void) {
@@ -1443,7 +1422,6 @@ s32 func_00007DC0(s32 arg0) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007DC0);
 #endif
-
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007DC0);
@@ -1572,7 +1550,6 @@ timed_out:
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000A630);
 #endif
 
-
 #if FW_VERSION == 102
 /* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
    depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
@@ -1681,7 +1658,6 @@ s32 func_0000A918(s32 arg0) {
 }
 #endif
 
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00008284(void) {
     sceKernelSetEventFlag(D_00012C00, 0x10U);
@@ -1709,7 +1685,6 @@ s32 func_000082D4(void) {
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 func_000082D4(void) {
     sceKernelSetEventFlag(D_00012C00, 0x40U);
@@ -1729,7 +1704,6 @@ s32 func_000082FC(void) {
     return 0;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 func_000082FC(void) {
@@ -1751,7 +1725,6 @@ s32 func_00008324(void) {
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 func_00008324(void) {
     sceKernelSetEventFlag(D_00012C00, 0x100U);
@@ -1771,7 +1744,6 @@ s32 func_0000834C(void) {
     return 0;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 func_0000834C(void) {
@@ -1847,7 +1819,6 @@ s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
     return (arg2 | arg3) == entry.w.lo;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
@@ -2246,11 +2217,9 @@ s32 sceUmdManPowerOnOff(s32 on, s32 b) {
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManPowerOnOff);
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManPowerOnOff);
 #endif
-
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CB04);
