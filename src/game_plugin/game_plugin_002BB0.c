@@ -453,14 +453,34 @@ void func_000039C4(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 200)
+#if FW_VERSION >= 150
+extern "C" {
+extern u8 D_00012A98;
+}
+#define GP_MENU_OK D_00012A98
+#elif FW_VERSION == 103
+extern "C" {
+extern u8 D_00011680;
+}
+#define GP_MENU_OK D_00011680
+#endif
+
 void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         switch (e->unkC) {
         case 0:
+#if FW_VERSION >= 103
+            if (func_00002B38() == 0 && GP_MENU_OK != 0) {
+                D_000116A4 = 1;
+                InputDevice_PspPad_Lock();
+                w->SetInterval(2, 100.0f, func_00002640, 0);
+            }
+#else
             D_000116A4 = 1;
             w->SetInterval(2, 100.0f, func_00002640, 0);
+#endif
             break;
         case 1: {
             func_00006BE4();
@@ -482,12 +502,15 @@ void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
+#ifdef GP_MENU_OK
+#undef GP_MENU_OK
+#endif
 
 /* the zero words after its float literals in the target rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000039CC);
 #endif
 
