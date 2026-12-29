@@ -959,7 +959,7 @@
     "func_0004EDD4": "void func_0004EDD4(M2C_UNK **arg0);",
     "func_0004EDE4": "void func_0004EDE4(M2C_UNK **arg0);",
     "func_0004EE0C": "void func_0004EE0C(void **arg0);",
-    "func_0004EE30": "#if FW_VERSION == 100\ns32 func_0004EE30(void *arg0, u32 arg1);\n#endif",
+    "func_0004EE30": "#if FW_VERSION <= 152\ns32 func_0004EE30(void *arg0, u32 arg1);\n#endif",
     "func_0004EFB8": "s32 func_0004EFB8(void);",
     "func_0004F258": "s32 func_0004F258(s32, s32, s32);",
     "func_0004F358": "s32 func_0004F358(s32);",
