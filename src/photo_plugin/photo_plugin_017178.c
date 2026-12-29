@@ -6187,9 +6187,79 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000205C0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000107EC);
+// symbol: func_000107EC
+PhItem *PhItem::GetPrev() {
+    PhItem *self = this;
+#if FW_VERSION < 150
+    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+#else
+    PhItemList *l = ((PhItemList **) self)[0xC / 4];
+#endif
+    u32 i = 0;
+    PhItem *c;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000108FC);
+    if (l == NULL) {
+        goto fail;
+    }
+    for (;;) {
+        if (i >= l->Count()) {
+            goto fail;
+        }
+        if (l->GetItem(i) == self) {
+            break;
+        }
+        i++;
+    }
+    if (i != 0) {
+        s32 j = i;
+        do {
+            j--;
+            c = l->GetItem(j);
+        } while (j > 0 && c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) >= 2) {
+            return c;
+        }
+    }
+fail:
+    return NULL;
+}
+
+// symbol: func_000108FC
+PhItem *PhItem::GetNext() {
+    PhItem *self = this;
+#if FW_VERSION < 150
+    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+#else
+    PhItemList *l = ((PhItemList **) self)[0xC / 4];
+#endif
+    u32 i = 0;
+    PhItem *c;
+
+    if (l == NULL) {
+        goto fail;
+    }
+    for (;;) {
+        if (i >= l->Count()) {
+            goto fail;
+        }
+        if (self == l->GetItem(i)) {
+            break;
+        }
+        i++;
+    }
+    if (i < l->Count() - 1) {
+        s32 j = i;
+        do {
+            j++;
+            c = l->GetItem(j);
+        } while (j < (s32) (l->Count() - 1) && c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((PhFmtItem *) c) >= 2) {
+            return c;
+        }
+    }
+fail:
+    return NULL;
+}
 
 // symbol: func_00010A38
 extern "C" paf::PhWidget *func_00010A38(const char *name, bool on);

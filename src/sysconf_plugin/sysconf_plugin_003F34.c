@@ -837,7 +837,12 @@ void func_00004128(paf::PhHandler *arg0) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004154);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004360);
+extern "C" void func_00004360(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_0001AEC8);
+        func_00017A18((s32) &D_0001F31C);
+    }
+}
 
 void func_000043B4(void) {
 
@@ -1172,7 +1177,13 @@ void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000502C);
+extern "C" void func_0000502C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    D_00014F74->HideFade(0.0f, true, 0);
+    D_00014F64->HideFade(0.0f, true, 0);
+    D_00014F6C->HideFade(0.0f, true, 0);
+}
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001249C);
 
@@ -1557,9 +1568,25 @@ void func_00008BC4(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006808);
+extern "C" u8 D_0001F554;
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006890);
+extern "C" void func_00006808(void) {
+    func_00016F78((s32) D_0001F550);
+    D_0001F554 = 1;
+    vsh::ShowButtonNavigation_Back(false);
+    D_00014F74->ShowFade(0.0f, true, 0);
+    D_00014F64->ShowFade(0.0f, true, 0);
+    D_00014F6C->ShowFade(0.0f, true, 0);
+}
+
+extern "C" void func_00006890(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        vsh::ShowButtonNavigation_Back(false);
+        D_00014F74->ShowFade(0.0f, true, 0);
+        D_00014F64->ShowFade(0.0f, true, 0);
+        D_00014F6C->ShowFade(0.0f, true, 0);
+    }
+}
 
 Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 {

@@ -1808,7 +1808,7 @@ int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *a
 		return 0x80410B02;
 	p->state = 0;
 #else
-	D_00007000.func = NULL;
+	s_sys_handler.func = NULL;
 	p->state = 0;
 	p->unk24 = 0;
 #endif
@@ -2684,13 +2684,13 @@ int func_00002484(sceNetAdhocctlHandler handler, void *arg)
 		ret = p->unk24;
 		goto end;
 	}
-	if (D_00007000.func != NULL) {
+	if (s_sys_handler.func != NULL) {
 		ret = 0x80410B80;
 		goto end;
 	}
-	D_00007000.func = handler;
-	D_00007000.arg = arg;
-	D_00007000.id = -1;
+	s_sys_handler.func = handler;
+	s_sys_handler.arg = arg;
+	s_sys_handler.id = -1;
 end:
 	sceKernelSignalSema(p->sema, 1);
 	return ret;
@@ -2702,11 +2702,11 @@ int func_00002528(void)
 	int ret = 0;
 
 	sceKernelWaitSema(p->sema, 1, NULL);
-	if (D_00007000.func == NULL) {
+	if (s_sys_handler.func == NULL) {
 		ret = 0x80410B06;
 		goto end;
 	}
-	D_00007000.func = NULL;
+	s_sys_handler.func = NULL;
 end:
 	sceKernelSignalSema(p->sema, 1);
 	return ret;
@@ -2717,8 +2717,8 @@ int func_00002598(int event, int err)
 	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_000063F4;
 
 	sceKernelWaitSema(p->sema, 1, NULL);
-	if (D_00007000.func != NULL) {
-		D_00007000.func(event, err, D_00007000.arg);
+	if (s_sys_handler.func != NULL) {
+		s_sys_handler.func(event, err, s_sys_handler.arg);
 	}
 	sceKernelSignalSema(p->sema, 1);
 	return 0;
@@ -3075,8 +3075,124 @@ int func_000023D8(SceSize args, void *argp)
         notify_v100(0, ret);
     }
 }
-#elif FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000023D8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+int func_000023D8(SceSize args, void *argp)
+{
+	struct adhocctl_ctx *p = *(struct adhocctl_ctx **)argp;
+	struct gm_request *req = &D_00006AD8;
+	unsigned int bits;
+	int ret;
+
+	while (1) {
+		bits = 0;
+#if FW_VERSION == 103
+		sceKernelWaitEventFlag(p->evf, 0x1FF, 1, &bits, NULL);
+#else
+		sceKernelWaitEventFlag(p->evf, 0x1FF, 0x11, &bits, NULL);
+#endif
+
+		if (bits & 8) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~8);
+#endif
+			if (p->state == 1 || p->state == 3) {
+				ret = func_00002984((s32)p);
+				if (ret < 0)
+					goto notify_err;
+			}
+		}
+		if (bits & 0x1) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x1);
+#endif
+			ret = func_00000F98(p);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(1, 0);
+		}
+		if (bits & 0x2) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x2);
+			func_000014B4(p);
+#else
+			ret = func_000014B4(p);
+			if (ret < 0)
+				goto cleanup_err;
+#endif
+			notify(2, 0);
+		}
+		if (bits & 0x4) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x4);
+#endif
+			ret = func_00000AD0(p);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(3, 0);
+		}
+		if (bits & 0x10) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x10);
+#endif
+			ret = func_00002B38(p, req);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(4, 0);
+		}
+		if (bits & 0x20) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x20);
+#endif
+			ret = func_00003304(p, req);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(4, 0);
+		}
+		if (bits & 0x40) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x40);
+			func_00004730(p, req);
+#else
+			ret = func_000051D0(p, req);
+			if (ret < 0)
+				goto cleanup_err;
+#endif
+			notify(2, 0);
+		}
+		if (bits & 0x80) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x80);
+#endif
+			ret = func_00000E50(p);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(1, 0);
+		}
+		if (bits & 0x100) {
+#if FW_VERSION == 103
+			sceKernelClearEventFlag(p->evf, ~0x100);
+#endif
+			ret = func_00001154(p);
+			if (ret < 0)
+				goto cleanup_err;
+			notify(1, 0);
+		}
+		p->busy = 0;
+		continue;
+
+	cleanup_err:
+		{
+			int ret2 = func_00003978(p);
+			if (ret2 < 0)
+				ret = ret2;
+		}
+	notify_err:
+		p->busy = 0;
+		notify(0, ret);
+	}
+}
 #endif
 
 #if FW_VERSION < 201

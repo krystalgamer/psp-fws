@@ -1110,13 +1110,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E67C);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E6B4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_00020010::Class_00020010() {
     Init();
 }

@@ -2287,13 +2287,13 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000641B0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064080);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023ED0);
-#endif
-
 #if FW_VERSION == 100
 extern const char D_00048538[0x20] = "CMsgQue : Queue Full\n";
+#elif FW_VERSION < 201
+extern const char D_00048538[0x28] = "CMsgQue : Queue Full[%s]\n";
+#endif
 
+#if FW_VERSION < 201
 s32 CMsgQue::Push(CMsg *msg) {
     s32 ret = 0;
     this->mtx.Lock();
@@ -2304,9 +2304,13 @@ s32 CMsgQue::Push(CMsg *msg) {
         this->buf[pos] = *msg;
         if (next >= this->cap) this->tail = 0;
         ret = 1;
-        func_000252FC(this->ev.id, 1);
+        ((s32 (*)(s32, s32)) func_000252FC)(this->ev.id, 1);
     } else {
+#if FW_VERSION == 100
         func_0001D0D4(D_00048538);
+#else
+        func_0001D0D4(D_00048538, *(const char **) ((u8 *) this + 0x24));
+#endif
     }
     this->mtx.Unlock();
     return ret;
@@ -2316,10 +2320,6 @@ s32 CMsgQue::Push(CMsg *msg) {
 #if FW_VERSION < 201
 struct Item23FAC { long a, b, c, d; };
 struct Q23FAC { u8 p0[4]; s32 head; u8 p8[8]; Item23FAC *buf; s32 tail; s32 cap; CMutex mtx; };
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00023ED0);
 #endif
 
 #if FW_VERSION < 201

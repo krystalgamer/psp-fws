@@ -683,7 +683,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013228);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001322C);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_0000BC0C(NetconfDoneCb arg0) {
     if (arg0 != NULL) {
         D_00013888 = arg0;
@@ -692,17 +692,7 @@ void func_0000BC0C(NetconfDoneCb arg0) {
     D_00013888 = func_00017788;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000BC30);
-#endif
-
-#if FW_VERSION == 102
-void func_0000BC0C(NetconfDoneCb arg0) {
-    if (arg0 != NULL) {
-        D_00013888 = arg0;
-        return;
-    }
-    D_00013888 = func_00017788;
+extern "C" NetconfDoneCb func_0000BC30(void) {
+    return D_00013888;
 }
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000BC30);
 #endif

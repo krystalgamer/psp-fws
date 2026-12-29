@@ -62,15 +62,31 @@ void func_00004350(s32 arg0, NcEvent *arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_0000434C);
+extern "C" s32 func_0000434C(s32 v) {
+    s32 old = D_0001FFE4;
+    D_0001FFE4 = (v < 0) ? old : v;
+    return old;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004388);
+extern "C" s32 func_00004388(s32 v) {
+    s32 old = D_0001FFE4;
+    if (v >= 0) {
+        D_0001FFE4 = v;
+    }
+    return old;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000041B0);
+extern "C" s32 func_000041B0(s32 v) {
+    s32 old = D_0001FFE4;
+    if (v >= 0) {
+        D_0001FFE4 = v;
+    }
+    return old;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -141,7 +157,10 @@ void func_00007258(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00007258);
+void func_00007258(paf::PhHandler *arg0) {
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00004350, 0);
+    func_00005C24(0);
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000045E8);
 

@@ -754,7 +754,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_00049300);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_00065968);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 _OBSERVERREC ObserverList::Remove(int i) {
     if (i < 0 || i >= count) {
         func_000267E4((s32) __PRETTY_FUNCTION__, (s32) D_000659B8, 0x51, 0);
@@ -782,7 +782,7 @@ _OBSERVERREC ObserverList::Remove(int i) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BCB0);
 #endif
 
@@ -866,7 +866,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0001CBB4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0004CF1C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 _OBSERVERREC ObserverList::Get(int i) {
     ObsNode *n = (ObsNode *) func_0005BC68((u8 *) this, i);
     if (n)
@@ -876,7 +876,7 @@ _OBSERVERREC ObserverList::Get(int i) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BDC8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044708);
@@ -886,7 +886,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044708);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000447C4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
     ObsNode *n = (ObsNode *) func_0005BC68((u8 *) this, i);
     if (!n) {
@@ -897,8 +897,12 @@ _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
     n->r = rec;
     return old;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493C4);
+#elif FW_VERSION < 201
+extern const u32 s_05B564_rodata_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION < 201

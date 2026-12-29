@@ -206,3 +206,6 @@ g_ejectTime = 0x00007328;
 g_mediaEvf = 0x00006F9C;
 g_notifyEvf = 0x00007600;
 g_notifyCb = 0x00007684;
+g_slotStatus = 0x00007334;
+g_cldmModid = 0x00006F90;
+D_000069E0 = 0x00006E30;
