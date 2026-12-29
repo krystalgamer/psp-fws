@@ -301,3 +301,5 @@ sceKernelAllocPartitionMemoryForUser = 0x00002190; // type:func
 AddrToCB = 0x0000109C; // type:func
 _freeSysMemory = 0x000037AC; // type:func
 _DeleteHeap = 0x0000038C; // type:func
+func_00001458 = 0x00001458; // type:func
+D_0000C930 = 0x0000D020;

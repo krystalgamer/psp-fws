@@ -4,7 +4,7 @@
 #include "sysmem_decls.h"
 #include "sysmem_dbg.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 150
 extern M2C_UNK D_0000A6F4;
 extern M2C_UNK D_0000A704;
 extern M2C_UNK D_0000A714;
@@ -45,7 +45,9 @@ typedef struct {
     u32 loadCoreSize; /* 0x50 */
     SceSysmemThreadConfig100 *threadConf; /* 0x54 */
 } SceSysmemBootConfig100;
+#endif
 
+#if FW_VERSION == 100
 s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
     u32 i;
     SceSysmemThreadConfig100 *threadConf;
@@ -99,10 +101,13 @@ s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
     threadConf->Kprintf = Kprintf;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem_100_main", module_bootstart);
 #endif
 
+#if FW_VERSION < 150
 s32 func_00009498(void) {
     D_0000C8F8[0] = *(volatile u32 *)0xBC100040;
     D_0000C8F8[1] = *(volatile u32 *)0xBC000000;
@@ -139,7 +144,6 @@ s32 func_00009610(SceSysmemPtrPair *arg0) {
     return 2;
 }
 
-#if FW_VERSION < 151
 extern char PRX_ZERO[];
 extern SceSysmemMemoryPartition D_0000C84C;
 extern SceSysmemMemoryPartition D_0000C868;
@@ -157,7 +161,9 @@ static inline void sysmemAssert(s32 cond, const char *file, const char *func, s3
         sceKernelAssert(cond, 0);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceKernelSysMemInit(
     u32 memAddr, u32 memSize,
     u32 kernelAddr, u32 kernelSize,
@@ -226,17 +232,31 @@ s32 sceKernelSysMemInit(
     SYSMEM_DBG_LED(0x01010206);
     return func_00009B8C();
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_100_main", sceKernelSysMemInit);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysmem_100_main", sceKernelSysMemInit);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_main", D_0000BF10);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_main", D_0000BF1C);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_main", D_0000BF3C);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_main", D_0000BF60);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_main", D_0000BF88);
+#endif
+
+#if FW_VERSION < 150
 static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
     u32 phys = (u32)addr & 0x1FFFFFFF;
     sysmemAssert(part != NULL, "sysmem.c", "AddrToSize", 0xCB);
     return phys - (part->addr & 0x1FFFFFFF);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00009B8C(void) {
     s32 oldIntr = suspendIntr();
     SYSMEM_DBG_LED(0x01010201);
@@ -290,11 +310,13 @@ s32 func_00009B8C(void) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem_100_main", func_00009B8C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 s32 func_00009E40(void) {
     SceSysmemUidCB *uidKernel;
     SceSysmemUidCB *uidBlk;
@@ -380,10 +402,13 @@ s32 func_00009E40(void) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem_100_main", func_00009E40);
 #endif
 
+#if FW_VERSION == 100
 u32 sceKernelSysMemMemSize(void) {
     if (MpidToCB(1)->firstCtlBlk == NULL) {
         Kprintf("sysmem.c:%s:%04d:no contol data\n", "sceKernelSysMemMemSize", SYSMEM_C_LINE(764));
@@ -473,7 +498,101 @@ void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) 
     }
     resumeIntr(oldIntr);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+u32 sceKernelSysMemMemSize(void) {
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data\n", "sceKernelSysMemMemSize", SYSMEM_C_LINE(764));
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemMemSize", SYSMEM_C_LINE(765));
+        sceKernelAssert(0, 0);
+        return 0;
+    }
+    return g_MemInfo_memSize;
+}
+
+u32 sceKernelSysMemMaxFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 max = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:: no contol data \n", "sceKernelSysMemMaxFreeMemSize", SYSMEM_C_LINE(782));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        u32 size = PartitionQueryMaxFreeMemSize(part);
+        if (max < size) {
+            max = size;
+        }
+    }
+    resumeIntr(oldIntr);
+    return max;
+}
+
+u32 sceKernelSysMemTotalFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 total = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data \n", "sceKernelSysMemTotalFreeMemSize", SYSMEM_C_LINE(809));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        total += PartitionQueryTotalFreeMemSize(part);
+    }
+    resumeIntr(oldIntr);
+    return total;
+}
+
+void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) {
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
+
+    part = MpidToCB(mpid);
+    oldIntr = suspendIntr();
+    if (needsInit != 0) {
+        info->info = part->ctlBlkCount;
+        info->size = part->size;
+        info->gen = part->unk18;
+        info->curSeg = &part->firstCtlBlk->segs[0];
+    } else if (info->gen != part->unk18) {
+        info->info = -1;
+        info->size = -1;
+        info->curSeg = NULL;
+    } else if (info->curSeg == NULL) {
+        info->info = part->size;
+        info->size = 1;
+    } else {
+        SceSysmemSeg *seg = info->curSeg;
+        u32 addr = part->addr + (seg->offset << 8);
+        u32 sz = seg->size << 8;
+        u32 used = seg->used;
+        info->info = addr;
+        info->size = sz;
+        if (used) {
+            SceSysmemCtlBlk *cb = part->firstCtlBlk;
+            while (cb != NULL) {
+                if ((u32)cb == addr) {
+                    info->size |= 2;
+                    break;
+                }
+                cb = cb->next;
+            }
+        } else {
+            info->size = sz | 1;
+        }
+        info->curSeg = seg->next;
+        if (info->curSeg->size == 0) {
+            info->curSeg = NULL;
+        }
+    }
+    resumeIntr(oldIntr);
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceKernelDeci2pRegisterOperations(s32 arg0) {
     D_0000C848 = arg0;
     return 0;
@@ -490,7 +609,21 @@ s32 sceKernelGetMEeDramSaveAddr(void) {
 s32 sceKernelGetAWeDramSaveAddr(void) {
     return D_0000C888 + 0x200000;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 sceKernelDevkitVersion(void) {
+    return 0x01000200;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 sceKernelDevkitVersion(void) {
+    return 0x01000300;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000A5D0(s32 arg0) {
     return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
 }
@@ -498,15 +631,42 @@ s32 func_0000A5D0(s32 arg0) {
 s32 func_0000A5FC(s32 arg0) {
     return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysmem_100_main", suspendIntr);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysmem_100_main", suspendIntr);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysmem_100_main", resumeIntr);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysmem_100_main", resumeIntr);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysmem_100_main", resumeIntrWithSync);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysmem_100_main", resumeIntrWithSync);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000A6B4(s32 arg0) {
     return arg0 == 0;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysmem_100_main", func_0000C99C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysmem_100_main", func_0000C99C);
+#endif

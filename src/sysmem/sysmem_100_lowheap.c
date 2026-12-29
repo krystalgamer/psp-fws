@@ -6,10 +6,10 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
+#if FW_VERSION < 150
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
 
-#if FW_VERSION == 100
 void func_000049E0(SceSysmemLowheap *lh, u32 size) {
     u32 nblocks, cnt;
     SceSysmemLowheapBlock *first, *end;
