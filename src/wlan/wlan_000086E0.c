@@ -605,9 +605,36 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000B450);
+#if FW_VERSION < 201
+s32 func_0000B450(s32 intr, void *arg) {
+    SceWlanMac *mac = (SceWlanMac *)arg;
+    s32 oldIntr = sceKernelCpuSuspendIntr();
+    u32 status = *mac->bus.statusReg;
 
+    *mac->bus.reg |= 0x800;
+    if (status & 0x1000) {
+        sceKernelSetEventFlag(mac->bus.evf, 2);
+    }
+    if (status & 0x2000) {
+        if (mac->flags & 1) {
+            if ((status & 0xA) == 0xA) {
+                sceKernelSetEventFlag(mac->bus.evf, 8);
+            } else {
+                sceKernelSetEventFlag(mac->bus.evf, 1);
+            }
+        } else {
+            sceKernelSetEventFlag(mac->bus.evf, 1);
+        }
+    }
+    if (status & 0x4000) {
+        sceKernelSetEventFlag(mac->bus.evf, 4);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00009810(void) {
     return 0;
 }
