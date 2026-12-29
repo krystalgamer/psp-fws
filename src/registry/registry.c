@@ -189,7 +189,40 @@ end:
     return ret;
 }
 #else
+#if FW_VERSION < 282
+s32 sceRegExit(void) {
+    SceRegHive *h;
+    s32 i;
+    s32 ret;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    ret = 0x8008272C;
+    if (g_initialized == 0)
+        goto end;
+    h = g_hiveHead;
+    for (i = 0; i < g_hiveCount; i++) {
+        if (h->openCount != 0) {
+            func_00006EF0(h->iregFd);
+            func_00006EF0(h->dregFd);
+        }
+        h = h->next;
+    }
+    if (g_semaId > 0) {
+        sceKernelDeleteSema(g_semaId);
+        g_semaId = -1;
+    }
+    regHeapDelete();
+    g_openMode = 0;
+    g_initialized = 0;
+    setK1(oldK1);
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegExit);
+#endif
 #endif
 
 s32 module_reboot_before(void) {

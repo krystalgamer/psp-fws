@@ -2002,7 +2002,7 @@ extern "C" const u16 *func_00007A00(void *a0, s32 a1) {
     if (g == 0 || g->view == 0) {
         return 0;
     }
-#if FW_VERSION == 103
+#if FW_VERSION == 103 && PAF_P4_150 == 0
     s32 res = *(s32 *)((u8 *)g->view + 0x54);
 #else
     s32 res = g->view->resource;

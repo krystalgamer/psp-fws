@@ -343,13 +343,17 @@ s32 func_00013D08(s32, s32);
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00013A50(u8 *arg0) {
     s32 r = 0x14;
     if (arg0 == 0) {
         return 0x14;
     }
+#if FW_VERSION >= 150
+    switch (*(s32 *) (arg0 + 0x5C)) {
+#else
     switch (*(s32 *) (arg0 + 0x58)) {
+#endif
     case 1:
         r = 0x13;
         break;
@@ -384,10 +388,6 @@ extern "C" s32 func_00013A50(u8 *arg0) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013A50);
 #endif
 
 #if FW_VERSION < 201

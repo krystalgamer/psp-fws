@@ -4,14 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct UsbReqNode {
-    u8 pad0[0x10];
-    s32 (*op10)(void *);
-    u8 pad14[0x2C];
-    struct UsbReqNode *next;
-} UsbReqNode;
-
-
 typedef struct SceUsbdDeviceRequest {
     u8 bmRequestType;
     u8 bRequest;
@@ -252,6 +244,8 @@ static inline u32 usbbdAlign64(u32 x) {
     return ((x - 1) | 0x3F) + 1;
 }
 
+struct SceUsbDrvList;
+
 struct Unk_func_00008318_0 {
     u8 pad0[0x40];
     struct Unk_func_00008318_temp_a0 *unk40;
@@ -266,6 +260,13 @@ struct Unk_func_00008318_temp_a0 {
     u8 pad0[0x40];
     void *unk40;
 };
+
+typedef struct UsbReqNode {
+    u8 pad0[0x10];
+    s32 (*op10)(void *);
+    u8 pad14[0x2C];
+    struct UsbReqNode *next;
+} UsbReqNode;
 
 extern s32 D_000094F0;
 extern char D_00009520[];
@@ -469,12 +470,11 @@ s32 sceUsbBus_driver_8A3EB5D2(void);
 void sceUsbBus_driver_90B82F55(void);
 void sceUsbBus_driver_FBA2072B(void);
 s32 sceUsbDeactivate();
-struct SceUsbDrvList;
 s32 sceUsbGetDrvList(u32 flags, struct SceUsbDrvList *list, s32 size);
 s32 sceUsbGetState(void);
-s32 sceUsbStop(const char *name, s32 args, void *argp);
+s32 sceUsbStop(const char *driverName, s32 size, void *args);
 s32 sceUsbWaitCancel(void);
-s32 sceUsbWaitState(u32 arg0, s32 arg1, void *arg2);
+s32 sceUsbWaitState(u32 state, s32 waitMode, void *timeout);
 s32 sceUsbWaitStateCB(u32 arg0, s32 arg1, void *arg2);
 s32 sceUsbbdClearFIFO(SceUsbdEndpoint *ep);
 s32 sceUsbbdRegister(SceUsbdDriver *drv);

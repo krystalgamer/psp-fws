@@ -880,6 +880,9 @@ struct ParamE0B4 {
     u8 pad0[0x10];
     s32 unk10;
     u8 pad14[0xA1C];
+#if FW_VERSION == 102
+    u8 padA30_102[0x10];
+#endif
     u8 unkA30;
 };
 #endif
@@ -913,7 +916,7 @@ extern "C" s32 func_0000E0B4(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" s32 func_0000E180(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
@@ -924,10 +927,6 @@ extern "C" s32 func_0000E180(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E180);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1129,10 +1128,10 @@ Class_00020010::~Class_00020010() {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000E7A4(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_0000E7E0((SdSaveEntry *) arg0);
 }
 
@@ -1148,13 +1147,10 @@ void func_0000E7E0(SdSaveEntry *arg0)
     arg0->subTitle[0] = 0;
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
-}
-#endif
-
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E7A4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E7E0);
+    sce_paf_private_memset(arg0->pad14_102, 0, 0x10);
+#endif
+}
 #endif
 
 #if FW_VERSION < 150

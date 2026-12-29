@@ -1987,7 +1987,12 @@ void func_000053F0(void) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000053F0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern void *D_0001DEC8;
+extern void *D_0001DECC;
+extern "C" void func_00018428(void *);
+#endif
 void func_00005504(void) {
     s32 temp_s0;
 
@@ -1995,10 +2000,17 @@ void func_00005504(void) {
     if (temp_s0 != 0) {
         delete (paf::Framework *) temp_s0;
     }
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    func_00018428(D_0001DEC8);
+    D_0001DEC8 = 0;
+    func_00018428(D_0001DECC);
+    D_0001DECC = 0;
+#else
     sce_paf_private_free(D_0001A9A0);
     D_0001A9A0 = 0;
     sce_paf_private_free(D_0001A9A4);
     D_0001A9A4 = 0;
+#endif
     func_00003A3C();
 }
 #endif
@@ -2007,10 +2019,6 @@ void func_00005504(void) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005FAC);
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000061BC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005504);
 #endif
 
 #if FW_VERSION < 150
@@ -2233,14 +2241,14 @@ void func_00005AA8(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00005AC4(void) {
-    sce_paf_private_free();
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005AC4);
+    ((void (*)(void))func_00018428)();
+#else
+    sce_paf_private_free();
+#endif
+}
 #endif
 
 #if FW_VERSION < 201

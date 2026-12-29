@@ -231,7 +231,10 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00018428(void *);
+#endif
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
     void *buf;
@@ -252,7 +255,11 @@ extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
             return buf;
         }
     }
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    func_00018428(buf);
+#else
     sce_paf_private_free(buf);
+#endif
     return 0;
 }
 #endif
@@ -269,10 +276,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c3", func_000131F4_v150);
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00013330);
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00013388);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000EEE0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

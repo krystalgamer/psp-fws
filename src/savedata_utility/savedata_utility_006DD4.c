@@ -2486,7 +2486,7 @@ s32 func_0000D678(SuUtil38_M32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1) {
     paf::PhWidget *x = arg1->parent;
     func_00004974(x, arg0->ctx, 0);
@@ -2494,10 +2494,6 @@ s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1) {
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
     arg1->SetTimeout(0x6E, D_0001F920, func_0000827C, arg0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000819C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

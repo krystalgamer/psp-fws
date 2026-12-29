@@ -130,13 +130,20 @@ void func_00002F14(paf::PhXmList *list)
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00002F14);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_000143A4[];
+#endif
 void func_00002FEC(paf::PhXmList *w, void *arg, s32 index)
 {
     Str_00000B48Local label;
 
     func_0000D89C((s32) arg, index, &label.str);
+#if FW_VERSION >= 150
+    switch (D_000143A4[index]) {
+#else
     switch (D_00012FD0[index]) {
+#endif
     case 1: {
         s32 v = 0;
         s32 err = func_00000AE8(D_00012FC0[index], 2, 4, &v);
@@ -148,7 +155,11 @@ void func_00002FEC(paf::PhXmList *w, void *arg, s32 index)
         func_0000DAB0(w, index, &label.str, &value, 1);
         break;
     }
+#if FW_VERSION >= 150
+    case 6: {
+#else
     case 5: {
+#endif
         char code[3];
         sce_paf_private_memset(code, 0, sizeof(code));
         s32 err = func_00000AE8(D_00012FC0[index], 4, 2, code);
@@ -164,10 +175,6 @@ void func_00002FEC(paf::PhXmList *w, void *arg, s32 index)
         break;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00002FEC);
 #endif
 
 #if FW_VERSION < 201

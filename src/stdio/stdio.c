@@ -409,6 +409,20 @@ s32 fdgetc(s32 fd) {
         return -1;
     return c;
 }
+#elif FW_VERSION == 152
+s32 fdgetc(s32 fd) {
+    u8 c;
+
+    if (D_00001290 != 0) {
+        if (sceIoRead(D_00001560, &c, 1) == 1)
+            return c;
+        return -1;
+    } else {
+        if (sceKernelDebugRead(fd, &c, 1) == 1)
+            return c;
+        return -1;
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
@@ -434,6 +448,20 @@ static inline s32 read_fd150(s32 fd) {
 
 s32 getchar(void) {
     return read_fd150(0);
+}
+#elif FW_VERSION == 152
+s32 getchar(void) {
+    u8 c;
+
+    if (D_00001290 != 0) {
+        if (sceIoRead(D_00001560, &c, 1) == 1)
+            return c;
+        return -1;
+    } else {
+        if (sceKernelDebugRead(0, &c, 1) == 1)
+            return c;
+        return -1;
+    }
 }
 #elif FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", getchar);
