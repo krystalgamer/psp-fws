@@ -531,7 +531,7 @@ s32 func_00002E74(void *arg0, u8 *sense);
 s32 func_0000318C(u8 *arg0, u8 *sense);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00000968(u8 *cmd, u8 *sense)
 {
     s32 ret;
@@ -926,7 +926,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_0000109C);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001304);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000013FC(s32 a, s32 b, s32 c, s32 d)
 {
     s32 ret = sceMgrGenerateICV(a, b, 0, c, D_00004B54);
