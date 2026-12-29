@@ -8937,8 +8937,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAFC0);
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf6ThreadC2EjjPKcj);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+paf::Thread::~Thread() {
+    sceKernelDeleteThread(unk4);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf6ThreadD2Ev);
+#endif
+
+#if FW_VERSION >= 200
 
 void func_0008A21C(struct Unk_func_0008A21C_0 *arg0) {
     arg0->unk0 = &D_000DAFE8;
@@ -8950,6 +8957,9 @@ void func_0008A244(struct Unk_func_0008A244_0 *arg0) {
     sceKernelDeleteThread(arg0->unk4);
     operator delete((void *) (arg0));
 }
+#endif
+
+#if FW_VERSION >= 150
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

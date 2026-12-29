@@ -72,7 +72,15 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void PhWidget_D2(void *);
+extern "C" void func_0007DD48(void **o) {
+    *o = &D_000D8E30;
+    PhWidget_D2(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DD48);
+#endif
 #endif
 
 Class_000D8E30::~Class_000D8E30() {
@@ -149,7 +157,14 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000662FC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0007DF64(void **o) {
+    *o = &D_000D8F40;
+    PhWidget_D2(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DF64);
+#endif
 #endif
 
 #if FW_VERSION < 250
@@ -846,10 +861,15 @@ static inline paf::PhAppear *mkApp_675A8(void *self, paf::PhAppear *appear) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_000D9150::Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear)
-    : paf::PhWidget(parent, mkApp_675A8(this, appear)) {
+    : paf::PhWidget(parent, mkApp_675A8(this, appear))
+#if FW_VERSION >= 150
+    , f330(0), f334(100.0f), f338(100.0f), f33C(0), f340(0), f344(0), f348(250.0f)
+#endif
+{
     this->flags |= 0x100;
+#if FW_VERSION == 100
     this->f334 = 100.0f;
     this->f338 = 100.0f;
     this->f348 = 250.0f;
@@ -857,6 +877,7 @@ Class_000D9150::Class_000D9150(paf::PhWidget *parent, paf::PhAppear *appear)
     this->f340 = 0;
     this->f344 = 0;
     this->f330 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000675A8);
@@ -870,7 +891,12 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScrollC1EPNS_8PhWidgetEPNS_
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000676A8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0007EF24(void **o) {
+    *o = &D_000D9150;
+    PhWidget_D2(o);
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EE78);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EF24);
