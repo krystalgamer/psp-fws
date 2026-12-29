@@ -3984,7 +3984,35 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", UFatDevctl);
+s32 UFatDevctl(SceIoIob *iob, const char *devname, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    s32 ret;
+
+    /* wait_sema() written out: here the power lock is taken after the error check */
+    ret = sceKernelWaitSema(D_0000D354, 1, NULL);
+    if (ret != 0) {
+        Kprintf(D_0000CF5C, D_0000CF6C, ret);
+    }
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatDevctl", ret);
+        return 0x80010005;
+    }
+    sceKernelPowerLock(0);
+    func_00008914();
+    ret = 0x80010016;
+    switch (cmd) {
+    case 0x100:
+    case 0x5802:
+        ret = func_00002B88();
+        if (ret >= 0) {
+            func_00008914();
+            ret = 0;
+        }
+        break;
+    }
+    func_00008914();
+    signal_sema(D_0000D354);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
