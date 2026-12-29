@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-thread-jumps */
+/* cflags: -O2 -ffunction-sections */
 /* cst: unmerged */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1

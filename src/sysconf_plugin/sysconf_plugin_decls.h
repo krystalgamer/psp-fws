@@ -820,9 +820,16 @@ public:
 #ifdef __cplusplus
 /* a plugin's interface table (Module::GetInterface(1)) */
 struct SysconfPluginIface {
+#if FW_VERSION >= 103
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+#else
     void (*unk0)(void);
     void (*unk4)(void);
     void (*unk8)(void);
+#endif
 };
 void func_0000229C(s32 arg0);
 /* 1.00 layout (as dialogmain's and game's) */
@@ -834,7 +841,14 @@ public:
     }
     Str_0000077C name;
     Str_0000077C module;
+#if FW_VERSION >= 103
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+#else
     SysconfPluginIface iface;
+#endif
     Str_0000077C rco;
     s32 unk30;
     s32 unk34;
@@ -994,6 +1008,7 @@ extern paf::PhWidget *D_00015224;
 #endif
 #ifdef __cplusplus
 extern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
+extern paf::SurfaceRCPtr<paf::Surface> D_00015C6C;
 #endif
 extern s32 D_00015234;
 extern s32 D_00015238[3];
@@ -1698,6 +1713,8 @@ void func_0000D3F4(void);
 #ifdef __cplusplus
 #if FW_VERSION < 201
 s32 func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg);
+s32 func_0000D530(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg);
+s32 func_0000E0C0(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg);
 #else
 void func_0000D430(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), s32 arg);
 #endif
@@ -1958,6 +1975,8 @@ s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 #ifdef __cplusplus
 s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
 #endif
+s32 sceKernelPowerUnlock(s32);
+s32 scePowerCancelRequest(void);
 s32 scePowerGetBatteryLifePercent(void);
 s32 scePowerGetBatteryLifeTime(void);
 s32 scePowerIsBatteryCharging(void);

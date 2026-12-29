@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -312,17 +312,21 @@ s32 Class_00004490_2::PopPage() {
     return 0;
 }
 
+static inline bool ArrIsEmpty(const Arr_00003514 *a) {
+    return a->count == 0;
+}
+
 s32 Class_00004490_2::ReplacePage(const char *page) {
     Arr_00003514 *a = &arr;
     s32 root;
 
-    if (__builtin_expect(a->count != 0, 0)) {
+    if (__builtin_expect(!ArrIsEmpty(a), 0)) {
         Str_000005CC *top = arr.data + a->count;
         unk4->PageClose(top[-1].buf);
         a->PopBack();
     }
 
-    if (a->count == 0) {
+    if (ArrIsEmpty(a)) {
         NsuStrLocal s;
         s.str.Assign(page);
         a->PushBack(s.str);

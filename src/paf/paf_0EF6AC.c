@@ -1,8 +1,8 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
-/* cst[100]: unmerged */
+/* cflags[100,150,151,152]: -O2 -ffunction-sections */
+/* cst[100,150,151,152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
 #if FW_VERSION < 200
@@ -209,26 +209,14 @@ const char *paf::PhSpin::WidgetType() {
     return (const char *) D_001A481C;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B044);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B058);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B128);
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F610);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D058);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D07C);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D0A0);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6EC);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -352,10 +340,13 @@ struct PhWidget_Sp {
     s32 f14;
     u8 pad18[0x1D4];
     s32 f1EC;
-    u8 pad1F0[0x18];
+    u8 pad1F0[0xD];
+    u8 f1FD;
+    u8 pad1FE[0xA];
     float f208;
     u8 pad20C[0x330 - 0x20C];
     PhWidget_Sp(paf::PhWidget *p, paf::PhAppear *a);
+    void UpdateCameras();
 };
 
 struct PhSpin_Ctor : public PhWidget_Sp {
@@ -378,7 +369,7 @@ struct PhSpin_Ctor : public PhWidget_Sp {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 PhSpin_Ctor::PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget_Sp(parent, appear),
       f330(false), f331(false), f332(false), f333(false), f334(false),
@@ -394,6 +385,10 @@ PhSpin_Ctor::PhSpin_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     func_0008A498(mem, this, app);
     text = (PhLabelText_Sp *)mem;
     f14 |= 0x590;
+#if FW_VERSION >= 150
+    f1FD = 0;
+    UpdateCameras();
+#endif
 
     p0.SetStyle(0xF, 0x70);
     p0.SetStyle(0xD, false);
@@ -480,7 +475,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D1Ev);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D0Ev);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::HandleKeyEvent(paf::PhEvent *ev) {
     paf::PhHandler::HandleKeycodeEvent(ev);
     if (*(u16 *) ((u8 *) ev + 4) == 0x11) {
@@ -602,7 +597,7 @@ struct PhSpin_0F0978 : public paf::PhSpin {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PhSpin_0F0978::Method_000F0978(paf::PhEvent *ev) {
     if (unk334 != 0) {
         DoCallBack(0x80009, ev);
@@ -622,7 +617,7 @@ s32 PhSpin_0F0978::Method_000F0978(paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0978);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinFocus(paf::PhEvent *ev, bool flag) {
     if (unk331 == 0) {
         vfunc64(5);
@@ -685,7 +680,7 @@ void paf::PhSpin::UpdateSpinState() {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0D20);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::GetSpinStyleInt(s32 id) {
     float f = 0.0f;
     if (id == 5) {
@@ -700,7 +695,7 @@ s32 paf::PhSpin::GetSpinStyleInt(s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094A80);
 #endif
 
@@ -791,7 +786,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
     s32 r;
     switch ((u16) id) {
@@ -819,21 +814,7 @@ s32 paf::PhSpin::SetSpinItemStyleBool(s32 id, s32 v, bool b) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094CEC);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D08);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D20);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D28);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D30);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D38);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinItemStyleInt(s32 id, s32 v, s32 w) {
     s32 r;
     switch ((u16) id) {
@@ -861,21 +842,7 @@ s32 paf::PhSpin::SetSpinItemStyleInt(s32 id, s32 v, s32 w) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1080);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E00);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E1C);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E34);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E3C);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E44);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E4C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinItemStyleFloat(s32 id, s32 v, float f) {
     s32 r;
     switch ((u16) id) {
@@ -903,21 +870,7 @@ s32 paf::PhSpin::SetSpinItemStyleFloat(s32 id, s32 v, float f) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1194);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F10);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F28);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F40);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F48);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F50);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F58);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinItemStyleVec4(s32 id, s32 v, void *vec) {
     s32 r;
     switch ((u16) id) {
@@ -945,20 +898,6 @@ s32 paf::PhSpin::SetSpinItemStyleVec4(s32 id, s32 v, void *vec) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F129C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009501C);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095038);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095050);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095058);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095060);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095068);
-#endif
-
 #if FW_VERSION < 200
 static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
     p->flags |= 0x8000;
@@ -966,7 +905,7 @@ static inline void setPrimTex(paf::PhSPrim *p, const s32 *v) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 paf::PhSpin::SetSpinTexture(s32 *v, s32 id) {
     switch ((u16) id) {
     case 2:
@@ -1001,20 +940,6 @@ s32 paf::PhSpin::SetSpinTexture(s32 *v, s32 id) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095130);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095160);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009517C);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095190);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951A4);
-
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
-#endif
-
 #if FW_VERSION < 200
 extern "C" s32 func_000F14FC(char *o, s32 a, s32 b);
 
@@ -1047,7 +972,7 @@ struct ObjF15A4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000F15A4(ObjF15A4 *a0, const vec4 &a1) {
     ((paf::PhWidget *)a0)->SetSize_ontimer(a1);
     if (a1.x != 0.0f) {
@@ -1189,9 +1114,10 @@ struct PhSpin_F18E8 {
 extern const float D_0012F780;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhSpin::InitSpin() {
     float x;
+#if FW_VERSION == 100
     if (this->unk350 & 1) {
         x = this->unk354 * 0.5f;
     } else if (this->unk350 & 2) {
@@ -1203,33 +1129,24 @@ void paf::PhSpin::InitSpin() {
     this->prim1.SetStyle(0x10, vec4(x, 12.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
     this->prim2.SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
     this->prim3.SetStyle(0x10, vec4(x, D_0012F780, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+#else
+    x = 0.0f;
+    switch (this->unk350 & 0xF) {
+    case 1:
+        x = this->unk354 * 0.5f;
+        break;
+    case 2:
+        x = -this->unk354 * 0.5f;
+        break;
+    }
+    this->prim0.SetStyle(0x10, vec4(x, 11.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim1.SetStyle(0x10, vec4(x, 11.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    this->prim2.SetStyle(0x10, vec4(x, -11.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    this->prim3.SetStyle(0x10, vec4(x, -11.0f, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F18E8);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011DAD8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011DBB8);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011B2D8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011B3B8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D158);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B2A8);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D238);
 #endif
 
 #if FW_VERSION < 200

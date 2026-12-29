@@ -177,7 +177,7 @@ void func_00014798(void)
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CCE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C060(paf::PhXmList *w)
 {
     D_00013158 = w->GetFocus();
@@ -185,6 +185,11 @@ void func_0000C060(paf::PhXmList *w)
         func_0000D430(w->unk1D0, 0x80108302, 0, 0);
         return;
     }
+#if FW_VERSION >= 150
+    if (vsh::OptionMenu::IsOpen()) {
+        return;
+    }
+#endif
     func_00016A7C(w, 1);
     if ((u32) D_00013158 < 2) {
         paf::View *view = (paf::View *) paf::View::Find(D_0001CCE4);
@@ -199,19 +204,29 @@ void func_0000C060(paf::PhXmList *w)
 
         param.name.Assign(D_0001CCE4);
         param.module.Assign("sysconf_plugin");
+#if FW_VERSION >= 103
+        param.unk18 = iface->unk0;
+        param.unk1C = iface->unk4;
+        param.unk24 = iface->unkC;
+#else
         param.iface = *iface;
+#endif
         param.rco.Assign("flash0:/vsh/resource/auth_plugin.rco");
+#if FW_VERSION == 100
         param.unk34 = 0x31;
+#else
+        param.unk34 = 0x30;
+#endif
         param.unk4C = 0xC;
         paf::View::Load(param, (void (*)(paf::View *)) func_00014798);
     } else {
+#if FW_VERSION >= 150
+        func_0000EAF0((s32) &D_0001F31C, D_00013158, 0, 0);
+#else
         func_0000EAF0(&D_0001F31C, D_00013158, 0);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000C060);
 #endif
 
 #if FW_VERSION == 100
@@ -391,7 +406,40 @@ void func_0000C87C(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000C87C);
+void func_0000C87C(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 v;
+    s32 err;
+    s32 i;
+    s32 sel;
+
+    if (D_00013158 != 1) {
+        func_000162B8(list, D_0001315C[D_00013158]);
+        return;
+    }
+    v = 0;
+    sel = -1;
+    err = func_00000AE8(D_00013160, 2, 4, &v);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    for (i = 0; i < 12; i++) {
+        if (D_0001316C[i] == v) {
+            sel = i;
+            break;
+        }
+    }
+    if (sel < 0) {
+        if (v < 0) {
+            sel = 0;
+        }
+        if (v >= 12) {
+            sel = 1;
+        }
+    }
+    list->SetSelected(sel);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1403,7 +1451,7 @@ s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 {
     const char *page = func_0000E898(mgr, index);
@@ -1422,12 +1470,12 @@ s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EAF0);
 #endif
 
-#if FW_VERSION == 100
-/* three unreferenced empty strings follow "mlist" in 1.00 */
+#if FW_VERSION < 150
+/* three unreferenced empty strings follow "mlist" in 1.00-1.03 */
 __asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.previous");
 #endif
 
