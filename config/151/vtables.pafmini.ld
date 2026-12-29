@@ -772,3 +772,7 @@ _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei = _ZN13ClutObj_AE210C1EPv15
 surf_get_bpp_8E13C = func_000AB680;
 func_0000055C = _ZN3paf9FrameworkC2ERKNS0_9InitParamE;
 func_0000EC2C = _ZN3paf6ModuleC2EPKcS2_i;
+func_0003FF48 = _ZN14Class_000D75C0D1Ev;
+func_0003FF70 = _ZN14Class_000D75C0D0Ev;
+func_00065FC4 = _ZN3paf7PhPlaneC2EPNS_8PhWidgetEPNS_8PhAppearE;
+func_000814CC = _ZN9Obj_814CC6MethodEi;

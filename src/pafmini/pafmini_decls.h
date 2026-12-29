@@ -4463,14 +4463,10 @@ public:
     static void operator delete[](void *);
     ~PSJSValue();
     void SetAttr(psjsname const&, PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     bool ToBool() const;
     int ToInt32() const;
     bool GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
-#elif FW_VERSION <= 152
-    bool ToBool() const;
-    int ToInt32() const;
-    int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
 #else
     void ToBool() const;
     void ToInt32() const;
@@ -4522,7 +4518,7 @@ public:
     virtual int IsClass(unsigned short const*) const;           /* func_0002B094 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;
     PAF_VSLOT(10);                                              /* func_0002B0BC in 1.00 */
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     virtual PSJSValue ToPrimitive(ToPrimitiveHint) const;
 #else
     virtual int ToPrimitive(ToPrimitiveHint) const;
@@ -7510,7 +7506,7 @@ s32 func_00040774(struct Unk_func_00040774_0 *arg0);
 void func_000408AC(void *arg0, s32 arg1);
 void func_000408D0(struct Unk_func_000408D0_0 *arg0);
 void func_00040A0C(void *, void *);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct V_0A0C;
 void func_00040A80(struct V_0A0C *, int);
 #else
@@ -7693,7 +7689,11 @@ void func_00049FE8(s32 arg0, s32 arg1, bool arg2);
 #endif
 M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
+#if FW_VERSION < 200
+s32 func_0004A290(s32, s32, s32);
+#else
 M2C_UNK func_0004A290(s32);
+#endif
 s32 func_0004A54C(s32);
 #endif
 #endif
@@ -7747,7 +7747,7 @@ s32 func_0004BB04(s32, s32, s32, s32);
 #endif
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0);
 M2C_UNK func_0004BE40(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0004BF08(u8 *obj);
 #else
 M2C_UNK func_0004BF08(s32);
@@ -8219,7 +8219,7 @@ s32 func_00066208(void);
 void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct PhBar_66980;
 struct Ev_66980;
 void func_00066980(struct PhBar_66980 *arg0, struct Ev_66980 *arg1);
@@ -8713,7 +8713,7 @@ s32 func_00078800(struct Unk_func_00078800_0 *arg0, s32 arg1);
 s32 func_00078800(struct Unk_func_00078800_0 *arg0);
 #endif
 float func_00078838(struct PafTimerOwner *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00078850(struct PafTimerOwner *arg0);
 #else
 M2C_UNK func_00078850(struct PafTimerOwner *arg0);
@@ -10141,7 +10141,7 @@ void sceGuPixelMask(u32 arg0);
 void sceGuSendCommandf(void);
 void sceGuSendCommandi(s32 arg0, s32 arg1);
 s32 sceGuSetCallback(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void sceGuStart(s32, void *, s32);
 #else
 s32 sceGuStart(s32, void *, s32);

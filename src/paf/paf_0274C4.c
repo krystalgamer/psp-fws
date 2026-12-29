@@ -1073,7 +1073,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260C4);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260E4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260F4);
 #endif
 
@@ -1081,7 +1081,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001260F4);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001651C8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126100);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126108);
@@ -1091,7 +1091,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126108);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126114);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126124);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126130);

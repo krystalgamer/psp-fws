@@ -130,13 +130,13 @@ extern "C" s32 func_000C3250(s32 a, s32 b, u8 c) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3250);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void paf::PhApplication::StartDispList() {
     sceGuStart(0, (void *) D_0013907C, D_00139080);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication13StartDispListEv);
 #endif
 

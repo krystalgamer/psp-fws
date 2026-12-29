@@ -62,11 +62,12 @@ Class_0019D328::~Class_0019D328() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2D68);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern "C" s32 sceDisplaySetFrameBuf(s32, s32, s32, s32);
 void func_000C2D68(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
