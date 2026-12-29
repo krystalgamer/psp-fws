@@ -179,7 +179,8 @@ public:
 #endif
 
 struct Unk_D_00003D0C {
-    u8 pad0[0x1C];
+    s32 unk0;
+    u8 pad4[0x18];
     s32 unk1C;
     u8 pad20[0x10];
     s32 unk30;
@@ -615,6 +616,7 @@ s32 sceWlanGetSwitchState(void);
 s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
 void func_000001C4(void);
 u8 func_000001F0(void);
+void func_000002F8(paf::View *view);
 void func_000003CC(void);
 void func_000005A4(s32 arg0);
 void func_00000610(s32 arg0);
@@ -641,11 +643,13 @@ s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 g_nsu_mode;
+extern s32 g_nsu_size;
 extern const char D_00003CC4[];
 extern const char D_00003E18[];
 extern u32 D_00004280;
 extern void *D_00004310;
 extern s32 D_00004314;
+void func_000002B4(paf::View *view);
 void func_0000072C(s32 arg0);
 void func_000007A0(s32 accept, paf::PhWidget *w);
 s32 func_00000804(void);
@@ -667,6 +671,10 @@ s32 func_000021D4(s32 arg0, s32 arg1);
 s32 func_000023BC(s32 arg0);
 s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize);
+s32 sceIoGetstat(const char *path, void *stat);
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
+s32 sceIoClose(s32 fd);
 #endif
 #if defined(__cplusplus) && FW_VERSION < 201
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */

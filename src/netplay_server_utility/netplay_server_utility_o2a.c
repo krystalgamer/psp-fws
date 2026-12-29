@@ -313,7 +313,63 @@ s32 func_00001F28(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001F3C);
+s32 func_00001F3C(s32 arg0) {
+#if FW_VERSION == 102
+    s32 reply;
+    s32 ret;
+
+    D_00003E2C = 0;
+    switch (arg0) {
+    case 1:
+        reply = 1;
+        break;
+    case 2:
+        reply = 0;
+        break;
+    default:
+        return 0x80108505;
+    }
+    if (D_00004600 < 0) {
+        reply = 0;
+    }
+    ret = sceNetAdhocDownloadReplySession(&D_00003E30, reply);
+    if (ret >= 0) {
+        ret = (D_00004600 < 0) ? D_00004600 : 0;
+    }
+    return ret;
+#else
+    void *mac;
+    s32 reply;
+    s32 ret;
+
+    D_00003E2C = 0;
+    switch (arg0) {
+    case 1:
+        mac = &D_00003E30;
+        reply = 1;
+        break;
+    case 2:
+        mac = &D_00003E30;
+        reply = 0;
+        break;
+    case 3:
+        reply = 2;
+        mac = 0;
+        break;
+    default:
+        return 0x80108505;
+    }
+    if (D_00004600 < 0) {
+        reply = 2;
+        mac = 0;
+    }
+    ret = sceNetAdhocDownloadReplySession(mac, reply);
+    if (ret >= 0) {
+        ret = (D_00004600 < 0) ? D_00004600 : 0;
+    }
+    return ret;
+#endif
+}
 
 s32 func_00001FB4(void) {
     return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
@@ -357,7 +413,38 @@ s32 func_000023A8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000023BC);
+s32 func_000023BC(s32 arg0) {
+    void *mac;
+    s32 reply;
+    s32 ret;
+
+    D_00003E2C = 0;
+    switch (arg0) {
+    case 1:
+        mac = &D_00003E30;
+        reply = 1;
+        break;
+    case 2:
+        mac = &D_00003E30;
+        reply = 0;
+        break;
+    case 3:
+        reply = 2;
+        mac = 0;
+        break;
+    default:
+        return 0x80108605;
+    }
+    if (D_00004600 < 0) {
+        reply = 2;
+        mac = 0;
+    }
+    ret = sceNetAdhocDownloadReplySession(mac, reply);
+    if (ret >= 0) {
+        ret = (D_00004600 < 0) ? D_00004600 : 0;
+    }
+    return ret;
+}
 
 s32 func_00002468(void) {
     return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
@@ -483,9 +570,6 @@ s32 func_00001E4C(void) {
 #endif
 }
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001EDC);
-#else
 s32 func_00001EDC(void) {
     s32 ret;
 
@@ -503,7 +587,6 @@ s32 func_00001EDC(void) {
     }
     return ret;
 }
-#endif
 
 /* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
 #endif
