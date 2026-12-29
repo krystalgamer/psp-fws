@@ -915,7 +915,10 @@ extern s8 D_00015FA8;
 extern s8 D_000160E0;
 extern s32 D_000160EC;
 extern s32 D_000160F0;
+extern s32 D_000109B8;
 extern s32 D_00016168;
+extern s32 D_0001616C;
+extern s32 D_00016170;
 extern s32 D_0001617C;
 extern M2C_UNK D_000163E0;
 extern s32 D_00016F8C;
@@ -1175,7 +1178,7 @@ s32 func_00006EF0(OskEdit *edit, u32 key);
 void func_00001988(SceUtilityOskParams *p, u32 idx);
 void func_00006F1C(void);
 void func_00006F40(void);
-M2C_UNK func_00006F5C(...);
+void func_00006F5C(void);
 void func_00006F80(void);
 void func_000071C8(M2C_UNK **arg0);
 void func_0000772C(M2C_UNK **arg0);
@@ -1254,7 +1257,11 @@ s32 func_0000A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 char *func_0000A240(char *dst, s32 size, const char *src);
 s32 func_0000A270(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
 s32 func_0000A2B8(void *ctx, SceUID fd);
+#else
+s32 func_0000A2B8(void *ctx, void *fp, s32 offset, s32 whence);
+#endif
 s32 func_0000A478(s32 key, s32 prev);
 void func_0000A504(s32 arg0);
 s32 func_0000AA0C(OskInputBox *arg0);
@@ -1410,6 +1417,11 @@ s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*
 #endif
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 void *sce_paf_private_bsearch(const void *key, const void *base, s32 n, s32 size, void (*cmp)());
+s32 sce_paf_private_fclose(s32 fp);
+void *sce_paf_private_fopen(const char *path, const char *mode);
+s32 sce_paf_private_fread(void *buf, u32 size, u32 count, void *fp);
+s32 sce_paf_private_fseek(void *fp, s32 offset, s32 whence);
+s32 sce_paf_private_ftell(void *fp);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(s32);

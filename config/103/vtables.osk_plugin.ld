@@ -1,0 +1,11 @@
+sce_paf_private_fopen = func_0000C778;
+sce_paf_private_fclose = func_0000C780;
+sce_paf_private_fread = func_0000C798;
+sce_paf_private_fseek = func_0000C7A0;
+sce_paf_private_ftell = func_0000C7A8;
+sceKernelPowerLock = func_0000C9B0;
+sceKernelPowerUnlock = func_0000C9B8;
+sceUtilityDialogPowerLock = func_0000C9C8;
+sceUtilityDialogPowerUnlock = func_0000C9D0;
+RebootLock_Lock = func_0000CA20;
+RebootLock_Unlock = func_0000CA28;

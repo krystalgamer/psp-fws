@@ -1227,43 +1227,58 @@ void func_00009C14(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B264);
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern "C" {
+s32 func_0000B264(const u16 *a, const u16 *b) {
+    while (*a != 0 && *b != 0) {
+        s32 d = *a - *b;
+        b++;
+        a++;
+        if (d != 0) {
+            return d;
+        }
+    }
+    if (*a != 0) {
+        return 1;
+    }
+    if (*b != 0) {
+        return -1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2D0);
+s32 func_0000B2D0(s32 *arr, s32 idx) {
+    if (D_0001617C != 0) {
+        return arr[__builtin_allegrex_max(idx, 0)];
+    }
+    return arr[0];
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2FC);
+s32 func_0000B2FC(s32 *arr, s32 idx) {
+    if (D_0001617C != 0) {
+        return arr[__builtin_allegrex_max(idx, 0)];
+    }
+    return arr[0];
+}
 
 void func_0000B328(void) {
 
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B264);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2D0);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B2FC);
-
-void func_0000B328(void) {
-
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AA1C);
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" {
+s32 func_0000AA1C(s32 *arr, s32 idx) {
+    if (D_00010538 != 0) {
+        return arr[__builtin_allegrex_max(idx, 0)];
+    }
+    return arr[0];
+}
 
 void func_0000AA48(void) {
 
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AA1C);
-
-void func_0000AA48(void) {
-
 }
 #endif
 
@@ -1446,7 +1461,13 @@ void func_00009F7C(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009F7C);
+void func_00009F7C(void)
+{
+    D_000109B8 = -1;
+    D_00016168 = 0;
+    D_0001616C = 0;
+    D_00016170 = 0;
+}
 #endif
 
 #if FW_VERSION < 201

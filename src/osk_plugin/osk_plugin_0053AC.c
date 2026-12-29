@@ -480,17 +480,7 @@ void func_00006384(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o)
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006384);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006F1C);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006F40);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006F5C);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006F80);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_00006F1C(void) {
     sceUtilityDialogPowerLock(0);
     RebootLock_Lock();
@@ -500,7 +490,10 @@ void func_00006F40(void) {
     sceKernelPowerLock(0);
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006F5C);
+void func_00006F5C(void) {
+    RebootLock_Unlock();
+    sceUtilityDialogPowerUnlock(0);
+}
 
 void func_00006F80(void) {
     sceKernelPowerUnlock(0);
@@ -990,7 +983,21 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008560);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008660);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008668);
+struct OskCountWStr {
+    u16 *buf;
+    s32 len;
+};
+
+extern "C" s32 func_00008668(void *arg0, OskCountWStr *s) {
+    s32 cnt = 0;
+    s32 i;
+    for (i = 0; i < s->len; i++) {
+        if (s->buf[i] == '\n') {
+            cnt++;
+        }
+    }
+    return cnt;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000086A4);
 #endif
@@ -1349,11 +1356,15 @@ s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00009454);
+extern "C" void *func_00009454(void *ctx, const char *path, const char *mode) {
+    return sce_paf_private_fopen(path, mode);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008904);
+extern "C" void *func_00008904(void *ctx, const char *path, const char *mode) {
+    return sce_paf_private_fopen(path, mode);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1381,15 +1392,21 @@ s32 func_0000A270(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A270);
+s32 func_0000A270(s32 arg0, s32 arg1) {
+    return sce_paf_private_fclose(arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00009490);
+extern "C" s32 func_00009490(void *ctx, void *fp, void *buf, u32 size, u32 count) {
+    return sce_paf_private_fread(buf, size, count, fp);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008940);
+extern "C" s32 func_00008940(void *ctx, void *fp, void *buf, u32 size, u32 count) {
+    return sce_paf_private_fread(buf, size, count, fp);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1431,15 +1448,21 @@ s32 func_0000A2B8(void *ctx, SceUID fd)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A2B8);
+s32 func_0000A2B8(void *ctx, void *fp, s32 offset, s32 whence) {
+    return sce_paf_private_fseek(fp, offset, whence);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000094E0);
+extern "C" s32 func_000094E0(void *ctx, void *fp) {
+    return sce_paf_private_ftell(fp);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008990);
+extern "C" s32 func_00008990(void *ctx, void *fp) {
+    return sce_paf_private_ftell(fp);
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 152
