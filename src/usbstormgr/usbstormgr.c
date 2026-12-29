@@ -203,7 +203,32 @@ s32 func_000002F8(void *buf, s32 n)
     D_00004B00.flags &= ~7;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000002F8(void *buf, s32 n)
+{
+    s32 ret = 0;
+
+    if (D_00004B00.keyreg >= 0) {
+        ret = sceMgrFreeKeyReg(D_00004B00.keyreg);
+        if (ret < 0)
+            ret = func_00000000(ret, (s32)buf);
+    }
+    if (D_00004B00.ms >= 0) {
+        if (n != 0) {
+            ret = sceMgrMSDeauth(D_00004B00.ms);
+            if (ret < 0)
+                ret = func_00000000(ret, (s32)buf);
+        }
+    }
+    func_00003610();
+    D_00004B00.flags &= ~7;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000002F8);
 #endif
 
@@ -229,7 +254,28 @@ s32 func_000003C8(s32 arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000003C8(s32 arg)
+{
+    s32 retry = 0;
+    s32 ret;
+
+    if ((D_00004B00.mode & 3) && (D_00004B00.flags & 4))
+        retry = 1;
+    ret = sceMgrMSReadPoolPage(D_00004B00.ms, D_00004B00.pool, retry);
+    if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+        memset((void *)D_00004B00.pool, 0, 0x200);
+        ret = 0;
+    } else if (ret < 0) {
+        ret = func_00000000(ret, arg);
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C8);
 #endif
 
@@ -248,7 +294,24 @@ s32 func_00000468(s32 arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00000468(s32 arg)
+{
+    s32 retry = 0;
+    s32 ret;
+
+    if ((D_00004B00.mode & 3) && (D_00004B00.flags & 4)) {
+        retry = 1;
+    }
+    ret = sceMgrMSReadSeqPage(D_00004B00.ms, D_00004B00.page, retry);
+    if (ret < 0) {
+        ret = func_00000000(ret, arg);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000468);
 #endif
 
@@ -319,8 +382,8 @@ s32 func_00000538(s32 a, u8 *p, s32 c)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000538);
 #endif
 
-#if FW_VERSION == 100
-extern u8 D_00004AE2;
+#if FW_VERSION < 201
+typedef struct { u8 b[4]; } UsSeq4;
 
 typedef struct {
     u8 pad0[0x3C];
@@ -351,7 +414,7 @@ s32 func_000005A0(s32 arg0, u8 *cmd, u8 *sense){
     } else if (st->unk58 & 8) {
         ret = -3;
     } else {
-        D_00004AE2 = 1;
+        D_00005130[2] = 1;
         switch (cmd[0]) {
         case 0xA4:
             ret = func_0000085C(cmd, sense);
@@ -375,6 +438,11 @@ s32 func_000005A0(s32 arg0, u8 *cmd, u8 *sense){
         }
     }
     sceKernelPowerUnlock(0);
+#if FW_VERSION >= 102
+    if (ret < 0) {
+        tmp = -1;
+    }
+#endif
     D_00004B00.unk64 = tmp;
     D_00005130[2] &= ~1;
     return ret;
@@ -431,12 +499,8 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000764);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000888);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr", func_0000085C);
 #endif
 
 #if FW_VERSION == 352
@@ -469,11 +533,11 @@ INCLUDE_RODATA("nonmatchings/usbstormgr", D_00004F6C);
 INCLUDE_RODATA("nonmatchings/usbstormgr", D_00004F74);
 #endif
 
-#if FW_VERSION == 152 || (FW_VERSION >= 250 && FW_VERSION < 340)
+#if FW_VERSION >= 250 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000087C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000E74(void *arg0, u8 *sense);
 void func_00000FD4(void *arg0, void *arg1);
 s32 func_00000F68(struct Unk_func_0000019C_0 *arg0, struct Unk_func_0000019C_1 *arg1);
@@ -620,7 +684,6 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000A78);
 #endif
 
 #if FW_VERSION < 201
-typedef struct { u8 b[4]; } UsSeq4;
 
 s32 func_00000C30(void *arg0, u8 *sense)
 {
@@ -767,7 +830,69 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000FD4);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstormgr", func_0000105C);
+s32 func_0000105C(void *arg0, u8 *sense) {
+    u8 *buf = D_00004B00.buf;
+    u8 *ekb = buf + 0x420;
+    s32 ret;
+
+    ret = func_0000019C(arg0, (void *)sense, D_00004B00.unk5C);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_000001CC(arg0, (void *)sense, 0x41C);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_0000050C((s32)buf, 0x41C);
+    if (ret < 0) {
+        goto done;
+    }
+    if (D_00004B00.keyreg < 0) {
+        ret = sceMgrAllocKeyReg(0);
+        if (ret < 0) {
+            ret = func_00000000(ret, (s32)sense);
+            goto done;
+        }
+        D_00004B00.keyreg = ret;
+    }
+    __builtin_memcpy(ekb, buf + 4, 0x418);
+    ret = sceMgrDecryptLocalEKB(D_00004B00.keyreg, ekb);
+    if (ret < 0) {
+        sceMgrFreeKeyReg(D_00004B00.keyreg);
+        D_00004B00.keyreg = -1;
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 2;
+        ret = -1;
+        goto done;
+    }
+    D_00004B00.unk60 = *(u32 *)(ekb + 8);
+    if (D_00004B00.unk50 != 0) {
+        ret = 0;
+        goto done;
+    }
+    if (D_00004B00.ms < 0) {
+        sense[1] = 2;
+        sense[2] = 0x30;
+        sense[3] = 0;
+        ret = -1;
+        goto done;
+    }
+    ret = func_00004A1C(D_00004B00.ms, D_00004B00.page, D_00004B00.pool, (s32)&D_00004B00, D_00004B00.keyreg, D_00004B00.unk60);
+    if (ret >= 0) {
+        D_00004B00.flags |= 2;
+        if (ret == 1) {
+            D_00004B00.flags |= 4;
+        }
+    }
+    ret = 0;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
@@ -775,11 +900,104 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001088);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr", func_0000105C);
+s32 func_0000105C(void *arg0, u8 *sense) {
+    u8 *buf = D_00004B00.buf;
+    u8 *ekb = buf + 0x420;
+    s32 ret;
+
+    ret = func_0000019C(arg0, (void *)sense, D_00004B00.unk5C);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_000001CC(arg0, (void *)sense, 0x41C);
+    if (ret < 0) {
+        goto done;
+    }
+    ret = func_0000050C((s32)buf, 0x41C);
+    if (ret < 0) {
+        goto done;
+    }
+    if (D_00004B00.keyreg < 0) {
+        ret = sceMgrAllocKeyReg(0);
+        if (ret < 0) {
+            ret = func_00000000(ret, (s32)sense);
+            goto done;
+        }
+        D_00004B00.keyreg = ret;
+    }
+    __builtin_memcpy(ekb, buf + 4, 0x418);
+    ret = sceMgrDecryptLocalEKB(D_00004B00.keyreg, ekb);
+    if (ret < 0) {
+        sceMgrFreeKeyReg(D_00004B00.keyreg);
+        D_00004B00.keyreg = -1;
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 2;
+        ret = -1;
+        goto done;
+    }
+    D_00004B00.unk60 = *(u32 *)(ekb + 8);
+    if (D_00004B00.unk50 != 0) {
+        ret = 0;
+        goto done;
+    }
+    if (D_00004B00.ms < 0) {
+        sense[1] = 2;
+        sense[2] = 0x30;
+        sense[3] = 0;
+        ret = -1;
+        goto done;
+    }
+    ret = func_00004A1C(D_00004B00.ms, D_00004B00.page, D_00004B00.pool, (s32)&D_00004B00, D_00004B00.keyreg, D_00004B00.unk60);
+    if (ret >= 0) {
+        D_00004B00.flags |= 2;
+        if (ret == 1) {
+            D_00004B00.flags |= 4;
+        }
+    }
+    ret = 0;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstormgr", func_000012E8);
+s32 func_000012E8(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = s->buf;
+    s32 ret;
+    s32 n;
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xE);
+    if (ret < 0)
+        goto out;
+    ret = func_0000050C((s32)buf, 0xE);
+    if (ret < 0)
+        goto out;
+    n = buf[4];
+    if (n >= 0x10) {
+        sense[1] = 5;
+        ret = -1;
+        sense[2] = 0x21;
+        sense[3] = 0;
+    } else {
+        s->unk50 = n;
+        __builtin_memcpy(&s->unk0[0x8], buf + 6, 8);
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
@@ -787,7 +1005,38 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000012B4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr", func_000012E8);
+s32 func_000012E8(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = s->buf;
+    s32 ret;
+    s32 n;
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xE);
+    if (ret < 0)
+        goto out;
+    ret = func_0000050C((s32)buf, 0xE);
+    if (ret < 0)
+        goto out;
+    n = buf[4];
+    if (n >= 0x10) {
+        sense[1] = 5;
+        ret = -1;
+        sense[2] = 0x21;
+        sense[3] = 0;
+    } else {
+        s->unk50 = n;
+        __builtin_memcpy(&s->unk0[0x8], buf + 6, 8);
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -952,7 +1201,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001420);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001440);
+INCLUDE_ASM("nonmatchings/usbstormgr", func_00001444);
 #endif
 
 #if FW_VERSION == 100
@@ -1066,9 +1315,9 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001CA8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstormgr", func_000017BC);
+INCLUDE_ASM("nonmatchings/usbstormgr", func_000018B8);
 
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001B78);
+INCLUDE_ASM("nonmatchings/usbstormgr", func_00001D04);
 #endif
 
 #if FW_VERSION == 100
@@ -1239,12 +1488,43 @@ s32 func_00001D04(u8 *sense)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001D04);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 340
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001F0C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001F6C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00001F6C(s32 idx, s32 arg1) {
+    u8 *entry = (u8 *)(D_00004B00.pool + idx * 0x20);
+    s32 ret;
+    u32 seq;
+
+    ret = func_000003C8(arg1);
+    if (ret >= 0) {
+        if (idx == 0) {
+            *(UsSeq4 *)entry = *(UsSeq4 *)(D_00004B00.page + 0xFFC);
+        } else {
+            *(UsSeq4 *)&seq = *(UsSeq4 *)entry;
+            seq = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(seq) + 1);
+            *(UsSeq4 *)entry = *(UsSeq4 *)&seq;
+        }
+        memset(entry + 4, 0, 0x1C);
+        ret = sceMgrMSInvalidateICV(D_00004B00.ms, 0);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003) {
+                ret = func_00000000(ret, arg1);
+                goto out;
+            }
+        }
+        ret = sceMgrMSWritePoolPage(D_00004B00.ms, D_00004B00.pool);
+        if (ret < 0) {
+            ret = func_00000000(ret, arg1);
+        } else {
+            ret = 0;
+        }
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 340
@@ -1486,7 +1766,87 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002370);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00002644(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = s->buf;
+    s32 ret;
+    s32 keyreg;
+    s32 kr;
+    struct {
+        u8 enc[8];
+        u8 kse[8];
+    } tmp;
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xC);
+    if (ret < 0)
+        goto out;
+    if (s->keyreg < 0) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 2;
+        ret = -1;
+        goto out;
+    }
+    if (*(u32 *)((u8 *)s + 0x64) != 0xA326) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 1;
+        ret = -1;
+        goto out;
+    }
+    if (s->ms < 0) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 0;
+        ret = -1;
+        goto out;
+    }
+    ret = sceMgrAllocKeyReg(1);
+    kr = ret;
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto out;
+    }
+    keyreg = kr;
+    ret = sceMgrDecryptKc(kr, &s->unk0[0x18], s->keyreg);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    ret = sceMgrEncryptKcWithKse(tmp.enc, kr);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    ret = sceMgr_driver_3EE1140B(s->ms, tmp.kse, tmp.enc);
+    if (ret < 0) {
+        ret = func_00000000(ret, (s32)sense);
+        goto free_kr;
+    }
+    buf[0] = 0;
+    buf[1] = 0xA;
+    buf[2] = 0;
+    buf[3] = 0;
+    __builtin_memcpy(buf + 4, tmp.kse, 8);
+    ret = func_000004E0((s32)buf, 0xC);
+free_kr:
+    if (keyreg >= 0) {
+        sceMgrFreeKeyReg(keyreg);
+    }
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002700);
 #endif
 
@@ -1606,11 +1966,11 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002638);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 340
+#if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002A08);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 typedef struct {
     u8 unk0[0x18];
     u8 kc[8];       /* 0x18 */
@@ -1630,7 +1990,7 @@ typedef struct {
 } UsbstormgrCtx2948;
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 sceMgrAllocKeyReg(s32);
 s32 sceMgrFreeKeyReg(s32);
 s32 sceMgr_driver_016A843B(s32, void *, void *);
@@ -1699,6 +2059,64 @@ s32 func_00002948(void *arg0, u8 *sense) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00002948(void *arg0, u8 *sense) {
+    u8 kc[8];
+    UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
+    u8 *buf = st->buf;
+    s32 ret;
+
+    ret = func_0000019C(arg0, sense, st->unk5C);
+    if (ret >= 0) {
+        ret = func_00000170(arg0, sense, 0xBF);
+        if (ret >= 0) {
+            ret = func_000001CC(arg0, sense, 0xC);
+            if (ret >= 0) {
+                if (st->keyreg < 0) {
+                    ret = -1;
+                    sense[1] = 5;
+                    sense[2] = 0x6F;
+                    sense[3] = 2;
+                } else if (st->unk64 != 0xA328) {
+                    ret = -1;
+                    sense[1] = 5;
+                    sense[2] = 0x6F;
+                    sense[3] = 1;
+                } else if (st->ms < 0) {
+                    ret = -1;
+                } else {
+                    s32 kr;
+                    s32 keyreg;
+                    ret = sceMgrAllocKeyReg(1);
+                    kr = ret;
+                    keyreg = -1;
+                    if (ret < 0) {
+                        ret = func_00000000(ret, (s32)sense);
+                    } else {
+                        keyreg = kr;
+                        ret = sceMgr_driver_016A843B(st->ms, kc, st->kse);
+                        if (ret < 0 || (ret = sceMgrDecryptKcWithKse(kr, kc)) < 0 || (ret = sceMgrEncryptKc(kc, kr, st->keyreg)) < 0) {
+                            ret = func_00000000(ret, (s32)sense);
+                        } else {
+                            buf[1] = 0xA;
+                            buf[0] = 0;
+                            buf[2] = 0;
+                            buf[3] = 0;
+                            __builtin_memcpy(buf + 4, kc, 8);
+                            ret = func_000004E0((s32)buf, 0xC);
+                        }
+                    }
+                    if (keyreg >= 0) {
+                        sceMgrFreeKeyReg(keyreg);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#endif
+
 #if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000272C);
 #endif
@@ -1736,7 +2154,7 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000028E8);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 extern u64 D_00004B28;
 #endif
 
@@ -1745,7 +2163,7 @@ s32 sceMgrMSSetLeafID(s32 ms, void *leaf);
 s32 sceMgrMSGetLocalEKB(s32 ms, void *buf, s32 size);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 s32 func_000029D8(void *arg0, u8 *sense) {
     u32 leaf[4];
     UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
@@ -1844,7 +2262,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FE8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CD8);
+INCLUDE_ASM("nonmatchings/usbstormgr", func_00002F1C);
 #endif
 
 #if FW_VERSION < 152
@@ -1901,11 +2319,11 @@ s32 func_00002F1C(void *arg0, u8 *sense) {
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CE8);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 typedef struct { u8 b[8]; } UsMac8;
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 s32 func_00002E74(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
@@ -2216,7 +2634,127 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D14);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00003D88(s32 a0, u8 *seq, u8 *pool, void *a3){
+    u32 mac[2];
+    u32 seqNo = 0;
+    u32 flags = 0;
+    s32 ret;
+
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags = 3;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadSeqPage(a0, seq, 1);
+            if (ret >= 0) {
+                flags = 1;
+            } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                flags = 3;
+            } else {
+                goto done;
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    ret = sceMgrMSReadPoolPage(a0, pool, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags |= 0xC;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadPoolPage(a0, pool, 1);
+            flags |= 4;
+            if (ret < 0) {
+                if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                    flags |= 8;
+                } else {
+                    goto done;
+                }
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    if (flags & 2) {
+        memset(seq, 0, 0x1000);
+        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
+        if (ret < 0) {
+            return ret;
+        }
+    } else {
+        seqNo = *(u32 *)(seq + 0xFFC);
+        seqNo = __builtin_allegrex_wsbw(seqNo);
+        seqNo++;
+        seqNo = __builtin_allegrex_wsbw(seqNo);
+        *(u32 *)(seq + 0xFFC) = seqNo;
+        memset(seq + 0x20, 0, 0xFD8);
+    }
+
+    if (flags & 8) {
+        memset(pool, 0, 0x200);
+    } else {
+        memset(pool, 0, 0x20);
+    }
+    *(u32 *)pool = seqNo;
+
+    ret = func_000040A0(a0, mac, seq, (s32)a3, 1);
+    if (ret < 0) {
+        goto done;
+    }
+
+    sceKernelPowerLock(0);
+    ret = sceMgrMSInvalidateICV(a0, 1);
+    if (ret < 0) {
+        switch (ret) {
+        case (s32)0x80504003:
+        case (s32)0x80505003:
+        case (s32)0x80505008:
+            break;
+        default:
+            goto unlock_err;
+        }
+    }
+
+    ret = sceMgrMSWriteSeqPage(a0, seq);
+    if (ret < 0) {
+        goto unlock_err;
+    }
+
+    ret = sceMgrMSWriteICV(a0, mac, 1);
+    if (ret < 0) {
+        if (ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        flags |= 0x10;
+    }
+
+    ret = sceMgrMSWritePoolPage(a0, pool);
+    if (ret >= 0) {
+        goto ok;
+    }
+    if ((flags & 0x10) == 0) {
+        if (ret != (s32)0x80504000 && ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        goto ok;
+    }
+
+unlock_err:
+    sceKernelPowerUnlock(0);
+    return ret;
+
+ok:
+    sceKernelPowerUnlock(0);
+    ret = 0;
+done:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D88);
 #endif
 
@@ -2509,7 +3047,60 @@ done:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00004554);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_000047EC(s32 ms, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+{
+	u32 icv[4];
+	s32 flags = 0;
+	s32 ret;
+
+	ret = sceMgrMSReadSeqPage(ms, (s32)page, 1);
+	if (ret < 0)
+		goto out;
+	ret = 0x80503003;
+	if (D_000051D0 == -1)
+		goto out;
+	D_000051D0 = __builtin_allegrex_wsbw(D_000051D0 + 1);
+	*(u32 *)(page + 0xFFC) = D_000051D0;
+	ret = func_000040A0(ms, icv, page, a3, 1);
+	if (ret < 0)
+		goto out;
+	sceKernelPowerLock(0);
+	ret = sceMgrMSInvalidateICV(ms, 1);
+	if (ret < 0) {
+		if (ret != (s32)0x80505003) {
+			sceKernelPowerUnlock(0);
+			if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
+				ret = 0;
+				goto out;
+			}
+			return ret;
+		}
+	}
+	ret = sceMgrMSWriteSeqPage(ms, page);
+	if (ret < 0) {
+		sceKernelPowerUnlock(0);
+		return ret;
+	}
+	ret = sceMgrMSWriteICV(ms, icv, 1);
+	if (ret < 0) {
+		if (ret != (s32)0x80505003) {
+			sceKernelPowerUnlock(0);
+			return ret;
+		}
+		flags = 0x10;
+	}
+	ret = func_00004984(ms, page, out, a3, kicv, rnd);
+	sceKernelPowerUnlock(0);
+	if (flags == 0) {
+		ret = 0;
+	}
+out:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000047EC);
 #endif
 

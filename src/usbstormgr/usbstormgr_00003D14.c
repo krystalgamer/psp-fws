@@ -149,7 +149,123 @@ done:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
+s32 func_00003D88(s32 a0, u8 *seq, u8 *pool, void *a3){
+    u32 mac[2];
+    u32 seqNo = 0;
+    u32 flags = 0;
+    s32 ret;
+
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags = 3;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadSeqPage(a0, seq, 1);
+            if (ret >= 0) {
+                flags = 1;
+            } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                flags = 3;
+            } else {
+                goto done;
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    ret = sceMgrMSReadPoolPage(a0, pool, 0);
+    if (ret < 0) {
+        if (ret == (s32)0x80505008) {
+            flags |= 0xC;
+        } else if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+            ret = sceMgrMSReadPoolPage(a0, pool, 1);
+            flags |= 4;
+            if (ret < 0) {
+                if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
+                    flags |= 8;
+                } else {
+                    goto done;
+                }
+            }
+        } else {
+            return ret;
+        }
+    }
+
+    if (flags & 2) {
+        memset(seq, 0, 0x1000);
+        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
+        if (ret < 0) {
+            return ret;
+        }
+    } else {
+        seqNo = *(u32 *)(seq + 0xFFC);
+        seqNo = __builtin_allegrex_wsbw(seqNo);
+        seqNo++;
+        seqNo = __builtin_allegrex_wsbw(seqNo);
+        *(u32 *)(seq + 0xFFC) = seqNo;
+        memset(seq + 0x20, 0, 0xFD8);
+    }
+
+    if (flags & 8) {
+        memset(pool, 0, 0x200);
+    } else {
+        memset(pool, 0, 0x20);
+    }
+    *(u32 *)pool = seqNo;
+
+    ret = func_000040A0(a0, mac, seq, (s32)a3, 1);
+    if (ret < 0) {
+        goto done;
+    }
+
+    sceKernelPowerLock(0);
+    ret = sceMgrMSInvalidateICV(a0, 1);
+    if (ret < 0) {
+        switch (ret) {
+        case (s32)0x80504003:
+        case (s32)0x80505003:
+        case (s32)0x80505008:
+            break;
+        default:
+            goto unlock_err;
+        }
+    }
+
+    ret = sceMgrMSWriteSeqPage(a0, seq);
+    if (ret < 0) {
+        goto unlock_err;
+    }
+
+    ret = sceMgrMSWriteICV(a0, mac, 1);
+    if (ret < 0) {
+        if (ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        flags |= 0x10;
+    }
+
+    ret = sceMgrMSWritePoolPage(a0, pool);
+    if (ret >= 0) {
+        goto ok;
+    }
+    if ((flags & 0x10) == 0) {
+        if (ret != (s32)0x80504000 && ret != (s32)0x80505003) {
+            goto unlock_err;
+        }
+        goto ok;
+    }
+
+unlock_err:
+    sceKernelPowerUnlock(0);
+    return ret;
+
+ok:
+    sceKernelPowerUnlock(0);
+    ret = 0;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 151
@@ -461,7 +577,56 @@ out:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_000047EC);
+s32 func_000047EC(s32 ms, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+{
+	u32 icv[4];
+	s32 flags = 0;
+	s32 ret;
+
+	ret = sceMgrMSReadSeqPage(ms, (s32)page, 1);
+	if (ret < 0)
+		goto out;
+	ret = 0x80503003;
+	if (D_000051D0 == -1)
+		goto out;
+	D_000051D0 = __builtin_allegrex_wsbw(D_000051D0 + 1);
+	*(u32 *)(page + 0xFFC) = D_000051D0;
+	ret = func_000040A0(ms, icv, page, a3, 1);
+	if (ret < 0)
+		goto out;
+	sceKernelPowerLock(0);
+	ret = sceMgrMSInvalidateICV(ms, 1);
+	if (ret < 0) {
+		if (ret != (s32)0x80505003) {
+			sceKernelPowerUnlock(0);
+			if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
+				ret = 0;
+				goto out;
+			}
+			return ret;
+		}
+	}
+	ret = sceMgrMSWriteSeqPage(ms, page);
+	if (ret < 0) {
+		sceKernelPowerUnlock(0);
+		return ret;
+	}
+	ret = sceMgrMSWriteICV(ms, icv, 1);
+	if (ret < 0) {
+		if (ret != (s32)0x80505003) {
+			sceKernelPowerUnlock(0);
+			return ret;
+		}
+		flags = 0x10;
+	}
+	ret = func_00004984(ms, page, out, a3, kicv, rnd);
+	sceKernelPowerUnlock(0);
+	if (flags == 0) {
+		ret = 0;
+	}
+out:
+	return ret;
+}
 #endif
 
 #if FW_VERSION < 151
