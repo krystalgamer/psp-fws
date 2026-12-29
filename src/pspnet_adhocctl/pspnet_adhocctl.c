@@ -1376,7 +1376,57 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002E70);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_000026FC(SceSize args, void *argp);
+
+int func_0000184C(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+	int ret;
+
+	func_00004A64(p, 0, sizeof(*p));
+	__builtin_memset(D_0000638C, 0, sizeof(D_0000638C));
+	p->state = 0;
+	p->unk24 = 0;
+	p->unk28_150 = 0;
+	D_000063A4.func = NULL;
+	ret = sceNetAdhocAuthInit();
+	if (ret < 0)
+		goto err0;
+	__builtin_memcpy(&p->adhoc_id, adhoc_id, sizeof(*adhoc_id));
+	ret = func_00004E24();
+	if (ret < 0)
+		goto err1;
+	p->evf = sceKernelCreateEventFlag("SceNetAdhocctl", 0, 0, 0);
+	if (p->evf < 0) {
+		ret = p->evf;
+		goto err2;
+	}
+	p->thid = sceKernelCreateThread("SceNetAdhocctl", func_000026FC, prio, stacksize, 0, 0);
+	if (p->thid < 0) {
+		ret = p->thid;
+		goto err3;
+	}
+	ret = sceKernelStartThread(p->thid, sizeof(p), &p);
+	if (ret < 0)
+		goto err4;
+	p->unk20 = 5;
+	p->busy = 0;
+	p->unk18 = 0;
+	return ret;
+err4:
+	sceKernelTerminateThread(p->thid);
+	sceKernelDeleteThread(p->thid);
+err3:
+	sceKernelDeleteEventFlag(p->evf);
+err2:
+	func_00004E78();
+err1:
+	sceNetAdhocAuthTerm();
+err0:
+	return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000184C);
 #endif
 
@@ -1392,7 +1442,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002180);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002A50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int func_000023D8(SceSize args, void *argp);
 
 int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id)
@@ -1402,9 +1452,15 @@ int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *a
 
 	func_00004A64(p, 0, sizeof(*p));
 	__builtin_memset(D_00006B94, 0, sizeof(D_00006B94));
+#if FW_VERSION == 100
 	if (p->state != 0)
 		return 0x80410B02;
 	p->state = 0;
+#else
+	D_00007000.func = NULL;
+	p->state = 0;
+	p->unk24 = 0;
+#endif
 	ret = sceNetAdhocAuthInit();
 	if (ret < 0)
 		goto err0;
@@ -1443,10 +1499,6 @@ err1:
 err0:
 	return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001720);
 #endif
 
 #if FW_VERSION < 150
@@ -2421,7 +2473,141 @@ end:
 	return ret;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000026FC);
+static inline void notify_v150(int event, int error)
+{
+    int locked;
+    int i;
+
+    locked = func_00004EB4();
+    for (i = 0; i < 2; i++) {
+        if (D_0000638C[i].func != NULL)
+            D_0000638C[i].func(event, error, D_0000638C[i].arg);
+    }
+    if (D_000063A4.func != NULL)
+        D_000063A4.func(event, error, D_000063A4.arg);
+    func_00004F10(locked);
+}
+
+int func_00000F98(struct adhocctl_ctx *p);
+void func_00001558(struct adhocctl_ctx *p);
+int func_00000B74(struct adhocctl_ctx *p);
+int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req);
+int func_00003304(struct adhocctl_ctx *p, struct gm_request *req);
+void func_000047F4(struct adhocctl_ctx *p, u8 *info);
+int func_00000EF4(struct adhocctl_ctx *p);
+int func_000011F8(struct adhocctl_ctx *p);
+int func_00003978(struct adhocctl_ctx *p);
+
+int func_000026FC(SceSize args, void *argp)
+{
+    struct adhocctl_ctx *p = *(struct adhocctl_ctx **)argp;
+    struct gm_request *req = &D_00006AD8;
+    unsigned int bits;
+    int ret;
+
+    while (1) {
+        bits = 0;
+        sceKernelWaitEventFlag(p->evf, 0x3FF, 1, &bits, NULL);
+
+        if (bits & 0x200) {
+            sceKernelClearEventFlag(p->evf, ~0x200);
+            if (p->state == 1) {
+                func_00001558(p);
+            } else if (p->state == 3) {
+                func_000047F4(p, (u8 *)req);
+            }
+            break;
+        }
+        if (bits & 8) {
+            sceKernelClearEventFlag(p->evf, ~8);
+            if (p->state == 1) {
+                ret = func_00002984((s32)p);
+                if (ret < 0) {
+                    func_00001558(p);
+                    goto notify_err;
+                }
+            } else if (p->state == 3) {
+                ret = func_00002984((s32)p);
+                if (ret < 0) {
+                    func_000047F4(p, (u8 *)req);
+                    goto notify_err;
+                }
+            }
+        }
+        if (bits & 1) {
+            sceKernelClearEventFlag(p->evf, ~1);
+            ret = func_00000F98(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(1, 0);
+        }
+        if (bits & 2) {
+            sceKernelClearEventFlag(p->evf, ~2);
+            func_00001558(p);
+            notify_v150(2, 0);
+        }
+        if (bits & 4) {
+            sceKernelClearEventFlag(p->evf, ~4);
+            ret = func_00000B74(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(3, 0);
+        }
+        if (bits & 0x10) {
+            sceKernelClearEventFlag(p->evf, ~0x10);
+            ret = func_00002B38(p, req);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(4, 0);
+        }
+        if (bits & 0x20) {
+            sceKernelClearEventFlag(p->evf, ~0x20);
+            ret = func_00003304(p, req);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(4, 0);
+        }
+        if (bits & 0x40) {
+            sceKernelClearEventFlag(p->evf, ~0x40);
+            func_000047F4(p, (u8 *)req);
+            notify_v150(2, 0);
+        }
+        if (bits & 0x80) {
+            sceKernelClearEventFlag(p->evf, ~0x80);
+            ret = func_00000EF4(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(1, 0);
+        }
+        if (bits & 0x100) {
+            sceKernelClearEventFlag(p->evf, ~0x100);
+            ret = func_000011F8(p);
+            if (ret < 0) {
+                goto cleanup_err;
+            }
+            notify_v150(1, 0);
+        }
+        p->busy = 0;
+        continue;
+
+    cleanup_err:
+        {
+            int ret2 = func_00003978(p);
+            if (ret2 < 0) {
+                ret = ret2;
+            }
+        }
+    notify_err:
+        notify_v150(0, ret);
+        p->busy = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2597,7 +2783,7 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000028B0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002984(s32 arg0) {
     void *sp0;
     M2C_UNK sp4;
@@ -3790,9 +3976,10 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
 
 int func_00004E24(void)
 {
+	static const char sema_name[] = "SceNetAdhocctl";
 	int ret;
 
-	ret = sceKernelCreateSema("SceNetAdhocctl", 0, 1, 1, NULL);
+	ret = sceKernelCreateSema(sema_name, 0, 1, 1, NULL);
 	D_00005B50 = ret;
 	if (ret < 0)
 		return ret;
