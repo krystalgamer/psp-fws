@@ -3744,7 +3744,7 @@ extern void *D_00045A80;
 extern void *D_00045A84;
 extern s32 D_00045A88;
 extern s32 D_00045A8C;
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern PageCtl *D_00045A90;
 #else
 extern s32 D_00045A90;
@@ -3850,7 +3850,7 @@ extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 extern s32 func_00004268;
 void func_000045E0(s32 a0, u16 *a1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00010074(s32 arg0, s32 arg1);
 #else
 extern s32 func_00010074;
