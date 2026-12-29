@@ -1420,7 +1420,26 @@ struct ScrollHost_5A55C {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00059350);
 
+#if FW_VERSION < 201
+struct PhInfoList_Pool : paf::PhWidget {
+    u8 f330;
+    u8 pad331[0x3F];
+    PafArr_58FCC<PafArr_58FCC<paf::PhLabelText *> > arr370;
+    void SetPrivateSurfacePool(paf::SurfacePool *pool);
+};
+
+void PhInfoList_Pool::SetPrivateSurfacePool(paf::SurfacePool *pool) {
+    if (this->f330 != 0) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                this->arr370[i][j]->SetPrivateSurfacePool(pool);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
+#endif
 #endif
 
 #if FW_VERSION == 150
@@ -1926,20 +1945,16 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00105508::Class_00105508(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     this->f330 = 1;
     this->f334 = 0;
     new (&this->sr) SRender_5AFB0();
     this->flags |= 0x590;
+#if FW_VERSION == 100
     func_00073CE8(this);
-}
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005AFB0);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005B034);
+}
 #endif
 
 #if FW_VERSION < 201
