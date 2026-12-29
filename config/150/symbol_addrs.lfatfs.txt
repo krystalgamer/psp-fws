@@ -285,3 +285,4 @@ lflash_read_only_mode = 0x0000910C; // type:func
 WriteLogicalPageWithCache = 0x0000BBC4; // type:func
 D_0000D620 = 0x0000E360;
 D_0000D61C = 0x0000E35C;
+D_0000D624 = 0x0000E364;
