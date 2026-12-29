@@ -4,6 +4,14 @@
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Str_00003E08::~Str_00003E08() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+#endif
+
 #if FW_VERSION < 201
 void func_000029F8(VMap *m) {
     func_00002D4C(m);

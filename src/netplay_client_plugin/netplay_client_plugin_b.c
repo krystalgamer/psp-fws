@@ -643,11 +643,41 @@ void func_00001190(void) {
     sceKernelPowerTick(0);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000011AC);
+void func_000011AC(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001210);
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            ((paf::View *) paf::View::Find(D_0000E25C))->PlaySound(D_00006804);
+            func_000005D8();
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001290);
+void func_00001210(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            if (D_00006F40 == 1) {
+                w->KillTimerCB(3);
+                ((paf::View *) paf::View::Find(D_0000E25C))->PlaySound(D_00006804);
+                func_000005D8();
+            }
+        }
+    }
+}
+
+void func_00001290(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            ((paf::View *) paf::View::Find(D_0000E25C))->PlaySound(D_00006804);
+            func_00003ECC();
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1539,25 +1569,7 @@ void func_000028C0(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00002918);
-
-void func_000029B8(void) {
-    func_00002918(1, 0xFFFF);
-}
-
-void func_000029D8(void) {
-    func_00002918(0, 0xFFFF);
-}
-
-Str_00003E08::~Str_00003E08() {
-    if (this->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 StrArr_00003E08 D_00006CEC;
 
 StrArr_00003E08 D_00006CFC;

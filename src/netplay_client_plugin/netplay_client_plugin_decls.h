@@ -964,7 +964,9 @@ extern s32 D_0000EB00;
 extern s32 D_0000EB04;
 extern s32 D_0000EB08;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 201
 extern s32 func_00001210;
+#endif
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00001374(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
@@ -1006,6 +1008,11 @@ void func_00000874(void);
 #ifdef __cplusplus
 void func_000008DC(s32 arg0, paf::PhWidget *w);
 void func_000008FC(s32 arg0, paf::PhWidget *w);
+void func_000011AC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#if FW_VERSION < 201
+void func_00001210(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+void func_00001290(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000012B0(s32 arg0, NcpEvent *arg1);
 void func_0000232C(paf::PhWidget *w, NcpEvent *arg1);
 void func_000026C4(paf::PhWidget *w, NcpEvent *arg1);
