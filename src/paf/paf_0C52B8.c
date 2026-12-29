@@ -3018,9 +3018,35 @@ INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_0019930C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9540);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000CC720(PafPtrArray *);
+extern "C" void func_000CC6D0(PafPtrArray *);
+extern "C" void func_000C9788(char *p) {
+    void (*fn)(void *) = *(void (**)(void *))(p + 0xE0);
+    if (__builtin_expect(fn != 0, 0)) fn(*(void **)(p + 0xF8));
+    func_000CC720((PafPtrArray *) (p + 0xC8));
+    func_000CC6D0((PafPtrArray *) (p + 0xB8));
+    ((void(*)(char *))func_0000C450)(p + 0xAC);
+    ((void(*)(char *))func_0000C450)(p + 0xA0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9788);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000CC720(PafPtrArray *);
+extern "C" void func_000CC6D0(PafPtrArray *);
+extern "C" void func_000C9810(char *p) {
+    void (*fn)(void *) = *(void (**)(void *))(p + 0xE0);
+    if (__builtin_expect(fn != 0, 0)) fn(*(void **)(p + 0xF8));
+    func_000CC720((PafPtrArray *) (p + 0xC8));
+    func_000CC6D0((PafPtrArray *) (p + 0xB8));
+    ((void(*)(char *))func_0000C450)(p + 0xAC);
+    ((void(*)(char *))func_0000C450)(p + 0xA0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9810);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -3222,13 +3248,113 @@ void func_000CA53C(s32 arg0, s32 arg1, struct PafWidget80 *arg2) {
     arg2->unk90 = 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000C9898(char *, s32);
+struct Ev_MB150 { s32 unk00, unk04; u32 unk08; };
+struct Obj_MB150 {
+    u8 pad0[0x80];
+    paf::PhHandler *unk80;
+    u8 pad84[0xC];
+    paf::PhHandler *unk90;
+    u8 pad94[0x48];
+    void (*cbDC)(s32, s32);
+    u8 padE0[0x10];
+    u8 unkF0;
+    u8 padF1[7];
+    s32 unkF8;
+    static void OnEv(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self);
+    static void OnEv1(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self);
+    static void OnEv2(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self);
+    static void OnEv3(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self);
+};
+void Obj_MB150::OnEv(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self) {
+    if (self->unkF0 == 0) return;
+    if (((ev->unk08 >> 8) & 0x80) != 0) return;
+    s32 idx = func_000C9898((char *) self, (s32) w);
+    w->SetCallBack(0x80001, 0, 0);
+    self->unk80->SetCallBack(0x10001, 0, 0);
+    if (idx < 0) return;
+    if (self->unk90 != 0) {
+        self->unk90->SetCallBack(0x100001, 0, 0);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk90)[0xB8 / 4])(self->unk90, 0, 1);
+    }
+    if (D_001A5BA8 != 0) ((void (*)(s32)) D_001A5BA8)(1);
+    func_000CBAD0(self);
+    func_000C98D8(self, self);
+    if (self->cbDC != 0) self->cbDC(idx, self->unkF8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA544);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_MB150::OnEv1(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self) {
+    if (self->unkF0 == 0) return;
+    u32 k = ev->unk08;
+    if ((k & 0xFF) == 0x1B && ((k >> 8) & 0x80) == 0) {
+        w->SetCallBack(0x10001, 0, 0);
+        if (self->unk90 != 0) {
+            self->unk90->SetCallBack(0x100001, 0, 0);
+            ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk90)[0xB8 / 4])(self->unk90, 0, 1);
+        }
+        if (D_001A5BA8 != 0) ((void (*)(s32)) D_001A5BA8)(2);
+        func_000CBAD0(self);
+        func_000C98D8(self, self);
+        if (self->cbDC != 0) self->cbDC(-1, self->unkF8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA670);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_MB150::OnEv2(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self) {
+    if (self->unkF0 == 0) return;
+    u32 k = ev->unk08;
+    if ((k & 0xFF) == 0x1A && ((k >> 8) & 0x80) == 0) {
+        w->SetCallBack(0x10001, 0, 0);
+        if (self->unk90 != 0) {
+            self->unk90->SetCallBack(0x100001, 0, 0);
+            ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk90)[0xB8 / 4])(self->unk90, 0, 1);
+        }
+        if (D_001A5BA8 != 0) ((void (*)(s32)) D_001A5BA8)(2);
+        func_000CBAD0(self);
+        func_000C98D8(self, self);
+        if (self->cbDC != 0) self->cbDC(0, self->unkF8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA760);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Obj_MB150::OnEv3(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *self) {
+    if (self->unkF0 == 0) return;
+    u32 k = ev->unk08;
+    s32 k1b = 0x1B;
+    if ((k & 0xFF) == (u32) k1b) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else if ((k & 0xFF) == 0x1A) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else {
+        return;
+    }
+    w->SetCallBack(0x10001, 0, 0);
+    if (self->unk90 != 0) {
+        self->unk90->SetCallBack(0x100001, 0, 0);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) self->unk90)[0xB8 / 4])(self->unk90, 0, 1);
+    }
+    if (D_001A5BA8 != 0) ((void (*)(s32)) D_001A5BA8)(2);
+    func_000CBAD0(self);
+    func_000C98D8(self, self);
+    if (self->cbDC != 0) {
+        if ((ev->unk08 & 0xFF) == 0x1A) self->cbDC(0, self->unkF8);
+        else if ((ev->unk08 & 0xFF) == (u32) k1b) self->cbDC(-1, self->unkF8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA850);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
