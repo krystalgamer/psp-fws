@@ -324,15 +324,6 @@ struct UpdIoStat {
     s64 st_size;
     u8 pad[0x50];
 };
-
-struct UpdVersionInfo {
-    char rel[0x100];
-    s32 build;
-    s32 unk104;
-    s32 unk108;
-    s32 unk10C;
-    s32 sub;
-};
 #endif
 
 #if FW_VERSION == 100

@@ -449,9 +449,16 @@ public:
     }
     VStr name;
     VStr module;
+#if FW_VERSION < 103
     void (*unk18)(void);
     s32 unk1C;
     void (*unk20)(void);
+#else
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+#endif
     VStr rco;
     s32 unk30;
     s32 unk34;
@@ -461,17 +468,33 @@ public:
     s32 unk48;
     s32 unk4C;
 };
-/* the 3 words a plugin module's interface 1 starts with */
+/* the 3 words (4 in >= 103) a plugin module's interface 1 starts with */
 struct UpdPluginIface {
+#if FW_VERSION < 103
     void (*unk0)(void);
     s32 unk4;
     void (*unk8)(void);
+#else
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+#endif
 };
 extern "C" void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 
 #ifdef __cplusplus
 /* the plugin's application object (singleton func_00005364) */
+typedef struct UpdVersionInfo {
+    char rel[0x100];
+    s32 build;
+    s32 unk104;
+    s32 unk108;
+    s32 unk10C;
+    s32 sub;
+} UpdVersionInfo;
+
 struct UpdApp {
 #ifdef __cplusplus
     UpdApp();
@@ -512,7 +535,8 @@ struct UpdApp {
     VStr unk50;
     u8 pad5C[0x5];
     u8 unk61;
-    u8 pad62[0xA];
+    u8 pad62[0x6];
+    s32 unk68;
     bool unk6C;
     u8 pad6D[0x3];
     u8 unk70;
@@ -523,8 +547,7 @@ struct UpdApp {
     u8 pad60;
     u8 unk61;
     u8 pad62[0xA];
-    bool unk6C;
-    u8 pad6D[0x3];
+    s32 unk6C;
     bool unk70;
     u8 pad71[0xF];
 #else
@@ -545,7 +568,7 @@ struct UpdApp {
 /* the main plane widget (two flag bytes at 0x1FE in 1.00) */
 class UpdPlane : public paf::PhWidget {
 public:
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
     u8 pad4[0x1FE - 4];
     u8 unk1FE;
     u8 unk1FF;
@@ -697,10 +720,26 @@ extern UpdApp *D_00005AD0;
 extern const char D_000058D8[];
 extern const char D_0000598C[];
 extern M2C_UNK D_00005A84;
+extern const char D_00005B78[];
 extern M2C_UNK D_00005BB0;
+extern const char D_00005C14[];
+extern const char D_00005C18[];
 extern M2C_UNK D_00005C24;
 extern M2C_UNK D_00005C30;
+extern const char D_00005D38[];
 extern s32 D_00005DA8;
+#ifdef __cplusplus
+extern bool D_00005E5C;
+extern bool D_00005E5D;
+#else
+extern u8 D_00005E5C;
+extern u8 D_00005E5D;
+#endif
+extern u8 D_00005E74;
+extern u8 D_00005E75;
+extern const char D_00006068[];
+extern const char D_00006104[];
+extern const char D_00006108[];
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
 extern s32 D_00006298;
@@ -794,7 +833,11 @@ void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
 extern s32 func_00001040;
 #endif
 extern s32 func_00001164;
+#if FW_VERSION < 201
+s32 func_000011A8(void);
+#else
 extern s32 func_000011A8;
+#endif
 extern s32 func_00001290;
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
@@ -969,6 +1012,8 @@ void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 const char *func_00004870(const char *src, char *line);
 #if defined(__cplusplus) && FW_VERSION < 201
+s32 func_00004848(const char *path, UpdVersionInfo *out);
+s32 func_00004C44(const char *path, UpdVersionInfo *out);
 void func_0000493C(UpdApp *app);
 #else
 s32 func_0000493C(s32);
@@ -1032,7 +1077,9 @@ s32 sceIoDopen(const char *path);
 s32 sceIoGetstat(const char *path, void *st);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
+s32 sceIoRmdir(const char *path);
 s32 sceIoWrite(s32);
 M2C_UNK sceKernelDelayThread(M2C_UNK);
 s32 sceKernelGetSystemTime(void *clock);
@@ -1053,8 +1100,10 @@ s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
 s32 sceUpdateDownloadInitEx(void (*alloc)(void), void (*free_fn)(void));
 s32 sceUpdateDownloadReadData(void *buf, s32 size, s32 *info);
+s32 sceUpdateDownloadSetDestCode(s32 code);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
+s32 vshChkregGetPsCode(void *out);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
