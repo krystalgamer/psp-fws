@@ -1,4 +1,3 @@
-/* cflags[151,152]: -O2 -frename-registers -mno-split-addresses -fno-builtin -mext */
 /* compiler[280,281]: 1.9.2 */
 /* cflags[280,281]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[270,271]: 1.9.2 */

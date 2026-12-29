@@ -1,6 +1,4 @@
 /* asflags[100,102,103,151,152]: -g */
-/* cflags[152]: -Os -mext */
-/* cflags[151]: -Os */
 /* cflags: -Os */
 /* compiler[340]: 1.9.2 */
 #include "common.h"

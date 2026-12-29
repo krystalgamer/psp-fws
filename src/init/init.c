@@ -5,8 +5,8 @@
 /* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
-/* cflags[152]: -O2 -frename-registers -mno-split-addresses -gstabs -mext */
-/* cflags[151]: -O2 -frename-registers -mno-split-addresses -gstabs -mext */
+/* cflags[152]: -O2 -frename-registers -mno-split-addresses -gstabs */
+/* cflags[151]: -O2 -frename-registers -mno-split-addresses -gstabs */
 /* cflags[150]: -O2 -frename-registers -mno-split-addresses -gstabs */
 /* cflags[100,102,103]: -O2 -mno-split-addresses -fno-builtin-printf */
 #include "common.h"

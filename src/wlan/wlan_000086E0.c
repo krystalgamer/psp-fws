@@ -1,10 +1,9 @@
-/* cflags[151,152]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext */
 /* cflags: -O2 -frename-registers -fno-builtin */
-/* cflags[100,102,103,150]: -O2 -frename-registers -fno-builtin */
+/* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "wlan_decls.h"

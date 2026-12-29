@@ -1,8 +1,7 @@
-/* cflags[152]: -Os -mext */
 /* compiler[340]: 1.9.2 */
 /* cflags[340]: -O2 -mext */
-/* cflags[151]: -Os */
 /* cflags[100,102,103]: -Os -g */
+/* cflags[151,152]: -Os */
 #include "common.h"
 #include "usbstormgr_decls.h"
 #include "usbstormgr_hand.h"
