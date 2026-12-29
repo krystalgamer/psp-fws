@@ -5007,7 +5007,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000025C8);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_000014BC);
+INCLUDE_ASM("nonmatchings/libhttp", func_00007D88);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151

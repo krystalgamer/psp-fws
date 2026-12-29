@@ -336,3 +336,4 @@ D_0000EDF0_v151 = 0x0000EDF0; // rom:0xEE70
 D_0000EE04_v151 = 0x0000EE04; // rom:0xEE84
 D_0000EE28_v151 = 0x0000EE28; // rom:0xEEA8
 // shared names (tools/add_version.py) end
+func_00007D88 = 0x000014BC; // type:func
