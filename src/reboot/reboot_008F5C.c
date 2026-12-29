@@ -883,7 +883,7 @@ s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
     return chk;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007D24);
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006AB4);
 #endif
 
 s32 func_00007E50(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
