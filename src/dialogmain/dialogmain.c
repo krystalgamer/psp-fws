@@ -1909,7 +1909,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00002354);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002400);
 
-void func_00002440(void) {
+void func_00002440(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_00002400();
 }
 

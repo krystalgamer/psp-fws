@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100,102,103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cst[150,152]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -615,19 +616,11 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088CC);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088DC);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088AC_v152);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088BC_v152);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088EC_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000088FC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008FE0);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008FF4);
@@ -639,51 +632,23 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009014);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009028);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009040);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085A4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085B0);
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000894C_v152);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008958);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000898C_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008998_v150);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009060);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009070);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009080);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085F4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085FC);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000089DC);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000089E4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090A8);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008614);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000861C);
@@ -691,27 +656,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000861C);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008628);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008630);
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000089BC);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000089C4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000089FC_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008A04_v150);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008A10);
-
-INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008A18);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090D8);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000078C4);
@@ -725,6 +670,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090F4);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009108);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009134);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 200
 static inline void dmShowWidgetEarly(paf::PhWidget *w) {
@@ -769,9 +715,6 @@ void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     }
 }
 #undef DM_BUSY_FRAME
-#else
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001BF4);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -813,7 +756,7 @@ extern "C" void func_000022E8(void) {
     func_0000223C(g_battery->unk1FE ? 203.0f : 235.0f);
 }
 
-extern "C" void func_00002328(void) {
+extern "C" void func_00002328(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_000022E8();
 }
 #endif
@@ -884,7 +827,7 @@ extern "C" void func_00002400(void) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002400);
 #endif
 
-void func_00002440(void) {
+void func_00002440(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_00002400();
 }
 
@@ -921,11 +864,11 @@ extern s32 D_00009BB0;
 
 /* battery icon: existence, charge animation and level */
 #if FW_VERSION == 102
-void func_00002344(void) {
+void func_00002344(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #elif FW_VERSION == 103
-void func_00002424(void) {
+void func_00002424(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #else
-void func_0000245C(void) {
+void func_0000245C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #endif
     s32 exist = scePowerIsBatteryExist();
     if (exist < 0) {
@@ -1007,7 +950,7 @@ void func_0000245C(void) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_000026A8(void) {
+extern "C" void func_000026A8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     DmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
@@ -1028,7 +971,7 @@ extern "C" void func_000026A8(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-extern "C" void func_000026F0(void) {
+extern "C" void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     DmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
@@ -1977,32 +1920,94 @@ Str_000059C0 func_0000498C(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION == 200
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000452C);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+/* play the button navigation animation of the system language */
+extern "C" void func_00004B98(s32 lang) {
+    paf::PhWidget *root = (paf::PhWidget *) D_0000A288->PageRoot(D_00008ED8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000475C);
+    if (root != 0) {
+        switch (lang) {
+        case 0:
+            D_0000A288->PlayAnimSequence(root, D_0000886C);
+            break;
+        case 1:
+            D_0000A288->PlayAnimSequence(root, D_000077F4);
+            break;
+        case 2:
+            D_0000A288->PlayAnimSequence(root, D_00008EE8);
+            break;
+        case 3:
+            D_0000A288->PlayAnimSequence(root, D_0000889C);
+            break;
+        case 4:
+            D_0000A288->PlayAnimSequence(root, D_000088AC);
+            break;
+        case 5:
+            D_0000A288->PlayAnimSequence(root, D_000088BC);
+            break;
+        case 6:
+            D_0000A288->PlayAnimSequence(root, D_000088CC);
+            break;
+        case 7:
+            D_0000A288->PlayAnimSequence(root, D_000088DC);
+            break;
+        case 8:
+            D_0000A288->PlayAnimSequence(root, D_000088EC_v150);
+            break;
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000498C);
-#endif
+/* strings first used after the jump table above */
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008FE0);
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004B98);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008FF4);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C18);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009004);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C28);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009014);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C38);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009028);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C48);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009040);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C58);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085A4);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C68);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085B0);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C78);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009060);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C88);
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009070);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009080);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085F4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000085FC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090A8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008614);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000861C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008628);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008630);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090D8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000078C4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090E4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000078E8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090F4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009108);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009134);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2261,7 +2266,7 @@ void func_00004658(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00004EC0(void *w, paf::PhEvent *ev) {
+extern "C" void func_00004EC0(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     if ((u16)ev->type == 0x400) {
         s32 cur = ev->unkC;
         s32 prev = ev->unk10;
@@ -2273,11 +2278,10 @@ extern "C" void func_00004EC0(void *w, paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004F34);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000512C(void *w, paf::PhEvent *ev) {
+extern "C" void func_0000512C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     if ((u16)ev->type == 0x400) {
         if (ev->unkC == 1) {
             if (!D_00009BD0) {
@@ -2293,7 +2297,110 @@ extern "C" void func_0000512C(void *w, paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000051AC);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION <= 152
+#if FW_VERSION == 102
+extern s32 D_0000895C;
+extern u8 D_00008960_v100;
+#define DM_SHOW_CNT D_0000895C
+#define DM_BANNER_SHOWN D_00008960_v100
+#define DM_CLK_FN func_00001DAC
+#define DM_CLK_RESIZE_CB func_00002328
+#define DM_BATT_CB func_00002344
+#define DM_BUSY_PAGE_CB func_00004EC0
+#elif FW_VERSION == 103
+extern "C" s32 D_0000975C;
+extern u8 D_00008960_v100;
+#define DM_SHOW_CNT D_0000975C
+#define DM_BANNER_SHOWN D_00008960_v100
+#define DM_CLK_FN func_00001DAC
+#define DM_CLK_RESIZE_CB func_00002328
+#define DM_BATT_CB func_00002424
+#define DM_HOLD_CB func_000026A8
+#define DM_BUSY_PAGE_CB func_00004EC0
+#else
+#define DM_SHOW_CNT D_00009B9C
+#define DM_BANNER_SHOWN D_00009BA0
+#define DM_CLK_FN func_00001EC4
+#define DM_CLK_RESIZE_CB func_00002440
+#define DM_BATT_CB func_0000245C
+#define DM_HOLD_CB func_000026F0
+#define DM_BUSY_PAGE_CB func_0000512C
+#endif
+
+static inline void setWidgetCameraFlags(paf::PhWidget *w, bool flag1FE, bool flag1FF) {
+    *((u8 *) w + 0x1FE) = flag1FE ? 1 : 0;
+    *((u8 *) w + 0x1FF) = flag1FF ? 1 : 0;
+    w->UpdateCameras();
+}
+
+/* open the title bar, busy and button navigation pages and look up their widgets */
+#if FW_VERSION < 150
+extern "C" void func_00004F34(void) {
+#else
+extern "C" void func_000051AC(void) {
+#endif
+    if (D_0000894C == 0) {
+        D_0000A288->PageOpen(D_00008DAC, 0, 0);
+        DM_SHOW_CNT = 1;
+        g_battery = D_0000A288->FindWidget(D_000085F4);
+        g_batteryShadow = D_0000A288->FindWidget(D_000085FC);
+        g_clock = D_0000A288->FindWidget(D_000090A8);
+        g_mute = D_0000A288->FindWidget(D_00008614);
+        g_muteShadow = D_0000A288->FindWidget(D_0000861C);
+        g_hold = D_0000A288->FindWidget(D_00008628);
+        g_holdShadow = D_0000A288->FindWidget(D_00008630);
+        g_battery->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        g_batteryShadow->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        g_clock->SetInterval(100, 1000.0f, DM_CLK_FN, 0);
+        g_clock->SetCallBack(0x2000C, DM_CLK_RESIZE_CB, 0);
+        DM_CLK_FN(g_clock, 0, 0, 0);
+        g_battery->SetInterval(100, 1000.0f, DM_BATT_CB, 0);
+        DM_BATT_CB(g_battery, 0, 0, 0);
+#if FW_VERSION >= 103
+        g_hold->SetInterval(100, 1000.0f, DM_HOLD_CB, 0);
+        DM_HOLD_CB(g_hold, 0, 0, 0);
+#endif
+        setWidgetCameraFlags(g_mute, false, false);
+        setWidgetCameraFlags(g_muteShadow, false, false);
+#if FW_VERSION == 102
+        setWidgetCameraFlags(g_hold, false, false);
+        setWidgetCameraFlags(g_holdShadow, false, false);
+#endif
+    } else {
+        DM_SHOW_CNT = 0;
+    }
+    DM_BANNER_SHOWN = 0;
+    D_0000A288->PageOpen(D_00009040, 0, 0);
+    ((paf::PhWidget *) D_0000A288->PageRoot(D_00009040))->SetCallBack(0x80004, DM_BUSY_PAGE_CB, 0);
+    g_busyIcon = D_0000A288->FindWidget(D_000085A4);
+    if (g_busyIcon != 0) {
+        setWidgetCameraFlags(g_busyIcon, false, false);
+    }
+    g_busyIconShadow = D_0000A288->FindWidget(D_000085B0);
+    if (g_busyIconShadow != 0) {
+        setWidgetCameraFlags(g_busyIconShadow, false, false);
+    }
+    const char *navi = D_00008ED8;
+    D_0000A288->PageOpen(navi, 0, 0);
+    paf::PhWidget *w = D_0000A288->FindWidget(navi);
+    if (w != 0) {
+        w->vfunc54(1, 0.0f);
+        w->KillTimerCB(0x1000003);
+    }
+    g_crossShadow = D_0000A288->FindWidget(D_00009060);
+    g_circleShadow = D_0000A288->FindWidget(D_00009070);
+    g_triangleShadow = D_0000A288->FindWidget(D_00009080);
+#if FW_VERSION < 150
+    func_00004CE0(9);
+    func_00003B68(0, 0.0f);
+#else
+    func_00004B98(paf::Framework::Instance()->lang);
+    func_00004F38(9);
+    func_00003B68(D_00009BD3, 0.0f);
+#endif
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -2303,7 +2410,6 @@ void func_000049BC(void) {
 
 #if FW_VERSION >= 150
 extern "C" void func_0000509C(void);
-extern "C" void func_000051AC(void);
 extern paf::View *D_00009B80;
 extern const paf::EventFunctionEntry D_00009C2C[];
 extern void *D_000091EC;
@@ -2311,14 +2417,12 @@ extern void *D_000091EC;
 #define DM_EVT_TBL D_00009C2C
 #define DM_IFACE_TBL (&D_000091EC)
 #elif FW_VERSION == 103
-extern "C" void func_00004F34(void);
 extern const paf::EventFunctionEntry D_00009AA8[];
 extern void *D_0000907C;
 #define DM_MAIN_VIEW D_00008940_v100
 #define DM_EVT_TBL D_00009AA8
 #define DM_IFACE_TBL (&D_0000907C)
 #else
-extern "C" void func_00004F34(void);
 #define DM_MAIN_VIEW D_00008940_v100
 #define DM_EVT_TBL D_00008998_v100
 #define DM_IFACE_TBL D_00007FBC
