@@ -306,9 +306,16 @@ extern const unsigned char D_00006140[3] __attribute__((aligned(4)));
 extern struct gm_channel D_00006BAC[3];
 extern char D_00006BD4[0x400];
 extern unsigned char D_00006FD4[0xA80];
+#if FW_VERSION == 150
+extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
+extern struct gm_channel D_000063B0[3];
+extern char D_000063D8[0x400];
+extern unsigned char D_000067D8[0xA80];
+#endif
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
 extern struct gm_channel D_000062F0[3];
+extern char D_00006318[0x400];
 extern unsigned char D_00006718[0xA80];
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -316,6 +323,13 @@ extern struct handler D_0000638C[2];	/* 1.50: D_00006B94 */
 extern struct handler D_000063A4;	/* 1.50: notify_handler (D_00007060) */
 #endif
 extern struct handler D_00007060;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern struct handler D_00007000;
+#endif
+#if FW_VERSION == 103
+extern int D_00007030;
+extern char D_00007034[0x400];
+#endif
 extern const struct gm_param D_00006144[];
 extern const char D_000066F0[];	
 extern const char D_000066F4[];	
@@ -353,7 +367,11 @@ int func_00000B40(struct adhocctl_ctx *p);
 int func_000013A0(struct adhocctl_ctx *p);
 int func_00000E50(struct adhocctl_ctx *p);
 int func_00001154(struct adhocctl_ctx *p);
+#if FW_VERSION == 102
+int func_000014B4(struct adhocctl_ctx *p);
+#else
 void func_000014B4(struct adhocctl_ctx *p);
+#endif
 int func_00001520(struct adhocctl_ctx *p, char *ssid, int *channel);
 int func_000015E4(struct adhocctl_ctx *p, char *ssid);
 int func_00001634(struct adhocctl_ctx *p, char *ssid, int mode, const unsigned char *group_name);

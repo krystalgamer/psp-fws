@@ -17,7 +17,7 @@
   "func_000022D4": "s32 func_000022D4(void *arg0);",
   "func_000023B4": "s32 func_000023B4(s32 *arg0);",
   "func_00002650": "s32 func_00002650(void *arg0);",
-  "func_00002984": "void func_00002984(s32 arg0);",
+  "func_00002984": "#if FW_VERSION < 201\ns32 func_00002984(s32 arg0);\n#else\nvoid func_00002984(s32 arg0);\n#endif",
   "func_00002A24": "s32 func_00002A24(s32 a0, s32 a1, s32 a2);",
   "func_00002AE0": "s32 func_00002AE0(void *arg0);",
   "func_000030BC": "s32 func_000030BC(s32 *arg0);",
