@@ -4220,7 +4220,58 @@ INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199360);
 
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199364);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern s32 D_001A5BAC;
+extern void *D_001A5BB0;
+struct Dtor_CCF44;
+extern Dtor_CCF44 *D_001A5BB4;
+extern void *D_001A5BB8;
+extern "C" void sceDisplaySetMode(s32, s32, s32);
+extern "C" void func_0015A38C(void *, void *);
+extern "C" void func_0015A3D0(void *, void *);
+extern "C" void func_00151D28(void *, void *);
+extern "C" void func_00151D6C(void *, void *);
+extern "C" void func_0011BEFC(void *);
+extern "C" void func_000C2B98(void *, s32, s32, s32, s32, s32, s32);
+extern "C" void func_000C3118(void *, RcPtr_CAF88);
+extern "C" void func_000C3250(void *, s32, s32);
+extern "C" s32 func_000CDA98(void *, void *);
+extern "C" void func_000CCC1C(s32 a0, s32 a1, s32 a2, void *a3) {
+    func_0015A38C((void *) func_000CCBE0, (void *) func_000CCC00);
+    func_0015A3D0((void *) func_000CCBE0, (void *) func_000CCC00);
+    func_00151D28((void *) func_000CCBE0, (void *) func_000CCC00);
+    func_00151D6C((void *) func_000CCBE0, (void *) func_000CCC00);
+    RcPtr_CAF88 surf(0);
+    if (a0 == 1) {
+        void *s = ::operator new(0x84);
+        func_0011BEFC(s);
+        func_0000C8BC((s32) &surf, (s32) s);
+    } else {
+        void *s = ::operator new(0x84);
+        func_000C2B98(s, 0x1E0, 0x110, 3, 2, 0x64, 0);
+        func_0000C8BC((s32) &surf, (s32) s);
+        sceDisplaySetMode(0, 0x1E0, 0x110);
+    }
+    void *g = ::operator new(4);
+    D_001A5BAC = (s32) (func_000C3118(g, surf), g);
+    void *mem = (void *) sce_paf_private_memalign(0x40, a1);
+    D_001A5BB0 = mem;
+    func_000C3250(mem, a1, a0 != 0);
+    if (D_001A5BB8 != 0) {
+        sce_paf_private_free(D_001A5BB8);
+    }
+    if (D_001A5BB4 != 0) {
+        delete (RcObj_CAF88 *) D_001A5BB4;
+    }
+    D_001A5BB8 = (void *) sce_paf_private_memalign(0x10, a2);
+    void *sp = ::operator new(0x1C);
+    new (sp) paf::SurfacePool(D_001A5BB8, a2, "Text");
+    D_001A5BB4 = (Dtor_CCF44 *) sp;
+    func_000CDA98(sp, a3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCC1C);
+#endif
 
 void func_000CCE8C(float arg0) {
 }
@@ -5111,9 +5162,348 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CEEAC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct ObjD53C8;
+extern "C" {
+float func_0010A634(float);
+float sce_paf_private_floorf(float);
+void func_0007C764(void *, u32, s32);
+s32 func_000D53C8(ObjD53C8 *, void *);
+float func_0014DE90(float);
+void func_000D470C(void *, const vec4 *, const void *, float);
+s32 func_000D4488(void *, const vec4 *, const void *, float);
+s32 func_000D4204(void *, const vec4 *, const vec4 *, const void *);
+void func_000D47C8(void *, const vec4 *, const void *, float);
+void func_000CFA94(void *, const vec4 *, s32);
+}
+
+struct WStr_CEF_150 {
+    u16 *p;
+    u32 len;
+    inline const u16 &at(u32 i) const { return p[i]; }
+    inline u32 size() const { return len; }
+};
+
+struct Deq_CEF_150 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline void *at(s32 idx) {
+        return (void *)(blocks[idx >> 3] + (idx & 7) * 0x50);
+    }
+    inline u32 size() const { return count; }
+};
+
+struct Text_CEF14_150 {
+    u8 pad00[0x34];
+    WStr_CEF_150 str;
+    u8 pad3C[0x18];
+    float f54;
+    u8 pad58[0x20];
+    float f78;
+    u8 pad7C[0xA4];
+    float f120;
+    u8 pad124[0xC];
+    float f130;
+    float f134;
+    u8 pad138[0xE];
+    s16 f146;
+    u8 pad148[0x8];
+    float f150;
+    float f154;
+    float f158;
+    u8 pad15C[0x14];
+    Deq_CEF_150 dq;
+    u8 pad17C[0xC];
+    u32 f188;
+    u8 f18C;
+    void Layout();
+};
+
+void Text_CEF14_150::Layout() {
+    float scale = this->f54;
+    if (0.0f < scale) {
+        if (this->f188 & 1) {
+            u32 maxW = (u32)func_0010A634(this->f120 / scale);
+            s16 attr = this->f146;
+            u32 pos = 0;
+            u32 flags = (u8)attr;
+            u32 maxLineW = 0;
+            u32 lineW = (attr & 0x10) ? 0 : maxW;
+            this->f134 = 0.0f;
+
+            s32 lineIdx = 0;
+            do {
+                if (this->dq.size() < (u32)(lineIdx + 1)) {
+                    ((void (*)(PafDequeRef *, s32, void *)) func_000D1098)((PafDequeRef *)&this->dq, lineIdx + 1, this);
+                }
+                u32 outW;
+                u32 nextPos = ((u32 (*)(void *, u32, u32, u32 *)) &func_0007BC14)(this->dq.at(lineIdx), pos, lineW, &outW);
+                if (nextPos == pos && pos != 0 && this->str.at(pos - 1) != 0x0A) {
+                    break;
+                }
+                lineIdx++;
+                this->f134 += this->f158;
+                if (maxLineW < outW) {
+                    maxLineW = outW;
+                }
+                if (nextPos == pos) {
+                    break;
+                }
+                if (this->f18C != 0) {
+                    break;
+                }
+                pos = nextPos;
+            } while (pos <= this->str.size());
+
+            ((void (*)(PafDequeRef *, s32, void *)) func_000D1098)((PafDequeRef *)&this->dq, lineIdx, this);
+            this->f130 = (float)maxLineW * 0.015625f * scale;
+            if (this->dq.size() >= 2) {
+                this->f134 += (float)(this->dq.size() - 1) * this->f78;
+            }
+            if (flags & 0x10) {
+                maxW = (maxLineW + 0x3F) >> 6;
+            }
+            if (flags & 0x20) {
+                for (u32 i = 0; this->f18C == 0 && i < this->dq.size(); i++) {
+                    func_0007C764(this->dq.at(i), maxW, 1);
+                }
+            } else {
+                u32 first = (u32)sce_paf_private_floorf(this->f150);
+                u32 vis = (u32)func_0010A634(this->f154);
+                u32 endLine = first + vis;
+                if (endLine > this->dq.size()) {
+                    endLine = this->dq.size();
+                }
+                for (u32 i = 0; this->f18C == 0 && i < this->dq.size(); i++) {
+                    func_0007C764(this->dq.at(i), maxW, ((float)i >= this->f150) & (i < endLine));
+                }
+            }
+        }
+    }
+}
+
+struct PhSTextStyle_150 {
+    u8 pad00[0x14];
+    float f14;
+    s32 f18;
+    u8 pad1C[0x1C];
+    float f38;
+    inline float getAscent() const {
+        return (float)f18 * 0.015625f * f14;
+    }
+};
+
+struct PhSTextLine_150 {
+    u8 pad00[0x40];
+    float f40;
+    u8 pad44[0xC];
+};
+
+struct PhSTextDeq_150 {
+    u32 count;
+    u32 unk4;
+    u8 **blocks;
+    inline PhSTextLine_150 *at(u32 idx) {
+        return (PhSTextLine_150 *)(blocks[(s32)idx >> 3] + (idx & 7) * 0x50);
+    }
+    inline u32 size() const { return count; }
+};
+
+struct PhSTextExtra_150 {
+    u32 f00;
+    u32 f04;
+    inline u32 size() const { return f04; }
+};
+
+struct Text_CF368_150 {
+    u8 pad00[0x8];
+    s32 f08;
+    u8 f0C;
+    u8 pad0D[0x3];
+    float f10;
+    u8 pad14[0xC];
+    vec4 f20;
+    s32 f30;
+    u8 pad34[0xC];
+    PhSTextStyle_150 f40;
+    u8 pad7C[0x34];
+    u8 fB0;
+    u8 padB1[0x2F];
+    u8 fE0;
+    u8 padE1[0x3F];
+    float f120;
+    float f124;
+    float f128;
+    u8 pad12C[0x14];
+    float f140;
+    u16 f144;
+    u8 pad146[0x2];
+    u32 f148;
+    u8 pad14C[0x4];
+    float f150;
+    float f154;
+    float f158;
+    s32 f15C;
+    u32 f160;
+    u8 f164;
+    u8 pad165[0x3];
+    s32 f168;
+    float f16C;
+    PhSTextDeq_150 dq;
+    PhSTextExtra_150 extra;
+    u8 pad184[0x4];
+    u32 f188;
+    s32 unk18C;
+    s32 Render(s32 unused, const vec4 *inCol);
+};
+
+s32 Text_CF368_150::Render(s32 unused, const vec4 *inCol) {
+    if (this->f0C == 0) {
+        return -1;
+    }
+
+    vec4 col;
+    col = *inCol;
+    col.w *= this->f10;
+
+    if (this->f148 != 0 && col.w >= 0.03f && this->f158 > 0.0f) {
+        u16 align = this->f144;
+        u32 startLine = (u32)sce_paf_private_floorf(this->f150);
+        float frac = this->f150 - (float)startLine;
+        u32 endLine = (u32)func_0010A634(this->f150 + this->f154);
+        if (endLine > this->f148) {
+            endLine = this->f148;
+        }
+
+        vec4 pos = this->f20;
+        switch (align & 0xF) {
+        case 2:
+            pos.x -= this->f120;
+            break;
+        case 3:
+            if (this->f120 > this->f140) {
+                pos.x -= func_0014DE90(this->f140 * 0.5f);
+                break;
+            }
+        case 0:
+            pos.x -= func_0014DE90(this->f120 * 0.5f);
+            break;
+        }
+
+        switch (align & 0xF0) {
+        case 0:
+            pos.y += func_0014DE90(this->f124 * 0.5f);
+            break;
+        case 0x20:
+            pos.y += this->f124;
+            break;
+        case 0x40:
+            if (startLine < endLine) {
+                pos.y += (float)(endLine - startLine - 1) * (this->f158 + this->f40.f38);
+            }
+        case 0x30:
+            pos.y += func_0014DE90(this->f40.getAscent());
+            break;
+        }
+
+        switch (align & 0xF00) {
+        case 0x100:
+            pos.z -= this->f128 * 0.5f;
+            break;
+        case 0x200:
+            pos.z += this->f128 * 0.5f;
+            break;
+        }
+
+        float baseY = pos.y;
+        s32 hasCaretPos = 0;
+        float bottomY = baseY - this->f124;
+        float scrollOff = 0.0f;
+        if (startLine < this->f148) {
+            scrollOff = frac * this->f158;
+        }
+
+        ((void (*)(s32))func_00069608)(this->f08);
+
+        u32 i;
+        float yOff = 0.0f;
+        for (i = startLine; i < endLine; i++) {
+            float y = baseY + scrollOff + yOff;
+            pos.y = y;
+            float alpha;
+            if (y < bottomY + this->f158) {
+                alpha = (y - bottomY) / this->f158;
+            } else if (y > baseY) {
+                alpha = 1.0f - (y - baseY) / this->f158;
+            } else {
+                alpha = 1.0f;
+            }
+            PhSTextLine_150 *ln = this->dq.at(i);
+            ln->f40 = alpha;
+            if (this->extra.size() != 0) {
+                func_000D470C(ln, &pos, &this->f40, col.w);
+            }
+            yOff -= this->f158 + this->f40.f38;
+        }
+
+        if (this->fE0 != 0) {
+            if (this->f30 != 0) {
+                ((void (*)(s32))func_00069608)(this->f30);
+            }
+            float yOff2 = 0.0f;
+            for (i = startLine; i < endLine; i++) {
+                pos.y = baseY + scrollOff + yOff2;
+                func_000D4488(this->dq.at(i), &pos, &this->f40, col.w);
+                yOff2 -= this->f158 + this->f40.f38;
+            }
+        }
+        if (this->fE0 != 0 && this->f30 != 0) {
+            ((void (*)(s32))func_00069608)(this->f08);
+        }
+
+        vec4 caretPos;
+        float yOff3 = 0.0f;
+        for (i = startLine; i < endLine; i++) {
+            pos.y = baseY + scrollOff + yOff3;
+            if (func_000D4204(this->dq.at(i), &pos, &col, &this->f40) == 0) {
+                if (((s32 (*)(void *)) func_000D0574)(this) != 0) {
+                    this->f188 |= 0x8001;
+                }
+            }
+            if (this->extra.size() != 0) {
+                func_000D47C8(this->dq.at(i), &pos, &this->f40, col.w);
+            }
+            yOff3 -= this->f158 + this->f40.f38;
+            if (i == this->f160) {
+                hasCaretPos = 1;
+                caretPos = pos;
+            }
+        }
+
+        if (this->f164 != 0) {
+            if (this->fB0 != 0) {
+                if (hasCaretPos != 0 && ((s32 (*)(void *)) func_000D0574)(this) != 0) {
+                    func_000CFA94(this, &caretPos, this->f15C);
+                }
+            }
+        }
+    }
+
+    if (this->f188 & 0x8000) {
+        if (D_001397E4 != 0) {
+            func_000D53C8((ObjD53C8 *) D_001397E4, this);
+        }
+        this->f188 &= ~0x8000;
+    }
+
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CEF14);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CF368);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFA94);
 
@@ -5278,7 +5668,31 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFDFC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Txt_CFE84_150 {
+    u8 pad[0x150];
+    float f150;
+    float f154;
+    u8 pad158[0x160 - 0x158];
+    u32 f160;
+    u8 pad164[0x188 - 0x164];
+    u32 flags188;
+    void Method();
+};
+void Txt_CFE84_150::Method() {
+    if (((s32 (*)(void *)) func_000D0574)(this) != 0) {
+        if ((float)this->f160 < this->f150) {
+            func_000CFB7C(this, (float)this->f160);
+        } else if (this->f150 + this->f154 <= (float)this->f160) {
+            func_000CFB7C(this, (float)this->f160 - func_0010A634(this->f154) + 1.0f);
+        }
+    } else {
+        this->flags188 |= 0x8010;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFE84);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -7308,9 +7722,130 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D402C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct SemaLock_D4204_150 {
+    s32 *sema;
+    SemaLock_D4204_150(s32 *s) : sema(s) { ((s32 (*)(s32, s32, s32))sceKernelWaitSema)(*sema, 1, 0); }
+    ~SemaLock_D4204_150() { ((s32 (*)(s32, s32))sceKernelSignalSema)(*sema, 1); }
+};
+
+struct Owner_D4204_150 {
+    u8 pad[0x190];
+    s32 sema;
+};
+
+struct Param_D4204_150 {
+    u8 pad[0x50];
+    vec4 color50;
+    vec4 color60;
+};
+
+struct Obj_D4204_150 {
+    Owner_D4204_150 *owner;
+    s32 state;
+    void *f08;
+    void *f0C;
+    u8 pad10[0x30 - 0x10];
+    vec4 color30;
+    float f40;
+    s32 DrawBox(void *arg1, const vec4 *arg2, Param_D4204_150 *arg3);
+};
+
+extern vec4 operator*(const vec4 &, const vec4 &);
+extern vec4 &operator*=(vec4 &, float);
+extern "C" s32 func_00079210(void *, void *, u32, u32);
+extern "C" s32 func_0007B2B8(void *, void *, u32);
+
+s32 Obj_D4204_150::DrawBox(void *arg1, const vec4 *arg2, Param_D4204_150 *arg3) {
+    SemaLock_D4204_150 lock(&owner->sema);
+    vec4 c1, c2, base;
+    base = (*arg2) * color30;
+    c1 = base * arg3->color50;
+    c1.w *= f40;
+    c2 = base * arg3->color60;
+    c2.w *= f40;
+    if (c1.w < 0.03f && c2.w < 0.03f) {
+        return 1;
+    }
+    s32 ok = 0;
+    if (f08 != 0) {
+        u32 col1 = (u32)(s32)(c1.x * 255.0f);
+        col1 |= (u32)(s32)(c1.y * 255.0f) << 8;
+        col1 |= (u32)(s32)(c1.z * 255.0f) << 16;
+        col1 |= (u32)(s32)(c1.w * 255.0f) << 24;
+        u32 col2 = (u32)(s32)(c2.x * 255.0f);
+        col2 |= (u32)(s32)(c2.y * 255.0f) << 8;
+        col2 |= (u32)(s32)(c2.z * 255.0f) << 16;
+        col2 |= (u32)(s32)(c2.w * 255.0f) << 24;
+        ok = func_00079210(f08, arg1, col1, col2);
+    }
+    if (ok == 0) {
+        ((void (*)(void *, s32)) func_000D49D0)(this, 1);
+    }
+    s32 ret = 0;
+    if (f0C != 0 || state == 5) {
+        ret = 1;
+    }
+    return ret;
+}
+
+struct Sub30_D4488_150 {
+    u8 pad[0x08];
+    u16 fmt;
+};
+
+struct Owner_D4488_150 {
+    u8 pad[0x30];
+    Sub30_D4488_150 *f30;
+    u8 pad34[0x190 - 0x34];
+    s32 sema;
+};
+
+struct Param_D4488_150 {
+    u8 pad[0x5C];
+    float f5C;
+    u8 pad60[0x6C - 0x60];
+    float f6C;
+    u8 pad70[0xC0 - 0x70];
+    vec4 color;
+};
+
+struct Obj_D4488_150 {
+    Owner_D4488_150 *owner;
+    u8 pad04[0x08 - 0x04];
+    void *f08;
+    u8 pad0C[0x3C - 0x0C];
+    float f3C;
+    float f40;
+    s32 DrawText(void *arg1, Param_D4488_150 *arg2, float alpha);
+};
+
+s32 Obj_D4488_150::DrawText(void *arg1, Param_D4488_150 *arg2, float alpha) {
+    SemaLock_D4204_150 lock(&owner->sema);
+    if (f08 == 0) {
+        return 0;
+    }
+    vec4 c = arg2->color;
+    float a = f40 * alpha * f3C * (arg2->f5C + arg2->f6C) * 0.5f;
+    c *= a;
+    if (c.w < 0.03f) {
+        return 1;
+    }
+    u16 fmt = owner->f30->fmt;
+    if (fmt == 3 || fmt == 9) {
+        c *= c.w;
+    }
+    u32 col = (u32)(s32)(c.x * 255.0f);
+    col |= (u32)(s32)(c.y * 255.0f) << 8;
+    col |= (u32)(s32)(c.z * 255.0f) << 16;
+    col |= (u32)(s32)(c.w * 255.0f) << 24;
+    return func_0007B2B8(f08, arg1, col);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4204);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4488);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -7342,9 +7877,49 @@ void func_000D4664(struct Unk_func_000D4664_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct TextStyle150 {
+    u8 pad0[0x80];
+    vec4 col80;
+    vec4 col90;
+};
+
+struct TextRender150 {
+    u8 pad0[0x40];
+    float alpha40;
+    void RenderPass1(s32 a1, const TextStyle150 *style, float alpha);
+    void RenderPass2(s32 a1, const TextStyle150 *style, float alpha);
+};
+
+extern "C" {
+extern u8 D_0012DDDC[];
+extern u8 D_0012DE3C[];
+}
+
+void TextRender150::RenderPass1(s32 a1, const TextStyle150 *style, float alpha) {
+    vec4 c = style->col80;
+    c.w *= alpha40 * alpha;
+    s32 rgba = (s32)(c.x * 255.0f);
+    rgba |= (s32)(c.y * 255.0f) << 8;
+    rgba |= (s32)(c.z * 255.0f) << 16;
+    rgba |= (s32)(c.w * 255.0f) << 24;
+    ((void (*)(void *, s32, s32, s32, s32, s32, s32)) func_000D4664)(this, a1, rgba, 0, 4, 4, (s32)D_0012DDDC);
+}
+
+void TextRender150::RenderPass2(s32 a1, const TextStyle150 *style, float alpha) {
+    vec4 c = style->col90;
+    c.w *= alpha40 * alpha;
+    s32 rgba = (s32)(c.x * 255.0f);
+    rgba |= (s32)(c.y * 255.0f) << 8;
+    rgba |= (s32)(c.z * 255.0f) << 16;
+    rgba |= (s32)(c.w * 255.0f) << 24;
+    ((void (*)(void *, s32, s32, s32, s32, s32, s32)) func_000D4664)(this, a1, rgba, 1, 1, 2, (s32)D_0012DE3C);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D470C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D47C8);
+#endif
 #endif
 
 #if FW_VERSION == 280
