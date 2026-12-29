@@ -1982,7 +1982,7 @@ s32 regCloseCategory(SceRegIndexEntry *cat) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size) {
     SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
     s32 freeSlots;
@@ -2022,8 +2022,6 @@ err_space:
     ret = 0x80082720;
     goto err;
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/registry", func_0000236C);
 #endif
 
 #if FW_VERSION >= 282
@@ -2483,10 +2481,6 @@ INCLUDE_ASM("nonmatchings/registry", func_000031D4);
 INCLUDE_ASM("nonmatchings/registry", func_00003228);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/registry", regCatRelease);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003260);
 #endif
@@ -2495,7 +2489,9 @@ INCLUDE_ASM("nonmatchings/registry", func_00003260);
 void regCatAddRef(SceRegIndexEntry *cat) {
     cat->opened->refCount++;
 }
+#endif
 
+#if FW_VERSION < 201
 u16 regCatRelease(SceRegIndexEntry *cat) {
     return --cat->opened->refCount;
 }
