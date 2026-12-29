@@ -2327,7 +2327,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004694);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000047A8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 150 || FW_VERSION == 152
 s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr){
     MpegSys *sys = mp->sys;
     SceMpegAuInfo auInfo;
@@ -2421,7 +2421,7 @@ s32 sceMpeg_D4DD6E75(SceMpeg *mp, MpegStream *stream, SceMpegAu *au, s32 *outPtr
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 150 || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_D4DD6E75);
 #endif
 
