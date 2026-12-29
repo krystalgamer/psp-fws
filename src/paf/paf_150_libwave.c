@@ -309,9 +309,71 @@ int func_0011EBC8(unsigned int ch)
 	return D_001E09E8[ch].stat;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0011EBFC);
+int func_0011EBFC(unsigned int ch, int left, int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left < 0 || left >= 128)
+		return 0x8044000A;
+	if (right < 0 || right >= 128)
+		return 0x8044000A;
+	if (D_001E09E8[ch].data == NULL && !(D_001E09E8[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_001E09E8[ch].stat != 0) {
+		D_001E09E8[ch].flags |= 0x110000;
+		D_001745FC[ch].stat = 1;
+		D_001745FC[ch].vol_l = left * 0x1000 / 127;
+		D_001745FC[ch].vol_r = right * 0x1000 / 127;
+		D_001745FC[ch].pos = 0;
+		D_001745FC[ch].unk30 = 0;
+		D_001745FC[ch].unk34 = 0;
+		D_001745FC[ch].unk28 = 0;
+		D_001745FC[ch].unk2C = 0;
+	} else {
+		D_001E09E8[ch].stat = 1;
+		D_001E09E8[ch].vol_l = left * 0x1000 / 127;
+		D_001E09E8[ch].vol_r = right * 0x1000 / 127;
+		D_001E09E8[ch].pos = 0;
+		D_001E09E8[ch].unk30 = 0;
+		D_001E09E8[ch].unk34 = 0;
+		D_001E09E8[ch].unk28 = 0;
+		D_001E09E8[ch].unk2C = 0;
+	}
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0010C66C);
+int func_0011ED68(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left > 0x1000)
+		return 0x8044000A;
+	if (right > 0x1000)
+		return 0x8044000A;
+	if (D_001E09E8[ch].data == NULL && !(D_001E09E8[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_001E09E8[ch].stat != 0) {
+		D_001E09E8[ch].flags |= 0x110000;
+		D_001745FC[ch].stat = 1;
+		D_001745FC[ch].vol_l = left;
+		D_001745FC[ch].vol_r = right;
+		D_001745FC[ch].pos = 0;
+		D_001745FC[ch].unk30 = 0;
+		D_001745FC[ch].unk34 = 0;
+		D_001745FC[ch].unk28 = 0;
+		D_001745FC[ch].unk2C = 0;
+	} else {
+		D_001E09E8[ch].stat = 1;
+		D_001E09E8[ch].vol_l = left;
+		D_001E09E8[ch].vol_r = right;
+		D_001E09E8[ch].pos = 0;
+		D_001E09E8[ch].unk30 = 0;
+		D_001E09E8[ch].unk34 = 0;
+		D_001E09E8[ch].unk28 = 0;
+		D_001E09E8[ch].unk2C = 0;
+	}
+	return 0;
+}
 
 int func_0011F28C(unsigned int ch)
 {

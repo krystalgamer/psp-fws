@@ -767,7 +767,11 @@ s32 func_0000A4FC(void);
 s32 func_0000A508(void);
 s32 func_0000A514(void);
 void func_0000A528(LFlashCache *arg0);
+#if FW_VERSION >= 152
+s32 func_0000A7AC(SceIoIob *iob);
+#else
 s32 func_0000A7AC(void);
+#endif
 s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single);
 s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 func_0000ACF0(SceIoIob *iob, char *name);

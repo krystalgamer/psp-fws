@@ -110,8 +110,14 @@ typedef struct GameEntry {
     u16 hour;
     u16 minute;
     u16 second;
+#if FW_VERSION == 100
     u8 unk84[0xA0 - 0x84];
-    u8 title[0x80];     /* +0xA0: UTF-8 */
+#else
+    u8 unk84[0xA8 - 0x84];
+    u64 size;           /* +0xA8 (>= 1.02) */
+    u8 unkB0[0xF8 - 0xB0];
+#endif
+    u8 title[0x80];     /* +0xA0 (1.00), +0xF8 (>= 1.02): UTF-8 */
 } GameEntry;
 
 /* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */
@@ -1149,6 +1155,7 @@ extern s32 D_00012A60;
 extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
+extern s32 D_00011DB4;
 extern u8 D_000121A9;
 extern u8 D_00012A99;
 extern s32 D_00012A80;
@@ -1223,7 +1230,11 @@ void func_0000045C(void);
 void func_00000474(void);
 void func_000004D0(void);
 s32 func_000004E8(s32 arg0);
+#if FW_VERSION == 102
+void func_0000050C(void);
+#else
 s32 func_0000050C(s32 arg0);
+#endif
 void func_00000510(void);
 void func_0000052C(void);
 s32 func_00000534(s32 arg0);
@@ -1243,7 +1254,11 @@ void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000638(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000664_v300(s32 arg0);
+#if FW_VERSION == 103
+void func_00000678(s32 arg0, s32 arg1, s32 arg2);
+#else
 void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000006B8(s32);
 #else
@@ -1497,6 +1512,7 @@ void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
+void func_000074B4(bool enable);
 #endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);
@@ -1707,6 +1723,7 @@ void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
+s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e, s32 f);
 #endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 #ifdef __cplusplus
@@ -1727,11 +1744,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
-#if FW_VERSION < 152
 s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt, ...);
-#else
-s32 sce_paf_private_snprintf(char *buf, u32 size, const char *fmt);
-#endif
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(char *dst, const char *src);

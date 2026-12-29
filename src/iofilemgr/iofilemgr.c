@@ -1188,7 +1188,50 @@ s32 sceIoAddDrv(SceIoDeviceTable *drv) {
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAddDrv);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceIoDelDrv(const char *drv) {
+    SceIoIob *iob;
+    SceIoDeviceList *list;
+    u32 oldK1;
+    s32 ret;
+    s32 intr;
+    s32 i;
+
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)drv < 0) {
+        Kprintf(g_ioOverrangeFmt, "sceIoDelDrv", drv);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    list = func_000016D4(drv);
+    if (list == NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    ret = 0x80020325;
+    if (list->arg.d_dp->dt_func->df_exit != NULL) {
+        func_00001794(list);
+        ret = list->arg.d_dp->dt_func->df_exit(&list->arg);
+        if (ret < 0) {
+            func_00001758(list);
+        } else {
+            ret = 0;
+            intr = sceKernelCpuSuspendIntr();
+            for (i = 0; i < 0x40; i++) {
+                if (func_00001990(i, 0, 0, 0xD, &iob) == 0) {
+                    if (iob->i_de == &list->arg) {
+                        iob->i_de = &D_00004DC0;
+                    }
+                }
+            }
+            sceKernelCpuResumeIntr(intr);
+            func_0000184C(list);
+        }
+    }
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDelDrv);
 #endif
 
@@ -3145,9 +3188,57 @@ s32 func_0000396C(SceIoIob *iob, s32 cmd) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00003A6C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003A6C(SceIoIob *iob) {
+    s32 prio;
+    s32 ret;
+    s32 sema;
+    s32 evf;
 
+    iob->asyncClosed = 0;
+    if (iob->asyncPrio >= 0) {
+        prio = iob->asyncPrio;
+    } else {
+        prio = sceKernelGetThreadCurrentPriority();
+    }
+    ret = sceKernelCreateThread("SceIofileAsync", func_00003BE8, prio, 0x2000,
+                                sceKernelIsUserModeThread() ? 0x08000000 : 0, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    iob->asyncThread = ret;
+    sema = sceKernelCreateSema("SceIofileAsync", 0, 1, 1, NULL);
+    if (sema < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        iob->asyncThread = 0;
+        return sema;
+    }
+    iob->asyncSema = sema;
+    evf = sceKernelCreateEventFlag("SceIofileAsync", 0x200, 0, NULL);
+    if (evf < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        sceKernelDeleteSema(iob->asyncSema);
+        iob->asyncSema = 0;
+        iob->asyncThread = 0;
+        return evf;
+    }
+    iob->asyncEvFlag = evf;
+    ret = sceKernelStartThread(iob->asyncThread, 4, &iob);
+    if (ret < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        sceKernelDeleteSema(iob->asyncSema);
+        sceKernelDeleteEventFlag(iob->asyncEvFlag);
+        iob->asyncEvFlag = 0;
+        iob->asyncSema = 0;
+        iob->asyncThread = 0;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/iofilemgr", func_00003A6C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00003BE8);
 #endif
 

@@ -64,7 +64,22 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_001526A8);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152A7C);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152C00);
+void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step );
+void func_001582DC( SceGmoTexture *texture, SceGmoModel *model, float step );
+
+void func_00152C00( SceGmoModel *model, float step )
+{
+ if ( model == 0 ) return ;
+
+ func_0015348C( model, step ) ;
+
+ { int i ; for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+  func_00158854( model->m_motions[ i ], model, step ) ;
+ } }
+ { int i ; for ( i = 0 ; i < model->m_n_textures ; i ++ ) {
+  func_001582DC( model->m_textures[ i ], model, step ) ;
+ } }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152CB8);
 
@@ -91,7 +106,34 @@ int func_00152EC0( SceGmoModel *model )
  return model->m_current_motion ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00152ED4);
+typedef struct {
+    float v[8];
+} GmoRect8_152ED4;
+
+SceGmoBone *func_00153890( SceGmoBone *bone, int flags );
+void func_0015383C( SceGmoBone *bone );
+SceGmoPart *func_00155790( SceGmoPart *part, int flags );
+void func_0015573C( SceGmoPart *part );
+SceGmoMaterial *func_001564F4( SceGmoMaterial *material, int flags );
+void func_001564A0( SceGmoMaterial *material );
+SceGmoTexture *func_0015806C( SceGmoTexture *texture, int flags );
+void func_00158018( SceGmoTexture *texture );
+SceGmoMotion *func_0015851C( SceGmoMotion *motion, int flags );
+void func_001584C8( SceGmoMotion *motion );
+
+float func_00158B70( SceGmoMotion *motion );
+void func_00158B48( SceGmoMotion *motion, float weight );
+
+void func_00152ED4( SceGmoModel *model, const GmoRect8_152ED4 *r )
+{
+ if ( model == 0 ) return ;
+ if ( r == 0 ) {
+  model->m_flags &= ~8 ;
+  return ;
+ }
+ *(GmoRect8_152ED4 *)((u8 *)model + 0x100) = *r ;
+ model->m_flags |= 8 ;
+}
 
 void *func_00152F40( SceGmoModel *model )
 {
@@ -217,17 +259,104 @@ SceGmoMotion *func_00153164( SceGmoModel *model, int index )
  return model->m_motions[ index ] ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_00153194);
+SceGmoBone *func_00153194( SceGmoModel *model, int index, SceGmoBone *bone, int flags )
+{
+ if ( model == 0 ) return 0 ;
+ index = (0x0fff&(index)) ;
+ if ( index >= model->m_n_bones ) return 0 ;
+ SceGmoBone *bone1 = model->m_bones[ index ] ;
+ SceGmoBone *bone2 = func_00153890( bone, flags ) ;
+ if ( bone2 == 0 ) return 0 ;
+ func_0015383C( bone1 ) ;
+ model->m_bones[ index ] = bone2 ;
+ return bone2 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_0015322C);
+SceGmoPart *func_0015322C( SceGmoModel *model, int index, SceGmoPart *part, int flags )
+{
+ if ( model == 0 ) return 0 ;
+ index = (0x0fff&(index)) ;
+ if ( index >= model->m_n_parts ) return 0 ;
+ SceGmoPart *part1 = model->m_parts[ index ] ;
+ SceGmoPart *part2 = func_00155790( part, flags ) ;
+ if ( part2 == 0 ) return 0 ;
+ func_0015573C( part1 ) ;
+ model->m_parts[ index ] = part2 ;
+ return part2 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_001532C4);
+SceGmoMaterial *func_001532C4( SceGmoModel *model, int index, SceGmoMaterial *material, int flags )
+{
+ if ( model == 0 ) return 0 ;
+ index = (0x0fff&(index)) ;
+ if ( index >= model->m_n_materials ) return 0 ;
+ SceGmoMaterial *material1 = model->m_materials[ index ] ;
+ SceGmoMaterial *material2 = func_001564F4( material, flags ) ;
+ if ( material2 == 0 ) return 0 ;
+ func_001564A0( material1 ) ;
+ model->m_materials[ index ] = material2 ;
+ return material2 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_0015335C);
+SceGmoTexture *func_0015335C( SceGmoModel *model, int index, SceGmoTexture *texture, int flags )
+{
+ if ( model == 0 ) return 0 ;
+ index = (0x0fff&(index)) ;
+ if ( index >= model->m_n_textures ) return 0 ;
+ SceGmoTexture *texture1 = model->m_textures[ index ] ;
+ SceGmoTexture *texture2 = func_0015806C( texture, flags ) ;
+ if ( texture2 == 0 ) return 0 ;
+ func_00158018( texture1 ) ;
+ model->m_textures[ index ] = texture2 ;
+ return texture2 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_001533F4);
+SceGmoMotion *func_001533F4( SceGmoModel *model, int index, SceGmoMotion *motion, int flags )
+{
+ if ( model == 0 ) return 0 ;
+ index = (0x0fff&(index)) ;
+ if ( index >= model->m_n_motions ) return 0 ;
+ SceGmoMotion *motion1 = model->m_motions[ index ] ;
+ SceGmoMotion *motion2 = func_0015851C( motion, flags ) ;
+ if ( motion2 == 0 ) return 0 ;
+ func_001584C8( motion1 ) ;
+ model->m_motions[ index ] = motion2 ;
+ return motion2 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_model", func_0015348C);
+void func_0015348C( SceGmoModel *model, float step )
+{
+ float rem = model->m_change_motion ;
+ if ( rem < 0.0f ) return ;
+ if ( step < 0.0f ) step = -step ;
+ float nrem = rem - step ;
+ if ( nrem > 0.0f ) {
+  float ratio = nrem / rem ;
+  int i ;
+  for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+   SceGmoMotion *mot = model->m_motions[ i ] ;
+   if ( mot != 0 ) {
+    float w = func_00158B70( mot ) ;
+    if ( i == model->m_current_motion ) {
+     w += ( ( 1.0f - w ) * step ) / rem ;
+    } else {
+     w *= ratio ;
+    }
+    func_00158B48( mot, w ) ;
+   }
+  }
+  model->m_change_motion = nrem ;
+ } else {
+  int i ;
+  for ( i = 0 ; i < model->m_n_motions ; i ++ ) {
+   SceGmoMotion *mot = model->m_motions[ i ] ;
+   if ( mot != 0 ) {
+    func_00158B48( mot, ( i == model->m_current_motion ) ? 1.0f : 0.0f ) ;
+   }
+  }
+  model->m_change_motion = -1.0f ;
+ }
+}
 
 INCLUDE_RODATA("nonmatchings/paf_150_gmo_model", D_001A1EDC);
 

@@ -21,7 +21,7 @@ int Class_00012158::Shutdown()
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 const char *Class_00012158::GetPageName() const
 {
     switch (unk30) {
@@ -269,4 +269,6 @@ s32 func_0000797C(void *p) {
 #if FW_VERSION == 100
 /* the jump table above is followed by 12 bytes of rodata padding */
 __asm__(".section .rodata\n.space 12\n.previous");
+#elif FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/game_plugin_0081A4", D_00012158_hdr);
 #endif

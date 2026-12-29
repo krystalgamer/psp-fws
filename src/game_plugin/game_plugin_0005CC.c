@@ -13,8 +13,29 @@ public:
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
 public:
+#if FW_VERSION < 201
+    virtual ~Class_00011890() {}
+#else
     virtual ~Class_00011890();
+#endif
 };
+#if FW_VERSION < 201
+class Class_00011880 : public Class_00011890 {
+public:
+    virtual ~Class_00011880();
+    u8 unk04[0xC - 4];
+    paf::SurfaceRCPtr<paf::Surface> tex;
+};
+class Class_00011870 : public Class_00011890 {
+public:
+    virtual ~Class_00011870();
+    u8 unk04[0x10 - 4];
+    paf::MiconRCPtr<Mp_00000A78> icon0;
+    paf::MiconRCPtr<Mp_00000AA8> icon1;
+    paf::SurfaceRCPtr<paf::Surface> tex0;
+    paf::SurfaceRCPtr<paf::Surface> tex1;
+};
+#endif
 #endif
 
 /* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
@@ -427,7 +448,10 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011730);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000005B0);
+extern "C" void func_000005B0(void) {
+    sce_paf_private_snprintf(D_000115D8, 0x80, "disc0:/PSP_GAME/SYSDIR/BOOT.BIN");
+    func_00006BA0(0);
+}
 
 void func_000005E4(void) {
     sce_paf_private_snprintf(D_000115D8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
@@ -454,7 +478,15 @@ void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000678);
+extern "C" void func_00000678(s32 arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_snprintf(D_000115D8, 0x80, (const char *) arg0);
+    D_00011D90 = arg1;
+    D_00011D94 = arg2;
+    func_00006BA0(3);
+    if (D_00011D90 != 0) {
+        ((void (*)(s32, s32)) D_00011D90)(0, D_00011D94);
+    }
+}
 
 void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sce_paf_private_snprintf(D_000115D8, 0x80, "usb:");
@@ -467,7 +499,16 @@ void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000700);
+extern "C" void func_00000700(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    sce_paf_private_snprintf(D_000115D8, 0x80, "wlan:");
+    D_00011D78 = arg0;
+    D_00011D7C = arg1;
+    D_00011660 = arg2;
+    D_00011664_v100 = arg3;
+    D_00011D90 = arg4;
+    D_00011D94 = arg5;
+    func_000075F4(&D_0001157C);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -564,7 +605,28 @@ void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000075F4(&D_0001157C);
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000006A8);
+#if FW_VERSION == 152
+extern "C" {
+extern s32 D_00012A60;
+extern s32 D_00012A64;
+}
+#define GP_SFO_SZ D_00012A60
+#define GP_SFO_BUF D_00012A64
+#else
+#define GP_SFO_SZ D_00011660
+#define GP_SFO_BUF D_00011664_v100
+#endif
+
+extern "C" void func_000006A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    sce_paf_private_snprintf(D_000129D8, 0x80, "wlan:");
+    D_00012A58 = arg0;
+    D_00012A5C = arg1;
+    GP_SFO_SZ = arg2;
+    GP_SFO_BUF = arg3;
+    D_00012A70 = arg4;
+    D_00012A74 = arg5;
+    func_000075F4(&D_0001157C);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -701,7 +763,24 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
     AddRef();
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void VList::PushBack(void *const &v)
+{
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = v;
+    }
+    count++;
+    n->prev = head->prev;
+    n->next = head;
+    head->prev->next = n;
+    head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000D9C);
+#endif
 
 VStr &VStr::Assign(const char *s) {
     s32 n;
@@ -747,6 +826,13 @@ VStr &VStr::Assign(const char *s, s32 n) {
     return *this;
 }
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_00011880::~Class_00011880() {
+}
+
+Class_00011870::~Class_00011870() {
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000010E4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
@@ -754,6 +840,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
+#endif
 
 Class_00011860::~Class_00011860() {
     ((Str_00000EA0 *) ((s32) ((u8 *) (u8 *) this + 0x3C)))->~Str_00000EA0();
@@ -767,10 +854,49 @@ Str_00000EA0::~Str_00000EA0() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+PmPageArray::~PmPageArray()
+{
+    Str_00000EA0 *p = items;
 
+    if (p != 0) {
+        s32 i = count - 1;
+        s32 off = i * sizeof(Str_00000EA0);
+
+        if (i >= 0) {
+            for (;;) {
+                i--;
+                ((Str_00000EA0 *) ((u8 *) p + off))->~Str_00000EA0();
+                off -= sizeof(Str_00000EA0);
+                if (i < 0) {
+                    break;
+                }
+                p = items;
+            }
+            p = items;
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
+#endif
+
+#if FW_VERSION >= 201
 Class_00011890::~Class_00011890() {
 }
+#else
+void Class_00011890_D1(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
+}
+
+void Class_00011890_D0(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
+    operator delete(p);
+}
+#endif
 #endif
 
 #if FW_VERSION == 103

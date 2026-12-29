@@ -239,7 +239,8 @@ struct CgProgressTex {
 typedef struct CgSysIface {
     void *unk0[4];
     void (*unk10)(float *r, float *g, float *b, s32 a);  /* theme color */
-    void *unk14[8];
+    void (*unk14)(float *r, float *g, float *b, s32 a);
+    void *unk18[7];
     void (*unk34)(s32 a, float f);  /* option menu shown (0) / hidden (1) */
     void *unk38[2];
     int (*unk40)(void);         /* infobar opened? */
@@ -294,6 +295,16 @@ public:
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(const vec4 &);
+};
+class PhXmList {
+public:
+    void UpdateLabelColor();
+};
+}
 namespace vsh {
 /* a content information panel (layout checked for 1.00 only) */
 class ContentInfo {
@@ -313,6 +324,7 @@ public:
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
     int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
     int SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, const paf::SurfaceRCPtr<paf::Surface> &b);
+    int PlayAnimIcon(bool play);
     bool HasTexture();
     void SetDarkShadow();
     void SetLightShadow();
@@ -327,7 +339,7 @@ public:
     void (*unk1C)(void *arg);
     void *unk20;
 #if FW_VERSION >= 150
-    void *xmList24;
+    paf::PhXmList *xmList24;
 #endif
     s32 unk24;
     s32 unk28;

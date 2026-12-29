@@ -1105,11 +1105,119 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126028);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00170F78);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126064);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0002802C(void *);
+extern "C" void func_00027AF4(void);
+
+extern M2C_UNK D_00126028;
+extern M2C_UNK D_001704C0;
+
+extern M2C_UNK D_00126028;
+extern M2C_UNK D_001704C0;
+
+extern "C" void func_00022B90(char *p, s32 *n);
+
+extern "C" PSJSValue func_00022D34(PSJSObject *, int);
+
+extern "C" PSJSValue func_00022D34(PSJSObject *, int);
+
+extern "C" int func_0002F5B8(psjsstring *, psjsstring *);
+
+extern "C" PSJSValue func_00025CB0(PSJSObject *, int);
+
+extern "C" PSJSValue func_00025CB0(PSJSObject *, int);
+
+extern "C" int func_00028538(PSJSContext const *, int, int, int, PSJSValue const *, PSJSValue *);
+
+extern "C" PSJSValue func_00032134(const PSJSValue &, const PSJSContext &);
+extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
+
+extern "C" u16 D_0016FD14[], D_0016FD28[], D_0016FD3C[], D_0016FD44[], D_0016FD68[];
+
+extern "C" PSJSValue func_00028AFC(PSJSObject *, int);
+
+extern "C" PSJSValue func_00028AFC(PSJSObject *, int);
+
+extern "C" u16 D_0016FE88[], D_0016FE9C[], D_0016FEB0[], D_0016FEB8[], D_0016FEDC[];
+
+extern "C" PSJSValue func_000294FC(PSJSObject *, int);
+
+extern "C" u16 D_0016FFF4[], D_00170000[], D_00170008[], D_00170014[], D_00170024[], D_0017002C[], D_0017003C[];
+extern "C" const float D_00170230, D_00170234, D_00170238, D_0017023C, D_00170240, D_00170244, D_00170248, D_0017024C;
+
+extern "C" float func_00031F0C(PSJSContext const *);
+extern "C" s32 func_0002C304(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out);
+
+extern "C" float func_0014DE90(float);
+
+extern "C" s32 func_0002CF00(s32, s32 *);
+
+s32 Val_23024::Array_New(void *ctx, void *self_v, s32 a2, s32 argc, Val_23024 *argv, void *ret_v) {
+    if (argc == 1 && argv[0].p != 0) {
+        s32 t = argv[0].p->type;
+        if (t == 3) goto is_num;
+        if (t == 4) {
+        is_num:
+            s32 n = ((const PSJSValue *)(&argv[0]))->ToInt32();
+            if (n < 0 || (argv[0].p != 0 && argv[0].p->type == 4 && argv[0].p->f08 != (float)n)) {
+                goto range_err;
+            }
+            void *arr = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), n, (PSJSValue *)(0));
+            *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(arr);
+            return 1;
+        }
+        if (t == 5) goto range_err;
+        if (t == 6) goto range_err;
+        if (t == 7) {
+        range_err:
+            void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(2), "Array()");
+            *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err);
+            return 0;
+        }
+    }
+    void *arr = PSJS_BuildValueImpl_Array(*(const PSJSContext *)(ctx), argc, (PSJSValue *)(argv));
+    *(PSJSValue *)(ret_v) = (PSJSValueImpl *)(arr);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000238DC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int PSJSBuiltins::Array_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_00170F78)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Array.prototype.toString()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_00170F78)) ? o : 0;
+    out = func_00022D34(p, 1);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023A04);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int PSJSBuiltins::Array_ToLocaleString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_00170F78)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Array.prototype.toLocaleString()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_00170F78)) ? o : 0;
+    out = func_00022D34(p, 1);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023B00);
 #endif
 
@@ -2055,9 +2163,39 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001261A0);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001261B0);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001261BC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int PSJSBuiltins::Bool_ToString(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001261A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Boolean.prototype.toString()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001261A0)) ? o : 0;
+    out = func_00025CB0(p, 1);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00026724);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int PSJSBuiltins::Bool_ValueOf(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001261A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "Boolean.prototype.valueOf()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001261A0)) ? o : 0;
+    out = func_00025CB0(p, 0);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00026820);
 #endif
 
@@ -2915,9 +3053,23 @@ s32 func_0002A248(s32 *arg0, s32 *arg1) {
     return 0;
 }
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00027D60(s32 n) {
+    void *p = (void *) Heap_Alloc(D_001A4E44, 0, n);
+    if (p == 0 && D_001A4E48 == 0) {
+        D_001A4E48 = 1;
+        Heap_Free(D_001A4E44, 0, D_001268EC);
+        p = (void *) Heap_Alloc(D_001A4E44, 0, n);
+    }
+    return (s32)p;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap14private_mallocEj);
-#else
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00027D60(s32 n) {
     void *p = (void *) Heap_Alloc(D_001A4E44, 0, n);
     if (p == 0 && D_001A4E48 == 0) {
@@ -2931,9 +3083,7 @@ extern "C" s32 func_00027D60(s32 n) {
 void PSJSHeap::private_free(void *p) {
     Heap_Free(D_001A4E44, 0, (s32) p);
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap12private_freeEPv);
 #endif
 

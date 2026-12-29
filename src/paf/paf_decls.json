@@ -1636,7 +1636,7 @@
     "func_000CC6C0": "void func_000CC6C0(struct Unk_func_000CC6C0_0 *arg0);",
     "func_000CC710": "void func_000CC710(struct Unk_func_000CC710_0 *arg0);",
     "func_000CC760": "void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg2);",
-    "func_000CC8B0": "#if FW_VERSION == 100\n#ifndef PAF_OWN_func_000CC8B0\nvoid func_000CC8B0(s32, s32);\n#endif\n#else\nM2C_UNK func_000CC8B0(s32);\n#endif",
+    "func_000CC8B0": "#if FW_VERSION == 100\n#ifndef PAF_OWN_func_000CC8B0\nvoid func_000CC8B0(s32, s32);\n#endif\n#else\n#ifndef PAF_OWN_func_000CC8B0\nM2C_UNK func_000CC8B0(s32);\n#endif\n#endif",
     "func_000CCBE0": "void func_000CCBE0(s32 arg0);",
     "func_000CCC00": "void func_000CCC00(void *);",
     "func_000CCE8C": "void func_000CCE8C(float);",

@@ -282,7 +282,17 @@ void func_00006B84(float t) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000074B4);
+extern "C" extern GameHostFuncs *D_00011CB0;
+
+extern "C" void func_000074B4(bool flag) {
+    if (D_00011CB0 != 0) {
+        if (flag) {
+            D_00011CB0->unk18(0xC);
+        } else {
+            D_00011CB0->unk18(0xD);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -325,7 +335,9 @@ void func_00006BE4(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BE4);
+void func_00006BE4(void) {
+    func_000074B4(0);
+}
 #endif
 
 #if FW_VERSION < 201

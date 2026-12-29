@@ -166,7 +166,7 @@
     "func_00009CA4": "void func_00009CA4(void *name);",
     "func_00009D54": "int func_00009D54(void *name, const char *host);",
     "func_00009DA0": "void func_00009DA0(SceHttpCookieEntry *cookie);",
-    "func_00009E08": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_00009E08(); /* CreateConnection core: (tmpl, host, scheme, 0, 0, port, keepalive, 0, 0) */\n#endif",
+    "func_00009E08": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_00009E08(int template_id, const unsigned char *server_name, const char *username, const char *password, const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8);\n#endif",
     "func_00009E68": "void func_00009E68(SceHttpCookieDomain *g);",
     "func_00009EE0": "int func_00009EE0(SceHttpCookieEntry *cookie);",
     "func_0000A02C": "s32 func_0000A02C(s32);",

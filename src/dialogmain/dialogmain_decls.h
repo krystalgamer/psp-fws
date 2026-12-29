@@ -1170,7 +1170,11 @@ void func_00006BB0(void);
 #endif
 s32 func_00006AA4(s32);
 s32 func_00006B38(void);
+#if FW_VERSION == 103
+s32 func_00006B78(s32, s32);
+#else
 s32 func_00006B78(void);
+#endif
 s32 func_00006BC4(void);
 s32 func_00006CCC(void);
 s32 func_00006CD8(void);

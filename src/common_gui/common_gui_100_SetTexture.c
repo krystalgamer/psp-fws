@@ -196,7 +196,18 @@ int vsh::ContentInfo::SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, cons
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004D60);
+extern "C" extern const float D_00007C1C;
+
+int vsh::ContentInfo::PlayAnimIcon(bool play) {
+    if (this->unk10 != 0 && this->unk24 != 0x1000) {
+        if (play) {
+            this->unk10->AnimIconPlay(D_00007C1C);
+        } else {
+            this->unk10->AnimIconStop();
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -222,7 +233,16 @@ INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E20);
 INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E1C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" {
+extern char D_00007BC0[];
+extern const float D_00007B98;
+extern const float D_00007B9C;
+}
+#define CI_SYS_STR D_00007BC0
+#endif
+
 void vsh::ContentInfo::SetDarkShadow() {
     paf::View *sys = paf::View::Find(CI_SYS_STR);
     if (sys != 0) {
@@ -230,6 +250,14 @@ void vsh::ContentInfo::SetDarkShadow() {
         if (iface != 0) {
             iface->unkA8(9);
             paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+#if FW_VERSION >= 150
+            if (this->xmList24 != 0) {
+                vec4 col(D_00007B98, D_00007B98, D_00007B98, D_00007B98);
+                iface->unk14(&col.x, &col.y, &col.z, 0);
+                paf::PhAppearXmItem::SetDefaultLabelColor(col);
+                this->xmList24->UpdateLabelColor();
+            }
+#endif
         }
     }
 }
@@ -241,21 +269,17 @@ void vsh::ContentInfo::SetLightShadow() {
         if (iface != 0) {
             iface->unkA8(3);
             paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+#if FW_VERSION >= 150
+            if (this->xmList24 != 0) {
+                vec4 col(D_00007B9C, D_00007B9C, D_00007B9C, D_00007B9C);
+                iface->unk14(&col.x, &col.y, &col.z, 0xD);
+                paf::PhAppearXmItem::SetDefaultLabelColor(col);
+                this->xmList24->UpdateLabelColor();
+            }
+#endif
         }
     }
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004F28);
-
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004FF0);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004F24);
-
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004FEC);
 #endif
 
 #if FW_VERSION < 201

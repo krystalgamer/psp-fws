@@ -169,7 +169,7 @@
     "func_0000A508": "s32 func_0000A508(void);",
     "func_0000A514": "s32 func_0000A514(void);",
     "func_0000A528": "void func_0000A528(LFlashCache *arg0);",
-    "func_0000A7AC": "s32 func_0000A7AC(void);",
+    "func_0000A7AC": "#if FW_VERSION >= 152\ns32 func_0000A7AC(SceIoIob *iob);\n#else\ns32 func_0000A7AC(void);\n#endif",
     "func_0000A7B4": "s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single);",
     "func_0000AC4C": "s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);",
     "func_0000ACF0": "s32 func_0000ACF0(SceIoIob *iob, char *name);",

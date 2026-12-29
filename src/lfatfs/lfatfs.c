@@ -1621,7 +1621,30 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00001C30);
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lfatfs", g_lfatfsEaccessFmt);
+#endif
 
+#if FW_VERSION == 152
+extern s32 func_0000955C(SceIoIob *iob);
+extern M2C_UNK D_0000E780;
+
+s32 func_00001C6C(SceIoIob *iob) {
+    if (func_0000955C(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatInit");
+        return 0x8001000D;
+    }
+    sceKernelRegisterSysEventHandler(&D_0000E780);
+    return 0;
+}
+
+s32 func_00001CC0(SceIoIob *iob) {
+    if (func_0000955C(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatExit");
+        return 0x8001000D;
+    }
+    sceKernelUnregisterSysEventHandler(&D_0000E780);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001C6C);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001CC0);
@@ -4294,7 +4317,30 @@ check:
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/lfatfs", func_00003674);
+s32 func_00003674(UFatNode *node, s32 isDir) {
+    UFatUnit *unit = node->unit;
+    u32 next;
+
+    if (isDir != 0 && node->startCluster == 0) {
+        return 0;
+    }
+    if (node->curCluster >= 0) {
+        goto check; /* into the loop: reproduces the two copies of its test */
+    }
+    node->clusterOff = node->pos;
+    node->curCluster = node->startCluster;
+    while (unit->clusterSize <= node->clusterOff) {
+        next = func_00000FF8(unit, node->curCluster);
+        if ((s32)(next | ~unit->fatMask) >= -10) {
+            return 0x80010005;
+        }
+        node->curCluster = next;
+        node->clusterOff -= unit->clusterSize;
+check:
+        ;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 151
@@ -8819,7 +8865,20 @@ s32 lflash_read_only_mode(s32 mode) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008D74);
+extern s32 sceNandUnlock(void);
+extern s32 sceKernelCancelSema(SceUID, s32, s32 *);
+
+s32 func_00008D74(void) {
+    s32 numWait = 0;
+    LFlashDev *dev;
+
+    sceNandUnlock();
+    dev = &D_0000EED0;
+    if (dev != NULL) {
+        sceKernelCancelSema(dev->semaId, 1, &numWait);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -10983,7 +11042,17 @@ void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A39C);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+extern char D_0000DB20[];
+
+s32 func_0000A7AC(SceIoIob *iob) {
+    if (func_0000955C(iob) != 0) {
+        Kprintf(D_0000DB20, "df_exit");
+        return 0x8001000D;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A7AC);
 #endif
 

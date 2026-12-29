@@ -565,11 +565,15 @@ struct SceIoDeviceTable {
     SceIoDeviceFunction *dt_func; /* 0x10 */
 };
 
+#if FW_VERSION < 150
+#endif
+
 extern const char D_00014704[]; /* "FATMS" */
 extern const char D_00015B80[]; /* "FATMS" (1.5x) */
 extern s32 D_000193E0; /* driver state: 0x1000 = stopped, 0x1001 = running */
 extern u8 D_000193F8;
 extern u8 D_000193FC;
+extern s8 D_000193FE;
 extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
 extern FatmsHeapEnt D_00019558[128];
@@ -578,9 +582,13 @@ extern FatmsHeapEnt D_00019658[128];
 extern s32 D_00019688;
 extern SceUID D_00019958;
 extern SceUID D_00019960;
+#if FW_VERSION < 150
+extern char D_00019978[0x40];
+extern char D_000199B8[0x40];
+extern SceIoDeviceFunction D_000199F8;
+#endif
 extern M2C_UNK D_00019AD4;
 extern s32 D_00019B00;
-extern s8 D_000193FE;
 extern s8 D_00019B04;
 extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
@@ -598,7 +606,9 @@ extern u32 *D_0001A07C; /* card status word */
 extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
 #if FW_VERSION < 150
-extern PfGeometry *D_0001B084; /* geometry of the mounted medium, D_0001BC94 aligned to 4 */
+extern PfGeometry *D_0001B084;
+#endif
+#if FW_VERSION < 150
 extern PfDrive *D_0001B088[2];
 #else
 extern s32 D_0001B088;
@@ -610,6 +620,8 @@ extern FatmsDrvArg D_0001B100[2];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0001B128; /* PrFILE code mode (1..5) */
 #endif
+extern PfGeometry *D_0001B184;
+extern PfGeometry *D_0001B204;
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
@@ -621,8 +633,8 @@ extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
 extern u32 *D_0001BD00;
 extern u32 *D_0001BD40;
-extern u32 *D_0001BEC0;
 extern char D_0001BDF8[0x104]; /* path of the file being split */
+extern u32 *D_0001BEC0;
 extern PfFile D_0001BEFC[10];
 extern u8 D_0001D6E4[];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
@@ -645,6 +657,7 @@ extern s32 (*D_0002786C)(s32, s32, s32);
 extern s32 D_00027908;
 extern PfGeometry D_0002790C;
 extern PfGeometry D_0002790E;
+extern PfGeometry D_00027924;
 extern PfDirCursor D_00027934;
 extern s32 D_0002798C;
 extern s8 D_00027B94;
@@ -669,11 +682,6 @@ extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
-#if FW_VERSION < 150
-extern char D_00019978[0x40]; /* its device name */
-extern char D_000199B8[0x40]; /* its description */
-extern SceIoDeviceFunction D_000199F8; /* its functions */
-#endif
 extern s32 D_0002B5CC;
 extern s32 D_0002B604;
 extern FatmsHeapEnt D_0002B608[128];
@@ -832,7 +840,7 @@ s32 func_000057CC(char *path);
 #endif
 s32 func_00005868(SceMsStubMsg *msg); /* 1.50+: run one stub request */
 s32 func_00005D18(s32 *flag);
-s32 func_00006148(char *name, s32 *index, u8 *kind);
+s32 func_00006148(char *shortName, s32 *freeSlot, u8 *flags);
 s32 func_00006240(void);
 s32 func_0000635C(void);
 s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count);
@@ -848,16 +856,16 @@ s32 func_00006918(void);
 s32 func_00006960(void);
 s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
-void func_000072F0(PfDirCursor *cur);
 #if FW_VERSION < 150
 void func_000070E0(u8 *ent, u8 *out, s8 lower, s8 *done);
 #endif
+void func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
 s32 func_000076F4(const u8 *src, u8 *ent);
 void *func_00007718(void *dst0, const void *src0, u32 length);
 s32 func_00007814(PfDirCursor *cur);
-s32 func_000078D8(PfDirCursor *cur, s32 x);
+s32 func_000078D8(PfDirCursor *cur, s32 nEntries);
 void *func_0000793C(void *s, s32 c, u32 n);
 s32 func_00007968(const void *s1, const void *s2, u32 n);
 s32 func_000079A8(s8 *arg0);
@@ -877,7 +885,7 @@ void func_00007AEC(void);
 #endif
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
-s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done); /* read/write bytes of a directory sector */
+s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done);
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx); /* read/write whole clusters of a file */
 s32 func_00008274(s32, s32, s32, s32);
 s32 func_00008314(u32 cl, u32 *off, u32 *sector); /* locate the FAT entry and load its sector */
@@ -886,7 +894,7 @@ s32 func_000086E8(u32 cl, u32 *next);
 s32 func_00008708(s32 arg0);
 s32 func_000088F8(s32 arg0);
 s8 func_00008900(s8 arg0);
-s32 func_00008954(u32 cl, u32 value); /* set FAT entry */
+s32 func_00008954(u32 cl, u32 value);
 s32 func_00008EFC(u32 cl, s32 n, u32 *out);
 s32 func_00009018(u32 sector);
 s32 func_000090A8(u32 cl, u32 *newcl); /* allocate a free cluster after cl */
@@ -894,7 +902,7 @@ s32 func_0000931C(void);
 s32 func_00009BF0(void);
 void func_00009C74(void);
 s32 func_00009D50(void);
-s32 func_00009DC0(void); /* flush the directory buffer */
+s32 func_00009DC0(void);
 s32 func_00009E3C(void);
 void func_00009F08(u16 *date, u16 *time);
 void func_00009F90(FatDirEnt *de, s8 create);
@@ -934,7 +942,7 @@ void func_0000B650(void);
 s32 func_0000B71C(const char *cwd, char *path);
 s32 func_0000B738(s32, s32, s32, s32);
 s32 func_0000B7E4(void *arg0);
-s32 func_0000B818(char *path); /* normalise a path in place */
+s32 func_0000B818(char *path);
 s32 func_0000B978(const u8 *start, const u8 *p);
 void func_0000BA20(void *arg0);
 void func_0000BA44(char *end);
@@ -997,6 +1005,7 @@ void func_000113C4(s32 arg0);
 s32 func_00011430(const char *pat, const char *str, s32 arg2);
 void func_000117FC(char *dst, const char *entry);
 s32 func_000118E4(const char *s);
+u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012280(void);
 void func_000122FC(void);
 #if FW_VERSION < 150
@@ -1007,9 +1016,7 @@ s32 func_00012480(s32);
 s32 func_00012710(s32 mode);
 s32 func_00012788(void);
 s32 func_000128A4(s32, s32);
-u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp);
 s32 func_00012964(char *oldPath, char *newPath);
-s32 func_0001337C(PfSplitReq *req);
 void func_00012B7C(s32 arg0, s32 arg1);
 s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);
@@ -1018,6 +1025,7 @@ s32 func_00013214(void *arg0);
 s32 func_00013240(); /* (s32, const char *name, const FatDirEnt *src, s32) */
 s32 func_00013248(s32);
 s32 func_000132E8();
+s32 func_0001337C(PfSplitReq *req);
 s32 func_00013448();
 void func_000135A8(struct Unk_func_000135A8_0 *arg0);
 void func_00013654(void *arg0);
