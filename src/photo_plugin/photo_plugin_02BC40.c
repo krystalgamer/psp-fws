@@ -427,19 +427,24 @@ Class_00025008_2::~Class_00025008_2() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001A244(PhNotifyNode *n) {
     if (n->next != NULL) {
         ((PhNodeOwner *) n->next)->Detach(n);
         n->next = NULL;
     }
+#if FW_VERSION == 100
     n->closed = 1;
     func_00017DC4((s32) n);
-}
+#else
+    if (n->notifier != NULL) {
+        n->notifier->v04();
+        operator delete(n->notifier);
+        n->notifier = NULL;
+    }
+    n->closed = 1;
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A244);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1005,7 +1010,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B834);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B880);
+#if FW_VERSION == 103
+extern "C" void func_0001AAB8(s32 arg0);
+#else
+extern "C" void func_0001B678(s32 arg0);
+#endif
+extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 == 0 && arg3 == 1) {
+#if FW_VERSION == 103
+        func_0001AAB8(arg1);
+#else
+        func_0001B678(arg1);
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION == 103

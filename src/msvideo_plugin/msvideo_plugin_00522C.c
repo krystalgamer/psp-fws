@@ -26,8 +26,13 @@ void func_0000522C(s32 a) {
 extern "C" void func_00005304(MsvPlayerCtrl *arg0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
+#if FW_VERSION == 103
+    if (arg0->unk48C != 0) return;
+#elif FW_VERSION >= 150
+    if (arg0->unk88 != 0) return;
+#endif
     s32 st = arg0->unk38;
     if (st == 2) {
         func_00005420((s32)arg0);
@@ -43,7 +48,7 @@ extern "C" void func_00005264(MsvPlayerCtrl *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
 #endif
 
@@ -190,10 +195,11 @@ void S460C::Method_460C(s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000055AC);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
 void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
     if (func_00004380(arg0) == 2) {
@@ -203,7 +209,27 @@ void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
     }
     func_0000480C((s32) arg0, (s32) arg1, arg2);
 }
+#else
+s32 func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
+    s32 r = 0;
+#if FW_VERSION == 103
+    if (__builtin_expect(((MsvPlayerCtrl *) arg0)->unk48C == 0, 1)) {
+#else
+    if (__builtin_expect(((MsvPlayerCtrl *) arg0)->unk88 == 0, 1)) {
+#endif
+        if (func_00004380(arg0) == 2) {
+            if ((arg1 < (u32) arg0->unk24) || ((u32) arg0->unk28 < arg1)) {
+                func_00005420((s32) arg0);
+            }
+        }
+        r = func_0000480C((s32) arg0, (s32) arg1, arg2);
+    }
+    return r;
+}
+#endif
+#endif
 
+#if FW_VERSION == 100
 s32 func_00005648(s32 a) {
     s32 r = 0;
     s32 o = *(s32 *)(a + 8);
@@ -299,9 +325,19 @@ s32 func_00005730(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000517C);
+extern "C" void func_0000517C(MsvPlayerCtrl *arg0) {
+    if (arg0->unk48C == 0) {
+        arg0->unk48C = 1U;
+        arg0->unk490 = 1;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000519C);
+extern "C" void func_0000519C(MsvPlayerCtrl *arg0) {
+    if (arg0->unk48C != 0) {
+        arg0->unk48C = 0U;
+        arg0->unk490 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
