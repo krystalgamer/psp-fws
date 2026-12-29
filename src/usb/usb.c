@@ -2644,7 +2644,7 @@ s32 func_000037C4(UsbbdEndpointDesc *desc) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 /* UsbbdHwEp with its flag word as bitfields */
 typedef struct {
     UsbbdEpRec *rec;
@@ -2669,7 +2669,7 @@ typedef struct {
 } UsbbdHwEpBf;
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00003A10(s32 ep) {
     UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
     s32 intr;
@@ -3001,12 +3001,14 @@ void func_000041FC(s32 n) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     u8 *buf;
     u32 size;
 } UsbbdFifoEnt;
+#endif
 
+#if FW_VERSION < 201
 s32 func_00004258(s32 ep) {
     UsbbdHwEpBf *hw = (UsbbdHwEpBf *)&g_usbbdHw.eps[ep];
     UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[ep];
@@ -3496,7 +3498,7 @@ s32 func_00004F58(UsbbdHwEpBf *hw) {
 INCLUDE_ASM("nonmatchings/usb", func_00004F58);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     UsbbdEpRec *rec;
     u32 maxPacketSize;
@@ -3507,7 +3509,9 @@ typedef struct {
     u32 unk1C;
     u32 unk20;
 } UsbbdHwEpDesc;
+#endif
 
+#if FW_VERSION < 201
 u32 func_00005084(void *arg) {
     s32 i, j;
     u32 cfg;
@@ -3562,9 +3566,11 @@ u32 func_00005084(void *arg) {
 INCLUDE_ASM("nonmatchings/usb", func_00005084);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern const char D_00009FE8[];
+#endif
 
+#if FW_VERSION < 152
 s32 func_0000526C(s32 ep) {
     u32 sts = *((volatile u32 *)0xBD800004 + (ep << 3));
     u32 base = sts & ~0x6C0;
@@ -3608,7 +3614,9 @@ INCLUDE_ASM("nonmatchings/usb", func_0000526C);
 extern s32 func_00006694(UsbbdHwEpBf *hw);
 extern void func_00005E7C(void);
 extern s32 func_00005F58(void);
+#endif
 
+#if FW_VERSION < 201
 s32 func_00005400(s32 ep) {
     u32 sts = *((volatile u32 *)0xBD800204 + (ep << 3));
     u32 base = sts & ~0x2B0;
@@ -5373,8 +5381,7 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A5A4);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A5D4);
 #endif
 
-#if FW_VERSION >= 152
-#if FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceUsbStop(const char *driverName, s32 size, void *args) {
     u32 timeout = 1000000;
     u32 oldK1;
@@ -5461,10 +5468,106 @@ out:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/usb", sceUsbStop);
 #endif
 
+#if FW_VERSION == 152
+s32 sceUsbGetDrvList(u32 flag, SceUsbDrvList *list, s32 cnt) {
+    u32 timeout = 1000000;
+    u32 oldK1;
+    s32 i;
+    s32 ret;
+    s32 n;
+    SceUsbdDriver *drv;
+    SceUsbDrvList *p;
+    u32 sz;
+
+    if (cnt != 0 && list == NULL) {
+        Kprintf(D_0000A5D4);
+        return 0x80000103;
+    }
+    if (!(flag & 3)) {
+        Kprintf("usbbd ERROR : invalid flag\n");
+        return 0x80000105;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext()) {
+        Kprintf(D_0000A46C);
+        setK1(oldK1);
+        return 0x80000030;
+    }
+    sz = cnt * sizeof(SceUsbDrvList);
+    if (k1IsUserMode() && (s32)(((u32)list | sz) | ((u32)list + sz)) < 0) {
+        Kprintf(D_0000A690);
+        setK1(oldK1);
+        return 0x80000103;
+    }
+    for (i = 0, p = list; i < cnt; i++, p++) {
+        if (p->size != sizeof(SceUsbDrvList)) {
+            Kprintf(D_0000A6B0, i, sizeof(SceUsbDrvList), p->size);
+            setK1(oldK1);
+            return 0x800001FE;
+        }
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A5A4, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    n = 0;
+    p = list;
+    if (flag & 1) {
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link, n++) {
+            if (n >= cnt) {
+                continue;
+            }
+            {
+                u32 len = strlen(drv->name);
+                if (len >= 0x20) {
+                    len = 0x1F;
+                }
+                strncpy(p->name, drv->name, len);
+                p->name[len] = '\0';
+                p->state = 1;
+                p++;
+            }
+        }
+    }
+    if (flag & 2) {
+        for (drv = g_usbbdRegistered; drv != NULL; drv = drv->link, n++) {
+            if (n >= cnt) {
+                continue;
+            }
+            {
+                u32 len = strlen(drv->name);
+                if (len >= 0x20) {
+                    len = 0x1F;
+                }
+                strncpy(p->name, drv->name, len);
+                p->name[len] = '\0';
+                p->state = 2;
+                p++;
+            }
+        }
+    }
+    if (n < cnt) {
+        for (i = n; i < cnt; i++) {
+            p->name[0] = '\0';
+            p->state = 0;
+            p++;
+        }
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return n;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usb", sceUsbGetDrvList);
 #endif
 
