@@ -4835,15 +4835,73 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084A54);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RefObj_9AF94_150 {
+    virtual ~RefObj_9AF94_150();
+    s32 refCount;
+};
+struct RCPtr_9AF94_150 {
+    RefObj_9AF94_150 *ptr;
+    inline ~RCPtr_9AF94_150() {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+    }
+};
+struct SPrimBase_9AF94_150 {
+    virtual ~SPrimBase_9AF94_150() {}
+    virtual void key_anchor();
+};
+struct PhSPrim_9AF94_150 : public SPrimBase_9AF94_150 {
+    u8 pad4[0x60];
+    RCPtr_9AF94_150 tex;
+    u8 pad68[0x58];
+    virtual ~PhSPrim_9AF94_150() {}
+    virtual void key_anchor();
+};
+class SRender_9AF94_150 {
+public:
+    u8 pad[0x14];
+    virtual ~SRender_9AF94_150() {}
+    virtual void key_anchor();
+};
+class PhAppBase_9AF94_150 {
+public:
+    u8 pad4[4];
+    SRender_9AF94_150 sr;
+    virtual ~PhAppBase_9AF94_150() {}
+    virtual void key_anchor();
+};
+class PhApp_9AF94_150 : public PhAppBase_9AF94_150 {
+public:
+    PhSPrim_9AF94_150 prim0;
+    void *fE0;
+    u8 padE4[0xC];
+    PhSPrim_9AF94_150 prim1;
+    SRender_9AF94_150 sr2;
+    u8 pad1C8[8];
+    PhSPrim_9AF94_150 prim2;
+    PhSPrim_9AF94_150 prim3;
+    PhSPrim_9AF94_150 prim4;
+    virtual ~PhApp_9AF94_150();
+    virtual void key_anchor();
+};
+PhApp_9AF94_150::~PhApp_9AF94_150() {
+    func_00049968((s32) fE0);
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EB70);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008519C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008536C);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAA38);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAA3C);

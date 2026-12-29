@@ -1094,7 +1094,21 @@ s32 AtokCli_100::Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct AtokCli_150 {
+    u8 pad0[0x7C];
+    void *ctx7C;
+    s32 Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
+s32 AtokCli_150::Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    char *o = (char *) this->ctx7C;
+    char *r = *(char **)o;
+    (*(void (**)(char *, s32, s32, s32, s32, s32, s32, s32, s32))(r + 0xD94))(r, a1, a2, a3, a4, a5, a6, a7, a8);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121CEC);
+#endif
 
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
     struct PafJpegDecObj *temp_a0;
@@ -2183,7 +2197,81 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD5E0);
 
+#if FW_VERSION == 150
+union PtrS16_CD764_150 { u8 *p; s16 h; };
+struct Buf_CD764_150 {
+    s16 f00[5];
+    s16 f0A;
+    PtrS16_CD764_150 f0C;
+    s16 f10;
+    s16 pad12;
+    PtrS16_CD764_150 f14;
+    s16 f18;
+    s16 pad1A;
+    u8 *f1C;
+    s16 f20;
+    s16 pad22;
+    PtrS16_CD764_150 f24;
+    s16 f28;
+    s16 pad2A;
+    Buf_CD764_150 *f2C;
+    s16 f30[9];
+    s16 f42;
+};
+struct Ctx_CD764_150 {
+    u8 pad00[0xCC];
+    void *(*alloc)(void *, s32);
+    u8 padD0[0xCEC];
+    Buf_CD764_150 *fDBC;
+    s32 fDC0;
+    s32 Fn_000CD764();
+};
+extern "C" void func_000CE200(void *);
+static inline void set_D_001A7EE0_150(void *p) { D_001A7EE0 = (struct Unk_D_001A7EE0 *)p; }
+s32 Ctx_CD764_150::Fn_000CD764() {
+    Buf_CD764_150 *p;
+    if (D_001A7EE0 == 0) {
+        set_D_001A7EE0_150(this);
+    }
+    p = (Buf_CD764_150 *)this->alloc(this, 0x3C8);
+    this->fDBC = p;
+    if (p != 0) goto ok;
+    this->fDC0 = 0;
+    return 1;
+ok:
+    p->f2C = 0;
+    this->fDC0 = 0x3C8;
+    s16 *q = (s16 *)this->fDBC;
+    p->f1C = (u8 *)p + 0x44;
+    p->f0C.p = (u8 *)p + 0x144;
+    p->f14.p = (u8 *)p + 0x2C4;
+    p->f24.p = (u8 *)p + 0x244;
+    q[0x42 / 2] = 0;
+    p->f0A = 0;
+    p->f10 = 0;
+    p->f20 = 0;
+    p->f00[0] = 0;
+    p->f00[1] = 0;
+    p->f00[2] = 0;
+    p->f00[3] = 0;
+    p->f00[4] = 0;
+    p->f28 = 0;
+    p->f18 = 0;
+    q[0x32 / 2] = 0;
+    q[0x34 / 2] = 0;
+    q[0x36 / 2] = 0;
+    q[0x38 / 2] = 0;
+    q[0x3A / 2] = 0;
+    q[0x3C / 2] = 0;
+    q[0x3E / 2] = 0;
+    q[0x40 / 2] = 0;
+    q[0x30 / 2] = 0;
+    func_000CE200(this);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD764);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -2215,5 +2303,19 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124A94);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD848);
+s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp_v0;
+
+    func_000CE4C4((s32) arg0, arg1, arg2, arg3);
+    temp_v0 = arg0->unkDBC;
+    if (temp_v0 != 0) {
+        arg0->fnD0((s32) arg0, temp_v0);
+        arg0->unkDBC = 0;
+        arg0->unkDC0 = 0;
+    }
+    if ((void *) D_001A7EE0 == arg0) {
+        D_001A7EE0 = NULL;
+    }
+    return 0;
+}
 #endif

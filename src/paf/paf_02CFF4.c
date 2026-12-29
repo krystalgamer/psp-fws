@@ -251,9 +251,16 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002DB58);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002DBA8);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+PSJSObject::PSJSObject(PSJSContext const &c) : unk4(0), proto((PSJSValueImpl *)0), context(&c) {
+    int x = *(int *)&c;
+    if (x != 0) proto = *(PSJSValue *)(x + 0xD0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CFF4", _ZN10PSJSObjectC2ERK11PSJSContext);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002DC70);
+#endif
 
 s32 func_0002DCE0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001703B0;

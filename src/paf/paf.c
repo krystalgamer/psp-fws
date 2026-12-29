@@ -7292,7 +7292,105 @@ void * RbTree_D488::Fn_0000D488(const void *kv_, bool *inserted) {
 #endif
 
 #if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 250)
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Str_D488_150 {
+    char *buf;
+    s32 len;
+    s32 cap;
+    Str_D488_150() : buf((char *)&D_001ABCF0), len(0) {}
+    Str_D488_150(const Str_D488_150 &o) : buf((char *)&D_001ABCF0), len(0) {
+        func_00002AE4((s32) this, (s32) &o);
+    }
+    Str_D488_150 &operator=(const Str_D488_150 &o) {
+        func_00002AE4((s32) this, (s32) &o);
+        return *this;
+    }
+};
+
+struct RbPair_D488_150 {
+    Str_D488_150 key;
+    s32 val;
+};
+
+struct RbLess_D488_150 {
+    ~RbLess_D488_150() {}
+    inline bool operator()(const Str_D488_150 &a, const Str_D488_150 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_D488_150 {
+    RbNode_D488_150 *parent;
+    RbNode_D488_150 *left;
+    RbNode_D488_150 *right;
+    RbPair_D488_150 kv;
+    s8 red;
+    RbNode_D488_150(RbNode_D488_150 *p, const RbPair_D488_150 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_D488_150 {
+    RbNode_D488_150 *root;
+    s32 count;
+    void * Fn_0000D488(const void *kv_, bool *inserted);
+};
+
+extern "C" void func_0000E05C(void *, void *);
+
+static inline bool BothRed_D488_150(const RbNode_D488_150 *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+void * RbTree_D488_150::Fn_0000D488(const void *kv_, bool *inserted) {
+    const RbPair_D488_150 &kv = *(const RbPair_D488_150 *) kv_;
+    RbNode_D488_150 *parent = 0;
+    s32 dir = 0;
+    RbNode_D488_150 *n = this->root;
+    RbLess_D488_150 less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_D488_150(n)) {
+            func_0000E05C(this, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_D488_150 *) sce_paf_private_malloc2(sizeof(RbNode_D488_150));
+    if (n != 0) {
+        new (n) RbNode_D488_150(parent, kv);
+    }
+    if (dir == 0) {
+        this->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    this->count++;
+    func_0000E05C(this, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D488);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
@@ -7351,7 +7449,88 @@ void * RbTree_D680::Fn_0000D680(const void *kv_, bool *inserted) {
 #endif
 
 #if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 250)
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RbPair_D680_150 {
+    s32 key;
+    s32 val;
+};
+
+struct RbLess_D680_150 {
+    ~RbLess_D680_150() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+struct RbNode_D680_150 {
+    RbNode_D680_150 *parent;
+    RbNode_D680_150 *left;
+    RbNode_D680_150 *right;
+    RbPair_D680_150 kv;
+    s8 red;
+};
+
+struct RbTree_D680_150 {
+    RbNode_D680_150 *root;
+    s32 count;
+    void * Fn_0000D680(const void *kv_, bool *inserted);
+};
+
+extern "C" void func_0000E1D0(void *, void *);
+
+void * RbTree_D680_150::Fn_0000D680(const void *kv_, bool *inserted) {
+    const RbPair_D680_150 &kv = *(const RbPair_D680_150 *) kv_;
+    RbNode_D680_150 *parent = 0;
+    s32 dir = 0;
+    RbNode_D680_150 *n = this->root;
+    RbLess_D680_150 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000E1D0(this, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_D680_150 *) sce_paf_private_malloc2(sizeof(RbNode_D680_150));
+    if (n != 0) {
+        s32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        this->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    this->count++;
+    func_0000E1D0(this, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D680);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -7850,7 +8029,19 @@ INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_0000ECBC(int *t, int a1) {
+    s32 w;
+    func_00034880(*(s32 *)(*t + 0x54), a1, &w);
+    if (w == 0) return t[1];
+    paf::PhWidget *r = ((const paf::View *)*t)->GetWidget((void *)w);
+    if (r) return (int)r;
+    sce_paf_private_printf("animation tartget widget doesn't exist.\n");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000ECBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000ED28);
 
@@ -9477,7 +9668,26 @@ INCLUDE_ASM("nonmatchings/paf", func_00011818);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Nd_11948_150 { Nd_11948_150 *prev; Nd_11948_150 *next; char v[0x14]; };
+struct It_11948_150 { Nd_11948_150 *n; };
+struct Ls_11948_150 { Nd_11948_150 *head; int cnt; };
+extern "C" It_11948_150 *func_00011948(It_11948_150 *out, Ls_11948_150 *l, It_11948_150 *pos, void *x) {
+    Nd_11948_150 *at = pos->n;
+    Nd_11948_150 *n = (Nd_11948_150 *)PSJSHeap::private_malloc(0x1C);
+    void *p = n->v;
+    if (p) ((void (*)(void *, void *))func_00011708)(p, x);
+    n->prev = at->prev;
+    n->next = at;
+    l->cnt = l->cnt + 1;
+    at->prev->next = n;
+    at->prev = n;
+    out->n = n;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011948);
+#endif
 #endif
 
 #if FW_VERSION == 282
