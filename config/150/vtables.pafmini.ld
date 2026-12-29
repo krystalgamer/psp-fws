@@ -685,3 +685,7 @@ func_0006E8BC = _ZN3paf8PhXmList17RecycleBottomItemEv;
 func_0006E9B4 = _ZN3paf8PhXmList12SetXmTextureEPvj;
 func_0006EB84 = _ZN3paf8PhXmList12GetXmTextureEPvj;
 func_0006ED54 = _ZN3paf8PhXmList16ReleaseXmTextureEPvj;
+func_00072AC4 = _ZN9Obj_72AC412SetStyleBoolEib;
+func_00072BDC = _ZN9Obj_72AC411SetStyleIntEii;
+func_00072D18 = _ZN12Appear_72D186MethodEif;
+func_00073AA8 = _ZN12Appear_73AA84DrawEv;

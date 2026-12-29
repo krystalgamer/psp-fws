@@ -1229,7 +1229,7 @@
     "func_00047FC0": "void func_00047FC0(struct Unk_func_00047FC0_0 *arg0);",
     "func_00048010": "void func_00048010(struct Unk_func_00048010_0 *arg0);",
     "func_00048060": "void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg2);",
-    "func_000481B0": "#if FW_VERSION == 100\nvoid *func_000481B0(s32, void *);\n#else\nM2C_UNK func_000481B0(s32);\n#endif",
+    "func_000481B0": "#if FW_VERSION == 100\nvoid *func_000481B0(s32, void *);\n#else\n#ifndef PAFMINI_OWN_func_000481B0\nM2C_UNK func_000481B0(s32);\n#endif\n#endif",
     "func_000484E0": "void func_000484E0(s32 arg0);",
     "func_00048500": "void func_00048500(void);",
     "func_0004874C": "void func_0004874C(float);",

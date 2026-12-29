@@ -10657,7 +10657,9 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
 void func_000CC8B0(s32, s32);
 #endif
 #else
+#ifndef PAF_OWN_func_000CC8B0
 M2C_UNK func_000CC8B0(s32);
+#endif
 #endif
 void func_000CCBE0(s32 arg0);
 void func_000CCC00(void *);
@@ -10700,8 +10702,8 @@ void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
 s32 func_000CEA28(s32, s32);
 #else
+#if !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE480(s32);
-s32 func_000CE4C4(s32, s32, s32, s32);
 M2C_UNK func_000CE4E4(s32);
 M2C_UNK func_000CE548(s32);
 #ifndef PAF_OWN_func_000CE5EC
@@ -10709,12 +10711,14 @@ M2C_UNK func_000CE5EC(s32);
 #endif
 M2C_UNK func_000CE7E4(s32);
 M2C_UNK func_000CE8C4(s32);
+M2C_UNK func_000CE9D0(s32);
+s32 func_000CEC8C(s32);
+#endif
+s32 func_000CE4C4(s32, s32, s32, s32);
 s16 func_000CE918(u8 *arg0);
 void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
-M2C_UNK func_000CE9D0(s32);
 s32 func_000CEA28(s32, s32);
-s32 func_000CEC8C(s32);
 #endif
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
@@ -11714,7 +11718,7 @@ typedef struct W86D W86D; struct W86D { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 
 typedef struct W86B W86B; struct W86B { W86D ec[2]; u8 pad; u8 n; };
 typedef struct W86C W86C; struct W86C { u8 pad[0x88]; u8 n; };
 s32 func_000FCE90(W86C *, W86B *);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct ADE34;
 void func_000FDE34(struct ADE34 *, void *);
 #else
@@ -11733,7 +11737,7 @@ void func_000FEC50(void **arg0);
 void func_000FEC50(struct Unk_func_000FEC50_0 *arg0);
 #endif
 M2C_UNK func_000FEDBC(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000FEE24(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2);
 void func_000FEE40(struct PafTextAppear280 *arg0, s32 arg1, float arg2);
 void func_000FEE5C(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2);

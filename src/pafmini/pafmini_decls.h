@@ -7628,7 +7628,9 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
 #if FW_VERSION == 100
 void *func_000481B0(s32, void *);
 #else
+#ifndef PAFMINI_OWN_func_000481B0
 M2C_UNK func_000481B0(s32);
+#endif
 #endif
 void func_000484E0(s32 arg0);
 void func_00048500(void);
@@ -7661,6 +7663,7 @@ s32 func_0004A290(s32, s32, s32);
 s32 func_0004A54C(s32);
 #endif
 #else
+#if !defined(PAFMINI_00049D40_OWN)
 M2C_UNK func_00049D40(s32);
 M2C_UNK func_00049DA4(s32);
 M2C_UNK func_00049E08(s32);
@@ -7674,6 +7677,7 @@ M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
 M2C_UNK func_0004A290(s32);
 s32 func_0004A54C(s32);
+#endif
 #endif
 s32 func_0004A5A4(s32, ...);
 s32 func_0004A65C(s32, s32, s32, s32);
@@ -8466,7 +8470,7 @@ void func_00074754(paf::PhIPAddr *);
 void func_00074754(void *);
 #endif
 s32 func_000747C0(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00074830(struct PafTextAppear *arg0);
 #else
 void func_00074830(struct Unk_func_00074830_0 *arg0);
@@ -8534,7 +8538,7 @@ s32 func_00074F4C(s32 arg0);
 float func_00074F54(s32 arg0);
 void func_00074F60(s32 *arg0, s32 arg1);
 void func_00074F80(s32 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #ifdef __cplusplus
 void func_00074FA0(paf::MiconPointee **p);
 void func_00074FC8(paf::MiconPointee **p);

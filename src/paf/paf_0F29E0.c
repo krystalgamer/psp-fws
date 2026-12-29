@@ -6,7 +6,24 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#define PAF_OWN_func_000CC8B0
+#define PAF_000CE480_OWN
+#endif
 #include "paf_decls.h"
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+void func_000CC8B0(s32, s32);
+int func_000CE480(void *, int, int);
+int func_000CE4E4(void *, int, int);
+int func_000CE548(void *, int, int);
+int func_000CE5EC(void *, int, int);
+s32 func_000CE7E4(s32, s32, s32);
+s32 func_000CE8C4(s32, s32, float);
+s32 func_000CE9D0(s32, s32, s32);
+s32 func_000CEC8C(s32);
+}
+#endif
 
 paf::PhText::~PhText() {
 }
@@ -4149,7 +4166,11 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC870);
 void func_000FC918(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
     ((paf::PhSPrim *) (arg0 + 0xF0))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+#if FW_VERSION < 200
+    func_000FDE34((struct ADE34 *) arg0, (void *) arg1);
+#else
     func_000FDE34(arg0, arg1);
+#endif
 }
 #endif
 
@@ -4174,7 +4195,44 @@ void Obj_FC970::Update() {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC970);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000FCA50(s32 arg0, s32 k, s32 id, bool v) {
+    switch (k) {
+    case 3:
+        ((paf::PhSPrim *) (arg0 + 0x30))->SetStyle(id, v);
+    case 4:
+        ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(id, v);
+        break;
+    default:
+        func_000FE114(arg0, k, id, v);
+    }
+}
+
+extern "C" s32 func_000FCAE4(s32 arg0, s32 k, s32 id, s32 v) {
+    switch (k) {
+    case 3:
+        ((paf::PhSPrim *) (arg0 + 0x30))->SetStyle(id, v);
+    case 4:
+        return ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(id, v);
+    default:
+        return func_000FE20C(arg0, k, id, v);
+    }
+}
+
+extern "C" void func_000FCB74(s32 arg0, s32 k, s32 id, float v) {
+    switch (k) {
+    case 3:
+        ((paf::PhSPrim *) (arg0 + 0x30))->SetStyle(id, v);
+    case 4:
+        ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(id, v);
+        break;
+    default:
+        func_000FE33C(arg0, k, id, v);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCA50);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCAE4);
@@ -4247,7 +4305,76 @@ void Obj_FCDE4::Draw2() {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCDE4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 Obj_FCEE4::SetStyleBool(s32 style, bool val) {
+    if (style < 0xC) {
+        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk24)[0xC / 4])(this->unk24, style, val);
+        r |= ((paf::PhSPrim *) this->unk30)->SetStyle(style, val);
+        r |= ((paf::PhSPrim *) this->unkF0)->SetStyle(style, val);
+        if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, bool)) (*(void ***) this->unk20)[0xC / 4])(this->unk20, style, val);
+        if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, bool)) func_000CE728)(this->unk1C, style, val);
+        return r;
+    }
+    return set_txt_FCEE4(this, style, val);
+}
+
+s32 Obj_FCEE4::SetStyleInt(s32 style, s32 val) {
+    if (style == 0x19) {
+        ((void (*)(void *, s32)) this->vt[0x90 / 4])(this, val);
+    }
+    if (style < 0xC) {
+        return ((paf::PhSRender *)this->unk08)->SetStyle(style, val);
+    }
+    if (style < 0x19) {
+        s32 r = ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk24)[0x10 / 4])(this->unk24, style, val);
+        r |= ((paf::PhSPrim *) this->unk30)->SetStyle(style, val);
+        r |= ((paf::PhSPrim *) this->unkF0)->SetStyle(style, val);
+        if (this->unk20 != 0) r |= ((s32 (*)(void *, s32, s32)) (*(void ***) this->unk20)[0x10 / 4])(this->unk20, style, val);
+        if (this->unk1C != 0) r |= ((s32 (*)(void *, s32, s32)) func_000CE7E4)(this->unk1C, style, val);
+        return r;
+    }
+    return set_txt_FCFFC(this, style, val);
+}
+
+s32 Appear_FD138::Method(s32 id, float v) {
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v1;
+    void *o0;
+    void *o2;
+
+    if (id >= 0xC) {
+        if (id < 0x19) {
+            o0 = this->o;
+            var_s2 = (*(PhSVf0 **) o0)[5](o0);
+            var_s2 |= prim0.SetStyle(id, v);
+            var_s2 |= prim1.SetStyle(id, v);
+            o2 = unk20;
+            if (__builtin_expect(o2 != 0, 0)) {
+                var_s2 |= (*(PhSVfF **) o2)[5](o2, id, v);
+            }
+            if (__builtin_expect(w != 0, 0)) {
+                var_s2 |= ((s32 (*)(s32, s32, float)) func_000CE8C4)(w, id, v);
+            }
+            var_v0 = var_s2;
+        } else {
+            var_v1 = -1;
+            if (func_000FDD50(this) >= 0) {
+                var_v1 = ((s32 (*)(s32, s32, float)) func_000CE8C4)(w, id, v);
+            }
+            var_v0 = var_v1;
+        }
+    } else {
+        var_v0 = r.SetStyle(id, v);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCEE4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCFFC);
@@ -4297,7 +4424,83 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD24C);
 
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019BA68);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_000FD360(O_72F40 *t, unsigned sel, int a, int b) {
+    switch (sel) {
+    case 1:
+        if (!t->p1C) return -1;
+        return func_000CE480(t->p1C, a, b);
+    case 2:
+        if (!t->p20) return -1;
+        return t->p20->vt->f(t->p20, a, b);
+    case 3:
+        return ((paf::PhSPrim *) ((char *)t + 0x30))->GetStyle(a, *(bool *) b);
+    case 4:
+        return ((paf::PhSPrim *) ((char *)t + 0xF0))->GetStyle(a, *(bool *) b);
+    case 0:
+    default:
+        return t->p24->vt->f(t->p24, a, b);
+    }
+}
+
+extern "C" int func_000FD414(O_72FF4 *t, unsigned sel, int a, int b) {
+    switch (sel) {
+    case 1:
+        if (!t->p1C) return -1;
+        return func_000CE4E4(t->p1C, a, b);
+    case 2:
+        if (!t->p20) return -1;
+        return t->p20->vt->f(t->p20, a, b);
+    case 3:
+        return ((paf::PhSPrim *) ((char *)t + 0x30))->GetStyle(a, *(int *) b);
+    case 4:
+        return ((paf::PhSPrim *) ((char *)t + 0xF0))->GetStyle(a, *(int *) b);
+    case 0:
+    default:
+        return t->p24->vt->f(t->p24, a, b);
+    }
+}
+
+extern "C" int func_000FD4C8(O_730A8 *t, unsigned sel, int a, int b) {
+    switch (sel) {
+    case 1:
+        if (!t->p1C) return -1;
+        return func_000CE548(t->p1C, a, b);
+    case 2:
+        if (!t->p20) return -1;
+        return t->p20->vt->f(t->p20, a, b);
+    case 3:
+        return ((paf::PhSPrim *) ((char *)t + 0x30))->GetStyle(a, *(float *) b);
+    case 4:
+        return ((paf::PhSPrim *) ((char *)t + 0xF0))->GetStyle(a, *(float *) b);
+    case 0:
+    default:
+        return t->p24->vt->f(t->p24, a, b);
+    }
+}
+
+extern "C" int func_000FD57C(O_7315C *t, unsigned sel, int a, int b) {
+    switch (sel) {
+    case 1:
+        if (!t->p1C) return -1;
+        return func_000CE5EC(t->p1C, a, b);
+    case 2:
+        if (!t->p20) return -1;
+        return t->p20->vt->f(t->p20, a, b);
+    case 3:
+        return ((paf::PhSPrim *) ((char *)t + 0x30))->GetStyle(a, *(vec4 *) b);
+    case 4:
+        return ((paf::PhSPrim *) ((char *)t + 0xF0))->GetStyle(a, *(vec4 *) b);
+    case 0:
+    default:
+        return t->p24->vt->f(t->p24, a, b);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD360);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD414);
@@ -4523,7 +4726,47 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDCD8);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDD50);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000FDE34(ADE34 *a, void *v) {
+    a->x24->vt->f(a->x24, 0x12, v);
+    if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
+    if (a->x1c) func_000CE9D0((s32) a->x1c, 0x12, (s32) v);
+}
+
+void Appear_FDEC8::Draw() {
+    if (this->w04 == 0) {
+        return;
+    }
+    if (((this->w04->flags10 >> 12) & 1) == 0) {
+        vec4 *p320 = &this->w04->v320;
+        vec4 sz = *p320;
+        if (sz.x == 0.0f && sz.y == 0.0f) {
+            if (this->p20 != 0 && this->p1C != 0) {
+                ((void (*)(void *, s32, void *)) func_000CE5EC)(this->p1C, 0x12, &this->p20->v30);
+                this->p20->flags04 |= 0x40000;
+                if (this->p20->v30.x != 0.0f || this->p20->v30.y != 0.0f) {
+                    vec4 nv = this->p20->v30 + vec4(40.0f, 0.0f, 0.0f, 1.0f);
+                    this->p20->v18(0x12, nv);
+                }
+            }
+        }
+    }
+    vec4 col = this->w04->v210;
+    col.w *= this->w04->f208;
+    if (this->p20 != 0) {
+        this->p20->v08(this->w04, col);
+    }
+    this->p24->v08(this->w04, col);
+    if (this->p1C != 0) {
+        this->p1C->v08(this->w04, col);
+    }
+}
+extern const u32 k_vthdr_130004[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDE34);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDEC8);
@@ -4713,7 +4956,105 @@ int StyleHost::SetStyleVec4(int id, vec4 const *v) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE780);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" int func_000FE83C(O_7441C *t, int sel, int a, int b) {
+    int r;
+    switch (sel) {
+    case 1: {
+        r = -1;
+        if (t->p1C) r = func_000CE480(t->p1C, a, b);
+        break;
+    }
+    case 2: {
+        Q_7441C *q = t->p20;
+        r = -1;
+        if (q) r = q->vt->f(q, a, b);
+        break;
+    }
+    case 0:
+    default: {
+        Q_7441C *q = t->p24;
+        r = q->vt->f(q, a, b);
+        break;
+    }
+    }
+    return r;
+}
+
+extern "C" int func_000FE8D8(O_744B8 *t, int sel, int a, int b) {
+    int r;
+    switch (sel) {
+    case 1: {
+        r = -1;
+        if (t->p1C) r = func_000CE4E4(t->p1C, a, b);
+        break;
+    }
+    case 2: {
+        Q_744B8 *q = t->p20;
+        r = -1;
+        if (q) r = q->vt->f(q, a, b);
+        break;
+    }
+    case 0:
+    default: {
+        Q_744B8 *q = t->p24;
+        r = q->vt->f(q, a, b);
+        break;
+    }
+    }
+    return r;
+}
+
+extern "C" int func_000FE974(O_74554 *t, int sel, int a, int b) {
+    int r;
+    switch (sel) {
+    case 1: {
+        r = -1;
+        if (t->p1C) r = func_000CE548(t->p1C, a, b);
+        break;
+    }
+    case 2: {
+        Q_74554 *q = t->p20;
+        r = -1;
+        if (q) r = q->vt->f(q, a, b);
+        break;
+    }
+    case 0:
+    default: {
+        Q_74554 *q = t->p24;
+        r = q->vt->f(q, a, b);
+        break;
+    }
+    }
+    return r;
+}
+
+extern "C" int func_000FEA10(O_745F0 *t, int sel, int a, int b) {
+    int r;
+    switch (sel) {
+    case 1: {
+        r = -1;
+        if (t->p1C) r = func_000CE5EC(t->p1C, a, b);
+        break;
+    }
+    case 2: {
+        Q_745F0 *q = t->p20;
+        r = -1;
+        if (q) r = q->vt->f(q, a, b);
+        break;
+    }
+    case 0:
+    default: {
+        Q_745F0 *q = t->p24;
+        r = q->vt->f(q, a, b);
+        break;
+    }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE83C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE8D8);
@@ -4767,7 +5108,9 @@ extern "C" void func_000A1B48(O_8B1B8 *t) {
     ::operator delete((void *)(t));
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1BEC);
+extern "C" void func_000A1BEC(void *arg0, s32 arg1, bool arg2) {
+    ((paf::PhSPrim *)((char *)arg0 + 0x20))->SetStyle((int) (arg1), (bool) (arg2));
+}
 
 extern "C" void func_000A1C0C(struct PafAppearPrim20 *arg0, s32 arg1, s32 arg2) {
     arg0->prim20.paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
@@ -4864,8 +5207,17 @@ extern "C" void func_000A1E5C(O_8B4CC *t) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1E5C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000A1F00(void *arg0, s32 arg1, bool arg2) {
+    ((paf::PhSPrim *)((char *)arg0 + 0x20))->SetStyle((int) (arg1), (bool) (arg2));
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1F00);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 
 void func_000A1F20(s32 arg0) {
     func_000C2580(arg0 + 0x20);
@@ -5007,7 +5359,41 @@ void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEE04);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 300
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000FEE24(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2) {
+    func_000CE7E4((s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEE40(struct PafTextAppear280 *arg0, s32 arg1, float arg2) {
+    func_000CE8C4((s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEE5C(struct PafTextAppear280 *arg0, s32 arg1, s32 arg2) {
+    func_000CE9D0((s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEE78(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE480((void *) (s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEE94(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE4E4((void *) (s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEEB0(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE548((void *) (s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEECC(struct PafTextAppear280 *arg0, int arg1, int arg2) {
+    func_000CE5EC((void *) (s32) arg0->stext, arg1, arg2);
+}
+
+void func_000FEEE8(struct PafTextAppear280 *arg0) {
+    func_000CECE4((s32) arg0->stext);
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 300
 void func_000FEE24(struct PafTextAppear280 *arg0) {
     func_000CE7E4((s32) arg0->stext);
 }
@@ -5041,7 +5427,12 @@ void func_000FEEE8(struct PafTextAppear280 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000FEF04(u8 *p, s32 a) { func_000CC8B0(a, *(s32 *) (p + 0x1C) + 0x34); return 0; }
+extern "C" void func_000FEF30(u8 *p, s32 a) { func_000CE9D0(*(s32 *) (p + 0x1C), 0x12, a); }
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEF04);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEF30);
