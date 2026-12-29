@@ -3426,7 +3426,7 @@ void func_00003B40(s32 x, s32 y, s32 width, s32 height)
 INCLUDE_ASM("nonmatchings/impose", func_00003B40);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00003BE8(void) {
     s32 i;
 
@@ -3493,7 +3493,7 @@ s32 func_00003BE8(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 151) || (FW_VERSION >= 201 && FW_VERSION < 310)
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/impose", func_00003BE8);
 #endif
 
