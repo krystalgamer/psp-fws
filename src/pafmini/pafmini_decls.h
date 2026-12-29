@@ -9629,7 +9629,7 @@ void func_000BCB20(s16 a);
 s32 func_000BCBC0(void);
 void func_000BCEB4(s32 arg0, s32 arg1);
 s16 func_000BD224(u8 arg0, u8 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000BD378(s32);
 #else
 s32 func_000BD378(s32);
@@ -10268,10 +10268,12 @@ s32 sce_paf_private_fflush(void);
 #ifdef __cplusplus
 float sce_paf_private_floorf(float);
 #endif
+#ifndef PAF_STDIO_IMPL
 #if FW_VERSION == 100
 void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);
+#endif
 #endif
 #ifdef PAF_MALLOC_IMPL
 void sce_paf_private_free(void *);
@@ -11277,11 +11279,7 @@ void func_000D0BE4(void);
 extern u16 D_000DEB9C[];
 #endif
 #if FW_VERSION <= 152
-#if FW_VERSION == 100
 s32 func_000ED940(int, int *);
-#else
-void func_000ED940(int, int *);
-#endif
 #endif
 #if FW_VERSION <= 152
 extern u8 D_00138094;
