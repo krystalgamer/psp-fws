@@ -4,7 +4,7 @@
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_000017D0 &Str_000017D0::operator=(const Str_000017D0 &o) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -87,11 +87,19 @@ void func_000018CC(void) {
 }
 
 void func_00001A78(u8 ok) {
-    if (D_00003CF0 != 0) {
+    if (g_nsu_cb != 0) {
         if (ok) {
-            D_00003CF0->unk18(10);
+#if FW_VERSION == 100
+            g_nsu_cb->unk18(10);
+#else
+            g_nsu_cb->unk18(12);
+#endif
         } else {
-            D_00003CF0->unk18(11);
+#if FW_VERSION == 100
+            g_nsu_cb->unk18(11);
+#else
+            g_nsu_cb->unk18(13);
+#endif
         }
     }
 }
@@ -180,6 +188,56 @@ void func_00001AD0(NsuPageMgr *arg0, s32 arg1) {
 Class_00004490::~Class_00004490() {
 }
 
+#if FW_VERSION >= 150
+s32 func_0000204C(void) {
+    return (D_00004600 < 0) ? D_00004600 : 0;
+}
+
+void func_00002060(s32 event, s32 err) {
+    if (event == 0) {
+        D_00004600 = err;
+        D_00004280 |= 1;
+    } else if (event == 1) {
+        D_00004600 = 0;
+        D_00004280 |= 2;
+    } else if (event == 2) {
+        D_00004600 = 0;
+        D_00004280 |= 4;
+    } else if (event == 3) {
+        D_00004600 = 0;
+        D_00004280 |= 8;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102
+INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2a", D_000043B8);
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001B50);
+
+s32 func_000021D4(s32 arg0, s32 arg1) {
+    s32 ret;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    ret = func_000028AC(arg0, &D_00004310, &D_00004314);
+    if (ret >= 0) {
+        ret = sceNetAdhocDownloadCreateServer(D_00004314, (s32) D_00004310, arg1, func_00002C18, 0);
+        if (ret >= 0) {
+            ret = sceNetAdhocDownloadStartServer(0x40, 0x1000, 0x40, 0x1000);
+            ret = (ret < 0) ? ret : 0;
+        }
+    }
+    if (D_00004310 != 0) {
+        sce_paf_private_free(D_00004310);
+        D_00004310 = 0;
+    }
+    return ret;
+}
+#else
 s32 func_00001B50(void) {
     s32 ret;
 
@@ -189,12 +247,30 @@ s32 func_00001B50(void) {
     D_00003E2C = 0;
     sce_paf_private_memset(&D_000046A0, 0, 0x10);
     D_00003EB8 = 0;
+#if FW_VERSION == 100
     ret = func_00002110();
     if (__builtin_expect(ret == 0, 1)) {
         ret = sceNetAdhocDownloadInitServer(0x2000);
     }
     return ret;
+#else
+    if (sceWlanGetSwitchState() == 0) {
+        ret = 0x80410B03;
+        goto out;
+    }
+    ret = sceNetAdhocctlAddInternalHandler(func_000022E8, 0);
+    if (ret < 0) {
+        goto out;
+    }
+    ret = sceNetAdhocDownloadInitServer(0x2000);
+    if (ret != 0) {
+        sce_paf_private_printf("failed init server (ret=0x%x)\n", ret);
+    }
+out:
+    return ret;
+#endif
 }
+#endif
 
 s32 func_00002534(s32 a, s32 b, s32 c) {
     s32 ret;
@@ -218,10 +294,109 @@ s32 func_000025AC(u8 **out) {
         }
         paf::Sleep(1000);
     }
+#if FW_VERSION >= 102
+    if (D_00003E2C == 2) {
+        *out = 0;
+    } else {
+        *out = D_00003E38;
+    }
+#else
     *out = D_00003E38;
+#endif
     return 0;
 }
 
+#if FW_VERSION >= 102
+#if FW_VERSION < 150
+s32 func_00001F28(void) {
+    D_00003E2C = 2;
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001F3C);
+
+s32 func_00001FB4(void) {
+    return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
+}
+
+s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2) {
+    s32 err;
+    s32 *args;
+    s32 job;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    if ((u32) arg0 > 0x800000) {
+        return 0x8010850C;
+    }
+    err = 0x80108501;
+    args = (s32 *) sce_paf_private_malloc(0xC);
+    if (args == 0) {
+        goto fail;
+    }
+    args[0] = arg0;
+    args[1] = arg1;
+    args[2] = arg2;
+    err = 0x80108506;
+    job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
+    if (job == 0) {
+        goto fail;
+    }
+    D_00003EB8 = job;
+    return 0;
+fail:
+    if (args != 0) {
+        sce_paf_private_free(args);
+    }
+    return err;
+}
+#else
+s32 func_000023A8(void) {
+    D_00003E2C = 2;
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000023BC);
+
+s32 func_00002468(void) {
+    return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
+}
+
+s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 err;
+    s32 *args;
+    s32 job;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    if ((u32) arg0 > 0x800000) {
+        return 0x8010860C;
+    }
+    err = 0x80108601;
+    args = (s32 *) sce_paf_private_malloc(0xC);
+    if (args == 0) {
+        goto fail;
+    }
+    args[0] = arg0;
+    args[1] = arg1;
+    args[2] = arg2;
+    err = 0x80108606;
+    job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
+    if (job == 0) {
+        goto fail;
+    }
+    D_00003EB8 = job;
+    return 0;
+fail:
+    if (args != 0) {
+        sce_paf_private_free(args);
+    }
+    return err;
+}
+#endif
+#else
 s32 func_00001CC4(s32 arg0) {
     s32 ret;
 
@@ -274,6 +449,7 @@ fail:
     }
     return err;
 }
+#endif
 
 s32 func_00001E08(NsuInfo16 *out) {
     if (D_00004600 < 0) {
@@ -293,9 +469,23 @@ s32 func_00001E4C(void) {
     sceNetAdhocDownloadStopServer();
     sceNetAdhocDownloadDeleteServer();
     sceNetAdhocDownloadTermServer();
+#if FW_VERSION == 100
     return func_00002248();
+#else
+    LinkDiscoverSkip(0);
+#if FW_VERSION >= 150
+    if (D_00004310 != 0) {
+        sce_paf_private_free(D_00004310);
+        D_00004310 = 0;
+    }
+#endif
+    return 0;
+#endif
 }
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001EDC);
+#else
 s32 func_00001EDC(void) {
     s32 ret;
 
@@ -305,10 +495,15 @@ s32 func_00001EDC(void) {
         while (D_000046A0.unk0 != 4) {
             paf::Sleep(1000);
         }
+#if FW_VERSION < 150
         ret = Job_Cancel(0, D_00003EB8) ? 0 : 0x80108507;
+#else
+        ret = Job_Cancel(0, D_00003EB8) ? 0 : 0x80108607;
+#endif
     }
     return ret;
 }
+#endif
 
 /* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
 #endif

@@ -95,11 +95,7 @@ s32 func_0000454C(UpdApp *app, const char *page) {
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_0000454C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003704);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0000309C(struct UpdApp *app) {
     paf::View *top;
 
@@ -113,38 +109,23 @@ s32 func_0000309C(struct UpdApp *app) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007B94);
 
 INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007BA8);
 
 INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007BBC);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000046B4(UpdApp *p, paf::PhWidget *w) {
     w->SetVisible(1, 0.0f);
     w->ShowFade(300.0f, true, 0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000046B4);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00004714(UpdApp *app, paf::PhWidget *w) {
     w->HideFade(200.0f, 1, 0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004714);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, void *arg, float t) {
     if (app->unk4.count == 0) {
         return;
@@ -163,13 +144,10 @@ void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, voi
     w->SetAnim(0x1000003, t, v.x, 0, v);
     w->SetTimeout(1, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, arg);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004740);
 #endif
 
-#if FW_VERSION == 100
 void func_0000493C(UpdApp *app) {
     if (app->unk4.count == 0) {
         return;
@@ -188,13 +166,7 @@ void func_0000493C(UpdApp *app) {
     v.w = 1.0f;
     w->SetAnim(0x1000003, t, d, 0, v);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_0000493C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00004A80(s32 arg0, paf::PhWidget *w) {
     s32 child = 0;
 
@@ -216,9 +188,6 @@ void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app) {
     paf::View *v2 = app->unk0;
     func_000046B4(app, (paf::PhWidget *) v2->PageRoot(page));
 }
-#endif
-
-#if FW_VERSION == 100
 void func_00004B3C(UpdApp *app, const char *page) {
     const char *top = 0;
     paf::PhWidget *w;
@@ -229,52 +198,29 @@ void func_00004B3C(UpdApp *app, const char *page) {
         top = e[-1].buf;
     }
     w = (paf::PhWidget *) app->unk0->PageRoot(top);
+#if FW_VERSION >= 102
+    app->unk0->PageInactivate(top);
+#endif
     func_00004714(app, w);
     app->unk14.Assign(page);
     w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004AB8, app);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004B3C);
-#endif
-
-#if FW_VERSION == 100
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
     func_000043D4((UpdApp *) arg3, arg3->unk14.buf);
     func_0000493C((UpdApp *) arg3);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
-    func_000043D4((UpdApp *) arg3, arg3->unk14.buf);
-    func_0000493C((s32) arg3);
-}
-#endif
-
-#if FW_VERSION < 201
 void func_00004C24(UpdApp *app, const char *page, vec4 v, float f) {
     app->unk14.Assign(page);
     func_00004740(app, func_00004BF0, v, app, f);
 }
-#endif
 
-#if FW_VERSION == 100
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_00004490((UpdApp *) arg3);
     func_0000493C((UpdApp *) arg3);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_00004490((UpdApp *) arg3);
-    func_0000493C((s32) arg3);
-}
-#endif
-
-#if FW_VERSION < 201
 void func_00004CC4(UpdApp *p, vec4 v, float f) {
     func_00004740(p, func_00004C94, v, p, f);
 }
@@ -361,10 +307,6 @@ INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005130);
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004134);
 #endif
 
-#if FW_VERSION == 100
-// symbol: func_00005130
-#endif
-
 #if FW_VERSION < 103
 void VStrArray::Reserve(s32 n) {
     if (data == 0) {
@@ -420,17 +362,11 @@ UpdApp *func_00005364(void) {
     D_00005AD0 = app;
     return app;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_00003C04(UpdApp *app) {
     delete D_00005AD0;
     D_00005AD0 = 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003C04);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -479,7 +415,7 @@ s32 func_00004010(void) {
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005E1C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00004184(void) {
     paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
 
@@ -487,7 +423,9 @@ void func_00004184(void) {
         view->PageActivate(view->unk1C8);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005F34);
 
 void func_000043A0(UpdState *arg0) {
@@ -531,10 +469,6 @@ s32 VStr::Find(const char *s, u32 pos, u32 n) const {
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004C44);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004184);
 #endif
 
 #if FW_VERSION < 103

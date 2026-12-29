@@ -219,13 +219,7 @@ void VMap::Clear() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000031B0);
-
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00003280);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_000031B0
 VMapNode *VMap::FindNode(const VStr &key) {
     VMapNode *n = root;
