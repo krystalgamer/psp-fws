@@ -4043,6 +4043,22 @@ extern vec4 D_00025500; // size:0x10
 extern vec4 D_00025510; // size:0x10
 #endif
 extern u8 D_0002553E;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern const char D_00023E28[];
+extern u8 D_0002552D;
+extern u8 D_0002671D;
+extern u8 D_0002672C;
+extern u8 D_0002672D;
+extern u8 D_00031C5C;
+extern u8 D_00031C5D;
+void func_0000E66C(s32 p);
+void func_000109A0(s32 a0, s32 a1, s32 a2, const char *page);
+void func_00010A0C(void *arg);
+void func_00011010(void *arg);
+void func_000133A0(s32 q);
+void func_0002080C(s32 a0, s32 a1, s32 a2, const char *page);
+void func_000212B0(s32 q);
+#endif
 extern s8 D_0002553F;
 #ifdef __cplusplus
 extern Str_0000389C D_00025728;
@@ -4605,7 +4621,11 @@ void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 #endif
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
 M2C_UNK func_0001040C(void *, void **);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+vsh::MessageDialog *func_00010424(s32 code, void *arg);
+#else
 void func_00010424(s32 code, void (*cb)(void));
+#endif
 void func_00010820(struct Unk_func_0001036C_0 *arg0);
 void func_00010864(PhotoObj *arg0);
 #ifdef __cplusplus
@@ -4955,7 +4975,7 @@ void func_000202FC(void);
 void func_0002042C(s32 arg0, PhotoFlags *arg1);
 u32 func_00020738(const u8 *p, s32 n, u8 big);
 #if FW_VERSION >= 103
-void func_00020778(float t, M2C_UNK *name, s32 arg2);
+void func_00020778(float t, M2C_UNK *name, bool close);
 #else
 void func_00020778(float t, M2C_UNK *name);
 #endif
