@@ -4425,12 +4425,8 @@ s32 func_00017BD0(s32 *arg0, s32 arg1);
 s32 func_00017C0C(s32 *arg0, s32 arg1);
 s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2);
 #if FW_VERSION < 201
-#if FW_VERSION == 100
 extern "C" s32 func_00017C80(s32, Msg28);
 extern "C" s32 func_0000D030(s32, Msg28);
-#else
-void func_00017C80(s32, void *);
-#endif
 #endif
 s32 func_00017CFC(s32 *arg0, s32 arg1);
 u8 func_00017DEC(struct Obj17DEC *obj, const char *);
@@ -4737,7 +4733,7 @@ s32 func_00021BFC(s32, s32, s32);
 void func_00021D00(Mp4StreamCtx *arg0);
 s32 func_00021D38(s32 a, s32 b, s32 *c);
 void func_00021DD8(Mp4StreamCtx *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00021E8C(Mp4StreamCtx *arg0, s32 arg1);
 #else
 void func_00021E8C(Mp4StreamCtx *arg0);
@@ -4750,7 +4746,7 @@ void func_00021FC4(Mp4StreamCtx *arg0);
 void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1);
 void func_00022098(VideoStateObj *a);
 void func_000220C0(Mp4StreamCtx *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000220E8(Mp4StreamCtx *arg0, s32 arg1);
 #else
 void func_000220E8(Mp4StreamCtx *arg0);
@@ -4971,7 +4967,7 @@ void func_00025670(VideoStateObj *arg0);
 s32 func_000256C0(VecHeader *arg0);
 s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00025788(s32 a0, s32 a1, s32 a2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000257E4(struct Obj257E4 *obj, s32);
 #else
 s32 func_000257E4(s32);
@@ -5000,7 +4996,7 @@ s32 func_000260F8(VideoStateObj *arg0);
 s32 func_00026100(s32 *arg0, u8 *arg1);
 s32 func_00026164(s32 arg0, s32 arg1);
 s32 func_00026194(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000261A0(s32 *a0, s32 a1);
 #else
 s32 func_000261A0(s32);
