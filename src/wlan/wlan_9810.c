@@ -10,7 +10,11 @@
 
 void func_0000B194(u8 *p, s32 len);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+void sceKernelCpuResumeIntrWithSync(s32);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00009810(void) {
     return 0;
 }
@@ -47,6 +51,7 @@ s32 func_00009818(SceWlanMac *mac)
 }
 
 /* starts a DMA transfer in 0x200-byte steps; attr 0x800: memory to device, 0x1000: device to memory */
+
 s32 func_00009900(SceWlanMac *mac, u32 src, u32 dst, u32 ctrl, u32 attr, s32 len) {
     s32 n = len >> 9;
     s32 size;
@@ -164,7 +169,6 @@ s32 func_00009CB0(void *p, u8 a, u32 b, u32 c) {
     return 0;
 }
 
-#if FW_VERSION == 100
 static inline __attribute__((always_inline)) s32 check_st_9fa8(SceWlanBus *bus, u8 *st)
 {
     if (func_000091D4(bus, st) < 0)
@@ -230,7 +234,13 @@ s32 func_0000BF78(SceWlanMac *mac, s32 addr, u16 len, void *buf)
     cmd[6] = addr;
     cmd[7] = 0;
     sceKernelWaitSema(mac->bus.sema, 1, NULL);
+#if FW_VERSION >= 150
+    if (func_00008AF8(bus, cmd, 1000) < 0) {
+        goto end;
+    }
+#else
     func_00008AF8(bus, cmd, 1000);
+#endif
     while (running) {
         switch (state) {
         case 0:
@@ -269,14 +279,15 @@ s32 func_0000BF78(SceWlanMac *mac, s32 addr, u16 len, void *buf)
             break;
         }
     }
+#if FW_VERSION >= 150
+end:
+#endif
     sceKernelSignalSema(mac->bus.sema, 1);
     return done;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000BF78);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00009FA8(SceWlanMac *mac, s32 addr, u16 len, void *buf)
 {
     u8 cmd[8];
@@ -350,7 +361,15 @@ s32 func_00009FA8(SceWlanMac *mac, s32 addr, u16 len, void *buf)
     sceKernelSignalSema(mac->bus.sema, 1);
     return done;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_9810", func_00009FA8);
+
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A620);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000A294(SceWlanMac *mac, s32 addr, u16 len, void *buf)
 {
     u8 cmd[8];
@@ -424,12 +443,13 @@ s32 func_0000A294(SceWlanMac *mac, s32 addr, u16 len, void *buf)
     sceKernelSignalSema(mac->bus.sema, 1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00009FA8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A294);
 #endif
 
+#if FW_VERSION == 100
 s32 func_0000A580(void *ctx)
 {
     SceWlanBusCmd req;
@@ -440,7 +460,57 @@ s32 func_0000A580(void *ctx)
     func_00008AF8((u8 *)ctx + 0xC, req.b, 1000);
     return 4;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000A580(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000AB0C(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_0000AC44(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
+#endif
+
+#if FW_VERSION < 201
 /* the bus status register, read with interrupts off */
 static inline u32 wlan_read_status(SceWlanBus *bus)
 {
@@ -496,13 +566,16 @@ static inline s32 wlan_next_state(SceWlanMac *mac, SceWlanBus *bus)
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000CBA4(SceWlanMac *mac)
 {
     return wlan_next_state(mac, &mac->bus);
 }
+#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000A6E0(SceWlanMac *mac, u8 *dst, u32 len)
 {
     u32 aligned;
@@ -549,9 +622,6 @@ s32 func_0000A6E0(SceWlanMac *mac, u8 *dst, u32 len)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A6E0);
-#endif
 
 s32 func_0000A898(SceWlanMac *mac, void *src, u32 len)
 {
@@ -581,6 +651,7 @@ s32 func_0000A898(SceWlanMac *mac, void *src, u32 len)
     }
     return 0;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
@@ -628,10 +699,19 @@ s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A98C);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A98C);
+
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B1CC);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000AAB0(SceWlanMac *mac) {
     SceWlanMlmeBuf *b = mac->sync->buf;
     u16 len;
@@ -657,11 +737,19 @@ s32 func_0000AAB0(SceWlanMac *mac) {
     sceKernelSignalSema(mac->sync->buf->sema, 1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000ABB4(SceWlanMac *mac, u8 *frame, s32 a, s32 b) {
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B328);
+#endif
+
+#if FW_VERSION < 201
 /* 16-bit field at an odd offset of a frame */
 typedef struct {
     u16 v;
@@ -673,6 +761,7 @@ static inline u32 readUnaligned16(const void *p) {
 
 /* Tell the MLME thread the result (f[8]), id (f[6]) and rate (f[0xA]) of a frame; the rate is passed on as the index of
    the first table entry that is not below it. */
+
 s32 func_0000D194(SceWlanMac *mac, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(mac->sc, sizeof(SceWlanMlmeMsg));
     u32 i;
@@ -789,7 +878,13 @@ s32 func_0000D2F4(SceWlanMac *dev, s32 flag, WlanScanParam06 *param) {
     func_0000B194((u8 *)hdr, sizeof(WlanCmdHdr06));
     return func_0000C488(dev, (s32)hdr, sizeof(WlanCmdHdr06));
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B85C);
+#endif
+
+#if FW_VERSION < 152
 s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr2B *hdr = (WlanCmdHdr2B *)ctx->frame;
@@ -844,10 +939,16 @@ s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
     hdr->unk3F[14] = 0;
     hdr->unk3F[15] = 0;
     func_0000B194((u8 *)hdr, 0x50);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, (s32)hdr, 0x50);
+#else
     func_0000C488(dev, (s32)hdr, 0x50);
     return 0;
+#endif
 }
+#endif
 
+#if FW_VERSION < 201
 typedef struct {
     u32 v[4];
 } WlanWepLenTbl;
@@ -909,8 +1010,12 @@ s32 func_0000D924(SceWlanMac *dev, WlanWepParam *param) {
         memcpy(hdr->keys[3], param->entries[3].key, lens.v[hdr->keyType[3]]);
     }
     func_0000B194((u8 *)hdr, 0x50);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, (s32)hdr, 0x50);
+#else
     func_0000C488(dev, (s32)hdr, 0x50);
     return 0;
+#endif
 }
 
 s32 func_0000E088(SceWlanMac *m, u8 *f) {
@@ -987,8 +1092,12 @@ s32 func_0000E180(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
         hdr->p1 = 0;
     }
     func_0000B194(hdr, 0xC);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0xC);
+#else
     func_0000C488(dev, hdr, 0xC);
     return 0;
+#endif
 }
 
 s32 func_0000E2CC(SceWlanMac *m, u8 *f) {
@@ -1020,9 +1129,9 @@ typedef struct __attribute__((packed)) {
     u16 p2;
 } WlanCmdHdr21;
 
-s32 func_0000E378(u8 *dev, s32 mode, u32 arg2)
+s32 func_0000E378(SceWlanMac *dev, s32 mode, u32 arg2)
 {
-    u8 *priv = *(u8 **)(dev + 0x7C);
+    u8 *priv = (u8 *)dev->sync;
     WlanCmdHdr21 *hdr = (WlanCmdHdr21 *)((u8 *)*(void **)(priv + 0x40) + 4);
     s32 ret = 0;
     s32 r;
@@ -1035,12 +1144,12 @@ s32 func_0000E378(u8 *dev, s32 mode, u32 arg2)
     case 1:
         hdr->p1 = 0x30;
         *(s32 *)(priv + 0x30) = 2;
-        *(s32 *)(dev + 0x168) = 0;
+        dev->unk168 = 0;
         break;
     case 2:
         hdr->p1 = 0x31;
         *(s32 *)(priv + 0x30) = 0;
-        *(s32 *)(dev + 0x168) = 0;
+        dev->unk168 = 0;
         break;
     case 3:
         hdr->p1 = 0x34;
@@ -1108,6 +1217,7 @@ INCLUDE_RODATA("nonmatchings/wlan_9810", D_0001359C);
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_0001901C);
 
 /* 0x2A command: `cfg` for subcommand 1, `val` for the single-value subcommands */
+
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1262,7 +1372,13 @@ s32 func_0000BC54(SceWlanMac *mac, s32 op, WlanCmd2AParam *param) {
     func_0000C488(mac, (s32)hdr, len);
     return ret;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000C6E4);
+#endif
+
+#if FW_VERSION < 152
 s32 func_0000C054(SceWlanMac *m) {
     SceWlanMlmeSync *s = m->sync;
     u8 *f = s->buf->frame;
@@ -1304,7 +1420,9 @@ s32 func_0000C054(SceWlanMac *m) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1364,10 +1482,16 @@ s32 func_0000C1B4(SceWlanMac *dev, s32 flag, WlanCmd43Param *param) {
         hdr->unk35 = param->unk2A;
     }
     func_0000B194((u8 *)hdr, 0x38);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, (s32)hdr, 0x38);
+#else
     func_0000C488(dev, (s32)hdr, 0x38);
     return 0;
+#endif
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000ECD0(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
     s32 i;
@@ -1457,7 +1581,9 @@ s32 func_0000F39C(SceWlanMac *dev) {
     func_0000C488(dev, hdr, 0x2C);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1466,13 +1592,20 @@ typedef struct __attribute__((packed)) {
     u16 param;
 } WlanCmdHdr05;
 
+/* length of command 5, too long in 1.00 */
+#if FW_VERSION < 102
+#define CMD05_LEN 0x2C
+#else
+#define CMD05_LEN 0xC
+#endif
+
 s32 func_0000F4B8(SceWlanMac *dev, u32 mode) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)((u8 *)ctx + 4);
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     hdr->cmd = 5;
-    hdr->len = 0x2C;
+    hdr->len = CMD05_LEN;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     switch (mode) {
     case 0:
@@ -1488,11 +1621,17 @@ s32 func_0000F4B8(SceWlanMac *dev, u32 mode) {
         hdr->param = 2;
         break;
     }
-    func_0000B194(hdr, 0x2C);
-    func_0000C488(dev, hdr, 0x2C);
+    func_0000B194(hdr, CMD05_LEN);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, CMD05_LEN);
+#else
+    func_0000C488(dev, hdr, CMD05_LEN);
     return 0;
+#endif
 }
+#endif
 
+#if FW_VERSION < 201
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1559,8 +1698,12 @@ s32 func_0000F5A8(SceWlanMac *dev, u16 * arg1) {
     else
         hdr->p2 = D_00018FEC[arg1[2]];
     func_0000B194(hdr, 0xC);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0xC);
+#else
     func_0000C488(dev, hdr, 0xC);
     return 0;
+#endif
 }
 
 s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
@@ -1583,8 +1726,12 @@ s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
     if ((hdr->p1 & 3) != 0)
         hdr->p2 = arg2;
     func_0000B194(hdr, 0xC);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0xC);
+#else
     func_0000C488(dev, hdr, 0xC);
     return 0;
+#endif
 }
 
 s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16 arg5) {
@@ -1602,8 +1749,12 @@ s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16
     hdr->p2 = arg5;
     hdr->p4 = arg1;
     func_0000B194(hdr, 0x18);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x18);
+#else
     func_0000C488(dev, hdr, 0x18);
     return 0;
+#endif
 }
 
 s32 func_0000F984(SceWlanMac *dev, char * mac, u16 arg2) {
@@ -1618,8 +1769,12 @@ s32 func_0000F984(SceWlanMac *dev, char * mac, u16 arg2) {
     __builtin_memcpy(hdr->mac, mac, 6);
     hdr->p1 = arg2;
     func_0000B194(hdr, 0x10);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x10);
+#else
     func_0000C488(dev, hdr, 0x10);
     return 0;
+#endif
 }
 
 s32 func_0000CD60(void) {
@@ -1640,9 +1795,9 @@ typedef struct __attribute__((packed)) {
     u16 val;
 } WlanCmdHdr11;
 
-s32 func_0000FA98(u8 *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
+s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
 {
-    u8 *priv = *(u8 **)(dev + 0x7C);
+    u8 *priv = (u8 *)dev->sync;
     s32 *ctx = *(s32 **)(priv + 0x40);
     WlanCmdHdr11 *hdr = (WlanCmdHdr11 *)((u8 *)ctx + 4);
     u16 n = 0x11;
@@ -1656,8 +1811,12 @@ s32 func_0000FA98(u8 *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
     hdr->flag = (arg2 == 1);
     hdr->val = arg3;
     func_0000B194(hdr, 0x14);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x14);
+#else
     func_0000C488(dev, hdr, 0x14);
     return 0;
+#endif
 }
 
 s32 func_0000FBC4(SceWlanMac *dev, char * mac, u16 arg2) {
@@ -1699,8 +1858,12 @@ s32 func_0000CFD0(SceWlanMac *dev, void *arg1, u32 arg2, u32 arg3, void *arg4) {
     __builtin_memset(hdr->p5D, 0, 10);
     func_0000F2DC(hdr->body, arg1);
     func_0000B194(hdr, 0x68);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x68);
+#else
     func_0000C488(dev, hdr, 0x68);
     return 0;
+#endif
 }
 
 typedef struct __attribute__((packed)) {
@@ -1721,8 +1884,12 @@ s32 func_0000FF9C(SceWlanMac *dev) {
     hdr->len = 8;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     func_0000B194(hdr, 8);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 8);
+#else
     func_0000C488(dev, hdr, 8);
     return 0;
+#endif
 }
 
 s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
@@ -1744,8 +1911,12 @@ s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
         hdr->p3 = 0;
     }
     func_0000B194(hdr, 0x10);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x10);
+#else
     func_0000C488(dev, hdr, 0x10);
     return 0;
+#endif
 }
 
 s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
@@ -1767,8 +1938,12 @@ s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
         hdr->p3 = 0;
     }
     func_0000B194(hdr, 0x10);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x10);
+#else
     func_0000C488(dev, hdr, 0x10);
     return 0;
+#endif
 }
 
 s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
@@ -1790,8 +1965,12 @@ s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
         hdr->p3 = 0;
     }
     func_0000B194(hdr, 0x10);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x10);
+#else
     func_0000C488(dev, hdr, 0x10);
     return 0;
+#endif
 }
 
 s32 func_00010464(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3, void * arg4) {
@@ -1813,9 +1992,17 @@ s32 func_00010464(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3, void * arg4) {
     func_0000C488(dev, hdr, 0x90);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000DA38);
+#endif
+
+#if FW_VERSION < 201
 extern const u8 D_00019090[50];
+#endif
 
+#if FW_VERSION < 152
 typedef struct __attribute__((packed)) {
     u16 p1;
     char data[8];
@@ -1845,10 +2032,16 @@ s32 func_000105B0(SceWlanMac *dev, s32 idx) {
     hdr->p1 = tbl[idx].p1;
     __builtin_memcpy(hdr->data, tbl[idx].data, 8);
     func_0000B194(hdr, 0x14);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x14);
+#else
     func_0000C488(dev, hdr, 0x14);
     return 0;
+#endif
 }
+#endif
 
+#if FW_VERSION < 201
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
@@ -1879,8 +2072,12 @@ s32 func_00010778(SceWlanMac *dev) {
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     hdr->param = 2;
     func_0000B194(hdr, 0x14);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x14);
+#else
     func_0000C488(dev, hdr, 0x14);
     return 0;
+#endif
 }
 
 s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
@@ -1895,8 +2092,12 @@ s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
     hdr->p1 = (arg1 != 1) ? 1 : 0;
     hdr->p2 = arg2;
     func_0000B194(hdr, 0x30);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0x30);
+#else
     func_0000C488(dev, hdr, 0x30);
     return 0;
+#endif
 }
 
 s32 func_00010A20(SceWlanMac *dev, u32 arg1) {
@@ -1911,8 +2112,12 @@ s32 func_00010A20(SceWlanMac *dev, u32 arg1) {
     arg1 &= 0x1FF;
     hdr->param = arg1;
     func_0000B194(hdr, 0xC);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0xC);
+#else
     func_0000C488(dev, hdr, 0xC);
     return 0;
+#endif
 }
 
 s32 func_00010B08(SceWlanMac *dev) {
@@ -1924,8 +2129,12 @@ s32 func_00010B08(SceWlanMac *dev) {
     hdr->len = 8;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     func_0000B194(hdr, 8);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 8);
+#else
     func_0000C488(dev, hdr, 8);
     return 0;
+#endif
 }
 
 s32 func_00010BC4(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
@@ -1971,10 +2180,20 @@ s32 func_00010DCC(SceWlanMac *dev, u32 arg1, u32 arg2) {
     hdr->p1 = (arg1 != 0) ? 1 : 0;
     hdr->p2 = arg2;
     func_0000B194(hdr, 0xC);
+#if FW_VERSION >= 150
+    return func_0000C488(dev, hdr, 0xC);
+#else
     func_0000C488(dev, hdr, 0xC);
     return 0;
+#endif
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000E278);
+#endif
+
+#if FW_VERSION < 152
 s32 func_0000DF68(SceWlanMac *mac, WlanDF68Src *src) {
     WlanDF68Dst *dst = (WlanDF68Dst *)mac->sync;
 
@@ -1988,7 +2207,9 @@ s32 func_0000DF68(SceWlanMac *mac, WlanDF68Src *src) {
     dst->unk18 = src->unk1A;
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00011948(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
     s32 st;
@@ -2136,7 +2357,9 @@ s32 func_00011FE0(SceWlanMac *m, u8 *f) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_00012070(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
     s32 st;
@@ -2158,7 +2381,31 @@ s32 func_00012070(SceWlanMac *m, u8 *f) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00012070(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20B;
+    else
+        msg->cmd = 0x20A;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_00012138(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
     s32 st;
@@ -2180,7 +2427,31 @@ s32 func_00012138(SceWlanMac *m, u8 *f) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00012138(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20D;
+    else
+        msg->cmd = 0x20C;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_00012200(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
     s32 st;
@@ -2201,7 +2472,30 @@ s32 func_00012200(SceWlanMac *m, u8 *f) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00012200(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20F;
+    else
+        msg->cmd = 0x20E;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 201
 s32 func_000122AC(SceWlanMac *m) {
     u8 *f = m->sync->buf->frame;
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
@@ -2263,7 +2557,9 @@ s32 func_00012584(SceWlanMac *m, u8 *f) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00012614(SceWlanMac *m) {
     u8 *f = m->sync->buf->frame;
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
@@ -2277,7 +2573,9 @@ s32 func_00012614(SceWlanMac *m) {
     sceKernelSendMbx(m->mbx, msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_000126AC(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
 
@@ -2324,6 +2622,7 @@ static inline u16 wlanGetLe16(u8 *p) {
 /* Parse the scan result of the firmware (n entries: length, BSSID, timestamp, beacon
    period, capability information, information elements) into descriptors; returns the
    number of entries parsed. */
+
 s32 func_0000ED5C(u8 *p, s32 len, u8 n, u8 *rssi, SceWlanBssDesc *out) {
     u16 half;
     u16 entLen;
@@ -2573,7 +2872,9 @@ s32 func_00013620(SceWlanMac *mac, void *buf, u32 size) {
     func_0000AF9C(mac, 0x42, &n);
     return func_0000A294(mac, 0x102, n, buf);
 }
+#endif
 
+#if FW_VERSION < 150
 u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
     u16 len;
     u32 n;
@@ -2587,7 +2888,31 @@ u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
     func_00009FA8(mac, 0x102, n, buf);
     return len;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
+    u16 len;
+    u32 n;
+
+    if (mac->flags & 0x20)
+        return 0;
+    func_00008914(mac, 0x40, &len);
+    n = (len + 3) & 0xFFFC;
+    if (max < n) {
+        func_0000A620(mac, 0x102, n, buf);
+        return 0;
+    }
+    func_00009FA8(mac, 0x102, n, buf);
+    return len;
+}
+
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000FAA4);
+
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000FC6C);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000F5E4(SceWlanMac *mac) {
     SceWlanMlmeSync *sync;
     SceWlanSoftc *sc;
@@ -2641,7 +2966,9 @@ s32 func_0000F5E4(SceWlanMac *mac) {
     } while (mac->unkB0 != 0);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 /* requests handled by func_0000F7A0 (the names follow the command numbers) */
 typedef struct {
     u32 unk0;
@@ -2733,6 +3060,9 @@ typedef struct {
 /* Runs the driver command `type`.  The case order is the original one (seen in the register renaming).
    `flag` is set in two steps in the 0x108 arm and `id` is a local in case 0x206: only these forms match.
    Returns 1 if there is nothing to wait for. */
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000F7A0(SceWlanMac *mac, s32 type, void *data) {
     SceWlanMlmeSync *sync = mac->sync;
     s32 ret = 0;
@@ -2955,7 +3285,7 @@ s32 func_0000F7A0(SceWlanMac *mac, s32 type, void *data) {
             sceKernelClearEventFlag(sync->evf38, ~0x400);
             ret = 1;
         } else {
-            ret = func_0000E378((u8 *)mac, mode, 0);
+            ret = func_0000E378(mac, mode, 0);
         }
         break;
     }
@@ -3116,7 +3446,21 @@ s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
 out:
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_9810", func_00010364);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan_9810", func_000105A8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/wlan_9810", func_000108EC);
+#endif
+
+#if FW_VERSION < 201
 static inline s32 wait_tx_ready_104e4(SceWlanMac *mac, s32 ms) {
     u32 timeout = ms * 1000;
     u32 outBits;
@@ -3127,7 +3471,9 @@ static inline s32 wait_tx_ready_104e4(SceWlanMac *mac, s32 ms) {
     sceKernelClearEventFlag(sync->evf34, ~1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_000104E4(SceWlanMac *mac, void *data, u32 len) {
     SceWlanRateTbl rates;
     u32 rawLen;
@@ -3181,7 +3527,9 @@ s32 func_000104E4(SceWlanMac *mac, void *data, u32 len) {
     func_00013620(mac, f, rawLen);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
     SceWlanMlmeSync *sync = mac->sync;
     SceWlanRateTbl rates;
@@ -3250,33 +3598,15 @@ s32 func_000152B4(SceWlanMac *mac, u32 flag)
     return 0;
 }
 
-typedef struct {
-    u8 pad0[0x7C];
-    u8 *priv;
-    u8 pad80[0x40];
-    u8 *unkC0;
-    u8 padC4[0x2C];
-    s32 unkF0;
-    u8 padF4[0x56];
-    u16 unk14A;
-    s32 unk14C;
-    u32 unk150;
-    s32 unk154;
-    s32 unk158;
-    s32 unk15C;
-    u8 arr160[4];
-} WlanDev10A58;
-
 extern u8 D_0002A0C2;
 void func_00010FE8(SceWlanMac *mac);
 
-void func_00010A58(void *arg0)
+void func_00010A58(SceWlanMac *dev)
 {
-    WlanDev10A58 *dev = arg0;
-    u8 *priv = dev->priv;
+    u8 *priv = (u8 *)dev->sync;
     s32 idx;
     u32 val;
-    u8 *msg;
+    SceWlanMsg *msg;
 
     if (*(s32 *)(priv + 0x6C) == 0) {
         if (*(u32 *)(priv + 0x4C) >= 0x19) {
@@ -3285,37 +3615,45 @@ void func_00010A58(void *arg0)
                     idx = dev->unk154 - 1;
                 else
                     idx = dev->unk14C;
-                val = dev->arr160[idx];
+                val = dev->unk160[idx];
                 if (val != dev->unk150) {
                     dev->unk150 = val;
-                    msg = (u8 *)func_0000840C(dev->unkC0, 0x1C);
+                    msg = func_0000840C(dev->sc, sizeof(SceWlanMsg));
                     if (msg != NULL) {
-                        *(u32 *)(msg + 8) = 0x8000000C;
-                        if (sceKernelSendMbx(*(s32 *)(dev->unkC0 + 0x26C), msg) != 0)
-                            func_000067B8(dev->unkC0, msg);
+                        msg->cmd = 0x8000000C;
+#if FW_VERSION >= 102
+                        msg->state = 0;
+#endif
+                        if (sceKernelSendMbx(dev->sc->mbx, msg) != 0)
+                            func_000067B8(dev->sc, msg);
                     }
                 }
             }
             sceKernelWaitSema(*(s32 *)(priv + 0x3C), 1, NULL);
-            func_00010FE8((SceWlanMac *)dev);
+            func_00010FE8(dev);
             if ((u8)(D_0002A0C2 % 6) == 0) {
-                msg = (u8 *)func_0000840C(dev->unkC0, 0x1C);
+                msg = func_0000840C(dev->sc, sizeof(SceWlanMsg));
                 if (msg != NULL) {
-                    *(u32 *)(msg + 8) = 0x80000002;
-                    if (sceKernelSendMbx(*(s32 *)(dev->unkC0 + 0x26C), msg) != 0)
-                        func_000067B8(dev->unkC0, msg);
+                    msg->cmd = 0x80000002;
+#if FW_VERSION >= 102
+                    msg->state = 0;
+#endif
+                    if (sceKernelSendMbx(dev->sc->mbx, msg) != 0)
+                        func_000067B8(dev->sc, msg);
                 }
             }
             D_0002A0C2 = (D_0002A0C2 == 0xFF) ? 0 : (D_0002A0C2 + 1);
-            func_00013620((SceWlanMac *)dev, *(void **)(priv + 0x54), *(u32 *)(priv + 0x4C));
+            func_00013620(dev, *(void **)(priv + 0x54), *(u32 *)(priv + 0x4C));
             sceKernelSignalSema(*(s32 *)(priv + 0x3C), 1);
         }
         *(s32 *)(priv + 0x6C) = 1;
     }
 }
 
-#if FW_VERSION == 100
 /* Reads the BSS table from the firmware and updates the matching entries (enabled is shared by both unkF0 tests). */
+#endif
+
+#if FW_VERSION == 100
 void func_00010C1C(SceWlanMac *mac) {
     SceWlanMlmeSync *sync = mac->sync;
     SceWlanSoftc *sc = mac->sc;
@@ -3391,10 +3729,87 @@ void func_00010C1C(SceWlanMac *mac) {
     }
     sceKernelSignalSema(sync->sema3C, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00010C1C);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00010C1C(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync = mac->sync;
+    SceWlanSoftc *sc = mac->sc;
+    u16 entSize;
+    u16 entCount;
+    s32 clearedCount;
+    u8 *buf;
+    u8 *p;
+    u16 i;
+    s32 j;
+    u32 len;
+    s32 enabled;
+
+    sync->unk48 = func_0000F550(mac, sync->unk50, FW_VERSION < 150 ? 0x93A : 0x11D4);
+    sceKernelClearEventFlag(sync->evf34, ~2U);
+    sceKernelWaitSema(sync->sema3C, 1, NULL);
+    if (sync->unk48 != 0) {
+        buf = (u8 *)sync->unk50;
+        len = sync->unk48;
+        if (mac->unk0CC != 0) {
+            *(SceWlanBytes2 *)&entSize = *(SceWlanBytes2 *)(buf + 0x10);
+            p = buf + 0x14;
+            len -= 0x14;
+            *(SceWlanBytes2 *)&entCount = *(SceWlanBytes2 *)(buf + 0x12);
+            clearedCount = 0;
+            if (len == (u32)entSize * (u32)entCount) {
+                for (i = 0; i < entCount; i++) {
+                    for (j = 0; j < mac->nAddrs; j++) {
+                        SceWlanBssEnt *ent = mac->bss[j];
+                        if (memcmp(p + 6, ent->bssid, 6) == 0) {
+                            ent->flags |= 1;
+                            *(SceWlanBytes6 *)(ent->info + 0) = *(SceWlanBytes6 *)(p + 0);
+                            *(SceWlanBytes6 *)(ent->info + 6) = *(SceWlanBytes6 *)(p + 6);
+                            *(SceWlanBytes2 *)(ent->info + 0xC) = *(SceWlanBytes2 *)(p + 0x14);
+                            *(SceWlanBytes2 *)(ent->info + 0xE) = *(SceWlanBytes2 *)(p + 0x16);
+                            memcpy(ent->info + 0x10, p + 0x18, entSize - 0x18);
+                            enabled = mac->unkF0;
+                            if (enabled != 0) {
+                                mac->unk108[j]++;
+                                if ((((p[0x17] << 8) | p[0x16]) >> mac->unkD2) & 1) {
+                                    if (mac->unk15C == 0) {
+                                        mac->unk15C = 1;
+                                        mac->unk14C = mac->unk154 - 1;
+                                    }
+                                    ent->flags |= 0x10000;
+                                } else {
+                                    ent->flags &= ~0x10000;
+                                    clearedCount++;
+                                }
+                                if ((mac->unk14A >> j) & 1) {
+                                    if ((((p[0x17] << 8) | p[0x16]) >> j) & 1) {
+                                        mac->unk14A &= ~(1 << j);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    p += entSize;
+                }
+            }
+            enabled = mac->unkF0;
+            if (enabled != 0) {
+                if (clearedCount == mac->nAddrs - 1) {
+                    mac->unk15C = 0;
+                }
+            }
+        }
+        if (sc->gpCallback > 0) {
+            sceKernelNotifyCallback(sc->gpCallback, 2);
+        }
+        sync->unk70 = 1;
+    }
+    sceKernelSignalSema(sync->sema3C, 1);
+}
+#endif
+
+#if FW_VERSION < 201
 void func_00010F6C(SceWlanMac *arg0) {
     SceWlanMlmeSync *temp_s0;
     temp_s0 = (SceWlanMlmeSync *)(arg0->sync);
@@ -3436,8 +3851,10 @@ void func_00010FE8(SceWlanMac *mac) {
         ctl = (ctl & ~0xFF) | (u8)rates.r[mac->unk164[idx]];
         ctl = __builtin_allegrex_wsbw(ctl);
         __builtin_memcpy(f + 4, &ctl, 4);
+#if FW_VERSION < 102
     }
     if (mac->unkF0 != 0) {
+#endif
         __builtin_memcpy(&group, f + 0x24, 4);
         group.word = __builtin_allegrex_wsbw(group.word);
         group.h.groupMask = mac->unk14A;
@@ -3452,7 +3869,9 @@ void func_00010FE8(SceWlanMac *mac) {
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_00013604);
 
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_0001907C);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_00019090);
 
 INCLUDE_RODATA("nonmatchings/wlan_9810", D_000190C4);

@@ -3,6 +3,7 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
+#if FW_VERSION < 150
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val) {
     if ((mode & 1) && (*val & maskA)) {
         return -2;
@@ -12,7 +13,9 @@ s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00007B28(u32 phys, u32 endOff, u32 access) {
     if (phys - 0x1C000000 < 0x1FFFFFF && (phys + endOff) - 0x1C000000 < 0x1FFFFFF) {
         if (phys - 0x1C000000 <= 0xFFFFF && (phys + endOff) - 0x1C000000 <= 0xFFFFF) {
@@ -159,8 +162,9 @@ s32 func_00007B28(u32 phys, u32 endOff, u32 access) {
     }
     return -2;
 }
+#endif
 
-
+#if FW_VERSION < 150
 s32 sceKernelSysmemIsValidAccess(s32 addr_s, s32 size, s32 mode, s32 access) {
     u32 addr = (u32)addr_s;
     u32 phys = addr & 0x1FFFFFFF;
@@ -302,8 +306,10 @@ s32 sceKernelSysmemIsValidAccess(s32 addr_s, s32 size, s32 mode, s32 access) {
         return -2;
     }
 }
+#endif
 
-
+#if FW_VERSION < 150
 s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
     return sceKernelSysmemIsValidAccess(arg0, arg1, 2, arg2) == 0;
 }
+#endif

@@ -382,7 +382,7 @@ extern SceSysmemUidLookupFunc g_HeapFuncs[];
 extern SceSysmemUidCB *g_HeapType;
 extern SceSysmemUidLookupFunc g_MemBlockFuncs[];
 extern SceSysmemUidCB *g_MemBlockType;
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 typedef struct {
     u32 memAddr; /* 0x00 */
     u32 memSize; /* 0x04 */
@@ -554,7 +554,7 @@ s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidC
 void *func_000070E0(const void *s, s32 c, s32 n);
 s32 func_00007118(const char *s);
 s32 func_00007A38(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val);
 #else
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);

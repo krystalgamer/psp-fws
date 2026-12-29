@@ -63,6 +63,7 @@ segments:
       - [0x45D8, c, reboot_003580]
       - [0x4BF0, c, reboot_nand_tail]
       - [0x64F4, c, reboot_008F5C]
+      - [0x11240, c, reboot_nandid]
       - [0x12BC0, c, reboot_012C04]
       - [0x13A94, c, reboot_udivdi3]
       - [0x14008, c, reboot_umoddi3]

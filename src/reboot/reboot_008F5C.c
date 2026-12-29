@@ -5,6 +5,20 @@
 #include "k1.h"
 #include "reboot_decls.h"
 
+/* cluster number below the FAT end/bad markers; signed since 1.50 */
+#if FW_VERSION < 150
+#define FAT_CLUS_OK(unit, clus) (((clus) | ~(unit)->fatMask) < 0xFFFFFFF6U)
+#else
+#define FAT_CLUS_OK(unit, clus) ((s32)((clus) | ~(unit)->fatMask) < -10)
+#endif
+
+/* a directory read returned less than one entry; the check is signed since 1.50 */
+#if FW_VERSION < 150
+#define DIR_ENT_SHORT(n) ((u32)(n) < 0x20)
+#else
+#define DIR_ENT_SHORT(n) ((n) < 0x20)
+#endif
+
 /* finds the mounted unit of an iob */
 static inline s32 iob2unit(SceIoIob *iob, UFatUnit **out) {
     s32 unitNum = iob->i_unit;
@@ -55,7 +69,6 @@ static inline void node_detach(UFatNode *node) {
     }
 }
 
-#if FW_VERSION == 100
 /* long name of the directory entry being read */
 extern u8 D_00014F18[0x100];
 s32 func_00007350(UFatUnit *unit, s32 cluster);
@@ -90,7 +103,7 @@ static inline u32 dir_size_inline(UFatUnit *unit, u32 startClus) {
     if (startClus != 0) {
         u32 clus = startClus;
         s32 count = 0;
-        while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+        while (FAT_CLUS_OK(unit, clus)) {
             clus = func_00007350(unit, clus);
             count++;
         }
@@ -112,7 +125,12 @@ static inline s32 ufat_lfn_checksum(const u8 *p) {
     u32 chk = 0;
     s32 i = 0;
     while (i++ < 11) {
+#if FW_VERSION >= 150
+        chk = ((chk << 7) | (chk >> 1)) & 0xFF;
+        chk = (chk + *p++) & 0xFF;
+#else
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+#endif
     }
     return chk;
 }
@@ -157,7 +175,7 @@ s32 func_00006538(u8 *entOut, UFatUnit *unit, const char *path, s32 startClus, s
             if (ret < 0) {
                 goto out;
             }
-            if ((u32)ret < 0x20 || ent[0] == 0) {
+            if (DIR_ENT_SHORT(ret) || ent[0] == 0) {
                 break;
             }
             if (ent[0] == 0xE5) {
@@ -213,7 +231,7 @@ again:
     if (ret < 0) {
         goto out;
     }
-    if ((u32)ret < 0x20 || ent[0] == 0) {
+    if (DIR_ENT_SHORT(ret) || ent[0] == 0) {
         ret = 0x80010002;
         if (parentClus != NULL) {
             *parentClus = (*path == '\0') ? startClus : -1;
@@ -250,9 +268,6 @@ out:
     node_detach(node);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006538);
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152C4);
 
@@ -562,7 +577,6 @@ s32 func_00007350(UFatUnit *unit, s32 cluster) {
     return v & unit->fatMask;
 }
 
-#if FW_VERSION == 100
 /*
  * Makes the 8.3 name of a path component. `num` is the number for the "~num" tail (0: only classify the name).
  * Returns 0: not a valid name (or the number does not fit), 1: the name is its own 8.3 name,
@@ -705,9 +719,6 @@ s32 func_00006204(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
     }
     return 3;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000748C);
-#endif
 
 s32 func_00007978(const u8 *a, const char *b) {
     s32 i;
@@ -725,10 +736,8 @@ s32 func_00007978(const u8 *a, const char *b) {
     return 1;
 }
 
-#if FW_VERSION == 100
 s32 func_00009C58(UFatNode *node, s32 isDir);
 s32 func_0000983C(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size);
-#endif
 
 s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
     UFatUnit *unit = node->unit;
@@ -770,7 +779,7 @@ s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
                 if (clus != 0) {
                     s32 cnt = 0;
 #if FW_VERSION < 150
-                    while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+                    while (FAT_CLUS_OK(unit, clus)) {
 #else
                     while ((s32)(clus | ~unit->fatMask) < -10) {
 #endif
@@ -1777,7 +1786,7 @@ s32 func_00009BC8(UFatUnit *unit, u32 cluster) {
     s32 ret;
 
     if (cluster != 0) {
-        while ((cluster | ~unit->fatMask) < 0xFFFFFFF6) {
+        while (FAT_CLUS_OK(unit, cluster)) {
             next = func_00007350(unit, cluster);
             ret = func_0000C0B4(unit, cluster);
             if (ret < 0) {
@@ -1823,7 +1832,7 @@ s32 func_00009C58(UFatNode *node, s32 isDir) {
     while (unit->clusterSize <= node->clusterOff) {
         next = func_00007350(unit, node->curCluster);
 #if FW_VERSION < 150
-        if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+        if (!FAT_CLUS_OK(unit, next)) {
 #else
         if ((s32)(next | ~unit->fatMask) >= -10) {
 #endif
@@ -1864,7 +1873,6 @@ s32 func_00009D10(UFatUnit *unit, u8 *dst, u8 *src, s32 len) {
     return i;
 }
 
-#if FW_VERSION == 100
 s32 func_00006538(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);
 s32 func_00007350(UFatUnit *unit, s32 cluster);
 
@@ -1934,11 +1942,7 @@ s32 func_00009D98(UFatNode **out, UFatUnit *unit, const char *path, s32 *outPare
     *out = node;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009D98);
-#endif
 
-#if FW_VERSION == 100
 static inline u16 tm_to_fat_date(const u8 *tm) {
     return (u16)((((tm[6] | (tm[7] << 8)) - 1980) << 9) | ((tm[5] << 5) & 0x1E0) | (tm[4] & 0x1F));
 }
@@ -2058,11 +2062,6 @@ s32 func_0000A2AC(UFatNode *node, s32 cluster) {
     ret = func_0000BDB0(unit, node->entCluster, node->entOffset, buf, 0x20);
     return (ret < 0) ? ret : 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A0E0);
-
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A2AC);
-#endif
 
 #if FW_VERSION < 151
 s32 func_0000BFFC(UFatUnit *unit);
@@ -2201,7 +2200,6 @@ detach:
     return ret;
 }
 
-#if FW_VERSION == 100
 /* mkdir */
 s32 func_0000A7F4(SceIoIob *iob, const char *path, s32 mode) {
     u8 ent[2][0x20]; /* "." and ".." */
@@ -2297,9 +2295,6 @@ out:
     sync_fsinfo(unit);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A7F4);
-#endif
 
 s32 func_0000ABCC(SceIoIob *iob, const char *path){
     u8 ent[0x20];
@@ -2413,7 +2408,6 @@ s32 func_0000AE8C(SceIoIob *iob, const char *path){
     return 0x80010014;
 }
 
-#if FW_VERSION == 100
 void func_0000AD20(const u8 *sfn, u8 *dst);
 void func_0000C244(UFatUnit *unit, const u8 *de, SceIoStat *stat);
 
@@ -2460,7 +2454,12 @@ s32 func_0000AFCC(SceIoIob *iob, SceIoDirent *dir){
     chk = 0;
     i = 0;
     while (i++ < 11) {
+#if FW_VERSION >= 150
+        chk = ((chk << 7) | (chk >> 1)) & 0xFF;
+        chk = (chk + *p++) & 0xFF;
+#else
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
+#endif
     }
     if (lfnChk == (s32)chk) {
         func_00007C3C(unit, (u8 *)dir->d_name);
@@ -2472,9 +2471,6 @@ s32 func_0000AFCC(SceIoIob *iob, SceIoDirent *dir){
 ret0:
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000AFCC);
-#endif
 
 s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat){
     UFatUnit *unit = NULL;
@@ -2497,7 +2493,6 @@ s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat){
     return 0;
 }
 
-#if FW_VERSION == 100
 static inline void dt_to_tm(const ScePspDateTime *dt, u8 *tm) {
     tm[0] = (dt->microsecond <= 999999) ? (dt->microsecond / 10000) : 0;
     tm[1] = (dt->second < 60) ? (u8)dt->second : 0;
@@ -2583,9 +2578,6 @@ detach:
     node_detach(node);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B284);
-#endif
 
 s32 func_0000B874(UFatUnit *unit, void *buf, s32 sector, s32 count) {
     s32 ret;
@@ -2625,7 +2617,6 @@ s32 func_0000B96C(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
     return ret;
 }
 
-#if FW_VERSION < 151
 static inline void buf_move_to_head(UFatBuf *b) {
     if (b->prev != NULL) {
         UFatBuf *next = b->next;
@@ -2731,9 +2722,6 @@ s32 func_0000BA58(UFatBuf **out, UFatUnit *unit, s32 sector, s32 readFlag) {
         return ret;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000BA58);
-#endif
 
 #if FW_VERSION < 151
 s32 func_00009638(UFatUnit *unit, s32 offset, const void *buf, s32 size);
@@ -2863,7 +2851,6 @@ s32 func_0000C0B4(UFatUnit *unit, s32 cluster) {
     return 0;
 }
 
-#if FW_VERSION == 100
 extern u8 D_00014B38[256];
 
 void func_0000AD20(const u8 *sfn, u8 *dst) {
@@ -2884,11 +2871,7 @@ void func_0000AD20(const u8 *sfn, u8 *dst) {
     }
     *dst = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C140);
-#endif
 
-#if FW_VERSION == 100
 static inline void fat_date_to_psp(ScePspDateTime *dt, u32 date, u32 time, u32 tenth) {
     if (date == 0) {
         dt->microsecond = 0;
@@ -2939,7 +2922,7 @@ void func_0000C244(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
         if (clus == 0) {
             cnt = (unit->rootEntries << 5) / unit->clusterSize;
         } else {
-            while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+            while (FAT_CLUS_OK(unit, clus)) {
                 clus = func_00007350(unit, clus);
                 cnt++;
             }
@@ -2954,14 +2937,9 @@ void func_0000C244(UFatUnit *unit, const u8 *de, SceIoStat *stat) {
     fat_date_to_psp(&stat->st_atime, (de[0x13] << 8) | de[0x12], 0, 0);
     fat_date_to_psp(&stat->st_mtime, (de[0x19] << 8) | de[0x18], (de[0x17] << 8) | de[0x16], 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C244);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00009C58(UFatNode *node, s32 isDir);
 s32 func_0000CEDC(UFatNode *node, s32 isDir);
-#endif
 
 s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     UFatUnit *unit = node->unit;
@@ -3021,7 +2999,6 @@ s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
     return total;
 }
 
-#if FW_VERSION == 100
 s32 func_00007350(UFatUnit *unit, s32 cluster);
 s32 func_0000CFBC(UFatNode *node, s32 dirCluster, const void *ent, const char *name);
 
@@ -3037,7 +3014,7 @@ s32 func_0000C7EC(UFatUnit *unit, s32 dirCluster, const void *ent, s32 *outClust
     if (node->startCluster != 0) {
         u32 clus = node->startCluster;
         s32 cnt = 0;
-        while ((clus | ~unit->fatMask) < (u32)-10) {
+        while (FAT_CLUS_OK(unit, clus)) {
             clus = func_00007350(unit, clus);
             cnt++;
         }
@@ -3061,11 +3038,7 @@ s32 func_0000C7EC(UFatUnit *unit, s32 dirCluster, const void *ent, s32 *outClust
     node_detach(node);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C7EC);
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000CA14(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
@@ -3123,9 +3096,6 @@ loop:
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CA14);
-#endif
 
 s32 func_0000CBD4(SceIoIob *iob, s32 cmd, void *arg) {
     UFatNode *node = iob->i_private;
@@ -3177,7 +3147,6 @@ s32 func_0000CBD4(SceIoIob *iob, s32 cmd, void *arg) {
     return ret;
 }
 
-#if FW_VERSION < 151
 static inline void fat_put_le16(u8 *p, u16 v) {
     p[1] = v >> 8;
     p[0] = v;
@@ -3242,9 +3211,6 @@ s32 func_0000CD00(UFatUnit *unit, s32 cluster, u32 val) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CD00);
-#endif
 
 s32 func_0000CEDC(UFatNode *node, s32 grow) {
     UFatUnit *unit = node->unit;
@@ -3275,7 +3241,6 @@ s32 func_0000CEDC(UFatNode *node, s32 grow) {
     return 0;
 }
 
-#if FW_VERSION == 100
 /* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
 s32 func_0000CFBC(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
     UFatUnit *unit = node->unit;
@@ -3409,9 +3374,6 @@ s32 func_0000CFBC(UFatNode *node, s32 dirCluster, const void *ent, const char *n
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CFBC);
-#endif
 
 s32 func_0000D34C(UFatUnit *unit) {
     s32 i, n;
@@ -3778,7 +3740,6 @@ s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
 s32 func_0000DC9C(SceIoIob *iob) {
     LFlashDev *dev = &D_0001D890;
     LFlashPart *part;
@@ -3815,12 +3776,17 @@ s32 func_0000DC9C(SceIoIob *iob) {
     if (dev->unk1B4 != 0) {
         dev->unk1B4--;
     }
+#if FW_VERSION >= 150
+    ret = func_0000E924(dev);
+    if (ret < 0) {
+        Kprintf(D_00015D38, fn, ret);
+        return ret;
+    }
+#else
     func_0000E924(dev);
+#endif
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DC9C);
-#endif
 
 s32 func_0000DDA8(const char *path, s32 flags, s32 mode) {
     u8 buf[16];
@@ -4035,7 +4001,6 @@ s32 func_0000E2E4(const void *buf, s32 size) {
     return 0x8001B000;
 }
 
-#if FW_VERSION < 151
 extern const char D_00015E7C[];
 extern const char D_00015EC0[];
 extern const char D_00015EC4[];
@@ -4174,9 +4139,6 @@ s32 func_0000E2F0(LFlashDev *dev) {
     Kprintf(D_00015F88);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E2F0);
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015E7C);
 
@@ -4798,626 +4760,3 @@ const char *func_0000FC60_v100(const char *s, s32 *out) {
     return p;
 }
 #endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandSetWriteProtect);
-#endif
-
-#if FW_VERSION >= 150
-s32 func_000112F8(u8 *status) {
-    u32 val;
-    s32 ret;
-
-    NAND_INTR &= ~1;
-    NAND_CMD = 0xFF;
-    nandWait();
-    NAND_CMD = 0x70;
-    ret = 0;
-    val = NAND_DATA;
-    if (status != NULL) {
-        *status = val;
-    }
-    if (val & 1) {
-        ret = 0x80230001;
-    }
-    NAND_RESET = 1;
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 sceNandReadId(u8 *buf, s32 len) {
-    s32 i;
-    u8 v;
-
-    NAND_CMD = 0x90;
-    NAND_ADDR = 0;
-    for (i = 0; i < len; i++) {
-        v = NAND_DATA;
-        if (buf != NULL) {
-            buf[i] = v;
-        }
-    }
-    NAND_RESET = 1;
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000113DC);
-#endif
-
-#if FW_VERSION >= 150
-s32 func_000115B8(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
-    s32 ret;
-
-    if (len > 32) {
-        return 0x80000104;
-    }
-    if ((ppn & 0x1F) + len > 32) {
-        return 0x80230008;
-    }
-    if ((u32)spare & 3) {
-        return 0x80000103;
-    }
-    if (user == NULL && !(mode & 0x10)) {
-        return 0x80000107;
-    }
-    if (spare == NULL && !(mode & 0x20)) {
-        return 0x80000107;
-    }
-    nandWait();
-    D_00018580.count = len;
-    D_00018580.error = 0;
-    D_00018580.ppn = ppn;
-    D_00018580.user = user;
-    D_00018580.spare = spare;
-    D_00018580.mode = mode;
-    if (nandWakeup()) {
-        D_00018580.state = 4;
-        func_00011B9C(mode, ppn, user, spare);
-    } else {
-        D_00018580.state = 2;
-    }
-    __asm__ volatile("sync");
-    while (D_00018580.state != -1) {
-        u32 intr = NAND_INTR;
-        if ((intr >> 8) & intr & 3) {
-            func_00011D88(0, 0, 0);
-        }
-    }
-    ret = D_00018580.error;
-    if (ret) {
-        return 0x80230005;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 func_00011788(u32 ppn) {
-    u32 status;
-    s32 ret;
-
-    nandWait();
-    NAND_CMD = 0x60;
-    NAND_ADDR = ppn << 10;
-    NAND_INTR &= ~1;
-    NAND_CMD = 0xD0;
-    nandWait();
-    NAND_CMD = 0x70;
-    ret = 0;
-    status = NAND_DATA;
-    NAND_RESET = 1;
-    status &= 0xFF;
-    if ((s8)status >= 0) {
-        ret = 0x80230007;
-    } else if (status & 1) {
-        ret = 0x80230004;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 func_00011864(u32 ppn, u8 *p, s32 len){
-    s32 i;
-    s32 cmd;
-
-    if ((u32)len >= 0x21) {
-        return 0x80000104;
-    }
-    if ((u32)((ppn & 0x1F) + len) >= 0x21) {
-        return 0x80230008;
-    }
-    if (p == NULL) {
-        return 0x80000103;
-    }
-    i = 0;
-    cmd = 0x50;
-    for (; i < len; i++, ppn++) {
-        s32 j;
-        nandWait();
-        NAND_CMD = cmd;
-        NAND_ADDR = ppn << 10;
-        for (j = 3; j >= 0; j--, p += 4) {
-            u32 w = NAND_DATA;
-            p[0] = w;
-            p[1] = w >> 8;
-            p[2] = w >> 16;
-            p[3] = w >> 24;
-        }
-    }
-    NAND_RESET = 1;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
-
-s32 func_00011924(void) {
-    return 0;
-}
-
-s32 func_000119F0(void) {
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandResume);
-
-s32 sceNandReadStatus(void) {
-    u32 v;
-    NAND_CMD = 0x70;
-    v = NAND_DATA;
-    NAND_RESET = 1;
-    return v & 0xFF;
-}
-
-s32 func_00011A80(s32 a0) {
-    if (a0)
-        sceNandSetWriteProtect(0);
-    else
-        sceNandSetWriteProtect(1);
-    return 0;
-}
-
-s32 func_00011AB0(void) {
-    return 0;
-}
-
-s32 sceNandReadPages(u32 ppn, void *user, void *spare, u32 len) {
-    s32 ret = func_000113DC(ppn, user, spare, len, 0);
-    if (spare == NULL && ret == 0x80230009) {
-        ret = 0;
-    }
-    return ret;
-}
-
-s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len) {
-    s32 var_a4;
-
-    var_a4 = (user == NULL) * 0x10;
-    if (spare == NULL) {
-        var_a4 |= 0x20;
-    }
-    return func_000115B8(ppn, user, spare, len, var_a4);
-}
-
-s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
-    return func_000113DC(ppn, user, spare, len, 0x20);
-}
-
-s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
-    s32 mode = 0x20;
-    if (user == NULL) {
-        mode = 0x30;
-    }
-    return func_000115B8(ppn, user, spare, len, mode);
-}
-
-s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
-    return func_000113DC(ppn, user, spare, len, 0x31);
-}
-
-s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
-    return func_000115B8(ppn, user, spare, len, 0x31);
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 func_00011B9C(s32 mode, u32 ppn, void *user, u8 *spare) {
-    u32 *dst = (u32 *)0x9FF00000;
-    u32 *src = user;
-    s32 i;
-    u32 tmp[2];
-
-    NAND_CACHE_PAGE(0x18, dst);
-    i = 0;
-    if (src == NULL) {
-        s32 j;
-        for (j = 0; j < 0x80; j++) {
-            *dst++ = -1;
-        }
-    } else {
-        for (; i < 0x80; i++) {
-            *dst++ = *src++;
-        }
-    }
-    dst = (u32 *)0x9FF00000;
-    NAND_CACHE_PAGE(0x1B, dst);
-    if (mode & 0x10) {
-        if (mode & 1) {
-            NAND_DMA_ECC = (spare[2] << 16) | (spare[1] << 8) | spare[0];
-        } else {
-            NAND_DMA_ECC = -1;
-        }
-        NAND_CTRL &= ~0x20000;
-    } else {
-        NAND_CTRL |= 0x20000;
-    }
-    if (spare != NULL) {
-        if (mode & 1) {
-            spare += 4;
-        }
-        if (mode & 0x20) {
-            NAND_DMA_SPARE[0] = ((u32 *)spare)[0];
-            NAND_DMA_SPARE[1] = ((u32 *)spare)[1];
-            NAND_DMA_SPARE[2] = ((u32 *)spare)[2];
-        } else {
-            u32 ecc;
-            tmp[0] = ((u32 *)spare)[0];
-            tmp[1] = ((u32 *)spare)[1];
-            ecc = sceNandCalcEcc((u8 *)tmp) | 0xFFFFF000;
-            NAND_DMA_SPARE[0] = tmp[0];
-            NAND_DMA_SPARE[1] = tmp[1];
-            NAND_DMA_SPARE[2] = ecc;
-        }
-    } else {
-        NAND_DMA_SPARE[0] = -1;
-        NAND_DMA_SPARE[1] = -1;
-        NAND_DMA_SPARE[2] = -1;
-    }
-    NAND_DMA_ADDR = ppn << 10;
-    NAND_INTR &= ~0x103;
-    NAND_DMA_CTRL = 0x303;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011D88);
-
-s32 func_000120D4(s32 mode, void *user, void *spare) {
-    s32 ret = 0;
-    u32 sp[4];
-    s32 i;
-    u32 *src;
-    u32 *dst;
-
-    if (user != NULL) {
-        src = (u32 *)0x9FF00000;
-        NAND_CACHE_PAGE(0x19, src);
-        dst = user;
-        for (i = 0; i < 0x80; i++) {
-            *dst++ = *src++;
-        }
-    }
-    if (!(mode & 0x10)) {
-        if (NAND_DMA_STAT != 0) {
-            ret = 1;
-        }
-    }
-    sp[0] = NAND_DMA_ECC;
-    sp[1] = NAND_DMA_SPARE[0];
-    sp[2] = NAND_DMA_SPARE[1];
-    sp[3] = NAND_DMA_SPARE[2];
-    if (!(mode & 0x20)) {
-        if (sceNandCollectEcc((u8 *)&sp[1], (((u8 *)sp)[0xD] << 8 | ((u8 *)sp)[0xC]) & 0xFFF) == -3) {
-            ret |= 2;
-        }
-    }
-    if (spare != NULL) {
-        if (mode & 1) {
-            ((u32 *)spare)[0] = sp[0];
-            ((u32 *)spare)[1] = sp[1];
-            ((u32 *)spare)[2] = sp[2];
-            ((u32 *)spare)[3] = sp[3];
-        } else {
-            ((u32 *)spare)[0] = sp[1];
-            ((u32 *)spare)[1] = sp[2];
-            ((u32 *)spare)[2] = sp[3];
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 sceNandDetectChip(void) {
-    u8 id[2];
-    s32 i;
-    s32 ret;
-
-    ret = sceNandReadId(id, sizeof(id));
-    if (ret < 0) {
-        return ret;
-    }
-    D_00018BCC.makerId = id[0];
-    D_00018BCC.deviceId = id[1];
-    D_00018BCC.pageSize = 0;
-    D_00018BCC.pagesPerBlock = 0;
-    D_00018BCC.totalBlocks = 0;
-    ret = 0;
-    for (i = 0; i < 17; i++) {
-        if (D_00016C14[i].makerId == id[0] && D_00016C14[i].deviceId == id[1]) {
-            ret = 1;
-            break;
-        }
-    }
-    if (ret) {
-        D_00018BCC.pageSize = D_00016C14[i].pageSize;
-        D_00018BCC.pagesPerBlock = D_00016C14[i].pagesPerBlock;
-        D_00018BCC.totalBlocks = D_00016C14[i].totalBlocks;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandWriteBlockWithVerify);
-
-s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare) {
-    s32 i;
-    s32 ret;
-
-    for (i = 0; i < 4; i++) {
-        ret = sceNandReadPages(ppn, user, spare, D_00018BCC.pagesPerBlock);
-        if (ret >= 0) {
-            break;
-        }
-    }
-    if (ret < 0) {
-        return ret;
-    }
-    return 0;
-}
-
-s32 sceNandVerifyBlockWithRetry(u32 ppn, void *user, void *spare) {
-    s32 i;
-    s32 retry;
-    s32 ret;
-
-    for (i = 0; i < (s32)D_00018BCC.pagesPerBlock; i++) {
-        retry = 0;
-        do {
-            ret = sceNandReadPages(ppn + i, D_000185A4, &D_000187A4, 1);
-            if (ret < 0) {
-                if (++retry >= 4) {
-                    return ret;
-                }
-            }
-            if (user != NULL && memcmp(D_000185A4, (u8 *)user + D_00018BCC.pageSize * i, D_00018BCC.pageSize) != 0) {
-                return 0x80230006;
-            }
-            if (spare != NULL && memcmp(&D_000187A4, (u8 *)spare + i * 12, 8) != 0) {
-                return 0x80230006;
-            }
-        } while (ret < 0);
-    }
-    return 0;
-}
-
-s32 sceNandEraseBlockWithRetry(u32 ppn) {
-    s32 i;
-    s32 ret;
-
-    if (ppn % D_00018BD0 != 0) {
-        return 0x80230008;
-    }
-    for (i = 0; i < 4; i++) {
-        ret = func_00011788(ppn);
-        if (ret >= 0) {
-            return 0;
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 sceNandIsBadBlock(u32 ppn) {
-    u8 spare[16];
-    s32 i;
-    s32 ret;
-
-    if (ppn % D_00018BCC.pagesPerBlock != 0) {
-        return 0x80230008;
-    }
-    i = 0;
-loop:
-    ret = sceNandReadPagesRawAll(ppn, NULL, spare, 1);
-    if (ret >= 0) {
-        goto ok;
-    }
-    i++;
-    if (i < 4) {
-        goto loop;
-    }
-    return ret;
-ok:
-    return spare[5] != 0xFF;
-}
-#endif
-
-#if FW_VERSION >= 150
-s32 sceNandDoMarkAsBadBlock(u32 ppn) {
-    s32 i;
-    s32 retry;
-
-    if (ppn % D_00018BCC.pagesPerBlock != 0) {
-        return 0x80230008;
-    }
-    memset(D_000187B0, 0, 0x200);
-    memset(&D_000189B0, 0xFF, sizeof(D_000189B0));
-    D_000189B0.blockStat = 0xF0;
-    retry = 0;
-    for (i = 0; i < (s32)D_00018BCC.pagesPerBlock; i++) {
-        do {
-            if (sceNandWritePages(ppn + i, D_000187B0, &D_000189B0, 1) >= 0) {
-                break;
-            }
-            retry++;
-        } while (retry < 4);
-    }
-    return 0;
-}
-
-static inline SceNandInfo *nandGetInfo(void) {
-    return &D_00018BCC;
-}
-
-s32 func_0001277C(void) {
-    SceNandInfo *info;
-    s32 i;
-    s32 count = 0;
-    s32 ret;
-    s32 bad;
-
-    for (i = 0; i < (info = nandGetInfo())->totalBlocks; i++) {
-        ret = func_000128FC(i * info->pagesPerBlock);
-        if (ret < 0) {
-            return ret;
-        }
-        if (ret == 1) {
-            bad = 1;
-        } else {
-            bad = 0;
-        }
-        if (!bad) {
-            ret = sceNandTestBlock(i * D_00018BCC.pagesPerBlock);
-            if (ret < 0) {
-                sceNandDoMarkAsBadBlock(i * D_00018BCC.pagesPerBlock);
-                bad = 1;
-            }
-        }
-        if (bad) {
-            count++;
-        }
-    }
-    return count;
-}
-
-s32 func_00011358(void)
-{
-    s32 n = 0;
-    s32 i;
-    s32 ret;
-
-    for (i = 0; i < D_00018BCC.totalBlocks; i++) {
-        ret = func_000128FC(i * D_00018BCC.pagesPerBlock);
-        if (ret == 1)
-            n++;
-        if (ret < 0)
-            return ret;
-    }
-    return n;
-}
-
-s32 func_000128FC(u32 ppn)
-{
-    s32 bad = 0;
-    u8 *spare = D_00018BBC;
-    s32 ret;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        ret = sceNandReadPagesRawAll(ppn, D_000189BC, D_00018BBC, 1);
-        if (ret >= 0) {
-            if (spare[5] != 0xFF)
-                bad = 1;
-            return bad != 0;
-        }
-    }
-    return ret;
-}
-
-s32 func_000128D4(void) {
-    s32 i;
-    s32 count = 0;
-    s32 ret;
-
-    for (i = 0; i < D_00018BCC.totalBlocks; i++) {
-        ret = sceNandEraseBlockWithRetry(i * D_00018BCC.pagesPerBlock);
-        if (ret < 0) {
-            count++;
-        }
-        if (ret == 0x80230007) {
-            count = 0x80230007;
-            break;
-        }
-    }
-    return count;
-}
-
-s32 sceNandTestBlock(u32 ppn) {
-    u8 user[32][0x200];
-    u8 spare[32][0x10];
-    s32 i;
-    s32 j;
-    s32 ret;
-
-    if (ppn % D_00018BCC.pagesPerBlock != 0) {
-        return 0x80230008;
-    }
-    ret = sceNandEraseBlockWithRetry(ppn);
-    if (ret < 0) {
-        return ret;
-    }
-    ret = sceNandReadPagesRawAll(ppn, user, spare, D_00018BCC.pagesPerBlock);
-    if (ret < 0) {
-        return ret;
-    }
-    for (i = 0; i < (s32)D_00018BCC.pagesPerBlock; i++) {
-        for (j = 0; j < 0x200; j += 4) {
-            if (*(u32 *)&user[i][j] != 0xFFFFFFFF) {
-                return 0x80230004;
-            }
-        }
-        for (j = 4; j < 0x10; j++) {
-            if (spare[i][j] != 0xFF) {
-                return 0x80230004;
-            }
-        }
-    }
-    for (i = 0; i < 2; i++) {
-        switch (i) {
-        case 0:
-            memset(user, 0, 0x4000);
-            memset(spare, 0, 0x180);
-            break;
-        case 1:
-            memset(user, 0xFF, 0x4000);
-            memset(spare, 0xFF, 0x180);
-            break;
-        }
-        ret = sceNandWriteBlockWithVerify(ppn, user, spare);
-        if (ret < 0) {
-            break;
-        }
-    }
-    sceNandEraseBlockWithRetry(ppn);
-    return ret;
-}
-
-s32 func_00012BE0(void) {
-    return D_00018BCC.pageSize;
-}
-
-s32 func_00012BEC(void) {
-    return D_00018BD0;
-}
-
-s32 func_00012BF8(void) {
-    return D_00018BD4;
-}
-#endif
-

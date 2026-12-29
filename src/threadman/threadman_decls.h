@@ -1135,6 +1135,7 @@ s32 func_0000EA04(s32, s32);
 s32 func_0000ED30(void);
 s32 func_0000ED50(void);
 void func_0000ED74(s32 id, s32 nargs, s32 a0, s32 a1, s32 a2, s32 a3);
+void func_0000EE44(void);
 void func_0000F034(SceThread *thread);
 void func_0000F08C(SceThread *thread);
 void func_0000F0E4(SceThread *thread, u32 prio);

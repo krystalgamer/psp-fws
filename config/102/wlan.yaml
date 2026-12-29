@@ -58,6 +58,7 @@ segments:
       - [0x7548, c, wlan_000091D4]
       - [0x811C, c, wlan_0000806C]
       - [0x8790, c, wlan_000086E0]
+      - [0x98C0, c, wlan_9810]
       - [0x11214, c, wlan_00011160]
       - [0x1183C, c, wlan_00011788]
       - { start: 0x12B00, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -73,7 +74,7 @@ segments:
       - { start: 0x13208, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x1336C, .rodata, wlan]
       - [0x13648, .rodata, wlan_000091D4]
-      - [0x1367C, .rodata, wlan_000086E0]
+      - [0x1367C, .rodata, wlan_9810]
   - name: wlan_seg1
     type: code
     start: 0x13860
