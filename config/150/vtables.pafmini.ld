@@ -758,3 +758,7 @@ func_00013208 = _ZN9Mgr_1320810OnExecTickEf;
 func_00013E54_h = _ZN9PSJSArrayC2ERK13CtxWrap_13674PK9PSJSValueS5_iPS3_f;
 func_00013FC4 = _ZN9PSJSArrayC1ERK13CtxWrap_13674PK9PSJSValueS5_iPS3_f;
 func_00015250 = _ZN9Obj_14A588GetAttr1ERK8psjsnameP9PSJSValue;
+func_0006AB00 = _ZN3paf8PhXmItemC2EPNS_8PhWidgetEPNS_8PhAppearE;
+func_0006B090 = _ZN3paf8PhXmItem11SetSubLabelEbff;
+func_0006B1C0 = _ZN3paf8PhXmItem8CloseOffEff;
+func_00070BE0 = _ZN3paf8PhXmList13SetItemsColorERK4vec4ff;

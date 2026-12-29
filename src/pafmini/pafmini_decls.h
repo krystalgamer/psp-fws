@@ -5119,6 +5119,9 @@ public:
     void UpdateItem(int);
     void ItemScale(int, vec4 const&, float, float);
     void SetOtherItemAlpha(float, float, float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetFocusItemAlpha(float, float, float);
+#endif
     void SetOtherLabelAlpha(float, float, float);
     void FocusOut(float);
     void SetItemAlpha(float, float, float);

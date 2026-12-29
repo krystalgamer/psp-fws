@@ -1313,6 +1313,9 @@ public:
     void ShowItems(float, float);
     void HideItems(float, float);
     void SetOtherItemAlpha(float, float, float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetFocusItemAlpha(float, float, float);
+#endif
     void IconSize(int, vec4 const&, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
