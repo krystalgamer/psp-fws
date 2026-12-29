@@ -1719,7 +1719,7 @@ extern "C" s32 func_000022F0(s32 a, s32 color, N_23F0 *src) {
 struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000023F0(N24F0 **t) {
     N24F0 *n = ((N24F0 *(*)(void *))func_00002578)(t);
     while (n) {
@@ -1745,7 +1745,7 @@ extern "C" void func_000023F0(N24F0 **t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_000023F0);
 #endif
 
@@ -1831,7 +1831,53 @@ void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" Ss_2AE4 *func_00002AE4(Ss_2AE4 *t, Ss_2AE4 *o) {
+    if (t->d != (char*)&D_001ABCF0) sce_paf_private_free2(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_001ABCF0;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)sce_paf_private_malloc2(n + 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    sce_paf_private_memcpy(p, o->d, m + 1);
+    return t;
+}
+
+static inline __attribute__((always_inline)) s32 cloneNode_25BC(s32 a, s32 color, N_23F0 *src) {
+    N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
+    if (n != 0) {
+        n->f0 = color;
+        n->l = 0;
+        s8 c = src->f2C;
+        n->r = 0;
+        S_23F0 *k = &n->key;
+        k->p = (s32) &D_001ABCF0;
+        k->n = 0;
+        func_00002AE4((Ss_2AE4 *) k, (Ss_2AE4 *) &src->key);
+        n->f1C = src->f1C;
+        n->f18 = src->f18;
+        S_23F0 *v = &n->val;
+        v->p = (s32) &D_001ABCF0;
+        v->n = 0;
+        func_00002AE4((Ss_2AE4 *) v, (Ss_2AE4 *) &src->val);
+        n->f2C = c;
+    }
+    if (src->l != 0)
+        n->l = (N_23F0 *) func_000025BC(a, (s32) n, (s32) src->l);
+    if (src->r != 0)
+        n->r = (N_23F0 *) func_000025BC(a, (s32) n, (s32) src->r);
+    return (s32) n;
+}
+
+extern "C" s32 func_000025BC(s32 a, s32 color, s32 src) {
+    return cloneNode_25BC(a, color, (N_23F0 *) src);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00002AE4);
 
 INCLUDE_ASM("nonmatchings/paf", func_000025BC);
@@ -5872,6 +5918,12 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C480);
 extern "C" void func_0000CC60(s32 **);
 extern "C" void func_0000C4D0(void *a_, void *b_) {
     s32 **a = (s32 **)a_; s32 **b = (s32 **)b_; *a = *b; func_0000CC60(a); }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000CC60(s32 **);
+extern "C" void func_0000C4D0(s32 *a, s32 *b) {
+    *a = *b;
+    func_0000CC60((s32 **) a);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000C4D0);
 #endif
@@ -7599,7 +7651,133 @@ PafRbNode *func_0000D894(PafRbNode **root) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+template <int Pad>
+struct RbNodeIns_150 {
+    RbNodeIns_150 *parent;
+    RbNodeIns_150 *left;
+    RbNodeIns_150 *right;
+    u8 pad[Pad];
+    s8 color;
+    inline void setColor(s32 c) { color = c; }
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+template <int Pad>
+struct RbTreeIns_150 {
+    RbNodeIns_150<Pad> *root;
+};
+
+template <int Pad>
+static inline __attribute__((always_inline)) void rbInsertFixup_150(RbTreeIns_150<Pad> *tree, RbNodeIns_150<Pad> *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNodeIns_150<Pad> *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNodeIns_150<Pad> *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNodeIns_150<Pad> *g = x->parent->parent;
+            RbNodeIns_150<Pad> *p = x->parent;
+            RbNodeIns_150<Pad> *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNodeIns_150<Pad> *g = x->parent->parent;
+            RbNodeIns_150<Pad> *p = x->parent;
+            RbNodeIns_150<Pad> *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNodeIns_150<Pad> *g = x->parent->parent;
+            RbNodeIns_150<Pad> *p = x->parent;
+            RbNodeIns_150<Pad> *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNodeIns_150<Pad> *g = x->parent->parent;
+            RbNodeIns_150<Pad> *p = x->parent;
+            RbNodeIns_150<Pad> *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
+
+extern "C" void func_0000D8CC(void *tree, void *x) {
+    rbInsertFixup_150<8>((RbTreeIns_150<8> *) tree, (RbNodeIns_150<8> *) x);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000D8CC);
 #endif
 
@@ -7675,17 +7853,125 @@ extern "C" void func_0000DAB0(RbTree_DAB0 *tree, RbNode_DAB0 *x, RbNode_DAB0 *p)
 INCLUDE_ASM("nonmatchings/paf", func_0000DAB0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000DC94(void *tree, void *x) {
+    rbInsertFixup_150<8>((RbTreeIns_150<8> *) tree, (RbNodeIns_150<8> *) x);
+}
+
+static inline void *rbNext_150(RbNodeIns_150<8> *node) {
+    if (node->right != 0) {
+        RbNodeIns_150<8> *r = node->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNodeIns_150<8> *y = node;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+
+extern "C" void *func_0000DE08(void *node) {
+    return rbNext_150((RbNodeIns_150<8> *) node);
+}
+
+static inline bool rbIsBlack_DE78(const RbNodeIns_150<8> *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+
+static inline __attribute__((always_inline)) void rbEraseFixup_DE78(RbTreeIns_150<8> *tree, RbNodeIns_150<8> *x, RbNodeIns_150<8> *p) {
+    while (p != 0 && rbIsBlack_DE78(x)) {
+        RbNodeIns_150<8> *w;
+        if (p->left == x) {
+            w = p->right;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0000E3C4((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNodeIns_150<8> *wl = w->left;
+            RbNodeIns_150<8> *wr = w->right;
+            if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
+                goto recolor;
+            } else {
+                if (wr == 0 || wr->color == 0) {
+                    if (wl != 0) wl->color = 0;
+                    w->color = 1;
+                    func_0000E404((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wl;
+                    wr = w->right;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (wr != 0) wr->color = 0;
+                func_0000E3C4((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                break;
+            }
+        } else {
+            w = p->left;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0000E404((PafRbNode **) tree, (PafRbNode *) p);
+                continue;
+            }
+            RbNodeIns_150<8> *wr2;
+            wr2 = w->right;
+            if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
+            recolor:
+                x = p;
+                p = p->parent;
+                w->setColor(1);
+            } else {
+                if (w->left == 0 || w->left->color == 0) {
+                    if (wr2 != 0) wr2->color = 0;
+                    w->color = 1;
+                    func_0000E3C4((PafRbNode **) tree, (PafRbNode *) w);
+                    w = wr2;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (w->left != 0) w->left->color = 0;
+                func_0000E404((PafRbNode **) tree, (PafRbNode *) p);
+                x = tree->root;
+                p = 0;
+            }
+        }
+    }
+    if (x != 0) {
+        x->color = 0;
+    }
+}
+
+extern "C" void func_0000DE78(void *tree, void *x, void *p) {
+    rbEraseFixup_DE78((RbTreeIns_150<8> *) tree, (RbNodeIns_150<8> *) x, (RbNodeIns_150<8> *) p);
+}
+
+extern "C" void func_0000E05C(void *tree, void *x) {
+    rbInsertFixup_150<0x10>((RbTreeIns_150<0x10> *) tree, (RbNodeIns_150<0x10> *) x);
+}
+
+extern "C" void func_0000E1D0(void *tree, void *x) {
+    rbInsertFixup_150<8>((RbTreeIns_150<8> *) tree, (RbNodeIns_150<8> *) x);
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000DC94);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000DE08);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000DE78);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000E05C);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000E1D0);
@@ -8442,7 +8728,12 @@ paf::Module::~Module() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern s32 D_00138F30;
+void scePaf_78219D10(s32 arg0) {
+    D_00138F30 = arg0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", scePaf_78219D10);
 #endif
 
@@ -8882,7 +9173,11 @@ extern "C" void func_0000FE94(RbTree_FE94 *tree, RbNode_FE94 *x, RbNode_FE94 *p)
 INCLUDE_ASM("nonmatchings/paf", func_0000FE94);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00010078(void *tree, void *x) {
+    rbInsertFixup_150<0x10>((RbTreeIns_150<0x10> *) tree, (RbNodeIns_150<0x10> *) x);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_00010078);
 #endif
 

@@ -557,6 +557,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList11RemoveChildEPKNS_8PhWidge
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhSPrimC0_Lst150 : public paf::PhSPrim {
+    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
+};
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B430);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B5B0);
@@ -1384,12 +1387,63 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E2880);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E2890);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008EA90);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E09C);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000E17F0(void *, const void *);
+
+struct Elem_8E09C_150 : public PafPtrArray {
+    s32 f[2];
+    Elem_8E09C_150() {
+        s32 tmp[4];
+        ((void (*)(void *, void *)) func_0008A1C8)(this, tmp);
+    }
+    Elem_8E09C_150(const Elem_8E09C_150 &o) {
+        ((void (*)(void *, const void *)) func_000E17F0)(this, &o);
+    }
+    ~Elem_8E09C_150() {
+        func_000E1730(this);
+    }
+};
+
+struct Vec_8E09C_150 {
+    Elem_8E09C_150 *data;
+    s32 size;
+    s32 cap;
+    void Resize(s32 new_size);
+};
+
+void Vec_8E09C_150::Resize(s32 new_size) {
+    if (new_size < this->size) {
+        s32 cap = this->cap;
+        while (new_size < this->size) {
+            this->data[this->size - 1].~Elem_8E09C_150();
+            this->size--;
+            if (this->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (this->cap != cap) {
+            func_000E1A18((V_1770 *)this, cap);
+        }
+    } else if (this->size < new_size) {
+        s32 cap = this->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (this->cap != cap) {
+            func_000E1A18((V_1770 *)this, cap);
+        }
+        Elem_8E09C_150 val;
+        for (s32 i = this->size; i < new_size; i++) {
+            Elem_8E09C_150 *p = &this->data[i];
+            if (p != 0) new (p) Elem_8E09C_150(val);
+        }
+        this->size = new_size;
+    }
+}
 #endif
 
 #if FW_VERSION == 282

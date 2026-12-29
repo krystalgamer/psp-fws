@@ -421,7 +421,7 @@ Str_00000B48 &Str_00000B48::operator=(const u16 *s)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
 {
     if (this->buf != (char *) &PRX_ZERO) {
@@ -438,10 +438,6 @@ Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
     }
     return *this;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003A5C);
 #endif
 
 #if FW_VERSION < 201
@@ -813,7 +809,21 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004334);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000443C);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004648);
+void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001AEC8);
+        if (D_0001F3FC != 3) {
+            func_00017A18(&D_0001F31C);
+        } else {
+            func_0000E054(true);
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            D_0001F3F4->ShowFade(200.0f, true, 0);
+            D_0001F31C.Pop();
+        }
+    }
+}
 
 void func_000046F4(void) {
 
@@ -891,7 +901,7 @@ Str_00000B48 Str_00000B48::Mid(s32 start, s32 n) const
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 {
     if (this->buf != (char *) &PRX_ZERO) {
@@ -911,10 +921,6 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000484C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", _ZN12Str_00000B48aSERKS_);
 #endif
 
 #if FW_VERSION < 150
@@ -1555,7 +1561,21 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006808);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006890);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", _ZN12Str_00000B48aSERKS_);
+Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
+{
+    if (this->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (char *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 150

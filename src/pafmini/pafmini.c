@@ -2619,7 +2619,7 @@ struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
 extern "C" void func_000024F0(N24F0 **t);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000024F0(N24F0 **t) {
     N24F0 *n = ((N24F0 *(*)(void *))func_00002678)(t);
     while (n) {
@@ -2645,7 +2645,7 @@ extern "C" void func_000024F0(N24F0 **t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_000024F0);
 #endif
 
@@ -2722,9 +2722,57 @@ void func_000025CC(struct PafRbTree *arg0, struct PafRbTree *arg1) {
     }
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" Ss_2F1C *func_00002F1C(Ss_2F1C *t, Ss_2F1C *o) {
+    if (t->d != (char*)&D_000E6030) sce_paf_private_free2(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_000E6030;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)sce_paf_private_malloc2(n + 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    sce_paf_private_memcpy(p, o->d, m + 1);
+    return t;
+}
+
+static inline __attribute__((always_inline)) s32 cloneNode_26BC(s32 a, s32 color, N_23F0 *src) {
+    N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
+    if (n != 0) {
+        n->f0 = color;
+        n->l = 0;
+        s8 c = src->f2C;
+        n->r = 0;
+        S_23F0 *k = &n->key;
+        k->p = (s32) &D_000E6030;
+        k->n = 0;
+        func_00002F1C((Ss_2F1C *) k, (Ss_2F1C *) &src->key);
+        n->f1C = src->f1C;
+        n->f18 = src->f18;
+        S_23F0 *v = &n->val;
+        v->p = (s32) &D_000E6030;
+        v->n = 0;
+        func_00002F1C((Ss_2F1C *) v, (Ss_2F1C *) &src->val);
+        n->f2C = c;
+    }
+    if (src->l != 0)
+        n->l = (N_23F0 *) func_000026BC(a, (s32) n, (s32) src->l);
+    if (src->r != 0)
+        n->r = (N_23F0 *) func_000026BC(a, (s32) n, (s32) src->r);
+    return (s32) n;
+}
+
+extern "C" s32 func_000026BC(s32 a, s32 color, s32 src) {
+    return cloneNode_26BC(a, color, (N_23F0 *) src);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002F1C);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000026BC);
+#endif
 #endif
 
 #if FW_VERSION == 282

@@ -290,20 +290,23 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_000129CC);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB84);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" s32 D_0001319C_v102[];
+#endif
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     static const char snd[] = "snd_decide";
 
     if (((e->unk8 >> 8) & 0x80) == 0) {
         D_0001F324->PlaySound(snd);
+#if FW_VERSION == 102 || FW_VERSION == 103
+        func_000078BC(paf::WidgetCast<paf::PhMenuList>(w), D_0001319C_v102[D_0001F5A8], e->unkC);
+#else
         func_000078BC(paf::WidgetCast<paf::PhMenuList>(w), D_000130DC[D_0001F5A8], e->unkC);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00007EBC);
 #endif
 
 #if FW_VERSION < 201

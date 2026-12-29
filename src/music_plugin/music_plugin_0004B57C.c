@@ -1,5 +1,5 @@
 /* cflags[100,103,150,152]: -O2 -ffunction-sections */
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 /* lang: c++ */
 
 #if FW_VERSION < 201

@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags[100,103,150,152]: -O2 */
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"
 

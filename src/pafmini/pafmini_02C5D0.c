@@ -1081,10 +1081,11 @@ extern "C" s32 func_0002F130(const char *a, const u16 *b) {
 extern "C" float func_0002F194(void) {
     return (float) sce_paf_private_rand() / 32767.0f;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F194);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" extern const float D_000FF19C;
+extern "C" float func_0002F194(void) {
+    return (float) sce_paf_private_rand() / D_000FF19C;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1110,6 +1111,13 @@ extern const char s_fmt_2F294[];
 extern "C" void func_0002F294(s32 arg0) {
     char *s = func_0002F22C((u16 *) arg0);
     sce_paf_private_printf(s_fmt_2F294, s);
+    ::PSJS_Free(s);
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" extern const char D_000FF1B0[];
+extern "C" void func_0002F294(s32 arg0) {
+    char *s = func_0002F22C((u16 *) arg0);
+    sce_paf_private_printf(D_000FF1B0, s);
     ::PSJS_Free(s);
 }
 #endif
@@ -1311,7 +1319,7 @@ extern "C" void func_0002F2D0(u8 *buf, int bufSize, float val) {
 const char s_fmt_2F294[] = "%s";
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F294);
 #endif
 

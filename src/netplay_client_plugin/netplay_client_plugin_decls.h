@@ -699,7 +699,7 @@ public:
     int Lock(const char *name);
     int Unlock(const char *name);
 };
-    int BusyIcon_Dec();
+    void BusyIcon_Dec();
 }
 }
 #endif
@@ -975,7 +975,11 @@ extern s32 func_00001374;
 #if FW_VERSION >= 201
 extern M2C_UNK func_000014F4;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001540(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+#else
 extern M2C_UNK func_00001540;
+#endif
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
@@ -1000,7 +1004,7 @@ s32 func_000004B0(s32);
 void func_000004BC(void);
 void func_0000052C(const char *close, const char *open);
 M2C_UNK func_00000588(...);
-s32 func_000005D8(void);
+void func_000005D8(void);
 void func_00000680(void);
 void func_0000082C(s32 arg0);
 void func_00000854(void);
@@ -1053,7 +1057,7 @@ s32 func_00001700(void);
 void func_00001720(void);
 void func_00001814(void);
 void func_0000181C(void);
-void func_00001824(paf::PhHandler *arg0);
+void func_00001824(paf::PhWidget *arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, NcpEvent *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1066,7 +1070,7 @@ void func_00001B38(s32 arg0, NcpEvent *arg1);
 void func_00001B7C(paf::PhHandler *arg0);
 void func_00001D44(void);
 void func_00001D4C(s32 arg0, NcpEvent *arg1);
-void func_0000209C(paf::PhHandler *arg0);
+void func_0000209C(paf::PhWidget *arg0);
 void func_00002138(void);
 #if FW_VERSION < 201
 void func_00002140(paf::PhWidget *w, NcpEvent *arg1);
@@ -1228,7 +1232,11 @@ s32 func_0000544C(void);
 void func_000054E4(void);
 M2C_UNK func_00005568(...);
 s32 func_00005748(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00005874(void);
+#else
 s32 func_00005874(void);
+#endif
 void func_00005930(void);
 M2C_UNK func_0000594C(...);
 void func_00006060(void);
