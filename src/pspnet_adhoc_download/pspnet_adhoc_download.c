@@ -487,10 +487,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000008C4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000718);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000006F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A58);
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A80);
 #endif
 
@@ -499,7 +503,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
 #endif
 
 #if FW_VERSION == 152
-SceDlReq *func_00000A9C(SceDlCtx *ctx) {
+SceDlReq *func_00000A74(SceDlCtx *ctx) {
     SceDlReq *req = ctx->reqHead;
 
     if (req != NULL) {
@@ -513,7 +517,7 @@ SceDlReq *func_00000A9C(SceDlCtx *ctx) {
 #endif
 
 #if FW_VERSION == 150
-SceDlReq *func_00000A9C(SceDlCtx *ctx) {
+SceDlReq *func_00000A74(SceDlCtx *ctx) {
     SceDlReq *req = ctx->reqHead;
 
     if (req != NULL) {
@@ -526,9 +530,19 @@ SceDlReq *func_00000A9C(SceDlCtx *ctx) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000AC4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
+#endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000AC4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000AF4);
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000B1C);
 #endif
 
