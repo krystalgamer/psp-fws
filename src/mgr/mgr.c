@@ -962,7 +962,7 @@ INCLUDE_ASM("nonmatchings/mgr", sceMgrGetDefaultEKB);
 #define MGR_GET_BIT(p, idx) (((p)[(idx) >> 3] >> (7 - ((idx) & 7))) & 1)
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, s32 *count, s32 *depth) {
     s32 maxCount = *count;
     s32 nodeIdx = 0;
@@ -1055,7 +1055,7 @@ s32 func_000015A4(const u8 *dn, const u8 *tree, const u8 *ekbKeys, u8 *outKeys, 
 #undef MGR_GET_BIT
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/mgr", func_000015A4);
 #endif
 

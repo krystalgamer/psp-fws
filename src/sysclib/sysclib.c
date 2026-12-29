@@ -1,10 +1,11 @@
 /* cflags[100,102,103]: -O2 -mno-split-addresses */
+/* cflags[150,152]: -O2 -frename-registers -mno-split-addresses */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "sysclib_decls.h"
 
-#if FW_VERSION < 150
 typedef __builtin_va_list va_list;
+#if FW_VERSION < 150
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
 #define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
@@ -276,44 +277,56 @@ done:
 INCLUDE_ASM("nonmatchings/sysclib", prnt);
 #endif
 
-#if FW_VERSION >= 150
+static inline s32 look_ctype_inline(s32 c) {
+    __asm__(""); /* keeps gcc from marking ctype functions pure across merged TUs */
+    return D_000022C1[c];
+}
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysclib", toupper);
 #else
 s32 toupper(s32 arg0) {
     s32 var_v0;
 
     var_v0 = arg0;
+#if FW_VERSION >= 150
+    if (look_ctype_inline(arg0) & 2) {
+#else
     if (look_ctype_table(arg0) & 2) {
+#endif
         var_v0 = (arg0 & 0xFF) - 0x20;
     }
     return var_v0;
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysclib", tolower);
 #else
 s32 tolower(s32 arg0) {
     s32 var_v0;
 
     var_v0 = arg0;
+#if FW_VERSION >= 150
+    if (look_ctype_inline(arg0) & 1) {
+#else
     if (look_ctype_table(arg0) & 1) {
+#endif
         var_v0 = (arg0 & 0xFF) + 0x20;
     }
     return var_v0;
 }
-
-int look_ctype_table(int c) {
-    __asm__(""); /* keeps gcc from marking it pure and merging the calls in func_000007A8 */
-    return D_000022C1[c];
-}
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysclib", look_ctype_table);
 
 INCLUDE_ASM("nonmatchings/sysclib", get_ctype_table);
 #else
+int look_ctype_table(int c) {
+    return look_ctype_inline(c);
+}
+
 M2C_UNK *get_ctype_table(void) {
     return &D_000022C1;
 }
@@ -358,9 +371,122 @@ char *strtok_r(char *s, const char *delim, char **last)
     return tok;
 }
 
+#if FW_VERSION < 201
+static inline int digit_val_150(int c) {
+    char ch = c;
+    int ret;
+
+    if (look_ctype_table(ch) & 4) {
+        ret = ch - '0';
+    } else {
+        if (look_ctype_table(ch) & 3) {
+            ret = tolower(ch) - 0x57;
+        } else {
+            ret = 9999999;
+        }
+    }
+    return ret;
+}
+
+s32 strtol(const char *s, char **end, s32 base)
+{
+    s32 ret = 0;
+    s32 sign = 1;
+    s32 d;
+    s32 dead;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    while (*s == '-') {
+        s++;
+        sign = -sign;
+    }
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            if (base == 0 || base == 16) {
+                s++;
+                base = 16;
+            }
+            break;
+        case 'B':
+        case 'b':
+            if (base == 0 || base == 2) {
+                s++;
+                base = 2;
+            }
+            break;
+        default:
+            if (base == 0 || base == 8)
+                base = 8;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    if (base == 0)
+        base = 10;
+    while ((d = digit_val_150(*s++)) <= base) {
+        dead = ret / base; /* unused: leaves only the divide-by-zero trap */
+        ret *= base;
+        ret += d;
+    }
+    if (end != NULL)
+        *end = (char *)(s - 1);
+    return ret * sign;
+}
+
+unsigned long strtoul(const char *s, char **end, int base)
+{
+    unsigned long ret = 0;
+    int d;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (base == 0)
+        base = 10;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            s++;
+            base = 16;
+            break;
+        case 'B':
+        case 'b':
+            s++;
+            base = 2;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    while ((d = digit_val_150(*s++)) < (u32)base) {
+        ret *= base;
+        ret += d;
+    }
+    if (end != NULL)
+        *end = (char *)(s - 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 
 INCLUDE_ASM("nonmatchings/sysclib", strtoul);
+#endif
 #else
 int func_000007A8(int c) {
     char ch = c;
@@ -510,7 +636,7 @@ char *strstr(const char *s1, const char *s2)
     return NULL;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern char *D_00002350;
 char *strtok_r(char *s, const char *delim, char **last);
 
@@ -1082,23 +1208,37 @@ void func_00001ABC(char **pp, s32 c) {
         **pp = 0;
     }
 }
+#elif FW_VERSION < 201
+void func_00001B30(char **pp, s32 c);
+#endif
+
+#if FW_VERSION < 201
+s32 prnt(void (*putc)(char **pp, s32 c), char **pp, const char *fmt_arg, va_list ap);
 
 s32 sprintf(char *buf, const char *fmt, ...) {
     va_list ap;
     char *p = buf;
 
     __builtin_va_start(ap, fmt);
+#if FW_VERSION < 150
     return prnt(func_00001ABC, &p, fmt, ap);
+#else
+    return prnt(func_00001B30, &p, fmt, ap);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/sysclib", sprintf);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001CE4(char *buf, const char *fmt, va_list ap) {
     char *p = buf;
 
+#if FW_VERSION < 150
     return prnt(func_00001ABC, &p, fmt, ap);
+#else
+    return prnt(func_00001B30, &p, fmt, ap);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/sysclib", func_00001CE4);

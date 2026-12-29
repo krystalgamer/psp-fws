@@ -1,11 +1,9 @@
-/* cflags[100]: -Os -fno-builtin-strlen */
+/* cflags[100,150,152]: -Os -fno-builtin-strlen */
 /* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -Os */
-/* cflags[150]: -Os */
 /* cflags[100,102,103]: -Os */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -799,7 +797,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceMScmRegisterCLDM(SceMScmCLDMInfo *info) {
     void *tmp;
     void *argsCopy = NULL;
@@ -894,7 +892,7 @@ err_args:
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLDM);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceMScmUnRegisterCLDM(SceMScmCLDMInfo *info) {
     SceMScmCLDM *head;
     SceMScmCLDM *cur;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "mgr_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00008754(s32 fd, s32 *blks, s32 *pos0, s32 *pos1, s32 *pos2) {
     s32 p0[2];
     s32 p1[2];
