@@ -613,9 +613,62 @@ s32 func_00009810(void) {
 }
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00009818);
+#endif
 
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00009900);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00009900(SceWlanMac *mac, u32 src, u32 dst, u32 ctrl, u32 attr, s32 len) {
+    s32 n = len >> 9;
+    s32 size;
+    s32 dmaOp = mac->dmaOp;
+    s32 i;
 
+    if (len & 0x1F) {
+        n++;
+    }
+    size = n * sizeof(SceWlanDmaLli);
+    mac->dmaBuf = func_0000840C(mac->sc, size);
+    i = 0;
+
+    if (attr & 0x800) {
+        /* left with goto instead of break: reproduces the original source */
+        if (n <= 0) {
+            goto last;
+        }
+        for (;;) {
+            mac->dmaBuf[i].src = src + i * 0x200;
+            mac->dmaBuf[i].dst = dst;
+            mac->dmaBuf[i].next = (u32)&mac->dmaBuf[i + 1];
+            mac->dmaBuf[i].ctrl = ctrl | 0x80;
+            i++;
+            if (i >= n) {
+                goto last;
+            }
+        }
+    } else if (attr & 0x1000) {
+        for (i = 0; i < n; i++) {
+            mac->dmaBuf[i].dst = dst + i * 0x200;
+            mac->dmaBuf[i].src = src;
+            mac->dmaBuf[i].next = (u32)&mac->dmaBuf[i + 1];
+            mac->dmaBuf[i].ctrl = ctrl | 0x80;
+        }
+    } else {
+        return -1;
+    }
+last:
+    mac->dmaBuf[i].ctrl = ctrl | ((len - ((n - 1) << 9)) >> 2);
+    mac->dmaBuf[i].next = 0;
+    if (sceKernelDmaOpAssign(dmaOp, 0xFF, 0xFF, attr, 0) != 0) {
+        return -1;
+    }
+    if (sceKernelDmaOpSetCallback(dmaOp, func_00009810, mac) != 0) {
+        return -1;
+    }
+    sceKernelDcacheWritebackInvalidateRange(mac->dmaBuf, size);
+    return sceKernelDmaOpSetupLink(mac->dmaOp, attr, mac->dmaBuf) != 0 ? -1 : 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out) {
     u32 data[4];
     u8 hdr[2];
@@ -640,9 +693,36 @@ s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out) {
     memcpy(out, data, len);
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000BE8C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_0000BE8C(s32 dev, s32 reg, s32 val, s32 len)
+{
+    u32 buf[4];
+    u8 cmd[2];
+    s32 i = 0;
 
+    if ((u32)reg >= 0x100)
+        return -1;
+    cmd[0] = reg;
+    buf[0] = val;
+    cmd[1] = len;
+    for (; i < 5; i++) {
+        if (func_00009468(dev, 0, 0, &cmd[0], &cmd[1]) == 0)
+            break;
+    }
+    if (i == 5)
+        return -3;
+    for (i = 0; i < 5; i++) {
+        if (func_00007C78(dev, buf, len) == 0)
+            break;
+        sceKernelDelayThread(1000);
+    }
+    return (i == 5) ? -3 : 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00009CB0(void *p, u8 a, u32 b, u32 c) {
     u8 buf[8];
     u16 lo = c;
@@ -724,7 +804,40 @@ s32 func_0000AC44(void *ctx)
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000CBA4);
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000A6E0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000A898(u8 *dev, void *src, u32 len)
+{
+    u32 aligned;
+    void *buf;
+
+    if (len == 0)
+        return -1;
+    if ((*(u32 *)(dev + 8) & 0x10) == 0) {
+        if (len & 7) {
+            aligned = len >> 3;
+            aligned++;
+            aligned <<= 3;
+        } else {
+            aligned = len;
+        }
+        buf = *(void **)(dev + 0xC4);
+        memset(buf, 0, aligned);
+        memcpy(buf, src, len);
+        if (*(u32 *)(dev + 8) & 8) {
+            func_00007060(dev, 0, buf, aligned);
+            func_000091C4(dev + 0xC, *(void **)(dev + 0xA8), len);
+            func_00008690(dev);
+        } else {
+            func_00008FBC(dev + 0xC, buf, len);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000A898);
 #endif
 
@@ -857,7 +970,67 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000D2F4);
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000B85C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr2B *hdr = (WlanCmdHdr2B *)ctx->frame;
+
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    memset(hdr, 0, 0x4F);
+    hdr->cmd = 0x2B;
+    hdr->len = 0x4F;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    __builtin_memcpy(hdr->ssid, param->ssid, 32);
+    hdr->bssType = (param->bssType == 0) ? 2 : 1;
+    hdr->beaconPeriod = param->beaconPeriod;
+    hdr->dtimPeriod = param->dtimPeriod;
+    hdr->unk2C = 6;
+    hdr->unk2D = 2;
+    hdr->capInfo = param->capInfo;
+    if (param->phyType == 0) {
+        hdr->unk34 = 2;
+        hdr->unk35 = 5;
+        hdr->phy.fh.unk36 = param->unk40;
+        hdr->phy.fh.unk38 = param->unk42;
+        hdr->phy.fh.unk39 = param->unk43;
+        hdr->phy.fh.unk3A = param->unk44;
+    } else {
+        hdr->unk34 = 3;
+        hdr->unk35 = 1;
+        hdr->phy.ds.chan = (u8)param->unk40;
+    }
+    hdr->unk3B = param->unk4C;
+    hdr->b0 = param->b0;
+    hdr->b1 = param->b1;
+    hdr->b2 = param->b2;
+    hdr->b3 = param->b3;
+    hdr->b4 = param->b4;
+    hdr->b5 = param->b5;
+    hdr->b6 = param->b6;
+    hdr->b7 = param->b7;
+    hdr->unk3F[0] = 0;
+    hdr->unk3F[1] = 0;
+    hdr->unk3F[2] = 0;
+    hdr->unk3F[3] = 0;
+    hdr->unk3F[4] = 0;
+    hdr->unk3F[5] = 0;
+    hdr->unk3F[6] = 0;
+    hdr->unk3F[7] = 0;
+    hdr->unk3F[8] = 0;
+    hdr->unk3F[9] = 0;
+    hdr->unk3F[10] = 0;
+    hdr->unk3F[11] = 0;
+    hdr->unk3F[12] = 0;
+    hdr->unk3F[13] = 0;
+    hdr->unk3F[14] = 0;
+    hdr->unk3F[15] = 0;
+    func_0000B194((u8 *)hdr, 0x50);
+    func_0000C488(dev, (s32)hdr, 0x50);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000B174);
 #endif
 
@@ -1774,12 +1947,114 @@ s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
     sceKernelSignalSema(sync->sema3C, 1);
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000152B4(void *arg0, u32 flag)
+{
+    u8 *dev = arg0;
+    u32 *priv = *(u32 **)(dev + 0x7C);
+
+    if (flag == 1 && !(priv[0x1E] & 1)) {
+        priv[0x1E] |= 1;
+        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+    } else if (~flag == 1 && (priv[0x1E] & 1)) {
+        priv[0x1E] &= ~1;
+    }
+    if (flag == 2 && !(priv[0x1E] & 2)) {
+        priv[0x1E] |= 2;
+        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+    } else if (~flag == 2 && (priv[0x1E] & 2)) {
+        priv[0x1E] &= ~2;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000152B4);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010A58);
+#endif
 
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010C1C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00010C1C(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync = mac->sync;
+    SceWlanSoftc *sc = mac->sc;
+    u16 entSize;
+    u16 entCount;
+    s32 clearedCount;
+    u8 *buf;
+    u8 *p;
+    u16 i;
+    s32 j;
+    u32 len;
+    s32 enabled;
+
+    sync->unk48 = func_0000F550(mac, sync->unk50, FW_VERSION < 150 ? 0x93A : 0x11D4);
+    sceKernelClearEventFlag(sync->evf34, ~2U);
+    sceKernelWaitSema(sync->sema3C, 1, NULL);
+    if (sync->unk48 != 0) {
+        buf = (u8 *)sync->unk50;
+        len = sync->unk48;
+        if (mac->unk0CC != 0) {
+            *(SceWlanBytes2 *)&entSize = *(SceWlanBytes2 *)(buf + 0x10);
+            p = buf + 0x14;
+            len -= 0x14;
+            *(SceWlanBytes2 *)&entCount = *(SceWlanBytes2 *)(buf + 0x12);
+            clearedCount = 0;
+            if (len == (u32)entSize * (u32)entCount) {
+                for (i = 0; i < entCount; i++) {
+                    for (j = 0; j < mac->nAddrs; j++) {
+                        SceWlanBssEnt *ent = mac->bss[j];
+                        if (memcmp(p + 6, ent->bssid, 6) == 0) {
+                            ent->flags |= 1;
+                            *(SceWlanBytes6 *)(ent->info + 0) = *(SceWlanBytes6 *)(p + 0);
+                            *(SceWlanBytes6 *)(ent->info + 6) = *(SceWlanBytes6 *)(p + 6);
+                            *(SceWlanBytes2 *)(ent->info + 0xC) = *(SceWlanBytes2 *)(p + 0x14);
+                            *(SceWlanBytes2 *)(ent->info + 0xE) = *(SceWlanBytes2 *)(p + 0x16);
+                            memcpy(ent->info + 0x10, p + 0x18, entSize - 0x18);
+                            enabled = mac->unkF0;
+                            if (enabled != 0) {
+                                mac->unk108[j]++;
+                                if ((((p[0x17] << 8) | p[0x16]) >> mac->unkD2) & 1) {
+                                    if (mac->unk15C == 0) {
+                                        mac->unk15C = 1;
+                                        mac->unk14C = mac->unk154 - 1;
+                                    }
+                                    ent->flags |= 0x10000;
+                                } else {
+                                    ent->flags &= ~0x10000;
+                                    clearedCount++;
+                                }
+                                if ((mac->unk14A >> j) & 1) {
+                                    if ((((p[0x17] << 8) | p[0x16]) >> j) & 1) {
+                                        mac->unk14A &= ~(1 << j);
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    p += entSize;
+                }
+            }
+            enabled = mac->unkF0;
+            if (enabled != 0) {
+                if (clearedCount == mac->nAddrs - 1) {
+                    mac->unk15C = 0;
+                }
+            }
+        }
+        if (sc->gpCallback > 0) {
+            sceKernelNotifyCallback(sc->gpCallback, 2);
+        }
+        sync->unk70 = 1;
+    }
+    sceKernelSignalSema(sync->sema3C, 1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
