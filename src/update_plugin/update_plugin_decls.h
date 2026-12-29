@@ -718,9 +718,11 @@ extern const char D_000058D8[];
 extern const char D_0000598C[];
 extern const char D_000059EC[];
 extern M2C_UNK D_00005A84;
+extern const char D_00005AA4[];
 extern const char D_00005B18[];
 extern const char D_00005B78[];
 extern M2C_UNK D_00005BB0;
+extern const char D_00005BD0[];
 extern const char D_00005C14[];
 extern const char D_00005C18[];
 extern M2C_UNK D_00005C24;
@@ -964,7 +966,30 @@ void func_0000217C(void);
 s32 func_00002188(void);
 s32 func_00002204(s32, s32);
 void func_0000226C(void);
+void func_00000694(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000071C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000748(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00002288(void);
+s32 func_000022E8(void);
+s32 func_00002378(void);
+s32 func_00002404(void);
+s32 func_0000268C(void);
+s32 func_000026EC(void);
+s32 func_0000277C(void);
+s32 func_00002808(void);
+s32 sceIoChstat(const char *file, void *stat, s32 bits);
+s32 sceRtcGetCurrentClockLocalTime(void *time);
+#ifdef __cplusplus
+extern "C++" { namespace vsh { s32 GetMsInfo(u32 *, u32 *, u32 *, u32 *); } }
+#endif
+typedef struct UpdIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 unk10[0x20];
+    u8 st_mtime[0x10];
+    u8 unk40[0x20];
+} UpdIoStat;
 void func_0000228C(void);
 void func_000022C0(void);
 void func_00002360(paf::View *arg0);
