@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, mpeg_vsh]
+      - [0x65BC, c, mpeg_vsh_005900]
       - [0x6A54, c, mpeg_vsh_005C8C]
       - [0x6FA0, c, mpeg_vsh_007DE4]
       - [0x73AC, c, mpeg_vsh_008B10]

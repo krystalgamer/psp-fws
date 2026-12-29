@@ -3783,45 +3783,9 @@ s32 sceMpegNextAvcRpAu(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegNextAvcRpAu);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
-	int mode = (int)_p2;
-	MpegSys *sys = mp->sys;
-	int ret;
-
-	ret = func_00001FC8(mp);
-	if (ret != 0)
-		return ret;
-	func_000079D8(sys->sema);
-	if (func_00001310(stream->id, mp->sys, 1) == (void *)-1) {
-		func_00007A68(sys->sema);
-		return SCE_MPEG_ERROR_INVALID_VALUE;
-	}
-	if (stream->pair == (StreamEntry *)-1) {
-		func_00007A68(sys->sema);
-		return SCE_MPEG_ERROR_INVALID_VALUE;
-	}
-	switch (mode) {
-	case 0:
-		stream->unk30 &= ~2;
-		break;
-	case 2:
-		stream->unk30 |= 2;
-		break;
-	default:
-		ret = SCE_MPEG_ERROR_INVALID_VALUE;
-		break;
-	}
-	func_00007A68(sys->sema);
-	return ret;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_B27711A8);
+
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegChangeGetAvcAuMode);
 #endif
 
@@ -3834,36 +3798,6 @@ s32 sceMpegChangeGetAvcAuMode(s32 arg0, s32 arg1, s32 arg2) {
         var_v1 = func_00006030(arg0, arg1, arg2);
     }
     return var_v1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
-	int mode = (int)_p2;
-	MpegSys *sys = mp->sys;
-	int ret;
-
-	ret = func_00001FC8(mp);
-	if (ret != 0)
-		return ret;
-	func_000079D8(sys->sema);
-	if (func_00001310(stream->id, mp->sys, 1) == (void *)-1) {
-		func_00007A68(sys->sema);
-		return SCE_MPEG_ERROR_INVALID_VALUE;
-	}
-	switch (mode) {
-	case 0:
-		stream->unk30 &= ~1;
-		break;
-	case 1:
-		stream->unk30 |= 1;
-		break;
-	default:
-		ret = SCE_MPEG_ERROR_INVALID_VALUE;
-		break;
-	}
-	func_00007A68(sys->sema);
-	return ret;
 }
 #endif
 
@@ -4229,22 +4163,7 @@ s32 sceMpeg_988E9E12(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    temp_v0 = sceKernelCreateSema(arg2, 0U, arg0, arg1, NULL);
-    var_v1 = 0;
-    *arg3 = temp_v0;
-    if (temp_v0 < 0) {
-        var_v1 = 0x80000041;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
     s32 temp_v0;
 
@@ -4252,39 +4171,11 @@ s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
     *arg3 = temp_v0;
     return (temp_v0 >= 0) ? 0 : 0x80000041;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_00005D1C(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (sceKernelDeleteSema(arg0) != 0) {
-        var_v1 = 0x80000041;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
 s32 func_00005D1C(s32 arg0) {
     return (sceKernelDeleteSema(arg0) == 0) ? 0 : 0x80000041;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_000079D8(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (sceKernelWaitSema(arg0, 1, NULL) != 0) {
-        var_v1 = 0x80000041;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
 s32 func_000079D8(s32 arg0) {
     return (sceKernelWaitSema(arg0, 1, NULL) == 0) ? 0 : 0x80000041;
 }

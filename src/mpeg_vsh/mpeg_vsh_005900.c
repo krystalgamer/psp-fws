@@ -13,7 +13,7 @@
 #include "mpeg_vsh_tony.h"
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 typedef struct {
     u8 b[0x800];
 } SceMpegEsBuf2048;
@@ -79,7 +79,9 @@ s32 sceMpeg_B27711A8(SceMpeg *mp, MpegStream *stream, s32 arg2, s32 *out)
     func_00007A68(sys->sema);
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 {
 	int mode = (int)_p2;
@@ -112,7 +114,43 @@ s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 	func_00007A68(sys->sema);
 	return ret;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceMpegChangeGetAvcAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
+	int mode = (int)_p2;
+	MpegSys *sys = mp->sys;
+	int ret;
+
+	ret = func_00001FC8(mp);
+	if (ret != 0)
+		return ret;
+	func_000079D8(sys->sema);
+	if (func_00001310(stream->id, mp->sys, 1) == (void *)-1) {
+		func_00007A68(sys->sema);
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	}
+	if (stream->pair == (StreamEntry *)-1) {
+		func_00007A68(sys->sema);
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	}
+	switch (mode) {
+	case 0:
+		stream->unk30 &= ~2;
+		break;
+	case 2:
+		stream->unk30 |= 2;
+		break;
+	default:
+		ret = SCE_MPEG_ERROR_INVALID_VALUE;
+		break;
+	}
+	func_00007A68(sys->sema);
+	return ret;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 {
 	int mode = (int)_p2;
@@ -141,7 +179,39 @@ s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2)
 	func_00007A68(sys->sema);
 	return ret;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceMpegChangeGetAuMode(SceMpeg *mp, MpegStream *stream, s32 _p2){
+	int mode = (int)_p2;
+	MpegSys *sys = mp->sys;
+	int ret;
+
+	ret = func_00001FC8(mp);
+	if (ret != 0)
+		return ret;
+	func_000079D8(sys->sema);
+	if (func_00001310(stream->id, mp->sys, 1) == (void *)-1) {
+		func_00007A68(sys->sema);
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	}
+	switch (mode) {
+	case 0:
+		stream->unk30 &= ~1;
+		break;
+	case 1:
+		stream->unk30 |= 1;
+		break;
+	default:
+		ret = SCE_MPEG_ERROR_INVALID_VALUE;
+		break;
+	}
+	func_00007A68(sys->sema);
+	return ret;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
     s32 temp_v0;
     s32 var_v1;
@@ -154,7 +224,19 @@ s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00005CC4(s32 arg0, s32 arg1, void *arg2, s32 *arg3) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelCreateSema(arg2, 0U, arg0, arg1, NULL);
+    *arg3 = temp_v0;
+    return (temp_v0 >= 0) ? 0 : 0x80000041;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_00005D1C(s32 arg0) {
     s32 var_v1;
 
@@ -164,7 +246,15 @@ s32 func_00005D1C(s32 arg0) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 152
+s32 func_00005D1C(s32 arg0) {
+    return (sceKernelDeleteSema(arg0) == 0) ? 0 : 0x80000041;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_000079D8(s32 arg0) {
     s32 var_v1;
 
@@ -173,5 +263,11 @@ s32 func_000079D8(s32 arg0) {
         var_v1 = 0x80000041;
     }
     return var_v1;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_000079D8(s32 arg0) {
+    return (sceKernelWaitSema(arg0, 1, NULL) == 0) ? 0 : 0x80000041;
 }
 #endif

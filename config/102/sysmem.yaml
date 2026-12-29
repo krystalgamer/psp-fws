@@ -54,6 +54,14 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, sysmem]
+      - [0x4084, c, sysmem_100_lowheap]
+      - [0x40DC, c, sysmem_100_405C]
+      - [0x4228, c, sysmem_100_41A8]
+      - [0x43DC, c, sysmem_100_435C]
+      - [0x7430, c, sysmem_100_kdebug]
+      - [0x7E60, c, sysmem_100_7AE4]
+      - [0x8FB8, c, sysmem_100_memtest]
+      - [0x9468, c, sysmem_100_main]
       - { start: 0xAA50, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xAA54, type: rodata, name: lib_ent, linker_section: .lib.ent }
       - { start: 0xAAC4, type: rodata, name: lib_ent_btm, linker_section: .lib.ent.btm }
@@ -62,6 +70,10 @@ segments:
       - { start: 0xAAD0, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0xAB04, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - [0xAED0, .rodata, sysmem]
+      - [0xBD98, .rodata, sysmem_100_435C]
+      - [0xBE48, .rodata, sysmem_100_kdebug]
+      - [0xC0A4, .rodata, sysmem_100_memtest]
+      - [0xC1E0, .rodata, sysmem_100_main]
   - name: sysmem_seg1
     type: code
     start: 0xC590
