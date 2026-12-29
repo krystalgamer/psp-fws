@@ -4123,7 +4123,28 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
 INCLUDE_ASM("nonmatchings/lfatfs", UFatUmount);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00002DAC(SceIoIob *iob, const char *devname, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    s32 ret;
+
+#if FW_VERSION == 152
+    if (func_00009514(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatDevctl");
+        return 0x8001000D;
+    }
+#endif
+    ret = wait_sema(D_0000E094);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatDevctl", ret);
+        return 0x80010005;
+    }
+    func_00009150();
+    ret = func_000035AC(iob, devname, cmd, indata, inlen, outdata, outlen);
+    func_00009150();
+    signal_sema(D_0000E094);
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002DAC);
 #endif
 
@@ -5211,7 +5232,64 @@ s32 func_0000362C(SceIoIob *iob) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000362C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_00004458(SceIoIob *iob, const u8 *buf, s32 len) {
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 newClus = 0;
+    s32 written;
+    s32 r;
+
+    if (len <= 0) {
+        return 0;
+    }
+    if (node->dirent.attr & 1) {
+        return 0x80010001;
+    }
+    if (node->startCluster == 0) {
+        r = func_00005EC4(unit);
+        if (r < 0) {
+            return r;
+        }
+        node->startCluster = r;
+        newClus = r;
+        node->curCluster = r;
+    }
+    r = func_00006718(node, buf, len, 0);
+    if (r < 0) {
+        return r;
+    }
+    written = r;
+    if (node->size < node->pos) {
+        node->size = node->pos;
+    }
+    if (unit->flags & 0x10) {
+        r = func_00005DC0(unit);
+        if (r < 0) {
+            return r;
+        }
+        if (unit->fsInfoSector != 0) {
+            u32 tmp[2];
+            tmp[0] = unit->freeCount;
+            tmp[1] = unit->nextFree;
+            func_000031E8(unit, (unit->fsInfoSector << unit->sectorShift) + 0x1E8, tmp, 8);
+        }
+        r = func_00007274(node, newClus != 0 ? newClus : -1);
+        if (r < 0) {
+            return r;
+        }
+    } else {
+        if (newClus != 0) {
+            r = func_00007274(node, newClus);
+            if (r < 0) {
+                return r;
+            }
+        }
+        node->dirty = 1;
+    }
+    return written;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004458);
 #endif
 
