@@ -3069,7 +3069,7 @@ s32 func_00010DF4(void);
 void func_00010EDC(s32 result, struct VshJob *b, s32 c, s32 err);
 void func_00010F10(s32 *arg0, s32 arg1);
 void func_00011194(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000111F4(s32 b, s32 c);
 #else
 void func_000111F4(void);
