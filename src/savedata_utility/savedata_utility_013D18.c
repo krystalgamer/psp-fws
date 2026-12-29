@@ -165,19 +165,27 @@ void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000C824(SuStateObj *arg0) {
     s32 var_v0;
 
+#if FW_VERSION >= 103
+    var_v0 = ((SuUtilDlg103 *)arg0)->unk0C;
+    if (var_v0 != 0) {
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
+        ((SuUtilDlg103 *)arg0)->unk0C = 0;
+    }
+#else
     var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk0C = 0;
     }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C824);
 #endif
 
