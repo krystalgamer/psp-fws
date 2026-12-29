@@ -959,7 +959,16 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004744);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION == 102
+extern "C" {
+extern s32 D_00011DC4;
+}
+#define GP_DEL_CNT D_00011DC4
+#else
+#define GP_DEL_CNT D_00011694
+#endif
+
 void func_00004970(paf::PhWidget *w)
 {
     if (func_00002B38() == 0) {
@@ -968,16 +977,25 @@ void func_00004970(paf::PhWidget *w)
         VListItem *item;
 
         w->KillTimerCB(1);
+#if FW_VERSION == 100
         vsh::BusyIcon_Inc();
         InputDevice_PspPad_Unlock();
+#else
+        InputDevice_PspPad_Lock();
+        vsh::BusyIcon_Inc();
+#endif
         item = D_000115B0.Find(D_000115B0.unk0C);
         req = new GameDelReq;
         req->scene = scene;
         req->item = item;
         D_00011698 = Job_Start(0, func_0000465C, req, -1, -1, func_000044E4);
-        D_00011694++;
+        GP_DEL_CNT++;
+#if FW_VERSION >= 102
+        InputDevice_PspPad_Unlock();
+#endif
     }
 }
+#undef GP_DEL_CNT
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
 #endif
@@ -1660,14 +1678,42 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005978);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" {
+extern s32 D_00011DA0;
+}
+#elif FW_VERSION >= 150
+extern "C" {
+void func_00005C68(paf::PhWidget *w);
+}
+#endif
+
 void func_000059D4(s32 mode)
 {
     paf::View *v;
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    func_000074B4(1);
+#else
     func_00006BA0(true);
+#endif
     if (mode == 0) {
+#if FW_VERSION == 100
         func_0000577C(D_00011580->PageRoot(D_00011D08));
+#else
+        paf::PhWidget *root = (paf::PhWidget *) D_0001157C.view->PageRoot(D_00011D08);
+        root->SetCallBack(0x80004, 0, 0);
+#if FW_VERSION < 150
+        D_00011DA0 = 1;
+        D_0001157C.callbacks->unk18(10);
+        func_0000577C(root);
+#else
+        D_00012A80 = 1;
+        ((void (*)(s32)) ((void **) D_0001157C.callbacks)[7])(10);
+        func_00005C68(root);
+#endif
+#endif
     } else if (mode == 1) {
         v = (paf::View *) D_00011580;
         v->PageClose(D_00011D08);
@@ -1678,9 +1724,7 @@ void func_000059D4(s32 mode)
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000059D4);
 #endif
 
@@ -2584,29 +2628,62 @@ void func_00006F48(void)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F48);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION == 152
+extern "C" {
+extern char D_000129D8[];
+extern s32 D_00012A48;
+extern s32 D_00012A60;
+extern s32 D_00012A64;
+}
+#define GP_BOOT_PATH D_000129D8
+#define GP_BOOT_ARG0 D_00012A48
+#define GP_BOOT_ARG2 D_00012A60
+#define GP_BOOT_ARG3 D_00012A64
+#elif FW_VERSION >= 150
+extern "C" {
+extern char D_000129D8[];
+extern s32 D_00012A68;
+}
+#define GP_BOOT_PATH D_000129D8
+#define GP_BOOT_ARG0 D_00012A68
+#define GP_BOOT_ARG2 D_00011660
+#define GP_BOOT_ARG3 D_00011664_v100
+#else
+#define GP_BOOT_PATH D_000115D8
+#define GP_BOOT_ARG0 D_00011668
+#define GP_BOOT_ARG2 D_00011660
+#define GP_BOOT_ARG3 D_00011664_v100
+#endif
+
 void func_00005F40(s32 ev)
 {
     D_000116B0 = ev;
+#if FW_VERSION == 100
     if (ev == 1) {
+#else
+    if (ev == 2) {
+#endif
         if (D_000116C4 == 0) {
             vsh_FDEE4109();
         } else if (D_000116C4 == 1) {
             vsh_80FB409B();
         } else if (D_000116C4 == 2) {
-            vsh_F1A72B42(D_000115D8);
+            vsh_F1A72B42(GP_BOOT_PATH);
         } else if (D_000116C4 == 3) {
-            vsh_B55C095C(D_000115D8);
+            vsh_B55C095C(GP_BOOT_PATH);
         } else if (D_000116C4 == 5) {
-            vsh_A3C7DF11(D_00011668, D_0001166C, D_00011660, D_00011664_v100);
+            vsh_A3C7DF11(GP_BOOT_ARG0, D_0001166C, GP_BOOT_ARG2, GP_BOOT_ARG3);
         } else if (D_000116C4 == 4) {
-            vsh_7DA81064(D_00011668, D_0001166C);
+            vsh_7DA81064(GP_BOOT_ARG0, D_0001166C);
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#undef GP_BOOT_PATH
+#undef GP_BOOT_ARG0
+#undef GP_BOOT_ARG2
+#undef GP_BOOT_ARG3
+#elif FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F40);
 #endif
 
