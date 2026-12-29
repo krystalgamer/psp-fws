@@ -2481,7 +2481,13 @@ INCLUDE_ASM("nonmatchings/registry", func_000031D4);
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003228);
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/registry", regCatRelease);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003260);
 #endif
 
