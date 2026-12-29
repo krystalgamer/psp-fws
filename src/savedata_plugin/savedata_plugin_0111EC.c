@@ -222,7 +222,10 @@ extern "C" s32 func_00011AD4(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00012210(void *, s32, s32);
+#endif
 extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     func_0001130C(&obj->f04, D_00021330);
     obj->f38 = 0;
@@ -230,12 +233,24 @@ extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     obj->f2C = 0;
     obj->f1C = new Class_00022738(8);
     if (obj->f1C == 0) return 0;
+#if FW_VERSION >= 150
+    func_00012210(obj->f1C, arg1, 0);
+#else
     func_00013428(obj->f1C, arg1, 0);
+#endif
     obj->f18 = new Class_00022550((s32)obj);
     if (obj->f18 == 0) return 0;
     obj->f30 = new Class_000226B8();
     if (obj->f30 == 0) return 0;
+#if FW_VERSION >= 150
+    {
+        void *p = ::operator new(0x1C);
+        new (p) Class_000224F8();
+        obj->f28 = p;
+    }
+#else
     obj->f28 = new Class_000224F8();
+#endif
     if (obj->f28 == 0) return 0;
     sce_paf_private_memset(obj->cb, 0, 0x10);
     obj->cb[0] = (void *)func_0000C844;
@@ -246,16 +261,16 @@ extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     if (func_00011AD4(5, 0x800) < 0) return 0;
     if (obj->v3() == 0) return 0;
     u8 *p = ((C11840_1C *)obj->f1C)->v9();
+#if FW_VERSION >= 103
+    obj->f4C = *(void **)(p + 0x1B8);
+#else
     obj->f4C = *(void **)(p + 0x1B4);
+#endif
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     obj->f50 = (u8)level;
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00011840);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
