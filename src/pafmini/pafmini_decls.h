@@ -5035,6 +5035,7 @@ public:
     void BlinkEnd(float);
     void BlinkStart(float);
     void FocusGlobal(float);
+    void UpdateLabelColor();
     void ReleaseLabel(int, int);
     void IconMove(int, vec4 const&, float, float, bool);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
@@ -5046,15 +5047,17 @@ public:
     s32 unk344;
     s32 unk348;
     float unk34C;
+    float unk350;                               /* 0x350 */
+    paf::PhWidget *itemContainer;               /* 0x354 */
+    s32 deletingIdx;                            /* 0x358 */
 #if FW_VERSION >= 150
-    u8 unk350_150[0xC];
-    s32 keyMask35C;
+    s32 keyMask35C;                             /* 0x35C (1.50+) */
 #endif
-    float unk350;                               /* 0x350 (1.00) */
-    paf::PhWidget *itemContainer;               /* 0x354 (1.00) */
-    s32 deletingIdx;                            /* 0x358 (1.00) */
-    s32 unk35C;                                 /* 0x35C (1.00) */
-    vec4 unk360;                                /* 0x360 (1.00) */
+    s32 unk35C;                                 /* 0x35C (1.00) / 0x360 (1.50+) */
+#if FW_VERSION >= 150
+    u8 unk364_150[0xC];                         /* 0x364 (1.50+) */
+#endif
+    vec4 unk360;                                /* 0x360 (1.00) / 0x370 (1.50+) */
     vec4 unk370;                                /* 0x370 (1.00) */
     void *tex380[4];                            /* 0x380 (1.00) */
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -5105,6 +5108,7 @@ public:
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
+    void AnimIconMove(int, vec4 const&, float, float);
     void IconSize(int, vec4 const&, float, float);
     s32 GetExtendedItemPtr(int);
     void SetTextAlpha(int, float, float, float);
@@ -7624,7 +7628,9 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
 #if FW_VERSION == 100
 void *func_000481B0(s32, void *);
 #else
+#ifndef PAFMINI_OWN_func_000481B0
 M2C_UNK func_000481B0(s32);
+#endif
 #endif
 void func_000484E0(s32 arg0);
 void func_00048500(void);
@@ -7657,6 +7663,7 @@ s32 func_0004A290(s32, s32, s32);
 s32 func_0004A54C(s32);
 #endif
 #else
+#if !defined(PAFMINI_00049D40_OWN)
 M2C_UNK func_00049D40(s32);
 M2C_UNK func_00049DA4(s32);
 M2C_UNK func_00049E08(s32);
@@ -7670,6 +7677,7 @@ M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
 M2C_UNK func_0004A290(s32);
 s32 func_0004A54C(s32);
+#endif
 #endif
 s32 func_0004A5A4(s32, ...);
 s32 func_0004A65C(s32, s32, s32, s32);
@@ -8462,7 +8470,7 @@ void func_00074754(paf::PhIPAddr *);
 void func_00074754(void *);
 #endif
 s32 func_000747C0(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00074830(struct PafTextAppear *arg0);
 #else
 void func_00074830(struct Unk_func_00074830_0 *arg0);
@@ -8530,7 +8538,7 @@ s32 func_00074F4C(s32 arg0);
 float func_00074F54(s32 arg0);
 void func_00074F60(s32 *arg0, s32 arg1);
 void func_00074F80(s32 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #ifdef __cplusplus
 void func_00074FA0(paf::MiconPointee **p);
 void func_00074FC8(paf::MiconPointee **p);
