@@ -753,7 +753,11 @@ s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
             if (n != 0x20) {
                 return 0x80010005;
             }
+#if FW_VERSION < 150
             if ((u32)node->pos < 0x40) {
+#else
+            if (node->pos < 0x40) {
+#endif
                 u32 clus;
                 u32 rootSize;
                 u8 *p;
@@ -764,7 +768,11 @@ s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir){
                 p = buf + 0x1C;
                 if (clus != 0) {
                     s32 cnt = 0;
+#if FW_VERSION < 150
                     while ((clus | ~unit->fatMask) < 0xFFFFFFF6U) {
+#else
+                    while ((s32)(clus | ~unit->fatMask) < -10) {
+#endif
                         clus = func_00007350(unit, clus);
                         cnt++;
                     }
@@ -1817,7 +1825,11 @@ s32 func_00009C58(UFatNode *node, s32 isDir) {
     node->curCluster = node->startCluster;
     while (unit->clusterSize <= node->clusterOff) {
         next = func_00007350(unit, node->curCluster);
+#if FW_VERSION < 150
         if ((next | ~unit->fatMask) >= 0xFFFFFFF6) {
+#else
+        if ((s32)(next | ~unit->fatMask) >= -10) {
+#endif
             return 0x80010005;
         }
         node->curCluster = next;
@@ -2976,7 +2988,11 @@ s32 func_0000C678(UFatNode *node, const u8 *buf, s32 len, s32 isDir) {
             if (n != 0x20) {
                 return 0x80010005;
             }
+#if FW_VERSION < 150
             if ((u32)node->pos < 0x40) {
+#else
+            if (node->pos < 0x40) {
+#endif
                 return 0x80010005;
             }
             ret = func_0000BDB0(unit, 0, node->pos, (void *)buf, 0x20);
