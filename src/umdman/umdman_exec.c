@@ -669,7 +669,7 @@ void func_000076D4(void) {
 INCLUDE_ASM("nonmatchings/umdman_exec", func_000076F8);
 
 s32 func_00007894(void) {
-    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_00018940, NULL), 0);
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_0000EC80, NULL), 0);
 }
 
 s32 func_000076B4(void) {
