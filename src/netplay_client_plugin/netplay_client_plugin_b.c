@@ -629,8 +629,78 @@ extern const char D_00006798_v152[];
 }
 
 #if FW_VERSION == 152
-extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000AFC);
+extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 ubuf[0x80];
+    s32 count = 0;
+    const char *name;
+    const char *title;
+    s32 level;
+    NcpServerEntry *entry;
+    s32 r;
+
+    if (D_00006F40 == 0) {
+        return;
+    }
+    vsh::BusyIcon_Dec();
+    D_00006F40 = 3;
+    w->KillTimerCB(3);
+    if (D_00006F40 == 4) {
+        r = D_0000E910;
+        goto err;
+    }
+    r = func_00003C60();
+    if (r != 0) {
+        goto err;
+    }
+    r = func_00003CC0(&count);
+    if (r != 0) {
+        goto err;
+    }
+    if (count > 0) {
+        for (s32 i = 0; i < count; i++) {
+            level = 0;
+            r = func_00003D9C(i, &name, &title, &level, &entry);
+            if (r == 0) {
+                if (sce_paf_private_strlen((s32) name) == 0) {
+                    NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006798_v152, -1));
+                    func_00003F24(&D_00006CEC, s.str);
+                } else {
+                    func_00004C84(name, sce_paf_private_strlen((s32) name), ubuf, 0x100);
+                    NcpWStrLocal s(ubuf);
+                    func_00003F24(&D_00006CEC, s.str);
+                }
+                if (D_00006FFC == 0 || level == 0 || D_00006FFC >= level) {
+                    D_00006FBC[D_00006F38] = 1;
+                    if (sce_paf_private_strlen((s32) title) == 0) {
+                        const char *k = D_00006798_v152;
+                        NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) k, -1));
+                        func_00003F24(&D_00006CFC, s.str);
+                    } else {
+                        func_00004C84(title, sce_paf_private_strlen((s32) title), ubuf, 0x100);
+                        NcpWStrLocal s(ubuf);
+                        func_00003F24(&D_00006CFC, s.str);
+                    }
+                } else {
+                    const char *k = D_0000E214;
+                    D_00006FBC[D_00006F38] = 0;
+                    NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) k, -1));
+                    func_00003F24(&D_00006CFC, s.str);
+                }
+                D_00006F7C[D_00006F38++] = (s32) entry;
+            }
+        }
+        if (D_00006F38 > 0) {
+            func_0000052C(D_0000643C, D_00006454);
+        } else {
+            func_0000052C(D_0000643C, D_00006784_v152);
+        }
+    } else {
+        func_0000052C(D_0000643C, D_00006784_v152);
+    }
+    return;
+err:
+    func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, (paf::PhWidget *) arg);
+}
 #else
 extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 ubuf[0x80];
