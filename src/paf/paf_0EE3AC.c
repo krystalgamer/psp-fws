@@ -9,12 +9,12 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Class_0019AE48::~Class_0019AE48() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);

@@ -1922,12 +1922,16 @@ s32 func_0012448C(void **arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_001244B4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *temp_a0;
 
     temp_a0 = *arg0;
+#if FW_VERSION >= 150
+    (*(void (**)(void *, s32, s32, s32, s32))((u8 *)temp_a0 + 0xDA4))(temp_a0, arg1, arg2, arg4, arg5);
+#else
     ((struct PafJpegDecObj *) temp_a0)->fnD9C(temp_a0, arg1, arg2, arg4, arg5);
+#endif
     return 0;
 }
 #else
