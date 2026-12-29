@@ -29,7 +29,69 @@ extern "C" void func_00006F7C(s32 a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_006F7C", func_00007004);
+extern "C" {
+#if FW_VERSION == 152
+extern s32 D_00012A48;
+#define GP_PBP_SZ_7004 D_00012A48
+#else
+extern s32 D_00012A68;
+#define GP_PBP_SZ_7004 D_00012A68
+#endif
+void func_000071AC(s32 arg0);
+}
+struct PbpHdr7004 {
+    char magic[4];
+    s32 ver;
+    u32 offsets[8];
+};
+
+extern "C" void func_00007004(paf::PhWidget *w) {
+    paf::PhScene *scene = (w != 0 && w->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w : 0;
+    PbpHdr7004 hdr;
+    sce_paf_private_memcpy(&hdr, (void *) D_00012A5C, 0x28);
+    s32 err;
+    if (hdr.magic[0] != 0) {
+        goto bad;
+    }
+    if (hdr.magic[1] != 'P') {
+        goto bad;
+    }
+    if (hdr.magic[2] != 'B') {
+        goto bad;
+    }
+    if (hdr.magic[3] != 'P') {
+        goto bad;
+    }
+    GP_PBP_SZ_7004 = hdr.offsets[7] - hdr.offsets[6];
+    D_0001166C = D_00012A5C + hdr.offsets[6];
+    switch (((s32 (*)(const void *, const char *)) vsh_EF3DAF7D)((const void *) (D_00012A5C + hdr.offsets[0]), "WG")) {
+    case 2:
+    bad:
+        err = 0x80108502;
+        break;
+    case 3:
+        err = 0x80108509;
+        break;
+    case 4:
+    case 5:
+        err = 0x80108507;
+        break;
+    case 6:
+        err = 0x80108508;
+        break;
+    case 0:
+    case 1:
+    default:
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
+        }
+        func_000071AC(5);
+        return;
+    }
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    func_00006790(scene, err, (void (*)(void)) func_00006F7C, 0, 0);
+}
 
 extern "C" void func_000071AC(s32 arg0) {
     sceKernelPowerLock(0);
