@@ -2766,8 +2766,7 @@ s32 func_00002C50(SceSize args, void *argp) {
 INCLUDE_ASM("nonmatchings/wlan", func_00002C50);
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002DC4(SceWlanSoftc *sc) {
     SceWlanMbuf *m;
     SceWlanQEnt *ent;
@@ -2829,10 +2828,13 @@ void func_00002DC4(SceWlanSoftc *sc) {
         sc->flags &= ~0x100;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00002DC4);
 #endif
 
+#if FW_VERSION < 282
 void func_00002F60(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
     u32 *opt;
     SceWlanMbuf *m;

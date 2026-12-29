@@ -1404,7 +1404,7 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00010DCC);
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E278);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 func_0000DF68(SceWlanMac *mac, WlanDF68Src *src) {
     WlanDF68Dst *dst = (WlanDF68Dst *)mac->sync;
 
@@ -1418,10 +1418,6 @@ s32 func_0000DF68(SceWlanMac *mac, WlanDF68Src *src) {
     dst->unk18 = src->unk1A;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000DF68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -2035,7 +2031,7 @@ s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000152B4(SceWlanMac *mac, u32 flag)
 {
     u32 *priv = (u32 *)mac->sync;
@@ -2054,10 +2050,6 @@ s32 func_000152B4(SceWlanMac *mac, u32 flag)
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000152B4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
