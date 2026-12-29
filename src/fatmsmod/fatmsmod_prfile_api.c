@@ -492,7 +492,7 @@ s32 func_0000CC88(void) {
 /* Formats a drive: the driver formats the medium, then the FATs, the root directory and FSInfo are written. */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000CC94(s8 drive, s32 arg) {
     s8 no;
     s32 freeCl;
@@ -628,7 +628,13 @@ s32 func_0000CC94(s8 drive, s32 arg) {
         }
         D_00019E18[d] = v | 0x80000000;
     }
+#if FW_VERSION == 100
     D_00027CC4[d] = 2;
+#elif FW_VERSION == 102
+    D_00027DC4[d] = 2;
+#else
+    D_00027E44[d] = 2;
+#endif
     if (D_0002790C.unk1E & 1) {
         D_000276E4->cwdSector = 0;
     } else if (!(D_000276E4->flags & 0x1000)) {
@@ -691,7 +697,7 @@ s32 func_0000CC94(s8 drive, s32 arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000CC94);
 #endif
 
@@ -1297,12 +1303,16 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DAC);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EC18);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000F2CC(const char *path, PfDate *cdate, PfTime *ctime, PfDate *mdate, PfTime *mtime) {
     s16 mask = 0;
 
     if (cdate != NULL) {
+#if FW_VERSION >= 150
+        if ((u32)(cdate->year - 1980) >= 128 || (u32)(cdate->month - 1) >= 12 || (u32)(cdate->day - 1) >= 31) {
+#else
         if ((u32)(cdate->year - 1980) >= 100 || (u32)(cdate->month - 1) >= 12 || (u32)(cdate->day - 1) >= 31) {
+#endif
             D_00019E08 = 0x16;
             return -1;
         }
@@ -1316,7 +1326,11 @@ s32 func_0000F2CC(const char *path, PfDate *cdate, PfTime *ctime, PfDate *mdate,
         mask |= 2;
     }
     if (mdate != NULL) {
+#if FW_VERSION >= 150
+        if ((u32)(mdate->year - 1980) >= 128 || (u32)(mdate->month - 1) >= 12 || (u32)(mdate->day - 1) >= 31) {
+#else
         if ((u32)(mdate->year - 1980) >= 100 || (u32)(mdate->month - 1) >= 12 || (u32)(mdate->day - 1) >= 31) {
+#endif
             D_00019E08 = 0x16;
             return -1;
         }
@@ -1336,7 +1350,11 @@ s32 func_0000F2CC(const char *path, PfDate *cdate, PfTime *ctime, PfDate *mdate,
     if (func_0000BE6C(path) == -1) {
         return -1;
     }
+#if FW_VERSION >= 103
+    if (D_00027934.de.attr & 0x9) {
+#else
     if (D_00027934.de.attr & 0x19) {
+#endif
         D_00019E08 = 0xD;
         func_0000B650();
         return -1;
@@ -1365,7 +1383,7 @@ s32 func_0000F2CC(const char *path, PfDate *cdate, PfTime *ctime, PfDate *mdate,
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F2CC);
 #endif
 
@@ -1458,7 +1476,7 @@ void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F58C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 200
 void func_0001A620(u8 lo, u8 hi, u8 *out1, u8 *out2) {
     u16 ucs;
     s32 i;
@@ -1484,7 +1502,11 @@ void func_0001A620(u8 lo, u8 hi, u8 *out1, u8 *out2) {
         return;
     }
     found = 0;
+#if FW_VERSION >= 103
+    for (i = 0; i < 0x5C; i++) {
+#else
     for (i = 0; i < 0x54; i++) {
+#endif
         if (i >= 8 && i < 15 && i != 12) {
             continue;
         }
@@ -1529,7 +1551,7 @@ void func_0001A620(u8 lo, u8 hi, u8 *out1, u8 *out2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001A620);
 #endif
 
@@ -3450,7 +3472,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_0001AEEC);
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_0001AFEC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
     func_0000A128();
     if (st->drive != (s8)D_000193F8) {
@@ -3566,7 +3588,7 @@ s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00013EE0);
 #endif
 

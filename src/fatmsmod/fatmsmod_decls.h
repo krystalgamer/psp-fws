@@ -228,11 +228,15 @@ typedef struct {
     s8 drive; /* 0x0 */
     u8 pad1[0x10F];
     s32 unk110; /* 0x110 */
+#if FW_VERSION >= 150
+    u8 pad114[0x31A];
+#else
     u8 pad114[0x11A];
-    s8 index; /* 0x22E */
-    char path[0x105]; /* 0x22F */
-    s32 unk334; /* 0x334 */
-    s32 unk338; /* 0x338 */
+#endif
+    s8 index; /* 0x22E (1.50+: 0x42E) */
+    char path[0x105]; /* 0x22F (1.50+: 0x42F) */
+    s32 unk334; /* 0x334 (1.50+: 0x534) */
+    s32 unk338; /* 0x338 (1.50+: 0x538) */
 } PfFindRec;
 
 /* Volume geometry from the boot sector (D_0002790C is the current one; 0x28 bytes). */
