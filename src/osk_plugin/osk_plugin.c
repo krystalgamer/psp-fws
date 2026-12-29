@@ -81,7 +81,14 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" {
+extern float D_000160D4;
+extern float D_000160D8;
+extern float D_000160DC;
+}
+#endif
 void func_0000015C(paf::View *view) {
     D_0000F140 = view;
     paf::View *parent = (paf::View *) paf::View::Find(D_00011720);
@@ -89,18 +96,29 @@ void func_0000015C(paf::View *view) {
         OskParentIf *itf = (OskParentIf *) parent->GetInterface(1);
         if (itf != 0) {
             itf->SetView(D_0000F140);
+#if FW_VERSION >= 150
+            itf->GetTextColor(&D_000160D4, &D_000160D8, &D_000160DC, 0);
+#else
             itf->GetTextColor(&D_0000F294, &D_0000F298, &D_0000F29C, 0);
+#endif
         }
     }
     D_0000F140->SetEventHandler(D_0000E2E8);
     view->SetInterface(1, D_0000D378);
+#if FW_VERSION >= 150
+    D_00015FA8 = 1;
+#else
     D_0000F170 = 1;
+#endif
     view->unk90 = 0;
     view->unk94 = 0;
     if (parent != 0) {
         view->sound98 = parent->GetSound(D_00011730);
         view->sound9C = parent->GetSound(D_00011730);
     }
+#if FW_VERSION >= 102
+    D_000160F0 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000015C);
@@ -3788,16 +3806,21 @@ void func_000035EC(OskWidget *w) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003AFC(paf::PhWidget *w)
 {
+#if FW_VERSION >= 102
+    if (D_000160F0 != 0) {
+        return;
+    }
+#endif
     func_000035EC(w);
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
     w->SetAnim(0x1000002, 400.0f, 0.0f, 0x403, vec4(1.0f, 1.0f, 1.0f, 1.0f));
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003AFC);
 #endif
 
@@ -4280,11 +4303,14 @@ void func_00004998(void) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005B20);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004A18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102
+extern "C" void func_00005248(void);
+#endif
 void func_00004A18(void) {
     OskRepeat *temp_s0_2;
 
@@ -4303,12 +4329,20 @@ void func_00004A18(void) {
         delete temp_s0_2;
         D_0000F148 = 0;
     }
+#if FW_VERSION == 100
     func_00004998();
     if (D_0000F164 != 0) {
 
     } else {
         func_000003E4();
     }
+#else
+    if (D_00015F80 != 0) {
+        delete D_00015F80;
+        D_00015F80 = 0;
+    }
+    func_00005248();
+#endif
     D_0000F168 = 0;
 }
 #endif

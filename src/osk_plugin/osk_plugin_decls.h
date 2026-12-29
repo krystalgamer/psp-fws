@@ -911,7 +911,11 @@ extern const u16 D_0001223C[];
 extern const u16 D_00012390[];
 extern OskInputBox *D_00015F80;
 extern s32 D_00015F9C;
+#ifdef __cplusplus
+extern bool D_00015FA8;
+#else
 extern s8 D_00015FA8;
+#endif
 extern s8 D_000160E0;
 extern s32 D_000160EC;
 extern s32 D_000160F0;
