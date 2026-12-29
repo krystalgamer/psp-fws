@@ -2708,10 +2708,12 @@ s32 func_00001F98() { /* no prototype: 1.50 func_00003908 passes arguments */
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 mode) {
+#if FW_VERSION == 100
     SceUID heap;
     void *findBuf;
+#endif
     s32 ret;
     s8 *drvName;
     s32 i;
@@ -2722,9 +2724,15 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
         return 0x80010013;
     }
 
+#if FW_VERSION == 100
     findBuf = get_heap(&heap, 0x344);
     ret = stub_pf_find("A:*", 0x80, findBuf);
     free_heap(heap, findBuf);
+#elif FW_VERSION < 150
+    ret = func_00002C18("A:/");
+#else
+    ret = func_00002B98("A:/", &D_0001B100);
+#endif
     if (ret < 0) {
         s32 err = stub_pf_errnum();
         Kprintf("prfile_mod.c:%s:NOT FAT Format, er:%d(0x%x)\n", "df_mount", err, err);
@@ -2775,9 +2783,7 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
     func_00003A34(0, 0x1020);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
 #endif
 
@@ -3361,9 +3367,15 @@ s32 func_000034F8(s32 arg0, s32 arg1) {
     return func_00001F98(arg0, arg1, buf);
 }
 
+#if FW_VERSION < 200
+void func_00003514(SceIoIob *iob, const char *fsName, const char *devName, s32 mode) {
+    func_00001FA4(iob, fsName, devName, mode);
+}
+#else
 void func_00003514(s32 arg0) {
     func_00001FA4(arg0);
 }
+#endif
 
 void func_00003530(s32 arg0) {
     func_00002778(arg0);
@@ -3507,9 +3519,15 @@ s32 func_00003908(s32 arg0, s32 arg1) {
     return func_00001F98(arg0, arg1, buf);
 }
 
+#if FW_VERSION < 200
+void func_00003924(SceIoIob *iob, const char *fsName, const char *devName, s32 mode) {
+    func_00001FA4(iob, fsName, devName, mode);
+}
+#else
 void func_00003924(s32 arg0) {
     func_00001FA4(arg0);
 }
+#endif
 
 void func_00003940(s32 arg0) {
     func_00002778((SceIoIob *)arg0);

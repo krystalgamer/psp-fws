@@ -771,7 +771,7 @@ s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
-#if FW_VERSION < 150
+#if FW_VERSION < 200
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);
 #else
 s32 func_00001FA4(s32);
