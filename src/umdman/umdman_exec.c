@@ -118,7 +118,7 @@ INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F4);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_0000551C);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_0000567C);
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005358);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F0);
 

@@ -318,3 +318,4 @@ func_0000B330 = 0x0000ADA8; // type:func rom:0xAE28
 func_0000FB38 = 0x0000EA74; // type:func rom:0xEAF4
 func_0000A364_v150 = 0x0000A364; // type:func rom:0xA3E4
 // shared names (tools/add_version.py) end
+func_00005358 = 0x0000567C; // type:func

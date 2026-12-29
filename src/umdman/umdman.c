@@ -6668,7 +6668,7 @@ s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(3, drive);
+    ret = func_00005358(3, drive);
     if (ret != 0)
         goto end;
     {
@@ -6705,7 +6705,7 @@ s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(27, drive);
+    ret = func_00005358(27, drive);
     if (ret != 0)
         goto end;
     {
@@ -6737,7 +6737,7 @@ s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(18, drive);
+    ret = func_00005358(18, drive);
     if (ret != 0)
         goto end;
     {
@@ -6826,7 +6826,7 @@ s32 sceUmdExecAllocateFromReadCmd(SceUmdDrive *drive, void *param) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(0xF0, drive);
+    ret = func_00005358(0xF0, drive);
     if (ret != 0)
         goto end;
     {
@@ -6870,7 +6870,7 @@ s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf) 
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(cmd, drive);
+    ret = func_00005358(cmd, drive);
     if (ret != 0)
         goto end;
     {
@@ -6907,7 +6907,7 @@ s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf)
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(90, drive);
+    ret = func_00005358(90, drive);
     if (ret != 0)
         goto end;
     {
@@ -6944,7 +6944,7 @@ s32 sceUmdExecModSelectCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(85, drive);
+    ret = func_00005358(85, drive);
     if (ret != 0)
         goto end;
     {
@@ -6981,7 +6981,7 @@ s32 sceUmdExecGetEventStatusCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(74, drive);
+    ret = func_00005358(74, drive);
     if (ret != 0)
         goto end;
     {
@@ -7016,7 +7016,7 @@ s32 sceUmdExecMechaStatCmd(SceUmdDrive *drive, u32 size, void *buf) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(189, drive);
+    ret = func_00005358(189, drive);
     if (ret != 0)
         goto end;
     {
@@ -7054,7 +7054,7 @@ s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(0x1E, drive);
+    ret = func_00005358(0x1E, drive);
     if (ret != 0)
         goto end;
     {
@@ -7088,7 +7088,7 @@ s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(52, drive);
+    ret = func_00005358(52, drive);
     if (ret != 0)
         goto end;
     {
@@ -7126,7 +7126,7 @@ s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(242, drive);
+    ret = func_00005358(242, drive);
     if (ret != 0)
         goto end;
     {
@@ -7169,7 +7169,7 @@ s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *drive, s32 size, void *buf) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(244, drive);
+    ret = func_00005358(244, drive);
     if (ret != 0)
         goto end;
     {
@@ -7209,7 +7209,7 @@ s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(0xF7, drive);
+    ret = func_00005358(0xF7, drive);
     if (ret != 0)
         goto end;
     {
@@ -7245,7 +7245,7 @@ s32 sceUmdExecSetAccessLimitCmd(SceUmdDrive *drive, u8 *param) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(246, drive);
+    ret = func_00005358(246, drive);
     if (ret != 0)
         goto end;
     {
@@ -7281,7 +7281,7 @@ s32 sceUmdExecSetAreaLimitCmd(SceUmdDrive *drive, void *param) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(248, drive);
+    ret = func_00005358(248, drive);
     if (ret != 0)
         goto end;
     {
@@ -7317,7 +7317,7 @@ s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *drive, void *param) {
         goto end;
     if (drive->ataDrive->unk8 != 0xB0)
         goto end;
-    ret = func_0000567C(243, drive);
+    ret = func_00005358(243, drive);
     if (ret != 0)
         goto end;
     {
@@ -7351,7 +7351,7 @@ s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk) {
     ret = func_00004EFC(drive->ataDrive->driveId, stat);
     if (ret != 0)
         goto end;
-    ret = func_0000567C(0x2B, drive);
+    ret = func_00005358(0x2B, drive);
     if (ret != 0)
         goto end;
     {
@@ -7581,7 +7581,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_000053F4);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000551C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000567C);
+INCLUDE_ASM("nonmatchings/umdman", func_00005358);
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
