@@ -10364,7 +10364,7 @@ static __inline__ s32 SegmentIsInvalidLbn(LFlashSegment *seg, u32 lbn) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
     u8 extra[0x10];
     u8 extra2[0x10];
@@ -10437,7 +10437,7 @@ s32 SegmentCreateLpt(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
+#if (FW_VERSION >= 151 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentCreateLpt);
 #endif
 
