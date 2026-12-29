@@ -323,7 +323,7 @@ namespace vsh {
 /* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
 struct OskSub {
     u8 enabled;                             /* +0x000 */
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
     s32 unk004_150;
 #endif
     s32 unk004;                             /* +0x004 */
@@ -336,7 +336,7 @@ struct OskSub {
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
     void UpdateCandidates();
 };
-#if FW_VERSION < 150
+#if FW_VERSION < 102
 typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 #else
 typedef char chk_OskSub[(sizeof(OskSub) == 0x1420) ? 1 : -1];
@@ -358,7 +358,7 @@ struct OskEdit {
     char buf00C[0x400];                     /* +0x00C */
     s32 unk40C;                             /* +0x40C */
     paf::PhText *text410;                   /* +0x410 */
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
     s32 unk414_150;
 #endif
     paf::View *view;                        /* +0x414 */
@@ -388,7 +388,7 @@ struct OskEdit {
     s32 unk468;                             /* +0x468 */
     s32 unk46C;                             /* +0x46C */
     s32 unk470;                             /* +0x470 */
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
     s32 unk474_150;
 #endif
     s32 unk474;                             /* +0x474 */
