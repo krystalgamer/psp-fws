@@ -2046,7 +2046,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C410);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000BBB0);
+extern "C" s32 D_00015C78;
+
+extern "C" void func_0000BBB0(paf::PhWidget *w, paf::PhEvent *e) {
+    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_00011980);
+        D_00015C78 = 1 - D_00015C78;
+        if (D_00015C78 != 0) {
+            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->PauseTimerAll();
+        } else {
+            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->StartTimerAll();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B870);
 
