@@ -1019,7 +1019,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00000F1C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/wlan", D_00013A14);
+INCLUDE_RODATA("nonmatchings/wlan", D_00018CC8);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
