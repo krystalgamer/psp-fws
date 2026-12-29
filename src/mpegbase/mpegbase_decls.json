@@ -36,7 +36,8 @@
  "types": {
   "SceMpegBaseAvcBuf": "typedef struct {\n    u32 u0, u4, u8, uC;\n    u8 *y0, *y1, *y2, *y3;\n    u8 *c0, *c1, *c2, *c3;\n} SceMpegBaseAvcBuf;",
   "SceMpegBaseAvcOff": "typedef struct {\n    u32 o0, o1, o2, o3;\n} SceMpegBaseAvcOff;",
-  "SceMpegBasePesBuf": "typedef struct {\n    u8 pad[0x650];\n    s32 sema;\n} SceMpegBasePesBuf;",
+  "SceMpegBasePesLli": "typedef struct {\n    u32 src;\n    u32 dst;\n    u32 next;\n    u32 attr;\n} SceMpegBasePesLli;",
+  "SceMpegBasePesBuf": "typedef struct {\n    SceMpegBasePesLli lli[100];\n    u8 pad[0x10];\n    s32 sema;\n} SceMpegBasePesBuf;",
   "hand_sceMpegbase_driver_0530BE4E": "typedef struct {\n    s16 coef[11];\n    s16 unk16;\n    s32 unk18;\n    s32 unk1C;\n    s32 sema;\n} SceMpegBaseCsc;"
  },
  "vars": {

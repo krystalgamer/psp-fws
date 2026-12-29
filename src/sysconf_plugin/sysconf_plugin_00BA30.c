@@ -324,17 +324,18 @@ void func_0000C678(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00014D6C(paf::PhWidget *w)
 {
     D_000155E0 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_000155E0->Redraw(D_00013158);
     func_000164D4(D_000155E0);
-}
+#else
+    func_000164D4(D_000155E0);
+    D_000155E0->Redraw(D_00013158);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00014D6C);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -516,17 +517,18 @@ void func_0000CF30(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000CFB0(paf::PhWidget *w)
 {
     D_000155F4 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_000155F4->Redraw(D_0001319C);
     func_000164D4(D_000155F4);
-}
+#else
+    func_000164D4(D_000155F4);
+    D_000155F4->Redraw(D_0001319C);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000CFB0);
+}
 #endif
 
 #if FW_VERSION < 201

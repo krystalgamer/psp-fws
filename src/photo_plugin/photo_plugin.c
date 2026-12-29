@@ -847,10 +847,14 @@ void func_00000EBC(paf::PhHandler *arg0) {
 // symbol: func_00000EE8
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
+#if FW_VERSION == 103 && PAF_P4_150 == 0
+    s32 res = *(s32 *)((u8 *)D_00031B30 + 0x54);
+#else
     s32 res = D_00031B30->resource;
+#endif
     s32 item = ip->item;
     s32 child;
     const u16 *str;

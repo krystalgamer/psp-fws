@@ -185,17 +185,18 @@ void func_00007A84(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000B6E4(paf::PhWidget *w)
 {
     D_0001F5A0 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_0001F5A0->Redraw(D_0001F5A8);
     func_000164D4(D_0001F5A0);
-}
+#else
+    func_000164D4(D_0001F5A0);
+    D_0001F5A0->Redraw(D_0001F5A8);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B6E4);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -916,18 +917,21 @@ void func_0000CA48(void)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000CB08(void)
 {
     s32 status = 0;
     s32 *out = &status;
-
+#if FW_VERSION == 100
     return vshIoDevctl(D_0001BD2C, 0x0241D813, &out, 4, 0, 0) == 0 ? 0 : 0x80108321;
-}
+#else
+    s32 r = vshIoDevctl(D_0001BD2C, 0x0241D813, &out, 4, 0, 0);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CB08);
+}
 #endif
 
 #if FW_VERSION < 151
@@ -1167,14 +1171,20 @@ void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009408(void) {
-    vsh_8F76CA2A();
+#if FW_VERSION == 102
+void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    vsh_595F8E64();
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009408);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    vsh_8F76CA2A();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1721,17 +1731,18 @@ void func_0000AAA8(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000FD18(paf::PhWidget *w)
 {
     D_0001F5C0 = paf::WidgetCast<paf::PhXmList>(w);
+#if FW_VERSION < 150
     D_0001F5C0->Redraw(D_0001F5D4);
     func_000164D4(D_0001F5C0);
-}
+#else
+    func_000164D4(D_0001F5C0);
+    D_0001F5C0->Redraw(D_0001F5D4);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000FD18);
+}
 #endif
 
 #if FW_VERSION < 201

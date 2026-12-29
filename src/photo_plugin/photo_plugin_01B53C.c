@@ -448,11 +448,18 @@ s32 func_0001C054(PhotoVer103M4 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+#if FW_VERSION == 103
+extern "C" s32 func_0001DF9C(const char *);
+#endif
 s32 func_0001C0A4(PhNamedHolder *o) {
     s32 e;
 
+#if FW_VERSION == 103
+    if (func_0001DF9C(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x20 / 4])(o))->GetName().buf) == 0) {
+#else
     if (sceIoRemove(o->Entry()->GetName().buf) == 0) {
+#endif
         return 0;
     }
     e = func_0001CB00();
@@ -478,10 +485,6 @@ s32 func_0001C0A4(PhNamedHolder *o) {
     }
     return 4;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001C0A4);
 #endif
 
 #if FW_VERSION < 201

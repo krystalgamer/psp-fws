@@ -109,6 +109,7 @@ extern "C++" {
 namespace vsh {
     int BusyIcon_Inc();
     void Infobar_Close();
+    void Infobar_Close(bool);
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     void FormatFileSizeString(wchar_t *, int, unsigned int);
@@ -369,10 +370,19 @@ struct MsvReadMode {
     s32 f14;
 };
 struct MsvReadTrack {
+#if FW_VERSION >= 103
+    void *table;
+    u32 timescale;
+    u32 unk08_103;
+    u32 last;
+    u32 fC;
+    u32 unk14_103;
+#else
     u32 timescale;
     void *table;
     u32 last;
     u32 fC;
+#endif
     struct Pos {
         u32 sync;
         u32 sample;
@@ -384,7 +394,13 @@ struct MsvReadTrack {
     s32 playing;
     s32 f30;
     u16 h34;
+#if FW_VERSION >= 103
+    u8 pad3E[0x12];
+    s32 f50;
+    s32 f54;
+#else
     u8 pad36[0x12];
+#endif
 };
 
 /* one video sample to read: its place in the file and how to show it */
@@ -423,21 +439,30 @@ struct MsvAudioSample {
     s32 f30;
 };
 struct MsvAudioTrack {
+#if FW_VERSION >= 103
+    void *table;
+    u32 timescale;
+    u32 unk08_103;
+#else
     u32 timescale;
     void *table;
+#endif
     u32 last;
     MsvReadTrack::Pos cur;
     MsvReadTrack::Pos next;
     s32 playing;
     s32 pad28[2];
 };
-/* the movie being read (0x198 bytes, cleared by func_0002A8E4) */
+/* the movie being read (0x198 bytes in 1.00, 0x1B0 in 1.03+, cleared by func_0002A8E4) */
 struct MsvReader {
     MsvReadMode mode;
     MsvReadTrack video;
     MsvAudioTrack audio;
     u8 pad90[0x104];
     s32 fd;
+#if FW_VERSION >= 103
+    s32 audioFd;
+#endif
 };
 
 /* one read request for the file thread */
@@ -2795,11 +2820,21 @@ typedef struct MsvPlayerCtrl {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad4F[0x39];
+    u8 unk88;
+    u8 pad89[0x401 + LAYOUT_103_P8 - 0x3A];
+#else
     u8 pad4F[0x401 + LAYOUT_103_P8];
+#endif
     s32 unk450;
     u8 pad454[0x28 - LAYOUT_103_P8];
     void (*cb47C)(void);
     u8 unk480;
+#if FW_VERSION == 103
+    u8 pad481[0xB];
+    u8 unk48C;
+#endif
 #if FW_VERSION < 201 && defined(__cplusplus)
     void Method_3798();
 #endif
@@ -6555,7 +6590,7 @@ extern s32 D_000CD754;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00005C64;
 extern M2C_UNK func_00006258;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3);
 #else
 extern s32 func_000064B0;

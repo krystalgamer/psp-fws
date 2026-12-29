@@ -201,7 +201,7 @@
     "func_000022E8": "void func_000022E8(void);",
     "func_000070D4": "s32 func_000070D4(void);",
     "func_00006AA4": "s32 func_00006AA4(s32);",
-    "func_00006BB0": "#if FW_VERSION == 102\ns32 func_00006BB0(void);\n#else\nvoid func_00006BB0(void);\n#endif",
+    "func_00006BB0": "#if FW_VERSION == 102 || FW_VERSION == 103\ns32 func_00006BB0(void);\n#else\nvoid func_00006BB0(void);\n#endif",
     "func_00006B38": "s32 func_00006B38(void);",
     "func_00006B78": "#if FW_VERSION == 103\ns32 func_00006B78(s32, s32);\n#else\ns32 func_00006B78(void);\n#endif",
     "func_00006BC4": "s32 func_00006BC4(void);",

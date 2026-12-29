@@ -15,7 +15,15 @@ typedef struct {
 } SceMpegBaseAvcOff;
 
 typedef struct {
-    u8 pad[0x650];
+    u32 src;
+    u32 dst;
+    u32 next;
+    u32 attr;
+} SceMpegBasePesLli;
+
+typedef struct {
+    SceMpegBasePesLli lli[100];
+    u8 pad[0x10];
     s32 sema;
 } SceMpegBasePesBuf;
 

@@ -1175,7 +1175,7 @@ extern u8 *D_00009BD4;
 void func_00002354(float);
 void func_000022E8(void);
 s32 func_000070D4(void);
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 func_00006BB0(void);
 #else
 void func_00006BB0(void);

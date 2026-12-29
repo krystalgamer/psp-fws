@@ -214,6 +214,7 @@ namespace vsh {
     int BusyIcon_Inc();
     int BusyIcon_Dec();
     void Infobar_Close();
+    void Infobar_Close(bool);
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     void FormatFileSizeString(wchar_t *, int, unsigned int);

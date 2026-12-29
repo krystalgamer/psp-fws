@@ -2165,7 +2165,17 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C9CC);
+s32 func_0000C9CC(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
+    if (temp_v0 != 0) {
+        var_v1 = func_0000E770(temp_v0, arg1);
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFC0);
 #endif
@@ -2318,25 +2328,37 @@ void func_0000D354(Unk_D_0003089C *m) {
     m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (item << 16) | 0xA);
     m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (item << 16) | 0xB);
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_0001AC5C(Unk_D_0003089C *m) {
+#if FW_VERSION == 100
     VmMainContent *content = m->unk70;
+#else
+    VshMainVer150 *content = m->content;
+#endif
 
     if (__builtin_expect(content != 0, 0)) {
+#if FW_VERSION == 100
         sceVshCommonGui_57F57F40(content);
         operator delete(content);
         m->unk70 = 0;
+#else
+        ((vsh::ContentInfo *)content)->~ContentInfo();
+        operator delete(content);
+        m->content = 0;
+#endif
     }
     m->unk11C = 0;
+#if FW_VERSION == 100
     m->unk68 = 0;
     m->unk6C = 0;
+#endif
     func_0000DD94(m);
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001AC5C);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EE14);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EE64);
@@ -2388,12 +2410,16 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010E34);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010C90);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 u8 func_0000D5F4(void *arg0) {
     u8 var_v0;
     VshMainVer150 *temp_v1;
 
+#if FW_VERSION == 103
+    temp_v1 = ((Unk_D_0003089C *)arg0)->content;
+#else
     temp_v1 = (VshMainVer150 *)(((VshMainVer150_70 *)arg0)->unk70);
+#endif
     var_v0 = 0;
     if (temp_v1 != NULL) {
         var_v0 = temp_v1->unk2C;
@@ -2418,10 +2444,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010DFC);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010EB0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010EF0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D5F4);
 #endif
 
 #if FW_VERSION == 100
@@ -2553,7 +2575,13 @@ void func_0000D844(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D844);
+void func_0000D844(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+    VmBarItem *e = func_0000A82C(m);
+    s32 id = (e != NULL) ? e->unk0 : 0;
+
+    m->unk3C = (col << 16) | id;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -2582,6 +2610,31 @@ s32 func_0001B030(Unk_D_0003089C *m, s32 a) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" void func_00011EC0(VshDims *, s32 *);
+extern "C" void func_00011F18(VshDims *, s32 *);
+
+s32 func_0000D8EC(Unk_D_0003089C *m) {
+    s32 v = 0;
+
+    if (m->unkB8->unk5C() == 2) {
+        func_00011EC0(&m->dims, &v);
+        return v;
+    }
+    return 0;
+}
+
+s32 func_0000D914(Unk_D_0003089C *m) {
+    s32 v = 0;
+
+    if (m->unkB8->unk5C() == 2) {
+        func_00011F18(&m->dims, &v);
+        return v;
+    }
+    return 0;
+}
+#endif
+
 #if FW_VERSION == 100
 s32 func_0000D8EC(Unk_D_0003089C *m) {
     s32 v = 0;
@@ -2589,13 +2642,7 @@ s32 func_0000D8EC(Unk_D_0003089C *m) {
     func_00010088(&m->dims, &v);
     return v;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D8EC);
-#endif
-
-#if FW_VERSION == 100
 s32 func_0000D914(Unk_D_0003089C *m) {
     s32 v = 0;
 
@@ -2605,8 +2652,6 @@ s32 func_0000D914(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D914);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F100);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F264);
@@ -2752,7 +2797,9 @@ void func_0000DCC0(Unk_D_0003089C *m) {
         m->unk34 = 0;
     }
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_0000DD94(Unk_D_0003089C *obj) {
     s32 temp_s0;
 
@@ -2826,8 +2873,6 @@ void func_00011DE4(VshMainVer152 *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DD94);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F9D0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7C0);
@@ -3102,22 +3147,6 @@ s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E204);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FFE4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000100A4);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDBC);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FE7C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011DFC);
 
@@ -3150,8 +3179,50 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012244);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001228C);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012304);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E204);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+extern s32 D_0001DF04;
+#define VM_E204_CNT D_0001DF04
+#elif FW_VERSION == 103
+extern s32 D_0001E1B0;
+#define VM_E204_CNT D_0001E1B0
+#elif FW_VERSION == 150 || FW_VERSION == 151
+extern s32 D_00020E94;
+#define VM_E204_CNT D_00020E94
+#elif FW_VERSION == 152
+extern s32 D_00021154;
+#define VM_E204_CNT D_00021154
+#endif
+
+s32 func_0000E204(Unk_D_0003089C *m, s32 on) {
+    if ((u8)on != 0) {
+        VM_E204_CNT++;
+        m->unkB8->unk50();
+    } else {
+        VM_E204_CNT--;
+        if (VM_E204_CNT < 0) {
+            VM_E204_CNT = 0;
+        } else {
+            m->unkB8->unk54();
+        }
+    }
+    return VM_E204_CNT;
+}
+#undef VM_E204_CNT
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FFE4);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000100A4);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDBC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FE7C);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

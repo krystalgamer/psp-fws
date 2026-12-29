@@ -276,12 +276,76 @@ void func_00001A08(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001DAC);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" {
+extern paf::DateTime D_00009BB4;
+extern s32 D_00009BC4;
+extern s32 D_00009BC8;
+}
+#define DM_CLK_FN func_00001EC4
+#define DM_LAST_DT D_00009BB4
+#define DM_LAST_TIME D_00009BC4
+#define DM_LAST_DATE D_00009BC8
+#else
+extern "C" {
+extern paf::DateTime D_00009770;
+extern s32 D_00009780;
+extern s32 D_00009784;
+}
+#define DM_CLK_FN func_00001DAC
+#define DM_LAST_DT D_00009770
+#define DM_LAST_TIME D_00009780
+#define DM_LAST_DATE D_00009784
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EC4);
+extern "C" void DM_CLK_FN(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    if (now.month == DM_LAST_DT.month && now.day == DM_LAST_DT.day && now.hour == DM_LAST_DT.hour
+        && now.minute == DM_LAST_DT.minute && g_DmDateFmt.time == DM_LAST_TIME
+        && g_DmDateFmt.date == DM_LAST_DATE) {
+        return;
+    }
+    const wchar_t *fmt = D_000088EC;
+
+    switch (g_DmDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_00008928;
+            break;
+        case 1:
+            fmt = D_00008940;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_000088F0;
+            break;
+        case 1:
+            fmt = D_00008908;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, fmt);
+    {
+        Str_000059C0 text;
+        text = buf;
+        w->vfuncB0(&text, 0);
+    }
+    DM_LAST_DT = now;
+    DM_LAST_TIME = g_DmDateFmt.time;
+    DM_LAST_DATE = g_DmDateFmt.date;
+}
+#undef DM_CLK_FN
+#undef DM_LAST_DT
+#undef DM_LAST_TIME
+#undef DM_LAST_DATE
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -833,7 +897,53 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002170);
+extern "C" {
+extern char D_00008A28[], D_00008A40[], D_0000734C[];
+void sceCryptSampleData(void *, float, float, float);
+}
+static inline int dm_screen_w() { return 480; }
+static inline int dm_screen_h() { return 272; }
+
+void func_00002170(void) {
+    D_00008950.mode = 0;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    D_00008944->PageOpen(D_00008A14, 0, 0);
+    D_00008944->PageOpen(D_000089B4, 0, 0);
+    paf::PhScene *scene = (paf::PhScene *) D_00008944->PageRoot(D_000089B4);
+    paf::PhWidget *cam = (paf::PhWidget *) scene->GetCamera(0);
+    cam->SetPos(vec4(0.0f, 0.0f, 236.0f, 1.0f));
+    sceCryptSampleData(cam, (float) dm_screen_w(), (float) dm_screen_h(), 236.0f);
+    char path[0x100];
+    sce_paf_private_snprintf(path, sizeof(path), D_00008A28, (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1);
+    paf::Image *img = paf::Image::Open(path, 0, (paf::ImageFormat) 0, 0, 0);
+    if (img == 0) {
+        sce_paf_private_printf(D_0000734C);
+        return;
+    }
+    paf::SurfaceRCPtr<Rc_00005B74> surf(0);
+    paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+    paf::ImageExtent sz;
+    paf::ImageExtent ext = attr->size;
+    sz = ext;
+    paf::ImageBuffer buf = img->ToBuffer(true);
+    u16 align = attr->align;
+    void *s = ::operator new(0x78);
+    ImageMode mode = attr->mode;
+    ::new (s) paf::Surface(D_00008944->unk1B4, sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
+    surf = (Rc_00005B74 *) s;
+    paf::Surface *sp = (paf::Surface *) surf.ptr;
+    ImageOrder order = attr->order;
+    s32 stride = (((paf::SurfaceBase *) sp)->PixelsToBytes(sz.w) + align - 1) / align * align;
+    sp->Copy(0, buf.pixels, order, stride);
+    paf::PhWidget *pw = (paf::PhWidget *) D_00008944->FindWidget(D_00008A40);
+    pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
+    delete img;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -890,7 +1000,62 @@ s32 func_000024B0(DmJob *job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
+extern "C" extern char D_00008A74[];
+
+extern "C" void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
+    paf::Image *img = (paf::Image *) job->a;
+    paf::SurfaceRCPtr<Rc_00005B74> surf(0);
+    float w, h;
+
+    if (err == 0) {
+        paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+        paf::ImageExtent sz;
+        paf::ImageExtent ext = attr->size;
+        sz = ext;
+        paf::ImageBuffer buf = img->ToBuffer(true);
+        u16 align = attr->align;
+        void *s = ::operator new(0x78);
+        ImageMode mode = attr->mode;
+        ::new (s) paf::Surface(D_00008944->unk1B4, sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
+        surf = (Rc_00005B74 *) s;
+        paf::Surface *sp = (paf::Surface *) surf.ptr;
+        ImageOrder order = attr->order;
+        s32 stride = (((paf::SurfaceBase *) sp)->PixelsToBytes(sz.w) + align - 1) / align * align;
+        sp->Copy(0, buf.pixels, order, stride);
+        w = (float) sz.w;
+        h = (float) sz.h;
+    } else {
+        surf = 0;
+        w = 0.0f;
+        h = 0.0f;
+    }
+    D_00008944->PageClose(D_000089B4);
+    D_00008944->PageClose(D_00008A14);
+    D_00008944->PageOpen(D_000089FC, 0, 0);
+    paf::PhWidget *pw = (paf::PhWidget *) D_00008944->FindWidget(D_00008A74);
+    if (pw != 0) {
+        if (surf.ptr != 0) {
+            pw->unk1FE = 1;
+            pw->unk1FF = 1;
+            pw->UpdateCameras();
+            pw->SetSize(vec4(w, h, 1.0f, 1.0f));
+            pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
+        } else {
+            pw->unk1FE = 0;
+            pw->unk1FF = 0;
+            pw->UpdateCameras();
+            paf::SurfaceRCPtr<Rc_00005B74> empty(0);
+            pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&empty, 0);
+        }
+    }
+    if (job->b != 0) {
+        ((void (*)(s32, s32)) job->b)(err, job->c);
+    }
+    if (job->unk0 && job->a != 0) {
+        delete (paf::Image *) job->a;
+    }
+    delete job;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -972,7 +1137,41 @@ s32 func_00002D78(void) {
     return D_00008950.mode;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003294);
+struct DmTexSet {
+#if FW_VERSION >= 103
+    u8 pad[0x64];
+#else
+    u8 pad[0x60];
+#endif
+    paf::SurfaceRCPtr<Rc_00005B74> tex[12];
+};
+
+extern "C" {
+extern char D_00008C18[], D_00008C30[], D_00008C4C[], D_00008C70[], D_00008C8C[], D_00008CA4[], D_00008CC4[], D_00008CE0[], D_00008CFC[], D_00008D20[], D_00008D3C[];
+#if FW_VERSION >= 150
+extern paf::View *D_00009B80;
+#define DM_TEX_VIEW D_00009B80
+#else
+#define DM_TEX_VIEW D_00008940_v100
+#endif
+}
+
+extern "C" void func_00003294(DmTexSet *arg0) {
+    if (arg0 != 0) {
+        arg0->tex[0] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008C18).ptr;
+        arg0->tex[1] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008C30).ptr;
+        arg0->tex[2] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008C4C).ptr;
+        arg0->tex[3] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008C70).ptr;
+        arg0->tex[4] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008C8C).ptr;
+        arg0->tex[5] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008CA4).ptr;
+        arg0->tex[6] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008CC4).ptr;
+        arg0->tex[7] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008CE0).ptr;
+        arg0->tex[8] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008CFC).ptr;
+        arg0->tex[10] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008D20).ptr;
+        arg0->tex[11] = (Rc_00005B74 *) DM_TEX_VIEW->GetTexture(D_00008D3C).ptr;
+    }
+}
+#undef DM_TEX_VIEW
 #endif
 
 #if FW_VERSION == 103
@@ -1214,7 +1413,53 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D30);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D00);
+#if FW_VERSION >= 150
+extern "C" extern u8 D_00009BA0;
+#define DM_BANNER_SHOWN D_00009BA0
+#define DM_BANNER_CB func_00003D30
+#else
+#define DM_BANNER_SHOWN D_00008960_v100
+#define DM_BANNER_CB func_00003B08
+#endif
+
+extern "C" void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_0000A288->PageOpen(D_000088C4, 0, 0);
+    icon = (paf::PhWidget *) D_0000A288->FindWidget((const char *) &D_000076E8);
+    text1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    text2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    text2->SetCallBack(0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) DM_BANNER_CB, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_000059C0 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_000059C0 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+#if FW_VERSION >= 150
+    if (((text2->unk10 >> 12) & 1) != 0) {
+        text1->unk1FE = 0;
+        text1->unk1FF = 0;
+        text1->UpdateCameras();
+    }
+#endif
+    if (DM_BANNER_SHOWN == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        float r, g, b;
+        func_00002B90(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_0000A288->PlayAnimSequence(bg, D_00008DE8);
+        func_00003B68(0, 100.0f);
+    }
+    DM_BANNER_SHOWN = 1;
+}
+#undef DM_BANNER_SHOWN
+#undef DM_BANNER_CB
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

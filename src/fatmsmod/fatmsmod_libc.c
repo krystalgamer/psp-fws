@@ -56,7 +56,56 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_libc", D_0002495C);
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00007600);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern s32 D_0001BC44;
+#define FATMS_TOUPPER_BYPASS D_0001BC44
+#elif FW_VERSION == 151
+extern s32 D_0001BA84;
+#define FATMS_TOUPPER_BYPASS D_0001BA84
+#elif FW_VERSION == 152
+extern s32 D_0001BAC4;
+#define FATMS_TOUPPER_BYPASS D_0001BAC4
+#endif
+extern const u8 D_0001656C[];
+extern const u8 D_000165EC[];
+extern const u8 D_0001666C[];
+extern const u8 D_000166EC[];
+
+s32 func_00004BBC(s32 c) {
+    if (FATMS_TOUPPER_BYPASS != 0) {
+        return c;
+    }
+    if ((u32)(c - 'a') < 26U) {
+        return c - 0x20;
+    }
+    c &= 0xFF;
+    if (c >= 0x80) {
+        const u8 *tbl;
+        switch (D_0001B128) {
+        case 5:
+            tbl = D_0001656C;
+            break;
+        case 0:
+        case 1:
+        default:
+            return c;
+        case 2:
+            tbl = D_000166EC;
+            break;
+        case 3:
+            tbl = D_0001666C;
+            break;
+        case 4:
+            tbl = D_000165EC;
+            break;
+        }
+        return tbl[c - 0x80];
+    }
+    return c;
+}
+#undef FATMS_TOUPPER_BYPASS
+#elif FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00004BBC);
 #endif
 
@@ -70,14 +119,6 @@ s32 func_00004BBC(s32 arg0) {
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00007718);
-
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00005D40);
-
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00005D54);
 #endif
 
 #if FW_VERSION >= 282
@@ -110,7 +151,6 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_libc", D_00024B18);
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_0000760C);
 #endif
 
-#if FW_VERSION != 150
 void *func_00007718(void *dst0, const void *src0, u32 length) {
     char *dst = dst0;
     const char *src = src0;
@@ -179,7 +219,6 @@ void *func_00007718(void *dst0, const void *src0, u32 length) {
 done:
     return dst0;
 }
-#endif
 
 void *func_0000793C(void *s, s32 c, u32 n) {
     u8 *p = s;
