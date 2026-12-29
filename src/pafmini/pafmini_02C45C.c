@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 -ffunction-sections -fno-gcse -fno-cse-skip-blocks */
-/* cflags: -O2 -ffunction-sections -fno-gcse -fno-cse-skip-blocks */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -13,7 +13,12 @@ struct RbNode_0002C45C {
     RbNode_0002C45C *right;
     u8 pad[0x8];
     s8 color;
-    inline bool isRoot() const { return parent == 0; }
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
 };
 
 struct RbTree_0002C45C {
@@ -22,84 +27,86 @@ struct RbTree_0002C45C {
 
 // symbol: func_0002C45C
 extern "C" void func_0002C45C(RbTree_0002C45C *tree, RbNode_0002C45C *x) {
-    RbNode_0002C45C *xl = x->left;
     x->color = 1;
-    if (xl != 0) {
-        xl->color = 0;
+    if (x->left != 0) {
+        x->left->color = 0;
     }
-    RbNode_0002C45C *xr = x->right;
-    if (xr != 0) {
-        xr->color = 0;
+    if (x->right != 0) {
+        x->right->color = 0;
     }
-    RbNode_0002C45C *p = x->parent;
-    if (x->isRoot()) {
+    if (x->parent == 0) {
         x->color = 0;
         return;
     }
-    if (p->color == 0) {
+    if (x->parent->color == 0) {
         return;
     }
-    RbNode_0002C45C *g = p->parent;
-    RbNode_0002C45C *gg = g->parent;
-    s32 dir = 0;
-    if (gg != 0) {
-        dir = (gg->left == g) ? -1 : 1;
-    }
-    g = p->parent;
+    RbNode_0002C45C *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
     RbNode_0002C45C *top;
-    if (g->left == p) {
-        if (p->left == x) {
-            RbNode_0002C45C *pr = p->right;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_0002C45C *g = x->parent->parent;
+            RbNode_0002C45C *p = x->parent;
+            RbNode_0002C45C *t = p->right;
             g->parent = p;
             p->right = g;
-            g->left = pr;
-            if (pr != 0) {
-                pr->parent = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
             }
             g->color = 1;
             p->color = 0;
             top = p;
         } else {
-            p->right = xl;
-            if (xl != 0) {
-                xl->parent = p;
+            RbNode_0002C45C *g = x->parent->parent;
+            RbNode_0002C45C *p = x->parent;
+            RbNode_0002C45C *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
             }
             x->left = p;
             p->parent = x;
             x->right = g;
             g->parent = x;
-            g->left = xr;
-            if (xr != 0) {
-                xr->parent = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
             }
             g->color = 1;
             x->color = 0;
             top = x;
         }
     } else {
-        RbNode_0002C45C *pl = p->left;
-        if (pl == x) {
-            p->left = xr;
-            if (xr != 0) {
-                xr->parent = p;
+        if (x->parent->left == x) {
+            RbNode_0002C45C *g = x->parent->parent;
+            RbNode_0002C45C *p = x->parent;
+            RbNode_0002C45C *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
             }
-            pl->right = p;
-            p->parent = pl;
-            pl->left = g;
-            g->parent = pl;
-            g->right = xl;
-            if (xl != 0) {
-                xl->parent = g;
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
             }
             g->color = 1;
-            pl->color = 0;
-            top = pl;
+            x->color = 0;
+            top = x;
         } else {
+            RbNode_0002C45C *g = x->parent->parent;
+            RbNode_0002C45C *p = x->parent;
+            RbNode_0002C45C *t = p->left;
             p->left = g;
             g->parent = p;
-            g->right = pl;
-            if (pl != 0) {
-                pl->parent = g;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
             }
             g->color = 1;
             p->color = 0;
