@@ -217,12 +217,63 @@ void func_0000B79C(paf::PhHandler *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00007E80);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+extern "C" s32 D_0001319C_v102[];
+#define KEYS_7B80 D_0001319C_v102
+extern "C" void func_00007B80(paf::PhWidget *w)
+#else
+#define KEYS_7B80 D_000130DC
+extern "C" void func_00007E80(paf::PhWidget *w)
 #endif
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00007B80);
+    switch (D_0001F5A8) {
+    case 0: {
+        s32 v = 0;
+        s32 err = func_00000AE8(KEYS_7B80[0], 2, 4, &v);
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (D_000130F4[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(idx);
+        break;
+    }
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(KEYS_7B80[1], 2, 4, &v);
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 4; i++) {
+            if (D_00013104[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(idx);
+        break;
+    }
+    default:
+        func_000162B8(list, KEYS_7B80[D_0001F5A8]);
+        break;
+    }
+}
+#undef KEYS_7B80
 #endif
 
 #if FW_VERSION == 100

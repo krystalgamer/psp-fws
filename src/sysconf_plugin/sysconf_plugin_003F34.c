@@ -487,7 +487,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001117C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 static inline Str_00000B48 operator+(const Str_00000B48 &l, const u16 *r)
 {
     Str_00000B48 t = l;
@@ -601,7 +601,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011160);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003BD8);
 #endif
 
