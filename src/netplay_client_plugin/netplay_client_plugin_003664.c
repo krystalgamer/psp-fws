@@ -86,8 +86,30 @@ void func_000038F4(float f) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern u8 *D_00006F10;
+#elif FW_VERSION >= 102
+extern u8 *D_00006B10;
+#endif
 void func_00004D5C(u8 ok) {
+#if FW_VERSION >= 150
+    if (D_00006F10 != 0) {
+        if (ok) {
+            (*(void (**)(s32))(D_00006F10 + 0x1C))(12);
+        } else {
+            (*(void (**)(s32))(D_00006F10 + 0x1C))(13);
+        }
+    }
+#elif FW_VERSION >= 102
+    if (D_00006B10 != 0) {
+        if (ok) {
+            (*(void (**)(s32))(D_00006B10 + 0x18))(12);
+        } else {
+            (*(void (**)(s32))(D_00006B10 + 0x18))(13);
+        }
+    }
+#else
     if (D_00006CA0 != 0) {
         if (ok) {
             D_00006CA0->unk18(10);
@@ -95,11 +117,8 @@ void func_00004D5C(u8 ok) {
             D_00006CA0->unk18(11);
         }
     }
-}
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00004D5C);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -378,7 +397,7 @@ err:
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00003CC0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, NcpServerEntry **entry) {
     NcpServerEntry *e;
     s32 i;
@@ -390,7 +409,11 @@ s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, 
         return D_0000EAD0;
     }
     if (index >= D_00006EA4) {
+#if FW_VERSION >= 150
+        ret = 0x80108602;
+#else
         ret = 0x80108502;
+#endif
         goto fail;
     }
     for (e = D_00006EA0, i = 0; e != 0; e = e->next, i++) {
@@ -399,7 +422,11 @@ s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, 
         }
     }
     if (e == 0) {
+#if FW_VERSION >= 150
+        ret = 0x8010860B;
+#else
         ret = 0x8010850B;
+#endif
         goto fail;
     }
     ret = func_000042AC(e->sfo, &t, &l);
@@ -419,10 +446,6 @@ fail:
     *title = 0;
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00003D9C);
 #endif
 
 #if FW_VERSION < 201
