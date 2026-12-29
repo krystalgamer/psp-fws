@@ -13,7 +13,7 @@ static inline bool HasPixels(const paf::Surface *s) {
 // symbol: _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 int vsh::ContentInfo::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type) {
     bool has;
     int ret;
@@ -99,7 +99,7 @@ int vsh::ContentInfo::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_000049F4);
+INCLUDE_RODATA("nonmatchings/common_gui_100_SetTexture", D_00007C40);
 #endif
 
 #if FW_VERSION < 201
@@ -221,16 +221,32 @@ void vsh::ContentInfo::SetOnplayFunc(void (*fn)(void *), void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004DC4);
-#endif
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* the smart pointer's null test as a bool; the tests in HasTexture() are only folded together partly */
+static inline bool hasSurface(const paf::SurfaceRCPtr<paf::Surface> &tex) {
+    return tex.ptr != 0;
+}
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E20);
-#endif
+bool vsh::ContentInfo::HasTexture() {
+    paf::SurfaceRCPtr<paf::Surface> tex = (paf::Surface *) 0;
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", func_00004E1C);
+    if (this->unk28 >= 2U) {
+        return false;
+    }
+    if (this->unk8 != 0) {
+        this->unk8->vfuncAC(&tex, 0);
+    }
+    if (hasSurface(tex)) {
+        return true;
+    }
+    if (this->unkC != 0) {
+        this->unkC->vfuncAC(&tex, 0);
+    }
+    if (hasSurface(tex)) {
+        return true;
+    }
+    return false;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

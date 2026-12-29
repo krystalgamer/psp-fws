@@ -164,7 +164,7 @@
   "xx_stat": "s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 get);"
  },
  "types": {
-  "IOFILEMGR_SRC_FILE": "#if FW_VERSION < 150\nextern char s_iofilemgr_c[];\n#define IOFILEMGR_SRC_FILE s_iofilemgr_c\n#else\nextern char D_0000449C[];\n#define IOFILEMGR_SRC_FILE D_0000449C\n#endif",
+  "IOFILEMGR_SRC_FILE": "extern char s_iofilemgr_c[];\n#define IOFILEMGR_SRC_FILE s_iofilemgr_c",
   "IO_OFF_ERR": "/* an error code returned as SceOff: 1.x zero-extends it, 2.01+ treat it as a (negative) int */\n#if FW_VERSION >= 201\n#define IO_OFF_ERR(e) ((s32)(e))\n#else\n#define IO_OFF_ERR(e) (e)\n#endif",
   "IoDrvObj": "typedef struct IoDrvObj {\n    s32 unk0;\n    s32 fd;\n    s32 unk8;\n    s32 unkC;\n    u8 pad10[0x20];\n    s32 unk30;\n    s32 unk34;\n} IoDrvObj;",
   "SceIo": "typedef int SceMode;\ntypedef s64 SceOff;\ntypedef s32 SceSSize;\ntypedef struct SceIoStat SceIoStat;\ntypedef struct SceIoDirent SceIoDirent;\ntypedef struct SceIoIob SceIoIob;\ntypedef struct SceIoDeviceEntry SceIoDeviceEntry;\ntypedef struct SceIoDeviceTable SceIoDeviceTable;\ntypedef struct SceIoDeviceFunction SceIoDeviceFunction;",
@@ -180,7 +180,6 @@
  },
  "vars": {
   "D_0000447C": "extern char D_0000447C[];",
-  "D_0000449C": "extern char D_0000449C[];",
   "D_00004594": "extern char D_00004594[];",
   "D_0000466C": "extern char D_0000466C[];",
   "D_000046F0": "extern char D_000046F0[];",

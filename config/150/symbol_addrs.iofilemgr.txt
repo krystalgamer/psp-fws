@@ -94,7 +94,7 @@ sceKernelPowerUnlock = 0x00003FC8; // type:func
 sceKernelPowerUnlockForUser = 0x00003FD0; // type:func
 // shared names (tools/add_version.py) begin
 D_0000447C = 0x00004B0C; // rom:0x4B8C
-D_0000449C = 0x00004B2C; // rom:0x4BAC
+s_iofilemgr_c = 0x00004B2C; // rom:0x4BAC
 free_cwd = 0x00002C08; // type:func rom:0x2C88
 do_get_async_stat = 0x00002C64; // type:func rom:0x2CE4
 do_close = 0x00002DF4; // type:func rom:0x2E74
