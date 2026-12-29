@@ -514,7 +514,55 @@ void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000C78);
+#if FW_VERSION >= 150
+extern "C" const char D_00006714[];
+#endif
+void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
+    if (w != 0) {
+        w->HideFade(200.0f, true, 0);
+    }
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    switch (err) {
+    case (s32) 0x80410B03:
+    case (s32) 0x80410D0C: {
+#if FW_VERSION < 150
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E188, -1));
+#else
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_0000E188, -1));
+#endif
+        s32 unused[4]; /* real wstring is larger than Str_00003E08 */
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+#if FW_VERSION >= 150
+    case (s32) 0x80410B0E:
+    case (s32) 0x80410B0F: {
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006714, -1));
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+#endif
+    case (s32) 0x80410C09: {
+#if FW_VERSION < 150
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E1E0, -1));
+#else
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_0000E1E0, -1));
+#endif
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+    default: {
+#if FW_VERSION < 150
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E170, -1));
+#else
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_0000E170, -1));
+#endif
+        sceVshCommonUtil_7EEFA381(&msg, err);
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
