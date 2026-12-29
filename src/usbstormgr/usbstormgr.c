@@ -1610,7 +1610,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002638);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002A08);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 151 || FW_VERSION == 152
 typedef struct {
     u8 unk0[0x18];
     u8 kc[8];       /* 0x18 */
@@ -1628,7 +1628,9 @@ typedef struct {
     u32 unk60;      /* 0x60 */
     u32 unk64;      /* 0x64 */
 } UsbstormgrCtx2948;
+#endif
 
+#if FW_VERSION < 151
 s32 sceMgrAllocKeyReg(s32);
 s32 sceMgrFreeKeyReg(s32);
 s32 sceMgr_driver_016A843B(s32, void *, void *);
@@ -1734,11 +1736,16 @@ out:
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000028E8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 151 || FW_VERSION == 152
 extern u64 D_00004B28;
+#endif
+
+#if FW_VERSION < 151
 s32 sceMgrMSSetLeafID(s32 ms, void *leaf);
 s32 sceMgrMSGetLocalEKB(s32 ms, void *buf, s32 size);
+#endif
 
+#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_000029D8(void *arg0, u8 *sense) {
     u32 leaf[4];
     UsbstormgrCtx2948 *st = (UsbstormgrCtx2948 *)&D_00004B00;
