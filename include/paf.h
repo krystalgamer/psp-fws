@@ -1038,7 +1038,10 @@ public:
 #endif
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
-    s32 res54;                      /* 0x54 (1.00) */
+    s32 res54;                      /* 0x54 (1.00); 1.03: msgdialog_plugin reads resource here */
+#if FW_VERSION == 103
+    u8 pad58_103[4];                /* 1.03 View shifted +4 like 1.50; kept after res54 for msgdialog_plugin */
+#endif
 #if defined(PAF_INTERNAL) && FW_VERSION <= 152
     s32 unk58;
     s32 unk5C;
@@ -1103,6 +1106,13 @@ public:
 class SurfacePool {
 public:
     SurfacePool(void*, int, char const*);
+    virtual ~SurfacePool();
+    void *unk04;                    /* 0x04: heap handle */
+    void *unk08;                    /* 0x08: aligned buffer */
+    s32 unk0C;                      /* 0x0C: aligned size */
+    char *unk10;                    /* 0x10: pool name copy */
+    s32 unk14;                      /* 0x14 */
+    s32 unk18;                      /* 0x18: sema id */
 };
 
 class Module {

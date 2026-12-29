@@ -1,5 +1,8 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cflags[152]: -O2 */
+/* cflags[151]: -O2 */
+/* cflags[150]: -O2 */
 /* cflags[100]: -O2 */
 /* cflags: -Os */
 #include "common.h"
@@ -11,7 +14,7 @@ s32 func_000781A8(struct Unk_func_000781A8_0 *arg0) {
 
     var_v1 = -1;
     temp_v0 = arg0->unk1C;
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     if (__builtin_expect(temp_v0 != 0, 1)) {
 #else
     if (temp_v0 != 0) {
@@ -21,7 +24,7 @@ s32 func_000781A8(struct Unk_func_000781A8_0 *arg0) {
     return var_v1;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Vec4_781DC {
     float x, y, z, w;
 };
