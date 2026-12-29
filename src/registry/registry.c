@@ -1632,7 +1632,7 @@ void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00001E30);
+INCLUDE_ASM("nonmatchings/registry", func_00001EC4);
 
 INCLUDE_ASM("nonmatchings/registry", func_00001FD0);
 #endif
