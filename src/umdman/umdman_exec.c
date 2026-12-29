@@ -144,7 +144,27 @@ s32 func_000057C0(void) {
     return leaves << 9;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005828);
+s32 func_00005828(u32 size) {
+    s32 leaves;
+    s32 i;
+    s32 ret;
+
+    if (size & 0x1FF) {
+        leaves = size >> 9;
+        leaves++;
+    } else {
+        leaves = size >> 9;
+    }
+    for (i = 0; i < leaves; i++) {
+        ret = sceIdStorageLookup(i + 0x102, 0, D_0000EC80 + i * 0x200, 0x200);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    sceKernelDcacheWritebackRange(D_0000EC80, leaves << 9);
+    sceKernelDelayThread(5000);
+    return 0;
+}
 
 s32 func_000058D8(void) {
     __asm__ volatile("sync");
