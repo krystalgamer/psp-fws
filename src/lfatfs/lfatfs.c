@@ -954,10 +954,20 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CE20);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CE50);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 module_reboot_before(void) {
+#if FW_VERSION == 103
+    s32 nwait = 0;
+#endif
     s32 ret;
 
+#if FW_VERSION == 103
+    func_00008D74();
+    sceKernelCancelSema(D_0000D9C4, 1, &nwait);
+    if (nwait > 0) {
+        sceKernelPowerUnlock(0);
+    }
+#endif
     func_00002B88();
     ret = sceIoUnassign(D_0000CD94);
     if (ret < 0) {
@@ -973,8 +983,6 @@ s32 module_reboot_before(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
-
 void func_00000DE8(s32 arg0) {
     sceKernelDeleteVpl(arg0);
 }
@@ -10539,12 +10547,18 @@ s32 df_init(SceIoDeviceEntry *de) {
 INCLUDE_ASM("nonmatchings/lfatfs", df_init);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A4DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 151
+#define LF_RPX_FN "ReadPhysicalPageExtraOnly"
+s32 func_0000A4DC(LFlashDev *dev, s32 ppn, void *extra) {
+#else
+#define LF_RPX_FN __FUNCTION__
 s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra) {
+#endif
     u32 buf[4];
     s32 ret;
 
@@ -10553,26 +10567,23 @@ s32 ReadPhysicalPageExtraOnly(LFlashDev *dev, s32 ppn, void *extra) {
     sceNandUnlock();
     __builtin_memcpy(extra, &buf[1], 12);
     if (ret < 0) {
-        Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x, ppn=0x%x\n", __FUNCTION__, ret, ppn);
+        Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x, ppn=0x%x\n", LF_RPX_FN, ret, ppn);
         switch (ret) {
         case (s32)0x80230003:
-            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED, ppn=0x%08x\n", __FUNCTION__, ppn);
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED, ppn=0x%08x\n", LF_RPX_FN, ppn);
             return 0x80230003;
         case (s32)0x80230009:
-            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED, ppn=0x%08x\n", __FUNCTION__, ppn);
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED, ppn=0x%08x\n", LF_RPX_FN, ppn);
             return 0x80230009;
         default:
-            Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x\n", __FUNCTION__, ret);
-            Kprintf("lflash.c:%s:ppn 0x%x\n", __FUNCTION__, ppn);
+            Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x\n", LF_RPX_FN, ret);
+            Kprintf("lflash.c:%s:ppn 0x%x\n", LF_RPX_FN, ppn);
             return ret;
         }
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/lfatfs", ReadPhysicalPageExtraOnly);
+#undef LF_RPX_FN
 #endif
 
 #if FW_VERSION < 282
