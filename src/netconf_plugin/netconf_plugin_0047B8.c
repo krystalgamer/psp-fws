@@ -198,7 +198,7 @@ void func_00004A44(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00004A44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000078A4(s32 arg0) {
     if (arg0 == 0) {
         func_0000DBB0((const char *) &D_0001D294, NETCONF_FADE_MS);
@@ -210,7 +210,7 @@ void func_000078A4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_000078A4);
 #endif
 

@@ -485,7 +485,7 @@ s32 func_000001C8(SceUtilityDialogBase *out)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000001C8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00000254(NetconfName8 *out)
 {
     SceUtilityNetconfAdhoc *adhoc;
@@ -502,7 +502,7 @@ s32 func_00000254(NetconfName8 *out)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000254);
 #endif
 
