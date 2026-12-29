@@ -1069,3 +1069,4 @@ func_0002D620 = _ZN17PSJSBoolObj_2D5787DelAttrEPK8psjsname;
 
 func_000716C4 = _ZN17IntList_716C4_1506RemoveEPi;
 func_000775A8 = _ZN13Txt_775A8_1506MethodEv;
+

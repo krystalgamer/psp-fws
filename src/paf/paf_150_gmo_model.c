@@ -456,7 +456,4 @@ void func_0015348C( SceGmoModel *model, float step )
  }
 }
 
-INCLUDE_RODATA("nonmatchings/paf_150_gmo_model", D_001A1EDC);
-
-INCLUDE_RODATA("nonmatchings/paf_150_gmo_model", D_00136518);
 #endif

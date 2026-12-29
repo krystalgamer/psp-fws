@@ -327,7 +327,4 @@ INCLUDE_ASM("nonmatchings/paf_151_gmo_model", func_001533F4);
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_model", func_0015348C);
 
-INCLUDE_RODATA("nonmatchings/paf_151_gmo_model", D_001A1EDC);
-
-INCLUDE_RODATA("nonmatchings/paf_151_gmo_model", D_00136518);
 #endif

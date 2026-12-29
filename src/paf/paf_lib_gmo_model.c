@@ -233,7 +233,9 @@ INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_001533F4);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_0015348C);
 
+#if FW_VERSION != 152
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_model", D_001A1EDC);
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_model", D_00136518);
+#endif
 #endif
