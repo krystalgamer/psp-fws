@@ -1046,3 +1046,7 @@ func_0008E964 = _ZN15PhMenuList_CtorC1EPN3paf8PhWidgetEPNS0_8PhAppearE;
 func_000C2990 = _ZN9Obj_C29904ProcEPvS0_;
 PhSPrim_C2 = _ZN3paf7PhSPrimC2ERNS_9PhSRenderE;
 PhSPrim_GetStyle = _ZNK3paf7PhSPrim8GetStyleEiRi;
+
+func_00016008 = _ZN9Obj_160087GetPropERK8psjsnameP9PSJSValue;
+func_000161B0 = _ZN10Self_161B07SetPropEPPvP9Val_161B0;
+func_00016360 = _ZN9Obj_163607DelPropERK8psjsname;

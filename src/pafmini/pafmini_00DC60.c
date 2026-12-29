@@ -97,36 +97,55 @@ paf::PhEvent::~PhEvent() {
 Class_000D1930::~Class_000D1930() {
 }
 
-struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; 
+struct C0_0000CAD8 {
+    int a, b, c, d;
+    bool e, f;
+    int g;
+#if FW_VERSION >= 150
+    int h;
+    bool i;
+#endif
     void Fn_0000CAD8(s32 a, s32 b, s32 c);
 };
-#endif
 
-#if FW_VERSION == 100
 void C0_0000CAD8::Fn_0000CAD8(s32 a, s32 b, s32 c) {
-    this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
-}
+    this->a = a;
+    this->b = b;
+    this->c = c;
+    this->d = 0;
+    this->e = 0;
+    this->f = 0;
+    this->g = 0;
+#if FW_VERSION >= 150
+    this->h = 0;
+    this->i = 0;
 #endif
+}
 
-#if FW_VERSION < 201
-struct C0_0000CB00 { int a, b, c, d; char e, f; int g; 
+struct C0_0000CB00 {
+    int a, b, c, d;
+    bool e, f;
+    int g;
+#if FW_VERSION >= 150
+    int h;
+    bool i;
+#endif
     void Fn_0000CB00(s32 a, s32 b, s32 c);
 };
-#endif
 
-#if FW_VERSION == 100
 void C0_0000CB00::Fn_0000CB00(s32 a, s32 b, s32 c) {
-    this->a = a; this->b = b; this->c = c; this->d = 0; this->e = 0; this->f = 0; this->g = 0;
+    this->a = a;
+    this->b = b;
+    this->c = c;
+    this->d = 0;
+    this->e = 0;
+    this->f = 0;
+    this->g = 0;
+#if FW_VERSION >= 150
+    this->h = 0;
+    this->i = 0;
+#endif
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00DC60", func_0000CAD8);
-
-INCLUDE_ASM("nonmatchings/pafmini_00DC60", func_0000CB00);
-#endif
-
-#if FW_VERSION < 201
 void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
     s32 temp_v0;
 
