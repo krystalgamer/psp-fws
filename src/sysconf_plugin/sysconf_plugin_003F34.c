@@ -1435,7 +1435,7 @@ void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -1457,10 +1457,20 @@ void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
                 param.name.Assign(D_0001B5D0);
                 param.module.Assign(D_0001B5D4);
+#if FW_VERSION >= 103
+                param.unk18 = iface->unk0;
+                param.unk1C = iface->unk4;
+                param.unk24 = iface->unkC;
+#else
                 param.iface = *iface;
+#endif
                 param.rco.Assign(D_0001B5E4);
                 param.unk34 = 0x28;
+#if FW_VERSION >= 150
+                param.unk38 = 0x98800;
+#else
                 param.unk38 = 0x89800;
+#endif
                 param.map[Str_0000077C(D_0001B608, VAlloc())] = VMapValue(VMapValue::Int, (s32) &D_000150B8);
                 param.unk4C = 0xC;
                 paf::View::Load(param, (void (*)(paf::View *)) func_000052A4);
@@ -1469,10 +1479,6 @@ void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00008430);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

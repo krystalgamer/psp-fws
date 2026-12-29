@@ -177,7 +177,7 @@ void func_00014798(void)
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_0001CCE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C060(paf::PhXmList *w)
 {
     D_00013158 = w->GetFocus();
@@ -185,6 +185,11 @@ void func_0000C060(paf::PhXmList *w)
         func_0000D430(w->unk1D0, 0x80108302, 0, 0);
         return;
     }
+#if FW_VERSION >= 150
+    if (vsh::OptionMenu::IsOpen()) {
+        return;
+    }
+#endif
     func_00016A7C(w, 1);
     if ((u32) D_00013158 < 2) {
         paf::View *view = (paf::View *) paf::View::Find(D_0001CCE4);
@@ -199,19 +204,29 @@ void func_0000C060(paf::PhXmList *w)
 
         param.name.Assign(D_0001CCE4);
         param.module.Assign("sysconf_plugin");
+#if FW_VERSION >= 103
+        param.unk18 = iface->unk0;
+        param.unk1C = iface->unk4;
+        param.unk24 = iface->unkC;
+#else
         param.iface = *iface;
+#endif
         param.rco.Assign("flash0:/vsh/resource/auth_plugin.rco");
+#if FW_VERSION == 100
         param.unk34 = 0x31;
+#else
+        param.unk34 = 0x30;
+#endif
         param.unk4C = 0xC;
         paf::View::Load(param, (void (*)(paf::View *)) func_00014798);
     } else {
+#if FW_VERSION >= 150
+        func_0000EAF0((s32) &D_0001F31C, D_00013158, 0, 0);
+#else
         func_0000EAF0(&D_0001F31C, D_00013158, 0);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000C060);
 #endif
 
 #if FW_VERSION == 100

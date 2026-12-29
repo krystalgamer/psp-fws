@@ -820,9 +820,16 @@ public:
 #ifdef __cplusplus
 /* a plugin's interface table (Module::GetInterface(1)) */
 struct SysconfPluginIface {
+#if FW_VERSION >= 103
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+#else
     void (*unk0)(void);
     void (*unk4)(void);
     void (*unk8)(void);
+#endif
 };
 void func_0000229C(s32 arg0);
 /* 1.00 layout (as dialogmain's and game's) */
@@ -834,7 +841,14 @@ public:
     }
     Str_0000077C name;
     Str_0000077C module;
+#if FW_VERSION >= 103
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+#else
     SysconfPluginIface iface;
+#endif
     Str_0000077C rco;
     s32 unk30;
     s32 unk34;
