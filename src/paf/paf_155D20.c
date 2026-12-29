@@ -1,5 +1,201 @@
-/* lang: c++ */
+/* compiler[150]: 1.6.1 */
+/* compiler[151]: 1.6.1 */
+/* compiler[152]: 1.6.1 */
+/* cflags[150]: -O2 -fno-merge-constants */
+/* cflags[151]: -O2 -fno-merge-constants */
+/* cflags[152]: -O2 -fno-merge-constants */
+/* SDK gmo_part.o (plain C, cc1 1.6.1) in 1.50-1.52 */
 #include "common.h"
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#include "paf_gmo_private.h"
+
+extern SceGmoPart *D_001D7798;
+extern SceGmoArraysHeader *D_001D779C;
+extern int D_001D77A0;
+
+SceGmoChunk *func_00155B04(SceGmoPart *part, int index);
+void func_00155DFC(SceGmoMesh *mesh);
+void func_00155F34(SceGmoPart *part);
+_Bool func_00155F54(int index);
+void func_00155FD0(SceGmoDrawArrays *cmd);
+void func_00156060(SceGmoDrawBSpline *cmd);
+void func_0015615C(SceGmoDrawRectMesh *cmd);
+void func_001562A4(SceGmoDrawRectPatch *cmd);
+
+void func_00155D20(SceGmoMesh *mesh, SceGmoModel *model, SceGmoBone *bone, SceGmoPart *part) {
+    if (mesh == 0) return;
+
+    func_00159818(bone, model, mesh->m_blend_subset, mesh->m_n_blend_subset);
+
+    SceGmoMaterial *material = func_00153104(model, mesh->m_material);
+    if (material == 0) {
+        func_00155F34(part);
+        func_00155DFC(mesh);
+        return;
+    }
+
+    func_00155F34(part);
+    int count = func_00156D68(material);
+    {
+        int i;
+        for (i = 0; i < count; i++) {
+            if (func_0015986C(material, model, i) == 0) continue;
+            func_00155DFC(mesh);
+        }
+    }
+}
+
+void func_00155DFC(SceGmoMesh *mesh) {
+    SceGmoChunk *chunk = mesh->m_chunk;
+    SceGmoChunk *end = SCEGMO_CHUNK_NEXT(chunk);
+    for (chunk = SCEGMO_CHUNK_CHILD(chunk); chunk < end; chunk = SCEGMO_CHUNK_NEXT(chunk)) {
+        void *args = SCEGMO_CHUNK_ARGS(chunk);
+
+        switch (SCEGMO_CHUNK_TYPE(chunk)) {
+            case SCEGMO_KNOT_VECTOR_U:
+                break;
+            case SCEGMO_KNOT_VECTOR_V:
+                break;
+            case SCEGMO_DRAW_ARRAYS:
+                if (func_00155F54(((SceGmoDrawArrays *) args)->arrays)) func_00155FD0((SceGmoDrawArrays *) args);
+                break;
+            case SCEGMO_DRAW_PARTICLE:
+                break;
+            case SCEGMO_DRAW_B_SPLINE:
+                if (func_00155F54(((SceGmoDrawBSpline *) args)->arrays)) func_00156060((SceGmoDrawBSpline *) args);
+                break;
+            case SCEGMO_DRAW_RECT_MESH:
+                if (func_00155F54(((SceGmoDrawRectMesh *) args)->arrays)) func_0015615C((SceGmoDrawRectMesh *) args);
+                break;
+            case SCEGMO_DRAW_RECT_PATCH:
+                if (func_00155F54(((SceGmoDrawRectPatch *) args)->arrays)) func_001562A4((SceGmoDrawRectPatch *) args);
+                break;
+        }
+    }
+}
+
+void func_00155F34(SceGmoPart *part) {
+    D_001D7798 = part;
+    D_001D779C = 0;
+    D_001D77A0 = -1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_155D20", func_00155F54);
+
+void func_00155FD0(SceGmoDrawArrays *cmd) {
+    SceGmoArraysHeader *arrays = D_001D779C;
+
+    func_00159B20(0);
+
+    int mode = cmd->mode;
+    int n_verts = cmd->n_verts;
+    int n_prims = cmd->n_prims;
+    unsigned short *indices = cmd->indices;
+    int format = arrays->format;
+    void *buffer = arrays + 1;
+    if (SCEGMO_PRIM_SEQUENTIAL & mode) {
+        int stride = format >> 24;
+        stride += ((format >> 18) & 7) * stride;
+        buffer = (char *) buffer + stride * indices[0];
+        format &= ~(2 << 11);
+        indices = 0;
+    }
+    func_0015F3E4(mode, format, n_verts, n_prims, indices, buffer);
+}
+
+void func_00156060(SceGmoDrawBSpline *cmd) {
+    SceGmoArraysHeader *arrays = D_001D779C;
+
+    int width = cmd->width;
+    int height = cmd->height;
+    int format = arrays->format;
+    if ((3 << 0) & format) {
+        func_00159B20(0);
+    } else {
+        rect tmp = { 0, 0, 1.0f / (width - 3), 1.0f / (height - 3) };
+        func_00159B20(&tmp);
+    }
+
+    int mode = cmd->mode;
+    int flags_u = 3 & (mode >> 12);
+    int flags_v = 3 & (mode >> 14);
+    unsigned short *indices = cmd->indices;
+    void *buffer = arrays + 1;
+    if (SCEGMO_PRIM_SEQUENTIAL & mode) {
+        int stride = format >> 24;
+        stride += ((format >> 18) & 7) * stride;
+        buffer = (char *) buffer + stride * indices[0];
+        format &= ~(2 << 11);
+        indices = 0;
+    }
+    func_0015F644(format, width, height, flags_u, flags_v, indices, buffer);
+}
+
+void func_0015615C(SceGmoDrawRectMesh *cmd) {
+    SceGmoArraysHeader *arrays = D_001D779C;
+
+    func_00159B20(0);
+
+    int mode = cmd->mode;
+    int width = cmd->width;
+    int height = cmd->height;
+    unsigned short *indices = (unsigned short *) func_0015DE14(sizeof(short) * width * 2 * (height - 1));
+    unsigned short *sp = cmd->indices;
+    unsigned short *dp = indices;
+    int index = 0;
+    if (SCEGMO_PRIM_SEQUENTIAL & mode) {
+        index = sp[0];
+        sp = 0;
+    }
+    int index2 = index + width;
+    {
+        int i;
+        for (i = 1; i < height; i++) {
+            int j;
+            for (j = 0; j < width; j++) {
+                dp[0] = (sp == 0) ? index : sp[index];
+                dp[1] = (sp == 0) ? index2 : sp[index2];
+                dp += 2;
+                index += 1;
+                index2 += 1;
+            }
+        }
+    }
+    int n_verts = width * 2;
+    int format = arrays->format;
+    void *buffer = arrays + 1;
+    sceKernelDcacheWritebackAll();
+    func_0015F3E4(mode, format, n_verts, height - 1, indices, buffer);
+}
+
+void func_0011AF64(int, int, int, void *, void *);
+void func_001562A4(SceGmoDrawRectPatch *cmd) {
+    SceGmoArraysHeader *arrays = D_001D779C;
+
+    int width = cmd->width;
+    int height = cmd->height;
+    int format = arrays->format;
+    if ((3 << 0) & format) {
+        func_00159B20(0);
+    } else {
+        rect tmp = { 0, 0, 1.0f / (width / 3), 1.0f / (height / 3) };
+        func_00159B20(&tmp);
+    }
+
+    int mode = cmd->mode;
+    unsigned short *indices = cmd->indices;
+    void *buffer = arrays + 1;
+    if (SCEGMO_PRIM_SEQUENTIAL & mode) {
+        int stride = format >> 24;
+        stride += ((format >> 18) & 7) * stride;
+        buffer = (char *) buffer + stride * indices[0];
+        format &= ~(2 << 11);
+        indices = 0;
+    }
+    func_0011AF64(format, width, height, indices, buffer);
+}
+#else
 #include "paf_decls.h"
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00155D20);
@@ -21,6 +217,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_00156060);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015615C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001562A4);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001563B8);
