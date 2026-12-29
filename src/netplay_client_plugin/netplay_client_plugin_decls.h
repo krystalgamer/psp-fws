@@ -699,7 +699,7 @@ public:
     int Lock(const char *name);
     int Unlock(const char *name);
 };
-    int BusyIcon_Dec();
+    void BusyIcon_Dec();
 }
 }
 #endif
@@ -975,7 +975,11 @@ extern s32 func_00001374;
 #if FW_VERSION >= 201
 extern M2C_UNK func_000014F4;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001540(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+#else
 extern M2C_UNK func_00001540;
+#endif
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
@@ -1066,7 +1070,7 @@ void func_00001B38(s32 arg0, NcpEvent *arg1);
 void func_00001B7C(paf::PhHandler *arg0);
 void func_00001D44(void);
 void func_00001D4C(s32 arg0, NcpEvent *arg1);
-void func_0000209C(paf::PhHandler *arg0);
+void func_0000209C(paf::PhWidget *arg0);
 void func_00002138(void);
 #if FW_VERSION < 201
 void func_00002140(paf::PhWidget *w, NcpEvent *arg1);

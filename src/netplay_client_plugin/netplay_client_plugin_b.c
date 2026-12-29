@@ -865,7 +865,21 @@ s32 func_000014F4(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001540);
+extern "C" void func_00000AFC(void);
+void func_00001540(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19((s32) paf::View::Find(D_0000E25C), (M2C_UNK *) D_00006588, -1));
+    vsh::ShowButtonNavigation_Back(true);
+    paf::PhWidget *target = D_0000E900->FindWidget(D_000065BC);
+    if (err == 0) {
+        D_00006F40 = 1;
+        w->SetTimeout(3, 3000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000AFC, target);
+    } else {
+        D_00006F40 = 4;
+        vsh::BusyIcon_Dec();
+        func_00000C78(paf::WidgetCast<paf::PhScene>(w), err, target);
+        D_0000E910 = err;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -883,7 +897,22 @@ s32 func_000013E4(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001430);
+extern "C" const char D_0000648C[];
+extern "C" void func_00001430(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19(paf::View::Find(D_00006588), D_000065BC, -1));
+    vsh::ShowButtonNavigation_Back(true);
+    if (err == 0) {
+        D_00006B40 = 1;
+    } else {
+        D_00006B40 = 4;
+        vsh::BusyIcon_Dec();
+        paf::PhWidget *target = D_0000E900->FindWidget(D_0000648C);
+        paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+        w->KillTimerCB(3);
+        func_00000C78(scene, err, target);
+        D_0000E910 = err;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1195,10 +1224,8 @@ void func_00001A28(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" const char D_0000648C[];
 extern "C" s32 D_00006B38;
 extern "C" s32 D_00006B3C;
-extern "C" void func_00001430(void);
 extern "C" void func_00000AB0_v102(void);
 void func_00001A28(paf::PhWidget *w) {
     void *bar = D_0000E900->FindWidget(D_0000648C);
@@ -1354,16 +1381,29 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001F48);
 #endif
 
 #if FW_VERSION == 100
-void func_0000209C(paf::PhHandler *arg0) {
+void func_0000209C(paf::PhWidget *arg0) {
     vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
     vsh::ShowButtonNavigation_Enter((bool) 0);
     arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000012BC), (void*) (0));
     Job_Start(0, (void *) func_00002528, arg0, -1, -1, &func_000015D4);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_0000209C);
+#elif FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000209C(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19(paf::View::Find(D_00006588), D_000065BC, -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    w->SetCallBack(0x10001, func_000012BC, 0);
+    Job_Start(0, (void *) func_00002528, w, -1, -1, (void *) func_0000156C);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000DD4, D_0000E900->FindWidget(D_0000E378));
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000209C(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19((s32) paf::View::Find(D_0000E25C), (M2C_UNK *) D_00006588, -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    D_0000E900->FindWidget(D_0000E378)->vfunc6C(0xF, 0x20);
+    w->SetCallBack(0x10001, func_00001290, 0);
+    Job_Start(0, (void *) func_00002528, w, -1, -1, (void *) func_00001684);
+    w->SetInterval(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000E20, D_0000E900->FindWidget(D_0000E378));
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1557,7 +1597,29 @@ extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000025B4);
+extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION < 150
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_00006560, -1));
+#else
+        Str_00003E08 msg((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006560, -1));
+#endif
+        s32 unused[4]; /* real wstring is larger than Str_00003E08 */
+        paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+        paf::PhWidget *x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000657C);
+        x->HideFade(200.0f, true, 0);
+#if FW_VERSION < 150
+        sceVshCommonGui_1A6F3382(scene, &msg, 0, (void (*)(void)) func_000008DC, 4, 1, (s32) x);
+#else
+        sceVshCommonGui_1A6F3382(scene, &msg, 7, (void (*)(void)) func_000008FC, 4, 1, (s32) x);
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION < 201
