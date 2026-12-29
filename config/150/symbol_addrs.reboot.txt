@@ -437,3 +437,4 @@ sceKernelAssert = 0x000003C8; // type:func
 strcmp = 0x00002F5C; // type:func
 D_0002C79C = 0x0002EB34;
 func_00000784 = 0x00000720; // type:func
+func_00000AF4 = 0x00000A9C; // type:func
