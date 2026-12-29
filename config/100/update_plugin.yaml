@@ -56,7 +56,6 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, update_plugin]
       - [0x232C, c, update_plugin_b]
-      - [0x2CE0, c, update_plugin_002C60]
       - [0x2E54, c, update_plugin_00439C]
       - [0x3CEC, c, update_plugin_c]
       - [0x4984, c, update_plugin_crtend]
