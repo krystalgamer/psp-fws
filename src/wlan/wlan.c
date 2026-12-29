@@ -930,7 +930,7 @@ s32 func_00000E7C(SceWlanSoftc *sc) {
     ((u32 *)buf)[2] = 0;
     ((u32 *)buf)[3] = 0;
     ((u32 *)buf)[4] = 0;
-    func_0000B050(sc->mac, 0x201, buf);
+    func_0000A98C(sc->mac, 0x201, buf);
     *(SceWlanEtherAddr16 *)&sc->etherAddr = *(SceWlanEtherAddr16 *)&buf[3];
     sc->unkA0 = func_0000310C();
     return 0;
@@ -1508,10 +1508,10 @@ s32 sceWlanDevSetGPIO(u32 pin, s32 val) {
             func_0000970C(sc->mac, 1);
         dir[0] = pin;
         dir[1] = 1;
-        func_0000B050(sc->mac, 0x206, dir);
+        func_0000A98C(sc->mac, 0x206, dir);
         set[0] = pin;
         set[1] = (val == 1);
-        ret = func_0000B050(sc->mac, 0x208, set);
+        ret = func_0000A98C(sc->mac, 0x208, set);
         if ((sc->flags & 0x80) == 0)
             func_00009678(sc->mac, 1);
     }
@@ -1561,7 +1561,7 @@ s32 sceWlanDevGetStateGPIO(u32 pin) {
         buf[0] = pin;
         if ((sc->flags & 0x80) == 0)
             func_0000970C(sc->mac, 1);
-        ret = func_0000B050(sc->mac, 0x209, buf);
+        ret = func_0000A98C(sc->mac, 0x209, buf);
         if ((sc->flags & 0x80) == 0)
             func_00009678(sc->mac, 1);
         if (ret == 0)
@@ -3228,7 +3228,7 @@ s32 func_000037A0(SceWlanSoftc *sc, u32 val) {
     u32 buf[4];
 
     buf[0] = val & 0x1FF;
-    return func_0000B050(sc->mac, 9, buf);
+    return func_0000A98C(sc->mac, 9, buf);
 }
 #endif
 
@@ -4770,11 +4770,11 @@ s32 func_00005FA8(SceWlanSoftc *sc, SceWlanKeyReq *in) {
             cmd->keys[i].type = map.v[in->keys[i].type];
             memcpy(cmd->keys[i].data, in->keys[i].data, D_00013D3C[in->keys[i].type]);
         }
-        ret = func_0000B050(sc->mac, 0xE, cmd);
+        ret = func_0000A98C(sc->mac, 0xE, cmd);
     } else if (in->mode == 2) {
     } else if (in->mode == 0) {
         cmd->mode = 0;
-        ret = func_0000B050(sc->mac, 0xE, cmd);
+        ret = func_0000A98C(sc->mac, 0xE, cmd);
     } else {
         ret = 0x80410D04;
     }
@@ -6398,7 +6398,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000A898);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_0000B050);
+INCLUDE_ASM("nonmatchings/wlan", func_0000A98C);
 
 INCLUDE_ASM("nonmatchings/wlan", func_0000B1CC);
 
