@@ -309,11 +309,13 @@ extern unsigned char D_00006FD4[0xA80];
 #if FW_VERSION == 150
 extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
 extern struct gm_channel D_000063B0[3];
+extern char D_000063D8[0x400];
 extern unsigned char D_000067D8[0xA80];
 #endif
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern const unsigned char D_000059F0[3] __attribute__((aligned(4)));
 extern struct gm_channel D_000062F0[3];
+extern char D_00006318[0x400];
 extern unsigned char D_00006718[0xA80];
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -326,6 +328,7 @@ extern struct handler D_00007000;
 #endif
 #if FW_VERSION == 103
 extern int D_00007030;
+extern char D_00007034[0x400];
 #endif
 extern const struct gm_param D_00006144[];
 extern const char D_000066F0[];	
