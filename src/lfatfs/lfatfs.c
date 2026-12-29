@@ -19,16 +19,29 @@ static inline void lflashAssert(s32 ok, const char *file, const char *func, s32 
 }
 
 #if FW_VERSION < 201
+#if FW_VERSION == 152
+#define NODE_ATTACH(iob, out, unit, path, par) node_attach((iob), (out), (unit), (path), (par))
+#else
+#define NODE_ATTACH(iob, out, unit, path, par) node_attach((out), (unit), (path), (par))
+#endif
 /* finds the mounted unit of an iob */
 static inline s32 iob2unit(SceIoIob *iob, UFatUnit **out) {
     s32 unitNum = iob->i_unit;
     UFatUnit *unit;
 
+#if FW_VERSION == 152
+    if (unitNum < 0 || unitNum >= D_0000EA74) {
+        Kprintf(D_0000D32C, D_0000D358, unitNum);
+        return 0x80010018;
+    }
+    unit = &D_0000EA78[unitNum];
+#else
     if (unitNum < 0 || unitNum >= D_0000D604) {
         Kprintf(D_0000D218, D_0000D244, unitNum);
         return 0x80010018;
     }
     unit = &D_0000D608[unitNum];
+#endif
     if (!(unit->flags & 1)) {
         return 0x80020321;
     }
@@ -233,14 +246,17 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C94C);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000658);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* long name of the directory entry being read */
 extern u8 D_0000D62C[0x100];
 s32 func_00000FF8(UFatUnit *unit, s32 cluster);
 s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr);
+s32 func_00001258(u8 *name, u8 *sfn, s32 num, s32 clearAttr);
 s32 func_00001620(const u8 *a, const char *b);
 void func_000019E8(UFatUnit *u, u8 *buf);
 s32 func_000017FC(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk);
+s32 func_00001AF0(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk);
+void func_00006894(const u8 *sfn, u8 *dst);
 
 static inline UFatNode *node_alloc_inline(UFatUnit *unit, s32 dirCluster) {
     UFatNode *node = D_0000D614;
@@ -287,12 +303,22 @@ static inline s32 get_start_cluster_inline(UFatUnit *unit, const u8 *ent) {
 }
 
 static inline s32 ufat_lfn_checksum(const u8 *p) {
+#if FW_VERSION >= 151
+    u32 chk = 0;
+    s32 i = 0;
+    while (i++ < 11) {
+        chk = ((chk << 7) | (chk >> 1)) & 0xFF;
+        chk = (chk + *p++) & 0xFF;
+    }
+    return chk;
+#else
     u32 chk = 0;
     s32 i = 0;
     while (i++ < 11) {
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
     }
     return chk;
+#endif
 }
 
 /* compares the first component of a path with a long name; returns the rest of the path or NULL */
@@ -1306,17 +1332,18 @@ s32 func_00000FF8(UFatUnit *unit, s32 cluster) {
     return v & unit->fatMask;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001258);
 #endif
 
-#if FW_VERSION < 151
-/*
- * Makes the 8.3 name of a path component. `num` is the number for the "~num" tail (0: only classify the name).
- * Returns 0: not a valid name (or the number does not fit), 1: the name is its own 8.3 name,
- * 2: 8.3 apart from the case of its letters, 3: needs a long name entry.
- */
+#if FW_VERSION < 201
+#if FW_VERSION >= 151
+#define LF_SFN_TBL D_0000E034
+s32 func_00001258(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
+#else
+#define LF_SFN_TBL D_0000D364
 s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
+#endif
     s32 kind;
     s32 len;
     s32 i;
@@ -1355,7 +1382,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
         return 0;
     }
     for (p = name, i = 0; i < len; i++, p++) {
-        if (D_0000D364[*p] == 0) {
+        if (LF_SFN_TBL[*p] == 0) {
             return 0;
         }
     }
@@ -1381,7 +1408,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
         }
         for (i = 0, j = 8; i < extLen && j < 11; i++, j++) {
             c = ext[i];
-            sfn[j] = u = D_0000D364[c];
+            sfn[j] = u = LF_SFN_TBL[c];
             if (u != c && kind != 3) {
                 kind = 2;
             }
@@ -1404,7 +1431,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
     }
     for (j = 0, p = name; p < ext && j < 8; j++, p++) {
         c = *p;
-        sfn[j] = u = D_0000D364[c];
+        sfn[j] = u = LF_SFN_TBL[c];
         if (u != c && kind != 3) {
             kind = 2;
         }
@@ -1662,7 +1689,44 @@ void func_000019E8(UFatUnit *u, u8 *buf) {
     *dst = 0;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001AF0(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
+    u8 seq = ent[0];
+    s32 idx = seq & 0x3F;
+    s32 off, n;
+
+    if (idx == 0 || idx >= 10) {
+        return -1;
+    }
+    if (seq & 0x40) {
+        chk = ent[0xD];
+    } else if (chk != ent[0xD]) {
+        return -1;
+    }
+    off = ((ent[0] & 0x3F) * 13 - 13) << 1;
+    n = func_0000372C(unit, dst + off, ent + 1, 10);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_0000372C(unit, dst + off, ent + 0xE, 12);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_0000372C(unit, dst + off, ent + 0x1C, 4);
+    if (n < 0) {
+        return -1;
+    }
+    return chk;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001AF0);
 #endif
 
@@ -5322,7 +5386,7 @@ detach:
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-#if FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 func_00004BA8(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
@@ -5332,7 +5396,7 @@ s32 func_00004BA8(SceIoIob *iob, const char *path){
     if (ret < 0) {
         return ret;
     }
-    ret = node_attach(&node, unit, path, 0);
+    ret = NODE_ATTACH(iob, &node, unit, path, 0);
     if (ret < 0) {
         return ret;
     }
@@ -5468,7 +5532,7 @@ out:
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-#if FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode) {
     u8 ent[2][0x20]; /* "." and ".." */
     UFatNode *node = NULL;
@@ -5485,7 +5549,7 @@ s32 func_00003AD8(SceIoIob *iob, const char *path, s32 mode) {
     if (ret < 0) {
         return ret;
     }
-    ret = node_attach(&node, unit, path, &parent);
+    ret = NODE_ATTACH(iob, &node, unit, path, &parent);
     if (ret != 0x80010002) {
         if (ret >= 0) {
             node_detach(node);
@@ -5663,7 +5727,7 @@ detach:
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-#if FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 func_00003F94(SceIoIob *iob, const char *path){
     u8 ent[0x20];
     u32 tmp[2];
@@ -5676,7 +5740,7 @@ s32 func_00003F94(SceIoIob *iob, const char *path){
     if (ret < 0) {
         return ret;
     }
-    ret = node_attach(&node, unit, path, 0);
+    ret = NODE_ATTACH(iob, &node, unit, path, 0);
     if (ret < 0) {
         return ret;
     }
@@ -5781,7 +5845,7 @@ s32 ufat_dopen(SceIoIob *iob, const char *path){
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-#if FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 ufat_dopen(SceIoIob *iob, const char *path){
     UFatUnit *unit;
     UFatNode *node;
@@ -5792,7 +5856,7 @@ s32 ufat_dopen(SceIoIob *iob, const char *path){
         Kprintf("lfatfs.c:%s:iob2unit failed\n", "ufat_dopen");
         return ret;
     }
-    ret = node_attach(&node, unit, path, 0);
+    ret = NODE_ATTACH(iob, &node, unit, path, 0);
     if (ret < 0) {
         return ret;
     }
@@ -5872,7 +5936,7 @@ ret0:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
     u8 ent[0x20];
     UFatNode *node = iob->i_private;
@@ -5903,7 +5967,11 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
             continue;
         }
         if (unit->nameMode != 1 && ent[11] == 0x0F) {
+#if FW_VERSION >= 151
+            lfnChk = func_00001AF0(unit, (u8 *)dir->d_name, ent, lfnChk);
+#else
             lfnChk = func_000017FC(unit, (u8 *)dir->d_name, ent, lfnChk);
+#endif
             continue;
         }
         if (ent[11] & 8) {
@@ -5913,17 +5981,29 @@ s32 func_00004398(SceIoIob *iob, SceIoDirent *dir){
         break;
     }
     p = ent;
+#if FW_VERSION >= 151
+    chk = ufat_lfn_checksum(p);
+#else
     chk = 0;
     i = 0;
     while (i++ < 11) {
         chk = (((chk << 7) | (chk >> 1)) + *p++) & 0xFF;
     }
+#endif
     if (lfnChk == (s32)chk) {
         func_000019E8(unit, (u8 *)dir->d_name);
     } else {
+#if FW_VERSION >= 151
+        func_00006894(ent, (u8 *)dir->d_name);
+#else
         func_00006098(ent, (u8 *)dir->d_name);
+#endif
     }
+#if FW_VERSION == 152
+    func_00006CD4(iob, unit, ent, &dir->d_stat);
+#else
     func_000061A8(unit, ent, &dir->d_stat);
+#endif
     return sizeof(SceIoDirent);
 ret0:
     return 0;
@@ -5957,7 +6037,7 @@ s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat){
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-#if FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat){
     UFatUnit *unit = NULL;
     UFatNode *node;
@@ -5970,11 +6050,15 @@ s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat){
     if (ret < 0) {
         return ret;
     }
-    ret = node_attach(&node, unit, path, 0);
+    ret = NODE_ATTACH(iob, &node, unit, path, 0);
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION == 152
+    func_00006CD4(iob, unit, (const u8 *)&node->dirent, stat);
+#else
     func_000061A8(unit, (const u8 *)&node->dirent, stat);
+#endif
     node_detach(node);
     return 0;
 }
@@ -6716,7 +6800,7 @@ s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
     s32 sec;
     s32 ret;
@@ -6780,7 +6864,7 @@ s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00005BE4);
 #endif
 
@@ -6908,7 +6992,26 @@ s32 func_00006008(UFatUnit *unit, u32 cluster) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+void func_00006894(const u8 *sfn, u8 *dst) {
+    u32 ch = sfn[0];
+    s32 i;
+
+    if (ch != 0 && ch != 0xE5) {
+        *dst++ = D_0000E134[(ch == 5) ? 0xE5 : ch];
+        for (i = 1; sfn[i] != ' ' && i < 8; i++) {
+            *dst++ = D_0000E134[sfn[i]];
+        }
+        if (sfn[8] != ' ') {
+            *dst++ = '.';
+            for (i = 0; sfn[i + 8] != ' ' && i < 3; i++) {
+                *dst++ = D_0000E134[sfn[i + 8]];
+            }
+        }
+    }
+    *dst = 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006894);
 #endif
 
@@ -7272,7 +7375,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000071FC);
 INCLUDE_ASM("nonmatchings/lfatfs", func_000074F8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00006DFC(UFatNode *node) {
     u8 ent[0x20];
     u8 del = 0xE5;
@@ -7332,11 +7435,11 @@ loop:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00006DFC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 static inline void node_set_entry_pos(UFatNode *node, const s32 *cluster, const s32 *offset) {
     node->entCluster = *cluster;
     node->entOffset = *offset;
@@ -7385,10 +7488,6 @@ s32 create_file(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *
     node->size = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/lfatfs", create_file);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -7477,12 +7576,12 @@ s32 func_00007274(UFatNode *node, s32 cluster) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007C04);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/lfatfs", func_00007F24);
-#endif
-
-#if FW_VERSION < 152
+s32 func_00007F24(SceIoIob *iob, s32 cmd, void *arg) {
+#else
 s32 func_000073B0(SceIoIob *iob, s32 cmd, void *arg) {
+#endif
     UFatNode *node = iob->i_private;
     UFatUnit *unit = node->unit;
     s32 *out = arg;
@@ -7525,9 +7624,18 @@ s32 func_000073B0(SceIoIob *iob, s32 cmd, void *arg) {
             out[3] = unit->rootEntries - out[4];
         }
         break;
+#if FW_VERSION == 152
+    case 0x208003:
+    case 0x208008:
+    case 0x208020:
+    case 0x208080:
+        ret = 0;
+        break;
+#else
     case 0x8003:
         ret = 0;
         break;
+#endif
     }
     return ret;
 }
@@ -7759,7 +7867,7 @@ s32 func_000077A4(UFatNode *node, s32 grow) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* Writes the directory entry `ent`, preceded by its long name entries, into the first run of free slots. */
 
 s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *name) {
@@ -7772,7 +7880,11 @@ s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *n
     s32 num;
     s32 need;
 
+#if FW_VERSION >= 151
+    ret = func_00001258((u8 *)name, (u8 *)ent, 0, 0);
+#else
     ret = func_00000F4C(name, ent, 0, 0);
+#endif
     if (ret == 0) {
         return 0x80010016;
     }
@@ -7813,7 +7925,11 @@ s32 func_00007884(UFatNode *node, s32 dirCluster, const void *ent, const char *n
     if (ret == 3) {
         /* the short name was shortened: number it until no entry has the same one */
         for (num = 1;; num++) {
+#if FW_VERSION >= 151
+            ret = func_00001258((u8 *)name, (u8 *)ent, num, 0);
+#else
             ret = func_00000F4C(name, ent, num, 0);
+#endif
             if (ret == 0) {
                 return 0x80010016;
             }
@@ -7896,7 +8012,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
 #endif
 
@@ -11706,6 +11822,28 @@ s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd) {
     }
     return 0;
 }
+#elif FW_VERSION == 152
+s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd) {
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel((SceIoIob *)a0) < 4) {
+            Kprintf(D_0000DB20, "df_devctl");
+            return 0x8001000D;
+        }
+    }
+    switch (cmd) {
+    case 0x3D802:
+        func_000093E8();
+        return 0;
+    case 0x3D804:
+        return func_0000B1AC();
+    case 0x3D805:
+        return func_0000B22C();
+    case 0x3D806:
+        func_000093F0();
+        return 0;
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AF3C);
 #endif
@@ -11955,7 +12093,56 @@ s32 func_0000C350(const char *s, s32 *unit, s32 *part, s32 *single) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+const char *func_0000BD64(const char *s, s32 *out) {
+    s32 base = 10;
+    s32 neg = 0;
+    s32 val;
+    const char *p = s;
+
+    *out = 0;
+    while (*p == '-' || *p == '+') {
+        if (*p == '-') {
+            neg ^= 1;
+        }
+        p++;
+    }
+    if (*p == '0') {
+        if (p[1] != 0) {
+            base = 8;
+            p++;
+            if (*p == 'x') {
+                base = 16;
+                p++;
+            }
+        }
+    }
+    if (*p == 0) {
+        return p;
+    }
+    val = 0;
+    while (*p != 0) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'f') {
+            d = *p - 'a' + 10;
+        } else {
+            break;
+        }
+        if (d >= base) {
+            break;
+        }
+        val = val * base + d;
+        p++;
+    }
+    if (neg) {
+        val = -val;
+    }
+    *out = val;
+    return p;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000BD64);
 #endif
 

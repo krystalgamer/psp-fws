@@ -543,12 +543,23 @@ extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
 /* upper-case 8.3 character; 0: not allowed in a name, 1: needs a long name ('_'), 2: dropped */
 extern const u8 D_0000D364[256];
+extern const u8 D_0000E034[256];
 extern u8 D_0000D464[256];
+extern u8 D_0000E134[256];
 #if FW_VERSION < 201
 extern char D_0000D218[];
 extern char D_0000D244[];
+#if FW_VERSION == 152
+extern char D_0000D32C[];
+extern char D_0000D358[];
+s32 node_attach(SceIoIob *iob, UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
+#else
 s32 node_attach(UFatNode **out, UFatUnit *unit, const char *path, s32 *outParentCluster);
+#endif
 s32 create_file(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster);
+s32 func_00007AF8(SceIoIob *iob, const char *path, s32 flags, s32 mode, UFatUnit *unit, s32 dirCluster);
+void func_00006CD4(SceIoIob *iob, UFatUnit *unit, const u8 *de, SceIoStat *stat);
+s32 func_0000A314(SceIoIob *iob, const char *file, s32 flags, s32 mode, void *buf);
 s32 func_000031E8(UFatUnit *unit, s32 offset, const void *buf, s32 size);
 s32 func_00005DC0(UFatUnit *unit);
 s32 func_00006008(UFatUnit *unit, u32 cluster);
@@ -557,6 +568,8 @@ s32 func_00007274(UFatNode *node, s32 newClus);
 #if FW_VERSION < 201
 extern s32 D_0000D604; /* unit count */
 extern UFatUnit *D_0000D608; /* unit array */
+extern s32 D_0000EA74; /* 152 unit count */
+extern UFatUnit *D_0000EA78; /* 152 unit array */
 #endif
 extern UFatNode *D_0000D60C; /* open nodes: first */
 extern UFatNode *D_0000D610; /* open nodes: last */
