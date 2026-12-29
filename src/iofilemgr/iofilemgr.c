@@ -990,7 +990,7 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004A70);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION == 150 || FW_VERSION == 151
+#if FW_VERSION <= 152
 s32 sceIoUnassign(const char *dev) {
     SceIoIob *iob;
     SceIoAlias *alias;
@@ -1015,10 +1015,19 @@ s32 sceIoUnassign(const char *dev) {
     }
     {
         SceIoIob *p = iob;
+#if FW_VERSION == 152
+        s32 err = func_00001D08(p, alias->attr, alias->dev, 0x1000000, alias->i_unit);
+        if (err < 0) {
+            func_00001BF0(iob);
+            setK1(oldK1);
+            return err;
+        }
+#else
         p->i_flgs = 0;
         p->i_unit = alias->i_unit;
         p->i_flgs |= 0x1000000;
         p->i_de = alias->dev;
+#endif
         if (alias->attr == 0x10) {
             if (alias->dev->d_dp->dt_func->df_umount != NULL) {
                 ret = alias->dev->d_dp->dt_func->df_umount(p, alias->blockDev);
