@@ -124,7 +124,25 @@ INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F0);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_000055F4);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_000057C0);
+s32 func_000057C0(void) {
+    s32 count = 0;
+    s32 ret;
+    u32 size;
+    s32 leaves;
+
+    ret = sceIdStorageLookup(0x102, 0x8C, &count, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    size = count * 20 + 0xC0;
+    if (size & 0x1FF) {
+        leaves = size >> 9;
+        leaves++;
+        return leaves << 9;
+    }
+    leaves = size >> 9;
+    return leaves << 9;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00005828);
 
@@ -215,11 +233,101 @@ u32 func_00005BD0(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005BE8);
+s32 func_00005BE8(s32 arg0) {
+    u32 val;
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005CBC);
+    if (arg0 < 0) {
+        return 0x80211005;
+    }
+    __asm__ volatile("sync");
+    val = *(volatile u32 *)0xBDF00018;
+    if (!(val & 0x10)) {
+        if (arg0 == 0xB0) {
+            return 0;
+        }
+        return 0x80211005;
+    }
+    sceKernelWaitSema(D_00012C10, 1, NULL);
+    if (val & 0x100) {
+        if (arg0 == 0xB0) {
+            *(volatile u32 *)0xBDF00018 = *(volatile u32 *)0xBDF00018;
+        }
+    } else {
+        if (arg0 != 0xB0) {
+            *(volatile u32 *)0xBDF00018 |= 1;
+        }
+    }
+    sceKernelSignalSema(D_00012C10, 1);
+    __asm__ volatile("sync");
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005DCC);
+s32 func_00005CBC(s32 a0, s32 s0, s32 a1, s32 s1, s32 a2, s32 s2, s32 a3, s32 s3, s32 a4, s32 s4, s32 a5, s32 s5) {
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00060 = __builtin_allegrex_ext(a0, 0, 29);
+    *(volatile unsigned long *)0xBDF00064 = s0;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00068 = __builtin_allegrex_ext(a1, 0, 29);
+    *(volatile unsigned long *)0xBDF0006C = s1;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00070 = __builtin_allegrex_ext(a2, 0, 29);
+    *(volatile unsigned long *)0xBDF00074 = s2;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00078 = __builtin_allegrex_ext(a3, 0, 29);
+    *(volatile unsigned long *)0xBDF0007C = s3;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00080 = __builtin_allegrex_ext(a4, 0, 29);
+    *(volatile unsigned long *)0xBDF00084 = s4;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00088 = __builtin_allegrex_ext(a5, 0, 29);
+    *(volatile unsigned long *)0xBDF0008C = s5;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+void func_00005DCC(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+    __asm__ volatile("sync");
+    if (a0 != 0) {
+        *(volatile u32 *)0xBDF00028 |= 0x1;
+    }
+    if (a1 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x2;
+    }
+    if (a2 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x10;
+    }
+    if (a3 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x20;
+    }
+    if (a4 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x40;
+    }
+    if (a5 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x80;
+    }
+    if (a6 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x10000;
+    }
+    if (a7 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x20000;
+    }
+    if (a8 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x40000;
+    }
+    if (a9 != 0) {
+        __asm__ volatile("sync");
+        *(volatile u32 *)0xBDF00028 |= 0x80000;
+    }
+    __asm__ volatile("sync");
+}
 
 void func_00005F0C(u32 *out) {
     __asm__ volatile("sync");
@@ -229,7 +337,33 @@ void func_00005F0C(u32 *out) {
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_0000625C);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00008F0C);
+s32 func_00008F0C(s32 *p) {
+    u32 a0, s0, a1, s1, a2, s2, a3, s3;
+
+    func_00005CBC(p[0], p[6], p[1], p[7], p[2], p[8], p[3], p[9], p[4], p[10], p[5], p[11]);
+    a0 = p[12];
+    s0 = p[16];
+    a1 = p[13];
+    s1 = p[17];
+    a2 = p[14];
+    s2 = p[18];
+    a3 = p[15];
+    s3 = p[19];
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00040 = __builtin_allegrex_ext(a0, 0, 29);
+    *(volatile unsigned long *)0xBDF00044 = s0;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00048 = __builtin_allegrex_ext(a1, 0, 29);
+    *(volatile unsigned long *)0xBDF0004C = s1;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00050 = __builtin_allegrex_ext(a2, 0, 29);
+    *(volatile unsigned long *)0xBDF00054 = s2;
+    __asm__ volatile("sync");
+    *(volatile unsigned long *)0xBDF00058 = __builtin_allegrex_ext(a3, 0, 29);
+    *(volatile unsigned long *)0xBDF0005C = s3;
+    __asm__ volatile("sync");
+    return 0;
+}
 
 s32 func_00009018(u32 a0, SceUmdSpkParam *param) {
     u32 addr0 = (u32)param->addr[0];
@@ -774,7 +908,17 @@ s32 func_0000834C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00008374);
+s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
+    u32 i;
+    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
+
+    for (i = 0; i < n; i++) {
+        if (func_000084A0(e[i].key, a, b) == 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00008410);
 
@@ -988,3 +1132,4 @@ s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param) {
     return ret;
 }
 #endif
+
