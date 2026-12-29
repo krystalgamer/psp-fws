@@ -193,8 +193,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000AF4);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadReplySession);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
-
 #if FW_VERSION == 100
 s32 sceNetAdhocDownloadSend(s32 totalSize, void *cbArg, s32 (*cb)(void *arg, void **buf, s32 *size))
 {
@@ -260,9 +258,10 @@ err:
         sceNetAdhocPtpClose(sock, 0);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadSend);
 #endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadSend);
 #endif
 
 #if FW_VERSION >= 250
@@ -438,9 +437,7 @@ s32 sceNetAdhocDownloadStartServer(s32 a0, s32 a1, s32 a2, s32 a3)
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortReplySession(void)
 {
     s32 intr;
@@ -473,7 +470,7 @@ s32 sceNetAdhocDownloadAbortSend(void)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION < 103
 s32 sceNetAdhocDownloadStopServer(void)
 {
     if (D_00002390 == 0)
@@ -488,13 +485,11 @@ s32 sceNetAdhocDownloadStopServer(void)
     D_00002394->unk24 = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopServer);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadDeleteServer(void)
 {
     s32 ret;
@@ -515,13 +510,11 @@ s32 sceNetAdhocDownloadDeleteServer(void)
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadDeleteServer);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadTermServer(void)
 {
     s32 ret;
@@ -538,15 +531,13 @@ s32 sceNetAdhocDownloadTermServer(void)
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermServer);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
+#if FW_VERSION < 150 || FW_VERSION == 152
 s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
 {
     char nick[0x80];
@@ -589,17 +580,13 @@ s32 sceNetAdhocDownloadCreateClient(s32 arg0, s32 arg1)
     D_000023C4->matchingId = ret;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 150 || FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateClient);
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#else
 s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
 {
     SceDlServerNode *node;
@@ -654,7 +641,7 @@ s32 sceNetAdhocDownloadGetServerList(s32 *buflen, void *buf)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadGetServerList);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION < 103
 s32 sceNetAdhocDownloadRequestSession(u8 *mac)
 {
     u32 bits;
@@ -688,11 +675,230 @@ s32 sceNetAdhocDownloadRequestSession(u8 *mac)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRequestSession);
+#if FW_VERSION == 100
+s32 sceNetAdhocDownloadRecv(void *buf, s32 bufsize, void *cbArg, s32 (*cb)(void *arg, u32 totalSize, void *buf, s32 chunkSize))
+{
+    u8 mac[6];
+    u16 peerPort;
+    u32 totalSize;
+    s32 len;
+    s32 chunkSize;
+    s32 sock;
+    s32 ret;
+    u32 received;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 3)
+        return 0x80410C07;
+    ret = sceNetGetLocalEtherAddr(mac);
+    if (ret < 0)
+        return ret;
+    sock = sceNetAdhocPtpListen(mac, 0x8001, 0x2000, 200000, 50, 1, 0);
+    if (sock < 0) {
+        goto err;
+    }
+    D_000023C4->sock = sock;
+retry_accept:
+    ret = sceNetAdhocPtpAccept(sock, mac, &peerPort, 0, 0);
+    if (ret < 0)
+        goto err;
+    if (func_00001DD4(mac, &D_000023C4->unk20, 6) != 0 || peerPort != 0x8001) {
+        sceNetAdhocPtpClose(ret, 0);
+        goto retry_accept;
+    }
+    D_000023C4->sock = 0;
+    sceNetAdhocPtpClose(sock, 0);
+    sock = ret;
+    D_000023C4->sock = ret;
+    len = 4;
+    ret = sceNetAdhocPtpRecv(sock, &totalSize, &len, 0, 0);
+    if (ret < 0)
+        goto err;
+    totalSize = __builtin_allegrex_wsbw(totalSize);
+    received = 0;
+    while (received < totalSize) {
+        chunkSize = bufsize;
+        ret = sceNetAdhocPtpRecv(sock, buf, &chunkSize, 0, 0);
+        if (ret < 0)
+            goto err;
+        if (cb(cbArg, totalSize, buf, chunkSize) < 0) {
+            ret = 0x80410C0C;
+            goto err;
+        }
+        received += chunkSize;
+    }
+err:
+    D_000023C4->state = 4;
+    if (ret == (s32)0x80410708)
+        ret = 0x80410C0A;
+    D_000023C4->sock = 0;
+    if (sock > 0)
+        sceNetAdhocPtpClose(sock, 0);
+    return ret;
+}
+
+typedef struct DlBuf {
+    struct DlBuf *next;
+    s32 unk4;
+    void *buf;
+} DlBuf;
+
+s32 sceNetAdhocDownloadStopClient(void)
+{
+    DlBuf *node;
+    DlBuf *next;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 4 && D_000023C4->state != 1)
+        return 0x80410C07;
+    sceNetAdhocMatchingStop(D_000023C4->matchingId);
+    D_000023C4->state = 0;
+    __builtin_memset(&D_000023C4->unk20, 0, 6);
+    sceKernelWaitSema(D_000023C8, 1, 0);
+    for (node = D_00003D64; node != NULL; node = next) {
+        next = node->next;
+        func_000021C4(node->buf);
+        func_000021C4(node);
+    }
+    D_00003D64 = NULL;
+    sceKernelSignalSema(D_000023C8, 1);
+    return 0;
+}
+
+typedef struct SceDlServer1950 {
+    struct SceDlServer1950 *next;
+    s32 optlen;
+    void *opt;
+    u8 mac[6];
+    char nick[0x80];
+    u8 pad92[2];
+    s32 dataLen;
+    void *data;
+    void *extra;
+} SceDlServer1950;
+
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
+
+void func_00001D24(DlNode *n);
+void func_00001D68(DlNode *n);
+
+void func_00001950(s32 id, s32 event, u8 *mac, s32 optlen, void *opt)
+{
+    SceDlServer1950 *srv;
+    s32 intr;
+
+    if (D_000023C4->matchingId != id)
+        return;
+    switch (event) {
+    case 0:
+    case 2:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    default:
+        break;
+    case 1:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            if (srv->optlen == optlen && __builtin_expect(func_00001DD4(srv->opt, opt, optlen) == 0, 1)) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+        } else {
+            srv = (SceDlServer1950 *)func_00002150(0xA0);
+            if (srv == NULL) {
+                sceKernelSignalSema(D_000023C8, 1);
+                break;
+            }
+        }
+        func_00001E48(srv, 0, 0xA0);
+        if (func_0000158C(srv, mac, optlen, opt) < 0) {
+            func_000021C4(srv);
+        } else {
+            func_00001D24((DlNode *)srv);
+            ((void (*)(s32, u8 *, char *, s32, void *, void *))D_000023C4->unkC)(
+                D_000023C4->unk10, mac, srv->nick, srv->dataLen, srv->data, srv->extra);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 4:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2 && func_00001DD4(&D_000023C4->unk20, mac, 6) == 0) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 6:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 3;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    case 10:
+        if (D_000023C4->state != 1)
+            return;
+        sceKernelWaitSema(D_000023C8, 1, NULL);
+        srv = (SceDlServer1950 *)func_00001CC8(mac);
+        if (srv != NULL) {
+            func_00001D68((DlNode *)srv);
+            func_000021C4(srv->opt);
+            func_000021C4(srv);
+        }
+        sceKernelSignalSema(D_000023C8, 1);
+        break;
+    case 9:
+        intr = sceKernelCpuSuspendIntr();
+        if (D_000023C4->state == 2) {
+            D_000023C4->state = 4;
+            sceKernelSetEventFlag(D_000023C4->unk18, 1);
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    }
+}
+
+s32 func_0000158C(SceDlServer1950 *srv, u8 *mac, s32 optlen, void *opt)
+{
+    s32 len;
+    void *p;
+
+    srv->opt = (void *)func_00002150(optlen);
+    if (srv->opt == NULL)
+        return -1;
+    srv->optlen = optlen;
+    func_00001E14(srv->opt, opt, optlen);
+    __builtin_memcpy(srv->mac, mac, 6);
+    p = func_00001B1C(1, srv->opt, srv->optlen, &len);
+    if (p != NULL)
+        __builtin_memcpy(srv->nick, p, 0x80);
+    srv->data = func_00001B1C(2, srv->opt, srv->optlen, &len);
+    if (srv->data != NULL)
+        srv->dataLen = len;
+    else
+        srv->dataLen = 0;
+    srv->extra = func_00001B1C(3, srv->opt, srv->optlen, &len);
+    return 0;
+}
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRequestSession);
 #endif
 
@@ -790,7 +996,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_0000158C);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001BD4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 void *func_00001CC8(const u8 *mac)
 {
     u8 *node;
@@ -801,9 +1007,7 @@ void *func_00001CC8(const u8 *mac)
     }
     return node;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8);
 #endif
 
@@ -811,6 +1015,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8);
 typedef struct DlNode {
     struct DlNode *next;
 } DlNode;
+#endif
 
 void func_00001D24(DlNode *n) {
     DlNode *p;
@@ -824,9 +1029,8 @@ void func_00001D24(DlNode *n) {
     }
     n->next = NULL;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00001D68(DlNode *n)
 {
     DlNode *prev;
@@ -841,13 +1045,11 @@ void func_00001D68(DlNode *n)
     }
     n->next = NULL;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D68);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadInitClient(s32 poolsize)
 {
     s32 ret;
@@ -874,9 +1076,7 @@ s32 sceNetAdhocDownloadInitClient(s32 poolsize)
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadStartClient(s32 a0, s32 a1, s32 a2, s32 a3)
 {
     s32 ret;
@@ -902,9 +1102,7 @@ s32 sceNetAdhocDownloadStartClient(s32 a0, s32 a1, s32 a2, s32 a3)
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortRequestSession(void)
 {
     s32 intr;
@@ -923,13 +1121,11 @@ s32 sceNetAdhocDownloadAbortRequestSession(void)
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRequestSession);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortRecv(void)
 {
     if (D_000023C0 == 0)
@@ -941,9 +1137,7 @@ s32 sceNetAdhocDownloadAbortRecv(void)
     sceNetAdhocSetSocketAlert(D_000023C4->sock, 0x3F0);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRecv);
 #endif
 
@@ -951,7 +1145,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRecv);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopClient);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadDeleteClient(void)
 {
     s32 ret;
@@ -971,13 +1165,11 @@ s32 sceNetAdhocDownloadDeleteClient(void)
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadDeleteClient);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceNetAdhocDownloadTermClient(void)
 {
     s32 ret;
@@ -996,9 +1188,7 @@ s32 sceNetAdhocDownloadTermClient(void)
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermClient);
 #endif
 
