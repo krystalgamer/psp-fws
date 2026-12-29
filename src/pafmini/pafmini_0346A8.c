@@ -9218,7 +9218,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049358);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000493D4);
 
+#if FW_VERSION == 150
+extern "C" void func_00050DE8(void *);
+
+extern "C" void func_00049444(void) {
+    func_000670C8();
+    D_0010FA54++;
+    if ((u32) D_0010EDE8 + D_0010EDEC < (u32) D_0010FA54) D_0010FA54 = 0;
+    void *p = D_0010FA50;
+    if (__builtin_expect(p != 0, 0)) func_00050DE8(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049444);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -9534,7 +9546,40 @@ s32 Obj_CECE4_150::SetText(WStr_CECE4_150 *str) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A5A4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Seq4A65C_150 {
+    int a, b, c, d;
+};
+struct Range4A65C_150 {
+    int head;
+    unsigned count;
+};
+struct Owner4A65C_150 {
+    char pad[0x34];
+    Range4A65C_150 seq;
+    s32 Substr(char *out, unsigned start, unsigned len);
+};
+struct Ss_4CE60;
+extern "C" Ss_4CE60 *func_0000A928(Ss_4CE60 *, const u16 *, int);
+extern "C" Ss_4CE60 *func_0004CE04(Ss_4CE60 *, Ss_4CE60 *, int, int);
+s32 Owner4A65C_150::Substr(char *out, unsigned start, unsigned len) {
+    Range4A65C_150 *s = &this->seq;
+    unsigned cnt = s->count;
+    if (start < cnt) {
+        Seq4A65C_150 t;
+        unsigned n = cnt - start;
+        if (n < len) len = n;
+        ((void (*)(Seq4A65C_150 *, Range4A65C_150 *, unsigned, unsigned)) func_0004CE04)(&t, s, start, len);
+        ((void (*)(char *, Seq4A65C_150 *)) func_000481B0)(out, &t);
+        ((void (*)(Seq4A65C_150 *)) func_0000A8F8)(&t);
+    } else {
+        ((void (*)(char *, int, int)) func_0000A928)(out, 0, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A65C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct DeqRef_CEE18_150 {

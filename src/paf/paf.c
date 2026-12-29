@@ -1719,7 +1719,7 @@ extern "C" s32 func_000022F0(s32 a, s32 color, N_23F0 *src) {
 struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000023F0(N24F0 **t) {
     N24F0 *n = ((N24F0 *(*)(void *))func_00002578)(t);
     while (n) {
@@ -1745,7 +1745,7 @@ extern "C" void func_000023F0(N24F0 **t) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_000023F0);
 #endif
 
@@ -1831,7 +1831,53 @@ void func_000024CC(struct PafRbTree *arg0, struct PafRbTree *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" Ss_2AE4 *func_00002AE4(Ss_2AE4 *t, Ss_2AE4 *o) {
+    if (t->d != (char*)&D_001ABCF0) sce_paf_private_free2(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_001ABCF0;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)sce_paf_private_malloc2(n + 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    sce_paf_private_memcpy(p, o->d, m + 1);
+    return t;
+}
+
+static inline __attribute__((always_inline)) s32 cloneNode_25BC(s32 a, s32 color, N_23F0 *src) {
+    N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
+    if (n != 0) {
+        n->f0 = color;
+        n->l = 0;
+        s8 c = src->f2C;
+        n->r = 0;
+        S_23F0 *k = &n->key;
+        k->p = (s32) &D_001ABCF0;
+        k->n = 0;
+        func_00002AE4((Ss_2AE4 *) k, (Ss_2AE4 *) &src->key);
+        n->f1C = src->f1C;
+        n->f18 = src->f18;
+        S_23F0 *v = &n->val;
+        v->p = (s32) &D_001ABCF0;
+        v->n = 0;
+        func_00002AE4((Ss_2AE4 *) v, (Ss_2AE4 *) &src->val);
+        n->f2C = c;
+    }
+    if (src->l != 0)
+        n->l = (N_23F0 *) func_000025BC(a, (s32) n, (s32) src->l);
+    if (src->r != 0)
+        n->r = (N_23F0 *) func_000025BC(a, (s32) n, (s32) src->r);
+    return (s32) n;
+}
+
+extern "C" s32 func_000025BC(s32 a, s32 color, s32 src) {
+    return cloneNode_25BC(a, color, (N_23F0 *) src);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00002AE4);
 
 INCLUDE_ASM("nonmatchings/paf", func_000025BC);
@@ -5872,6 +5918,12 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C480);
 extern "C" void func_0000CC60(s32 **);
 extern "C" void func_0000C4D0(void *a_, void *b_) {
     s32 **a = (s32 **)a_; s32 **b = (s32 **)b_; *a = *b; func_0000CC60(a); }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0000CC60(s32 **);
+extern "C" void func_0000C4D0(s32 *a, s32 *b) {
+    *a = *b;
+    func_0000CC60((s32 **) a);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000C4D0);
 #endif
