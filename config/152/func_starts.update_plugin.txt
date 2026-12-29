@@ -27,4 +27,4 @@ func_00002014 = 0x000020C0; // type:func
 func_00002024 = 0x000020D0; // type:func
 func_000042E4 = 0x000043B8; // type:func
 func_00003704 = 0x000037AC; // type:func
-func_00004134 = 0x00004208; // type:func
+_ZN6UpdAppC2Ev = 0x00004208; // type:func

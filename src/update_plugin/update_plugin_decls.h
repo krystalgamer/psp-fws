@@ -525,7 +525,7 @@ struct UpdApp {
     u8 pad62[0xA];
     bool unk6C;
     u8 pad6D[0x3];
-    u8 unk70;
+    bool unk70;
     u8 pad71[0xF];
 #else
     u8 pad50[0x11];
@@ -1002,7 +1002,7 @@ s32 func_00005BA4(struct Unk_func_00005BA4_0 *arg0);
 void func_00005BD8(void);
 void func_00005BF4(void);
 s32 func_00005CA0(struct UpdApp *arg0);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_00005D10(UpdApp *app);
 #else
 M2C_UNK func_00005D10(s32);

@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, update_plugin]
       - [0x25AC, c, update_plugin_b]
       - [0x3194, c, update_plugin_00439C]
+      - [0x4044, c, update_plugin_c]
       - [0x4D44, c, update_plugin_crtend]
       - { start: 0x4D9C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x4DB8, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -77,6 +78,7 @@ segments:
       - { start: 0x5558, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x555C, .rodata, update_plugin]
       - [0x5CE8, .rodata, update_plugin_00439C]
+      - [0x5D48, .rodata, update_plugin_c]
   - name: update_plugin_seg1
     type: code
     start: 0x5E20

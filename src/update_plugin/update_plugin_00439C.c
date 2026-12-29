@@ -301,13 +301,7 @@ void func_00004F5C(VStrArray *a) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005130);
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004134);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (data == 0) {
         data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
@@ -334,21 +328,19 @@ void VStrArray::Reserve(s32 n) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 UpdApp::UpdApp() : unk20(100.0f), unk30(0.0f, 0.0f, 0.0f, 1.0f) {
     s32 unused[4];
+#if FW_VERSION < 103
     unk44 = 0;
     unk48 = 0;
     unk6C = false;
+#else
+    unk48 = 0;
+    unk4C = 0;
+    unk70 = false;
+#endif
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003AB4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", _ZN6UpdAppC1Ev);
 #endif
 
 #if FW_VERSION < 201
@@ -369,222 +361,14 @@ void func_00003C04(UpdApp *app) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_000042E4(void) {
-    return 1;
-}
-
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C68);
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000058D8);
-
-void func_00003F14(UpdState *arg0) {
-    sceIoClose(arg0->fd50);
-}
-
-s32 func_00003F30(UpdState *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = arg0->fd50;
-    if (temp_v0 >= 0) {
-        var_v1 = sceIoWrite(temp_v0);
-    }
-    return var_v1;
-}
-
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C84);
-
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C88);
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005D10);
-
-s32 func_00004010(void) {
-    s32 var_v1;
-    UpdIface *temp_v0;
-
-    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
-    var_v1 = 0;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0->op5C();
-    }
-    return var_v1;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005E1C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00004184(void) {
-    paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
-
-    if (view != 0) {
-        view->PageActivate(view->unk1C8);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005F34);
-
-void func_000043A0(UpdState *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void VStrArray::Destroy() {
-    if (data != NULL) {
-        s32 i = count - 1;
-
-        if (i < 0) {
-            sce_paf_private_free2(data);
-        } else {
-            for (i = count - 1; i >= 0; i--) {
-                data[i].~VStr();
-            }
-            sce_paf_private_free2(data);
-        }
-    }
-}
-
-s32 VStr::Find(const char *s, u32 pos, u32 n) const {
-    if (n == 0 && pos <= (u32) len) {
-        return pos;
-    }
-    u32 rem = len - pos;
-    if ((pos < (u32) len) & (rem >= n)) {
-        const char *p = buf + pos;
-        const char *q;
-        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
-            if (sce_paf_private_strncmp(q, s, n) == 0) {
-                return q - buf;
-            }
-            rem = rem + (p - q) - 1;
-            p = q + 1;
-        }
-    }
-    return -1;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004C44);
-#endif
-
 #if FW_VERSION < 103
 s32 func_00003C64(void) {
     return 1;
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C68);
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_000058D8);
-
-void func_00003F14(UpdState *arg0) {
-    sceIoClose(arg0->fd4C);
-}
-
-s32 func_00003F30(UpdState *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = arg0->fd4C;
-    if (temp_v0 >= 0) {
-        var_v1 = sceIoWrite(temp_v0);
-    }
-    return var_v1;
-}
-
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C84);
-
-INCLUDE_RODATA("nonmatchings/update_plugin_00439C", D_00007C88);
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005D10);
-
-s32 func_00004010(void) {
-    s32 var_v1;
-    UpdIface *temp_v0;
-
-    temp_v0 = (UpdIface *)(((void *) paf::View::Find((char const*) ("system_plugin"))->GetInterface(1)));
-    var_v1 = 0;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0->op5C();
-    }
-    return var_v1;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005E1C);
-
-void func_00004184(void) {
-    paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
-
-    if (view != 0) {
-        view->PageActivate(view->unk1C8);
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00005F34);
-
-void func_000043A0(UpdState *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void VStrArray::Destroy() {
-    if (data != NULL) {
-        s32 i = count - 1;
-
-        if (i < 0) {
-            sce_paf_private_free2(data);
-        } else {
-            for (i = count - 1; i >= 0; i--) {
-                data[i].~VStr();
-            }
-            sce_paf_private_free2(data);
-        }
-    }
-}
-
-s32 VStr::Find(const char *s, u32 pos, u32 n) const {
-    if (n == 0 && pos <= (u32) len) {
-        return pos;
-    }
-    u32 rem = len - pos;
-    if ((pos < (u32) len) & (rem >= n)) {
-        const char *p = buf + pos;
-        const char *q;
-        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
-            if (sce_paf_private_strncmp(q, s, n) == 0) {
-                return q - buf;
-            }
-            rem = rem + (p - q) - 1;
-            p = q + 1;
-        }
-    }
-    return -1;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004848);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-const char *func_00004870(const char *src, char *line) {
-    s32 len = sce_paf_private_strlen(src);
-    char *nl = sce_paf_private_strstr(src, "\n");
-    s32 n;
-
-    if (nl == 0) {
-        return 0;
-    }
-    n = len - sce_paf_private_strlen(nl);
-    sce_paf_private_strncpy(line, src, n);
-    line[n + 1] = 0;
-    return nl + 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_000042E4(void) {
+    return 1;
 }
 #endif
