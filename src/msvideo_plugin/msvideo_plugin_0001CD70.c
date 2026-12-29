@@ -111,16 +111,13 @@ void func_0001D0D4(...) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000244E8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024548);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00064400::Class_00064400(s32 arg1, s32 arg2) {
+#if FW_VERSION == 100
     func_000240E8((s32) (((char *)this + 0x14)), 0x10, arg1, arg2);
-
+#else
+    func_000240E8((s32) (((char *)this + 0x14)), 0x20, arg1, arg2);
+#endif
 }
 #endif
 
