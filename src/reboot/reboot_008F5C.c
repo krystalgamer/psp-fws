@@ -3525,7 +3525,7 @@ u16 func_0000D6A8(LFlashDev *dev, u32 lbn) {
 
     if (segno >= dev->nSegments) {
         Kprintf("lflash.c:%s:lbn=%d[0x%x], [segno=%d >= max=%d]\n", "LbnToPbn", lbn, lbn, segno, dev->nSegments);
-        Kprintf(D_00015B34, D_00015B54, "LbnToPbn", 0x654);
+        Kprintf(D_00015B34, D_00015B54, "LbnToPbn", FW_VERSION < 150 ? 0x654 : 0x783);
         for (;;)
             ;
     }
@@ -3548,7 +3548,7 @@ s32 func_0000D754(LFlashDev *dev, LFlashSegment *seg, u32 pbn) {
     if (!ok) {
         Kprintf("lflash.c:%s:pbn %d[0x%x] is not valid [0x%x 0x%x]\n",
                 "EraseAndFreeBlock", pbn, pbn, seg->firstPbn, seg->maxPbn);
-        Kprintf(D_00015B34, D_00015B54, "EraseAndFreeBlock", 0x6F2);
+        Kprintf(D_00015B34, D_00015B54, "EraseAndFreeBlock", FW_VERSION < 150 ? 0x6F2 : 0x821);
         for (;;)
             ;
     }
@@ -3577,7 +3577,7 @@ s32 func_0000D82C(LFlashDev *dev) {
     s32 ret;
 
     if (dev->nSegments == 0) {
-        Kprintf(D_00015B34, D_00015B54, "CreateLPTable", 0x77B);
+        Kprintf(D_00015B34, D_00015B54, "CreateLPTable", FW_VERSION < 150 ? 0x77B : 0x8AA);
         for (;;)
             ;
     }
@@ -4228,7 +4228,7 @@ s32 func_0000E668(LFlashDev *dev, u32 pbn) {
         }
         default:
             Kprintf("lflash.c:%s:sceNandReadPage failed 0x%x, pbn 0x%x\n", "ReadPhysicalBlock", ret, pbn);
-            Kprintf(D_00015B34, D_00015B54, "ReadPhysicalBlock", 0x353);
+            Kprintf(D_00015B34, D_00015B54, "ReadPhysicalBlock", FW_VERSION < 150 ? 0x353 : 0x46C);
             for (;;) {
             }
         }
@@ -4274,9 +4274,79 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016308);
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_0001631C);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EE88);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F0FC);
+#if FW_VERSION >= 150
+s32 func_0000F0FC(LFlashDev *dev) {
+    s32 ret;
 
+    ret = func_00011944();
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNandInit failed: %d\n", "Initialize", ret);
+        Kprintf(D_00015B34, D_00015B54, "Initialize", FW_VERSION < 150 ? 0x82D : 0x94B);
+        for (;;) {
+        }
+    }
+    func_00011A80(0);
+    sceNandReadStatus();
+    func_00011AB0();
+
+    func_00011A80(0);
+    dev->pageSize = func_00012BE0();
+    func_00011AB0();
+
+    switch (dev->pageSize) {
+    case 0x200:
+        dev->pageShift = 9;
+        break;
+    case 0x400:
+        dev->pageShift = 10;
+        break;
+    case 0x800:
+        dev->pageShift = 11;
+        break;
+    case 0x1000:
+        dev->pageShift = 12;
+        break;
+    case 0x2000:
+        dev->pageShift = 13;
+        break;
+    case 0x4000:
+        dev->pageShift = 14;
+        break;
+    case 0x8000:
+        dev->pageShift = 15;
+        break;
+    case 0x10000:
+        dev->pageShift = 16;
+        break;
+    default:
+        Kprintf(D_00015B34, D_00015B54, "Initialize", FW_VERSION < 150 ? 0x883 : 0x9A1);
+        for (;;) {
+        }
+    }
+
+    func_00011A80(0);
+    dev->pagesPerBlock = func_00012BEC();
+    dev->totalBlocks = func_00012BF8();
+    func_00011AB0();
+
+    if (dev->totalBlocks == 0x1000) {
+        dev->totalBlocks = 0xF80;
+    } else {
+        dev->totalBlocks -= 0x40;
+    }
+    dev->nSegments = dev->totalBlocks / 0x1F0;
+    dev->totalLogicalBlocks = dev->nSegments * 0x1E0;
+    dev->blockSize = dev->pageSize * dev->pagesPerBlock;
+    dev->totalPages = dev->totalBlocks * dev->pagesPerBlock;
+    dev->totalLogicalPages = dev->totalLogicalBlocks * dev->pagesPerBlock;
+    dev->unk1B4 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
@@ -4284,9 +4354,36 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
 INCLUDE_ASM("nonmatchings/reboot_008F5C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAE0);
+#if FW_VERSION >= 150
+s64 func_0000FAE0(void *iob, SceOff off, s32 whence) {
+    SceIoIob *io = iob;
+    static const char fn[12] = "df_lseek";
+    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
 
+    switch (whence) {
+    case 0:
+        io->i_fpos = off;
+        break;
+    case 1:
+        io->i_fpos += off;
+        break;
+    case 2:
+        Kprintf(D_00015B34, D_00015B54, fn, FW_VERSION < 150 ? 0xDBE : 0xF10);
+        for (;;)
+            ;
+    default:
+        Kprintf(fmt, fn);
+        Kprintf(D_00015B34, D_00015B54, fn, FW_VERSION < 150 ? 0xDC2 : 0xF14);
+        for (;;)
+            ;
+    }
+    return off;
+}
+#endif
+
+#if FW_VERSION >= 150
 s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
 {
     LFlashPart *part = iob->i_private;
@@ -4329,17 +4426,83 @@ s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn) {
     seg->lpTable[lbn - seg->firstLbn] = pbn;
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FEC8);
+#if FW_VERSION >= 150
+u16 func_0000FEC8(LFlashSegment *seg) {
+    LFlashFreeBlock *blk;
+    u16 pbn;
 
+    if (seg->nFree == 0) {
+        Kprintf("lflash.c:%s:No free block. segno %d\n", "SegmentGetFreeBlock", seg->segno);
+        Kprintf(D_00015B34, D_00015B54, "SegmentGetFreeBlock", FW_VERSION < 150 ? 0x440 : 0x558);
+        for (;;)
+            ;
+    }
+    blk = seg->freeHead;
+    pbn = blk->pbn;
+    if (blk == NULL) {
+        Kprintf(D_00015B34, D_00015B54, "SegmentGetFreeBlock", FW_VERSION < 150 ? 0x446 : 0x55E);
+        for (;;)
+            ;
+    }
+    if (blk->next != NULL) {
+        blk->next->prev = NULL;
+    }
+    seg->freeHead = seg->freeHead->next;
+    seg->nFree--;
+    if (seg->nFree == 0) {
+        seg->freeHead = NULL;
+        seg->freeTail = NULL;
+    }
+    if (blk >= D_0001DBE8 && blk < &D_0001DBE8[0x1000]) {
+        blk->next = D_000184B8;
+        D_000184BC++;
+        D_000184B8 = blk;
+    } else {
+        Kprintf(D_00015D9C, D_00015DBC);
+    }
+    return pbn;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016674);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FFF8);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000167A4);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ED28);
+#if FW_VERSION >= 150
+s32 func_0000ED28(LFlashDev *dev, s32 ppn, void *extra) {
+    u32 buf[4];
+    s32 ret;
 
+    func_00011A80(0);
+    ret = func_00011864(ppn + (dev->pagesPerBlock << 6), buf, 1);
+    func_00011AB0();
+    __builtin_memcpy(extra, &buf[1], 12);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x, ppn=0x%x\n", "ReadPhysicalPageExtraOnly", ret, ppn);
+        switch (ret) {
+        case (s32)0x80230003:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED, ppn=0x%08x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return 0x80230003;
+        case (s32)0x80230009:
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED, ppn=0x%08x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return 0x80230009;
+        default:
+            Kprintf("lflash.c:%s:sceNandReadExtraOnly failed 0x%x\n", "ReadPhysicalPageExtraOnly", ret);
+            Kprintf("lflash.c:%s:ppn 0x%x\n", "ReadPhysicalPageExtraOnly", ppn);
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 void func_00010328(s32 arg0) {
     s32 var_a1;
     s8 *temp_v0;
@@ -4533,13 +4696,86 @@ s32 func_00010EC8(void) {
 }
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010F48);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FC60_v100);
+#if FW_VERSION >= 150
+const char *func_0000FC60_v100(const char *s, s32 *out) {
+    s32 base = 10;
+    s32 neg = 0;
+    s32 val;
+    const char *p = s;
 
+    *out = 0;
+    while (*p == '-' || *p == '+') {
+        if (*p == '-') {
+            neg ^= 1;
+        }
+        p++;
+    }
+    if (*p == '0') {
+        if (p[1] != 0) {
+            base = 8;
+            p++;
+            if (*p == 'x') {
+                base = 16;
+                p++;
+            }
+        }
+    }
+    if (*p == 0) {
+        return p;
+    }
+    val = 0;
+    while (*p != 0) {
+        s32 d;
+        if (*p >= '0' && *p <= '9') {
+            d = *p - '0';
+        } else if (*p >= 'a' && *p <= 'f') {
+            d = *p - 'a' + 10;
+        } else {
+            break;
+        }
+        if (d >= base) {
+            break;
+        }
+        val = val * base + d;
+        p++;
+    }
+    if (neg) {
+        val = -val;
+    }
+    *out = val;
+    return p;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandSetWriteProtect);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000112F8);
+#if FW_VERSION >= 150
+s32 func_000112F8(u8 *status) {
+    u32 val;
+    s32 ret;
 
+    NAND_INTR &= ~1;
+    NAND_CMD = 0xFF;
+    nandWait();
+    NAND_CMD = 0x70;
+    ret = 0;
+    val = NAND_DATA;
+    if (status != NULL) {
+        *status = val;
+    }
+    if (val & 1) {
+        ret = 0x80230001;
+    }
+    NAND_RESET = 1;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150
 s32 sceNandReadId(u8 *buf, s32 len) {
     s32 i;
     u8 v;
@@ -4557,13 +4793,115 @@ s32 sceNandReadId(u8 *buf, s32 len) {
 }
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000113DC);
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000115B8);
+#if FW_VERSION >= 150
+s32 func_000115B8(u32 ppn, void *user, void *spare, u32 len, s32 mode) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011788);
+    if (len > 32) {
+        return 0x80000104;
+    }
+    if ((ppn & 0x1F) + len > 32) {
+        return 0x80230008;
+    }
+    if ((u32)spare & 3) {
+        return 0x80000103;
+    }
+    if (user == NULL && !(mode & 0x10)) {
+        return 0x80000107;
+    }
+    if (spare == NULL && !(mode & 0x20)) {
+        return 0x80000107;
+    }
+    nandWait();
+    D_00018580.count = len;
+    D_00018580.error = 0;
+    D_00018580.ppn = ppn;
+    D_00018580.user = user;
+    D_00018580.spare = spare;
+    D_00018580.mode = mode;
+    if (nandWakeup()) {
+        D_00018580.state = 4;
+        func_00011B9C(mode, ppn, user, spare);
+    } else {
+        D_00018580.state = 2;
+    }
+    __asm__ volatile("sync");
+    while (D_00018580.state != -1) {
+        u32 intr = NAND_INTR;
+        if ((intr >> 8) & intr & 3) {
+            func_00011D88(0, 0, 0);
+        }
+    }
+    ret = D_00018580.error;
+    if (ret) {
+        return 0x80230005;
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011864);
+#if FW_VERSION >= 150
+s32 func_00011788(u32 ppn) {
+    u32 status;
+    s32 ret;
 
+    nandWait();
+    NAND_CMD = 0x60;
+    NAND_ADDR = ppn << 10;
+    NAND_INTR &= ~1;
+    NAND_CMD = 0xD0;
+    nandWait();
+    NAND_CMD = 0x70;
+    ret = 0;
+    status = NAND_DATA;
+    NAND_RESET = 1;
+    status &= 0xFF;
+    if ((s8)status >= 0) {
+        ret = 0x80230007;
+    } else if (status & 1) {
+        ret = 0x80230004;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150
+s32 func_00011864(u32 ppn, u8 *p, s32 len){
+    s32 i;
+    s32 cmd;
+
+    if ((u32)len >= 0x21) {
+        return 0x80000104;
+    }
+    if ((u32)((ppn & 0x1F) + len) >= 0x21) {
+        return 0x80230008;
+    }
+    if (p == NULL) {
+        return 0x80000103;
+    }
+    i = 0;
+    cmd = 0x50;
+    for (; i < len; i++, ppn++) {
+        s32 j;
+        nandWait();
+        NAND_CMD = cmd;
+        NAND_ADDR = ppn << 10;
+        for (j = 3; j >= 0; j--, p += 4) {
+            u32 w = NAND_DATA;
+            p[0] = w;
+            p[1] = w >> 8;
+            p[2] = w >> 16;
+            p[3] = w >> 24;
+        }
+    }
+    NAND_RESET = 1;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
 
 s32 func_00011924(void) {
@@ -4633,9 +4971,69 @@ s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
 s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return func_000115B8(ppn, user, spare, len, 0x31);
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011B9C);
+#if FW_VERSION >= 150
+s32 func_00011B9C(s32 mode, u32 ppn, void *user, u8 *spare) {
+    u32 *dst = (u32 *)0x9FF00000;
+    u32 *src = user;
+    s32 i;
+    u32 tmp[2];
 
+    NAND_CACHE_PAGE(0x18, dst);
+    i = 0;
+    if (src == NULL) {
+        s32 j;
+        for (j = 0; j < 0x80; j++) {
+            *dst++ = -1;
+        }
+    } else {
+        for (; i < 0x80; i++) {
+            *dst++ = *src++;
+        }
+    }
+    dst = (u32 *)0x9FF00000;
+    NAND_CACHE_PAGE(0x1B, dst);
+    if (mode & 0x10) {
+        if (mode & 1) {
+            NAND_DMA_ECC = (spare[2] << 16) | (spare[1] << 8) | spare[0];
+        } else {
+            NAND_DMA_ECC = -1;
+        }
+        NAND_CTRL &= ~0x20000;
+    } else {
+        NAND_CTRL |= 0x20000;
+    }
+    if (spare != NULL) {
+        if (mode & 1) {
+            spare += 4;
+        }
+        if (mode & 0x20) {
+            NAND_DMA_SPARE[0] = ((u32 *)spare)[0];
+            NAND_DMA_SPARE[1] = ((u32 *)spare)[1];
+            NAND_DMA_SPARE[2] = ((u32 *)spare)[2];
+        } else {
+            u32 ecc;
+            tmp[0] = ((u32 *)spare)[0];
+            tmp[1] = ((u32 *)spare)[1];
+            ecc = sceNandCalcEcc((u8 *)tmp) | 0xFFFFF000;
+            NAND_DMA_SPARE[0] = tmp[0];
+            NAND_DMA_SPARE[1] = tmp[1];
+            NAND_DMA_SPARE[2] = ecc;
+        }
+    } else {
+        NAND_DMA_SPARE[0] = -1;
+        NAND_DMA_SPARE[1] = -1;
+        NAND_DMA_SPARE[2] = -1;
+    }
+    NAND_DMA_ADDR = ppn << 10;
+    NAND_INTR &= ~0x103;
+    NAND_DMA_CTRL = 0x303;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011D88);
 
 s32 func_000120D4(s32 mode, void *user, void *spare) {
@@ -4681,9 +5079,40 @@ s32 func_000120D4(s32 mode, void *user, void *spare) {
     }
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandDetectChip);
+#if FW_VERSION >= 150
+s32 sceNandDetectChip(void) {
+    u8 id[2];
+    s32 i;
+    s32 ret;
 
+    ret = sceNandReadId(id, sizeof(id));
+    if (ret < 0) {
+        return ret;
+    }
+    D_00018BCC.makerId = id[0];
+    D_00018BCC.deviceId = id[1];
+    D_00018BCC.pageSize = 0;
+    D_00018BCC.pagesPerBlock = 0;
+    D_00018BCC.totalBlocks = 0;
+    ret = 0;
+    for (i = 0; i < 17; i++) {
+        if (D_00016C14[i].makerId == id[0] && D_00016C14[i].deviceId == id[1]) {
+            ret = 1;
+            break;
+        }
+    }
+    if (ret) {
+        D_00018BCC.pageSize = D_00016C14[i].pageSize;
+        D_00018BCC.pagesPerBlock = D_00016C14[i].pagesPerBlock;
+        D_00018BCC.totalBlocks = D_00016C14[i].totalBlocks;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandWriteBlockWithVerify);
 
 s32 sceNandReadBlockWithRetry(u32 ppn, void *user, void *spare) {
@@ -4742,9 +5171,34 @@ s32 sceNandEraseBlockWithRetry(u32 ppn) {
     }
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandIsBadBlock);
+#if FW_VERSION >= 150
+s32 sceNandIsBadBlock(u32 ppn) {
+    u8 spare[16];
+    s32 i;
+    s32 ret;
 
+    if (ppn % D_00018BCC.pagesPerBlock != 0) {
+        return 0x80230008;
+    }
+    i = 0;
+loop:
+    ret = sceNandReadPagesRawAll(ppn, NULL, spare, 1);
+    if (ret >= 0) {
+        goto ok;
+    }
+    i++;
+    if (i < 4) {
+        goto loop;
+    }
+    return ret;
+ok:
+    return spare[5] != 0xFF;
+}
+#endif
+
+#if FW_VERSION >= 150
 s32 sceNandDoMarkAsBadBlock(u32 ppn) {
     s32 i;
     s32 retry;
@@ -4916,3 +5370,4 @@ s32 func_00012BF8(void) {
     return D_00018BD4;
 }
 #endif
+
