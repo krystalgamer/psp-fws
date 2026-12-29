@@ -287,7 +287,7 @@ s32 func_000001E0(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000001E0);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000025C);
 #endif
 
@@ -353,8 +353,8 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E000);
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_00006278);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-#if FW_VERSION == 102
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" const paf::EventFunctionEntry D_000068F8[];
 extern "C" void *D_00006A9C;
 #elif FW_VERSION >= 150
@@ -392,7 +392,7 @@ void func_0000025C(paf::View *view) {
         l->unk1C(view);
         l->unk20(view);
     }
-#if FW_VERSION == 102
+#if FW_VERSION < 150
     view->SetEventHandler(D_000068F8);
     view->SetInterface(1, &D_00006A9C);
 #else

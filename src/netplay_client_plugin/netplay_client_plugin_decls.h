@@ -591,6 +591,18 @@ public:
 class Class_0000E6C0_2 {
 public:
     virtual ~Class_0000E6C0_2();
+    virtual void vfunc8();
+    virtual void vfuncC();
+    virtual void vfunc10();
+    struct NcpListener {
+        void *unk0[7];
+        void (*unk1C)(paf::View *view);
+        void (*unk20)(paf::View *view);
+        void *unk24[2];
+        void (*unk2C)(u8 a, float f);
+        void *unk30;
+        void (*unk34)(u8 a);
+    };
 };
 /* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
 class Class_0000E6C0 {
@@ -1130,7 +1142,7 @@ s32 func_00004FCC(Class_0000E6C0_2 *p, const char *name);
 #endif
 void func_00005118(void);
 void func_00005134(Class_0000E6C0_2 *p);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00005150(Class_0000E6C0_2 *arg0);
 #else
 s32 func_00005150(s32);
