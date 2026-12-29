@@ -8813,7 +8813,7 @@ s32 Heap_Destroy(void *p);
 #else
 s32 Heap_Destroy(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Heap_Free(s32, s32, s32);
 #else
 s32 Heap_Free(s32, s32, s32);
@@ -9382,7 +9382,7 @@ void func_00027D40(struct V_00027D40 *, s32);
 s32 func_00027D60(s32);
 #endif
 void func_00027E50(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct VArr27F68;
 void func_00027F68(struct VArr27F68 *, s32);
 #else

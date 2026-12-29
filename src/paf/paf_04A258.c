@@ -3119,7 +3119,7 @@ struct JpgDec_3DDD0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" Decoder_4CCB0 *func_0003DDD0(s32 stream, s32 size, s32 fmt) {
     Decoder_4CCB0 *ret = NULL;
     s32 err = 0;
@@ -3168,10 +3168,6 @@ extern "C" Decoder_4CCB0 *func_0003DDD0(s32 stream, s32 size, s32 fmt) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DDD0);
 #endif
 
 #if FW_VERSION == 150
