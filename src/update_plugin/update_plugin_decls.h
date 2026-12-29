@@ -716,7 +716,9 @@ extern UpdApp *D_00005AD0;
 #endif
 extern const char D_000058D8[];
 extern const char D_0000598C[];
+extern const char D_000059EC[];
 extern M2C_UNK D_00005A84;
+extern const char D_00005B18[];
 extern const char D_00005B78[];
 extern M2C_UNK D_00005BB0;
 extern const char D_00005C14[];
@@ -833,7 +835,9 @@ extern s32 D_00008570;
 extern s8 D_00008584;
 extern s8 D_00008586;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 201
 extern M2C_UNK func_00000D8C;
+#endif
 s32 func_00000F94(void);
 #if FW_VERSION == 100
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
@@ -898,8 +902,11 @@ void func_000008A4(void);
 void func_000008C4(void);
 void func_00000958(void);
 void func_00000984(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+void func_00000A10(paf::PhWidget *w);
 void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000C40(paf::PhWidget *w);
+void func_00000D8C(s32 arg);
 #else
 s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif

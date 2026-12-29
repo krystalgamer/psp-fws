@@ -1260,14 +1260,73 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000010B0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000A10);
+void func_00000A10(paf::PhWidget *w) {
+    u16 buf[4];
+    UpdApp *app = func_00005364();
+#if FW_VERSION == 102
+    u32 bytes = (u32) app->unk44;
+#else
+    app->unk70 = 0;
+    u32 bytes = (u32) app->unk48;
+#endif
+    sce_paf_private_memset(buf, 0, sizeof(buf));
+    sce_paf_private_swprintf(buf, 8, D_00007670, (bytes + 0xFFFFF) >> 20);
+    VWStr text = paf::FormatString(scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    w->FindChild(D_0000768C, 0)->vfuncB0(&text, 0);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    w->SetCallBack(0x10001, func_00001DE0, 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000C40(paf::PhWidget *w) {
+    u16 buf[4];
+    UpdApp *app = func_00005364();
+    app->unk70 = 0;
+    u32 bytes = (u32) app->unk48;
+    sce_paf_private_memset(buf, 0, sizeof(buf));
+    sce_paf_private_swprintf(buf, 8, D_00007670, (bytes + 0xFFFFF) >> 20);
+    VWStr text = paf::FormatString(scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    w->FindChild(D_0000768C, 0)->vfuncB0(&text, 0);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    w->SetCallBack(0x10001, func_00001DE0, 0);
+    w->FindChild(D_0000768C, 0)->vfunc6C(0xF, 0x20);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000C40);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000D8C(s32 arg) {
+    if (arg == 0) {
+        vsh::Infobar_Close(false);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        UpdApp *app = func_00005364();
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot((const char *) &D_00005224));
+        paf::View *sys = (paf::View *) paf::View::Find(D_000073F8);
+        if (sys != 0) {
+            UpdSysIface *sysIf = (UpdSysIface *) sys->GetInterface(1);
+            if (sysIf != 0) {
+                ((void (*)(s32, float)) sysIf->unk0[13])(0, 100.0f);
+            }
+        }
+    } else {
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/update_plugin", func_00000D8C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000C40);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000D8C);
-
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 #endif
 
@@ -2263,7 +2322,7 @@ void func_00001C64(paf::View *arg0) {
 
     temp_v0 = (UpdIface *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        temp_v0->op0C(&D_00005BB0, &func_00000D8C, 0);
+        temp_v0->op0C(&D_00005BB0, (M2C_UNK *) &func_00000D8C, 0);
     }
 }
 #endif
