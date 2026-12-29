@@ -1,9 +1,11 @@
 _ZN4VMap5FirstEv = func_00002C28;
+_ZN9VStrArrayC1ERK8UpdAlloc = func_000043A0;
 _ZN4VMap9RebalanceEP8VMapNode = func_00002C60;
 func_00002414 = _ZN4VMapixERK4VStr;
 func_00002920 = _ZN4VMap8FindNodeERK4VStr;
 func_000029F0 = _ZN4VMap10InsertNodeERK8VMapPairPb;
 func_000038C8 = _ZN4VMap4FindERK4VStr;
+func_00003AB4 = _ZN6UpdAppC2Ev;
 func_00004E40 = _ZN9VStrArray5ClearEv;
 func_00005130 = _ZN9VStrArray7ReserveEi;
 func_00006170 = _ZN9VStrArray7DestroyEv;

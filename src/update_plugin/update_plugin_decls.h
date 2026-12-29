@@ -449,9 +449,16 @@ public:
     }
     VStr name;
     VStr module;
+#if FW_VERSION < 103
     void (*unk18)(void);
     s32 unk1C;
     void (*unk20)(void);
+#else
+    void *unk18;
+    void *unk1C;
+    void *unk20;
+    void *unk24;
+#endif
     VStr rco;
     s32 unk30;
     s32 unk34;
@@ -461,17 +468,33 @@ public:
     s32 unk48;
     s32 unk4C;
 };
-/* the 3 words a plugin module's interface 1 starts with */
+/* the 3 words (4 in >= 103) a plugin module's interface 1 starts with */
 struct UpdPluginIface {
+#if FW_VERSION < 103
     void (*unk0)(void);
     s32 unk4;
     void (*unk8)(void);
+#else
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+#endif
 };
 extern "C" void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 
 #ifdef __cplusplus
 /* the plugin's application object (singleton func_00005364) */
+typedef struct UpdVersionInfo {
+    char rel[0x100];
+    s32 build;
+    s32 unk104;
+    s32 unk108;
+    s32 unk10C;
+    s32 sub;
+} UpdVersionInfo;
+
 struct UpdApp {
 #ifdef __cplusplus
     UpdApp();
@@ -489,30 +512,28 @@ struct UpdApp {
 #endif
 #if FW_VERSION < 103
     paf::PhWidget *unk40;   /* the status text widget */
+    s32 unk44;
+#elif FW_VERSION < 201
+    u8 unk40;
+    u8 pad41[0x3];
+    paf::PhWidget *unk44;   /* the status text widget */
 #else
     u8 unk40;
     u8 pad41[0x3];
-#endif
     s32 unk44;
+#endif
 #if FW_VERSION < 201
     s32 unk48;
 #else
     u8 pad48[0x4];
 #endif
     s32 unk4C;
-#if FW_VERSION == 100
+#if FW_VERSION < 103
     VStr unk50;
     s32 unk5C;      /* error type */
     s32 unk60;
     s32 unk64;
     s32 unk68;
-    bool unk6C;
-    u8 pad6D[0x13];
-#elif FW_VERSION == 102
-    VStr unk50;
-    u8 pad5C[0x5];
-    u8 unk61;
-    u8 pad62[0xA];
     bool unk6C;
     u8 pad6D[0x3];
     u8 unk70;
@@ -520,12 +541,11 @@ struct UpdApp {
 #elif FW_VERSION < 201
     s32 unk50;
     VStr unk54;
-    u8 pad60;
-    u8 unk61;
-    u8 pad62[0xA];
-    bool unk6C;
-    u8 pad6D[0x3];
-    u8 unk70;
+    s32 unk60;      /* error type */
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    bool unk70;
     u8 pad71[0xF];
 #else
     u8 pad50[0x11];
@@ -545,7 +565,7 @@ struct UpdApp {
 /* the main plane widget (two flag bytes at 0x1FE in 1.00) */
 class UpdPlane : public paf::PhWidget {
 public:
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
     u8 pad4[0x1FE - 4];
     u8 unk1FE;
     u8 unk1FF;
@@ -694,12 +714,46 @@ extern s32 D_00005ACC;
 #if FW_VERSION < 201
 extern UpdApp *D_00005AD0;
 #endif
+extern const char D_000058D8[];
+extern const char D_0000598C[];
+extern const char D_000059EC[];
+extern M2C_UNK D_00005A84;
+extern const char D_00005B18[];
+extern const char D_00005B78[];
 extern M2C_UNK D_00005BB0;
+extern const char D_00005C14[];
+extern const char D_00005C18[];
 extern M2C_UNK D_00005C24;
+extern M2C_UNK D_00005C30;
+extern const char D_00005D38[];
 extern s32 D_00005DA8;
+#ifdef __cplusplus
+extern bool D_00005E5C;
+extern bool D_00005E5D;
+#else
+extern u8 D_00005E5C;
+extern u8 D_00005E5D;
+#endif
+extern u8 D_00005E74;
+extern u8 D_00005E75;
+extern s32 D_00005E7C;
+extern const char D_00006068[];
+extern const char D_00006104[];
+extern const char D_00006108[];
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
+extern s32 D_00006200;
 extern s32 D_00006298;
+#ifdef __cplusplus
+extern bool D_0000634C;
+extern bool D_0000634D;
+#else
+extern u8 D_0000634C;
+extern u8 D_0000634D;
+#endif
+extern u8 D_00006368;
+extern u8 D_00006369;
+extern s32 D_00006370;
 extern s32 D_00006364;
 extern func_ptr D_00007280[];
 extern const char D_000073BC[];
@@ -781,7 +835,9 @@ extern s32 D_00008570;
 extern s8 D_00008584;
 extern s8 D_00008586;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 201
 extern M2C_UNK func_00000D8C;
+#endif
 s32 func_00000F94(void);
 #if FW_VERSION == 100
 void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
@@ -789,11 +845,17 @@ void func_00001040(s32 a0, s32 a1, s32 a2, s32 err);
 extern s32 func_00001040;
 #endif
 extern s32 func_00001164;
+#if FW_VERSION < 201
+s32 func_000011A8(void);
+#else
 extern s32 func_000011A8;
+#endif
 extern s32 func_00001290;
 extern M2C_UNK func_00001328;
 extern s32 func_00001380;
-#if FW_VERSION == 100
+s32 func_00001398(void *);
+s32 func_000014C4(void *);
+#if FW_VERSION < 201
 void func_000016A4(s32 mode);
 #else
 extern M2C_UNK func_000016A4;
@@ -838,8 +900,13 @@ void func_0000086C(s32 arg0);
 #endif
 void func_000008A4(void);
 void func_000008C4(void);
-#if FW_VERSION == 100
+void func_00000958(void);
+void func_00000984(void);
+#if FW_VERSION < 201
+void func_00000A10(paf::PhWidget *w);
 void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000C40(paf::PhWidget *w);
+void func_00000D8C(s32 arg);
 #else
 s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -855,7 +922,7 @@ void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001210(paf::PhWidget *w);
 #endif
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000142C(paf::PhProgress *bar, paf::PhWidget *text);
 #else
 s32 func_0000142C(s32, s32);
@@ -918,7 +985,7 @@ void func_00002960(paf::View *arg0);
 void func_000029A0(void);
 void func_00002B24(s32 arg0, s32 *result);
 void *func_00002C28(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002D84(void);
 #else
 s32 func_00002D84(void);
@@ -962,6 +1029,8 @@ void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 const char *func_00004870(const char *src, char *line);
 #if defined(__cplusplus) && FW_VERSION < 201
+s32 func_00004848(const char *path, UpdVersionInfo *out);
+s32 func_00004C44(const char *path, UpdVersionInfo *out);
 void func_0000493C(UpdApp *app);
 #else
 s32 func_0000493C(s32);
@@ -1002,7 +1071,7 @@ s32 func_00005BA4(struct Unk_func_00005BA4_0 *arg0);
 void func_00005BD8(void);
 void func_00005BF4(void);
 s32 func_00005CA0(struct UpdApp *arg0);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_00005D10(UpdApp *app);
 #else
 M2C_UNK func_00005D10(s32);
@@ -1022,9 +1091,12 @@ M2C_UNK sceIoClose(s32);
 s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoDopen(const char *path);
+s32 sceIoGetstat(const char *path, void *st);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
+s32 sceIoRmdir(const char *path);
 s32 sceIoWrite(s32);
 M2C_UNK sceKernelDelayThread(M2C_UNK);
 s32 sceKernelGetSystemTime(void *clock);
@@ -1043,12 +1115,18 @@ M2C_UNK sceUpdateDownloadAbort(...);
 s32 sceUpdateDownloadConnectServer(s32 *info, s32 *err);
 s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
+s32 sceUpdateDownloadInitEx(void (*alloc)(void), void (*free_fn)(void));
 s32 sceUpdateDownloadReadData(void *buf, s32 size, s32 *info);
+s32 sceUpdateDownloadSetDestCode(s32 code);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
+s32 vshChkregGetPsCode(void *out);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+s32 sceVshCommonUtil_7EEFA381(VWStr *str, s32 err);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_B296D591(u32 *a, u32 *b, u32 *c, u32 *d);
 M2C_UNK sce_paf_private_free(...);
