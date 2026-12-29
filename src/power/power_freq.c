@@ -821,7 +821,7 @@ INCLUDE_ASM("nonmatchings/power_freq", func_00003140);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/power_freq", D_00004E08);
+INCLUDE_RODATA("nonmatchings/power_freq", D_000040A0);
 
 INCLUDE_RODATA("nonmatchings/power_freq", D_000040A4);
 #endif
