@@ -4486,7 +4486,7 @@ public:
 #endif
     void Assign(PSJSContext const&, PSJSValueImpl*);
     void SetPrototype(PSJSValue const&);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     int IsSubClass(unsigned short const*) const;
 #else
     void IsSubClass(unsigned short const*) const;
@@ -4649,7 +4649,7 @@ public:
     int DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSValueType);
 #else
     void NewFromPool(PSJSContext const&, PSJSValueType);
@@ -5164,7 +5164,7 @@ extern unsigned short D_000FF198[];
 class psjsstring {
 public:
     psjsstring() {}
-#if FW_VERSION == 100
+#if FW_VERSION < 200
     psjsstring(int i);
 #else
     psjsstring(int i) { func_00031524(this, i); }

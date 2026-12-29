@@ -2443,10 +2443,10 @@ extern "C" void func_0003EA60(void *arg0);
 extern "C" int sceDisplaySetMode(int, int, int);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0003E8D0(void **p) {
     *p = &D_000D75B0;
-    void *q = operator new(0x7C);
+    void *q = operator new(FW_VERSION >= 150 ? 0x84 : 0x7C);
     func_000A80E4(q, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000AC60((s32)&D_000E17B4, (s32)q);
     sceDisplaySetMode(0, 0x1E0, 0x110);
@@ -2461,10 +2461,10 @@ extern "C" int sceDisplaySetMode(int, int, int);
 extern "C" void func_0003E954(char **t);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_0003E954(char **t) {
     *t = ((char*)&D_000D75B0);
-    void *p = (void *)(::operator new((unsigned int)(0x7C)));
+    void *p = (void *)(::operator new((unsigned int)(FW_VERSION >= 150 ? 0x84 : 0x7C)));
     func_000A80E4(p, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000AC60(((char*)&D_000E17B4), p);
     sceDisplaySetMode(0, 0x1E0, 0x110);

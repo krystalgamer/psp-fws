@@ -18,10 +18,10 @@ extern "C" s32 sceDisplaySetMode(s32, s32, s32);
 extern "C" void func_000C2FCC(void **p);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000C2FCC(void **p) {
     *p = &D_00199150;
-    void *q = operator new(0x7C);
+    void *q = operator new(FW_VERSION >= 150 ? 0x84 : 0x7C);
     func_000C2B98(q, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000C8BC((s32)&D_001A542C, (s32)q);
     sceDisplaySetMode(0, 0x1E0, 0x110);
@@ -35,10 +35,10 @@ INCLUDE_ASM("nonmatchings/paf_0C2FA4", func_000C2FCC);
 extern "C" void func_000C3050(void **p);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000C3050(void **p) {
     *p = &D_00199150;
-    void *q = operator new(0x7C);
+    void *q = operator new(FW_VERSION >= 150 ? 0x84 : 0x7C);
     func_000C2B98(q, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000C8BC((s32)&D_001A542C, (s32)q);
     sceDisplaySetMode(0, 0x1E0, 0x110);

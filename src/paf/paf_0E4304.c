@@ -85,7 +85,7 @@ s32 func_000E4494(void) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E3EE0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00074818(void *, void *, s32);
 
 struct SRender_LabelText {
@@ -105,7 +105,7 @@ public:
     void *stext;
     u8 f20;
     AppearText_LabelText(void *w) : AppearBase_LabelText(w) {
-        void *m = ::operator new(0x190);
+        void *m = ::operator new(FW_VERSION >= 150 ? 0x1A0 : 0x190);
         func_00074818(m, &sr, 0);
         stext = m;
         f20 = 1;
@@ -131,11 +131,11 @@ PhLabelText_Ctor::PhLabelText_Ctor(void *p, void *a)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 

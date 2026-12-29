@@ -7116,7 +7116,19 @@ s32 func_000A0854(s32 *p) {
     return 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern const char D_00107E10[];
+extern "C" char *func_000A08A8(FontLib *lib, s32 index, s32 *err) {
+    *err = 0;
+    if (index < 0 || index >= func_0009EE28(lib, err)) {
+        if (*err != 0) return (char *)D_00107E10;
+        index = 0;
+    }
+    return lib->fontList[index].fontFileName;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A08A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A092C);
 

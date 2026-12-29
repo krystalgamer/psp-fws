@@ -4414,7 +4414,7 @@ static inline void assign_name_9768(psjsname &dst, const psjsname &src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 View_9768::Method(void *a1, u32 a2) {
     func_0001B34C(&this->ctx, a1, a2);
     if (*(void **)&this->ctx == 0) {
@@ -4484,7 +4484,7 @@ s32 View_9768::Method(void *a1, u32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00009768);
 #endif
 
