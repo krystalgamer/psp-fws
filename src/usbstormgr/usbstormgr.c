@@ -1894,9 +1894,11 @@ s32 func_00002F1C(void *arg0, u8 *sense) {
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CE8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151 || FW_VERSION == 152
 typedef struct { u8 b[8]; } UsMac8;
+#endif
 
+#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_00002E74(void *arg0, u8 *sense)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
