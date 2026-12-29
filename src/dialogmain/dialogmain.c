@@ -237,11 +237,11 @@ void sceUtility_private_9C9DD5BC(void);
 #define DM_FN1 D_00009710
 #define DM_FN2 D_00008914
 #define DM_GFX_THREAD func_00000FEC
-#define DM_STR_NETPLAY D_00007CD8
-#define DM_STR_SAVEDATA D_00006FF0
-#define DM_STR_NETCONF D_00007074
-#define DM_STR_MSGDLG D_000070DC
-#define DM_STR_OSK D_000070A8
+#define DM_STR_NETPLAY "netplay_server_utility"
+#define DM_STR_SAVEDATA "savedata_utility"
+#define DM_STR_NETCONF "netconf_plugin"
+#define DM_STR_MSGDLG "msgdialog_plugin"
+#define DM_STR_OSK "osk_plugin"
 #elif FW_VERSION == 103
 extern "C" {
 extern s32 D_000099C0_v103;
@@ -462,7 +462,21 @@ extern "C" paf::View *func_0000024C_v150(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102
+extern "C" {
+int sceUtilityDialogPowerLock(int);
+int sceUtilityDialogPowerUnlock(int);
+#if FW_VERSION >= 103
+void RebootLock_Lock(void);
+void RebootLock_Unlock(void);
+#endif
+#if FW_VERSION >= 150
+s32 sceUtilityDialogGetStructVersion(void);
+#endif
+}
+#endif
+
 void func_0000024C(void) {
     DmRegDir reg;
     s32 dateFmt;
@@ -484,25 +498,46 @@ void func_0000024C(void) {
     sceVshCommonUtil_98E57F6D(&reg);
 
     paf::Framework::InitParam param;
+#if FW_VERSION >= 102
+    param.unk0 = 2;
+#else
     param.unk0 = 1;
+#endif
     param.unk18 = 0;
-    param.unk14 = D_00008904->fontThread;
+    param.unk14 = DM_PARAM->fontThread;
     param.unk1C = 0;
     param.unk34 = 5;
     param.unk38 = 5;
-    param.unk40 = D_00008904->accessThread;
+    param.unk40 = DM_PARAM->accessThread;
+#if FW_VERSION >= 150
+    if (sceUtilityDialogGetStructVersion() >= 0x96) {
+        param.unk44[0] = DM_PARAM->soundThread;
+    }
+#endif
+#if FW_VERSION >= 103
+    param.unk44[1] = (s32) RebootLock_Lock;
+    param.unk44[2] = (s32) RebootLock_Unlock;
+#endif
 
-    switch (D_00008900) {
+    switch (DM_TYPE) {
         case 2:
             param.unk8 = 0x40000;
             param.unkC = 0x10000;
             break;
         case 1:
             param.unk8 = 0xA0000;
+#if FW_VERSION >= 150
+            param.unkC = 0x50000;
+#else
             param.unkC = 0x40000;
+#endif
             break;
         case 3:
+#if FW_VERSION >= 103
+            param.unk8 = 0x4000;
+#else
             param.unk8 = 0x40000;
+#endif
             param.unkC = 0x20000;
             break;
         case 4:
@@ -515,19 +550,51 @@ void func_0000024C(void) {
             break;
         case 6:
             param.unk8 = 0x57800;
+#if FW_VERSION >= 150
+            param.unkC = 0x2B000;
+#elif FW_VERSION >= 102
+            param.unkC = 0x24000;
+#else
             param.unkC = 0x20000;
+#endif
             break;
     }
 
     param.unk10 = 1;
     D_000080C0 = new paf::Framework(param);
+#if FW_VERSION >= 102
+    {
+        s32 lang = DM_PARAM->language;
+#if FW_VERSION >= 150
+        const u32 maxLang = 9;
+#else
+        const u32 maxLang = 2;
+#endif
+        if ((u32) lang >= maxLang) {
+            sceVshCommonUtil_2ACAD845(&reg, "/CONFIG/SYSTEM/XMB");
+            ret = sceVshCommonUtil_63FFE887(&reg, "language", &lang);
+            if (ret != 0) {
+                sce_paf_private_printf("registry_access returned %d\n", ret);
+                lang = 0;
+            }
+            if ((u32) lang >= maxLang) {
+                lang = 0;
+            }
+            sceVshCommonUtil_98E57F6D(&reg);
+        }
+        paf::Framework::Instance()->lang = lang;
+    }
+#endif
     scePaf_78219D10((void *)sceUtilityDialogLoadModule);
-    InputDevice_PspPad_SetKeyAssign(D_00008904->buttonSwap != 0);
+#if FW_VERSION >= 102
+    vsh::PowerLock::SetHandler(sceUtilityDialogPowerLock, sceUtilityDialogPowerUnlock);
+#endif
+    InputDevice_PspPad_SetKeyAssign(DM_PARAM->buttonSwap != 0);
     InputDevice_PspPad_SetDigitalHandler(func_0000010C);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 #endif
 
@@ -587,11 +654,11 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00006574);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006588);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_0000050C(void) {
     s32 one = 1;
 
-    func_00006A6C(D_00008900 == 1, 0, 0, 0);
+    func_00006A6C(DM_TYPE == 1, 0, 0, 0);
     paf::View::InitParam param;
     param.name = "system_plugin";
     param.module = D_00008604;
@@ -617,7 +684,6 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008610);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008638);
 
 #if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007CD8);
 #endif
 
 #if FW_VERSION >= 350
@@ -650,20 +716,38 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00000788);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000674);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
+#define DM_SET_IFACE(param, iface) do { \
+    (param).unk18 = (iface)->unk0; \
+    (param).unk1C = (s32) (iface)->unk4; \
+    (param).unk20 = (void (*)(void)) (iface)->unkC; \
+} while (0)
+#else
+#define DM_SET_IFACE(param, iface) (*(DmPluginIface *) &(param).unk18 = *(iface))
+#endif
+
 void func_000006D4(paf::View *view) {
-    switch (D_00008900) {
+    switch (DM_TYPE) {
     case 3: {
+#if FW_VERSION == 100
         D_00008934 = new paf::Module("netplay_server_utility", "netplay_utility_main", 1);
+#else
+        D_00008934 = new paf::Module(DM_STR_NETPLAY, "netplay_utility_main", 1);
+#endif
         DmPluginIface *iface = (DmPluginIface *) D_00008934->GetInterface(1);
         paf::View::InitParam param;
+#if FW_VERSION == 100
         param.name = "netplay_server_utility";
+#else
+        param.name = DM_STR_NETPLAY;
+#endif
         param.module = D_00008604;
-        *(DmPluginIface *) &param.unk18 = *iface;
+        DM_SET_IFACE(param, iface);
         param.rco = "flash0:/vsh/resource/netplay_plugin.rco";
         {
             StrLocal key("common_dialog_param");
-            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+            param.map[key.str] = VMapVal(0, (s32) DM_PARAM);
         }
         param.unk4C = 0xC;
         paf::View::Load(param, func_00000D68);
@@ -674,68 +758,73 @@ void func_000006D4(paf::View *view) {
         param.module = D_00008604;
         {
             StrLocal key("common_dialog_param");
-            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+            param.map[key.str] = VMapVal(0, (s32) DM_PARAM);
         }
         param.unk4C = 0xC;
-        if (((s32 *) D_00008904)[0xC] >= 2) {
-            param.name = "savedata_utility";
-            D_00008920 = new paf::Module("savedata_utility", "savedata_utility_main", 1);
+#if FW_VERSION >= 150
+        if (((s32 *) DM_PARAM)[0xC] >= 2 &&
+            (((s32 *) DM_PARAM)[0xC] != 8 || DM_PARAM->size < 0x5C9)) {
+#else
+        if (((s32 *) DM_PARAM)[0xC] >= 2) {
+#endif
+            param.name = DM_STR_SAVEDATA;
+            D_00008920 = new paf::Module(DM_STR_SAVEDATA, "savedata_utility_main", 1);
             DmPluginIface *iface = (DmPluginIface *) D_00008920->GetInterface(1);
-            *(DmPluginIface *) &param.unk18 = *iface;
+            DM_SET_IFACE(param, iface);
             param.rco = "flash0:/vsh/resource/savedata_utility.rco";
         } else {
-            param.name = "savedata_utility";
+            param.name = DM_STR_SAVEDATA;
             D_00008924 = new paf::Module("savedata_auto_dialog", "savedata_auto_main", 1);
             DmPluginIface *iface = (DmPluginIface *) D_00008924->GetInterface(1);
-            *(DmPluginIface *) &param.unk18 = *iface;
+            DM_SET_IFACE(param, iface);
         }
         paf::View::Load(param, func_00000D68);
         break;
     }
     case 4: {
-        D_00008928_v100 = new paf::Module("netconf_plugin", "netconf_plugin_main", 1);
+        D_00008928_v100 = new paf::Module(DM_STR_NETCONF, "netconf_plugin_main", 1);
         DmPluginIface *iface = (DmPluginIface *) D_00008928_v100->GetInterface(1);
-        D_0000892C = new paf::Module("osk_plugin", "osk_plugin_main", 1);
+        D_0000892C = new paf::Module(DM_STR_OSK, "osk_plugin_main", 1);
         paf::View::InitParam param;
-        param.name = "netconf_plugin";
+        param.name = DM_STR_NETCONF;
         param.module = D_00008604;
-        *(DmPluginIface *) &param.unk18 = *iface;
+        DM_SET_IFACE(param, iface);
         param.rco = "flash0:/vsh/resource/netconf_dialog.rco";
         {
             StrLocal key("common_dialog_param");
-            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+            param.map[key.str] = VMapVal(0, (s32) DM_PARAM);
         }
         param.unk4C = 0xC;
         paf::View::Load(param, func_00000D68);
         break;
     }
     case 5: {
-        D_00008930 = new paf::Module("msgdialog_plugin", "msgdialog_plugin_main", 1);
+        D_00008930 = new paf::Module(DM_STR_MSGDLG, "msgdialog_plugin_main", 1);
         DmPluginIface *iface = (DmPluginIface *) D_00008930->GetInterface(1);
         paf::View::InitParam param;
-        param.name = "msgdialog_plugin";
+        param.name = DM_STR_MSGDLG;
         param.module = D_00008604;
-        *(DmPluginIface *) &param.unk18 = *iface;
+        DM_SET_IFACE(param, iface);
         param.rco = "flash0:/vsh/resource/msgdialog_plugin.rco";
         {
             StrLocal key("common_dialog_param");
-            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+            param.map[key.str] = VMapVal(0, (s32) DM_PARAM);
         }
         param.unk4C = 0xC;
         paf::View::Load(param, func_00000D68);
         break;
     }
     case 6: {
-        D_0000892C = new paf::Module("osk_plugin", "osk_plugin_main", 1);
+        D_0000892C = new paf::Module(DM_STR_OSK, "osk_plugin_main", 1);
         DmPluginIface *iface = (DmPluginIface *) D_0000892C->GetInterface(1);
         paf::View::InitParam param;
-        param.name = "osk_plugin";
+        param.name = DM_STR_OSK;
         param.module = D_00008604;
-        *(DmPluginIface *) &param.unk18 = *iface;
+        DM_SET_IFACE(param, iface);
         param.rco = "flash0:/vsh/resource/osk_utility.rco";
         {
             StrLocal key("common_dialog_param");
-            param.map[key.str] = VMapVal(0, (s32) D_00008904);
+            param.map[key.str] = VMapVal(0, (s32) DM_PARAM);
         }
         param.unk34 = 0x28;
         param.unk4C = 0xC;
@@ -744,60 +833,7 @@ void func_000006D4(paf::View *view) {
     }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000006D4);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00006FF0);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007004);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000701C);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007048);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007060);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007074);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007084);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007098);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000070A8);
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000070B4);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000070DC);
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000070F0);
-#endif
-
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007108);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007134);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007EB0);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000081B4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000081F4);
+#undef DM_SET_IFACE
 #endif
 
 #if FW_VERSION < 201
@@ -1091,12 +1127,10 @@ void func_0000113C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" float func_00001314(float x) {
     return sce_paf_private_sinf(x);
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001314);
 #endif
 
 #if FW_VERSION < 201

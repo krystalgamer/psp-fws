@@ -2183,7 +2183,13 @@ s32 func_000090A0(OskEdit *o)
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000090A0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150
+extern const u16 D_0000EAA8[];
+#define OSK_EMPTY_WSTR D_0000EAA8
+#else
+#define OSK_EMPTY_WSTR D_00012390
+#endif
 s32 func_0000C404(OskEdit *o) {
     char buf1[0x100];
     u16 buf2[0x100];
@@ -2195,7 +2201,7 @@ s32 func_0000C404(OskEdit *o) {
         VWStr tmp;
         u16 wbuf[0x40];
         long start, len;
-        tmp.Assign(D_00012390);
+        tmp.Assign(OSK_EMPTY_WSTR);
         scePaf_D6CDB3BB(buf2, wbuf, 0x40);
         tmp.Assign(wbuf);
         s32 n = func_00008658(o, 0, o->unk46C, o->unk470, &tmp);
@@ -2207,13 +2213,7 @@ s32 func_0000C404(OskEdit *o) {
     }
     return o->unk484 == 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00009284(OskEdit *o)
 {
     u8 buf[0x100];
@@ -2224,7 +2224,7 @@ s32 func_00009284(OskEdit *o)
     if (o->ime->Convert(o->ime, 0x100, buf, &len, 0, 0, &o->unk484, &o->unk004, o) == 0) {
         func_000094D8(o->sub, o->unk000 > 0);
         func_0000AD20(0, utf8, 0x200, buf);
-        VWStr text(D_00012390);
+        VWStr text(OSK_EMPTY_WSTR);
         u16 wbuf[0x40];
         scePaf_D6CDB3BB(utf8, wbuf, 0x40);
         text.Assign(wbuf);
@@ -2236,9 +2236,12 @@ s32 func_00009284(OskEdit *o)
     }
     return o->unk484 == 0;
 }
+#undef OSK_EMPTY_WSTR
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
+
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00009284);
 #endif
 

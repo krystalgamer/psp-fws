@@ -311,17 +311,19 @@ s32 func_00016724(s32 a0, s32 *a1) {
     }
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00012134(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
+#if FW_VERSION >= 103
+        r = func_0002011C((MsvAvFilter *)(a0 + 0x44), a1);
+#else
         r = func_0002011C((MsvAvFilter *)(a0 + 0x40), a1);
+#endif
         if (*a1 == 0) r = 6;
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00012134);
 #endif

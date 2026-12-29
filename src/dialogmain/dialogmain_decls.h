@@ -130,10 +130,17 @@ typedef struct DmPluginIface {
     void (*unk0)(void);
     void (*unk4)(void);
     s32 (*unk8)(void);
+#if FW_VERSION >= 103
+    s32 unkC;
+#endif
 } DmPluginIface;
 
 typedef struct DmRegDir {
+#if FW_VERSION >= 150
+    s32 unk0[8];
+#else
     s32 unk0[4];
+#endif
 } DmRegDir;
 
 /* SceKernelThreadOptParam */
@@ -423,9 +430,11 @@ public:
     };
     Framework(const InitParam &param);
     ~Framework();
+    static Framework *Instance();
     int Run(int speed);
 
-    u8 unk0[0x94];
+    u8 unk0[0x90];
+    s32 lang;
 };
 }
 namespace vsh {
@@ -447,6 +456,9 @@ public:
     Str_000010D4 module;
     void (*unk18)(void);
     s32 unk1C;
+#if FW_VERSION >= 103
+    s32 unk20_103;
+#endif
     void (*unk20)(void);
     Str_000010D4 rco;
     s32 unk30;
