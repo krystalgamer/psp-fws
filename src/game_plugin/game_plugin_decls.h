@@ -252,7 +252,12 @@ public:
 struct GamePluginIface {
     void (*unk0)(void);
     void (*unk4)(void);
+#if FW_VERSION >= 103
     void (*unk8)(void);
+    void (*unkC)(void);
+#else
+    void (*unk8)(void);
+#endif
 };
 #endif
 
@@ -513,12 +518,23 @@ public:
     void Clear();
 };
 void func_00000E6C(VMap *map);
+#if FW_VERSION == 103
+extern "C" void func_00005E1C(s32);
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00006580(void **tree);
+#endif
 /* 1.00 layout (as dialogmain's) */
 class paf::View::InitParam {
 public:
     InitParam();
     ~InitParam() {
+#if FW_VERSION == 103
+        func_00005E1C((s32)&this->map);
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+        func_00006580((void **)&this->map);
+#else
         func_00000E6C(&this->map);
+#endif
     }
     Str_00000EA0 name;
     Str_00000EA0 module;

@@ -475,7 +475,10 @@ end:
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CE14);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern void *D_00012958;
+#endif
 s32 func_0000D184(void *arg0) {
     void *sp4;
     void *sp8;
@@ -492,7 +495,11 @@ s32 func_0000D184(void *arg0) {
                 func_0000EA38((s32) sp8, (LE32(sp8, 0x34)) + (spC * 0x10));
             }
         }
+#if FW_VERSION >= 150
+        ((void (*)(void *)) D_00012958)(sp4);
+#else
         func_0000FAF4(sp4);
+#endif
         sp10 = 0;
     }
     return sp10;
