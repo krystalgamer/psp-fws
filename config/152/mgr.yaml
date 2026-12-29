@@ -60,7 +60,7 @@ segments:
       - [0x4A38, c, mgr_seed_6288]
       - [0x4AB0, c, mgr_seed_6300]
       - [0x6CC0, c, mgr_ms]
-      - [0x766C, c, mgr_seed2]
+      - [0x6F10, c, mgr_seed2]
       - [0x858C, c, mgr_wicv]
       - { start: 0x8E40, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x8FA0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }

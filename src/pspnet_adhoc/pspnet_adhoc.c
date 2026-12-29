@@ -4019,7 +4019,7 @@ s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 struct PtpPcbC {
     struct SceNetAdhocPtpPcb *next;
     struct SceNetAdhocPtpPcb **prev;
@@ -4029,7 +4029,7 @@ struct PtpPcbC {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 timeout, s32 nonblock) {
     SceNetAdhocPtpPcb *pcb = (SceNetAdhocPtpPcb *)d->pcb;
     u64 start = 0;
@@ -4084,8 +4084,13 @@ s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 time
         if (timeout != 0) {
             u64 now;
             if (start == 0)
+#if FW_VERSION < 150
                 start = sceNetGetSystemClockUsec();
             now = sceNetGetSystemClockUsec();
+#else
+                start = sceKernelGetSystemTimeWide();
+            now = sceKernelGetSystemTimeWide();
+#endif
             if (now - start >= (u64)timeout)
                 return 0x80410715;
             wait_us = timeout - (u32)(now - start);
@@ -4712,7 +4717,56 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00004E80);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00004DFC);
+SceNetAdhocPtpPcb *func_00004DFC(SceNetAdhocPtpPcb *lpcb, const SceNetEtherAddr *paddr, u16 pport, u32 iss) {
+    SceNetAdhocDesc *d;
+    SceNetAdhocPtpPcb *cpcb;
+
+    if (adhocMemcmp(paddr, &D_000078AC, 6) == 0)
+        return NULL;
+    if (paddr->data[0] & 1) {
+        if (adhocMemcmp(paddr, &D_000078A4, 6) != 0)
+            return NULL;
+    }
+    if (pport == 0 || pport == 0xFFFF)
+        return NULL;
+    if (lpcb->nchildren >= lpcb->unkBC)
+        return NULL;
+    if (adhocDescAlloc(2, &d) < 0)
+        return NULL;
+    if (ptpAttach(d) < 0) {
+        adhocDescFree(d);
+        return NULL;
+    }
+
+    cpcb = (SceNetAdhocPtpPcb *)d->pcb;
+    __builtin_memcpy(&cpcb->laddr, &lpcb->laddr, 6);
+    __builtin_memcpy(&cpcb->paddr, paddr, 6);
+    cpcb->lport = lpcb->lport;
+    cpcb->pport = pport;
+    cpcb->snd.lowat = lpcb->snd.lowat;
+    cpcb->snd.hiwat = lpcb->snd.hiwat;
+    cpcb->rcv.lowat = lpcb->rcv.lowat;
+    cpcb->rcv.hiwat = lpcb->rcv.hiwat;
+    cpcb->state = 3;
+    cpcb->mss = lpcb->mss;
+    cpcb->iss = iss;
+    cpcb->rexmt_int = lpcb->rexmt_int;
+    cpcb->rexmt_cnt = lpcb->rexmt_cnt;
+
+    d->sndchan = &cpcb->snd;
+    d->rcvchan = &cpcb->rcv;
+    d->selchan = &g_adhocSelChan;
+    d->flags |= 0x2000;
+
+    cpcb->cnext = NULL;
+    cpcb->cprev = ((struct PtpPcbC *)lpcb)->clist.last;
+    *((struct PtpPcbC *)lpcb)->clist.last = cpcb;
+    ((struct PtpPcbC *)lpcb)->clist.last = &cpcb->cnext;
+    lpcb->nchildren++;
+    cpcb->parent = lpcb;
+
+    return cpcb;
+}
 #endif
 
 #if FW_VERSION < 150

@@ -7797,7 +7797,7 @@ void func_00051184(s32);
 #else
 s32 func_00051184(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00051570(float x);
 #else
 void func_00051570(void);
@@ -8167,7 +8167,7 @@ s32 func_00064000(s32 arg0, s32 arg1);
 s32 func_0006402C(void);
 s32 func_00064054(s32 arg0);
 void func_00064074(VecHeader *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct FreeArr_64094;
 void func_00064100(struct FreeArr_64094 *);
 #else
@@ -8242,7 +8242,7 @@ s32 func_00067C78(void);
 s32 func_000682D0(s32);
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1);
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 200 && defined(__cplusplus)
 s32 func_00068EE0(char *, s32, bool);
 #else
 s32 func_00068EE0(s32, s32, s32);
@@ -8753,11 +8753,13 @@ void func_000881D4(char *);
 void func_00088280(void *, s32);
 void func_00088354(struct PafFontCache *arg0);
 #else
+#ifndef PAFMINI_OWN_func_000881D4
 s32 func_000881D4(s32);
+#endif
 #endif
 void func_000883D0(void *arg0, s32 arg1);
 void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0008841C(struct PafFontCache *arg0, struct PafFontEntry *arg1);
 void func_0008CFE0(void *);
 void func_0008E568(void *);
@@ -10433,7 +10435,7 @@ void func_000A4810(void *, s32, s32, s32);
 void func_000A46F8(void *, void *, void *);
 #endif
 #if FW_VERSION <= 152
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct Timer_51894;
 float func_00051894(struct Timer_51894 *, float);
 #else
