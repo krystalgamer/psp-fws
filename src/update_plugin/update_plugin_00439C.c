@@ -1,5 +1,4 @@
-/* cflags[102,103,150,152]: -O2 -fno-merge-constants -ffunction-sections */
-/* cflags: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -58,7 +57,11 @@ s32 func_00004490(UpdApp *app) {
 }
 #endif
 
-#if FW_VERSION == 100
+static inline bool StackIsEmpty(const VStrArray *a) {
+    return a->count == 0;
+}
+
+#if FW_VERSION < 201
 s32 func_0000454C(UpdApp *app, const char *page) {
     VStrArray *stack;
 
@@ -66,12 +69,12 @@ s32 func_0000454C(UpdApp *app, const char *page) {
         return -1;
     }
     stack = &app->unk4;
-    if (__builtin_expect(stack->count != 0, 0)) {
+    if (__builtin_expect(!StackIsEmpty(stack), 0)) {
         VStr *top = app->unk4.data + stack->count;
         app->unk0->PageClose(top[-1].buf);
         func_00004F5C(stack);
     }
-    if (stack->count == 0) {
+    if (StackIsEmpty(stack)) {
         UpdStrLocal s;
         s.str.Assign(page);
         stack->PushBack(s.str);
@@ -89,10 +92,6 @@ s32 func_0000454C(UpdApp *app, const char *page) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_0000454C);
 #endif
 
 #if FW_VERSION < 201

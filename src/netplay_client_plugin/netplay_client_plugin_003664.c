@@ -563,16 +563,25 @@ s32 func_00005874(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00004008(void) {
     s32 ret;
 
+#if FW_VERSION == 100
     if (D_0000EAD0 < 0) {
         return D_0000EAD0;
     }
+#endif
     ret = sceNetAdhocDownloadAbortRecv();
     if (ret >= 0) {
+#if FW_VERSION >= 102
+        if (D_0000EAD0 < 0) {
+            ret = D_0000EAD0;
+        }
+        if (Job_Cancel(0, D_00006D20) != 0) {
+#else
         if (Job_Cancel(0, D_00006EA8) != 0) {
+#endif
             volatile u32 *p = D_00006EAC.unk0;
             p[0] = 4;
             p[1] = ret;
@@ -583,8 +592,6 @@ s32 func_00004008(void) {
     }
     return ret;
 }
-#elif FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00004008);
 #endif
 
 #if FW_VERSION < 201
@@ -628,7 +635,56 @@ s32 func_00004428(void) {
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_003664", D_0000E490);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00004504);
+s32 func_00004504(NcpSession *s, void **out, s32 *outSize) {
+    s32 i;
+    s32 len3 = 0;
+    s32 len1, len2, total;
+    u8 *buf, *p;
+    char *mac;
+    s32 ret;
+
+    for (i = 0; i < 8; i++) {
+        if (((const u8 *) s->ibss)[i] == 0) {
+            break;
+        }
+        len3++;
+    }
+    if (i == 8) {
+        len3 = 8;
+    }
+    len1 = sce_paf_private_strlen((s32) "wlan0") + 1;
+    len2 = sce_paf_private_strlen((s32) "XX:XX:XX:XX:XX:XX") + 1;
+    len3++;
+    total = len1 + len2 + len3;
+    buf = (u8 *) sce_paf_private_malloc(total);
+    if (buf == 0) {
+        goto fail;
+    }
+    sce_paf_private_memset(buf, 0, total);
+    p = buf;
+    sce_paf_private_memcpy(p, "wlan0", len1);
+    p += len1;
+    mac = (char *) sce_paf_private_malloc(len2);
+    if (mac == 0) {
+        sce_paf_private_free(buf);
+        goto fail;
+    }
+    sceNetEtherNtostr(s->macaddr, mac);
+    sce_paf_private_memcpy(p, mac, len2);
+    p += len2;
+    sce_paf_private_free(mac);
+    if (len3 != 0) {
+        sce_paf_private_memcpy(p, (const void *) s->ibss, len3 - 1);
+    }
+    D_00007144 = buf;
+    *outSize = total;
+    *out = buf;
+    return 0;
+fail:
+    *out = 0;
+    *outSize = 0;
+    return 0x80108601;
+}
 #endif
 
 #if FW_VERSION == 102 || FW_VERSION == 103
@@ -664,7 +720,56 @@ s32 func_000040F4(void) {
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_003664", D_0000E490);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_00004344);
+s32 func_00004344(NcpSession *s, void **out, s32 *outSize) {
+    s32 i;
+    s32 len3 = 0;
+    s32 len1, len2, total;
+    u8 *buf, *p;
+    char *mac;
+    s32 ret;
+
+    for (i = 0; i < 8; i++) {
+        if (((const u8 *) s->ibss)[i] == 0) {
+            break;
+        }
+        len3++;
+    }
+    if (i == 8) {
+        len3 = 8;
+    }
+    len1 = sce_paf_private_strlen((s32) "wlan0") + 1;
+    len2 = sce_paf_private_strlen((s32) "XX:XX:XX:XX:XX:XX") + 1;
+    len3++;
+    total = len1 + len2 + len3;
+    buf = (u8 *) sce_paf_private_malloc(total);
+    if (buf == 0) {
+        goto fail;
+    }
+    sce_paf_private_memset(buf, 0, total);
+    p = buf;
+    sce_paf_private_memcpy(p, "wlan0", len1);
+    p += len1;
+    mac = (char *) sce_paf_private_malloc(len2);
+    if (mac == 0) {
+        sce_paf_private_free(buf);
+        goto fail;
+    }
+    sceNetEtherNtostr(s->macaddr, mac);
+    sce_paf_private_memcpy(p, mac, len2);
+    p += len2;
+    sce_paf_private_free(mac);
+    if (len3 != 0) {
+        sce_paf_private_memcpy(p, (const void *) s->ibss, len3 - 1);
+    }
+    D_00006D3C = buf;
+    *outSize = total;
+    *out = buf;
+    return 0;
+fail:
+    *out = 0;
+    *outSize = 0;
+    return 0x80108501;
+}
 
 s32 func_000042B4(void) {
     return __builtin_allegrex_min(D_0000EAD0, 0);
@@ -674,7 +779,31 @@ s32 func_000042B4(void) {
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_003664", D_0000E490);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_003664", func_000041D0);
+s32 func_000041D0(NcpSession *s, void **out, s32 *outSize) {
+    char mac[0x12];
+    u8 *buf = (u8 *) sce_paf_private_malloc(0x21);
+    u8 *p = buf;
+    s32 ret;
+
+    if (buf != 0) {
+        sce_paf_private_memset(buf, 0, 0x21);
+        sce_paf_private_memcpy(p, "wlan0", 6);
+        p += 6;
+        sceNetEtherNtostr(s->macaddr, mac);
+        sce_paf_private_memcpy(p, mac, 0x12);
+        p += 0x12;
+        sce_paf_private_memcpy(p, (const void *) s->ibss, 8);
+        D_00006D3C = buf;
+        *outSize = 0x21;
+        *out = buf;
+        ret = 0;
+    } else {
+        *out = 0;
+        *outSize = 0;
+        ret = 0x80108501;
+    }
+    return ret;
+}
 
 s32 func_000042B4(void) {
     return __builtin_allegrex_min(D_0000EAD0, 0);
