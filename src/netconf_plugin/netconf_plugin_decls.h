@@ -2251,7 +2251,11 @@ void func_000091FC_v100(NetconfPage *page);
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(NcWidget *arg0);
+#if FW_VERSION == 100
 void func_000092E8(void);
+#elif defined(__cplusplus)
+void func_000092E8(paf::PhHandler *arg0);
+#endif
 #ifdef __cplusplus
 void func_00009324(paf::PhWidget *w);
 #endif
@@ -2287,7 +2291,11 @@ void func_00009640(void);
 #ifdef __cplusplus
 void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
+#if FW_VERSION == 100
 void func_00009688(void);
+#elif defined(__cplusplus)
+void func_00009688(paf::PhHandler *arg0);
+#endif
 void func_000096C4(s32 arg0, NcEvent *arg1);
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 #ifdef __cplusplus
