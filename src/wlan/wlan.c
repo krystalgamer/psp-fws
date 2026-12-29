@@ -2812,6 +2812,9 @@ void func_00002DC4(SceWlanSoftc *sc) {
                 break;
             }
             msg[2] = 0x80000002;
+#if FW_VERSION >= 102
+            msg[6] = 0;
+#endif
         }
         buf = ent->buf;
         ent->unkC = len;

@@ -838,14 +838,14 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000A6E0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000A898(u8 *dev, void *src, u32 len)
+s32 func_0000A898(SceWlanMac *mac, void *src, u32 len)
 {
     u32 aligned;
     void *buf;
 
     if (len == 0)
         return -1;
-    if ((*(u32 *)(dev + 8) & 0x10) == 0) {
+    if ((mac->flags & 0x10) == 0) {
         if (len & 7) {
             aligned = len >> 3;
             aligned++;
@@ -853,15 +853,15 @@ s32 func_0000A898(u8 *dev, void *src, u32 len)
         } else {
             aligned = len;
         }
-        buf = *(void **)(dev + 0xC4);
+        buf = mac->txBuf;
         memset(buf, 0, aligned);
         memcpy(buf, src, len);
-        if (*(u32 *)(dev + 8) & 8) {
-            func_00007060(dev, 0, buf, aligned);
-            func_000091C4(dev + 0xC, *(void **)(dev + 0xA8), len);
-            func_00008690(dev);
+        if (mac->flags & 8) {
+            func_00007060(mac, 0, buf, aligned);
+            func_000091C4(&mac->bus, mac->dmaOp, len);
+            func_00008690(mac);
         } else {
-            func_00008FBC(dev + 0xC, buf, len);
+            func_00008FBC(&mac->bus, buf, len);
         }
     }
     return 0;
@@ -1405,8 +1405,8 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E278);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000DF68(void *arg0, WlanDF68Src *src) {
-    WlanDF68Dst *dst = *(WlanDF68Dst **)((u8 *)arg0 + 0x7C);
+s32 func_0000DF68(SceWlanMac *mac, WlanDF68Src *src) {
+    WlanDF68Dst *dst = (WlanDF68Dst *)mac->sync;
 
     dst->unk4 = src->unk8;
     dst->unk6 = src->unkA;
@@ -2036,20 +2036,19 @@ s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000152B4(void *arg0, u32 flag)
+s32 func_000152B4(SceWlanMac *mac, u32 flag)
 {
-    u8 *dev = arg0;
-    u32 *priv = *(u32 **)(dev + 0x7C);
+    u32 *priv = (u32 *)mac->sync;
 
     if (flag == 1 && !(priv[0x1E] & 1)) {
         priv[0x1E] |= 1;
-        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+        sceKernelSetEventFlag(mac->bus.evf, 8);
     } else if (~flag == 1 && (priv[0x1E] & 1)) {
         priv[0x1E] &= ~1;
     }
     if (flag == 2 && !(priv[0x1E] & 2)) {
         priv[0x1E] |= 2;
-        sceKernelSetEventFlag(*(s32 *)(dev + 0x10), 8);
+        sceKernelSetEventFlag(mac->bus.evf, 8);
     } else if (~flag == 2 && (priv[0x1E] & 2)) {
         priv[0x1E] &= ~2;
     }
