@@ -2432,13 +2432,31 @@ void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" s32 func_000073E8(struct Unk_D_00031B40 *, float);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0001B6D0(struct Unk_D_00031B40 *, float);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0001B778(s32 arg0) {
+#if FW_VERSION >= 103
+    if (((u8 *) arg0)[0x1E]) {
+        func_0001B74C((struct Unk_func_0001B74C_0 *) arg0, 0.0f);
+        return;
+    }
+#if FW_VERSION == 103
+    return func_000073E8((struct Unk_D_00031B40 *) arg0, 0.0f);
+#else
+    return func_0001B6D0((struct Unk_D_00031B40 *) arg0, 0.0f);
+#endif
+#else
     if (((u8 *) arg0)[0x1D]) {
         func_0001B74C((struct Unk_func_0001B74C_0 *) arg0, 0.0f);
         return;
     }
     return func_00006F04((struct Unk_D_00031B40 *) arg0, 0.0f);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B778);
@@ -6074,7 +6092,12 @@ extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
     return w;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AAC);
+Str_000038CC func_00010AAC(u32 bytes) {
+    u16 buf[8];
+
+    vsh::FormatFileSizeString((wchar_t *) buf, 8, bytes);
+    return Str_000038CC(buf);
+}
 
 // symbol: func_00010AFC
 extern const char D_00023A54[];
