@@ -2124,9 +2124,13 @@ extern "C" PhSizeC func_0001B2F8(void *obj);
 /* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" PhSizeC func_0001B2F8(void *obj) {
+#if FW_VERSION >= 103
+    if ((*(s32 *) ((u8 *) obj + 0x18) & 1) == 0)
+#else
     if ((*(s32 *) ((u8 *) obj + 0x14) & 1) == 0)
+#endif
         return PhSizeC(0x1E0, 0x110);
     return PhSizeC(0x110, 0x1E0);
 }
@@ -4484,7 +4488,7 @@ extern const char D_00023C84[];
 /* show the number of pictures of a folder ("1 picture" / "%s pictures") and, if there are any, load the first */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
     if (count >= 0) {
         char buf[16];
@@ -4504,10 +4508,6 @@ extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BB6C);
 #endif
 
 #if FW_VERSION < 201
