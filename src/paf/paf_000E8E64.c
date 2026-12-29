@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags: -O2 -ffunction-sections -fno-schedule-insns */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -27,9 +27,9 @@ extern "C" void func_000E8E64(PafVec *v) {
             }
         }
         sce_paf_private_free2(d);
-        v->cap = 0;
         v->data = 0;
         v->cnt = 0;
+        v->cap = 0;
     }
 }
 #endif
