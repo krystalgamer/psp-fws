@@ -397,6 +397,7 @@ extern "C++" {
 namespace paf {
 class DateTime {
 public:
+    DateTime() : year(0), month(0), day(0), hour(0), minute(0), second(0), microsecond(0) {}
     static DateTime Now();
     int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
 

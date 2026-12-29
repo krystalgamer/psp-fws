@@ -2525,13 +2525,31 @@ void func_00004C64(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C6C);
-
-void func_00004D14(void) {
-    func_00004C6C(1, 0xFFFF);
-}
-
-void func_00004D34(void) {
-    func_00004C6C(0, 0xFFFF);
-}
+/* title bar state; the constructors and destructors of g_lastDate and g_naviStr make the TU's static init */
+paf::DateTime g_lastDate;
+s32 g_lastTimeFmt;
+s32 g_lastDateFmt;
+#if FW_VERSION >= 103
+s32 g_holdState;
+#endif
+#if FW_VERSION >= 150
+u8 D_00009BD0;
+u8 D_00009BD1;
+u8 D_00009BD2;
+u8 D_00009BD3;
+#endif
+paf::PhWidget *g_battery;
+paf::PhWidget *g_batteryShadow;
+paf::PhWidget *g_clock;
+paf::PhWidget *g_mute;
+paf::PhWidget *g_muteShadow;
+paf::PhWidget *g_hold;
+paf::PhWidget *g_holdShadow;
+paf::PhWidget *g_busyIcon;
+paf::PhWidget *g_busyIconShadow;
+paf::PhWidget *g_crossShadow;
+paf::PhWidget *g_circleShadow;
+paf::PhWidget *g_triangleShadow;
+u8 D_0000A328[4];
+Str_000059C0 g_naviStr[3];
 #endif
