@@ -543,6 +543,7 @@ extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
 /* upper-case 8.3 character; 0: not allowed in a name, 1: needs a long name ('_'), 2: dropped */
 extern const u8 D_0000D364[256];
+extern const u8 D_0000E034[256];
 extern u8 D_0000D464[256];
 extern u8 D_0000E134[256];
 #if FW_VERSION < 201

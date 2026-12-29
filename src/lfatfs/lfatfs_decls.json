@@ -313,6 +313,7 @@
     "D_0000DA98": "extern char D_0000DA98[];",
     "D_0000DB20": "extern char D_0000DB20[];",
     "D_0000DCE0": "extern char D_0000DCE0[];",
+    "D_0000E034": "extern const u8 D_0000E034[256];",
     "D_0000E050": "extern M2C_UNK D_0000E050;",
     "D_0000E094": "extern s32 D_0000E094;",
     "D_0000E0A0": "extern volatile SceUID D_0000E0A0;",

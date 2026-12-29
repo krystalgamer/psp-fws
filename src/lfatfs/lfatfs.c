@@ -1332,17 +1332,18 @@ s32 func_00000FF8(UFatUnit *unit, s32 cluster) {
     return v & unit->fatMask;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001258);
 #endif
 
-#if FW_VERSION < 151
-/*
- * Makes the 8.3 name of a path component. `num` is the number for the "~num" tail (0: only classify the name).
- * Returns 0: not a valid name (or the number does not fit), 1: the name is its own 8.3 name,
- * 2: 8.3 apart from the case of its letters, 3: needs a long name entry.
- */
+#if FW_VERSION < 201
+#if FW_VERSION >= 151
+#define LF_SFN_TBL D_0000E034
+s32 func_00001258(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
+#else
+#define LF_SFN_TBL D_0000D364
 s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
+#endif
     s32 kind;
     s32 len;
     s32 i;
@@ -1381,7 +1382,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
         return 0;
     }
     for (p = name, i = 0; i < len; i++, p++) {
-        if (D_0000D364[*p] == 0) {
+        if (LF_SFN_TBL[*p] == 0) {
             return 0;
         }
     }
@@ -1407,7 +1408,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
         }
         for (i = 0, j = 8; i < extLen && j < 11; i++, j++) {
             c = ext[i];
-            sfn[j] = u = D_0000D364[c];
+            sfn[j] = u = LF_SFN_TBL[c];
             if (u != c && kind != 3) {
                 kind = 2;
             }
@@ -1430,7 +1431,7 @@ s32 func_00000F4C(u8 *name, u8 *sfn, s32 num, s32 clearAttr) {
     }
     for (j = 0, p = name; p < ext && j < 8; j++, p++) {
         c = *p;
-        sfn[j] = u = D_0000D364[c];
+        sfn[j] = u = LF_SFN_TBL[c];
         if (u != c && kind != 3) {
             kind = 2;
         }
@@ -1688,7 +1689,44 @@ void func_000019E8(UFatUnit *u, u8 *buf) {
     *dst = 0;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001AF0(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
+    u8 seq = ent[0];
+    s32 idx = seq & 0x3F;
+    s32 off, n;
+
+    if (idx == 0 || idx >= 10) {
+        return -1;
+    }
+    if (seq & 0x40) {
+        chk = ent[0xD];
+    } else if (chk != ent[0xD]) {
+        return -1;
+    }
+    off = ((ent[0] & 0x3F) * 13 - 13) << 1;
+    n = func_0000372C(unit, dst + off, ent + 1, 10);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_0000372C(unit, dst + off, ent + 0xE, 12);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_0000372C(unit, dst + off, ent + 0x1C, 4);
+    if (n < 0) {
+        return -1;
+    }
+    return chk;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001AF0);
 #endif
 
