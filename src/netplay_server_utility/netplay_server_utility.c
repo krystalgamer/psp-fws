@@ -63,7 +63,19 @@ s32 func_000001FC(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
+void func_0000021C(paf::View *view) {
+    NsuViewHooks *hooks;
+
+    D_00003D10 = view;
+    D_0000459C.Init(view);
+    hooks = (NsuViewHooks *) D_0000459C.unk10;
+    if (hooks != 0) {
+        hooks->unk1C(view);
+        hooks->unk20(view);
+    }
+    view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
+    view->SetInterface(1, &g_nsu_iface);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -225,7 +237,26 @@ void func_0000021C(paf::View *view) {
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_0000375C);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0000021C(paf::View *view) {
+    paf::View *sys;
+    NsuViewHooks *hooks;
+
+    D_00003D10 = view;
+    sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        hooks = (NsuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
+    view->SetInterface(1, &g_nsu_iface);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
 #endif
 

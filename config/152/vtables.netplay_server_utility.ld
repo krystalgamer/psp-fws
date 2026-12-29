@@ -32,4 +32,6 @@ g_nsu_state = D_00004160;
 D_00003D20 = g_nsu_state + 8;
 g_nsu_abort = D_00003D20 + 8;
 g_nsu_mode = D_00003D14 + 4;
+D_00003BD8 = D_000044E4 + 4;
+g_nsu_iface = D_000044E4 + 0xB8;
 func_00001E28 = func_0000192C;

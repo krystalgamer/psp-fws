@@ -24,3 +24,4 @@ NsuSetEnterString = _ZN3vsh31SetButtonNavigationString_EnterEPKw;
 NsuSetBackString = _ZN3vsh30SetButtonNavigationString_BackEPKw;
 g_nsu_cb = D_00003CF0;
 g_nsu_state = D_00003D18;
+g_nsu_iface = D_00003C8C;

@@ -512,8 +512,11 @@ extern const u16 D_00003A24[];
 #if FW_VERSION < 201
 extern const u16 D_00003A3C[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00003BD8;
+#endif
+#if FW_VERSION < 201
+extern u8 g_nsu_iface;
 #endif
 #if FW_VERSION == 100
 extern u8 D_00003C8C;
@@ -622,7 +625,7 @@ void func_00000834(paf::PhWidget *w);
 void func_000008D4(void);
 s32 func_00000A94(void);
 void func_00000AB8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
-void func_00000BC4(void);
+void func_00000BC4(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 void func_00000CBC(void);
 void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 s32 func_00000E44(void);
@@ -652,7 +655,7 @@ void func_000009C4(void);
 void func_00000B80(paf::PhWidget *w);
 s32 func_00000C18(void);
 void func_00000C90(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
-void func_00000D74(void);
+void func_00000D74(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 void func_00001054(void);
 void func_00001104(paf::PhScene *scene, s32 err, s32 unused);
@@ -678,7 +681,7 @@ u8 func_000001E4(void);
 s32 func_000001F0(void);
 #endif
 s32 func_000001FC(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000021C(paf::View *view);
 #endif
 #if defined(__cplusplus) && FW_VERSION == 100

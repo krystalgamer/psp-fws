@@ -462,7 +462,36 @@ void func_00000B70(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000BC4);
+void func_00000BC4(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    if (g_nsu_abort == 1) {
+        return;
+    }
+#if FW_VERSION == 102
+    if (g_nsu_state == 7) {
+        func_00001F3C(2);
+        return;
+    }
+#else
+    if (g_nsu_state == 8) {
+        func_00001F3C(3);
+        return;
+    }
+#endif
+    if (err == (s32) 0x80410C0A) {
+        return;
+    }
+    if (g_nsu_state == 1) {
+        if (err != 0) {
+            func_00000F18(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
+            return;
+        }
+        if (D_00003D20 != 0) {
+            D_00003D20->HideDelete();
+            D_00003D20 = 0;
+        }
+        func_00000678(D_0000381C, D_00003AEC);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000CBC);
 
@@ -720,7 +749,29 @@ void func_00000D4C(void) {
     func_000025AC((u8 **) &D_0000416C);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000D74);
+void func_00000D74(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
+    if (g_nsu_abort == 1) {
+        return;
+    }
+    if (g_nsu_state == 8) {
+        func_000023BC(3);
+        return;
+    }
+    if (err == (s32) 0x80410C0A) {
+        return;
+    }
+    if (g_nsu_state == 1) {
+        if (err != 0) {
+            func_00001104(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
+            return;
+        }
+        if (D_00003D20 != 0) {
+            D_00003D20->HideDelete();
+            D_00003D20 = 0;
+        }
+        func_00000678(D_0000381C, D_00003CC4);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E6C);
 
