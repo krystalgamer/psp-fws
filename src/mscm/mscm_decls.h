@@ -111,8 +111,8 @@ struct SceMScmHC {
     s32 dmaRetry;           /* 0x274 */
     u32 dmaTimeout;         /* 0x278: 0 = wait forever */
 #if FW_VERSION >= 150
-    s32 unk27C;
-    s32 unk280;
+    volatile s32 unk27C;
+    volatile s32 unk280;
 #endif
 #else
     s32 unk10;
@@ -199,29 +199,32 @@ extern u8 D_000069E0[]; /* sceLedSetMode blink parameters */
 extern SceMScmBitMap D_000069F8[13];
 extern u8 D_00006B10[];
 extern u8 D_00006B24[];
-extern s32 D_00006B40[1];
+extern s32 g_cldmModid[1];
 extern SceUID D_00006B50; /* "SceMScm" VPL */
 extern SceMScmCLDM D_00006B54[1][3];
 extern u8 D_00006DF0[];
 extern SceUID D_00006ECC[1]; /* "SceMScmCLDMList" sema */
 extern SceUID D_00006ED0; /* media thread */
-extern s32 D_00006ED4[1]; /* MSCM status per slot */
+#if FW_VERSION == 100
+extern s32 g_slotStatus[1]; /* MSCM status per slot */
+extern s32 D_00006F0C;
+#else
+extern volatile s32 g_slotStatus[1]; /* set by the main/media threads, polled by the callers */
+extern volatile s32 D_00006F0C;
+#endif
 extern SceMScmSlotCB D_00006ED8[1];
 extern void *D_00006EFC;
 extern s32 D_00006F00[3];
-extern s32 D_00006F0C;
 extern SceUID D_00006F10; /* main thread */
 extern SceMScmHC D_00006F14[1];
 extern s32 D_00006F20;
 extern SceUID D_00006F44;
-extern s32 D_00006F90[1];
 extern char D_00007120[]; /* "SceMScm" */
 extern SceKernelSysClock D_00007190; /* sysclock ticks per usec */
 extern s32 D_00007218;
 extern char D_00007300[]; /* "Assertion failed at %s:%s:%04d\n" (mscm_ioman.c) */
 extern SceUID D_00007308;
 extern SceUID D_00007330;
-extern s32 D_00007334[1];
 extern void *D_0000735C;
 extern SceUID D_00007370;
 extern SceUID D_00007388;

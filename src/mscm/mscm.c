@@ -225,7 +225,64 @@ s32 func_000001E4(SceMScmHC *hc) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/mscm", func_0000027C);
+s32 func_0000027C(s32 ev)
+{
+	s32 slot;
+	s32 st;
+
+	for (slot = 0; slot < 1; slot++) {
+		switch (ev) {
+		case 0x400:
+			D_00006F14[slot].unk280 = ev;
+			func_00005094(slot, 2, 0);
+			(&D_00006F0C)[slot] = 1;
+			if (D_00006F14[slot].unk27C == 1)
+				sceKernelSetEventFlag(g_mainEvf[slot], 0x80000000);
+			break;
+		case 0x402:
+			if (D_00006F14[slot].unk27C == 1) {
+				if (g_slotStatus[slot] != 1)
+					return 0x80000021;
+			} else {
+				sceSysregMsifIoDisable(slot);
+			}
+			break;
+		case 0x400D:
+			func_00005094(slot, 3, 0);
+			func_00005C58(slot);
+			func_000000AC(slot);
+			break;
+		case 0x1000D:
+			sceKernelClearEventFlag(g_mainEvf[slot], 0);
+			sceKernelClearEventFlag(g_mediaEvf[slot], 0);
+			func_00005C58(slot);
+			func_00000000(slot);
+			if (D_00006F14[slot].unk27C == 1)
+				(&D_00006F0C)[slot] = 0;
+			func_00005094(slot, 3, 1);
+			break;
+		case 0x100000:
+			if (D_00006F14[slot].unk27C == 2)
+				sceKernelSetEventFlag(g_mainEvf[slot], 0x80000000);
+			break;
+		case 0x100002:
+			if (D_00006F14[slot].unk27C == 2) {
+				if (g_slotStatus[slot] != 1)
+					return 0x80000021;
+			}
+			break;
+		case 0x400000:
+			if (D_00006F14[slot].unk27C == 2)
+				(&D_00006F0C)[slot] = 0;
+			func_00005C8C(slot, &st);
+			if (st != 0)
+				sceKernelSetEventFlag(g_mainEvf[slot], 0x40000000);
+			D_00006F14[slot].unk280 = ev;
+			break;
+		}
+	}
+	return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -246,7 +303,7 @@ s32 func_00000244(s32 ev)
 #endif
 			break;
 		case 0x402:
-			if (D_00006ED4[slot] != 1)
+			if (g_slotStatus[slot] != 1)
 				return 0x80000021;
 			break;
 		case 0x400D:
@@ -352,7 +409,8 @@ s32 sceMScmStartModule(SceSize args, void *argp) {
         goto err_vpl;
     }
 
-    D_00006ED4[0] = 1;
+    /* not through the volatile type: the store fills the call's delay slot */
+    *(s32 *)&g_slotStatus[0] = 1;
     func_00005094(0, 3, 0);
     func_00005C58(0);
     if (func_00004F60(0) < 0) {
@@ -741,7 +799,7 @@ s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
     SceMScmSlotCB *cb;
     s32 buf[4];
@@ -760,34 +818,8 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
         stop(0, 0, 0);
     }
     memset(cb, 0, sizeof(SceMScmSlotCB));
-    D_00006B40[slot] = 0;
-    D_00006ED4[slot] = 1;
-    sceKernelSetEventFlag(g_mainEvf[slot], 0x40000000);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
-    SceMScmSlotCB *cb;
-    s32 buf[4];
-    s32 (*stop)(s32, s32, s32);
-
-    cb = &D_00006ED8[slot];
-    if (cb->attached == 0) {
-        return 0xC0220000;
-    }
-    if (strncmp(cb->drv.name, cld->name, 0xFF) != 0) {
-        return 0x80220081;
-    }
-    func_00002194(cb->drv.cmd, &D_00006F14[slot], 4, buf, 0, cb->drv.cmdArg);
-    stop = (s32 (*)(s32, s32, s32))cb->cldm->unload;
-    if (stop != NULL) {
-        stop(0, 0, 0);
-    }
-    memset(cb, 0, sizeof(SceMScmSlotCB));
-    D_00006F90[slot] = 0;
-    D_00007334[slot] = 1;
+    g_cldmModid[slot] = 0;
+    g_slotStatus[slot] = 1;
     sceKernelSetEventFlag(g_mainEvf[slot], 0x40000000);
     return 0;
 }
@@ -1174,15 +1206,7 @@ s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out) {
 
     ret = 0x80220083;
     if (D_00006F14[slot].inService != 0) {
-#if FW_VERSION == 100
-        switch (D_00006ED4[slot]) {
-#elif FW_VERSION < 150
-        /* 1.02+ polls the cross-thread mainthread status slot as volatile */
-        switch (*(volatile s32 *)&D_00006ED4[slot]) {
-#else
-        /* 1.02+ polls the cross-thread mainthread status slot as volatile */
-        switch (*(volatile s32 *)&D_00007334[slot]) {
-#endif
+        switch (g_slotStatus[slot]) {
         case 0:
             ret = 0;
             *out = 0;

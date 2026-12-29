@@ -60,7 +60,7 @@ s32 func_0000179C(SceSize args, void *argp) {
         }
         if (bits & 0x40000000) {
 #if FW_VERSION == 100
-            D_00006ED4[index] = 2;
+            g_slotStatus[index] = 2;
 #endif
             sceKernelSetEventFlag(g_mediaEvf[index], 0x40000000);
         }
@@ -131,11 +131,7 @@ s32 func_000018B8(s32 slot) {
     sceKernelResumeDispatchThread(intr);
     cb = &D_00006ED8[slot];
     if (cb->attached == 0) {
-#if FW_VERSION >= 150
-        D_00007334[slot] = 1;
-#else
-        D_00006ED4[slot] = 1;
-#endif
+        g_slotStatus[slot] = 1;
         sceKernelPowerUnlock(0);
         return 0;
     }
@@ -161,13 +157,8 @@ s32 func_000018B8(s32 slot) {
     }
     sceKernelResumeDispatchThread(intr);
     memset(&D_00006ED8[slot], 0, 0x20);
-#if FW_VERSION >= 150
-    D_00006F90[slot] = 0;
-    D_00007334[slot] = 1;
-#else
-    D_00006B40[slot] = 0;
-    D_00006ED4[slot] = 1;
-#endif
+    g_cldmModid[slot] = 0;
+    g_slotStatus[slot] = 1;
     _sceMScmReinitializeHC(slot);
     sceKernelPowerUnlock(0);
     return ret;
@@ -204,7 +195,7 @@ s32 func_00001BA0(s32 slot)
 	}
 	sceKernelResumeDispatchThread(intr);
 	if (D_00006ED8[slot].attached != 0) {
-		D_00006ED4[slot] = 5;
+		g_slotStatus[slot] = 5;
 		sceKernelPowerUnlock(0);
 		ret = 0;
 	} else {
@@ -217,11 +208,6 @@ out:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
-#define MSCM_SLOT_STATUS D_00006ED4
-#else
-#define MSCM_SLOT_STATUS D_00007334
-#endif
 s32 func_00001BA0(s32 slot)
 {
 	s32 st = 1;
@@ -231,8 +217,7 @@ s32 func_00001BA0(s32 slot)
 
 	func_00005C8C(slot, &st);
 	if (st == 0) {
-		/* 1.02+ writes the cross-thread mainthread status slot as volatile */
-		*(volatile s32 *)&MSCM_SLOT_STATUS[slot] = 1;
+		g_slotStatus[slot] = 1;
 		return 0;
 	}
 	sceKernelPowerLock(0);
@@ -241,7 +226,7 @@ s32 func_00001BA0(s32 slot)
 	sceSysregMsifIoEnable(slot);
 	func_00005C8C(slot, &st);
 	if (st == 0) {
-		*(volatile s32 *)&MSCM_SLOT_STATUS[slot] = 1;
+		g_slotStatus[slot] = 1;
 		sceKernelPowerUnlock(0);
 		return 0;
 	}
@@ -256,7 +241,7 @@ s32 func_00001BA0(s32 slot)
 	}
 	sceKernelResumeDispatchThread(intr);
 	if (D_00006ED8[slot].attached != 0) {
-		MSCM_SLOT_STATUS[slot] = 5;
+		g_slotStatus[slot] = 5;
 		sceKernelPowerUnlock(0);
 		return 0;
 	}
@@ -264,14 +249,13 @@ s32 func_00001BA0(s32 slot)
 	sceKernelPowerUnlock(0);
 	return ret;
 }
-#undef MSCM_SLOT_STATUS
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mainthread", func_00001BA0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001D18(s32 slot) {
     u8 regs[16];
     SceMScmMediaId key;
@@ -334,11 +318,11 @@ s32 func_00001D18(s32 slot) {
                 return 0x80220084;
             }
             sceIoClose(fd);
-            if (D_00006B40[slot] < 0) {
+            if (g_cldmModid[slot] < 0) {
                 return 0x80220084;
             }
         }
-        D_00006ED4[slot] = 3;
+        g_slotStatus[slot] = 3;
         if (D_00006ED8[slot].attached != 0) {
             return 0xC0220000;
         }
@@ -355,6 +339,9 @@ s32 func_00001D18(s32 slot) {
         }
         cb = &D_00006ED8[slot];
         if (cb->attached == 0 || cb == NULL) {
+#if FW_VERSION >= 150
+            g_slotStatus[slot] = 2;
+#endif
             goto next;
         }
         cb->drv.hc = &D_00006F14[slot];
@@ -362,24 +349,32 @@ s32 func_00001D18(s32 slot) {
         if (!ok) {
 #if FW_VERSION == 100
             Kprintf("Assertion failed at %s:%s:%04d\n", "mainthread.c", "_sceMScmSelectAndLoadCLDM", 0x1CE);
-#else
+#elif FW_VERSION < 150
             Kprintf("Assertion failed at %s:%s:%04d\n", "mainthread.c", "_sceMScmSelectAndLoadCLDM", 0x1E2);
+#else
+            Kprintf("Assertion failed at %s:%s:%04d\n", "mainthread.c", "_sceMScmSelectAndLoadCLDM", 0x1D3);
 #endif
             sceKernelAssert(ok, 0);
         }
-        D_00006ED4[slot] = 4;
+        g_slotStatus[slot] = 4;
         ret = func_00002194(cb->drv.cmd, hc, 0, &result, 0, cb->drv.cmdArg);
         retry = 1;
         if (ret < 0 || result == 1) {
+#if FW_VERSION >= 150
+            g_slotStatus[slot] = 2;
+#endif
             cb->attached = 0;
             goto next;
         }
         ret = func_00002194(cb->drv.cmd, hc, 1, &result, 0, cb->drv.cmdArg);
         if (ret < 0 || result == 1) {
+#if FW_VERSION >= 150
+            g_slotStatus[slot] = 2;
+#endif
             cb->attached = 0;
             goto next;
         }
-        D_00006ED4[slot] = 5;
+        g_slotStatus[slot] = 5;
         cb->cldm = info;
         intr = sceKernelSuspendDispatchThread();
         for (i = 0; i < 32; i++) {
@@ -398,7 +393,7 @@ s32 func_00001D18(s32 slot) {
         if (info->unload != 0) {
             ((s32 (*)(s32, s32, s32))info->unload)(0, 0, 0);
         } else {
-            D_00006B40[slot] = 0;
+            g_cldmModid[slot] = 0;
         }
         idx++;
     }
@@ -407,7 +402,7 @@ s32 func_00001D18(s32 slot) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mainthread", func_00001D18);
 #endif
 
@@ -455,7 +450,7 @@ s32 func_0000244C(SceSize args, void *argp) {
             func_000018B8(index);
         }
         if ((!both && (bits & 0x40000000)) || (both && (bits & 0x40000000) && g_ejectTime[index] < g_insertTime[index])) {
-            D_00007334[index] = 2;
+            g_slotStatus[index] = 2;
             sceKernelSetEventFlag(evf, 0x40000000);
             func_00001BA0(index);
         }
@@ -480,7 +475,7 @@ s32 func_00002238(SceSize args, void *argp) {
             func_000018B8(index);
         }
         if (bits & 0x40000000) {
-            D_00006ED4[index] = 2;
+            g_slotStatus[index] = 2;
             sceKernelSetEventFlag(evf, 0x40000000);
             func_00001BA0(index);
         }
@@ -502,7 +497,7 @@ s32 func_00002238(SceSize args, void *argp) {
             sceKernelSetEventFlag(evf, 0x80000000);
             func_000018B8(index);
         } else if (bits & 0x40000000) {
-            D_00006ED4[index] = 2;
+            g_slotStatus[index] = 2;
             sceKernelSetEventFlag(evf, 0x40000000);
             func_00001BA0(index);
         }
