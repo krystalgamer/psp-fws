@@ -772,7 +772,7 @@ free_buf:
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 201
 extern "C" s32 func_000263EC(s32 arg0) {
     s32 val;
     s32 r;
@@ -803,10 +803,6 @@ extern "C" s32 func_000263EC(s32 arg0) {
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 extern "C" const char D_0005D7E0[];
 extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000263EC);
 #endif
 
 #if FW_VERSION < 201
