@@ -836,7 +836,7 @@ DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00002170);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000024B0(DmJob *job) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_00008A54, 0, (paf::ImageFormat) 0, 0, 0);
@@ -887,10 +887,6 @@ s32 func_000024B0(DmJob *job) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

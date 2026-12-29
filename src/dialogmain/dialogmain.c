@@ -462,7 +462,21 @@ extern "C" paf::View *func_0000024C_v150(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102
+extern "C" {
+int sceUtilityDialogPowerLock(int);
+int sceUtilityDialogPowerUnlock(int);
+#if FW_VERSION >= 103
+void RebootLock_Lock(void);
+void RebootLock_Unlock(void);
+#endif
+#if FW_VERSION >= 150
+s32 sceUtilityDialogGetStructVersion(void);
+#endif
+}
+#endif
+
 void func_0000024C(void) {
     DmRegDir reg;
     s32 dateFmt;
@@ -484,25 +498,46 @@ void func_0000024C(void) {
     sceVshCommonUtil_98E57F6D(&reg);
 
     paf::Framework::InitParam param;
+#if FW_VERSION >= 102
+    param.unk0 = 2;
+#else
     param.unk0 = 1;
+#endif
     param.unk18 = 0;
-    param.unk14 = D_00008904->fontThread;
+    param.unk14 = DM_PARAM->fontThread;
     param.unk1C = 0;
     param.unk34 = 5;
     param.unk38 = 5;
-    param.unk40 = D_00008904->accessThread;
+    param.unk40 = DM_PARAM->accessThread;
+#if FW_VERSION >= 150
+    if (sceUtilityDialogGetStructVersion() >= 0x96) {
+        param.unk44[0] = DM_PARAM->soundThread;
+    }
+#endif
+#if FW_VERSION >= 103
+    param.unk44[1] = (s32) RebootLock_Lock;
+    param.unk44[2] = (s32) RebootLock_Unlock;
+#endif
 
-    switch (D_00008900) {
+    switch (DM_TYPE) {
         case 2:
             param.unk8 = 0x40000;
             param.unkC = 0x10000;
             break;
         case 1:
             param.unk8 = 0xA0000;
+#if FW_VERSION >= 150
+            param.unkC = 0x50000;
+#else
             param.unkC = 0x40000;
+#endif
             break;
         case 3:
+#if FW_VERSION >= 103
+            param.unk8 = 0x4000;
+#else
             param.unk8 = 0x40000;
+#endif
             param.unkC = 0x20000;
             break;
         case 4:
@@ -515,19 +550,51 @@ void func_0000024C(void) {
             break;
         case 6:
             param.unk8 = 0x57800;
+#if FW_VERSION >= 150
+            param.unkC = 0x2B000;
+#elif FW_VERSION >= 102
+            param.unkC = 0x24000;
+#else
             param.unkC = 0x20000;
+#endif
             break;
     }
 
     param.unk10 = 1;
     D_000080C0 = new paf::Framework(param);
+#if FW_VERSION >= 102
+    {
+        s32 lang = DM_PARAM->language;
+#if FW_VERSION >= 150
+        const u32 maxLang = 9;
+#else
+        const u32 maxLang = 2;
+#endif
+        if ((u32) lang >= maxLang) {
+            sceVshCommonUtil_2ACAD845(&reg, "/CONFIG/SYSTEM/XMB");
+            ret = sceVshCommonUtil_63FFE887(&reg, "language", &lang);
+            if (ret != 0) {
+                sce_paf_private_printf("registry_access returned %d\n", ret);
+                lang = 0;
+            }
+            if ((u32) lang >= maxLang) {
+                lang = 0;
+            }
+            sceVshCommonUtil_98E57F6D(&reg);
+        }
+        paf::Framework::Instance()->lang = lang;
+    }
+#endif
     scePaf_78219D10((void *)sceUtilityDialogLoadModule);
-    InputDevice_PspPad_SetKeyAssign(D_00008904->buttonSwap != 0);
+#if FW_VERSION >= 102
+    vsh::PowerLock::SetHandler(sceUtilityDialogPowerLock, sceUtilityDialogPowerUnlock);
+#endif
+    InputDevice_PspPad_SetKeyAssign(DM_PARAM->buttonSwap != 0);
     InputDevice_PspPad_SetDigitalHandler(func_0000010C);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 #endif
 
