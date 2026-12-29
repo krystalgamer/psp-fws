@@ -204,9 +204,36 @@ struct sahead {
 struct Peer;
 struct AuthCtx;
 
+/* attributes of the module's semaphores and message box */
+#if FW_VERSION < 152
+#define ADHOC_AUTH_SYNC_ATTR 0
+#else
+#define ADHOC_AUTH_SYNC_ATTR 1
+#endif
+
+/* what the auth thread has to do */
+typedef enum AuthMsgType {
+	AUTH_MSG_INPUT = 0,
+	AUTH_MSG_RETRY = 1,
+	AUTH_MSG_DELAY = 2,
+	AUTH_MSG_BEACON = 3,
+	AUTH_MSG_KEEPALIVE = 4,
+	AUTH_MSG_TIMEOUT = 5,
+	AUTH_MSG_EXIT = 6
+} AuthMsgType;
+
+typedef enum PeerState {
+	PEER_STATE_INIT = 0,
+	PEER_STATE_AUTH1 = 1,
+	PEER_STATE_AUTH3 = 2,
+	PEER_STATE_AUTH2 = 3,
+	PEER_STATE_READY = 4,
+	PEER_STATE_DELAYED = 5
+} PeerState;
+
 struct authmsg {
 	int hdr[2];
-	int type;
+	AuthMsgType type;
 	struct Peer *peer;
 };
 
@@ -216,33 +243,43 @@ struct alarmarg {
 	struct authmsg msg;
 };
 
+/* peer timers: index of arg[] / alarm[] (1.00 has one more) */
+#if FW_VERSION == 100
+#define PEER_TIMER_RETRY 0
+#define PEER_TIMER_DELAY 1
+#define PEER_TIMER_KEEPALIVE 2
+#define PEER_TIMER_TIMEOUT 3
+#define PEER_TIMER_NUM 4
+#else
+#define PEER_TIMER_RETRY 0
+#define PEER_TIMER_KEEPALIVE 1
+#define PEER_TIMER_TIMEOUT 2
+#define PEER_TIMER_NUM 3
+#endif
+
 typedef struct Peer {
 	struct Peer *next;
 	struct Peer **prev;
-	int state;
+	PeerState state;
 	struct sa sa;
 	AuthKey key;
-#if FW_VERSION < 150
-	unsigned char unk_v100[0x294 - 0xC - sizeof(struct sa) - sizeof(AuthKey)]; /* 1.00: arg[] at 0x294, alarm[] at 0x2DC */
+#if FW_VERSION == 100
+	union {
+		AuthBuf unk15C;
+		AuthBuf3 unk27C;
+		AuthBuf2 unk38C;
+	};
 #else
 	AuthBuf unk15C;
 	AuthBuf3 unk27C;
 	AuthBuf2 unk38C;
 #endif
-	struct alarmarg arg[3];
-#if FW_VERSION < 150
-	int alarm[4];
+	struct alarmarg arg[PEER_TIMER_NUM];
+	int alarm[PEER_TIMER_NUM];
 	unsigned int retryCount;
 	int flags;
 	unsigned int seq;
-	unsigned int unk2F8;
-#else
-	int alarm[3];
-	unsigned int unk4E0;
-	int flags;
-	unsigned int unk4E8;
-	unsigned int seq;
-#endif
+	unsigned int rxSeq;
 } Peer;
 
 typedef struct AuthCtx {
@@ -291,7 +328,12 @@ int sceKernelDeleteThread(int thid);
 int sceKernelDeleteMbx(int id);
 void sceNetMFreem(struct mbuf *m);
 void func_00001CE4(AuthCtx *ctx);
-void func_00001758(AuthCtx *ctx, Peer *peer);
+#if FW_VERSION > 100
+void func_0000178C(AuthCtx *ctx, Peer *peer);
+void func_00001FE8(AuthCtx *ctx, Peer *peer);
+void func_000021D8(AuthCtx *ctx, Peer *peer);
+void func_00003674(AuthCtx *ctx, Peer *peer, const unsigned char *mac, const unsigned char *key);
+#endif
 void func_0000203C(AuthCtx *ctx);
 void func_00001BA4(AuthCtx *ctx, Peer *peer);
 void func_00001DA0(AuthCtx *ctx, Peer *peer);
@@ -304,7 +346,6 @@ void func_00003540(AuthCtx *ctx, Peer *peer, char *pkt);
 void func_000037C8(AuthCtx *ctx, Peer *peer, char *pkt);
 void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt);
 Peer *func_00003E04(AuthCtx *ctx, const unsigned char *mac);
-void func_00003664(AuthCtx *ctx, Peer *peer, const unsigned char *mac, const unsigned char *key);
 struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data);
 void func_00003BB0(AuthCtx *ctx, Peer *peer);
 void func_00003E5C(AuthCtx *ctx, Peer *peer, int state);

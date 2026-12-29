@@ -96,7 +96,7 @@ extern s32 D_00003FE0;
 extern s32 D_00003FE4;
 extern s32 D_00003FF0;
 extern s32 D_00004498;
-extern s32 D_0000449C;
+extern u8 D_0000449C[0x10];
 extern s32 D_00004600;
 extern s32 D_00004604;
 extern s32 D_00004608;

@@ -66,3 +66,10 @@ func_00001918 = 0x000017D4; // type:func rom:0x1854
 // shared names (tools/add_version.py) end
 D_00001A34 = 0x00001F64;
 D_00001A30 = 0x00001F60;
+func_00000CE4 = 0x00000CF0; // type:func
+func_00000D10 = 0x00000D1C; // type:func
+func_00000D38 = 0x00000D44; // type:func
+func_000010AC = 0x000010B0; // type:func
+func_0000111C = 0x00001120; // type:func
+func_00001498 = 0x00001460; // type:func
+func_000015EC = 0x000015B4; // type:func

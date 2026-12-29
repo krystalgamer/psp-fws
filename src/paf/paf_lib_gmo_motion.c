@@ -674,7 +674,45 @@ void func_001587E4( SceGmoMotion *motion )
  motion->m_fcurves = 0 ;
 }
 
+#if FW_VERSION == 152
+void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step )
+{
+ if ( motion == 0 ) return ;
+ float weight = motion->m_weight ;
+ if ( weight == 0.0f ) return ;
+ float start = motion->m_frame_loop[ 0 ] ;
+ float end = motion->m_frame_loop[ 1 ] ;
+ float frame = motion->m_frame + motion->m_frame_rate * step ;
+ if ( frame >= end && motion->m_frame < end ) {
+  frame = ( motion->m_flags & NOREPEAT ) ? end : start ;
+ } else if ( frame < start && motion->m_frame >= start ) {
+  frame = ( motion->m_flags & NOREPEAT ) ? start : end ;
+ }
+ motion->m_frame = frame ;
+ SceGmoModel *parent = (SceGmoModel *)( motion ? (void *)motion->m_base.m_parent.m_subject : (void *)0 ) ;
+ if ( parent != 0 ) model = parent ;
+ int i ;
+ for ( i = 0 ; i < motion->m_n_anims ; i ++ ) {
+  SceGmoChunk *chunk = motion->m_anims[ i ] ;
+  SceGmoAnimate_t *anim = (SceGmoAnimate_t *)( ( (short)chunk->type < 0 ) ? ( (char *)chunk + 8 ) : ( (char *)chunk + chunk->args_offs ) ) ;
+  int fcurve = anim->fcurve & 0x0fff ;
+  if ( fcurve >= motion->m_n_fcurves ) continue ;
+  float output[ 16 ] ;
+  int n = func_00158C0C( motion->m_fcurves[ fcurve ], frame, output ) ;
+  int block = anim->block ;
+  switch ( ( block >> 16 ) & 0x7fff ) {
+  case 4 :
+   func_0015432C( func_001530A4( model, block ), anim->cmd, anim->index, output, n, weight ) ;
+   break ;
+  case 8 :
+   func_00156AE4( func_00153104( model, block ), anim->cmd, anim->index, output, n, weight ) ;
+   break ;
+  }
+ }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00158854);
+#endif
 
 void func_00158A60( SceGmoMotion *motion, SceGmoModel *parent )
 {
@@ -782,7 +820,103 @@ SceGmoChunk *func_00158BDC( SceGmoMotion *motion, int index )
  return motion->m_fcurves[ index ] ;
 }
 
+#if FW_VERSION == 152
+int func_00158C0C( SceGmoChunk *chunk, float frame, float *output )
+{
+ SceGmoFCurveHeader *fcurve = (SceGmoFCurveHeader *)( ( (short)chunk->type < 0 ) ? ( (char *)chunk + 8 ) : ( (char *)chunk + chunk->args_offs ) ) ;
+ int format = fcurve->format ;
+ int n_dims = fcurve->n_dims ;
+ int n_keys = fcurve->n_keys ;
+ int stride = Elements[ format ] ;
+ int key_size = stride * n_dims + 1 ;
+ const float *keys = (const float *)( fcurve + 1 ) ;
+
+ int k0 = 0 ;
+ int k1 = n_keys - 1 ;
+ while ( k1 - k0 > 1 ) {
+  int k = ( k1 + k0 ) / 2 ;
+  if ( frame < keys[ key_size * k ] ) {
+   k1 = k ;
+  } else {
+   k0 = k ;
+  }
+ }
+ const float *p0 = keys + key_size * k0 ;
+ const float *p1 = keys + key_size * k1 ;
+ float f0 = *p0 ++ ;
+ float f1 = *p1 ++ ;
+ float t = f1 - f0 ;
+ if ( t != 0.0f ) t = ( frame - f0 ) / t ;
+ if ( t <= 0.0f ) {
+  format = SCEGMO_FCURVE_CONSTANT ;
+ } else if ( t >= 1.0f ) {
+  format = SCEGMO_FCURVE_CONSTANT ;
+  p0 = p1 ;
+ }
+ switch ( format ) {
+ case SCEGMO_FCURVE_CONSTANT : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   *output ++ = *p0 ;
+   p0 += stride ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_LINEAR : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   float v0 = *p0 ++ ;
+   float v1 = *p1 ++ ;
+   *output ++ = ( v1 - v0 ) * t + v0 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_HERMITE : {
+  float s = 1.0f - t ;
+  float t2 = t * t ;
+  float s2 = s * s ;
+  float h3 = t2 * t ;
+  float h2 = t2 * s * 3.0f ;
+  float h1 = s2 * t * 3.0f ;
+  h3 += h2 ;
+  float h0 = s2 * s + h1 ;
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   *output ++ = p0[ 0 ] * h0 + p0[ 2 ] * h1 + p1[ 1 ] * h2 + p1[ 0 ] * h3 ;
+   p0 += 3 ;
+   p1 += 3 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_CUBIC : {
+  int i ;
+  for ( i = 0 ; i < n_dims ; i ++ ) {
+   float t = func_00158F78( f0, f0 + p0[ 3 ], f1 + p1[ 1 ], f1, frame ) ;
+   float s = 1.0f - t ;
+   float t2 = t * t ;
+   float s2 = s * s ;
+   float h0 = s2 * s ;
+   float h1 = s2 * t * 3.0f ;
+   float h2 = t2 * s * 3.0f ;
+   float h3 = t2 * t ;
+   h0 += h1 ;
+   h3 += h2 ;
+   *output ++ = p0[ 0 ] * h0 + p0[ 4 ] * h1 + p1[ 2 ] * h2 + p1[ 0 ] * h3 ;
+   p0 += 5 ;
+   p1 += 5 ;
+  }
+  break ;
+ }
+ case SCEGMO_FCURVE_SPHERICAL : {
+  func_001591AC( (quat *)output, (const quat *)p0, (const quat *)p1, t ) ;
+  break ;
+ }
+ }
+ return n_dims ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00158C0C);
+#endif
 
 float func_00158F78( float f0, float f1, float f2, float f3, float f )
 {

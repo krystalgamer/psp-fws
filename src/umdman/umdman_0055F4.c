@@ -5,23 +5,16 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* compiler[150]: 1.5.1 */
-/* cflags[100]: -O2 -frename-registers -g */
+/* cflags[100,102,103]: -O2 -frename-registers -g */
 /* cflags: -O2 -frename-registers */
-/* 1.00 only: own object, its .rodata starts at 0xD780 after a gap up to the next 64-byte boundary
+/* 1.00-1.03: own object, its (1.00) .rodata starts at 0xD780 after a gap up to the next 64-byte boundary
    (all .rodata in this module is 64-byte aligned per object; the prx has 8 GCC idents).
    -g: cc1 marks the start of the inlined spkCreateSync in func_000055F4 with a block label, which keeps the
    assembler from moving the 0xBDF0001C read into the delay slot of the following jal; no other code changes */
 #include "common.h"
 #include "umdman_decls.h"
 
-#if FW_VERSION == 100
-/* DMA lists of the first two SPK commands */
-typedef struct {
-    u32 *addr0[6];              /* 0x00 */
-    u32 len0[6];                /* 0x18 */
-    u32 *addr1[4];              /* 0x30 */
-    u32 len1[4];                /* 0x40 */
-} SceUmdManSpkInit;
+#if FW_VERSION < 150
 
 /* creates the semaphore and the event flag of the SPK interface */
 static inline s32 spkCreateSync(void) {
@@ -178,7 +171,9 @@ s32 func_000087C4(u32 *out)
 ok:
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceUmdManSPKStartCmd(s32 cmd) {
     s32 n = cmd & 0xF;
     s32 alarm;
@@ -201,7 +196,40 @@ s32 sceUmdManSPKStartCmd(s32 cmd) {
     __asm__ volatile("sync");
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartCmd);
+#endif
+
+#if FW_VERSION == 102
+s32 sceUmdManSPKStartCmd(s32 cmd) {
+    s32 n = cmd & 0xF;
+    s32 alarm;
+    s32 r;
+
+    if (n == 0 || n >= 13)
+        return 0x80211006;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA)
+        return 0x80211006;
+    alarm = sceUmdManSetAlarm(240000000);
+    sceUmdManSPKEnableIntr(0xE0073);
+    while ((r = func_00005BD0()) == 1) {
+        if (sceUmdManGetCommandTimerFlag() == r)
+            return 0x80211007;
+        sceKernelDelayThread(80);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+    __asm__ volatile("sync");
+    D_00012C20 = n;
+    *(volatile u32 *)0xBDF00010 = n | 0x100;
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 103
 s32 sceUmdManSPKStopCmd(void) {
     u32 busy;
     u32 stat;
@@ -223,7 +251,37 @@ s32 sceUmdManSPKStopCmd(void) {
     __asm__ volatile("sync");
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 sceUmdManSPKStopCmd(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    sceSysregAtaBusClockEnable();
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if (!(en & 1) || !(stat & 0xA))
+        return 0;
+    if (busy != 0)
+        return 0x80211016;
+    while (1) {
+        *(volatile u32 *)0xBDF00014 |= 1;
+        busy = *(volatile u32 *)0xBDF00014;
+        if (busy == 0)
+            break;
+        sceKernelDelayThread(100);
+    }
+    sceAta_driver_E3E1EED7(0);
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 103
 s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
     s32 ret;
 
@@ -239,7 +297,30 @@ s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
     sceAtaAhbEnableIntr(0x1330000);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA) {
+        sceUmdManSPKStopCmd();
+        sceAtaDoSoftResetBit();
+        return 0x80211006;
+    }
+    ret = func_0000A630(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 u32 func_00005BD0(void) {
     u32 v;
 
@@ -610,7 +691,13 @@ s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPai
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep1);
+#endif
+
+#if FW_VERSION == 100
 s32 sceUmdManSPKStartStep2(void) {
     u8 buf[0x20];
     u8 reply[0x10];
@@ -630,7 +717,34 @@ s32 sceUmdManSPKStartStep2(void) {
         return ret;
     return sceUmdManSPKEndCmd(4, reply, 0);
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep2);
+#endif
+
+#if FW_VERSION == 102
+s32 sceUmdManSPKStartStep2(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = func_00008410(4, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKSetupCmd(4, 8, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(4);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(4, reply, 0);
+}
+#endif
+
+#if FW_VERSION == 100
 s32 sceUmdManSPKStartStep3(void) {
     u8 buf[0x20];
     u8 reply[0x10];
@@ -650,7 +764,34 @@ s32 sceUmdManSPKStartStep3(void) {
         return ret;
     return sceUmdManSPKEndCmd(5, reply, 0);
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep3);
+#endif
+
+#if FW_VERSION == 102
+s32 sceUmdManSPKStartStep3(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = func_00008410(5, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKSetupCmd(5, 0x10, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(5);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(5, reply, 0);
+}
+#endif
+
+#if FW_VERSION == 100
 s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     SceUmdMkiParam param;
     u8 sense[0x20];
@@ -693,7 +834,17 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
     sceUmdManCancelAlarm(alarm);
     return ret;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep4);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManSPKStartStep4);
+#endif
+
+#if FW_VERSION < 103
 s32 sceUmdManSPKStartStep5(void) {
     u8 buf[0x30];
     u8 reply[0x10];
@@ -709,7 +860,29 @@ s32 sceUmdManSPKStartStep5(void) {
         return ret;
     return sceUmdManSPKEndCmd(9, reply, 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 sceUmdManSPKStartStep5(void) {
+    u8 buf[0x30];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    if (sceAtaGetIntrFlag() == 3)
+        return 0;
+    ret = sceUmdManSPKSetupCmd(9, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(9);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(9, reply, 0);
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00006CE0(void) {
     u8 reply[0x10];
     s32 ret;
@@ -748,7 +921,9 @@ M2C_UNK *func_00009980(void) {
 M2C_UNK *func_0000998C(void) {
     return &D_0000EC30;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00009998(s64 arg) {
     s32 mediaType;
     u32 val;
@@ -789,7 +964,27 @@ void func_00009998(s64 arg) {
     }
     func_00009B70(val);
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00009998);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00009998);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000AD58(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    D_0000EC40 |= arg0;
+    sceKernelCpuResumeIntr(temp_a0);
+}
+#endif
+
+#if FW_VERSION == 100
 void func_00009B70(u32 mask) {
     s32 intr = sceKernelCpuSuspendIntr();
 
@@ -797,7 +992,9 @@ void func_00009B70(u32 mask) {
     D_0000EC40 |= mask;
     sceKernelCpuResumeIntr(intr);
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00007184(void) {
     s32 ret;
 
@@ -870,14 +1067,18 @@ s32 func_00009D24(void) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00008284(s32 unused, s32 *arg) {
     sceKernelSetEventFlag(D_00012C00, 0x10);
     if (*arg == 0xA && sceAtaIsNormalDriveStat(0) == 0)
         sceUmdManSPKStopCmd();
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000073D4(s32 unused, s32 *arg) {
     u32 st[2];
     s32 ret;
@@ -893,7 +1094,45 @@ s32 func_000073D4(s32 unused, s32 *arg) {
         return 0;
     return ret;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_000073D4(s32 unused, s32 *arg) {
+    void *sp0;
+    u32 sp4;
+    s32 temp_a1;
+
+    func_000087C4(&sp0);
+    temp_a1 = *arg;
+    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+
+    } else if (sceUmdManSPKStartCmd(0xC) != 0) {
+        func_000087C4(&sp4);
+    }
+    sceKernelSetEventFlag(D_00012C00, 0x400U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000073D4(s32 unused, s32 *arg) {
+    void *sp0;
+    u32 sp4;
+    s32 temp_a1;
+
+    func_000087C4(&sp0);
+    temp_a1 = *arg;
+    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+
+    } else if (sceUmdManSPKStartCmd(0xC) != 0) {
+        func_000087C4(&sp4);
+    }
+    sceKernelSetEventFlag(D_00012C00, 0x400U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 void sceUmdManSPKEnableIntr(u32 mask) {
     __asm__ volatile("sync");
     *(volatile u32 *)0xBDF00028 |= mask;
@@ -922,11 +1161,31 @@ void sceUmdManSPKInitConfiguration(void) {
     *(volatile u32 *)0xBDF00038 = v | 4;
     __asm__ volatile("sync");
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000B128);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00009FC4(void) {
     return __builtin_allegrex_min(sceKernelAllocateFpl(D_0000EC10, &D_0000EC80, NULL), 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_00009FC4(void) {
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00009FC4(void) {
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_000076B4(void) {
     return 0;
 }
@@ -1019,7 +1278,9 @@ s32 sceUmdManSPKStartStep0(void) {
         return ret;
     return func_00005828(ret);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceUmdManSPKStartStep1(void) {
     u8 buf[0x10];
     s32 ret;
@@ -1032,7 +1293,23 @@ s32 sceUmdManSPKStartStep1(void) {
         return ret;
     return sceUmdManSPKEndCmd(3, buf, 0);
 }
+#endif
 
+#if FW_VERSION == 102
+s32 sceUmdManSPKStartStep1(void) {
+    u8 buf[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = sceUmdManSPKStartCmd(3);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(3, buf, 0);
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00007B94(void) {
     s32 temp_s0;
 
@@ -1084,7 +1361,6 @@ void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
 
-#if FW_VERSION == 100
 s32 func_00007CF4(s32 arg0) {
     u32 *p1 = (u32 *)func_00006D6C();
     u32 *p2 = (u32 *)func_0000995C();
@@ -1118,10 +1394,9 @@ s32 func_00007CF4(s32 arg0) {
     }
     return func_000081EC(&st);
 }
-#else
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_00007CF4);
 #endif
 
+#if FW_VERSION == 100
 s32 func_00007DC0(s32 arg0) {
     sceSysregAtaBusClockEnable();
     func_000058D8();
@@ -1142,7 +1417,35 @@ s32 func_00007DC0(s32 arg0) {
     D_0000EC40 = 0;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    sceUmdManSPKAuthentication();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    sceUmdManSPKAuthentication();
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00007E38(s32 a, s32 b)
 {
     s32 *p = &D_00012D00;
@@ -1169,7 +1472,9 @@ s32 func_00007F24(u32 *stat, u32 *out) {
     }
     return 0x80211006;
 }
+#endif
 
+#if FW_VERSION == 100
 /* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
    depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
    the fixed-timeout commands jump to it. The 30-second alarm call is written twice, once per failing condition: reproduces
@@ -1257,7 +1562,99 @@ s32 func_0000A630(s32 cmd, s32 a2) {
 timed_out:
     return 0x802110B1;
 }
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000A630);
+#endif
+
+#if FW_VERSION == 102
+/* Wait until command cmd is done and return its error code (a2 is not used). Commands 8 and 10 (spin-up) get a deadline that
+   depends on the sector position; the others a fixed one. The status check stands after the retry loop, and
+   the fixed-timeout commands jump to it. The 30-second alarm call is written twice, once per failing condition: reproduces
+   the original source. */
+s32 func_0000A630(s32 cmd, s32 a2) {
+    u32 unk;
+    u32 outBits;
+    u32 timeout;
+    u32 stat;
+    s32 timer;
+    s32 ret = 0;
+    u32 cnt;
+
+    func_00005F0C(&unk);
+    switch (cmd) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 12:
+        timeout = 3000000;
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            return 0x802110B1;
+        }
+        goto check_stat;
+    case 8:
+    case 10:
+        if (cmd != 8) {
+            cnt = *(volatile u32 *)0xBDF00090;
+            if (cnt >= 0x2000) {
+                if (cnt <= 0xFFFF) {
+                    timer = func_0000C174(60000000);
+                } else if (cnt <= 0x1FFFF) {
+                    timer = func_0000C174(90000000);
+                } else if (cnt <= 0x3FFFF) {
+                    timer = func_0000C174(120000000);
+                } else if (cnt <= 0x7FFFF) {
+                    timer = func_0000C174(150000000);
+                } else {
+                    timer = func_0000C174(180000000);
+                }
+            } else {
+                timer = func_0000C174(30000000);
+            }
+        } else {
+            timer = func_0000C174(30000000);
+        }
+    retry:
+        timeout = 100000;
+        if (func_0000C1B8() == 1) {
+            if (cmd == 8) {
+                goto timed_out;
+            }
+            return 0x8001006E;
+        }
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            if (ret == (s32)0x800201A8 && (*(volatile u8 *)0xBD70000E & 1)) {
+                func_0000C118(timer);
+                return 0x8021100F;
+            }
+            goto retry;
+        }
+        func_0000C118(timer);
+    check_stat:
+        ret = func_000087C4(&stat);
+        if (stat != 0) {
+            return ret;
+        }
+        break;
+    case 1:
+        sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, NULL);
+        ret = func_000087C4(&stat);
+        break;
+    }
+    return ret;
+timed_out:
+    return 0x802110B1;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_000081EC(void *buf) {
     u8 reply[0x10];
     s32 ret;
@@ -1277,28 +1674,103 @@ s32 func_000081EC(void *buf) {
 s32 func_0000A918(s32 arg0) {
     return (-(arg0 != 0) & 0x7FFEFFEA) - 0x7FFEFFEA;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00008284(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x10U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_000082AC(void) {
     sceKernelSetEventFlag(D_00012C00, 0x20U);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000082D4(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x40U), 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_000082D4(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x40U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000082D4(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x40U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_000082FC(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x80U), 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_000082FC(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x80U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000082FC(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x80U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_00008324(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x100U), 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_00008324(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x100U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00008324(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x100U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000834C(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x200U), 0);
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_0000834C(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x200U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_0000834C(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x200U);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     u32 i;
     UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
@@ -1333,7 +1805,9 @@ s32 func_00008410(s32 n, struct UmdManBuf8410 *out)
     out->unk1C = 0;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 /* Does the table entry match ref? The sign bit of the high word marks a valid entry; the low word holds a
    block address in bits 4-27 and, overlapping it, a 16-bit value compared with the high word of ref. */
 s32 func_000084A0(UmdLbaKey entry, UmdLbaKey ref) {
@@ -1353,7 +1827,27 @@ s32 func_000084A0(UmdLbaKey entry, UmdLbaKey ref) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+    if (entry.w.hi >= 0) {
+        return 0;
+    }
+    return (arg2 | arg3) == entry.w.lo;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+    if (entry.w.hi >= 0) {
+        return 0;
+    }
+    return (arg2 | arg3) == entry.w.lo;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param) {
     s32 ret;
 
@@ -1680,6 +2174,7 @@ s32 func_0000B5A4(const SceUmdBlock256 *src) {
 M2C_UNK *func_0000B634(void) {
     return &D_0000FCC0;
 }
+#endif
 
 #if FW_VERSION == 100
 s32 sceUmdManPowerOnOff(s32 on, s32 b) {
@@ -1734,10 +2229,41 @@ s32 sceUmdManPowerOnOff(s32 on, s32 b) {
     sceKernelChangeThreadPriority(thid, prio);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManPowerOnOff);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/umdman_0055F4", sceUmdManPowerOnOff);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CB04);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CCC0);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CF18);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000D118);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000D2E8);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CB04);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CCC0);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000CF18);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000D118);
+
+INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000D2E8);
+#endif
+
+#if FW_VERSION == 100
 s32 sceUmdManGetPowerStat(s32 id) {
     SceUmdEventCmd cmd;
     u8 buf[0x10];
@@ -1973,7 +2499,9 @@ s32 sceUmdMan_driver_F4AFF62D(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4
         sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
     }
 }
+#endif
 
+#if FW_VERSION < 150
 void sceUmdManSetPowerOnOffStat(s32 arg0) {
     s32 temp_a0;
 

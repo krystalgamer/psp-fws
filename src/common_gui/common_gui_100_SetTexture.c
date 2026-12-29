@@ -195,23 +195,47 @@ int vsh::ContentInfo::SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &a, cons
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
 extern "C" extern const float D_00007C1C;
+#define CI_PLAY_ARG D_00007C1C
+#else
+extern "C" {
+extern const float D_00007B80;
+extern const float D_00007B84;
+extern const float D_00007B88;
+extern const float D_00007B8C;
+extern const float D_00007B90;
+extern const float D_00007B94;
+}
+#define CI_PLAY_ARG D_00007B80
+#endif
 
 int vsh::ContentInfo::PlayAnimIcon(bool play) {
     if (this->unk10 != 0 && this->unk24 != 0x1000) {
         if (play) {
-            this->unk10->AnimIconPlay(D_00007C1C);
+            this->unk10->AnimIconPlay(CI_PLAY_ARG);
+#if FW_VERSION >= 150
+            vec4 pos;
+            if (this->unk28 == 2) {
+                pos.x = D_00007B84;
+                pos.y = D_00007B88;
+                pos.z = 0.0f;
+                pos.w = D_00007B8C;
+            } else {
+                pos.x = D_00007B90;
+                pos.y = D_00007B94;
+                pos.z = 0.0f;
+                pos.w = D_00007B8C;
+            }
+            this->unk10->AnimIconMove(pos, 0.0f, 0.0f);
+#endif
         } else {
             this->unk10->AnimIconStop();
         }
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_100_SetTexture", _ZN3vsh11ContentInfo12PlayAnimIconEb);
 #endif
 
 #if FW_VERSION < 201

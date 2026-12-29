@@ -1,7 +1,8 @@
 /* cflags: -O2 */
 /* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.6.1 */
 #include "common.h"
 #define PAF_LIBC_IMPL
 #include "pafmini_decls.h"
@@ -23,13 +24,17 @@ char *sce_paf_private_strchr(const char *s, int c) {
 extern "C" int sce_paf_private_strcmp(const char *a, const char *b);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" int sce_paf_private_strcmp(const char *a, const char *b) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (*a == *b++) {
         if (*a++ == 0) return 0;
@@ -42,7 +47,11 @@ extern "C" int sce_paf_private_strcasecmp(const char *a, const char *b) {
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
         if (*a++ == 0) return 0;
@@ -56,9 +65,9 @@ extern "C" char *sce_paf_private_strcpy(char *d, const char *s);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strcmp);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strcasecmp);
+
+
 #endif
 
 #if FW_VERSION < 201
@@ -146,13 +155,17 @@ extern "C" char *sce_paf_private_strncat(char *d, const char *s, int n) {
 extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && *a == *b++) {
         if (*a++ == 0) return 0;
@@ -165,7 +178,11 @@ extern "C" int func_000F1248(const char *a, const char *b, int n) {
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
         if (*a++ == 0) return 0;
@@ -175,9 +192,9 @@ extern "C" int func_000F1248(const char *a, const char *b, int n) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strncmp);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000DC344);
+
+
 #endif
 
 #if FW_VERSION < 201
@@ -311,7 +328,7 @@ extern "C" char *sce_paf_private_strtok_r(char *s1, const char *s2, char **lasts
 extern "C" s32 func_000C08A8(char);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_strtol(const char *s, char **endptr, s32 base) {
     s32 acc = 0;
     s32 sign = 1;
@@ -363,7 +380,7 @@ extern "C" s32 sce_paf_private_strtol(const char *s, char **endptr, s32 base) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strtol);
+
 #endif
 
 #if FW_VERSION < 201
@@ -374,7 +391,7 @@ extern "C" char *func_000F1778(char *s, s32 *out) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" u32 func_000F17AC(const char *s, char **endptr, u32 base) {
     u32 acc = 0;
     if (s == 0) return 0;
@@ -420,7 +437,7 @@ extern "C" u32 func_000F17AC(const char *s, char **endptr, u32 base) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000F17AC);
+
 #endif
 
 #if FW_VERSION < 201

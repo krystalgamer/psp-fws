@@ -1,12 +1,24 @@
 {
  "funcs": {
+  "func_00000CE4": "s32 func_00000CE4(s32 *ctx, s32 err);",
+  "func_00000D10": "s32 func_00000D10(s32 *ctx, s32 err);",
+  "func_00000D38": "s32 func_00000D38(u32 codec, s32 *ctx, s32 err);",
   "func_00001070": "s32 func_00001070(void);",
+  "func_000010AC": "s32 func_000010AC(void);",
+  "func_0000111C": "s32 func_0000111C(s32 freq);",
+  "func_00001368": "s32 func_00001368(void);",
+  "func_0000145C": "s32 func_0000145C(void);",
+  "func_00001498": "s32 func_00001498(void);",
   "func_00001624": "s32 func_00001624(s32 unused, SceUID *evf);",
   "sceDdrFlush": "s32 sceDdrFlush(s32 mask);",
+  "sceKernelDcacheWritebackInvalidateRange": "s32 sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);",
+  "sceKernelGetMEeDramSaveAddr": "void *sceKernelGetMEeDramSaveAddr(void);",
+  "sceKernelPollSema": "s32 sceKernelPollSema(SceUID id, s32 count);",
   "sceKernelRegisterSysEventHandler": "M2C_UNK sceKernelRegisterSysEventHandler(M2C_UNK *);",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
   "sceKernelSignalSema": "s32 sceKernelSignalSema(s32, s32);",
   "sceKernelUnregisterSysEventHandler": "M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);",
+  "sceKernelWaitEventFlag": "s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);",
   "sceKernelWaitSema": "s32 sceKernelWaitSema(s32, s32, void *);",
   "sceMeCore_driver_04AFF68E": "void sceMeCore_driver_04AFF68E(void);",
   "sceMeCore_driver_3D5F109C": "s32 sceMeCore_driver_3D5F109C(s32 cmd, ...);",
@@ -14,25 +26,32 @@
   "sceMeEnableFunctions": "void sceMeEnableFunctions(s32 arg0);",
   "sceMeMemory_driver_5AD660FA": "void sceMeMemory_driver_5AD660FA(s32 arg0);",
   "sceMeMemory_driver_A177798D": "void sceMeMemory_driver_A177798D(s32 arg0);",
+  "sceMePowerControlAvcPower": "s32 sceMePowerControlAvcPower(s32 on);",
+  "sceMePowerControlDmacplusClock": "void sceMePowerControlDmacplusClock(s32 enable);",
   "sceMePowerSelectAvcClock": "void sceMePowerSelectAvcClock(s32 arg0);",
   "sceMeWrapperEnd": "s32 sceMeWrapperEnd(void);",
   "sceMeWrapperInit": "s32 sceMeWrapperInit(void);",
   "sceMeWrapper_driver_04AFF68E": "void sceMeWrapper_driver_04AFF68E(void);",
   "sceMeWrapper_driver_3D5F109C": "s32 sceMeWrapper_driver_3D5F109C(s32 cmd, ...);",
   "sceMeWrapper_driver_B97B15D7": "void sceMeWrapper_driver_B97B15D7(void);",
+  "sceMeWrapper_driver_D1EA3DFD": "s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);",
   "sceSysregAvcResetEnable": "M2C_UNK sceSysregAvcResetEnable();",
+  "sceSysregInterruptToOther": "s32 sceSysregInterruptToOther(void);",
   "sceSysregMeBusClockDisable": "M2C_UNK sceSysregMeBusClockDisable();",
   "sceSysregMeResetEnable": "M2C_UNK sceSysregMeResetEnable();",
+  "sceSysregPllGetFrequency": "float sceSysregPllGetFrequency(void);",
   "sceSysregVmeResetEnable": "M2C_UNK sceSysregVmeResetEnable();"
  },
  "types": {
-  "SceMeChBuf": "typedef struct {\n    u8 unk0[0x24];\n    s32 buf0;\n    s32 buf1;\n} SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */"
+  "SceMeChBuf": "typedef struct {\n    u8 unk0[0x24];\n    s32 buf0;\n    s32 buf1;\n} SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */",
+  "MeAtrac3Param": "/* sample rate and frame size of the ATRAC3 modes */\ntypedef struct {\n    long a;\n    s32 b;\n} MeAtrac3Param;"
  },
  "vars": {
   "D_000019F0": "extern s32 D_000019F0;",
   "D_00001A30": "extern s32 D_00001A30;",
   "D_00001A34": "extern SceUID D_00001A34;",
   "D_00001F60": "extern s32 D_00001F60;",
+  "D_00001F8C": "extern const MeAtrac3Param D_00001F8C[];",
   "D_000020A0": "extern s32 D_000020A0;"
  }
 }

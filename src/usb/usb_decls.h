@@ -484,4 +484,13 @@ s32 sceUsbbdReqSend(SceUsbdDeviceReq *req);
 s32 sceUsbbdStall(SceUsbdEndpoint *ep);
 s32 sceUsbbdUnregister(SceUsbdDriver *drv);
 
+typedef struct SceUsbDrvList {
+    u32 size;
+    char name[32];
+    u32 state;
+    u32 unk28;
+    u32 unk2C;
+} SceUsbDrvList;
+
+extern char D_0000A6B0[];
 #endif

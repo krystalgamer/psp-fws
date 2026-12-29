@@ -74,7 +74,31 @@ void sceMeWrapper_driver_B97B15D7(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001498);
+s32 func_00001498(void) {
+    volatile s32 *rpc;
+    s32 addr;
+
+    addr = (s32)sceKernelGetMEeDramSaveAddr();
+    rpc = (volatile s32 *)0xBFC00600;
+    *(volatile s32 *)0xBFC00600 = 0x18F;
+    rpc[2] = addr;
+    rpc[3] = 0;
+    rpc[4] = 0;
+    rpc[5] = 0;
+    rpc[6] = 0;
+    rpc[7] = 0;
+    rpc[8] = 0;
+    rpc[9] = 0;
+    sceDdrFlush(5);
+    sceSysregInterruptToOther();
+    while (*(volatile s32 *)0xBFC00700 != -2)
+        ;
+    sceDdrFlush(8);
+    sceSysregMeResetEnable();
+    sceSysregMeBusClockDisable();
+    *(volatile s32 *)0xBFC00718 = *(volatile s32 *)0xBC100070 & 4;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -96,7 +120,13 @@ s32 func_00001624(s32 unused, SceUID *evf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper_b", sceMeWrapperInit);
+s32 sceMeWrapperInit(void) {
+    *(volatile s32 *)0xBFC00710 = (s32)sceSysregPllGetFrequency();
+    func_00001070();
+    sceKernelRegisterSysEventHandler(&D_000019F0);
+    sceMePowerControlAvcPower(0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -119,7 +149,25 @@ s32 sceMeWrapperEnd(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper_b", func_000015EC);
+s32 func_000015EC(s32 ev_id, char *ev_name, s32 *param) {
+    switch (ev_id) {
+    case 0x400B:
+        return func_00001498();
+    case 0x402:
+        return func_000010AC();
+    case 0x1000B:
+        return func_00001368();
+    case 0x100002:
+        return func_0000145C();
+    case 0x1000002:
+        func_0000111C(param[1] / 2);
+        break;
+    case 0x1000020:
+        sceMeWrapper_driver_B97B15D7();
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

@@ -16,13 +16,6 @@ typedef struct {
 s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
 s32 func_00000D14(u32 mode, s32 *ctx, s32 err);
 
-typedef struct {
-    long a;
-    s32 b;
-} MeAtrac3Param;
-
-extern const MeAtrac3Param D_00001F8C[];
-
 s32 sceMeWrapper_driver_FEE0A97D(u32 codec, s32 *ctx) {
     s32 ret = -2;
 

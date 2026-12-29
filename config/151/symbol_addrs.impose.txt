@@ -156,3 +156,8 @@ func_000046A4 = 0x0000461C; // type:func rom:0x469C
 func_00003C58 = 0x00004C3C; // type:func rom:0x4CBC
 func_0000553C = 0x000054D4; // type:func rom:0x5554
 // shared names (tools/add_version.py) end
+D_0000C1E8 = 0x0000D518;
+D_0000C8E8 = 0x0000DC18;
+D_00017988 = 0x0000E318;
+D_00017B08 = 0x0000E498;
+D_00017C88 = 0x0000E618;

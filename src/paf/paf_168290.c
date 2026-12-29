@@ -167,7 +167,30 @@ INCLUDE_RODATA("nonmatchings/paf_168290", D_001A2B84);
 
 INCLUDE_RODATA("nonmatchings/paf_168290", D_001A2BC4);
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+extern "C" s32 memcmp(const void *, const void *, u32);
+
+extern "C" s32 func_001687AC(const void *p) {
+    s32 r = 0;
+    if (memcmp(p, "PSMF", 4) != 0) {
+        r = 0x80615501;
+    }
+    return r;
+}
+
+extern "C" s32 func_001687E0(const char *p) {
+    if (memcmp(p + 4, "0012", 4) == 0) {
+        return 0;
+    }
+    if (memcmp(p + 4, "0013", 4) == 0) {
+        return 1;
+    }
+    if (memcmp(p + 4, "0014", 4) == 0) {
+        return 2;
+    }
+    return 0x80615004;
+}
+#elif FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_168290", func_001687AC);
 
 INCLUDE_ASM("nonmatchings/paf_168290", func_001687E0);

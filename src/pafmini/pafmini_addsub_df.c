@@ -1,10 +1,12 @@
+/* compiler[151,152]: 1.6.1 */
+/* cflags[151,152]: -O2 */
 /* compiler[100,150]: 1.5.1 */
 /* cflags[100,150]: -O2 */
 /* library object, the same source as rinit/rinit_009B90.c */
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 /* gcc-3.3.3 gcc/config/fp-bit.c built as dp-bit.c with -DL_addsub_df (libgcc; GPL with the
    libgcc exception). The configuration (tconfig.h, mips t-file) is resolved below. */
 #include "common.h"

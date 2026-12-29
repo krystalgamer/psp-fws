@@ -23,3 +23,5 @@ sceKernelSendMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its
 sceKernelSendMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00006D30 that follows it
 sceKernelReceiveMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
 sceKernelReceiveMsgPipeCB  # 2-insn stub: sets t3 ($11) and `j`s into the shared body func_00007750 that follows it
+func_0000DDB0  # reads systimer then eret
+func_000136E0  # idle loop: mfc0 + cache + sleep .word, endless j

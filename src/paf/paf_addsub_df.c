@@ -1,3 +1,5 @@
+/* compiler[151,152]: 1.6.1 */
+/* cflags[151,152]: -O2 */
 /* compiler[100,103,150]: 1.5.1 */
 /* cflags[100,103,150]: -O2 */
 /* compiler[152,201,250]: 1.6.1 */
@@ -7,7 +9,7 @@
 /* gcc-3.3.3 gcc/config/fp-bit.c built as dp-bit.c with -DL_addsub_df (libgcc; GPL with the
    libgcc exception). The configuration (tconfig.h, mips t-file) is resolved below. */
 #include "common.h"
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 
 #define BITS_PER_UNIT 8
 #define ROUND_TOWARDS_ZERO 0
