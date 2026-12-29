@@ -9485,16 +9485,25 @@ void func_000089C8(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 152
+#if FW_VERSION == 103
+extern char D_0000CC2C[];
+s32 func_00009848(LFlashDev *dev);
+#define LF_DFC_UMOUNT func_00009848
+#define LF_DFC_UMERR  D_0000CC2C
+#else
+#define LF_DFC_UMOUNT LFlashUmount
+#define LF_DFC_UMERR  D_0000DCE0
+#endif
 s32 df_close(SceIoIob *iob) {
     LFlashDev *dev = &D_0000EED0;
     LFlashPart *part;
     s32 ret;
 
     if (iob == NULL) {
-        ret = LFlashUmount(dev);
+        ret = LF_DFC_UMOUNT(dev);
         if (ret < 0) {
-            Kprintf(D_0000DCE0, "df_close", ret);
+            Kprintf(LF_DFC_UMERR, "df_close", ret);
             return ret;
         }
         return 0;
@@ -9507,17 +9516,26 @@ s32 df_close(SceIoIob *iob) {
     }
     if (part == NULL) {
         Kprintf("lflash.c:%s:part is NULL\n", "df_close");
+#if FW_VERSION >= 150
+        sceKernelSignalSema(dev->semaId, 1);
+#endif
         return 0x80010013;
     }
     if (part->dev == NULL || !(dev->state & 1)) {
         Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_NODEV\n", "df_close");
+#if FW_VERSION >= 150
+        sceKernelSignalSema(dev->semaId, 1);
+#endif
         return 0x80010013;
     }
     if (--dev->refCount <= 0) {
         dev->state &= ~0x1B;
-        ret = LFlashUmount(dev);
+        ret = LF_DFC_UMOUNT(dev);
         if (ret < 0) {
-            Kprintf(D_0000DCE0, "df_close", ret);
+            Kprintf(LF_DFC_UMERR, "df_close", ret);
+#if FW_VERSION >= 150
+            sceKernelSignalSema(dev->semaId, 1);
+#endif
             return ret;
         }
     }
@@ -9528,12 +9546,22 @@ s32 df_close(SceIoIob *iob) {
     if (dev->unk1B4 != 0) {
         dev->unk1B4--;
     }
+#if FW_VERSION >= 150
+    ret = func_00008C9C(dev);
+    if (ret < 0) {
+        Kprintf((const char *)&D_0000D360, "df_close", ret);
+        return ret;
+    }
+#else
     func_00008C9C(dev);
+#endif
     return 0;
 }
+#undef LF_DFC_UMOUNT
+#undef LF_DFC_UMERR
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_close);
 #endif
 
@@ -11266,13 +11294,21 @@ s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
     LFlashDev *dev = &D_0000EED0;
     u32 page;
     s32 ret;
     s32 nPages;
 
+#if FW_VERSION == 152
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            Kprintf(D_0000DB20, "df_read");
+            return 0x8001000D;
+        }
+    }
+#endif
     ret = func_0000B720(iob, &page);
     if (ret < 0) {
         Kprintf("lflash.c:%s:read_lpn failed: 0x%08x\n", "df_read", ret);
@@ -11287,7 +11323,25 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
     if (ret < 0) {
         return ret;
     }
+#if FW_VERSION >= 150
+    ret = func_00008C9C(dev);
+    if (ret < 0) {
+        Kprintf((const char *)&D_0000D360, "df_read", ret);
+        return ret;
+    }
+#else
     func_00008C9C(dev);
+#endif
+#if FW_VERSION >= 150
+    goto check;
+    do {
+        ReadLogicalPage(dev, page, buf);
+        page++;
+        buf += dev->pageSize;
+        nPages--;
+    check:;
+    } while (nPages > 0);
+#else
     while (nPages > 0) {
 #if FW_VERSION == 103
         func_0000B390(dev, page, buf);
@@ -11298,6 +11352,7 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
         buf += dev->pageSize;
         nPages--;
     }
+#endif
     ret = sceKernelSignalSema(dev->semaId, 1);
     if (ret < 0) {
         return ret;
@@ -11307,7 +11362,7 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", df_read);
 #endif
 
