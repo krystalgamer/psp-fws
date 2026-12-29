@@ -5607,12 +5607,16 @@ int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigne
 #if FW_VERSION >= 150 && FW_VERSION < 201
 #define _sceHttpMallocInternal func_00006320
 #define _sceHttpFreeInternal func_00006388
+#define func_000097F8 func_00002F44
+#define sceRtcGetCurrentTick func_0000CE0C
+#define sceRtcTickAddSeconds func_0000CE28
+#define sceRtcParseDateTime func_0000CE44
 #define D_0000E0A4 D_0000F194
 #define D_0000E0A8 D_0000F198
 #define D_0000E0AC D_0000F19C
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* frees a cookie list */
 static inline void freeCookies(SceHttpCookieEntry *cookie) {
     SceHttpCookieEntry *next;
@@ -5744,8 +5748,6 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00009460);
-
 INCLUDE_ASM("nonmatchings/libhttp", func_00002F44);
 #endif
 
@@ -5823,7 +5825,7 @@ void func_00009A38(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *secure, int *discard) {
     _SceHttpReqHeaderList *head;
     _SceHttpReqHeaderList *prev;
@@ -5907,10 +5909,6 @@ err:
         func_000050F4(head);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00009A68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -6245,7 +6243,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000080FC);
 INCLUDE_ASM("nonmatchings/libhttp", func_000087E8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int sceHttpsInit(int ca_count, SceHttpsData **ca_list, SceHttpsData *client_cert, SceHttpsData *client_key) {
     SceSize der_cap;
     SceSize der_len;
@@ -6365,7 +6363,7 @@ err_end:
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInit);
 #endif
 
@@ -6373,7 +6371,7 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInit);
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DAEC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int sceHttpsInitWithPath(const char **ca_list, const char *client_cert, const char *client_key) {
     SceSize size;
     SceSize der_len;
@@ -6519,7 +6517,7 @@ err_end:
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInitWithPath);
 #endif
 
