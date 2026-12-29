@@ -625,23 +625,25 @@ void func_0001820C(PhImageHolder *o, paf::Image *img) {
     }
     o->img = img;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 PhEntryUser::GetFileSize(const char **path) {
     void *fp = sce_paf_private_fopen(*path, "rb");
     s32 size;
 
     if (fp == NULL) {
+#if FW_VERSION == 100
         return 0;
+#else
+        return -1;
+#endif
     }
     sce_paf_private_fseek(fp, 0, 2);
     size = sce_paf_private_ftell(fp);
     sce_paf_private_fclose(fp);
     return size;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A5EC);
 #endif
 
 #if FW_VERSION == 100
