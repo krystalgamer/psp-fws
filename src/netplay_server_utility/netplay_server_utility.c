@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
+/* cflags[100,102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -35,12 +35,26 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_0000015C(void) {
+    if (D_00003D14 == 1) {
+        D_00003D10->PageOpen(D_0000375C, 0, 0);
+        D_00003D10->PageActivate(D_0000375C);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001C4);
+void func_000001C4(void) {
+#if FW_VERSION < 150
+    func_00000E90();
+#else
+    func_0000106C();
+#endif
+    D_00003D0C->unk1C = 2;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001F0);
+u8 func_000001F0(void) {
+    return D_00003D14;
+}
 
 s32 func_000001FC(void) {
     func_0000015C();
@@ -49,7 +63,19 @@ s32 func_000001FC(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
+void func_0000021C(paf::View *view) {
+    NsuViewHooks *hooks;
+
+    D_00003D10 = view;
+    D_0000459C.Init(view);
+    hooks = (NsuViewHooks *) D_0000459C.unk10;
+    if (hooks != 0) {
+        hooks->unk1C(view);
+        hooks->unk20(view);
+    }
+    view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
+    view->SetInterface(1, &g_nsu_iface);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -59,7 +85,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001C4);
@@ -211,11 +237,83 @@ void func_0000021C(paf::View *view) {
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_0000375C);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0000021C(paf::View *view) {
+    paf::View *sys;
+    NsuViewHooks *hooks;
+
+    D_00003D10 = view;
+    sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        hooks = (NsuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
+    view->SetInterface(1, &g_nsu_iface);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+typedef struct NsuIoStat {
+    u8 pad0[8];
+    s64 st_size;
+    u8 pad10[0x50];
+} NsuIoStat;
+
+void func_000002B4(paf::View *view) {
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_000005CC &s = *(Str_000005CC *) arg.str;
+        s.~Str_000005CC();
+    }
+
+    D_00003D0C = (struct Unk_D_00003D0C *) param;
+    if (param == 0) {
+        D_00003D14 = 0;
+        D_00003D10->PageOpen(D_0000375C, 0, 0);
+        D_00003D10->PageActivate(D_0000375C);
+    } else if (D_00003D0C->unk0 == 0x54) {
+        NsuIoStat stat;
+        g_nsu_mode = 1;
+        if (sceIoGetstat((const char *) D_00003D0C->unk50, &stat) != 0) {
+            D_00003D0C->unk4C = 0x80110702;
+            D_00003D14 = 0;
+            D_00003D0C->unk1C = 0x80110702;
+        } else {
+            g_nsu_size = (s32) stat.st_size;
+            if (stat.st_size > 0x800000) {
+                D_00003D0C->unk4C = 0x80110701;
+                D_00003D14 = 0;
+                D_00003D0C->unk1C = 0x80110701;
+            } else {
+                D_00003D14 = 1;
+            }
+        }
+    } else if (D_00003D0C->unk0 == 0x50) {
+        s32 sz = D_00003D0C->unk40;
+        g_nsu_mode = 0;
+        g_nsu_size = sz;
+        if (sz > 0x800000) {
+            D_00003D0C->unk4C = 0x80110701;
+            D_00003D14 = 0;
+            D_00003D0C->unk1C = 0x80110701;
+        } else {
+            D_00003D14 = 1;
+        }
+    } else {
+        D_00003D14 = 0;
+    }
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000002B4);
 #endif
 
@@ -252,7 +350,28 @@ void func_000002F8(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000002F8);
+void func_000002F8(paf::View *view) {
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_000005CC &s = *(Str_000005CC *) arg.str;
+        s.~Str_000005CC();
+    }
+
+    D_00003D0C = (struct Unk_D_00003D0C *) param;
+    if (param == 0) {
+        D_00003D14 = 0;
+        D_00003D10->PageOpen(D_0000375C, 0, 0);
+        D_00003D10->PageActivate(D_0000375C);
+    } else if ((u32) D_00003D0C->unk40 > 0x800000) {
+        D_00003D0C->unk4C = 0x80110601;
+        D_00003D14 = 0;
+        D_00003D0C->unk1C = 0x80110601;
+    } else {
+        D_00003D14 = 1;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -261,16 +380,12 @@ void func_00000388(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 void func_000003CC(void) {
     D_0000459C.Term();
     D_00003D0C = 0;
     D_00003D14 = 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000003CC);
 #endif
 
 #if FW_VERSION >= 282
@@ -289,7 +404,7 @@ void func_000004DC(paf::Module *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* D_0000459C is constructed and destroyed by this TU's static initialization (func_00000500, called by
    _GLOBAL__I/_D func_000004AC/func_000004CC from .ctors/.dtors); the derived dtor is inline here (out of line with
    the vtable in another unit) */
@@ -300,11 +415,11 @@ Class_00004490 D_0000459C(8);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000500);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* _GLOBAL__I/_D: emitted by the compiler */
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000004AC(void) {
     func_00000500(1, 0xFFFF);
 }

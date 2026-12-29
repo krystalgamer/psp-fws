@@ -78,7 +78,11 @@ segments:
       - { start: 0x3950, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x3A54, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x3B00, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x3B04, type: .rodata, name: netplay_server_utility, linker_section: .ctors }
+      - { start: 0x3B08, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x3B0C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x3B10, type: .rodata, name: netplay_server_utility, linker_section: .dtors }
+      - { start: 0x3B14, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x3B18, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x3B1C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x3B20, .rodata, netplay_server_utility]
@@ -94,6 +98,8 @@ segments:
     bss_size: 0x230
     subsegments:
       - [0x4090, data, netplay_server_utility_data]
-      - { start: 0x416C, type: bss, vram: 0x40F0 }
+      - { start: 0x416C, type: bss, vram: 0x40F0, name: bss_40F0 }
+      - { start: 0x416C, type: .bss, vram: 0x410C, name: netplay_server_utility }
+      - { start: 0x416C, type: bss, vram: 0x4138, name: bss_4138 }
   - [0x416C, bin, elf_trailer]
   - [0x6C38]

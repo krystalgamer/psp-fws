@@ -799,6 +799,88 @@ void MsgDialogPlugin::Show() {
         break;
     }
 }
+#elif FW_VERSION == 150 || FW_VERSION == 152
+void MsgDialogPlugin::Show() {
+    char buf[0x100];
+    Str_00000E88 str;
+    u8 unk110[0x10]; /* an unidentified 16-byte local */
+    u16 wbuf[0x200];
+
+    func_00000B68((VWStr *) &str, (s32) D_000019E0);
+    switch (D_00001310->mode) {
+    case 0:
+        if (func_000004C4(D_00001310->errorValue, (s32) buf) != 0) {
+            D_00001310->result = 0x80110502;
+            func_00000BE4();
+            return;
+        }
+        func_00000B68((VWStr *) &str, scePaf_BB3CBD19((s32) D_00001A5C, buf, -1));
+        sceVshCommonUtil_7EEFA381(&str, D_00001310->errorValue);
+        break;
+    case 1:
+        if (func_00000444((s32) D_00001310->msg, sce_paf_private_strlen(D_00001310->msg), wbuf, 0x400) == 0) {
+            D_00001310->result = 0x80110501;
+            func_00000BE4();
+            return;
+        }
+        func_00000B68((VWStr *) &str, (s32) wbuf);
+        break;
+    default:
+        D_00001310->result = 0x80110501;
+        func_00000BE4();
+        return;
+    }
+    vsh::ShowButtonNavigation_Back(1);
+    switch (D_0000150C) {
+    case 0:
+        sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000ADC, 7, 0, this);
+        break;
+    case 1:
+        if (D_00001310->mode == 0) {
+            sceVshCommonGui_1A6F3382(unk1D0, &str, 2, func_00000984, 7, 0, this);
+        } else {
+            s32 flags = 7;
+            s32 type = 2;
+            void (*cb)(s32, s32) = func_00000984;
+            s32 def = 0;
+            switch (D_00001310->options & 0xF) {
+            case 0:
+                flags = 7;
+                break;
+            case 1:
+                flags = 4;
+                break;
+            default:
+                D_00001310->result = 0x80110501;
+                func_00000BE4();
+                return;
+            }
+            if ((D_00001310->options & 0xF0) == 0) {
+                type = 2;
+                cb = func_00000984;
+            } else if ((D_00001310->options & 0xF0) == 0x10) {
+                vsh::ShowButtonNavigation_Enter(1);
+                type = 0;
+                cb = func_000009B4;
+            } else {
+                D_00001310->result = 0x80110501;
+                func_00000BE4();
+                return;
+            }
+            if ((D_00001310->options & 0xF00) == 0) {
+                def = 0;
+            } else if ((D_00001310->options & 0xF00) == 0x100) {
+                def = 1;
+            } else {
+                D_00001310->result = 0x80110501;
+                func_00000BE4();
+                return;
+            }
+            sceVshCommonGui_1A6F3382(unk1D0, &str, type, cb, flags, def, this);
+        }
+        break;
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000C58);
 #endif

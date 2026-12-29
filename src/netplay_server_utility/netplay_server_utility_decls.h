@@ -179,7 +179,8 @@ public:
 #endif
 
 struct Unk_D_00003D0C {
-    u8 pad0[0x1C];
+    s32 unk0;
+    u8 pad4[0x18];
     s32 unk1C;
     u8 pad20[0x10];
     s32 unk30;
@@ -189,6 +190,7 @@ struct Unk_D_00003D0C {
     s32 unk44;
     s32 unk48;
     s32 unk4C;
+    s32 unk50;
 };
 
 struct Unk_func_00001EC8_0 {
@@ -476,7 +478,7 @@ struct VStr {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0000375C[];
 #else
 extern s8 D_0000375C;
@@ -491,7 +493,7 @@ extern const char D_000037C0[];
 #else
 extern M2C_UNK D_000037C0;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_000037D0[];
 #endif
 #if FW_VERSION < 201
@@ -502,7 +504,7 @@ extern M2C_UNK D_000037E4;
 #if FW_VERSION == 100
 extern const char D_000037F8[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char D_0000381C[];
 #endif
 #if FW_VERSION < 201
@@ -511,8 +513,11 @@ extern const u16 D_00003A24[];
 #if FW_VERSION < 201
 extern const u16 D_00003A3C[];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 D_00003BD8;
+#endif
+#if FW_VERSION < 201
+extern u8 g_nsu_iface;
 #endif
 #if FW_VERSION == 100
 extern u8 D_00003C8C;
@@ -538,7 +543,7 @@ extern s32 g_nsu_state;
 #if FW_VERSION == 100
 extern s32 D_00003D18;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u32 D_00003D1C;
 #endif
 #if FW_VERSION < 201
@@ -546,7 +551,7 @@ extern u32 D_00003D1C;
 extern vsh::MessageDialog *D_00003D20;
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern u8 *D_00003D24;
 #else
 extern M2C_UNK D_00003D24;
@@ -570,12 +575,12 @@ extern s32 D_00003ED4;
 #endif
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
-extern s8 D_0000409C;
+extern u8 D_0000409C;
 extern s8 D_00004154;
 extern s32 D_00004160;
 extern M2C_UNK D_0000416C;
-extern s8 D_00004174;
-#if FW_VERSION == 100
+extern u8 D_00004174;
+#if FW_VERSION < 201
 extern const char D_000041CC[];
 #endif
 extern M2C_UNK D_000043B8;
@@ -594,7 +599,9 @@ extern NsuInfo16 D_000046A0;
 #endif
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000E38;
+#if FW_VERSION < 150 || FW_VERSION >= 201
 extern s32 func_00000E6C;
+#endif
 extern M2C_UNK func_00000F58;
 #if FW_VERSION >= 201
 extern s32 func_00000FD8;
@@ -603,36 +610,90 @@ extern s32 func_00000FD8;
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
+extern s32 g_nsu_abort;
+extern const char D_00003AEC[];
+extern const char D_00003B7C[];
+extern const char D_00003B94[];
+extern const char D_00003BAC[];
+extern const char D_00003BD0[];
+extern const char D_00003BE8[];
+extern const char D_00003C00[];
+extern const char D_00003C18[];
+extern const char D_00003C34[];
+extern const char D_00003CFC[];
 s32 LinkDiscoverSkip(s32);
 s32 sceWlanGetSwitchState(void);
 s32 sceNetAdhocctlAddInternalHandler(void (*cb)(s32, s32), s32 arg);
+void func_000001C4(void);
+u8 func_000001F0(void);
+void func_000002F8(paf::View *view);
+void func_000003CC(void);
 void func_000005A4(s32 arg0);
 void func_00000610(s32 arg0);
+void func_00000684(s32 accept, paf::PhScene *scene);
+void func_00000740(s32 arg0, paf::PhWidget *w);
 void func_00000818(void);
-void func_000008D4(void);
+void func_00000834(paf::PhWidget *w);
+void func_000008D4(paf::PhWidget *w);
 s32 func_00000A94(void);
+void func_00000AB8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+void func_00000BC4(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+s32 func_00000CBC(paf::PhWidget *w);
 void func_00000DFC(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 s32 func_00000E44(void);
 void func_00000E78(void);
+void func_00000E90(void);
+void func_00000F18(paf::PhScene *scene, s32 err, s32 unused);
+void func_00000F44(paf::PhWidget *w, NsuEvent *e);
+void func_0000106C(void);
+void func_000014C4(s32 arg0);
+void func_000015BC(paf::PhWidget *w, NsuEvent *e);
 s32 func_00001F3C(s32 arg0);
 s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 g_nsu_mode;
+extern s32 g_nsu_size;
+extern const char D_00003CC4[];
+extern const char D_00003D70[];
+extern const char D_00003D88[];
+extern const char D_00003DAC[];
+extern const char D_00003DD0[];
+extern const char D_00003DE8[];
+extern const char D_00003E00[];
+extern const char D_00003E18[];
+extern const char D_00003E24[];
+extern const char D_00003E40[];
 extern u32 D_00004280;
 extern void *D_00004310;
 extern s32 D_00004314;
+void func_000002B4(paf::View *view);
 void func_0000072C(s32 arg0);
+void func_000007A0(s32 accept, paf::PhWidget *w);
 s32 func_00000804(void);
 void func_00000898(s32 arg0, paf::PhWidget *w);
-void func_000009C4(void);
+void func_00000924(paf::PhWidget *w);
+void func_000009C4(paf::PhWidget *w);
+void func_00000B80(paf::PhWidget *w);
+s32 func_00000C18(void);
+void func_00000C90(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+void func_00000D74(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
+s32 func_00000E6C(paf::PhWidget *w);
 void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err);
 void func_00001054(void);
+void func_00001104(paf::PhScene *scene, s32 err, s32 unused);
+void func_000014F0(paf::PhWidget *w, NsuEvent *e);
 void func_0000181C(paf::PhWidget *w, NsuEvent *e);
 s32 func_0000204C(void);
 void func_00002060(s32 event, s32 err);
 s32 func_000021D4(s32 arg0, s32 arg1);
+s32 func_000023BC(s32 arg0);
 s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize);
+s32 sceIoGetstat(const char *path, void *stat);
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
+s32 sceIoClose(s32 fd);
 #endif
 #if defined(__cplusplus) && FW_VERSION < 201
 /* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
@@ -643,9 +704,11 @@ M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_000001AC(void);
 u8 func_000001E4(void);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_000001F0(void);
+#endif
 s32 func_000001FC(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000021C(paf::View *view);
 #endif
 #if defined(__cplusplus) && FW_VERSION == 100
@@ -666,7 +729,7 @@ void func_000005F4(s32);
 #else
 s32 func_000005F4(s32);
 #endif
-s32 func_00000634(s32);
+void func_00000634(s32);
 #if FW_VERSION < 201
 void func_00000678(const char *close, const char *open);
 #else
@@ -707,7 +770,7 @@ void func_00000B90(void);
 void func_00000C28(paf::PhScene *, s32, s32);
 #endif
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void func_00000D3C(paf::PhWidget *w);
 #endif
 void func_00000D4C(void);
@@ -715,7 +778,7 @@ void func_00000F3C(void);
 #if FW_VERSION == 100
 void func_00000F44(paf::PhWidget *w, NsuEvent *e);
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void func_00000FC8(paf::PhWidget *w);
 #endif
 s32 func_00001048(void);
@@ -903,15 +966,15 @@ s32 sceUtilityGetSystemParamString(s32 id, char *buf, s32 len);
 #if defined(__cplusplus) && FW_VERSION < 201
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_000017D0 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void sceVshCommonGui_9F196654(vsh::MessageDialog *dlg, u32 pct);
 #else
 void sceVshCommonGui_9F196654(s32 *arg0);
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const u16 *title, const u16 *text);
 #endif
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 s32 sceVshCommonUtil_7EEFA381(Str_000017D0 *msg, s32 err);
 #endif
 #if FW_VERSION < 201
