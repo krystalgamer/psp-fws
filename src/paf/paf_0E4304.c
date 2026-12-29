@@ -3,7 +3,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define PAF_PHEVENT_INLINE_DTOR 1
 #endif
 
@@ -765,7 +765,57 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C600);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhListGrpWrap_8C8F4 {
+    PhListGroup *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    inline u32 size() const { return (u32) count; }
+};
+struct Lst_8C8F4 : public paf::PhWidget {
+    u8 pad330[0x10];
+    s32 maxShow;
+    u8 pad344[0x6B8 - 0x344];
+    PafArray<PhListGroup> groups;
+    s32 Method(s32 arg1, s32 id);
+};
+s32 Lst_8C8F4::Method(s32 arg1, s32 id) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (maxShow + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < groups.count && k < groups[grp].items.count) {
+            u8 *w = groups[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &groups;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < groups[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = groups[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+            }
+            return ret;
+        }
+    }
+    if (idx == 3) {
+        for (u32 i = 0; i < ((PhListGrpWrap_8C8F4 *)&groups)->size(); i++) {
+            for (u32 j = 0; j < (u32) groups[i].items.count; j++) {
+                u8 *w = groups[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+            }
+        }
+        return ret;
+    }
+    return ((s32 (*)(void *, s32, s32)) scePaf_DB230BE1)(this, arg1, id);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C8F4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -883,7 +933,30 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E6E18);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Lst_E700C : public paf::PhWidget {
+    u8 enabled;
+    u8 pad331[0xB];
+    s32 itemNum;
+    u8 pad340[8];
+    s32 firstVis;
+    s32 lastVis;
+    s32 Method(s32 idx);
+};
+s32 Lst_E700C::Method(s32 idx) {
+    if (enabled == 0) return -1;
+    if (idx < 0) return -1;
+    if (idx >= itemNum) return -1;
+    if (idx >= firstVis && lastVis >= idx) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.unkC = idx;
+        DoCallBack(0x80001, &ev);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E700C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -969,7 +1042,44 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E0FB0);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", scePaf_86926BB9);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhListLayout_8D5B8 : public paf::PhWidget {
+    u8 unk330;
+    u8 pad331[0xB];
+    s32 itemNum;
+    s32 maxShow;
+    s32 showNum;
+    s32 unk348;
+    s32 unk34C;
+    s32 topIdx;
+    s32 unk354;
+    float scrollPos;
+    u8 pad35C[0x6B4 - 0x35C];
+    void *scroll;
+    s32 GetItem(s32 idx);
+    void UpdateScrollPos();
+    void UpdateArrows();
+};
+s32 PhListLayout_8D5B8::GetItem(s32 idx) {
+    if (this->unk330 == 0) {
+        return -1;
+    }
+    if (idx < 0 || this->itemNum - this->showNum < idx) {
+        return -1;
+    }
+    this->topIdx = idx;
+    KillTimerCB(0x100000A);
+    this->scrollPos = (float)idx;
+    this->UpdateScrollPos();
+    this->UpdateArrows();
+    if (this->scroll != 0) {
+        ((void (*)(int, float))func_000935D8)((int)this->scroll, this->scrollPos);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008F734);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1059,7 +1169,50 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E807C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhItemVt_E8348 {
+    u8 pad0[0x70];
+    void (*v70)(void *, s32, float);
+};
+struct PhItem_E8348 {
+    PhItemVt_E8348 *vptr;
+};
+struct PhListRow_E8348 {
+    PhItem_E8348 **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhItem_E8348 *&operator[](u32 j) { return data[j]; }
+};
+struct PhListVec_E8348 {
+    PhListRow_E8348 *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_E8348 &operator[](u32 i) { return data[i]; }
+};
+struct PhListLayout_E8348 {
+    void *vptr;
+    u8 pad4[0x33C - 0x4];
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad344[0x6B8 - 0x344];
+    PhListVec_E8348 rows;
+    void SetPos(s32 idx, float f);
+};
+void PhListLayout_E8348::SetPos(s32 idx, float f) {
+    if (idx < 0 || idx >= this->itemNum) {
+        return;
+    }
+    s32 row = idx % (this->maxShow + 1);
+    for (u32 j = 0; j < this->rows[row].count; j++) {
+        PhItem_E8348 *it = this->rows[row][j];
+        it->vptr->v70(it, 0x14, f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8348);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -1121,7 +1274,31 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8B48);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern const float D_0019A6AC;
+struct Lst_E8C18 : public paf::PhWidget {
+    u8 pad330[0x28];
+    float scrollPos;
+    float scrollStart;
+    float scrollTarget;
+    void Method(float *p);
+    void UpdateScrollPos();
+};
+void Lst_E8C18::Method(float *p) {
+    float t = p[4];
+    float v;
+    if (t < D_0019A6AC) {
+        float a = scrollStart;
+        v = (scrollTarget - a) * t + a;
+    } else {
+        v = scrollTarget;
+    }
+    scrollPos = v;
+    this->UpdateScrollPos();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8C18);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

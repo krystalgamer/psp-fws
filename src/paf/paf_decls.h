@@ -1302,6 +1302,9 @@ public:
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
     void FocusIn(float);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    void SetInsertedItemPos(int, int);
+#endif
     int Redraw(int);
     void DeleteItem(int, float);
     void InsertItem(int);
@@ -10747,7 +10750,7 @@ s32 func_000CEF6C(s32, s32, s32, s32, s32);
 void func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 s16 func_000CF374(s16 arg0, s16 arg1, s32 arg2);
 s32 func_000CF66C(s16 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000CFB7C(void *arg0, float fparg0);
 #else
 M2C_UNK func_000CFB7C(s32);
