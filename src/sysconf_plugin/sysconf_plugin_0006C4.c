@@ -279,12 +279,22 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A804);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A818);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" const char D_00010AE4[];
+extern "C" s32 D_00015004;
+extern "C" s32 D_00015008;
+#elif FW_VERSION >= 150
+extern "C" const char D_00011B34[];
+extern "C" s32 D_00016364;
+extern "C" s32 D_00016368;
+#endif
 void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg)
 {
     InputDevice_PspPad_Lock();
     vsh::ShowButtonNavigation_Back(false);
     sceUsbDeactivate();
+#if FW_VERSION == 100
     sceUsbstorBootUnregisterNotify(D_00014F44);
     sceUsbStop(D_0001A690, 0, 0);
     sceKernelDeleteEventFlag(D_00014F44);
@@ -294,12 +304,31 @@ void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *
         vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
         D_00014F48 = 0;
     }
+#elif FW_VERSION < 150
+    sceUsbstorBootUnregisterNotify(D_00015004);
+    sceUsbStop(D_0001A690, 0, 0);
+    sceKernelDeleteEventFlag(D_00015004);
+    sceUsbStop(D_00010AE4, 0, 0);
+    vsh_2695A5B8(1);
+    vsh_3E00F3B4();
+    if (D_00015008 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
+        D_00015008 = 0;
+    }
+#else
+    sceUsbstorBootUnregisterNotify(D_00016364);
+    sceUsbStop(D_0001A690, 0, 0);
+    sceKernelDeleteEventFlag(D_00016364);
+    sceUsbStop(D_00011B34, 0, 0);
+    vsh_2695A5B8(1);
+    vsh_3E00F3B4();
+    if (D_00016368 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
+        D_00016368 = 0;
+    }
+#endif
     w->SetInterval(6, 100.0f, cb, arg);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001DF0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -589,10 +618,41 @@ s32 func_00001AEC(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001AEC);
+s32 func_00001AEC(void)
+{
+    u32 bits;
+    s32 ret;
+
+    for (;;) {
+        ret = sceKernelWaitEventFlag(D_00015004, 0x1F, 0x21, &bits, 0);
+        if (ret < 0) {
+            return (ret == (s32) 0x800201A9) ? 1 : -1;
+        }
+        if (bits & 1) {
+            sceUsbstorBootGetDataSize(&D_0001500C);
+            if (D_00015008 == 0) {
+                sceUsbstorBootSetStatus(2);
+                return -1;
+            }
+            sce_paf_private_memset((void *) D_00015008, 0, D_0001500C);
+            sceUsbstorBootSetLoadAddr((void *) D_00015008);
+            sceUsbstorBootSetStatus(1);
+        } else if (!(bits & 2)) {
+            if (bits & 0x10) {
+                return 0;
+            } else if (bits & 4) {
+                continue;
+            } else if (bits & 8) {
+                continue;
+            } else {
+                return -1;
+            }
+        }
+    }
+}
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80) && (u32) ((e->unk8 & 0xFF) - 5) < 2) {
@@ -600,15 +660,15 @@ void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         vshIoDevctl(D_0001A73C, 0x240D81E, 0, 0, 0, 0);
         sceKernelDelayThread(10000);
         D_0001F324->PlaySound(D_0001A744);
+#if FW_VERSION == 100
         vsh::Infobar_Close();
+#else
+        vsh::Infobar_Close(false);
+#endif
         w->KillTimerCB(4);
         func_00001DF0(w, func_00000AC4, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002F34);
 #endif
 
 #if FW_VERSION == 100
