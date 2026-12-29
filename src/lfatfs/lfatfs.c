@@ -10445,20 +10445,23 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5D8);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E5F8);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 s32 func_00009E0C(LFlashSegment *seg);
 s32 func_0000A22C(LFlashDev *dev, u32 pbn);
-s32 func_00009D5C(LFlashSegment *seg, u32 lbn, u32 pbn);
+s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn);
 #define LF_SLC_GETFREE func_00009E0C
 #define LF_SLC_READBLK func_0000A22C
-#define LF_SLC_SETLP   func_00009D5C
-#else
+#define LF_SLC_SETLP   SegmentSetLPEntry
+#endif
+
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 ReadPhysicalBlock(LFlashDev *dev, u32 pbn);
 #define LF_SLC_GETFREE SegmentGetFreeBlock
 #define LF_SLC_READBLK ReadPhysicalBlock
 #define LF_SLC_SETLP   SegmentSetLPEntry
 #endif
+
+#if FW_VERSION < 201
 s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
     u16 lbn;
     u32 newPbn;
@@ -10508,6 +10511,7 @@ s32 SegmentLbnConfirm(LFlashDev *dev, LFlashSegment *seg) {
     }
     return 0;
 }
+
 #undef LF_SLC_GETFREE
 #undef LF_SLC_READBLK
 #undef LF_SLC_SETLP
@@ -10793,7 +10797,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000097A8);
 #endif
 
 #if FW_VERSION == 103
-s32 func_00009D5C(LFlashSegment *seg, u32 lbn, u32 pbn) {
+s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn) {
     static const char fmtNull[] = "lflash.c:%s:pSeg is NULL\n";
     static const char fn[] = "SegmentSetLPEntry";
     static const char fmtL[] = "lflash.c:%s:l %d\n";
