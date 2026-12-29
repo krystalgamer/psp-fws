@@ -131,6 +131,19 @@ void func_000787D0(struct Unk_func_000787D0_0 *arg0) {
     }
 }
 
+#if FW_VERSION < 200
+s32 func_00078800(struct Unk_func_00078800_0 *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = arg0->unk1C;
+    if (temp_v0 != 0) {
+        var_v1 = func_000417AC((struct PafFontSlot *) (temp_v0 + 0x40), arg1);
+    }
+    return var_v1;
+}
+#else
 s32 func_00078800(struct Unk_func_00078800_0 *arg0) {
     s32 temp_v0;
     s32 var_v1;
@@ -142,6 +155,7 @@ s32 func_00078800(struct Unk_func_00078800_0 *arg0) {
     }
     return var_v1;
 }
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078838);

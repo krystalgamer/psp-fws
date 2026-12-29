@@ -4554,7 +4554,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000412A4);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0004132C(s32 *p) {
+    PafSemaLock lock(&D_000E1ED0);
+    func_00041A98(p[1]);
+    func_00041A98(p[0]);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004132C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000413B4);
 
@@ -4604,7 +4612,23 @@ void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000417AC(struct PafFontSlot *arg0, s32 arg1) {
+    s32 *var_a0;
+    s32 var_v0;
+
+    if (__builtin_expect((arg1 != 0), 0)) {
+        var_a0 = arg0->f4;
+    } else {
+        var_a0 = arg0->f0;
+    }
+    var_v0 = 0;
+    if (var_a0 != NULL) {
+        var_v0 = *var_a0;
+    }
+    return var_v0;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000417AC);
 #endif
 
@@ -4767,7 +4791,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041F6C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" void func_00042054(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        ((void(*)(void *,void *))func_00042A08)(((char*)&D_000E1EC0), t);
+        D_000E1ED0 = sceKernelCreateSema(D_000D7634, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_000E1ED0);
+        ((void (*)(void *)) func_00042A7C)(((char *) &D_000E1EC0));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042054);
+#endif
 
 void func_00042100(void) {
     func_00042054(1, 0xFFFF);
@@ -4807,7 +4846,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059DF0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042178);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000421A8(void *t, const char *s) { void *r = (void *) func_000421EC((s32) t, (s32) s); if (r) func_00059F30((s32) t, (s32) r); }
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000421A8);
 #endif
 

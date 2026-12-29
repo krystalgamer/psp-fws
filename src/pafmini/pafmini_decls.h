@@ -7528,7 +7528,11 @@ void func_0004175C(void *arg0, float fparg0);
 #endif
 void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 *arg1);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION < 200
+s32 func_000417AC(struct PafFontSlot *, s32);
+#else
 s32 func_000417AC(s32);
+#endif
 #endif
 s32 func_00041838(s32, s32);
 #if FW_VERSION != 100
@@ -7545,12 +7549,16 @@ s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
 s32 func_00042048(struct PafPngStruct *arg0);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION < 200
+void func_00042054(u32, u32);
+#else
 M2C_UNK func_00042054(M2C_UNK, M2C_UNK);
+#endif
 #endif
 void func_00042100(void);
 void func_00042120(void);
 s32 *func_00042140(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 void func_000421A8(s32 arg0, s32 arg1);
 #else
 void func_000421A8(void *t, const char *s);
@@ -8689,7 +8697,11 @@ M2C_UNK func_00078748(s32, s32);
 s32 func_00078760(s32);
 s32 func_00078798(s32);
 void func_000787D0(struct Unk_func_000787D0_0 *arg0);
+#if FW_VERSION < 200
+s32 func_00078800(struct Unk_func_00078800_0 *arg0, s32 arg1);
+#else
 s32 func_00078800(struct Unk_func_00078800_0 *arg0);
+#endif
 float func_00078838(struct PafTimerOwner *arg0);
 #if FW_VERSION == 100
 void func_00078850(struct PafTimerOwner *arg0);
@@ -10359,7 +10371,11 @@ void func_0008D878(void **t);
 void func_0004CDAC(void *);
 void func_0004C884(void *);
 #if FW_VERSION != 100 || !defined(PAFMINI_0346A8C_OWN)
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0004132C(s32 *);
+#else
 void func_0004132C(void *);
+#endif
 #endif
 void func_000608A8(char *p);
 extern s32 D_0010F070[];

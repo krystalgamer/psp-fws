@@ -1416,6 +1416,10 @@ public:
 namespace paf {
 class Thread {
 public:
+#if FW_VERSION >= 150 && FW_VERSION < 200
+    Thread(s32 priority, s32 stackSize, const char *name);
+    void Start();
+#endif
     virtual ~Thread();
     s32 unk4;
     void Join();
@@ -1606,6 +1610,7 @@ inline PSJSAttrMap::PSJSAttrMap() { int cmp[2]; func_0002E9C0(this, cmp); }
 class PSJSHeap {
 public:
     ~PSJSHeap();
+    static void *private_malloc(u32);
     static void private_free(void *);
 };
 struct PSJSValueListNode {
