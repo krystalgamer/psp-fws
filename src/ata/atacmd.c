@@ -1680,12 +1680,13 @@ void sceAtaDisplayReqSense(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 typedef struct { char c[8]; } IpdS8;
 typedef struct { char c[20]; } IpdS20;
 
 void sceAtaDisplayIPD(u8 *p)
 {
+#if FW_VERSION < 152
 	char a[8] = {0};
 
 	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
@@ -1694,6 +1695,13 @@ void sceAtaDisplayIPD(u8 *p)
 
 		*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
 	}
+#else
+	char a[8] = {0};
+	char b[20] = {0};
+
+	*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
+	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaDisplayIPD);
