@@ -2226,7 +2226,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00002948);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/registry", func_00002A64);
+INCLUDE_ASM("nonmatchings/registry", func_00002B18);
 
 INCLUDE_ASM("nonmatchings/registry", func_00002B44);
 #endif
