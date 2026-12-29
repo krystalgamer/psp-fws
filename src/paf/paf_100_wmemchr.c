@@ -1,7 +1,8 @@
 /* cflags: -O2 */
 /* cflags[100,151,152,150]: -O2 */
 /* lang: c++ */
-/* compiler[100,151,152,150]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
+/* compiler[151,152]: 1.6.1 */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -24,11 +25,19 @@ extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
+#if FW_VERSION >= 151
+extern "C" int func_000F9440(const unsigned short *p, const unsigned short *q, int n) {
+#else
 extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, int n) {
+#endif
     for (; n > 0; n--, p++, q++) {
+#if FW_VERSION >= 151
+        if (*p != *q) return (*p < *q) ? -1 : 1;
+#else
         int lt = *p < *q;
         if (*p != *q) return -lt | 1;
+#endif
     }
     return 0;
 }
@@ -38,7 +47,7 @@ extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, i
 extern "C" void *func_00150844(void *d, const void *s, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
     int bytes = n * 2;
     u16 *r = 0;
@@ -56,12 +65,6 @@ extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
 
 #if FW_VERSION < 200
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_wmemchr", func_00151B8C);
-
-INCLUDE_ASM("nonmatchings/paf_100_wmemchr", func_000F9440);
 #endif
 
 #if FW_VERSION < 200

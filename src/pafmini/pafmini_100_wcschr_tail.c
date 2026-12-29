@@ -1,7 +1,8 @@
 /* cflags: -O2 */
 /* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
-/* compiler[100,150,151,152]: 1.3.1 */
+/* compiler[100,150]: 1.3.1 */
+/* compiler[151,152]: 1.6.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -17,13 +18,17 @@ extern "C" unsigned short *sce_paf_private_wcschr(const unsigned short *s, unsig
 extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (*a == *b++) {
         if (*a++ == 0) return 0;
@@ -36,13 +41,21 @@ extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned sh
 extern "C" u16 func_000C154C(u16 c);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+#if FW_VERSION >= 151
+extern "C" int func_000DCB74(const unsigned short *a, const unsigned short *b) {
+#else
 extern "C" int func_000F1A7C(const unsigned short *a, const unsigned short *b) {
+#endif
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (func_000C154C(*a) == func_000C154C(*b++)) {
         if (*a++ == 0) return 0;
@@ -56,9 +69,9 @@ extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsig
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", sce_paf_private_wcscmp);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000DCB74);
+
+
 #endif
 
 #if FW_VERSION < 201
@@ -120,13 +133,17 @@ extern "C" unsigned short *func_000C1860(unsigned short *d, const unsigned short
 extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && *a == *b++) {
         if (*a++ == 0) return 0;
@@ -134,12 +151,20 @@ extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned s
     return n < 0 ? 0 : a[0] - b[-1];
 }
 
+#if FW_VERSION >= 151
+extern "C" int func_000DCE00(const unsigned short *a, const unsigned short *b, int n) {
+#else
 extern "C" int func_000F1D00(const unsigned short *a, const unsigned short *b, int n) {
+#endif
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
         if (a == b) return 0;
+        #if FW_VERSION >= 151
+        return !a ? -1 : 1;
+#else
         return -na | 1;
+#endif
     }
     while (--n >= 0 && func_000C154C(*a) == func_000C154C(*b++)) {
         if (*a++ == 0) return 0;
@@ -153,9 +178,9 @@ extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsi
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", sce_paf_private_wcsncmp);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000DCE00);
+
+
 #endif
 
 #if FW_VERSION < 201
@@ -192,7 +217,7 @@ extern "C" u16 *func_000C1AA8(const u16 *s, const u16 *set) {
 extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c) {
     const unsigned short *p = s;
     const unsigned short *q;
@@ -212,7 +237,7 @@ extern "C" int func_000C1B48(const u16 *s, const u16 *set);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000F1E98);
+
 #endif
 
 #if FW_VERSION < 201
@@ -304,7 +329,7 @@ extern "C" void func_000C1CF0(WBuf *o, s32 c) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" s32 sce_paf_private_swprintf(u16 *buf, int n, const u16 *fmt, ...) {
     int s[3];
     __builtin_va_list ap;
@@ -325,9 +350,9 @@ extern "C" void func_000C1D84(int a, int b, const u16 *fmt, __builtin_va_list ap
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", sce_paf_private_swprintf);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000C1D84);
+
+
 #endif
 
 #if FW_VERSION < 201
