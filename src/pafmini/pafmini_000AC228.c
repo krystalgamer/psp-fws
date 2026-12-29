@@ -195,7 +195,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090D00);
 extern u16 D_000E2124;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
 extern "C" s32 func_000AC5B0(const u8 **pp) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -250,7 +250,7 @@ extern "C" s32 func_000AC5B0(const u8 **pp) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC5B0);
 #endif
 
