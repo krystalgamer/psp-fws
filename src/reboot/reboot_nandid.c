@@ -4,7 +4,31 @@
 #include "common.h"
 #include "reboot_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+s32 sceNandSetWriteProtect(s32 protect) {
+    u32 v = NAND_STATUS;
+    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
+
+    if (protect) {
+        NAND_STATUS = v & ~0x80;
+    } else {
+        s32 i;
+        s32 n;
+
+        NAND_STATUS = v | 0x80;
+        while (!(NAND_STATUS & 0x80)) {
+        }
+        /* let the write protect line settle */
+        for (i = 0; i < 10; i++) {
+            for (n = 0; n < 1000; n++) {
+            }
+        }
+    }
+    return old;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_000112F8(u8 *status) {
     u32 val;
     s32 ret;
@@ -192,7 +216,9 @@ s32 func_00011864(u32 ppn, u8 *p, s32 len){
     NAND_RESET = 1;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00011944(void)
 {
     D_00018580.error = 0;
@@ -212,15 +238,49 @@ s32 func_00011944(void)
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150
+s32 func_00011944(void) {
+    D_00018580.error = 0;
+    D_00018580.count = 0;
+    D_00018580.ppn = 0;
+    D_00018580.user = NULL;
+    D_00018580.spare = NULL;
+    D_00018580.mode = 0;
+    D_00018580.unk1C = 0;
+    D_00018580.unk20 = 0;
+    D_00018580.state = 0;
+    func_000134BC();
+    func_000135F0();
+    NAND_INTR = 0x303;
+    NAND_TIMING = 0x0B040205;
+    sceNandSetWriteProtect(1);
+    if (NAND_STATUS & 1) {
+        func_000112F8(0);
+        sceNandDetectChip();
+    }
+    return 0;
+}
+
+s32 func_00011924(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_0001048C(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 func_000119F0(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceNandResume(void) {
     func_000134BC();
     func_000135F0();
@@ -228,7 +288,20 @@ s32 sceNandResume(void) {
     NAND_STATUS |= 0x80;
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150
+s32 sceNandResume(void) {
+    func_000134BC();
+    func_000135F0();
+    NAND_INTR = 0x303;
+    NAND_TIMING = 0x0B040205;
+    sceNandSetWriteProtect(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = NAND_STATUS;
     s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
@@ -240,7 +313,9 @@ s32 sceNandSetWriteProtect(s32 protect) {
     NAND_STATUS = v;
     return old;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 sceNandReadStatus(void) {
     u32 v;
     NAND_CMD = 0x70;
@@ -248,7 +323,9 @@ s32 sceNandReadStatus(void) {
     NAND_RESET = 1;
     return v & 0xFF;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_00011A80(s32 a0) {
     if (a0) {
         NAND_STATUS |= 0x80;
@@ -257,7 +334,19 @@ s32 func_00011A80(s32 a0) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150
+s32 func_00011A80(s32 a0) {
+    if (a0)
+        sceNandSetWriteProtect(0);
+    else
+        sceNandSetWriteProtect(1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 152
 s32 func_00011AB0(void) {
     return 0;
 }
@@ -283,11 +372,25 @@ s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len) {
 s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     return func_000113DC(ppn, user, spare, len, 0x20);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     return func_000115B8(ppn, user, spare, len, (user == NULL) ? 0x30 : 0x20);
 }
+#endif
 
+#if FW_VERSION >= 150
+s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
+    s32 mode = 0x20;
+    if (user == NULL) {
+        mode = 0x30;
+    }
+    return func_000115B8(ppn, user, spare, len, mode);
+}
+#endif
+
+#if FW_VERSION < 152
 s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return func_000113DC(ppn, user, spare, len, 0x31);
 }
@@ -688,7 +791,9 @@ s32 func_00011358(void)
     }
     return n;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000128FC(u32 ppn)
 {
     s32 bad = 0;
@@ -706,7 +811,47 @@ s32 func_000128FC(u32 ppn)
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 150
+s32 func_000128FC(u32 ppn)
+{
+    s32 bad = 0;
+    u8 *spare = D_00018BBC;
+    s32 ret;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ret = sceNandReadPagesRawAll(ppn, D_000189BC, D_00018BBC, 1);
+        if (ret >= 0) {
+            if (spare[5] != 0xFF)
+                bad = 1;
+            return bad != 0;
+        }
+    }
+    return ret;
+}
+
+s32 func_000128D4(void) {
+    s32 i;
+    s32 count = 0;
+    s32 ret;
+
+    for (i = 0; i < D_00018BCC.totalBlocks; i++) {
+        ret = sceNandEraseBlockWithRetry(i * D_00018BCC.pagesPerBlock);
+        if (ret < 0) {
+            count++;
+        }
+        if (ret == 0x80230007) {
+            count = 0x80230007;
+            break;
+        }
+    }
+    return count;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_00011488(void) {
     s32 i;
     s32 count = 0;
@@ -724,7 +869,9 @@ s32 func_00011488(void) {
     }
     return count;
 }
+#endif
 
+#if FW_VERSION < 152
 s32 sceNandTestBlock(u32 ppn) {
     u8 user[32][0x200];
     u8 spare[32][0x10];

@@ -12,6 +12,10 @@ typedef struct {
     void *user;  /* 0x10 */
     void *spare; /* 0x14 */
     s32 mode;    /* 0x18 */
+#if FW_VERSION >= 150
+    s32 unk1C;   /* 0x1C */
+    s32 unk20;   /* 0x20 */
+#endif
 } SceNandXfer;
 
 static inline s32 nandIsReady(void) {
