@@ -480,7 +480,7 @@ struct UpdApp {
     VStrArray unk4;   /* the page stack */
     s32 unk10;
     VStr unk14;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     float unk20;
     u8 pad24[0xC];
     vec4 unk30;
@@ -494,7 +494,7 @@ struct UpdApp {
     u8 pad41[0x3];
 #endif
     s32 unk44;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     s32 unk48;
 #else
     u8 pad48[0x4];
@@ -508,10 +508,31 @@ struct UpdApp {
     s32 unk68;
     bool unk6C;
     u8 pad6D[0x13];
+#elif FW_VERSION == 102
+    VStr unk50;
+    u8 pad5C[0x5];
+    u8 unk61;
+    u8 pad62[0xA];
+    bool unk6C;
+    u8 pad6D[0x3];
+    u8 unk70;
+    u8 pad71[0xF];
+#elif FW_VERSION < 201
+    s32 unk50;
+    VStr unk54;
+    u8 pad60;
+    u8 unk61;
+    u8 pad62[0xA];
+    bool unk6C;
+    u8 pad6D[0x3];
+    u8 unk70;
+    u8 pad71[0xF];
 #else
     u8 pad50[0x11];
     u8 unk61;
-    u8 pad62[0x1E];
+    u8 pad62[0xE];
+    u8 unk70;
+    u8 pad71[0xF];
 #endif
 #if FW_VERSION >= 201
     s32 unk80;
@@ -940,7 +961,7 @@ void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 const char *func_00004870(const char *src, char *line);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 void func_0000493C(UpdApp *app);
 #else
 s32 func_0000493C(s32);
