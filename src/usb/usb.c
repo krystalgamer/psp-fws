@@ -4320,7 +4320,7 @@ void func_000061EC(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/usb", func_00006334);
+INCLUDE_ASM("nonmatchings/usb", func_000062BC);
 #endif
 
 #if FW_VERSION < 152
