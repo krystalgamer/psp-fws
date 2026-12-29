@@ -10213,7 +10213,7 @@ s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 SegmentGetFreeBlock(LFlashSegment *seg);
 s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn);
 
@@ -10301,7 +10301,76 @@ s32 func_00008C9C(LFlashDev *dev){
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline LFlashSegment *PbnToSegment(LFlashDev *dev, u32 pbn) {
+    u32 segno = pbn / 496;
+
+    if (segno < dev->nSegments) {
+        return &dev->segments[segno];
+    }
+        Kprintf("lflash.c:%s:pbn 0x%04x, segno %d\n", "PbnToSegment", pbn, segno);
+    return NULL;
+}
+
+s32 func_00008C9C(LFlashDev *dev){
+    u8 extra[0x10];
+    LFlashSegment *seg;
+    u32 newPbn;
+    s32 ret;
+
+    if (dev->cacheLbn != 0xFFFF) {
+        u16 oldPbn = dev->cachePbn;
+        s32 res;
+        func_00009F94(extra);
+        extra[0xA] &= ~0x10;
+        res = WritePhysicalPageExtraOnly(dev, oldPbn * dev->pagesPerBlock, extra);
+        if (res < 0) {
+            Kprintf("lflash.c:%s:WritePhysicalPageExtraOnly failed 0x%08x\n", "UpdatingPhysicalBlock", res);
+        }
+        seg = PbnToSegment(dev, dev->cachePbn);
+        if (seg == NULL) {
+            Kprintf("lflash.c:%s:pSeg is NULL, current_pbn 0x%04x\n", "FlushWriteCache", dev->cachePbn);
+            return 0x80270001;
+        }
+retry:
+        {
+            u16 lbn;
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = SegmentGetFreeBlock(seg);
+            if (newPbn == 0xFFFF) {
+                return 0x80270001;
+            }
+            sceNandLock(1);
+            ret = sceNandEraseBlock(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            sceNandUnlock();
+            if (ret < 0) {
+                goto retry;
+            }
+            lbn = dev->cacheLbn;
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x80;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x60;
+            ((u8 *)dev->spareBuf)[0xA] |= 0x10;
+            ((u8 *)dev->spareBuf)[0xB] = 0xFF;
+            sp = dev->spareBuf;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            if (WritePhysicalBlock(dev, ppn) < 0) {
+                goto retry;
+            }
+        }
+        SegmentSetLPEntry(seg, dev->cacheLbn, newPbn);
+        EraseAndFreeBlock(dev, seg, dev->cachePbn);
+    }
+    dev->cacheLbn = 0xFFFF;
+    dev->cachePbn = 0xFFFF;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008C9C);
 #endif
 
