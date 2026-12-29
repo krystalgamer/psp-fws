@@ -245,7 +245,7 @@ void *func_00001E48(void *s, int c, int n) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_000022E0);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_00001E74);
 
 void func_00002328(const void *src, void *dst, s32 n) {
     func_00001D60(dst, src, n);
