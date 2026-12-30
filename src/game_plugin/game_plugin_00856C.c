@@ -705,7 +705,7 @@ s32 func_00009418(s32 idx, GameItemDetail *out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009418);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000093D0(const char *, s32);
 #elif FW_VERSION >= 150
@@ -760,7 +760,11 @@ s32 func_000094D4(s32 idx)
         if (ret == 0) {
             return 0;
         }
+#if FW_VERSION == 152
+        goto err;
+#else
         return ret;
+#endif
     }
 #endif
     ret = 0x801085E5;
