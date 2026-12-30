@@ -2506,7 +2506,7 @@
     "func_000C78A0": "void func_000C78A0(void);",
     "func_000C7924": "void func_000C7924(void);",
     "func_000C7A70": "s32 func_000C7A70(void);",
-    "func_000C7B20": "s32 func_000C7B20(void);",
+    "func_000C7B20": "void func_000C7B20(void);",
     "func_000C7B6C": "void func_000C7B6C(s16 arg0);",
     "func_000C7B7C": "s32 func_000C7B7C(void);",
     "func_000C80F8": "void func_000C80F8(s16 arg0);",

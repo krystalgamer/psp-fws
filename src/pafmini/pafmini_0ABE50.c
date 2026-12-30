@@ -125,7 +125,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9934);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9A04);
 
+#if FW_VERSION < 200
+extern void func_000C9A04(s32);
+void func_000C9B40(s16 a0) {
+    D_00122258.unk18C8 = 0;
+    D_00122258.unk18BE = D_00122258.unk23C4[1];
+    D_00122258.unk190C = 0;
+    D_00122258.unk190A = 0;
+    func_000C9A04(1);
+    D_00122258.unk18D6 = 8;
+    func_000C80F8(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9B40);
+#endif
 
 #if FW_VERSION < 200
 void func_000C9B9C(s16 i) {
@@ -576,7 +589,20 @@ void func_000AD548(void) {
     func_000C7A70();
 }
 
+#if FW_VERSION < 200
+extern s32 func_000C9C78(u8);
+extern void func_000C9C54(void);
+s16 func_000C9BF8(void) {
+    D_00122258.unk41E4 = func_000C9C78(D_00122258.unk41E6);
+    func_000C9C54();
+    if (D_00122258.unk41E6 == 1) {
+        func_000D1EA4();
+    }
+    return (s16) D_00122258.unk41E4;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9BF8);
+#endif
 
 #if FW_VERSION < 200
 extern s16 D_00123B2E;
@@ -697,7 +723,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CCDB4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CD2C4);
 
+#if FW_VERSION < 200
+void func_000CD318(void) {
+    if (D_00122258.unk3F86 == 0 && D_00122258.unk18BA == 0) {
+        func_000CB60C();
+        D_00122258.unk18D6 = 0;
+    }
+    D_00122258.unk41F4 = 5;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CD318);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CD374);
 
@@ -750,9 +786,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE790);
 #endif
 
 void func_000CE7D8(void) {
+#if FW_VERSION < 200
+    D_00122258.unk190A = 0;
+    D_00122258.unk18EA = 0;
+    D_00122258.unk190C = 0;
+#else
     D_00122258.unk190C = 0;
     D_00122258.unk190A = 0;
     D_00122258.unk18EA = 0;
+#endif
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE7F0);
@@ -803,7 +845,17 @@ s16 func_000CEB9C(s32 arg0) {
     return var_a0;
 }
 
+#if FW_VERSION < 200
+s32 func_000CEC1C(u8, u8);
+s32 func_000CEBC0(s16 mode, u8 c1, u8 c2) {
+    if (mode == 0 && c2 == 0xDE && c1 == 0xB3) {
+        return 1;
+    }
+    return func_000CEC1C(c1, c2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEBC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEC1C);
 
