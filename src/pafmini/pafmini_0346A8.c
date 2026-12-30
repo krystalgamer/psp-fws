@@ -10357,7 +10357,38 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A7D4);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004AC28);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern float D_000D7B58[];
+struct Obj_4B354 {
+    u8 pad0[0x158];
+    float f158;
+    u8 pad15C[0xC];
+    u32 f168;
+    float f16C;
+};
+extern "C" void func_0004B354(void *a0, const vec4 *a1, s32 a2) {
+    if ((u32)D_0010FA54 < G_49444_A) {
+        struct V3 { float x, y, z; };
+        V3 pos;
+        V3 scale;
+        pos.x = func_000BF80C(a1->x + ((Obj_4B354 *)a0)->f16C - 1.0f);
+        pos.y = a1->y;
+        pos.z = a1->z;
+        scale.x = 2.0f;
+        scale.y = ((Obj_4B354 *)a0)->f158;
+        scale.z = 1.0f;
+        sceGuColor(((Obj_4B354 *)a0)->f168);
+        sceGuDisable(9);
+        sceGumPushMatrix();
+        sceGumTranslate(&pos);
+        sceGumScale(&scale);
+        sceGumDrawArray(4, 0x1E0, 4, 0, D_000D7B58);
+        sceGumPopMatrix();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B354);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_0004B43C(char *arg0, float fparg0) {
@@ -12996,7 +13027,42 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F630);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F6EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Sub0_66598 { u8 pad[0x54]; float f54; };
+struct Sub8_66598 { u8 pad[0x4]; float f04; };
+struct Pair_66598 { s32 x; s32 y; };
+struct Obj_66598 {
+    Sub0_66598 *f00;
+    s32 f04;
+    Sub8_66598 *f08;
+    s32 f0C;
+    u32 f10;
+    s32 f14;
+    s32 f18;
+    Pair_66598 *f1C;
+    u32 f20;
+};
+extern "C" s32 func_00066598(void *a0, void *out, float x) {
+    if (((Obj_66598 *)a0)->f04 >= 3 && ((Obj_66598 *)a0)->f20 != 0 &&
+        ((Obj_66598 *)a0)->f08 != NULL && ((Obj_66598 *)a0)->f00->f54 > 0.0f) {
+        s32 target = (s32)(((x - ((Obj_66598 *)a0)->f08->f04) / ((Obj_66598 *)a0)->f00->f54) * 64.0f) - ((Obj_66598 *)a0)->f18;
+        Pair_66598 *p = ((Obj_66598 *)a0)->f1C;
+        s32 best = (target >= p->x) ? (target - p->x) : (p->x - target);
+        u32 i;
+        for (i = 1; i < ((Obj_66598 *)a0)->f20; i++) {
+            s32 v = ((Obj_66598 *)a0)->f1C[i].x;
+            s32 d = (target >= v) ? (target - v) : (v - target);
+            if (d >= best) {
+                break;
+            }
+            best = d;
+        }
+        *(u32 *)out = ((Obj_66598 *)a0)->f10 + i - 1;
+        return 1;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066598);
 #endif
 

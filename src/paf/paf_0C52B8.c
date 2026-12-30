@@ -6177,19 +6177,18 @@ struct Obj_CFA94 {
     u32 f168;
     float f16C;
 };
-extern "C" void func_000CFA94(void *a0_v, const vec4 *a1, s32 a2) {
-    Obj_CFA94 *a0 = (Obj_CFA94 *)a0_v;
+extern "C" void func_000CFA94(void *a0, const vec4 *a1, s32 a2) {
     if ((u32)D_001397E8 < G_CDB84_A) {
         struct V3 { float x, y, z; };
         V3 pos;
         V3 scale;
-        pos.x = func_0014DE90(a1->x + a0->f16C - 1.0f);
+        pos.x = func_0014DE90(a1->x + ((Obj_CFA94 *)a0)->f16C - 1.0f);
         pos.y = a1->y;
         pos.z = a1->z;
         scale.x = 2.0f;
-        scale.y = a0->f158;
+        scale.y = ((Obj_CFA94 *)a0)->f158;
         scale.z = 1.0f;
-        sceGuColor(a0->f168);
+        sceGuColor(((Obj_CFA94 *)a0)->f168);
         sceGuDisable(9);
         sceGumPushMatrix();
         sceGumTranslate(&pos);
@@ -8744,23 +8743,22 @@ struct Obj_7A654 {
     Pair_7A654 *f1C;
     u32 f20;
 };
-extern "C" s32 func_0007A654(void *a0_v, void *out_v, float x) {
-    Obj_7A654 *a0 = (Obj_7A654 *)a0_v;
-    u32 *out = (u32 *)out_v;
-    if (a0->f04 >= 3 && a0->f20 != 0 && a0->f08 != NULL && a0->f00->f54 > 0.0f) {
-        s32 target = (s32)(((x - a0->f08->f04) / a0->f00->f54) * 64.0f) - a0->f18;
-        Pair_7A654 *p = a0->f1C;
+extern "C" s32 func_0007A654(void *a0, void *out, float x) {
+    if (((Obj_7A654 *)a0)->f04 >= 3 && ((Obj_7A654 *)a0)->f20 != 0 &&
+        ((Obj_7A654 *)a0)->f08 != NULL && ((Obj_7A654 *)a0)->f00->f54 > 0.0f) {
+        s32 target = (s32)(((x - ((Obj_7A654 *)a0)->f08->f04) / ((Obj_7A654 *)a0)->f00->f54) * 64.0f) - ((Obj_7A654 *)a0)->f18;
+        Pair_7A654 *p = ((Obj_7A654 *)a0)->f1C;
         s32 best = (target >= p->x) ? (target - p->x) : (p->x - target);
         u32 i;
-        for (i = 1; i < a0->f20; i++) {
-            s32 v = a0->f1C[i].x;
+        for (i = 1; i < ((Obj_7A654 *)a0)->f20; i++) {
+            s32 v = ((Obj_7A654 *)a0)->f1C[i].x;
             s32 d = (target >= v) ? (target - v) : (v - target);
             if (d >= best) {
                 break;
             }
             best = d;
         }
-        *out = a0->f10 + i - 1;
+        *(u32 *)out = ((Obj_7A654 *)a0)->f10 + i - 1;
         return 1;
     }
     return 0;

@@ -5038,7 +5038,42 @@ extern "C" s32 func_000C0174(u8 *a0) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C0174);
 #endif
 
+#if FW_VERSION < 201
+extern "C" void func_000BFFD0(u8 *);
+extern "C" void func_000C0248(u8 *a0) {
+    if (a0[0x19] == 0) {
+        func_000BB434((s32)a0);
+        return;
+    }
+    u8 *p19 = a0 + 0x19;
+    u8 *p08 = a0 + 8;
+    u8 *p0C = a0 + 0xC;
+    if (p19[1] != 0) {
+        a0[2] = p19[1];
+        func_000B3D88(3, a0 + 0x1A, p19);
+        func_000B3D88(3, a0 + 9, p08);
+        p08[3] = 0;
+        p19[3] = 0;
+        func_000BFFD0(a0);
+    } else {
+        u8 f1 = a0[1];
+        a0[8] = 0;
+        a0[0x19] = 0;
+        a0[2] = a0[7];
+        if (f1 & 0x20) {
+            a0[8] = p0C[6];
+            func_000BFFD0(a0);
+        }
+    }
+    if ((s8)a0[1] < 0) {
+        func_000B3D88(6, p0C + 6, p0C + 4);
+        p0C[0xB] = 0;
+        p0C[0xA] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C0248);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C033C);
 
