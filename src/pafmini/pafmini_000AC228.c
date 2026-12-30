@@ -4045,7 +4045,15 @@ extern "C" void func_000B7ED8(u8 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7ED8);
 #endif
 
+#if FW_VERSION < 200
+extern u8 D_000DB9D4[];
+extern "C" void func_000B7F6C(u8 a0) {
+    u8 idx = a0 & 0xF;
+    D_00122258.unk4110_arr[D_000DB9D4[idx * 2]] |= D_000DB9D4[idx * 2 + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7F6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7FA4);
 
@@ -4698,7 +4706,24 @@ extern "C" s16 func_000BB53C(s16 a0, s16 a1) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB53C);
 #endif
 
+#if FW_VERSION < 200
+extern u8 D_000DB9C0[];
+extern "C" s32 func_000BB5EC(s16 a0) {
+    if (a0 >= D_00122258.unk24DE) {
+        return 0;
+    }
+    u8 c = D_00122258.pad3D54[a0];
+    if (c == 0xAF) {
+        return 1;
+    }
+    s16 i = 0;
+    while (D_000DB9C0[i] < c && ++i < 0xB) {
+    }
+    return (D_000DB9C0[i] == c) ? -1 : 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB5EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB668);
 

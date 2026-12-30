@@ -1245,17 +1245,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D4A30);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D4B50);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D5558);
-
 #if FW_VERSION < 200
 struct BufData_D559C {
     u8 pad0[0x130];
     u8 str[1];
 };
 struct BufObj_D559C {
-    u8 pad0[0x14];
+    u8 pad0[0x10];
+    u32 size;
     struct BufData_D559C *buf;
 };
+void func_000D5558(s32 arg0) {
+    if (arg0 != 0 && ((struct BufObj_D559C *)arg0)->size != 0 && ((struct BufObj_D559C *)arg0)->buf != NULL) {
+        func_000D848C((u8 *)((struct BufObj_D559C *)arg0)->buf, 0, ((struct BufObj_D559C *)arg0)->size);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D5558);
+#endif
+
+#if FW_VERSION < 200
 u8 *func_000D83C4(u8 *, const u8 *, u32);
 s32 func_000D559C(struct BufObj_D559C *p, const u8 *src, u32 len) {
     struct BufData_D559C *buf = p->buf;
@@ -1755,7 +1764,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7200);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7360);
 
+#if FW_VERSION < 200
+struct FileObj_D785C {
+    u32 f00;
+    s32 fd;
+    u32 f08;
+    u32 f0C;
+    void (*close_fn)(s32);
+};
+void func_000D785C(struct FileObj_D785C *p);
+s32 func_000D750C(s32 a0) {
+    if (((struct FileObj_D785C *)a0)->fd == -1) {
+        func_000D848C((u8 *)a0, 0, 0x208C);
+    } else {
+        func_000D785C((struct FileObj_D785C *)a0);
+        ((struct FileObj_D785C *)a0)->fd = -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D750C);
+#endif
 
 u16 func_000D7564(struct PafImeDictObj *arg0) {
     u16 var_a1;
@@ -1844,13 +1872,6 @@ s32 func_000D782C(struct PafImeDictObj *arg0) {
 }
 
 #if FW_VERSION < 200
-struct FileObj_D785C {
-    u32 f00;
-    s32 fd;
-    u32 f08;
-    u32 f0C;
-    void (*close_fn)(s32);
-};
 void func_000D785C(struct FileObj_D785C *p) {
     if (p->fd != -1) {
         p->close_fn(p->fd);
@@ -2085,7 +2106,20 @@ u8 *func_000D83C4(u8 *dst, const u8 *src, u32 n) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D83C4);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000D83F8(s32 a0, s32 a1, s32 n) {
+    if (n <= 0) {
+        return 0;
+    }
+    while (--n != 0 && *(const s8 *)a0 == *(const s8 *)a1) {
+        a0++;
+        a1++;
+    }
+    return *(const u8 *)a0 - *(const u8 *)a1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D83F8);
+#endif
 
 u8 *func_000D846C(u8 *arg0, u8 *arg1) {
     u8 *var_a1;

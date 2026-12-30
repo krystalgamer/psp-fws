@@ -1963,17 +1963,26 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF6F0);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF810);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0218);
-
 #if FW_VERSION < 200
 struct BufData_F025C {
     u8 pad0[0x130];
     u8 str[1];
 };
 struct BufObj_F025C {
-    u8 pad0[0x14];
+    u8 pad0[0x10];
+    u32 size;
     BufData_F025C *buf;
 };
+extern "C" void func_000F0218(s32 arg0) {
+    if (arg0 != 0 && ((BufObj_F025C *)arg0)->size != 0 && ((BufObj_F025C *)arg0)->buf != NULL) {
+        func_000F314C((u8 *)((BufObj_F025C *)arg0)->buf, 0, ((BufObj_F025C *)arg0)->size);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0218);
+#endif
+
+#if FW_VERSION < 200
 extern "C" u8 *func_000F3084(u8 *, const u8 *, u32);
 extern "C" s32 func_000F025C(BufObj_F025C *p, const u8 *src, u32 len) {
     BufData_F025C *buf = p->buf;
@@ -2484,7 +2493,19 @@ struct FileObj_F21CC {
     s32 (*seek_fn)(s32, s32, s32);
 };
 #endif
+#if FW_VERSION < 200
+extern "C" void func_000F251C(FileObj_F21CC *p);
+extern "C" s32 func_000F21CC(s32 a0) {
+    if (((FileObj_F21CC *)a0)->fd == -1) {
+        func_000F314C((u8 *)a0, 0, 0x208C);
+    } else {
+        func_000F251C((FileObj_F21CC *)a0);
+        ((FileObj_F21CC *)a0)->fd = -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F21CC);
+#endif
 
 u16 func_000F2224(struct PafImeDictObj *arg0) {
     u16 var_a1;
@@ -2820,7 +2841,20 @@ extern "C" u8 *func_000F3084(u8 *dst, const u8 *src, u32 n) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3084);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000F30B8(s32 a0, s32 a1, s32 n) {
+    if (n <= 0) {
+        return 0;
+    }
+    while (--n != 0 && *(const s8 *)a0 == *(const s8 *)a1) {
+        a0++;
+        a1++;
+    }
+    return *(const u8 *)a0 - *(const u8 *)a1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F30B8);
+#endif
 
 u8 *func_000F312C(u8 *arg0, u8 *arg1) {
     u8 *var_a1;
