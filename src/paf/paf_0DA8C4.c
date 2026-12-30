@@ -3096,7 +3096,47 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086270);
+struct Layout_86270_150 {
+    u8 pad0[0x1D8];
+    ChildVec_86270 children;
+    u8 pad1E0[0x324 - 0x1E0];
+    float f324;
+    u8 pad328[8];
+    u8 b330;
+    u8 pad331[0x33C - 0x331];
+    float f33C;
+    float f340;
+    u8 pad344[0x354 - 0x344];
+    u32 flags;
+    paf::PhWidget *w358;
+    Child_86270 *scroll;
+    s32 SetRows(s32 count, float h);
+};
+extern "C" void func_000E10F8(void *);
+s32 Layout_86270_150::SetRows(s32 count, float h) {
+    if (this->b330 != 0) {
+        return -1;
+    }
+    if (count < 0 || h < 0.0f) {
+        return -1;
+    }
+    this->b330 = 1;
+    this->f33C = h;
+    this->f340 = h;
+    if (this->f324 == 0.0f) {
+        this->f324 = 124.0f;
+    }
+    for (ChildIt_86270 it = this->children.begin(); it < this->children.end(); it++) {
+        if ((*it)->IsType(paf::PhScroll::WidgetType())) {
+            this->scroll = *it;
+            break;
+        }
+    }
+    func_000E0308(this, count);
+    ((void (*)(void *)) func_00086FB8)(this);
+    func_000E10F8(this);
+    return 0;
+}
 
 int paf::PhInfoList::SetItemNum(int n) {
     s32 cur;
@@ -3321,7 +3361,31 @@ void Info_E0308::Method(s32 count) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Info_E0650_150 {
+    u8 pad0[0x358];
+    void *w358;
+    u32 pad35C;
+    Items_E0650 items;
+    Rows_E0650 rows;
+    void Method(int count);
+};
+void Info_E0650_150::Method(int count) {
+    for (s32 i = 0; i < count; i++) {
+        Row_E0650 row = this->rows.back();
+        for (s32 j = 0; j < 2; j++) {
+            row[j]->DestroyWidget();
+        }
+        this->rows.pop_back();
+    }
+    ((s32 (*)(s32)) func_0007DD34)((s32)this->w358);
+    while (this->items.size() != 0) {
+        Item_E0650 item = this->items.back();
+        if (item.idx < this->rows.size()) break;
+        this->items.pop_back();
+    }
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0650);
 #endif
 
@@ -3553,7 +3617,33 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E12EC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct V4_E1458 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+#if FW_VERSION == 150
+#define V_E1458_0 ((V4_E1458 *)D_001271D0)
+#define V_E1458_1 ((V4_E1458 *)D_001271F0)
+#elif FW_VERSION == 151
+#define V_E1458_0 ((V4_E1458 *)D_00125350)
+#define V_E1458_1 ((V4_E1458 *)D_00125370)
+#elif FW_VERSION == 152
+#define V_E1458_0 ((V4_E1458 *)D_00127C90)
+#define V_E1458_1 ((V4_E1458 *)D_00127CB0)
+#endif
+void func_000E1458(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V_E1458_0[0].set(-5.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_0[1].set(5.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_1[0].set(0.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_1[1].set(310.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 D_0011BFF8_pad[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1458);
+#endif
 
 void func_000E14F0(void) {
     func_000E1458(1, 0xFFFF);
@@ -4461,7 +4551,41 @@ void func_000E3164(s32 arg0, s32 arg1, paf::PhHandler *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern "C" { extern V4_890E8 D_00127220, D_00127250; }
+#define V890E8_0 (*(V4_E1458 *)&D_00127210)
+#define V890E8_1 (*(V4_E1458 *)&D_00127220)
+#define V890E8_2 (*(V4_E1458 *)&D_00127230)
+#define V890E8_3 (*(V4_E1458 *)&D_00127240)
+#define V890E8_4 (*(V4_E1458 *)&D_00127250)
+#elif FW_VERSION == 151
+extern "C" { extern V4_890E8 D_001253A0, D_001253D0; }
+#define V890E8_0 (*(V4_E1458 *)&D_00125390)
+#define V890E8_1 (*(V4_E1458 *)&D_001253A0)
+#define V890E8_2 (*(V4_E1458 *)&D_001253B0)
+#define V890E8_3 (*(V4_E1458 *)&D_001253C0)
+#define V890E8_4 (*(V4_E1458 *)&D_001253D0)
+#elif FW_VERSION == 152
+extern "C" { extern V4_890E8 D_00127CE0, D_00127D10; }
+#define V890E8_0 (*(V4_E1458 *)&D_00127CD0)
+#define V890E8_1 (*(V4_E1458 *)&D_00127CE0)
+#define V890E8_2 (*(V4_E1458 *)&D_00127CF0)
+#define V890E8_3 (*(V4_E1458 *)&D_00127D00)
+#define V890E8_4 (*(V4_E1458 *)&D_00127D10)
+#endif
+void func_000890E8(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V890E8_0.set(243.3600159f, 20.28000069f, 0.0f, 0.0f);
+        V890E8_1.set(101.4000015f, 6.0f, 0.0f, 1.0f);
+        V890E8_2.set(81.12000275f, 20.28000069f, 0.0f, 0.0f);
+        V890E8_3.set(-11.0f, 6.0f, 0.0f, 1.0f);
+        V890E8_4.set(D_0019A2A0, 0.0f, 0.0f, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000890E8);
+#endif
 
 void func_00089198(void) {
     func_000890E8(1, 0xFFFF);
