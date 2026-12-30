@@ -1197,3 +1197,11 @@ func_000E8898 = _ZN12PhList_E88986UpdateEv;
 func_0004B090 = _ZN9Dec_4B0906MethodEPiS0_S0_iiS0_;
 func_0003BB20 = _ZN9Obj_3BB205ScaleEPiP9Img_3BB20S0_iiS0_;
 func_0003BA5C = _ZN9Obj_3BA5C11ScaleFilterEiiiii;
+
+func_000E32CC = _ZN10Spin_E32CC6UpdateEv;
+func_000E40D0 = _ZN10Host_E40D06UpdateEv;
+
+func_00103210 = _ZN11Model1032104DrawEv;
+func_00103494 = _ZN14PalAnim_1034946UpdateEPS_Pv;
+func_000A7A94 = _ZN12Appear_A7A949UpdatePosEv;
+func_000A901C = _ZN12Appear_A901C9UpdatePosEv;
