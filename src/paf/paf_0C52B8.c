@@ -98,11 +98,18 @@ extern "C" s32 func_000C54AC(s32 unused, char *path, s32 *out) {
     else *out = 0x80460005;
     return fp;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000C54AC(s32 unused, char *path, s32 *out) {
+    s32 fp = (s32) sce_paf_private_fopen(path, "r");
+    if (fp != 0) *out = 0;
+    else *out = 0x80460005;
+    return fp;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54AC);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_000C54F4(s32 unused, void *fp);
 
 extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off);
@@ -110,7 +117,7 @@ extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off);
 extern "C" s32 func_000C54F4(s32 unused, void *fp) { return sce_paf_private_fclose((s32) fp) ? 0x80460006 : 0; }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54F4);
 #endif
 
@@ -135,11 +142,11 @@ extern "C" u32 func_000C5520(s32 unused, s32 fp, void *buf, u32 size, u32 cnt, u
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5520);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_000C5580(s32 unused, void *fp, s32 off) { return sce_paf_private_fseek((s32) fp, off, 0) ? 0x80460008 : 0; }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5580);
 #endif
 
@@ -219,17 +226,18 @@ void func_0006D1B8(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 namespace paf { struct PhFont { static s32 GetNumFontList(); }; }
 extern "C" s32 func_000B98DC(s32, s32 *);
 s32 paf::PhFont::GetNumFontList() {
     s32 err;
-    if (D_001A5B34 == 0) return 0;
+    if (D_001A5B34 == 0) {
+        return 0;
+    }
     s32 n = func_000B98DC((s32)D_001A5B34, &err);
-    if (err == 0) return n;
-    return 0;
+    return (err != 0) ? 0 : n;
 }
-#elif FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf6PhFont14GetNumFontListEv);
 #endif
 
@@ -3844,7 +3852,11 @@ extern "C" void func_00073668(void *a0, void *a1, paf::PhHandler **a2) {
     a2[0x80 / 4]->KillTimerCB(0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073688);
+extern "C" void func_00073688(paf::PhWidget *a0, void *a1, void *a2) {
+    paf::PhHandler *h = *(paf::PhHandler **)((u8 *)a2 + 0x80);
+    h->KillTimerCB(0);
+    a0->SetTimeout(1, 0.0f, 0, 0);
+}
 #elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073668);
 
@@ -8249,10 +8261,35 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00079954);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007BA24_h);
-#endif
+struct Vec4_7BA24 {
+    float x, y, z, w;
+};
+struct Obj_7BA24 {
+    s32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
+    Vec4_7BA24 c;
+};
+extern "C" void func_0007BA24_h(Obj_7BA24 *a0, s32 a1) {
+    a0->f0 = a1;
+    a0->f4 = 0; a0->f8 = 0; a0->fc = 0; a0->f10 = 0; a0->f14 = 0;
+    a0->f1c = 0; a0->f20 = 0; a0->f24 = 0; a0->f28 = 0; a0->f2c = 0;
+    Vec4_7BA24 *v = &a0->c;
+    v->x = 1.0f;
+    v->y = 1.0f;
+    v->z = 1.0f;
+    v->w = 1.0f;
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+extern "C" void func_0007BA70(Obj_7BA24 *a0, s32 a1) {
+    a0->f0 = a1;
+    a0->f4 = 0; a0->f8 = 0; a0->fc = 0; a0->f10 = 0; a0->f14 = 0;
+    a0->f1c = 0; a0->f20 = 0; a0->f24 = 0; a0->f28 = 0; a0->f2c = 0;
+    Vec4_7BA24 *v = &a0->c;
+    v->x = 1.0f;
+    v->y = 1.0f;
+    v->z = 1.0f;
+    v->w = 1.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007BA70);
 #endif
 
