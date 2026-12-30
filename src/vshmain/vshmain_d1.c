@@ -265,18 +265,25 @@ void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201 && FW_VERSION != 103
+#if FW_VERSION == 102
+extern "C" paf::View *D_0001DEE8;
+#define VM_D_1A9C0 D_0001DEE8
+#elif FW_VERSION >= 150
+extern "C" paf::View *D_00020E80;
+#define VM_D_1A9C0 D_00020E80
+#else
+#define VM_D_1A9C0 D_0001A9C0
+#endif
 void func_0001E92C(paf::PhWidget *w, VmListItem *item) {
     s32 idx = item->unkC;
-    Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, func_00016A0C(D_0003089C)[idx].name, -1));
+    Str_0000F020 s(scePaf_BB3CBD19(VM_D_1A9C0, func_00016A0C(D_0003089C)[idx].name, -1));
 
     w->vfuncB0(&s, (idx << 16) | 0xC8);
 }
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001E92C);
-
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014CB0);
@@ -285,8 +292,6 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014DF8);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001E92C);
-
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014CB0);
@@ -295,8 +300,6 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014DF8);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001E92C);
-
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014D54_v150);
@@ -305,8 +308,6 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014DF8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001E92C);
-
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_000121D4);
 #endif
 

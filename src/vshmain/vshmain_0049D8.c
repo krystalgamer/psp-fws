@@ -945,23 +945,48 @@ void func_0000377C(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_000039D4(s32, s32, void *);
+#elif FW_VERSION >= 150
+extern "C" s32 func_00003B40(s32, s32, void *);
+#endif
 #if FW_VERSION == 100
+#define VM_PWR_CB D_0001A988
+#elif FW_VERSION == 102
+extern "C" s32 D_0001DAAC;
+#define VM_PWR_CB D_0001DAAC
+#elif FW_VERSION == 103
+extern "C" s32 D_0001DD5C;
+#define VM_PWR_CB D_0001DD5C
+#elif FW_VERSION == 150
+extern "C" s32 D_00020A3C;
+#define VM_PWR_CB D_00020A3C
+#elif FW_VERSION == 151
+extern "C" s32 D_0002094C_v151;
+#define VM_PWR_CB D_0002094C_v151
+#else
+extern "C" s32 D_00020CFC;
+#define VM_PWR_CB D_00020CFC
+#endif
 s32 func_0000B844(void) {
     s32 cb;
     s32 ret;
 
+#if FW_VERSION == 100
     cb = sceKernelCreateCallback("SCE_VSH_POWERCALLBACK", func_00003AA8, 0);
-    D_0001A988 = cb;
+#elif FW_VERSION < 150
+    cb = sceKernelCreateCallback("SCE_VSH_POWERCALLBACK", func_000039D4, 0);
+#else
+    cb = sceKernelCreateCallback("SCE_VSH_POWERCALLBACK", func_00003B40, 0);
+#endif
+    VM_PWR_CB = cb;
     if (cb < 0) {
         return cb;
     }
     ret = scePowerRegisterCallback(0, cb);
     return ret < 0 ? ret : 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000B844);
 #endif
 
 #if FW_VERSION == 100
