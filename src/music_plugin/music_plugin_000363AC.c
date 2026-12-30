@@ -149,7 +149,7 @@ extern "C" s32 func_0003676C(s32 *arg0) {
 extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00013558 *arg1) {
     arg1->Clear();
     s32 off = 0x350;
@@ -176,7 +176,7 @@ extern "C" s32 func_000367B4(Class_0005E718 *arg0, Arr_00013558 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000367B4);
 #endif
 

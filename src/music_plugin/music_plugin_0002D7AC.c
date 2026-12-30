@@ -1375,7 +1375,7 @@ s32 func_00021E7C(s32, u8);
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
 extern "C" s32 func_0002FDE8(void) {
     u8 idx;
     s32 readLen;
@@ -1420,9 +1420,6 @@ extern "C" s32 func_0002FDE8(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FDE8);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0002FF3C(MusicMainObj *arg0) {
@@ -3430,7 +3427,7 @@ const char *func_0001B66C(void *, const char *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00033988(void *arg0, void *arg1) {
     Class_0005CFA0 path((s32) arg0);
     const char *p = func_0001B66C(&path, "/HIFI/PBLIST.MSF");
@@ -3465,9 +3462,6 @@ extern "C" s32 func_00033988(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033988);
-#endif
 
 #if FW_VERSION < 201
 extern char D_0005E6A4[], D_0005E6B8[];
@@ -3890,6 +3884,7 @@ extern "C" s32 func_00034608(const char *root) {
     return 0;
 }
 #endif
+
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034608);
