@@ -1016,6 +1016,10 @@ public:
     u8 unk50;
     u8 unk51;
     u8 unk52;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    u8 unk53;
+    u8 unk54;
+#endif
 };
 #endif
 

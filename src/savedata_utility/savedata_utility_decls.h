@@ -380,14 +380,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020438 is data (vptr = label - 8 + 8) */
-class Class_00020438 {
-public:
-    virtual ~Class_00020438();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
@@ -795,6 +787,20 @@ class Class_00025348V : public Class_00025348 {
 public:
     virtual void vfunc0C();
     virtual void vfunc10(paf::PhWidget *w);
+};
+/* vtable _ZTV14Class_00020438 is data (vptr = label - 8 + 8) */
+class Class_00020438 : public Class_00025348 {
+public:
+    virtual ~Class_00020438();
+    u8 pad48[0x8];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
 };
 #endif
 

@@ -453,6 +453,15 @@ public:
 class Class_0001F9F8_2 : public Class_00020098 {
 public:
     virtual ~Class_0001F9F8_2();
+    u8 pad48[0x8];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
 };
 #endif
 

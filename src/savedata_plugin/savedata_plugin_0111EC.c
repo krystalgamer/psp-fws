@@ -117,9 +117,9 @@ Class_00021340::Class_00021340() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", _ZN14Class_00021340C2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", _ZN14Class_00021340C1Ev);
+Class_00021340::Class_00021340() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0), unk53(0) {
+    unk54 = 0;
+}
 #endif
 
 #if FW_VERSION < 201
