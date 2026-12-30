@@ -480,11 +480,13 @@ Class_00024FE0_2::~Class_00024FE0_2() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 /* the base dtor is out of line in another TU (1C9FC) and inline here */
 inline Class_00025008::~Class_00025008() {
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00024FE0::~Class_00024FE0() {
     Cleanup();
     Cleanup2();
@@ -492,11 +494,9 @@ Class_00024FE0::~Class_00024FE0() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D0Ev);
+Class_00026158::~Class_00026158() {
+    Cleanup();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1076,11 +1076,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019544);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019710);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000260E8D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000260E8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_000260E8D0Ev);
+Class_000260E8::~Class_000260E8() {
+    Cleanup(0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3F0);
 

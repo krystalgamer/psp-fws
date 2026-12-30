@@ -252,22 +252,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00026158 is data (vptr = label - 8 + 8) */
-class Class_00026158 {
-public:
-    virtual ~Class_00026158();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV22Class_00023FE0_v100_b2 is data (vptr = label - 8 + 8) */
-class Class_00023FE0_v100_b2 : public Class_00026158 {
-public:
-    virtual ~Class_00023FE0_v100_b2();
-};
-#endif
-
-#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0002F050 {
 public:
@@ -1020,14 +1004,6 @@ public:
     s32 unk30;
     s32 unk34;
     void *unk38;                /* the scan job (NULL: none) */
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
-class Class_000260E8 : public Class_00024FA8 {
-public:
-    virtual ~Class_000260E8();
 };
 #endif
 
@@ -2917,7 +2893,38 @@ public:
 /* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
 class Class_00024EC8_2 : public Class_00024FE0_2 {
 public:
+    class PhOwned *unk4C;
     virtual ~Class_00024EC8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
+class Class_000260E8 : public Class_00024FA8 {
+public:
+    Arr_0000970C items;         /* +0x3C */
+    Arr_0000970C items2;        /* +0x4C */
+    void Cleanup(s32);
+    virtual ~Class_000260E8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00026158 is data (vptr = label - 8 + 8) */
+class Class_00026158 : public Class_00025008 {
+public:
+    u8 pad1C[0x24];
+    Arr_0001362C arr;           /* +0x40 */
+    void Cleanup();
+    virtual ~Class_00026158();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV22Class_00023FE0_v100_b2 is data (vptr = label - 8 + 8) */
+class Class_00023FE0_v100_b2 : public Class_00026158 {
+public:
+    virtual ~Class_00023FE0_v100_b2();
 };
 #endif
 

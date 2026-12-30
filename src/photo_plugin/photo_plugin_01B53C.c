@@ -117,11 +117,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D984);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DA68);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN16Class_00024EC8_2D0Ev);
+Class_00024EC8_2::~Class_00024EC8_2() {
+    delete unk4C;
+    unk4C = 0;
+}
 
 s32 func_0001DC68(PhotoObj *arg0) {
     void *sp0;

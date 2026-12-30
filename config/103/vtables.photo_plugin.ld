@@ -59,3 +59,6 @@ _ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev;
 sceVshCommonUtil_8727574A = vshRegSysconfOpenRegistry;
 sceVshCommonUtil_53CF01CA = vshRegSysconfGetRegistry;
 sceVshCommonUtil_3E95607D = vshRegSysconfCloseRegistry;
+_ZN12Arr_0000970CD1Ev = func_00009658;
+_ZN14Class_000260E87CleanupEi = func_0001B3F0;
+_ZN14Class_000261587CleanupEv = func_00004460;
