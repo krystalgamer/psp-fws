@@ -5613,7 +5613,13 @@ void func_00042A7C(void) {
     func_00042A98();
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00042A98(void) {
+    func_0005A694();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042A98);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9452,7 +9458,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060518);
 #endif
 
 #if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" { extern s32 D_0010EDE8; extern s32 D_0010EDEC; }
+extern "C" void func_00060560(s32 a0, s32 a1) {
+    D_0010EDE8 = a0;
+    D_0010EDEC = a1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060560);
+#endif
 #endif
 
 #if FW_VERSION >= 150
