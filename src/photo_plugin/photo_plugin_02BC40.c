@@ -1236,7 +1236,16 @@ s32 func_0001CBF0(void) {
     sceIoClose(fd);
     return val;
 }
+#endif
 
+#if FW_VERSION == 103
+extern "C" void func_0001A84C(Class_00024F30 *, s32);
+Class_00024F30::~Class_00024F30() {
+    func_0001A84C(this, 1);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);

@@ -501,11 +501,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020140);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020180);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
+Class_000493E0::~Class_000493E0() {
+    func_000252D4(this->unk4);
+}
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
@@ -521,11 +519,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020140);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020180);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
+Class_000493E0::~Class_000493E0() {
+    func_000252D4(this->unk4);
+}
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
@@ -574,11 +570,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F61C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F65C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN14Class_000493E0D0Ev);
+Class_000493E0::~Class_000493E0() {
+    func_000252D4(this->unk4);
+}
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
