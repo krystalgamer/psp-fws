@@ -10,6 +10,24 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
+{
+    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
+    s32 newlen = len + n;
+
+    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
+    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
+    nb[len + n] = 0;
+    if (buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    buf = (char *) nb;
+    len = newlen;
+    return *this;
+}
+#endif
+
 #if FW_VERSION < 201
 SysconfStrTable::SysconfStrTable()
 {
@@ -843,7 +861,21 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E410);
+extern "C" void func_0000E410(paf::PhWidget *w, paf::PhEvent *ev, void *arg)
+{
+    s32 v;
+    switch (ev->unk10) {
+    case 2:
+        v = 4;
+        break;
+    case 3:
+        v = 5;
+        break;
+    default:
+        return;
+    }
+    w->vfunc6C((ev->unkC << 16) | 0x30, v);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -935,7 +967,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, bool hasValue)
 {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
@@ -954,14 +986,14 @@ void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B4
         w->SetTexture(tex, (index << 16) | 0xA);
         tex = sub->GetTexture(D_0001D088);
         w->SetTexture(tex, (index << 16) | 0xB);
+#if FW_VERSION >= 150
+    } else {
+        w->vfunc84((index << 16) | 0x4, 0x12, vec4(324.0f, 0.0f, 0.0f, 1.0f));
+#endif
     }
     w->vfuncB0(label, (index << 16) | 0x4);
     w->vfuncB0(value, (index << 16) | 0x6);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000DAB0);
 #endif
 
 #if FW_VERSION < 150
@@ -1639,7 +1671,27 @@ s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EAF0);
+extern "C" s32 sceVshCommonGui_614630E6(void *view, const char *page, const char *title, s32 flags, const char *list, s32 a5, s32 focus);
+extern "C" s32 func_0000EAF0(s32 arg0, s32 index, s32 flags, s32 focus)
+{
+    u8 f = (u8)focus;
+    const char *page = func_0000E898((SysconfPageMgr *)arg0, index);
+    const char *title = func_0000E938((SysconfPageMgr *)arg0, index);
+    const char *list = func_0000E9EC((SysconfPageMgr *)arg0, index);
+
+    if (list == 0) {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+    } else if (sce_paf_private_strstr(list, "mlist") == 0) {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+    } else {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, list, 0, f);
+    }
+    ((SysconfPageMgr *)arg0)->menuPage.Assign(page);
+    return 0;
+}
+/* two unreferenced empty strings follow "mlist" in 1.50-1.52 */
+extern const char D_00013510_pad[] __attribute__((aligned(4))) = "";
+extern const char D_00013514_pad[] __attribute__((aligned(4))) = "";
 #endif
 
 #if FW_VERSION < 150

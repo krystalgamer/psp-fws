@@ -83,12 +83,19 @@ void func_00005DE8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION == 102
+extern "C" void func_000022D0(void *, s32);
+#endif
 void func_00005E74(s32 arg0, SuEventArg *arg1) {
     if ((arg1->flags >> 8) & 0x80) {
 
     } else {
+#if FW_VERSION == 102
+        func_000022D0(D_00020A20, 0x80103009);
+#else
         func_00001EC8(D_00020A20, 0x80103009);
+#endif
     }
 }
 #endif
@@ -106,8 +113,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_000205F0);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00005E74);
-
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001F9E0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001F9F8);

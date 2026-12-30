@@ -1462,7 +1462,17 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
 bad:
     func_0000BD58((SuStateObj *) loader, 0x10);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EF18);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EFD4);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F0B0);
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000F198(SdPreviewLoader *o) {
     s32 k = o->nextIndex;
     SuPageCtx *p;
@@ -1487,16 +1497,6 @@ s32 func_0000F198(SdPreviewLoader *o) {
     func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EF18);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EFD4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F0B0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F198);
 #endif
 
 #if FW_VERSION < 150
