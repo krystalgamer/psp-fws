@@ -67,27 +67,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
 void func_00050C68(s32 arg0) {
     func_000509B4(arg0 - 4);
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050C84);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050CE4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050C84);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050CE4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050C84);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050CE4);
-#endif
-
-#if FW_VERSION == 100
 Class_00060C38::Class_00060C38() {
     lastOutR = 0;
     rate = -1;

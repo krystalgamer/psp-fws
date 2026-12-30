@@ -38,7 +38,14 @@ s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004CFC8);
+s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
+    s32 ret = -1;
+    if (((Class_00060948 *) arg0)->f405C >= 0) {
+        ret = sceIoClose(((Class_00060948 *) arg0)->f405C);
+        ((Class_00060948 *) arg0)->f405C = -1;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

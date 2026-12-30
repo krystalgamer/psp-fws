@@ -27,6 +27,20 @@ Class_00060CE8_2::~Class_00060CE8_2() {
 }
 #endif
 
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_000656BC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00060CE8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00060D20);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00060D58);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00060D70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00060D88);
+#endif
+
 #if FW_VERSION == 152
 Class_00060CE8_2::~Class_00060CE8_2() {
     delete[] this->f0C;
