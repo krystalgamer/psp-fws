@@ -1177,9 +1177,18 @@ out:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009108);
+extern "C" s32 func_00009108(void)
+{
+    s32 r = func_0000CD40();
+    if (r == 3) return 0;
+    if (r <= 0) {
+        if (r < 0) return r;
+    } else if (vshMSAudioFormatICV(r) != 0) {
+        return 0x80108322;
+    }
+    return 0;
+}
 
-extern "C" s32 func_00009108(void);
 extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
 extern "C" s32 func_00009168(void)
 {
@@ -2410,27 +2419,21 @@ extern "C" void func_0000BBB0(paf::PhWidget *w, paf::PhEvent *e) {
         }
     }
 }
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B870);
-
-void func_00013C8C(void) {
-    func_0000B870(1, 0xFFFF);
-}
-
-void func_00013D68(void) {
-    func_0000B870(0, 0xFFFF);
-}
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102
-/* this TU's globals (.bss 0x15228-0x153D8 in 1.00, 0x152E8-0x15490 in 1.02, in definition order);
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+/* this TU's globals (.bss 0x15228-0x153D8 in 1.00, 0x152E8-0x15490 in 1.02, 0x15C6C-0x15E14 in 1.03);
    the surface pointers and the string table are constructed and destroyed by its static initialization
    (func_0000B870, called by _GLOBAL__I/_D func_00013C8C/func_00013D68 from .ctors/.dtors) */
 #if FW_VERSION == 100
 paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 s32 D_00015234;
-#else
+#elif FW_VERSION == 102
 paf::SurfaceRCPtr<paf::Surface> D_00015228[2];
+#else
+paf::SurfaceRCPtr<paf::Surface> D_00015C6C;
+paf::SurfaceRCPtr<paf::Surface> D_00015228[2];
+s32 D_00015C78;
 #endif
 s32 D_00015238[3];
 s32 D_00015244;
