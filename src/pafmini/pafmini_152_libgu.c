@@ -480,7 +480,45 @@ void func_000C3580(void)
 	aw_fontcnt[aw_frame] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", reset_static_value);
+void reset_static_value(void)
+{
+	GuDrawBuffer init = D_000E0314;
+	int i;
+
+	gu_init = 0;
+	__gu_status = 0;
+	FBuf = init;
+	aw_frame = 0;
+	n_bbox = 0;
+	disp_sw = 0;
+	call_mode = 0;
+	for (i = 0; i < 3; i++) {
+		GuContext *context = &_ctx[i];
+
+		context->scissor_enable = 0;
+		context->scissor_start[0] = 0;
+		context->scissor_start[1] = 0;
+		context->scissor_end[0] = 0;
+		context->scissor_end[1] = 0;
+		context->near_plane = 0;
+		context->far_plane = 1;
+		context->depth_offset = 0;
+		context->sprite_mode[0] = 0;
+		context->sprite_mode[1] = 0;
+		context->sprite_mode[2] = 0;
+		context->sprite_mode[3] = 0;
+		context->clear_color = 0;
+		context->clear_stencil = 0;
+		context->clear_depth = 0xffff;
+		context->texture_mode = 0;
+		context->fragment_2x = 0;
+		context->texture_function = 0;
+		context->texture_proj_map_mode = 0;
+		context->texture_map_mode = 0;
+	}
+	D_0012B34C.signal_func = 0;
+	D_0012B34C.finish_func = 0;
+}
 
 void func_000E0CA8(int cmd, float argument)
 {
@@ -511,11 +549,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", fonttex);
 
 INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", initList);
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FABD0);
+const unsigned int D_000FABD0[8] = { 0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5, 0xA6, 0xA7 };
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FABF0);
+const unsigned int D_000FABF0[8] = { 0xA8, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF };
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000FAC10);
+const unsigned int D_000FAC10[8] = { 0xB8, 0xB9, 0xBA, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF };
 
 const GuLightSettings D_000E02D0[4] = {
 	{ 0x18, 0x5F, 0x63, 0x64, 0x65, 0x6F, 0x70, 0x71, 0x8F, 0x90, 0x91, 0x7B, 0x7C, 0x7D, 0x87, 0x8B },
@@ -525,11 +563,23 @@ const GuLightSettings D_000E02D0[4] = {
 };
 const unsigned int D_000E0310 = 7;
 
-INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000E0314);
+const GuDrawBuffer D_000E0314 = { 1, 480, 0, 0, 0, 0, 480, 272 };
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuInit);
+void sceGuInit(void)
+{
+	D_00118DD8 = -1;
+	vram_top = sceGeEdramGetAddr();
+	queid[0] = sceGeListEnQueue((void *)((unsigned int)initList & 0x1fffffff), 0, D_00118DD8, 0);
+	reset_static_value();
+	D_0012B34C.event = sceKernelCreateEventFlag("SceGuSignal", 0x200, 3, 0);
+	sceGeListSync(queid[0], 0);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000F4130);
+extern int D_00118DD4;
+void func_000F4130(void)
+{
+	sceKernelDeleteEventFlag(D_00118DD4);
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_152_libgu", D_000E0340);
 
@@ -591,9 +641,48 @@ void sceGuSetDither(const int *matrix)
 	send_commandi(229, dither[3]);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000F4428);
+int func_000F4428(void)
+{
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, 0);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	{
+		GuContext *c = pList;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		__aw_list_mode = c->parent_context;
+		pList = &_ctx[c->parent_context];
+		return size;
+	}
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000DF560);
+int func_000DF560(unsigned int id)
+{
+	unsigned int a = id & 0xffff;
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, a);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	{
+		GuContext *c = pList;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		__aw_list_mode = c->parent_context;
+		pList = &_ctx[c->parent_context];
+		return size;
+	}
+}
 
 void func_000DF6A0(int mode)
 {
@@ -622,7 +711,19 @@ void sceGuContinue(void)
 	sceGeContinue();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E14F8);
+void func_000E14F8(const void *list)
+{
+	unsigned int addr = (unsigned int)list;
+
+	if (call_mode == 1) {
+		send_commandi(14, (addr >> 16) | 0x110000);
+		send_commandi(12, addr & 0xffff);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(16, (addr >> 8) & 0xf0000);
+		send_commandi_stall(10, addr & 0xffffff);
+	}
+}
 
 typedef struct { int size; void *context; } GuListArgs;
 extern int D_00118DD0;
@@ -879,9 +980,38 @@ void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const
 		sceGeListUpdateStallAddr(queid[0], pList->current);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuDrawSpline);
+void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi_stall(6, (vedge << 18) | (uedge << 16) | (vcount << 8) | ucount);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E084C);
+void func_000E084C(int vtype, int count, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi(7, count);
+	D_00118E24[n_bbox++] = pList->current;
+	send_commandi(16, 0);
+	send_commandi(9, 0);
+}
 
 void func_000E26C0(void)
 {
@@ -1356,7 +1486,17 @@ void func_000E3F0C(void)
 	send_commandi(204, 0x000000);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGuTexImage);
+void sceGuTexImage(int mipmap, int width, int height, int tbw, const void *tbp)
+{
+	int w = get_exp(width);
+	int h = get_exp(height);
+	unsigned int hi = (((unsigned int)tbp) >> 8) & 0x0f0000;
+
+	send_commandi((unsigned char)D_000FABD0[mipmap], ((unsigned int)tbp) & 0xffffff);
+	send_commandi((unsigned char)D_000FABF0[mipmap], hi | tbw);
+	send_commandi((unsigned char)D_000FAC10[mipmap], (h << 8) | w);
+	sceGuTexFlush();
+}
 
 void sceGuTexScale(float u, float v)
 {
